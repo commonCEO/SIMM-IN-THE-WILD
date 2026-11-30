@@ -37,7 +37,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 
 ## Pull policy
 
-Current active: ART-020 Fable isolated head-only interactive starter; Codex local Windows Blender capability check READY. Current headless numeric sculpt route stopped on capability/evidence, not parity. Heldv012 control/A1 unpassed; no live swap/wider art. Rig/save/source-export protections held.
+Current active: ART-020 Fable starter preservation/export guard repair. ART-021 local interactive trial blocked at UI launch transport (not native Blender quality). Source starter inspection passed, no sculpt made. Heldv012/A1 unpassed; no live swap/wider art. Rig/save/source-export protections held.
 
 ## Ticket update format
 
@@ -209,5 +209,5 @@ Source audit:14direct save calls/5scripts,3check Error and11discard it (includin
 
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
-| ART-020 | P0 | Fable | DOING | ART-019 headless quality/capability limit | Head-only .blend starter with editable hair copy/hidden held control, two review cameras/clay setup/export instructions and preservation hashes; no new sculpt/production export |
-| ART-021 | P0 | Codex | READY | ART-019; ART-020 starter for sculpt trial | Verify isolated native Windows Blender viewport/tool access without touching open source/live Godot; then bounded reference-led interactive authoring evidence if feasible. No parity promise or paid fallback |
+| ART-020 | P0 | Fable | REVIEW | 16bf522 starter;51native source checks PASS | Starter geometry/control isolation verified; no new art. Guard repair requested: protected transforms/full modifier settings and check-only nonzero failure, negative controls; no sculpt |
+| ART-021 | P0 | Codex | BLOCKED | installed Blender/native headless works; UI launch continuation fails | No targetable Blender window; interactive strokes untested. Target an existing opened isolated starter or recover launch transport, then bounded hair-only trial; no quality claim |
