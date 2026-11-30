@@ -215,3 +215,7 @@ Source audit:14direct save calls/5scripts,3check Error and11discard it (includin
 ### 30November10:27UTC save outcome prototype
 
 Work-only coordinator113checks PASS with106stub writes: retained failure/pending state, first/changed/recovery notices, no repeated-error spam, persist=false and reentrant write guard/newer request. No production caller/UI wiring or actual IO composition yet; SAVE-001 stays DOING. All new source local; native player save/runtime/art untouched. Fable guard repair and local viewport blocker unchanged.
+
+### 30November10:30UTC actual serializer/coordinator composition
+
+84checks PASS: same coordinator handles two real staging-open failures then successful current serializer save after owned-directory repair; latest synthetic57 survives fresh load, rich fields held, only failure/recovery notices. Three calls, one durable write. No production callers/UI wiring/native save access; SAVE-001 next scoped integration remains. Art blockers unchanged.
