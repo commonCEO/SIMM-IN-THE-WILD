@@ -60,9 +60,10 @@ face vertex indices. Every protected fingerprint equals the held source's. A sec
 5. To keep each pass reversible, save numbered copies (File > Save Copy) or duplicate the work object, hide the old
    one and rename it out of the way. The exporter takes exactly one object named `SCULPT_HAIR_WORK`.
 
-## Check and export
+## Check and export (guard v2, after Codex's review at `062b5e1`)
 
-`check_and_export.py` (needs `starter_common.py` and the manifest in the same folder):
+`check_and_export.py` needs `guard_common.py` and `simm_hair_starter_guard_v2.json` in the same folder. Run it on an
+edited COPY:
 
 ```
 blender -b <your edited copy>.blend --python check_and_export.py
@@ -71,21 +72,65 @@ blender -b <your edited copy>.blend --python check_and_export.py -- <absolute ne
 
 In the Blender GUI: Text Editor > Open `check_and_export.py`, set `OUT` near the top for an export, then Run Script.
 
-- **It checks** that the five protected parts are unchanged (geometry, modifiers, parent), that the root sits at
-  identity, that the held control is unchanged and that there is exactly one `SCULPT_HAIR_WORK`. It prints counts,
-  bounds and whether the work hair differs from the held hair.
-- **It exports** only SCULPT_HEAD_ROOT > SCULPT_HAIR (the work hair, renamed for the file): metres, Y up, modifiers
-  applied, a placeholder material, no rig, actions, cameras, lights or textures. A `_check.json` with the GLB's
-  sha256 is written next to it. The .blend is not saved by the script.
-- **It refuses** when any protected part changed, the root moved, the work object is missing or duplicated, or the
-  output file exists.
+**Frozen and checked in full.** These seven objects must stay exactly as recorded:
+- SCULPT_HEAD, SCULPT_EYE_L, SCULPT_EYE_R, SCULPT_BROWS, SCULPT_LASHES;
+- SCULPT_HEAD_ROOT;
+- SCULPT_HAIR_HELD_CONTROL.
 
-Tested here:
-- an export of the unedited starter re-imports as exactly SCULPT_HEAD_ROOT > SCULPT_HAIR with no actions;
-- a copy with one head vertex moved 1 mm was refused ("SCULPT_HEAD geometry changed").
+For each, the check compares:
+- the base-mesh geometry fingerprint, and whether every vertex is finite;
+- the local and world matrices (rounded to 1e-6);
+- the parent and parent type;
+- every modifier with ALL its editable settings (for the head's Subdivision Surface, 20 settings: levels 1, render
+  levels 1, show flags, quality, UV smoothing, creases, limit surface and so on);
+- the material slots and their links, and the per-face material indices;
+- every UV layer's name and data fingerprint.
 
-Materials, UVs and textures for a new hair shape are a later, separate step: sculpting breaks the held hair's UV
-layout.
+Moving the root also changes every child's world matrix, so a moved root is caught twice.
+
+**The work hair.** There must be exactly one `SCULPT_HAIR_WORK`. It may change freely, but must stay a non-empty mesh
+parented to the root, with finite vertices and finite UVs.
+
+**On any problem:**
+- headless runs exit with code 1;
+- in the GUI the script raises an error and Blender stays open;
+- nothing is written: all checks run before the output path is used, and an existing output or `_check.json` is
+  refused.
+
+**The export.** SCULPT_HEAD_ROOT > SCULPT_HAIR (the work hair, renamed in the file): metres, Y up, modifiers applied, a
+placeholder material, no rig, actions, cameras, lights or textures. A `_check.json` with the GLB's sha256 is written
+next to it.
+
+**The record.** `guard_record.py` wrote `simm_hair_starter_guard_v2.json` from the delivered starter without saving the
+starter, which is unchanged (sha256 `ea99c9b0...`):
+- a second run writes byte-identical JSON;
+- it also cross-checks the seven frozen objects against held v012 (`head_candidate_v012.blend`). All seven are
+  identical in geometry, matrices, full modifier settings, UVs and material assignments, ignoring only the `.001`
+  suffix Blender adds when loading;
+- the record does NOT cover the contents of material node trees or the packed images (only the assignments), nor the
+  viewport visibility or lock states.
+
+**Controls run here (headless Blender 3.5.1, factory startup).** Each case was run as check-only and as check+export.
+
+| Case | Check exit | Export exit | GLB written |
+|---|---|---|---|
+| unchanged starter | 0 | 0 | yes |
+| work hair vertex moved 10 mm (allowed) | 0 | 0 | yes |
+| head vertex moved 1 mm | 1 | 1 | no |
+| head object moved 1 mm (transform only) | 1 | 1 | no |
+| head Subdivision levels 1 to 2 (setting only) | 1 | 1 | no |
+| head Subdivision render levels 1 to 2 | 1 | 1 | no |
+| head Subdivision viewport flag off | 1 | 1 | no |
+| brow material swapped | 1 | 1 | no |
+| left eye UV moved | 1 | 1 | no |
+| held control moved 1 mm | 1 | 1 | no |
+| root rotated 0.01 rad | 1 | 1 | no |
+| work hair vertex NaN | 1 | 1 | no |
+| work hair unparented | 1 | 1 | no |
+| second work hair object | 1 | 1 | no |
+
+The first manifest (`simm_hair_starter_manifest.json`, `starter_common.py`) stays as the build record. The v2 guard
+replaces it for checking: v1 compared modifier types only, not their settings, and did not check transforms.
 
 ## Files
 
@@ -94,7 +139,10 @@ layout.
 | `simm_hair_starter.blend` | `ea99c9b06f939e97481749b32da27362cf9fd35eb93821bdca9ebfd36197762b` |
 | `simm_hair_starter_manifest.json` | `2a6d14245c5e56b093ff364b22710ef57bd58fed560f650ef3981f725c22b6c6` |
 | `build_starter.py` | `aa2886a084ccab962d8870448c8650248535d105e3091cc93fcc747cae1d9373` |
-| `check_and_export.py` | `86fd6b741f94efb84906b00cf10ff6faff7f15f09e2ab4dac5d0b61a5d017392` |
+| `check_and_export.py` (guard v2) | `e24d88504be0b4c65fce518f2c74a233af342cea1d6df92e7ad174feff929475` |
+| `guard_common.py` | `aae63b837c1d117f7346b74cbc6ea7352835161b015601cebea1ed3eab223465` |
+| `guard_record.py` | `80d9d5870ea2da31fda34e8d37fc94d62625f8c0451e397daa252267b8522e94` |
+| `simm_hair_starter_guard_v2.json` | `329339cf237d21b89f0131137563d03691257b234051c535f246aaf994ccb41d` |
 | `starter_common.py` | `01bd4c828420a2a54976a303e75db6c81cd2271731a484a6d37903c9473634de` |
 | `starter_preview.png` | the starter through CAM_REF_HEAD and CAM_ALT_HEAD in clay (Blender, not native) |
 

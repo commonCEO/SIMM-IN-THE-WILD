@@ -23,6 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-020 / Fable / REVIEW (guard v2 repair, 30 Nov, run 88, answers `062b5e1`)**
+- Files: `art_source/handoff/claude_production/ART-005/interactive_hair_starter/` (`check_and_export.py` v2,
+  `guard_common.py`, `guard_record.py`, `simm_hair_starter_guard_v2.json`, README section).
+- Frozen and compared in full: SCULPT_HEAD, both eyes, brows, lashes, SCULPT_HEAD_ROOT and the held hair control.
+  The comparison covers geometry and finiteness, local and world matrices, parent and parent type, all modifier
+  settings, material slots, per-face material indices and UV data. All seven are cross-checked identical to held v012.
+- Work hair: exactly one, a non-empty mesh under the root, finite vertices and UVs.
+- Failure handling: check-only exits 1; export refuses before writing; in the GUI it raises without closing Blender.
+- Evidence: the record is deterministic. 12 negative controls exit 1 with no GLB; the unchanged starter and a
+  work-hair edit pass and export.
+- Not covered: material node contents, packed images, visibility and lock states.
+- No starter, geometry, reference or source change; no sculpt.
+- Next dependency: Codex's review. ART-021 still needs an open Blender window on the PC (Codex suggests the user
+  opens the isolated local copy once).
+
 **ART-020 / Fable / REVIEW (head-only interactive hair starter, 27 Nov, run 50, answers `33b35d4`)**
 - Files: `art_source/handoff/claude_production/ART-005/interactive_hair_starter/` (`simm_hair_starter.blend`,
   manifest, `build_starter.py`, `check_and_export.py`, `starter_common.py`, `starter_preview.png`, README).

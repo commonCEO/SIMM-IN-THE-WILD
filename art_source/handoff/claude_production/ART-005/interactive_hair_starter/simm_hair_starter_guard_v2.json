@@ -1,0 +1,622 @@
+{
+ "cross_check_vs_held_v012": {
+  "SCULPT_BROWS": "identical to held v012",
+  "SCULPT_EYE_L": "identical to held v012",
+  "SCULPT_EYE_R": "identical to held v012",
+  "SCULPT_HAIR_HELD_CONTROL": "identical to held v012 SCULPT_HAIR",
+  "SCULPT_HEAD": "identical to held v012",
+  "SCULPT_HEAD_ROOT": "identical to held v012",
+  "SCULPT_LASHES": "identical to held v012"
+ },
+ "frozen": {
+  "SCULPT_BROWS": {
+   "finite": true,
+   "geometry": "05737ccd724a307449925c974de8d94146c39b3313ef941727b4bef6974150b4",
+   "material_index": "655a3ef0465a9f30fddf25f4dde0c19a05c6f9069b83961800c1944165955273",
+   "material_slots": [
+    [
+     "SCULPT_MAT_BROW",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 300,
+   "type": "MESH",
+   "uv_layers": {
+    "Float2": {
+     "fingerprint": "fc21fa46fba4addd443478aeb56a5174bf81ffb7f01252178e9e35fa15a4f2f9",
+     "finite": true
+    }
+   },
+   "vertices": 284
+  },
+  "SCULPT_EYE_L": {
+   "finite": true,
+   "geometry": "ddca7f713978f73cb251d6e6b555b1ad0a02945bea3ceff7b1adbcfa40a23f51",
+   "material_index": "a8eac8b0d3b1fde368813438dd5ba415a796fd6dd0a2a42fb6a5a2dfb2429576",
+   "material_slots": [
+    [
+     "SCULPT_MAT_EYE",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 960,
+   "type": "MESH",
+   "uv_layers": {
+    "Float2": {
+     "fingerprint": "1625b4e4a621a39faf2529c111fba7dd6f4eeeddc29dff2ea13a20b25eb410ac",
+     "finite": true
+    }
+   },
+   "vertices": 922
+  },
+  "SCULPT_EYE_R": {
+   "finite": true,
+   "geometry": "c1e4e8b07bef93f63f976eee439e81170321991e10e85f16cbd791443a6e0ac0",
+   "material_index": "a8eac8b0d3b1fde368813438dd5ba415a796fd6dd0a2a42fb6a5a2dfb2429576",
+   "material_slots": [
+    [
+     "SCULPT_MAT_EYE",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 960,
+   "type": "MESH",
+   "uv_layers": {
+    "Float2": {
+     "fingerprint": "d08a9bf8d2b1b1af26fe81f95efd009b12dcec8b7adf1c239c1d633984ee8ad3",
+     "finite": true
+    }
+   },
+   "vertices": 922
+  },
+  "SCULPT_HAIR_HELD_CONTROL": {
+   "finite": true,
+   "geometry": "eaee0e2eff5a06ba9b09909395ab80e1ef4d02797ef4e9cdecb3cacd9cc8138b",
+   "material_index": "4df284017f3ba83cac39f4971c4725de0c1353755a8b7d19da55c130c354ff75",
+   "material_slots": [
+    [
+     "SCULPT_MAT_HAIR",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 41983,
+   "type": "MESH",
+   "uv_layers": {
+    "UVMap": {
+     "fingerprint": "76a70609fef27d1cccec1266d437521b96c767bdde68b0c4c2b55f4de7f6d628",
+     "finite": true
+    }
+   },
+   "vertices": 21387
+  },
+  "SCULPT_HEAD": {
+   "finite": true,
+   "geometry": "752ee89f0159e66eb9fc861511e6dc301575924f55367af76f11084ded817d7a",
+   "material_index": "50cd254e336d74a339bbc20517d1735b18ec8e9619a22512539d77cee379c66e",
+   "material_slots": [
+    [
+     "SCULPT_MAT_SKIN",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [
+    {
+     "boundary_smooth": "ALL",
+     "execution_time": 0.0,
+     "is_active": true,
+     "levels": 1,
+     "name": "Subdivision",
+     "quality": 3,
+     "render_levels": 1,
+     "show_expanded": true,
+     "show_in_editmode": true,
+     "show_on_cage": false,
+     "show_only_control_edges": true,
+     "show_render": true,
+     "show_viewport": true,
+     "subdivision_type": "CATMULL_CLARK",
+     "type": "SUBSURF",
+     "use_apply_on_spline": false,
+     "use_creases": true,
+     "use_custom_normals": false,
+     "use_limit_surface": true,
+     "uv_smooth": "PRESERVE_BOUNDARIES"
+    }
+   ],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 4134,
+   "type": "MESH",
+   "uv_layers": {
+    "UVMap": {
+     "fingerprint": "3a5775320f0ca8fb3b6eec70ad83870d5633bc906399081cff8b7a4a7472d55a",
+     "finite": true
+    }
+   },
+   "vertices": 4118
+  },
+  "SCULPT_HEAD_ROOT": {
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "type": "EMPTY"
+  },
+  "SCULPT_LASHES": {
+   "finite": true,
+   "geometry": "63fdfae4f64a398471054a90547be79f0d4053312a3bc1c268590ef639e4c182",
+   "material_index": "270d7c32555268f578b5c79e665937b2bbe3eee44f88a39c5961c9ce3982a1eb",
+   "material_slots": [
+    [
+     "SCULPT_MAT_LASH",
+     "DATA"
+    ]
+   ],
+   "matrix_local": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "matrix_world": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "modifiers": [],
+   "parent": "SCULPT_HEAD_ROOT",
+   "parent_type": "OBJECT",
+   "polygons": 580,
+   "type": "MESH",
+   "uv_layers": {
+    "Float2": {
+     "fingerprint": "2f912cf4072c172f519546cedafab6decda0ad3624626ac94860cceb87529fbc",
+     "finite": true
+    }
+   },
+   "vertices": 564
+  }
+ },
+ "guard": "ART-020 guard v2",
+ "held_v012_source_sha256": "cb9f9ff1fa68f790442546a739dfd039164bad3bf081ca3a0ecc08564afa94fa",
+ "starter_sha256": "ea99c9b06f939e97481749b32da27362cf9fd35eb93821bdca9ebfd36197762b",
+ "work_initial": {
+  "finite": true,
+  "geometry": "eaee0e2eff5a06ba9b09909395ab80e1ef4d02797ef4e9cdecb3cacd9cc8138b",
+  "material_index": "4df284017f3ba83cac39f4971c4725de0c1353755a8b7d19da55c130c354ff75",
+  "material_slots": [
+   [
+    "SCULPT_MAT_HAIR",
+    "DATA"
+   ]
+  ],
+  "matrix_local": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "matrix_world": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "modifiers": [],
+  "parent": "SCULPT_HEAD_ROOT",
+  "parent_type": "OBJECT",
+  "polygons": 41983,
+  "type": "MESH",
+  "uv_layers": {
+   "UVMap": {
+    "fingerprint": "76a70609fef27d1cccec1266d437521b96c767bdde68b0c4c2b55f4de7f6d628",
+    "finite": true
+   }
+  },
+  "vertices": 21387
+ }
+}
