@@ -2538,3 +2538,16 @@ Actual camp instance persist=false before add_child, ordinary physics/process di
 Local work/core001/native_active_phase_adapter.gd and native_active_phase_audit.gd, own final r2engine log. Initial37passing assertions were broadened to43 after adding explicit safe rejection at night/day transitions. Runtime damage/recovery/frame logic unchanged; no production hook, art/rig/native player save/live game changes. Source/tests remain LOCAL behind PROD-002; only prose published.
 
 Next: compose the source recovery prefix/restoration and explicit night/periodic/real-consumer phases without reintroducing a second clock owner, then migration and non-saving scene/campaign verification. CORE-001 remains DOING; A1/ART-021 access and Fable HOLD unchanged.
+
+
+## CORE-001 post-clock night bridge in native study —2December2026,11:01UTC
+
+Peer61336d5 unchanged, Fable HOLD/access pending. Extended the WORK-ONLY active-phase adapter with an explicit optional post-clock callback. With no callback it still refuses dusk/dawn atomically; with a callback, one canonical advance occurs before transition work and before actors. Added a post-clock night bridge that NEVER advances time: source dusk/dawn callback intents, nights-survived count, actual Progression.gain_xp(20), native set_evening lighting state and existing wildlife._update_night visibility.
+
+Native18360checks PASS/failed=false/exit0 over33browser-derived sequences/14658steps,19dusk and18dawn events. At source checkpoints calendar age/day/time/hunger/nights and actual native XP/level/points match, callback INTENT counts match, and real native zombie nodes toggle visibility with the study calendar. Ordinary actor/projectile ticks are no-op consumers; native lighting properties are set through the real method, not visually accepted here. No serializer attempts. Default normal-slice43regression checks also pass after the callback change;42runtime baseline files unchanged.
+
+Important remaining gap: the existing native prototype has TWO fixed zombie actors. Browser spawnZombies attempts FOUR positions260pixels around the player, with bounds/water filtering. This study deliberately tests current native2/0 visibility and source event timing, NOT zombie spawn-count/position/AI parity. finish_house/refresh/notify values are intentions, not completed house orders/UI notifications. No movement/region/meteor/fishing/periodic-world/recovery owner, station light sync, physical controller or saved-calendar integration claim.
+
+Local work/core001/native_night_event_bridge.gd and native_night_event_bridge_audit.gd, phase adapter extension and own engine/regression logs. Calendar stays external study state; production v4 schema/frame/instant recovery unchanged. Existing certificate-store diagnostic persists. No live game restart/native player-save/art/rig access or changes. Source/tests remain LOCAL behind PROD-002; only review prose published.
+
+Next source-owner composition must join the recovery-prefix/native restoration edge without ordinary-world work during recovery or a second clock, then actual movement/world/AI/meteor/spawn mapping and persisted-calendar migration. CORE-001 remains DOING, A1 unpassed; no new Fable task.

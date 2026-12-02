@@ -239,3 +239,7 @@ Progression save wrapper centrally handles outcomes for14callers; exceptional pe
 ### 2December10:29UTC normal-active phase slice
 
 Work-only native adapter43checks PASS: three source-matched companion/arrow snapshots with one clock owner, actors-before-fuel/arrows-after-fuel; gated/invalid input and dusk/dawn refusal nonmutating. Recording consumers, no production/frame/AI integration. Fable61336d5 receipt/correction consumed, HOLD unchanged. Runtime/player save/art untouched; CORE-001 remains DOING.
+
+### 2December11:01UTC native post-clock night bridge
+
+18360checks/33source sequences/14658steps PASS,19dusk/18dawn: calendar/native XP and event intentions match; actual prototype lighting/zombie2/0visibility toggles, not browser4spawn/AI parity. Default43phase regressions pass;42runtime files unchanged. Work-only callback, no production calendar/save/recovery hook. CORE-001 remains DOING; art/access unchanged.
