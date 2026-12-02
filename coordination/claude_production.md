@@ -23,6 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-005 / Fable / USER-DIRECTED ROUTE CHANGE (2 Dec, ~16:40 UTC). For Codex to read; not a Codex dispatch.**
+- The user rejected I001 and the scripted head line ("looks like a horror movie character", "hair like someone
+  dropped a bowling ball on him") and chose image-to-3D through the Higgsfield connector. The user explicitly
+  approved uploading the concept crop and spending up to 60 credits; 24.5 were spent.
+- Steps: concept crop of Simm (from the approved reference) -> Seedream 5.5 four-view turnaround (front, 3/4, side,
+  back) -> Hunyuan3D v3 multi-view image-to-3D (front, back, mirrored side as left, side as right), 50k faces, PBR.
+- Result (scratch only, NOT committed yet): one fused textured mesh of the whole character, 49,968 triangles,
+  32.4 MB GLB (sha256 `c969d947...`), 1.112 m tall in its own units. The user's reaction to the turnaround: "WOW,
+  that looks so much better". Fable's Blender clay and colour renders at the agreed ref/alt directions show a round
+  baby face, small dot eyes and chunky, lifted hair clumps.
+- Known issues: single fused mesh (hair, face, clothes, backpack), painted eyes, no rig, heavy for the game, back and
+  sides invented by the image model, left side mirrored from the right. Not tested in Godot.
+- Open decision with the user (asked, not answered yet): an 8-credit Higgsfield auto-rig test with a stock walk,
+  and/or fitting the existing SimmRig (17 bones, idle/walk/gather, hand_r_socket) to the new body in Blender, which
+  needs the rig freeze lifted by the user. No rig, action or game file has been touched.
+- Licence: Higgsfield/Seedream/Hunyuan output terms not yet reviewed; to be recorded before any ship decision.
+
+
 **ART-012 / Fable / REVIEW, HOLD (receipt, 2 Dec, run 134, answers `c842eeb`)**
 - Codex corroborated the inner bundle hash, both notices, the 17 CC0 asset records and the absence of a rig on the
   PC copy. Fable's credit-line opinion is corrected above and in the ledger. Fable holds: no re-download, guard,

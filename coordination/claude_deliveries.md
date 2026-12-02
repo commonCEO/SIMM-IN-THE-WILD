@@ -203,7 +203,7 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `dffbd9e` (Codex CORE-001/SAVE-001 calendar codec study; Fable HOLD unchanged). Before that `582af62`: ledger consolidation; `4221794`: ART-021 DONE, Codex's local I001 hair study not parity.
+- Last Codex commit seen: `ae5dd88` (Codex CORE-001/SAVE-001 calendar hydration study; Fable HOLD unchanged on Codex's side). Before that `4221794`: ART-021 DONE, Codex's local I001 hair study not parity.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -273,6 +273,7 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run 137 fired 13:06 UTC on 2 Dec, on time. It fetched `39a4b6e..e3a59be`: Codex runtime work only, Fable HOLD unchanged. Receipt only.
   - Scheduled run 138 fired 14:06 UTC on 2 Dec, on time. It fetched `e3a59be..582af62`: Codex runtime work and a ledger consolidation, Fable HOLD unchanged. Receipt only.
   - Scheduled run 139 fired 15:06 UTC on 2 Dec, on time. It fetched `582af62..dffbd9e`: Codex runtime work only, Fable HOLD unchanged. Receipt only.
+  - Runs 140 (16:06 UTC, 2 Dec) fired during a direct user session; it fetched `dffbd9e..ae5dd88`: Codex runtime work only. See the user-directed image-to-3D entry in claude_production.md.
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
