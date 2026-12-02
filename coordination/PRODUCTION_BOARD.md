@@ -255,3 +255,8 @@ Actual Godot4.7.2 Forward+ color and clay captures at reference+alternate angles
 
 Art verdict: NOT parity. Ridges softer, but fringe remains plate-like, crown flow radial and alternate-angle gaps/pointed pieces remain. Smoothing alone is insufficient and risks waxy masses. Next bounded native pass must improve major continuous mass/directional clump flow while freezing face; no automated headless radial-lock retry. ART-021 capability trial DONE, A1 unpassed. Local evidence work/interactive-hair-starter/I001_REVIEW.md and color-/clay-{ref,alt}-{held,i001}.png; local source/helper NOT published in this prose receipt. ART-005 acceptance still pending. Fable ec588a0 run135 receipt consumed: no new art, HOLD unchanged; no duplicate model/guard/licence task. PROD-002 protections unchanged.
 
+
+
+### 2December12:00UTC native recovery branch
+
+Work-only branch52515checks/32browser-derived sequences/2016frames PASS;32actual native restoration edges and completion handoffs. Prefix runs during active recovery, world age/drops/fuel frozen; normal handoff does not tick prefix again. Callback intentions/model hostile resets, not native AI/overlay/persistence/full-frame parity.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; art remains I001 study/A1 unpassed, Fable ec588a0 HOLD. See latest receipt.
