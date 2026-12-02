@@ -260,3 +260,8 @@ Art verdict: NOT parity. Ridges softer, but fringe remains plate-like, crown flo
 ### 2December12:00UTC native recovery branch
 
 Work-only branch52515checks/32browser-derived sequences/2016frames PASS;32actual native restoration edges and completion handoffs. Prefix runs during active recovery, world age/drops/fuel frozen; normal handoff does not tick prefix again. Callback intentions/model hostile resets, not native AI/overlay/persistence/full-frame parity.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; art remains I001 study/A1 unpassed, Fable ec588a0 HOLD. See latest receipt.
+
+
+### 2December12:30UTC recovery/forest dispatcher
+
+Work-only94498native checks/32source-derived sequences/2592frames PASS;32restorations then576normal clocks with one prefix, matching consumer snapshots/drop expiry/fuel. Desert or hunger-exhausting normal frames refused before mutation.43normal-slice regressions pass. Recording consumers; not AI/world/overlay/save/production parity. Early wrapper-error logs rejected, final r4 has no script exceptions; certificate diagnostic persists.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; peer827d03b receipt consumed, Fable HOLD/A1 unchanged.
