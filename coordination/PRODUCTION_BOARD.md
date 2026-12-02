@@ -235,3 +235,7 @@ Progression save wrapper centrally handles outcomes for14callers; exceptional pe
 ### 2December10:01UTC native consumer-order gap
 
 22audit checks/3deltas detect native callbacks consuming stale effects, and arrows consuming pre-decay fuel, despite matching final aggregates. Whole browser update versus actual native tick with recording consumers; no AI behavior simulation or parity pass. NATIVE-FRAME-OWNERSHIP.md defines phase split/one-owner boundaries before composition. CORE-001 remains DOING; no runtime/player save/art changes.
+
+### 2December10:29UTC normal-active phase slice
+
+Work-only native adapter43checks PASS: three source-matched companion/arrow snapshots with one clock owner, actors-before-fuel/arrows-after-fuel; gated/invalid input and dusk/dawn refusal nonmutating. Recording consumers, no production/frame/AI integration. Fable61336d5 receipt/correction consumed, HOLD unchanged. Runtime/player save/art untouched; CORE-001 remains DOING.
