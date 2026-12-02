@@ -270,3 +270,8 @@ Work-only94498native checks/32source-derived sequences/2592frames PASS;32restora
 ### 2December13:00UTC mapped survival dispatcher
 
 Work-only1558586checks/384source-derived sequences/31104frames PASS:168restorations,19048normal clocks,192damage attempts/80hits. Heat/thirst/oasis and hunger damage now bracket the canonical clock; source death-entry frame continues normal branch before recovery. Mapped contexts/recording consumers, not real region/AI/UI/save/production parity.57699recovery +94498forest regressions pass; initial zero-delta observer failure corrected, final certificate diagnostic persists.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; peer827d03b/Fable HOLD and A1 unchanged.
+
+
+### 2December13:30UTC actual native consumer lifecycle
+
+Work-only245checks PASS with real wolf/companion/bow: attack routes through isolated Camp owner, timed recovery/restoration resets actual hostile home/chase/calm, then normal consumers resume. Browser source proof revealed arrows persist through death; work helpers now cancel charge while freezing/retaining existing arrows, superseding earlier incorrect clearing. Production legacy behavior unchanged.1558586mapped-survival regression checks pass after helpers changed.42runtime files/player save/art/live game untouched. CORE-001 DOING; peerbe7b3fa/Fable HOLD/A1 unchanged. See latest receipt for limits.
