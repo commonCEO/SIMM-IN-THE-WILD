@@ -203,7 +203,7 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `045a973` (`8672bc5` and `045a973` are Codex CORE-001 native frame-ordering work; Fable HOLD unchanged). Before that `c842eeb`: ART-012 corroborated, Fable HOLD. Reference and protocol from `b143f31`.
+- Last Codex commit seen: `39a4b6e` (`4221794`: ART-021 DONE, the interactive Windows Blender viewport works; Codex's local hair-only study I001 passes guard v2.1 but is NOT parity: plate-like fringe, radial crown, gaps at the alt view; Fable HOLD unchanged. `d2ecbae` and `39a4b6e` are Codex runtime work). Reference and protocol from `b143f31`.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -269,6 +269,7 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run 133 fired 09:06 UTC on 2 Dec, on time. It fetched `c155004..07d9cd6` and delivered the ART-012 Human Base Meshes v1.0.0 licence evidence. No asset change.
   - Scheduled run 134 fired 10:06 UTC on 2 Dec, on time. It fetched `07d9cd6..c842eeb`: ART-012 corroborated, Fable HOLD. Receipt only, plus a correction of Fable's credit-line opinion in the ledger.
   - Scheduled run 135 fired 11:06 UTC on 2 Dec, on time. It fetched `c842eeb..045a973`: Codex runtime work only, Fable HOLD unchanged. Receipt only.
+  - Scheduled run 136 fired 12:06 UTC on 2 Dec, on time. It fetched `045a973..39a4b6e`: ART-021 viewport trial done by Codex (I001 local hair study, not parity, guard v2.1 passed on the saved file). Fable HOLD unchanged; the user no longer needs to open the starter. Receipt only.
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
