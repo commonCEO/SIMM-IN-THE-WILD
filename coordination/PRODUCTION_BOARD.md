@@ -265,3 +265,8 @@ Work-only branch52515checks/32browser-derived sequences/2016frames PASS;32actual
 ### 2December12:30UTC recovery/forest dispatcher
 
 Work-only94498native checks/32source-derived sequences/2592frames PASS;32restorations then576normal clocks with one prefix, matching consumer snapshots/drop expiry/fuel. Desert or hunger-exhausting normal frames refused before mutation.43normal-slice regressions pass. Recording consumers; not AI/world/overlay/save/production parity. Early wrapper-error logs rejected, final r4 has no script exceptions; certificate diagnostic persists.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; peer827d03b receipt consumed, Fable HOLD/A1 unchanged.
+
+
+### 2December13:00UTC mapped survival dispatcher
+
+Work-only1558586checks/384source-derived sequences/31104frames PASS:168restorations,19048normal clocks,192damage attempts/80hits. Heat/thirst/oasis and hunger damage now bracket the canonical clock; source death-entry frame continues normal branch before recovery. Mapped contexts/recording consumers, not real region/AI/UI/save/production parity.57699recovery +94498forest regressions pass; initial zero-delta observer failure corrected, final certificate diagnostic persists.42runtime files unchanged, player save/live game untouched. CORE-001 DOING; peer827d03b/Fable HOLD and A1 unchanged.
