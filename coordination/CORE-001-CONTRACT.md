@@ -158,3 +158,16 @@ Work-only proposed v5 transform and JSON roundtrip retain every normalized neste
 This closes the empty-collection limitation for these SPECIFIC representative current-v4 payloads, not exhaustive nested contents, reachable skill-budget legality, richer older-version combinations, browser-save import, production v5 loader/migration IO or campaign-scene semantics. Native schema permits the fixture; that is not an earned-player journey.
 
 Local work/core001/rich_payload_audit.gd and rich-payload-study/ fixtures only. No user-data/player save access or runtime changes. Root-certificate-store diagnostic persists. Source/tests remain local behind PROD-002; next mapping/migration/fault gates remain required.
+
+
+## CORE-001 native actor restoration bridge —2December2026,09:01UTC
+
+Peer457492e unchanged; Fable exact selected-version licence evidence pending, no repeated guard/render/launch task. Advanced one concrete native3D mapping boundary from the source-verified clock/recovery owner: a WORK-ONLY actor restoration edge applied to an actual persist=false camp instance, with its ordinary physics/process owner disabled. No production recovery timing changes.
+
+Bridge accepts an explicit browser-base/native-base frame and32pixels/metre (already used in bow/companion), maps browser x/y onto native X/Z and uses the native base elevation. Source base[992,928] plus spawn[0,64px] becomes actual camp[0,0,2m]. This is a declared local affine frame, NOT proof all browser biomes/interiors share the current Godot layout. It applies source health/hunger/thirst/invulnerability, outside-scene visibility, stopped velocity, bow/build/fishing cleanup. It refuses persist_enabled=true or invalid/nonfinite restoration inputs. It does not own clock/effects/calendar/inventory/save, hostile reset, companion restoration, death overlay, notifications or the whole frame.
+
+Native study228checks PASS/failed=false/exit0 over32existing browser-source-derived recovery sequences: source hashes current; source restoration positions match oracle; each edge maps onto actual camp spawn/health/thirst/hunger/invulnerability; MineFloor outside visibility and stopped velocity correct; native inventory/world_age unchanged; no serializer attempt during resource-scene transition. Invalid coordinates/origin reject without actor mutation. These are native scene-side restoration effects with source-driven timing, NOT a production physics/controller journey or a second full oracle-regression claim.
+
+First run compared whole mixed numeric dictionaries and failed the position-oracle assertion; comparison corrected to the actual numeric x/y fields consumed by this bridge. Final run passed without changing the source transition model or runtime. Known certificate diagnostic persists. Local work/core001/native_recovery_bridge.gd and native_recovery_bridge_audit.gd, own r2 engine log. New source stays LOCAL behind PROD-002.
+
+Current live damage_player still performs immediate native recovery; the study does not silently replace it or claim browser defeat parity. Native owner/frame composition must next prevent duplicate clock/effects/ticks, then wire death phase/calendar/migration and scene/companion/hostiles/save intents coherently.42file runtime baseline/art/rig/live game/native player save unchanged. CORE-001 remains DOING, A1 unpassed; art dispatch unchanged.

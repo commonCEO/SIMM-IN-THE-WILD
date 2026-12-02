@@ -17,7 +17,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 | ART-007 | P1 | Fable | TODO | A1 | Leina then Bronkings, rig-compatible idle/talk packets; approved identity refs, review per character |
 | ART-008 | P1 | Fable | TODO | A1,ART-006 | Tent/workbench/forest/ground asset batches; one style family per packet; no collision/layout changes |
 | RENDER-002 | P1 | Codex | TODO | ART-007/008 | Matched clearing camera/material/light integration, day/torch/readability; A2 user checkpoint |
-| CORE-001 | P1 | Codex | DOING | source-slice clock/recovery/survival/drop/frame fixtures | Combined death phase80354assertions/32sequences passes; prior17602+6768regressions pass. Pure source transition composition only; native3D scene/frame mapping, production migration/IO faults and full journey remain, no live hook |
+| CORE-001 | P1 | Codex | DOING | source combined recovery + native actor bridge228checks/32sequences | Work-only source restoration edge maps to actual persistfalse camp actor/outside scene without clock/save duplication. Production still immediate recovery; full native owner/death/calendar/migration/companions/hostiles/frame integration remains |
 | CORE-002 | P1 | Codex | TODO | PROD-003 | Quest data/journal/NPC six identities and one-time exchange rewards; atomic full-bag behavior |
 | CORE-003 | P1 | Codex | TODO | CORE-001/002 | Bronkings home order/upgrade/three-day-or-rest/interiors, preserve furnishings/clear doors; B1 controller journey |
 | CORE-004 | P1 | Codex | TODO | PROD-003 | Audit all48recipes/context gates and ingredient reachability; baseline25nonbuilding already reported locally, revalidate gaps only |
@@ -227,3 +227,7 @@ Progression save wrapper centrally handles outcomes for14callers; exceptional pe
 ### 2December07:59UTC integrated wrapper real Windows lock
 
 82checks PASS on SAME wrapper/coordinator under parent-held no-delete-share primary lock: two realFAILED replacements retain primary/newer memory and one failure event; after release third attempt saves newest58 with one recovery event, rich fields preserved. No HUD in this test; prior88camp checks remain separate.42runtime baseline files unchanged, player save/live game untouched. SAVE-001 broader faults/recovery pending; art unchanged.
+
+### 2December09:01UTC native restoration mapping
+
+228checks PASS:32browser-derived recovery edges applied to actual non-saving camp actor, explicit32px/metre base mapping, survival/velocity/outside visibility/cleanup; inventory/age/save attempts held. Study-only, native physics owner disabled; no production defeat timing/calendar or campaign parity claim. CORE-001 remains DOING; art/access unchanged.
