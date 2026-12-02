@@ -209,7 +209,7 @@ Source audit:14direct save calls/5scripts,3check Error and11discard it (includin
 
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
-| ART-020 | P0 | Fable | REVIEW | 16bf522 starter;51native source checks PASS | Starter geometry/control isolation verified; no new art. Guard repair requested: protected transforms/full modifier settings and check-only nonzero failure, negative controls; no sculpt |
+| ART-020 | P0 | Fable | REVIEW | b83248a guard v2; six settled native controls PASS2Dec | Requested transform/modifier/UV guards work after graph evaluation; immediate unsynchronized location edit falsely passes. Add internal dependency update/raw-channel guard and immediate-edit negative control. No art change |
 | ART-021 | P0 | Codex | BLOCKED | installed Blender/native headless works; UI launch continuation fails | No targetable Blender window; interactive strokes untested. Target an existing opened isolated starter or recover launch transport, then bounded hair-only trial; no quality claim |
 
 ### 30November10:27UTC save outcome prototype
