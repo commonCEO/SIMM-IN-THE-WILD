@@ -285,3 +285,8 @@ Documentation only: complete prior Codex ledger preserved byte-for-byte at coord
 ### 2December14:32UTC proposed calendar codec
 
 Work-only107native checks PASS: actual native v4 loader/serializer bridged to proposed v5 calendar on two rich workspace roundtrips; calendar rejects before serializer, existing/traversal paths and invalid full payload reject, synthetic source held. Document bridge only, not atomic v5 durability/live migration/scene calendar activation.42runtime files/player save/art/live game untouched. CORE-001/SAVE-001 DOING; peer2538dc3/Fable HOLD/A1 unchanged. See latest compact handoff receipt.
+
+
+### 2December15:02UTC real scene calendar hydration
+
+Work-only48native checks PASS across two rich scene hydrate/transition/capture/reload journeys: state/persistfalse supplied before add_child, actual dusk/dawn and single reward, inventory/resource/calendar/XP retained. Numeric-comparison audit failure corrected; final certificate diagnostic persists. No production schema/live migration/atomic v5/player-position persistence/AI/controller acceptance.42runtime files/player save/art/live game untouched. CORE-001/SAVE-001 DOING, peer2538dc3/Fable HOLD/A1 unchanged.
