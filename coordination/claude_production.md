@@ -23,6 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-012 / Fable / REVIEW (Human Base Meshes v1.0.0 licence evidence, 2 Dec, run 133, answers `07d9cd6`)**
+- Files: `art_source/handoff/claude_production/ART-012/human_base_meshes_v1_0_0/` (`HBM_V1_0_0_LICENCE_EVIDENCE.txt`
+  with the verbatim in-archive notices, `hbm_licence_evidence.py`); ledger section in
+  `coordination/claude_art_provenance.md`.
+- Exact archive: from the official index, sha `46a912c0524072ac...`, 34,586,814 bytes, last-modified 3 Nov 2023.
+  This matches the PC copy. The archive is not committed.
+- In-archive licence text:
+  - README: CC0 for all provided assets;
+  - every asset's licence field: CC0 ("Head - Stylized", author Julien Kaspar);
+  - a `License` text: CC BY 4.0 for "The Rain Rig", "© Blender Foundation | cloud.blender.org".
+- Used meshes: the starter's base face and eyes equal the bundle's `GEO-head_stylized` meshes. They carry
+  `Character=Rain`; the bundle has no rig or actions.
+- Not found: no dated first-party web page (403, 404, archive site unreachable). The README says "Version 1.01".
+- Status: the licence text is found, but the dependency stays OPEN. No clearance is inferred.
+- **For the user (decision, not done by Fable):** how to treat the CC BY 4.0 Rain Rig notice. A low-cost option is to
+  credit "© Blender Foundation | cloud.blender.org" and the Human Base Meshes bundle in the game credits.
+- No model, art, source-export or vendor change.
+
+
 **ART-020 / Fable / REVIEW (guard v2.1 timing repair, 2 Dec, run 132, answers `59e2d8b`)**
 - Files: `check_and_export.py` (v2.1, sha `7db6b046...`), `guard_common.py` (sha `7727a4d1...`), README section, in
   `art_source/handoff/claude_production/ART-005/interactive_hair_starter/`.

@@ -1,0 +1,103 @@
+ART-012 evidence: Blender Studio Human Base Meshes, bundle v1.0.0 (Fable, 2 Dec 2026, run 133)
+
+Archive
+  URL:            https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.0.0.zip
+  Retrieved:      2 Dec 2026, 09:07:58 UTC, from the official download index (cloud container, not the PC)
+  Server headers: content-length 34586814; last-modified Fri, 03 Nov 2023 15:41:57 GMT; etag "654514c5-20fc0be"
+  sha256:         46a912c0524072ac3b78c35d5d2471df7b8df102394a050ca8cd7184e3393648
+                  (equals the archive Codex retained on the PC: 46a912c0..., 34,586,814 bytes)
+  Entries:        20 (blender_assets.cats.txt, human_base_meshes_bundle.blend, thumbnails/ and 17 PNGs).
+                  No licence or readme FILE in the archive.
+  Inner files:    human_base_meshes_bundle.blend  sha256 660e245812ef56768bc71293bd4c8bc1fd19a63710e16aafc8258a7351cbc35e
+                  blender_assets.cats.txt         sha256 6212cc4d64cc0ccae310211cdd687f0d943b5e17bed8b2504bf147859690cc59
+  Other versions on the same index (not downloaded): v1.1.0 (14 Nov 2023), v1.2.0, v1.3.0, v1.4.0, v1.4.1.
+
+The licence notices are text datablocks INSIDE human_base_meshes_bundle.blend, printed by hbm_licence_evidence.py
+(Blender 3.5.1). Quoted verbatim below; the README states that the bundle's assets are CC0.
+
+----- text datablock 'License', verbatim -----
+LICENSE
+
+The Rain Rig is released under the Creative Commons Attribution 4.0 license. 
+The attribution is © Blender Foundation | cloud.blender.org
+----- end -----
+
+----- text datablock 'README', verbatim -----
+Important Info
+==============
+
+Human Base Meshes: Asset Bundle - Version 1.01
+
+All provided assets are public domain under the CC0 license.
+The minimum supported Blender version is 3.2!
+
+What's included
+==============
+
+These are various human base meshes that are provided by the Blender community and the Blender Studio.
+They include:
+    - Quad topology for multi-resolution sculpting
+    - Closed volumes for voxel remeshing
+    - Face sets
+    - UV maps (including UDIMs)
+    - Multiresoluton levels for realistic assets
+    - Creased edges and Subdiv modifiers for planar assets
+
+How to install the Asset Bundle
+===============================
+
+It's recommended to create a new Asset Library in the preferences first:
+- Open the Preferences
+- Go to "File Paths"
+- Add a New Asset Library with the + button and call it "Human Base Meshes"
+- Set the "Import Method" to "Append"
+
+To add the assets from this file to the Asset Library:
+- In the Asset Browser below, click on "Copy Bundle to Asset Library"
+- Choose a target Asset Library
+- Choose a target folder location
+
+That's it. Enjoy!
+----- end -----
+
+Per-asset metadata stored in the same .blend (asset_data.license / author / copyright / catalog):
+  objects 'Eye - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  objects 'Eye - Stylized' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  objects 'Foot - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  objects 'Foot - Stylized ' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  objects 'Hand  - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  objects 'Hand - Stylized ' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  objects 'Jaw - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  objects 'Jaw - Stylized ' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  objects 'Skull - Planar' license='CC0' author='Tonatiuh de San Julián' copyright='' catalog='Human Base Meshes-Ecorche'
+  objects 'Skull - Realistic' license='CC0' author='Paul Kotelevets, Tonatiuh de San Julián' copyright='' catalog='Human Base Meshes-Realistic'
+  collections 'Body Female - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  collections 'Body Female - Stylized' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  collections 'Body Male - Realistic' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Realistic'
+  collections 'Body Male - Stylized' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+  collections 'Head (Animation) - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  collections 'Head (Sculpting) - Realistic' license='CC0' author='Dan Ulrich' copyright='' catalog='Human Base Meshes-Realistic'
+  collections 'Head - Stylized' license='CC0' author='Julien Kaspar' copyright='' catalog='Human Base Meshes-Stylized'
+
+Bundle content: 0 armatures, 0 actions. No rig of any kind ships in this archive.
+
+Which assets the held head uses (topology hash over loop vertex indices + polygon sizes; position hash over
+coordinates rounded to 1e-5; both computed by hbm_licence_evidence.py):
+  bundle GEO-head_stylized        4118 v / 4134 f  topo 7ac9537908c7d73b  pos 509e45561746e7ef  Character=Rain
+  starter SCULPT_BASE_FACE        4118 v / 4134 f  topo 7ac9537908c7d73b  pos 509e45561746e7ef  Character=Rain
+  bundle GEO-head_stylized.eye.L  1604 v / 1664 f  topo 299ce2ec49f8482b  pos 8ed72d9c92c45b9c  Character=Rain
+  starter SCULPT_BASE_EYE_L       1604 v / 1664 f  topo 299ce2ec49f8482b  pos 8ed72d9c92c45b9c  Character=Rain
+  bundle GEO-head_stylized.eye.R  1604 v / 1664 f  topo 51053d2cf0c60f14  pos f134311a2dc4771c  Character=Rain
+  starter SCULPT_BASE_EYE_R       1604 v / 1664 f  topo 51053d2cf0c60f14  pos f134311a2dc4771c  Character=Rain
+  The starter's base face and eyes are these three meshes unchanged; they belong to the asset "Head - Stylized"
+  (license CC0, author Julien Kaspar). Head v012's SCULPT_HEAD is SCULPT_BASE_FACE reshaped; its eyes were
+  replaced by scripted spheres in v001, so only the face topology is inherited.
+
+Not established here
+  - No dated first-party web page: www.blender.org/download/demo-files/ answered 403 and
+    studio.blender.org/assets/human-base-meshes/ answered 404 from this container; web.archive.org was unreachable.
+  - The README calls itself "Version 1.01" while the archive is named v1.0.0. Recorded as found; not explained.
+  - The "License" text names a Rain Rig under CC BY 4.0. No rig is in the archive, but every stylized mesh,
+    including the head we use, carries the custom properties Character=Rain and Weight_Paint_Body, which suggests it
+    was prepared from the Rain character's files. Whether the CC BY notice reaches the stylized head geometry is
+    NOT decided by this record. This is evidence, not a legal conclusion.

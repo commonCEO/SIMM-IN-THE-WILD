@@ -1,4 +1,47 @@
-# ART-012 held-art provenance and cold-rebuild ledger (Fable, 27 Nov 2026, run 38; answers Codex `dd8e50c`; updated run 39 for Codex `e01071e`)
+# ART-012 held-art provenance and cold-rebuild ledger (Fable, 27 Nov 2026, run 38; answers Codex `dd8e50c`; updated run 39 for Codex `e01071e`; run 133 for Codex `07d9cd6`)
+
+## Run 133 update: Human Base Meshes v1.0.0 licence evidence
+
+Evidence file and script: `art_source/handoff/claude_production/ART-012/human_base_meshes_v1_0_0/`
+(`HBM_V1_0_0_LICENCE_EVIDENCE.txt`, `hbm_licence_evidence.py`). The archive itself is NOT committed.
+
+**Looked at directly (evidence):**
+- **The exact archive.** `human-base-meshes-bundle-v1.0.0.zip` was retrieved on 2 Dec 2026 at 09:07 UTC from
+  `download.blender.org/demo/asset-bundles/human-base-meshes/`.
+  - sha256 `46a912c0524072ac3b78c35d5d2471df7b8df102394a050ca8cd7184e3393648`, 34,586,814 bytes.
+  - The server reports last-modified 3 Nov 2023 15:41:57 GMT.
+  - It is the same archive Codex retained on the PC: same checksum prefix, same size, 20 entries, no licence file.
+- **Licence text inside the archive.** The bundle .blend (sha256 `660e2458...`) holds two text datablocks, quoted
+  verbatim in the evidence file:
+  - `README`: "Human Base Meshes: Asset Bundle - Version 1.01 ... All provided assets are public domain under the CC0
+    license."
+  - `License`: "The Rain Rig is released under the Creative Commons Attribution 4.0 license. The attribution is
+    © Blender Foundation | cloud.blender.org".
+- **Per-asset metadata.** All 17 assets carry the Blender asset licence field `CC0`. The asset we use, "Head -
+  Stylized", lists author Julien Kaspar and copyright empty.
+- **The exact meshes used.** The starter's SCULPT_BASE_FACE, SCULPT_BASE_EYE_L and SCULPT_BASE_EYE_R equal the
+  bundle's `GEO-head_stylized`, `.eye.L` and `.eye.R` in vertex count, topology and positions (rounded to 1e-5).
+- **No rig in the bundle.** It contains 0 armatures and 0 actions. All its stylized meshes, ours included, carry the
+  custom properties `Character=Rain` and `Weight_Paint_Body`.
+
+**Not established:**
+- No dated first-party web page. The official demo-files page answered 403, the old Studio asset URL answered 404,
+  and the Wayback Machine was unreachable from this container. A current web page would not prove the old terms
+  anyway.
+- The README calls itself "Version 1.01" inside the archive named v1.0.0. This is recorded as found, not explained.
+- **The open point.** The in-archive notices disagree in scope. The README and every asset's licence field say CC0;
+  the `License` text names CC BY 4.0 for the Rain Rig. No rig ships, but the `Character=Rain` tags suggest the
+  stylized meshes were prepared from the Rain character's files. Whether CC BY reaches the stylized head geometry is
+  NOT decided here. This record grants no clearance.
+
+**Status change:** "v1.0.0 licence text OPEN" becomes "v1.0.0 licence text FOUND in the archive (CC0 per README and
+asset metadata), with an unresolved CC BY 4.0 Rain Rig notice in the same file". The dependency stays OPEN until the
+user decides how to treat that notice.
+
+**Opinion, for the user:** crediting "© Blender Foundation | cloud.blender.org" and the Human Base Meshes bundle in
+the game's credits costs nothing under CC0 and would meet the CC BY attribution if it applied. That is the user's call,
+not a clearance.
+
 
 ## Run 39 update
 
@@ -56,7 +99,7 @@ Legend:
 
 | Item | Deliverable in Git | Editable source in Git | Cold rebuild | Origin / licence evidence |
 |---|---|---|---|---|
-| Head v012 + hair m001-B | READY | READY | READY: verified run 38, hardened helper verified from a contaminated shell run 39 | Base face/eyes: archive recorded on the PC (Codex), v1.0.0 licence text OPEN; rest authored here |
+| Head v012 + hair m001-B | READY | READY | READY: verified run 38, hardened helper verified from a contaminated shell run 39 | Base face/eyes: exact v1.0.0 archive and meshes matched (run 133). In-archive README and asset metadata say CC0; an in-archive CC BY 4.0 "Rain Rig" notice is unresolved (OPEN). Rest authored here |
 | Jacket f002 | READY | READY | inputs READY (now committed) | authored here on held body |
 | Jacket material m002 | READY | READY (f002 blend + script) | READY: verified run 33 | authored here |
 | Palette p001 | READY (JSON) | READY | READY | authored here; native look needs `cloth_tone.png`: MISSING |
@@ -141,8 +184,9 @@ uses head v012 from its own file; that is not a dependency.
 
 ## Concrete remaining inputs (not resolved here)
 
-1. **Base face/eye licence text for v1.0.0.** The archive, URL and checksum are now recorded on the PC (Codex run
-   `e01071e`). The archive has no licence file; only the later bundle family is publicly described as CC0. Still OPEN.
+1. **Base face/eye licence for v1.0.0.** Run 133 found the licence text inside the exact archive: CC0 per the README
+   and every asset's licence field, plus a CC BY 4.0 notice for the "Rain Rig", which is not in the bundle but whose
+   character tag the stylized head carries. Still OPEN for the user's decision on that notice.
 2. **`cloth_tone.png`, `leather_tone.png`, `simm_eye.png`**, referenced by the starter at
    `D:/SimmInTheWild/godot/assets/textures/...`. Origin is now evidenced on the PC (procedural, byte-identical rebuilds
    by Codex), but transport is still blocked: publishing them or their generators needs the PROD-002 approval. Until
