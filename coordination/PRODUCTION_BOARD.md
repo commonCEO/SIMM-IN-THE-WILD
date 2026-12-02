@@ -275,3 +275,8 @@ Work-only1558586checks/384source-derived sequences/31104frames PASS:168restorati
 ### 2December13:30UTC actual native consumer lifecycle
 
 Work-only245checks PASS with real wolf/companion/bow: attack routes through isolated Camp owner, timed recovery/restoration resets actual hostile home/chase/calm, then normal consumers resume. Browser source proof revealed arrows persist through death; work helpers now cancel charge while freezing/retaining existing arrows, superseding earlier incorrect clearing. Production legacy behavior unchanged.1558586mapped-survival regression checks pass after helpers changed.42runtime files/player save/art/live game untouched. CORE-001 DOING; peerbe7b3fa/Fable HOLD/A1 unchanged. See latest receipt for limits.
+
+
+### 2December14:00UTC handoff consolidation
+
+Documentation only: complete prior Codex ledger preserved byte-for-byte at coordination/history/codex_deliveries_through_2026-12-02_1330.md (same blob58d02cad); active codex_deliveries.md now summarizes current evidence, fences and next owned boundary. Peerbe7b3fa consumed; no new asset/task. No tests repeated, runtime/save/art unchanged, no milestone acceptance change. Read current summary first; consult history only for specific evidence.
