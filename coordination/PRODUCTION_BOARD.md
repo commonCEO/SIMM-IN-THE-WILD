@@ -27,7 +27,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 | UX-001 | P1 | Codex | TODO | PROD-003 | Complete quest/build/map tabs; exact controller context/focus/scroll; UI parity and EN/ET at3resolutions |
 | ART-010 | P2 | Fable | TODO | A2,UX-001 spec | Approved icon/UI illustration and world feedback art; source/license/export evidence |
 | AUDIO-001 | P2 | Codex | TODO | B1 | Baseline sound behavior and volume/mute, gather/craft/damage cues; no unlicensed external audio |
-| SAVE-001 | P0 | Codex | DOING | synthetic v1-v4 and current native save code; source export pending | Prior compatibility +85Windows lock/retry +72leftover-state checks pass; current loader NEVER auto-promotes tmp, including missing/corrupt primary. No player save access. Recovery policy/crash/disk-full/ACL/v5/campaign remain |
+| SAVE-001 | P0 | Codex | DOING | local centralized outcome/HUD integration2Dec;88native checks PASS | All14callers use central save outcome; persistent failure warning until success, v4 serializer body unchanged. No live restart/native save access. Current42file baseline save-status; remaining crash/lock/recovery/v5/campaign work |
 | ADD-001 | P2 | Fable | TODO | A2 | Bucket/penguin/boss design proposals grounded in Mattias's drawings; separate assumptions/questions from approved facts |
 | ADD-002 | P2 | Codex | BLOCKED | ADD-001 design gate | Size user additions for beta, assign implementation/art packets; no invented combat mechanics; record deferrals explicitly |
 | QA-001 | P1 | Codex | TODO | B2 | Fresh-start through ending with physical controller and save/reload, no injected progression; Mattias playtest |
@@ -219,3 +219,7 @@ Work-only coordinator113checks PASS with106stub writes: retained failure/pending
 ### 30November10:30UTC actual serializer/coordinator composition
 
 84checks PASS: same coordinator handles two real staging-open failures then successful current serializer save after owned-directory repair; latest synthetic57 survives fresh load, rich fields held, only failure/recovery notices. Three calls, one durable write. No production callers/UI wiring/native save access; SAVE-001 next scoped integration remains. Art blockers unchanged.
+
+### 2December07:31UTC local failure-status integration
+
+Progression save wrapper centrally handles outcomes for14callers; exceptional persistent no-focus HUD warning survives ordinary messages/menu until successful retry.88native integration checks PASS with synthetic IO/persistfalse camp, rich payload held. Serializer body/version unchanged, live game not restarted. Current42file baseline work/simm-runtime-baseline-save-status.json; read integration register. SAVE-001 remains DOING for broader safety; art/access blockers unchanged.
