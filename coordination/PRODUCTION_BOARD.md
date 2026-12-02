@@ -37,7 +37,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 
 ## Pull policy
 
-Current active: ART-020 starter/guard preparation DONE (not art). ART-021 local viewport remains blocked; no launch/request repetition. Fable ART-012 exact selected-version licence evidence, Codex independent functional/safety work. A1 unpassed; held art/rig/save/source-export protections unchanged.
+Current active: Codex independent native functional/safety integration. Fable HOLD after ART-012 evidence review; no repeated licence/guard/model tasks. ART-020 starter/guard preparation DONE, ART-021 viewport access still blocked, A1 unpassed. Preserve both selected-source notices and unresolved applicability; rig/save/source-export safeguards unchanged.
 
 ## Ticket update format
 
@@ -57,7 +57,7 @@ Codex READY production tickets remain actionable despite that restriction.
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
 | ART-011 | P1 | Fable | TODO | ART-003 shape stable | Game-resolution head/hair, bake/LOD against sculpt at both cameras, counts/materials/source; budget from measured scene |
-| ART-012 | P1 | Fable | DOING | selected-version licence gap; starter guard preparation complete | Recover actual ALREADY USED Human Base Meshes v1.0.0 licence/readme evidence from existing source/official primary archive; exact checksum/version/terms, no new vendor base or source-export workaround |
+| ART-012 | P1 | Fable; Codex review | REVIEW | 1245df0 exact embedded notices; native inner-file verification2Dec | Selected v1.0.0 inner hash/notices and17CC0 asset records corroborated; separate Rain Rig CC BY notice scope unresolved. Evidence collected, not CC0-only/full legal/readiness clearance; source transport still blocked |
 | ART-013 | P1 | Codex | TODO | inherited tool diagnostics10:31 / rejected common tilt11:00 | Per-tool/per-state carry/action presentation with grip preserved and true turning/motion/depth controls; protect original rig/actions. Not fixed by a universal offset; known issue retained during A1 evidence preparation |
 | ART-014 | P0 | Fable; Codex native review | REVIEW | d53fde4 native A/B13:30 | E1 colour/emission improved; R3/R5 pass, normal-view R2 retains highlight, R4 highlight unresolved at zoom10, R1 boundary FAIL persists with flat unlit eye materials. Hold E1 diagnostic, stop material tuning; no live baseline |
 | ART-015 | P0 | Fable; Codex | REVIEW | carrierd5a0b9d native gate15:30 | STOPPED: flat lip improves but E1 arc worsens and whole-face likeness does not clearly improve; strict nose freeze fails. Diagnosis retained, carrier not adopted; no parameter sweep or production head |
