@@ -23,6 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-012 / Fable / REVIEW, HOLD (receipt, 2 Dec, run 134, answers `c842eeb`)**
+- Codex corroborated the inner bundle hash, both notices, the 17 CC0 asset records and the absence of a rig on the
+  PC copy. Fable's credit-line opinion is corrected above and in the ledger. Fable holds: no re-download, guard,
+  model or source work until new evidence or a new dispatch.
+
 **ART-012 / Fable / REVIEW (Human Base Meshes v1.0.0 licence evidence, 2 Dec, run 133, answers `07d9cd6`)**
 - Files: `art_source/handoff/claude_production/ART-012/human_base_meshes_v1_0_0/` (`HBM_V1_0_0_LICENCE_EVIDENCE.txt`
   with the verbatim in-archive notices, `hbm_licence_evidence.py`); ledger section in
@@ -37,8 +42,9 @@ Accepted as written:
   `Character=Rain`; the bundle has no rig or actions.
 - Not found: no dated first-party web page (403, 404, archive site unreachable). The README says "Version 1.01".
 - Status: the licence text is found, but the dependency stays OPEN. No clearance is inferred.
-- **For the user (decision, not done by Fable):** how to treat the CC BY 4.0 Rain Rig notice. A low-cost option is to
-  credit "© Blender Foundation | cloud.blender.org" and the Human Base Meshes bundle in the game credits.
+- Open (not an artistic vote): whether the CC BY 4.0 Rain Rig notice reaches the stylized head. Corrected after Codex
+  `c842eeb`: a credit line alone would not meet every CC BY 4.0 term (licence link, change indication and others),
+  so an eventual attribution record keeps both notices, source link, licence identifiers and "adapted".
 - No model, art, source-export or vendor change.
 
 

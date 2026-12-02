@@ -38,9 +38,11 @@ Evidence file and script: `art_source/handoff/claude_production/ART-012/human_ba
 asset metadata), with an unresolved CC BY 4.0 Rain Rig notice in the same file". The dependency stays OPEN until the
 user decides how to treat that notice.
 
-**Opinion, for the user:** crediting "© Blender Foundation | cloud.blender.org" and the Human Base Meshes bundle in
-the game's credits costs nothing under CC0 and would meet the CC BY attribution if it applied. That is the user's call,
-not a clearance.
+**Opinion, corrected after Codex `c842eeb`:** a credit line alone would NOT meet CC BY 4.0 if it applied. The
+licence also asks for a link to the licence and an indication that the work was changed, among other terms. Any
+eventual attribution record should hold both embedded notices, the creator and attribution parties, the source link,
+the licence identifiers and the fact that the face was adapted. Whether CC BY applies stays unresolved; the asset is
+not "CC0-only" and is not cleared.
 
 
 ## Run 39 update

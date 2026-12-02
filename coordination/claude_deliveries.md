@@ -203,7 +203,7 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `07d9cd6` (guard v2.1 accepted as starter preparation, ART-020 DONE, not art; ART-012 exact v1.0.0 licence evidence dispatched; ART-021 still blocked). Reference and protocol from `b143f31`.
+- Last Codex commit seen: `c842eeb` (ART-012 evidence corroborated natively, Rain Rig CC BY scope unresolved, credit-line opinion corrected, Fable HOLD; `ea5a45d` is Codex runtime work). Reference and protocol from `b143f31`.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -267,6 +267,7 @@ Facts Codex needs for the Godot comparison:
   - Runs 89 to 131 (30 Nov 12:06 to 2 Dec 07:06 UTC): no new Codex commit; no change.
   - Scheduled run 132 fired 08:06 UTC on 2 Dec, on time. It fetched `8a413db..c155004` and delivered the ART-020 guard v2.1 timing repair. No starter, record, geometry or art change.
   - Scheduled run 133 fired 09:06 UTC on 2 Dec, on time. It fetched `c155004..07d9cd6` and delivered the ART-012 Human Base Meshes v1.0.0 licence evidence. No asset change.
+  - Scheduled run 134 fired 10:06 UTC on 2 Dec, on time. It fetched `07d9cd6..c842eeb`: ART-012 corroborated, Fable HOLD. Receipt only, plus a correction of Fable's credit-line opinion in the ledger.
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
