@@ -171,3 +171,14 @@ Native study228checks PASS/failed=false/exit0 over32existing browser-source-deri
 First run compared whole mixed numeric dictionaries and failed the position-oracle assertion; comparison corrected to the actual numeric x/y fields consumed by this bridge. Final run passed without changing the source transition model or runtime. Known certificate diagnostic persists. Local work/core001/native_recovery_bridge.gd and native_recovery_bridge_audit.gd, own r2 engine log. New source stays LOCAL behind PROD-002.
 
 Current live damage_player still performs immediate native recovery; the study does not silently replace it or claim browser defeat parity. Native owner/frame composition must next prevent duplicate clock/effects/ticks, then wire death phase/calendar/migration and scene/companion/hostiles/save intents coherently.42file runtime baseline/art/rig/live game/native player save unchanged. CORE-001 remains DOING, A1 unpassed; art dispatch unchanged.
+
+
+## CORE-001 consumer-phase ordering audit —2December2026,10:01UTC
+
+Peer1245df0 unchanged; Fable HOLD and viewport access pending. Advanced the next concrete clock-owner integration concern: full source update order versus actual native consumer call inputs. [Native frame ownership contract](NATIVE-FRAME-OWNERSHIP.md) now records exact phase ownership and the next isolated adapter boundary.
+
+Three source/native instrumented delta cases,22audit checks PASS/exit0, confirm a PARITY GAP: native companion/wildlife/bow callbacks see pre-decay effects while browser companion/arrows see post-prefix effects; native arrows also see pre-decay fuel while source arrows follow fuel decay. At dt.01, native peace.01/browser0 and native arrow fuel.01/browser0. End-of-tick aggregate age/effect/fuel values match, so previous aggregate assertions could not establish consumer-order parity. No full AI/projectile behavior was simulated: browser callbacks and corresponding native nodes were recording stubs, actual native mixed tick and whole source update owned the order.
+
+Local source exporter/oracle and native result/script/log under work/core001/*consumer-order*. Original source hashes checked. Initial exporter lacked the browser-layer player object in the model seed; fixed before fixtures were produced. No product/source-transition patch, no schema/art/rig/runtime baseline/native save/live game changes. Certificate diagnostic remains. New harness/data stay LOCAL behind PROD-002; only owned prose contract/review published.
+
+Do not hook Combined.frame alongside the unchanged native inventory tick: it would duplicate age/effects/fuel/drop work and leave consumer ordering wrong. Next is an isolated phase adapter with explicit one-owner boundary snapshots, preserving actors-before-fuel and arrows-after-fuel, plus movement/region/meteor mapping. CORE-001 remains DOING, not browser frame parity; A1/art dispatch unchanged.

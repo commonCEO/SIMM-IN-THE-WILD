@@ -231,3 +231,7 @@ Progression save wrapper centrally handles outcomes for14callers; exceptional pe
 ### 2December09:01UTC native restoration mapping
 
 228checks PASS:32browser-derived recovery edges applied to actual non-saving camp actor, explicit32px/metre base mapping, survival/velocity/outside visibility/cleanup; inventory/age/save attempts held. Study-only, native physics owner disabled; no production defeat timing/calendar or campaign parity claim. CORE-001 remains DOING; art/access unchanged.
+
+### 2December10:01UTC native consumer-order gap
+
+22audit checks/3deltas detect native callbacks consuming stale effects, and arrows consuming pre-decay fuel, despite matching final aggregates. Whole browser update versus actual native tick with recording consumers; no AI behavior simulation or parity pass. NATIVE-FRAME-OWNERSHIP.md defines phase split/one-owner boundaries before composition. CORE-001 remains DOING; no runtime/player save/art changes.
