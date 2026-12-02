@@ -37,7 +37,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 
 ## Pull policy
 
-Current active: Codex independent native functional/safety integration. Fable HOLD after ART-012 evidence review; no repeated licence/guard/model tasks. ART-020 starter/guard preparation DONE, ART-021 viewport access still blocked, A1 unpassed. Preserve both selected-source notices and unresolved applicability; rig/save/source-export safeguards unchanged.
+Current active: Codex independent native functional/safety integration. Fable HOLD after ART-012 evidence review; no repeated licence/guard/model tasks. ART-020 starter/guard preparation DONE, ART-021 viewport capability trial DONE; local I001 working study still fails likeness, A1 unpassed. Preserve both selected-source notices and unresolved applicability; rig/save/source-export safeguards unchanged.
 
 ## Ticket update format
 
@@ -210,7 +210,7 @@ Source audit:14direct save calls/5scripts,3check Error and11discard it (includin
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
 | ART-020 | P0 | Fable | DONE | 457492e guardv2.1;7immediate native cases PASS | Head-only starter PREPARATION and scoped guard complete; hidden/immediate transform gap closed for tested cases. Not sculpting/A1/whole-resource approval |
-| ART-021 | P0 | Codex | BLOCKED | installed Blender/native headless works; UI launch continuation fails | No targetable Blender window; interactive strokes untested. Target an existing opened isolated starter or recover launch transport, then bounded hair-only trial; no quality claim |
+| ART-021 | P0 | Codex | DONE | I001 actual Windows Blender viewport + Godot study | Navigation, brush strokes and isolated save/export verified; guard passes, original17rests/42runtime files held. Capability trial only; hair still fails likeness gate, A1 unpassed |
 
 ### 30November10:27UTC save outcome prototype
 
@@ -243,3 +243,15 @@ Work-only native adapter43checks PASS: three source-matched companion/arrow snap
 ### 2December11:01UTC native post-clock night bridge
 
 18360checks/33source sequences/14658steps PASS,19dusk/18dawn: calendar/native XP and event intentions match; actual prototype lighting/zombie2/0visibility toggles, not browser4spawn/AI parity. Default43phase regressions pass;42runtime files unchanged. Work-only callback, no production calendar/save/recovery hook. CORE-001 remains DOING; art/access unchanged.
+
+
+### 2December11:39UTC interactive hair study
+
+User directly requested opening the starter, testing viewport control and continuing hair sculpting with face/rig/save held. Codex opened a separate local starter copy in Windows Blender3.5.1 using an approved direct desktop launch outside the sandbox. Framing, front/orbit navigation, Smooth/Grab brush selection/radius and actual drag strokes, Save As and Save all worked. Prior expired-continuation/access status is superseded; no claim cloud/headless sculpt quality improved.
+
+I001 is a LOCAL hair-only working study, not a new held/accepted candidate. Softened internal ridges and crown/side roots, slightly shortened raised crown locks and shifted fringe tips. Reviewed guardv2.1 passes on saved file: protected face/eyes/brows/lashes/root/held-control geometry/transforms/supported settings unchanged. Hair21387vertices/41983polygons, changed from held. Hair-only GLB SHA256 b58d8de538d26abefcf8c3d80b075ff736e3c1c6f45f5f2a52cf0fabbd3c430b; no skins/animations/images/cameras. Guard retains its stated material-node/image/visibility/unsupported-resource limits.
+
+Actual Godot4.7.2 Forward+ color and clay captures at reference+alternate angles; only hair toggled on existing fitted study, same head attachment, original17rests checked after each frame. Visible side-by-side review was raised on user's desktop; old/sculpt toggle, head/full-body and idle/walk/gather controls. Latest visible desktop run has no error diagnostics; sandboxed captures separately logged existing certificate-store/shader-cache errors. All42runtime-baseline files match. Native player save was never opened/copied/written; no live game restart or runtime swap.
+
+Art verdict: NOT parity. Ridges softer, but fringe remains plate-like, crown flow radial and alternate-angle gaps/pointed pieces remain. Smoothing alone is insufficient and risks waxy masses. Next bounded native pass must improve major continuous mass/directional clump flow while freezing face; no automated headless radial-lock retry. ART-021 capability trial DONE, A1 unpassed. Local evidence work/interactive-hair-starter/I001_REVIEW.md and color-/clay-{ref,alt}-{held,i001}.png; local source/helper NOT published in this prose receipt. ART-005 acceptance still pending. Fable ec588a0 run135 receipt consumed: no new art, HOLD unchanged; no duplicate model/guard/licence task. PROD-002 protections unchanged.
+

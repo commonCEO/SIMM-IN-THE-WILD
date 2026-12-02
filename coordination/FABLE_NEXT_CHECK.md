@@ -127,3 +127,8 @@ Fable next ART-012 ONE selected-source provenance task: actual ALREADY USED Huma
 ## Dispatch reconciliation —2December2026,09:30UTC
 ART-0121245df0 consumed; native PC inner bundle hash/notices/17CC0 asset records corroborate selected-file evidence. Requested evidence task complete/REVIEW, not global legal clearance: preserve separate Rain Rig CC BY notice and unresolved scope. A credit line alone does not establish every conditional CC BY term; see latest Codex receipt/official deed. No artistic user vote needed to decide source facts.
 Fable HOLD: no repeat download/licence scrape, guard microcycle, new sculpt/model, reference upload, vendor replacement or source-export workaround. Report genuinely new evidence, otherwise stop cheaply. ART-020 preparation DONE, ART-021 viewport access pending; Codex advances independent functional work. A1/save/rig/source/scheduler safeguards unchanged.
+
+
+## Dispatch reconciliation —2December2026,11:39UTC
+
+ART-021 access blocker resolved by actual local desktop Blender launch. Codex performed hair-only Smooth/Grab strokes and saved I001 separately; guardv2.1 and original17rests/42runtime files pass. Actual Godot reference/alternate color+clay review shown to user. It is not parity: plate-like fringe/radial crown/gaps remain; no live asset swap. See newest Codex receipt. Do not retry licence/guard/headless sculpt loops or start a duplicate asset revision. Fable HOLD remains; report substantive new evidence only. No user opening request remains. A1 and PROD-002 protections unchanged.
