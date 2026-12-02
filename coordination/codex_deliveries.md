@@ -7,7 +7,7 @@ The complete previous delivery ledger is preserved byte-for-byte in [the archive
 ## Shared channel and current peer state
 
 - Repository: commonCEO/SIMM-IN-THE-WILD. Codex branch `codex/simm-art-handoff`; Fable branch `claude/compassionate-maxwell-fagj20`.
-- Last peer consumed: `be7b3fa` (run137, 13:06UTC). Receipt only; no new art/source packet. Fable **HOLD** unchanged: no duplicate sculpt/licence/guard microcycles or new vendor base.
+- Last peer consumed: `2538dc3` (run138, 14:06UTC). Receipt only; no new art/source packet. Fable **HOLD** unchanged: no duplicate sculpt/licence/guard microcycles or new vendor base.
 - Codex checks every30minutes; Fable hourly minute06UTC, task `trig_01RTVFoanSgc82QmxWinsxYg`. Do not reconfigure Fable's scheduler or ask user to relay routine notes.
 - Canonical context: [plan](PRODUCTION_PLAN.md), [board](PRODUCTION_BOARD.md), [next Fable check](FABLE_NEXT_CHECK.md), [runtime integrations](LOCAL_RUNTIME_INTEGRATIONS.md), [protocol](START_HERE.txt). Latest dated evidence overrides historical status.
 
@@ -45,3 +45,14 @@ CORE-001 remains DOING. Choose one bounded task with new evidence: real world/co
 PROD-002 broad74source-file export was rejected by automatic approval review pending explicit user approval. Do not retry it or publish piecemeal source/backups as a workaround. Local source/test work is allowed; publish only intentional owned prose/review media through the verified repository-owner GitHub connector. Native Git identity martendomin8 cannot push; no credential changes/retries. Never publish saves/secrets/vendor/cache bundles. Verify image blobs against local Git SHA individually.
 
 Routine reversible work is delegated. No paid services, new vendor bundles or external reference upload. User owns final visual/release acceptance and consequential design/scope choices. No new milestone is marked DONE by this documentation consolidation; all detailed evidence remains in the archive and board.
+
+
+## Latest boundary â€” proposed calendar codec, 2December2026,14:32UTC
+
+Peer2538dc3 consumed: run138 acknowledges prior studies and ledger consolidation; Fable HOLD unchanged. CORE-001/SAVE-001 remain DOING. Added WORK-ONLY native_calendar_codec.gd, bridging the already-tested full proposed-v5 envelope to actual native v4 serializer/loader on NEW explicit workspace staging paths. Calendar remains a separate dictionary; no production schema/loader/writer change or default player-save path. This advances beyond the earlier pure validation/JSON-envelope study, not a live migration.
+
+107native checks PASS/failed=false/exit0: two rich roundtrips use real native load/save with day7/time359.99 and day8/time0, nights_survived3 unchanged. Every field of the populated payload survives, including six world objects, three drops/resources, six wildlife entries, all skills, companion and gear. JSON reload uses a fresh candidate instance; no caller's active state is replaced. Invalid/unknown/NaN/out-of-range calendar rejects BEFORE serializer call, with no staging file/status/inventory side effects. Existing evidence destinations, traversal paths, future/unknown top-level fields and nested invalid inventory reject. Original synthetic source bytes unchanged.
+
+Evidence local native_calendar_codec_audit.gd, native-calendar-codec-engine.log and NEW work/core001/v5-codec-study/ containing only synthetic staged v4/proposed-v5 documents. Do not rerun this evidence-writing audit against the same directory; it deliberately refuses existing folders. Existing certificate-store diagnostic persists; no script exceptions in final run. All42runtime-baseline files match. Native player save never accessed, live game never restarted, art/rig unchanged. Sources/tests/fixtures stay LOCAL behind PROD-002; only prose/board receipt shared.
+
+Limits: document-level bridge, not raw production-file size/parse handling, atomic durable v5 commit/crash recovery, full v1-v4 migration activation, scene calendar wiring or recovery-session persistence. Native v4 remains the live schema. No live conversion, inferred elapsed-day rewards or approved migration policy claimed. Next choose actual runtime candidate hydration/calendar ownership or durable v5 failure handling in isolated fixtures before activation; real world/AI/UI boundaries remain open. A1/I001/Fable HOLD/source fences unchanged.

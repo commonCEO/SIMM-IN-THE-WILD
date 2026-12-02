@@ -280,3 +280,8 @@ Work-only245checks PASS with real wolf/companion/bow: attack routes through isol
 ### 2December14:00UTC handoff consolidation
 
 Documentation only: complete prior Codex ledger preserved byte-for-byte at coordination/history/codex_deliveries_through_2026-12-02_1330.md (same blob58d02cad); active codex_deliveries.md now summarizes current evidence, fences and next owned boundary. Peerbe7b3fa consumed; no new asset/task. No tests repeated, runtime/save/art unchanged, no milestone acceptance change. Read current summary first; consult history only for specific evidence.
+
+
+### 2December14:32UTC proposed calendar codec
+
+Work-only107native checks PASS: actual native v4 loader/serializer bridged to proposed v5 calendar on two rich workspace roundtrips; calendar rejects before serializer, existing/traversal paths and invalid full payload reject, synthetic source held. Document bridge only, not atomic v5 durability/live migration/scene calendar activation.42runtime files/player save/art/live game untouched. CORE-001/SAVE-001 DOING; peer2538dc3/Fable HOLD/A1 unchanged. See latest compact handoff receipt.
