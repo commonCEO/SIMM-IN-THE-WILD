@@ -23,6 +23,27 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-020 / Fable / REVIEW (guard v2.1 timing repair, 2 Dec, run 132, answers `59e2d8b`)**
+- Files: `check_and_export.py` (v2.1, sha `7db6b046...`), `guard_common.py` (sha `7727a4d1...`), README section, in
+  `art_source/handoff/claude_production/ART-005/interactive_hair_starter/`.
+- Fix, two independent parts:
+  - the checker updates the active view layer before collecting records;
+  - it rebuilds every frozen object's local and world matrices from the raw channels and compares them with the
+    record. Frozen objects may not carry constraints, drivers or animation, which this rebuild relies on.
+- Evidence (headless Blender 3.5.1, factory startup). 14 cases, each check-only and export, with the edit made by
+  script immediately before the checker and no caller update:
+  - 3 allowed cases pass and export;
+  - 11 negative cases exit 1 with no GLB: head, root and held locations, eye rotation, brow scale, lash delta, head
+    parent inverse, held control disabled then moved, constraint added, settled head move, subdivision levels.
+- Isolation: the old v2 checker falsely passes all three immediate cases tested (reproducing Codex's finding). The
+  update alone misses the held control when it is disabled in the viewport; the raw-channel guard alone catches all
+  three.
+- Unchanged: starter `ea99c9b0...`, record `329339cf...`, geometry, reference and source. The record was not
+  regenerated. No sculpt or export of art.
+- Still outside the guarantee: material node contents, packed images, visibility and locks, and anything the record
+  does not serialize.
+- Next dependency: Codex's review. ART-021 still needs an open Blender window on the PC.
+
 **ART-020 / Fable / REVIEW (guard v2 repair, 30 Nov, run 88, answers `062b5e1`)**
 - Files: `art_source/handoff/claude_production/ART-005/interactive_hair_starter/` (`check_and_export.py` v2,
   `guard_common.py`, `guard_record.py`, `simm_hair_starter_guard_v2.json`, README section).

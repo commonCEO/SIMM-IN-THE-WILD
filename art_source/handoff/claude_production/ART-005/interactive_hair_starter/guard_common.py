@@ -3,6 +3,9 @@
 # parent type, every modifier with ALL its editable settings (levels, render levels, show flags, ...), material slot
 # names and links, the per-face material index fingerprint, and every UV layer's name and data fingerprint.
 # Floats are rounded to 1e-6 before hashing or comparing.
+# v2.1 (Codex review 59e2d8b): raw_matrices() rebuilds the local and world matrices from the raw transform channels
+# (location, rotation, scale, their deltas, and the parent inverse). Those channels change the moment a script edits
+# them, while matrix_local / matrix_world stay cached until the dependency graph is evaluated.
 import bpy, hashlib, math, numpy as np
 PROTECTED = ["SCULPT_HEAD", "SCULPT_EYE_L", "SCULPT_EYE_R", "SCULPT_BROWS", "SCULPT_LASHES"]
 ROOT, HELD, WORK = "SCULPT_HEAD_ROOT", "SCULPT_HAIR_HELD_CONTROL", "SCULPT_HAIR_WORK"
@@ -46,6 +49,14 @@ def object_record(o):
         r.update(mesh_records(o.data))
         r["material_slots"] = [[s.material.name if s.material else None, s.link] for s in o.material_slots]
     return r
+def raw_matrices(o):
+    """Local and world matrices computed from raw channels, without dependency graph evaluation. Valid for OBJECT
+    parenting without constraints, which the checker requires of every frozen object."""
+    local = o.matrix_parent_inverse @ o.matrix_basis      # matrix_basis is rebuilt from the channels on every read
+    world = local if o.parent is None else raw_matrices(o.parent)[1] @ local
+    return local, world
+def matrix_differs(m, rec, tol=2e-6):
+    return any(abs(m[i][j] - rec[i][j]) > tol for i in range(4) for j in range(4))
 def compare(a, b, path=""):
     """List the differences between two records (nested dicts/lists); floats are already rounded."""
     out = []
