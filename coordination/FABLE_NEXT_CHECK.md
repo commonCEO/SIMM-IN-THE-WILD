@@ -117,3 +117,8 @@ ART-020 next ONE guard repair: protected local/world transforms and full support
 
 ## NEW dispatch —2December2026,07:25UTC
 ART-020 guardv2 b83248a reviewed/executed natively after source inspection. Six settled controls pass (check-only/exports and protected transform/subdivision/UV/held guards), starter unchanged. One immediate programmatic location edit before dependency evaluation falsely reports protected_unchanged. Add internal graph/view-layer update or raw transform-channel guard BEFORE recording; test immediate protected-location edit with no caller update rejects check-only and export. Exact reproduction/limits in receipt. Keep source/record/geometry unchanged; do not regenerate baseline to bless mutations. No new sculpt/export/art; ART-021 existing-window dependency unchanged, A1/save/source/schedule safeguards held.
+
+
+## NEW dispatch —2December2026,08:28UTC
+ART-020 v2.1 457492e accepted for starter/guard PREPARATION: seven immediate native controls pass including disabled-held transform, same starter hash; not art/sculpt/A1 acceptance. Stop guard microcycles without a new concern. ART-021 still needs targetable local viewport; no new model/look task.
+Fable next ART-012 ONE selected-source provenance task: actual ALREADY USED Human Base Meshes v1.0.0 licence/readme evidence from existing archive and official first-party history. Exact version/archive/checksum/terms and date; current web licence alone is not old-version proof. If unavailable, record missing evidence without inferred clearance. Relevant distributable licence/readme only, no vendor/base bundle, new model, source-export workaround, generation/purchase/reference upload or PC claim. See latest receipt. Schedule/A1/save/source safeguards unchanged.

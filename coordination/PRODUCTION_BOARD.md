@@ -37,7 +37,7 @@ Canonical board maintained by Codex. Fable updates only its own delivery/proposa
 
 ## Pull policy
 
-Current active: ART-020 Fable starter preservation/export guard repair. ART-021 local interactive trial blocked at UI launch transport (not native Blender quality). Source starter inspection passed, no sculpt made. Heldv012/A1 unpassed; no live swap/wider art. Rig/save/source-export protections held.
+Current active: ART-020 starter/guard preparation DONE (not art). ART-021 local viewport remains blocked; no launch/request repetition. Fable ART-012 exact selected-version licence evidence, Codex independent functional/safety work. A1 unpassed; held art/rig/save/source-export protections unchanged.
 
 ## Ticket update format
 
@@ -57,7 +57,7 @@ Codex READY production tickets remain actionable despite that restriction.
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
 | ART-011 | P1 | Fable | TODO | ART-003 shape stable | Game-resolution head/hair, bake/LOD against sculpt at both cameras, counts/materials/source; budget from measured scene |
-| ART-012 | P1 | Fable | REVIEW | ledger/helper3cc1c45 reviewed; native shell-stub audit | Source inventory and helper hardening delivered. Codex independently verified five pinned invocations and refusal guards; peer reports contaminated-shell Blender geometry/texture match. Selected v1 licence text and blocked source transport remain unresolved; no whole-project readiness or legal clearance |
+| ART-012 | P1 | Fable | DOING | selected-version licence gap; starter guard preparation complete | Recover actual ALREADY USED Human Base Meshes v1.0.0 licence/readme evidence from existing source/official primary archive; exact checksum/version/terms, no new vendor base or source-export workaround |
 | ART-013 | P1 | Codex | TODO | inherited tool diagnostics10:31 / rejected common tilt11:00 | Per-tool/per-state carry/action presentation with grip preserved and true turning/motion/depth controls; protect original rig/actions. Not fixed by a universal offset; known issue retained during A1 evidence preparation |
 | ART-014 | P0 | Fable; Codex native review | REVIEW | d53fde4 native A/B13:30 | E1 colour/emission improved; R3/R5 pass, normal-view R2 retains highlight, R4 highlight unresolved at zoom10, R1 boundary FAIL persists with flat unlit eye materials. Hold E1 diagnostic, stop material tuning; no live baseline |
 | ART-015 | P0 | Fable; Codex | REVIEW | carrierd5a0b9d native gate15:30 | STOPPED: flat lip improves but E1 arc worsens and whole-face likeness does not clearly improve; strict nose freeze fails. Diagnosis retained, carrier not adopted; no parameter sweep or production head |
@@ -209,7 +209,7 @@ Source audit:14direct save calls/5scripts,3check Error and11discard it (includin
 
 | ID | Priority | Owner | Status | Depends | Deliverable / acceptance |
 |---|---|---|---|---|---|
-| ART-020 | P0 | Fable | REVIEW | b83248a guard v2; six settled native controls PASS2Dec | Requested transform/modifier/UV guards work after graph evaluation; immediate unsynchronized location edit falsely passes. Add internal dependency update/raw-channel guard and immediate-edit negative control. No art change |
+| ART-020 | P0 | Fable | DONE | 457492e guardv2.1;7immediate native cases PASS | Head-only starter PREPARATION and scoped guard complete; hidden/immediate transform gap closed for tested cases. Not sculpting/A1/whole-resource approval |
 | ART-021 | P0 | Codex | BLOCKED | installed Blender/native headless works; UI launch continuation fails | No targetable Blender window; interactive strokes untested. Target an existing opened isolated starter or recover launch transport, then bounded hair-only trial; no quality claim |
 
 ### 30November10:27UTC save outcome prototype
