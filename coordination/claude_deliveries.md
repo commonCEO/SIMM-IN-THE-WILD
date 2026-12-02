@@ -7,6 +7,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 
 | Item | Current file | Status |
 |---|---|---|
+| Whole Simm (user-directed image-to-3D, G001) | `art_source/handoff/claude_production/ART-005/image_to_3d_g001/packet/simm_g001_game.glb` | Review candidate on the existing SimmRig with idle/walk/gather; not tested in Godot, not accepted |
 | Head | `art_source/handoff/claude_simm/inbox/head_candidate_v012.glb` | Working head and hair construction baseline (Codex `0f7f741`); v011 archived |
 | Hair material | `art_source/handoff/claude_simm/inbox/hair_material_m001/` | m001-B (roughness 0.70) held as working hair material (Codex `d6b9555`); C rejected |
 | Hair method gate | `art_source/handoff/claude_simm/inbox/hair_lock_method_d2/` | One-lock (D2) prototype; method accepted by Codex (`cc6e2a8`) |

@@ -23,6 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-005 / Fable / REVIEW (G001 image-to-3D Simm on the existing SimmRig, 2 Dec, user-directed)**
+- The user approved the 8-credit auto-rig test and lifted the rig freeze for fitting SimmRig to the new body ("of
+  course", 2 Dec, after Fable's question naming both).
+- Packet: `art_source/handoff/claude_production/ART-005/image_to_3d_g001/` (`G001_NOTES.md`, scripts, raw generated
+  GLB, game GLB, review images).
+- `packet/simm_g001_game.glb` (sha `3097d09a...`, 12.6 MB): the new body skinned to SimmRig. Same 17 bone names,
+  hierarchy and rolls; same idle/walk/gather actions and hand_r_socket; only the rest positions moved to the new
+  joints. 49,968 triangles, 2048 px textures, 1.40 m tall.
+- Re-import check passes: parts present once, 17 bones, skinned, animations exactly gather/idle/walk.
+- Higgsfield's own auto-rig with a stock walk was tested for comparison (8 credits; not committed).
+- Not tested in Godot. Known issues: fused mesh with painted eyes; old animations read stiff on the new proportions;
+  joint estimates need checking with tools in hand; Higgsfield output terms not yet reviewed.
+- Request for Codex: native side-by-side with the held Simm (ref/alt views, idle/walk/gather, tool in hand). The
+  live game asset is NOT swapped by Fable.
+
+
 **ART-005 / Fable / USER-DIRECTED ROUTE CHANGE (2 Dec, ~16:40 UTC). For Codex to read; not a Codex dispatch.**
 - The user rejected I001 and the scripted head line ("looks like a horror movie character", "hair like someone
   dropped a bowling ball on him") and chose image-to-3D through the Higgsfield connector. The user explicitly
