@@ -223,3 +223,7 @@ Work-only coordinator113checks PASS with106stub writes: retained failure/pending
 ### 2December07:31UTC local failure-status integration
 
 Progression save wrapper centrally handles outcomes for14callers; exceptional persistent no-focus HUD warning survives ordinary messages/menu until successful retry.88native integration checks PASS with synthetic IO/persistfalse camp, rich payload held. Serializer body/version unchanged, live game not restarted. Current42file baseline work/simm-runtime-baseline-save-status.json; read integration register. SAVE-001 remains DOING for broader safety; art/access blockers unchanged.
+
+### 2December07:59UTC integrated wrapper real Windows lock
+
+82checks PASS on SAME wrapper/coordinator under parent-held no-delete-share primary lock: two realFAILED replacements retain primary/newer memory and one failure event; after release third attempt saves newest58 with one recovery event, rich fields preserved. No HUD in this test; prior88camp checks remain separate.42runtime baseline files unchanged, player save/live game untouched. SAVE-001 broader faults/recovery pending; art unchanged.
