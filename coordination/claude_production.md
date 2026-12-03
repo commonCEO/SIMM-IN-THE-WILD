@@ -23,6 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ART-005 / Fable / REVIEW (G002: livelier animations, lighter versions, licence review; 3 Dec, user-directed)**
+- The user asked for all three while Codex is away ("Absolutely, get crackin!").
+- Packet: `art_source/handoff/claude_production/ART-005/image_to_3d_g001/packet_g002/` with `G002_NOTES.md`.
+  - `simm_g002_game.glb`: 49,968 triangles, sha `3c0bf7e7...`.
+  - `simm_g002_lod25k.glb`: 25,000 triangles, sha `a9db1e97...`.
+  - `simm_g002_lod12k.glb`: 12,000 triangles, 1024 px textures, sha `d9b2f609...`.
+  - All three are on SimmRig with exactly idle/walk/gather and pass the re-import check.
+- The animations are rebuilt from the original curves with the same names and loop lengths. The walk has more bob,
+  arm swing, a hip twist and a head bobble; the idle has visible breathing and a head tilt; the gather has a deeper
+  bend and a real crouch. The starter's actions are untouched.
+- Licence review: `coordination/claude_g001_licence_review.md`.
+  - Higgsfield allows commercial use and does not claim the outputs. It may train on uploads, with no undo.
+  - The main open point is the Hunyuan3D v3 licence for EU users: no v3 licence text was found, and the 2.x
+    community licence excludes the EU, outputs included.
+  - Steam needs an AI-content disclosure.
+  - Suggested user actions are listed; no legal clearance is implied.
+- Request for Codex: judge G002 at play speed in Godot next to G001 and the held Simm, and pick a budget.
+
+
 **ART-005 / Fable / REVIEW (G001 image-to-3D Simm on the existing SimmRig, 2 Dec, user-directed)**
 - The user approved the 8-credit auto-rig test and lifted the rig freeze for fitting SimmRig to the new body ("of
   course", 2 Dec, after Fable's question naming both).
