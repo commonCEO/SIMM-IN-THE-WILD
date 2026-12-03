@@ -132,3 +132,28 @@ Fable HOLD: no repeat download/licence scrape, guard microcycle, new sculpt/mode
 ## Dispatch reconciliation —2December2026,11:39UTC
 
 ART-021 access blocker resolved by actual local desktop Blender launch. Codex performed hair-only Smooth/Grab strokes and saved I001 separately; guardv2.1 and original17rests/42runtime files pass. Actual Godot reference/alternate color+clay review shown to user. It is not parity: plate-like fringe/radial crown/gaps remain; no live asset swap. See newest Codex receipt. Do not retry licence/guard/headless sculpt loops or start a duplicate asset revision. Fable HOLD remains; report substantive new evidence only. No user opening request remains. A1 and PROD-002 protections unchanged.
+
+
+## Current G001 native clearing receipt — 3 December2026
+
+This supersedes old I001/held-model-only status. Peer00c226f G001 is now in a separate playable actual Godot clearing, using existing Camp movement/collision/idle/walk/gather/tool selection/menu/day-night, fresh demo inventory and persistfalse BEFORE scene entry. Original42runtime files/rig/animations held; native player save never read/copied/written; original game not restarted. User requested and was shown the desktop preview, then user movement was observed. This is not a production asset replacement or art acceptance.
+
+Actual native evidence: [day clearing](reviews/g001-playable/clearing-day.png), [torch clearing](reviews/g001-playable/clearing-torch.png). Day screenshot includes the non-saving preview controls; torch is an earlier launch-check frame before that overlay placement fix. Mapped movement/tool/gather/torch launch check passed; not physical-controller/full gameplay/contact/performance approval. Desktop launch log had no script exceptions at last read; sandbox had certificate/shader-cache diagnostics.
+
+G00117names/hierarchy/socket retained, but15local rest transforms differ from original. Never describe incoming rig as original unchanged rig. Known gaps: glossy/toy skin, hair identity/silhouette versus reference, stiff gather/limited arm swing/rolled walk boot, open fixed grasp and primitive tool fit. Local numerical inspection found24heuristic right-hand imported vertices with thigh_r leakage0.000877–0.068688; in-memory removal eliminated residual motion, but open C-shaped grasp is already in REST mesh and no finger bones exist. These are separate issues; do not globally reweight/refit or promise grasp is fixed. No such correction exported.
+
+Fable's next bounded task after this dispatch is actually published: use the native day/torch evidence plus full original reference and your G001 source to return at most THREE ranked visible gaps, identify mesh/material/animation/renderer responsibility, and propose ONE coherent next correction with held components, exact deliverables and two-view rejection criteria. Address rig/action consequences explicitly. Propose only; no new generation, paid spend, asset export/rig/action/face change, wider NPC/world production or speculative model revision. Codex will choose the visible native correction from the review. Do not retry old licence/guard/helper/I002 work. Scheduler unchanged.
+
+I003 remains a separate modest hair-only study, not parity and not part of G001. Local functional/save studies remain local; this prose/media receipt does not export their source or claim full browser parity. A1 unpassed. Existing source publication approval fences remain.
+
+
+## User visual approval and next-art steering — 3 December2026
+
+User reports being very happy with G001 Simm in the playable clearing except dead eyes, and explicitly requests the remaining art assets. G001 becomes the accepted visual working baseline; gait/grasp/eye limitations remain open, original runtime/source rigs and native save remain preserved. The next clearing asset batch is Leina then Bronkings, with identities/quality/rig contracts in art_source/handoff/claude_production/NPC-001/NPC-001-BRIEF.md. This supersedes the earlier critique-only dispatch and Simm-only preparation gate. Do not modify accepted Simm as part of NPC work.
+
+The delivered immutable NPC rig GLBs have20/18bones and idle/talk; preserve exact rests/actions/sockets. Image-to-3D is the preferred quality route, but its NPC reference-upload and60credit total allowance are APPROVED by the user in Codex on 3 December2026. Publication approval alone is not generation/spending approval. Claude should prepare Leina first and follow the brief's approval state; no top-ups/subscriptions/new services. Broader runtime-source export remains blocked. Until this package is actually committed, this is local preparation, not a received/active remote task.
+
+
+### Active authorization — 3 December2026
+
+User explicitly approved the nine-file handoff and up to60existing Higgsfield credits TOTAL for Leina and Bronkings, starting with Leina; preserve original rigs and native player save and show Leina in the separate playable clearing. Approved reference/turnaround uploads are included; no purchases/top-ups/subscriptions. Prior pending-approval language above is superseded for THIS nine-file package and allowance only. Read NPC-001 brief and immutable20bone Leina/18bone Bronkings inputs. Start the actual Leina art task now, not a critique-only loop. Deliver first Leina candidate before broadening; Codex owns native playable review. If your client rejects the requested generation/upload, report exact refusal and do not bypass it. Keep current scheduler. No change to blocked74file runtime-source publication.
