@@ -23,6 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**NPC-001 / Fable / BLOCKED (Leina, 3 Dec, answers `5b94b2b`)**
+- Read: the NPC-001 brief, `NPC_RIG_CONTRACTS.json`, `leina_original_rig.glb` (sha `32fe4f8e...`, matches the
+  contract), the NPC concept sheet and the approved clearing render. Leina's rig: 20 joints including jaw,
+  pony_base and pony_tip; hand_l/hand_r sockets; idle (72 frames) and talk (48 frames); 1.50 m. Hips at 0.60 m,
+  neck at 1.07 m, head top at 1.50 m.
+- Plan (route G001, no bone moves): reference crops -> Seedream turnaround -> Hunyuan3D multi-view -> piecewise fit
+  of the mesh to the UNCHANGED rig (rest, rolls, inverse binds, actions and sockets kept and measured against the
+  contract) -> separate eye surfaces planned; painted eyes labelled interim if used.
+- **Blocker (exact):** the first step, uploading two reference crops (Leina cut from the approved clearing render
+  and from `docs/npc-concepts-v2.png`) to Higgsfield, was refused by this session's permission layer: "Permission
+  for this action was denied by the Claude Code auto mode classifier. Reason: [Sensitive Information Leakage]."
+  Per the brief it was not bypassed. No upload, generation or credit spend happened. Balance seen: 140.1 credits.
+- Asked the user to choose between allowing the upload, a text-only route (no project art uploaded) or holding.
+- No rig, action, socket, input GLB or save was touched.
+
+
 **ART-005 / Fable / REVIEW (G002: livelier animations, lighter versions, licence review; 3 Dec, user-directed)**
 - The user asked for all three while Codex is away ("Absolutely, get crackin!").
 - Packet: `art_source/handoff/claude_production/ART-005/image_to_3d_g001/packet_g002/` with `G002_NOTES.md`.
