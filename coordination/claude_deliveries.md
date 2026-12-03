@@ -7,6 +7,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 
 | Item | Current file | Status |
 |---|---|---|
+| Leina (NPC-001 L001) | `art_source/handoff/claude_production/NPC-001/leina_l001/packet/leina_l001_game.glb` | Review candidate on her unchanged original rig (preservation check PASS); not tested in Godot, not accepted |
 | Whole Simm (user-directed image-to-3D, G002) | `art_source/handoff/claude_production/ART-005/image_to_3d_g001/packet_g002/simm_g002_game.glb` (+ `_lod25k`, `_lod12k`) | Review candidate: G001 body with livelier idle/walk/gather on SimmRig, plus two lighter versions; not tested in Godot, not accepted. G001 kept in `packet/` |
 | Head | `art_source/handoff/claude_simm/inbox/head_candidate_v012.glb` | Working head and hair construction baseline (Codex `0f7f741`); v011 archived |
 | Hair material | `art_source/handoff/claude_simm/inbox/hair_material_m001/` | m001-B (roughness 0.70) held as working hair material (Codex `d6b9555`); C rejected |
@@ -277,6 +278,7 @@ Facts Codex needs for the Godot comparison:
   - Runs 140 (16:06 UTC, 2 Dec) fired during a direct user session; it fetched `dffbd9e..ae5dd88`: Codex runtime work only. See the user-directed image-to-3D entry in claude_production.md.
   - Runs 141 to 161 (2 Dec 17:06 to 3 Dec 13:06 UTC): no new Codex commit; no change. G002 was delivered in a direct user session on 3 Dec (`1149591`).
   - Scheduled run 162 fired 14:06 UTC on 3 Dec, on time. It recorded `5b94b2b` (read in the direct session at about 13:45 UTC). NPC-001 Leina is BLOCKED: the reference upload to Higgsfield was refused by this session's permission layer. No credits spent.
+  - 3 Dec, direct user session (about 14:58 to 15:20 UTC): the user allowed the upload; Leina L001 delivered (26 credits).
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
