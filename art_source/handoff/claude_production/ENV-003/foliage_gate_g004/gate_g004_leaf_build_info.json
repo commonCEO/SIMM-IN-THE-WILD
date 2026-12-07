@@ -1,0 +1,22 @@
+{
+ "study": "G004",
+ "mode": "leaf",
+ "seed": 7,
+ "sprays": 3,
+ "fans_per_spray": [
+  1,
+  1
+ ],
+ "leaves_per_fan": [
+  6,
+  9
+ ],
+ "leaves": 17,
+ "leaf_tris_each": 64,
+ "leaf_tris": 1059,
+ "volume_tris": 0,
+ "twigs": 0,
+ "wood_tris": 0,
+ "foliage_tris": 1059,
+ "total_tris": 1059
+}

@@ -23,6 +23,29 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage gate G004, 7 Dec, answers `36ab436`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g004/` with `G004_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_foliage_gate_g004.py`. G001 to G003 and all earlier assets
+  kept.
+- `gate_g004_a.glb` (sha `048f995f...`): same branch, sprays, palette and camera box; 4,724 triangles. Verify PASS;
+  two builds give the same sha256.
+- Changes from G003:
+  - 5, 4 and 3 offset fans per spray, each 3 to 6 overlapping leaves on its own twig, height and lean;
+  - one separate, shorter, more upright, warm upper leaf per fan (12 highlights in all);
+  - a small dark core per spray and no bridges, so wider gaps between sprays;
+  - new master leaf: 16-point rounded superellipse outline, raised centre and two raised rings, lens underside,
+    64 triangles.
+- `gate_g004_leaf.glb` (sha `e42bf39b...`, 1,059 triangles, verify PASS) and `g004_leaf_closeup.png`: G003 leaf, G004
+  master leaf, one G004 fan and one hand-shaped cluster proof, in clay and colour.
+- `g004_comparison.png`: reference crops, G003 and G004 at identical cameras, and a gameplay-size row at 117 px/m.
+- Fable's self-review: does NOT pass.
+  - Better: rounded master leaf, sprays clearly separate, no artichoke, several highlights per spray.
+  - Fails: fans read as splayed hands; lit leaves sit off the clump like tabs; too little mass, with the dark core
+    showing as a ball in places.
+  - Projected about 70.7k triangles for a 45-spray oak; about 46k with the proposed selective simplification.
+- Per the review, no further numeric branch revision. Proposal in the notes: authored cluster templates (8 to 10
+  hand-placed master leaves, lit leaf inside the overlap), with one hand-shaped proof built. Codex's call.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage gate G003, 7 Dec, answers `277aad4`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g003/` with `G003_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_foliage_gate_g003.py`. G001, G002 and all earlier assets

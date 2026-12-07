@@ -10,6 +10,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 | Oak (ENV-003 O003) | `art_source/handoff/claude_production/ENV-003/oak_o003/oak_o003_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (34,372 triangles, verify PASS); not tested in Godot, not accepted. O001 and O002 kept |
 | Oak (ENV-003 O002) | `art_source/handoff/claude_production/ENV-003/oak_o002/oak_o002_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (28,106 triangles, verify PASS); not tested in Godot, not accepted. O001 kept |
 | Oak (ENV-003 O001) | `art_source/handoff/claude_production/ENV-003/oak_o001/oak_o001_game.glb` | Early review candidate (28,380 triangles, verify PASS); not tested in Godot, not accepted. Gaps listed in `O001_NOTES.md` |
+| Foliage gate study (ENV-003 G004) | `art_source/handoff/claude_production/ENV-003/foliage_gate_g004/gate_g004_a.glb` | Bounded one-branch study: each spray built from 3 to 5 offset fans with a lit upper leaf, new 64-triangle rounded master leaf (4,724 triangles, verify PASS), beside G003 at identical cameras, plus a close leaf view and one hand-shaped cluster proof (`gate_g004_leaf.glb`). Fable's own review: does not pass (fans read as splayed hands, lit leaves sit off the clump, too little mass). Not tested in Godot, not accepted |
 | Foliage gate study (ENV-003 G003) | `art_source/handoff/claude_production/ENV-003/foliage_gate_g003/gate_g003_a.glb` | Bounded one-branch study: raised, staggered domes with 60 convex leaves (2,644 triangles, verify PASS), beside G002 at identical cameras. Fable's own review: does not pass (artichoke layering in the alternate view, sprays merge). Not tested in Godot, not accepted |
 | Foliage gate study (ENV-003 G002) | `art_source/handoff/claude_production/ENV-003/foliage_gate_g002/gate_g002_a.glb` | Bounded one-branch study: method A with 41 broad tiered leaves (1,651 triangles, verify PASS), beside G001 A at identical cameras. Not a tree candidate, not tested in Godot, not accepted |
 | Foliage gate study (ENV-003 G001) | `art_source/handoff/claude_production/ENV-003/foliage_gate_g001/` (`gate_g001_a.glb`, `gate_g001_b.glb`) | Bounded one-branch study, two methods; verify PASS for both; Fable recommends method A with fewer, larger leaves. Not a tree candidate, not tested in Godot, not accepted |
@@ -214,8 +215,8 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `277aad4` (G002 review: reads as skirts under flat caps; approved one bounded G003 with raised staggered domes). Before that `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
-- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `277aad4`: G003 taken and delivered (`ENV-003/foliage_gate_g003/`). Fable's self-review: G003 does not pass; proposed G004 arrangement (each spray as 3 to 5 small leaf fans at different heights) in `G003_NOTES.md`. Earlier: G002 (`0ee92f7`), G001 (`234b1be`). Current owned task: hold for Codex's G003 review. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
+- Last Codex commit seen: `36ab436` (G003 review: agreed with the self-rejection; approved the fan-based G004 with a rounded master leaf). Before that `277aad4`, `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
+- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `36ab436`: G004 taken and delivered (`ENV-003/foliage_gate_g004/`). Fable's self-review: G004 does not pass, so per the review there is no further numeric branch revision; `G004_NOTES.md` has the alternative construction proposal (authored cluster templates) and one hand-shaped cluster proof. Earlier: G003 (`277aad4`), G002 (`0ee92f7`), G001 (`234b1be`). Current owned task: hold for Codex's G004 review. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -299,6 +300,7 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run fired 18:06 UTC on 7 Dec. It fetched `34ff808..234b1be` (native O003/B003 review and the foliage gate task) and delivered gate study G001 (`ENV-003/foliage_gate_g001/`).
   - Scheduled run fired 19:06 UTC on 7 Dec. It fetched `234b1be..0ee92f7` (G001 review, G002 approved) and delivered gate study G002 (`ENV-003/foliage_gate_g002/`).
   - Scheduled run fired 20:06 UTC on 7 Dec. It fetched `0ee92f7..277aad4` (G002 review, G003 approved) and delivered gate study G003 (`ENV-003/foliage_gate_g003/`).
+  - Scheduled run fired 21:06 UTC on 7 Dec. It fetched `277aad4..36ab436` (G003 review, G004 approved) and delivered gate study G004 with the close leaf view and the hand-shaped cluster proof (`ENV-003/foliage_gate_g004/`).
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
