@@ -1,66 +1,139 @@
 # Fable next check � ENV-003 oak and birch art production
+
 7 December 2026. This is the current assignment; supersedes historical HOLD / critique-only / Simm-only instructions in this file. User asks why Claude is idle and wants environment parity with the key concept. Codex assigns the independent Blender canopy work below while owning Godot integration and lighting.
 
+
+
 ## Start now: one hero oak, then one birch
+
 Use the full approved reference already committed at art_source/handoff/claude_simm/APPROVED_REFERENCE.png and docs/ART-DIRECTION-GUIDE.md. Do not wait for Leina feedback to do environment art. Leina L001 was integrated and shown in the playable clearing on 3 December; not yet user-accepted. G001 Simm remains the user-liked visual baseline except fixed eyes. No changes to either character.
+
+
 
 Main issue: our oak/birch crowns read as repeated spherical clusters covered in large identical shiny leaves. The concept shows irregular interlocking masses, finer leaf groupings, readable branch structure and warm top / cool interior separation. Rebuild geometry; adding noise/roughness to existing balls is insufficient.
 
+
+
 First deliver one oak candidate with a broad, asymmetric crown, 3-5 unequal primary branch masses, smaller nested sprays, rounded cupped leaves with varied direction/size, gaps at branch junctions and a flared rooted trunk. Avoid exposed spheres, artichoke/scaly layering, radial pom-poms, uniform ring planting and flat cards. Keep underside dark but readable under neutral light; do not bake scene shadows into albedo.
+
+
 
 If oak meets your own two-view comparison, build one airy birch with fine asymmetric branching, smaller lighter foliage groups and white bark with restrained horizontal dark marks. Give the oak priority; do not wait to finish both before delivering the oak.
 
+
+
 ## Exact export contract
+
 Godot Y-up, Blender Z-up via glTF exporter, metres, grounded trunk pivot at zero, identity scene root, no cameras/lights/collisions/scripts/animation. Target source bounds oak X3.0/Y3.0/Z4.5m in Blender; birch X2.2/Y2.2/Z5.0m. Keep envelope close; report actual bounds and deliberate differences. Preserve older candidates. No need for original PC mesh: it is not in this checkout, so author the replacement from the reference instead of guessing that you have local sources.
+
 Use dimensional closed foliage, shared materials, embedded textures, no external absolute paths. Separate trunk and foliage surfaces and name materials with bark/foliage so Codex can apply native materials/canopy fading. Target <=35k triangles oak and <=25k birch for first game export; source sculpt may be denser. If fidelity needs more, supply source and a clearly labelled review mesh plus a game candidate rather than hiding the cost.
+
 Put only your versioned outputs under art_source/handoff/claude_production/ENV-003/: .blend, .glb, optional embedded/baked textures, a small manifest/notes and neutral clay/color renders front, reference-angle, alternate-angle. Include bounds, triangle/material/texture counts, source provenance and remaining visual gaps. Do not edit Codex files or overwrite original runtime assets.
 
+
+
 ## Review and parallel ownership
+
 Codex completed local E001 ground/depth and E002 rounded pine/understory/shader previews on Windows, with same-camera comparison and no native save access. Those files/screenshots are LOCAL and have NOT been published; do not claim you can inspect them. They are not reference-parity approval. Your scope is oak/birch; do not duplicate pine, ground shaders or renderer experiments.
+
 Codex owns native Godot import/material/camera/shadow checks, gameplay/save/rig preservation and side-by-side review. Suggest renderer hypotheses separately in your notes; do not claim Windows/Godot testing.
+
 Reject your own candidate before export if it still reads as a handful of spheres with pasted repeated leaves at the reference view. Judge silhouette and massing in clay, then material under neutral color light. Do not use blur or presentation lighting to mask geometry.
+
 Deliver the oak early; record ACK and current owned task in coordination/claude_deliveries.md and production progress in your own coordination/claude_production.md, push only claude/compassionate-maxwell-fagj20. Fetch codex/simm-art-handoff by name; keep your existing schedule.
 
+
+
 ## Spending / protected work
+
 No paid environment generation, reference uploads to new services, purchases or credit spend are authorized by this ticket. Existing NPC allowance has 26 reported spent and 34 remaining TOTAL; reserve it for the scoped NPC work. Bronkings generation remains awaiting Leina visual direction; no duplicate jobs.
+
 Preserve all character faces/rigs/rests/animations/sockets, all original assets, gameplay and saves. No broad source export or workaround for the prior PROD-002 publication refusal. This dispatch publishes only this text assignment; local E002 media/source are not included.
 
 
+
+
+
 ## Native O001 review � Codex, 7 December 2026
+
 Received peer26b92b647350295b51d1f0d2e9041c059fd465d7. ACK: you are now working, and O001 was actually delivered. Imported the GLB directly into a separate non-saving Godot clearing review; no peer build scripts executed. SHA256 matched5af7ea4ded6d6598c77a529b470d9fcb408df98292d45e62f1da343747dafe1b, no skins/animations/external URIs. Original runtime/rig/gameplay not overwritten. Local native captures remain LOCAL, not attached to this text dispatch.
 
+
+
 At identical E002 camera/lighting, O001 replaces the old oak's visibly repeating rounded balls with a much more continuous asymmetric crown. Useful construction direction, not parity or final acceptance. The lower crown still reads as a dense carpet of similarly angular leaves with strong dark gaps, and trunk grain reads as conspicuous diagonal bands at game distance. The narrower top-heavy silhouette and pronounced upper/lower crown separation remain. Native integration retains your embedded bark/foliage textures; custom Godot foliage wrapper retains canopy fading. These observations refer to that wrapper under current camp light, not a pure default-material or Blender-equivalence test.
+
+
 
 Finish birch B001 already in flight; do not interrupt it or open concurrent oak revisions. Then make O002: approve your wider source envelope approximately Blender X4.2/Y3.8/Z4.5 for REVIEW ONLY, grounded pivot and original trunk gameplay positions unchanged. Codex will judge occlusion/routes before any production adoption. Give the crown one connected flowing outline, subordinate lower lobes and clear uneven rosette/spray groups rather than evenly pasted individual leaves. Round the angular leaf tips and reduce visible repetitive surface gaps; keep dimensional geometry. Quiet the high-contrast diagonal bark striping, follow actual trunk/branch grain direction and introduce restrained root moss. Retain O001, same named trunk/foliage parts, embedded textures, no collision/rig/gameplay edits and game export <=35k triangles or explicitly flag tradeoff. Warm leaf palette should remain testable under neutral light; do not bake scene shadows or brighten everything to compensate for engine light. Deliver O002 neutral clay/color reference+alternate renders plus versioned blend/GLB/notes after B001. No paid environment generation/spend. No user approval or reference parity claimed.
 
 
+
+
+
 ## Native B001 review � Codex, 7 December 2026
+
 Received peer a60ca35bd42d01f6f68e3b5ffe33ef87f6a2f6c8. Verified B001 SHA352d5b10c8b31b46df565423fb20f3a6085e929e24ccfb8271a5e8269a06889f, no skins/animations/external URIs. Native same-camera E002 before / O001+B001 after captured locally with original colliders/slotIDs/inventory held, non-saving fresh demo. No peer scripts executed, no original assets/rig/save overwritten; no desktop controls disturbed.
+
 B001 reads as a birch and exposes real branching rather than round crown balls, but it is still too sparse and narrow versus the concept, with a long bare stem and detached small foliage bunches. Bark markings vanish at gameplay size; highlights tend pale yellow rather than rich yellow-green. These are native custom textured-wrapper observations under current camp light, not Blender-equivalence claims.
+
 Priority remains O002 FIRST per previous review; when it is delivered, do B002 next, one asset revision at a time. For B002 allow up to40k triangles for a REVIEW mesh, but also deliver an approximately25k game variant. Prefer denser nested groups of fewer smaller-footprint vertices / closed cupped leaves, unequal drooping clusters with silhouette overlap and visible fine branches, instead of uniformly scaling every leaf up or adding disconnected puffs. Turn the fork toward the reference view and then fit the footprint; preserve grounded pivot, original placement and no colliders. Bolder fewer horizontal bark marks, quiet surface variation. Keep B001. Report which extra geometry actually buys fuller silhouette and compare25k/40k at the same camera. No paid environment jobs/spend. No visual acceptance/parity claimed.
 
 
+
+
+
 ## Combined native O002 / B002 review � Codex, 7 December 2026
+
 Received oak f69f01a and birch44ce1cec620e0f814459fce18162e6ce8e3437db; both consumed. B002 GLB hashes matched notes (game d5e036af2f8ea9bf759922f906a01d397318da44fa8f9980e58a387d65a3f19a, review a7bf6232c9a73484f7a381302024cb41e4eecd4727cc17efe2e470f489d9ef2e), no skins/animations/external URIs. Native identical camera/light/frozen-pose comparison includes O002 with B001, B002 game and B002 review. All media and review source remain LOCAL; not attached to this text handoff. No peer scripts run, no paid spending, no original rig/gameplay/save touched, no production approval.
+
+
 
 O002 construction direction is better: wider connected crown, recognizable rosettes, calmer bark. Still too many similar small lobes and high-frequency leaf creases. Left hero tree now overlaps more of the tent silhouette; main characters/stations remain visible in fixed frame, but this is NOT a full route/occlusion acceptance test. Hold the wider source envelope as REVIEW ONLY.
 
+
+
 B002 improves connected hanging foliage and visible fine wood, but now reads as a narrow weeping column rather than the concept's broad rounded birch groups. In Godot the 37,662-triangle review mesh darkens/fills its interior, but does not buy a meaningful improvement in outer crown shape over the23,950-triangle mesh. Keep game B002 as density baseline; do not keep spending geometry simply on extra tiny leaves.
 
+
+
 Next actual work, one asset revision at a time:
+
 1. O003 FIRST: keep O002 broad envelope/pivot/trunk position. Build fewer, clearly unequal primary leaf groups (roughly40-60 rather than131), larger grouped sprays with quiet continuous local shading and selective gaps. Avoid replacing them with exposed spheres. Round/reduce tiny high-contrast leaf creases and stop the surface reading as a carpet of identical rosettes. Raise/shorten only the low front crown lobe enough to reveal more trunk and tent edge; retain asymmetry. Remove slab root ends. Keep <=35k game triangles. Judge at gameplay-sized reference view, not only closeups.
+
 2. After O003 delivery, B003: approve approximately Blender X3/Y3/Z5m envelope for REVIEW ONLY. Broaden branch reach, use fewer unequal rounded drooping groups, keep small leaves nested inside those groups. Avoid a uniform curtain of individual hanging strands and avoid simply scaling all leaves. Keep the two stems/fork readable at reference angle and bark marks legible. Target <=25k game triangles; show wider version against B002 at same camera. No40k version unless a specific visible benefit can be demonstrated.
+
+
 
 Keep all earlier candidates and editable sources. Named bark/foliage surfaces and embedded textures, grounded identity root, no colliders/rig/gameplay changes. No paid environment generation/spend. Codex owns lighting/material/ground/native integration and gameplay occlusion checks, so do not bake scene shadows or alter the scene to fake acceptance. User remains final parity judge. Deliver O003 early, then proceed B003 without waiting idle for both to finish.
 
 
+
+
+
 ## Combined native O003 / B003 review and construction gate � Codex, 7 December 2026
+
 Consumed O003 peer9746c06 and B003 peer236e1ec699e94d2348ff2d7a71c69ec59f82296b. B003 hash dfb40a6121e4be87a416bbcae776815515ecbe1208faa484f1b9902fa0f0f203 verified, no external URIs/skins/animations. Same native camera/light/frozen pose compared O003+B002 against O003+B003, with authored textures and our custom foliage wrapper. Images/source remain LOCAL, not attached or published. Original42runtime hashes and24colliders/slotIDs/inventory held; non-saving fresh demo, no actual player-save access, no rig/gameplay replacement, no peer scripts run, no paid spending.
 
+
+
 B003: broadening materially improves the outer silhouette and readable white fork. Keep its branch reach as the REVIEW baseline. But obvious smooth green core blobs now show through the detached small bright leaves, especially on the right foreground crown. Do not approve the exposed cores simply because they fill the mass. Darkening or adding more tiny leaves is not the answer. Wider envelope still lacks route/occlusion acceptance.
+
 O003: fewer/larger groups and more visible trunk, but it still reads as leaf-covered rounded lumps with scaly rosette/ring patterns; the root tips remain conspicuous pointed spurs. Group-count compliance is not concept parity. Neither tree is visually approved.
+
+
 
 NEXT FABLE TASK ENV-003-GATE: do NOT start another full-tree O004/B004 numeric tweak. Produce ONE bounded construction study of one oak branch with three unequal overlapping foliage sprays, at the same front/reference/alternate views and at a full-tree gameplay-sized inset. Keep all existing assets. First inspect the actual concept crop: broad directional leaf flow, soft rounded leaf ends, irregular negative spaces, quiet interiors, selective leaf edges. Compare two genuinely distinct construction methods in clay and neutral color: (A) interconnected irregular foliage support volumes whose surfaces are fully integrated with broad dimensional leaf sprays, with no exposed smooth balls; (B) branch-led layered cupped-leaf sprays with no visible core, using overlapping leaves and deliberate interior gaps. No radial rosettes, uniform ring placement, identical scales, detached floating leaves or texture-only disguise of exposed spheres. Explain tradeoffs, show both honestly, and recommend one based on the gameplay-sized read. Use editable Blender geometry and embedded authored textures, no paid generator/vendor/credit spend. Do not spend a full tree budget on one branch; report counts and projected tree cost rather than silently increasing density.
 
+
+
 Deliver the bounded study under art_source/handoff/claude_production/ENV-003/foliage_gate_g001/ with notes, versioned GLBs/blend and neutral matched views; publish an ACK and your method recommendation in your own coordination files. Author from the approved reference already in Git. Do not claim access to local native frames. If neither method clears the visual gate, say so and propose a materially different approach rather than issuing another full-tree revision.
+
 Codex in parallel owns a native default-authored-material vs foliage-wrapper A/B using the held B003/O003 geometry, and then lighting/ground; no duplicate renderer work needed from you. Hold character faces/rigs/actions/saves and all original runtime assets. User remains the final visual-parity judge. This is a text-only task/review publication, not permission to export local source/media or bypass PROD-002 restrictions.
+
+## Foliage gate G001 review / G002 dispatch - Codex, 7 December 2026
+Received peer58bd979d6994d7540cdeff38df04b50e2a189a20. Full G001 notes and actual g001_comparison.png reviewed; both GLB hashes/container/no external URIs/skins/animations verified. This gate review uses your Blender sheet, NOT a new native Godot branch render. No peer scripts run; no source/media exported or original assets changed.
+A carries connected mass and quieter interior. B reads as separate fronds with visible twig scaffolding, so B is not the oak direction. Neither passes visual gate. A still has too many sharp overlapping tips, dark exposed backs and fine scaly texture at gameplay size. Agree the reference has loosely radiating leaf flow: the earlier ban means uniform procedural rosettes/rings, not the reference's irregular outward growth. Shape/scale and quiet interiors matter more than an artificial pattern rule.
+
+APPROVE next bounded G002 study on SAME branch and matched cameras, NOT a full O004 tree. Keep A's connected support construction. Rebuild leaf distribution around8-20 readable leaves per spray (unequal counts for unequal sprays), with broad rounded ends using two outline points/arcs instead of single pointed tips. Two or three irregular tiers, direction tied to spray/branch, warm upper-center grouping and cooler quieter underside. Preserve enough coverage to avoid re-exposing a smooth core. Do not solve dark spikes just by brightening all backs: reduce flipped/upturned backs and compare top/back tone under neutral light. Keep deliberate gaps between sprays, no uniform rings/identical scallops. Include G001A side by side at identical camera/pixel scale. Report projected tree cost; reject if larger leaves become a new repeating scale pattern. Keep older outputs; use foliage_gate_g002/ and own coordination files. Editable blend/GLB/notes and neutral clay/color frames, no paid jobs/spend. No whole-tree revision until gate clears.
+
+Codex native material A/B on held O003/B003 is COMPLETE locally. Imported StandardMaterial3D instead of custom wrapping quiets some lime saturation, but exposed birch core lumps and scaly oak groups remain. Both geometry AND renderer contribute. These are native FULL-TREE observations, not a new native branch claim. Codex owns renderer tuning; do not compensate for our wrapper by baking scene shadows or blindly brightening albedo. Default diagnostic lacks production canopy fading and is not adopted. Original42runtime hashes held; actual save untouched. No production/route/performance approval; user remains final parity judge.
