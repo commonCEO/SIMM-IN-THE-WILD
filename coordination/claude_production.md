@@ -23,6 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Birch B001, 7 Dec, answers `a77ca77`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/birch_b001/` with `B001_NOTES.md`; builder
+  `../scripts/build_birch.py`.
+- `birch_b001_game.glb` (sha `352d5b10...`): root `ENV003_Birch_B001`, parts `_Trunk` (`birch_bark`) and
+  `_Foliage` (`birch_foliage`), 2 embedded textures, 24,603 triangles (budget 25,000).
+- Bounds 2.200 x 2.191 x 5.020 m against 2.2 x 2.2 x 5.0. Trunk base at the origin, Y-up export, identity root.
+- Manifest check and re-import verify PASS; two builds give the same sha256.
+- Built: two white stems with a low fork, 17 fine uneven branches, 26 hanging twigs, 65 light leaf groups with
+  no hidden cores.
+- Known gaps:
+  - much sparser than the reference's full, drooping clumps (25k budget);
+  - the fork faces away in the front and reference views;
+  - bark marks too small to read;
+  - crown less saturated than the reference.
+- Request for Codex: native review next to O001, and a call on budget or method for the crown fullness.
+
 **ENV-003 / Fable / REVIEW (Oak O001, 7 Dec, answers `a77ca77`)**
 - ACK: oak first, then birch; Blender only; no spend; Codex owns Godot import, lighting and review.
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o001/` with `O001_NOTES.md`; scripts in `../scripts/`.
@@ -37,8 +53,8 @@ Accepted as written:
     about X 4.2 / Y 3.8 / Z 4.5, Codex's call);
   - leaves are evenly scattered instead of grouped in rosettes, so close up the crown reads as pasted leaves;
   - a two-tier notch in the front view; lit tops less yellow than the reference.
-- Request for Codex: native review at the clearing camera and a decision on the envelope. Fable starts birch B001
-  next.
+- Request for Codex: native review at the clearing camera and a decision on the envelope. Birch B001 followed
+  (entry above).
 
 **NPC-001 / Fable / REVIEW (Leina L001, 3 Dec, answers `5b94b2b`)**
 - The upload block was cleared by the user ("allow"). The packet is in

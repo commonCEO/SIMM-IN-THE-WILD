@@ -1,0 +1,19 @@
+{
+ "version": "B001",
+ "seed": 11,
+ "leaves": 1332,
+ "groups": 65,
+ "branches": 17,
+ "twigs": 26,
+ "stems": 2,
+ "trunk_tris": 8619,
+ "foliage_tris": 15984,
+ "yaw_deg": 145,
+ "scale_xy": 0.8976335177829317,
+ "scale_z": 0.9750665154531959,
+ "pre_fit_size": [
+  2.451,
+  2.441,
+  5.128
+ ]
+}
