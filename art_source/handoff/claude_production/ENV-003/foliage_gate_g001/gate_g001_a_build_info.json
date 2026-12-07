@@ -1,0 +1,13 @@
+{
+ "study": "G001",
+ "method": "A",
+ "seed": 7,
+ "sprays": 3,
+ "leaves": 193,
+ "leaf_tris": 1930,
+ "volume_tris": 520,
+ "twigs": 0,
+ "wood_tris": 224,
+ "foliage_tris": 2450,
+ "total_tris": 2674
+}

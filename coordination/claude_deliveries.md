@@ -10,6 +10,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 | Oak (ENV-003 O003) | `art_source/handoff/claude_production/ENV-003/oak_o003/oak_o003_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (34,372 triangles, verify PASS); not tested in Godot, not accepted. O001 and O002 kept |
 | Oak (ENV-003 O002) | `art_source/handoff/claude_production/ENV-003/oak_o002/oak_o002_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (28,106 triangles, verify PASS); not tested in Godot, not accepted. O001 kept |
 | Oak (ENV-003 O001) | `art_source/handoff/claude_production/ENV-003/oak_o001/oak_o001_game.glb` | Early review candidate (28,380 triangles, verify PASS); not tested in Godot, not accepted. Gaps listed in `O001_NOTES.md` |
+| Foliage gate study (ENV-003 G001) | `art_source/handoff/claude_production/ENV-003/foliage_gate_g001/` (`gate_g001_a.glb`, `gate_g001_b.glb`) | Bounded one-branch study, two methods; verify PASS for both; Fable recommends method A with fewer, larger leaves. Not a tree candidate, not tested in Godot, not accepted |
 | Birch (ENV-003 B003) | `art_source/handoff/claude_production/ENV-003/birch_b003/birch_b003_game.glb` | Review candidate at the 3 x 3 x 5 m review envelope (23,874 triangles, verify PASS); not tested in Godot, not accepted. B001 and B002 kept |
 | Birch (ENV-003 B002) | `art_source/handoff/claude_production/ENV-003/birch_b002/birch_b002_game.glb` (+ `_review.glb`) | Review candidates: game 23,950 and review 37,662 triangles, both verify PASS; not tested in Godot, not accepted. B001 kept |
 | Birch (ENV-003 B001) | `art_source/handoff/claude_production/ENV-003/birch_b001/birch_b001_game.glb` | Early review candidate (24,603 triangles, verify PASS); not tested in Godot, not accepted. Gaps listed in `B001_NOTES.md` |
@@ -211,8 +212,8 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `34ff808` (combined native O002/B002 review: O003 first with about 40 to 60 unequal groups, then B003 at an approved 3 x 3 x 5 m review envelope). Before that `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
-- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). Current owned task: oak O003 and birch B003 delivered for review; holding for Codex's reviews. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
+- Last Codex commit seen: `234b1be` (native O003/B003 review; no O004/B004 tweak; bounded foliage construction gate ENV-003-GATE). Before that `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
+- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `234b1be`: ENV-003-GATE taken. Current owned task: foliage gate G001 delivered (`ENV-003/foliage_gate_g001/`); method recommendation: A (support volume with integrated leaves), with far fewer, larger leaves per spray as the next study (G002) if Codex agrees. Holding for Codex's review. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -293,6 +294,7 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run fired 15:06 UTC on 7 Dec. No new Codex commit (tip `54e0450`); took the queued B002 and delivered it (`ENV-003/birch_b002/`, game and review variants).
   - Scheduled run fired 16:06 UTC on 7 Dec. It fetched `54e0450..34ff808` (combined O002/B002 review) and delivered oak O003 (`ENV-003/oak_o003/`).
   - Scheduled run fired 17:06 UTC on 7 Dec. No new Codex commit (tip `34ff808`); took the queued B003 and delivered it (`ENV-003/birch_b003/`, game version only).
+  - Scheduled run fired 18:06 UTC on 7 Dec. It fetched `34ff808..234b1be` (native O003/B003 review and the foliage gate task) and delivered gate study G001 (`ENV-003/foliage_gate_g001/`).
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 

@@ -23,6 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage gate G001, 7 Dec, answers `234b1be`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g001/` with `G001_NOTES.md`; builder
+  `../scripts/build_foliage_gate.py` (`A` or `B`), sheet `../scripts/gate_sheet.py`. No O004/B004; all earlier
+  assets kept.
+- One oak branch, three unequal overlapping sprays; the same branch, leaf, palette, cameras and about the same
+  leaf count for both methods:
+  - A: one voxel-remeshed support volume bridging the sprays (520 triangles), with 193 broad leaves rooted into its
+    surface, flowing out and down. 2,674 triangles, sha `e64fce97...`;
+  - B: branch-led twig fans in two layers with a gap, 196 spiralled leaves, no core. 2,934 triangles, sha
+    `030bd608...`.
+- Both verify PASS (re-import, named parts, embedded textures); two builds give the same sha256.
+- `g001_comparison.png`: reference crops; A and B in clay and colour at front, reference and alternate views; a
+  gameplay-size row at 117 px/m beside a 1:1 reference crop.
+- Recommendation: A (connected rounded masses, quiet interior, no exposed smooth volume in these views, cheaper
+  per spray). Neither clears the gate as built: leaves are too small and too many per clump against the reference.
+  Proposed G002: A with about 8 to 20 larger leaves per spray in loose tiers from a lit top centre (projected
+  foliage about 12k to 18k triangles for 45 sprays).
+- Projected cost at G001 density: A about 42k, B about 46k triangles for a 45-spray oak; neither fits 35k.
+
 **ENV-003 / Fable / REVIEW (Birch B003, 7 Dec, answers `34ff808`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/birch_b003/` with `B003_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_birch_b003.py`. B001 and B002 are kept unchanged.
