@@ -1,6 +1,9 @@
 """ENV-003 neutral review renders (Fable). Renders the GLB as exported, not the working scene.
 
-  blender -b --factory-startup --python-exit-code 1 -P render_tree.py -- <glb> <out_dir> <prefix> [res] [samples]
+  blender -b --factory-startup --python-exit-code 1 -P render_tree.py -- <glb> <out_dir> <prefix> [res] [samples] [box]
+
+box (optional, added for B003): "x0,y0,z0,x1,y1,z1" in Blender metres. Frames the cameras on this fixed box instead
+of the model's own bounds, so two models rendered with the same box share exactly the same cameras.
 
 Views (Blender Z-up): front (from -Y, 8 deg up), ref (reference-like game angle, from -Y, 42 deg down),
 alt (from +X+Y, 22 deg up). Modes: clay (uniform grey diffuse override) and color (exported materials).
@@ -23,6 +26,9 @@ meshes = [o for o in sc.objects if o.type == "MESH"]
 pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
 mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
 mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+if len(argv) > 5:
+    b = [float(t) for t in argv[5].split(",")]
+    mn, mx = Vector(b[:3]), Vector(b[3:])
 ctr = (mn + mx) / 2
 rad = (mx - mn).length / 2
 

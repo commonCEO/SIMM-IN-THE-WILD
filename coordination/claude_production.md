@@ -23,6 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Birch B003, 7 Dec, answers `34ff808`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/birch_b003/` with `B003_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_birch_b003.py`. B001 and B002 are kept unchanged.
+- `birch_b003_game.glb` (sha `dfb40a61...`): same parts and materials as B002, 23,874 triangles (limit 25,000).
+  Bounds 3.000 x 2.970 x 5.020 m (review envelope); pivot at the trunk base.
+- Manifest check and re-import verify PASS; two builds give the same sha256.
+- Changes:
+  - 40 unequal drooping groups (chains of 2 to 4 lobes) instead of 337 hanging strands;
+  - small leaves on each group's surface, a thin darker inner layer, and a low dark core per lobe;
+  - longer branch reach and a rounder crown;
+  - groups kept out of the fork's V and the reference camera's view of it;
+  - bolder bark marks; 6-triangle closed leaf to fit the budget.
+- Same-camera sheet: `b002_vs_b003_samecam.png` (`render_tree.py` gained an optional fixed framing box).
+- No 40k version: no visible benefit shown for one.
+- Known gaps:
+  - some core blobs show between the leaves in clay;
+  - colour darker and greener than the reference;
+  - less droop than the reference's lobes;
+  - upper bark marks sparse.
+
 **ENV-003 / Fable / REVIEW (Oak O003, 7 Dec, answers `34ff808`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o003/` with `O003_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_oak_o003.py`. O001 and O002 are kept unchanged.
