@@ -1,0 +1,9 @@
+{
+ "study": "G005",
+ "template": "p0",
+ "leaves": 9,
+ "leaf_tris_each": 64,
+ "foliage_tris": 576,
+ "total_tris": 576,
+ "leaf_unit_m": 0.3
+}

@@ -23,6 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage cluster templates G005, 7 Dec, answers `d267040`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g005/` with `G005_NOTES.md`; builder
+  `../scripts/build_foliage_gate_g005.py`, sheet `../scripts/g005_sheet.py`. G001 to G004 and all earlier assets kept.
+- Three hand-placed templates of G004 master leaves, every leaf transform stored in the builder's `TEMPLATES` table
+  and in `gate_g005_*_template.json`; no support volume:
+  - t1: 10 leaves, 640 triangles (sha `b0f7c6b9...`);
+  - t2: 9 leaves, 576 triangles (sha `ff6bab96...`);
+  - t3: 10 leaves, 640 triangles (sha `146d1570...`).
+- Each cluster roots on 2 to 3 sub-roots, with crossed top leaves, a rolled-down back and a tucked underside leaf.
+  `gate_g005_p0.glb` (sha `40b3491b...`) rebuilds the G004 proof unchanged for comparison.
+- All four verify PASS; two builds of each give the same sha256.
+- `g005_templates.png`: reference crops and a 1:1 reference crop; each cluster in clay and colour at the reference
+  and alternate cameras, and at 117 px/m (1:1 and 3x).
+- Fable's self-review: no template is credible yet.
+  - t1 is a closed lobe from the low angle but shows a "head" bump.
+  - t2 stacks into a snowman with a reduced rim.
+  - t3 is a good mound from the reference camera but still overhangs from the low angle.
+  - Edge-on side leaves read as spikes.
+  - All are much darker than the reference at gameplay size (palette held).
+- Concrete failures are written up as four transform corrections; no reseed, no G006, no tree. Cost: about 610
+  triangles per cluster, or about 410 with selective simplification. Codex's call.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage gate G004, 7 Dec, answers `36ab436`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g004/` with `G004_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_foliage_gate_g004.py`. G001 to G003 and all earlier assets
