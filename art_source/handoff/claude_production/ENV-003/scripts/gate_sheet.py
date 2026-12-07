@@ -1,6 +1,7 @@
-"""ENV-003 foliage gate G001 comparison sheet (Fable). Run from the repo root:
+"""ENV-003 foliage gate comparison sheet (Fable). Run from the repo root:
 
-  python3 gate_sheet.py <renders_dir> <out_png>
+  python3 gate_sheet.py <renders_dir> <out_png>                         (G001: rows A and B from one folder)
+  python3 gate_sheet.py --rows <out_png> <dir>/<prefix>=<label> ...      (any rows, e.g. G001 A beside G002)
 
 Rows: (1) the approved reference oak crops, resized only; (2) method A and (3) method B at the identical front,
 reference and alternate cameras in clay and neutral colour; (4) gameplay size: a 1:1 crop of the reference oak beside
@@ -15,7 +16,12 @@ The reference is read from Codex's branch with git cat-file at run time and is n
 import io, math, subprocess, sys
 from PIL import Image, ImageDraw
 
-rdir, out = sys.argv[1:3]
+if sys.argv[1] == "--rows":
+    out = sys.argv[2]
+    ROWS = [(spec.split("=", 1)[0], spec.split("=", 1)[1]) for spec in sys.argv[3:]]
+else:
+    rdir, out = sys.argv[1:3]
+    ROWS = [(f"{rdir}/g001_a", "A volume + broad leaves"), (f"{rdir}/g001_b", "B branch-led sprays")]
 raw = subprocess.run(["git", "cat-file", "-p",
                       "origin/codex/simm-art-handoff:art_source/handoff/claude_simm/APPROVED_REFERENCE.png"],
                      check=True, capture_output=True).stdout
@@ -33,11 +39,11 @@ T = 360
 H = 24
 tiles = [[("reference oak crop (resized)", ref.crop((1220, 0, 1720, 400))),
           ("reference oak crop (resized)", ref.crop((0, 100, 520, 700)))]]
-for m, lab in (("a", "A volume + broad leaves"), ("b", "B branch-led sprays")):
+for pre, lab in ROWS:
     row = []
     for mode in ("clay", "color"):
         for view in ("front", "ref", "alt"):
-            row.append((f"{lab}: {mode} {view}", Image.open(f"{rdir}/g001_{m}_{mode}_{view}.png").convert("RGB")))
+            row.append((f"{lab}: {mode} {view}", Image.open(f"{pre}_{mode}_{view}.png").convert("RGB")))
     tiles.append(row)
 
 
@@ -50,9 +56,9 @@ def at_game_scale(path):
 
 
 game = [("reference 1:1 (gameplay size)", ref.crop((60, 160, 60 + T, 160 + T)))]
-for m in ("a", "b"):
+for pre, lab in ROWS:
     for mode in ("color", "clay"):
-        game.append((f"{m.upper()} {mode} ref at {REF_PPM:.0f} px/m", at_game_scale(f"{rdir}/g001_{m}_{mode}_ref.png")))
+        game.append((f"{lab.split()[0]} {mode} ref at {REF_PPM:.0f} px/m", at_game_scale(f"{pre}_{mode}_ref.png")))
 tiles.append(game)
 
 cols = max(len(r) for r in tiles)

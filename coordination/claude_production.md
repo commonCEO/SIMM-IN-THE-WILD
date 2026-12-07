@@ -23,6 +23,27 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage gate G002, 7 Dec, answers `0ee92f7`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g002/` with `G002_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_foliage_gate_g002.py`. G001 and all earlier assets kept.
+- `gate_g002_a.glb` (sha `7458b5e8...`): same branch, sprays, palette and camera box as G001; 1,651 triangles.
+  Verify PASS; two builds give the same sha256.
+- Changes from G001 A:
+  - 20, 13 and 8 broad leaves for the three sprays (41 in all, against 193), in three uneven tiers growing out
+    and down from a warm upper group on each spray's lean side;
+  - new 27-triangle leaf with a two-point rounded end;
+  - smaller, lower support volume (320 triangles) as the quiet interior;
+  - no leaf shows its back from above (0 of 41); undersides 3 palette steps below the top instead of 5.
+- `g002_comparison.png`: reference crops, G001 A and G002 at identical cameras, and a gameplay-size row at
+  117 px/m.
+- Projected oak (45 sprays + O003 trunk): about 27,100 triangles (G001 A: about 42,400).
+- Known gaps:
+  - sprays are flatter than the reference's domes;
+  - leaves read slightly as flat paddles;
+  - the top group can read as a small flower shape: repetition risk across a whole tree;
+  - top colour less yellow than the reference.
+- Proposed next: G003 (taller sprays) or an O004 oak with this construction, Codex's call.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage gate G001, 7 Dec, answers `234b1be`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g001/` with `G001_NOTES.md`; builder
   `../scripts/build_foliage_gate.py` (`A` or `B`), sheet `../scripts/gate_sheet.py`. No O004/B004; all earlier

@@ -1,0 +1,32 @@
+{
+ "study": "G002",
+ "method": "A",
+ "tiers_per_spray": [
+  [
+   5,
+   8,
+   7
+  ],
+  [
+   4,
+   5,
+   4
+  ],
+  [
+   3,
+   3,
+   2
+  ]
+ ],
+ "backs_up": 0,
+ "back_dark_columns": 3,
+ "seed": 7,
+ "sprays": 3,
+ "leaves": 41,
+ "leaf_tris": 1107,
+ "volume_tris": 320,
+ "twigs": 0,
+ "wood_tris": 224,
+ "foliage_tris": 1427,
+ "total_tris": 1651
+}
