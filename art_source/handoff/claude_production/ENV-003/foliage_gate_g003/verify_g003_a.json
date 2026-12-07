@@ -1,0 +1,75 @@
+{
+ "glb": "gate_g003_a.glb",
+ "sha256": "8352b660a1285142448199c21b6249d200381b14a014929c8ff9d4f079d05cad",
+ "bytes": 96828,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_GateG003_A_Foliage",
+  "ENV003_GateG003_A_Wood",
+  "ENV003_GateG003_A"
+ ],
+ "materials": [
+  "oak_foliage",
+  "oak_bark"
+ ],
+ "textures_embedded": [
+  {
+   "name": "oak_bark_grain",
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "name": "oak_foliage_palette",
+   "size": [
+    16,
+    8
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_GateG003_A_Foliage": {
+   "triangles": 2420,
+   "vertices": 1962,
+   "materials": [
+    "oak_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_GateG003_A_Wood": {
+   "triangles": 224,
+   "vertices": 206,
+   "materials": [
+    "oak_bark"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 2644,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.054,
+   -0.8163,
+   0.0
+  ],
+  "max": [
+   1.7083,
+   0.6675,
+   1.2755
+  ],
+  "size": [
+   1.7623,
+   1.4838,
+   1.2755
+  ]
+ },
+ "target_bounds_m": [
+  2.0,
+  1.7,
+  1.45
+ ],
+ "pivot": "trunk base at origin (glTF +Y up, Blender +Z up)",
+ "result": "PASS",
+ "fails": []
+}

@@ -23,6 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage gate G003, 7 Dec, answers `277aad4`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g003/` with `G003_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_foliage_gate_g003.py`. G001, G002 and all earlier assets
+  kept.
+- `gate_g003_a.glb` (sha `8352b660...`): same branch, sprays, palette and camera box; 2,644 triangles. Verify
+  PASS; two builds give the same sha256.
+- Changes from G002:
+  - no fixed tiers: roots spread over a raised dome per spray at staggered depth and height, around an off-centre
+    raised crest;
+  - leaves run down-slope and overlap lower roots;
+  - uneven lower edge;
+  - different count, reach, height and lean per spray (30, 18, 12 leaves);
+  - new 35-triangle convex leaf.
+- `g003_comparison.png`: reference crops, G002 and G003 at identical cameras, and a gameplay-size row at 117 px/m.
+- Fable's self-review: does NOT pass.
+  - Raised domes and a broken hem are achieved, but the alternate view reads as artichoke layering.
+  - The three sprays merge into one mass at gameplay size.
+  - Fewer warm highlights; a few loose crest flaps.
+  - Projected about 42k triangles for a 45-spray oak.
+- Proposed G004 (not built): each spray as 3 to 5 small leaf fans at different heights with their own warm top,
+  wider gaps between sprays, mixed leaf cost to fit 35k.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage gate G002, 7 Dec, answers `0ee92f7`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g002/` with `G002_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_foliage_gate_g002.py`. G001 and all earlier assets kept.

@@ -1,0 +1,52 @@
+{
+ "study": "G003",
+ "method": "A",
+ "leaves_per_spray": [
+  30,
+  18,
+  12
+ ],
+ "domes": [
+  {
+   "n": 30,
+   "pmax": 1.6,
+   "raise": 1.85,
+   "apex": 0.28,
+   "lift": [
+    0.2,
+    0.45
+   ]
+  },
+  {
+   "n": 18,
+   "pmax": 1.35,
+   "raise": 2.05,
+   "apex": 0.12,
+   "lift": [
+    0.26,
+    0.52
+   ]
+  },
+  {
+   "n": 12,
+   "pmax": 1.8,
+   "raise": 1.55,
+   "apex": 0.38,
+   "lift": [
+    0.14,
+    0.36
+   ]
+  }
+ ],
+ "backs_up": 0,
+ "back_dark_columns": 3,
+ "seed": 7,
+ "sprays": 3,
+ "leaves": 60,
+ "leaf_tris": 2100,
+ "volume_tris": 320,
+ "twigs": 0,
+ "wood_tris": 224,
+ "foliage_tris": 2420,
+ "total_tris": 2644
+}
