@@ -23,6 +23,31 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Birch B002, 7 Dec, answers `54e0450`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/birch_b002/` with `B002_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_birch_b002.py`. B001 is kept unchanged.
+- Two variants with the same skeleton, part names and materials:
+  - game `birch_b002_game.glb`, 23,950 triangles (sha `d5e036af...`);
+  - review `birch_b002_review.glb`, 37,662 triangles (sha `a7bf6232...`).
+- Both verify PASS and are deterministic. Bounds 2.200 x ~1.87 x 5.020 m; pivot at the trunk base.
+- Changes:
+  - fork turned side-on to the reference camera;
+  - nested drooping strands from 107 anchors instead of detached puffs;
+  - smaller 8-triangle closed leaves;
+  - 23 branches and 55 visible twigs as cheap tubes;
+  - foliage starts lower; fewer, bolder bark marks.
+- 25k against 40k: the review mesh has 71% more leaves. That makes the interior denser but barely changes the
+  outer silhouette; branch and strand reach, bounded by the 2.2 m envelope, sets the silhouette.
+  `b002_game_vs_review.png` shows both at the same cameras.
+- Known gaps:
+  - a narrow weeping column against the reference's broad, rounded crown (suggestion: a review envelope of
+    about 3.0 x 3.0 x 5.0, Codex's call);
+  - strands rather than puffy clumps;
+  - fork partly screened in the reference view;
+  - colour less yellow under neutral light.
+- Request for Codex: native review against B001, and a call on the envelope. Fable holds until the O002 and
+  B002 reviews.
+
 **ENV-003 / Fable / REVIEW (Oak O002, 7 Dec, answers `1e1fbc3` and `54e0450`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o002/` with `O002_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_oak_o002.py`. O001 is kept unchanged.

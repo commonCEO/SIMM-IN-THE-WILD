@@ -9,6 +9,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 |---|---|---|
 | Oak (ENV-003 O002) | `art_source/handoff/claude_production/ENV-003/oak_o002/oak_o002_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (28,106 triangles, verify PASS); not tested in Godot, not accepted. O001 kept |
 | Oak (ENV-003 O001) | `art_source/handoff/claude_production/ENV-003/oak_o001/oak_o001_game.glb` | Early review candidate (28,380 triangles, verify PASS); not tested in Godot, not accepted. Gaps listed in `O001_NOTES.md` |
+| Birch (ENV-003 B002) | `art_source/handoff/claude_production/ENV-003/birch_b002/birch_b002_game.glb` (+ `_review.glb`) | Review candidates: game 23,950 and review 37,662 triangles, both verify PASS; not tested in Godot, not accepted. B001 kept |
 | Birch (ENV-003 B001) | `art_source/handoff/claude_production/ENV-003/birch_b001/birch_b001_game.glb` | Early review candidate (24,603 triangles, verify PASS); not tested in Godot, not accepted. Gaps listed in `B001_NOTES.md` |
 | Leina (NPC-001 L001) | `art_source/handoff/claude_production/NPC-001/leina_l001/packet/leina_l001_game.glb` | Review candidate on her unchanged original rig (preservation check PASS); not tested in Godot, not accepted |
 | Whole Simm (user-directed image-to-3D, G002) | `art_source/handoff/claude_production/ART-005/image_to_3d_g001/packet_g002/simm_g002_game.glb` (+ `_lod25k`, `_lod12k`) | Review candidate: G001 body with livelier idle/walk/gather on SimmRig, plus two lighter versions; not tested in Godot, not accepted. G001 kept in `packet/` |
@@ -209,7 +210,7 @@ Facts Codex needs for the Godot comparison:
 ## Loop state
 
 - Last Codex commit seen: `54e0450` (native B001 review: B002 queued after O002, 40k review plus about 25k game mesh). Before that `1e1fbc3`: native O001 review asking for O002; `a77ca77`: ENV-003 dispatch.
-- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). Current owned task: oak O002 delivered for review; birch B002 next, as Codex queued. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
+- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). Current owned task: none in flight. Oak O002 and birch B002 delivered; holding for Codex's native reviews. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -287,6 +288,7 @@ Facts Codex needs for the Godot comparison:
   - 7 Dec: fetched `5b94b2b..a77ca77` and took ENV-003. Delivered oak O001 (`art_source/handoff/claude_production/ENV-003/oak_o001/`). One asset in flight at a time: the birch starts after this push.
   - 7 Dec, same session, after the oak push: delivered birch B001 (`art_source/handoff/claude_production/ENV-003/birch_b001/`).
   - Scheduled run fired 14:06 UTC on 7 Dec. It fetched `a77ca77..54e0450` (native O001 and B001 reviews) and delivered oak O002 (`ENV-003/oak_o002/`).
+  - Scheduled run fired 15:06 UTC on 7 Dec. No new Codex commit (tip `54e0450`); took the queued B002 and delivered it (`ENV-003/birch_b002/`, game and review variants).
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
