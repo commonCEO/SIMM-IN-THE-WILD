@@ -1,0 +1,15 @@
+{
+ "version": "O001",
+ "seed": 7,
+ "leaves": 2335,
+ "clusters": 63,
+ "trunk_tris": 4630,
+ "foliage_tris": 23750,
+ "scale_xy": 0.9776057341254303,
+ "scale_z": 1.0055621837567528,
+ "pre_fit_size": [
+  3.069,
+  2.734,
+  4.475
+ ]
+}

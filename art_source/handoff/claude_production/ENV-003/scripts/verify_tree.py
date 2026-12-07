@@ -1,0 +1,97 @@
+"""ENV-003 GLB verifier (Fable). Reads the exported GLB twice: raw JSON/binary, then a fresh Blender import.
+
+  blender -b --factory-startup --python-exit-code 1 -P verify_tree.py -- <glb> <manifest.json> <report.json>
+
+manifest.json: {"root": name, "parts": {mesh_node_name: material_name}, "max_tris": int,
+                "target_bounds_m": [x, y, z]}
+Fails (exit 1) on: missing or duplicate named parts, wrong material per part, extra mesh nodes, cameras,
+lights, animations, skins, non-identity root, external image URIs, triangle budget exceeded,
+metallic > 0, or a pivot that is not at the trunk base (min Z outside [-0.05, 0.02]).
+Counts and bounds come from the re-imported GLB, not from the working scene.
+"""
+import bpy, sys, os, json, struct, hashlib
+from mathutils import Vector
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+GLB, MAN, REP = argv[0], argv[1], argv[2]
+man = json.load(open(MAN))
+fails = []
+
+raw = open(GLB, "rb").read()
+sha = hashlib.sha256(raw).hexdigest()
+magic, ver, length = struct.unpack_from("<4sII", raw, 0)
+clen, ctype = struct.unpack_from("<I4s", raw, 12)
+gj = json.loads(raw[20:20 + clen])
+
+nodes = gj.get("nodes", [])
+names = [n.get("name") for n in nodes]
+mesh_nodes = [n for n in nodes if "mesh" in n]
+for k in ("cameras", "animations", "skins"):
+    if gj.get(k):
+        fails.append(f"glb has {k}")
+if gj.get("extensions", {}).get("KHR_lights_punctual"):
+    fails.append("glb has lights")
+for img in gj.get("images", []):
+    if "uri" in img:
+        fails.append(f"external image uri {img['uri']}")
+roots = [nodes[i] for i in gj["scenes"][gj.get("scene", 0)]["nodes"]]
+if len(roots) != 1 or roots[0].get("name") != man["root"]:
+    fails.append(f"scene roots {[r.get('name') for r in roots]} != [{man['root']}]")
+else:
+    r = roots[0]
+    if any(k in r for k in ("matrix", "rotation", "scale")) or any(abs(x) > 1e-9 for x in r.get("translation", [0, 0, 0])):
+        fails.append("root transform is not identity")
+for part, mat in man["parts"].items():
+    c = names.count(part)
+    if c != 1:
+        fails.append(f"part {part} count {c}")
+extra = [n.get("name") for n in mesh_nodes if n.get("name") not in man["parts"]]
+if extra:
+    fails.append(f"unexpected mesh nodes {extra}")
+mats = gj.get("materials", [])
+for n in mesh_nodes:
+    m = gj["meshes"][n["mesh"]]
+    used = sorted({mats[p["material"]]["name"] for p in m["primitives"] if "material" in p})
+    want = man["parts"].get(n.get("name"))
+    if want and used != [want]:
+        fails.append(f"{n.get('name')} materials {used} != [{want}]")
+for m in mats:
+    pbr = m.get("pbrMetallicRoughness", {})
+    if pbr.get("metallicFactor", 1.0) > 0:
+        fails.append(f"material {m['name']} metallic {pbr.get('metallicFactor', 1.0)}")
+
+# fresh import
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=GLB)
+objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+per = {}
+allv = []
+for o in objs:
+    me = o.data
+    me.calc_loop_triangles()
+    vs = [o.matrix_world @ v.co for v in me.vertices]
+    allv += vs
+    per[o.name] = {"triangles": len(me.loop_triangles), "vertices": len(me.vertices),
+                   "materials": [m.name for m in me.materials if m],
+                   "uv_layers": len(me.uv_layers)}
+mn = Vector((min(v.x for v in allv), min(v.y for v in allv), min(v.z for v in allv)))
+mx = Vector((max(v.x for v in allv), max(v.y for v in allv), max(v.z for v in allv)))
+tris = sum(p["triangles"] for p in per.values())
+if tris > man["max_tris"]:
+    fails.append(f"triangles {tris} > {man['max_tris']}")
+if not (-0.05 <= mn.z <= 0.02):
+    fails.append(f"min z {mn.z:.4f} not at ground")
+imgs = [{"name": i.name, "size": list(i.size)} for i in bpy.data.images]
+
+rep = {"glb": os.path.basename(GLB), "sha256": sha, "bytes": len(raw),
+       "generator": gj.get("asset", {}).get("generator"),
+       "nodes": names, "materials": [m["name"] for m in mats], "textures_embedded": imgs,
+       "parts": per, "triangles_total": tris,
+       "bounds_blender_zup_m": {"min": [round(c, 4) for c in mn], "max": [round(c, 4) for c in mx],
+                                "size": [round(c, 4) for c in (mx - mn)]},
+       "target_bounds_m": man.get("target_bounds_m"),
+       "pivot": "trunk base at origin (glTF +Y up, Blender +Z up)",
+       "result": "PASS" if not fails else "FAIL", "fails": fails}
+json.dump(rep, open(REP, "w"), indent=1)
+print("VERIFY", rep["result"], json.dumps(fails))
+sys.exit(1 if fails else 0)

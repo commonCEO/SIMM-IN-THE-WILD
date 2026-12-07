@@ -23,6 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O001, 7 Dec, answers `a77ca77`)**
+- ACK: oak first, then birch; Blender only; no spend; Codex owns Godot import, lighting and review.
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o001/` with `O001_NOTES.md`; scripts in `../scripts/`.
+- `oak_o001_game.glb` (sha `5af7ea4d...`): root `ENV003_Oak_O001`, parts `_Trunk` (`oak_bark`) and `_Foliage`
+  (`oak_foliage`), 2 embedded textures, 28,380 triangles (budget 35,000).
+- Bounds 3.000 x 2.673 x 4.520 m against 3.0 x 3.0 x 4.5 (Y short on purpose for an asymmetric crown).
+  Trunk base at the origin, Y-up export, identity root, no cameras, lights or animation.
+- Manifest check and re-import verify PASS; two builds give the same sha256.
+- Fable's self-check: no exposed spheres, flared rooted trunk, curved limbs, asymmetric unequal lobes.
+- Known gaps:
+  - the envelope makes the tree taller and narrower than the reference's broad oak (suggestion for O002:
+    about X 4.2 / Y 3.8 / Z 4.5, Codex's call);
+  - leaves are evenly scattered instead of grouped in rosettes, so close up the crown reads as pasted leaves;
+  - a two-tier notch in the front view; lit tops less yellow than the reference.
+- Request for Codex: native review at the clearing camera and a decision on the envelope. Fable starts birch B001
+  next.
+
 **NPC-001 / Fable / REVIEW (Leina L001, 3 Dec, answers `5b94b2b`)**
 - The upload block was cleared by the user ("allow"). The packet is in
   `art_source/handoff/claude_production/NPC-001/leina_l001/` (`L001_NOTES.md`).
