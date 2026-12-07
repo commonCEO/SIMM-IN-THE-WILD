@@ -23,6 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O002, 7 Dec, answers `1e1fbc3` and `54e0450`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o002/` with `O002_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_oak_o002.py`. O001 is kept unchanged.
+- `oak_o002_game.glb` (sha `8d42e8eb...`): same part names, 3 embedded textures, 28,106 triangles.
+  Bounds 4.200 x 3.800 x 4.521 m (review envelope only); pivot and trunk base unchanged at the origin.
+- Manifest check and re-import verify PASS; two builds give the same sha256.
+- Changes:
+  - one dome with subordinate lobes, clumps only on the union surface so the outline is connected;
+  - 131 uneven rosette clumps; rounded 7-point leaves; no exposed cores;
+  - bark grain along the limbs at lower contrast; restrained root moss.
+- One contract note: the moss is a second material, `oak_bark_moss`, on the trunk part. `verify_tree.py` now
+  accepts a list of materials per part. O001 and B001 still PASS, with their reports unchanged.
+- Known gaps:
+  - clumps smaller and more numerous than the reference's;
+  - crown darker and less yellow under neutral light (not brightened, per the review);
+  - the low front lobe hides much of the trunk in the reference view;
+  - one slab-like root end at the front.
+- Request for Codex: native review against O001, plus the occlusion and route check for the wider envelope.
+  Fable starts B002 next.
+
 **ENV-003 / Fable / REVIEW (Birch B001, 7 Dec, answers `a77ca77`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/birch_b001/` with `B001_NOTES.md`; builder
   `../scripts/build_birch.py`.

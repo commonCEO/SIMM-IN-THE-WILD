@@ -2,7 +2,7 @@
 
   blender -b --factory-startup --python-exit-code 1 -P verify_tree.py -- <glb> <manifest.json> <report.json>
 
-manifest.json: {"root": name, "parts": {mesh_node_name: material_name}, "max_tris": int,
+manifest.json: {"root": name, "parts": {mesh_node_name: material_name or [material names]}, "max_tris": int,
                 "target_bounds_m": [x, y, z]}
 Fails (exit 1) on: missing or duplicate named parts, wrong material per part, extra mesh nodes, cameras,
 lights, animations, skins, non-identity root, external image URIs, triangle budget exceeded,
@@ -53,8 +53,9 @@ for n in mesh_nodes:
     m = gj["meshes"][n["mesh"]]
     used = sorted({mats[p["material"]]["name"] for p in m["primitives"] if "material" in p})
     want = man["parts"].get(n.get("name"))
-    if want and used != [want]:
-        fails.append(f"{n.get('name')} materials {used} != [{want}]")
+    want_l = sorted(want) if isinstance(want, list) else [want]   # a part may list several materials
+    if want and used != want_l:
+        fails.append(f"{n.get('name')} materials {used} != {want_l}")
 for m in mats:
     pbr = m.get("pbrMetallicRoughness", {})
     if pbr.get("metallicFactor", 1.0) > 0:
@@ -81,7 +82,8 @@ if tris > man["max_tris"]:
     fails.append(f"triangles {tris} > {man['max_tris']}")
 if not (-0.05 <= mn.z <= 0.02):
     fails.append(f"min z {mn.z:.4f} not at ground")
-imgs = [{"name": i.name, "size": list(i.size)} for i in bpy.data.images]
+glb_imgs = {i.get("name") for i in gj.get("images", [])}   # report images stored in the GLB, not importer helpers
+imgs = [{"name": i.name, "size": list(i.size)} for i in bpy.data.images if i.name in glb_imgs]
 
 rep = {"glb": os.path.basename(GLB), "sha256": sha, "bytes": len(raw),
        "generator": gj.get("asset", {}).get("generator"),
