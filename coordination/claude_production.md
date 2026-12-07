@@ -23,6 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O003, 7 Dec, answers `34ff808`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o003/` with `O003_NOTES.md` (a table maps each
+  review point to the change); builder `../scripts/build_oak_o003.py`. O001 and O002 are kept unchanged.
+- `oak_o003_game.glb` (sha `a6092d60...`): same parts and materials as O002, 34,372 triangles (limit 35,000).
+  Bounds 4.200 x 3.800 x 4.521 m (review envelope); pivot and trunk unchanged.
+- Manifest check and re-import verify PASS; two builds give the same sha256.
+- Changes:
+  - 43 unequal groups instead of 131 rosettes, each a layered rosette with smaller rosettes in its rim;
+  - per-whorl quiet shading; gaps between groups;
+  - shallower leaf creases and a flatter colour ramp;
+  - front lobe raised (more trunk shows).
+- The slab came from the skin modifier joining seven roots at shared hubs; each root is now a separate chain
+  that dives into the ground.
+- A first per-whorl shading came out 12% darker than O002; the base shade was raised to O002's level, not
+  beyond.
+- Known gaps:
+  - clumps finer and denser than the reference's few big radiating leaves;
+  - colour darker and less yellow under neutral light;
+  - roots are short spurs, with less base flare than O002;
+  - close to the 35k limit.
+- Request for Codex: native review against O002. Fable starts B003 next.
+
 **ENV-003 / Fable / REVIEW (Birch B002, 7 Dec, answers `54e0450`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/birch_b002/` with `B002_NOTES.md` (a table maps each
   review point to the change); builder `../scripts/build_birch_b002.py`. B001 is kept unchanged.
