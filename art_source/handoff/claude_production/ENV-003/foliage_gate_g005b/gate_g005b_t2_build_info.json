@@ -1,0 +1,10 @@
+{
+ "study": "G005b",
+ "template": "t2",
+ "geometry_sha256": "fc8d00689a864c7a4b77ff0514dd5787877d8a2a9c8b58b18a0658d775e09eaf",
+ "leaves": 10,
+ "leaf_tris_each": 64,
+ "foliage_tris": 640,
+ "total_tris": 640,
+ "leaf_unit_m": 0.3
+}

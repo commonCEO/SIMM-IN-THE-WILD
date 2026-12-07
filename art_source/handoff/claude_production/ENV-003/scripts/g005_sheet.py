@@ -1,6 +1,7 @@
 """ENV-003 foliage gate G005 template sheet (Fable). Run from the repo root:
 
-  python3 g005_sheet.py <renders_dir> <out_png>
+  python3 g005_sheet.py <renders_dir> <out_png>                          (G005: p0, t1, t2, t3 from one folder)
+  python3 g005_sheet.py --rows <out_png> <dir>/<prefix>=<label> ...       (any rows, e.g. G005 t1 beside G005b)
 
 Rows: (1) the approved reference oak crops, resized only, and a 120 px 1:1 reference crop (gameplay size) with a
 3x nearest-neighbour enlargement of the same pixels; then one row per cluster (G004 hand proof p0, templates t1 to
@@ -14,7 +15,13 @@ is not stored on this branch.
 import io, math, subprocess, sys
 from PIL import Image, ImageDraw
 
-rdir, out = sys.argv[1:3]
+if sys.argv[1] == "--rows":
+    out = sys.argv[2]
+    ROWS = [(spec.split("=", 1)[0], spec.split("=", 1)[1]) for spec in sys.argv[3:]]
+else:
+    rdir, out = sys.argv[1:3]
+    ROWS = [(f"{rdir}/g005_{t}", lab) for t, lab in (("p0", "G004 hand proof"), ("t1", "G005 t1 lean-heavy"),
+                                                     ("t2", "G005 t2 tall back-leaning"), ("t3", "G005 t3 low wide"))]
 raw = subprocess.run(["git", "cat-file", "-p",
                       "origin/codex/simm-art-handoff:art_source/handoff/claude_simm/APPROVED_REFERENCE.png"],
                      check=True, capture_output=True).stdout
@@ -28,8 +35,6 @@ render_ppm = 900 / (2 * dist * math.tan(half))
 REF_PPM = 117.0
 k = REF_PPM / render_ppm
 T, H, G = 360, 24, 120
-ROWS = [("p0", "G004 hand proof"), ("t1", "G005 t1 lean-heavy"), ("t2", "G005 t2 tall back-leaning"),
-        ("t3", "G005 t3 low wide")]
 
 
 def game(im):
@@ -50,11 +55,13 @@ tiles = [[("reference oak crop (resized)", ref.crop((1220, 0, 1720, 400)).resize
           ("reference oak crop (resized)", ref.crop((0, 100, 520, 700)).resize((T * 520 // 600, T))),
           ("reference 1:1, 120 px (gameplay size)", boxed(r1)),
           ("same reference pixels, 3x", r1.resize((T, T), Image.NEAREST))]]
-for tid, lab in ROWS:
+for pre, lab in ROWS:
+    base = pre.rsplit("/", 1)[-1]
+    tid = base if sys.argv[1] == "--rows" else base.split("_", 1)[1]   # short id on the G005 sheet
     row = []
     for mode, view in (("clay", "ref"), ("clay", "alt"), ("color", "ref"), ("color", "alt")):
-        row.append((f"{lab}: {mode} {view}", Image.open(f"{rdir}/g005_{tid}_{mode}_{view}.png").convert("RGB")))
-    g = game(Image.open(f"{rdir}/g005_{tid}_color_ref.png").convert("RGB"))
+        row.append((f"{lab}: {mode} {view}", Image.open(f"{pre}_{mode}_{view}.png").convert("RGB")))
+    g = game(Image.open(f"{pre}_color_ref.png").convert("RGB"))
     row.append((f"{tid} colour ref at 117 px/m, 1:1", boxed(g)))
     row.append((f"{tid} same pixels, 3x", g.resize((T, T), Image.NEAREST)))
     tiles.append(row)

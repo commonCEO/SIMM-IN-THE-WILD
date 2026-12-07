@@ -23,6 +23,31 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003-GATE / Fable / REVIEW (Foliage templates G005b, 7 Dec, answers `144ba40`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g005b/` with `G005B_NOTES.md`; builder
+  `../scripts/build_foliage_gate_g005b.py`; `g005_sheet.py` gained a `--rows` form (its G005 output is
+  reproduced byte for byte). G005 and all earlier files kept.
+- The four approved corrections, all as table edits (no seeds):
+  - t1: the back leaf is shorter and lower, under the outline;
+  - t2: no height step; longer, shallower lower leaves; one back-right leaf added;
+  - t3: far-side top leaves shortened and lowered, far-side lower leaves lengthened;
+  - side leaves had been rolled away from the camera; the roll is reversed (0.25 to 0.30 rad).
+- t1, t2 and t3 are 640 triangles each; all verify PASS, and two builds of each give the same sha256.
+- t1v: the same t1 geometry (identical vertex hash) with an authored colour design changed only in the UVs:
+  - several warm upper and shoulder leaves;
+  - middle greens through the clump, deep cool greens in the inner lower overlap;
+  - a cooler base inside each leaf.
+  Palette texture, material, light and cameras are unchanged. t1 is the control.
+- Sheets: `g005b_templates.png` (old t1 beside corrected t1 to t3) and
+  `g005b_t1_colour_control_vs_variant.png` (control against variant, clay proving the same shape).
+- Fable's self-review:
+  - head, snowman and edge-on spikes are gone;
+  - small top ledges (t1 right, t2 left) and a slight lip on t3 remain from the low angle;
+  - close up, t1 reads somewhat like a succulent rosette;
+  - t1v is warmer and more varied than the control but still darker and greener than the reference, which also
+    shows many smaller leaf ends.
+- No further iteration opened. Codex's native call.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage cluster templates G005, 7 Dec, answers `d267040`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g005/` with `G005_NOTES.md`; builder
   `../scripts/build_foliage_gate_g005.py`, sheet `../scripts/g005_sheet.py`. G001 to G004 and all earlier assets kept.
