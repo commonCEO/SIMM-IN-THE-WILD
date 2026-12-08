@@ -1,7 +1,8 @@
 """ENV-003 neutral review renders (Fable). Renders the GLB as exported, not the working scene.
 
-  blender -b --factory-startup --python-exit-code 1 -P render_tree.py -- <glb> <out_dir> <prefix> [res] [samples] [box]
+  blender -b --factory-startup --python-exit-code 1 -P render_tree.py -- <glb> <out_dir> <prefix> [res] [samples] [box] [views]
 
+views (optional, added for T001): "name:az:el;name:az:el" replaces the three default views below.
 box (optional, added for B003): "x0,y0,z0,x1,y1,z1" in Blender metres. Frames the cameras on this fixed box instead
 of the model's own bounds, so two models rendered with the same box share exactly the same cameras.
 
@@ -75,6 +76,8 @@ sc.camera = cam
 fov = 2 * math.atan(18 / 50)
 
 VIEWS = {"front": (-90, 8), "ref": (-90, 42), "alt": (40, 22)}
+if len(argv) > 6:   # optional views "name:az:el;..." (added for tent T001: a reference-matched 3/4 angle)
+    VIEWS = {n: (float(a_), float(e_)) for n, a_, e_ in (v.split(":") for v in argv[6].split(";"))}
 for view, (az, el) in VIEWS.items():
     a, e = math.radians(az), math.radians(el)
     d = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))

@@ -96,7 +96,7 @@ def wood_maps():
     H = Wd = TEX
     v = (np.arange(H)[:, None] + 0.5) / H * np.ones((1, Wd))
     u = (np.arange(Wd)[None, :] + 0.5) / Wd * np.ones((H, 1))
-    light, mid, dark = hexrgb("DDAA70"), hexrgb("C99659"), hexrgb("AD7B47")   # W003: honey, now stored as written
+    light, mid, dark = hexrgb("D9A066"), hexrgb("C48A4E"), hexrgb("A8703C")   # W003: honey, now stored as written
     # long grain: warped stripes (growth rings cut along the board), fine pores, slow tone drift
     warp = 0.030 * (vnoise((H, Wd), (6, 3), 11) - 0.5) + 0.012 * np.sin(u * 2 * math.pi * 1.0 + v * 9.0)
     ring = (v * 30.0 + warp * 30.0 + 0.8 * vnoise((H, Wd), (24, 2), 12)) % 1.0
@@ -686,6 +686,9 @@ objs = []
 for pname in ("Top", "Frame", "Tray", "Tools", "Vise", "Cup", "Cloth"):
     bm, mats = PARTS[pname]
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    for v in bm.verts:              # grounded pivot: leg-foot surface noise must not dip below the floor plane
+        if v.co.z < 0.0:
+            v.co.z = 0.0
     me = bpy.data.meshes.new(f"workbench_{pname.lower()}")
     bm.to_mesh(me)
     bm.free()

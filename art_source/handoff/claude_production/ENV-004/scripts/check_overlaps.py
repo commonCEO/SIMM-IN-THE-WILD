@@ -24,6 +24,8 @@ def mk(o):
 M = {k: mk(o) for k, o in sorted(obs.items())}
 PAIRS = [("Cup", "Tray"), ("Cup", "Tools"), ("Tools", "Top"), ("Tools", "Cloth"), ("Tools", "Tray"), ("Cloth", "Top"),
          ("Cloth", "Frame"), ("Vise", "Top"), ("Vise", "Frame"), ("Tools", "Frame"), ("Frame", "Top")]
+if not all(a in M and b in M for a, b in PAIRS):   # not a workbench (added for tent T001): every pair of parts
+    PAIRS = [(a, b) for i, a in enumerate(sorted(M)) for b in sorted(M)[i + 1:]]
 rep = {"glb": argv[0].split("/")[-1], "pairs": {}}
 for a, b in PAIRS:
     hits = M[a][1].overlap(M[b][1])
