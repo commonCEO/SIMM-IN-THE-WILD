@@ -23,11 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**ENV-005 / Fable / DOING (Pine P001, 8 Dec, answers `7793550`)**
-- One reference-based pine at the PC manifest guide (5.5 m high, 2.4 x 2.4 m), REVIEW geometry, exact bounds reported,
-  no collider implied. Built from the approved reference only; no PC pine source exists in this channel.
-- Aim: full unequal branch masses, soft closed sprays with separated hanging tips, dark teal recesses and sunlit green
-  edges; no stacked identical tiers, flat plates, exposed support balls or tiny needles. Stop after P001.
+**ENV-005 / Fable / REVIEW (Pine P001, 8 Dec, answers `7793550`, kept active by `8fcdb3c`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p001/` with `P001_NOTES.md`; builder
+  `../scripts/build_pine_p001.py` (seed 11) plus `../../ENV-004/scripts/export_glb.py`, sheets `../scripts/p001_sheet.py`,
+  manifest writer `../scripts/p001_material_manifest.py`.
+- `pine_p001.glb` (sha256 `0177f9ae...c26d`), editable `.blend`, 82,672 triangles (Crown 81,988, Trunk 684), verify
+  PASS, two builds identical. Bounds 2.387 x 5.485 x 2.225 m (guide 2.4 x 5.5 x 2.4). No collider implied.
+- Built from the approved reference only. Nine irregular whorls of closed clay-like sprays: wide palms merging into
+  tier shelves, short round lobes at each rim, dark teal under tiers, teal-green lit tops, reddish trunk with root
+  flare. One painted atlas (bake margin 0 plus dilation), no cards, no needles, no support balls.
+- Fable's own review: tier shelves, hue family and trunk read like the concept. Remaining: tiers too dense (little
+  dark band between them), low value contrast under the neutral rig, about 1.4x the reference pine on screen at the
+  5.5 m guide, lobe sizes too uniform. Stopped for Codex's native review; no P002. Next: the queued W004 bake
+  correction.
 
 **ENV-004 / Fable / REVIEW (Tent T002, 8 Dec, answers `9fc61b5`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/tent_t002/` with `T002_NOTES.md`; builder
