@@ -8,7 +8,7 @@ Changed, from Codex's native E025 review:
    lowest masses so the trunk base stays visible, varied per bough), is thick near the trunk to hide the trunk neck, and is wide enough that neighbours overlap irregularly.
    Short filler boughs between masses cover the trunk at the low view.
 2. Lobes: three or four groups round each rim, one to three lobes per group, unequal length (0.16 to 0.32 of the
-   reach, times a group scale of 0.75 to 1.25) and girth; sometimes one separated longer tip hangs below; one or two
+   reach, times a group scale of 0.75 to 1.25, at most 0.26 m long) and girth; sometimes one separated longer tip hangs below; one or two
    lumps on top. No rows of same-size ovals.
 3. Colour: richer green lit tops (#5E9F55) and deeper teal recesses (#0F2F2A), tips slightly darker and more saturated,
    foliage specular 0.30 to 0.18 and roughness 0.70 to 0.80. No global darkening, no noise.
@@ -39,8 +39,8 @@ scene.unit_settings.system = "METRIC"
 
 # ---------------------------------------------------------------- dimensions (metres)
 HEIGHT = 5.50        # leader tip
-R_BASE = 1.20        # crown radius at the lowest primary mass (tip reach)
-R_TOP = 0.30
+R_BASE = 1.06        # crown radius at the lowest primary mass (tip reach; P002 keeps the 2.4 m envelope)
+R_TOP = 0.36
 TRUNK_R0 = 0.17      # trunk radius just above the flare
 TRUNK_TOP = 4.75
 
@@ -412,11 +412,11 @@ def bough(base, az, L, seed, droop, n_groups, top_lumps, filler=False):
         for li in range(n_l):
             a = ac + math.radians((li - (n_l - 1) / 2) * sr.uniform(9, 15))
             c = min(1.0, abs(a) / span)
-            lobe(a, PR * sr.uniform(0.80, 0.92) - 0.10 * c, L * sr.uniform(0.16, 0.32) * gs * (1 - 0.25 * c),
-                 max(0.036, L * sr.uniform(0.085, 0.135)) * gs ** 0.5, sr.uniform(0.25, 0.45), 0.0, fs)
+            lobe(a, PR * sr.uniform(0.80, 0.92) - 0.10 * c, min(0.26, L * sr.uniform(0.16, 0.30) * gs * (1 - 0.25 * c)),
+                 min(0.11, max(0.036, L * sr.uniform(0.085, 0.135))) * gs ** 0.5, sr.uniform(0.25, 0.45), 0.0, fs)
             fs += 1
     if not filler and sr.random() < 0.40:          # an occasional separated hanging tip
-        lobe(sr.uniform(-0.6, 0.6) * span, PR * 0.88, L * sr.uniform(0.28, 0.36), max(0.036, L * 0.11),
+        lobe(sr.uniform(-0.6, 0.6) * span, PR * 0.88, min(0.30, L * sr.uniform(0.28, 0.36)), max(0.036, min(0.10, L * 0.11)),
              sr.uniform(0.40, 0.58), 0.0, fs)
         fs += 1
     for _ in range(top_lumps):                      # lumps lying on the palm's upper surface
@@ -433,14 +433,14 @@ sid = 1000
 for i, h in enumerate(whorls):
     f = (h - whorls[0]) / (whorls[-1] - whorls[0])
     R = (R_TOP + (R_BASE - R_TOP) * (1 - f) ** 0.9) * rng.uniform(0.90, 1.10)   # unequal tier widths
-    n = max(5, round(8 - 3 * f + rng.uniform(-0.5, 0.5)))
+    n = max(6, round(8 - 2 * f + rng.uniform(-0.5, 0.5)))
     tdroop = rng.uniform(0.42, 0.62) * (0.68 + 0.32 * min(1.0, f * 2.5))   # lowest masses droop less: trunk base stays visible
     az0 += GOLD
     for j in range(n):
         az = az0 + 2 * math.pi * j / n + math.radians(rng.uniform(-18, 18))
         hh = h + rng.uniform(-0.10, 0.10)
         tr = trunk_r(hh)
-        Lr = (R - tr) / 0.95 * rng.uniform(0.78, 1.12)
+        Lr = (R - tr) / 0.95 * rng.uniform(0.80, 1.04)
         base = trunk_axis(hh) + Vector((math.cos(az), math.sin(az), 0)) * (tr * 0.6)
         bough(base, az, Lr, sid, tdroop * rng.uniform(0.85, 1.15), 4 if Lr > 0.55 else 3, 2 if Lr > 0.5 else 1)
         sid += 1
