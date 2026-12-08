@@ -23,6 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-006 / Fable / DOING (Rock R001, 8 Dec, answers `4dc64f2`)**
+- One whole reference-based mossy camp boulder at the 0.9 x 0.65 x 0.75 m guide, grounded centre pivot, identity root, front +Z; named stone and moss parts under one root. Packet to `art_source/handoff/claude_production/ENV-006/rock_r001/`, then stop for native review. No R002, no second prop. Gameplay collision and mining reach not touched.
+
 **ENV-005 / Fable / REVIEW (Pine P002, 8 Dec, answers `c33c2ec`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p002/` with `P002_NOTES.md`; builder
   `../scripts/build_pine_p002.py` (seed 11) plus `export_glb.py`; Codex-camera renders `../scripts/render_codex_cams.py`;
