@@ -46,7 +46,9 @@ asset); this note is the correction. W003 and T001 write sRGB values straight in
 | `w003_reference_compare.png` | Reference crop and the concept-light demo, then W002 colour, W003 colour and W003 clay at the ref and alt views. |
 | `w003_gameplay_scale.png` | Reference crop at 1:1 beside W002 and W003 at about 174 px/m, then all three at 2x nearest. |
 
-Scripts (`../scripts/`): `build_workbench_w003.py <out_dir> [seed]` (seed 3; two builds gave the same GLB sha256),
+Scripts (`../scripts/`): `build_workbench_w003.py <out_dir> [seed]` (seed 3) then `export_glb.py` on one thread (`-t 1`)
+for the delivery GLB; two full builds gave the same GLB sha256 (multi-threaded tangent export alone varied in the
+last bit of 251 frame tangents, so the export step is single-threaded),
 `verify_prop.py` and `check_overlaps.py` (unchanged checks; the overlap script now also handles non-bench parts),
 `w003_sheet.py <w002_dir> <w003_dir> <out_dir>` (reads the approved reference with `git cat-file`, stores nothing),
 `look_demo.py`. Renders: `../../ENV-003/scripts/render_tree.py` (defaults unchanged; an optional views argument was

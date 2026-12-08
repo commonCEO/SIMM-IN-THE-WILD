@@ -49,7 +49,8 @@ collider is derived or implied; Codex fits the visual to the existing tent stati
 | `t001_reference_compare.png` | Reference tent crop and the look demo, then colour and clay at the three views. |
 | `t001_gameplay_scale.png` | Reference tent crop at 1:1 beside T001 at about 174 px/m, then both at 2x nearest. |
 
-Scripts (`../scripts/`): `build_tent_t001.py <out_dir> [seed]` (seed 5), `verify_prop.py`, `check_overlaps.py`,
+Scripts (`../scripts/`): `build_tent_t001.py <out_dir> [seed]` (seed 5) then `export_glb.py` on one thread (`-t 1`) for
+the delivery GLB; two full builds gave the same GLB sha256, `verify_prop.py`, `check_overlaps.py`,
 `t001_sheet.py <t001_dir> <out_dir>` (reads the approved reference with `git cat-file`, stores nothing),
 `look_demo.py`. Renders: `../../ENV-003/scripts/render_tree.py` with the new optional views argument
 `"ref:-68:40;alt:40:22;front:-90:8"` (its defaults are unchanged).
