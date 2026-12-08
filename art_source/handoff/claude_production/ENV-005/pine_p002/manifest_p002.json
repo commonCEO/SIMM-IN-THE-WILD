@@ -1,0 +1,10 @@
+{
+ "root": "ENV005_Pine_P002",
+ "parts": {
+  "ENV005_Pine_P002_Trunk": "pine_bark",
+  "ENV005_Pine_P002_Crown": "pine_foliage"
+ },
+ "max_tris": 85000,
+ "target_bounds_m": [2.4, 5.5, 2.4],
+ "metallic_ok": []
+}
