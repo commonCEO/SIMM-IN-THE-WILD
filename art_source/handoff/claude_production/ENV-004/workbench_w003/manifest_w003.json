@@ -1,0 +1,15 @@
+{
+ "root": "ENV004_Workbench_W003",
+ "parts": {
+  "ENV004_Workbench_W003_Top": "workbench_wood",
+  "ENV004_Workbench_W003_Frame": "workbench_wood",
+  "ENV004_Workbench_W003_Tray": "workbench_wood",
+  "ENV004_Workbench_W003_Tools": ["workbench_wood", "workbench_metal"],
+  "ENV004_Workbench_W003_Vise": "workbench_metal",
+  "ENV004_Workbench_W003_Cup": "workbench_metal",
+  "ENV004_Workbench_W003_Cloth": "workbench_cloth"
+ },
+ "max_tris": 70000,
+ "target_bounds_m": [1.25, 0.9, 0.9],
+ "metallic_ok": ["workbench_metal"]
+}

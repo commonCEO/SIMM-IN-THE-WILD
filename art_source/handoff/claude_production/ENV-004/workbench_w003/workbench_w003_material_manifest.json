@@ -1,0 +1,85 @@
+{
+ "asset": "workbench_w003.glb",
+ "sha256": "4861a30cc128da5d0a81b980897df3c65954d2907f102ed18facafe35f4c3a78",
+ "bytes": 6004064,
+ "images": {
+  "workbench_w003_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of every material"
+  },
+  "workbench_w003_normal": {
+   "size": [
+    1024,
+    1024
+   ],
+   "colorspace": "Non-Color",
+   "use": "normalTexture of every material",
+   "convention": "tangent space, OpenGL +Y (glTF)"
+  }
+ },
+ "materials": {
+  "workbench_wood": {
+   "parts": [
+    "ENV004_Workbench_W003_Top",
+    "ENV004_Workbench_W003_Frame",
+    "ENV004_Workbench_W003_Tray",
+    "ENV004_Workbench_W003_Tools (handles)"
+   ],
+   "baseColorTexture": "workbench_w003_albedo",
+   "normalTexture": "workbench_w003_normal",
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "specular_blender": 0.2,
+   "source_palette_srgb": {
+    "light": "#D9A066",
+    "mid": "#C48A4E",
+    "dark": "#A8703C"
+   },
+   "paint": "warm cavity tint (0.78, 0.58, 0.44), floor 0.50, edge 0.40 towards (1.00, 0.80, 0.52), top +0.10, underside -0.16"
+  },
+  "workbench_metal": {
+   "parts": [
+    "ENV004_Workbench_W003_Tools (heads, blades, wrench, nail, ore)",
+    "ENV004_Workbench_W003_Vise",
+    "ENV004_Workbench_W003_Cup"
+   ],
+   "baseColorTexture": "workbench_w003_albedo",
+   "normalTexture": "workbench_w003_normal",
+   "metallic": 0.35,
+   "roughness": 0.55,
+   "specular_blender": 0.35,
+   "source_base_srgb": "#9AA0A7",
+   "paint": "cool cavity tint (0.62, 0.66, 0.76), floor 0.52, edge 0.50 towards (0.92, 0.93, 0.92), top +0.08, underside -0.14"
+  },
+  "workbench_cloth": {
+   "parts": [
+    "ENV004_Workbench_W003_Cloth (linen drape and parchment pad)"
+   ],
+   "baseColorTexture": "workbench_w003_albedo",
+   "normalTexture": "workbench_w003_normal",
+   "metallic": 0.0,
+   "roughness": 0.95,
+   "specular_blender": 0.12,
+   "source_srgb": {
+    "linen": "#EFE8D8",
+    "parchment": "#D9C29A"
+   },
+   "paint": "soft cavity tint (0.86, 0.78, 0.68), floor 0.62, edge 0.20, top +0.06, underside -0.10"
+  }
+ },
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over all parts; Cycles bakes of this model only: DIFFUSE colour (metallic 0), AO short range 0.12 m (160 samples), object-space normal, curvature (pointiness), height; composed in numpy per material (cavity tint and floor, worn-edge highlight, top lift, underside drop, slight darkening towards the ground), box-softened masks; stored as sRGB bytes exactly as computed. Tangent-space normal baked from the source normal maps (OpenGL +Y, glTF). No light direction or cast shadow painted in.",
+ "glb_material_names": [
+  "workbench_cloth",
+  "workbench_metal",
+  "workbench_wood"
+ ],
+ "glb_image_names": [
+  "workbench_w003_normal",
+  "workbench_w003_albedo"
+ ],
+ "w001_w002_encoding_note": "W001 and W002 linearised their sRGB palettes before writing 8-bit images, so their stored albedo is darker and more saturated than their manifests state (W002 wood mean about (163, 111, 60) against a stated palette near (217, 183, 138)). Their GLBs are unchanged; W003 stores sRGB as given."
+}
