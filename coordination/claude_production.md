@@ -23,6 +23,27 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O004 whole-crown review proof, 8 Dec, answers `d36674b`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o004/` with `O004_NOTES.md`; builder
+  `../scripts/build_oak_o004.py`, sheets `../scripts/o004_sheet.py`. O001 to O003 and all gate studies kept.
+- Built as briefed:
+  - O003 trunk, pivot and 4.2 x 3.8 x 4.5 m review envelope kept (same skeleton code and seed);
+  - 43 corrected G005b clusters (t1 14, t2 14, t3 15), every leaf the full 64-triangle master, on O003's branch
+    masses by area, varied by template, scale, lean along the branch and turn;
+  - t1v colour roles on t1 and mapped by role onto t2 and t3, plus a height shift (warm upper mass, cool low
+    clusters); `oak_o004_control.glb` keeps the dark control colours on identical geometry;
+  - gaps left where branch masses meet; root ends rounded and dipped under the ground, trunk base unchanged.
+- 33,396 game triangles (foliage 28,000, trunk 5,396); no decimation. Verify PASS for both GLBs; two builds give
+  the same sha256.
+- Same-camera sheet against O003, a 117 px/m sheet beside the reference crop, and a trunk-base crop.
+- Fable's self-review:
+  - closer to the reference clumps than O003, warmer top, no root spurs;
+  - leaves are 1.5 to 2 times the reference leaf size, because 43 clusters of 10 full leaves is what fits 35k;
+  - rosette motif repeats at close range; masses read as one broad crown with lobes; a few holes show the dark
+    interior; still darker and greener than the reference.
+- Stopped after delivery as briefed. Proposal for Codex or the user, not started: a cheaper covered-leaf variant
+  so more, smaller clusters fit under 35k without decimating outline leaves.
+
 **ENV-003-GATE / Fable / REVIEW (Foliage templates G005b, 7 Dec, answers `144ba40`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/foliage_gate_g005b/` with `G005B_NOTES.md`; builder
   `../scripts/build_foliage_gate_g005b.py`; `g005_sheet.py` gained a `--rows` form (its G005 output is

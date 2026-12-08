@@ -1,0 +1,84 @@
+{
+ "glb": "oak_o004_game.glb",
+ "sha256": "84573f1bb036c2e3e125f249506c7b3162fc7e526955c4302273bd86b9e1451f",
+ "bytes": 1055556,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_Oak_O004_Foliage",
+  "ENV003_Oak_O004_Trunk",
+  "ENV003_Oak_O004"
+ ],
+ "materials": [
+  "oak_foliage",
+  "oak_bark",
+  "oak_bark_moss"
+ ],
+ "textures_embedded": [
+  {
+   "name": "oak_bark_grain",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "name": "oak_bark_moss",
+   "size": [
+    128,
+    128
+   ]
+  },
+  {
+   "name": "oak_foliage_palette",
+   "size": [
+    16,
+    8
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_Oak_O004_Foliage": {
+   "triangles": 28000,
+   "vertices": 21752,
+   "materials": [
+    "oak_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Oak_O004_Trunk": {
+   "triangles": 5396,
+   "vertices": 3719,
+   "materials": [
+    "oak_bark",
+    "oak_bark_moss"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 33396,
+ "bounds_blender_zup_m": {
+  "min": [
+   -2.0088,
+   -1.6802,
+   -0.0209
+  ],
+  "max": [
+   2.1912,
+   2.1198,
+   4.5
+  ],
+  "size": [
+   4.2,
+   3.8,
+   4.5209
+  ]
+ },
+ "target_bounds_m": [
+  4.2,
+  3.8,
+  4.5
+ ],
+ "pivot": "trunk base at origin (glTF +Y up, Blender +Z up)",
+ "result": "PASS",
+ "fails": []
+}
