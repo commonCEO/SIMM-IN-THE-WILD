@@ -23,6 +23,31 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O005 review mesh + game variant, 8 Dec, answers `2043d06`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o005/` with `O005_NOTES.md`; builder
+  `../scripts/build_oak_o005.py`, sheets `../scripts/o005_sheet.py`. O001 to O004 and all gate studies kept.
+- One authored crown, two meshes:
+  - REVIEW `oak_o005_review.glb`, 73,074 triangles: every outer leaf a full 64-triangle master;
+  - game `oak_o005_game.glb`, 34,998 triangles.
+- O004 trunk, pivot and fit factors held (not refitted). The crown is 4.06 x 3.78 x 4.46 m, a little inside O004's
+  4.2 x 3.8 x 4.52.
+- 37 authored clumps from five recipes, each two or three DIFFERENT G005b templates (20 to 30 leaf ends per clump,
+  leaves about 0.6 of O004's). 960 outer leaves, against O004's 430. O004 colour roles held.
+- Core holes measured with a flat ID render: smaller interior volumes plus a 297-leaf inner layer in shadow greens
+  (20-triangle leaves in both meshes, stated). Smooth interior pixels in the reference view went from 27.9% (first
+  arrangement) to 9.5%.
+- Game rule, budget-driven:
+  - leaves under 2 px in all five views are removed (124);
+  - the rest become 20-triangle leaves, except 151 of 390 silhouette leaves, which keep the master.
+  This loses visible leaf shape and is reported as such; the review mesh is the one to judge.
+- Both verify PASS; two builds give the same sha256 for both GLBs. Same-camera sheet against O004, 117 px/m
+  sheet, and tier maps for the reference and alternate views.
+- Fable's self-review:
+  - leaf scale much closer to the reference;
+  - reads busier and darker than the reference, with weaker per-clump light and dark;
+  - holes remain on the upper dome; one outline lump at the top right; masses still read as one broad crown.
+- Stopped after delivery as briefed.
+
 **ENV-003 / Fable / REVIEW (Oak O004 whole-crown review proof, 8 Dec, answers `d36674b`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o004/` with `O004_NOTES.md`; builder
   `../scripts/build_oak_o004.py`, sheets `../scripts/o004_sheet.py`. O001 to O003 and all gate studies kept.

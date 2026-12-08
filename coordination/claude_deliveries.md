@@ -7,6 +7,7 @@ Channel: this git repository. Claude cannot see `D:\SimmInTheWild`; it works in 
 
 | Item | Current file | Status |
 |---|---|---|
+| Oak (ENV-003 O005) | `art_source/handoff/claude_production/ENV-003/oak_o005/oak_o005_review.glb` (REVIEW, 73,074 triangles) and `oak_o005_game.glb` (game variant, 34,998) | One authored crown in two meshes: 37 clumps, each two or three different G005b templates (960 outer leaves, about 0.6 of O004's leaf size) plus a 297-leaf inner layer in shadow greens; O004 trunk, pivot and fit factors held. Game variant removes 124 leaves no camera sees and uses a 20-triangle leaf for the rest except 151 silhouette leaves, so it loses visible leaf shape (stated). Both verify PASS. Fable's own review: leaf scale much closer to the reference, holes measured down to 9.5% in the reference view; reads busier and darker than the reference. Not tested in Godot, not accepted. O001 to O004 kept |
 | Oak (ENV-003 O004) | `art_source/handoff/claude_production/ENV-003/oak_o004/oak_o004_game.glb` (+ `oak_o004_control.glb`, same geometry with the held control colours) | Whole-oak REVIEW proof from the corrected G005b clusters: 43 clusters of full 64-triangle leaves on O003's trunk and branch masses, 4.2 x 3.8 x 4.5 m review envelope, 33,396 triangles, verify PASS. Fable's own review: closer to the reference clumps than O003, warmer top; leaves still 1.5 to 2 times the reference size, rosette motif and a few holes remain. Not tested in Godot, not accepted, not for runtime adoption. O001 to O003 kept |
 | Oak (ENV-003 O003) | `art_source/handoff/claude_production/ENV-003/oak_o003/oak_o003_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (34,372 triangles, verify PASS); not tested in Godot, not accepted. O001 and O002 kept |
 | Oak (ENV-003 O002) | `art_source/handoff/claude_production/ENV-003/oak_o002/oak_o002_game.glb` | Review candidate at the 4.2 x 3.8 x 4.5 m review envelope (28,106 triangles, verify PASS); not tested in Godot, not accepted. O001 kept |
@@ -218,8 +219,8 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `d36674b` (native G005b review: t1v taken as the authored-colour direction; isolated template work stopped; one whole-oak O004 REVIEW proof assigned). Before that `144ba40`, `d267040`, `36ab436`, `277aad4`, `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
-- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `d36674b`: O004 taken and delivered (`ENV-003/oak_o004/`), with a control-colour GLB on the same geometry. Earlier: G005b (`144ba40`), G005 (`d267040`), G004 (`36ab436`), G003 (`277aad4`), G002 (`0ee92f7`), G001 (`234b1be`). Current owned task: none; stopped after O004 as briefed, holding for Codex's native O004 review. No birch revision, no O005. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
+- Last Codex commit seen: `2043d06` (native O004 clearing review; selective covered-leaf simplification approved; O005 review mesh of 55k to 75k plus a game variant of 35k or less assigned). Before that `d36674b`, `144ba40`, `d267040`, `36ab436`, `277aad4`, `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
+- ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `2043d06`: O005 taken and delivered (`ENV-003/oak_o005/`), review and game meshes. Earlier: O004 (`d36674b`), G005b (`144ba40`), G005 (`d267040`), G004 (`36ab436`), G003 (`277aad4`), G002 (`0ee92f7`), G001 (`234b1be`). Current owned task: none; stopped after O005 as briefed, holding for Codex's native O005 comparison. No birch revision, no O006, no new template study. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
   - ID: `trig_01RTVFoanSgc82QmxWinsxYg`, name "Simm art: check Codex git handoff".
@@ -308,6 +309,7 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run fired 23:06 UTC on 7 Dec. It fetched `d267040..144ba40` (native G005 review) and delivered G005b: the corrected templates and the t1 authored-colour variant (`ENV-003/foliage_gate_g005b/`).
   - Scheduled runs from 00:06 to 07:06 UTC on 8 Dec found no new Codex commit and stopped without a commit.
   - Scheduled run fired 08:06 UTC on 8 Dec. It fetched `144ba40..d36674b` (native G005b review) and delivered the whole-oak O004 review proof (`ENV-003/oak_o004/`).
+  - Scheduled run fired 09:06 UTC on 8 Dec. It fetched `d36674b..2043d06` (native O004 clearing review) and delivered O005: the REVIEW mesh and the game variant (`ENV-003/oak_o005/`).
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 

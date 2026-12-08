@@ -1,0 +1,370 @@
+{
+ "version": "O005",
+ "seed": 7,
+ "clumps": 37,
+ "clumps_by_recipe": {
+  "k1": 7,
+  "k2": 7,
+  "k3": 7,
+  "k4": 8,
+  "k5": 8
+ },
+ "template_instances": {
+  "t2": 29,
+  "t1": 37,
+  "t3": 30
+ },
+ "leaves": 1257,
+ "outer_leaves": 960,
+ "inner_leaves": 297,
+ "moss_faces": 44,
+ "review": {
+  "geometry_sha256": "5791ad6935935fb50c1e7eeaf7e0d093462236cc4c81441e49607909595896dc",
+  "trunk_tris": 5214,
+  "foliage_tris": 67860,
+  "total_tris": 73074
+ },
+ "game": {
+  "geometry_sha256": "7129fcb828bfde0d6de98c473b74bc35e6f48661ff53ea8543fec2b4219f23b2",
+  "trunk_tris": 5214,
+  "foliage_tris": 29784,
+  "total_tris": 34998,
+  "leaf_lods": {
+   "full": 151,
+   "mid": 982,
+   "low": 0,
+   "removed": 124
+  },
+  "rule": {
+   "covered_leaves": "removed",
+   "inner_leaves": "mid",
+   "outer_leaves_full": 151,
+   "outer_leaves_mid": 739,
+   "silhouette_leaves_full": 151,
+   "silhouette_leaves_total": 390,
+   "priority": "silhouette in ref/alt/front first, then largest pixel size in those views",
+   "smallest_full_leaf_px": 170
+  }
+ },
+ "lod_tris": {
+  "full": 64,
+  "mid": 20,
+  "low": 12
+ },
+ "core_tris": 480,
+ "fit_xyz_held_from_O004": [
+  1.0361124308834972,
+  1.0482016816626272,
+  1.046061268710021
+ ],
+ "pre_fit_size": [
+  3.916,
+  3.61,
+  4.248
+ ],
+ "visibility": {
+  "views": {
+   "front": [
+    -90,
+    8
+   ],
+   "ref": [
+    -90,
+    42
+   ],
+   "alt": [
+    40,
+    22
+   ],
+   "ref_l": [
+    -60,
+    42
+   ],
+   "ref_r": [
+    -120,
+    42
+   ]
+  },
+  "resolution": 900,
+  "box": [
+   -2.2,
+   -1.8,
+   -0.05,
+   2.2,
+   2.2,
+   4.6
+  ],
+  "min_px": 2,
+  "per_view": {
+   "front": {
+    "leaf_px": 72351,
+    "core_px": 4782,
+    "trunk_px": 27994,
+    "leaves_seen": 615
+   },
+   "ref": {
+    "leaf_px": 95428,
+    "core_px": 9982,
+    "trunk_px": 13719,
+    "leaves_seen": 661
+   },
+   "alt": {
+    "leaf_px": 79634,
+    "core_px": 5573,
+    "trunk_px": 21557,
+    "leaves_seen": 662
+   },
+   "ref_l": {
+    "leaf_px": 92858,
+    "core_px": 9359,
+    "trunk_px": 13563,
+    "leaves_seen": 649
+   },
+   "ref_r": {
+    "leaf_px": 96714,
+    "core_px": 9427,
+    "trunk_px": 10015,
+    "leaves_seen": 725
+   }
+  },
+  "covered_leaves": 124,
+  "silhouette_leaves_ref_alt_front": 470
+ },
+ "params": {
+  "N_CLUMPS": 40,
+  "S_MIN": 0.98,
+  "S_MAX": 1.22,
+  "SPACING": 0.6,
+  "CLUMP_R": 1.55,
+  "JUNCTION_GAP": 1.08,
+  "DZ_MIN": -0.45,
+  "CORE_K": 0.66,
+  "OFFSET_K": 1.5,
+  "INNER_SPACING": 0.23,
+  "INNER_LEAF": 0.32
+ },
+ "clump_list": [
+  {
+   "recipe": "k2",
+   "lobe": "A",
+   "scale": 1.293,
+   "height01": 0.793
+  },
+  {
+   "recipe": "k3",
+   "lobe": "A",
+   "scale": 0.993,
+   "height01": 0.4
+  },
+  {
+   "recipe": "k5",
+   "lobe": "A",
+   "scale": 1.123,
+   "height01": 0.596
+  },
+  {
+   "recipe": "k1",
+   "lobe": "A",
+   "scale": 1.153,
+   "height01": 0.524
+  },
+  {
+   "recipe": "k4",
+   "lobe": "A",
+   "scale": 1.115,
+   "height01": 0.708
+  },
+  {
+   "recipe": "k4",
+   "lobe": "A",
+   "scale": 1.17,
+   "height01": 0.612
+  },
+  {
+   "recipe": "k5",
+   "lobe": "A",
+   "scale": 1.169,
+   "height01": 0.729
+  },
+  {
+   "recipe": "k2",
+   "lobe": "A",
+   "scale": 1.232,
+   "height01": 0.83
+  },
+  {
+   "recipe": "k3",
+   "lobe": "A",
+   "scale": 0.984,
+   "height01": 0.502
+  },
+  {
+   "recipe": "k1",
+   "lobe": "A",
+   "scale": 1.158,
+   "height01": 0.476
+  },
+  {
+   "recipe": "k3",
+   "lobe": "A",
+   "scale": 1.039,
+   "height01": 0.469
+  },
+  {
+   "recipe": "k4",
+   "lobe": "A",
+   "scale": 0.936,
+   "height01": 0.343
+  },
+  {
+   "recipe": "k5",
+   "lobe": "A",
+   "scale": 1.198,
+   "height01": 0.668
+  },
+  {
+   "recipe": "k1",
+   "lobe": "A",
+   "scale": 1.019,
+   "height01": 0.665
+  },
+  {
+   "recipe": "k2",
+   "lobe": "A",
+   "scale": 1.073,
+   "height01": 0.783
+  },
+  {
+   "recipe": "k3",
+   "lobe": "B",
+   "scale": 1.104,
+   "height01": 0.302
+  },
+  {
+   "recipe": "k4",
+   "lobe": "B",
+   "scale": 0.977,
+   "height01": 0.289
+  },
+  {
+   "recipe": "k2",
+   "lobe": "B",
+   "scale": 0.915,
+   "height01": 0.161
+  },
+  {
+   "recipe": "k1",
+   "lobe": "B",
+   "scale": 1.066,
+   "height01": 0.225
+  },
+  {
+   "recipe": "k5",
+   "lobe": "B",
+   "scale": 1.002,
+   "height01": 0.423
+  },
+  {
+   "recipe": "k5",
+   "lobe": "B",
+   "scale": 0.991,
+   "height01": 0.479
+  },
+  {
+   "recipe": "k3",
+   "lobe": "B",
+   "scale": 0.894,
+   "height01": 0.17
+  },
+  {
+   "recipe": "k2",
+   "lobe": "C",
+   "scale": 0.984,
+   "height01": 0.199
+  },
+  {
+   "recipe": "k4",
+   "lobe": "C",
+   "scale": 0.926,
+   "height01": 0.239
+  },
+  {
+   "recipe": "k1",
+   "lobe": "C",
+   "scale": 0.95,
+   "height01": 0.222
+  },
+  {
+   "recipe": "k2",
+   "lobe": "C",
+   "scale": 1.108,
+   "height01": 0.267
+  },
+  {
+   "recipe": "k1",
+   "lobe": "C",
+   "scale": 1.084,
+   "height01": 0.149
+  },
+  {
+   "recipe": "k3",
+   "lobe": "C",
+   "scale": 0.968,
+   "height01": 0.424
+  },
+  {
+   "recipe": "k5",
+   "lobe": "D",
+   "scale": 1.001,
+   "height01": 0.369
+  },
+  {
+   "recipe": "k4",
+   "lobe": "D",
+   "scale": 0.973,
+   "height01": 0.301
+  },
+  {
+   "recipe": "k1",
+   "lobe": "D",
+   "scale": 1.039,
+   "height01": 0.244
+  },
+  {
+   "recipe": "k5",
+   "lobe": "D",
+   "scale": 0.967,
+   "height01": 0.186
+  },
+  {
+   "recipe": "k2",
+   "lobe": "D",
+   "scale": 1.024,
+   "height01": 0.443
+  },
+  {
+   "recipe": "k3",
+   "lobe": "E",
+   "scale": 1.124,
+   "height01": 0.3
+  },
+  {
+   "recipe": "k4",
+   "lobe": "E",
+   "scale": 0.946,
+   "height01": 0.324
+  },
+  {
+   "recipe": "k4",
+   "lobe": "E",
+   "scale": 0.902,
+   "height01": 0.223
+  },
+  {
+   "recipe": "k5",
+   "lobe": "F",
+   "scale": 1.231,
+   "height01": 0.719
+  }
+ ]
+}
