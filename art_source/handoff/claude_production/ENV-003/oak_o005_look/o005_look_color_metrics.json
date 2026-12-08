@@ -1,0 +1,60 @@
+{
+ "method": "900px colour renders; foliage mask g>1.1r, g>1.25b; warm = luma >= 85th percentile of CONTROL foliage in that view; dark = luma <= CONTROL 10th percentile; 4-connected blobs",
+ "thresholds_from": "control",
+ "views": {
+  "ref_control": {
+   "foliage_px": 87450,
+   "mean_luma": 51.3,
+   "warm_share": 0.15,
+   "warm_blobs": 278,
+   "isolated_blobs_lt30px": 174,
+   "warm_px_in_blobs_ge200": 0.351,
+   "darkest_decile_share": 0.1
+  },
+  "ref_look": {
+   "foliage_px": 93316,
+   "mean_luma": 54.0,
+   "warm_share": 0.195,
+   "warm_blobs": 214,
+   "isolated_blobs_lt30px": 115,
+   "warm_px_in_blobs_ge200": 0.571,
+   "darkest_decile_share": 0.096
+  },
+  "alt_control": {
+   "foliage_px": 63216,
+   "mean_luma": 32.6,
+   "warm_share": 0.15,
+   "warm_blobs": 309,
+   "isolated_blobs_lt30px": 250,
+   "warm_px_in_blobs_ge200": 0.468,
+   "darkest_decile_share": 0.101
+  },
+  "alt_look": {
+   "foliage_px": 68037,
+   "mean_luma": 32.2,
+   "warm_share": 0.145,
+   "warm_blobs": 247,
+   "isolated_blobs_lt30px": 201,
+   "warm_px_in_blobs_ge200": 0.673,
+   "darkest_decile_share": 0.091
+  },
+  "front_control": {
+   "foliage_px": 60006,
+   "mean_luma": 47.1,
+   "warm_share": 0.15,
+   "warm_blobs": 200,
+   "isolated_blobs_lt30px": 129,
+   "warm_px_in_blobs_ge200": 0.408,
+   "darkest_decile_share": 0.1
+  },
+  "front_look": {
+   "foliage_px": 64166,
+   "mean_luma": 44.9,
+   "warm_share": 0.139,
+   "warm_blobs": 163,
+   "isolated_blobs_lt30px": 110,
+   "warm_px_in_blobs_ge200": 0.553,
+   "darkest_decile_share": 0.115
+  }
+ }
+}

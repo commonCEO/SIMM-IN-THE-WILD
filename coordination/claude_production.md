@@ -23,6 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O005-LOOK clump-level authored colour, 8 Dec, answers `bddfee8`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o005_look/` with `O005_LOOK_NOTES.md`; builder
+  `../scripts/build_oak_o005_look.py`, geometry check `../scripts/check_same_geometry.py`, sheets
+  `../scripts/o005_look_sheet.py`. CONTROL is the unchanged `oak_o005/oak_o005_review.glb`; O001 to O005 kept.
+- VARIANT `oak_o005_look.glb`, 73,074 triangles, verify PASS. Geometry proven identical to the control (POSITION,
+  NORMAL and index bytes for every mesh); only the foliage UVs, which pick the palette, differ.
+- Rule: each outer leaf graded by its height and facing on its own clump, with a gain so the whole upper half and
+  shoulder form one warm yellow-green cap, mid greens below, a cooler underside; small jitter only; low clumps
+  capped; inner layer and interior volumes deeper green but lighter than before. No painted shadows, no light change.
+- Measured against the control at the same cameras: warm pixels in large blobs 35% to 57% (ref), 47% to 67% (alt),
+  41% to 55% (front); isolated warm specks 174 to 115 (ref).
+- Fable's own review: calmer and more connected, but still darker and lower in contrast than the reference; side
+  clumps mostly lack a cap; alt slightly duller. Core holes still show (ref 9.5%: upper centre, upper right, left
+  shoulder, above the fork); the palette does not hide them. Proposed later geometry ticket: targeted fill clumps
+  plus a smaller upper interior volume, accepted by the ID pass at under 3%. Not done here.
+- Optional `oak_o005_clumps.json`: 37 clump centres, radii and up axes in Godot Y-up metres.
+- Not tested in Godot, not accepted, not parity. Fable stops for Codex's native review.
+
 **ENV-003 / Fable / REVIEW (Oak O005 review mesh + game variant, 8 Dec, answers `2043d06`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o005/` with `O005_NOTES.md`; builder
   `../scripts/build_oak_o005.py`, sheets `../scripts/o005_sheet.py`. O001 to O004 and all gate studies kept.

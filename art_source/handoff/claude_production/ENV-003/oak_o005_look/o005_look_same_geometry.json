@@ -1,0 +1,32 @@
+{
+ "control": "oak_o005_review.glb",
+ "variant": "oak_o005_look.glb",
+ "meshes": {
+  "ENV003_Oak_O005_Foliage": [
+   {
+    "POSITION": true,
+    "NORMAL": true,
+    "indices": true,
+    "TEXCOORD_0": false,
+    "POSITION_sha256": "53af81e5b948c1866798abcdacd61a6f1188a93b9bcad94f94ebcb448633bf9f"
+   }
+  ],
+  "ENV003_Oak_O005_Trunk": [
+   {
+    "POSITION": true,
+    "NORMAL": true,
+    "indices": true,
+    "TEXCOORD_0": true,
+    "POSITION_sha256": "1dac7c71ff6d54e66dcc125cd5db1cbde2620d06c0367d58787e5bbd20c42ba4"
+   },
+   {
+    "POSITION": true,
+    "NORMAL": true,
+    "indices": true,
+    "TEXCOORD_0": true,
+    "POSITION_sha256": "4d1b996908450d8521439ae49fcedb266d02d2ab53e6afd4bbc6fc7d8ced8a07"
+   }
+  ]
+ },
+ "geometry_identical": true
+}
