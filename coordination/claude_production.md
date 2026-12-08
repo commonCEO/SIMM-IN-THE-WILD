@@ -23,6 +23,32 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-004 / Fable / REVIEW (Tent T001, 8 Dec, answers `56f3bcf`)**
+- Packet: `art_source/handoff/claude_production/ENV-004/tent_t001/` with `T001_NOTES.md`; builder
+  `../scripts/build_tent_t001.py` (seed 5) plus `../scripts/export_glb.py` (single-threaded export for a repeatable
+  GLB), sheets `../scripts/t001_sheet.py`, look demo `../scripts/look_demo.py`.
+- No tent contract or manifest on either branch: a labelled REVIEW mesh from the fallback size, moved to the concept's
+  squatter proportions under the user's decision. No collider derived or implied.
+- `tent_t001.glb` (sha256 `cdbf004b...3055`), editable `.blend`, 47,838 triangles, verify PASS, identity root
+  `ENV004_Tent_T001`, parts Canvas / Poles / Vine, materials `tent_canvas`, `tent_wood`, `tent_leaf` on one painted
+  2048 atlas plus a 1024 normal map, grounded centre pivot, Godot Y-up, entrance = +Z.
+- Bounds 2.088 x 1.711 x 2.275 m. Overlap check clean except the intended vine on its pole.
+- Fable's own review: frame with stubs and lashings, folded closed flap, open entrance with inner canvas, sparse vine
+  read like the concept. Gaps: a little tall and narrow, folds softer, vine sparser, larger than the reference tent at
+  bench scale. Not tested in Godot, not accepted, not parity. Fable stops; no T002, no second prop.
+
+**ENV-004 / Fable / REVIEW (Workbench W003, painted-method proof, 8 Dec, on the user's look-parity decisions)**
+- Packet: `art_source/handoff/claude_production/ENV-004/workbench_w003/` with `W003_NOTES.md`; builder
+  `../scripts/build_workbench_w003.py` (seed 3) plus `../scripts/export_glb.py`; sheets `../scripts/w003_sheet.py`.
+- Not a Codex request (`56f3bcf` said no W003): it proves the painted method the tent uses and lets the user judge the
+  concept proportions. W002 stays Codex's working baseline unless Codex or the user says otherwise.
+- `workbench_w003.glb` (sha256 `4861a30c...3a78`), 60,192 triangles, verify PASS, same seven parts and three material
+  names as W002, now sharing one painted atlas. Bounds 1.247 x 1.025 x 1.070 m (worktop at 0.74).
+- Two defects found in earlier deliveries, reported, not changed: W001 and W002 albedo is darker and more saturated
+  than their manifests state (sRGB linearised before an 8-bit write); W001, W002 cloth shells are inside-out after
+  solidify (renders acceptably, inner shell shows through). Both fixed in W003 and T001.
+- Not tested in Godot, not accepted, not parity.
+
 **USER DECISIONS / look parity (8 Dec, about 14:40 UTC, direct session; details in `coordination/claude_look_parity.md`)**
 - Painted look (edge highlights, cavity darkening in textures) across assets: user "absolutely. parity, parity, parity".
 - Props may move to the concept's proportions, away from current runtime footprints: user "of course!". Collider

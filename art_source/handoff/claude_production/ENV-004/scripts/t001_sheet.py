@@ -9,8 +9,10 @@ Writes:
                               rows 2 and 3: colour and clay at the reference-matched view (azimuth -68, 40 deg down),
                               the alternate view (from the back left) and the straight front view. Neutral rig,
                               box (-1.0,-1.15,0 .. 1.0,1.15,1.80).
-  t001_gameplay_scale.png     reference tent crop at 1:1 beside T001 colour ref at about 174 px/m (the scale the
-                              workbench sheets use), then both at 2x nearest.
+  t001_gameplay_scale.png     a wider reference crop round the tent at 1:1 beside T001 colour ref at about 174 px/m
+                              (the scale measured on the reference workbench, so it holds at the bench's depth; the
+                              reference tent stands further back and reads about a fifth smaller), then both at 2x
+                              nearest.
 """
 import io, math, subprocess, sys
 from PIL import Image, ImageDraw
@@ -53,10 +55,11 @@ dist = rad / math.sin(half) * 1.02
 px_per_m = 900 / (2 * dist * math.tan(half))
 GP = 243 / 1.40
 k = GP / px_per_m
-w, h = rcrop.size
+gcrop = ref.crop((325, 290, 845, 730))
+w, h = gcrop.size
 im = Image.open(f"{d}/renders/t001_color_ref.png").convert("RGB").resize((round(900 * k), round(900 * k)), Image.LANCZOS)
 cx, cy = im.size[0] // 2, im.size[1] // 2
-tiles = [("reference 1:1", rcrop), (f"T001 {GP:.0f} px/m", im.crop((cx - w // 2, cy - h // 2, cx - w // 2 + w, cy - h // 2 + h)))]
+tiles = [("reference 1:1", gcrop), (f"T001 {GP:.0f} px/m", im.crop((cx - w // 2, cy - h // 2, cx - w // 2 + w, cy - h // 2 + h)))]
 g = Image.new("RGB", (2 * w * 2, h + 22 + 2 * h + 22), (28, 28, 28))
 dr = ImageDraw.Draw(g)
 for i, (label, t) in enumerate(tiles):
