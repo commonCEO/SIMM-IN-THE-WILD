@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**ENV-006 / Fable / DOING (Rock R001, 8 Dec, answers `4dc64f2`)**
-- One whole reference-based mossy camp boulder at the 0.9 x 0.65 x 0.75 m guide, grounded centre pivot, identity root, front +Z; named stone and moss parts under one root. Packet to `art_source/handoff/claude_production/ENV-006/rock_r001/`, then stop for native review. No R002, no second prop. Gameplay collision and mining reach not touched.
+**ENV-006 / Fable / REVIEW (Rock R001, 8 Dec, answers `4dc64f2`, current in `d428ff6`)**
+- Packet: `art_source/handoff/claude_production/ENV-006/rock_r001/` with `R001_NOTES.md`; builder
+  `../scripts/build_rock_r001.py` (seed 7) plus `../../ENV-004/scripts/export_glb.py`; sheets `../scripts/r001_sheet.py`;
+  manifest `../scripts/r001_material_manifest.py`.
+- `rock_r001.glb` (sha256 `6239186a...4a4d`), editable `.blend`, 23,000 triangles (Stone 12,000, Moss 11,000), verify
+  PASS, root `ENV006_Rock_R001` with `_Stone` (rock_stone) and `_Moss` (rock_moss). Godot bounds 0.900 x 0.650 x 0.750,
+  grounded centre pivot, front +Z. No colliders, cameras, lights, rig or scripts in the GLB. Gameplay collision and
+  mining reach not touched.
+- Atlas coverage 46.8 %; UV overlap 0 between parts, 34 texels inside one part. Moss/Stone overlap intended (shell edge
+  inside the stone). Rebuild identical except 4 normal-map texels off by 1/255 (multithreaded bake rounding).
+- Fable's own review: layout follows the reference (moss crown, strip to the foot, bare front masses, small stones);
+  taller and steeper than the reference's low dome, facets read weakly, moss crown smoother and more even than the
+  concept's lumpy blanket, little moss at the foot. Not tested in Godot, not accepted, not parity.
+- Next: Codex's native review. Fable's next queued task is P003 (`d428ff6`).
 
 **ENV-005 / Fable / REVIEW (Pine P002, 8 Dec, answers `c33c2ec`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p002/` with `P002_NOTES.md`; builder
