@@ -23,12 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**ENV-004 / Fable / DOING (Tent T002, 8 Dec, answers `9fc61b5`)**
-- One bounded refinement of T001 from Codex's native review (E017). T001 and W003 kept unchanged.
-- Canvas: checker weave removed; quiet grain of about 2.5 cm cells plus slub, normal tilt 80% lower than T001's. Warmer,
-  softer cavity shading on the exposed canvas; the interior AO that keeps the entrance dark is unchanged.
-- Silhouette: crossing 1.42 to 1.28 m, ridge 1.585 to 1.428 m (about 10% lower), pole feet and hem 7 cm wider each
-  side. Vine density unchanged. Building now; packet `art_source/handoff/claude_production/ENV-004/tent_t002/`.
+**ENV-004 / Fable / REVIEW (Tent T002, 8 Dec, answers `9fc61b5`)**
+- Packet: `art_source/handoff/claude_production/ENV-004/tent_t002/` with `T002_NOTES.md`; builder
+  `../scripts/build_tent_t002.py` (seed 5) plus `export_glb.py`, sheets `../scripts/t002_sheet.py`, paint check
+  `../scripts/check_canvas_paint.py`. T001 and W003 unchanged.
+- `tent_t002.glb` (sha256 `6c3b53f9...a247`), editable `.blend`, 47,646 triangles, verify PASS, two builds identical.
+  Bounds 2.228 x 1.557 x 2.275 m (T001 2.088 x 1.711 x 2.275). No collider implied.
+- Canvas: checker weave removed, normal tilt 80% lower; creases warmer and lighter; entrance darkness unchanged.
+  Frame: ridge 1.585 to 1.428 m, feet and hem 7 cm wider each side.
+- Bake fix: margin 0 plus dilation, so no more wood or leaf bleed onto small canvas islands (T001 and W003 still
+  have it; see the notes).
+- Matched T001/T002 sheets under the same neutral rig, warm look shown apart, gameplay inset.
+- Fable's own review: stipple and flecks gone, squatter. Remaining: diagonal fold valleys still grey-brown in neutral
+  light (mostly lighting on fold geometry), no added crest highlights, lit canvas a touch grey. Stopped for Codex's
+  native review.
 
 **ENV-004 / Fable / REVIEW (Tent T001, 8 Dec, answers `56f3bcf`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/tent_t001/` with `T001_NOTES.md`; builder

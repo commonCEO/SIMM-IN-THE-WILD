@@ -1,0 +1,114 @@
+{
+ "glb": "tent_t002.glb",
+ "sha256": "6c3b53f96b92bbe1d929e09335e3d76346bc51b8b83a9218ab17b6e5756ba247",
+ "bytes": 4605160,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV004_Tent_T002_Canvas",
+  "ENV004_Tent_T002_Poles",
+  "ENV004_Tent_T002_Vine",
+  "ENV004_Tent_T002"
+ ],
+ "materials": [
+  "tent_canvas",
+  "tent_wood",
+  "tent_leaf"
+ ],
+ "textures_embedded": [
+  {
+   "name": "tent_t002_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "tent_t002_normal",
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "parts": {
+  "ENV004_Tent_T002_Canvas": {
+   "triangles": 28444,
+   "vertices": 16727,
+   "materials": [
+    "tent_canvas"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Tent_T002_Poles": {
+   "triangles": 13356,
+   "vertices": 11707,
+   "materials": [
+    "tent_wood",
+    "tent_canvas"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Tent_T002_Vine": {
+   "triangles": 5846,
+   "vertices": 5326,
+   "materials": [
+    "tent_leaf"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 47646,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.0731,
+   -1.1627,
+   0.0
+  ],
+  "max": [
+   1.1544,
+   1.1121,
+   1.5571
+  ],
+  "size": [
+   2.2275,
+   2.2748,
+   1.5571
+  ]
+ },
+ "target_bounds_m": [
+  2.228,
+  1.557,
+  2.275
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.0731,
+   1.1544
+  ],
+  "y": [
+   0.0,
+   1.5571
+  ],
+  "z": [
+   -1.1121,
+   1.1627
+  ]
+ },
+ "material_pbr": {
+  "tent_canvas": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.9200000166893005
+  },
+  "tent_wood": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8199999928474426
+  },
+  "tent_leaf": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.6200000047683716
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

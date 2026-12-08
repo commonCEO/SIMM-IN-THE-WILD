@@ -7,6 +7,10 @@ T002 is T001 (build_tent_t001.py, unchanged and kept) with three bounded changes
   2. canvas painted shading: cavity floor raised and its tint moved from grey-brown to muted tan, the height gradient
      halved, so fold valleys on the exposed side panel read as warm shaded cloth. The large interior AO (entrance
      darkness) is unchanged. No new bake passes; the same painted method as T001 and W003.
+  Also fixed (found while checking T002): a few small canvas islands baked wood or leaf paint, visible as brown and
+  green flecks on the side panel. The UVs do not overlap; the 6 px bake margin of one object painted over another
+  object's nearby islands. Bakes now use margin 0 and a numpy dilation afterwards (bake(), dilate()); the build also
+  stops on any cross-part UV overlap (uv_overlap_px). T001 and W003 were built the same way and keep the issue.
   3. silhouette: A-frame crossing 1.42 -> 1.28 m (ridge 1.585 -> 1.428 m, about 10 % lower), pole feet 0.95 -> 1.02 m
      and canvas hem 0.88 -> 0.95 m either side (wider entrance base). Poles, ridge, rail, stakes, rolled flap, door
      flap and ground sheet follow the new frame; vine density unchanged.
@@ -781,10 +785,43 @@ for o in objs:
 bpy.context.view_layer.objects.active = objs[0]
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.uv.select_all(action="SELECT")
 bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.0, area_weight=0.0, correct_aspect=True,
                          scale_to_bounds=False)
+bpy.ops.uv.select_all(action="SELECT")                   # pack every island (pack_islands moves selected UVs only)
 bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
 bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def uv_overlap_px(objects, n=1024):
+    """Atlas texels whose centres fall inside faces of two different parts (numpy raster of the Paint UVs)."""
+    owner = np.zeros((n, n), dtype=np.int8)
+    clash = np.zeros((n, n), dtype=bool)
+    for oi, o in enumerate(objects, start=1):
+        uvd = o.data.uv_layers["Paint"].data
+        mine = np.zeros((n, n), dtype=bool)
+        for p in o.data.polygons:
+            uv = [uvd[li].uv * n for li in p.loop_indices]
+            for t in range(1, len(uv) - 1):
+                a, b, c = uv[0], uv[t], uv[t + 1]
+                x0, x1 = max(0, int(min(a.x, b.x, c.x))), min(n - 1, int(max(a.x, b.x, c.x)) + 1)
+                y0, y1 = max(0, int(min(a.y, b.y, c.y))), min(n - 1, int(max(a.y, b.y, c.y)) + 1)
+                d = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y)
+                if abs(d) < 1e-12:
+                    continue
+                X, Y = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+                l1 = ((b.y - c.y) * (X - c.x) + (c.x - b.x) * (Y - c.y)) / d
+                l2 = ((c.y - a.y) * (X - c.x) + (a.x - c.x) * (Y - c.y)) / d
+                mine[y0:y1 + 1, x0:x1 + 1] |= (l1 >= 0) & (l2 >= 0) & (l1 + l2 <= 1)
+        clash |= mine & (owner > 0)
+        owner[mine] = oi
+    return int(clash.sum())
+
+
+UV_OVERLAP = uv_overlap_px(objs)
+print("UV_OVERLAP_PX", UV_OVERLAP)
+if UV_OVERLAP:
+    raise SystemExit("Paint atlas islands of different parts overlap")
 
 
 def new_img(name, size, float_buf=True, non_color=True):
@@ -804,10 +841,33 @@ def set_target(img):
 
 
 def bake(kind, img, **kw):
+    """T002: margin 0. With several objects baking into one image, Cycles extends each object's margin over texels
+    that object did not cover, including texels another object had already baked, so in T001 (and W003) small canvas
+    islands lying within the 6 px margin of a pole or vine island were painted over with wood or leaf colour and
+    style. The margin is now added afterwards over texels no object covers (dilate below)."""
     set_target(img)
     scene.cycles.samples = kw.pop("samples", 1)
-    bpy.ops.object.bake(type=kind, margin=6, margin_type="EXTEND", use_clear=True, **kw)
+    bpy.ops.object.bake(type=kind, margin=0, use_clear=True, **kw)
     return np.array(img.pixels[:], dtype=np.float32).reshape(img.size[1], img.size[0], 4)[..., :3]
+
+
+def dilate(a, cov, steps):
+    """Grow covered texels into uncovered ones, one ring per step (mean of covered 4-neighbours)."""
+    a = a.copy()
+    cov = cov.copy()
+    flat = a.ndim == 2
+    if flat:
+        a = a[..., None]
+    for _ in range(steps):
+        acc = np.zeros_like(a)
+        w = np.zeros(cov.shape, dtype=np.float32)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            acc += np.roll(a * cov[..., None], (dy, dx), (0, 1))
+            w += np.roll(cov, (dy, dx), (0, 1))
+        new = (~cov) & (w > 0)
+        a[new] = acc[new] / w[new][:, None]
+        cov = cov | new
+    return a[..., 0] if flat else a
 
 
 alb_lin = bake("DIFFUSE", new_img("bake_color", PAINT, non_color=False), pass_filter={"COLOR"}, samples=4)
@@ -817,7 +877,7 @@ wbake.light_settings.distance = 0.90                      # large AO: inside the
 ao_big = bake("AO", new_img("bake_ao_big", PAINT), samples=96)[..., 0]
 nobj = bake("NORMAL", new_img("bake_nobj", PAINT), normal_space="OBJECT", samples=1) * 2.0 - 1.0
 img_n = new_img("tent_t002_normal", NPAINT, float_buf=False)
-bake("NORMAL", img_n, normal_space="TANGENT", samples=4)
+nt_tan = bake("NORMAL", img_n, normal_space="TANGENT", samples=4)
 
 MID = {"canvas": 0.0, "wood": 0.5, "leaf": 1.0}
 saved = {}
@@ -831,7 +891,7 @@ for key, m in MAT.items():
     comb = nt.nodes.new("ShaderNodeCombineXYZ")
     nt.links.new(geo.outputs["Pointiness"], comb.inputs[0])
     nt.links.new(sep.outputs["Z"], comb.inputs[1])
-    comb.inputs[2].default_value = MID[key]
+    comb.inputs[2].default_value = MID[key] + 0.25      # + 0.25: texels no face covers stay 0 (coverage)
     em = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(comb.outputs[0], em.inputs["Color"])
     nt.links.new(em.outputs[0], out.inputs["Surface"])
@@ -849,7 +909,17 @@ def soften(a, n=2):
     return a
 
 
-point, zpos, mid = soften(eh[..., 0], 2), eh[..., 1], eh[..., 2]
+COV = eh[..., 2] > 0.1                                    # texels some face covers (same raster in every bake)
+DIL = 8
+alb_lin, ao, ao_big, nobj, eh = (dilate(x, COV, DIL) for x in (alb_lin, ao, ao_big, nobj, eh))
+# the normal bake clears to a flat normal, not black, so its coverage comes from COV (a 1024 texel is covered when
+# any of its four 2048 texels is; both bakes use the same UVs)
+cov_n = COV.reshape(NPAINT, PAINT // NPAINT, NPAINT, PAINT // NPAINT).any(axis=(1, 3))
+nt_tan = dilate(nt_tan, cov_n, DIL)
+img_n.pixels.foreach_set(np.concatenate([nt_tan, np.ones(nt_tan.shape[:2] + (1,))], axis=2).astype(np.float32).ravel())
+img_n.update()
+print("BAKE_COVERAGE", round(float(COV.mean()), 4), round(float(cov_n.mean()), 4))
+point, zpos, mid = soften(eh[..., 0], 2), eh[..., 1], eh[..., 2] - 0.25
 ao = soften(ao, 2)
 ao_big = soften(ao_big, 4)
 edge = np.clip((point - 0.512) / 0.05, 0, 1)
@@ -929,7 +999,8 @@ info = {"version": "T002", "seed": SEED,
         "bounds_blender": {"min": [round(c, 4) for c in mn], "max": [round(c, 4) for c in mx],
                            "size": [round(c, 4) for c in (mx - mn)]},
         "review_size_m": "REVIEW mesh; exact bounds above, no collider implied",
-        "ridge_z": round(RIDGE_Z, 4), "cross_z": CROSS_Z, "foot_x": FOOT_X, "hem_x": HEM_X}
+        "ridge_z": round(RIDGE_Z, 4), "cross_z": CROSS_Z, "foot_x": FOOT_X, "hem_x": HEM_X,
+        "paint_atlas_cross_part_overlap_px_1024": UV_OVERLAP}
 print("BUILD_INFO", json.dumps(info))
 with open(os.path.join(OUT, "tent_t002_build_info.json"), "w") as fh:
     json.dump(info, fh, indent=1)
