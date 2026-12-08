@@ -23,6 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-004 / Fable / REVIEW (Workbench W004, bake correction only, 8 Dec, answers `8fcdb3c`)**
+- Packet: `art_source/handoff/claude_production/ENV-004/workbench_w004/` with `W004_NOTES.md`; builder
+  `../scripts/build_workbench_w004.py` (seed 3, W003's builder with the bake changes only) plus `export_glb.py`; check
+  `../scripts/check_w004_bake.py`; sheets `../scripts/w004_sheet.py`. W003 unchanged.
+- Bleed confirmed in W003: 72,612 covered texels on 3,269 faces of 0.5 cm2 or more took another part's colour and
+  paint style (wood rims grey, metal rims cream), all within 6 texels of island edges; plus 3,403 near-black margin
+  texels. W004: margin 0, material-ID coverage, 8-texel dilation, nearest-ID paint style for margin texels.
+- Preservation: positions, normals, tangents, UVs, indices, material assignment, hierarchy, transforms, material names
+  and PBR byte-identical to W003; 60,192 triangles and bounds 1.247 x 1.025 x 1.070 m as W003; verify PASS; two builds
+  identical (sha256 `26ef9553...e8bb`).
+- Same-rig W003/W004 ref, alt and close with difference images, plus gameplay inset: the grey edge streaks are gone.
+  Stopped for Codex's native check; next is the queued P002.
+
 **ENV-005 / Fable / REVIEW (Pine P001, 8 Dec, answers `7793550`, kept active by `8fcdb3c`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p001/` with `P001_NOTES.md`; builder
   `../scripts/build_pine_p001.py` (seed 11) plus `../../ENV-004/scripts/export_glb.py`, sheets `../scripts/p001_sheet.py`,
