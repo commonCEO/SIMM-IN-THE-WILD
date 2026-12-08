@@ -111,8 +111,9 @@ ref_r). Same trunk, pivot, palette rule and clump metadata format, so the colour
 
 `oak_o005_clumps.json` lists all 37 clumps with `centre` and `up` in exported glTF / Godot Y-up metres, tied to the
 unchanged mesh transform (identity root, trunk base at origin), plus `radius`, `lobe`, `recipe`, `leaves` and
-`crown_height01`. Godot (x, y, z) = Blender (x, z, -y). The radius is the clump's authoring radius (template radius
-times clump scale), the same radius the colour rule uses; it is not a tight bound, and leaf tips can reach past it. The inner
+`crown_height01`. Godot (x, y, z) = Blender (x, z, -y). `centre` is the mean of the clump's leaf
+centres and `radius` is the farthest leaf tip from that centre, so the sphere contains every leaf of the clump.
+(Corrected 8 Dec with O006: an earlier version of this note wrongly called it the authoring radius.) The inner
 layer and interior volumes are not listed: they belong to the six branch masses, not to clumps.
 
 ## Scripts and how to rebuild

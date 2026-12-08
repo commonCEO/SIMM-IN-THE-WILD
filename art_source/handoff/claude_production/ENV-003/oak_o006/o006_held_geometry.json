@@ -1,0 +1,20 @@
+{
+ "control": "oak_o005_look.glb",
+ "filled": "oak_o006_review.glb",
+ "meshes": {
+  "Foliage": {
+   "control_tris": 67860,
+   "filled_tris": 79764,
+   "control_tris_held": 67780,
+   "control_tris_missing": 80,
+   "new_tris": 11984
+  },
+  "Trunk": {
+   "control_tris": 5214,
+   "filled_tris": 5214,
+   "control_tris_held": 5214,
+   "control_tris_missing": 0,
+   "new_tris": 0
+  }
+ }
+}

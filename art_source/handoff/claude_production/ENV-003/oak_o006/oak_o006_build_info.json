@@ -1,0 +1,41 @@
+{
+ "version": "O006",
+ "seed": 7,
+ "based_on": "O005-LOOK (same placement, same colour rule)",
+ "clumps": 42,
+ "fill_clumps": 5,
+ "fill_leaves": 130,
+ "patch_leaves": 56,
+ "core_shrink_lobe_A": 0.85,
+ "outer_leaves": 960,
+ "inner_leaves": 297,
+ "trunk_tris": 5214,
+ "foliage_tris": 79764,
+ "total_tris": 84978,
+ "look": {
+  "gain": 1.6,
+  "ramp": [
+   0.52,
+   0.4,
+   0.26
+  ],
+  "height_shift": 0.2,
+  "low_cap": 0.8,
+  "jitter": 0.025,
+  "inner_light": [
+   0.32,
+   0.16
+  ],
+  "core_col": [
+   4.0,
+   1.5
+  ],
+  "s_quartiles": [
+   -1.0,
+   -0.28,
+   0.175,
+   0.532,
+   1.0
+  ]
+ }
+}

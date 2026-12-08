@@ -23,6 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O006 targeted core fill, 8 Dec, answers `c05a4bc`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o006/` with `O006_NOTES.md`; builder
+  `../scripts/build_oak_o006.py`, held-geometry check `../scripts/check_held_geometry.py`, sheets
+  `../scripts/o006_sheet.py`. CONTROL is the unchanged O005-LOOK; O001 to O005-LOOK kept.
+- `oak_o006_review.glb`, 84,978 triangles (+11,904), verify PASS, bounds identical to O005.
+- Added only: lobe A (main dome) interior volume 15% smaller; 5 authored fill clumps (normal O005 recipes, 130
+  full leaves) recessed into the five exposed-core patches found by tracing ref-view core pixels to 3D; 56
+  full-size patch leaves on the volume where core still showed. Held: all 37 clumps, 960 outer and 297 inner leaves,
+  trunk, pivot, fit and the LOOK colour rule (67,780 of 67,860 control foliage triangles and all trunk triangles
+  unchanged; the 80 that changed are lobe A's volume).
+- Core share, same ID pass for both: ref 9.9% to 0.4%, ref_l 9.7% to 1.3%, ref_r 9.3% to 2.0% (target under 3%,
+  met); alt 7.0% to 5.3%, front 6.6% to 2.1%. Core ID maps for control and O006 in all five views.
+- Fable's own review: the smooth dark dome is gone at the reference angles; alt still shows core; the two top fill
+  clumps share recipe k1; the crown is a little more even at the top. No colour change.
+- Updated `oak_o006_clumps.json` (42 clumps, 5 flagged fill). Correction: the clump `radius` is the farthest leaf
+  tip from the clump centre; the O005-LOOK notes said otherwise and are corrected in place.
+- Not tested in Godot, not accepted, not parity. Fable stops for Codex's native review.
+
 **ENV-003 / Fable / REVIEW (Oak O005-LOOK clump-level authored colour, 8 Dec, answers `bddfee8`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o005_look/` with `O005_LOOK_NOTES.md`; builder
   `../scripts/build_oak_o005_look.py`, geometry check `../scripts/check_same_geometry.py`, sheets

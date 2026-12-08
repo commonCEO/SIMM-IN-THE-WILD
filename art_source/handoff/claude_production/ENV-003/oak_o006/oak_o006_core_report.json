@@ -1,0 +1,253 @@
+{
+ "method": "flat ID render, Cycles 1 sample, filter 0.01, 900 px, review camera box; core share = exposed interior-volume pixels / (leaf + interior-volume pixels); same pass for control and O006",
+ "target": {
+  "views": [
+   "ref",
+   "ref_l",
+   "ref_r"
+  ],
+  "core_share_below": 0.03
+ },
+ "control_o005_look": {
+  "front": {
+   "leaf_px": 71666,
+   "core_px": 5051,
+   "trunk_px": 28024,
+   "core_share": 0.0658
+  },
+  "ref": {
+   "leaf_px": 94744,
+   "core_px": 10391,
+   "trunk_px": 13771,
+   "core_share": 0.0988
+  },
+  "alt": {
+   "leaf_px": 79189,
+   "core_px": 5937,
+   "trunk_px": 21565,
+   "core_share": 0.0697
+  },
+  "ref_l": {
+   "leaf_px": 92113,
+   "core_px": 9907,
+   "trunk_px": 13581,
+   "core_share": 0.0971
+  },
+  "ref_r": {
+   "leaf_px": 96065,
+   "core_px": 9880,
+   "trunk_px": 10070,
+   "core_share": 0.0933
+  }
+ },
+ "after_lobeA_shrink_only": {
+  "front": {
+   "leaf_px": 72037,
+   "core_px": 4676,
+   "trunk_px": 28024,
+   "core_share": 0.061
+  },
+  "ref": {
+   "leaf_px": 95023,
+   "core_px": 9984,
+   "trunk_px": 13800,
+   "core_share": 0.0951
+  },
+  "alt": {
+   "leaf_px": 79417,
+   "core_px": 5549,
+   "trunk_px": 21689,
+   "core_share": 0.0653
+  },
+  "ref_l": {
+   "leaf_px": 92934,
+   "core_px": 9056,
+   "trunk_px": 13581,
+   "core_share": 0.0888
+  },
+  "ref_r": {
+   "leaf_px": 96285,
+   "core_px": 9635,
+   "trunk_px": 10075,
+   "core_share": 0.091
+  }
+ },
+ "after_fill_clumps": {
+  "front": {
+   "leaf_px": 75066,
+   "core_px": 3329,
+   "trunk_px": 28024,
+   "core_share": 0.0425
+  },
+  "ref": {
+   "leaf_px": 101798,
+   "core_px": 3386,
+   "trunk_px": 13800,
+   "core_share": 0.0322
+  },
+  "alt": {
+   "leaf_px": 80272,
+   "core_px": 4954,
+   "trunk_px": 21689,
+   "core_share": 0.0581
+  },
+  "ref_l": {
+   "leaf_px": 98516,
+   "core_px": 4168,
+   "trunk_px": 13581,
+   "core_share": 0.0406
+  },
+  "ref_r": {
+   "leaf_px": 102045,
+   "core_px": 4003,
+   "trunk_px": 10075,
+   "core_share": 0.0377
+  }
+ },
+ "patch_rounds": [
+  {
+   "round": 1,
+   "leaves_added": 56,
+   "core_share": {
+    "front": 0.0213,
+    "ref": 0.0042,
+    "alt": 0.0527,
+    "ref_l": 0.0129,
+    "ref_r": 0.0202
+   },
+   "tris": 84978
+  }
+ ],
+ "o006": {
+  "front": {
+   "leaf_px": 76724,
+   "core_px": 1673,
+   "trunk_px": 28024,
+   "core_share": 0.0213
+  },
+  "ref": {
+   "leaf_px": 104986,
+   "core_px": 438,
+   "trunk_px": 13767,
+   "core_share": 0.0042
+  },
+  "alt": {
+   "leaf_px": 80750,
+   "core_px": 4491,
+   "trunk_px": 21689,
+   "core_share": 0.0527
+  },
+  "ref_l": {
+   "leaf_px": 101481,
+   "core_px": 1331,
+   "trunk_px": 13573,
+   "core_share": 0.0129
+  },
+  "ref_r": {
+   "leaf_px": 104119,
+   "core_px": 2146,
+   "trunk_px": 10054,
+   "core_share": 0.0202
+  }
+ },
+ "patches": [
+  {
+   "share": 0.267,
+   "lobe": "A",
+   "spread_m": 0.401,
+   "fill_clump": 37,
+   "centre_blender_before_fit": [
+    0.05,
+    -0.059,
+    3.569
+   ]
+  },
+  {
+   "share": 0.266,
+   "lobe": "F",
+   "spread_m": 0.229,
+   "fill_clump": 38,
+   "centre_blender_before_fit": [
+    0.818,
+    0.267,
+    3.842
+   ]
+  },
+  {
+   "share": 0.183,
+   "lobe": "B",
+   "spread_m": 0.323,
+   "fill_clump": 39,
+   "centre_blender_before_fit": [
+    1.05,
+    -0.561,
+    2.981
+   ]
+  },
+  {
+   "share": 0.162,
+   "lobe": "C",
+   "spread_m": 0.265,
+   "fill_clump": 40,
+   "centre_blender_before_fit": [
+    -1.24,
+    0.118,
+    2.945
+   ]
+  },
+  {
+   "share": 0.123,
+   "lobe": "E",
+   "spread_m": 0.3,
+   "fill_clump": 41,
+   "centre_blender_before_fit": [
+    -0.46,
+    -1.003,
+    2.941
+   ]
+  }
+ ],
+ "fill_clumps": [
+  {
+   "clump": 37,
+   "lobe": "A",
+   "recipe": "k1",
+   "scale": 1.076,
+   "leaves": 30,
+   "patch_share": 0.267
+  },
+  {
+   "clump": 38,
+   "lobe": "F",
+   "recipe": "k1",
+   "scale": 1.077,
+   "leaves": 30,
+   "patch_share": 0.266
+  },
+  {
+   "clump": 39,
+   "lobe": "B",
+   "recipe": "k2",
+   "scale": 0.987,
+   "leaves": 20,
+   "patch_share": 0.183
+  },
+  {
+   "clump": 40,
+   "lobe": "C",
+   "recipe": "k3",
+   "scale": 0.982,
+   "leaves": 30,
+   "patch_share": 0.162
+  },
+  {
+   "clump": 41,
+   "lobe": "E",
+   "recipe": "k2",
+   "scale": 0.982,
+   "leaves": 20,
+   "patch_share": 0.123
+  }
+ ],
+ "patch_leaves": 56
+}
