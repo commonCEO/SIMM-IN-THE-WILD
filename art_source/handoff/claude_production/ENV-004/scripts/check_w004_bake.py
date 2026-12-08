@@ -5,9 +5,13 @@
 1. Preservation: for every mesh primitive, compares POSITION, NORMAL, TANGENT, TEXCOORD_0 and indices between the two
    GLBs byte for byte, plus node names (W003 to W004 renamed), transforms, material names and PBR factors.
 2. Coverage: rasterises each part's UV triangles into the 2048 atlas (texel centres), per part and per material.
-3. Bleed: texels a face covers whose W003 albedo differs from W004 by more than 8/255 in any channel, per part and
-   per material, and faces (area 0.5 cm2 or more) whose mean albedo over their texels moved by more than 0.04.
+3. Changes: texels a face covers whose W003 albedo differs from W004 by more than 8/255 in any channel, per part
+   and per material, and faces (area 0.5 cm2 or more) whose mean albedo over their texels moved by more than 0.04.
    Normal map: the same for the 1024 tangent normal.
+4. Bleed: covered texels that changed by more than 40/255 (the wrong part's colour or paint style in W003), per part
+   and material, the faces holding any such texel, and the mean W003 and W004 colour of those texels.
+5. Dark margin: near-black texels (sRGB sum under 30) within 2 texels of an island, in each version (a filtering or
+   mipmap risk: dark seams).
 Writes the counts to <out.json> and, optionally, a picture of the changed texels.
 """
 import io, json, struct, sys
@@ -96,6 +100,7 @@ def main():
     dA = np.abs(A3 - A4).max(axis=2)
     dN = np.abs(N3 - N4).max(axis=2)
     chg = dA > 8
+    bleed = dA > 40
     chgN = dN > 8
     covered_all = np.zeros((n, n), bool)
     covered_n = np.zeros((nn, nn), bool)
@@ -126,6 +131,8 @@ def main():
                 mv = np.maximum(mv, np.abs(s3 - s4) / np.maximum(cnt, 1) / 255.0)
             moved = (cnt > 0) & (mv > 0.04)
             moved_big = moved & (area >= 0.5e-4)
+            bl = bleed & cov
+            bcnt = np.bincount(fid[bl], minlength=nt)
             part[mats[q["material"]]] = {
                 "triangles": int(nt), "covered_texels": int(cov.sum()),
                 "changed_covered_texels": int((chg & cov).sum()),
@@ -133,6 +140,11 @@ def main():
                 "triangles_with_texels": int((cnt > 0).sum()),
                 "triangles_mean_albedo_moved_over_0.04": int(moved.sum()),
                 "of_those_0.5cm2_or_more": int(moved_big.sum()),
+                "bleed_texels_over_40": int(bl.sum()),
+                "triangles_with_bleed_texels": int((bcnt > 0).sum()),
+                "of_those_0.5cm2_or_more_bleed": int(((bcnt > 0) & (area >= 0.5e-4)).sum()),
+                "bleed_mean_srgb_w003": [int(c) for c in A3[bl].mean(0)] if bl.any() else None,
+                "bleed_mean_srgb_w004": [int(c) for c in A4[bl].mean(0)] if bl.any() else None,
                 "largest_moved": [{"tri": int(t), "area_cm2": round(float(area[t] * 1e4), 2),
                                    "mean_change": round(float(mv[t]), 3),
                                    "centre_godot_m": [round(float(c), 3) for c in tri[t].mean(0)]}
@@ -149,10 +161,18 @@ def main():
                     "normal_changed_texels_covered": int((chgN & covered_n).sum()),
                     "normal_changed_texels_uncovered": int((chgN & ~covered_n).sum()),
                     "threshold": "max channel difference over 8/255"}
+    near = covered_all.copy()
+    for _ in range(2):
+        near = near | np.roll(near, 1, 0) | np.roll(near, -1, 0) | np.roll(near, 1, 1) | np.roll(near, -1, 1)
+    rim = near & ~covered_all
+    rep["dark_margin_within_2px"] = {"w003": int(((A3.sum(2) < 30) & rim).sum()), "w004": int(((A4.sum(2) < 30) & rim).sum()),
+                                     "rim_texels": int(rim.sum())}
+    tot["bleed_texels_over_40"] = int((bleed & covered_all).sum())
     rep["totals"] = tot
     json.dump(rep, open(outp, "w"), indent=1)
     print(json.dumps({"preservation": rep["preservation"]["arrays_identical"], "nodes": rep["preservation"]["nodes_same_after_rename"],
-                      "materials": rep["preservation"]["materials_same"], "atlas": rep["atlas"], "totals": tot}, indent=1))
+                      "materials": rep["preservation"]["materials_same"], "atlas": rep["atlas"], "totals": tot,
+                      "dark_margin": rep["dark_margin_within_2px"]}, indent=1))
     if len(sys.argv) > 4:
         vis = np.zeros((n, n, 3), np.uint8)
         vis[covered_all] = (60, 60, 60)

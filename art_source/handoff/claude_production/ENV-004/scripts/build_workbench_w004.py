@@ -6,6 +6,8 @@ values, except for the bake margin found on T002:
     another part's island took that part's colour and, through the baked material ID, its paint style.
   - W004 bakes with margin 0, takes coverage from the material-ID pass (ID + 0.25, so uncovered texels stay 0), and
     adds an 8-texel margin afterwards by numpy dilation over texels no face covers. Everything else is unchanged.
+  - Paint style is chosen by the nearest material ID rather than a +/-0.2 window, so margin texels whose dilated ID
+    falls between two materials are painted instead of left black (covered texels carry exact IDs: same as W003).
   - The material-ID emission carries + 0.25 for coverage; it is subtracted again before the paint, so covered texels
     get the same ID as in W003.
 W003 header follows.
@@ -855,8 +857,10 @@ STY = {  # cavity tint, cavity floor, edge strength, edge colour (linear), top l
     0.5: (np.array([0.62, 0.66, 0.76]), 0.52, 0.50, np.array([0.92, 0.93, 0.92]), 0.08, 0.14),
     1.0: (np.array([0.86, 0.78, 0.68]), 0.62, 0.20, np.array([1.00, 0.96, 0.88]), 0.06, 0.10)}
 paint = np.zeros_like(alb_lin)
-for k, (ct, floor, es, ec, lift, drop_) in STY.items():
-    sel = np.abs(mid - k) < 0.2
+KEYS = np.array(list(STY))
+near = KEYS[np.abs(mid[..., None] - KEYS).argmin(axis=-1)]   # W004: nearest style, so dilated margin texels between
+for k, (ct, floor, es, ec, lift, drop_) in STY.items():      # two materials still get paint (covered texels: as W003)
+    sel = near == k
     cav = np.clip(ao, 0, 1) ** 1.4
     shade = floor + (1 - floor) * cav
     col = alb_lin * (ct + (1 - ct) * shade[..., None]) * shade[..., None] ** 0.35
