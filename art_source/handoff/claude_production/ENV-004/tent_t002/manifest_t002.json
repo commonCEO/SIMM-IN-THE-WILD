@@ -1,0 +1,11 @@
+{
+ "root": "ENV004_Tent_T002",
+ "parts": {
+  "ENV004_Tent_T002_Canvas": "tent_canvas",
+  "ENV004_Tent_T002_Poles": ["tent_wood", "tent_canvas"],
+  "ENV004_Tent_T002_Vine": "tent_leaf"
+ },
+ "max_tris": 70000,
+ "target_bounds_m": [2.2, 1.6, 2.3],
+ "metallic_ok": []
+}
