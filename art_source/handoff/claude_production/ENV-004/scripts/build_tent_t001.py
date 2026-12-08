@@ -349,6 +349,7 @@ def sheet(pname, mat, nu, nv, posfn, uvrect, thick, outward):
     if agree < 0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bmesh.ops.solidify(bm, geom=bm.faces, thickness=thick)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # solidify leaves the shell inside-out; outward again
     merge(pname, bm, mat, uvl)
     bm.free()
 
@@ -457,7 +458,7 @@ for fy in (-FRAME_Y, FRAME_Y):
 branch(Vector((0.945, -1.02, 0.036)), Vector((0.938, 0.90, 0.032)), 0.036, 0.030, Vector((0.012, 0.0, 0.0)), 130,
        step=0.06)
 for k, yy in enumerate((-0.70, 0.02, 0.72)):
-    lean = Vector((-0.06, rng.uniform(-0.02, 0.02), 0.16))
+    lean = Vector((-0.035, rng.uniform(-0.02, 0.02), 0.16))
     branch(Vector((-0.95, yy, 0.0)), Vector((-0.95, yy, 0.0)) + lean, 0.022, 0.019, Vector((0, 0, 0)), 140 + k,
            nside=10, step=0.03, knots=0)
 
@@ -668,6 +669,7 @@ def leaf(base, along, normal, L, Wd, seed, uvr=((0.02, 0.02), (0.73, 0.98)), rou
     if sum(f.normal.dot(z_ax) for f in bm.faces) < 0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bmesh.ops.solidify(bm, geom=bm.faces, thickness=-0.0012)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # solidify leaves the shell inside-out; outward again
     merge("Vine", bm, "leaf", uvl)
     bm.free()
 
@@ -697,9 +699,9 @@ while lt < 0.84:
 
 # a leafy clump at the foot of the pole and a small white flower
 for m_ in range(7):
-    ang = math.radians(-120 + m_ * 38 + rng.uniform(-12, 12))
+    ang = math.radians(-150 + m_ * 20 + rng.uniform(-8, 8))     # fan towards the front, not out sideways
     d = Vector((math.cos(ang), math.sin(ang), 0.0))
-    base = foot + Vector((0.07, -0.07, 0.012)) + d * 0.05
+    base = foot + Vector((0.02, -0.08, 0.012)) + d * 0.04
     along = (d + Vector((0, 0, rng.uniform(0.5, 1.4)))).normalized()
     nrm = (Vector((0, 0, 1)) - along * along.z).normalized() if abs(along.z) < 0.98 else d
     s = rng.uniform(0.9, 1.3)

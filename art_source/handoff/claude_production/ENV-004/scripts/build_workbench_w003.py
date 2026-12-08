@@ -647,6 +647,7 @@ def cloth(x0, width, back_y, drop, seed):
     if up < 0:
         bmesh.ops.reverse_faces(bm, faces=bm.faces)
     bmesh.ops.solidify(bm, geom=bm.faces, thickness=-0.003)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # W003 fix: solidify left the shell inside-out (W001/W002 too)
     merge("Cloth", bm, "cloth", uvl)
     bm.free()
 
@@ -673,6 +674,7 @@ for j in range(nv):
         for lp, (ii, jj) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
             lp[uvp].uv = (0.77 + 0.21 * ii / nu, 0.03 + 0.94 * jj / nv)
 bmesh.ops.solidify(bm_p, geom=bm_p.faces, thickness=-0.0025)
+bmesh.ops.recalc_face_normals(bm_p, faces=bm_p.faces)
 bm_p.transform(T(0.27, -0.19, TOP_Z + 0.003) @ R(8, "Z"))   # W003: concept-size pad, front centre right
 merge("Cloth", bm_p, "cloth", uvp)
 bm_p.free()
