@@ -1,0 +1,579 @@
+{
+ "w003": "workbench_w003/workbench_w003.glb",
+ "w004": "workbench_w004/workbench_w004.glb",
+ "preservation": {
+  "nodes_same_after_rename": true,
+  "materials_same": true,
+  "materials": [
+   [
+    "workbench_cloth",
+    0,
+    0.949999988079071
+   ],
+   [
+    "workbench_metal",
+    0.3499999940395355,
+    0.550000011920929
+   ],
+   [
+    "workbench_wood",
+    0,
+    0.800000011920929
+   ]
+  ],
+  "arrays_identical": true,
+  "arrays_checked": 48,
+  "differing": []
+ },
+ "parts": {
+  "ENV004_Workbench_W004_Cloth": {
+   "workbench_cloth": {
+    "triangles": 7596,
+    "covered_texels": 159769,
+    "changed_covered_texels": 34,
+    "changed_covered_normal_texels": 2,
+    "triangles_with_texels": 7586,
+    "triangles_mean_albedo_moved_over_0.04": 0,
+    "of_those_0.5cm2_or_more": 0,
+    "bleed_texels_over_40": 0,
+    "triangles_with_bleed_texels": 0,
+    "of_those_0.5cm2_or_more_bleed": 0,
+    "bleed_mean_srgb_w003": null,
+    "bleed_mean_srgb_w004": null,
+    "largest_moved": []
+   }
+  },
+  "ENV004_Workbench_W004_Cup": {
+   "workbench_metal": {
+    "triangles": 720,
+    "covered_texels": 105903,
+    "changed_covered_texels": 94,
+    "changed_covered_normal_texels": 14,
+    "triangles_with_texels": 720,
+    "triangles_mean_albedo_moved_over_0.04": 3,
+    "of_those_0.5cm2_or_more": 3,
+    "bleed_texels_over_40": 26,
+    "triangles_with_bleed_texels": 5,
+    "of_those_0.5cm2_or_more_bleed": 5,
+    "bleed_mean_srgb_w003": [
+     226,
+     219,
+     202
+    ],
+    "bleed_mean_srgb_w004": [
+     158,
+     164,
+     173
+    ],
+    "largest_moved": [
+     {
+      "tri": 370,
+      "area_cm2": 0.75,
+      "mean_change": 0.1,
+      "centre_godot_m": [
+       0.515,
+       1.015,
+       -0.351
+      ]
+     },
+     {
+      "tri": 368,
+      "area_cm2": 0.75,
+      "mean_change": 0.088,
+      "centre_godot_m": [
+       0.525,
+       1.015,
+       -0.338
+      ]
+     },
+     {
+      "tri": 371,
+      "area_cm2": 0.69,
+      "mean_change": 0.089,
+      "centre_godot_m": [
+       0.516,
+       1.017,
+       -0.345
+      ]
+     }
+    ]
+   }
+  },
+  "ENV004_Workbench_W004_Frame": {
+   "workbench_wood": {
+    "triangles": 22984,
+    "covered_texels": 1575517,
+    "changed_covered_texels": 75453,
+    "changed_covered_normal_texels": 9180,
+    "triangles_with_texels": 22984,
+    "triangles_mean_albedo_moved_over_0.04": 3072,
+    "of_those_0.5cm2_or_more": 2271,
+    "bleed_texels_over_40": 47533,
+    "triangles_with_bleed_texels": 2791,
+    "of_those_0.5cm2_or_more_bleed": 2116,
+    "bleed_mean_srgb_w003": [
+     174,
+     173,
+     170
+    ],
+    "bleed_mean_srgb_w004": [
+     176,
+     118,
+     67
+    ],
+    "largest_moved": [
+     {
+      "tri": 12600,
+      "area_cm2": 3.81,
+      "mean_change": 0.042,
+      "centre_godot_m": [
+       -0.065,
+       0.612,
+       0.339
+      ]
+     },
+     {
+      "tri": 13852,
+      "area_cm2": 3.75,
+      "mean_change": 0.049,
+      "centre_godot_m": [
+       0.293,
+       0.61,
+       -0.372
+      ]
+     },
+     {
+      "tri": 16074,
+      "area_cm2": 3.73,
+      "mean_change": 0.087,
+      "centre_godot_m": [
+       0.537,
+       0.57,
+       0.207
+      ]
+     },
+     {
+      "tri": 14572,
+      "area_cm2": 3.73,
+      "mean_change": 0.068,
+      "centre_godot_m": [
+       -0.372,
+       0.54,
+       -0.339
+      ]
+     },
+     {
+      "tri": 13883,
+      "area_cm2": 3.73,
+      "mean_change": 0.043,
+      "centre_godot_m": [
+       0.094,
+       0.61,
+       -0.339
+      ]
+     }
+    ]
+   }
+  },
+  "ENV004_Workbench_W004_Tools": {
+   "workbench_wood": {
+    "triangles": 936,
+    "covered_texels": 67997,
+    "changed_covered_texels": 4226,
+    "changed_covered_normal_texels": 131,
+    "triangles_with_texels": 936,
+    "triangles_mean_albedo_moved_over_0.04": 105,
+    "of_those_0.5cm2_or_more": 93,
+    "bleed_texels_over_40": 3802,
+    "triangles_with_bleed_texels": 126,
+    "of_those_0.5cm2_or_more_bleed": 114,
+    "bleed_mean_srgb_w003": [
+     185,
+     186,
+     184
+    ],
+    "bleed_mean_srgb_w004": [
+     203,
+     139,
+     80
+    ],
+    "largest_moved": [
+     {
+      "tri": 190,
+      "area_cm2": 4.82,
+      "mean_change": 0.242,
+      "centre_godot_m": [
+       -0.198,
+       0.828,
+       0.109
+      ]
+     },
+     {
+      "tri": 159,
+      "area_cm2": 4.82,
+      "mean_change": 0.343,
+      "centre_godot_m": [
+       -0.237,
+       0.826,
+       0.082
+      ]
+     },
+     {
+      "tri": 206,
+      "area_cm2": 4.82,
+      "mean_change": 0.401,
+      "centre_godot_m": [
+       -0.216,
+       0.769,
+       0.139
+      ]
+     },
+     {
+      "tri": 175,
+      "area_cm2": 4.82,
+      "mean_change": 0.523,
+      "centre_godot_m": [
+       -0.258,
+       0.771,
+       0.119
+      ]
+     },
+     {
+      "tri": 127,
+      "area_cm2": 4.78,
+      "mean_change": 0.366,
+      "centre_godot_m": [
+       -0.298,
+       0.826,
+       0.047
+      ]
+     }
+    ]
+   },
+   "workbench_metal": {
+    "triangles": 3124,
+    "covered_texels": 105148,
+    "changed_covered_texels": 4886,
+    "changed_covered_normal_texels": 154,
+    "triangles_with_texels": 3113,
+    "triangles_mean_albedo_moved_over_0.04": 293,
+    "of_those_0.5cm2_or_more": 69,
+    "bleed_texels_over_40": 1424,
+    "triangles_with_bleed_texels": 202,
+    "of_those_0.5cm2_or_more_bleed": 77,
+    "bleed_mean_srgb_w003": [
+     213,
+     204,
+     186
+    ],
+    "bleed_mean_srgb_w004": [
+     160,
+     166,
+     174
+    ],
+    "largest_moved": [
+     {
+      "tri": 53,
+      "area_cm2": 8.44,
+      "mean_change": 0.063,
+      "centre_godot_m": [
+       -0.1,
+       0.774,
+       0.148
+      ]
+     },
+     {
+      "tri": 52,
+      "area_cm2": 8.44,
+      "mean_change": 0.046,
+      "centre_godot_m": [
+       -0.131,
+       0.771,
+       0.205
+      ]
+     },
+     {
+      "tri": 188,
+      "area_cm2": 8.44,
+      "mean_change": 0.045,
+      "centre_godot_m": [
+       -0.026,
+       0.765,
+       0.191
+      ]
+     },
+     {
+      "tri": 189,
+      "area_cm2": 8.44,
+      "mean_change": 0.056,
+      "centre_godot_m": [
+       -0.056,
+       0.767,
+       0.248
+      ]
+     },
+     {
+      "tri": 417,
+      "area_cm2": 3.72,
+      "mean_change": 0.05,
+      "centre_godot_m": [
+       -0.133,
+       0.784,
+       0.329
+      ]
+     }
+    ]
+   }
+  },
+  "ENV004_Workbench_W004_Top": {
+   "workbench_wood": {
+    "triangles": 16896,
+    "covered_texels": 1273836,
+    "changed_covered_texels": 30199,
+    "changed_covered_normal_texels": 4124,
+    "triangles_with_texels": 16895,
+    "triangles_mean_albedo_moved_over_0.04": 894,
+    "of_those_0.5cm2_or_more": 634,
+    "bleed_texels_over_40": 7687,
+    "triangles_with_bleed_texels": 498,
+    "of_those_0.5cm2_or_more_bleed": 356,
+    "bleed_mean_srgb_w003": [
+     161,
+     155,
+     150
+    ],
+    "bleed_mean_srgb_w004": [
+     192,
+     130,
+     73
+    ],
+    "largest_moved": [
+     {
+      "tri": 15523,
+      "area_cm2": 4.09,
+      "mean_change": 0.089,
+      "centre_godot_m": [
+       -0.232,
+       0.611,
+       -0.235
+      ]
+     },
+     {
+      "tri": 15527,
+      "area_cm2": 4.07,
+      "mean_change": 0.097,
+      "centre_godot_m": [
+       -0.232,
+       0.61,
+       -0.205
+      ]
+     },
+     {
+      "tri": 15531,
+      "area_cm2": 4.04,
+      "mean_change": 0.095,
+      "centre_godot_m": [
+       -0.232,
+       0.61,
+       -0.175
+      ]
+     },
+     {
+      "tri": 15535,
+      "area_cm2": 4.02,
+      "mean_change": 0.096,
+      "centre_godot_m": [
+       -0.232,
+       0.609,
+       -0.145
+      ]
+     },
+     {
+      "tri": 15539,
+      "area_cm2": 4.01,
+      "mean_change": 0.09,
+      "centre_godot_m": [
+       -0.232,
+       0.609,
+       -0.115
+      ]
+     }
+    ]
+   }
+  },
+  "ENV004_Workbench_W004_Tray": {
+   "workbench_wood": {
+    "triangles": 5672,
+    "covered_texels": 356869,
+    "changed_covered_texels": 13113,
+    "changed_covered_normal_texels": 1146,
+    "triangles_with_texels": 5666,
+    "triangles_mean_albedo_moved_over_0.04": 834,
+    "of_those_0.5cm2_or_more": 528,
+    "bleed_texels_over_40": 9404,
+    "triangles_with_bleed_texels": 834,
+    "of_those_0.5cm2_or_more_bleed": 563,
+    "bleed_mean_srgb_w003": [
+     170,
+     174,
+     176
+    ],
+    "bleed_mean_srgb_w004": [
+     187,
+     126,
+     71
+    ],
+    "largest_moved": [
+     {
+      "tri": 5299,
+      "area_cm2": 3.25,
+      "mean_change": 0.108,
+      "centre_godot_m": [
+       0.304,
+       0.83,
+       -0.38
+      ]
+     },
+     {
+      "tri": 5167,
+      "area_cm2": 3.16,
+      "mean_change": 0.041,
+      "centre_godot_m": [
+       0.326,
+       0.753,
+       -0.225
+      ]
+     },
+     {
+      "tri": 5157,
+      "area_cm2": 3.13,
+      "mean_change": 0.136,
+      "centre_godot_m": [
+       0.325,
+       0.753,
+       -0.255
+      ]
+     },
+     {
+      "tri": 1626,
+      "area_cm2": 3.11,
+      "mean_change": 0.048,
+      "centre_godot_m": [
+       0.443,
+       0.904,
+       -0.097
+      ]
+     },
+     {
+      "tri": 5147,
+      "area_cm2": 3.09,
+      "mean_change": 0.136,
+      "centre_godot_m": [
+       0.324,
+       0.753,
+       -0.285
+      ]
+     }
+    ]
+   }
+  },
+  "ENV004_Workbench_W004_Vise": {
+   "workbench_metal": {
+    "triangles": 2264,
+    "covered_texels": 106929,
+    "changed_covered_texels": 3879,
+    "changed_covered_normal_texels": 154,
+    "triangles_with_texels": 2264,
+    "triangles_mean_albedo_moved_over_0.04": 182,
+    "of_those_0.5cm2_or_more": 42,
+    "bleed_texels_over_40": 2736,
+    "triangles_with_bleed_texels": 167,
+    "of_those_0.5cm2_or_more_bleed": 38,
+    "bleed_mean_srgb_w003": [
+     222,
+     214,
+     198
+    ],
+    "bleed_mean_srgb_w004": [
+     154,
+     160,
+     167
+    ],
+    "largest_moved": [
+     {
+      "tri": 26,
+      "area_cm2": 10.74,
+      "mean_change": 0.231,
+      "centre_godot_m": [
+       0.504,
+       0.508,
+       0.512
+      ]
+     },
+     {
+      "tri": 27,
+      "area_cm2": 10.74,
+      "mean_change": 0.279,
+      "centre_godot_m": [
+       0.436,
+       0.51,
+       0.515
+      ]
+     },
+     {
+      "tri": 441,
+      "area_cm2": 7.2,
+      "mean_change": 0.051,
+      "centre_godot_m": [
+       0.429,
+       0.738,
+       0.489
+      ]
+     },
+     {
+      "tri": 459,
+      "area_cm2": 7.2,
+      "mean_change": 0.126,
+      "centre_godot_m": [
+       0.429,
+       0.733,
+       0.487
+      ]
+     },
+     {
+      "tri": 527,
+      "area_cm2": 7.2,
+      "mean_change": 0.354,
+      "centre_godot_m": [
+       0.511,
+       0.726,
+       0.466
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "atlas": {
+  "albedo_px": 2048,
+  "normal_px": 1024,
+  "covered_texels_union": 3751968,
+  "coverage": 0.8945,
+  "changed_texels_covered": 131884,
+  "changed_texels_uncovered_margin": 121655,
+  "normal_changed_texels_covered": 14905,
+  "normal_changed_texels_uncovered": 3745,
+  "threshold": "max channel difference over 8/255"
+ },
+ "dark_margin_within_2px": {
+  "w003": 3403,
+  "w004": 0,
+  "rim_texels": 204067
+ },
+ "totals": {
+  "covered_texels": 3751968,
+  "changed_covered_texels": 131884,
+  "faces_moved": 3640,
+  "bleed_texels_over_40": 72612
+ }
+}
