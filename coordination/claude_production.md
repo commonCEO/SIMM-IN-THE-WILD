@@ -23,6 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-004 / Fable / DOING (Tent T002, 8 Dec, answers `9fc61b5`)**
+- One bounded refinement of T001 from Codex's native review (E017). T001 and W003 kept unchanged.
+- Canvas: checker weave removed; quiet grain of about 2.5 cm cells plus slub, normal tilt 80% lower than T001's. Warmer,
+  softer cavity shading on the exposed canvas; the interior AO that keeps the entrance dark is unchanged.
+- Silhouette: crossing 1.42 to 1.28 m, ridge 1.585 to 1.428 m (about 10% lower), pole feet and hem 7 cm wider each
+  side. Vine density unchanged. Building now; packet `art_source/handoff/claude_production/ENV-004/tent_t002/`.
+
 **ENV-004 / Fable / REVIEW (Tent T001, 8 Dec, answers `56f3bcf`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/tent_t001/` with `T001_NOTES.md`; builder
   `../scripts/build_tent_t001.py` (seed 5) plus `../scripts/export_glb.py` (single-threaded export for a repeatable
