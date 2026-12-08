@@ -12,7 +12,10 @@ Hero camp workbench authored from the approved clearing reference and the
 runtime footprint contract (width 1.4 m, depth 0.8 m, height 0.9 m; grounded pivot; front = Godot +Z = Blender -Y).
 Answers Codex's dispatch at 13409e1. Deterministic: same seed gives the same mesh and textures.
 
-  blender -b --factory-startup --python-exit-code 1 -P build_workbench_w003.py -- <out_dir> [seed]
+  blender -t 1 -b --factory-startup --python-exit-code 1 -P build_workbench_w003.py -- <out_dir> [seed]
+
+-t 1 matters: Blender computes export tangents on several threads and the float sums then vary in the last bit
+from run to run; single-threaded the GLB is byte-identical. The Cycles bakes keep their fixed 8 threads.
 
 Builds, in Blender Z-up metres, pivot at the centre of the footprint on the ground, front towards -Y:
   ENV004_Workbench_W003               identity root empty

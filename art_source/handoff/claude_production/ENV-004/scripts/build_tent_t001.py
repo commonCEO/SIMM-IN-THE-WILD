@@ -5,7 +5,10 @@ mesh at the dispatch's fallback size: 1.8 m wide, 2.2 m deep, 1.8 m peak. Codex 
 no runtime collider is derived or implied. Built with the painted method proven on workbench W003 (user decisions of
 8 Dec in coordination/claude_look_parity.md): concept proportions, soft geometry, then one painted bake.
 
-  blender -b --factory-startup --python-exit-code 1 -P build_tent_t001.py -- <out_dir> [seed]
+  blender -t 1 -b --factory-startup --python-exit-code 1 -P build_tent_t001.py -- <out_dir> [seed]
+
+-t 1 matters: Blender computes export tangents on several threads and the float sums then vary in the last bit
+from run to run; single-threaded the GLB is byte-identical. The Cycles bakes keep their fixed 8 threads.
 
 Blender Z-up metres, pivot at the centre of the footprint on the ground, front (entrance) towards -Y = Godot +Z:
   ENV004_Tent_T001            identity root empty
@@ -95,7 +98,7 @@ def canvas_maps():
     weave = np.where(check > 0, 0.5 + 0.5 * np.sin(2 * math.pi * f * u), 0.5 + 0.5 * np.sin(2 * math.pi * f * v))
     slub = vnoise((H, W), (90, 8), 51)
     broad = vnoise((H, W), (6, 6), 52)
-    can = hexrgb("EDE2C9") * (0.95 + 0.025 * weave + 0.03 * (slub - 0.5) + 0.04 * (broad - 0.5))[..., None]
+    can = hexrgb("F0E1C3") * (0.95 + 0.025 * weave + 0.03 * (slub - 0.5) + 0.04 * (broad - 0.5))[..., None]
     tw = hexrgb("B08A5A") * (0.86 + 0.14 * (0.5 + 0.5 * np.sin(2 * math.pi * (u * 48 + v * 48))))[..., None]
     gs = hexrgb("C4AE86") * (0.93 + 0.10 * (vnoise((H, W), (20, 20), 53) - 0.5))[..., None]
     alb = np.where((u < 0.75)[..., None], can, np.where((u < 0.875)[..., None], tw, gs))
