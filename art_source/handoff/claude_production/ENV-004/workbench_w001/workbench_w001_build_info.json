@@ -1,0 +1,73 @@
+{
+ "version": "W001",
+ "seed": 3,
+ "parts": {
+  "ENV004_Workbench_W001_Top": {
+   "tris": 15704,
+   "materials": [
+    "workbench_wood"
+   ]
+  },
+  "ENV004_Workbench_W001_Frame": {
+   "tris": 17508,
+   "materials": [
+    "workbench_wood"
+   ]
+  },
+  "ENV004_Workbench_W001_Tray": {
+   "tris": 4088,
+   "materials": [
+    "workbench_wood"
+   ]
+  },
+  "ENV004_Workbench_W001_Tools": {
+   "tris": 2424,
+   "materials": [
+    "workbench_wood",
+    "workbench_metal"
+   ]
+  },
+  "ENV004_Workbench_W001_Vise": {
+   "tris": 1252,
+   "materials": [
+    "workbench_metal"
+   ]
+  },
+  "ENV004_Workbench_W001_Cup": {
+   "tris": 504,
+   "materials": [
+    "workbench_metal"
+   ]
+  },
+  "ENV004_Workbench_W001_Cloth": {
+   "tris": 3596,
+   "materials": [
+    "workbench_cloth"
+   ]
+  }
+ },
+ "total_tris": 45076,
+ "bounds_blender": {
+  "min": [
+   -0.6995,
+   -0.522,
+   -0.0023
+  ],
+  "max": [
+   0.6975,
+   0.4033,
+   0.8508
+  ],
+  "size": [
+   1.3969,
+   0.9253,
+   0.8531
+  ]
+ },
+ "contract_m": {
+  "width_x": 1.4,
+  "depth": 0.8,
+  "height": 0.9
+ },
+ "worktop_height": 0.64
+}

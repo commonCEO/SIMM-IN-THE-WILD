@@ -23,6 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-004 / Fable / REVIEW (Workbench W001, 8 Dec, answers `13409e1`)**
+- Packet: `art_source/handoff/claude_production/ENV-004/workbench_w001/` with `W001_NOTES.md`; builder
+  `../scripts/build_workbench_w001.py` (deterministic, seed 3), verifier `../scripts/verify_prop.py`, sheets
+  `../scripts/w001_sheet.py`. No earlier bench source in this channel; authored from the reference and the contract.
+- `workbench_w001.glb` (sha256 `4cf8e178...3fdb`), editable `.blend`, 45,076 triangles, verify PASS, identity root
+  `ENV004_Workbench_W001`, seven named parts, grounded centre pivot, Godot Y-up, front = +Z.
+- Materials `workbench_wood` (1024 albedo + normal, grain along each board, darker cooler end grain and pegs),
+  `workbench_cloth` (linen + parchment), `workbench_metal` (metallic 0.40, roughness 0.50); no baked light.
+- Bounds 1.397 x 0.853 x 0.925 m (W x H x D). Bench body inside 1.40 x 0.80; deliberate extension: vise and crank
+  0.12 m past the front face; cloth 0.047 m. Station reach and collider not touched.
+- Fable's own review: silhouette and the reference layout (tray and cup, hammer, ore, pad, cloth, wrench, vise) read
+  and survive gameplay size. Gaps: wider and lower than the reference (contract held), props smaller than the
+  reference's, grain a little stripy, vise a flat block, cloth folds procedural.
+- Not tested in Godot, not accepted, not parity. Fable stops; no W002, no second prop.
+
 **ENV-003 / Fable / REVIEW (Birch B004 whole-birch review, 8 Dec, answers `80047fd`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/birch_b004/` with `B004_NOTES.md`; builder
   `../scripts/build_birch_b004.py`, coverage pass `../scripts/birch_cover_pass.py`, sheets `../scripts/b004_sheet.py`.

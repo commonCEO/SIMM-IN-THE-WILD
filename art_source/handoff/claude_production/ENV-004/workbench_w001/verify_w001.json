@@ -1,0 +1,171 @@
+{
+ "glb": "workbench_w001.glb",
+ "sha256": "4cf8e178251283bdbecf5b16f8b8d445f9c40a94fe751e96c534140608983fdf",
+ "bytes": 3043036,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV004_Workbench_W001_Cloth",
+  "ENV004_Workbench_W001_Cup",
+  "ENV004_Workbench_W001_Frame",
+  "ENV004_Workbench_W001_Tools",
+  "ENV004_Workbench_W001_Top",
+  "ENV004_Workbench_W001_Tray",
+  "ENV004_Workbench_W001_Vise",
+  "ENV004_Workbench_W001"
+ ],
+ "materials": [
+  "workbench_cloth",
+  "workbench_metal",
+  "workbench_wood"
+ ],
+ "textures_embedded": [
+  {
+   "name": "workbench_cloth_albedo",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "workbench_cloth_normal",
+   "size": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "workbench_metal_albedo",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "name": "workbench_wood_albedo",
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "workbench_wood_normal",
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "parts": {
+  "ENV004_Workbench_W001_Cloth": {
+   "triangles": 3596,
+   "vertices": 2219,
+   "materials": [
+    "workbench_cloth"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Cup": {
+   "triangles": 504,
+   "vertices": 545,
+   "materials": [
+    "workbench_metal"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Frame": {
+   "triangles": 17508,
+   "vertices": 12176,
+   "materials": [
+    "workbench_wood"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Tools": {
+   "triangles": 2424,
+   "vertices": 2968,
+   "materials": [
+    "workbench_wood",
+    "workbench_metal"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Top": {
+   "triangles": 15704,
+   "vertices": 9332,
+   "materials": [
+    "workbench_wood"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Tray": {
+   "triangles": 4088,
+   "vertices": 2798,
+   "materials": [
+    "workbench_wood"
+   ],
+   "uv_layers": 1
+  },
+  "ENV004_Workbench_W001_Vise": {
+   "triangles": 1252,
+   "vertices": 2055,
+   "materials": [
+    "workbench_metal"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 45076,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.6995,
+   -0.522,
+   -0.0023
+  ],
+  "max": [
+   0.6975,
+   0.4033,
+   0.8508
+  ],
+  "size": [
+   1.3969,
+   0.9253,
+   0.8531
+  ]
+ },
+ "target_bounds_m": [
+  1.4,
+  0.8,
+  0.9
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.6995,
+   0.6975
+  ],
+  "y": [
+   -0.0023,
+   0.8508
+  ],
+  "z": [
+   -0.4033,
+   0.522
+  ]
+ },
+ "material_pbr": {
+  "workbench_cloth": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.9200000166893005
+  },
+  "workbench_metal": {
+   "metallicFactor": 0.4000000059604645,
+   "roughnessFactor": 0.5
+  },
+  "workbench_wood": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.7400000095367432
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

@@ -1,0 +1,94 @@
+{
+ "asset": "workbench_w001.glb",
+ "sha256": "4cf8e178251283bdbecf5b16f8b8d445f9c40a94fe751e96c534140608983fdf",
+ "materials": {
+  "workbench_wood": {
+   "parts": [
+    "ENV004_Workbench_W001_Top",
+    "ENV004_Workbench_W001_Frame",
+    "ENV004_Workbench_W001_Tray",
+    "ENV004_Workbench_W001_Tools (handles)"
+   ],
+   "baseColorTexture": {
+    "image": "workbench_wood_albedo",
+    "size": [
+     1024,
+     1024
+    ],
+    "colorspace": "sRGB"
+   },
+   "normalTexture": {
+    "image": "workbench_wood_normal",
+    "size": [
+     1024,
+     1024
+    ],
+    "colorspace": "Non-Color",
+    "convention": "OpenGL +Y (glTF)",
+    "strength": 0.8
+   },
+   "metallic": 0.0,
+   "roughness": 0.74,
+   "specular_blender": 0.3,
+   "atlas": "v 0.25 to 1.0 long grain (stripes run along u = board length); v 0 to 0.25 four end-grain tiles by u quarter, tile 3 darker and cooler for pegs and joint ends",
+   "palette_srgb": {
+    "light": "#E6B97C",
+    "mid": "#D2A063",
+    "dark": "#B07E4A"
+   }
+  },
+  "workbench_cloth": {
+   "parts": [
+    "ENV004_Workbench_W001_Cloth (linen drape and parchment pad)"
+   ],
+   "baseColorTexture": {
+    "image": "workbench_cloth_albedo",
+    "size": [
+     512,
+     512
+    ],
+    "colorspace": "sRGB"
+   },
+   "normalTexture": {
+    "image": "workbench_cloth_normal",
+    "size": [
+     512,
+     512
+    ],
+    "colorspace": "Non-Color",
+    "convention": "OpenGL +Y (glTF)",
+    "strength": 0.8
+   },
+   "metallic": 0.0,
+   "roughness": 0.92,
+   "specular_blender": 0.18,
+   "atlas": "u 0 to 0.75 plain-weave linen #EFE8D8; u 0.75 to 1.0 parchment #D9C29A"
+  },
+  "workbench_metal": {
+   "parts": [
+    "ENV004_Workbench_W001_Vise",
+    "ENV004_Workbench_W001_Cup",
+    "ENV004_Workbench_W001_Tools (hammer head, chisel blades, wrench, nail, ore, ingot, plate)"
+   ],
+   "baseColorTexture": {
+    "image": "workbench_metal_albedo",
+    "size": [
+     256,
+     256
+    ],
+    "colorspace": "sRGB"
+   },
+   "normalTexture": null,
+   "metallic": 0.4,
+   "roughness": 0.5,
+   "specular_blender": 0.4,
+   "palette_srgb": {
+    "base": "#B2B6BB",
+    "variation": "+-4% low-frequency, +-2.5% fine streaks"
+   }
+  }
+ },
+ "baked_lighting": "none (no AO, contact shadow or light baked into any texture)",
+ "uv": "one UV set (UVMap / TEXCOORD_0) on every primitive; tangents exported",
+ "generated_by": "scripts/build_workbench_w001.py (numpy, seed 3); textures embedded as PNG in the GLB and packed in the .blend"
+}
