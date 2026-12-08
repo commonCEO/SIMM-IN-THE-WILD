@@ -3,10 +3,11 @@
 A REVIEW pine authored from the approved reference only (no PC pine source is in this channel), at the PC manifest
 guide of 5.5 m high and 2.4 x 2.4 m. No collider is derived or implied; exact bounds go in the build info.
 
-The concept pine is a narrow cone of uneven tiers. Each bough is a soft, closed, clay-like spray: a rounded palm with a
-fan of fat, round-tipped fingers that hang down at their ends, lighter on top, dark teal underneath and between them.
-So every spray here is real closed geometry: a flattened palm sweep plus tapered, curved finger sweeps with rounded
-tips, a few shorter fingers lying on top, all fanned and drooped differently. Whorls sit at irregular heights and
+The concept pine is a narrow cone of uneven tiers. Each tier is one soft, closed, clay-like shelf whose outer edge
+breaks into short, fat, round-tipped lobes that dip at their ends; lighter on top, dark teal underneath and between
+tiers. So every spray here is real closed geometry: a wide flattened palm sweep to 0.8 of the reach (neighbouring
+palms merge into the tier's continuous mass) plus five to seven short tapered lobe sweeps fanned round its rim and one
+or two lumps lying on top, all fanned and dipped differently. Whorls sit at irregular heights and
 azimuths with fewer, shorter sprays towards the top; a few short inner sprays between whorls give dark depth without
 a support ball. Reddish-brown trunk with a buttressed root flare and vertical bark grooves, visible below the crown.
 Painted bake as tent T002 (ENV-004): one atlas, margin 0 plus numpy dilation, cross-part UV overlap check.
@@ -82,7 +83,7 @@ def uvgrid(H, W):
 # Foliage atlas: u < 0.30 palms (body teal); 0.32..0.98 four finger bands of slightly different tint, v = 0 at the
 # finger root to 1 at the tip (root body teal to a lighter green tip). Lumpy, low-contrast relief, no stripes.
 FOL_BODY = "2E6650"
-FOL_TIPS = ["4E8A55", "4A8458", "558E52", "468257"]
+FOL_TIPS = ["4C8C66", "488862", "54926A", "46845F"]   # teal-green, sampled towards the reference tree
 BANDS = [(0.32 + 0.165 * b, 0.32 + 0.165 * b + 0.155) for b in range(4)]
 
 
@@ -369,18 +370,19 @@ def spray(base, az, L, seed, n_fing, n_top, inner=False):
     side = Vector((-math.sin(az), math.cos(az), 0.0))
     up = Vector((0, 0, 1))
     rise, drop = sr.uniform(0.02, 0.07), sr.uniform(0.10, 0.17)
-    W = L * sr.uniform(0.56, 0.66)
-    T = L * sr.uniform(0.10, 0.13)
+    W = L * sr.uniform(0.70, 0.80)          # wide closed shelf; neighbouring sprays merge into one tier
+    T = L * sr.uniform(0.13, 0.16)
 
     def axis(s):
         return base + d * (s * L) + up * (L * (rise * s - drop * s * s))
 
-    # palm: a flattened closed sweep from the trunk to about 0.62 of the reach
+    # palm: a flattened closed sweep from the trunk to about 0.80 of the reach (the tier's continuous upper mass)
     npts = 9
-    ss = [0.62 * i / (npts - 1) for i in range(npts)]
+    PR = 0.80
+    ss = [PR * i / (npts - 1) for i in range(npts)]
     pts = [axis(s) for s in ss]
-    ra = [W * 0.5 * max(0.18, math.sin(math.pi * min(1.0, 0.10 + s / 0.62 * 0.9)) ** 0.55) for s in ss]
-    rb = [T * 0.5 * max(0.30, math.sin(math.pi * min(1.0, 0.10 + s / 0.62 * 0.9)) ** 0.5) for s in ss]
+    ra = [W * 0.5 * max(0.18, math.sin(math.pi * min(1.0, 0.10 + s / PR * 0.9)) ** 0.55) for s in ss]
+    rb = [T * 0.5 * max(0.30, math.sin(math.pi * min(1.0, 0.10 + s / PR * 0.9)) ** 0.5) for s in ss]
     sweep("Crown", "foliage", pts, ra, rb, 10, PALM_UV, up=up, bump=0.06, seed=seed)
 
     band = sr.randrange(4)
@@ -388,7 +390,7 @@ def spray(base, az, L, seed, n_fing, n_top, inner=False):
 
     def finger(alpha, s_root, Lf, R0, hang, pitch, lift, fseed):
         rd = (d * math.cos(alpha) + side * math.sin(alpha))
-        root = axis(s_root) + side * (math.sin(alpha) * W * 0.22) + up * lift
+        root = axis(s_root) + side * (math.sin(alpha) * W * 0.30) + up * lift
         dirf = (rd * math.cos(pitch) - up * math.sin(pitch)).normalized()
         nseg = 5
         fp, fa, fb = [], [], []
@@ -402,19 +404,19 @@ def spray(base, az, L, seed, n_fing, n_top, inner=False):
             fb.append(r * 0.78)
         sweep("Crown", "foliage", fp, fa, fb, 6, fuv, up=up, caps=(False, True), bump=0.05, seed=fseed)
 
-    span = math.radians(sr.uniform(58, 70))
+    span = math.radians(sr.uniform(72, 82))     # short scalloped lobes round the shelf rim only
     for j in range(n_fing):
         a = -span + 2 * span * (j + 0.5) / n_fing + math.radians(sr.uniform(-6, 6))
         c = abs(a) / span
-        Lf = L * (0.44 - 0.14 * c) * sr.uniform(0.88, 1.08)
-        R0 = max(0.038, L * 0.128) * sr.uniform(0.88, 1.12)
-        finger(a, 0.48 - 0.12 * c + sr.uniform(-0.04, 0.04), Lf, R0, sr.uniform(0.10, 0.18),
-               math.radians(sr.uniform(4, 11)), T * 0.10, seed * 31 + j)
+        Lf = L * (0.30 - 0.08 * c) * sr.uniform(0.90, 1.10)
+        R0 = max(0.040, L * 0.12) * sr.uniform(0.88, 1.12)
+        finger(a, 0.66 - 0.08 * c + sr.uniform(-0.03, 0.03), Lf, R0, sr.uniform(0.10, 0.16),
+               math.radians(sr.uniform(4, 10)), T * 0.10, seed * 31 + j)
     for j in range(n_top):
         a = math.radians(sr.uniform(-28, 28))
-        Lf = L * sr.uniform(0.34, 0.42)
-        finger(a, sr.uniform(0.16, 0.30), Lf, max(0.034, L * 0.11) * sr.uniform(0.9, 1.1), sr.uniform(0.08, 0.16),
-               math.radians(sr.uniform(-2, 8)), T * 0.45, seed * 31 + 50 + j)
+        Lf = L * sr.uniform(0.22, 0.28)
+        finger(a, sr.uniform(0.35, 0.55), Lf, max(0.034, L * 0.11) * sr.uniform(0.9, 1.1), sr.uniform(0.05, 0.10),
+               math.radians(sr.uniform(-2, 6)), T * 0.55, seed * 31 + 50 + j)
 
 
 GOLD = math.radians(137.5)
@@ -436,8 +438,8 @@ for i, h in enumerate(whorls):
         tr = trunk_r(hh)
         Lr = (R - tr) / 0.95 * rng.uniform(0.86, 1.08)
         base = trunk_axis(hh) + Vector((math.cos(az), math.sin(az), 0)) * (tr * 0.6)
-        nf = 5 if Lr > 0.30 else 4
-        spray(base, az, Lr, sid, nf, 3 if Lr > 0.55 else 2)
+        nf = 7 if Lr > 0.45 else (6 if Lr > 0.30 else 5)
+        spray(base, az, Lr, sid, nf, 2 if Lr > 0.55 else 1)
         sid += 1
     if i < N_WHORL - 1:                      # short inner sprays between whorls: dark depth, no support ball
         hm = 0.5 * (h + whorls[i + 1])
@@ -672,7 +674,7 @@ def lin(h):
 
 # foliage: body from the source (root teal to lighter tip), dark teal in gaps and under tiers, restrained warm-green
 # lift on up-facing surfaces that see the sky, a soft light rim on finger tips. No light direction is painted in.
-RECESS, SUN, RIM = lin("123631"), lin("93BE5F"), lin("A8CC78")
+RECESS, SUN, RIM = lin("123631"), lin("7DB074"), lin("A9CB7C")
 cav = np.clip(ao, 0, 1) ** 1.3
 big = np.clip(ao_big, 0, 1)
 fol = alb_lin * (0.72 + 0.28 * cav[..., None])
@@ -680,8 +682,8 @@ fol = fol * (1 - 0.55 * (1 - cav[..., None])) + RECESS * 0.55 * (1 - cav[..., No
 fol = fol * (1 - 0.60 * (1 - big[..., None])) + RECESS * 0.60 * (1 - big[..., None]) * 0.9
 fol = fol * (1 - 0.30 * down[..., None]) + RECESS * 0.30 * down[..., None]
 lit = (np.clip(up * 1.25, 0, 1) ** 1.2 * big ** 0.8 * cav)[..., None]
-fol = fol * (1 - 0.62 * lit) + SUN * 0.62 * lit
-fol = fol * (1 - 0.24 * edge[..., None] * big[..., None]) + RIM * 0.24 * edge[..., None] * big[..., None]
+fol = fol * (1 - 0.55 * lit) + SUN * 0.55 * lit
+fol = fol * (1 - 0.20 * edge[..., None] * big[..., None]) + RIM * 0.20 * edge[..., None] * big[..., None]
 # bark: tent wood style (warm cavity, light edges, darker under the crown)
 bshade = 0.50 + 0.50 * cav
 bark = alb_lin * (np.array([0.78, 0.58, 0.44]) + (1 - np.array([0.78, 0.58, 0.44])) * bshade[..., None]) * bshade[..., None] ** 0.35
