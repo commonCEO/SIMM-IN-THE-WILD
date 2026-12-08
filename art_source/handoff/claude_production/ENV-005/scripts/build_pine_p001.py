@@ -225,6 +225,9 @@ def sweep(pname, mat, pts, ra, rb, nside, uvfn, up=Vector((0, 0, 1)), caps=(True
     for i in range(1, n):
         L.append(L[-1] + (pts[i] - pts[i - 1]).length)
     tot = max(L[-1], 1e-6)
+    c0 = 0.08 if caps[0] else 0.0          # share of the along-parameter given to each rounded cap, so every cap
+    c1 = 0.08 if caps[1] else 0.0          # has a real strip of UV (unique texels for the painted bake)
+    sp = lambda x: c0 + (1 - c0 - c1) * x
     off = Vector((seed * 1.37, seed * 0.71, seed * 2.03))
     rings = []
     for i, p in enumerate(pts):
@@ -240,7 +243,7 @@ def sweep(pname, mat, pts, ra, rb, nside, uvfn, up=Vector((0, 0, 1)), caps=(True
             fc = bm.faces.new(q)
             fc.smooth = True
             for lp, (si, kk) in zip(fc.loops, ((i, k), (i, k + 1), (i + 1, k + 1), (i + 1, k))):
-                lp[uvl].uv = uvfn(L[si] / tot, kk / nside)
+                lp[uvl].uv = uvfn(sp(L[si] / tot), kk / nside)
     for end, do in ((0, caps[0]), (n - 1, caps[1])):
         if not do:
             continue
@@ -249,25 +252,35 @@ def sweep(pname, mat, pts, ra, rb, nside, uvfn, up=Vector((0, 0, 1)), caps=(True
         a0, b0 = ra[end], rb[end]
         r0 = max(a0, b0)
         prev = rings[end]
-        s_end = L[end] / tot
-        for dz, rf in ((0.45, 0.80), (0.80, 0.45)):
+        s_end = sp(L[end] / tot)
+        cw = c0 if end == 0 else c1
+        for ci, (dz, rf) in enumerate(((0.45, 0.80), (0.80, 0.45))):
             ring = [bm.verts.new(p + t * sgn * dz * r0 * 0.9 + (B * math.cos(2 * math.pi * k / nside) * a0 +
                                                                N * math.sin(2 * math.pi * k / nside) * b0) * rf)
                     for k in range(nside + 1)]
+            sa = s_end + sgn * cw * ci / 3
+            sb = s_end + sgn * cw * (ci + 1) / 3
             for k in range(nside):
-                q = (prev[k], prev[k + 1], ring[k + 1], ring[k]) if end else (prev[k + 1], prev[k], ring[k], ring[k + 1])
+                if end:
+                    q, uvq = (prev[k], prev[k + 1], ring[k + 1], ring[k]), ((sa, k), (sa, k + 1), (sb, k + 1), (sb, k))
+                else:
+                    q, uvq = (prev[k + 1], prev[k], ring[k], ring[k + 1]), ((sa, k + 1), (sa, k), (sb, k), (sb, k + 1))
                 fc = bm.faces.new(q)
                 fc.smooth = True
-                for lp in fc.loops:
-                    lp[uvl].uv = uvfn(s_end, 0.5)
+                for lp, (ss_, kk) in zip(fc.loops, uvq):
+                    lp[uvl].uv = uvfn(ss_, kk / nside)
             prev = ring
         c = bm.verts.new(p + t * sgn * 0.95 * r0 * 0.9)
+        sa, sb = s_end + sgn * cw * 2 / 3, s_end + sgn * cw
         for k in range(nside):
-            q = (prev[k], prev[k + 1], c) if end else (prev[k + 1], prev[k], c)
+            if end:
+                q, uvq = (prev[k], prev[k + 1], c), ((sa, k), (sa, k + 1), (sb, k + 0.5))
+            else:
+                q, uvq = (prev[k + 1], prev[k], c), ((sa, k + 1), (sa, k), (sb, k + 0.5))
             fc = bm.faces.new(q)
             fc.smooth = True
-            for lp in fc.loops:
-                lp[uvl].uv = uvfn(s_end, 0.5)
+            for lp, (ss_, kk) in zip(fc.loops, uvq):
+                lp[uvl].uv = uvfn(ss_, kk / nside)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     merge(pname, bm, mat, uvl)
@@ -355,7 +368,7 @@ def spray(base, az, L, seed, n_fing, n_top, inner=False):
     d = Vector((math.cos(az), math.sin(az), 0.0))
     side = Vector((-math.sin(az), math.cos(az), 0.0))
     up = Vector((0, 0, 1))
-    rise, drop = sr.uniform(0.00, 0.06), sr.uniform(0.16, 0.26)
+    rise, drop = sr.uniform(0.02, 0.07), sr.uniform(0.10, 0.17)
     W = L * sr.uniform(0.56, 0.66)
     T = L * sr.uniform(0.10, 0.13)
 
@@ -393,14 +406,14 @@ def spray(base, az, L, seed, n_fing, n_top, inner=False):
     for j in range(n_fing):
         a = -span + 2 * span * (j + 0.5) / n_fing + math.radians(sr.uniform(-6, 6))
         c = abs(a) / span
-        Lf = L * (0.50 - 0.16 * c) * sr.uniform(0.88, 1.10)
-        R0 = max(0.035, L * 0.115) * sr.uniform(0.88, 1.12)
-        finger(a, 0.46 - 0.12 * c + sr.uniform(-0.04, 0.04), Lf, R0, sr.uniform(0.20, 0.32),
-               math.radians(sr.uniform(6, 16)), T * 0.10, seed * 31 + j)
+        Lf = L * (0.44 - 0.14 * c) * sr.uniform(0.88, 1.08)
+        R0 = max(0.038, L * 0.128) * sr.uniform(0.88, 1.12)
+        finger(a, 0.48 - 0.12 * c + sr.uniform(-0.04, 0.04), Lf, R0, sr.uniform(0.10, 0.18),
+               math.radians(sr.uniform(4, 11)), T * 0.10, seed * 31 + j)
     for j in range(n_top):
         a = math.radians(sr.uniform(-28, 28))
-        Lf = L * sr.uniform(0.36, 0.46)
-        finger(a, sr.uniform(0.16, 0.30), Lf, max(0.032, L * 0.10) * sr.uniform(0.9, 1.1), sr.uniform(0.15, 0.28),
+        Lf = L * sr.uniform(0.34, 0.42)
+        finger(a, sr.uniform(0.16, 0.30), Lf, max(0.034, L * 0.11) * sr.uniform(0.9, 1.1), sr.uniform(0.08, 0.16),
                math.radians(sr.uniform(-2, 8)), T * 0.45, seed * 31 + 50 + j)
 
 
@@ -511,11 +524,13 @@ for o in objs:
 bpy.context.view_layer.objects.active = objs[0]
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
+# Paint starts as a copy of UVMap, where every palm, finger and the trunk is already one rectangular island (along x
+# round). smart_project cut ~700 tubes into thousands of small islands and the pack margins left 7 % of the atlas
+# covered; here the islands are scaled to their 3D area and packed as they are.
 bpy.ops.uv.select_all(action="SELECT")
-bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.0, area_weight=0.0, correct_aspect=True,
-                         scale_to_bounds=False)
+bpy.ops.uv.average_islands_scale()
 bpy.ops.uv.select_all(action="SELECT")                   # pack every island (pack_islands moves selected UVs only)
-bpy.ops.uv.pack_islands(rotate=True, margin=0.003)
+bpy.ops.uv.pack_islands(rotate=True, margin=0.002)
 bpy.ops.object.mode_set(mode="OBJECT")
 
 
@@ -657,16 +672,16 @@ def lin(h):
 
 # foliage: body from the source (root teal to lighter tip), dark teal in gaps and under tiers, restrained warm-green
 # lift on up-facing surfaces that see the sky, a soft light rim on finger tips. No light direction is painted in.
-RECESS, SUN, RIM = lin("173D37"), lin("7FAE5C"), lin("9CC473")
+RECESS, SUN, RIM = lin("123631"), lin("93BE5F"), lin("A8CC78")
 cav = np.clip(ao, 0, 1) ** 1.3
 big = np.clip(ao_big, 0, 1)
 fol = alb_lin * (0.72 + 0.28 * cav[..., None])
 fol = fol * (1 - 0.55 * (1 - cav[..., None])) + RECESS * 0.55 * (1 - cav[..., None])
 fol = fol * (1 - 0.60 * (1 - big[..., None])) + RECESS * 0.60 * (1 - big[..., None]) * 0.9
 fol = fol * (1 - 0.30 * down[..., None]) + RECESS * 0.30 * down[..., None]
-lit = (up ** 1.5 * big ** 1.5 * cav)[..., None]
-fol = fol * (1 - 0.42 * lit) + SUN * 0.42 * lit
-fol = fol * (1 - 0.18 * edge[..., None] * big[..., None]) + RIM * 0.18 * edge[..., None] * big[..., None]
+lit = (np.clip(up * 1.25, 0, 1) ** 1.2 * big ** 0.8 * cav)[..., None]
+fol = fol * (1 - 0.62 * lit) + SUN * 0.62 * lit
+fol = fol * (1 - 0.24 * edge[..., None] * big[..., None]) + RIM * 0.24 * edge[..., None] * big[..., None]
 # bark: tent wood style (warm cavity, light edges, darker under the crown)
 bshade = 0.50 + 0.50 * cav
 bark = alb_lin * (np.array([0.78, 0.58, 0.44]) + (1 - np.array([0.78, 0.58, 0.44])) * bshade[..., None]) * bshade[..., None] ** 0.35
