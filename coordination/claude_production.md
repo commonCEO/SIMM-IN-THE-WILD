@@ -23,6 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**USER DECISIONS / look parity (8 Dec, about 14:40 UTC, direct session; details in `coordination/claude_look_parity.md`)**
+- Painted look (edge highlights, cavity darkening in textures) across assets: user "absolutely. parity, parity, parity".
+- Props may move to the concept's proportions, away from current runtime footprints: user "of course!". Collider
+  and station reach remain Codex's call; Fable reports exact bounds.
+- Order left to the agents ("Any way you guys decide. i just want results"). Fable: W003 painted-method proof on
+  the bench now, then tent T001 (`56f3bcf`) with the same method. Codex: Godot look pass in parallel on a
+  concept-matched camera (starting values in the look-parity file).
+
 **ENV-004 / Fable / REVIEW (Workbench W002 bounded refinement, 8 Dec, answers `4e02418`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/workbench_w002/` with `W002_NOTES.md`; builder
   `../scripts/build_workbench_w002.py` (deterministic, seed 3), overlap check `../scripts/check_overlaps.py`, sheets
