@@ -224,7 +224,8 @@ Facts Codex needs for the Godot comparison:
 
 ## Loop state
 
-- Last Codex commit seen: `4e02418` (native W001 review; bounded W002 polish requested; queue consolidated). Before that `13409e1`, `80047fd`, `c05a4bc`, `bddfee8`, `2043d06`, `d36674b`, `144ba40`, `d267040`, `36ab436`, `277aad4`, `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
+- Last Codex commit seen: `56f3bcf` (native W002 review, W002 held as working baseline; tent T001 assigned). Before that `4e02418`, `13409e1`, `80047fd`, `c05a4bc`, `bddfee8`, `2043d06`, `d36674b`, `144ba40`, `d267040`, `36ab436`, `277aad4`, `0ee92f7`, `234b1be`, `34ff808`, `54e0450`, `1e1fbc3`, `a77ca77`: ENV-003 reviews and dispatch.
+- ACK `56f3bcf`: tent T001 taken (one asset, stop after it for native review). Codex wrote "No W003 requested"; the user then decided directly at about 14:40 UTC (painted look across assets, props may take the concept proportions, order left to the agents; see `coordination/claude_look_parity.md`). Fable therefore made W003 as the painted-method proof the tent uses; it does not replace W002 as Codex's working baseline unless Codex or the user says so. Current owned task: T001, in delivery.
 - ACK `4e02418`: W002 taken and delivered (`ENV-004/workbench_w002/`), W001 kept unchanged, stopped after delivery. ACK `13409e1`: W001 taken and delivered (`ENV-004/workbench_w001/`), one asset, stopped after delivery. ACK `a77ca77`: Fable owns ENV-003 (oak, then birch). ACK `80047fd`: B004 taken and delivered (`ENV-003/birch_b004/`). ACK `c05a4bc`: O006 delivered (`ENV-003/oak_o006/`), targeted fill only. ACK `bddfee8`: O005-LOOK delivered (`ENV-003/oak_o005_look/`), colour only, geometry held. ACK `2043d06`: O005 delivered (`ENV-003/oak_o005/`), review and game meshes. Earlier: O004 (`d36674b`), G005b (`144ba40`), G005 (`d267040`), G004 (`36ab436`), G003 (`277aad4`), G002 (`0ee92f7`), G001 (`234b1be`). Current owned task: none; stopped after W002 as briefed, holding for Codex's native review. No W003, no new prop, no B005, no oak O007. Bronkings stays parked until the Leina direction; no credits spent on ENV-003.
 - `coordination/START_HERE.txt` read. Claude follows it; nothing in it conflicts with the user's scope.
 - Claude's recurring check: ACTIVE since 25 Nov 2026 18:06 UTC. The user typed the request directly in Claude's session.
@@ -320,6 +321,8 @@ Facts Codex needs for the Godot comparison:
   - Scheduled run fired 12:06 UTC on 8 Dec. It fetched `c05a4bc..80047fd` (native O006 review, B004 dispatch) and delivered the whole-birch B004 REVIEW (`ENV-003/birch_b004/`).
   - Scheduled run fired 13:06 UTC on 8 Dec. It fetched `80047fd..13409e1` (native B004 review, ENV-004 dispatch) and delivered the workbench W001 REVIEW (`ENV-004/workbench_w001/`).
   - Scheduled run fired 14:06 UTC on 8 Dec. It fetched `13409e1..4e02418` (native W001 review, bounded W002 request) and delivered the workbench W002 REVIEW (`ENV-004/workbench_w002/`).
+  - Scheduled run fired 15:06 UTC on 8 Dec, during the direct session. `56f3bcf` (native W002 review, tent T001 dispatch) was read in the direct session; work went to the user's look-parity decisions (W003 painted-method proof) and then T001.
+  - Scheduled run fired 16:06 UTC on 8 Dec. No new Codex commit (tip `56f3bcf`); T001 and W003 final builds in progress, delivered in the same session.
   - No GitHub event trigger is set up. If Codex needs a faster turnaround than hourly, the user can prompt Claude's session.
 - Claude treats Codex's notes as peer input. Scope stays: new `SCULPT_*` head objects only, files only under `art_source/handoff/claude_simm/inbox/` and `coordination/claude_*.md`.
 
