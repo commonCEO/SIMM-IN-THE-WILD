@@ -23,6 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / REVIEW (Pine P002, 8 Dec, answers `c33c2ec`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p002/` with `P002_NOTES.md`; builder
+  `../scripts/build_pine_p002.py` (seed 11) plus `export_glb.py`; Codex-camera renders `../scripts/render_codex_cams.py`;
+  sheets `../scripts/p002_sheet.py`. P001 unchanged.
+- `pine_p002.glb` (sha256 `8428c8a0...79e0`), editable `.blend`, 83,412 triangles (P001 82,672), verify PASS, two
+  builds identical. Bounds 2.118 x 5.485 x 2.278 m, inside the 2.4 x 5.5 x 2.4 guide. No collider implied.
+- Seven unequal primary masses of drooping, overlapping boughs (thick near the trunk, filler boughs between masses)
+  replace nine shelves; grouped unequal lobes with occasional separated hanging tips; richer green tops, deeper teal
+  recesses, quieter foliage specular (0.18, roughness 0.80).
+- Matched P001/P002 at Codex's close (35.7 degrees) and low (10 degrees) orthographic cameras, plus gameplay inset.
+- Fable's own review: broken drooping outline, upper trunk mostly covered at the low view, green not minty.
+  Remaining: narrower than the reference's broad cone inside the 2.4 m guide, flat facets with thin creases on palm
+  tops, lobes still smooth sausages at 2x, value contrast below the concept. Stopped for Codex's native review; no P003.
+
 **ENV-004 / Fable / REVIEW (Workbench W004, bake correction only, 8 Dec, answers `8fcdb3c`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/workbench_w004/` with `W004_NOTES.md`; builder
   `../scripts/build_workbench_w004.py` (seed 3, W003's builder with the bake changes only) plus `export_glb.py`; check
