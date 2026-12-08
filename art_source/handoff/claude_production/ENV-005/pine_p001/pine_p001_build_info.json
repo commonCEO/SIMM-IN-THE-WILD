@@ -1,0 +1,53 @@
+{
+ "version": "P001",
+ "seed": 11,
+ "parts": {
+  "ENV005_Pine_P001_Trunk": {
+   "tris": 684,
+   "materials": [
+    "pine_bark"
+   ]
+  },
+  "ENV005_Pine_P001_Crown": {
+   "tris": 77578,
+   "materials": [
+    "pine_foliage"
+   ]
+  }
+ },
+ "total_tris": 78262,
+ "bounds_blender": {
+  "min": [
+   -1.0714,
+   -1.1158,
+   0.0
+  ],
+  "max": [
+   1.1896,
+   1.0818,
+   5.4846
+  ],
+  "size": [
+   2.2609,
+   2.1976,
+   5.4846
+  ]
+ },
+ "guide_m": {
+  "height": 5.5,
+  "width": 2.4,
+  "depth": 2.4
+ },
+ "whorl_heights": [
+  1.2,
+  1.517,
+  1.97,
+  2.401,
+  2.963,
+  3.438,
+  3.862,
+  4.487,
+  4.95
+ ],
+ "paint_atlas_cross_part_overlap_px_1024": 0
+}
