@@ -1,0 +1,44 @@
+{
+ "version": "B004",
+ "variant": "review",
+ "seed": 11,
+ "leaves": 5895,
+ "outer_leaves": 5095,
+ "inner_shell_leaves": 800,
+ "sprays": 2010,
+ "leaf_tris": 10,
+ "support_cores": 0,
+ "leaf_len_prefit": [
+  0.15,
+  0.19
+ ],
+ "cover": 1.38,
+ "inner_share": 0.15,
+ "look": {
+  "gain": 1.5,
+  "mid": 0.56,
+  "up": 0.4,
+  "down": 0.3,
+  "height": 0.18,
+  "s_quartiles": [
+   -0.899,
+   0.044,
+   0.452,
+   0.866,
+   1.0
+  ]
+ },
+ "groups": 40,
+ "lobes": 130,
+ "branches": 23,
+ "twigs": 59,
+ "trunk_tris": 4782,
+ "foliage_tris": 58950,
+ "scale_xy": 0.8567986217041825,
+ "scale_z": 0.9948599308382897,
+ "pre_fit_size": [
+  3.446,
+  3.495,
+  5.017
+ ]
+}

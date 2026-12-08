@@ -1,0 +1,20 @@
+{
+ "control": "birch_b003_game.glb",
+ "filled": "birch_b004_review.glb",
+ "meshes": {
+  "Foliage": {
+   "control_tris": 19092,
+   "filled_tris": 58950,
+   "control_tris_held": 0,
+   "control_tris_missing": 19092,
+   "new_tris": 58950
+  },
+  "Trunk": {
+   "control_tris": 4782,
+   "filled_tris": 4782,
+   "control_tris_held": 4782,
+   "control_tris_missing": 0,
+   "new_tris": 0
+  }
+ }
+}

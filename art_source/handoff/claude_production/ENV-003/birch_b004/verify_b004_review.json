@@ -1,0 +1,75 @@
+{
+ "glb": "birch_b004_review.glb",
+ "sha256": "611354a49c8d6b33d13dfa1dfaf984a4dd4cdd9528a3eefad095eb2d8c342439",
+ "bytes": 3335660,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_Birch_B004_Foliage",
+  "ENV003_Birch_B004_Trunk",
+  "ENV003_Birch_B004"
+ ],
+ "materials": [
+  "birch_foliage",
+  "birch_bark"
+ ],
+ "textures_embedded": [
+  {
+   "name": "birch_bark_marks",
+   "size": [
+    256,
+    256
+   ]
+  },
+  {
+   "name": "birch_foliage_palette",
+   "size": [
+    16,
+    8
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_Birch_B004_Foliage": {
+   "triangles": 58950,
+   "vertices": 76635,
+   "materials": [
+    "birch_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Birch_B004_Trunk": {
+   "triangles": 4782,
+   "vertices": 3308,
+   "materials": [
+    "birch_bark"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 63732,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.3,
+   -1.6084,
+   -0.0199
+  ],
+  "max": [
+   1.6528,
+   1.3864,
+   4.991
+  ],
+  "size": [
+   2.9528,
+   2.9948,
+   5.0109
+  ]
+ },
+ "target_bounds_m": [
+  3.0,
+  3.0,
+  5.0
+ ],
+ "pivot": "trunk base at origin (glTF +Y up, Blender +Z up)",
+ "result": "PASS",
+ "fails": []
+}

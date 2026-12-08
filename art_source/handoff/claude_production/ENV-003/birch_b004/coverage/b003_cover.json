@@ -1,0 +1,48 @@
+{
+ "glb": "birch_b003_game.glb",
+ "box": [
+  -1.31,
+  -1.61,
+  -0.02,
+  1.72,
+  1.39,
+  5.02
+ ],
+ "resolution": 900,
+ "foliage": {
+  "leaf_islands": 2402,
+  "core_islands": 130
+ },
+ "views": {
+  "front": {
+   "leaf_px": 36144,
+   "core_px": 43717,
+   "wood_px": 11545,
+   "crown_region_px": 100474,
+   "see_through_px": 18480,
+   "core_share": 0.5474,
+   "see_through_share": 0.1839,
+   "wood_in_crown_share": 0.0212
+  },
+  "ref": {
+   "leaf_px": 31796,
+   "core_px": 45142,
+   "wood_px": 7448,
+   "crown_region_px": 98200,
+   "see_through_px": 18040,
+   "core_share": 0.5867,
+   "see_through_share": 0.1837,
+   "wood_in_crown_share": 0.0328
+  },
+  "alt": {
+   "leaf_px": 36500,
+   "core_px": 46481,
+   "wood_px": 7702,
+   "crown_region_px": 112076,
+   "see_through_px": 25440,
+   "core_share": 0.5601,
+   "see_through_share": 0.227,
+   "wood_in_crown_share": 0.0326
+  }
+ }
+}

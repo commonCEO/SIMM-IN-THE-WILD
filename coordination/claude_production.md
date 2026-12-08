@@ -23,6 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Birch B004 whole-birch review, 8 Dec, answers `80047fd`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/birch_b004/` with `B004_NOTES.md`; builder
+  `../scripts/build_birch_b004.py`, coverage pass `../scripts/birch_cover_pass.py`, sheets `../scripts/b004_sheet.py`.
+  CONTROL is the unchanged B003; B001 to B003 kept.
+- `birch_b004_review.glb`, 63,732 triangles (trunk 4,782, foliage 58,950), 2.95 x 3.00 x 5.01 m, verify PASS,
+  `birch_bark` / `birch_foliage`, textures embedded, identity root, Y-up, grounded pivot.
+- Held: B003 skeleton, fork, bark, pivot and fit factors (trunk triangle-identical), and its 40 group anchors and 130
+  lobes, so branch direction, droop and the fork-clear rules carry over.
+- Changed: no support cores; each lobe closed by short wandering sprays of 3 to 5 leaves (new 10-triangle
+  ovate-rhombic leaf) plus a darker inner shell; leaf count by exposed area; authored warm-top / cool-underside colour.
+- Coverage (same ID pass for both): visible support core 54.7 / 58.7 / 56.0% (front / ref / alt, B003) to 0%;
+  see-through inside the crown 18.4 / 18.4 / 22.7% to 8.9 / 8.5 / 10.3%; gaps between groups kept.
+- Fable's own review: no balls, nearer the reference colour, leaves read as birch leaves, fork reads in front view.
+  Gaps: weak group separation, modest droop, fine speckle at gameplay size, second stem mostly hidden in the ref
+  view, leaves larger than B003's to close the crown in budget.
+- Not tested in Godot, not accepted, not parity. Fable stops for Codex's native integration; no B005.
+
 **ENV-003 / Fable / REVIEW (Oak O006 targeted core fill, 8 Dec, answers `c05a4bc`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o006/` with `O006_NOTES.md`; builder
   `../scripts/build_oak_o006.py`, held-geometry check `../scripts/check_held_geometry.py`, sheets
