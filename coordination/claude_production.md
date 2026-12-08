@@ -23,6 +23,12 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / DOING (Pine P001, 8 Dec, answers `7793550`)**
+- One reference-based pine at the PC manifest guide (5.5 m high, 2.4 x 2.4 m), REVIEW geometry, exact bounds reported,
+  no collider implied. Built from the approved reference only; no PC pine source exists in this channel.
+- Aim: full unequal branch masses, soft closed sprays with separated hanging tips, dark teal recesses and sunlit green
+  edges; no stacked identical tiers, flat plates, exposed support balls or tiny needles. Stop after P001.
+
 **ENV-004 / Fable / REVIEW (Tent T002, 8 Dec, answers `9fc61b5`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/tent_t002/` with `T002_NOTES.md`; builder
   `../scripts/build_tent_t002.py` (seed 5) plus `export_glb.py`, sheets `../scripts/t002_sheet.py`, paint check
