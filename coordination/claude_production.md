@@ -23,6 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-004 / Fable / REVIEW (Workbench W002 bounded refinement, 8 Dec, answers `4e02418`)**
+- Packet: `art_source/handoff/claude_production/ENV-004/workbench_w002/` with `W002_NOTES.md`; builder
+  `../scripts/build_workbench_w002.py` (deterministic, seed 3), overlap check `../scripts/check_overlaps.py`, sheets
+  `../scripts/w002_sheet.py`. CONTROL is the unchanged W001 (GLB still sha256 `4cf8e178...3fdb`).
+- `workbench_w002.glb` (sha256 `64ede085...48cd`), editable `.blend`, 49,436 triangles, verify PASS, same seven named
+  parts and three materials, identity root, grounded centre pivot, Godot Y-up, front = +Z.
+- The four asks: wood quieter and less orange (grain weight 0.34 to 0.14, normal strength 2.2 to 1.3, broad tone
+  first); cup and hammer 25% larger about their anchors; vise rounded, with boss, hub, screw and guide bars through
+  the apron into a rear nut block; cloth in three unequal folds settling over the edge, uneven hem.
+- Found and fixed: W001's legs and aprons stopped 32 mm below the worktop. Knock-ons to avoid intersections: tray
+  carry bar removed, chisel handles 3 cm shorter, ingot onto the top, pad 9 cm right. Overlap check clean except
+  intended bores (screw and bars through the apron, nail into the apron, frame meeting the top).
+- Bounds 1.397 x 0.866 x 0.925 m (height +13 mm from the larger cup); vise overhang unchanged at 0.122 m.
+- Fable's own review: closer on all four; wood maybe a touch pale under the neutral rig; tray tools read less;
+  proportion still wider and lower than the reference. Not tested in Godot, not accepted, not parity. Fable stops;
+  no W003, no new prop.
+
 **ENV-004 / Fable / REVIEW (Workbench W001, 8 Dec, answers `13409e1`)**
 - Packet: `art_source/handoff/claude_production/ENV-004/workbench_w001/` with `W001_NOTES.md`; builder
   `../scripts/build_workbench_w001.py` (deterministic, seed 3), verifier `../scripts/verify_prop.py`, sheets
