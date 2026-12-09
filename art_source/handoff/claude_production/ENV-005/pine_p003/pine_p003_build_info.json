@@ -1,0 +1,87 @@
+{
+ "version": "P003",
+ "seed": 13,
+ "parts": {
+  "ENV005_Pine_P003_Trunk": {
+   "tris": 684,
+   "materials": [
+    "pine_bark"
+   ]
+  },
+  "ENV005_Pine_P003_Crown": {
+   "tris": 84000,
+   "materials": [
+    "pine_foliage"
+   ]
+  }
+ },
+ "total_tris": 84684,
+ "bounds_blender": {
+  "min": [
+   -1.5966,
+   -1.6258,
+   0.0
+  ],
+  "max": [
+   1.6766,
+   1.5184,
+   5.5029
+  ],
+  "size": [
+   3.2733,
+   3.1442,
+   5.5029
+  ]
+ },
+ "review_bounds_m": {
+  "height": 5.5,
+  "canopy_width": [
+   3.0,
+   3.3
+  ]
+ },
+ "tiers": [
+  {
+   "height": 1.92,
+   "reach": 1.74,
+   "boughs": 11
+  },
+  {
+   "height": 2.523,
+   "reach": 1.438,
+   "boughs": 10
+  },
+  {
+   "height": 3.051,
+   "reach": 1.169,
+   "boughs": 9
+  },
+  {
+   "height": 3.559,
+   "reach": 0.906,
+   "boughs": 8
+  },
+  {
+   "height": 4.033,
+   "reach": 0.653,
+   "boughs": 6
+  },
+  {
+   "height": 4.44,
+   "reach": 0.42,
+   "boughs": 5
+  }
+ ],
+ "boughs": 61,
+ "fingers": 224,
+ "blend_m": {
+  "bough_bough": 0.035,
+  "bough_core": 0.08,
+  "finger_palm": 0.055
+ },
+ "field_grid_step_m": 0.016,
+ "dropped_loose_pieces_faces": [],
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.353,
+ "paint_atlas_cross_part_overlap_px_1024": 0
+}

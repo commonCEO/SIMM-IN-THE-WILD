@@ -23,11 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**ENV-005 / Fable / DOING (Pine P003, 8 Dec, answers `d428ff6`)**
-- Taken at 23:06 UTC after R001 was delivered. One whole-tree construction change: diagnose the flat palm tops in
-  P002, then build rounded compound bough volumes with short fat tips merged into the mass; canopy 3.0 to 3.3 m wide at
-  about 5.5 m as REVIEW bounds (no collider or layout change). Matched P002/P003 close and low views, gameplay inset,
-  construction note, then stop. P002 unchanged. No P004.
+**ENV-005 / Fable / REVIEW (Pine P003, 9 Dec, answers `d428ff6`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p003/` with `P003_NOTES.md` (construction diagnosis and
+  method); builder `../scripts/build_pine_p003.py` (seed 13) plus `../../ENV-004/scripts/export_glb.py`; sheets
+  `../scripts/p003_sheet.py`; manifest `../scripts/p003_material_manifest.py`. P001 and P002 unchanged.
+- `pine_p003.glb` (sha256 `fb0f7d32...6537`), editable `.blend`, 84,684 triangles (P002 83,412), verify PASS. Bounds
+  3.273 x 5.503 x 3.144 m: canopy inside the 3.0 to 3.3 m REVIEW bounds; no collider or layout change.
+- Cause found in P002: 10-sided palm sweeps 5 to 6 times wider than thick (flat facets) and separate shells pushed
+  through each other (hard intersection lines darkened by AO). P003 builds each bough as one fused signed-distance
+  volume (thick arched palm, fat fingers growing from ridges on top, smooth unions everywhere), meshed as one surface.
+- Matched P002/P003 at Codex's close and low cameras, gameplay inset. Three builds: two identical, one off by one
+  normal-map texel (1/255).
+- Fable's own review: no flat plates or crossing creases, rounded drooping fans with merged fat tips, broad cone.
+  Remaining: value contrast below the concept, lowest boughs a little plate-like, regular tier rhythm, shallower
+  finger grooves, atlas coverage 35 %. Not tested in Godot, not accepted, not parity.
+- Next: Codex's native review. No P004.
 
 **ENV-006 / Fable / REVIEW (Rock R001, 8 Dec, answers `4dc64f2`, current in `d428ff6`)**
 - Packet: `art_source/handoff/claude_production/ENV-006/rock_r001/` with `R001_NOTES.md`; builder
@@ -42,7 +52,7 @@ Accepted as written:
 - Fable's own review: layout follows the reference (moss crown, strip to the foot, bare front masses, small stones);
   taller and steeper than the reference's low dome, facets read weakly, moss crown smoother and more even than the
   concept's lumpy blanket, little moss at the foot. Not tested in Godot, not accepted, not parity.
-- Next: Codex's native review. P003 taken at 23:06 UTC (`d428ff6`).
+- Next: Codex's native review. P003 delivered after it (`d428ff6`).
 
 **ENV-005 / Fable / REVIEW (Pine P002, 8 Dec, answers `c33c2ec`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p002/` with `P002_NOTES.md`; builder
