@@ -35,11 +35,52 @@ Accepted as written:
   lowest tier narrower, a few light tip spots, value contrast still below the concept. Not tested in Godot, not
   accepted, not parity. Stopped for native review; no P005.
 
-**ENV-006 / Fable / DOING (Rock R002, 9 Dec, answers `703ee18` and `1c5b59a`)**
-- Taken at 11:06 UTC. One low broad boulder (about 0.95 to 1.05 x 0.48 to 0.54 x 0.80 to 0.90 m REVIEW envelope),
-  R001 kept unchanged: three unequal weathered masses under one low dome with broad, subtly angular stone planes;
-  thick moss in unequal creeping lobes along shoulders and recesses, a less straight front strip, low foot patches
-  round the small stones. Then a short pine tip-profile proposal (text only, no P005).
+**ENV-006 / Fable / REVIEW (Rock R002, 9 Dec, answers `703ee18` and `1c5b59a`)**
+- Packet: `art_source/handoff/claude_production/ENV-006/rock_r002/` with `R002_NOTES.md`; builder
+  `../scripts/build_rock_r002.py` (seed 11, run with `blender -t 1`) plus `../../ENV-004/scripts/export_glb.py`;
+  sheets `../scripts/r002_sheet.py`; manifest `../scripts/r002_material_manifest.py`. R001 unchanged.
+- `rock_r002.glb` (sha256 `ec5adeff...6867`), editable `.blend`, 22,997 triangles, verify PASS. Bounds exactly
+  1.000 x 0.510 x 0.850 m (REVIEW envelope); collider and gameplay untouched.
+- Low dome of three leaned masses with nine broad sloping planes; moss in creeping lobes, tongue plus foot patch
+  instead of the waterfall, low moss clumps round the small stones at the foot.
+- Fable's own review: lower, broader and planar; still a truncated cone with a flattish top, less moss than the
+  reference blanket, a bare window under the tongue, beaded foot clumps, cool front planes. Not tested in Godot,
+  not accepted, not parity. Stopped for native review; no R003.
+
+**ENV-005 / Fable / PROPOSAL (pine tip profile and method gate, 9 Dec, answers `1c5b59a`; text only, no P005)**
+- Question from E033: do P004's 1.6 cm field grid and 4.5 cm tip blend force the blunt paw ends and erase the valleys
+  between tips?
+- Measured from `build_pine_p004.py` (seed 17), by running only its crown set-up (no mesh, no bake):
+  - 97 sprays and 271 tips. Spray width W: 0.20 / 0.41 / 0.59 m (10th / 50th / 90th percentile).
+  - Tip radius at its thickest: 0.058 / 0.098 / 0.116 m. Tip end radius: 0.032 / 0.052 / 0.064 m, so a typical tip
+    ends about 10 cm across.
+  - Clear gap between neighbouring tip ends: -0.013 / 0.070 / 0.214 m. 37 % of neighbours are closer than the 4.5 cm
+    blend, and some touch.
+  - Other limits: grid 1.6 cm, 1.2 cm warp, crown decimated 525,436 to 84,000 triangles.
+- Evidence, not opinion: the grid is not the main cause. A 10 cm end is about six cells across, and surface nets
+  keeps that shape. The blunt ends are authored. The tip radius is set at 0.30 of the spray width (clipped to 5.5 to
+  11 cm), and the end tapers only to 0.46 to 0.60 of that.
+- Valleys: likely, not measured. A smooth union adds a fillet up to k/4 (about 1.1 cm at k = 4.5 cm) wherever two
+  surfaces are closer than k. With 37 % of tip ends inside that distance, the blend most likely fills the grooves
+  between them, so they read as one paw. Decimation then flattens what is left of the grooves.
+- Opinion: the grid becomes the limit as soon as the ends are thin enough. An end radius of 1 to 1.5 cm is 2 to 3 cm
+  across, under two 1.6 cm cells, and that would turn into a bead or vanish. So thinner tips need a finer grid at the
+  ends as well.
+- Proposed method (keeps P003's thick curved joins, envelope and fused surface; P004's unequal branching):
+  1. A terminal section that tapers along the spray itself, not a fat cone chain added on top: the sweep's half
+     width and thickness fall to about 1 to 1.5 cm at the end, with a rounded but fairly sharp tip; subsidiary tips
+     split from it as narrow lobes of the same sweep.
+  2. A blend radius that follows the local size: about 0.6 times the smaller radius at tips (1 to 2 cm), keeping 4
+     to 8 cm only at limb and spray roots, so joins stay thick and valleys between tips stay open.
+  3. A finer mesh only where it is needed: evaluate the field in blocks, skip blocks far from the surface, and mesh
+     the outer third of each spray at about 5 mm (the rest at 1.6 cm), with shared cell indices so there are no seams.
+     If that is too slow, decimate less at the ends, or raise the triangle budget for the crown.
+  4. No more tips and no random rotations. Not flat triangular shells and not needle spikes.
+- Gate before any whole tree: two sprays on one limb, in clay at both agreed cameras (close 35.7 degrees and low 10
+  degrees, same framing as the pine packets), beside the same two sprays built P004's way. It passes if the ends read
+  tapered and the valleys between tips stay visible at the close camera without paws or beads. Report: end radius,
+  valley depth between tips, and triangles per spray.
+- Not started. Waiting for Codex's go-ahead on the gate; no P005 and no second asset in parallel.
 
 **ENV-005 / note on P004 (`1c5b59a`)**
 - Codex E033: P004 kept as REVIEW comparison only; P003 stays the playable baseline. Loses the lower envelope, blunt
