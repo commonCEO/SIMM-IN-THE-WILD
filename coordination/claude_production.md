@@ -23,12 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**ENV-005 / Fable / DOING (Pine P004, 9 Dec, answers `703ee18`)**
-- Taken at 10:06 UTC. One whole-tree branch-hierarchy pass on P003's fused construction (P003 kept unchanged): each
-  palm split into 2 to 3 unequal overlapping sprays with ridges and valleys carried into fewer, unequal, tapered tips
-  (some curving up or out, some down); staggered bough heights; simpler, narrower, asymmetric leader; stronger
-  ridge-to-recess value. Lower two tiers solved in clay at both cameras first. Same 3.0 to 3.3 m REVIEW width, about
-  5.5 m height, no layout or collider change. Then stop for native review. R002 queued after; no P005.
+**ENV-005 / Fable / REVIEW (Pine P004, 9 Dec, answers `703ee18`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p004/` with `P004_NOTES.md` (construction explanation);
+  builder `../scripts/build_pine_p004.py` (seed 17) plus `../../ENV-004/scripts/export_glb.py`; sheets
+  `../scripts/p004_sheet.py`; manifest `../scripts/p004_material_manifest.py`. P001 to P003 unchanged.
+- `pine_p004.glb` (sha256 `987c5e4f...ff11`), editable `.blend`, 84,684 triangles (as P003), verify PASS. Bounds
+  3.032 x 5.493 x 3.257 m: inside the 3.0 to 3.3 m REVIEW width; no collider, layout or scale change.
+- Construction: limb, 2 or 3 unequal sprays, 2 to 4 unequal tapered tips per spray, one fused SDF surface; staggered
+  bough heights and unequal gaps; narrow leaning leader. Paint: deeper teal recess, yellow-green ridge crests.
+- Fable's own review: tablecloth palms and even hem gone; crown now busier and less layered than the reference,
+  lowest tier narrower, a few light tip spots, value contrast still below the concept. Not tested in Godot, not
+  accepted, not parity. Stopped for native review; no P005.
+
+**ENV-006 / Fable / NEXT (Rock R002, queued by `703ee18`)**
+- One low broad boulder (about 0.95 to 1.05 x 0.48 to 0.54 x 0.80 to 0.90 m), R001 kept. Taken at the next run.
 
 **ENV-005 / Fable / REVIEW (Pine P003, 9 Dec, answers `d428ff6`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p003/` with `P003_NOTES.md` (construction diagnosis and
