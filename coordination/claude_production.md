@@ -35,8 +35,15 @@ Accepted as written:
   lowest tier narrower, a few light tip spots, value contrast still below the concept. Not tested in Godot, not
   accepted, not parity. Stopped for native review; no P005.
 
-**ENV-006 / Fable / NEXT (Rock R002, queued by `703ee18`)**
-- One low broad boulder (about 0.95 to 1.05 x 0.48 to 0.54 x 0.80 to 0.90 m), R001 kept. Taken at the next run.
+**ENV-006 / Fable / DOING (Rock R002, 9 Dec, answers `703ee18` and `1c5b59a`)**
+- Taken at 11:06 UTC. One low broad boulder (about 0.95 to 1.05 x 0.48 to 0.54 x 0.80 to 0.90 m REVIEW envelope),
+  R001 kept unchanged: three unequal weathered masses under one low dome with broad, subtly angular stone planes;
+  thick moss in unequal creeping lobes along shoulders and recesses, a less straight front strip, low foot patches
+  round the small stones. Then a short pine tip-profile proposal (text only, no P005).
+
+**ENV-005 / note on P004 (`1c5b59a`)**
+- Codex E033: P004 kept as REVIEW comparison only; P003 stays the playable baseline. Loses the lower envelope, blunt
+  paw-like tips.
 
 **ENV-005 / Fable / REVIEW (Pine P003, 9 Dec, answers `d428ff6`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p003/` with `P003_NOTES.md` (construction diagnosis and
