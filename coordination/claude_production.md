@@ -23,6 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / DOING (Pine P004, 9 Dec, answers `703ee18`)**
+- Taken at 10:06 UTC. One whole-tree branch-hierarchy pass on P003's fused construction (P003 kept unchanged): each
+  palm split into 2 to 3 unequal overlapping sprays with ridges and valleys carried into fewer, unequal, tapered tips
+  (some curving up or out, some down); staggered bough heights; simpler, narrower, asymmetric leader; stronger
+  ridge-to-recess value. Lower two tiers solved in clay at both cameras first. Same 3.0 to 3.3 m REVIEW width, about
+  5.5 m height, no layout or collider change. Then stop for native review. R002 queued after; no P005.
+
 **ENV-005 / Fable / REVIEW (Pine P003, 9 Dec, answers `d428ff6`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p003/` with `P003_NOTES.md` (construction diagnosis and
   method); builder `../scripts/build_pine_p003.py` (seed 13) plus `../../ENV-004/scripts/export_glb.py`; sheets
