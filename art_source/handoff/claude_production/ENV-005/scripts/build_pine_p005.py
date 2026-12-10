@@ -13,11 +13,11 @@ one buried tip, terminal nubs, low-angle downward claws):
             along a smooth curve, one tip's share of the spray width and the spray's own thickness where it leaves,
             tapering to a 1.6 to 2.2 cm rounded end; sprays and tips thicker than P004's (no frilled edges); blends 0.6 x the smaller local section radius (0.6 to 4.5 cm at
             tips, up to 6 cm at limbs and core), the carried radius blended with the same weight (no creases).
-  Fixes:    the taper narrows with zero slope at both ends ((1 - u)^e (1 + e u)), so the end radius is reached
-            gradually, with no neck and no cap nub. Tips run on along their spray; about 60 % turn gently up at the
+  Fixes:    the taper narrows with zero slope at both ends ((1 - v)^e (1 + e v), v = u^1.8), so the end radius is reached
+            gradually, with no neck and no cap nub. Tips run on along their spray; about 75 % turn gently up at the
             end, the rest end level or a little lower (P004 added up to 26 degrees of droop: downward claws). Every
-            tip's last 40 % is checked against all other parts; a buried tip is turned up (6 to 24 degrees), sideways
-            or shortened until it clears, and the result is reported. The warp drops from 1.2 cm at 3.2 per m to
+            tip's last 30 % is checked against all other parts; a buried tip is turned up (6 to 30 degrees), sideways
+            or shortened until it clears, else removed (kept if its whole spray would go), and the result is reported. The warp drops from 1.2 cm at 3.2 per m to
             0.4 cm at 2 per m, so broad sprays stay convex instead of crumpled.
   Meshing:  bounded, sparse two-pass surface nets: a coarse pass (3 fine cells) marks the cells near the surface and
             the fine field (8 mm) is evaluated only inside them, then one bounded projection; no dense fine grid is
@@ -210,7 +210,7 @@ UPTURN = 0.75                             # share of tips whose end turns gently
 
 class Spray:
     """P004's spray layout (axis, leaf outline, thickness, 2 to 4 unequal tip paths), used for its geometry only.
-    Changed from P004: tip directions. Every tip runs on along the spray; about 60 % turn gently up at the end,
+    Changed from P004: tip directions. Every tip runs on along the spray; about 75 % turn gently up at the end,
     the rest end level or a little lower. P004's added droop (up to 26 degrees more at the end) made downward
     claws at the low camera."""
 

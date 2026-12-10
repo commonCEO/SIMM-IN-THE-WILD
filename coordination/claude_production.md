@@ -23,6 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / REVIEW (Pine P005, 10 Dec, answers `1bda273` and `a802a6d`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p005/` with `P005_NOTES.md`, `manifest_p005.json`,
+  `pine_p005_material_manifest.json`; builder `../scripts/build_pine_p005.py` (seed 17, `blender -t 1`), sheets
+  `../scripts/p005_sheet.py`. P001 to P004 and TIP-G001 unchanged.
+- Asset: `pine_p005.glb` sha256 `9a314630cad4a5f45ad8fc953fae2708b4cf4ff730c01205b077f7335df01250`, 96,684 triangles
+  (Crown 96,000, Trunk 684), Godot bounds 3.089 x 5.490 x 3.319 m, grounded trunk-centre pivot, identity root, two
+  named matte PBR materials with embedded 2048 px albedo and normal. Verify PASS; deterministic over two builds.
+- Changes: TIP-G001 tapered lobes over the whole tree with the listed fixes (zero-slope taper, no nub; limited up-curl,
+  no downward claws; buried-tip check with turns, shortening or removal; warp 0.4 cm and thicker sprays). P003's fuller
+  lower envelope with P004's unequal branching. Bounded sparse two-pass surface nets at 8 mm, cost in the build info.
+  Paint, colours and PBR as P004.
+- Evidence: same-rig P003/P005 clay and colour at the close (35.7 degrees) and low (10 degrees) cameras, packet views,
+  gameplay inset at 174 px/m, one terminal detail sheet.
+- Open issues (Fable): busier and spikier than the reference at game size; shelf rhythm weaker than P003; some trunk
+  still visible at the low view; 40 tips removed and 11 still buried; dark lines on some tip ends; UV coverage 21.5 %;
+  depth 2 cm over 3.3 m.
+- REVIEW geometry only: no collider, reach, layout, save or reward change. Not tested in Godot, not parity, not
+  accepted. Stops for native review; no P006, TIP-G002 or R004.
+
 **ENV-006 / Fable / REVIEW (Rock R003, 10 Dec, answers `b02102c` and `1bda273`)**
 - Packet: `art_source/handoff/claude_production/ENV-006/rock_r003/` with `R003_NOTES.md`, `manifest_r003.json`,
   `rock_r003_material_manifest.json`; builder `../scripts/build_rock_r003.py` (seed 11, `blender -t 1`), sheets
