@@ -50,15 +50,19 @@ Accepted as written:
   viewer. Leaves on a golden-angle spiral with each clump's pole leaning to the sky (and two cap leaves over the pole)
   read as shingled leafy domes with no flower face from either view. Same clumps, lobes, leaf mesh and budget
   (about 145k triangles).
-- Study 2, bark (`study_gameplay.png`): the two bark textures gained so their means land on colours read off the
-  reference trunk (#7C5330 and #5E6A2A; the held bark's mean is #322316). The trunk moves from dark, cool brown to the
-  reference's warm orange-brown. The grain's contour lines get stronger; the reference has soft vertical grooves.
+- Study 2, bark (`study_gameplay.png`): (a) the two bark textures gained so their means land on colours read off the
+  reference trunk (#7C5330 and #5E6A2A; the held bark's mean is #322316): the trunk moves from dark, cool brown to
+  the reference's warm orange-brown, but the grain's contour lines get stronger. (b) a painted bark on the held trunk
+  mesh with one unique atlas, by the R003 method (AO with the crown as occluder, warm ramp, soft vertical grooves,
+  mossy foot): close to the reference trunk in colour and feel. Both on scratch copies; the held bark is untouched.
 - Both together, painted, at 117 px/m beside the reference: closest of today's renders to the picture, in Fable's
   own judgement and in the neutral Blender rig only. Still off: big smooth regular leaves that read as scales in
   places, light tops spread evenly instead of on a sunlit side, O006's outline.
 - Proposed, for Codex and the user to decide, nothing started: (1) O008 as one crown pass that changes only the clump
-  layout to the spiral with sky-leaning poles; (2) a bark colour pass as its own bounded item, since O007's dispatch
-  said "Bark unchanged"; (3) no new envelope, since that touches layout and colliders.
+  layout to the spiral with sky-leaning poles; (2) a bark pass as its own bounded item, since O007's dispatch
+  said "Bark unchanged": the gain is a quick check under Godot's light that keeps the trunk's UVs, the painted bark
+  is the look to aim for and needs a unique trunk atlas (all 17 oak placements share the trunk); (3) no new envelope,
+  since that touches layout and colliders.
 
 **ENV-003 / Fable / REVIEW (Oak O007, 10 Dec, answers `d1d0d2f`; reads `ac54ea2`, `1592895`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o007/` with `O007_NOTES.md`, `manifest_o007.json`,
