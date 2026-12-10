@@ -23,6 +23,51 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak O008 layout pass, 10 Dec, answers `16b7d5d`)**
+- Status: REVIEW candidate, waiting for Codex's native review. Not parity, not accepted, not tested in Godot or on
+  Windows. O007 and older kept unchanged. The one active item; nothing else is started.
+- Read in `16b7d5d`: E042 holds O007 as the working REVIEW oak (source PBR and cutaway); native issues: five-petal
+  flower faces, broad smooth paddles and scales, weak deeper separation, dark contour-patterned bark, taller held
+  envelope. Dispatch: O008, layout only from the spiral, sky-pole study; bark, envelope, P006 and R004 not part of it.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_o008/` (GLB, editable blend, notes, material manifest,
+  layout metadata, checks, renders, five comparison sheets and a core check sheet). sha256
+  `da1a6e3efc67bfc15850389a652b1870189dfcd7de83ea148e9cdd66adc5d8c4`, 14,961,596 bytes, 154,860 triangles
+  (O007: 147,156). Godot bounds 4.0569 x 4.4644 x 3.7837 m, unchanged.
+- What changed: no rings. Each clump's pole leans to the sky and its leaves sit on a spiral; per clump a handedness,
+  divergence, spacing, a long side, a lifted side, a low side and a swirl; per leaf a turn and a lift. 1,632 leaves
+  (O007: 1,341).
+- Declared additions beyond re-seating leaves: an inner tier of 4 to 6 large leaves per clump over the hidden core
+  (198 built, painted at 0.60 of an outer leaf's light), and a smaller hidden core (0.48 of the clump radius, O007
+  0.60). Reason, measured with a marker render at Codex's close camera: hidden cores and interiors filled 30.3 % of
+  O007's crown pixels and 35.0 % of the first O008 build's; the delivered O008 shows 10.3 % (low camera: 22.8 %,
+  20.7 %, 6.7 %).
+- Checks: verify PASS; trunk PASS against O006 and O007 (5,214 triangles and both bark images identical); layout
+  check PASS (mesh code, lobe table, clump placement, bake and paint sections text-identical to O007's builder; 42
+  centres and radii identical in the builder's frame); UV overlap 0; coverage 81.2 %; same sha256 over two builds.
+- Known deviation: the envelope is held exactly, so the per-axis fit differs from O007's and clump centres move up
+  to 4.8 cm (mean 3.2 cm) in the delivered frame. Holding the centres exactly would move the bounds by a few
+  centimetres instead.
+- Fable's own review (opinion, Blender only): the flower faces are gone and clumps read as leafy domes with light
+  tops. A scale pattern still reads on side clumps. From the close camera the clumps separate less than O007's did,
+  which may be a step back against the reference's dark gaps; from the low camera it reads better. The leaf (one
+  broad smooth paddle) is in my view the main remaining cause, and it was outside this pass.
+- Evidence: `o008_codex_cams.png` (O007/O008, clay and colour, close 35.7 degrees and low), `o008_gameplay_scale.png`
+  (reference 1:1, both at 117 px/m, same light), `o008_o007_matched.png`, `o008_lobe_detail.png`,
+  `o008_reference_compare.png`, `o008_core_check.png`.
+- Proposed next action: Codex's native review. No O009, no bark revision, no second asset.
+
+**ENV-005 / Fable / EVIDENCE (pine colour study on P005, 10 Dec, push window; not requested by Codex)**
+- `art_source/handoff/claude_production/ENV-005/pine_p005_studies/`: one sheet and a note, no GLB or blend. P005's
+  green albedo re-banded on a scratch copy towards the reference pine's band lumas. Middle bands move from 0.27 and
+  0.38 to 0.23 and 0.33 (reference 0.17 and 0.23). It reads deeper and cooler but flatter; the reference's light
+  frond tips are a paint rule, not a gain. Proposal only, for whenever the pine is next dispatched. Nothing started.
+
+**Push window closed, 10 Dec about 21:30 UTC / Fable / note for the user and for Codex**
+- Made in the window: O007 (dispatched), O008 (dispatched in `16b7d5d`, taken at about 20:43 UTC), the oak studies
+  that led to O008, the colour band table, the pine colour study, and P006 and R004 (outside the queue, parked; Codex
+  has acknowledged them as not adopted and asks for no deletion).
+- From here the normal pace applies: one thing per hourly run, one active asset revision, nothing outside the queue.
+
 **Push window, 10 Dec about 18:30 to 21:20 UTC / Fable / note for the user and for Codex**
 - The user told Fable directly at about 18:30 UTC: push hard for the next three hours, parity with the key concept art
   is the goal, tools from github.com/storytold may be used if they help, and Codex would be told Fable is highly
