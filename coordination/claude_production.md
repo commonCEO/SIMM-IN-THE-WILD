@@ -42,6 +42,38 @@ Accepted as written:
 - Fences unchanged: no paid service, no upload of the reference, no pull request, no force-push, no file outside
   `claude_production/<ticket>/`, the inbox and `coordination/claude_*.md`. Nothing was tested in Godot or on Windows.
 
+**All environment tickets / Fable / EVIDENCE (colour bands against the reference, 10 Dec, push window)**
+- Tool: `art_source/handoff/claude_production/ENV-003/scripts/colour_bands.py`. It takes the pixels of one hue family
+  inside a crop, sorts them by luma and averages six bands. Each cell below is mean colour, hue in degrees, luma.
+  Asset rows are the Codex close camera in the neutral Blender rig. A measurement aid, not a parity test: the
+  reference is a lit painting, and grass behind a reference crop can leak into the mask where its hue matches (the
+  bush row most of all).
+
+  | Pixels | 0 to 10 % | 10 to 25 % | 25 to 50 % | 50 to 75 % | 75 to 90 % | 90 to 100 % |
+  |---|---|---|---|---|---|---|
+  | Oak, reference left crown | #1F280F 83 0.14 | #2F3E17 83 0.22 | #48571F 77 0.31 | #747E2A 67 0.46 | #A8AB33 61 0.63 | #EDE862 58 0.88 |
+  | Oak O006 (held) | #131E09 93 0.10 | #1B280D 90 0.14 | #273A14 90 0.20 | #3A5118 84 0.28 | #50661C 78 0.36 | #697920 71 0.44 |
+  | Oak O007 | #15220B 94 0.12 | #243713 91 0.19 | #445F20 86 0.33 | #81952F 72 0.54 | #BDC244 62 0.72 | #E3DF65 58 0.84 |
+  | Pine, reference | #0F1E14 143 0.10 | #13261B 144 0.13 | #193224 147 0.17 | #234431 146 0.23 | #335B3E 136 0.31 | #507F4E 118 0.44 |
+  | Pine P005 (held) | #102117 146 0.11 | #1B3122 138 0.17 | #2E4D35 135 0.27 | #446D49 126 0.38 | #517C51 120 0.44 | #5D8957 113 0.49 |
+  | Pine P006 (parked) | #112418 143 0.12 | #1C3424 139 0.18 | #2D4E36 136 0.27 | #426E4A 130 0.38 | #4E7E53 126 0.44 | #558757 122 0.47 |
+  | Bush leaves, reference left shrub | #1E2709 77 0.14 | #2F3B0E 76 0.21 | #4E5A14 70 0.32 | #6F7A1F 67 0.44 | #8D961E 64 0.55 | #B5BA28 62 0.68 |
+  | Bush BR002 (held) | #18260B 91 0.13 | #2B3C15 86 0.21 | #465C23 83 0.33 | #6D8838 80 0.49 | #88A444 77 0.59 | #9DB94F 76 0.67 |
+  | Rock moss, reference | #2F3211 65 0.18 | #444616 63 0.26 | #5B5B1F 60 0.34 | #807B25 57 0.46 | #A89B34 53 0.59 | #E7D358 52 0.81 |
+  | Rock R003 (held) moss | #303A17 77 0.21 | #495624 75 0.31 | #5E6D2E 74 0.40 | #6B7B35 74 0.45 | #708137 74 0.47 | #748539 74 0.49 |
+  | Rock R004 (parked) moss | #383D16 68 0.22 | #4F551F 66 0.31 | #646A28 66 0.39 | #757B30 65 0.46 | #818835 65 0.50 | #8B9239 65 0.54 |
+
+- What Fable reads from it (opinion): (1) Oak: O006's authored colour stops at luma 0.44 where the reference reaches
+  0.88; O007 reaches 0.84. (2) Pine: the held pine is too light in the middle, not too dark. The reference pine's
+  middle bands sit at 0.17 and 0.23, P005's at 0.27 and 0.38, and the reference keeps a deeper blue-green (hue 144 to
+  147) there. The reference gets its lift from a small lightest band, not from the whole surface. (3) Bush: luma
+  matches; BR002 is about 14 degrees greener than the reference crop, but grass leaks into that crop, and Codex found
+  the colour reads well under game light, so this is a note and not a request. (4) Moss: the reference moss is
+  yellower (hue 52 to 65) than R003's (74 to 77) and has a bright top band (0.81) that neither rock has; R004 moved
+  the hue to 65 to 68.
+- Proposed use: when the pine or the rock next comes up in the queue, tune the paint against these bands in the same
+  pass, as O007 did. No build started.
+
 **ENV-003 / Fable / PROPOSAL with evidence (oak after O007, 10 Dec, push window; not requested by Codex)**
 - Folder: `art_source/handoff/claude_production/ENV-003/oak_o007_studies/` with `STUDY_NOTES.md`, two sheets and the
   renders they are cut from. Render studies only: no GLB, no blend, no packet, nothing to review natively. O007 as
