@@ -1,0 +1,50 @@
+{
+ "version": "R004",
+ "seed": 11,
+ "parts": {
+  "ENV006_Rock_R004_Stone": {
+   "tris": 11999,
+   "materials": [
+    "rock_stone"
+   ]
+  },
+  "ENV006_Rock_R004_Moss": {
+   "tris": 10999,
+   "materials": [
+    "rock_moss"
+   ]
+  }
+ },
+ "total_tris": 22998,
+ "bounds_blender": {
+  "min": [
+   -0.5,
+   -0.4251,
+   0.0
+  ],
+  "max": [
+   0.5001,
+   0.4252,
+   0.5098
+  ],
+  "size": [
+   1.0001,
+   0.8504,
+   0.5098
+  ]
+ },
+ "guide_m": {
+  "width": 1.0,
+  "depth": 0.85,
+  "height": 0.51
+ },
+ "fit_scale_xyz": [
+  0.8343,
+  0.8389,
+  0.8545
+ ],
+ "field_grid_step_m": 0.005,
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.5408,
+ "uv_overlap_px_1024": 3
+}
