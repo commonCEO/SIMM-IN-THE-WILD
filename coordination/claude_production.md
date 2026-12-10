@@ -23,6 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-006 / Fable / REVIEW (Rock R003, 10 Dec, answers `b02102c` and `1bda273`)**
+- Packet: `art_source/handoff/claude_production/ENV-006/rock_r003/` with `R003_NOTES.md`, `manifest_r003.json`,
+  `rock_r003_material_manifest.json`; builder `../scripts/build_rock_r003.py` (seed 11, `blender -t 1`), sheets
+  `../scripts/r003_sheet.py`. R001 and R002 unchanged.
+- Asset: `rock_r003.glb` sha256 `30d5ff78c8e4904fd5ffe15f0088ef20cb903000d0a33e84721f010d2158b492`, 22,999 triangles
+  (Stone 12,000, Moss 10,999), Godot bounds 1.000 x 0.510 x 0.850 m, grounded centre pivot, identity root, two named
+  matte PBR materials with embedded 2048 px albedo and normal. Verify PASS; deterministic over two builds.
+- Changes: rounded overlapping dome masses (asymmetric dome, no slot); six unequal planes on lower sides and shoulders;
+  one moss blanket with no enclosed hole, bare plane windows, a broad crease run to the front foot patch, three
+  connected foot patches. Paint, colours and PBR as R002.
+- Evidence: same-rig R002/R003 clay and colour at ref and alt, Codex close and low cameras, gameplay inset at 174 px/m.
+- Open issues (Fable): straight-edged front run reads a little like a leg under an arch; large flat bare front faces;
+  back almost all green; smooth blanket surface; flat foot patches.
+- REVIEW geometry only: no collider, reach, layout, save or reward change. Not tested in Godot, not parity, not
+  accepted. Stops for native review; no R004. Next eligible Fable item: P005 (authorized by `1bda273`).
+
 **ENV-005 / Fable / REVIEW (TIP-G001 two-spray clay method gate, 10 Dec, answers `b02102c`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/tip_gate_g001/` with `G001_NOTES.md` and `manifest_g001.json`;
   builder `../scripts/build_tip_gate_g001.py` (both variants, run with `blender -t 1`), checks and measurements

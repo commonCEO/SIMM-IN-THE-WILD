@@ -13,7 +13,7 @@ handle, a straight long moss tongue and separate foot beads):
          and shoulders only; each is placed by finding the masses' surface at its own height and moving in a few
          centimetres, so none clips the upper outline.
   Moss:  one blanket. Its lower edge is a height that wanders in large lobes: lower over the back and right shoulder,
-         down the creases, and down a broad uneven run (about 12 to 22 cm wide) between the two front stones into the
+         down the creases, and down a broad uneven run (about 10 to 20 cm wide) between the two front stones into the
          front foot patch. The whole top is covered (no enclosed bare hole). The weathered planes are the stone
          windows: bare to unequal degrees, their tops overgrown. Three connected low foot patches (two front, one
          back-left) replace the five round clumps; they wrap the grounded chips, whose tops stay bare, and climb a
@@ -280,7 +280,7 @@ def moss_fields(p):
     # the blanket's lower edge is a height that wanders: large lobes, lower over the back and right shoulder, and
     # down the creases between masses (a short integrated run, not a strip to the foot); the top is always covered
     occ_w = np.clip((0.10 - stone(p + n * 0.10)) / 0.10, 0, 1)
-    # the crease between the two front masses: a broad uneven run (about 12 to 22 cm wide) from the blanket down to
+    # the crease between the two front masses: a broad uneven run (about 13 to 23 cm wide before the fit) from the blanket down to
     # the front foot patch, wider at the foot, so the front reads as two bare stones with moss between them
     t = np.clip(p[:, 2] / 0.36, 0, 1)
     xc = -0.07 + 0.05 * t + 0.05 * fbm(p, 2.4, 76, 2)
