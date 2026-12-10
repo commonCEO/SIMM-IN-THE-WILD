@@ -52,6 +52,11 @@ SRC = os.environ.get("OAK_O006_BLEND") or os.path.join(HERE, "..", "oak_o006", "
 NAME = "ENV003_Oak_O007"
 BASE = "oak_o007"
 PREVIEW = bool(os.environ.get("OAK_PREVIEW"))
+# OAK_STUDY: clay studies made after the O007 delivery (see ../oak_o007_studies/). Unset = the delivered O007.
+#   "spiral": leaves set on a golden-angle spiral from the pole instead of five rings
+#   "up":     each clump's pole leans towards the sky instead of out of the lobe
+#   "spiral_up": both
+STUDY = os.environ.get("OAK_STUDY", "")
 O006_FOLIAGE_BOUNDS = ((-1.9437, -1.6919, 2.2604), (2.1132, 2.0918, 4.4435))    # read from oak_o006.blend
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -380,6 +385,8 @@ for i, q in enumerate(CLUMPS):
     g = unit(q["p"] - CROWN_C)
     jit = np.array([cr.uniform(-1, 1), cr.uniform(-1, 1), cr.uniform(-0.5, 1)]) * 0.16
     q["a"] = unit(0.55 * q["n"] + 0.22 * g + 0.30 * UP + jit)
+    if "up" in STUDY:
+        q["a"] = unit(0.22 * q["n"] + 0.08 * g + 0.78 * UP + jit)
     q["c"] = q["p"] + q["n"] * 0.12 * q["R"]
     e1 = unit(np.cross(q["a"], UP) if abs(q["a"][2]) < 0.95 else np.cross(q["a"], [1.0, 0, 0]))
     e1 = rot_about(e1, q["a"], cr.uniform(0, 2 * math.pi))
@@ -398,22 +405,50 @@ for i, q in enumerate(CLUMPS):
     tone = 0.58 + 0.38 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
     q["tone"] = tone
     q["rings"] = []
-    for ri, (thb, cnt, lk, wk, pitch, res) in enumerate(RINGS):
-        n = max(3, cnt + cr.choice((-1, 0, 0, 1)) + (1 if R > 0.40 and ri >= 1 else 0) - (1 if R < 0.31 and ri >= 1 else 0))
+    buckets = None                                       # study only: leaves on a spiral, sorted into the nearest ring
+    if "spiral" in STUDY:
+        tot = int(round(sum(r_[1] for r_ in RINGS) * (0.86 + 0.4 * (R - 0.25) / 0.14)))
         ph0 = cr.uniform(0, 2 * math.pi)
+        TH = [r_[0] for r_ in RINGS]
+        buckets = [[] for _ in RINGS]
+        for k in range(tot):
+            thd = 5.0 + 106.0 * ((k + 0.5) / tot) ** 0.70 + cr.uniform(-4, 4)
+            ri_ = int(np.argmin([abs(thd - t_) for t_ in TH]))
+            f_ = lambda col: float(np.interp(thd, TH, [r_[col] for r_ in RINGS]))
+            lgt = float(np.interp(thd, TH, RING_LIGHT))
+            buckets[ri_].append((math.radians(thd), ph0 + math.radians(137.508) * k + cr.uniform(-0.16, 0.16),
+                                 f_(2) * cr.uniform(0.74, 1.22), f_(3), f_(4) + cr.uniform(-6, 6), RINGS[ri_][5], lgt, False))
+        # two cap leaves lie across the pole (base on one side, tip over the other), so the top of a clump is closed
+        for j in range(2):
+            buckets[0].insert(0, (math.radians(cr.uniform(13, 18)), ph0 + 2.4 + j * 2.2 + cr.uniform(-0.3, 0.3),
+                                  RINGS[0][2] * cr.uniform(0.95, 1.15), RINGS[0][3], 10.0 + 6.0 * j, "full",
+                                  RING_LIGHT[0], True))
+    for ri, (thb, cnt, lk, wk, pitch, res) in enumerate(RINGS):
+        if buckets is None:                              # the delivered O007: five rings (random draws in this order)
+            n = max(3, cnt + cr.choice((-1, 0, 0, 1)) + (1 if R > 0.40 and ri >= 1 else 0) - (1 if R < 0.31 and ri >= 1 else 0))
+            ph0 = cr.uniform(0, 2 * math.pi)
+            items = range(n)
+        else:
+            items = buckets[ri]
         built = 0
-        for k in range(n):
+        for k in items:
             if ri >= 1 and cr.random() < 0.06:
                 LOG["skipped_random"] += 1
                 continue
-            ph = ph0 + 2 * math.pi * (k + cr.uniform(-0.24, 0.24)) / n
-            th = math.radians(thb + cr.uniform(-5, 5))
+            if buckets is None:
+                ring_light = RING_LIGHT[ri]
+                ph = ph0 + 2 * math.pi * (k + cr.uniform(-0.24, 0.24)) / n
+                th = math.radians(thb + cr.uniform(-5, 5))
+            else:
+                th, ph, lk, wk, pitch, res, ring_light, across_pole = k
             L = lk * R * cr.uniform(0.84, 1.15)
             W = wk * L * cr.uniform(0.90, 1.10)
             rad = math.cos(ph) * p1 + math.sin(ph) * p2
             sp = c + R * (kax * math.cos(th) * pa + math.sin(th) * rad)
             nrm = unit(math.cos(th) / kax * pa + math.sin(th) * rad)
             tm = unit(-kax * math.sin(th) * pa + math.cos(th) * rad)
+            if buckets is not None and across_pole:
+                tm = -tm
             pt = math.radians(pitch + cr.uniform(-5, 5))
             d = unit(math.cos(pt) * tm + math.sin(pt) * nrm)
             mid = sp + d * 0.55 * L
@@ -428,7 +463,7 @@ for i, q in enumerate(CLUMPS):
             bend = -(L / R) * 0.42 * vals[0]
             V, T, UV = leaf_mesh(L, W, cup=vals[2], bend=bend, twist=vals[1], th=0.22 * W, tipup=vals[3], res=res)
             V = place(V, sp + nrm * 0.02 * R, d, nrm, vals[4])
-            light = RING_LIGHT[ri] + vals[5]
+            light = ring_light + vals[5]
             cs = {"full": 1.0, "lite": 0.85, "back": 0.65}[res]
             cell = new_cell("leaf", 1.6 * W * cs, L * cs,
                             res=res, ring=ri, clump=i, light=light * tone, rand=vals[6])

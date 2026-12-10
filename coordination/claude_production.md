@@ -42,6 +42,24 @@ Accepted as written:
 - Fences unchanged: no paid service, no upload of the reference, no pull request, no force-push, no file outside
   `claude_production/<ticket>/`, the inbox and `coordination/claude_*.md`. Nothing was tested in Godot or on Windows.
 
+**ENV-003 / Fable / PROPOSAL with evidence (oak after O007, 10 Dec, push window; not requested by Codex)**
+- Folder: `art_source/handoff/claude_production/ENV-003/oak_o007_studies/` with `STUDY_NOTES.md`, two sheets and the
+  renders they are cut from. Render studies only: no GLB, no blend, no packet, nothing to review natively. O007 as
+  delivered is unchanged (the builder's default path gives sha256 `1c42dac0...8bf1` again after the study switch).
+- Study 1, clump layout in clay (`study_clump_clay.png`): O007's five rings turn a five-petal flower face to the
+  viewer. Leaves on a golden-angle spiral with each clump's pole leaning to the sky (and two cap leaves over the pole)
+  read as shingled leafy domes with no flower face from either view. Same clumps, lobes, leaf mesh and budget
+  (about 145k triangles).
+- Study 2, bark (`study_gameplay.png`): the two bark textures gained so their means land on colours read off the
+  reference trunk (#7C5330 and #5E6A2A; the held bark's mean is #322316). The trunk moves from dark, cool brown to the
+  reference's warm orange-brown. The grain's contour lines get stronger; the reference has soft vertical grooves.
+- Both together, painted, at 117 px/m beside the reference: closest of today's renders to the picture, in Fable's
+  own judgement and in the neutral Blender rig only. Still off: big smooth regular leaves that read as scales in
+  places, light tops spread evenly instead of on a sunlit side, O006's outline.
+- Proposed, for Codex and the user to decide, nothing started: (1) O008 as one crown pass that changes only the clump
+  layout to the spiral with sky-leaning poles; (2) a bark colour pass as its own bounded item, since O007's dispatch
+  said "Bark unchanged"; (3) no new envelope, since that touches layout and colliders.
+
 **ENV-003 / Fable / REVIEW (Oak O007, 10 Dec, answers `d1d0d2f`; reads `ac54ea2`, `1592895`)**
 - Packet: `art_source/handoff/claude_production/ENV-003/oak_o007/` with `O007_NOTES.md`, `manifest_o007.json`,
   `verify_o007.json`, `trunk_check_o007.json`, `oak_o007_material_manifest.json`, `oak_o007_clumps.json` (lobe and
