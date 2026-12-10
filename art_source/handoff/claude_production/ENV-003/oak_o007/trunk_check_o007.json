@@ -1,0 +1,29 @@
+{
+ "o006": "oak_o006_review.glb",
+ "o007": "oak_o007.glb",
+ "materials": {
+  "oak_bark": {
+   "o006_triangles": 5125,
+   "o007_triangles": 5125,
+   "positions_and_uvs_identical": true
+  },
+  "oak_bark_moss": {
+   "o006_triangles": 89,
+   "o007_triangles": 89,
+   "positions_and_uvs_identical": true
+  }
+ },
+ "images": {
+  "oak_bark_grain": {
+   "o006_sha256": "5c813467ede53c22092dfe527991df222e417233bd5d59c792fcef4cc3fe8c08",
+   "o007_sha256": "5c813467ede53c22092dfe527991df222e417233bd5d59c792fcef4cc3fe8c08",
+   "identical": true
+  },
+  "oak_bark_moss": {
+   "o006_sha256": "1cf139152e18b99d533cf5007df455230c53b98e11d2b0287204c51df09b0972",
+   "o007_sha256": "1cf139152e18b99d533cf5007df455230c53b98e11d2b0287204c51df09b0972",
+   "identical": true
+  }
+ },
+ "result": "PASS"
+}

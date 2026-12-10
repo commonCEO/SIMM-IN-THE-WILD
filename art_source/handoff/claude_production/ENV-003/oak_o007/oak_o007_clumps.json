@@ -1,0 +1,1203 @@
+{
+ "version": "O007",
+ "frame": "Blender Z-up metres, before the fit (apply fit.scale and fit.offset per axis)",
+ "fit": {
+  "scale": [
+   1.0231,
+   1.0258,
+   0.9805
+  ],
+  "offset": [
+   -0.1245,
+   -0.0704,
+   0.1075
+  ]
+ },
+ "lobes": [
+  {
+   "name": "A",
+   "centre": [
+    0.1,
+    0.05,
+    3.28
+   ],
+   "radii": [
+    0.98,
+    0.96,
+    0.74
+   ],
+   "clump_radius": 0.385,
+   "clumps": 12
+  },
+  {
+   "name": "B",
+   "centre": [
+    1.14,
+    -0.29,
+    2.87
+   ],
+   "radii": [
+    0.58,
+    0.56,
+    0.46
+   ],
+   "clump_radius": 0.36,
+   "clumps": 7
+  },
+  {
+   "name": "C",
+   "centre": [
+    -1.02,
+    0.27,
+    2.82
+   ],
+   "radii": [
+    0.51,
+    0.54,
+    0.44
+   ],
+   "clump_radius": 0.35,
+   "clumps": 7
+  },
+  {
+   "name": "D",
+   "centre": [
+    0.05,
+    1.16,
+    2.93
+   ],
+   "radii": [
+    0.56,
+    0.54,
+    0.44
+   ],
+   "clump_radius": 0.35,
+   "clumps": 8
+  },
+  {
+   "name": "E",
+   "centre": [
+    -0.42,
+    -0.98,
+    2.93
+   ],
+   "radii": [
+    0.36,
+    0.34,
+    0.28
+   ],
+   "clump_radius": 0.33,
+   "clumps": 4
+  },
+  {
+   "name": "F",
+   "centre": [
+    0.84,
+    0.42,
+    3.84
+   ],
+   "radii": [
+    0.34,
+    0.34,
+    0.24
+   ],
+   "clump_radius": 0.33,
+   "clumps": 4
+  }
+ ],
+ "clumps": [
+  {
+   "id": 0,
+   "lobe": "D",
+   "fill_pass": false,
+   "centre": [
+    0.6001,
+    1.3173,
+    3.068
+   ],
+   "axis": [
+    0.6608,
+    0.3871,
+    0.643
+   ],
+   "radius": 0.3251,
+   "flatten": 0.857,
+   "tone": 0.806,
+   "leaves_per_ring": [
+    5,
+    7,
+    8,
+    9,
+    7
+   ],
+   "twig_m": 0.24
+  },
+  {
+   "id": 1,
+   "lobe": "E",
+   "fill_pass": false,
+   "centre": [
+    -0.7355,
+    -1.2075,
+    2.9219
+   ],
+   "axis": [
+    -0.6926,
+    -0.6099,
+    0.3852
+   ],
+   "radius": 0.3029,
+   "flatten": 0.974,
+   "tone": 0.654,
+   "leaves_per_ring": [
+    6,
+    7,
+    8,
+    7,
+    5
+   ],
+   "twig_m": 0.422
+  },
+  {
+   "id": 2,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    1.0371,
+    0.341,
+    3.0646
+   ],
+   "axis": [
+    0.8915,
+    0.2645,
+    0.3679
+   ],
+   "radius": 0.3531,
+   "flatten": 0.971,
+   "tone": 0.783,
+   "leaves_per_ring": [
+    5,
+    9,
+    7,
+    7,
+    6
+   ],
+   "twig_m": 0.262
+  },
+  {
+   "id": 3,
+   "lobe": "C",
+   "fill_pass": false,
+   "centre": [
+    -1.3829,
+    0.6141,
+    2.5988
+   ],
+   "axis": [
+    -0.8754,
+    0.4291,
+    0.2226
+   ],
+   "radius": 0.332,
+   "flatten": 0.919,
+   "tone": 0.57,
+   "leaves_per_ring": [
+    4,
+    8,
+    10,
+    8,
+    7
+   ],
+   "twig_m": 0.124
+  },
+  {
+   "id": 4,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    0.228,
+    -0.9369,
+    3.1868
+   ],
+   "axis": [
+    -0.0205,
+    -0.9073,
+    0.42
+   ],
+   "radius": 0.3493,
+   "flatten": 0.998,
+   "tone": 0.777,
+   "leaves_per_ring": [
+    4,
+    6,
+    10,
+    8,
+    4
+   ],
+   "twig_m": 0.345
+  },
+  {
+   "id": 5,
+   "lobe": "D",
+   "fill_pass": false,
+   "centre": [
+    -0.2016,
+    1.4717,
+    3.2897
+   ],
+   "axis": [
+    -0.3091,
+    0.4512,
+    0.8372
+   ],
+   "radius": 0.3877,
+   "flatten": 1.028,
+   "tone": 0.811,
+   "leaves_per_ring": [
+    5,
+    8,
+    9,
+    8,
+    2
+   ],
+   "twig_m": 0.816
+  },
+  {
+   "id": 6,
+   "lobe": "F",
+   "fill_pass": false,
+   "centre": [
+    0.6152,
+    0.6854,
+    3.7313
+   ],
+   "axis": [
+    -0.6053,
+    0.7464,
+    0.2765
+   ],
+   "radius": 0.3136,
+   "flatten": 1.033,
+   "tone": 0.894,
+   "leaves_per_ring": [
+    5,
+    6,
+    9,
+    5,
+    4
+   ],
+   "twig_m": 0.366
+  },
+  {
+   "id": 7,
+   "lobe": "F",
+   "fill_pass": false,
+   "centre": [
+    1.1096,
+    0.1962,
+    3.7239
+   ],
+   "axis": [
+    0.8206,
+    -0.4785,
+    0.3125
+   ],
+   "radius": 0.3634,
+   "flatten": 0.912,
+   "tone": 0.863,
+   "leaves_per_ring": [
+    6,
+    9,
+    8,
+    8,
+    4
+   ],
+   "twig_m": 0.349
+  },
+  {
+   "id": 8,
+   "lobe": "B",
+   "fill_pass": false,
+   "centre": [
+    1.7586,
+    -0.2666,
+    2.8137
+   ],
+   "axis": [
+    0.9217,
+    0.0461,
+    0.3851
+   ],
+   "radius": 0.3586,
+   "flatten": 0.931,
+   "tone": 0.673,
+   "leaves_per_ring": [
+    6,
+    9,
+    10,
+    9,
+    5
+   ],
+   "twig_m": 0.361
+  },
+  {
+   "id": 9,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    -0.7226,
+    -0.3018,
+    3.661
+   ],
+   "axis": [
+    -0.6113,
+    -0.143,
+    0.7783
+   ],
+   "radius": 0.3808,
+   "flatten": 0.953,
+   "tone": 0.904,
+   "leaves_per_ring": [
+    6,
+    8,
+    9,
+    11,
+    4
+   ],
+   "twig_m": 1.008
+  },
+  {
+   "id": 10,
+   "lobe": "C",
+   "fill_pass": false,
+   "centre": [
+    -1.3752,
+    -0.0856,
+    3.0373
+   ],
+   "axis": [
+    -0.4312,
+    -0.4791,
+    0.7646
+   ],
+   "radius": 0.3275,
+   "flatten": 0.905,
+   "tone": 0.712,
+   "leaves_per_ring": [
+    5,
+    6,
+    9,
+    8,
+    6
+   ],
+   "twig_m": 0.739
+  },
+  {
+   "id": 11,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    -0.0251,
+    -0.5216,
+    3.9169
+   ],
+   "axis": [
+    0.06,
+    -0.3736,
+    0.9256
+   ],
+   "radius": 0.3608,
+   "flatten": 0.883,
+   "tone": 1.044,
+   "leaves_per_ring": [
+    5,
+    7,
+    8,
+    7,
+    7
+   ],
+   "twig_m": 0.934
+  },
+  {
+   "id": 12,
+   "lobe": "B",
+   "fill_pass": false,
+   "centre": [
+    1.1664,
+    -0.8724,
+    2.7433
+   ],
+   "axis": [
+    0.2893,
+    -0.8557,
+    0.429
+   ],
+   "radius": 0.3528,
+   "flatten": 0.879,
+   "tone": 0.678,
+   "leaves_per_ring": [
+    6,
+    5,
+    9,
+    6,
+    5
+   ],
+   "twig_m": 0.718
+  },
+  {
+   "id": 13,
+   "lobe": "C",
+   "fill_pass": false,
+   "centre": [
+    -0.8663,
+    -0.2318,
+    2.6207
+   ],
+   "axis": [
+    0.1523,
+    -0.972,
+    0.1789
+   ],
+   "radius": 0.33,
+   "flatten": 0.883,
+   "tone": 0.595,
+   "leaves_per_ring": [
+    6,
+    6,
+    8,
+    9,
+    4
+   ],
+   "twig_m": 0.202
+  },
+  {
+   "id": 14,
+   "lobe": "E",
+   "fill_pass": false,
+   "centre": [
+    -0.2403,
+    -0.6514,
+    2.864
+   ],
+   "axis": [
+    0.0193,
+    0.5897,
+    0.8074
+   ],
+   "radius": 0.3209,
+   "flatten": 0.869,
+   "tone": 0.682,
+   "leaves_per_ring": [
+    3,
+    5,
+    10,
+    6,
+    6
+   ],
+   "twig_m": 0.204
+  },
+  {
+   "id": 15,
+   "lobe": "D",
+   "fill_pass": false,
+   "centre": [
+    0.333,
+    0.6895,
+    2.7525
+   ],
+   "axis": [
+    0.7898,
+    -0.5048,
+    0.3484
+   ],
+   "radius": 0.3729,
+   "flatten": 0.948,
+   "tone": 0.621,
+   "leaves_per_ring": [
+    5,
+    6,
+    6,
+    8,
+    5
+   ],
+   "twig_m": 0.318
+  },
+  {
+   "id": 16,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    -0.0919,
+    0.3177,
+    4.0201
+   ],
+   "axis": [
+    -0.2153,
+    0.033,
+    0.976
+   ],
+   "radius": 0.3565,
+   "flatten": 0.905,
+   "tone": 1.069,
+   "leaves_per_ring": [
+    6,
+    8,
+    10,
+    9,
+    6
+   ],
+   "twig_m": 1.057
+  },
+  {
+   "id": 17,
+   "lobe": "C",
+   "fill_pass": false,
+   "centre": [
+    -0.7815,
+    0.6769,
+    3.0945
+   ],
+   "axis": [
+    0.2038,
+    0.4999,
+    0.8418
+   ],
+   "radius": 0.3484,
+   "flatten": 0.933,
+   "tone": 0.77,
+   "leaves_per_ring": [
+    6,
+    5,
+    9,
+    6,
+    5
+   ],
+   "twig_m": 0.491
+  },
+  {
+   "id": 18,
+   "lobe": "B",
+   "fill_pass": false,
+   "centre": [
+    1.2856,
+    -0.2385,
+    3.3531
+   ],
+   "axis": [
+    0.2476,
+    0.0225,
+    0.9686
+   ],
+   "radius": 0.3245,
+   "flatten": 1.017,
+   "tone": 0.843,
+   "leaves_per_ring": [
+    5,
+    8,
+    8,
+    8,
+    6
+   ],
+   "twig_m": 0.699
+  },
+  {
+   "id": 19,
+   "lobe": "A",
+   "fill_pass": false,
+   "centre": [
+    0.5046,
+    -0.1334,
+    3.9843
+   ],
+   "axis": [
+    0.2908,
+    -0.1686,
+    0.9418
+   ],
+   "radius": 0.353,
+   "flatten": 0.862,
+   "tone": 1.071,
+   "leaves_per_ring": [
+    5,
+    9,
+    8,
+    8,
+    7
+   ],
+   "twig_m": 0.82
+  },
+  {
+   "id": 20,
+   "lobe": "B",
+   "fill_pass": false,
+   "centre": [
+    0.574,
+    -0.4392,
+    2.697
+   ],
+   "axis": [
+    -0.7274,
+    -0.6816,
+    0.0799
+   ],
+   "radius": 0.3696,
+   "flatten": 0.933,
+   "tone": 0.579,
+   "leaves_per_ring": [
+    5,
+    5,
+    7,
+    7,
+    5
+   ],
+   "twig_m": 0.37
+  },
+  {
+   "id": 21,
+   "lobe": "D",
+   "fill_pass": false,
+   "centre": [
+    -0.3393,
+    0.8094,
+    2.7131
+   ],
+   "axis": [
+    -0.8416,
+    -0.5008,
+    -0.2024
+   ],
+   "radius": 0.3092,
+   "flatten": 0.866,
+   "tone": 0.613,
+   "leaves_per_ring": [
+    6,
+    6,
+    8,
+    7,
+    4
+   ],
+   "twig_m": 0.533
+  },
+  {
+   "id": 22,
+   "lobe": "D",
+   "fill_pass": false,
+   "centre": [
+    0.1679,
+    1.6859,
+    2.7533
+   ],
+   "axis": [
+    0.3826,
+    0.9075,
+    0.1735
+   ],
+   "radius": 0.3234,
+   "flatten": 1.03,
+   "tone": 0.603,
+   "leaves_per_ring": [
+    5,
+    8,
+    8,
+    11,
+    5
+   ],
+   "twig_m": 0.572
+  },
+  {
+   "id": 23,
+   "lobe": "C",
+   "fill_pass": false,
+   "centre": [
+    -0.5326,
+    0.2738,
+    2.6021
+   ],
+   "axis": [
+    0.9976,
+    0.0579,
+    0.0383
+   ],
+   "radius": 0.314,
+   "flatten": 0.904,
+   "tone": 0.559,
+   "leaves_per_ring": [
+    6,
+    6,
+    9,
+    7,
+    5
+   ],
+   "twig_m": 0.23
+  },
+  {
+   "id": 24,
+   "lobe": "E",
+   "fill_pass": true,
+   "centre": [
+    -0.252,
+    -1.247,
+    3.099
+   ],
+   "axis": [
+    0.2596,
+    -0.6071,
+    0.7511
+   ],
+   "radius": 0.2537,
+   "flatten": 0.976,
+   "tone": 0.823,
+   "leaves_per_ring": [
+    4,
+    6,
+    10,
+    8,
+    6
+   ],
+   "twig_m": 0.22
+  },
+  {
+   "id": 25,
+   "lobe": "C",
+   "fill_pass": true,
+   "centre": [
+    -1.0135,
+    0.1919,
+    3.2885
+   ],
+   "axis": [
+    -0.1834,
+    -0.179,
+    0.9666
+   ],
+   "radius": 0.2749,
+   "flatten": 0.949,
+   "tone": 0.8,
+   "leaves_per_ring": [
+    5,
+    6,
+    5,
+    5,
+    3
+   ],
+   "twig_m": 0.661
+  },
+  {
+   "id": 26,
+   "lobe": "D",
+   "fill_pass": true,
+   "centre": [
+    0.1203,
+    1.0146,
+    3.3885
+   ],
+   "axis": [
+    0.1252,
+    0.024,
+    0.9918
+   ],
+   "radius": 0.3107,
+   "flatten": 0.915,
+   "tone": 0.883,
+   "leaves_per_ring": [
+    5,
+    7,
+    8,
+    5,
+    4
+   ],
+   "twig_m": 0.651
+  },
+  {
+   "id": 27,
+   "lobe": "D",
+   "fill_pass": true,
+   "centre": [
+    -0.4779,
+    1.3189,
+    2.7592
+   ],
+   "axis": [
+    -0.8496,
+    0.5262,
+    -0.035
+   ],
+   "radius": 0.2735,
+   "flatten": 0.88,
+   "tone": 0.601,
+   "leaves_per_ring": [
+    5,
+    7,
+    8,
+    8,
+    3
+   ],
+   "twig_m": 0.745
+  },
+  {
+   "id": 28,
+   "lobe": "B",
+   "fill_pass": true,
+   "centre": [
+    1.2571,
+    -0.6963,
+    3.2158
+   ],
+   "axis": [
+    0.3769,
+    -0.4927,
+    0.7843
+   ],
+   "radius": 0.2691,
+   "flatten": 0.95,
+   "tone": 0.857,
+   "leaves_per_ring": [
+    6,
+    5,
+    10,
+    5,
+    3
+   ],
+   "twig_m": 0.78
+  },
+  {
+   "id": 29,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    0.7054,
+    -0.7443,
+    3.3696
+   ],
+   "axis": [
+    0.4544,
+    -0.7351,
+    0.5031
+   ],
+   "radius": 0.318,
+   "flatten": 0.894,
+   "tone": 0.867,
+   "leaves_per_ring": [
+    5,
+    8,
+    8,
+    8,
+    4
+   ],
+   "twig_m": 0.328
+  },
+  {
+   "id": 30,
+   "lobe": "C",
+   "fill_pass": true,
+   "centre": [
+    -1.3134,
+    0.5713,
+    3.13
+   ],
+   "axis": [
+    -0.6423,
+    0.1971,
+    0.7407
+   ],
+   "radius": 0.27,
+   "flatten": 0.914,
+   "tone": 0.8,
+   "leaves_per_ring": [
+    5,
+    6,
+    8,
+    5,
+    2
+   ],
+   "twig_m": 0.412
+  },
+  {
+   "id": 31,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    -0.2055,
+    -0.8373,
+    3.5441
+   ],
+   "axis": [
+    -0.2639,
+    -0.7808,
+    0.5663
+   ],
+   "radius": 0.2987,
+   "flatten": 0.983,
+   "tone": 0.916,
+   "leaves_per_ring": [
+    4,
+    6,
+    10,
+    6,
+    4
+   ],
+   "twig_m": 0.693
+  },
+  {
+   "id": 32,
+   "lobe": "B",
+   "fill_pass": true,
+   "centre": [
+    0.736,
+    0.0633,
+    2.6423
+   ],
+   "axis": [
+    -0.0148,
+    0.9834,
+    -0.181
+   ],
+   "radius": 0.2799,
+   "flatten": 0.952,
+   "tone": 0.607,
+   "leaves_per_ring": [
+    5,
+    8,
+    8,
+    4,
+    3
+   ],
+   "twig_m": 0.329
+  },
+  {
+   "id": 33,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    -0.3452,
+    0.7149,
+    3.7537
+   ],
+   "axis": [
+    -0.1897,
+    0.2629,
+    0.946
+   ],
+   "radius": 0.3357,
+   "flatten": 0.929,
+   "tone": 0.965,
+   "leaves_per_ring": [
+    5,
+    9,
+    8,
+    6,
+    5
+   ],
+   "twig_m": 1.113
+  },
+  {
+   "id": 34,
+   "lobe": "B",
+   "fill_pass": true,
+   "centre": [
+    1.3744,
+    0.2054,
+    2.6604
+   ],
+   "axis": [
+    0.6993,
+    0.7139,
+    0.0351
+   ],
+   "radius": 0.3333,
+   "flatten": 0.965,
+   "tone": 0.589,
+   "leaves_per_ring": [
+    6,
+    6,
+    11,
+    6,
+    4
+   ],
+   "twig_m": 0.014
+  },
+  {
+   "id": 35,
+   "lobe": "F",
+   "fill_pass": true,
+   "centre": [
+    0.7439,
+    0.3643,
+    4.0987
+   ],
+   "axis": [
+    0.0252,
+    -0.0889,
+    0.9957
+   ],
+   "radius": 0.2585,
+   "flatten": 0.897,
+   "tone": 1.074,
+   "leaves_per_ring": [
+    5,
+    7,
+    10,
+    7,
+    4
+   ],
+   "twig_m": 0.501
+  },
+  {
+   "id": 36,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    -0.7646,
+    0.3809,
+    3.6033
+   ],
+   "axis": [
+    -0.4762,
+    0.2027,
+    0.8557
+   ],
+   "radius": 0.3306,
+   "flatten": 0.932,
+   "tone": 0.885,
+   "leaves_per_ring": [
+    5,
+    7,
+    10,
+    4,
+    3
+   ],
+   "twig_m": 0.951
+  },
+  {
+   "id": 37,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    0.6811,
+    0.8569,
+    3.1848
+   ],
+   "axis": [
+    0.3394,
+    0.8532,
+    0.3961
+   ],
+   "radius": 0.2937,
+   "flatten": 1.018,
+   "tone": 0.817,
+   "leaves_per_ring": [
+    4,
+    6,
+    6,
+    9,
+    4
+   ],
+   "twig_m": 0.376
+  },
+  {
+   "id": 38,
+   "lobe": "D",
+   "fill_pass": true,
+   "centre": [
+    -0.3637,
+    0.9445,
+    3.2235
+   ],
+   "axis": [
+    -0.518,
+    -0.0591,
+    0.8533
+   ],
+   "radius": 0.3025,
+   "flatten": 0.923,
+   "tone": 0.813,
+   "leaves_per_ring": [
+    6,
+    7,
+    7,
+    3,
+    4
+   ],
+   "twig_m": 0.788
+  },
+  {
+   "id": 39,
+   "lobe": "F",
+   "fill_pass": true,
+   "centre": [
+    1.0679,
+    0.71,
+    3.8656
+   ],
+   "axis": [
+    0.4513,
+    0.5705,
+    0.6862
+   ],
+   "radius": 0.254,
+   "flatten": 0.866,
+   "tone": 0.957,
+   "leaves_per_ring": [
+    5,
+    5,
+    7,
+    8,
+    3
+   ],
+   "twig_m": 0.088
+  },
+  {
+   "id": 40,
+   "lobe": "E",
+   "fill_pass": true,
+   "centre": [
+    -0.5517,
+    -0.8445,
+    3.1991
+   ],
+   "axis": [
+    -0.466,
+    -0.0226,
+    0.8845
+   ],
+   "radius": 0.2514,
+   "flatten": 0.974,
+   "tone": 0.789,
+   "leaves_per_ring": [
+    6,
+    7,
+    8,
+    4,
+    4
+   ],
+   "twig_m": 0.427
+  },
+  {
+   "id": 41,
+   "lobe": "A",
+   "fill_pass": true,
+   "centre": [
+    -0.7609,
+    -0.3914,
+    3.0551
+   ],
+   "axis": [
+    -0.7429,
+    -0.6598,
+    0.1131
+   ],
+   "radius": 0.2923,
+   "flatten": 0.984,
+   "tone": 0.733,
+   "leaves_per_ring": [
+    6,
+    6,
+    8,
+    4,
+    3
+   ],
+   "twig_m": 0.511
+  }
+ ],
+ "inner_leaves": 128
+}

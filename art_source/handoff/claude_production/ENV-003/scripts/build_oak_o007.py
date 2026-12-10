@@ -14,7 +14,8 @@ New in O007, the crown only:
   Leaves:  closed lens-ring blades (the BR002 method): a broad rounded paddle, widest above the middle, blunt tip,
            rounded rim of real thickness. The section is gently convex (a soft pillow), with no groove, no V and no
            bowl. Leaves lie along their clump like petals, shingled from the middle outwards, tips a little proud.
-  Depth:   each clump has a hidden dark core, each lobe a dark interior volume, so no view passes through the crown.
+  Depth:   each clump has a hidden core (mid green at its outward pole, dark behind), each lobe a dark interior
+           volume, so no view passes through the crown.
            Leaves that would sit inside another clump or inside a lobe are not built.
   Twigs:   a short tapered twig runs from the nearest limb of the held trunk to each clump, so no clump floats.
   UVs:     one rectangular atlas cell per leaf (the ring unrolled, seam under the midrib), per core, per interior
@@ -34,7 +35,9 @@ Blender Z-up metres, trunk base at the origin, front towards -Y = Godot +Z:
     ENV003_Oak_O007_Trunk    O006 trunk, roots and limbs, unchanged      oak_bark, oak_bark_moss
     ENV003_Oak_O007_Foliage  leaves, clump cores, lobe interior volumes  oak_foliage
     ENV003_Oak_O007_Twigs    twigs from the limbs to the clumps          oak_twig
-Deterministic: same seed gives the same GLB (the delivery GLB is the single-threaded re-export of the saved blend).
+Same seed gives the same geometry, UVs and albedo. Measured on two builds: the normal map differed in one texel by
+one 8-bit level, so the GLB is not byte-reproducible (the delivery GLB is the single-threaded re-export of the blend).
+  OAK_BAKES=<file.npz>: working aid. Loads the bakes from that file if it exists, else bakes and saves them.
 """
 import bpy, math, random, sys, os, json
 import numpy as np
@@ -329,7 +332,7 @@ RINGS = [
     (106.0, 8, 0.60, 0.84, 4.0, "back"),
 ]
 
-RING_LIGHT = (1.08, 0.82, 0.58, 0.36, 0.20)   # paint: light of each ring before the clump's tone
+RING_LIGHT = (1.06, 0.88, 0.66, 0.42, 0.24)   # paint: light of each ring before the clump's tone
 rng = random.Random(SEED)
 
 
@@ -392,7 +395,7 @@ for i, q in enumerate(CLUMPS):
     pa = unit(math.cos(tilt) * a + math.sin(tilt) * (math.cos(tdir) * e1 + math.sin(tdir) * e2))
     p1 = unit(e1 - np.dot(e1, pa) * pa)
     p2 = np.cross(pa, p1)
-    tone = 0.52 + 0.44 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
+    tone = 0.58 + 0.38 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
     q["tone"] = tone
     q["rings"] = []
     for ri, (thb, cnt, lk, wk, pitch, res) in enumerate(RINGS):
@@ -467,7 +470,7 @@ for li, lb in enumerate(LOBES):
 LOG["inner_leaves"] = len(INNER)
 LOG["tris"]["inner_leaves"] = LEAF.tris() - LOG["tris"]["leaves"]
 
-# hidden dark clump cores and lobe interior volumes (same part and material as the leaves; never meant to be seen)
+# hidden clump cores and dark lobe interior volumes (same part and material as the leaves; never meant to be seen)
 for i, q in enumerate(CLUMPS):
     r = CORE_K * q["R"]
     V, T, UV = blob_mesh(q["c"], q["a"], q["e1"], q["e2"], r, q["kax"], 6, 10, 0.07, 71)
@@ -794,6 +797,8 @@ for ci, c in enumerate(CELLS):
         AS[sl] = ((uu - u0) / (u1 - u0) * 2 - 1)[None, :]
         AL[sl] = c["light"]
         AR[sl] = c["rand"]
+    elif c["kind"] == "core":
+        AL[sl] = CLUMPS[c["clump"]]["tone"]
 kind = np.where(COV, KIND, 0)
 for _ in range(DIL):                                     # the dilated ring takes its neighbour's kind
     grow = np.zeros_like(kind)
@@ -802,7 +807,7 @@ for _ in range(DIL):                                     # the dilated ring take
     kind = np.where(kind > 0, kind, grow)
 kind = np.where(KIND > 0, KIND, kind)
 
-ao = soften(ao, 2)                                       # the atlas is about 88 % covered, so the AO passes use few
+ao = soften(ao, 2)                                       # the atlas is about 81 % covered, so the AO passes use few
 ao_big = soften(ao_big, 3)                               # samples (16 and 24) and are smoothed here instead
 cav = np.clip(ao, 0, 1) ** 1.1
 big = np.clip(ao_big, 0, 1)
@@ -814,24 +819,26 @@ broad = vnoise(P, 1.1, 53).reshape(PAINT, PAINT)         # broad warm/cool drift
 # leaves: light = ring and clump (bright in the middle of a rosette and high in the crown), shaped along and across
 # the blade, pulled down in the valleys (large AO) and where a neighbour covers it (small AO); then one colour ramp
 tb = np.clip((AV - 0.03) / 0.94, 0, 1)
-along = 0.74 + 0.26 * sstep(0.05, 0.45, tb) + 0.06 * sstep(0.55, 1.0, tb)
+along = (0.80 + 0.28 * sstep(0.0, 0.10, tb)) - 0.20 * sstep(0.18, 1.0, tb)
 s_in = np.clip(np.abs(AS), 0, 1)
-across = 1.0 - 0.10 * s_in ** 2
+across = 1.0 - 0.20 * s_in ** 2
 under = sstep(1.0, 1.35, np.abs(AS))                     # 0 on the upper face, 1 on the underside
 light = AL * along * across * (1.0 - 0.42 * under)
 sky = sstep(-0.35, 0.75, nobj[..., 2])                   # 0 facing down, 1 facing the sky (no sun direction)
-light = light * (0.66 + 0.34 * sky) * (0.50 + 0.50 * big ** 1.2) * (0.72 + 0.28 * cav)
+light = light * (0.58 + 0.42 * sky) * (0.44 + 0.56 * big ** 1.3) * (0.72 + 0.28 * cav)
 light = light * (1.0 + 0.07 * tint) + 0.03 * (AR - 0.5)
-STOPS = (0.0, 0.25, 0.50, 0.72, 0.88, 1.0)
-RAMP_HEX = ("1E4220", "2F6B28", "4F9431", "86BD3C", "BCD94E", "E6E86E")
+STOPS = (0.0, 0.22, 0.40, 0.54, 0.67, 0.80, 0.94)
+RAMP_HEX = ("203612", "365A1C", "568424", "92AC2C", "C6D03A", "E6E24E", "F6F07C")
 RAMP = np.array([lin(h) for h in RAMP_HEX])
 lt = np.clip(light, 0, 1)
 lf = np.stack([np.interp(lt, STOPS, RAMP[:, k]) for k in range(3)], axis=-1)
 wm = sstep(-0.5, 0.5, broad)[..., None]                  # calm drift: a little warmer or cooler by region
 lf = lf * (1 - 0.10 * wm) + lf * np.array([1.06, 1.0, 0.86]) * 0.10 * wm
 dark = (0.55 + 0.45 * big)[..., None] * (0.75 + 0.25 * cav)[..., None]
-cr_ = lin("264A22") * dark                               # clump cores
-it_ = lin("20401E") * dark                               # lobe interior volumes
+pole = sstep(0.50, 0.08, AV)                             # clump cores: 1 at the outward pole, 0 from the equator back
+lc = np.clip(AL * (0.22 + 0.40 * pole * (0.55 + 0.45 * big)) * (0.80 + 0.20 * cav), 0, 1)
+cr_ = np.stack([np.interp(lc, STOPS, RAMP[:, k]) for k in range(3)], axis=-1)
+it_ = lin("264218") * dark                               # lobe interior volumes
 tw_ = (lin("6A4526") * (0.55 + 0.45 * big[..., None]) * (0.80 + 0.20 * cav[..., None])) * (1.0 + 0.06 * tint[..., None])
 k3 = kind[..., None]
 paint = np.where(k3 == 1, lf, np.where(k3 == 2, cr_, np.where(k3 == 3, it_, np.where(k3 == 4, tw_, lin("3E7A2A")))))
