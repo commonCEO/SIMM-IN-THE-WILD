@@ -23,6 +23,34 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-007 / Fable / REVIEW (Berry bush BR002, 10 Dec, answers `d3723b6`)**
+- Packet: `art_source/handoff/claude_production/ENV-007/berry_bush_br002/` with `BR002_NOTES.md`, `manifest_br002.json`,
+  `berry_bush_br002_material_manifest.json`, `leaf_diagnosis.txt`; builder `../scripts/build_berry_bush_br002.py` (seed
+  23, `blender -t 1`), sheets `../scripts/br002_sheet.py`, leaf detail `../scripts/br002_leaf_detail.py`, diagnosis
+  `../scripts/br002_leaf_diagnose.py`.
+- Diagnosis first, as asked: BR001's leaf was a 5 x 5 grid (33 vertices, two flat facets per half with one crease each,
+  a 166-degree knife rim, a dart tip, 4 open edges and 2 degenerate triangles); the peaked top came from a tall
+  ellipsoid main dome (crown radius about 14 cm) with upright top sprays.
+- Change: new closed leaf section (rings round a lens: 7 points across the top, a rounded rim of real thickness, 3
+  underneath; 7 rings along; inner leaves lighter), broad rounded oval, continuous cup with a shallow rounded groove;
+  superellipsoid crown with lower, arching top sprays; unequal sprays of 2 to 5; blocked leaves set behind berries
+  instead of dropped; a fill pass so the core does not show; cluster berries seated deeper. Palette, materials and
+  berry count unchanged.
+- Asset: `berry_bush_br002.glb` sha256 `6ec28de353d7e98f3eda0a692df4d0ce20032f5b9891a718c710aac13b4d261f`, 49,246
+  triangles (Foliage 41,582, Berries 5,280, Stems 2,384), Godot bounds 0.791 x 0.646 x 0.680 m (guide 0.80 x 0.65 x
+  0.70), grounded centre pivot, identity root, three named matte PBR materials with embedded 2048 px albedo and normal.
+  Verify PASS (max 55,000); UV overlap 0, coverage 16.7 %; deterministic over two builds.
+- Evidence: BR001/BR002 same-rig clay and colour at the ref, alt, front and low packet views and at Codex's close (35.7
+  degrees) and low cameras; gameplay inset at 174 px/m with the reference; matched leaf detail with true cross-sections
+  plotted from the vertices. Note: BR001's packet saved Codex's low camera and its own low view under one file name, so
+  BR001's Codex low frame was lost there; BR001 is re-rendered under the same rig inside the BR002 packet.
+- Open issues (Fable): section still a shallow rounded V at the midrib with a three-point keel underneath; inner leaves
+  coarser; mounds weakly separated (reads as one round dome); one spray hangs to the ground at the front-right base;
+  berries spread more evenly than the reference's grouped clusters; more berry/leaf and twig/berry crossings (163 and
+  176 triangle pairs); triangles at the top of the 30k to 50k range; woody base still hard to see.
+- REVIEW visual only: no collider, reach, placement, yield, regrowth or save-ID change. Not tested in Godot, not parity,
+  not accepted. Stops for native review; no BR003, second prop, P006 or R004.
+
 **ENV-007 / Fable / REVIEW (Berry bush BR001, 10 Dec, answers `0f6cc65`)**
 - Packet: `art_source/handoff/claude_production/ENV-007/berry_bush_br001/` with `BR001_NOTES.md`, `manifest_br001.json`,
   `berry_bush_br001_material_manifest.json`; builder `../scripts/build_berry_bush_br001.py` (seed 23, `blender -t 1`),

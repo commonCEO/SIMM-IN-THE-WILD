@@ -7,12 +7,15 @@ Renders (BR001's were made with the same scripts, boxes, sizes and samples, so e
   <dir>/renders/br00N_{clay,color}_{ref,alt,front,low}.png  ../../ENV-003/scripts/render_tree.py, box
       -0.45,-0.40,0 .. 0.45,0.40,0.70, 1000 px, 128 samples; ref (-100 az, 36 down), alt (40 az, 22 down),
       front (-90 az, 8 down), low (-75 az, 10 down)
-  <dir>/renders/br00N_{clay,color}_{close,low}.png  ../../ENV-005/scripts/render_codex_cams.py, Codex's orthographic
-      close camera (about 35.7 degrees down) and low alternate (about 10 degrees down), 6.5 m, 1000 px, 96 samples
+  <br002_dir>/renders/codex/br002_{clay,color}_{close,low}.png and
+  <br002_dir>/renders/br001_same_rig/br001_{clay,color}_{close,low}.png  ../../ENV-005/scripts/render_codex_cams.py,
+      Codex's orthographic close camera (about 35.7 degrees down) and low alternate (about 10 degrees down), 6.5 m,
+      1000 px, 96 samples, the same rig for both versions
   <br002_dir>/renders/leaf_{three_quarter,grazing}.png  br002_leaf_detail.py
 Writes:
   br002_br001_matched.png      BR001 and BR002, clay and colour, at the four packet views.
-  br002_codex_cams.png         BR001 and BR002, clay and colour, at Codex's close and low cameras, 3x nearest.
+  br002_codex_cams.png         BR001 and BR002, clay and colour, at Codex's close and low cameras, cropped round the
+                               bush found in each colour render, 3x nearest.
   br002_reference_compare.png  the reference berry shrubs beside BR002 colour and clay.
   br002_gameplay_scale.png     reference crop at 1:1 beside BR001 and BR002 at about 174 px/m from the close camera,
                                then all three at 2x nearest.
@@ -54,6 +57,9 @@ def sheet(tiles, cols, T):
 
 
 R1, R2 = d1 + "/renders/br001_", d2 + "/renders/br002_"
+# Codex's cameras sit in their own folders: in the BR001 packet the close/low render and the packet "low" view share
+# a file name, so its Codex low frame was overwritten. BR001 is re-rendered here under the same rig instead.
+CR1, CR2 = d2 + "/renders/br001_same_rig/br001_", d2 + "/renders/codex/br002_"
 W = Image.open(R2 + "color_ref.png").size[0]
 C = (int(W * 0.10), int(W * 0.14), int(W * 0.90), int(W * 0.94))
 
@@ -77,12 +83,21 @@ def project(pos, X, tgt=np.array([0.0, 2.4, 0.0])):
 
 
 CAMS = {"close": np.array([4.0, 11.5, 12.0]), "low": np.array([4.0, 4.0, 8.0])}
+def bush_box(path, half_w=90, half_h=80):
+    """Centre of the bush in a colour render: the mean of its saturated (green and blue) pixels. Projecting the
+    bush's position missed it in the low frame, so the crop follows the render itself."""
+    a = np.asarray(Image.open(path).convert("RGB")).astype(np.int16)
+    sat = a.max(axis=2) - a.min(axis=2)
+    ys, xs = np.nonzero(sat > 40)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    return (round(cx - half_w), round(cy - half_h), round(cx + half_w), round(cy + half_h))
+
+
 tiles = []
-for v, pos in CAMS.items():
-    cx, cy = project(pos, np.array([0.0, 0.30, 0.0]))
-    box = (round(cx - 90), round(cy - 80), round(cx + 90), round(cy + 80))
+for v in CAMS:
     for kind in ("clay", "color"):
-        for tag, R in (("BR001", R1), ("BR002", R2)):
+        for tag, R in (("BR001", CR1), ("BR002", CR2)):
+            box = bush_box(R + f"color_{v}.png")          # the same box for clay and colour of one version
             im = load(R + f"{kind}_{v}.png", box)
             tiles.append((f"{tag} {kind} {v} camera, 3x nearest", im.resize((im.size[0] * 3, im.size[1] * 3), Image.NEAREST)))
 sheet(tiles, 4, 420).save(f"{out}/br002_codex_cams.png")
@@ -105,7 +120,7 @@ gcrop = ref.crop((300, 620, 780, 980))
 w, h = gcrop.size
 cx, cy = project(CAMS["close"], np.array([0.0, 0.30, 0.0]))
 tiles = [("reference 1:1", gcrop)]
-for tag, R in (("BR001", R1), ("BR002", R2)):
+for tag, R in (("BR001", CR1), ("BR002", CR2)):
     im = load(R + "color_close.png")
     im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
     pc = Image.new("RGB", (w, h), (110, 110, 110))
@@ -142,7 +157,7 @@ sec1 = V1[[i1 * 8 + j for j in (0, 1, 2, 3, 4, 7, 6, 5)]]
 i2 = new["RINGS"]["full"].index(0.42)         # BR002: 14 vertices per ring, already in order round the section
 K = 14
 sec2 = V2[i2 * K:(i2 + 1) * K]
-PW, PH, S = 1200, 300, 5000.0                 # 5000 px per metre: 1 cm is 50 px
+PW, PH, S = 1200, 240, 3000.0                 # 3000 px per metre: 1 cm is 30 px
 plot = Image.new("RGB", (PW, PH), (236, 236, 232))
 dp = ImageDraw.Draw(plot)
 for k_, (tag, sec, ox) in enumerate((("BR001", sec1, PW * 0.25), ("BR002", sec2, PW * 0.75))):
@@ -151,7 +166,7 @@ for k_, (tag, sec, ox) in enumerate((("BR001", sec1, PW * 0.25), ("BR002", sec2,
     dp.line(pts + [pts[0]], fill=(30, 30, 30), width=2)
     for p in pts:
         dp.ellipse((p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4), fill=(200, 40, 40))
-    dp.text((ox - 170, 10), f"{tag} true section at 0.42 of the length, {len(sec)} points round it", fill=(20, 20, 20))
+    dp.text((ox - 190, 10), f"{tag} true section at 0.42 of the length, {len(sec)} points round it", fill=(20, 20, 20))
 dp.line((40, PH - 30, 40 + 0.01 * S, PH - 30), fill=(20, 20, 20), width=3)
 dp.text((40, PH - 24), "1 cm", fill=(20, 20, 20))
 Lr = d2 + "/renders/leaf_"
