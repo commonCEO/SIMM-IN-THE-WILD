@@ -1,0 +1,112 @@
+{
+ "window": "7 x 7 texels",
+ "unit": "sRGB luminance levels (0 to 255)",
+ "p005_foliage_texels": 833981,
+ "p005_share_within_2_texels_of_an_island_edge": 0.288,
+ "p005_island_bleed_at_edge_texels": {
+  "small_islands": {
+   "islands": 252,
+   "edge_texels": 8050,
+   "mean_change": 0.66,
+   "p95_change": 2.23,
+   "max_change": 9.0
+  },
+  "mid_islands": {
+   "islands": 92,
+   "edge_texels": 13957,
+   "mean_change": 0.48,
+   "p95_change": 1.57,
+   "max_change": 17.7
+  }
+ },
+ "p005_outer_tips": {
+  "texels": 82075,
+  "local_contrast": {
+   "all terms": {
+    "mean": 3.06,
+    "p95": 10.07
+   },
+   "without ridge rim (pointiness)": {
+    "mean": 2.07,
+    "p95": 6.8,
+    "mean_change_pct": -32,
+    "p95_change_pct": -32
+   },
+   "without sky lift": {
+    "mean": 2.57,
+    "p95": 8.17,
+    "mean_change_pct": -16,
+    "p95_change_pct": -19
+   },
+   "without tip lift": {
+    "mean": 3.56,
+    "p95": 12.17,
+    "mean_change_pct": 16,
+    "p95_change_pct": 21
+   },
+   "without small AO": {
+    "mean": 2.85,
+    "p95": 9.47,
+    "mean_change_pct": -7,
+    "p95_change_pct": -6
+   },
+   "without large AO": {
+    "mean": 2.84,
+    "p95": 9.56,
+    "mean_change_pct": -7,
+    "p95_change_pct": -5
+   },
+   "without down-facing": {
+    "mean": 2.87,
+    "p95": 9.56,
+    "mean_change_pct": -6,
+    "p95_change_pct": -5
+   }
+  },
+  "pointiness_p5_p50_p95": [
+   0.497,
+   0.532,
+   0.573
+  ],
+  "rim_window": [
+   0.506,
+   0.56
+  ]
+ },
+ "p005_actual_albedo_outer_tips": {
+  "mean": 3.07,
+  "p95": 10.12
+ },
+ "p006_outer_lobes": {
+  "texels": 358201,
+  "pointiness_p5_p50_p95": [
+   0.494,
+   0.517,
+   0.566
+  ],
+  "local_contrast_p005_rules_on_p006_geometry": {
+   "mean": 1.32,
+   "p95": 4.71
+  },
+  "local_contrast_p006": {
+   "mean": 1.0,
+   "p95": 3.56
+  }
+ },
+ "p006_all_foliage": {
+  "local_contrast_p005_rules_on_p006_geometry": {
+   "mean": 0.78,
+   "p95": 3.32
+  },
+  "local_contrast_p006": {
+   "mean": 0.62,
+   "p95": 2.6
+  }
+ },
+ "p005_all_foliage": {
+  "local_contrast": {
+   "mean": 1.21,
+   "p95": 5.23
+  }
+ }
+}

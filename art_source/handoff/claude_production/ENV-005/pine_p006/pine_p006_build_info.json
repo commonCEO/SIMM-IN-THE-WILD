@@ -1,0 +1,755 @@
+{
+ "version": "P006",
+ "seed": 17,
+ "parts": {
+  "ENV005_Pine_P006_Trunk": {
+   "tris": 684,
+   "materials": [
+    "pine_bark"
+   ]
+  },
+  "ENV005_Pine_P006_Crown": {
+   "tris": 95999,
+   "materials": [
+    "pine_foliage"
+   ]
+  }
+ },
+ "total_tris": 96683,
+ "bounds_blender": {
+  "min": [
+   -1.6192,
+   -1.5747,
+   0.0
+  ],
+  "max": [
+   1.6165,
+   1.5361,
+   5.4913
+  ],
+  "size": [
+   3.2358,
+   3.1108,
+   5.4913
+  ]
+ },
+ "review_bounds_m": {
+  "height": 5.5,
+  "canopy_width": [
+   3.0,
+   3.3
+  ]
+ },
+ "tiers": [
+  {
+   "height": 1.45,
+   "reach": 0.98,
+   "drop": 0.45,
+   "boughs": 5,
+   "role": "under"
+  },
+  {
+   "height": 1.75,
+   "reach": 1.36,
+   "drop": 0.75,
+   "boughs": 8,
+   "role": "tier"
+  },
+  {
+   "height": 2.76,
+   "reach": 1.55,
+   "drop": 0.86,
+   "boughs": 9,
+   "role": "tier"
+  },
+  {
+   "height": 3.56,
+   "reach": 1.36,
+   "drop": 0.8,
+   "boughs": 8,
+   "role": "tier"
+  },
+  {
+   "height": 4.3,
+   "reach": 0.95,
+   "drop": 0.7,
+   "boughs": 6,
+   "role": "tier"
+  },
+  {
+   "height": 5.0,
+   "reach": 0.55,
+   "drop": 0.5,
+   "boughs": 5,
+   "role": "tier"
+  },
+  {
+   "height": 5.2,
+   "reach": 0.26,
+   "drop": 0.16,
+   "boughs": 5,
+   "role": "top"
+  }
+ ],
+ "boughs": 46,
+ "sprays": 46,
+ "tips": 257,
+ "blend_m": {
+  "rule": "0.6 x smaller local section radius",
+  "min": 0.006,
+  "tip_max": 0.045,
+  "part_max": 0.06
+ },
+ "lobe_end_radius_m": [
+  0.044,
+  0.056
+ ],
+ "lobe_end_radius_top_m": [
+  0.03,
+  0.038
+ ],
+ "arch": 0.38,
+ "lobe_root_width_m": 0.145,
+ "lobe_free_length_m": [
+  0.13,
+  0.21
+ ],
+ "lobe_pitch_m": 0.26,
+ "lobe_hang_deg": [
+  8.0,
+  20.0
+ ],
+ "droop_exponent": 1.6,
+ "height_stagger_m": 0.06,
+ "warp_m": 0.004,
+ "warp_per_m": 2.0,
+ "tip_check": {
+  "checked": 304,
+  "clear": 245,
+  "turned": 7,
+  "shortened": 5,
+  "removed": 47,
+  "still_buried": 0,
+  "touching_after": 36,
+  "moves": [
+   {
+    "end_before": [
+     0.605,
+     0.351,
+     1.231
+    ],
+    "clearance_before_m": 0.018,
+    "fix": {
+     "up_deg": 12,
+     "side_deg": 0,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     0.564,
+     0.293,
+     1.339
+    ],
+    "clearance_before_m": -0.027,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.298,
+     -0.813,
+     1.497
+    ],
+    "clearance_before_m": -0.025,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.489,
+     -0.977,
+     1.22
+    ],
+    "clearance_before_m": 0.013,
+    "fix": {
+     "up_deg": 30,
+     "side_deg": 25,
+     "length": 0.6
+    }
+   },
+   {
+    "end_before": [
+     0.796,
+     -0.328,
+     1.487
+    ],
+    "clearance_before_m": 0.017,
+    "fix": {
+     "up_deg": 10,
+     "side_deg": 15,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     0.712,
+     0.366,
+     1.484
+    ],
+    "clearance_before_m": 0.012,
+    "fix": {
+     "up_deg": 15,
+     "side_deg": 40,
+     "length": 0.8
+    }
+   },
+   {
+    "end_before": [
+     0.285,
+     0.848,
+     1.359
+    ],
+    "clearance_before_m": 0.001,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.373,
+     0.726,
+     1.525
+    ],
+    "clearance_before_m": -0.037,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.315,
+     0.827,
+     1.412
+    ],
+    "clearance_before_m": 0.004,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.279,
+     0.747,
+     1.51
+    ],
+    "clearance_before_m": 0.021,
+    "fix": {
+     "up_deg": 15,
+     "side_deg": 40,
+     "length": 0.8
+    }
+   },
+   {
+    "end_before": [
+     -0.716,
+     0.354,
+     1.472
+    ],
+    "clearance_before_m": 0.003,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.649,
+     0.391,
+     1.556
+    ],
+    "clearance_before_m": -0.028,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.778,
+     -0.288,
+     1.473
+    ],
+    "clearance_before_m": 0.015,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.758,
+     -0.178,
+     1.415
+    ],
+    "clearance_before_m": 0.003,
+    "fix": {
+     "up_deg": 24,
+     "side_deg": 0,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     -0.411,
+     -0.771,
+     1.395
+    ],
+    "clearance_before_m": 0.02,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.427,
+     -0.673,
+     1.523
+    ],
+    "clearance_before_m": 0.005,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.402,
+     0.854,
+     2.375
+    ],
+    "clearance_before_m": -0.029,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.248,
+     0.769,
+     2.489
+    ],
+    "clearance_before_m": -0.078,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.799,
+     0.423,
+     2.426
+    ],
+    "clearance_before_m": -0.012,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.644,
+     0.556,
+     2.528
+    ],
+    "clearance_before_m": -0.132,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.904,
+     -0.167,
+     2.502
+    ],
+    "clearance_before_m": 0.019,
+    "fix": {
+     "up_deg": 30,
+     "side_deg": -25,
+     "length": 0.6
+    }
+   },
+   {
+    "end_before": [
+     -0.573,
+     -0.748,
+     2.319
+    ],
+    "clearance_before_m": -0.012,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.547,
+     -0.532,
+     2.556
+    ],
+    "clearance_before_m": -0.04,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.66,
+     -0.727,
+     2.369
+    ],
+    "clearance_before_m": 0.009,
+    "fix": {
+     "up_deg": 10,
+     "side_deg": 15,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     -0.024,
+     -0.936,
+     2.44
+    ],
+    "clearance_before_m": -0.02,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.04,
+     -0.869,
+     2.451
+    ],
+    "clearance_before_m": 0.029,
+    "fix": {
+     "up_deg": 10,
+     "side_deg": 15,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     0.649,
+     -0.729,
+     2.402
+    ],
+    "clearance_before_m": -0.075,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.69,
+     -0.937,
+     2.266
+    ],
+    "clearance_before_m": -0.003,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.481,
+     -0.743,
+     2.442
+    ],
+    "clearance_before_m": -0.069,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.838,
+     -0.145,
+     2.489
+    ],
+    "clearance_before_m": -0.002,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.837,
+     0.348,
+     2.608
+    ],
+    "clearance_before_m": 0.008,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.934,
+     0.504,
+     2.466
+    ],
+    "clearance_before_m": 0.025,
+    "fix": {
+     "up_deg": 30,
+     "side_deg": 25,
+     "length": 0.6
+    }
+   },
+   {
+    "end_before": [
+     -0.758,
+     -0.323,
+     3.279
+    ],
+    "clearance_before_m": -0.054,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.259,
+     -0.839,
+     3.212
+    ],
+    "clearance_before_m": -0.031,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.321,
+     -0.776,
+     3.263
+    ],
+    "clearance_before_m": -0.026,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.327,
+     -0.845,
+     3.188
+    ],
+    "clearance_before_m": 0.008,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.286,
+     -0.758,
+     3.23
+    ],
+    "clearance_before_m": -0.018,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.809,
+     -0.349,
+     3.165
+    ],
+    "clearance_before_m": -0.051,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.601,
+     -0.416,
+     3.271
+    ],
+    "clearance_before_m": -0.067,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.783,
+     -0.438,
+     3.133
+    ],
+    "clearance_before_m": 0.006,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.767,
+     0.285,
+     3.189
+    ],
+    "clearance_before_m": -0.012,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.759,
+     0.178,
+     3.28
+    ],
+    "clearance_before_m": -0.021,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.34,
+     0.6,
+     3.297
+    ],
+    "clearance_before_m": -0.022,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.27,
+     0.644,
+     3.34
+    ],
+    "clearance_before_m": -0.035,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.808,
+     0.235,
+     3.26
+    ],
+    "clearance_before_m": -0.001,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.743,
+     0.241,
+     3.215
+    ],
+    "clearance_before_m": -0.004,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.466,
+     -0.155,
+     4.09
+    ],
+    "clearance_before_m": -0.055,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.591,
+     -0.103,
+     3.942
+    ],
+    "clearance_before_m": 0.027,
+    "fix": {
+     "up_deg": 18,
+     "side_deg": 0,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     0.387,
+     0.364,
+     4.036
+    ],
+    "clearance_before_m": -0.055,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.423,
+     0.352,
+     4.022
+    ],
+    "clearance_before_m": -0.02,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.157,
+     0.5,
+     4.025
+    ],
+    "clearance_before_m": -0.055,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.06,
+     -0.569,
+     4.037
+    ],
+    "clearance_before_m": -0.004,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.556,
+     -0.169,
+     3.949
+    ],
+    "clearance_before_m": 0.018,
+    "fix": {
+     "up_deg": 10,
+     "side_deg": -15,
+     "length": 1.0
+    }
+   },
+   {
+    "end_before": [
+     -0.286,
+     0.299,
+     4.781
+    ],
+    "clearance_before_m": 0.018,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     -0.41,
+     -0.057,
+     4.756
+    ],
+    "clearance_before_m": 0.019,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.245,
+     -0.107,
+     4.824
+    ],
+    "clearance_before_m": 0.01,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.138,
+     0.273,
+     4.813
+    ],
+    "clearance_before_m": 0.018,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.097,
+     -0.139,
+     5.072
+    ],
+    "clearance_before_m": 0.013,
+    "fix": "removed"
+   },
+   {
+    "end_before": [
+     0.111,
+     -0.096,
+     5.092
+    ],
+    "clearance_before_m": -0.028,
+    "fix": "removed"
+   }
+  ]
+ },
+ "field_grid_step_m": 0.008,
+ "coarse_step_m": 0.024,
+ "near_band_m": 0.045,
+ "build_cost": {
+  "coarse_points": 4609220,
+  "fine_lattice_points": 122943280,
+  "active_coarse_cells": 555202,
+  "coarse_s": 26.4,
+  "fine_points_evaluated": 16208765,
+  "fine_s": 157.0,
+  "verts_before_projection": 1481415,
+  "nets_s": 244.5,
+  "outward_share": 1.0,
+  "mesh_total_s": 250.8,
+  "decimate_s": 111.9,
+  "total_s": 1536.6
+ },
+ "dropped_loose_pieces_faces": [],
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.2868,
+ "paint_atlas_cross_part_overlap_px_1024": 0,
+ "uv_islands": 2700,
+ "paint": {
+  "body": "2A6150",
+  "tip": "4C8C5C",
+  "recess": "0B2A27",
+  "sun": "6A9E57",
+  "rim": "A6C66C",
+  "rim_window_pointiness": [
+   0.51,
+   0.62
+  ],
+  "rim_strength": 0.28,
+  "rim_smoothing_passes": 3,
+  "recipe": "body teal mixing up to 45 % towards the tip green on the outer lobes (radial position against each tier's reach at its fringe height); broad tint drift of about 40 cm (+-5 %); short-range AO (0.10 m) mixes 65 % towards recess teal between lobes; long-range AO (0.90 m) mixes 54 % towards it inside the crown and under tiers; down-facing 30 % towards it; up-facing open surfaces lift up to 50 % towards the sky-lift green; convex ridge crests (pointiness 0.510 to 0.620, more where they face up) up to 28 % towards the rim green. No light direction or cast shadow painted in.",
+  "changes_from_p005": "colours, AO distances and samples, roughness, specular, bark and material names as P005. Changed: the ridge rim term (pointiness window 0.506 to 0.56 at 40 % becomes 0.510 to 0.620 at 28 %, three smoothing passes instead of two); inputs are smoothed inside each UV island before dilation instead of across the atlas after it; the tip term follows each tier's reach; the atlas background beyond the dilation carries island colours and the mean foliage colour instead of the dark recess colour, and a flat normal."
+ },
+ "paint_smoothing": "3 x 3 box passes inside each UV island (2 small AO, 4 large AO, 3 pointiness), then 8 texel dilation",
+ "paint_background": "island colours carried 24 texels beyond the dilation, mean foliage colour beyond; flat normal"
+}

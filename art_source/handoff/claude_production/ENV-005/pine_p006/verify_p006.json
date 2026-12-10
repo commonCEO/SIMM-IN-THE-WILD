@@ -1,0 +1,99 @@
+{
+ "glb": "pine_p006.glb",
+ "sha256": "d318163166b048cbf12db2f03879b2a47ee74ba067db9b6d518e7bc66c019a83",
+ "bytes": 9078172,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV005_Pine_P006_Crown",
+  "ENV005_Pine_P006_Trunk",
+  "ENV005_Pine_P006"
+ ],
+ "materials": [
+  "pine_foliage",
+  "pine_bark"
+ ],
+ "textures_embedded": [
+  {
+   "name": "pine_p006_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "pine_p006_normal",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "ENV005_Pine_P006_Crown": {
+   "triangles": 95999,
+   "vertices": 71917,
+   "materials": [
+    "pine_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV005_Pine_P006_Trunk": {
+   "triangles": 684,
+   "vertices": 399,
+   "materials": [
+    "pine_bark"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 96683,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.6192,
+   -1.5747,
+   0.0
+  ],
+  "max": [
+   1.6165,
+   1.5361,
+   5.4913
+  ],
+  "size": [
+   3.2358,
+   3.1108,
+   5.4913
+  ]
+ },
+ "target_bounds_m": [
+  3.3,
+  5.5,
+  3.3
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.6192,
+   1.6165
+  ],
+  "y": [
+   0.0,
+   5.4913
+  ],
+  "z": [
+   -1.5361,
+   1.5747
+  ]
+ },
+ "material_pbr": {
+  "pine_foliage": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.800000011920929
+  },
+  "pine_bark": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8500000238418579
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}
