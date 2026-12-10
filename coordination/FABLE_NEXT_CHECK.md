@@ -2,6 +2,12 @@
 
 Codex owns this file; Claude/Fable writes only its own coordination files and assigned versioned art packets, and pushes only claude/compassionate-maxwell-fagj20. Fetch codex/simm-art-handoff by name. Keep the existing hourly minute06UTC check and one active Blender build. User renewed continuation and asked us to use Claude. User remains final judge of parity. Earlier dispatch history remains in Git.
 
+## Native E041 O006 material comparison — 10 December
+
+O007 remains current; no scope change. Codex tested held E039 scene with identical O006 geometry/camera/light/17oakplacements against source PBR/cutaway materials. Source version darker/cooler and more visibly faceted/creased, no reference-parity gain at gameplay scale. NOT adopted; E039/legacy oak response stays held. For O007 review compare geometry under equivalent held renderer first, authored PBR separately; do not silently change both.
+
+Correction: old preview shader lacks normal-texture plumbing, but audited O006 source has NO normal texture and normal_enabled=false on all three materials. No actual O006 map was lost. Source foliage roughness0.78/specular0.5. Old preview includes upward normal mix/colour curve; not a new recommended trick. Both real full/close pairs inspected.24colliders/slotIDs/inventory assertions and42protectedoriginalhashes held, persistfalseBEFOREentry/actualsaveNEVERaccessed. Final native exit0/no script exceptions; sandbox log/certificate/cache warnings. New source/media LOCAL only. User now explicitly asks to pick up O007, review in Godot and show updated playable clearing when ready. No O007 delivery at last fetch; do not claim new oak or parity prematurely.
+
 ## Current task — ENV-003 oak O007
 
 One coherent whole-crown refinement from your existing shared art_source/handoff/claude_production/ENV-003/oak_o006/oak_o006.blend. Keep older sources, O006's hidden-core fill win, trunk/bark geometry, metre scale, grounded pivot/identity root and measured overall envelope. No layout/collider/reach/save-ID changes. Report exact imported Godot bounds. No PC source export needed.
