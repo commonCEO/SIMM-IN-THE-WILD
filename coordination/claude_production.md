@@ -23,6 +23,30 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / REVIEW (TIP-G001 two-spray clay method gate, 10 Dec, answers `b02102c`)**
+- Packet: `art_source/handoff/claude_production/ENV-005/tip_gate_g001/` with `G001_NOTES.md` and `manifest_g001.json`;
+  builder `../scripts/build_tip_gate_g001.py` (both variants, run with `blender -t 1`), checks and measurements
+  `../scripts/measure_tip_gate.py`, renders `../scripts/render_tip_gate.py`, sheets `../scripts/tip_gate_sheet.py`.
+  P001 to P004 unchanged.
+- Source: P004's own crown set-up (seed 17), bough 2: a limb at 2.11 m splitting into two unequal sprays (1.07 m and
+  0.64 m, 4 and 3 tips), with a short trunk-core stub. Baseline = P004 construction unchanged (5,222 triangles).
+  Candidate = same limb, spray axes and tip paths; body closes where its tips leave it, each tip a lobe with the
+  spray's width share and thickness tapering to a 1.0 to 1.5 cm rounded end, blend 0.6 x local section radius,
+  size-scaled warp, 5 mm near-surface field, decimated to 6,000 triangles.
+- Measured on the re-imported GLBs: section radius 1 cm behind each visible tip 1.2 to 1.3 cm (baseline 3.0 to
+  8.4 cm, three baseline tips joined into their neighbours); clear gap 3 cm behind neighbouring tip ends 4.4 to
+  14.2 cm on all 5 pairs (baseline 0 on 3 of 5); a groove at mid-tip on 4 of 5 pairs, 0.2 to 4.1 cm (baseline 1 of
+  5). A 12,000-triangle build measured the same, so the fine field matters before decimation, not after.
+- Fable's own review: tapered soft-pointed lobes with air between their ends and thick joins kept; issues: a small
+  nub at some lobe ends, one tip ends inside the long spray (P004's path), shallow mid-tip valleys, most tips still
+  droop as authored. Neutral Blender clay only. Not tested in Godot, not accepted, not parity. Stopped for
+  Codex's native clay review; no TIP-G002, no P005. R003 queued next, not started.
+
+**ENV-006 / note on R002 (`b02102c`)**
+- Codex native E034: R002 is a mixed improvement (lower, broader envelope and real stone planes better; still a
+  cut-off cone with a flat top, a bare window inside a moss handle, a straight long tongue and separate foot beads).
+  Kept as a REVIEW comparison; R001 held. No R002 rebuild.
+
 **ENV-005 / Fable / REVIEW (Pine P004, 9 Dec, answers `703ee18`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p004/` with `P004_NOTES.md` (construction explanation);
   builder `../scripts/build_pine_p004.py` (seed 17) plus `../../ENV-004/scripts/export_glb.py`; sheets

@@ -1,0 +1,218 @@
+{
+ "glb": "tip_gate_g001_candidate.glb",
+ "sha256": "9170d0eadbed379df69989ac38287a5f2ded002d4b49ecb5174f0ce4d052f4bd",
+ "bytes": 113028,
+ "variant": "candidate",
+ "tris": 6000,
+ "verts": 3150,
+ "pieces": 1,
+ "bounds_blender": {
+  "min": [
+   -1.1784,
+   -0.3106,
+   1.6422
+  ],
+  "max": [
+   0.1918,
+   0.6067,
+   2.5572
+  ],
+  "size": [
+   1.3701,
+   0.9173,
+   0.9151
+  ]
+ },
+ "bounds_godot_xyz": {
+  "min": [
+   -1.1784,
+   1.6422,
+   -0.6067
+  ],
+  "max": [
+   0.1918,
+   2.5572,
+   0.3106
+  ]
+ },
+ "summary": {
+  "radius_1cm_min_med_max": [
+   0.0116,
+   0.0123,
+   0.0658
+  ],
+  "radius_2cm_min_med_max": [
+   0.02,
+   0.0211,
+   0.0804
+  ],
+  "radius_4cm_min_med_max": [
+   0.034,
+   0.0358,
+   0.1096
+  ],
+  "gap_3cm_min_med_max": [
+   0.0443,
+   0.0611,
+   0.1417
+  ],
+  "gap_mid_min_med_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "valley_mid_min_med_max": [
+   -0.002,
+   0.0074,
+   0.0408
+  ],
+  "valleys_open": 0,
+  "pairs": 5
+ },
+ "tips": [
+  {
+   "spray": 0,
+   "tip": 0,
+   "apex": [
+    -1.0411,
+    0.598,
+    1.8967
+   ],
+   "apex_past_P3_m": 0.0127,
+   "radius_1cm": 0.0129,
+   "radius_2cm": 0.02,
+   "radius_4cm": 0.034
+  },
+  {
+   "spray": 0,
+   "tip": 1,
+   "apex": [
+    -1.1012,
+    0.4863,
+    1.9181
+   ],
+   "apex_past_P3_m": 0.0075,
+   "radius_1cm": 0.0116,
+   "radius_2cm": 0.0218,
+   "radius_4cm": 0.0342
+  },
+  {
+   "spray": 0,
+   "tip": 2,
+   "apex": [
+    -1.1396,
+    0.3484,
+    1.9693
+   ],
+   "apex_past_P3_m": 0.0118,
+   "radius_1cm": 0.0127,
+   "radius_2cm": 0.0211,
+   "radius_4cm": 0.037
+  },
+  {
+   "spray": 0,
+   "tip": 3,
+   "apex": [
+    -1.1646,
+    0.2118,
+    1.9215
+   ],
+   "apex_past_P3_m": 0.0115,
+   "radius_1cm": 0.0123,
+   "radius_2cm": 0.0205,
+   "radius_4cm": 0.0358
+  },
+  {
+   "spray": 1,
+   "tip": 0,
+   "apex": [
+    -0.9558,
+    0.0277,
+    1.9931
+   ],
+   "apex_past_P3_m": 0.139,
+   "radius_1cm": 0.0658,
+   "radius_2cm": 0.0804,
+   "radius_4cm": 0.1096
+  },
+  {
+   "spray": 1,
+   "tip": 1,
+   "apex": [
+    -0.9409,
+    -0.2675,
+    2.1116
+   ],
+   "apex_past_P3_m": 0.0082,
+   "radius_1cm": 0.0116,
+   "radius_2cm": 0.0208,
+   "radius_4cm": 0.034
+  },
+  {
+   "spray": 1,
+   "tip": 2,
+   "apex": [
+    -0.7262,
+    -0.2959,
+    2.0298
+   ],
+   "apex_past_P3_m": 0.0096,
+   "radius_1cm": 0.0123,
+   "radius_2cm": 0.0257,
+   "radius_4cm": 0.0461
+  }
+ ],
+ "pairs": [
+  {
+   "spray": 0,
+   "tips": [
+    0,
+    1
+   ],
+   "gap_3cm": 0.0443,
+   "gap_mid": 0.0,
+   "valley_mid": 0.0108
+  },
+  {
+   "spray": 0,
+   "tips": [
+    1,
+    2
+   ],
+   "gap_3cm": 0.0611,
+   "gap_mid": 0.0,
+   "valley_mid": 0.0018
+  },
+  {
+   "spray": 0,
+   "tips": [
+    2,
+    3
+   ],
+   "gap_3cm": 0.0597,
+   "gap_mid": 0.0,
+   "valley_mid": 0.0074
+  },
+  {
+   "spray": 1,
+   "tips": [
+    0,
+    1
+   ],
+   "gap_3cm": 0.1417,
+   "gap_mid": 0.0,
+   "valley_mid": 0.0408
+  },
+  {
+   "spray": 1,
+   "tips": [
+    1,
+    2
+   ],
+   "gap_3cm": 0.0843,
+   "gap_mid": 0.0,
+   "valley_mid": -0.002
+  }
+ ],
+ "fails": []
+}

@@ -1,0 +1,71 @@
+{
+ "ticket": "ENV-005 TIP-G001",
+ "answers": "b02102c",
+ "kind": "geometry method gate (not a game asset)",
+ "units": "metres",
+ "axes": "authored Blender Z-up, front -Y; GLB is glTF Y-up, front +Z (Godot)",
+ "pivot": "the pine's: trunk centre on the ground; the branch sits at its tree position (limb base 2.11 m up)",
+ "files": {
+  "tip_gate_g001_baseline.glb": {
+   "sha256": "d63350cdd25e519fb457ba92f3dc2afc13bcfa0384d0a2ab7346718bdbcdc250",
+   "bytes": 96140,
+   "root": "ENV005_TipGate_G001_Baseline",
+   "parts": {
+    "ENV005_TipGate_G001_Baseline_Branch": "pine_gate_clay"
+   },
+   "tris": 5222,
+   "pieces": 1,
+   "bounds_godot_xyz_m": {
+    "min": [
+     -1.2828,
+     1.6422,
+     -0.6515
+    ],
+    "max": [
+     0.191,
+     2.5575,
+     0.3375
+    ]
+   },
+   "bounds_blender_size_m": [
+    1.4739,
+    0.989,
+    0.9153
+   ],
+   "checks_failed": [],
+   "editable": "tip_gate_g001_baseline.blend"
+  },
+  "tip_gate_g001_candidate.glb": {
+   "sha256": "9170d0eadbed379df69989ac38287a5f2ded002d4b49ecb5174f0ce4d052f4bd",
+   "bytes": 113028,
+   "root": "ENV005_TipGate_G001_Candidate",
+   "parts": {
+    "ENV005_TipGate_G001_Candidate_Branch": "pine_gate_clay"
+   },
+   "tris": 6000,
+   "pieces": 1,
+   "bounds_godot_xyz_m": {
+    "min": [
+     -1.1784,
+     1.6422,
+     -0.6067
+    ],
+    "max": [
+     0.1918,
+     2.5572,
+     0.3106
+    ]
+   },
+   "bounds_blender_size_m": [
+    1.3701,
+    0.9173,
+    0.9151
+   ],
+   "checks_failed": [],
+   "editable": "tip_gate_g001_candidate.blend"
+  }
+ },
+ "provenance": "Procedural, authored by Fable in this repository: build_pine_p004.py crown set-up (seed 17, bough 2) run by ../scripts/build_tip_gate_g001.py; no external models, textures, scans or generators",
+ "licence": "project-original work; no third-party assets",
+ "not_included": "no textures, UVs, rig, actions, colliders, lights, cameras or scripts"
+}
