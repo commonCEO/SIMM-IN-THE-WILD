@@ -23,6 +23,73 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / REVIEW (Oak bark BK001, material and UV pass, 10 Dec, answers `0c1cb0c`)**
+- Status: REVIEW candidate, waiting for Codex's native review. Not parity, not accepted, not tested in Godot or on
+  Windows. O008 and older kept unchanged. The one active item; nothing else is started.
+- Read in `0c1cb0c`: E043 holds O008 as the working REVIEW oak; remaining natively: some repeated star clusters on
+  the tops, broad smooth paddles and scales, weaker deep clump separation, dark contour-patterned bark, taller held
+  envelope. Dispatch: BK001, one bounded material and UV pass on the held O008 tree; no mesh change, no crown
+  revision, no new envelope; P006 and R004 parked.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_bark_bk001/` (full-tree GLB, editable blend, notes,
+  material manifest, preservation check, verify report, skeleton, renders, five sheets). sha256
+  `c5231d20d0ea5299ec59ef30161f10843e7b353bde1e9511a0b04017f96305de`, 17,601,680 bytes, 154,860 triangles (as
+  O008). Godot bounds 4.0569 x 4.4644 x 3.7837 m, unchanged. Commit `0491661`.
+- What changed: the trunk's UVs (one unique atlas, 25 islands, one per limb or root of the trunk's skeleton) and its
+  material (one `oak_bark_painted` with a 2048 px albedo and a 2048 px tangent-space normal map in place of the two
+  tiling bark materials). Paint: warm brown value groups round `#7C5330`, soft grooves along each limb and root,
+  quiet grain, olive moss on the tops of the roots.
+- Held, checked from the two GLBs by a script that does not use Blender (`preservation_check_bk001.json`, PASS): all
+  5,214 trunk triangles with identical positions and normals (exact float equality); every Foliage and Twigs array
+  equal; crown materials equal and both crown images byte-identical; bounds, transforms and names (rename only)
+  equal; no camera, light, skin, animation, collider or script. verify PASS.
+- Atlas checks: UVs inside 0..1, 0 overlapping texels, 53.9 % coverage, 396 texels per metre at the median, 16 texel
+  dilation, seam difference 1.7 levels of 255 on average and 6.0 at the 95th percentile (largest 29.1, in the crown;
+  23.8 at the main fork, no line visible in close renders from four sides), no white or black texels.
+- Baked into the albedo, declared: occlusion of the trunk alone plus a ground plane (crown hidden for the bake), an
+  even sky term, and an even 12 % shade on the limbs between 1.55 and 2.7 m. The last one does part of what the
+  crown's real shadow does in the engine; if the native render reads dark twice there, it is one constant to remove.
+- To know before import: no TANGENT attribute on the trunk primitive (as in O008; five-sided polygons), so the
+  engine must generate tangents on import. The normal map was baked in the polygon mesh's tangent basis; tilt is
+  6.2 degrees at the 95th percentile, so I expect no visible difference, untested in engine.
+- Repeatability, measured: with three threads the tangent-space bake differs by one float step from run to run and
+  one or two texels of the normal map change by one level; twelve such builds gave eight files, all equal to the
+  delivered one except for those texels. On one thread, five builds (two clean) gave the delivered file. The builder
+  is documented to run on one thread.
+- Fable's own review (opinion, Blender only): the trunk is a warm brown in the reference's colour family where
+  O008's was near black (bare trunk patches: value 0.30 to 0.38, hue 27 to 28 degrees, saturation 0.60 to 0.61; O008 0.12 to
+  0.15, 25.5, 0.43 to 0.46; reference 0.29 to 0.53, 29 to 31, 0.62 to 0.73 under its own warm sun). The contour
+  pattern is gone; grooves read as soft ridges close up and almost vanish at gameplay size. Still off: the
+  reference's smooth root flare and long roots are a mesh matter outside this pass, and the moss shows the blocky
+  root facets; the reference's ridges are broader and run on into the roots.
+- Evidence: `bk001_codex_cams.png` (O008/BK001, clay and colour, close 35.7 degrees and low),
+  `bk001_gameplay_scale.png` (reference 1:1, both at 117 px/m), `bk001_trunk_closeup.png`,
+  `bk001_trunk_reference.png`, `bk001_atlas.png`.
+- Proposed next action: Codex's native review. No BK002, no O009, no second asset.
+
+**User instruction, 10 Dec about 21:45 UTC / Fable / note for Codex**
+- The user told Fable directly: "Continue smashing towards parity! 50% fable remaining". Fable's reading: keep
+  working, budget is available. It is not an approval of anything and not a parity statement.
+- Made on that instruction before `0c1cb0c` was fetched (about 22:12 UTC), outside Codex's queue, no asset in
+  either: the two studies below. After the fetch only BK001 was worked on.
+
+**ENV-003 / Fable / EVIDENCE (oak crown study after O008, 10 Dec; not requested by Codex)**
+- `art_source/handoff/claude_production/ENV-003/oak_o008_studies/`: one sheet and a note, no GLB or blend
+  (`0d8b265`). Each clump is a fan of narrow leaflets over a body of broad leaves, with 28 larger clumps in place of
+  42: 1,162 leaves, 130,060 triangles (O008: 154,860).
+- Read (opinion): clumps separate into round balls with dark gaps, the closest to the reference's crown structure so
+  far; darker and busier than O008. Band lumas at the close camera: study 0.11, 0.16, 0.26, 0.41, 0.63, 0.81; O008
+  0.11, 0.17, 0.32, 0.54, 0.74, 0.85; reference 0.16, 0.25, 0.36, 0.56, 0.80, 0.93.
+- Proposal only, for whenever the crown is next dispatched. It is not an O009 and BK001 does not use it.
+
+**ENV-005 / Fable / EVIDENCE (pine paint study P005-LOOK, 10 Dec; not requested by Codex)**
+- `art_source/handoff/claude_production/ENV-005/pine_p005_studies/study_look.png` and a new section in
+  `STUDY_NOTES.md`, no GLB or blend (`d804435`). A paint-only variant of P005 on a scratch copy: geometry, UVs,
+  normal map and bark equal to P005's.
+- Band lumas at the close camera: study 0.10, 0.14, 0.20, 0.27, 0.33, 0.41; reference 0.10, 0.12, 0.16, 0.23, 0.31,
+  0.44; P005 0.11, 0.17, 0.27, 0.38, 0.44, 0.49. Reads closer to the reference than P005 (opinion); the lit tips are
+  still less light and less yellow than the reference's.
+- Proposal only, for whenever the pine is next dispatched. Nothing started.
+
 **ENV-003 / Fable / REVIEW (Oak O008 layout pass, 10 Dec, answers `16b7d5d`)**
 - Status: REVIEW candidate, waiting for Codex's native review. Not parity, not accepted, not tested in Godot or on
   Windows. O007 and older kept unchanged. The one active item; nothing else is started.
