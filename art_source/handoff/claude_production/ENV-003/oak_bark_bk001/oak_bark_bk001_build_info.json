@@ -1,0 +1,226 @@
+{
+ "shells": {
+  "count": 8,
+  "faces": [
+   2342,
+   38,
+   37,
+   38,
+   38,
+   38,
+   38,
+   38
+  ]
+ },
+ "atlas": {
+  "size": 2048,
+  "islands": 25,
+  "chains": 25,
+  "coverage_by_area": 0.539,
+  "coverage_by_texel": 0.5387,
+  "overlap_texels": 0,
+  "texel_density_px_per_m": [
+   250.4,
+   395.9,
+   486.0
+  ],
+  "trunk_area_m2": 14.1,
+  "smallest_gap_between_islands_texels": 11,
+  "cuts": {
+   "0": {
+    "faces": 86,
+    "boundary_loops": 1,
+    "cut_edges": 10
+   },
+   "1": {
+    "faces": 37,
+    "boundary_loops": 1,
+    "cut_edges": 3
+   },
+   "2": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 3
+   },
+   "3": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 3
+   },
+   "4": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 4
+   },
+   "5": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 3
+   },
+   "6": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 4
+   },
+   "7": {
+    "faces": 38,
+    "boundary_loops": 1,
+    "cut_edges": 3
+   },
+   "8": {
+    "faces": 80,
+    "boundary_loops": 3,
+    "cut_edges": 11
+   },
+   "9": {
+    "faces": 106,
+    "boundary_loops": 2,
+    "cut_edges": 13
+   },
+   "10": {
+    "faces": 92,
+    "boundary_loops": 3,
+    "cut_edges": 11
+   },
+   "11": {
+    "faces": 134,
+    "boundary_loops": 2,
+    "cut_edges": 17
+   },
+   "12": {
+    "faces": 162,
+    "boundary_loops": 2,
+    "cut_edges": 20
+   },
+   "13": {
+    "faces": 188,
+    "boundary_loops": 2,
+    "cut_edges": 23
+   },
+   "14": {
+    "faces": 160,
+    "boundary_loops": 1,
+    "cut_edges": 20
+   },
+   "15": {
+    "faces": 175,
+    "boundary_loops": 1,
+    "cut_edges": 22
+   },
+   "16": {
+    "faces": 130,
+    "boundary_loops": 1,
+    "cut_edges": 16
+   },
+   "17": {
+    "faces": 140,
+    "boundary_loops": 1,
+    "cut_edges": 18
+   },
+   "18": {
+    "faces": 95,
+    "boundary_loops": 1,
+    "cut_edges": 13
+   },
+   "19": {
+    "faces": 125,
+    "boundary_loops": 1,
+    "cut_edges": 16
+   },
+   "20": {
+    "faces": 123,
+    "boundary_loops": 1,
+    "cut_edges": 16
+   },
+   "21": {
+    "faces": 153,
+    "boundary_loops": 1,
+    "cut_edges": 20
+   },
+   "22": {
+    "faces": 102,
+    "boundary_loops": 1,
+    "cut_edges": 14
+   },
+   "23": {
+    "faces": 143,
+    "boundary_loops": 1,
+    "cut_edges": 18
+   },
+   "24": {
+    "faces": 148,
+    "boundary_loops": 1,
+    "cut_edges": 19
+   }
+  },
+  "seam_edges": 479,
+  "coverage_baked": 0.539
+ },
+ "paint": {
+  "grooves_per_chain": {
+   "0": 12,
+   "1": 6,
+   "2": 5,
+   "3": 5,
+   "4": 4,
+   "5": 6,
+   "6": 4,
+   "7": 5,
+   "8": 5,
+   "9": 4,
+   "10": 4,
+   "11": 3,
+   "12": 3,
+   "13": 3,
+   "14": 3,
+   "15": 3,
+   "16": 3,
+   "17": 3,
+   "18": 3,
+   "19": 3,
+   "20": 3,
+   "21": 3,
+   "22": 3,
+   "23": 3,
+   "24": 3
+  },
+  "mean_srgb_all_bark": "#754D2B",
+  "mean_srgb_open_trunk": "#805630",
+  "darkest_srgb": "#442713",
+  "lightest_srgb": "#9D6C3A",
+  "moss_share_of_trunk_texels": 0.0236,
+  "moss_share_below_0p6m_facing_up": 0.3457,
+  "height_range_mm": [
+   -8.34,
+   3.32
+  ],
+  "ao": {
+   "distance_m": 0.45,
+   "samples": 96,
+   "occluders": "the trunk mesh itself and a ground plane at its lowest point; the crown and twigs are hidden for the bake",
+   "floor": "light x (0.66 + 0.34 x AO^1.2)"
+  }
+ },
+ "normal_texels_flattened": 520,
+ "normal": {
+  "convention": "tangent space, OpenGL +Y (glTF)",
+  "source": "baked from the height of the painted grooves, grain and moss (metres); no other detail",
+  "tilt_deg_p50_p95_max": [
+   0.81,
+   6.22,
+   39.91
+  ]
+ },
+ "held_in_blender": "trunk vertex positions identical, vertex normals equal to 1e-6, polygons identical, checked after the unwrap and at the end",
+ "images": [
+  "oak_bark_bk001_albedo",
+  "oak_bark_bk001_normal",
+  "oak_o008_albedo",
+  "oak_o008_normal"
+ ],
+ "materials": [
+  "oak_bark_painted",
+  "oak_foliage",
+  "oak_twig"
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "o008": {
+  "file": "oak_o008.glb",
+  "sha256": "da1a6e3efc67bfc15850389a652b1870189dfcd7de83ea148e9cdd66adc5d8c4",
+  "bytes": 14961596
+ },
+ "bk001": {
+  "file": "oak_bark_bk001.glb",
+  "sha256": "c5231d20d0ea5299ec59ef30161f10843e7b353bde1e9511a0b04017f96305de",
+  "bytes": 17601680
+ },
+ "checks": {
+  "scene": {
+   "nodes_o008": [
+    "ENV003_Oak_O008_Foliage",
+    "ENV003_Oak_O008_Trunk",
+    "ENV003_Oak_O008_Twigs",
+    "ENV003_Oak_O008"
+   ],
+   "nodes_bk001": [
+    "ENV003_Oak_BK001_Foliage",
+    "ENV003_Oak_BK001_Trunk",
+    "ENV003_Oak_BK001_Twigs",
+    "ENV003_Oak_BK001"
+   ],
+   "names_match_after_rename": true,
+   "node_transforms_equal": true,
+   "no_cameras_lights_skins_animations": true,
+   "node_extras_or_scripts": []
+  },
+  "bounds_gltf_m": {
+   "o008": [
+    [
+     -1.9437,
+     -0.020921,
+     -2.0918
+    ],
+    [
+     2.1132,
+     4.4435,
+     1.6919
+    ]
+   ],
+   "bk001": [
+    [
+     -1.9437,
+     -0.020921,
+     -2.0918
+    ],
+    [
+     2.1132,
+     4.4435,
+     1.6919
+    ]
+   ],
+   "equal": true,
+   "size": [
+    4.0569,
+    4.4644,
+    3.7837
+   ]
+  },
+  "trunk": {
+   "triangles": [
+    5214,
+    5214
+   ],
+   "triangle_positions_and_normals_identical": true,
+   "primitives": [
+    2,
+    1
+   ],
+   "materials": [
+    [
+     "oak_bark",
+     "oak_bark_moss"
+    ],
+    [
+     "oak_bark_painted"
+    ]
+   ],
+   "exported_vertices": [
+    3606,
+    3166
+   ],
+   "attributes": [
+    [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ]
+   ],
+   "uv_range": [
+    [
+     [
+      0.0007,
+      -3.6486
+     ],
+     [
+      8.4784,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.0024,
+      0.0239
+     ],
+     [
+      0.9976,
+      0.9976
+     ]
+    ]
+   ],
+   "intended_differences": "UVs (O008: tiling coordinates; BK001: one unique atlas inside 0..1), one material in place of two, and the exported vertex count, because vertices are split along the new UV seams"
+  },
+  "crown": {
+   "Foliage": {
+    "primitives": [
+     1,
+     1
+    ],
+    "triangles": 147186,
+    "arrays_equal": {
+     "NORMAL": true,
+     "POSITION": true,
+     "TANGENT": true,
+     "TEXCOORD_0": true,
+     "indices": true
+    },
+    "all_arrays_equal": true,
+    "materials_equal": true,
+    "material": [
+     "oak_foliage"
+    ]
+   },
+   "Twigs": {
+    "primitives": [
+     1,
+     1
+    ],
+    "triangles": 2460,
+    "arrays_equal": {
+     "NORMAL": true,
+     "POSITION": true,
+     "TANGENT": true,
+     "TEXCOORD_0": true,
+     "indices": true
+    },
+    "all_arrays_equal": true,
+    "materials_equal": true,
+    "material": [
+     "oak_twig"
+    ]
+   }
+  },
+  "images": {
+   "o008": {
+    "oak_o008_normal": "5e0e4dcb42bceda2d05f0e4a8cd908fdb7e010bce3084823d2dec345cdbb7783",
+    "oak_o008_albedo": "e207f3971e699eb17bcbdbcf0796f8d800519368134fd0f309ae25999dd57b6c",
+    "oak_bark_grain": "5c813467ede53c22092dfe527991df222e417233bd5d59c792fcef4cc3fe8c08",
+    "oak_bark_moss": "1cf139152e18b99d533cf5007df455230c53b98e11d2b0287204c51df09b0972"
+   },
+   "bk001": {
+    "oak_o008_normal": "5e0e4dcb42bceda2d05f0e4a8cd908fdb7e010bce3084823d2dec345cdbb7783",
+    "oak_o008_albedo": "e207f3971e699eb17bcbdbcf0796f8d800519368134fd0f309ae25999dd57b6c",
+    "oak_bark_bk001_normal": "f9f6c4a77746e7cee30981b1e5ca77915b256504a90b610beb68d842421755f2",
+    "oak_bark_bk001_albedo": "d36de954d866f48e8b0908e6ccc8e7bc82d43b59265ec734571c7ef8c786f1fc"
+   },
+   "crown_images_byte_identical": true,
+   "removed": [
+    "oak_bark_grain",
+    "oak_bark_moss"
+   ],
+   "added": [
+    "oak_bark_bk001_albedo",
+    "oak_bark_bk001_normal"
+   ]
+  },
+  "atlas": {
+   "albedo_px": [
+    2048,
+    2048
+   ],
+   "normal_px": [
+    2048,
+    2048
+   ],
+   "uv_inside_0_1": true,
+   "islands": 25,
+   "texels_covered_by_more_than_one_triangle": 0,
+   "coverage_by_area": 0.539,
+   "trunk_area_m2": 14.1,
+   "texels_per_metre_p5_p50_p95": [
+    250.4,
+    395.9,
+    486.0
+   ],
+   "smallest_gap_between_islands_texels": 11,
+   "border_edges": 591,
+   "seam_edges_read_from_both_sides": 479,
+   "seam_albedo_difference_levels_mean_p95_max": [
+    1.74,
+    6.03,
+    29.14
+   ],
+   "seam_samples_over_12_levels_share": 0.016,
+   "worst_seam_edges_levels_and_midpoint_gltf_m": [
+    [
+     29.1,
+     0.102,
+     2.757,
+     -1.011
+    ],
+    [
+     28.4,
+     -1.049,
+     2.627,
+     -0.213
+    ],
+    [
+     28.0,
+     -1.044,
+     2.657,
+     -0.22
+    ],
+    [
+     27.2,
+     0.115,
+     2.758,
+     -0.968
+    ],
+    [
+     23.8,
+     -0.33,
+     1.499,
+     0.087
+    ],
+    [
+     23.1,
+     1.126,
+     2.53,
+     0.171
+    ],
+    [
+     19.9,
+     0.986,
+     2.558,
+     0.237
+    ],
+    [
+     19.9,
+     -0.85,
+     2.679,
+     0.181
+    ]
+   ],
+   "albedo_change_beyond_island_edge_levels_p95_max": {
+    "2_texels": [
+     0.87,
+     21.16
+    ],
+    "4_texels": [
+     1.43,
+     30.37
+    ],
+    "8_texels": [
+     4.71,
+     35.0
+    ]
+   },
+   "albedo_texels_near_white_or_black": 0,
+   "albedo_mean_srgb_covered": "#734D2A",
+   "albedo_darkest_lightest_luma_covered": [
+    0.185,
+    0.439
+   ],
+   "normal_tilt_deg_p50_p95_max_covered": [
+    0.71,
+    6.19,
+    40.06
+   ],
+   "normal_seams": "not compared across seams: each island has its own tangent frame, so the stored vectors differ by design"
+  }
+ },
+ "pass": true
+}

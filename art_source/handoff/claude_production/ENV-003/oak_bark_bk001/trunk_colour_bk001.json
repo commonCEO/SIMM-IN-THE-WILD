@@ -1,0 +1,109 @@
+{
+ "note": "mean of the 8-bit sRGB values in each box; hue, saturation and value of that mean",
+ "patches": [
+  {
+   "patch": "reference, left oak, trunk left patch",
+   "box_px": [
+    165,
+    560,
+    195,
+    640
+   ],
+   "mean_srgb": "#754D23",
+   "hue_deg": 30.9,
+   "saturation": 0.7,
+   "value": 0.46
+  },
+  {
+   "patch": "reference, left oak, trunk right patch",
+   "box_px": [
+    215,
+    560,
+    250,
+    620
+   ],
+   "mean_srgb": "#634526",
+   "hue_deg": 30.1,
+   "saturation": 0.62,
+   "value": 0.39
+  },
+  {
+   "patch": "reference, upper right oak, trunk left patch",
+   "box_px": [
+    1465,
+    230,
+    1490,
+    300
+   ],
+   "mean_srgb": "#875525",
+   "hue_deg": 29.2,
+   "saturation": 0.73,
+   "value": 0.53
+  },
+  {
+   "patch": "reference, upper right oak, trunk right patch",
+   "box_px": [
+    1500,
+    230,
+    1530,
+    300
+   ],
+   "mean_srgb": "#4B3115",
+   "hue_deg": 30.8,
+   "saturation": 0.72,
+   "value": 0.29
+  },
+  {
+   "patch": "O008, close camera, trunk left patch",
+   "box_px": [
+    464,
+    660,
+    500,
+    740
+   ],
+   "mean_srgb": "#271E16",
+   "hue_deg": 25.5,
+   "saturation": 0.43,
+   "value": 0.15
+  },
+  {
+   "patch": "O008, close camera, trunk right patch",
+   "box_px": [
+    505,
+    660,
+    538,
+    740
+   ],
+   "mean_srgb": "#201711",
+   "hue_deg": 25.5,
+   "saturation": 0.46,
+   "value": 0.12
+  },
+  {
+   "patch": "BK001, close camera, trunk left patch",
+   "box_px": [
+    464,
+    660,
+    500,
+    740
+   ],
+   "mean_srgb": "#604127",
+   "hue_deg": 27.8,
+   "saturation": 0.6,
+   "value": 0.38
+  },
+  {
+   "patch": "BK001, close camera, trunk right patch",
+   "box_px": [
+    505,
+    660,
+    538,
+    740
+   ],
+   "mean_srgb": "#4C331E",
+   "hue_deg": 27.3,
+   "saturation": 0.61,
+   "value": 0.3
+  }
+ ]
+}

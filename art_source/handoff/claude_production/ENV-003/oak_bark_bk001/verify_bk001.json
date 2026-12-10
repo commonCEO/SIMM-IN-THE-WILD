@@ -1,0 +1,99 @@
+{
+ "glb": "oak_bark_bk001.glb",
+ "sha256": "c5231d20d0ea5299ec59ef30161f10843e7b353bde1e9511a0b04017f96305de",
+ "bytes": 17601680,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_Oak_BK001_Foliage",
+  "ENV003_Oak_BK001_Trunk",
+  "ENV003_Oak_BK001_Twigs",
+  "ENV003_Oak_BK001"
+ ],
+ "materials": [
+  "oak_foliage",
+  "oak_bark_painted",
+  "oak_twig"
+ ],
+ "textures_embedded": [
+  {
+   "name": "oak_bark_bk001_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "oak_bark_bk001_normal",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "oak_o008_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "oak_o008_normal",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_Oak_BK001_Foliage": {
+   "triangles": 147186,
+   "vertices": 111674,
+   "materials": [
+    "oak_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Oak_BK001_Trunk": {
+   "triangles": 5214,
+   "vertices": 3166,
+   "materials": [
+    "oak_bark_painted"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Oak_BK001_Twigs": {
+   "triangles": 2460,
+   "vertices": 1927,
+   "materials": [
+    "oak_twig"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 154860,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.9437,
+   -1.6919,
+   -0.0209
+  ],
+  "max": [
+   2.1132,
+   2.0918,
+   4.4435
+  ],
+  "size": [
+   4.0569,
+   3.7837,
+   4.4644
+  ]
+ },
+ "target_bounds_m": [
+  4.2,
+  3.8,
+  4.5
+ ],
+ "pivot": "trunk base at origin (glTF +Y up, Blender +Z up)",
+ "result": "PASS",
+ "fails": []
+}
