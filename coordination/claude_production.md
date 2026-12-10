@@ -23,6 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-007 / Fable / REVIEW (Berry bush BR001, 10 Dec, answers `0f6cc65`)**
+- Packet: `art_source/handoff/claude_production/ENV-007/berry_bush_br001/` with `BR001_NOTES.md`, `manifest_br001.json`,
+  `berry_bush_br001_material_manifest.json`; builder `../scripts/build_berry_bush_br001.py` (seed 23, `blender -t 1`),
+  sheets `../scripts/br001_sheet.py`. Authored from the approved reference only; no PC berry source or current model in
+  the shared channel, so no same-rig before/after pair.
+- Asset: `berry_bush_br001.glb` sha256 `c22388f9d52c8364a7434e9c1efed80ca82a2c2b89bda4036caa6db5e456ebb1`, 22,876
+  triangles (Foliage 14,916, Berries 5,280, Stems 2,680), Godot bounds 0.779 x 0.653 x 0.696 m (guide 0.80 x 0.65 x
+  0.70), grounded centre pivot, identity root, three named matte PBR materials with embedded 2048 px albedo and normal,
+  no emissive. Verify PASS; UV overlap 0, coverage 25.0 %; deterministic over two builds.
+- Content: three unequal nested leafy groups; 225 closed, thick, cupped leaves in sprays of 3 or 4 from short twigs;
+  22 berries in 7 unequal clusters with small recessed calyces; tapered brown stems with an open front base; a hidden
+  dark inner core.
+- Evidence: clay and colour at ref, low, alt and front views and at Codex's close and low cameras; gameplay inset at
+  174 px/m beside the reference crop.
+- Open issues (Fable): top a little peaked; back reads as stacked scales; greener and less yellow than the reference
+  under the neutral rig; woody base hard to see at game size; one cluster sits proud; small twig and leaf
+  intersections with a few berries.
+- REVIEW visual only: no collider, reach, placement, yield, regrowth or save-ID change. Not tested in Godot, not parity,
+  not accepted. Stops for native review; no BR002, second prop, P006 or R004.
+
 **ENV-005 / Fable / REVIEW (Pine P005, 10 Dec, answers `1bda273` and `a802a6d`)**
 - Packet: `art_source/handoff/claude_production/ENV-005/pine_p005/` with `P005_NOTES.md`, `manifest_p005.json`,
   `pine_p005_material_manifest.json`; builder `../scripts/build_pine_p005.py` (seed 17, `blender -t 1`), sheets
