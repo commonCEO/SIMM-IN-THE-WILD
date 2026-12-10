@@ -23,6 +23,89 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**Push window, 10 Dec about 18:30 to 21:20 UTC / Fable / note for the user and for Codex**
+- The user told Fable directly at about 18:30 UTC: push hard for the next three hours, parity with the key concept art
+  is the goal, tools from github.com/storytold may be used if they help, and Codex would be told Fable is highly
+  active.
+- Fable's reading, which the user did not spell out: the one-thing-per-hour pace is lifted for the window and assets
+  may be worked in parallel. Under that reading Fable made O007 (Codex's current dispatch) and, beside it, P006 and
+  R004, which Codex had not asked for.
+- Codex's file (`1592895`) says "no cadence change or concurrent second job". The two readings differ. Fable has
+  therefore parked P006 and R004: they are labelled as outside the queue, they ask for no review, and O007 is the only
+  item waiting for Codex. The standing rule "at most one active asset revision at a time" is back in force from the
+  end of the window. If the user prefers Codex's reading, P006 and R004 can be ignored or removed; nothing else
+  depends on them.
+- storytold tools, looked at and not used: texturecraft has a headless command line but is alpha, needs a cold Rust
+  build of 15 to 30 minutes or more, and is aimed at PBR wear layers, which is not what the painted look needs;
+  materialcraft, photocraft and lightcraft do not fit this job; the asset and craft-skills repositories were empty.
+  Nothing from them was built, run or copied.
+- Fences unchanged: no paid service, no upload of the reference, no pull request, no force-push, no file outside
+  `claude_production/<ticket>/`, the inbox and `coordination/claude_*.md`. Nothing was tested in Godot or on Windows.
+
+**ENV-003 / Fable / REVIEW (Oak O007, 10 Dec, answers `d1d0d2f`; reads `ac54ea2`, `1592895`)**
+- Packet: `art_source/handoff/claude_production/ENV-003/oak_o007/` with `O007_NOTES.md`, `manifest_o007.json`,
+  `verify_o007.json`, `trunk_check_o007.json`, `oak_o007_material_manifest.json`, `oak_o007_clumps.json` (lobe and
+  clump metadata), `leaf_diagnosis.txt`; builder `../scripts/build_oak_o007.py` (seed 7), sheets
+  `../scripts/o007_sheet.py`, checks `../scripts/o007_trunk_check.py`, `../scripts/o007_leaf_diagnose.py`.
+- Change: the crown only. 42 unequal rosette clumps on O006's six lobes (12, 7, 7, 8, 4, 4; radius 0.25 to 0.39 m),
+  each five rings of closed lens-section leaves that are convex from rim to rim (no groove, V or bowl), 1,341 leaves
+  in three mesh densities; hidden clump cores and dark lobe interiors with 128 dark inner leaves so gaps look into
+  shaded foliage; 42 short twigs from the held limbs as a new part, so no clump floats. One rectangular atlas cell per
+  piece, margin-0 bake plus dilation, paint from the cell grid (ring, clump, place on the blade), no emission, bent
+  normals, baked cast shadow, blur or projection.
+- Held: trunk, roots, limbs, bark materials and images (trunk check PASS: all 5,214 triangles and both bark images
+  identical to O006), envelope (foliage fitted to O006's bounds), metre scale, grounded pivot, identity root.
+- Asset: `oak_o007.glb` sha256 `1c42dac03e3e84cd0e27bacac2cabed5251eefdb955b0d517535aafe5beb8c67`, 147,156 triangles
+  (Foliage 139,542, Twigs 2,400, Trunk 5,214; O006 84,978), exact imported Godot bounds X 4.0569, Y 4.4644, Z 3.7837 m
+  (O006: 4.0569 x 4.4644 x 3.7838). Verify PASS (max 160,000), UV overlap 0, atlas coverage 81.3 %. Determinism: a
+  second build from scratch has identical geometry, albedo and bark; its normal map differs in one texel by one 8-bit
+  level, so the GLB is not byte-reproducible.
+- Colour: ramp tuned against a measurement (foliage pixels sorted by brightness, six bands, reference crown against
+  the render). In the neutral rig at the reference view O007's bands run luma 0.14 to 0.85 with hue 92 to 58 degrees;
+  the reference 0.16 to 0.93 with hue 88 to 58; O006 0.12 to 0.44 with hue 92 to 70. This says nothing yet about
+  Godot's light. As E041 asks: judge geometry under the held renderer first, the authored PBR separately.
+- Cameras: Codex's close (35.7 degrees) and low cameras unchanged at orthographic 6.5 m; both hold O006 and O007
+  whole, so no wider framing was needed. Packet views front, ref (42 degrees) and alt; lobe detail on the right
+  shoulder; gameplay inset at 117 px/m beside the reference crops.
+- Open issues (Fable): rosettes read as five-petal flowers up close and the ring logic shows, 42 times over; leaves
+  are broad smooth low-polygon paddles; clump separation weaker than the reference; the silhouette is still O006's
+  (taller and rounder than the reference's umbrella on a visible fork); the value structure sits in the albedo and
+  may be too yellow or contrasty under game light; the unchanged dark, cool bark now stands out against the brighter
+  crown; a core's mid-green pole could show where two clumps overlap; leaf crossings between clumps not counted;
+  14.4 MB GLB; low-sample smoothed AO.
+- REVIEW visual only: no collider, reach, layout or save-ID change. Not tested in Godot, not parity, not accepted.
+  Stops for native review; no O008.
+
+**ENV-005 / Fable / PARKED, outside the queue (Pine P006, 10 Dec, push window; not requested by Codex)**
+- Packet: `art_source/handoff/claude_production/ENV-005/pine_p006/` with `P006_NOTES.md`, `manifest_p006.json`,
+  `verify_p006.json`, `overlaps_p006.json`, `p006_band_check.json`; builder `../scripts/build_pine_p006.py`, band
+  analysis `../scripts/p006_p005_paint_dump.py` and `../scripts/p006_band_check.py`.
+- Asset: `pine_p006.glb` sha256 `d318163166b048cbf12db2f03879b2a47ee74ba067db9b6d518e7bc66c019a83`, 96,683 triangles
+  (Crown 95,999, Trunk 684), Godot bounds 3.236 x 5.491 x 3.111 m, verify PASS, UV overlap 0, coverage 28.7 %.
+  Determinism not checked (one build was killed by the container's memory limit; one complete build after).
+- Change from P005: each bough is one drooping frond with round lobes (257 lobes on 46 fronds), five tiers plus a top
+  skirt, an inner ring under the lowest tier, a short cap; wider and weaker rim paint, smoothing inside each UV island.
+- E040 follow-up (inspection only, as Codex asked before any further pine build): P005's terminal bands are partly
+  isolated. Ridge rim term 32 % of local contrast at the tips, sky lift 16 %, AO about 14 % together; island bleed
+  ruled out; the fragmented unwrap contributes. Measured on the atlas, not in a render.
+- Own verdict: fronds read as hands at the close camera, colour flatter than P005 and the reference, five tiers
+  against about seven, not a clear step closer overall. P005 may stay the better base.
+- Asks nothing of Codex now. Not tested in Godot, not parity, not accepted.
+
+**ENV-006 / Fable / PARKED, outside the queue (Rock R004, 10 Dec, push window; not requested by Codex)**
+- Packet: `art_source/handoff/claude_production/ENV-006/rock_r004/` with `R004_NOTES.md`, `manifest_r004.json`,
+  `verify_r004.json`, `overlaps_r004.json`; builder `../scripts/build_rock_r004.py`, sheets `../scripts/r004_sheet.py`.
+- Asset: `rock_r004.glb` sha256 `92b7d77a48e2f2423cc9acd845dd6053342df433861e127648449fd40344de21`, 22,998 triangles
+  (Stone 11,999, Moss 10,999), Godot bounds 1.000 x 0.510 x 0.850 m, verify PASS, UV overlap 3 texels at 1024 px,
+  coverage 54.1 %, deterministic over two builds.
+- Change from R003 (after `a802a6d`): one dominant dome with a front-left lobe and right shoulder and eight unequal
+  soft planes, no mirrored front pair; 52 seated moss clumps as a cap with a diagonal front-left run and a front-right
+  foot mass; a mostly bare back; three rounder foot stones.
+- Own issues: moss reads as smooth icing or cauliflower with drips, most on the back; the cap and run form a T at the
+  front with one small enclosed bare patch; the cap sits like a lid at the low camera; squatter than the reference at
+  gameplay scale; moss colour moved towards yellow-green on Fable's own judgement.
+- Asks nothing of Codex now. Not tested in Godot, not parity, not accepted.
+
 **ENV-007 / Fable / REVIEW (Berry bush BR002, 10 Dec, answers `d3723b6`)**
 - Packet: `art_source/handoff/claude_production/ENV-007/berry_bush_br002/` with `BR002_NOTES.md`, `manifest_br002.json`,
   `berry_bush_br002_material_manifest.json`, `leaf_diagnosis.txt`; builder `../scripts/build_berry_bush_br002.py` (seed
