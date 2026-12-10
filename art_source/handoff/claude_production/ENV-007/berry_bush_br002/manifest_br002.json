@@ -1,0 +1,11 @@
+{
+ "root": "ENV007_BerryBush_BR002",
+ "parts": {
+  "ENV007_BerryBush_BR002_Stems": "bush_stem",
+  "ENV007_BerryBush_BR002_Foliage": "bush_leaf",
+  "ENV007_BerryBush_BR002_Berries": "bush_berry"
+ },
+ "max_tris": 55000,
+ "target_bounds_m": [0.8, 0.65, 0.7],
+ "metallic_ok": []
+}
