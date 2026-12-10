@@ -14,7 +14,7 @@ Construction (closed meshes built in numpy, no field and no decimation):
            one longest, lying along the surface and tilted 14 to 34 degrees out, so the bush reads as grouped sprays.
            A second, smaller inner layer fills the depth. A dark lumpy core (0.62 of each group, never meant to be
            seen) closes the view through the bush.
-  Berries: unequal small clusters (1 to 3) on the outer shoulders and front, plus three set deeper. Each berry is a
+  Berries: unequal small clusters (2 to 4) on the outer shoulders and front, plus three set deeper. Each berry is a
            slightly irregular oblate sphere of radius 3.6 to 4.8 cm (deeper ones 2.8 to 3.4 cm; large, as in the
            reference), with a small recessed calyx and five low sepals. Leaves that would pass through a berry or cover the view to it are re-aimed or left out.
   Twigs:   short tapered brown stems from the base into each group, and the sprays' own twigs.
@@ -270,8 +270,8 @@ FRONT = np.array([0, -1.0, 0])          # Blender -Y = Godot +Z
 # three unequal nested leafy groups: main (back, a little right, tallest), front-left, front-right (lowest)
 GROUPS = [
     {"c": (0.03, 0.08, 0.00), "r": (0.29, 0.25, 0.53), "n": 56},
-    {"c": (-0.16, -0.08, 0.00), "r": (0.20, 0.19, 0.37), "n": 28},
-    {"c": (0.16, -0.11, 0.00), "r": (0.17, 0.17, 0.30), "n": 20},
+    {"c": (-0.15, -0.08, 0.00), "r": (0.19, 0.19, 0.37), "n": 28},
+    {"c": (0.15, -0.11, 0.00), "r": (0.16, 0.17, 0.30), "n": 20},
 ]
 
 
@@ -306,11 +306,11 @@ for gi, g in enumerate(GROUPS):
         if inside_groups(p + n * 0.02) >= 1.0:
             cands.append((w, gi, u, v))
 cands.sort(key=lambda c: -c[0] * rng.uniform(0.6, 1.0))
-CL_SIZES = [3, 3, 3, 2, 2, 3, 2, 1, 2]
+CL_SIZES = [4, 3, 3, 2, 3, 2, 2]
 for size in CL_SIZES:
     for _, gi, u, v in cands:
         p, n = dome_point(GROUPS[gi], u, v)
-        if all(np.linalg.norm(p - b[0]) > 0.13 for b in BERRIES):
+        if all(np.linalg.norm(p - b[0]) > 0.17 for b in BERRIES):
             break
     else:
         continue
@@ -320,7 +320,7 @@ for size in CL_SIZES:
     for k in range(size):
         r = rng.uniform(0.036, 0.048)
         for _ in range(120):
-            off = (rng.uniform(-1, 1) * x + rng.uniform(-1, 1) * y) * 0.075 * (0 if k == 0 else 1)
+            off = (rng.uniform(-1, 1) * x + rng.uniform(-1, 1) * y) * 0.060 * (0 if k == 0 else 1)
             c = p + off + n * (r * rng.uniform(0.35, 0.65))
             if all(np.linalg.norm(c - b[0]) > (r + b[2]) * 1.02 for b in BERRIES + placed):
                 placed.append((c, unit(n + 0.25 * np.array([rng.uniform(-1, 1) for _ in range(3)])), r))
@@ -344,15 +344,15 @@ LOG["berries"] = len(BERRIES)
 BC = np.array([b[0] for b in BERRIES])
 BN = np.array([b[1] for b in BERRIES])
 BR = np.array([b[2] for b in BERRIES])
-RAYS = np.concatenate([BC + BN * (BR[:, None] + s) for s in (0.01, 0.035)])     # keep the view to each berry open
+RAYS = BC + BN * (BR[:, None] + 0.012)                 # just in front of each berry     # keep the view to each berry open
 
 
 def blocks_fruit(Vw):
     d = np.linalg.norm(Vw[:, None, :] - BC[None], axis=2)
-    if np.any(d < BR[None] + 0.008):
+    if np.any(d < BR[None] + 0.004):
         return True
     dr = np.linalg.norm(Vw[:, None, :] - RAYS[None], axis=2)
-    return bool(np.any(dr < 0.022))
+    return bool(np.any(dr < BR[None] * 0.55))
 
 
 def leaf_layer(shrink, frac, Lr, tag):
@@ -405,7 +405,7 @@ def leaf_layer(shrink, frac, Lr, tag):
 
 
 leaf_layer(1.00, 1.00, (0.13, 0.17), "leaves_outer")
-leaf_layer(0.80, 0.55, (0.11, 0.15), "leaves_inner")
+leaf_layer(0.80, 0.45, (0.11, 0.15), "leaves_inner")
 
 # a dark, lumpy inner core per group (0.62 of the group), never meant to be seen; it closes the view through the bush
 for gi, g in enumerate(GROUPS):
