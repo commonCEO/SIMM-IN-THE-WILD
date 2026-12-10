@@ -24,7 +24,7 @@ New in O007, the crown only:
            mid green on the outer rings, deep green at rims, undersides and in the gaps. No directional light, no
            emission, no bent normals, no blur, nothing projected from the reference.
 
-  blender -t 1 -b --factory-startup --python-exit-code 1 -P build_oak_o007.py -- <out_dir> [seed]
+  blender -b --factory-startup --python-exit-code 1 -P build_oak_o007.py -- <out_dir> [seed]
   blender -t 1 -b <out_dir>/oak_o007.blend --python-exit-code 1 -P ../../ENV-004/scripts/export_glb.py -- <out_dir>/oak_o007.glb
   OAK_PREVIEW=1 ...: geometry only, writes oak_preview.glb (not a delivery).
   OAK_O006_BLEND=<path>: the O006 source (default ../oak_o006/oak_o006.blend beside this script's folder).
@@ -34,7 +34,7 @@ Blender Z-up metres, trunk base at the origin, front towards -Y = Godot +Z:
     ENV003_Oak_O007_Trunk    O006 trunk, roots and limbs, unchanged      oak_bark, oak_bark_moss
     ENV003_Oak_O007_Foliage  leaves, clump cores, lobe interior volumes  oak_foliage
     ENV003_Oak_O007_Twigs    twigs from the limbs to the clumps          oak_twig
-Deterministic with blender -t 1: same seed gives the same GLB.
+Deterministic: same seed gives the same GLB (the delivery GLB is the single-threaded re-export of the saved blend).
 """
 import bpy, math, random, sys, os, json
 import numpy as np
@@ -199,25 +199,25 @@ def ring_mesh(rings, ucol, vrow, tip=None, base=None, v_tip=1.0, v_base=0.0):
 
 
 # ---------------------------------------------------------------- leaf: a closed, broad, softly convex paddle
-# Section order starts under the midrib (the UV seam), goes round the left rim, over the top and back under.
+# The section is a lens: an ellipse (half-width x half-thickness) whose centre line droops towards the rims, so the
+# upper face is one convex arc from rim to rim and turns into the underside round the rim without a kink. It is sampled
+# by angle round the ellipse (90 = the midrib on top, 0 and 180 = the rims, 270 = under the midrib, the UV seam).
 SEC = {
-    "full": {"seq": (("bot", 0.0), ("bot", -1.0), ("rim", (-1, -42)), ("rim", (-1, 42)), ("top", -1.0), ("top", -0.5),
-                     ("top", 0.0), ("top", 0.5), ("top", 1.0), ("rim", (1, 42)), ("rim", (1, -42)), ("bot", 1.0)),
-             "w": (0.55, 0.14, 0.18, 0.14, 1.0, 1.0, 1.0, 1.0, 0.14, 0.18, 0.14, 0.55),
+    "full": {"phi": (270, 225, 195, 168, 144, 117, 90, 63, 36, 12, -15, -45),
+             "w": (0.55, 0.30, 0.30, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.30, 0.30, 0.55),
              "t": (0.0, 0.10, 0.30, 0.54, 0.76, 0.92)},
-    "lite": {"seq": (("bot", 0.0), ("bot", -1.0), ("rim", (-1, 0)), ("top", -1.0), ("top", -0.45), ("top", 0.45),
-                     ("top", 1.0), ("rim", (1, 0)), ("bot", 1.0)),
-             "w": (0.55, 0.20, 0.20, 0.90, 1.0, 0.90, 0.20, 0.20, 0.55),
+    "lite": {"phi": (270, 215, 180, 150, 110, 70, 30, 0, -35),
+             "w": (0.55, 0.35, 0.80, 1.0, 1.0, 1.0, 0.80, 0.35, 0.55),
              "t": (0.0, 0.14, 0.42, 0.70, 0.90)},
-    "back": {"seq": (("bot", 0.0), ("rim", (-1, 0)), ("top", -0.6), ("top", 0.0), ("top", 0.6), ("rim", (1, 0))),
-             "w": (0.50, 0.50, 1.0, 1.0, 0.50, 0.50),
+    "back": {"phi": (270, 180, 135, 90, 45, 0),
+             "w": (0.50, 0.80, 1.0, 1.0, 0.80, 0.50),
              "t": (0.0, 0.20, 0.55, 0.88)},
 }
 for _s in SEC.values():
     _c = np.concatenate([[0.0], np.cumsum(_s["w"])])
     _s["u"] = _c / _c[-1]
-    _s["top_u"] = (float(_s["u"][[q[0] for q in _s["seq"]].index("top")]),
-                   float(_s["u"][len(_s["seq"]) - 1 - [q[0] for q in _s["seq"]][::-1].index("top")]))
+    _top = [k for k, ph in enumerate(_s["phi"]) if 0 <= ph <= 180]
+    _s["top_u"] = (float(_s["u"][_top[0]]), float(_s["u"][_top[-1]]))
 V_OF_T = lambda t: 0.03 + 0.94 * t
 
 
@@ -229,8 +229,8 @@ def leaf_outline(t):
 
 def leaf_mesh(L, W, cup, bend, twist, th, tipup=0.0, res="full"):
     """Leaf in its local frame: x along the blade (0..L), y across, z the upper side.
-    Section: one continuous arc across (cup x half-width at the rim; negative = convex, the rims lower than the
-    midrib), no groove. Half-thickness th/2 at the midrib easing to a rounded rim. bend: the blade arcs down (-) by
+    Section: a lens of half-thickness th/2 at the midrib whose centre line follows cup x half-width x s^2 (negative =
+    convex, the rims lower than the midrib); no groove, no flat halves, a round rim. bend: the blade arcs down (-) by
     bend x L at the tip; tipup lifts the last third a little; twist: radians about the blade, growing to the tip."""
     sec = SEC[res]
     rings = []
@@ -241,18 +241,12 @@ def leaf_mesh(L, W, cup, bend, twist, th, tipup=0.0, res="full"):
     for t in sec["t"]:
         hw = max(0.5 * W * leaf_outline(t), 0.004)
         tw = twist * t
-        th_t = th * (0.50 + 0.50 * math.sin(math.pi * min(1.0, 0.12 + 0.88 * t)) ** 0.5)
-        rr = min(0.36 * th_t, 0.30 * hw)
-        span = hw - rr
+        b = min(0.5 * th * (0.50 + 0.50 * math.sin(math.pi * min(1.0, 0.12 + 0.88 * t)) ** 0.5), 0.80 * hw)
         ring = []
-        for kind, s in sec["seq"]:
-            if kind == "rim":
-                sg, a = s[0], math.radians(s[1])
-                y, z = sg * (span + rr * math.cos(a)), cup * hw + rr * math.sin(a)
-            else:
-                half = rr + (0.5 * th_t - rr) * (1.0 - s * s)
-                y, z = s * span, cup * hw * s * s + (half if kind == "top" else -half)
-            z += centre(t)
+        for ph in sec["phi"]:
+            a = math.radians(ph)
+            sn = math.cos(a)
+            y, z = hw * sn, cup * hw * sn * sn + b * math.sin(a) + centre(t)
             ring.append((L * t, y * math.cos(tw) - z * math.sin(tw), y * math.sin(tw) + z * math.cos(tw)))
         rings.append(ring)
     zt = centre(1.0)
@@ -335,6 +329,7 @@ RINGS = [
     (106.0, 8, 0.60, 0.84, 4.0, "back"),
 ]
 
+RING_LIGHT = (1.08, 0.82, 0.58, 0.36, 0.20)   # paint: light of each ring before the clump's tone
 rng = random.Random(SEED)
 
 
@@ -397,7 +392,7 @@ for i, q in enumerate(CLUMPS):
     pa = unit(math.cos(tilt) * a + math.sin(tilt) * (math.cos(tdir) * e1 + math.sin(tdir) * e2))
     p1 = unit(e1 - np.dot(e1, pa) * pa)
     p2 = np.cross(pa, p1)
-    tone = 0.66 + 0.30 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
+    tone = 0.52 + 0.44 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
     q["tone"] = tone
     q["rings"] = []
     for ri, (thb, cnt, lk, wk, pitch, res) in enumerate(RINGS):
@@ -430,7 +425,7 @@ for i, q in enumerate(CLUMPS):
             bend = -(L / R) * 0.42 * vals[0]
             V, T, UV = leaf_mesh(L, W, cup=vals[2], bend=bend, twist=vals[1], th=0.22 * W, tipup=vals[3], res=res)
             V = place(V, sp + nrm * 0.02 * R, d, nrm, vals[4])
-            light = (1.00, 0.80, 0.56, 0.34, 0.18)[ri] + vals[5]
+            light = RING_LIGHT[ri] + vals[5]
             cs = {"full": 1.0, "lite": 0.85, "back": 0.65}[res]
             cell = new_cell("leaf", 1.6 * W * cs, L * cs,
                             res=res, ring=ri, clump=i, light=light * tone, rand=vals[6])
@@ -746,14 +741,23 @@ def position(nt, key):
     return add.outputs[0]
 
 
-wbake.light_settings.distance = 0.05                     # small AO: under a neighbouring leaf, at a leaf's base
-ao = bake("AO", new_img("bake_ao", PAINT), samples=64)[..., 0]
-wbake.light_settings.distance = 0.45                     # large AO: the valleys between clumps, inside the crown
-ao_big = bake("AO", new_img("bake_ao_big", PAINT), samples=64)[..., 0]
-nobj = bake("NORMAL", new_img("bake_nobj", PAINT), normal_space="OBJECT", samples=1) * 2.0 - 1.0
 img_n = new_img(f"{BASE}_normal", PAINT, float_buf=False)
-nt_tan = bake("NORMAL", img_n, normal_space="TANGENT", samples=4)
-pos = emit_bake("bake_pos", position)
+CACHE = os.environ.get("OAK_BAKES")                      # working aid only: reuse this build's own bakes while the
+if CACHE and os.path.exists(CACHE):                      # paint is tuned (same seed and geometry). Not for delivery.
+    z = np.load(CACHE)
+    assert int(z["tris"]) == LEAF.tris() + TWIG.tris(), "bake cache is from another geometry"
+    ao, ao_big, nobj, nt_tan, pos = z["ao"], z["ao_big"], z["nobj"], z["nt_tan"], z["pos"]
+    print("BAKES loaded from", CACHE)
+else:
+    wbake.light_settings.distance = 0.05                 # small AO: under a neighbouring leaf, at a leaf's base
+    ao = bake("AO", new_img("bake_ao", PAINT), samples=16)[..., 0]
+    wbake.light_settings.distance = 0.45                 # large AO: the valleys between clumps, inside the crown
+    ao_big = bake("AO", new_img("bake_ao_big", PAINT), samples=24)[..., 0]
+    nobj = bake("NORMAL", new_img("bake_nobj", PAINT), normal_space="OBJECT", samples=1) * 2.0 - 1.0
+    nt_tan = bake("NORMAL", img_n, normal_space="TANGENT", samples=4)
+    pos = emit_bake("bake_pos", position)
+    if CACHE:
+        np.savez(CACHE, ao=ao, ao_big=ao_big, nobj=nobj, nt_tan=nt_tan, pos=pos, tris=LEAF.tris() + TWIG.tris())
 
 
 def soften(a, n=2):
@@ -798,8 +802,8 @@ for _ in range(DIL):                                     # the dilated ring take
     kind = np.where(kind > 0, kind, grow)
 kind = np.where(KIND > 0, KIND, kind)
 
-ao = soften(ao, 1)
-ao_big = soften(ao_big, 2)
+ao = soften(ao, 2)                                       # the atlas is about 88 % covered, so the AO passes use few
+ao_big = soften(ao_big, 3)                               # samples (16 and 24) and are smoothed here instead
 cav = np.clip(ao, 0, 1) ** 1.1
 big = np.clip(ao_big, 0, 1)
 up = np.clip(nobj[..., 2], 0, 1)
@@ -815,17 +819,19 @@ s_in = np.clip(np.abs(AS), 0, 1)
 across = 1.0 - 0.10 * s_in ** 2
 under = sstep(1.0, 1.35, np.abs(AS))                     # 0 on the upper face, 1 on the underside
 light = AL * along * across * (1.0 - 0.42 * under)
-light = light * (0.50 + 0.50 * big ** 1.2) * (0.72 + 0.28 * cav) + 0.09 * up * big * (1 - under)
+sky = sstep(-0.35, 0.75, nobj[..., 2])                   # 0 facing down, 1 facing the sky (no sun direction)
+light = light * (0.66 + 0.34 * sky) * (0.50 + 0.50 * big ** 1.2) * (0.72 + 0.28 * cav)
 light = light * (1.0 + 0.07 * tint) + 0.03 * (AR - 0.5)
-STOPS = (0.0, 0.25, 0.50, 0.75, 1.0)
-RAMP = np.array([lin(h) for h in ("21461F", "3E7A2A", "6FA836", "A9CF45", "DDE562")])
+STOPS = (0.0, 0.25, 0.50, 0.72, 0.88, 1.0)
+RAMP_HEX = ("1E4220", "2F6B28", "4F9431", "86BD3C", "BCD94E", "E6E86E")
+RAMP = np.array([lin(h) for h in RAMP_HEX])
 lt = np.clip(light, 0, 1)
 lf = np.stack([np.interp(lt, STOPS, RAMP[:, k]) for k in range(3)], axis=-1)
 wm = sstep(-0.5, 0.5, broad)[..., None]                  # calm drift: a little warmer or cooler by region
 lf = lf * (1 - 0.10 * wm) + lf * np.array([1.06, 1.0, 0.86]) * 0.10 * wm
-dark = (0.45 + 0.55 * big)[..., None] * (0.70 + 0.30 * cav)[..., None]
-cr_ = lin("1E3D1C") * dark                               # clump cores
-it_ = lin("183318") * dark                               # lobe interior volumes
+dark = (0.55 + 0.45 * big)[..., None] * (0.75 + 0.25 * cav)[..., None]
+cr_ = lin("264A22") * dark                               # clump cores
+it_ = lin("20401E") * dark                               # lobe interior volumes
 tw_ = (lin("6A4526") * (0.55 + 0.45 * big[..., None]) * (0.80 + 0.20 * cav[..., None])) * (1.0 + 0.06 * tint[..., None])
 k3 = kind[..., None]
 paint = np.where(k3 == 1, lf, np.where(k3 == 2, cr_, np.where(k3 == 3, it_, np.where(k3 == 4, tw_, lin("3E7A2A")))))
