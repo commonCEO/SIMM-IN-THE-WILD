@@ -9,15 +9,18 @@ Construction (closed meshes built in numpy, no field and no decimation):
   Groups:  three unequal nested leafy groups on overlapping ellipsoid domes: the main one behind and a little right,
            tallest; a front-left one; a lower front-right one.
   Leaves:  closed, thick blades (about 1 cm in the middle, rounded rim), broad oval with a softly pointed tip, cupped
-           with a soft central fold (groove on top, ridge underneath), a little bent and twisted, 11 to 17 cm long.
-           They come in sprays: a short brown twig ends at the dome surface and 3 to 5 leaves fan out from it, middle
+           with a soft central fold (groove on top, ridge underneath), a little bent and twisted, about 11 to 23 cm
+           long (large, as the reference's).
+           They come in sprays: a short brown twig ends at the dome surface and 3 or 4 leaves fan out from it, middle
            one longest, lying along the surface and tilted 14 to 34 degrees out, so the bush reads as grouped sprays.
-           A second, smaller inner layer fills the depth. A dark lumpy core (0.62 of each group, never meant to be
-           seen) closes the view through the bush.
+           A second, smaller inner layer fills the depth. A dark lumpy core (0.62 of each group, raised 7 cm, never
+           meant to be seen) closes the view through the bush. The front base is left open, so the woody stems show.
   Berries: unequal small clusters (2 to 4) on the outer shoulders and front, plus three set deeper. Each berry is a
            slightly irregular oblate sphere of radius 3.6 to 4.8 cm (deeper ones 2.8 to 3.4 cm; large, as in the
-           reference), with a small recessed calyx and five low sepals. Leaves that would pass through a berry or cover the view to it are re-aimed or left out.
-  Twigs:   short tapered brown stems from the base into each group, and the sprays' own twigs.
+           reference), with a small recessed calyx and five low sepals. Leaves that would pass through a berry or
+           cover the view to it are re-aimed or left out.
+  Twigs:   tapered brown stems (1.6 to 2.2 cm at the base) from one root point into each group, and the sprays'
+           own twigs.
 Painted bake as rock R003 (margin 0, 8-texel dilation over uncovered texels, paint style by nearest material ID,
 UV overlap and coverage checks): leaves mid green, warm yellow-green on open faces that look up and out, light rims,
 deep green inside and between groups; berries blue with a restrained grey-blue bloom, a broad soft lift on top and
@@ -269,9 +272,9 @@ UP = np.array([0, 0, 1.0])
 FRONT = np.array([0, -1.0, 0])          # Blender -Y = Godot +Z
 # three unequal nested leafy groups: main (back, a little right, tallest), front-left, front-right (lowest)
 GROUPS = [
-    {"c": (0.03, 0.08, 0.00), "r": (0.29, 0.25, 0.53), "n": 56},
-    {"c": (-0.15, -0.08, 0.00), "r": (0.19, 0.19, 0.37), "n": 28},
-    {"c": (0.15, -0.11, 0.00), "r": (0.16, 0.17, 0.30), "n": 20},
+    {"c": (0.03, 0.06, 0.00), "r": (0.27, 0.22, 0.53), "n": 36},
+    {"c": (-0.14, -0.08, 0.00), "r": (0.18, 0.17, 0.37), "n": 19},
+    {"c": (0.14, -0.10, 0.00), "r": (0.16, 0.16, 0.30), "n": 14},
 ]
 
 
@@ -320,8 +323,12 @@ for size in CL_SIZES:
     for k in range(size):
         r = rng.uniform(0.036, 0.048)
         for _ in range(120):
-            off = (rng.uniform(-1, 1) * x + rng.uniform(-1, 1) * y) * 0.060 * (0 if k == 0 else 1)
-            c = p + off + n * (r * rng.uniform(0.35, 0.65))
+            if k == 0:
+                c = p + n * (r * rng.uniform(0.35, 0.65))
+            else:                                     # touching a berry already in the cluster, round its side
+                q = placed[rng.randrange(len(placed))]
+                ph = rng.uniform(0, 2 * math.pi)
+                c = q[0] + (math.cos(ph) * x + math.sin(ph) * y) * (q[2] + r) * 1.04 - n * 0.008
             if all(np.linalg.norm(c - b[0]) > (r + b[2]) * 1.02 for b in BERRIES + placed):
                 placed.append((c, unit(n + 0.25 * np.array([rng.uniform(-1, 1) for _ in range(3)])), r))
                 break
@@ -369,11 +376,13 @@ def leaf_layer(shrink, frac, Lr, tag):
             if any(np.linalg.norm((p - np.array(h["c"])) / (np.array(h["r"]) * shrink)) < 0.90 for h in others):
                 LOG["leaves_dropped_buried"] += 1
                 continue
+            if v < (0.17 if shrink == 1.0 else 0.24) and np.dot(n, FRONT) > 0.35:
+                continue                                  # the front base stays open: the woody stems show
             tu = UP - np.dot(UP, n) * n
             tu = tu / np.linalg.norm(tu) if np.linalg.norm(tu) > 1e-3 else unit(np.cross(n, [1.0, 0, 0]))
             ts = np.cross(n, tu)
             a0 = math.radians(rng.uniform(-65, 65))
-            m = rng.choice((3, 4, 4, 5))
+            m = rng.choice((3, 3, 4, 4))
             spread = math.radians(rng.uniform(26, 38))
             if tag == "leaves_outer":                     # the spray's twig, from inside the group to the spray
                 d0 = unit(math.cos(a0) * tu + math.sin(a0) * ts)
@@ -404,12 +413,12 @@ def leaf_layer(shrink, frac, Lr, tag):
                 LOG[tag] += 1
 
 
-leaf_layer(1.00, 1.00, (0.13, 0.17), "leaves_outer")
-leaf_layer(0.80, 0.45, (0.11, 0.15), "leaves_inner")
+leaf_layer(1.00, 1.00, (0.17, 0.23), "leaves_outer")
+leaf_layer(0.80, 0.50, (0.14, 0.19), "leaves_inner")
 
-# a dark, lumpy inner core per group (0.62 of the group), never meant to be seen; it closes the view through the bush
+# a dark, lumpy inner core per group (0.62 of the group, raised 7 cm), never meant to be seen; it closes the view through the bush
 for gi, g in enumerate(GROUPS):
-    c, r = np.array(g["c"]), np.array(g["r"]) * 0.62
+    c, r = np.array(g["c"]) + UP * 0.07, np.array(g["r"]) * 0.62     # raised: the base shows stems
     V, F = [], []
     nu, nv = 18, 9
     for j in range(nv + 1):
@@ -422,7 +431,7 @@ for gi, g in enumerate(GROUPS):
     V *= 1.0
     lump = 1 + 0.12 * vnoise(V.astype(np.float32), 11.0, 7 + gi)
     V = c + (V - c) * lump[:, None]
-    V[:, 2] = np.maximum(V[:, 2], 0.0)
+    V[:, 2] = np.maximum(V[:, 2], 0.07)
     for j in range(nv - 1):
         for i in range(nu):
             a, b = j * nu + i, j * nu + (i + 1) % nu
@@ -437,10 +446,10 @@ for gi, g in enumerate(GROUPS):
 for gi, g in enumerate(GROUPS):
     for k in range(3 if gi == 0 else 2):
         a = 2 * math.pi * rng.random()
-        b0 = np.array([0.02 + 0.03 * math.cos(a), 0.0 + 0.03 * math.sin(a), 0.0])
+        b0 = np.array([0.0 + 0.025 * math.cos(a), 0.0 + 0.025 * math.sin(a), 0.0])
         tgt, n = dome_point({"c": g["c"], "r": tuple(np.array(g["r"]) * 0.7)}, rng.random(), rng.uniform(0.25, 0.55))
         mid = b0 + (tgt - b0) * 0.45 + UP * rng.uniform(0.02, 0.06)
-        V, F = tube(bez(b0, mid, tgt, 9), rng.uniform(0.012, 0.016), 0.005)
+        V, F = tube(bez(b0, mid, tgt, 9), rng.uniform(0.016, 0.022), 0.006)
         STEM.add(V, F)
         LOG["twigs"] += 1
         if rng.random() < 0.6:                                             # a side twig
@@ -708,18 +717,18 @@ big = np.clip(ao_big, 0, 1)
 side = np.clip((nobj[..., :2] * np.array([0.0, -1.0])).sum(-1), 0, 1)      # facing the front a little
 
 # leaves: mid green, warm yellow-green on open faces that look up and out, deep green inside and between groups
-LMID, LLIT, LRIM, LDEEP = lin("6A9A30"), lin("B4D252"), lin("D2E27A"), lin("234016")
+LMID, LLIT, LRIM, LDEEP = lin("78A834"), lin("C2DB5A"), lin("D8E67E"), lin("26451A")
 t = sstep(-0.6, 0.6, tint)[..., None]
 lf = LMID * (0.84 + 0.30 * t)
 wm = sstep(-0.5, 0.5, broad)[..., None]
 lf = lf * (1 - 0.10 * wm) + lin("7FA431") * 0.10 * wm
 open_ = (np.clip(0.35 + 0.9 * up + 0.25 * side, 0, 1) * big ** 1.5 * cav)[..., None]
-lf = lf * (1 - 0.62 * open_) + LLIT * 0.62 * open_
+lf = lf * (1 - 0.70 * open_) + LLIT * 0.70 * open_
 rim = (convex * big * cav)[..., None]
 lf = lf * (1 - 0.25 * rim) + LRIM * 0.25 * rim
 lf = lf * (1 - 0.30 * down[..., None])
 deep = (1 - cav[..., None] * big[..., None] ** 0.8)
-lf = lf * (1 - 0.70 * deep) + LDEEP * 0.70 * deep
+lf = lf * (1 - 0.62 * deep) + LDEEP * 0.62 * deep
 # berries: blue with a restrained bloom (a little grey-blue over all, a broad soft lift on top), deep blue round the
 # calyx and where they sit in the leaves; no specular highlight painted
 FMID, FBLOOM, FTOP, FDEEP = lin("3A5FC4"), lin("7086BC"), lin("8EA8E4"), lin("16245E")
