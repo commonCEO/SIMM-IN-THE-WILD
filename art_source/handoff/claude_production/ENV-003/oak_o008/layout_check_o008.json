@@ -1,0 +1,58 @@
+{
+ "source_sections_identical": {
+  "mesh code (leaf, ring, blob, tube; def sstep to the crown plan)": true,
+  "lobe table, constants, profile table, clump placement (crown plan to compose)": true,
+  "inner leaves, cores, interiors, fit, twigs, atlas, objects (inner leaves to the preview branch; text only, CORE_K differs by value)": true,
+  "bakes, paint, materials (painted bake to the export)": true
+ },
+ "clumps": [
+  42,
+  42
+ ],
+ "centres_identical_in_builder_frame": true,
+ "radii_identical": true,
+ "lobes_identical": true,
+ "fit_o007": {
+  "scale": [
+   1.0231,
+   1.0258,
+   0.9805
+  ],
+  "offset": [
+   -0.1245,
+   -0.0704,
+   0.1075
+  ]
+ },
+ "fit_o008": {
+  "scale": [
+   1.0118,
+   1.0313,
+   0.9855
+  ],
+  "offset": [
+   -0.1508,
+   -0.0561,
+   0.0977
+  ]
+ },
+ "centre_move_in_delivered_frame_m": {
+  "max": 0.0481,
+  "mean": 0.0322,
+  "per_axis_max": [
+   0.0462,
+   0.0236,
+   0.0107
+  ]
+ },
+ "axis_turn_deg": {
+  "min": 1.0,
+  "mean": 38.7,
+  "max": 93.6
+ },
+ "axis_up_component_mean": [
+  0.542,
+  0.958
+ ],
+ "result": "PASS"
+}

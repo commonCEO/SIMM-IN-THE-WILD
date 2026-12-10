@@ -1,0 +1,22 @@
+{
+ "o007_close": {
+  "hidden_volume_px": 19108,
+  "leaf_px": 43893,
+  "share_of_crown_percent": 30.33
+ },
+ "o007_low": {
+  "hidden_volume_px": 16241,
+  "leaf_px": 55010,
+  "share_of_crown_percent": 22.79
+ },
+ "o008_close": {
+  "hidden_volume_px": 7067,
+  "leaf_px": 61493,
+  "share_of_crown_percent": 10.31
+ },
+ "o008_low": {
+  "hidden_volume_px": 5178,
+  "leaf_px": 72537,
+  "share_of_crown_percent": 6.66
+ }
+}

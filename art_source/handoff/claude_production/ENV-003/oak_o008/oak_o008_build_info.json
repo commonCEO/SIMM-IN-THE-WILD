@@ -1,0 +1,111 @@
+{
+ "version": "O008",
+ "seed": 7,
+ "source_trunk": "oak_o006/oak_o006.blend : ENV003_Oak_O006_Trunk (unchanged)",
+ "parts": {
+  "ENV003_Oak_O008_Trunk": {
+   "tris": 5214,
+   "materials": [
+    "oak_bark",
+    "oak_bark_moss"
+   ]
+  },
+  "ENV003_Oak_O008_Foliage": {
+   "tris": 147186,
+   "materials": [
+    "oak_foliage"
+   ]
+  },
+  "ENV003_Oak_O008_Twigs": {
+   "tris": 2460,
+   "materials": [
+    "oak_twig"
+   ]
+  }
+ },
+ "total_tris": 154860,
+ "bounds_blender": {
+  "min": [
+   -1.9437,
+   -1.6919,
+   -0.0209
+  ],
+  "max": [
+   2.1132,
+   2.0918,
+   4.4435
+  ],
+  "size": [
+   4.0569,
+   3.7837,
+   4.4644
+  ]
+ },
+ "bounds_godot_m": {
+  "x_width": 4.0569,
+  "y_height": 4.4644,
+  "z_depth": 3.7837
+ },
+ "foliage_bounds_blender": {
+  "min": [
+   -1.9437,
+   -1.6919,
+   2.2604
+  ],
+  "max": [
+   2.1132,
+   2.0918,
+   4.4435
+  ]
+ },
+ "o006_foliage_bounds_blender": {
+  "min": [
+   -1.9437,
+   -1.6919,
+   2.2604
+  ],
+  "max": [
+   2.1132,
+   2.0918,
+   4.4435
+  ]
+ },
+ "fit": {
+  "scale": [
+   1.0118,
+   1.0313,
+   0.9855
+  ],
+  "offset": [
+   -0.1508,
+   -0.0561,
+   0.0977
+  ]
+ },
+ "composition": {
+  "leaves": 1632,
+  "leaves_by_ring": [
+   173,
+   372,
+   454,
+   345,
+   288
+  ],
+  "culled_inside": 413,
+  "skipped_random": 112,
+  "tris": {
+   "leaves": 135306,
+   "inner_leaves": 6144,
+   "cores_and_interiors": 5736,
+   "twigs": 2460
+  },
+  "inner_tier": 198,
+  "inner_leaves": 128,
+  "clumps": 42
+ },
+ "paint_atlas_px": 2048,
+ "atlas_px_per_m_along_full_leaf": 220.6,
+ "atlas_cells": 1849,
+ "paint_coverage": 0.8121,
+ "uv_overlap_px": 0
+}
