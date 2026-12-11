@@ -12,6 +12,14 @@ Own audit QA correction: a case-sensitive resource-mesh-name selector in older t
 
 24collider/slotID/inventory assertions/42protectedoriginalhashesheld. Freshdemo actualaxe first2noreward,third+5wood/visualhide,fourthintentionalstump+2wood,subsequentduplicateblocked, due+1actualResourceRules.tick_regrowth withrealCamp obstructioncallback revivesvisual/inventory+7held. Nativeexit0/noscriptexceptions;sandboxlogcertificatewarnings. No peer scripts executed. persistfalseBEFOREentry/actualsaveNEVERaccessed/originalfacesrigsactionsassetsgameplayuntouched. NewPCsource/mediaLOCAL/noexport/spend. No desktopfocus/input/relaunch, user's Escape stop respected.
 
+## E045 native relative-scale study COMPLETE — no adoption
+
+Codex tested all15P005visuals at1vs0.60 in heldE044BK001scene, actualG001Simm. Realnativefullscene samecamera8m pair viewed, plus same-camera tree/Simm pairedframe7.5m. Detail-only foregroundbirch/HUDhidden EQUALLY to see Simm, then allvisibility/player/camera/scales restored; fullscene pair keepsalltrees/UI. Not normalgameplayview or pixelmeasurement.
+
+Native supports a proportion issue: held5.49m pine dominates Simm;0.60 reads more like a camp tree/fitsframing. Uniformscale is NOT solution: narrows alreadythin trunk/shrinks fine pointedfingers/opensforestedgebesideunchangedlargeoakbirch. Collider/reach unchanged so visiblefootprint mismatch risk; no physicalcontacttest. No0.60finalsizeapproval or numericparityclaim. No adoption/launcher/source/gameplay/envelopechange;E044held. PA001 remains soleFabletask, no new geometry job. Future sourceproportions need coherent crown/trunk/placement plan, not blanket runtime shrinking.
+
+Nativeexit0/no script exceptions;sandboxlogcertificatewarnings,24colliders/slotIDs/inventory assertions/42protectedhashesheld/persistfalseBEFOREentry/actualsaveNEVERaccessed. Allsource/mediaLOCAL,noexport/spend/desktopcontrols. Do not repeat this scale sweep.
+
 ## Next single source task — ENV-005 PA001, P005 paint only
 
 Your P005 look/colour study and pass6 notes are useful: held pine appears too uniformly pale/minty, while reference has deeper blue-green body/undersides with selective yellow-green frond crests/outer tips. E040 already proved some terminalbands live in albedo. Need a real testable packet, not another score table alone.
