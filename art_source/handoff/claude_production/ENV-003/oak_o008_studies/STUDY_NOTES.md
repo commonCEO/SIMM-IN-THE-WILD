@@ -446,7 +446,8 @@ How it is built:
   and the delivered trees do not at any scale. The other assets are the delivered GLBs at one factor each.
   Updated at about 03:45 UTC: the birch in panel B is now the birch proportion study's scratch tree at 1.0, one
   placement with both trunks (`../birch_b004_studies/STUDY_NOTES.md`). The first version of the sheet had B004 at
-  0.65 placed twice. Panel A is unchanged.
+  0.65 placed twice. Panel A is unchanged. Since about 03:55 UTC the birch in panel B is the birch study's second
+  version, the clump look (study 2 in the same notes).
 - The white outlines are the reference's boxes for ten objects, read by eye. No pixel of the reference is on the
   sheet.
 - The ground is two flat colours and the three people are plain stand-in figures. The yard's outline is traced from
@@ -460,7 +461,7 @@ from `screen_extent.py`; the reference is the box read by eye.
 |---|---|---|---|---|
 | Oak BK001 | 2.98 by 3.55 | 2.06 by 1.80 | 1.45 and 1.97 | trunk study at 0.68 |
 | Pine P005 | 2.30 by 3.67 | 1.39 by 1.91 | 1.65 and 1.92 | proportion study at 1.0 |
-| Birch B004 | 2.26 by 3.42 | 1.81 by 2.11, two trunks under one crown | 1.25 and 1.62 | proportion study at 1.0 (first version: B004 at 0.65, placed twice) |
+| Birch B004 | 2.26 by 3.42 | 1.81 by 2.11, two trunks under one crown | 1.25 and 1.62 | birch study 2 at 1.0 (first version: B004 at 0.65, placed twice) |
 | Tent T002 | 2.06 by 2.04 | 1.17 by 1.03 | 1.76 and 1.98 | 0.57 |
 | Workbench W004 | 1.14 by 1.01 | 0.90 by 0.77, with the things on it | 1.27 and 1.31 | 0.77 |
 | Rock R003 | 0.79 by 0.62 | 0.67 by 0.51 | 1.19 and 1.21 | 0.83 |
@@ -498,8 +499,9 @@ What I see in panel B (opinion, Blender only, neutral light):
 - The oak, the workbench, the boulder and the bushes hold up at this size.
 - The birch did not in the first version of the sheet. B004's leaves are small, and at 0.65 they read as speckle
   where the reference has about a dozen chunky yellow-green clumps. With the birch proportion study in its place
-  (about 03:45 UTC) the two white trunks and a yellow crown are in the outline. Its crown still reads as two caps
-  where the reference has separate clumps; the birch study's notes list what is off.
+  (about 03:45 UTC) the two white trunks and a yellow crown are in the outline. Study 1's crown read as two caps;
+  study 2 (about 03:55 UTC, the one in the sheet now) has separate clumps with wood between them. The birch
+  study's notes list what is still off.
 - The pine's fingers are blunter and flatter than the reference's, as the pine study's notes say.
 - The tent's canvas reads greyer than the reference's cream.
 - What the frame lacks and Fable does not own: paving, grass tufts, flowers, sticks, small stones, the light.

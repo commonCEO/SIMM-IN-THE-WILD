@@ -5,8 +5,9 @@ replaces the lines listed in SUBS (each must occur exactly once) and runs the re
 
   blender -b --factory-startup --python-exit-code 1 -P b004_proportion_study.py -- <scratch_out_dir> Study 13
 
-The sheet in ../birch_b004_studies/ uses seed 13. BIRCH_SXY and BIRCH_SZ in the environment override the two fit
-factors (defaults 0.70 and 0.57). What changes from B004, and why (measurements and results are in
+study_proportions.png in ../birch_b004_studies/ uses seed 13. BIRCH_SXY and BIRCH_SZ in the environment override
+the two fit factors (defaults 0.70 and 0.57). BIRCH_STUDY=2 adds the clump look of study 2 (SUBS2 below; its sheet
+study_clumps.png uses seed 23). What study 1 changes from B004, and why (measurements and results are in
 ../birch_b004_studies/STUDY_NOTES.md):
   size      about 3.0 m tall and 2.4 m wide in place of 5.0 m and 3.0 m: the reference's birch is about 2.1 player
             heights tall and 1.8 wide on screen. Done with the builder's own fit factors (plan 0.70, height 0.57;
@@ -95,8 +96,51 @@ SUBS = [
     ("            u, vv, reps = vinfo[lp.vert.index]", "            u, vv, reps = vinfo[tuple(round(c, 5) for c in lp.vert.co)]"),
     ("sxy, sz = 0.8567986217041825, 0.9948599308382897", 'sxy, sz = float(os.environ.get("BIRCH_SXY", "0.70")), float(os.environ.get("BIRCH_SZ", "0.57"))'),
 ]
+# Study 2, the clump look (BIRCH_STUDY=2): applied to the source after SUBS, so each old string is study 1's line.
+SUBS2 = [
+    # more clumps of more equal size, further apart, and wood in view higher up
+    ("    cands.append((tip + UP * 0.02, d, 1.7))", "    cands.append((tip + UP * 0.02, d, 1.15))"),
+    ("G_R = 0.34        # base group radius", "G_R = 0.30        # base group radius"),
+    ("G_SEP = 1.00      # groups closer", "G_SEP = 1.20      # groups closer"),
+    ("G_MAX = 12        # hard cap", "G_MAX = 18        # hard cap"),
+    ("    z += rng.uniform(0.13, 0.23)", "    z += rng.uniform(0.10, 0.18)"),
+    ("0.50 < c.z + 0.90 * c.y < 3.30:", "0.50 < c.z + 0.90 * c.y < 3.90:"),
+    ("FORK_TOP = 3.60   # no group", "FORK_TOP = 4.20   # no group"),
+    # each clump hangs: its lobes run down more than out, are taller than wide, and are leafed nearly all the way
+    # under (to 163 degrees from the top; study 1 and B004 stop at 121)
+    ("        lc = c + out * (0.42 * R * k) - UP * (0.34 * R * k ** 1.25)", "        lc = c + out * (0.30 * R * k) - UP * (0.55 * R * k ** 1.25)"),
+    ("VERT = 0.95       # lobes", "VERT = 1.10       # lobes"),
+    ("RIM = 2.12 ", "RIM = 2.85 "),
+    ("CAP_MIN = 1.85 ", "CAP_MIN = 2.40 "),
+    # fewer dark gaps: five sprays start at each lobe's pole (the builder leaves the pole open), leaves lie flatter,
+    # the inner shell is denser, nearer the surface and lighter, and the underside is half a palette step darker
+    ("            srng.shuffle(starts)\n",
+     "            srng.shuffle(starts)\n"
+     "            starts = [polar_dir(0.12, 1.2566 * i + 0.6 * layer) for i in range(5)] + starts   # close the pole\n"),
+    ("ax = unit(ax + nn * srng.uniform(0.06, 0.22))", "ax = unit(ax + nn * srng.uniform(0.03, 0.14))"),
+    ("INNER_SHARE = 0.40 ", "INNER_SHARE = 0.60 "),
+    ("INNER_DEPTH = 0.78", "INNER_DEPTH = 0.86"),
+    ("                        light = 0.36 + 0.16 * hc + srng.uniform(-0.02, 0.02)",
+     "                        light = 0.46 + 0.16 * hc + srng.uniform(-0.02, 0.02)"),
+    ("under_col=max(0.0, col - 1.5))", "under_col=max(0.0, col - 0.5))"),
+    ("LOOK_GAIN, LOOK_MID, LOOK_UP, LOOK_DN, LOOK_H = 1.3, 0.62, 0.38, 0.26, 0.10",
+     "LOOK_GAIN, LOOK_MID, LOOK_UP, LOOK_DN, LOOK_H = 1.3, 0.68, 0.32, 0.26, 0.10"),
+    # wood that carries no clump is dropped, so no bare twig ends stand out of the crown
+    ("lobes_all = []\n",
+     "def _has(p):\n"
+     "    return any((p - g[0]).length < 1.5 * g[2] for g in groups)\n"
+     "twigs[:] = [t for t in twigs if _has(nodes[t[0][-1]][0])]\n"
+     "_tw_par = {e[0] for e in edges for t in twigs if e[1] == t[0][0]}\n"
+     "branches[:] = [b for b in branches if _has(nodes[b[0][-1]][0]) or _has(nodes[b[0][2]][0]) or any(n in _tw_par for n in b[0])]\n"
+     "lobes_all = []\n"),
+    # bark marks dark brown in place of near black
+    ('white, warm, dark = hexc("EAE6DC"), hexc("CFC8BA"), hexc("2C2723")', 'white, warm, dark = hexc("EAE6DC"), hexc("CFC8BA"), hexc("54453A")'),
+]
+STUDY = os.environ.get("BIRCH_STUDY", "1")
+if STUDY not in ("1", "2"):
+    raise SystemExit("BIRCH_STUDY must be 1 or 2")
 src = open(SRC).read()
-for old, new in SUBS:
+for old, new in SUBS + (SUBS2 if STUDY == "2" else []):
     if src.count(old) != 1:
         raise SystemExit(f"expected exactly one occurrence of: {old!r} (found {src.count(old)})")
     src = src.replace(old, new)

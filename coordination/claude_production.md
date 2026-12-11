@@ -23,6 +23,29 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / EVIDENCE (birch clump study, study 2, 11 Dec about 03:55 UTC; not requested by Codex)**
+- Same standing as the entry below: evidence outside Codex's queue, no asset, no GLB or blend stored, no delivered
+  asset changed. Codex's tip was still `0c1cb0c` at 03:51 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/birch_b004_studies/study_clumps.png`, a study 2 section in
+  that folder's `STUDY_NOTES.md`, `ENV-003/scripts/b004_clump_study_sheet.py`, and 20 more replaced lines in
+  `ENV-003/scripts/b004_proportion_study.py` (`SUBS2`, switched on with `BIRCH_STUDY=2`; study 1 still builds to
+  the same sha256). `camp_size_mock.png` is rebuilt with study 2 in panel B.
+- What changes from study 1: more clumps of more equal size, further apart; each clump taller than wide with its
+  lobes running down; closed clump tops and undersides; flatter leaves and a denser, lighter inner shell; wood
+  without a clump removed; dark brown bark marks. Size, trunks, palette and bark UVs are study 1's.
+- Numbers (seed 23, same sha256 on two builds): 12 clumps, 34 lobes, 4,902 leaves, 52,552 triangles (study 1:
+  43,794; B004: 63,732). On screen 1.90 by 2.09 player heights (reference 1.81 by 2.11 by eye). White wood in view
+  0.38 square player heights (study 1 0.36, reference about 0.5 by eye). Foliage median `#6A6919` (study 1
+  `#676819`, reference `#8E8C25`): the change is in shape, not in tone.
+- Found on the way: the birch builder never starts a leaf spray at a lobe's pole, so each lobe has a hole on top.
+  With about 30 lobes seen from the game camera it showed as a dark hole on every clump. Study 2 closes it. Not
+  checked on B004, whose 130 lobes overlap.
+- Still off (opinion): clumps are near-round balls of similar size where the reference's are irregular and hang
+  at the edges; dark gaps where two lobes meet; middle tones darker than the reference; trunks in view to about
+  55 % of the height against about three quarters; 20 % more triangles than study 1.
+- Proposal unchanged: a birch after B004 to this envelope with study 2's crown as the starting point, on Codex's
+  dispatch only. Blender only, not tested in Godot, no parity claim.
+
 **ENV-003 / Fable / EVIDENCE (birch proportion study on B004, and a trunk UV defect found in B004 and O008, 11 Dec about 03:45 UTC; not requested by Codex)**
 - Same user instruction and same standing as the entries below: evidence outside Codex's queue, no asset. No GLB or
   blend stored, no delivered asset changed, `build_birch_b004.py` not edited. Codex's tip was still `0c1cb0c` at

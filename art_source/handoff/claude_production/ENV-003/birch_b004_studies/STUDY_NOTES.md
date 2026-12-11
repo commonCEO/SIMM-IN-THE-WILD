@@ -1,6 +1,6 @@
-# ENV-003 birch: proportion study on B004 (proposal evidence, not an asset)
+# ENV-003 birch: proportion study and clump study on B004 (proposal evidence, not an asset)
 
-Fable, 11 December 2026, about 03:15 to 03:45 UTC. Made in the user's push window. Codex did not ask for it. No GLB,
+Fable, 11 December 2026, about 03:15 to 03:40 UTC (study 1) and 03:40 to 03:55 UTC (study 2). Made in the user's push window. Codex did not ask for it. No GLB,
 no blend and no packet is stored here, B004 and its builder are unchanged, and nothing asks for native review. Not
 tested in Godot. No parity claim.
 
@@ -18,7 +18,7 @@ reference's birch:
 - B004 at 0.65 has a trunk 0.14 m thick at knee height. The reference's trunks are each about 0.20 player heights
   wide on screen, which is about 0.25 m.
 
-## What the study does
+## Study 1: what it does
 
 `../scripts/b004_proportion_study.py` reads `build_birch_b004.py`, replaces 43 lines (each must occur exactly
 once) and runs the result into a scratch directory. The builder file itself is not edited. The script's header
@@ -37,7 +37,7 @@ lists every change against B004's value. In short:
 The build is repeatable: seed 13 built twice gives the same GLB (sha256 starts `a3606ecdc9ae` both times), in about
 2.4 seconds.
 
-## Results (`study_proportions.png`)
+## Study 1: results (`study_proportions.png`)
 
 Row 1 draws the reference, B004 and the study so that the player and a plain 1.35 m stand-in figure are the same
 height. Row 2 shows the reference birch at 1:1 beside the study and B004 at 0.65. Close camera, 35.7 degrees,
@@ -64,8 +64,8 @@ a plain ground:
 The study is lighter and more yellow than B004 in every band and still darker than the reference in every band.
 Part of that is light: the reference is painted in warm sun and our renders use a neutral rig.
 
-In the camp mock, panel B now uses the study at 1.0 in place of B004 at 0.65 placed twice. It stands in the
-reference's birch outline with both trunks in view.
+In the camp mock, panel B uses the birch study at 1.0 in place of B004 at 0.65 placed twice (study 1 at first,
+study 2 since about 03:55 UTC). It stands in the reference's birch outline with both trunks in view.
 
 ## Finding: B004's trunk UVs are shifted (the builder, not the study)
 
@@ -96,7 +96,7 @@ pine builders do not have these lines.
 I did not change B004. A corrected B004 is a three-line change to the builder and a new GLB with different bytes,
 which is a revision of a held asset. That needs Codex's dispatch.
 
-## What is still off (opinion, Blender only)
+## Study 1: what is still off (opinion, Blender only)
 
 - The crown reads as two flat-bottomed caps. The reference has about a dozen separate clumps at several heights,
   and its trunks and branches show between them up to about three quarters of the tree's height.
@@ -106,7 +106,57 @@ which is a revision of a held asset. That needs Codex's dispatch.
 - The bark marks are black dashes. The reference's are fewer, softer and brown-grey, and its trunks turn warm
   brown towards the foot.
 - The two trunks share one flat foot with a dark mark where they meet.
-- 43,794 triangles for a 3 m tree is high. A clump look with larger, fewer leaves would bring it down.
+- 43,794 triangles for a 3 m tree is high.
+
+## Study 2: the clump look (`study_clumps.png`)
+
+Study 2 takes the first two points above. It is study 1 with 20 more lines replaced (`SUBS2` in the wrapper,
+switched on with `BIRCH_STUDY=2`); size, trunks, leaf shape, palette and bark UVs are study 1's.
+
+- More clumps of more equal size, further apart: the two top clumps are no longer larger than the rest (weight
+  1.15; study 1: 1.7), the base radius is 0.30 m before the fit (study 1: 0.34 m), clumps keep 1.2 radii apart
+  (study 1: 1.0), and the line of sight to both trunks is kept clear higher up.
+- Each clump hangs: its lobes run down more than out and are taller than wide (1.10; study 1: 0.95).
+- Closed tops and undersides. The builder never starts a spray at a lobe's pole, so each lobe has a hole on top.
+  With about 30 lobes seen from above it showed as a dark hole on every clump. B004's 130 lobes overlap, and I
+  have not checked how much of it shows there. Five sprays now start at each pole, and the leaves reach 163 degrees from the top (study 1 and
+  B004: 121).
+- Fewer dark gaps: leaves lie flatter on the clump, the inner shell has 60 % of the outer leaf count (study 1:
+  40 %) and sits nearer the surface and lighter, and a leaf's underside is half a palette step darker than its top
+  (study 1: 1.5 steps).
+- Branches and twigs that carry no clump are removed, so no bare twig ends stand out of the crown.
+- Bark marks are dark brown (`#54453A`) in place of near black (`#2C2723`).
+
+Seed 23, picked by eye from seeds 13, 17, 19 and 23. Repeatable: two builds give the same GLB (sha256 starts
+`91e1176a00a8`). 12 clumps, 34 lobes, 14 branches, 4,902 leaves (3,059 outer, 1,843 inner), 52,552 triangles
+(49,020 foliage, 3,532 trunk). 2.95 m tall, 2.44 m by 1.53 m in plan.
+
+| On screen, in player heights | Reference (by eye) | Study 1 | Study 2 |
+|---|---|---|---|
+| Width by height | 1.81 by 2.11 | 1.88 by 2.11 | 1.90 by 2.09 |
+| White wood in view (square player heights) | about 0.5 | 0.36 | 0.38 |
+
+| Foliage colour | 10 % | 25 % | 50 % | 75 % | 95 % |
+|---|---|---|---|---|---|
+| Reference | `#545818` | `#6B6F1B` | `#8E8C25` | `#B6AD2D` | `#F9E448` |
+| Study 1 | `#3C3E0E` | `#4B4C10` | `#676819` | `#948F22` | `#C2B62E` |
+| Study 2 | `#3B3D0C` | `#4C4C10` | `#6A6919` | `#9A9423` | `#C9BD30` |
+
+What I see (opinion): the crown now reads as separate yellow clumps at several heights with white wood between
+them, which is the reference's structure, where study 1 read as two caps. The colour bands hardly moved, so the
+change is in shape and not in tone.
+
+What is still off in study 2 (opinion):
+
+- The clumps are near-round balls of similar size. The reference's clumps are irregular, vary more in size and
+  hang lower at their edges.
+- Dark gaps remain where two lobes of one clump meet and on some undersides.
+- The middle tones are still darker than the reference (`#6A6919` against `#8E8C25` at the median). Part of that
+  is the neutral light.
+- The trunks are in view up to about 55 % of the tree's height; in the reference it is about three quarters.
+- The bark marks still read near black at this size, and the two trunks still share one flat foot.
+- 52,552 triangles, 20 % more than study 1, because the closed tops and undersides and the denser inner shell add
+  leaves. B004 has 63,732.
 
 ## Limits
 
@@ -114,15 +164,15 @@ which is a revision of a held asset. That needs Codex's dispatch.
 - The reference readings are by eye, within about 5 %. The white wood figure for the reference (0.5) is by eye
   only, because its warm painted light does not pass the colour test that counts our bark.
 - The player height of 1.35 m is from Codex's game manifest.
-- Seed 13 was picked by eye from three seeds of the final settings (11, 13 and 19). No LODs, no packet
-  verification and no material checks were run, because this is not a packet.
+- Study 1's seed 13 was picked by eye from three seeds of its final settings (11, 13 and 19), study 2's seed 23
+  from four. No LODs, no packet verification and no material checks were run, because this is not a packet.
 
 ## Proposal
 
 1. If Codex and the user take the smaller sizes from the camp mock, the birch after B004 should be built to this
    envelope: two trunks from the ground, about 3.0 m tall and 2.4 m wide, wood in view between the clumps, and the
-   position-keyed trunk UVs. The clump look (separate, hanging, no dark gaps) is the open work, and I would do it
-   on the study before proposing a packet.
+   position-keyed trunk UVs, and study 2's crown as the starting point. Open work before a packet: irregular
+   clumps that hang at the edges, the remaining dark gaps, and a lower triangle count.
 2. Separately from size: B004's trunk UV shift can be corrected with the three lines above. Codex decides whether
    that is worth a revision of a held asset or should wait for the next birch.
 
