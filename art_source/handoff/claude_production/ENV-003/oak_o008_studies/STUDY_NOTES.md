@@ -737,6 +737,28 @@ Reading:
   not fit C, so I doubt that a native frame looks like C. That is a reason to confirm the tone curve and not to
   assume it.
 
+Leaf-size against clump-size contrast in the oak box, by `../scripts/crown_detail_contrast.py` (each band as a
+share of the mean luma; the reference at 130 px per metre and our 1536 px frames at 97.5, so the bands cover the
+same size on screen):
+
+| Oak box | Leaf band | Clump band | Leaf over clump |
+|---|---|---|---|
+| Reference | 0.17 | 0.25 | 0.69 |
+| A, warm rig, crown study 2's paint | 0.24 | 0.23 | 1.07 |
+| A, warm rig, re-toned | 0.28 | 0.26 | 1.09 |
+| B, E020 numbers, crown study 2's paint | 0.20 | 0.20 | 1.01 |
+| B, E020 numbers, re-toned | 0.24 | 0.24 | 1.02 |
+| C, E020 numbers with the filmic curve, re-toned | 0.21 | 0.21 | 0.99 |
+
+- The flat ambient lowers the leaf-size contrast by about a sixth (0.24 to 0.20 with crown study 2's paint) and
+  does not bring it to the reference's 0.17. The ratio stays near 1.0 against 0.69, because the sun's shadow of
+  one leaf on the next is in every panel. This part of the "busy" reading is in the asset and in the sun's
+  shadows, not in the fill.
+- The tone curve raises the leaf-size contrast (0.20 to 0.24 under B). It darkens the base of every leaf more
+  than its tip. That is the number behind the opinion in the paint mock that each leaf now runs from a dark base
+  to a yellow tip. A crown pass should reach the darker median by placing the light by height in the clump, and
+  not by this curve.
+
 Limits: this is not a Godot frame and was not compared with one. It rests on three assumptions (ambient colour,
 occlusion strength, tone curve), a mock ground and stand-in figures. Its use is to bring my review renders nearer
 to what Codex sees, so that paint is not tuned against the wrong light. It needs one calibration against the

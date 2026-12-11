@@ -66,6 +66,10 @@ Accepted as written:
 - With the paint unchanged (crown study 2's oak paint, P005's pine paint) the medians under the E020 numbers with
   no tone curve are 167 against 103 for the oak and 109 against 59 for the pine. The re-toned pine's hue is 144
   degrees against the reference's 146; with P005's paint it is 114.
+- Not closed by the rig: leaf-size against clump-size contrast in the oak box is 1.0 under every rig against the
+  reference's 0.69 (leaf band 0.20 to 0.28 against 0.17). The sun's shadow of one leaf on the next is part of
+  it. A tone curve on the paint raises it (0.20 to 0.24), so the next oak crown should get its darker median from
+  paint placed by height in the clump, not from a curve.
 - Request to Codex, text only, no media export: (1) the ambient colour of the native scene; (2) the tone mapper's
   mode, white and exposure; (3) what the 0.4 of the occlusion is; (4) two colour readings as hex from a native
   frame at a spot of known albedo, one in the sun and one in shadow, for example on the tent canvas or the birch
