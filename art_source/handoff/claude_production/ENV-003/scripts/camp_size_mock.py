@@ -14,6 +14,9 @@ single-trunk birch as both, or pass only birch for a tree that has both trunks i
 MOCK_YAW_BIRCH of 18.4 turns +X onto the camera's right axis).
 
 Optional: MOCK_YAW_TENT, MOCK_YAW_BENCH, MOCK_YAW_ROCK and MOCK_YAW_BIRCH turn that kind by so many degrees.
+MOCK_LIGHT=warm swaps the neutral rig for a warm one (a warm, wider sun, a green-yellow fill, a patchy grass and a
+lighter sand), tuned in Blender against the reference's lit and shaded ground. It is a light study for the notes,
+not a Godot setting. The default (neutral) is the rig of the other render scripts.
 
 What this is not: a game scene, a lighting study or an asset. The ground is two flat colours, the three people are
 plain stand-in figures (a cylinder and a ball, no likeness), and nothing here was run in Godot.
@@ -101,15 +104,29 @@ sc.render.resolution_y = round(RES_X * REF_H / REF_W)
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "None"
 
-world = bpy.data.worlds.new("neutral")
+WARM = os.environ.get("MOCK_LIGHT", "neutral") == "warm"
+
+
+def envf(name, default):
+    return [float(v) for v in os.environ.get(name, default).split(",")]
+
+
+# sun colour and energy, sun angle (softness), fill colour and strength, grass dark and light, sand
+SUN_COL, SUN_E = envf("MOCK_SUN", "1.0,0.86,0.62,3.4" if WARM else "1.0,0.98,0.95,2.4")[:3], envf("MOCK_SUN", "1.0,0.86,0.62,3.4" if WARM else "1.0,0.98,0.95,2.4")[3]
+SUN_ANGLE = envf("MOCK_SUN_ANGLE", "10" if WARM else "4")[0]
+FILL = envf("MOCK_FILL", "0.50,0.55,0.40,0.60" if WARM else "0.42,0.44,0.47,0.55")
+GRASS_A = envf("MOCK_GRASS_A", "0.17,0.22,0.05" if WARM else "0.19,0.30,0.045")
+GRASS_B = envf("MOCK_GRASS_B", "0.50,0.50,0.11" if WARM else "0.19,0.30,0.045")
+SAND = envf("MOCK_SAND", "0.80,0.62,0.36" if WARM else "0.62,0.46,0.25")
+world = bpy.data.worlds.new("warm" if WARM else "neutral")
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = (0.42, 0.44, 0.47, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = 0.55
+world.node_tree.nodes["Background"].inputs[0].default_value = (FILL[0], FILL[1], FILL[2], 1)
+world.node_tree.nodes["Background"].inputs[1].default_value = FILL[3]
 sc.world = world
 sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-sun.data.energy = 2.4
-sun.data.angle = math.radians(4)
-sun.data.color = (1.0, 0.98, 0.95)
+sun.data.energy = SUN_E
+sun.data.angle = math.radians(SUN_ANGLE)
+sun.data.color = SUN_COL
 sun.rotation_euler = (math.radians(42), 0, math.radians(-35))
 sc.collection.objects.link(sun)
 
@@ -122,14 +139,34 @@ def flat(name, colour):
     return m
 
 
+def patchy(name, dark, light):
+    """Two greens mixed by a soft noise, so the grass has lighter and darker patches as the reference's does."""
+    m = flat(name, (*dark, 1))
+    nt = m.node_tree
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.45
+    nz.inputs["Detail"].default_value = 2.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.38
+    ramp.color_ramp.elements[0].color = (*dark, 1)
+    ramp.color_ramp.elements[1].position = 0.62
+    ramp.color_ramp.elements[1].color = (*light, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    return m
+
+
 bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, 0))
-bpy.context.active_object.data.materials.append(flat("grass", (0.19, 0.30, 0.045, 1)))
+bpy.context.active_object.data.materials.append(patchy("grass", GRASS_A, GRASS_B) if GRASS_A != GRASS_B
+                                                else flat("grass", (*GRASS_A, 1)))
 pts = [ground(x, y) + Vector((0, 0, 0.004)) for x, y in YARD]
 me = bpy.data.meshes.new("yard")
 me.from_pydata([tuple(p) for p in pts], [], [tuple(range(len(pts)))[::-1]])
 yard = bpy.data.objects.new("yard", me)
 sc.collection.objects.link(yard)
-me.materials.append(flat("sand", (0.62, 0.46, 0.25, 1)))
+me.materials.append(flat("sand", (*SAND, 1)))
 
 for px, py, h, colour in PEOPLE:
     base = ground(px, py)

@@ -23,6 +23,27 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 to ENV-007 / Fable / EVIDENCE (camp light mock: the camp mock under a warm rig, 11 Dec about 04:00 UTC; not requested by Codex)**
+- Same standing as the entries below: evidence outside Codex's queue, no asset, nothing stored but one sheet, one
+  note subsection and one sheet script; `camp_size_mock.py` gains an optional `MOCK_LIGHT=warm`. Codex's tip was
+  still `0c1cb0c` at 03:57 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/oak_o008_studies/camp_light_mock.png`, a subsection in that
+  folder's `STUDY_NOTES.md`, `ENV-003/scripts/camp_light_mock_sheet.py`.
+- Why: the user asked whether the soft look comes down to light and post-processing. This separates light from
+  assets in Blender: the same frame under the neutral review rig and under a warm rig tuned against the
+  reference's lit and shaded ground.
+- Ground, reference / neutral / warm: sand in the sun `#FBD796` / `#BDA67E` / `#F5D28E`; sand in shadow `#9A8360`
+  / `#6B5D46` / `#8E7F52`; shadow over sun 0.61 / 0.56 / 0.60; light grass `#C3B952` / `#738B40` / `#ADAA4D`.
+- Crowns in that light (luma at the median, reference / neutral / warm): oak 103 / 127 / 149; pine 59 / 84 / 94.
+  The pine's lightest tenth is 156 / 117 / 131.
+- Reading: light and ground colour move the frame a long way, and that part is Codex's side in Godot. They do not
+  close the crowns. The oak's paint has too much light area (bright yellow should be about the top tenth over a
+  mid green), and a warm sun widens that gap. The pine's body is too light and too flat (the reference is a deep
+  blue-green with light tips).
+- For Codex: the transferable targets are the ground colours and a shadow depth of about 0.6 on the sand. The
+  rig's numbers are Cycles values, not Godot settings. Blender only, mock ground, stand-in figures, not tested in
+  Godot, no parity claim.
+
 **ENV-003 / Fable / EVIDENCE (birch clump study, study 2, 11 Dec about 03:55 UTC; not requested by Codex)**
 - Same standing as the entry below: evidence outside Codex's queue, no asset, no GLB or blend stored, no delivered
   asset changed. Codex's tip was still `0c1cb0c` at 03:51 UTC.

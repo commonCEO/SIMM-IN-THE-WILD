@@ -506,6 +506,60 @@ What I see in panel B (opinion, Blender only, neutral light):
 - The tent's canvas reads greyer than the reference's cream.
 - What the frame lacks and Fable does not own: paving, grass tufts, flowers, sticks, small stones, the light.
 
+### The same camp under a warm rig: `camp_light_mock.png` (11 December 2026, about 04:00 UTC)
+
+The user asked earlier whether the soft look comes down to light and post-processing. This sheet separates the two
+in Blender: panel B of the camp mock, once under the neutral review rig and once under a warm rig, with the ground
+colours measured against the same patches of the reference. `../scripts/camp_size_mock.py` with `MOCK_LIGHT=warm`,
+sheet by `../scripts/camp_light_mock_sheet.py`. Same scene, camera and assets in both panels.
+
+- Warm rig: sun colour (1.0, 0.86, 0.62) at 3.4 with a 10 degree disc (soft shadow edges), fill (0.50, 0.55, 0.40)
+  at 0.60, grass as two greens mixed by a soft noise, sand albedo (0.80, 0.62, 0.36). The sun's direction is
+  unchanged: it already threw shadows to the right as the reference does.
+- Neutral rig: sun (1.0, 0.98, 0.95) at 2.4 with a 4 degree disc, grey fill at 0.55, flat grass and sand.
+
+| Ground patch | Reference | Neutral rig | Warm rig |
+|---|---|---|---|
+| Sand in the sun | `#FBD796` | `#BDA67E` | `#F5D28E` |
+| Sand in shadow | `#9A8360` | `#6B5D46` | `#8E7F52` |
+| Sand, shadow over sun (luma) | 0.61 | 0.56 | 0.60 |
+| Grass, light patch | `#C3B952` | `#738B40` | `#ADAA4D` |
+| Grass in tree shadow | `#3F5429` | `#2F3D19` | `#37401A` |
+
+With the ground matched, the crowns can be compared in the same light. Luma (0 to 255) at the 10, 25, 50, 75 and
+90 % points of a box inside the crown (oak: reference pixels 70 to 400 by 200 to 400; pine: 1690 to 1890 by 200 to
+440):
+
+| Crown | 10 % | 25 % | 50 % | 75 % | 90 % |
+|---|---|---|---|---|---|
+| Oak, reference | 38 | 64 | 103 | 161 | 220 |
+| Oak study, neutral rig | 24 | 67 | 127 | 190 | 215 |
+| Oak study, warm rig | 29 | 76 | 149 | 213 | 238 |
+| Pine, reference | 28 | 38 | 59 | 102 | 156 |
+| Pine study, neutral rig | 28 | 49 | 84 | 106 | 117 |
+| Pine study, warm rig | 36 | 59 | 94 | 118 | 131 |
+
+Reading:
+
+- Light and ground colour do move the frame a long way. The warm rig brings the sand to within 3 % of the
+  reference in the sun and 5 % in shadow (luma), with the same shadow depth (0.60 against 0.61). That part of the
+  user's guess holds, and it is Codex's side in Godot.
+- It does not close the crowns, and for the oak it opens the gap. The reference's oak crown is a mid green mass
+  (`#577325` at the median) with bright yellow only in its top tenth. Ours is yellow-green through the middle
+  (`#768933` neutral, `#989D37` warm): 1.2 times as light as the reference at the median under the neutral rig and
+  1.45 times under the warm one. So the oak's paint has too much light area, and a warm sun makes it more so.
+- The pine is the other way round at the top. Its middle is 1.4 to 1.6 times as light as the reference's
+  (`#385E40` and `#436A3D` against `#224431`) and its lightest tenth is darker (117 and 131 against 156). The
+  reference pine is a deep blue-green with light tips; ours is a flatter mid green. This repeats the pine colour
+  study's finding in a second light.
+- The reference's grass in shadow is a deeper green than the warm rig's olive. My mock grass is two flat colours
+  and is not evidence about Codex's ground.
+
+Limits: a Blender study with a mock ground and stand-in figures. The rig's numbers are Cycles values and do not
+transfer to Godot as settings; what transfers is the target (the ground colours and the 0.6 shadow depth). The
+boxes are picked by eye. The oak and the pine in the frame are the scratch study trees, whose paint is BK001's and
+P005's.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -540,3 +594,9 @@ The birch moves up the list because its leaves are the weakest read at the small
 Added at about 03:45 UTC on 11 December: the birch now has its own proportion study in
 `../birch_b004_studies/`, built at 2.97 m with two trunks from the ground. Its notes also record a trunk UV defect
 in the held B004 and O008 that BK001 does not have.
+
+Added at about 04:00 UTC on 11 December, from the light mock: under a rig that matches the reference's ground, the
+oak crown's middle is 1.2 to 1.45 times as light as the reference's and the pine's middle 1.4 to 1.6 times. For
+the next oak crown pass that means less light area in the paint (bright yellow in about the top tenth, a mid green
+below it), and for the pine a deeper, bluer body with lighter tips. Both are paint changes that fit inside a crown
+pass and need no new geometry.
