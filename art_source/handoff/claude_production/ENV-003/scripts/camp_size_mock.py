@@ -2,12 +2,16 @@
 
   blender -b --factory-startup --python-exit-code 1 -P camp_size_mock.py -- <out.png> <res_x> <samples> <kind>=<glb>@<scale> ...
 
-Kinds: oak, pine, birch, tent, bench, rock, bush. Each kind is imported once and placed wherever the reference
+Kinds: oak, pine, birch, birch2, tent, bench, rock, bush. Each kind is imported once and placed wherever the reference
 shows one, at <scale> times the layout's own factor (the reference has smaller pines and bushes beside the main
 ones). The frame has the reference's aspect (2048 by 1270). The camera is orthographic at the close camera's pitch
 (35.7 degrees) and azimuth, and it is sized so that a 1.35 m player stands as tall in the frame as the player
 does in the reference (269 of 1270 pixel rows). Every position is the reference pixel where the object meets the
 ground, read by eye, mapped to the ground plane with that camera.
+
+The reference's birch has two trunks. birch stands at the left trunk and birch2 at the right one: pass the same
+single-trunk birch as both, or pass only birch for a tree that has both trunks itself (its second trunk on +X; a
+MOCK_YAW_BIRCH of 18.4 turns +X onto the camera's right axis).
 
 Optional: MOCK_YAW_TENT, MOCK_YAW_BENCH, MOCK_YAW_ROCK and MOCK_YAW_BIRCH turn that kind by so many degrees.
 
@@ -66,8 +70,8 @@ LAYOUT = [
     ("pine", 2080, 1173, 60, 1.75),     # the large pine on the right edge
     ("pine", 1333, 1200, 180, 0.65),    # small pine at the bottom centre
     ("pine", 407, 1347, 300, 0.80),     # small pine at the bottom left
-    ("birch", 1613, 1227, 0, 1.0),      # the reference's birch has two trunks
-    ("birch", 1673, 1220, 150, 0.95),
+    ("birch", 1613, 1227, 0, 1.0),      # the reference's birch has two trunks: left trunk
+    ("birch2", 1673, 1220, 150, 0.95),  # right trunk, only placed when a birch2 is given
     ("tent", 587, 587, 0, 1.0),
     ("bench", 1107, 527, 0, 1.0),
     ("rock", 1313, 680, 0, 1.0),

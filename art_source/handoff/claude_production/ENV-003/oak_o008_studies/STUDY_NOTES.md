@@ -444,6 +444,9 @@ How it is built:
 - Panel B: the sizes the reference implies beside the player. The oak is the trunk study's scratch tree at 0.68 and
   the pine is the pine proportion study's scratch tree at 1.0, because those two have the reference's proportions
   and the delivered trees do not at any scale. The other assets are the delivered GLBs at one factor each.
+  Updated at about 03:45 UTC: the birch in panel B is now the birch proportion study's scratch tree at 1.0, one
+  placement with both trunks (`../birch_b004_studies/STUDY_NOTES.md`). The first version of the sheet had B004 at
+  0.65 placed twice. Panel A is unchanged.
 - The white outlines are the reference's boxes for ten objects, read by eye. No pixel of the reference is on the
   sheet.
 - The ground is two flat colours and the three people are plain stand-in figures. The yard's outline is traced from
@@ -457,7 +460,7 @@ from `screen_extent.py`; the reference is the box read by eye.
 |---|---|---|---|---|
 | Oak BK001 | 2.98 by 3.55 | 2.06 by 1.80 | 1.45 and 1.97 | trunk study at 0.68 |
 | Pine P005 | 2.30 by 3.67 | 1.39 by 1.91 | 1.65 and 1.92 | proportion study at 1.0 |
-| Birch B004 | 2.26 by 3.42 | 1.81 by 2.11, two trunks under one crown | 1.25 and 1.62 | 0.65, placed twice |
+| Birch B004 | 2.26 by 3.42 | 1.81 by 2.11, two trunks under one crown | 1.25 and 1.62 | proportion study at 1.0 (first version: B004 at 0.65, placed twice) |
 | Tent T002 | 2.06 by 2.04 | 1.17 by 1.03 | 1.76 and 1.98 | 0.57 |
 | Workbench W004 | 1.14 by 1.01 | 0.90 by 0.77, with the things on it | 1.27 and 1.31 | 0.77 |
 | Rock R003 | 0.79 by 0.62 | 0.67 by 0.51 | 1.19 and 1.21 | 0.83 |
@@ -493,9 +496,10 @@ call; I record it because the trees' size and the framing are one question.
 What I see in panel B (opinion, Blender only, neutral light):
 
 - The oak, the workbench, the boulder and the bushes hold up at this size.
-- The birch does not. B004's leaves are small, and at 0.65 they read as speckle where the reference has about a
-  dozen chunky yellow-green clumps. Beside the trees' size this is the largest asset difference in the
-  frame.
+- The birch did not in the first version of the sheet. B004's leaves are small, and at 0.65 they read as speckle
+  where the reference has about a dozen chunky yellow-green clumps. With the birch proportion study in its place
+  (about 03:45 UTC) the two white trunks and a yellow crown are in the outline. Its crown still reads as two caps
+  where the reference has separate clumps; the birch study's notes list what is off.
 - The pine's fingers are blunter and flatter than the reference's, as the pine study's notes say.
 - The tent's canvas reads greyer than the reference's cream.
 - What the frame lacks and Fable does not own: paving, grass tufts, flowers, sticks, small stones, the light.
@@ -530,3 +534,7 @@ the reference's outline beside a 1.35 m player are about 0.69 for the oak, 0.60 
 in one native review frame with no new asset, with the camera closer than the script's zoom allows today. If the
 sizes are taken, the order I would propose for rebuilt assets is oak, pine, then birch, each to its new envelope.
 The birch moves up the list because its leaves are the weakest read at the smaller size.
+
+Added at about 03:45 UTC on 11 December: the birch now has its own proportion study in
+`../birch_b004_studies/`, built at 2.97 m with two trunks from the ground. Its notes also record a trunk UV defect
+in the held B004 and O008 that BK001 does not have.

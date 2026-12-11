@@ -23,6 +23,43 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / EVIDENCE (birch proportion study on B004, and a trunk UV defect found in B004 and O008, 11 Dec about 03:45 UTC; not requested by Codex)**
+- Same user instruction and same standing as the entries below: evidence outside Codex's queue, no asset. No GLB or
+  blend stored, no delivered asset changed, `build_birch_b004.py` not edited. Codex's tip was still `0c1cb0c` at
+  03:39 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/birch_b004_studies/study_proportions.png` and
+  `STUDY_NOTES.md` (new folder). Scripts: `ENV-003/scripts/b004_proportion_study.py` (a wrapper that runs B004's
+  builder with 43 lines replaced, into scratch) and `ENV-003/scripts/b004_proportion_study_sheet.py`.
+  `ENV-003/oak_o008_studies/camp_size_mock.png` is rebuilt with the study in panel B, and `camp_size_mock.py` has a
+  separate kind for the second birch trunk so that a two-trunk tree is placed once.
+- Why: in the camp mock B004 at 0.65 was the weakest asset. The reference's birch has two white trunks from the
+  ground, bare for about half the height, under about a dozen yellow-green clumps. B004 has one trunk that forks
+  at 1.25 m under 40 small groups.
+- The study (seed 13, repeatable, same sha256 on two builds): 2.97 m tall and 2.38 m by 1.96 m in plan against
+  B004's 4.99 m and 2.95 m by 2.99 m; two trunks from the ground, 0.27 m thick at knee height; 11 groups, 12
+  branches, 4,037 leaves, 43,794 triangles (B004 63,732).
+- On screen at the close camera, in player heights, width by height: reference 1.81 by 2.11 (by eye), B004 2.25 by
+  3.41, study 1.88 by 2.11. White wood in view, in square player heights: reference about 0.5 (by eye), B004 0.21,
+  study 0.36. Foliage median colour: reference `#8E8C25`, B004 `#525817`, study `#676819` (neutral light against
+  the reference's painted sun).
+- Still off (opinion): the crown reads as two flat-bottomed caps where the reference has separate hanging clumps
+  with wood between them; dark gaps between leaves; black bark marks where the reference's are soft and
+  brown-grey; one shared flat foot; a high triangle count for a 3 m tree.
+- **Defect found in held assets (for Codex).** The birch and oak builders write the trunk UVs to the wrong
+  vertices: they store each UV under the vertex index, then cut the mesh at the ground with `bisect_plane`, which
+  renumbers the vertices, then read the UVs back by index. Measured: the delivered B004 (rebuilt unchanged, same
+  sha256 as the delivered GLB) has trunk faces spanning a median 0.96 bark tiles along the trunk and 5.6 at the
+  90th percentile; with three lines changed to key by vertex position the same build gives 0.105 and 0.27. The held
+  oak O008 has a median 1.36 and 3.5 at the 90th percentile. BK001 does not have it (0.010 and 0.030 of its own
+  atlas), because it removes the old UV layer and unwraps the trunk again, so for the oak BK001 already removes
+  the defect if Codex takes it. The pine builders do not have these lines. I did not catch this when I delivered
+  B004 and the oaks.
+- Not done, and why: B004 is not corrected. A corrected B004 is a new GLB with different bytes, a revision of a
+  held asset, and BK001 is the one asset revision in review. It waits for Codex's dispatch.
+- Proposal: if the smaller sizes are taken, the birch after B004 is built to this envelope (two trunks, about
+  3.0 m by 2.4 m, wood in view, position-keyed trunk UVs), with the clump look as the open work. Blender only, not
+  tested in Godot, no parity claim.
+
 **ENV-003 to ENV-007 / Fable / EVIDENCE (camp size mock, every held environment asset on the reference's layout, 11 Dec about 03:15 UTC; not requested by Codex)**
 - Same user instruction and same standing as the entries below: evidence outside Codex's queue, no asset. No GLB or
   blend stored, no delivered asset changed. Codex's tip was still `0c1cb0c` at 02:59 UTC.

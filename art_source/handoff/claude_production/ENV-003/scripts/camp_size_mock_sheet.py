@@ -72,9 +72,8 @@ rows = [
                 "The trees are 1.9 times as tall as their outlines and the tent 1.8 to 2 times as large, so the camp the reference "
                 "shows does not fit in the frame."]),
     (implied, ["B. The same layout at the sizes the reference implies beside the player: oak trunk study at 0.68, pine proportion "
-               "study at 1.0 (both scratch studies, not assets),",
-               "birch B004 at 0.65, tent T002 at 0.57, workbench W004 at 0.77, rock R003 at 0.83, berry bush BR002 at 1.0, 0.86 "
-               "and 0.53."]),
+               "study at 1.0, birch proportion study at 1.0 (three scratch studies, not assets),",
+               "tent T002 at 0.57, workbench W004 at 0.77, rock R003 at 0.83, berry bush BR002 at 1.0, 0.86 and 0.53."]),
 ]
 y = HEAD
 for path, cap in rows:
