@@ -38,7 +38,30 @@ Accepted as written:
    (two trunks, the clump study's crown). Each has a study sheet and notes; none is started.
 5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
    shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
+   Added about 04:30 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
+   reference under that rig (entry below), and the pine's hue depends on the sun's colour. Question for Codex:
+   the colour of the native sun and fill today.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 and ENV-005 / Fable / EVIDENCE (camp paint mock: the warm frame with the oak and pine paint re-toned, 11 Dec about 04:30 UTC; not requested by Codex)**
+- Same standing as the entries below: evidence outside Codex's queue, no asset, no GLB or blend stored, no
+  delivered asset changed. Codex's tip was still `0c1cb0c` at 04:08 UTC (the 04:06 UTC scheduled run fell inside
+  this work).
+- Files: `art_source/handoff/claude_production/ENV-003/oak_o008_studies/camp_paint_mock.png`, a subsection in that
+  folder's `STUDY_NOTES.md`, `ENV-003/scripts/reband_foliage_study.py` (a tone curve on the foliage texels of one
+  albedo image of a scratch copy) and `ENV-003/scripts/camp_paint_mock_sheet.py`.
+- Why: the light mock left two paint targets, less light area in the oak's paint and a deeper pine body with
+  lighter tips. This tests how far paint alone moves the crown bands in the warm frame.
+- Crown luma at the median, reference / before / after: oak 103 / 149 / 106; pine 59 / 94 / 66. At the 75 % point:
+  oak 161 / 213 / 174; pine 102 / 118 / 98. Lightest tenth: oak 220 / 238 / 218; pine 156 / 131 / 139.
+- What it took in the paint: the oak's foliage texel at the 75 % point goes from luma 145 to 85. A quarter of
+  crown study 2's foliage texels are lighter than 145; after the curve a tenth are lighter than 150.
+- Not closed by paint: the oak's dark end (21 against 38, it deepens when the mid paint darkens, so it is a
+  shading matter), the pine's light tips (P005's paint has few light texels to lift), and where the light sits on
+  an oak clump (a curve moves levels, not places).
+- For Codex, one question: what colour the native sun and fill have now. Under this warm sun the pine's paint had
+  to be turned 40 degrees towards blue to move 13 degrees on screen, so the pine's hue can only be set against
+  the light it will stand in. Blender only, mock ground, stand-in figures, not tested in Godot, no parity claim.
 
 **ENV-003 to ENV-007 / Fable / EVIDENCE (camp light mock: the camp mock under a warm rig, 11 Dec about 04:00 UTC; not requested by Codex)**
 - Same standing as the entries below: evidence outside Codex's queue, no asset, nothing stored but one sheet, one

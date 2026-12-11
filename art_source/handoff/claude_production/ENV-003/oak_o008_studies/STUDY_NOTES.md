@@ -567,6 +567,81 @@ squashed 20 % in height, on the rebuilt trunk with BK001's bark method). The pin
 scratch tree with P005's paint. Both stand smaller in this frame than in their own study sheets, so a leaf covers
 fewer pixels here.
 
+### The warm frame with the oak and pine paint re-toned: `camp_paint_mock.png` (11 December 2026, about 04:30 UTC)
+
+The light mock ended with two paint targets: less light area in the oak crown's paint, and a deeper, bluer pine
+body with lighter tips. This sheet tests how far paint alone moves the crown bands under the warm rig, with the
+geometry and the light left as they are. `../scripts/reband_foliage_study.py` reads a scratch copy of a tree,
+passes the foliage texels of one albedo image through a tone curve and writes a second scratch copy.
+`../scripts/camp_paint_mock_sheet.py` stacks the warm frame before and after and prints the bands. No delivered
+asset is read in place or changed, and no GLB is stored.
+
+The curve is keyed on each texel's own luma (sRGB, 0 to 255). At each level it multiplies the texel's value by a
+gain, in linear light, and turns its hue by a number of degrees towards blue-green. Between the levels both are
+interpolated. The order of the texels by luma is kept (the script stops if a curve would change it). Foliage
+texels are those with a hue from 40 to 170 degrees and a saturation above 0.2; bark and the atlas fill are left
+as they are.
+
+- Oak, image `oak_study_albedo` (95.4 % of its texels are foliage): levels 0, 30, 76, 149, 213, 238, 255; gains
+  1.0, 1.0, 0.74, 0.33, 0.44, 0.88, 1.0; hue turns 0, 0, 8, 20, 15, 5, 0 degrees.
+- Pine, image `pine_p005_albedo` (71.7 %): levels 0, 36, 59, 94, 118, 131, 170, 255; gains 0.75, 0.70, 0.29, 0.23,
+  0.62, 1.6, 1.8, 1.2; hue turns 40, 40, 40, 40, 30, -5, -14, -14 degrees.
+
+The gains come from three passes. The first took the ratio of the reference's band to ours at each level of the
+warm frame. The second and third corrected it from the frame rendered with the result. Two runs of each final
+pass write the same file (sha256 `f51745c4a04c9a16de6d...` for the oak copy, `ce287844eb8fd4074d83...` for the
+pine copy).
+
+Crown bands in the rendered frame, same boxes and points as in the light mock (luma, 0 to 255):
+
+| Crown | 10 % | 25 % | 50 % | 75 % | 90 % | Colour at 50 % |
+|---|---|---|---|---|---|---|
+| Oak, reference | 38 | 64 | 103 | 161 | 220 | `#577325` |
+| Oak study, warm rig | 29 | 76 | 149 | 213 | 238 | `#989D37` |
+| Oak study, warm rig, re-toned | 21 | 55 | 106 | 174 | 218 | `#5F7423` |
+| Pine, reference | 28 | 38 | 59 | 102 | 156 | `#224431` |
+| Pine study, warm rig | 36 | 59 | 94 | 118 | 131 | `#436A3D` |
+| Pine study, warm rig, re-toned | 17 | 37 | 66 | 98 | 139 | `#314833` |
+
+What the paint itself became (the foliage texels of the albedo image, sorted by luma, same points; the script
+prints these lines):
+
+| Paint | 10 % | 25 % | 50 % | 75 % | 90 % | Hue at 50 % |
+|---|---|---|---|---|---|---|
+| Oak, crown study 2's paint | 54 | 61 | 79 | 145 | 209 | 103 degrees |
+| Oak, re-toned | 49 | 54 | 64 | 85 | 150 | 112 degrees |
+| Pine, P005's paint | 41 | 50 | 69 | 93 | 113 | 155 degrees |
+| Pine, re-toned | 24 | 25 | 32 | 48 | 91 | 196 degrees |
+
+Reading:
+
+- Oak. Paint alone brings the crown's median to 106 against the reference's 103 (it was 149), the 75 % point to
+  174 against 161 (it was 213) and the lightest tenth to 218 against 220 (it was 238). The cost in the paint is
+  large: the texel at the 75 % point goes from luma 145 to 85 and the one at the 90 % point from 209 to 150. Put
+  as area, a quarter of crown study 2's foliage texels are lighter than 145, and after the curve a tenth are
+  lighter than 150. That is the size of "less light area" under this rig.
+- The oak's dark end moves the wrong way: 21 against the reference's 38 (it was 29). The dark pixels of a rendered
+  crown are mid paint in shadow, so darkening the mid paint deepens them. The reference's crown has shallower
+  gaps between its leaves than ours. That part is shading (fill light, a lighter inner shell, fewer deep gaps),
+  and this curve cannot reach it.
+- Pine. The median comes to 66 against 59 (it was 94) and the 75 % point to 98 against 102 (it was 118). The
+  lightest tenth rises only from 131 to 139 against 156, because P005's paint has few light texels to lift (its
+  90 % point is 113). Light tips would have to be painted in a pine pass; a gain cannot make them.
+- Pine hue depends on the light. On screen the median's hue moved from 112 to 125 degrees against the reference's
+  146. To get those 13 degrees the paint was turned by 40, to a teal near 196 degrees, because the warm sun
+  returns 0.62 of the blue it returns of the red. A pine painted to read right under this sun would read teal
+  under a neutral one. So the pine's hue can only be set once the colour of Godot's light is fixed.
+- By eye (opinion): in panel B the oak crowns read as a green mass with light tops, nearer to the reference's
+  oak than panel A's yellow-green, and the pines read deeper with lighter tips. Each oak leaf now runs from a
+  dark base to a yellow tip, which the reference does not show: its light sits on the top of a clump and its
+  shade below. A tone curve moves levels and cannot choose where on a clump the light sits. I saw no banding in
+  the frame at full size.
+
+Limits: a tone curve on scratch copies under one Blender rig. The gains are fitted to one box per tree in one
+frame, so they describe this frame and are not a paint recipe; what a crown pass can use are the band tables. The
+boxes are picked by eye. The birch is not part of this sheet. The frame, trees, ground and figures are the light
+mock's, with the same limits. Not tested in Godot.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -607,3 +682,12 @@ oak crown's middle is 1.2 to 1.45 times as light as the reference's and the pine
 the next oak crown pass that means less light area than crown study 2's paint has (bright yellow in about the top
 tenth, a mid green below it), and for the pine a deeper, bluer body with lighter tips. Both are paint changes that fit inside a crown
 pass and need no new geometry.
+
+Added at about 04:30 UTC on 11 December, from the paint mock: a tone curve on the paint alone brings the oak
+crown's median to 106 against the reference's 103 and the pine's to 66 against 59 under the warm rig, so the band
+tables in that subsection can serve as paint targets for the next oak and pine passes. Two things it does not
+settle. The oak's light has to be placed by height in the clump, which is a paint layout step in the builder and
+not a curve. And the pine's hue has to wait for the colour of Godot's light: the same P005 paint reads at 133
+degrees under the neutral rig and at 112 under the warm one at the crown's median (`#385E40` and `#436A3D`). One
+question for Codex follows from that: what colour the native scene's sun and fill have now, so the next paint
+pass can be judged in a rig near it.
