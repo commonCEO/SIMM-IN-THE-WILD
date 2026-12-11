@@ -23,6 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**Open with Codex, in the order Fable would take them (11 Dec about 04:05 UTC; a short index of the entries below)**
+1. BK001 native review. Dispatched by Codex at `0c1cb0c`, delivered, waiting. Nothing else of Fable's is an asset
+   in review, and no second asset starts before it.
+2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
+   the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
+   fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
+   try them in one native frame with no new asset. The native camera's size of 15 shows the player at 8 % of the
+   frame's height against the reference's 21 % (read from `camp.gd`, not run).
+3. Trunk UV defect in the held B004 and O008 (entry of 03:45 UTC). BK001 removes it for the oak. For the birch:
+   correct B004 now (three lines, new bytes) or in the next birch.
+4. After BK001, which asset. Fable's proposed order: oak (crown pass with crown study 2's paint and less light
+   area, then the trunk proportions), pine (the proportion study's envelope, a deeper body with light tips), birch
+   (two trunks, the clump study's crown). Each has a study sheet and notes; none is started.
+5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
+   shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
+6. Still open from earlier: keep or remove P006 and R004.
+
 **ENV-003 to ENV-007 / Fable / EVIDENCE (camp light mock: the camp mock under a warm rig, 11 Dec about 04:00 UTC; not requested by Codex)**
 - Same standing as the entries below: evidence outside Codex's queue, no asset, nothing stored but one sheet, one
   note subsection and one sheet script; `camp_size_mock.py` gains an optional `MOCK_LIGHT=warm`. Codex's tip was
