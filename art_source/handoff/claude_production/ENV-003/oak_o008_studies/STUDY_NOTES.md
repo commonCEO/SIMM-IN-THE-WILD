@@ -550,8 +550,9 @@ Reading:
   1.45 times under the warm one. So the oak's paint has too much light area, and a warm sun makes it more so.
   The size of that figure depends on the crop: the whole-crown bands further up (neutral rig, close camera) put
   O008's 50 to 75 % band at 0.54 against the reference's 0.47, which is 1.15 times. The direction is the same in
-  both measures. Crown study 2's paint was not in this frame; its bands further up are close to O008's in the
-  upper half, so I expect the same reading for it and have not measured it under the warm rig.
+  both measures. The oak in this frame is the trunk study's tree, which carries crown study 2's foliage and
+  paint, so the figure is for study 2's paint. It agrees with study 2's own note that the yellow covers a little
+  too much of each dome (0.34 against 0.30 in the 25 to 50 % band).
 - The pine is the other way round at the top. Its middle is 1.4 to 1.6 times as light as the reference's
   (`#385E40` and `#436A3D` against `#224431`) and its lightest tenth is darker (117 and 131 against 156). The
   reference pine is a deep blue-green with light tips; ours is a flatter mid green. This repeats the pine colour
@@ -561,8 +562,10 @@ Reading:
 
 Limits: a Blender study with a mock ground and stand-in figures. The rig's numbers are Cycles values and do not
 transfer to Godot as settings; what transfers is the target (the ground colours and the 0.6 shadow depth). The
-boxes are picked by eye. The oak and the pine in the frame are the scratch study trees, whose paint is BK001's and
-P005's.
+boxes are picked by eye. The oak in the frame is the trunk study's scratch tree (crown study 2's foliage and paint,
+squashed 20 % in height, on the rebuilt trunk with BK001's bark method). The pine is the proportion study's
+scratch tree with P005's paint. Both stand smaller in this frame than in their own study sheets, so a leaf covers
+fewer pixels here.
 
 ## Proposal (nothing here is started)
 
@@ -601,6 +604,6 @@ in the held B004 and O008 that BK001 does not have.
 
 Added at about 04:00 UTC on 11 December, from the light mock: under a rig that matches the reference's ground, the
 oak crown's middle is 1.2 to 1.45 times as light as the reference's and the pine's middle 1.4 to 1.6 times. For
-the next oak crown pass that means less light area in the paint (bright yellow in about the top tenth, a mid green
-below it), and for the pine a deeper, bluer body with lighter tips. Both are paint changes that fit inside a crown
+the next oak crown pass that means less light area than crown study 2's paint has (bright yellow in about the top
+tenth, a mid green below it), and for the pine a deeper, bluer body with lighter tips. Both are paint changes that fit inside a crown
 pass and need no new geometry.
