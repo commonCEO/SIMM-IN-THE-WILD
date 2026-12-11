@@ -391,7 +391,8 @@ Reading:
   still 28 % too tall (2.30 player heights against 1.80). The trunk study at 0.68 has both: 2.05 wide and 1.84
   tall against 2.06 and 1.80. P005 at 0.60 has the crown width, is 15 % too tall (2.19 against 1.91), and its
   trunk is then about half as thick as the reference's (0.11 against 0.21).
-- The props, from their bounds only and not rendered with the figure, so rougher: berry bush about 1.05 times the
+- (Superseded later the same day by the table under `camp_size_mock.png` below.) The props, from their bounds
+  only and not rendered with the figure, so rougher: berry bush about 1.05 times the
   reference's size beside the player, rock about 1.2, workbench 1.1 to 1.3, tent 1.5 to 1.7. The trees are the
   large gap.
 - P001's notes named the pine's size once, as about 1.4 times the reference pine's height at the workbench's
@@ -421,6 +422,84 @@ What it means (opinion): beside the characters, our oak and pine are 1.85 and 1.
 reference's and 1.44 and 1.65 times as wide. That is larger than any difference in leaf, bark or paint that I have
 measured on these trees, and it is an envelope question, which belongs to Codex and the user.
 
+### The whole camp at both sizes: `camp_size_mock.png` (11 December 2026, about 03:15 UTC)
+
+The size check above covers two trees. This sheet puts every held environment asset on the reference's layout in
+one frame, at two sizes. Evidence only: one sheet, this note and three scripts. No GLB or blend is stored and no
+delivered asset is changed. Not tested in Godot. No parity claim.
+
+Scripts: `../scripts/camp_size_mock.py` (the render), `../scripts/camp_size_mock_sheet.py` (the sheet) and
+`../../ENV-005/scripts/screen_extent.py` (a GLB's size on screen from its vertices, with no render).
+
+How it is built:
+
+- The frame has the reference's aspect, 2048 by 1270. The camera is orthographic at the close camera's pitch and
+  azimuth. It is sized so that a 1.35 m stand-in player is 269 of 1270 rows tall, as the reference's player is.
+  That makes the frame 9.65 m wide and 5.99 m tall on screen, 212 reference pixels to the metre.
+- Each object stands where the reference shows one. The position is the pixel where the object meets the ground,
+  read by eye and mapped to the ground plane with that camera. There are 20 placements: six oaks, six pines, the
+  birch as two trunks, the tent, the workbench, the boulder and three berry bushes. The smaller pines and bushes of
+  the reference are the same asset at a smaller factor in both panels.
+- Panel A: every asset as delivered, at 1.0 (BK001, P005, B004, T002, W004, R003, BR002).
+- Panel B: the sizes the reference implies beside the player. The oak is the trunk study's scratch tree at 0.68 and
+  the pine is the pine proportion study's scratch tree at 1.0, because those two have the reference's proportions
+  and the delivered trees do not at any scale. The other assets are the delivered GLBs at one factor each.
+- The white outlines are the reference's boxes for ten objects, read by eye. No pixel of the reference is on the
+  sheet.
+- The ground is two flat colours and the three people are plain stand-in figures. The yard's outline is traced from
+  the reference; its shape on the ground is not meaningful, because the reference draws the ground from a steeper
+  angle than the objects (above).
+
+Size on screen at the close camera, in player heights, width by height. Ours is the extent of the GLB's vertices
+from `screen_extent.py`; the reference is the box read by eye.
+
+| Asset | Ours as delivered | Reference | Ours over reference, width and height | Panel B uses |
+|---|---|---|---|---|
+| Oak BK001 | 2.98 by 3.55 | 2.06 by 1.80 | 1.45 and 1.97 | trunk study at 0.68 |
+| Pine P005 | 2.30 by 3.67 | 1.39 by 1.91 | 1.65 and 1.92 | proportion study at 1.0 |
+| Birch B004 | 2.26 by 3.42 | 1.81 by 2.11, two trunks under one crown | 1.25 and 1.62 | 0.65, placed twice |
+| Tent T002 | 2.06 by 2.04 | 1.17 by 1.03 | 1.76 and 1.98 | 0.57 |
+| Workbench W004 | 1.14 by 1.01 | 0.90 by 0.77, with the things on it | 1.27 and 1.31 | 0.77 |
+| Rock R003 | 0.79 by 0.62 | 0.67 by 0.51 | 1.19 and 1.21 | 0.83 |
+| Berry bush BR002 | 0.66 by 0.68 | 0.68 by 0.68 and 0.58 by 0.57 | 0.97 to 1.13 and 1.00 to 1.19 | 1.0, 0.86 and 0.53 |
+
+- The oak's 3.55 is taller than the 3.33 in the table further up. The extent takes every vertex, with the roots
+  nearest the camera and the back of the crown. The measure reads the crown's top and the trunk's foot from the
+  render, which is how the reference's 1.80 was read, so 1.85 stays the fairer figure for the oak's height.
+- The reference boxes in pixels: birch 486 by 567, tent 315 by 277, workbench 242 by 207, boulder 179 by 138,
+  bushes 184 by 184 and 157 by 153. These replace the rougher prop figures in the bullet further up, which came
+  from bounds only. The tent's factor there was too low.
+- A width depends on how the object is turned. The tent and the workbench happen to face the camera at yaw 0 much
+  as the reference's do.
+
+Reading:
+
+- The error grows with the object. The bush and the rock are within 20 % of the reference's size beside the
+  player, the workbench is 1.3 times, the tent 1.8 to 2 times and the trees 1.5 to 2 times.
+- So one factor for everything does not fix it, and neither do larger characters. With the characters 1.9 times
+  larger the trees would fit, and the bush and the rock would be 0.5 to 0.65 of the reference's size.
+- Panel A: at the delivered sizes the reference's layout does not fit in the reference's frame. The left oak's
+  crown covers the tent's corner and reaches the top of the frame, and two pines and the birch cover the right
+  half of the yard.
+- Panel B: each object sits in its outline. The tent at 0.57 has its outline's width and is 13 % taller.
+
+The native camera, from reading `godot/scripts/camp.gd` on Codex's branch (read, not run and not changed): an
+orthographic follow camera at an offset of (0, 10, 12), which is 39.8 degrees down, with a size of 15 that the zoom
+keeps between 9 and 23. If that size is the frame's height, which is Godot's default, a 1.35 m figure is 1.23 m on
+screen and so 8 % of the frame's height at 15 and 14 % at the closest zoom. The reference's player is 21 % of the
+frame's height. A frame like the reference's would need a size of about 5.8. That is Codex's camera and Codex's
+call; I record it because the trees' size and the framing are one question.
+
+What I see in panel B (opinion, Blender only, neutral light):
+
+- The oak, the workbench, the boulder and the bushes hold up at this size.
+- The birch does not. B004's leaves are small, and at 0.65 they read as speckle where the reference has about a
+  dozen chunky yellow-green clumps. Beside the trees' size this is the largest asset difference in the
+  frame.
+- The pine's fingers are blunter and flatter than the reference's, as the pine study's notes say.
+- The tent's canvas reads greyer than the reference's cream.
+- What the frame lacks and Fable does not own: paving, grass tufts, flowers, sticks, small stones, the light.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -443,3 +522,11 @@ pine, and compare with the reference at the same framing. If the smaller size is
 passes should be built to the new envelopes and not scaled, for two reasons: the height for the width is wrong at
 any scale, and the sizes of leaf, clump, lobe and bark detail were chosen at the larger size and need a check at
 the smaller one.
+
+Added at about 03:15 UTC on 11 December, from the camp mock: the size question covers the birch, the tent and the
+workbench as well as the oak and the pine, and it is not one factor. Per asset, the factors that put each object in
+the reference's outline beside a 1.35 m player are about 0.69 for the oak, 0.60 for the pine, 0.65 for the birch,
+0.57 for the tent, 0.77 for the workbench and 0.83 for the rock, with the berry bush as it is. Codex can try these
+in one native review frame with no new asset, with the camera closer than the script's zoom allows today. If the
+sizes are taken, the order I would propose for rebuilt assets is oak, pine, then birch, each to its new envelope.
+The birch moves up the list because its leaves are the weakest read at the smaller size.

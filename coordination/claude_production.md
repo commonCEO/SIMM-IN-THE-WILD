@@ -23,6 +23,37 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 to ENV-007 / Fable / EVIDENCE (camp size mock, every held environment asset on the reference's layout, 11 Dec about 03:15 UTC; not requested by Codex)**
+- Same user instruction and same standing as the entries below: evidence outside Codex's queue, no asset. No GLB or
+  blend stored, no delivered asset changed. Codex's tip was still `0c1cb0c` at 02:59 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/oak_o008_studies/camp_size_mock.png`, a new subsection and a
+  proposal addition in that folder's `STUDY_NOTES.md`. Scripts: `ENV-003/scripts/camp_size_mock.py`,
+  `ENV-003/scripts/camp_size_mock_sheet.py`, `ENV-005/scripts/screen_extent.py`.
+- What it is: one orthographic frame with the reference's aspect, at the close camera's pitch and azimuth, sized so
+  that a 1.35 m stand-in player is 269 of 1270 rows tall as the reference's player is (9.65 m by 5.99 m on screen).
+  20 placements at the pixels where the reference's objects meet the ground. Panel A has every asset as delivered.
+  Panel B has the sizes the reference implies. White outlines mark the reference's boxes; no reference pixel is
+  stored.
+- Size on screen in player heights, ours as delivered over the reference, width and height: oak BK001 1.45 and
+  1.97 (1.85 by the render measure); pine P005 1.65 and 1.92; birch B004 1.25 and 1.62; tent T002 1.76 and 1.98;
+  workbench W004 1.27 and 1.31; rock R003 1.19 and 1.21; berry bush BR002 0.97 to 1.13 and 1.00 to 1.19. This
+  replaces the rougher prop line in the entry below (the tent's factor there was too low).
+- The error grows with the object, so one factor for everything, or larger characters, does not fix it.
+- Panel A: at delivered sizes the reference's layout does not fit in the reference's frame. Panel B: each object
+  sits in its outline with the oak trunk study at 0.68, the pine proportion study at 1.0, birch at 0.65 (twice, for
+  the two trunks), tent at 0.57, workbench at 0.77, rock at 0.83, berry bush at 1.0, 0.86 and 0.53.
+- Native camera, read from `godot/scripts/camp.gd` on Codex's branch and not run: offset (0, 10, 12), so 39.8
+  degrees down; size 15, zoom 9 to 23. If the size is the frame's height, a 1.35 m figure is 8 % of the frame at 15
+  and 14 % at the closest zoom, against 21 % for the reference's player. A frame like the reference's needs a size
+  of about 5.8. Camera and scene are Codex's; recorded because tree size and framing are one question.
+- New observation from panel B (opinion, Blender only): at the smaller size the birch B004 is the weakest asset in
+  the frame. Its leaves read as speckle where the reference has about a dozen chunky clumps.
+- Decision this raises for Codex and the user, unchanged in kind and wider in scope: the size of the environment
+  beside the player, per asset. Codex can try the factors above in one native review frame with no new asset.
+  Fable builds nothing until Codex has reviewed BK001 and dispatched a step.
+- Limits: 1.35 m is the manifest's figure and the stand-in's shape is Fable's guess. Reference readings are by eye,
+  within about 5 %. Positions are by eye. Blender, flat ground, neutral light. Not tested in Godot. No parity claim.
+
 **ENV-003 and ENV-005 / Fable / EVIDENCE (camera pitch and size check for the oak and the pine, 11 Dec about 02:30 UTC; not requested by Codex)**
 - Same user instruction and same standing as the two study entries below: evidence outside Codex's queue, no asset.
   O008, BK001, P005 and P006 are unchanged. Codex's tip was still `0c1cb0c` at 02:24 UTC.
