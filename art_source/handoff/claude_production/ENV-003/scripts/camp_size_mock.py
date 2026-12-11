@@ -22,6 +22,10 @@ ffe7bd, energy 1.45, rotation (-43, -40, 0), angular size 5.5; ambient energy 0.
 occlusion of radius 0.35), on the warm rig's mock ground. It is an approximation with assumptions, listed where the
 rig is built below, and it was not compared with a Godot frame. MOCK_AO=<radius>,<strength> and
 MOCK_TONEMAP=filmic|linear change two of them.
+MOCK_SHADOW_PROXY=<kind>,<kind>... tests one way of lighting foliage: the foliage mesh of those kinds casts no
+shadow, and a hull built here from that mesh (a voxel shell of MOCK_PROXY=<voxel size>,<shrink> metres, 0.06 and
+0.05 by default), which the camera does not see, casts the shadow in its place. Leaves then do not shade each
+other, and each clump still has a lit side and a shaded side. The hull exists only in this render.
 
 What this is not: a game scene, a lighting study or an asset. The ground is two flat colours, the three people are
 plain stand-in figures (a cylinder and a ball, no likeness), and nothing here was run in Godot.
@@ -211,11 +215,48 @@ for px, py, h, colour in PEOPLE:
     bpy.context.active_object.data.materials.append(pm)
     bpy.ops.object.shade_smooth()
 
+PROXY = [k for k in os.environ.get("MOCK_SHADOW_PROXY", "").split(",") if k]
+PROXY_VOXEL, PROXY_IN = envf("MOCK_PROXY", "0.06,0.05")
+
+
+def shadow_proxies(objs):
+    """For every foliage mesh: stop it casting shadows and return a shrunken voxel hull of it that only casts them."""
+    made = []
+    for o in objs:
+        if o.type != "MESH" or not any(m and "foliage" in m.name for m in o.data.materials):
+            continue
+        o.visible_shadow = False
+        hull = o.copy()
+        hull.data = o.data.copy()
+        hull.name = o.name + "_shadow_hull"
+        sc.collection.objects.link(hull)
+        md = hull.modifiers.new("voxel", "REMESH")
+        md.mode = "VOXEL"
+        md.voxel_size = PROXY_VOXEL
+        me = bpy.data.meshes.new_from_object(hull.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        hull.modifiers.clear()
+        hull.data = me
+        me.materials.clear()
+        for v in me.vertices:
+            v.co -= v.normal * PROXY_IN
+        hull.visible_camera = False
+        hull.visible_diffuse = False
+        hull.visible_glossy = False
+        hull.visible_transmission = False
+        hull.visible_shadow = True
+        print("PROXY %s: hull of %d triangles (voxel %.3f m, shrunk %.3f m)" % (
+            o.name, sum(len(f.vertices) - 2 for f in me.polygons), PROXY_VOXEL, PROXY_IN))
+        made.append(hull)
+    return made
+
+
 SRC = {}
 for kind, (path, _) in KINDS.items():
     before = set(sc.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     SRC[kind] = [o for o in sc.objects if o not in before]
+    if kind in PROXY:
+        SRC[kind] += shadow_proxies(SRC[kind])
     for o in SRC[kind]:
         o.hide_render = True
 for kind, px, py, yaw, factor in LAYOUT:

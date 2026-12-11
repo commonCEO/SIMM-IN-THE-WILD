@@ -759,6 +759,15 @@ same size on screen):
   to a yellow tip. A crown pass should reach the darker median by placing the light by height in the clump, and
   not by this curve.
 
+Checked and set aside: a shadow hull (`MOCK_SHADOW_PROXY` in the mock script). The foliage casts no shadow, and
+a voxel hull of the crown, shrunk by 0.05 m and unseen by the camera, casts it instead, so that leaves do not
+shade each other. Under B with crown study 2's paint at 1024 px the oak's leaf band went from 0.19 to 0.20 and its
+five band points moved by 4 levels at most. What shows through the gaps between the outer leaves lies inside the
+hull and stays in its shadow, so the gaps stay dark. A hull shrunk by 0.18 m turned itself inside out and shaded
+the whole crown; that run is not a result. The measure also shows where the remaining gap sits under B: the leaf
+band is 0.19 against the reference's 0.17, and the clump band 0.20 against 0.25. The reference's clumps differ
+more between their lit and shaded side than ours do under a flat ambient.
+
 Limits: this is not a Godot frame and was not compared with one. It rests on three assumptions (ambient colour,
 occlusion strength, tone curve), a mock ground and stand-in figures. Its use is to bring my review renders nearer
 to what Codex sees, so that paint is not tuned against the wrong light. It needs one calibration against the
