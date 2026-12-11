@@ -214,6 +214,8 @@ Three limits of the reference figures:
 - A bush stands in front of the left side of the reference's root flare. Its flare figure is a lower bound.
 - A height in the image is a foreshortened height. Our close camera looks down 35.7 degrees. I do not know the
   reference's pitch; if its camera is steeper, part of the height difference below is camera and not tree.
+  Closed later on 11 December, in "Camera pitch and scale check" below: the objects in the reference are drawn
+  from 35.7 degrees or lower, and no pitch brings BK001 to the reference's ratios.
 
 Close camera, 1000 px over 6.5 m. Lengths in waists (the waist itself in pixels):
 
@@ -293,6 +295,132 @@ What it would mean for the asset: the whole tree goes from 4.44 m to 3.41 m at t
 envelope is Codex's (E043 names it as the taller one), and the gameplay scale boards and any collider assumption
 follow from it. So this is a decision for Codex and the user and not a pass I can take on my own.
 
+## Camera pitch and scale check: `pitch_sweep.png` and `scale_check.png` (11 December 2026)
+
+The trunk study left one limit open: I did not know the reference's camera pitch, so part of the height difference
+could have been camera. This section closes it and adds a check of the trees' size against the reference's
+characters. Evidence only: two sheets, this note and the scripts. No GLB or blend is stored. O008, BK001 and P005
+are unchanged. Not tested in Godot. No parity claim.
+
+Scripts: `../../ENV-005/scripts/render_pitch_sweep.py` (the close camera's direction at any pitch, with an optional
+uniform scale and a plain stand-in figure), `../../ENV-005/scripts/pine_proportions.py` (the pine's version of the
+measure), `../scripts/scale_pitch_sheets.py` (both sheets).
+
+### The reference has no single camera pitch
+
+Three things in the picture give a pitch, if the picture is read as an orthographic view:
+
+| What | Reading on screen | Pitch it implies |
+|---|---|---|
+| Paving tiles in the clearing | about 0.9 as deep as wide (rows 76 to 80 px apart, columns about 83 px; the tiles are uneven) | 60 degrees or more, if the tiles are square |
+| Rim of the mug on the workbench | minor over major axis 0.44 to 0.55 | 26 to 33 degrees |
+| Workbench top, read as a right angle | its edges run at +18 and -23 degrees to the horizontal | about 22 degrees |
+
+The ground is drawn almost from above and the objects from a low three-quarter view. One 3D camera cannot give
+both. The objects agree with the close camera's 35.7 degrees to within the picture's own spread. A square paving
+grid under the close camera comes out 0.58 as deep as wide on screen, where the reference's is about 0.9. That is
+ground and camera, which are Codex's; I only record it.
+
+### No pitch explains the trees' height
+
+`pitch_sweep.png`: BK001 as delivered, the trunk study and P005, from the close camera's direction at 20, 28, 35.7,
+45, 55 and 65 degrees. Ratios to the crown's width, from `oak_proportions.py`:
+
+| | crown height | whole height | visible bole |
+|---|---|---|---|
+| Reference, left oak | 0.61 | 0.88 | 0.27 |
+| BK001 at 20 degrees | 0.75 | 1.17 | 0.42 |
+| BK001 at 28 degrees | 0.73 | 1.14 | 0.41 |
+| BK001 at 35.7 degrees | 0.74 | 1.12 | 0.38 |
+| BK001 at 45 degrees | 0.74 | 1.07 | 0.33 |
+| BK001 at 55 degrees | 0.82 | 1.00 | 0.17 |
+| BK001 at 65 degrees | 0.93 | 0.94 | 0.01 |
+| Trunk study at 20 degrees | 0.57 | 0.89 | 0.32 |
+| Trunk study at 28 degrees | 0.59 | 0.89 | 0.30 |
+| Trunk study at 35.7 degrees | 0.61 | 0.90 | 0.28 |
+| Trunk study at 45 degrees | 0.70 | 0.89 | 0.19 |
+
+- BK001's crown is never flatter than 0.73 of its width at any pitch. The reference's is 0.61. A steeper camera
+  shortens the trunk and makes the crown rounder; a lower one does the reverse. No pitch gives both.
+- The trunk study has the reference's three ratios at 35.7 degrees (0.61, 0.90, 0.28 against 0.61, 0.88, 0.27) and
+  stays within 0.05 of them from 20 to 35.7 degrees.
+- So the height difference measured in the trunk study is in the asset and not in the camera.
+- From 55 degrees up the crown hides most of the trunk and the trunk figures lose their footing. The study's rows
+  at 55 and 65 degrees are on the sheet and left out of this table for that reason.
+
+The pine's table is in `../../ENV-005/pine_p005_studies/STUDY_NOTES.md`. It says the same: P005's crown is 1.48
+times as tall as wide at the close camera against the reference's 1.13, and no pitch that still shows the trunk
+brings it there.
+
+### Size beside the characters
+
+Read by eye from enlargements of the reference with pixel rulers. A player height is the player's height on
+screen, hair top to boot soles.
+
+| In the reference | Pixels | Player heights |
+|---|---|---|
+| Player | 269 | 1.00 |
+| Woman with the watering can | about 300 | 1.12 |
+| Smith | 290 | 1.08 |
+| Left oak: crown width, whole height, waist | 555, 485, 102 | 2.06, 1.80, 0.38 |
+| Upper right oak: crown width, whole height, waist | about 480, about 370, 100 | 1.78, 1.38, 0.37 (the image's top edge may cut its crown) |
+| Right-hand pine: crown width, whole height, trunk width | 373, 513, 57 | 1.39, 1.91, 0.21 |
+| Workbench: corner to corner, top to foot | 241, 175 | 0.90, 0.65 |
+| Tent: width, height | 318, 277 | 1.18, 1.03 |
+| Mossy boulder: width | 175 | 0.65 |
+| Berry bush: width, height | 162, 145 | 0.60, 0.54 |
+
+Our side. Codex's game manifest gives the player a height of 1.35 m (`godot/assets/manifest.json` on Codex's
+branch, which I read and did not change). A plain 1.35 m stand-in figure, a cylinder with a ball for a head, is
+195 px tall at the close camera, where 1000 px is 6.5 m. In those player heights:
+
+| | Ours at authored size | Reference | Ours over reference |
+|---|---|---|---|
+| Oak crown width | 2.97 (580 px) | 2.06 | 1.44 |
+| Oak whole height | 3.33 (649 px) | 1.80 | 1.85 |
+| Oak waist | 0.52 (101 px) | 0.38 | 1.37 |
+| Pine crown width | 2.30 (448 px) | 1.39 | 1.65 |
+| Pine whole height | 3.67 (715 px) | 1.91 | 1.92 |
+| Pine trunk width where it leaves the crown | 0.19 (37 px) | 0.21 | 0.90 |
+
+Reading:
+
+- Beside a 1.35 m player, the reference's oak comes out at about 2.3 m tall and 2.8 m wide. BK001 is 4.44 m and
+  4.05 m. The reference's pine comes out at about 2.9 m tall and 1.8 m wide. P005 is 5.49 m and about 3.2 m.
+- Scaling alone does not finish it. BK001 at 0.69 of its size has the reference's crown width and waist and is
+  still 28 % too tall (2.30 player heights against 1.80). The trunk study at 0.68 has both: 2.05 wide and 1.84
+  tall against 2.06 and 1.80. P005 at 0.60 has the crown width, is 15 % too tall (2.19 against 1.91), and its
+  trunk is then about half as thick as the reference's (0.11 against 0.21).
+- The props, from their bounds only and not rendered with the figure, so rougher: berry bush about 1.05 times the
+  reference's size beside the player, rock about 1.2, workbench 1.1 to 1.3, tent 1.5 to 1.7. The trees are the
+  large gap.
+- P001's notes named the pine's size once, as about 1.4 times the reference pine's height at the workbench's
+  scale. The player gives a larger factor than the workbench did because our workbench is itself larger than the
+  reference's beside the player.
+
+`scale_check.png` shows it: every tile is drawn so that the player and the stand-in figure are the same height.
+Its right-hand column is the trunk study at 0.68 of its size and P005 at 0.60, each beside the figure.
+
+Limits:
+
+- 1.35 m is the manifest's figure. I have not seen the player's model or its height in the native scene, and the
+  stand-in's head is my guess (a ball with a radius 0.21 of the height). Codex has the real figure and can replace
+  the 195 px.
+- The reference figures are by eye, within about 5 %. The picture has some perspective: things lower in the frame
+  are drawn larger. The left oak stands between the woman and the player in depth, and the pine level with the
+  smith, so the comparison is at about the characters' depth.
+- The reference is not one projection (above). "The size the reference implies" holds for the close camera's
+  view of upright things.
+- Two of Codex's own native frames, measured by eye from the stored images: in the composition study of
+  26 November (`coordination/reviews/clearing-reference-composition-study.png`) the left oak is about 2.2 player
+  heights tall and the pine about 1.9. In the camp frame of 27 November (`fitted-simm-native-camp.png`, zoom 10)
+  the oak is about 3 player heights tall. Both used earlier tree assets. How the current native scene sizes the
+  trees I cannot see from here.
+
+What it means (opinion): beside the characters, our oak and pine are 1.85 and 1.92 times as tall as the
+reference's and 1.44 and 1.65 times as wide. That is larger than any difference in leaf, bark or paint that I have
+measured on these trees, and it is an envelope question, which belongs to Codex and the user.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -306,3 +434,12 @@ come down from 4.44 m to about 3.4 m at the same width. If yes, the trunk study 
 underside near 1.7 m, crown height times 0.80, fork at 1.05 m, girth 5 to 10 % up, and the base as one surface
 with toes in place of seven root shells. The crown would be rebuilt at the lower height, not squashed, and the bark
 builder's atlas would need its overlap removed for the one-shell trunk.
+
+Added later on 11 December, from the scale check: one decision sits above both steps, the size of the trees beside
+the player. The reference's oak comes out at about 2.3 m by 2.8 m and its pine at about 2.9 m by 1.8 m beside a
+1.35 m player, against 4.44 m by 4.05 m and 5.49 m by about 3.2 m as delivered. Codex can test this in the native
+scene with no new asset: scale the held trees in a review frame, about 0.69 for the oak and about 0.60 for the
+pine, and compare with the reference at the same framing. If the smaller size is taken, the next oak and pine
+passes should be built to the new envelopes and not scaled, for two reasons: the height for the width is wrong at
+any scale, and the sizes of leaf, clump, lobe and bark detail were chosen at the larger size and need a check at
+the smaller one.

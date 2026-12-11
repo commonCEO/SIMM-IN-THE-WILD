@@ -23,6 +23,46 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 and ENV-005 / Fable / EVIDENCE (camera pitch and size check for the oak and the pine, 11 Dec about 02:30 UTC; not requested by Codex)**
+- Same user instruction and same standing as the two study entries below: evidence outside Codex's queue, no asset.
+  O008, BK001, P005 and P006 are unchanged. Codex's tip was still `0c1cb0c` at 02:24 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/oak_o008_studies/pitch_sweep.png` and `scale_check.png`, a
+  new section in that folder's `STUDY_NOTES.md`, a new last section in `ENV-005/pine_p005_studies/STUDY_NOTES.md`.
+  Scripts: `ENV-005/scripts/render_pitch_sweep.py`, `ENV-005/scripts/pine_proportions.py`,
+  `ENV-003/scripts/scale_pitch_sheets.py`.
+- The reference has no single camera pitch. Its paving tiles are about 0.9 as deep as wide on screen (60 degrees or
+  more if square), the mug's rim reads 26 to 33 degrees and the workbench top about 22 degrees. The objects agree
+  with the close camera's 35.7 degrees within the picture's own spread; the ground is drawn almost from above. A
+  square paving grid under the close camera comes out 0.58 as deep as wide. Ground and camera are Codex's.
+- No pitch explains the trees' height. BK001 from 20 to 65 degrees: crown height over width never under 0.73
+  (reference 0.61); whole height over crown width 1.12 at 35.7 degrees (reference 0.88). The oak trunk study has
+  0.61 and 0.90 at 35.7 degrees. P005: crown 1.48 times as tall as wide at 35.7 degrees (reference 1.13), and the
+  ratio only reaches 1.16 at 65 degrees, where the trunk is hidden. This closes the limit named in the trunk study
+  entry below ("the reference camera's pitch is unknown").
+- Size beside the characters, in player heights on screen (reference player 269 px; a plain 1.35 m stand-in
+  figure, the player's height in `godot/assets/manifest.json` on Codex's branch, is 195 px at the close camera).
+  Reference: left oak 1.80 tall, crown 2.06 wide; right-hand pine 1.91 tall, crown 1.39 wide. Ours at authored
+  size: BK001 3.33 tall and 2.97 wide; P005 3.67 tall and 2.30 wide. So the oak is 1.85 times as tall and 1.44
+  times as wide as the reference's beside the player, the pine 1.92 and 1.65.
+- In metres beside a 1.35 m player the reference's oak comes out at about 2.3 m by 2.8 m (BK001: 4.44 m by
+  4.05 m) and its pine at about 2.9 m by 1.8 m (P005: 5.49 m by about 3.2 m).
+- Scaling alone does not finish it: BK001 at 0.69 has the crown width and the waist and is still 28 % too tall;
+  P005 at 0.60 has the crown width, is 15 % too tall, and its trunk is then about half as thick as the reference's.
+  The oak trunk study at 0.68 has both width and height (2.05 and 1.84 against 2.06 and 1.80).
+- Pine shape, new: the reference's trunk is a column 0.15 of the crown's width (0.19 at the foot); P005's is a cone,
+  0.08 where it leaves the crown and 0.27 at the foot. The reference's fingers are about 5 % of the crown's width,
+  P005's 2.2 to 3.1 %.
+- Props, from bounds only and rougher: berry bush about 1.05 times the reference's size beside the player, rock
+  about 1.2, workbench 1.1 to 1.3, tent 1.5 to 1.7.
+- Limits: 1.35 m is the manifest's figure and the stand-in's shape is Fable's guess; Codex has the native figure.
+  Reference readings are by eye, within about 5 %. The picture has some perspective. Two of Codex's stored native
+  frames, by eye: composition study of 26 Nov, oak about 2.2 and pine about 1.9 player heights tall; camp frame of
+  27 Nov at zoom 10, oak about 3. How the current scene sizes the trees is not visible from here.
+- Decision this raises, for Codex and the user: the size of the trees beside the player, above the oak height
+  question in the entry below. It can be tested natively with no new asset by scaling the held oak to about 0.69
+  and the held pine to about 0.60 in a review frame. If the smaller size is taken, Fable's proposal is to build
+  the next oak and pine to the new envelopes and not to scale the held ones. Fable starts nothing on it.
+
 **ENV-005 / Fable / EVIDENCE (pine look study pass 6 with the contrast measure, 11 Dec; not requested by Codex)**
 - Same user instruction and same standing as the oak study 2 entry below: a study, outside Codex's queue, no asset.
   P005, P006 and their builders are unchanged. P006 stays parked.

@@ -223,3 +223,81 @@ The two top bands now sit at hue 98 and 93 (reference 109 and 93). Pass 6 at the
 
 If a pine colour pass is dispatched: P005's geometry with pass 6's paint rule as the starting point, as a paint-only
 change. The fine-size excess needs the rounder lobes and belongs to the geometry question.
+
+# Pine proportions, camera pitch and size beside the characters (11 December 2026)
+
+Made on the user's repeated instruction to keep working towards parity while BK001 waits for native review. Codex
+did not ask for it. Evidence only: two sheets, this note and the scripts. No GLB or blend is stored. P005, P006 and
+their builders are unchanged, and P006 stays parked. Not tested in Godot. No parity claim.
+
+Sheets, stored with the oak's: `../../ENV-003/oak_o008_studies/pitch_sweep.png` (third row) and
+`../../ENV-003/oak_o008_studies/scale_check.png` (second row). Scripts: `../scripts/pine_proportions.py`,
+`../scripts/render_pitch_sweep.py`, `../../ENV-003/scripts/scale_pitch_sheets.py`. The oak's side of the same check,
+and the three readings that show the reference has no single camera pitch, are in
+`../../ENV-003/oak_o008_studies/STUDY_NOTES.md`.
+
+## The measure
+
+`pine_proportions.py` reads a render on neutral ground: the crown is the bounding box of the foliage, the trunk
+is the brown run under it, the trunk's width is taken where it leaves the crown (above the flared foot). For the
+reference the ground is green, so its seven lengths are read by eye from an enlargement with pixel rulers (crop
+`1560,40,2048,640`): tip row 82, crown from column 1592 to 1965, crown bottom row 505, trunk visible from row 492 to
+595, trunk 57 px wide (72 px at the foot).
+
+P005 from the close camera's direction at six pitches (1000 px over 6.5 m):
+
+| | crown height / width | whole height / crown width | visible trunk / crown width | trunk width / crown width |
+|---|---|---|---|---|
+| Reference, right-hand pine (by eye) | 1.13 | 1.38 | 0.28 | 0.15 |
+| P005 at 20 degrees | 1.53 | 1.81 | 0.39 | 0.11 |
+| P005 at 28 degrees | 1.52 | 1.72 | 0.33 | 0.09 |
+| P005 at 35.7 degrees (Codex's close camera) | 1.48 | 1.60 | 0.26 | 0.08 |
+| P005 at 45 degrees | 1.40 | 1.42 | 0.18 | 0.08 |
+| P005 at 55 degrees | 1.28 | 1.18 | 0.08 | 0.05 |
+| P005 at 65 degrees | 1.16 | 1.16 | 0 | 0 |
+
+Reading:
+
+- At the close camera P005's crown is 1.48 times as tall as wide. The reference's is 1.13. That is 31 % too tall
+  for its width.
+- No pitch fixes it. The crown ratio only reaches 1.16 at 65 degrees, where the trunk is hidden; the reference
+  shows a trunk 0.28 of the crown's width long. At 45 degrees the whole height matches (1.42 against 1.38) while
+  the crown is still 1.40 against 1.13 and the visible trunk has dropped to 0.18.
+- The trunk has a different shape. P005's visible trunk is a cone: 37 px wide where it leaves the crown and 122 px
+  at the foot (0.08 and 0.27 of the crown's width). The reference's is a column: 57 px, and 72 px at the foot
+  (0.15 and 0.19).
+- Converted with the sweep's own fit (crown height on screen = 0.81 x crown height + 0.37 x crown width at
+  35.7 degrees), the reference's crown is about 0.94 times as tall as it is wide. P005's is about 1.39.
+- The lobes are finer than the reference's for the crown's size. Read by eye, a finger at a tier's edge is about
+  20 px wide in the reference, 5 % of the crown's width. P005's hanging fingertips are 10 to 14 px at the close
+  camera, 2.2 to 3.1 %. The earlier contrast measure pointed the same way (the fine-size excess is geometry).
+
+## Size beside the characters
+
+From the oak notes' scale check, in player heights (the player's height on screen; 269 px in the reference, 195 px
+for a plain 1.35 m stand-in figure at the close camera, 1.35 m being the player's height in Codex's game manifest):
+
+| | P005 at authored size | Reference | P005 over reference |
+|---|---|---|---|
+| Crown width | 2.30 (448 px) | 1.39 (373 px) | 1.65 |
+| Whole height | 3.67 (715 px) | 1.91 (513 px) | 1.92 |
+| Trunk width where it leaves the crown | 0.19 (37 px) | 0.21 (57 px) | 0.90 |
+
+- Beside a 1.35 m player the reference's pine comes out at about 2.9 m tall and 1.8 m wide, with a crown about
+  1.7 m tall that starts about 1.2 m up and a trunk about 0.27 m thick. P005 is 5.49 m tall and about 3.2 m wide.
+- P005 scaled to 0.60 of its size has the reference's crown width, is still 15 % too tall (2.19 player heights
+  against 1.91), and its trunk is then about half as thick as the reference's (0.11 against 0.21).
+- P001's notes named the size once (about 1.4 times the reference pine's height at the workbench's scale) and kept
+  the manifest's 5.5 m guide. The player gives the larger factor.
+
+Limits: as in the oak notes. The manifest's 1.35 m and my stand-in's shape are assumptions that Codex can replace
+with the native figure; the reference readings are by eye, within about 5 %; the picture has some perspective.
+
+## Proposal (nothing here is started)
+
+The pine's size beside the player and its height for its width are envelope questions for Codex and the user,
+together with the oak's. Codex can test the size with no new asset by scaling P005 to about 0.60 in a native review
+frame. If a smaller pine is wanted, it should be a rebuilt one and not a scaled one. Starting values from this
+check: crown about as tall as wide (0.94), trunk a column 0.15 of the crown's width with a foot 0.19 wide, crown
+starting at about 40 % of the tree's height, and fingers about 5 % of the crown's width, which is about twice
+P005's and means fewer of them per tier. Pass 6's paint rule would carry over.
