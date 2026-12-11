@@ -1,0 +1,907 @@
+{
+ "packet": "ENV-007 GU001",
+ "files": {
+  "grass_tuft_gu001_a.glb": {
+   "file": "grass_tuft_gu001_a.glb",
+   "sha256": "513590de8428c91e528bf34e2c50a9f7b158a2fbd548a9d6f9ac64b6b8e458f8",
+   "bytes": 7916,
+   "generator": "Khronos glTF Blender I/O v3.5.30",
+   "absent": {
+    "cameras": true,
+    "skins": true,
+    "animations": true,
+    "images": true,
+    "textures": true,
+    "samplers": true,
+    "extensionsUsed": true,
+    "extensionsRequired": true,
+    "extras": true,
+    "extensions": true
+   },
+   "node": {
+    "name": "ENV007_GrassTuft_GU001_A",
+    "identity_and_only_node": true,
+    "mesh_name": "ENV007_GrassTuft_GU001_A"
+   },
+   "material": {
+    "name": "GU001_Grass",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.949999988079071,
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "keys": [
+     "doubleSided",
+     "name",
+     "pbrMetallicRoughness"
+    ],
+    "pbr_keys": [
+     "metallicFactor",
+     "roughnessFactor"
+    ]
+   },
+   "counts": {
+    "triangles": 96,
+    "vertices": 92,
+    "index_values": 288,
+    "index_component": "H",
+    "unused_vertices": 0,
+    "degenerate_triangles": 0,
+    "repeated_triangles": 0,
+    "vertices_sharing_a_position": 0,
+    "surface_cm2": 128.86
+   },
+   "normals": {
+    "length": [
+     0.999931,
+     1.000047
+    ],
+    "greatest_angle_from_recomputed_deg": 0.0044,
+    "triangles_wound_against_normals": 0,
+    "pointing_down": 0,
+    "up_component": [
+     0.1122,
+     0.6387,
+     0.9981
+    ]
+   },
+   "tangents": {
+    "length": [
+     1.0,
+     1.0
+    ],
+    "greatest_dot_with_normal": 7.4e-05,
+    "w_values": [
+     1.0
+    ],
+    "greatest_angle_from_recomputed_deg": 2.92,
+    "uv_zero_area_triangles": 0,
+    "triangles_with_w_against_uv_handedness": 0
+   },
+   "blades": {
+    "count": 8,
+    "triangles_each": [
+     14,
+     14,
+     10,
+     10,
+     14,
+     10,
+     14,
+     10
+    ],
+    "each": [
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 0,
+      "levels": 4,
+      "tip_cm": [
+       -2.31,
+       9.37,
+       -4.22
+      ],
+      "value_factor": 1.0,
+      "tip_colour_srgb": "ABAA58"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 1,
+      "levels": 4,
+      "tip_cm": [
+       -7.09,
+       5.84,
+       -2.55
+      ],
+      "value_factor": 1.04,
+      "tip_colour_srgb": "9B9D4E"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 2,
+      "levels": 3,
+      "tip_cm": [
+       -5.64,
+       4.12,
+       3.23
+      ],
+      "value_factor": 0.95,
+      "tip_colour_srgb": "898D42"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 3,
+      "levels": 3,
+      "tip_cm": [
+       3.22,
+       5.66,
+       -3.33
+      ],
+      "value_factor": 1.02,
+      "tip_colour_srgb": "A2A252"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 4,
+      "levels": 4,
+      "tip_cm": [
+       5.76,
+       7.96,
+       2.58
+      ],
+      "value_factor": 0.97,
+      "tip_colour_srgb": "A2A252"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 5,
+      "levels": 3,
+      "tip_cm": [
+       6.74,
+       4.32,
+       -0.99
+      ],
+      "value_factor": 1.05,
+      "tip_colour_srgb": "8F9346"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 6,
+      "levels": 4,
+      "tip_cm": [
+       2.88,
+       5.46,
+       6.62
+      ],
+      "value_factor": 0.98,
+      "tip_colour_srgb": "939649"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 7,
+      "levels": 3,
+      "tip_cm": [
+       -2.11,
+       3.59,
+       4.88
+      ],
+      "value_factor": 1.03,
+      "tip_colour_srgb": "8E9245"
+     }
+    ]
+   },
+   "root_points_cm": [
+    [
+     -1.09,
+     0.01,
+     -0.35
+    ],
+    [
+     1.25,
+     0.01,
+     0.57
+    ]
+   ],
+   "uv": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "columns": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "convention": "blade i of n has u in i/n to (i+1)/n; v is 0 at the root and 1 at the tip"
+   },
+   "colour": {
+    "accessor": "float RGBA",
+    "alpha": [
+     1.0,
+     1.0
+    ],
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.40861,
+     0.4031,
+     0.09718
+    ],
+    "relative_luminance": [
+     0.1482,
+     0.2414,
+     0.3822
+    ],
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "ABAA58",
+    "mean_srgb_of_vertex_mean": "848C46",
+    "distinct_colours": 33,
+    "root_vertices_off_the_root_colour": 0,
+    "blades_getting_darker_upwards": 0
+   },
+   "bounds_m": {
+    "min": [
+     -0.07093,
+     0.0,
+     -0.04216
+    ],
+    "max": [
+     0.06739,
+     0.09373,
+     0.06615
+    ],
+    "size": [
+     0.13832,
+     0.09373,
+     0.10831
+    ]
+   },
+   "height_cm": 9.37,
+   "footprint_cm": {
+    "x": 13.83,
+    "z": 10.83,
+    "greatest_radius_from_pivot": 7.54
+   },
+   "re_export": {
+    "sha256": "513590de8428c91e528bf34e2c50a9f7b158a2fbd548a9d6f9ac64b6b8e458f8",
+    "identical": true
+   },
+   "result": "PASS",
+   "fails": []
+  },
+  "grass_tuft_gu001_b.glb": {
+   "file": "grass_tuft_gu001_b.glb",
+   "sha256": "389455f1610dd2239fec0e7e2aefbe4d5e456b0969851feed663e9b2d75fdaa9",
+   "bytes": 8184,
+   "generator": "Khronos glTF Blender I/O v3.5.30",
+   "absent": {
+    "cameras": true,
+    "skins": true,
+    "animations": true,
+    "images": true,
+    "textures": true,
+    "samplers": true,
+    "extensionsUsed": true,
+    "extensionsRequired": true,
+    "extras": true,
+    "extensions": true
+   },
+   "node": {
+    "name": "ENV007_GrassTuft_GU001_B",
+    "identity_and_only_node": true,
+    "mesh_name": "ENV007_GrassTuft_GU001_B"
+   },
+   "material": {
+    "name": "GU001_Grass",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.949999988079071,
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "keys": [
+     "doubleSided",
+     "name",
+     "pbrMetallicRoughness"
+    ],
+    "pbr_keys": [
+     "metallicFactor",
+     "roughnessFactor"
+    ]
+   },
+   "counts": {
+    "triangles": 98,
+    "vertices": 96,
+    "index_values": 294,
+    "index_component": "H",
+    "unused_vertices": 0,
+    "degenerate_triangles": 0,
+    "repeated_triangles": 0,
+    "vertices_sharing_a_position": 0,
+    "surface_cm2": 143.06
+   },
+   "normals": {
+    "length": [
+     0.999939,
+     1.000069
+    ],
+    "greatest_angle_from_recomputed_deg": 0.0041,
+    "triangles_wound_against_normals": 0,
+    "pointing_down": 0,
+    "up_component": [
+     0.1166,
+     0.7277,
+     0.9973
+    ]
+   },
+   "tangents": {
+    "length": [
+     1.0,
+     1.0
+    ],
+    "greatest_dot_with_normal": 5.8e-05,
+    "w_values": [
+     1.0
+    ],
+    "greatest_angle_from_recomputed_deg": 3.336,
+    "uv_zero_area_triangles": 0,
+    "triangles_with_w_against_uv_handedness": 0
+   },
+   "blades": {
+    "count": 9,
+    "triangles_each": [
+     10,
+     14,
+     10,
+     10,
+     14,
+     10,
+     10,
+     10,
+     10
+    ],
+    "each": [
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 0,
+      "levels": 3,
+      "tip_cm": [
+       -6.51,
+       4.44,
+       -3.15
+      ],
+      "value_factor": 1.0,
+      "tip_colour_srgb": "95974A"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 1,
+      "levels": 4,
+      "tip_cm": [
+       -8.34,
+       5.25,
+       1.09
+      ],
+      "value_factor": 1.04,
+      "tip_colour_srgb": "A3A453"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 2,
+      "levels": 3,
+      "tip_cm": [
+       -7.31,
+       4.67,
+       3.44
+      ],
+      "value_factor": 0.95,
+      "tip_colour_srgb": "898D42"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 3,
+      "levels": 3,
+      "tip_cm": [
+       -3.98,
+       3.49,
+       5.28
+      ],
+      "value_factor": 1.02,
+      "tip_colour_srgb": "8D9145"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 4,
+      "levels": 4,
+      "tip_cm": [
+       6.02,
+       5.61,
+       5.95
+      ],
+      "value_factor": 0.97,
+      "tip_colour_srgb": "A5A554"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 5,
+      "levels": 3,
+      "tip_cm": [
+       7.54,
+       4.55,
+       2.03
+      ],
+      "value_factor": 1.05,
+      "tip_colour_srgb": "9C9E4E"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 6,
+      "levels": 3,
+      "tip_cm": [
+       3.82,
+       3.8,
+       6.45
+      ],
+      "value_factor": 0.98,
+      "tip_colour_srgb": "8B8F43"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 7,
+      "levels": 3,
+      "tip_cm": [
+       2.08,
+       5.59,
+       -7.76
+      ],
+      "value_factor": 1.03,
+      "tip_colour_srgb": "9FA050"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 8,
+      "levels": 3,
+      "tip_cm": [
+       0.33,
+       6.59,
+       -4.2
+      ],
+      "value_factor": 0.96,
+      "tip_colour_srgb": "A1A152"
+     }
+    ]
+   },
+   "root_points_cm": [
+    [
+     -1.46,
+     0.03,
+     0.32
+    ],
+    [
+     1.36,
+     0.03,
+     0.87
+    ],
+    [
+     0.48,
+     0.03,
+     -1.55
+    ]
+   ],
+   "uv": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "columns": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "convention": "blade i of n has u in i/n to (i+1)/n; v is 0 at the root and 1 at the tip"
+   },
+   "colour": {
+    "accessor": "float RGBA",
+    "alpha": [
+     1.0,
+     1.0
+    ],
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.37861,
+     0.37595,
+     0.08949
+    ],
+    "relative_luminance": [
+     0.1482,
+     0.2396,
+     0.3558
+    ],
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "A5A554",
+    "mean_srgb_of_vertex_mean": "838C46",
+    "distinct_colours": 35,
+    "root_vertices_off_the_root_colour": 0,
+    "blades_getting_darker_upwards": 0
+   },
+   "bounds_m": {
+    "min": [
+     -0.08345,
+     0.0,
+     -0.0776
+    ],
+    "max": [
+     0.07535,
+     0.0659,
+     0.06448
+    ],
+    "size": [
+     0.1588,
+     0.0659,
+     0.14208
+    ]
+   },
+   "height_cm": 6.59,
+   "footprint_cm": {
+    "x": 15.88,
+    "z": 14.21,
+    "greatest_radius_from_pivot": 8.47
+   },
+   "re_export": {
+    "sha256": "389455f1610dd2239fec0e7e2aefbe4d5e456b0969851feed663e9b2d75fdaa9",
+    "identical": true
+   },
+   "result": "PASS",
+   "fails": []
+  },
+  "grass_tuft_gu001_c.glb": {
+   "file": "grass_tuft_gu001_c.glb",
+   "sha256": "5d8d093a51efbf12332a60897882ced0eb83095b47c85dee164f0534b92512b5",
+   "bytes": 8184,
+   "generator": "Khronos glTF Blender I/O v3.5.30",
+   "absent": {
+    "cameras": true,
+    "skins": true,
+    "animations": true,
+    "images": true,
+    "textures": true,
+    "samplers": true,
+    "extensionsUsed": true,
+    "extensionsRequired": true,
+    "extras": true,
+    "extensions": true
+   },
+   "node": {
+    "name": "ENV007_GrassTuft_GU001_C",
+    "identity_and_only_node": true,
+    "mesh_name": "ENV007_GrassTuft_GU001_C"
+   },
+   "material": {
+    "name": "GU001_Grass",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.949999988079071,
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "keys": [
+     "doubleSided",
+     "name",
+     "pbrMetallicRoughness"
+    ],
+    "pbr_keys": [
+     "metallicFactor",
+     "roughnessFactor"
+    ]
+   },
+   "counts": {
+    "triangles": 98,
+    "vertices": 96,
+    "index_values": 294,
+    "index_component": "H",
+    "unused_vertices": 0,
+    "degenerate_triangles": 0,
+    "repeated_triangles": 0,
+    "vertices_sharing_a_position": 0,
+    "surface_cm2": 141.47
+   },
+   "normals": {
+    "length": [
+     0.999924,
+     1.000064
+    ],
+    "greatest_angle_from_recomputed_deg": 0.0037,
+    "triangles_wound_against_normals": 0,
+    "pointing_down": 0,
+    "up_component": [
+     0.2994,
+     0.6846,
+     0.9982
+    ]
+   },
+   "tangents": {
+    "length": [
+     1.0,
+     1.0
+    ],
+    "greatest_dot_with_normal": 5.8e-05,
+    "w_values": [
+     1.0
+    ],
+    "greatest_angle_from_recomputed_deg": 3.134,
+    "uv_zero_area_triangles": 0,
+    "triangles_with_w_against_uv_handedness": 0
+   },
+   "blades": {
+    "count": 9,
+    "triangles_each": [
+     14,
+     14,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "each": [
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 0,
+      "levels": 4,
+      "tip_cm": [
+       3.97,
+       7.77,
+       -1.54
+      ],
+      "value_factor": 1.0,
+      "tip_colour_srgb": "A8A756"
+     },
+     {
+      "triangles": 14,
+      "vertices": 13,
+      "column": 1,
+      "levels": 4,
+      "tip_cm": [
+       1.95,
+       6.96,
+       -3.18
+      ],
+      "value_factor": 1.04,
+      "tip_colour_srgb": "9B9D4E"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 2,
+      "levels": 3,
+      "tip_cm": [
+       2.66,
+       5.12,
+       2.6
+      ],
+      "value_factor": 0.95,
+      "tip_colour_srgb": "898D42"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 3,
+      "levels": 3,
+      "tip_cm": [
+       -1.68,
+       6.41,
+       -4.48
+      ],
+      "value_factor": 1.02,
+      "tip_colour_srgb": "A2A252"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 4,
+      "levels": 3,
+      "tip_cm": [
+       -7.43,
+       4.24,
+       -0.76
+      ],
+      "value_factor": 0.97,
+      "tip_colour_srgb": "8A8E43"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 5,
+      "levels": 3,
+      "tip_cm": [
+       6.2,
+       5.23,
+       2.56
+      ],
+      "value_factor": 1.05,
+      "tip_colour_srgb": "A0A151"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 6,
+      "levels": 3,
+      "tip_cm": [
+       4.17,
+       4.82,
+       -1.49
+      ],
+      "value_factor": 0.98,
+      "tip_colour_srgb": "8B8F43"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 7,
+      "levels": 3,
+      "tip_cm": [
+       -4.27,
+       4.45,
+       3.1
+      ],
+      "value_factor": 1.03,
+      "tip_colour_srgb": "97994B"
+     },
+     {
+      "triangles": 10,
+      "vertices": 10,
+      "column": 8,
+      "levels": 3,
+      "tip_cm": [
+       3.07,
+       4.11,
+       5.68
+      ],
+      "value_factor": 0.96,
+      "tip_colour_srgb": "898D43"
+     }
+    ]
+   },
+   "root_points_cm": [
+    [
+     -3.25,
+     0.02,
+     -0.3
+    ],
+    [
+     -0.85,
+     0.03,
+     0.99
+    ]
+   ],
+   "uv": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "columns": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "convention": "blade i of n has u in i/n to (i+1)/n; v is 0 at the root and 1 at the tip"
+   },
+   "colour": {
+    "accessor": "float RGBA",
+    "alpha": [
+     1.0,
+     1.0
+    ],
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.39032,
+     0.38758,
+     0.09226
+    ],
+    "relative_luminance": [
+     0.1482,
+     0.2366,
+     0.3668
+    ],
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "A8A756",
+    "mean_srgb_of_vertex_mean": "828B45",
+    "distinct_colours": 34,
+    "root_vertices_off_the_root_colour": 0,
+    "blades_getting_darker_upwards": 0
+   },
+   "bounds_m": {
+    "min": [
+     -0.07429,
+     0.0,
+     -0.04481
+    ],
+    "max": [
+     0.06204,
+     0.07775,
+     0.05683
+    ],
+    "size": [
+     0.13633,
+     0.07775,
+     0.10164
+    ]
+   },
+   "height_cm": 7.77,
+   "footprint_cm": {
+    "x": 13.63,
+    "z": 10.16,
+    "greatest_radius_from_pivot": 7.47
+   },
+   "re_export": {
+    "sha256": "5d8d093a51efbf12332a60897882ced0eb83095b47c85dee164f0534b92512b5",
+    "identical": true
+   },
+   "result": "PASS",
+   "fails": []
+  }
+ },
+ "one_material_definition_in_all_three": true,
+ "triangles_total": 292,
+ "result": "PASS"
+}

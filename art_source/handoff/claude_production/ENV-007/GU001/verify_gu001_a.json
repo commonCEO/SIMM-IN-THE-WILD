@@ -1,0 +1,69 @@
+{
+ "glb": "grass_tuft_gu001_a.glb",
+ "sha256": "513590de8428c91e528bf34e2c50a9f7b158a2fbd548a9d6f9ac64b6b8e458f8",
+ "bytes": 7916,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV007_GrassTuft_GU001_A"
+ ],
+ "materials": [
+  "GU001_Grass"
+ ],
+ "textures_embedded": [],
+ "parts": {
+  "ENV007_GrassTuft_GU001_A": {
+   "triangles": 96,
+   "vertices": 92,
+   "materials": [
+    "GU001_Grass"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 96,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.0709,
+   -0.0662,
+   0.0
+  ],
+  "max": [
+   0.0674,
+   0.0422,
+   0.0937
+  ],
+  "size": [
+   0.1383,
+   0.1083,
+   0.0937
+  ]
+ },
+ "target_bounds_m": [
+  0.16,
+  0.1,
+  0.16
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.0709,
+   0.0674
+  ],
+  "y": [
+   0.0,
+   0.0937
+  ],
+  "z": [
+   -0.0422,
+   0.0662
+  ]
+ },
+ "material_pbr": {
+  "GU001_Grass": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.949999988079071
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

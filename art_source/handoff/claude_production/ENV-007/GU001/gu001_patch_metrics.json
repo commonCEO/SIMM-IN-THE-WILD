@@ -1,0 +1,44 @@
+{
+ "view": "35.7 degrees down, 212 px per metre, tufts cast no shadows",
+ "patch": {
+  "patch_m": 2.0,
+  "tufts_per_m2": 50.0,
+  "least_distance_m": 0.085,
+  "seed": 7,
+  "scale_range": [
+   0.75,
+   1.25
+  ],
+  "counts": {
+   "a": 61,
+   "b": 81,
+   "c": 58
+  },
+  "mean_scale": 1.0033
+ },
+ "ground_hidden_by_tufts": {
+  "mask_px": 45857.9,
+  "patch_px": 104906.7,
+  "share": 0.4371
+ },
+ "tuft_pixels_srgb": {
+  "e020": {
+   "pixels": 19084,
+   "mean": "A5A14A",
+   "darkest_tenth": "6C6D2F",
+   "lightest_tenth": "CBC15A"
+  },
+  "e020_turf": {
+   "pixels": 19084,
+   "mean": "A19F48",
+   "darkest_tenth": "5F662A",
+   "lightest_tenth": "C8C058"
+  },
+  "neutral": {
+   "pixels": 19084,
+   "mean": "969A52",
+   "darkest_tenth": "646934",
+   "lightest_tenth": "B8B964"
+  }
+ }
+}

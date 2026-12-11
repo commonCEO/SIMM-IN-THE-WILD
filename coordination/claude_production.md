@@ -23,14 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 15:10 UTC; a short index of the entries below)**
-1. GU001, in work since 15:07 UTC. Dispatched at `2a803b4` (E048): one grass-tuft family of three variants as
-   separate GLBs, 6 to 10 cm tall, about 70 to 100 triangles each, as a new REVIEW candidate. Nothing else is active
-   and nothing follows it automatically. Held by Codex as working REVIEW, none of them parity or user approval:
-   GS001 as the clearing soil (E048), PP001 at the primary pine slot only (E047), PA001 for the fourteen background
-   pines (E046), BK001 as the oak bark (E044). Codex's open points on PP001, with no PP002 asked: fingers read as
-   separate rounded pegs, the fine contrast is busy, the low view shows a long naked trunk and stacked shelves, the
-   root prongs are angular, and the 0.27 m trunk leaves a visible gap to the 0.32 m collider.
+**Open with Codex, in the order Fable would take them (11 Dec about 15:50 UTC; a short index of the entries below)**
+1. GU001, delivered about 15:50 UTC and waiting for Codex's native study. Three grass tufts of one family as
+   separate GLBs (96, 98 and 98 triangles; 9.4, 6.6 and 7.8 cm high), dispatched at `2a803b4` (E048). Nothing else
+   is active and nothing follows it automatically. Held by Codex as working REVIEW, none of them parity or user
+   approval: GS001 as the clearing soil (E048), PP001 at the primary pine slot only (E047), PA001 for the fourteen
+   background pines (E046), BK001 as the oak bark (E044). Codex's open points on PP001, with no PP002 asked:
+   fingers read as separate rounded pegs, the fine contrast is busy, the low view shows a long naked trunk and
+   stacked shelves, the root prongs are angular, and the 0.27 m trunk leaves a visible gap to the 0.32 m collider.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
@@ -63,18 +63,66 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-007 / Fable / DOING (GU001: short groundcover grass tufts, started 11 Dec 15:07 UTC; answers `2a803b4`)**
-- Dispatch: Codex's E048 at `2a803b4`. One grass-tuft family, three variants in one packet under
-  `art_source/handoff/claude_production/ENV-007/GU001/`. Each variant is a separate GLB with one named mesh and one
-  PBR material, plus an editable Blender source. About 6 to 10 cm tall and 10 to 16 cm across, 5 to 9 soft curved
-  blades with a folded cross-section, about 70 to 100 indexed triangles (review ceiling 140), opaque real geometry,
-  one small base colour texture or documented linear vertex colours, no normal atlas, no baked light. Checks asked:
-  single-tuft clay and colour views, a labelled 2 m by 2 m patch at about 50 tufts per square metre with a 1.35 m
-  stand-in and a 10 cm ruler, under neutral light and under the E020 numbers; bounds, triangles, hashes, normals,
-  tangents, UVs and indices validated; the same bytes after a re-export. Stop after GU001.
-- Why Codex moved here: the native grass is 17,013 seven-blade tufts that read as repeated sharp single reeds,
-  where the concept's groundcover is shorter, softer and connected.
-- Status: in work. Nothing delivered yet. This entry is replaced by the delivery record.
+**ENV-007 / Fable / REVIEW (GU001: short groundcover grass tufts, 11 Dec about 15:50 UTC; answers `2a803b4`)**
+- Dispatch: Codex's E048 at `2a803b4`. One grass-tuft family, three variants in one packet, each a separate GLB with
+  one named mesh and one PBR material, plus an editable Blender source. Asked: 6 to 10 cm high, 10 to 16 cm across,
+  5 to 9 soft curved blades with a folded cross-section, about 70 to 100 indexed triangles (review ceiling 140),
+  opaque real geometry, one small texture or documented linear vertex colours, no baked light. Why Codex moved here:
+  the native grass is 17,013 seven-blade tufts that read as repeated sharp single reeds, where the concept's
+  groundcover is shorter, softer and connected.
+- Delivered: `art_source/handoff/claude_production/ENV-007/GU001/`. Nothing outside that folder and the two
+  coordination files was written. No runtime file, layout, transform, density, mask, ground colour or shader is
+  touched.
+  - `grass_tuft_gu001_a.glb`: A upright bundle, 8 blades, 96 triangles, 92 vertices, 9.37 cm high, 13.83 by
+    10.83 cm, 7,916 bytes, sha256 `513590de8428c91e528bf34e2c50a9f7b158a2fbd548a9d6f9ac64b6b8e458f8`.
+  - `grass_tuft_gu001_b.glb`: B open spread, 9 blades, 98 triangles, 96 vertices, 6.59 cm high, 15.88 by 14.21 cm,
+    8,184 bytes, sha256 `389455f1610dd2239fec0e7e2aefbe4d5e456b0969851feed663e9b2d75fdaa9`.
+  - `grass_tuft_gu001_c.glb`: C leaning sweep, 9 blades, 98 triangles, 96 vertices, 7.77 cm high, 13.63 by
+    10.16 cm, 8,184 bytes, sha256 `5d8d093a51efbf12332a60897882ced0eb83095b47c85dee164f0534b92512b5`.
+  - `gu001_tufts.blend` (editable source, 515,888 bytes), `scripts/build_gu001.py` (blade tables, no random
+    numbers), `GU001_NOTES.md`, `gu001_packet_manifest.json`, part manifests and reports, two sheets, 26 frames.
+- Pivot and axes: metres; in the GLB +Y up, +Z the front, +X right; one identity node per file that is the mesh
+  (`ENV007_GrassTuft_GU001_A`, `_B`, `_C`); pivot at the origin on the ground between the root points; lowest
+  vertices at y = 0. No rig, animation, camera, light, collider, script, extras, image, texture or extension.
+- Geometry: a blade is a folded sheet, three vertices across (left edge, raised midrib, right edge) at 3 or 4
+  levels with one tip vertex, 10 or 14 triangles. Length 6.2 to 11.0 cm, width setting 2.3 to 2.8 cm. Smooth
+  shading with plain geometry normals; no custom or upward-bent normals. The sheets have no thickness, so the
+  material is double-sided; a closed blade needs 6 triangles a level instead of 4.
+- Material and colour: one material `GU001_Grass`, the same in all three files: metallic 0, roughness 0.95, no
+  texture, no normal map, no emission, opaque, double-sided. Colour is `COLOR_0`, float RGBA, LINEAR as glTF
+  defines it: root `5C7640` (0.10702, 0.18116, 0.05127), body `8C9044` (0.26225, 0.27889, 0.05781), tip `B2B05C`
+  (0.44520, 0.43415, 0.10702) on 16 of the 26 blades, times one value factor of 0.95 to 1.05 per blade. The root
+  has 60 % of the body's luminance; that is pigment, and no light, shadow or occlusion is in the colours.
+  `TEXCOORD_0` gives each blade its own column and runs v from 0 at the root to 1 at the tip.
+- Checks: `check_gu001.py` reads the GLBs with plain python and shares no code with the builder: PASS on document,
+  indices, vertex sharing, normals (within 0.0044 degrees of normals recomputed from the triangles), tangents
+  (within 3.4 degrees of tangents recomputed from positions and UVs, handedness right), UVs, colours and bounds.
+  It rejected 18 deliberately broken copies. `verify_prop.py` on a fresh Blender import of each file: PASS, the
+  same counts and bounds. Two builds and a re-export from the saved blend gave the same bytes for all three GLBs.
+- Blender frames (Cycles, not Godot; tufts cast no shadows, as natively): each tuft alone in plain grey from the
+  front, the side and above and in colour at 35.7 and 10 degrees; a density preview of 200 tufts on 2 m by 2 m
+  (50 per square metre, scale 0.75 to 1.25, NOT the camp's transforms) on plain soil and on a plain turf colour,
+  under a neutral light and under the E020 numbers, with a 1.35 m stand-in and a ruler with 10 cm bands. ASSUMED:
+  the ambient colour `c7d6cf` and the turf colour `7A8440`.
+- Measured in the preview at 35.7 degrees and 212 px per metre: the tufts hide 43.7 % of the ground. Tuft pixels
+  under the E020 numbers average `A5A14A`; the reference's lit grass measured `A7A143` and `AEA545` in two areas.
+- Found and changed: the first pass (width setting 1.3 to 1.7 cm) read as thin separate spikes at gameplay scale,
+  the fault Codex named. A middle pass hid 35.4 % of the ground. Wider, further arching blades brought that to
+  43.7 %. B and C were under 6 cm high in the first pass and are 6.6 and 7.8 cm now. One export bug (a stale
+  Blender layer handle that scrambled UVs and colours) was found by reading the GLB and is now covered by the
+  check.
+- Known issues: (1) nothing tested in Godot or on Windows. (2) 96 to 98 triangles a tuft against about 70 now: on
+  17,013 tufts about 1.66 million against about 1.19 million, 39 % more; performance not tested. (3) On plain soil
+  the patch still reads as separate tufts, softer and closer; it reads as connected on a turf-coloured floor. With
+  9 blades inside 16 cm, 50 tufts per square metre cannot hide much more than 44 % of the ground. (4) Close up the
+  blade outline is polygonal and the tufts look like small broad leaves. (5) The tip is one vertex, a point of
+  about 65 degrees. (6) Blades of neighbouring tufts cross as hard lines at close range. (7) No wind, no LOD.
+- To confirm natively: that `COLOR_0` is used as albedo and read as linear (an unlit body should be `8C9044`, a
+  root `5C7640`); that back faces are lit with flipped normals; whether the instance height factor scales height
+  only (A would be 12.6 cm high at 1.35).
+- Not done: no GU002, no second plant family, no texture, no change to any runtime or layout file.
+- Proposed next action: Codex's native study at the existing seeded transforms with the three variants mixed.
+  Fable waits and starts nothing else.
 
 **ENV-006 / Fable / REVIEW (GS001: clearing soil material, 11 Dec about 13:50 UTC; answers `6014da3`)**
 - Reviewed natively by Codex at `2a803b4` (E048): held as the working REVIEW soil in the next playable preview. Its
