@@ -17,12 +17,18 @@ Optional: MOCK_YAW_TENT, MOCK_YAW_BENCH, MOCK_YAW_ROCK and MOCK_YAW_BIRCH turn t
 MOCK_LIGHT=warm swaps the neutral rig for a warm one (a warm, wider sun, a green-yellow fill, a patchy grass and a
 lighter sand), tuned in Blender against the reference's lit and shaded ground. It is a light study for the notes,
 not a Godot setting. The default (neutral) is the rig of the other render scripts.
+MOCK_LIGHT=e020 builds a rig from the numbers Codex recorded for its native E020 light on 8 December (sun colour
+ffe7bd, energy 1.45, rotation (-43, -40, 0), angular size 5.5; ambient energy 0.75; a weak short screen-space
+occlusion of radius 0.35), on the warm rig's mock ground. It is an approximation with assumptions, listed where the
+rig is built below, and it was not compared with a Godot frame. MOCK_AO=<radius>,<strength> and
+MOCK_TONEMAP=filmic|linear change two of them.
 
 What this is not: a game scene, a lighting study or an asset. The ground is two flat colours, the three people are
 plain stand-in figures (a cylinder and a ball, no likeness), and nothing here was run in Godot.
 """
 import bpy, sys, os, math
-from mathutils import Vector
+import numpy as np
+from mathutils import Vector, Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 OUT, RES_X, SAMPLES = argv[0], int(argv[1]), int(argv[2])
@@ -104,7 +110,11 @@ sc.render.resolution_y = round(RES_X * REF_H / REF_W)
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "None"
 
-WARM = os.environ.get("MOCK_LIGHT", "neutral") == "warm"
+LIGHT = os.environ.get("MOCK_LIGHT", "neutral")
+if LIGHT not in ("neutral", "warm", "e020"):
+    raise SystemExit("MOCK_LIGHT must be neutral, warm or e020")
+E020 = LIGHT == "e020"
+WARM = LIGHT in ("warm", "e020")                 # the e020 rig stands on the warm rig's mock ground
 
 
 def envf(name, default):
@@ -112,22 +122,44 @@ def envf(name, default):
 
 
 # sun colour and energy, sun angle (softness), fill colour and strength, grass dark and light, sand
-SUN_COL, SUN_E = envf("MOCK_SUN", "1.0,0.86,0.62,3.4" if WARM else "1.0,0.98,0.95,2.4")[:3], envf("MOCK_SUN", "1.0,0.86,0.62,3.4" if WARM else "1.0,0.98,0.95,2.4")[3]
-SUN_ANGLE = envf("MOCK_SUN_ANGLE", "10" if WARM else "4")[0]
-FILL = envf("MOCK_FILL", "0.50,0.55,0.40,0.60" if WARM else "0.42,0.44,0.47,0.55")
+# The e020 rig, and what each number stands on:
+#   sun colour ffe7bd in linear light; Godot energy 1.45 times pi, because a Godot sun of energy 1 lights a white
+#   surface to 1 at normal incidence and a Blender sun needs a strength of pi for that (from memory of Godot's
+#   renderer, not checked in a build); angular size 5.5 degrees; direction from rotation_degrees (-43, -40, 0);
+#   ambient as a flat term that no geometry shades: colour c7d6cf is an ASSUMPTION (it is the camp script's value
+#   on Codex's branch; the E020 note gives only the energy, 0.75);
+#   the screen-space occlusion (0.4 at radius 0.35 in the note) is stood in for by a ray-traced occlusion of the
+#   ambient over MOCK_AO's radius at MOCK_AO's strength, a GUESS at 0.2;
+#   no bounce light (the note's screen-space indirect term of 0.35 is left out);
+#   tonemap filmic with white 1.0 is an ASSUMPTION (the camp script's mode on Codex's branch; the curve is Godot's
+#   published filmic curve as I remember it).
+SUN_DEF = "1.0,0.799,0.509,4.555" if E020 else ("1.0,0.86,0.62,3.4" if WARM else "1.0,0.98,0.95,2.4")
+SUN_COL, SUN_E = envf("MOCK_SUN", SUN_DEF)[:3], envf("MOCK_SUN", SUN_DEF)[3]
+SUN_ANGLE = envf("MOCK_SUN_ANGLE", "5.5" if E020 else ("10" if WARM else "4"))[0]
+FILL = envf("MOCK_FILL", "0.571,0.672,0.624,0.75" if E020 else ("0.50,0.55,0.40,0.60" if WARM else "0.42,0.44,0.47,0.55"))
+AO_R, AO_K = envf("MOCK_AO", "0.35,0.2")
+TONEMAP = os.environ.get("MOCK_TONEMAP", "filmic" if E020 else "linear")
 GRASS_A = envf("MOCK_GRASS_A", "0.17,0.22,0.05" if WARM else "0.19,0.30,0.045")
 GRASS_B = envf("MOCK_GRASS_B", "0.50,0.50,0.11" if WARM else "0.19,0.30,0.045")
 SAND = envf("MOCK_SAND", "0.80,0.62,0.36" if WARM else "0.62,0.46,0.25")
 world = bpy.data.worlds.new("warm" if WARM else "neutral")
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (FILL[0], FILL[1], FILL[2], 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = FILL[3]
+world.node_tree.nodes["Background"].inputs[1].default_value = 0.0 if E020 else FILL[3]
 sc.world = world
 sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
 sun.data.energy = SUN_E
 sun.data.angle = math.radians(SUN_ANGLE)
 sun.data.color = SUN_COL
 sun.rotation_euler = (math.radians(42), 0, math.radians(-35))
+if E020:
+    # a Godot light shines along its own -Z. Godot composes rotation_degrees (-43, -40, 0) as Y times X times Z, so
+    # the light is pitched down 43 degrees first and then turned -40 degrees about the world's up axis
+    gd = Matrix.Rotation(math.radians(-40), 3, "Y") @ Matrix.Rotation(math.radians(-43), 3, "X") @ Vector((0, 0, -1))
+    sun.rotation_euler = g2b(*gd).to_track_quat("-Z", "Y").to_euler()
+    sc.cycles.diffuse_bounces = 0
+    sc.cycles.glossy_bounces = 0
+    print("E020 sun travels along Godot (%.3f, %.3f, %.3f)" % tuple(gd))
 sc.collection.objects.link(sun)
 
 
@@ -214,5 +246,77 @@ cam.rotation_euler = (-TO_CAM).to_track_quat("-Z", "Y").to_euler()
 sc.collection.objects.link(cam)
 sc.camera = cam
 print("FRAME %.2f m wide, %.2f m tall on screen; %.1f reference px per metre" % (REF_W / PPM, REF_H / PPM, PPM))
-sc.render.filepath = OUT
-bpy.ops.render.render(write_still=True)
+
+
+def flat_ambient(m):
+    """Godot's ambient light: albedo times the ambient colour on every surface, with no shading by geometry except
+    a short occlusion. Added to the camera's view of the surface only, so it lights nothing else."""
+    nt = m.node_tree
+    bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None) if nt else None
+    if bsdf is None:
+        return False
+    base = bsdf.inputs["Base Color"]
+    mul = nt.nodes.new("ShaderNodeMixRGB")
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Fac"].default_value = 1.0
+    if base.is_linked:
+        nt.links.new(base.links[0].from_socket, mul.inputs["Color1"])
+    else:
+        mul.inputs["Color1"].default_value = base.default_value[:]
+    mul.inputs["Color2"].default_value = (FILL[0], FILL[1], FILL[2], 1)
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.inputs["Distance"].default_value = AO_R
+    ao.samples = 8
+    keep = nt.nodes.new("ShaderNodeMath")            # 1 - k + k * open share
+    keep.operation = "MULTIPLY_ADD"
+    keep.inputs[1].default_value = AO_K
+    keep.inputs[2].default_value = 1.0 - AO_K
+    nt.links.new(ao.outputs["AO"], keep.inputs[0])
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    cam_only = nt.nodes.new("ShaderNodeMath")
+    cam_only.operation = "MULTIPLY"
+    nt.links.new(keep.outputs[0], cam_only.inputs[0])
+    nt.links.new(lp.outputs["Is Camera Ray"], cam_only.inputs[1])
+    amount = nt.nodes.new("ShaderNodeMath")
+    amount.operation = "MULTIPLY"
+    amount.inputs[1].default_value = FILL[3]
+    nt.links.new(cam_only.outputs[0], amount.inputs[0])
+    nt.links.new(mul.outputs["Color"], bsdf.inputs["Emission"])
+    nt.links.new(amount.outputs[0], bsdf.inputs["Emission Strength"])
+    return True
+
+
+if not E020:
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
+else:
+    done = [m.name for m in bpy.data.materials if flat_ambient(m)]
+    print("E020 flat ambient on %d materials; occlusion radius %.2f m at %.2f; tonemap %s" % (len(done), AO_R, AO_K, TONEMAP))
+    exr = os.path.splitext(OUT)[0] + "_linear.exr"
+    sc.render.image_settings.file_format = "OPEN_EXR"
+    sc.render.image_settings.color_depth = "32"
+    sc.render.filepath = exr
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(exr)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    rgb = np.clip(px.reshape(-1, 4)[:, :3].astype(np.float64), 0, None)
+    if TONEMAP == "filmic":
+        A, B, C, D, E, F = 0.22 * 4, 0.30 * 2, 0.10, 0.20, 0.01, 0.30      # exposure bias 2 folded in, as in Godot
+
+        def film(x):
+            return (x * (A * x + C * B) + D * E) / (x * (A * x + B) + D * F) - E / F
+
+        rgb = film(rgb) / film(1.0)                                         # white 1.0
+    elif TONEMAP != "linear":
+        raise SystemExit("MOCK_TONEMAP must be filmic or linear")
+    rgb = np.clip(rgb, 0, 1)
+    enc = np.where(rgb <= 0.0031308, rgb * 12.92, 1.055 * np.maximum(rgb, 1e-12) ** (1 / 2.4) - 0.055)
+    res = bpy.data.images.new("mock_out", w, h, alpha=False)                # a byte image holds sRGB encoded values
+    res.pixels.foreach_set(np.concatenate([enc, np.ones((len(enc), 1))], 1).astype(np.float32).ravel())
+    res.filepath_raw = OUT
+    res.file_format = "PNG"
+    res.save()
+    os.remove(exr)
+    print("Saved: '%s'" % OUT)

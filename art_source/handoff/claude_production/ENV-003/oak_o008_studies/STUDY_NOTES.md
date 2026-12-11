@@ -642,6 +642,104 @@ frame, so they describe this frame and are not a paint recipe; what a crown pass
 boxes are picked by eye. The birch is not part of this sheet. The frame, trees, ground and figures are the light
 mock's, with the same limits. Not tested in Godot.
 
+### The frame under a rig built from Codex's E020 numbers: `camp_e020_rig_mock.png` (11 December 2026, about 04:50 UTC)
+
+The light mock and the paint mock were judged under my own Blender rigs. Codex's note of 8 December (in
+`FABLE_NEXT_CHECK.md` at commit `7793550` on Codex's branch) records the native E020 light in numbers: sun colour
+ffe7bd, energy 1.45, rotation (-43, -40, 0), angular size 5.5; ambient 0.75; screen-space occlusion 0.4 at radius
+0.35; screen-space indirect light 0.35 at radius 2; contrast and saturation 1.02. I had not used them, and the
+question to Codex at the end of the paint mock's proposal is partly answered there. This sheet builds a Blender
+rig from those numbers (`MOCK_LIGHT=e020` in `../scripts/camp_size_mock.py`) and renders the paint mock's frame
+under it, once with no tone curve and once with a filmic curve. Sheet by
+`../scripts/camp_e020_rig_mock_sheet.py`. Same scene, camera and assets in all three panels.
+
+What the rig takes from the note, and what it assumes:
+
+- Sun: colour, angular size and direction as recorded. Its strength in Blender is 1.45 times pi, because a Godot
+  sun of energy 1 lights a white surface to 1 at normal incidence and a Blender sun needs a strength of pi for
+  that (from memory of Godot's renderer, not checked in a build). It stands 43 degrees above the horizon and
+  shines away from the camera towards the right.
+- Ambient: a flat term, albedo times the ambient colour on every surface, which geometry does not shade. That is
+  how Godot's ambient light works when its source is a colour. My neutral and warm rigs fill with a sky, and a
+  crown shades itself from a sky: the inside of a clump receives little of it.
+- Assumed: the ambient colour, c7d6cf. It is the value in the camp script on Codex's branch (dated 11 November);
+  the E020 note gives only the energy.
+- Assumed: the occlusion. A ray-traced occlusion of the ambient over 0.35 m at a strength of 0.2 stands in for
+  the note's "0.4 at radius 0.35". The 0.2 is a guess.
+- Assumed: the tone curve. Panel B has none. Panel C has Godot's filmic curve at white 1.0, which is the mode
+  in the camp script on Codex's branch; the curve is written from memory of Godot's shader.
+- Left out: the screen-space indirect term, all bounce light, and the contrast and saturation of 1.02.
+- The ground is my mock ground with the warm rig's albedos, so the sand's colours say little about Codex's ground.
+
+Crown luma at the 10, 25, 50, 75 and 90 % points (0 to 255). A is the warm rig (the paint mock's panel B), B the
+E020 numbers with no tone curve, C the E020 numbers with the filmic curve:
+
+| Box | | 10 % | 25 % | 50 % | 75 % | 90 % |
+|---|---|---|---|---|---|---|
+| Oak crown | reference | 38 | 64 | 103 | 161 | 220 |
+| | A | 21 | 55 | 106 | 174 | 218 |
+| | B | 42 | 68 | 120 | 192 | 240 |
+| | C | 50 | 85 | 152 | 217 | 245 |
+| Pine crown | reference | 28 | 38 | 59 | 102 | 156 |
+| | A | 17 | 37 | 66 | 98 | 139 |
+| | B | 26 | 47 | 78 | 112 | 157 |
+| | C | 31 | 57 | 98 | 143 | 189 |
+| Birch, one mass of leaves | reference | 107 | 130 | 161 | 203 | 225 |
+| | A | 51 | 96 | 146 | 178 | 199 |
+| | B | 96 | 126 | 168 | 202 | 224 |
+| | C | 123 | 158 | 198 | 222 | 233 |
+
+The oak and pine boxes are the paint mock's. The birch boxes lie inside one mass of leaves each and are not in
+the same place in the reference and in our frames (reference pixels 1650 to 1780 by 710 to 810; ours 1510 to 1620
+by 720 to 820), because the two crowns do not overlap.
+
+| Sand | In the sun | In shadow | Shadow over sun (luma) |
+|---|---|---|---|
+| Reference | `#FBD796` | `#9A8360` | 0.61 |
+| A | `#F5D28E` | `#8E7E52` | 0.60 |
+| B | `#FFEAA2` | `#A19973` | 0.65 |
+| C | `#FFF5C4` | `#C3BC93` | 0.76 |
+
+Reading:
+
+- The dark end of the crowns came from my rig. Under a flat ambient the darkest tenth of the oak box is 42 against
+  the reference's 38 (21 under the warm rig), the pine's 26 against 28 (17) and the birch's 96 against 107 (51).
+  The black gaps between oak leaves and the dark holes in the birch clumps, which the earlier sections list as
+  open, belong mostly to a sky fill that Godot's ambient light does not behave like. How deep they are in Godot
+  depends on the strength of its screen-space occlusion, which I guessed.
+- The birch clump study's paint stands as it is under B: four of the five points are within 4 % of the
+  reference's, and the darkest tenth is 96 against 107.
+- With E020's sun the re-toned oak and pine are light again at the median: the oak 120 against 103 in B (1.17
+  times) and 152 in C (1.48 times), the pine 78 against 59 (1.32 times) and 98 (1.66 times). E020's sun is 1.34
+  times the warm rig's (1.45 against 3.4 over pi, which is 1.08), and the flat ambient lights places the sky fill
+  did not reach.
+- The tone curve is the largest unknown. C is 1.25 to 1.27 times as light as B at the oak's and pine's medians and
+  takes the sand's shadow from 0.65 of the sunlit sand to 0.76. Whether a native frame looks like B or like C
+  decides how much darker the next oak and pine paint has to be.
+- Clipping. With these numbers a white surface that faces up receives 1.45 times sin 43 degrees, which is 0.99,
+  from the sun and 0.43 in red from the assumed ambient. Without a tone curve any albedo above about 0.70 in red
+  then clips on an upward face. My mock sand (0.80 in red) clips in B and C, and so would the lightest leaf
+  colour of the birch paint (`F2EE74`, 0.89 in red).
+- Shadow tint. B's shaded sand `#A19973` is greyer and greener than the reference's `#9A8360`. That follows from
+  the assumed cool ambient colour. If the native ambient is still c7d6cf, a warmer ambient colour would move
+  shaded ground towards the reference. A suggestion to test, not a measured result.
+- By eye (opinion): B is the frame of mine nearest to the reference's softness. The crowns read as soft masses
+  with no black gaps. C looks washed out. Codex describes the native oak trunk as very dark brown, which does
+  not fit C, so I doubt that a native frame looks like C. That is a reason to confirm the tone curve and not to
+  assume it.
+
+Limits: this is not a Godot frame and was not compared with one. It rests on three assumptions (ambient colour,
+occlusion strength, tone curve), a mock ground and stand-in figures. Its use is to bring my review renders nearer
+to what Codex sees, so that paint is not tuned against the wrong light. It needs one calibration against the
+native scene before its numbers can serve as targets. Before the edit and after it the warm path of the mock
+script gives the same frame except for 5 of 650,240 pixels, which differ by at most 2 levels (1024 px, 24
+samples).
+
+What would calibrate it, in text and with no image leaving Codex's machine: the ambient colour; the tone mapper's
+mode, white and exposure; what the 0.4 of the occlusion is; and two colour readings as hex from a native frame at
+a spot of known albedo, one in the sun and one in shadow. The tent canvas or the birch bark would do, because I
+know their albedo from the textures.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -691,3 +789,11 @@ not a curve. And the pine's hue has to wait for the colour of Godot's light: the
 degrees under the neutral rig and at 112 under the warm one at the crown's median (`#385E40` and `#436A3D`). One
 question for Codex follows from that: what colour the native scene's sun and fill have now, so the next paint
 pass can be judged in a rig near it.
+
+Added at about 04:50 UTC on 11 December, from the E020 rig mock: the paint mock's band tables are targets for
+the warm rig only. Under a rig built from Codex's recorded E020 numbers the dark end of all three crowns lands
+near the reference with no asset change, the birch clump study's paint is within 4 % at four of five points, and the
+re-toned oak and pine are 1.17 and 1.32 times too light at the median with no tone curve, 1.48 and 1.66 times
+with a filmic one. I would fit the oak and pine paint once more, under that rig, after Codex has confirmed the
+ambient colour and the tone mapper and given two colour readings from a native frame, and not before. Until then
+I would not start a paint pass on numbers from my own rigs.

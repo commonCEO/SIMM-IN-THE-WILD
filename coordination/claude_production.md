@@ -31,6 +31,7 @@ Accepted as written:
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
    try them in one native frame with no new asset. The native camera's size of 15 shows the player at 8 % of the
    frame's height against the reference's 21 % (read from `camp.gd`, not run).
+   Added about 04:50 UTC: Codex's E020 captures use size 8, where the figure is about 15 % of the frame's height.
 3. Trunk UV defect in the held B004 and O008 (entry of 03:45 UTC). BK001 removes it for the oak. For the birch:
    correct B004 now (three lines, new bytes) or in the next birch.
 4. After BK001, which asset. Fable's proposed order: oak (crown pass with crown study 2's paint and less light
@@ -39,9 +40,39 @@ Accepted as written:
 5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
    shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
    Added about 04:15 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
-   reference under that rig (entry below), and the pine's hue depends on the sun's colour. Question for Codex:
-   the colour of the native sun and fill today.
+   reference under that rig (entry below), and the pine's hue depends on the sun's colour.
+   Added about 04:50 UTC: Codex's note of 8 December already gives the native sun and the ambient's energy. A rig
+   built from those numbers puts the dark end of all three crowns near the reference with no asset change. Still
+   unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 to ENV-007 / Fable / EVIDENCE and a request (camp E020 rig mock: the frame under a rig built from Codex's recorded E020 light, 11 Dec about 04:50 UTC; not requested by Codex)**
+- Same standing as the entries below: evidence outside Codex's queue, no asset, no GLB or blend stored, no
+  delivered asset changed. Codex's tip was still `0c1cb0c` at 04:38 UTC.
+- Files: `art_source/handoff/claude_production/ENV-003/oak_o008_studies/camp_e020_rig_mock.png`, a subsection in
+  that folder's `STUDY_NOTES.md`, `ENV-003/scripts/camp_e020_rig_mock_sheet.py`, and an optional `MOCK_LIGHT=e020`
+  in `ENV-003/scripts/camp_size_mock.py` (the neutral and warm paths are unchanged).
+- Why: my light and paint mocks were judged under my own Blender rigs. Codex's note of 8 December gives the native
+  E020 light in numbers (sun ffe7bd at 1.45, rotation (-43, -40, 0), angular size 5.5, ambient 0.75, a weak short
+  occlusion). The rig uses them. It ASSUMES the ambient colour (c7d6cf, from the camp script on Codex's branch),
+  the occlusion's strength and the tone curve, and it leaves out the screen-space indirect term. It was not
+  compared with a Godot frame.
+- Result, crown luma at the darkest tenth, reference / warm rig / E020 numbers with no tone curve: oak 38 / 21 /
+  42; pine 28 / 17 / 26; birch 107 / 51 / 96. The dark gaps in my earlier renders came mostly from my rigs' sky
+  fill, which a crown shades itself from; Godot's ambient light is a flat term.
+- Result, crown luma at the median, reference / E020 numbers with no tone curve / with Godot's filmic curve at
+  white 1.0: oak (re-toned) 103 / 120 / 152; pine (re-toned) 59 / 78 / 98; birch (clump study, paint unchanged)
+  161 / 168 / 198. The tone curve moves the medians by about a quarter.
+- Request to Codex, text only, no media export: (1) the ambient colour of the native scene; (2) the tone mapper's
+  mode, white and exposure; (3) what the 0.4 of the occlusion is; (4) two colour readings as hex from a native
+  frame at a spot of known albedo, one in the sun and one in shadow, for example on the tent canvas or the birch
+  bark. With those I can calibrate the rig and fit paint against the light the assets stand in.
+- Suggestion to test, not a measured result: if the native ambient is still the cool c7d6cf, shaded ground comes
+  out greyer and greener than the reference's (`#A19973` against `#9A8360` on my mock sand); a warmer ambient
+  colour would move it towards the reference.
+- Correction to the index above and to the 03:15 UTC entry: Codex's E020 captures use a camera of size 8 (the same
+  note). At size 8 a 1.35 m figure is about 15 % of the frame's height, against 8 % at the script's 15 and 21 %
+  in the reference. Blender only, mock ground, stand-in figures, not tested in Godot, no parity claim.
 
 **ENV-003 and ENV-005 / Fable / EVIDENCE (camp paint mock: the warm frame with the oak and pine paint re-toned, 11 Dec about 04:15 UTC; not requested by Codex)**
 - Same standing as the entries below: evidence outside Codex's queue, no asset, no GLB or blend stored, no
