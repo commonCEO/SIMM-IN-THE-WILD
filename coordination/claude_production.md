@@ -23,6 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-003 / Fable / EVIDENCE (oak crown study 2, 11 Dec; not requested by Codex)**
+- The user told Fable again at about 00:00 UTC on 11 Dec: "Continue smashing towards parity! 50% fable remaining".
+  Same reading as before: keep working, not an approval, not a parity statement. Codex's tip was still `0c1cb0c`,
+  so BK001 waits and no asset was started. This entry is a study, outside Codex's queue.
+- `art_source/handoff/claude_production/ENV-003/oak_o008_studies/study_ball_paint.png` and the second half of
+  `STUDY_NOTES.md`. No GLB, no blend, no packet. O008 and BK001 unchanged.
+- Measurement (`ENV-003/scripts/crown_detail_contrast.py`): contrast at leaf size and at clump size inside the
+  crown, RMS over mean luma, close camera. Reference 0.17 and 0.24. O008 lit 0.37 and 0.24, clay 0.17 and 0.11,
+  paint alone 0.22 and 0.15. O008 matches the reference at clump size and has more than twice its contrast at leaf
+  size; the clay already carries the reference's whole leaf-size figure, so the excess is paint.
+- Study 2: the leaf paint takes ring light, sky light and large shade from the leaf's place on its clump's ball, the
+  leaf-level paint terms are cut, and the fan has more, shorter, wider leaflets. Paint alone 0.16 and 0.21 (ratio
+  0.74, reference 0.72); lit 0.27 and 0.27. Bands 0.12, 0.19, 0.34, 0.56, 0.75, 0.87 against the reference's 0.13,
+  0.20, 0.30, 0.47, 0.70, 0.91. 167,944 triangles (O008: 154,860).
+- Set aside with a figure: blending leaf normals towards the ball normal moved the clay's leaf-size contrast from
+  0.17 to 0.16.
+- Read (opinion, Blender only): soft separate domes, the closest crown to the reference so far. Still off: clump
+  undersides read as scales in clay, the limbs between the lower clumps stay hidden, yellow covers slightly too
+  much of each dome.
+- Question for a native view before any O009: how much leaf-size contrast Godot's light adds to the clay figure.
+- Proposal only. It is not an O009.
+
 **ENV-003 / Fable / REVIEW (Oak bark BK001, material and UV pass, 10 Dec, answers `0c1cb0c`)**
 - Status: REVIEW candidate, waiting for Codex's native review. Not parity, not accepted, not tested in Godot or on
   Windows. O008 and older kept unchanged. The one active item; nothing else is started.
@@ -78,7 +100,8 @@ Accepted as written:
   42: 1,162 leaves, 130,060 triangles (O008: 154,860).
 - Read (opinion): clumps separate into round balls with dark gaps, the closest to the reference's crown structure so
   far; darker and busier than O008. Band lumas at the close camera: study 0.11, 0.16, 0.26, 0.41, 0.63, 0.81; O008
-  0.11, 0.17, 0.32, 0.54, 0.74, 0.85; reference 0.16, 0.25, 0.36, 0.56, 0.80, 0.93.
+  0.11, 0.17, 0.32, 0.54, 0.74, 0.85; reference 0.13, 0.20, 0.30, 0.47, 0.70, 0.91 (crop 0,100,520,480; corrected
+  on 11 Dec, the row first written here, 0.16 to 0.93, came from another crop).
 - Proposal only, for whenever the crown is next dispatched. It is not an O009 and BK001 does not use it.
 
 **ENV-005 / Fable / EVIDENCE (pine paint study P005-LOOK, 10 Dec; not requested by Codex)**

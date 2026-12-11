@@ -17,6 +17,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 GLB, OUT, PRE = argv[0], argv[1], argv[2]
 RES = int(argv[3]) if len(argv) > 3 else 1000
 SAMPLES = int(argv[4]) if len(argv) > 4 else 96
+ONLY = [v for v in os.environ.get("RENDER_ONLY", "").split(",") if v]   # working aid, e.g. RENDER_ONLY=color_close
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -75,6 +76,8 @@ for view, (pos, tgt, size) in CAMS.items():
     d = tgt - pos
     print("CAM", view, "elevation", round(math.degrees(math.asin(-d.z / d.length)), 2))
     for mode in ("clay", "color"):
+        if ONLY and f"{mode}_{view}" not in ONLY:
+            continue
         bpy.context.view_layer.material_override = clay if mode == "clay" else None
         sc.render.filepath = os.path.join(OUT, f"{PRE}_{mode}_{view}.png")
         bpy.ops.render.render(write_still=True)

@@ -17,6 +17,16 @@ What this study changes from build_oak_o008.py (everything else is that builder'
 Held: trunk, bark, envelope fit, lobe plan, pole direction, leaf mesh code, profile table, ramp and every other
 paint factor, atlas and bake.
 
+Study 2 (same file, all switched by OAK_K; the defaults in K are the first study's values):
+  Paint:   K["p_ball"] = 1 takes three light terms from the leaf's place on its clump's ball in place of the leaf
+           itself: ring light by the angle from the clump's pole, sky light by the ball's outward direction, and the
+           shade of the other balls in place of the large AO. Neighbouring leaves then share one gradient.
+           K["p_rim"], K["p_tip"], K["p_base"], K["p_cav"], K["p_tint"], K["p_jit"], K["p_under"] and
+           K["inner_light"] set how much the paint still changes from leaf to leaf.
+  Study 2 as recorded: OAK_K="w=0.66,cover=1.75,len=0.22,caps=4,body_light=1.0,p_ring=0.3,p_gain=1.14,p_ball=1.0,
+           ball_shift=4,p_jit=0.2,p_base=0.10,p_tip=0.04,p_rim=0.04,p_cav=0.06,p_tint=0.02,p_under=0.25,
+           inner_light=0.85"
+
   blender -b --factory-startup --python-exit-code 1 -P build_oak_tuft_study.py -- <scratch_out_dir> [seed]
   OAK_PREVIEW=1 ...: geometry only, with flat colours by band standing in for the paint.
   OAK_K="rc=1.1,sp=0.9,...": override study constants (see K below).
@@ -38,7 +48,18 @@ K = {"rc": 1.08, "sp": 0.90, "fill_sp": 0.80, "fill_k": 0.90,   # clumps: radius
      "split": 52.0,                                                # degrees from the pole where the fan ends
      "len": 0.26, "w": 0.50, "cover": 1.20,                        # fan leaflets: length (m), width / length, coverage
      "lenb": 0.26, "wb": 0.78, "coverb": 1.15, "body_light": 0.88,  # body leaves below the fan
-     "bend": 0.62, "lift": -4.0, "yaw": 9.0, "inner": 6.0, "caps": 3.0}
+     "bend": 0.62, "lift": -4.0, "yaw": 9.0, "inner": 6.0, "caps": 3.0,
+     # paint (second study): the defaults are O008's paint, which the first study used
+     "p_rim": 0.20, "p_tip": 0.20, "p_cav": 0.28, "p_tint": 0.07,  # leaf-level contrast: rim, tip, small AO, leaf to leaf
+     "p_ring": 0.0,                                                # 0..1: lift the light of the middle rings
+     "p_gain": 1.0,                                                # overall light before the ramp
+     # paint (third study): light from the place on the clump's ball, so neighbouring leaves share one gradient
+     "p_ball": 0.0,                                                # 0 = light per leaf (above), 1 = light per ball
+     "ball_shift": 14.0,                                           # degrees: a leaf reaches down the ball from its ring
+     "p_occ": 0.85,                                                # strength of the shade one ball puts on the next
+     "p_jit": 1.0,                                                 # leaf to leaf light step (1 = as before)
+     "p_base": 0.28, "p_under": 0.42,                              # darker leaf base; darker underside
+     "inner_light": 0.60}                                          # inner-tier leaf: share of an outer leaf's light
 for _kv in filter(None, os.environ.get("OAK_K", "").split(",")):
     K[_kv.split("=")[0]] = float(_kv.split("=")[1])
 PREVIEW = bool(os.environ.get("OAK_PREVIEW"))
@@ -325,6 +346,7 @@ RINGS = [
 ]
 
 RING_LIGHT = (1.06, 0.88, 0.66, 0.42, 0.24)   # paint: light of each ring before the clump's tone
+RING_LIGHT = tuple(a + K["p_ring"] * (b - a) for a, b in zip(RING_LIGHT, (1.06, 0.98, 0.84, 0.58, 0.30)))
 rng = random.Random(SEED)
 
 
@@ -368,7 +390,7 @@ INNER_N = int(K["inner"])
 INNER_R = 0.74          # their radius against the clump radius
 CORE_K = 0.48           # O008: the hidden clump core is smaller (O007: 0.60), so it sits deeper under the leaves
 INNER_L = 0.95          # their length against the clump radius
-INNER_LIGHT = 0.60      # paint: an inner-tier leaf takes this share of an outer leaf's light at the same place
+INNER_LIGHT = K["inner_light"]   # paint: an inner-tier leaf takes this share of an outer leaf's light at the same place
 LOG = {"leaves": 0, "leaves_by_ring": [0] * len(RINGS), "culled_inside": 0, "skipped_random": 0, "tris": {}}
 ZS = [q["p"][2] for q in CLUMPS]
 Z0, Z1 = min(ZS), max(ZS)
@@ -394,6 +416,7 @@ for i, q in enumerate(CLUMPS):
     p2 = np.cross(pa, p1)
     tone = 0.58 + 0.38 * q["hz"] + 0.10 * max(0.0, q["a"][2]) + cr.uniform(-0.05, 0.05)
     q["tone"] = tone
+    q["pa"] = pa
     q["rings"] = []
     TH = [r_[0] for r_ in RINGS]
     buckets = [[] for _ in RINGS]
@@ -471,7 +494,9 @@ for i, q in enumerate(CLUMPS):
             V = place(V, sp + nrm * 0.02 * R, d, nrm, vals[4])
             cs = {"full": 1.0, "lite": 0.85, "back": 0.65}[it["res"]]
             cell = new_cell("leaf", 1.6 * W * cs, L * cs, res=it["res"], ring=ri, clump=i,
-                            light=(it["light"] + vals[5]) * tone, rand=vals[6])
+                            light=(it["light"] + K["p_jit"] * vals[5]) * tone, rand=vals[6],
+                            lfac=it["light"] / float(np.interp(math.degrees(it["th"]), TH, RING_LIGHT)),
+                            jit=K["p_jit"] * vals[5])
             LEAF.add(V, T, UV, cell)
             built += 1
             LOG["leaves"] += 1
@@ -836,6 +861,8 @@ print("BAKE_COVERAGE", COVERAGE)
 KIND = np.zeros((PAINT, PAINT), np.int8)                 # 0 nothing, 1 leaf, 2 clump core, 3 interior, 4 twig
 AU, AV, AL, AR = (np.zeros((PAINT, PAINT), np.float32) for _ in range(4))
 AS = np.zeros((PAINT, PAINT), np.float32)                # across the upper face, -1..1 (beyond: rim and underside)
+CL = np.full((PAINT, PAINT), -1, np.int16)               # leaf texels: which clump (third study, light per ball)
+LF, JT = np.ones((PAINT, PAINT), np.float32), np.zeros((PAINT, PAINT), np.float32)
 CODE = {"leaf": 1, "core": 2, "interior": 3, "twig": 4}
 for ci, c in enumerate(CELLS):
     x, y, w, h = RECTS[ci]
@@ -850,6 +877,8 @@ for ci, c in enumerate(CELLS):
         AS[sl] = ((uu - u0) / (u1 - u0) * 2 - 1)[None, :]
         AL[sl] = c["light"]
         AR[sl] = c["rand"]
+        if "lfac" in c:
+            CL[sl], LF[sl], JT[sl] = c["clump"], c["lfac"], c["jit"]
     elif c["kind"] == "core":
         AL[sl] = CLUMPS[c["clump"]]["tone"]
 kind = np.where(COV, KIND, 0)
@@ -872,14 +901,49 @@ broad = vnoise(P, 1.1, 53).reshape(PAINT, PAINT)         # broad warm/cool drift
 # leaves: light = ring and clump (bright in the middle of a rosette and high in the crown), shaped along and across
 # the blade, pulled down in the valleys (large AO) and where a neighbour covers it (small AO); then one colour ramp
 tb = np.clip((AV - 0.03) / 0.94, 0, 1)
-along = (0.80 + 0.28 * sstep(0.0, 0.10, tb)) - 0.20 * sstep(0.18, 1.0, tb)
+along = (1.08 - K["p_base"] * (1.0 - sstep(0.0, 0.10, tb))) - K["p_tip"] * sstep(0.18, 1.0, tb)
 s_in = np.clip(np.abs(AS), 0, 1)
-across = 1.0 - 0.20 * s_in ** 2
+across = 1.0 - K["p_rim"] * s_in ** 2
 under = sstep(1.0, 1.35, np.abs(AS))                     # 0 on the upper face, 1 on the underside
-light = AL * along * across * (1.0 - 0.42 * under)
+light = AL * along * across * (1.0 - K["p_under"] * under)
 sky = sstep(-0.35, 0.75, nobj[..., 2])                   # 0 facing down, 1 facing the sky (no sun direction)
-light = light * (0.58 + 0.42 * sky) * (0.44 + 0.56 * big ** 1.3) * (0.72 + 0.28 * cav)
-light = light * (1.0 + 0.07 * tint) + 0.03 * (AR - 0.5)
+shade = 0.44 + 0.56 * big ** 1.3
+if K["p_ball"] > 0:
+    # Third study. The three terms above that change from leaf to leaf (the leaf's own ring light, its own normal,
+    # the large AO in every overlap) are replaced by the same terms taken from the leaf's place on its clump's ball:
+    # the angle from the clump's pole, the ball's outward direction, and the shade the other balls put on that place.
+    # Neighbouring leaves then share one gradient, top of the ball to its underside, as the reference's clumps do.
+    okb = CL >= 0
+    ci_ = np.where(okb, CL, 0)
+    cc = np.array([q["c"] for q in CLUMPS], np.float32)
+    pp = np.array([q["pa"] for q in CLUMPS], np.float32)
+    RR = np.array([q["R"] for q in CLUMPS], np.float32)
+    tn = np.array([q["tone"] for q in CLUMPS], np.float32)
+    Pw = (pos - 10.0).astype(np.float32)
+    rel = Pw - cc[ci_]
+    dist = np.sqrt((rel * rel).sum(-1)) + 1e-6
+    bdir = rel / dist[..., None]
+    thp = np.degrees(np.arccos(np.clip((bdir * pp[ci_]).sum(-1), -1, 1)))
+    ring = np.interp(np.clip(thp - K["ball_shift"], 0, 180), [r_[0] for r_ in RINGS], RING_LIGHT)
+    al_ball = (ring * LF + JT) * tn[ci_]
+    sky_ball = sstep(-0.35, 0.75, bdir[..., 2])
+    occ = np.zeros((PAINT, PAINT), np.float32)
+    for j in range(len(CLUMPS)):
+        v = cc[j] - Pw
+        d2 = np.maximum((v * v).sum(-1), 1e-6)
+        o = np.clip((v * bdir).sum(-1) / np.sqrt(d2), 0, 1) * np.minimum(1.0, RR[j] ** 2 / d2)
+        occ += np.where(CL == j, 0, o)
+    shade_ball = 1.0 - K["p_occ"] * np.clip(occ, 0, 1)
+    wb = np.where(okb, K["p_ball"], 0.0).astype(np.float32)
+    leafm = (KIND == 1) & COV & okb
+    print("BALL_PAINT leaf texels %d: ring light per leaf %.3f per ball %.3f; sky %.3f / %.3f; shade %.3f / %.3f"
+          % (leafm.sum(), AL[leafm].mean(), al_ball[leafm].mean(), sky[leafm].mean(), sky_ball[leafm].mean(),
+             shade[leafm].mean(), shade_ball[leafm].mean()))
+    light = light / np.maximum(AL, 1e-4) * (AL * (1 - wb) + al_ball * wb)
+    sky = sky * (1 - wb) + sky_ball * wb
+    shade = shade * (1 - wb) + shade_ball * wb
+light = light * (0.58 + 0.42 * sky) * shade * (1.0 - K["p_cav"] + K["p_cav"] * cav)
+light = K["p_gain"] * light * (1.0 + K["p_tint"] * tint) + 0.03 * (AR - 0.5)
 STOPS = (0.0, 0.22, 0.40, 0.54, 0.67, 0.80, 0.94)
 RAMP_HEX = ("203612", "365A1C", "568424", "92AC2C", "C6D03A", "E6E24E", "F6F07C")
 RAMP = np.array([lin(h) for h in RAMP_HEX])
