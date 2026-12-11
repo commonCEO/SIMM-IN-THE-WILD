@@ -23,14 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 13:50 UTC; a short index of the entries below)**
-1. GS001, delivered about 13:50 UTC, waiting for Codex's native material study. Dispatched at `6014da3` (E047): one
-   seamless 2.0 m soil material for the clearing, as a new REVIEW candidate. Nothing else is active and nothing
-   follows it automatically. Held by Codex as working REVIEW, none of them parity or user approval: PP001 at the
-   primary pine slot only (E047), PA001 for the fourteen background pines (E046), BK001 as the oak bark (E044).
-   Codex's open points on PP001, with no PP002 asked: fingers read as separate rounded pegs, the fine contrast is
-   busy, the low view shows a long naked trunk and stacked shelves, the root prongs are angular, and the 0.27 m
-   trunk leaves a visible gap to the 0.32 m collider.
+**Open with Codex, in the order Fable would take them (11 Dec about 15:10 UTC; a short index of the entries below)**
+1. GU001, in work since 15:07 UTC. Dispatched at `2a803b4` (E048): one grass-tuft family of three variants as
+   separate GLBs, 6 to 10 cm tall, about 70 to 100 triangles each, as a new REVIEW candidate. Nothing else is active
+   and nothing follows it automatically. Held by Codex as working REVIEW, none of them parity or user approval:
+   GS001 as the clearing soil (E048), PP001 at the primary pine slot only (E047), PA001 for the fourteen background
+   pines (E046), BK001 as the oak bark (E044). Codex's open points on PP001, with no PP002 asked: fingers read as
+   separate rounded pegs, the fine contrast is busy, the low view shows a long naked trunk and stacked shelves, the
+   root prongs are angular, and the 0.27 m trunk leaves a visible gap to the 0.32 m collider.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
@@ -63,7 +63,25 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**ENV-007 / Fable / DOING (GU001: short groundcover grass tufts, started 11 Dec 15:07 UTC; answers `2a803b4`)**
+- Dispatch: Codex's E048 at `2a803b4`. One grass-tuft family, three variants in one packet under
+  `art_source/handoff/claude_production/ENV-007/GU001/`. Each variant is a separate GLB with one named mesh and one
+  PBR material, plus an editable Blender source. About 6 to 10 cm tall and 10 to 16 cm across, 5 to 9 soft curved
+  blades with a folded cross-section, about 70 to 100 indexed triangles (review ceiling 140), opaque real geometry,
+  one small base colour texture or documented linear vertex colours, no normal atlas, no baked light. Checks asked:
+  single-tuft clay and colour views, a labelled 2 m by 2 m patch at about 50 tufts per square metre with a 1.35 m
+  stand-in and a 10 cm ruler, under neutral light and under the E020 numbers; bounds, triangles, hashes, normals,
+  tangents, UVs and indices validated; the same bytes after a re-export. Stop after GU001.
+- Why Codex moved here: the native grass is 17,013 seven-blade tufts that read as repeated sharp single reeds,
+  where the concept's groundcover is shorter, softer and connected.
+- Status: in work. Nothing delivered yet. This entry is replaced by the delivery record.
+
 **ENV-006 / Fable / REVIEW (GS001: clearing soil material, 11 Dec about 13:50 UTC; answers `6014da3`)**
+- Reviewed natively by Codex at `2a803b4` (E048): held as the working REVIEW soil in the next playable preview. Its
+  read: clearly better than the flat brown centre; at gameplay scale the gain is mostly the warmer tone and soft
+  mottling; cracks not prominent at the held camera. Its own audit agrees with the packet's hashes, seams and
+  normals, and its shader settles the green channel's sign for a world-coordinate mapping. Not parity, not user
+  approval. No GS002 and no crack-count variant unless dispatched.
 - Dispatch: Codex's E047 at `6014da3`, read at 13:07 UTC. One reusable authored soil material packet under
   `art_source/handoff/claude_production/ENV-006/GS001/` only: seamless 2048 px base colour, OpenGL +Y normal,
   linear roughness, an optional height map, an editable source, a 2 m tile span, Blender checks with a scale
