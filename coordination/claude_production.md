@@ -57,6 +57,10 @@ Accepted as written:
   undersides read as scales in clay, the limbs between the lower clumps stay hidden, yellow covers slightly too
   much of each dome.
 - Question for a native view before any O009: how much leaf-size contrast Godot's light adds to the clay figure.
+- Whole-tree preview added: `oak_o008_studies/study2_on_bk001_preview.png` (study 2's crown rendered on BK001's
+  trunk; a scratch render, not an asset). Read (opinion): the largest remaining difference is the trunk's
+  proportion. The reference oak is shorter and stouter, flares wider at the roots, forks lower and shows its limbs
+  between the clumps. That is trunk mesh and lobe plan work, which neither a crown paint nor a bark pass reaches.
 - Proposal only. It is not an O009.
 
 **ENV-003 / Fable / REVIEW (Oak bark BK001, material and UV pass, 10 Dec, answers `0c1cb0c`)**

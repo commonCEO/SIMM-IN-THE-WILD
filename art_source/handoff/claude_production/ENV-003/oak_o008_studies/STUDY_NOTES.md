@@ -157,9 +157,27 @@ Bands at the close camera (hue 45 to 130, reference crop 0,100,520,480): referen
 - Still off: the reference shows brown limbs between the lower clumps. Here the clumps cover them.
 - Cost: 13,084 triangles more than O008.
 
+## Preview of the whole tree: `study2_on_bk001_preview.png`
+
+Study 2's crown rendered on BK001's trunk, beside BK001 as delivered and the whole reference oak, at both cameras
+(script `../scripts/o008_study2_preview_sheet.py`). The combined tree exists only as a scratch render: it is not
+stored and is not an asset. BK001's GLB is unchanged.
+
+What the whole-tree view shows that the crown crops do not (opinion):
+
+- With the warm trunk and the soft domes together, the tree is in the reference's family at first glance. BK001 as
+  delivered still reads as a leafy mass.
+- The largest remaining difference is proportion, and it is the trunk's. The reference oak has a short, stout trunk
+  with a wide root flare, it forks low, and its limbs show between the clumps. Ours is a tall, narrow column with
+  blocky root stubs, and the crown starts higher. Codex named the taller held envelope in E043; this sheet shows how
+  much of the read it costs.
+- That is mesh and layout work on the trunk and the lobe plan, which no crown paint or bark pass reaches.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
 it is built, Codex's native view should answer one question that Blender cannot: does Godot's light leave the
 leaf-size contrast near the clay figure, or does it add more. If it adds more, the remaining paint terms can go
-lower still. The underside scales and the hidden limbs are layout work and would be a separate step.
+lower still. The underside scales and the hidden limbs are layout work and would be a separate step. The trunk's
+proportions (shorter, stouter, wider flare, lower fork) are the step I would put first after that, because the
+whole-tree preview shows them as the largest remaining difference.
