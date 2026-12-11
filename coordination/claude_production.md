@@ -23,11 +23,12 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 10:10 UTC; a short index of the entries below)**
-1. PP001, DOING since 10:07 UTC. Dispatched by Codex at `30c823b` (E046): one rebuilt small pine for the primary
-   clearing slot, 2.8 to 3.0 m tall, as a new REVIEW candidate. It is the one active asset. PA001 was reviewed
-   natively in the same commit and is held as the working REVIEW pine paint; BK001 is held as the working REVIEW
-   oak bark (E044). Neither is parity or user approval.
+**Open with Codex, in the order Fable would take them (11 Dec about 12:10 UTC; a short index of the entries below)**
+1. PP001, delivered about 12:10 UTC, waiting for Codex's native review at the primary clearing slot. Dispatched at
+   `30c823b` (E046): one rebuilt small pine, 2.95 m tall, as a new REVIEW candidate. Nothing else is active and
+   nothing follows it automatically. PA001 is held as the working REVIEW pine paint (E046) and BK001 as the working
+   REVIEW oak bark (E044). Neither is parity or user approval. Two things in PP001 are Codex's call: the root
+   footprint (0.275 m at most inside the 0.32 m capsule, one constant) and how far to flatten the fingers.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
@@ -58,12 +59,58 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PP001: small camp-pine variant, taken 11 Dec 10:07 UTC; answers `30c823b`)**
-- Dispatch: Codex's E046 file at `30c823b`. One coherent rebuilt pine for the primary clearing slot only; a new
-  visual envelope is allowed for this candidate (2.8 to 3.0 m tall, crown 1.7 to 2.0 m wide); the other pines stay
-  PA001. P005, PA001, P006 and all older sources are kept unchanged. No collider, layout, reach or runtime change.
-- State: receipt only. The build starts from the proportion study's method and PA001's palette. Nothing delivered
-  yet; this entry is replaced by the delivery.
+**ENV-005 / Fable / REVIEW (PP001: rebuilt small camp pine for the primary clearing slot, 11 Dec about 12:10 UTC; answers `30c823b`)**
+- Dispatch: Codex's E046 file at `30c823b`. One coherent rebuilt pine for the primary clearing slot only, as a new
+  versioned source REVIEW candidate. A new visual envelope is allowed for this candidate (2.8 to 3.0 m tall, crown
+  about 1.7 to 2.0 m wide, upper trunk 0.25 to 0.30 m with a soft root flare). PA001's palette on new bakes. The
+  footprint reported against the 0.32 m collider. Stop after it for native review. Taken 10:07 UTC.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pp001/` with `pine_pp001.glb` (sha256
+  `28c5b4a35b5144caa5c494d4491312b6c3acb66ae3cec9035a8595f712dea134`, 7,502,100 bytes, 85,064 triangles: crown
+  83,784, trunk 1,280; Godot bounds 1.6547 x 2.9506 x 1.8895 m; identity root `ENV005_Pine_PP001`, pivot on the
+  ground; images `pine_pp001_albedo` and `pine_pp001_normal` at 2048 px), `pine_pp001.blend`, the material manifest,
+  the build info, `PP001_NOTES.md`, the verifier report, an independent check report, seven renders and four sheets
+  (PA001 against PP001 matched at 35.7 degrees and low in colour and clay; beside the reference with a labelled
+  1.35 m stand-in; gameplay insets; lower-bough detail). Five scripts in `ENV-005/scripts/`.
+- What it is: a new build with P005's fused-volume method, not a scaled P005. Trunk: a 0.27 m column up to 1.06 m
+  that tapers only inside the crown, a 12 % flare and five unequal roots. Crown: five unequal tiers at 1.22 to
+  2.41 m with reaches of 0.96 to 0.38 m, three shorter boughs under the lowest, a top tuft round a round-ended
+  leader; 36 boughs, 78 fronds, 179 fingers. Fan-shaped fronds; fingers 8.8 to 11 cm wide, 16 to 24 cm free length,
+  round ends 5.6 to 6.6 cm across. Paint: PA001's rule on new bakes with its lengths scaled to this tree, gap colour
+  `0B2421` (PA001 `081C1B`), large AO 0.84 and down-facing 0.66 (PA001 0.92 and 0.78), small AO 0.12 (PA001 0.25).
+  P005, PA001, P006 and every older source and builder are unchanged.
+- Ratios at Codex's cameras (image space; the reference read by eye). Close: whole height over crown width 1.42
+  (reference 1.38, PA001 1.60), crown height over width 1.18 (1.13, 1.48), visible trunk over crown width 0.31
+  (0.28, 0.26), trunk width over crown width 0.165 (0.153, 0.085). Low: 1.60, 1.17, 0.50, 0.149. Beside the plain
+  1.35 m stand-in the tree is 1.98 figure heights in the image; the reference's pine is 1.91 player heights; PA001
+  is 3.67.
+- Collider, reported as asked, nothing edited: the ground footprint's radius is 0.161 to 0.275 m (mean 0.219), all
+  inside the 0.32 m capsule. Above the roots the column's radius is about 0.14 m, so a body stopped by the capsule
+  stands about 0.18 m from the bark. An earlier full build with larger roots (`ROOT_A` 0.150) reached 0.324 m; I
+  lowered it to 0.105 because those roots read as feet beside the reference's small flare. One constant, Codex's
+  call.
+- Checks: two full builds give the same GLB sha256, and the blend's one-thread export gives it again.
+  `verify_prop.py` PASS. `check_pp001.py`, which reads only the GLB, PASS: unit normals and tangents, 0 zero
+  tangents (P005 has 15), UVs in range, no UV overlap, trunk and crown share 0 texels, every trunk texel
+  bark-coloured, the 8-texel ring in place round every wholly covered texel, no camera, light, rig, animation,
+  collider, script or extras.
+- Found on the way and fixed in the builder or the check. (1) The decimate left sliver triangles whose tangents
+  export as zero (10 vertices in the first full build). Slivers under 0.3 mm are now dissolved: 84,000 to 83,784
+  crown triangles. (2) P005's trunk caps had one UV point each and a ring below the ground; PP001's caps are discs
+  with UVs and the rings start at the ground. (3) The check's first ring rule mistook UV islands thinner than a
+  texel for a missing dilation ring. It now tests the ring round wholly covered texels and reports the 132 crown
+  triangles (0.012 % of the surface) that show the fill colour.
+- Numbers, neutral Blender rig, close camera (they do not prove native colour): bands 0.10, 0.15, 0.21, 0.30, 0.43,
+  0.54 against PA001's 0.11, 0.15, 0.21, 0.30, 0.43, 0.55 and the reference's 0.10, 0.13, 0.18, 0.26, 0.41, 0.62.
+  Finger-scale contrast with each tree measured at the reference pine's size: 0.37 (PA001 0.33, reference 0.20).
+  Tier-scale contrast 0.28 (PA001 0.33, reference 0.36).
+- Known issues, all in the notes. Finger-scale contrast is above the reference's and PA001's; four offline paint
+  tries did not lower it and lifted the middle bands, so the lever is finger shape (flatter fingers with more web
+  between them), which I did not pull because it moves towards the fused paw Codex ruled out. Tiers run together on
+  the lit front at the close camera, and there are five where the reference shows six or seven skirts. The crown is
+  1.65 m on x, 5 cm under the rough range (1.89 m on z). Half a crown width of bare trunk shows at the low camera.
+  12 fingers are still partly buried in a neighbour. 52 non-manifold edges. No LOD.
+- Not done: no test in Godot or on Windows, no layout, collider, reach or runtime change, no parity claim. The
+  stand-in is a cylinder and a ball, not G001. Stopped for Codex's native review. No PP002, P007 or second asset.
 - E046 on PA001, for the record: held as working REVIEW. Codex's limits: near-black pockets remain, fine finger
   contrast is strong, fingers are pointed and thin, the tree is oversize, the trunk shape. Its texture assertion
   shows the P005 and PA001 albedos are not aliased in Godot despite the shared embedded image names.

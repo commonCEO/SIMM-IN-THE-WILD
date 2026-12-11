@@ -1,0 +1,362 @@
+{
+ "asset": "pine_pp001.glb",
+ "sha256": "28c5b4a35b5144caa5c494d4491312b6c3acb66ae3cec9035a8595f712dea134",
+ "bytes": 7502100,
+ "revision": "PP001: a rebuilt small camp pine for the primary clearing slot. New geometry, new UVs, new bakes; PA001's paint rule with lengths scaled to this tree.",
+ "editable_source": {
+  "file": "pine_pp001.blend",
+  "sha256": "6cc93aa3adeb35b735650561348215037e63bf2f648f8086b1377c9f7dcf89da",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_pine_pp001.py",
+  "paint_rule": "../scripts/pine_pp001_paint.py",
+  "seed": 23,
+  "field_grid_step_m": 0.007
+ },
+ "nodes": [
+  "ENV005_Pine_PP001_Crown",
+  "ENV005_Pine_PP001_Trunk",
+  "ENV005_Pine_PP001"
+ ],
+ "triangles": {
+  "ENV005_Pine_PP001_Crown": 83784,
+  "ENV005_Pine_PP001_Trunk": 1280,
+  "total": 85064
+ },
+ "vertices_gltf": {
+  "ENV005_Pine_PP001_Crown": 62362,
+  "ENV005_Pine_PP001_Trunk": 733
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.7686,
+   -0.898,
+   0.0
+  ],
+  "max": [
+   0.8861,
+   0.9915,
+   2.9506
+  ],
+  "size": [
+   1.6547,
+   1.8895,
+   2.9506
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.7686,
+   0.8861
+  ],
+  "y": [
+   0.0,
+   2.9506
+  ],
+  "z": [
+   -0.9915,
+   0.898
+  ]
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "trunk": {
+  "sides": 32,
+  "diameter_m": {
+   "0.50": 0.278,
+   "1.00": 0.271,
+   "1.06": 0.27
+  },
+  "ground_footprint_radius_m": {
+   "max": 0.275,
+   "mean": 0.219,
+   "min": 0.161
+  },
+  "camp_collider_radius_m": 0.32,
+  "roots": [
+   {
+    "azimuth_deg": 347.2,
+    "size": 1.1
+   },
+   {
+    "azimuth_deg": 47.9,
+    "size": 0.89
+   },
+   {
+    "azimuth_deg": 105.2,
+    "size": 0.79
+   },
+   {
+    "azimuth_deg": 180.1,
+    "size": 0.9
+   },
+   {
+    "azimuth_deg": 247.8,
+    "size": 1.02
+   }
+  ]
+ },
+ "crown": {
+  "tiers": [
+   {
+    "height": 1.22,
+    "reach": 0.96,
+    "boughs": 6
+   },
+   {
+    "height": 1.571,
+    "reach": 0.81,
+    "boughs": 6
+   },
+   {
+    "height": 1.904,
+    "reach": 0.66,
+    "boughs": 5
+   },
+   {
+    "height": 2.162,
+    "reach": 0.51,
+    "boughs": 5
+   },
+   {
+    "height": 2.41,
+    "reach": 0.38,
+    "boughs": 4
+   },
+   {
+    "height": [
+     1.0,
+     1.1
+    ],
+    "reach": "0.50 to 0.66 of the lowest tier's bough length",
+    "boughs": 3
+   }
+  ],
+  "boughs": 36,
+  "fronds": 78,
+  "fingers": 179,
+  "finger": {
+   "spacing_m": 0.1,
+   "half_width_m": [
+    0.044,
+    0.055
+   ],
+   "length_over_width": [
+    1.8,
+    2.3
+   ],
+   "free_length_m": [
+    0.16,
+    0.24
+   ],
+   "end_radius_m": [
+    0.028,
+    0.033
+   ],
+   "upturned_share": 0.35
+  },
+  "buried_tip_check": {
+   "checked": 202,
+   "clear": 148,
+   "turned": 14,
+   "shortened": 5,
+   "removed": 23,
+   "still_buried": 12,
+   "touching_after": 72
+  }
+ },
+ "images": {
+  "pine_pp001_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of both materials",
+   "png_sha256": "c889f9989e6632403d173c7a91af2cd3072ff4d3279f3dbd080182a63ed8ca47",
+   "png_bytes": 1820824
+  },
+  "pine_pp001_normal": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "Non-Color",
+   "use": "normalTexture of both materials",
+   "convention": "tangent space, OpenGL +Y (glTF)",
+   "png_sha256": "5a03939961670789a8fbb5c9c236b65c1f17d07868cf8677e8d3f2d9e27ea7f1",
+   "png_bytes": 2138922
+  }
+ },
+ "materials": {
+  "pine_foliage": {
+   "parts": [
+    "ENV005_Pine_PP001_Crown (fused limbs, fronds, fingers, top, leader)"
+   ],
+   "baseColorTexture": "pine_pp001_albedo",
+   "normalTexture": "pine_pp001_normal",
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "specular_blender": 0.18,
+   "source_srgb": {
+    "body": "#143A31",
+    "gaps_and_undersides": "#0B2421",
+    "open_upper_faces": "#235740",
+    "light_partial": "#47885A",
+    "light_full": "#90BA62"
+   },
+   "paint": "PA001's rule on this tree's own bakes (pine_pp001_paint.py). Body #143A31 with a broad tint drift (+-5 %, about 25 cm). Towards #0B2421: small AO (0.07 m) 0.12, large AO (0.55 m) 0.84, down-facing 0.66, and under the lowest boughs (below 1.22 m, full at 0.92 m) 0.50. Open upper faces (large AO 0.58 to 0.94) 0.32 towards #235740. Lit fringe: on open upper faces the light rises from 0.3 m to 0.045 m in from the frond end (at most 0.84); frond ends that do not face down, within 0.14 m of the end, 0.60. The light is #47885A and turns to #90BA62 between light amounts 0.36 and 0.88, 0.30 less of it in the grooves between fingers (softened pointiness). The frond end is the crown's outer edge in the texel's own direction and height (5 degree by 0.04 m bins, longest frond within 0.16 m of height). No light direction, cast shadow, projection of the reference or emission painted in.",
+   "source_relief": "soft noise bump (scale 14, 4 mm) baked into the normal map; no needles, grooves or stripes",
+   "gltf": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.800000011920929,
+    "KHR_materials_specular": {
+     "specularColorFactor": [
+      0.426844387560723,
+      0.426844387560723,
+      0.426844387560723
+     ]
+    },
+    "KHR_materials_ior": {
+     "ior": 1.4500000476837158
+    },
+    "doubleSided": true
+   }
+  },
+  "pine_bark": {
+   "parts": [
+    "ENV005_Pine_PP001_Trunk"
+   ],
+   "baseColorTexture": "pine_pp001_albedo",
+   "normalTexture": "pine_pp001_normal",
+   "metallic": 0.0,
+   "roughness": 0.85,
+   "specular_blender": 0.15,
+   "source_srgb": {
+    "bark": "#7A4A2C",
+    "groove": "#44281A"
+   },
+   "paint": "P005's bark rule on new bakes: warm cavity tint (0.78, 0.58, 0.44), floor 0.50, darker inside the crown (large AO 0.55 m, floor 0.55), convex edges 0.30 towards warm light. Bark source maps are the builder's own procedural plates and grooves (1024 px, tube UVs), baked into the shared atlas.",
+   "gltf": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8500000238418579,
+    "KHR_materials_specular": {
+     "specularColorFactor": [
+      0.3557036563006025,
+      0.3557036563006025,
+      0.3557036563006025
+     ]
+    },
+    "KHR_materials_ior": {
+     "ior": 1.4500000476837158
+    },
+    "doubleSided": true
+   }
+  }
+ },
+ "paint_rule": {
+  "BODY": "143A31",
+  "DEEP": "0B2421",
+  "FACE": "235740",
+  "LIGHT": "47885A",
+  "LIGHT_HI": "90BA62",
+  "hi": [
+   0.36,
+   0.88
+  ],
+  "patch": [
+   0.94,
+   0.1
+  ],
+  "k_cav": 0.12,
+  "k_big": 0.84,
+  "k_down": 0.66,
+  "k_low": 0.5,
+  "low_z": [
+   1.22,
+   0.92
+  ],
+  "k_face": 0.32,
+  "open": [
+   0.58,
+   0.94
+  ],
+  "up_pow": 1.2,
+  "end_m": [
+   0.3,
+   0.045
+  ],
+  "tip_m": [
+   0.14,
+   0.015
+  ],
+  "k_fringe": 0.84,
+  "k_tip": 0.6,
+  "k_groove": 0.0,
+  "k_crest": 0.3,
+  "crest": [
+   0.502,
+   0.54
+  ],
+  "crest_soft": 6,
+  "env_az_bins": 72,
+  "env_z_bin": 0.04,
+  "env_z_reach": 0.16,
+  "env_min_r": 0.12
+ },
+ "atlas": {
+  "uv_set": "one unique atlas (TEXCOORD_0) over both parts",
+  "paint_coverage": 0.2939,
+  "cross_part_overlap_px_1024": 0,
+  "coverage_check": {
+   "texels": 4194304,
+   "trunk_footprint_texels": 131426,
+   "crown_footprint_texels": 1206677,
+   "trunk_solid_texels": 130266,
+   "crown_solid_texels": 1035653,
+   "coverage_share": 0.319,
+   "trunk_crown_shared_texels": 0,
+   "trunk_texels_not_bark_coloured": 0,
+   "crown_texels_bark_coloured_away_from_trunk": 0,
+   "uv_triangle_area_px": {
+    "trunk": 130628.5,
+    "crown": 1102401.9
+   },
+   "empty_fill_srgb": "21402F",
+   "empty_fill_texels": 1572017,
+   "fill_texels_within_4_of_a_solid_texel": 0,
+   "touched_texels_holding_fill": 979,
+   "triangles_reading_fill": {
+    "ENV005_Pine_PP001_Trunk": {
+     "triangles": 0,
+     "surface_cm2": 0.0,
+     "share_of_part_surface": 0.0
+    },
+    "ENV005_Pine_PP001_Crown": {
+     "triangles": 132,
+     "surface_cm2": 21.479,
+     "share_of_part_surface": 0.000123
+    }
+   },
+   "notes": [
+    "footprint: every texel a triangle touches, so it is larger than the summed triangle area by the island borders; a part whose summed area exceeded its footprint would have overlapping UVs",
+    "solid: texels wholly inside the triangles, which a centre-sampling bake covers for certain; the ring test is made round these",
+    "triangles_reading_fill: UV islands thinner than a texel that no baked texel is near; they show the fill, which is the mean foliage colour"
+   ]
+  },
+  "dilation_texels": 8,
+  "empty_fill_srgb": "21402F",
+  "ring": "the composed colour carried out from the covered texels by 8 steps (each the mean of the covered 4-neighbours); beyond it the mean foliage colour"
+ },
+ "painted_bake": "Cycles bakes of this model only: DIFFUSE colour (bark source), AO 0.07 m (128 samples), AO 0.55 m (96 samples), object-space normal, tangent-space normal, pointiness, position, material id; margin 0 and an 8-texel numpy dilation over texels no face covers; composed in numpy and stored as sRGB bytes.",
+ "glb_material_names": [
+  "pine_foliage",
+  "pine_bark"
+ ],
+ "glb_image_names": [
+  "pine_pp001_normal",
+  "pine_pp001_albedo"
+ ],
+ "not_in_the_glb": "colliders, cameras, lights, rig, animations, scripts, extras",
+ "status": "REVIEW candidate for Codex's native check at the primary clearing slot. Not tested in Godot, not accepted, no parity claim."
+}
