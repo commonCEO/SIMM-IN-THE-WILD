@@ -548,6 +548,10 @@ Reading:
   (`#577325` at the median) with bright yellow only in its top tenth. Ours is yellow-green through the middle
   (`#768933` neutral, `#989D37` warm): 1.2 times as light as the reference at the median under the neutral rig and
   1.45 times under the warm one. So the oak's paint has too much light area, and a warm sun makes it more so.
+  The size of that figure depends on the crop: the whole-crown bands further up (neutral rig, close camera) put
+  O008's 50 to 75 % band at 0.54 against the reference's 0.47, which is 1.15 times. The direction is the same in
+  both measures. Crown study 2's paint was not in this frame; its bands further up are close to O008's in the
+  upper half, so I expect the same reading for it and have not measured it under the warm rig.
 - The pine is the other way round at the top. Its middle is 1.4 to 1.6 times as light as the reference's
   (`#385E40` and `#436A3D` against `#224431`) and its lightest tenth is darker (117 and 131 against 156). The
   reference pine is a deep blue-green with light tips; ours is a flatter mid green. This repeats the pine colour
