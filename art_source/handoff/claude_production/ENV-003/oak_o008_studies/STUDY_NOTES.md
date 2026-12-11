@@ -680,16 +680,19 @@ E020 numbers with no tone curve, C the E020 numbers with the filmic curve:
 | | A | 21 | 55 | 106 | 174 | 218 |
 | | B | 42 | 68 | 120 | 192 | 240 |
 | | C | 50 | 85 | 152 | 217 | 245 |
+| | B, paint as in the studies | 51 | 94 | 167 | 233 | 245 |
 | Pine crown | reference | 28 | 38 | 59 | 102 | 156 |
 | | A | 17 | 37 | 66 | 98 | 139 |
 | | B | 26 | 47 | 78 | 112 | 157 |
 | | C | 31 | 57 | 98 | 143 | 189 |
+| | B, paint as in the studies | 57 | 76 | 109 | 135 | 149 |
 | Birch, one mass of leaves | reference | 107 | 130 | 161 | 203 | 225 |
 | | A | 51 | 96 | 146 | 178 | 199 |
 | | B | 96 | 126 | 168 | 202 | 224 |
 | | C | 123 | 158 | 198 | 222 | 233 |
 
-The oak and pine boxes are the paint mock's. The birch boxes lie inside one mass of leaves each and are not in
+The two rows "B, paint as in the studies" are a fourth render, not on the sheet: rig B with crown study 2's oak
+paint and P005's pine paint unchanged. The oak and pine boxes are the paint mock's. The birch boxes lie inside one mass of leaves each and are not in
 the same place in the reference and in our frames (reference pixels 1650 to 1780 by 710 to 810; ours 1510 to 1620
 by 720 to 820), because the two crowns do not overlap.
 
@@ -713,6 +716,12 @@ Reading:
   times) and 152 in C (1.48 times), the pine 78 against 59 (1.32 times) and 98 (1.66 times). E020's sun is 1.34
   times the warm rig's (1.45 against 3.4 over pi, which is 1.08), and the flat ambient lights places the sky fill
   did not reach.
+- Without the re-toning the gap under B is larger than under my rigs: the oak's median is 167 against 103 (1.62
+  times) with crown study 2's paint, and the pine's 109 against 59 (1.85 times) with P005's paint. The tone
+  curve of the paint mock closes about three quarters of that for both.
+- The pine's hue lands under B. The re-toned pine's median is `#365643`, a hue of 144 degrees against the
+  reference's 146 (`#224431`); with P005's paint unchanged it is `#4E7A49`, 114 degrees. So the 40 degree turn
+  towards blue fits a sun of colour ffe7bd with the assumed cool ambient.
 - The tone curve is the largest unknown. C is 1.25 to 1.27 times as light as B at the oak's and pine's medians and
   takes the sand's shadow from 0.65 of the sunlit sand to 0.76. Whether a native frame looks like B or like C
   decides how much darker the next oak and pine paint has to be.

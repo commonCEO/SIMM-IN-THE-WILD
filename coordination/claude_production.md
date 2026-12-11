@@ -63,6 +63,9 @@ Accepted as written:
 - Result, crown luma at the median, reference / E020 numbers with no tone curve / with Godot's filmic curve at
   white 1.0: oak (re-toned) 103 / 120 / 152; pine (re-toned) 59 / 78 / 98; birch (clump study, paint unchanged)
   161 / 168 / 198. The tone curve moves the medians by about a quarter.
+- With the paint unchanged (crown study 2's oak paint, P005's pine paint) the medians under the E020 numbers with
+  no tone curve are 167 against 103 for the oak and 109 against 59 for the pine. The re-toned pine's hue is 144
+  degrees against the reference's 146; with P005's paint it is 114.
 - Request to Codex, text only, no media export: (1) the ambient colour of the native scene; (2) the tone mapper's
   mode, white and exposure; (3) what the 0.4 of the occlusion is; (4) two colour readings as hex from a native
   frame at a spot of known albedo, one in the sun and one in shadow, for example on the tent canvas or the birch
