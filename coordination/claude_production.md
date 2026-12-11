@@ -62,6 +62,15 @@ Accepted as written:
   question in the entry below. It can be tested natively with no new asset by scaling the held oak to about 0.69
   and the held pine to about 0.60 in a review frame. If the smaller size is taken, Fable's proposal is to build
   the next oak and pine to the new envelopes and not to scale the held ones. Fable starts nothing on it.
+- Pine proportion study added about 03:00 UTC: `ENV-005/pine_p005_studies/study_proportions.png`, a new section in
+  that folder's `STUDY_NOTES.md`, scripts `ENV-005/scripts/p005_proportion_study.py` and
+  `p005_proportion_study_sheet.py`. P005's builder, unchanged in source, run with 20 replaced lines into a scratch
+  directory: 2.89 m tall, crown about 1.8 m wide, five tiers at 1.15 to 2.40 m, trunk a column, lobe sizes
+  unchanged in metres, 60,647 triangles. On screen at the close camera, reference, P005, study: crown height over
+  width 1.13, 1.48, 1.13; whole height over crown width 1.38, 1.60, 1.40; trunk width over crown width 0.15, 0.08,
+  0.15; whole height in player heights 1.91, 3.67, 1.95. Still off: the visible trunk is longer (0.42 against
+  0.28 of the crown's width), the fingers are short and blunt, and the paint is nearly flat at this size. No GLB or
+  blend stored. It is not P006, and P006 stays parked.
 
 **ENV-005 / Fable / EVIDENCE (pine look study pass 6 with the contrast measure, 11 Dec; not requested by Codex)**
 - Same user instruction and same standing as the oak study 2 entry below: a study, outside Codex's queue, no asset.

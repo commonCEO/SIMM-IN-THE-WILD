@@ -231,7 +231,8 @@ did not ask for it. Evidence only: two sheets, this note and the scripts. No GLB
 their builders are unchanged, and P006 stays parked. Not tested in Godot. No parity claim.
 
 Sheets, stored with the oak's: `../../ENV-003/oak_o008_studies/pitch_sweep.png` (third row) and
-`../../ENV-003/oak_o008_studies/scale_check.png` (second row). Scripts: `../scripts/pine_proportions.py`,
+`../../ENV-003/oak_o008_studies/scale_check.png` (second row). The pine's own sheet, added about 03:00 UTC:
+`study_proportions.png`. Scripts: `../scripts/pine_proportions.py`,
 `../scripts/render_pitch_sweep.py`, `../../ENV-003/scripts/scale_pitch_sheets.py`. The oak's side of the same check,
 and the three readings that show the reference has no single camera pitch, are in
 `../../ENV-003/oak_o008_studies/STUDY_NOTES.md`.
@@ -293,11 +294,59 @@ for a plain 1.35 m stand-in figure at the close camera, 1.35 m being the player'
 Limits: as in the oak notes. The manifest's 1.35 m and my stand-in's shape are assumptions that Codex can replace
 with the native figure; the reference readings are by eye, within about 5 %; the picture has some perspective.
 
+## The pine built at those proportions: `study_proportions.png`
+
+A scratch build, to see the numbers above as a tree. `../scripts/p005_proportion_study.py` reads
+`build_pine_p005.py`, replaces 20 listed lines (17 values and 3 output file names; each must occur exactly once)
+and runs the result, so P005's builder is unchanged. `../scripts/p005_proportion_study_sheet.py` makes the sheet. The build went to a scratch directory:
+no GLB or blend is stored, and it is not P006.
+
+What changes from P005:
+
+- Size: height 5.50 m to 2.90 m, base reach 1.80 m to 1.00 m.
+- Crown: five tiers at 1.15 to 2.40 m (reach 1.00 to 0.44 m) in place of six at 1.60 to 4.34 m, sprays drooping
+  0.66 to 0.86 of their length (P005 0.56 to 0.74), top tuft and leader moved down with it.
+- Trunk: a column. Radius 0.137 m at the foot and 0.118 m at 1.2 m up (P005: 0.182 m and 0.148 m at the same
+  heights) under a crown 0.61 as wide, foot flare 1.24 (P005 1.55), butt ridges 3.5 cm (P005 10 cm).
+- Lobes: unchanged in metres. Sprays, tips and blends keep P005's absolute sizes.
+
+Built: 2.89 m tall, 1.79 m by 1.58 m wide, 31 boughs, 63 sprays, 138 tips (P005: 44, 107, 278), 60,647 triangles
+(crown 59,999, trunk 648), paint atlas overlap 0, build time 1,097 s. The builder's own buried-tip check removed 11
+of 149 tips and left none buried (P005: 40 of 318 removed, 11 still buried). The tiers are 0.27 to 0.38 m apart
+where P005's are 0.48 to 0.67 m.
+
+On screen at the close camera:
+
+| | Reference | P005 | Study |
+|---|---|---|---|
+| Crown height / width | 1.13 | 1.48 | 1.13 |
+| Whole height / crown width | 1.38 | 1.60 | 1.40 |
+| Trunk width / crown width | 0.15 | 0.08 | 0.15 |
+| Visible trunk / crown width | 0.28 | 0.26 | 0.42 |
+| Crown width in player heights | 1.39 | 2.30 | 1.39 |
+| Whole height in player heights | 1.91 | 3.67 | 1.95 |
+
+Read (opinion, Blender only):
+
+- Beside the figure the study has the reference pine's mass: a crown about 1.4 player heights wide on a trunk
+  column, the whole tree under two player heights.
+- The visible trunk is longer than the reference's (0.42 against 0.28). The lowest tips hang at the right height;
+  at this seed the front of the lowest tier leaves a gap over the trunk. A real pass would place a spray there.
+- Fingers: with no change to the lobe code their thickness is near the reference's for the crown (by eye). They
+  are short and blunt, about 1.5 times as long as wide where the reference's are about 3 times, so a tier reads as
+  paddles with knuckles where the reference shows a row of fingers. Finger length and direction were settled with
+  Codex for the larger tree (no downward claws at the low camera) and would need a new look at this size.
+- Paint: the builder's P005 paint is nearly flat at this size. Pass 6's lit fringe was not applied; this study is
+  about size and proportion.
+- From the low camera the trunk is bare up to about 1.2 m, which is 40 % of the tree. The reference has no low
+  view to compare with.
+
+Not checked: Godot, colliders, anything beyond the two cameras. It is not an asset.
+
 ## Proposal (nothing here is started)
 
 The pine's size beside the player and its height for its width are envelope questions for Codex and the user,
 together with the oak's. Codex can test the size with no new asset by scaling P005 to about 0.60 in a native review
-frame. If a smaller pine is wanted, it should be a rebuilt one and not a scaled one. Starting values from this
-check: crown about as tall as wide (0.94), trunk a column 0.15 of the crown's width with a foot 0.19 wide, crown
-starting at about 40 % of the tree's height, and fingers about 5 % of the crown's width, which is about twice
-P005's and means fewer of them per tier. Pass 6's paint rule would carry over.
+frame. If a smaller pine is wanted, it should be a rebuilt one and not a scaled one. The study's replaced lines are
+the starting values. Three things would still be open for that pass: a spray over the trunk at the front of the
+lowest tier, longer fingers, and pass 6's paint rule on the new geometry.
