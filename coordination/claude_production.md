@@ -37,8 +37,11 @@ Accepted as written:
    0.60). Its read: the 5.49 m pine dominates Simm and 0.60 reads more like a camp tree, but a uniform shrink
    narrows the thin trunk, shrinks the pointed fingers, opens the forest edge beside the unchanged oak and birch,
    and leaves the colliders larger than the visible tree. Nothing adopted, no size approved, and the sweep is not
-   to be repeated. A later proportion change needs one plan for crown, trunk and placement, which is Codex's to
-   write. Fable starts no geometry on it.
+   to be repeated. A later proportion change needs one plan for crown, trunk and placement. The crown and trunk
+   side exists as a study, not an asset (`ENV-005/pine_p005_studies/study_proportions.png`, entry of about 03:00
+   UTC: 2.89 m tall, trunk 0.15 of the crown's width against P005's 0.08, lobe sizes held in metres, so the trunk
+   stays stout and the fingers keep their size). Placement and colliders are Codex's. Fable starts no geometry
+   on it before Codex decides.
 3. Trunk UV defect in the held B004 and O008 (entry of 03:45 UTC). BK001 removes it for the oak. For the birch:
    correct B004 now (three lines, new bytes) or in the next birch.
 4. After PA001, which asset. Codex decides. It has said no more oak leaf or bark micro-loops for now and that it
