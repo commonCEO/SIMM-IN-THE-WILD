@@ -1,0 +1,134 @@
+{
+ "name": "GS001 clearing soil",
+ "size_px": 2048,
+ "tile_span_m": 2.0,
+ "texel_m": 0.0009765625,
+ "seed": 61,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pillow": "13.0.0",
+ "files": {
+  "gs001_basecolor.png": {
+   "sha256": "23158e2dec40afa23725931f61caf6b69c7c889dfbce0de34a0145e2730a5a0b",
+   "bytes": 1494277,
+   "mode": "RGB"
+  },
+  "gs001_normal.png": {
+   "sha256": "1200ce422901323174d79192b7a8ff2c89021d5fb9c94a6efbf252184b95f65f",
+   "bytes": 1772849,
+   "mode": "RGB"
+  },
+  "gs001_roughness.png": {
+   "sha256": "4e75ef857fc04dec67f3d8e9fae14a7f9914630ff0dfa3fdc19d2369a1d9cbab",
+   "bytes": 391865,
+   "mode": "L"
+  },
+  "gs001_height.png": {
+   "sha256": "a5fa75c0072a5e83fb43502863df9a7e2acbdb3115779c1c27a8402f531d3614",
+   "bytes": 5873918,
+   "mode": "I;16"
+  }
+ },
+ "height_m": {
+  "black": -0.002904662072077665,
+  "white": 0.003365271494352425,
+  "range_mm": 6.26993356643009
+ },
+ "slope_deg": {
+  "median": 1.3620186192435442,
+  "p90": 2.7959840595680396,
+  "p99": 7.021907194942173,
+  "max": 19.88816807871904
+ },
+ "coverage": {
+  "loam_over_half": 0.04686164855957031,
+  "mineral_over_half": 0.040007591247558594,
+  "grain_pale_over_half": 0.003587484359741211,
+  "grain_dark_over_half": 0.0023539066314697266,
+  "crack_core_over_half": 0.0004851818084716797
+ },
+ "counts": {
+  "grains": 3600,
+  "crack_lines": 7
+ },
+ "roughness": {
+  "min": 0.86,
+  "mean": 0.9295769699129015,
+  "max": 0.975
+ },
+ "palette_srgb": {
+  "BASE": "CFB68C",
+  "WARM": "D3B584",
+  "COOL": "CBB896",
+  "LOAM": "B79D77",
+  "MINERAL": "DECBA6",
+  "GRAIN_PALE": "E7DBC2",
+  "GRAIN_DARK": "A48B69",
+  "CRACK": "AB916B"
+ },
+ "strengths": {
+  "K_BROAD_VALUE": 0.024,
+  "K_MID_VALUE": 0.016,
+  "K_BROAD_HUE": 0.45,
+  "K_LOAM": 0.36,
+  "K_MINERAL": 0.32,
+  "K_SCUFF": 0.024,
+  "K_GRAIN_PALE": 0.42,
+  "K_GRAIN_DARK": 0.38,
+  "K_CRACK": 0.32,
+  "PATCH_EDGE": [
+   1.2,
+   2.5
+  ]
+ },
+ "heights_m": {
+  "H_BROAD": 0.0008,
+  "H_DIMPLE": 0.0003,
+  "H_LOAM": 0.0006,
+  "H_LOAM_CRUMB": 3e-05,
+  "H_MINERAL": -0.00015,
+  "H_SCUFF": 4e-05,
+  "H_GRAIN_share_of_radius": 0.18,
+  "H_CRACK_CORE": 0.00045,
+  "H_CRACK_SHOULDER": 0.00025
+ },
+ "roughness_terms": {
+  "R_BASE": 0.93,
+  "R_BROAD": 0.01,
+  "R_LOAM": 0.035,
+  "R_MINERAL": -0.045,
+  "R_GRAIN_PALE": -0.055,
+  "R_CRACK": 0.03,
+  "R_RANGE": [
+   0.86,
+   0.975
+  ]
+ },
+ "shapes": {
+  "N_GRAIN": 3600,
+  "GRAIN_R_PX": [
+   1.0,
+   3.0
+  ],
+  "N_CRACK": 4,
+  "CRACK_LEN_M": [
+   0.16,
+   0.42
+  ],
+  "CRACK_HALF_PX": [
+   1.6,
+   2.4
+  ],
+  "CRACK_SHOULDER": 3.5,
+  "SCUFF_DIRS": 3,
+  "SCUFF_ACROSS_M": [
+   0.012,
+   0.06
+  ],
+  "SCUFF_ALONG_M": 0.1,
+  "SCUFF_EDGE": [
+   0.7,
+   1.9
+  ]
+ }
+}

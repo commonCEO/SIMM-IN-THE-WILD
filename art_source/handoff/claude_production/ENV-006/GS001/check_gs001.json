@@ -1,0 +1,158 @@
+{
+ "rules": {
+  "files": {
+   "pass": true,
+   "detail": {
+    "gs001_basecolor.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "sha256": "23158e2dec40afa23725931f61caf6b69c7c889dfbce0de34a0145e2730a5a0b",
+     "matches_build_info": true
+    },
+    "gs001_normal.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "sha256": "1200ce422901323174d79192b7a8ff2c89021d5fb9c94a6efbf252184b95f65f",
+     "matches_build_info": true
+    },
+    "gs001_roughness.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "L",
+     "sha256": "4e75ef857fc04dec67f3d8e9fae14a7f9914630ff0dfa3fdc19d2369a1d9cbab",
+     "matches_build_info": true
+    },
+    "gs001_height.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "I;16",
+     "sha256": "a5fa75c0072a5e83fb43502863df9a7e2acbdb3115779c1c27a8402f531d3614",
+     "matches_build_info": true
+    }
+   }
+  },
+  "seams": {
+   "pass": true,
+   "detail": {
+    "basecolor columns": {
+     "wrap_step": 0.2566731770833333,
+     "inside_median": 0.25,
+     "inside_max": 0.5984700520833334,
+     "share_of_inside_steps_below_wrap": 0.5686370297997069
+    },
+    "basecolor rows": {
+     "wrap_step": 0.2392578125,
+     "inside_median": 0.24397786458333334,
+     "inside_max": 0.4091796875,
+     "share_of_inside_steps_below_wrap": 0.45236932095749877
+    },
+    "normal columns": {
+     "wrap_step": 0.3839518229166667,
+     "inside_median": 0.3258463541666667,
+     "inside_max": 0.9202473958333334,
+     "share_of_inside_steps_below_wrap": 0.8563751831949193
+    },
+    "normal rows": {
+     "wrap_step": 0.2947591145833333,
+     "inside_median": 0.3177083333333333,
+     "inside_max": 0.7013346354166666,
+     "share_of_inside_steps_below_wrap": 0.3190034196384954
+    },
+    "roughness columns": {
+     "wrap_step": 0.2001953125,
+     "inside_median": 0.1748046875,
+     "inside_max": 0.509765625,
+     "share_of_inside_steps_below_wrap": 0.7493893502686859
+    },
+    "roughness rows": {
+     "wrap_step": 0.17236328125,
+     "inside_median": 0.173828125,
+     "inside_max": 0.35791015625,
+     "share_of_inside_steps_below_wrap": 0.4767953102100635
+    },
+    "height columns": {
+     "wrap_step": 207.546875,
+     "inside_median": 189.37255859375,
+     "inside_max": 337.26025390625,
+     "share_of_inside_steps_below_wrap": 0.8417195896433806
+    },
+    "height rows": {
+     "wrap_step": 203.7548828125,
+     "inside_median": 185.86181640625,
+     "inside_max": 247.35546875,
+     "share_of_inside_steps_below_wrap": 0.8128969223253542
+    }
+   }
+  },
+  "normal": {
+   "pass": true,
+   "detail": {
+    "length_min": 0.9952057316400058,
+    "length_max": 1.0046183243903548,
+    "z_min": 0.9372549019607843,
+    "mean_x_minus_127.5_levels": -0.0003254413604736328,
+    "mean_y_minus_127.5_levels": -0.00027441978454589844,
+    "rebuilt_from_height_opengl_max_level_difference": 1.0,
+    "rebuilt_with_y_flipped_max_level_difference": 75.0,
+    "rebuilt_with_y_flipped_texels_off_by_more_than_1": 2926795,
+    "angle_from_flat_deg": {
+     "median": 1.3099244053779315,
+     "p90": 2.857456898249651,
+     "p99": 7.017920895983677,
+     "max": 19.935291250742146
+    }
+   }
+  },
+  "roughness": {
+   "pass": true,
+   "detail": {
+    "min": 0.8588235294117647,
+    "mean": 0.9295906908371872,
+    "max": 0.9764705882352941,
+    "p5": 0.9058823529411765,
+    "p95": 0.9529411764705882
+   }
+  },
+  "base": {
+   "pass": true,
+   "detail": {
+    "mean_srgb_hex": "CFB68C",
+    "linear_luma": {
+     "p1": 0.43558850028691387,
+     "p5": 0.45450475145619634,
+     "p50": 0.4861474477231813,
+     "p95": 0.5161301927050287,
+     "p99": 0.5320741101195232,
+     "min": 0.37358902064305693,
+     "max": 0.6094859671049645
+    },
+    "saturation": {
+     "p5": 0.29756097560975614,
+     "p50": 0.3222748815165876,
+     "p95": 0.34272300469483563,
+     "max": 0.35353535353535354
+    },
+    "hue_deg": {
+     "p5": 37.058823529411754,
+     "p50": 37.61194029850746,
+     "p95": 38.18181818181819,
+     "red_then_green_then_blue_everywhere": true
+    },
+    "correlation_of_luma_with_dh_du": -0.008968554783178826,
+    "correlation_of_luma_with_dh_dv": -0.004652932947087106
+   }
+  }
+ },
+ "values": {},
+ "result": "PASS"
+}

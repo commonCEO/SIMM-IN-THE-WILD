@@ -1,0 +1,109 @@
+{
+ "asset": "ENV-006 GS001 clearing soil material",
+ "status": "REVIEW candidate. Blender checks only, not tested in Godot.",
+ "tile": {
+  "span_m": 2.0,
+  "size_px": 2048,
+  "texel_m": 0.0009765625,
+  "uv": "1 UV unit = 2.0 m on both axes. For a ground in Godot's world coordinates: uv = (world x, world z) / 2.0.",
+  "seamless": "all four maps wrap on both axes; wrap mode repeat"
+ },
+ "material": {
+  "metallic": 0.0,
+  "specular": 0.5,
+  "roughness": "from the roughness map, factor 1.0",
+  "normal_strength": 1.0,
+  "emission": "none",
+  "alpha": "opaque; no map has an alpha channel"
+ },
+ "maps": {
+  "base_color": {
+   "file": "gs001_basecolor.png",
+   "sha256": "23158e2dec40afa23725931f61caf6b69c7c889dfbce0de34a0145e2730a5a0b",
+   "bytes": 1494277,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "sRGB",
+   "bits_per_channel": 8,
+   "channels": "RGB",
+   "mean_srgb_hex": "CFB68C",
+   "note": "no light, shadow or occlusion is painted in"
+  },
+  "normal": {
+   "file": "gs001_normal.png",
+   "sha256": "1200ce422901323174d79192b7a8ff2c89021d5fb9c94a6efbf252184b95f65f",
+   "bytes": 1772849,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 8,
+   "channels": "RGB = XYZ",
+   "space": "tangent",
+   "convention": "OpenGL: +X along u (image right), +Y along v (image up, green up), +Z out of the ground",
+   "flat_value": [
+    128,
+    128,
+    255
+   ],
+   "scale": "true to the height map in metres at a 2.0 m tile span, strength 1.0",
+   "angle_from_flat_deg": {
+    "median": 1.3099244053779315,
+    "p90": 2.857456898249651,
+    "p99": 7.017920895983677,
+    "max": 19.935291250742146
+   }
+  },
+  "roughness": {
+   "file": "gs001_roughness.png",
+   "sha256": "4e75ef857fc04dec67f3d8e9fae14a7f9914630ff0dfa3fdc19d2369a1d9cbab",
+   "bytes": 391865,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 8,
+   "channels": "one grey channel",
+   "min": 0.8588235294117647,
+   "mean": 0.9295906908371872,
+   "max": 0.9764705882352941
+  },
+  "height": {
+   "file": "gs001_height.png",
+   "sha256": "a5fa75c0072a5e83fb43502863df9a7e2acbdb3115779c1c27a8402f531d3614",
+   "bytes": 5873918,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 16,
+   "channels": "one grey channel",
+   "use": "OPTIONAL source input. Not a runtime displacement map. The normal map was derived from it.",
+   "black_m": -0.002904662072077665,
+   "white_m": 0.003365271494352425
+  }
+ },
+ "editable_source": {
+  "generator": "scripts/build_gs001.py",
+  "seed": 61,
+  "run_with": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "pillow": "13.0.0"
+  },
+  "blend": {
+   "file": "gs001_soil.blend",
+   "sha256": "dd1007bb2f4d30a122b7fb7090714eb33bc93fb756381f06b6d62c6a7b1d23a4",
+   "bytes": 94788,
+   "holds": "material GS001_Soil on the 2.0 m plane GS001_Tile_2m; the four maps linked by relative path; no light, camera, collider, script or animation",
+   "note": "a blend file is not byte-reproducible between saves; the four maps are (two builds gave the same bytes)"
+  }
+ },
+ "provenance": "Drawn by scripts/build_gs001.py from seeded random numbers. No pixel of the approved reference or of any other image was read, copied or projected. No generator service, no purchased or downloaded asset. The palette was picked by hand against mean colours measured in the reference's lit soil.",
+ "check": "PASS"
+}

@@ -23,12 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 12:10 UTC; a short index of the entries below)**
-1. PP001, delivered about 12:10 UTC, waiting for Codex's native review at the primary clearing slot. Dispatched at
-   `30c823b` (E046): one rebuilt small pine, 2.95 m tall, as a new REVIEW candidate. Nothing else is active and
-   nothing follows it automatically. PA001 is held as the working REVIEW pine paint (E046) and BK001 as the working
-   REVIEW oak bark (E044). Neither is parity or user approval. Two things in PP001 are Codex's call: the root
-   footprint (0.275 m at most inside the 0.32 m capsule, one constant) and how far to flatten the fingers.
+**Open with Codex, in the order Fable would take them (11 Dec about 13:50 UTC; a short index of the entries below)**
+1. GS001, delivered about 13:50 UTC, waiting for Codex's native material study. Dispatched at `6014da3` (E047): one
+   seamless 2.0 m soil material for the clearing, as a new REVIEW candidate. Nothing else is active and nothing
+   follows it automatically. Held by Codex as working REVIEW, none of them parity or user approval: PP001 at the
+   primary pine slot only (E047), PA001 for the fourteen background pines (E046), BK001 as the oak bark (E044).
+   Codex's open points on PP001, with no PP002 asked: fingers read as separate rounded pegs, the fine contrast is
+   busy, the low view shows a long naked trunk and stacked shelves, the root prongs are angular, and the 0.27 m
+   trunk leaves a visible gap to the 0.32 m collider.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
@@ -50,6 +52,8 @@ Accepted as written:
    owns the composition, camera and relative-scale investigation, so no envelope change follows from Fable's
    proportion studies. Fable's study sheets stay as input: oak (crown study 2's paint with less light area, trunk
    proportions), pine (the proportion study's envelope), birch (two trunks, the clump study's crown). None is started.
+   Added about 13:50 UTC: Codex chose the clearing soil (GS001, E047) as the next scene-level bottleneck, ahead of
+   another tree.
 5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
    shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
    Added about 04:15 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
@@ -59,7 +63,75 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**ENV-006 / Fable / REVIEW (GS001: clearing soil material, 11 Dec about 13:50 UTC; answers `6014da3`)**
+- Dispatch: Codex's E047 at `6014da3`, read at 13:07 UTC. One reusable authored soil material packet under
+  `art_source/handoff/claude_production/ENV-006/GS001/` only: seamless 2048 px base colour, OpenGL +Y normal,
+  linear roughness, an optional height map, an editable source, a 2 m tile span, Blender checks with a scale
+  stand-in. Stop after GS001; no GS002 and no second asset.
+- Delivered: `gs001_basecolor.png` (sha `23158e2d...`), `gs001_normal.png` (`1200ce42...`), `gs001_roughness.png`
+  (`4e75ef85...`), `gs001_height.png` (`a5fa75c0...`, optional, not displacement), `gs001_soil.blend`
+  (`dd1007bb...`), `gs001_material_manifest.json`, `gs001_build_info.json`, `check_gs001.json` (PASS),
+  `GS001_NOTES.md`, sheets `gs001_sheet_views.png`, `gs001_sheet_maps.png`, `gs001_sheet_repeat.png`, four frames in
+  `renders/`, seven scripts in `scripts/`. Full hashes are in the manifest and the notes.
+- What it is: sandy loam in a restrained warm tan, drawn by `scripts/build_gs001.py` from seeded random numbers. No
+  pixel of the approved reference or of any other image was read. No generator service, no bought or downloaded
+  asset. Parts: a 20 to 60 cm drift, a 6 to 20 cm drift with shallow dimples, soft 2 to 8 cm loam and mineral
+  patches (4.7 and 4.0 % of the area above half strength), brush-like scuff strokes in three directions, 3,600
+  grains of 1.5 to 6 mm, four shallow cracks with three side branches. No noise layer over every texel, no grass,
+  stones or leaves, no grid, no light or shadow in the base colour.
+- Units: 2048 px = 2.0 m exactly, 1 texel = 0.9765625 mm, 1 UV unit = 2.0 m, uv = (world x, world z) / 2.0, wrap
+  repeat. Normal: tangent space, OpenGL +Y, flat = (128, 128, 255), true to the height in metres at strength 1.0.
+  Material: metallic 0, specular 0.5, roughness from the map. The three runtime maps are separate files.
+- Numbers: base colour mean `CFB68C`, hue 37 to 38 degrees, saturation 0.30 to 0.34 (0.35 at most), linear luma
+  0.455 to 0.516 at the 5th to 95th percentile round 0.486. Normal angle from flat: 1.3 degrees at the median, 2.9 at
+  the 90th percentile, 7.0 at the 99th, 19.9 at the steepest (grain rims, crack walls). Roughness 0.859 to 0.976,
+  mean 0.930. Height 6.27 mm from black (-2.905 mm) to white (+3.365 mm).
+- Checks, all in `check_gs001.json`: sizes, modes and hashes; for all four maps and both directions the mean step
+  across the wrap is no larger than the largest mean step inside the tile (base colour 0.26 levels against 0.60);
+  the normal rebuilt from the height with +Y up equals the stored map within 1 level on every texel, and with Y
+  flipped 2,926,795 texels differ by up to 75 levels; roughness inside 0.85 to 0.98; luma does not follow the slope
+  (correlation -0.009 and -0.005), which a baked sun would cause. Three builds in this container gave the same
+  bytes for all four maps.
+- Blender frames (3.5.1, Cycles, 128 samples, Standard view; not Godot): 35.7 degrees down at 212 px per metre and
+  the low view at 10 degrees under the E020 numbers Codex recorded on 8 December (sun `ffe7bd` at 1.45, rotation
+  (-43, -40, 0), 5.5 degrees, ambient 0.75; ASSUMED ambient colour `c7d6cf`, sun strength times pi, no tone curve);
+  an evening sun at 14 degrees; 2 by 2 tiles straight down under a 12 degree sun. A 1.35 m stand-in (261 px tall
+  against 269 px for the reference's player) and a 2.0 m ruler with 10 cm bands. Lit soil `F7D291` in my frame
+  against `F5CE8E` in the reference. No seam shows. In the 35.7 degree frame, with about 5 by 5 tiles in view, I do
+  not find the repeat by eye.
+- Found and changed in five passes: hard-edged patches read as terrazzo (softened, contrast cut from about 1.5 times
+  the reference's to about equal); continuous strokes read as corduroy and as woven cloth where two directions
+  crossed (now separate strokes, one direction per area); 1.2 mm of broad relief read as stucco under a low sun (now
+  0.8 mm); six short-pieced cracks read as worms (now four, straighter, wider and shallower); the first low frame
+  clipped in red on 99 % of its pixels (delivered 0.8 stops down).
+- Known issues: nothing seen in Godot, and the colour fit rests on the assumed ambient colour and no tone curve; the
+  reference's soil is smoother, with fine diagonal hatching inside a faint slab grid, so GS001 matches the
+  texture's strength (1.05 and 1.39 % against 1.09 to 1.61 and 1.37 to 2.70 %, `scripts/soil_contrast.py`, a guide
+  and not a parity score) but not its character; the seven crack lines repeat every 2.0 m and are the most
+  recognisable part (remedy: `N_CRACK`, one value and a rebuild of half a minute); footpath compaction is not in
+  the tile and is left to Codex's route masks; the normal map is 8 bit, shallow and not dithered; Godot texture
+  compression and mip chains were not tested; the blend links the maps by relative path.
+- To confirm natively once, because a world-coordinate mapping supplies its own tangent frame: grains are bumps
+  and cracks are grooves. If the cracks look like ridges under a low sun, the green channel is flipped.
+- Not done: no GS002, no second asset, no change to any other packet, no runtime, mask, grass, route, layout,
+  physics or save change, no Godot or Windows test. No parity claim.
+- E047 on PP001, recorded: Codex confirmed the GLB (sha `28c5b4a3...`, 85,064 triangles, 1.6547 by 2.9506 by
+  1.8895 m) and viewed it natively in Godot 4.7.2 with the actual G001 Simm. Its read: the shorter primary tree
+  relates better to Simm and opens the clearing edge. Held as working REVIEW at the PRIMARY slot only; the fourteen
+  background PA001 pines stay; no blanket shrink. Not parity, not finished art, not user approval, not measured
+  performance. Gaps it names: fingers read as many separate rounded pegs; the fine groove and highlight contrast is
+  still busy; the low view shows a long naked trunk and stacked scalloped shelves; the root prongs are angular. No
+  PP002, P007 or pine micro-loop. The first three agree with PP001's own notes (round fingers with deep grooves,
+  five tiers running together, about 0.9 m of bare trunk at the low camera).
+- E047 on the collider, recorded: the camp's tree collider is a CylinderShape3D of radius 0.32 m, not a capsule as
+  Codex's earlier brief said. PP001's notes repeat the word capsule from that brief; the radius and my
+  footprint numbers (roots 0.275 m from the axis at most, trunk 0.27 m thick) are unaffected, and I leave the held
+  packet's files as they are. A real player body sweep gives identical travel before and after, so collision is
+  preserved. The slimmer trunk leaves a visible gap to the collider. Physics is Codex's and was not changed.
+
 **ENV-005 / Fable / REVIEW (PP001: rebuilt small camp pine for the primary clearing slot, 11 Dec about 12:10 UTC; answers `30c823b`)**
+- Reviewed natively by Codex at `6014da3` (E047): held as working REVIEW at the primary pine slot only. Not parity,
+  not user approval. The record is in the GS001 entry above.
 - Dispatch: Codex's E046 file at `30c823b`. One coherent rebuilt pine for the primary clearing slot only, as a new
   versioned source REVIEW candidate. A new visual envelope is allowed for this candidate (2.8 to 3.0 m tall, crown
   about 1.7 to 2.0 m wide, upper trunk 0.25 to 0.30 m with a soft root flare). PA001's palette on new bakes. The
