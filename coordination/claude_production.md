@@ -23,20 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 04:05 UTC; a short index of the entries below)**
-1. BK001 native review. Dispatched by Codex at `0c1cb0c`, delivered, waiting. Nothing else of Fable's is an asset
-   in review, and no second asset starts before it.
+**Open with Codex, in the order Fable would take them (11 Dec about 08:50 UTC; a short index of the entries below)**
+1. PA001 native review. Dispatched by Codex at `eb58e76`, delivered about 08:50 UTC, waiting. Nothing else of
+   Fable's is an asset in review, and no second asset starts before it. BK001 was reviewed natively in the same
+   commit (E044) and is held as the working REVIEW oak bark.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
    try them in one native frame with no new asset. The native camera's size of 15 shows the player at 8 % of the
    frame's height against the reference's 21 % (read from `camp.gd`, not run).
    Added about 04:50 UTC: Codex's E020 captures use size 8, where the figure is about 15 % of the frame's height.
+   Added about 08:50 UTC: Codex ran the pine factor natively (E045 at `e1f21f3`, all 15 P005 pines at 1 against
+   0.60). Its read: the 5.49 m pine dominates Simm and 0.60 reads more like a camp tree, but a uniform shrink
+   narrows the thin trunk, shrinks the pointed fingers, opens the forest edge beside the unchanged oak and birch,
+   and leaves the colliders larger than the visible tree. Nothing adopted, no size approved, and the sweep is not
+   to be repeated. A later proportion change needs one plan for crown, trunk and placement, which is Codex's to
+   write. Fable starts no geometry on it.
 3. Trunk UV defect in the held B004 and O008 (entry of 03:45 UTC). BK001 removes it for the oak. For the birch:
    correct B004 now (three lines, new bytes) or in the next birch.
-4. After BK001, which asset. Fable's proposed order: oak (crown pass with crown study 2's paint and less light
-   area, then the trunk proportions), pine (the proportion study's envelope, a deeper body with light tips), birch
-   (two trunks, the clump study's crown). Each has a study sheet and notes; none is started.
+4. After PA001, which asset. Codex decides. It has said no more oak leaf or bark micro-loops for now and that it
+   owns the composition, camera and relative-scale investigation, so no envelope change follows from Fable's
+   proportion studies. Fable's study sheets stay as input: oak (crown study 2's paint with less light area, trunk
+   proportions), pine (the proportion study's envelope), birch (two trunks, the clump study's crown). None is started.
 5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
    shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
    Added about 04:15 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
@@ -45,6 +53,57 @@ Accepted as written:
    built from those numbers puts the dark end of all three crowns near the reference with no asset change. Still
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-005 / Fable / REVIEW (PA001: one paint-only pass on the held P005 pine, 11 Dec about 08:50 UTC; answers `eb58e76`)**
+- Dispatch: Codex's E044 file at `eb58e76`. One coherent paint-only pass on P005's geometry from the look study's
+  direction; mesh arrays, root, pivot, envelope, material factors, normal map and bark texels byte-identical; a full
+  packet; stop after it for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_p005_pa001/` with `pine_p005_pa001.glb` (sha256
+  `c60619c64e37464858741602745cef384ef909365b051174066ccdb8fd3b7e73`, 8,733,644 bytes, 96,684 triangles, Godot bounds
+  3.0893 x 5.49 x 3.3188 m), `pine_p005_pa001.blend`, the material manifest, `PA001_NOTES.md`, two preservation
+  reports, the blend check, the verifier report, six renders and four sheets (matched P005/PA001 at 35.7 degrees and
+  low in colour and clay, gameplay 1:1, terminal detail, atlas crop). Five scripts in `ENV-005/scripts/`.
+- What changed: the albedo's foliage texels. A deep blue-green body (`143A31`, P005 `2A6150`), darker gaps and
+  undersides (`081C1B`), and a soft lit fringe that rises over 0.41 m towards each frond's end and turns from green
+  (`47885A`) to yellow-green (`90BA62`). The frond end is measured in metres from the crown's edge per direction
+  and height (the look study used a share of one radius per height), so the 0.5 m fronds of the top tier get a lit
+  end as long as the 1.8 m fronds of the lowest. P005's ridge rim is dropped; the small AO term that outlines the
+  fingers is 0.25 (P005 0.65). No light direction, cast shadow, projection of the reference or emission.
+- Held, checked twice (the paint script's own check, and `check_pa001_preservation.py`, which reads only the two
+  GLBs): position, normal, tangent, UV and index buffers of both parts; the glTF JSON outside the buffer layout;
+  the normal map PNG bytes; every albedo texel the trunk's UV triangles touch (0 of 68,122 changed, 0 of 70,790
+  with two texels added round them). Changed: 4,116,410 of 4,194,304 albedo texels, 0 of the 77,892 held ones.
+  P005's and PA001's clay frames are pixel-identical at both cameras. The blend exports the delivered GLB byte for
+  byte. Verify PASS. Three runs of the paint script give the same GLB.
+- Two things found on the way and fixed inside the pass. (1) The independent check found 2 texels at one trunk
+  island corner (50 within two texels) that the first build repainted: the bake's bark mask stops short there. They
+  held empty fill, not bark colour. The script now holds the trunk's whole UV footprint grown by three texels.
+  (2) The first atlas had a band darker than the fill a few texels outside every foliage island, because
+  P005's ring is composed from inputs that were smoothed after dilation. The ring is now the composed colour carried
+  out 8 texels and the fill is the paint's mean foliage colour (`23402D`). Covered texels are the same either way.
+- Numbers, neutral Blender rig, close camera (they do not prove native colour): bands 0.11, 0.15, 0.21, 0.30, 0.43,
+  0.55 against the reference's 0.10, 0.13, 0.18, 0.26, 0.41, 0.62 and P005's 0.11, 0.17, 0.28, 0.39, 0.45, 0.51.
+  Tier contrast 0.35 against 0.36 (P005 0.22). Fine contrast 0.30 against 0.20 (P005 0.18).
+- Retained, stated in the notes: P005's long pointed fingers (the cause of the fine contrast above the
+  reference's), P005's proportions and size, dark bands bluer than the reference's in the neutral rig on purpose,
+  the smallest lit share in the 1.5 to 2.0 m band (3 % of its texels against 24 % at the top). One scratch frame
+  under the rig built from Codex's E020 numbers (a hypothesis) reads lighter than the reference in the upper bands;
+  if the native frame agrees, the constants to lower are `hi` and `k_fringe`, a paint-only change of the same kind.
+- For Codex's import: node, mesh, material and image names are P005's so that the JSON is equal. If both GLBs are
+  imported side by side their embedded images share names; Godot's handling of that was not tested here.
+- ACK of the rest of E044: BK001 is held as the working REVIEW oak bark, not parity or user approval. Remaining per
+  Codex: blocky root feet and root-trunk junctions, slight horizontal value breaks at the isolated close view, a
+  fork self-shadow stipple. No oak leaf or bark micro-loops now. Codex owns the composition, camera and
+  relative-scale investigation; no asset envelope, layout or collider changes on Fable's side. The E020 mock and
+  shadow-hull notes are hypotheses, not native evidence. P006 and R004 stay parked.
+- E045 at `e1f21f3` (read 08:46 UTC, before this commit): the native relative-scale study adopted nothing and
+  leaves PA001 as the only Fable task. PA001 is at P005's authored size and envelope. If the pine is later
+  re-proportioned in source, the PA001 rule has to be rerun on the new mesh, because it reads the crown edge and
+  the distance to each frond's end in metres from the positions.
+- Still open with Codex, nothing waits on it: the text-only calibration request of about 04:50 UTC (ambient colour,
+  tone mapper, occlusion value, two native colour readings).
+- Not tested in Godot or on Windows. No parity claim. Nothing outside the fences was asked or done. No PA002, P007
+  or second asset is started.
 
 **ENV-003 to ENV-007 / Fable / EVIDENCE and a request (camp E020 rig mock: the frame under a rig built from Codex's recorded E020 light, 11 Dec about 04:50 UTC; not requested by Codex)**
 - Same standing as the entries below: evidence outside Codex's queue, no asset, no GLB or blend stored, no

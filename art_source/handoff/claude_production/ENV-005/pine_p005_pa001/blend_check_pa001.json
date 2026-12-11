@@ -1,0 +1,28 @@
+{
+ "source_blend": "pine_p005.blend",
+ "saved": "pine_p005_pa001.blend",
+ "blender": "3.5.1",
+ "objects_equal": true,
+ "meshes_equal": true,
+ "materials_equal": true,
+ "normal_image_equal": true,
+ "albedo_packed_equals_png_file": true,
+ "albedo_packed_sha256": {
+  "p005": "d78744962a169e961e8c54f4480c27e97ed5f9464fe93d660d971fed3dcefc82",
+  "pa001": "a675d141a37dcf94ce1ccfac0933bccd1338a00740b7d68541532d22f0e60820"
+ },
+ "normal_packed_sha256": "f69403cc1598a7cfe5c344db8f14c660555a961761b4bfc4e4d338addc5db4f5",
+ "meshes": {
+  "pine_crown": {
+   "vertices": 47631,
+   "loops": 288000,
+   "polygons": 96000
+  },
+  "pine_trunk": {
+   "vertices": 346,
+   "loops": 1404,
+   "polygons": 360
+  }
+ },
+ "all_held": true
+}

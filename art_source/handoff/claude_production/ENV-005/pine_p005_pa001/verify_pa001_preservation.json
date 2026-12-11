@@ -1,0 +1,212 @@
+{
+ "p005": {
+  "file": "pine_p005.glb",
+  "sha256": "9a314630cad4a5f45ad8fc953fae2708b4cf4ff730c01205b077f7335df01250",
+  "bytes": 10979916
+ },
+ "pa001": {
+  "file": "pine_p005_pa001.glb",
+  "sha256": "c60619c64e37464858741602745cef384ef909365b051174066ccdb8fd3b7e73",
+  "bytes": 8733644
+ },
+ "json_sections_equal": {
+  "asset": true,
+  "scene": true,
+  "scenes": true,
+  "nodes": true,
+  "meshes": true,
+  "materials": true,
+  "textures": true,
+  "samplers": true,
+  "accessors": true,
+  "extensionsUsed": true
+ },
+ "images_json_equal_apart_from_buffer_view": true,
+ "absent": {
+  "cameras": true,
+  "skins": true,
+  "animations": true,
+  "lights_extension": true
+ },
+ "materials": {
+  "pine_foliage": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.800000011920929,
+   "baseColorFactor": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extensions": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ]
+  },
+  "pine_bark": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8500000238418579,
+   "baseColorFactor": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extensions": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ]
+  }
+ },
+ "parts": {
+  "ENV005_Pine_P005_Crown": {
+   "indices": {
+    "bytes": 1152000,
+    "sha256": "3c1500e1b4d65faed5c0ae1392fe8ec0d5a588c4c5f0772a80e1be3aab9f5719",
+    "equal": true
+   },
+   "NORMAL": {
+    "bytes": 938124,
+    "sha256": "2d148cc0aa1b566f360944ee810b61cfc6629dadaebfd8ac77bc9c0f5b207922",
+    "equal": true
+   },
+   "POSITION": {
+    "bytes": 938124,
+    "sha256": "a6bc7e3c11d067f1c4f6db144f83a1205a46efc21b8d734eb280fa7444ca63a5",
+    "equal": true
+   },
+   "TANGENT": {
+    "bytes": 1250832,
+    "sha256": "9ea3abdc58dffac9566a42042f8b28d2f331830896b9dcb0c74e3cf2862c96b8",
+    "equal": true
+   },
+   "TEXCOORD_0": {
+    "bytes": 625416,
+    "sha256": "7cd69f2035226cd55639b24613bfa8984879b08a111f6bf07934e98d1b4785ae",
+    "equal": true
+   },
+   "triangles": 96000,
+   "vertices": 78177
+  },
+  "ENV005_Pine_P005_Trunk": {
+   "indices": {
+    "bytes": 4104,
+    "sha256": "c982c542cb4bb6addd7ea8971d7fa4e81abe6d6b2b09cf4f22d6f4669fb1be52",
+    "equal": true
+   },
+   "NORMAL": {
+    "bytes": 4788,
+    "sha256": "9183cf2237ca3d9dd1212ee733a2e9175744687b531a8dd0d5dbfbd17c8a4cc4",
+    "equal": true
+   },
+   "POSITION": {
+    "bytes": 4788,
+    "sha256": "151109fef55455aa9dbcee11917353cacdf1af15e007d95efad28836d4eba46c",
+    "equal": true
+   },
+   "TANGENT": {
+    "bytes": 6384,
+    "sha256": "6f6fb57503e4e307f6ee50617d67fbd79828d2f3e1f1d81ef4c46e4e63d523ee",
+    "equal": true
+   },
+   "TEXCOORD_0": {
+    "bytes": 3192,
+    "sha256": "1130f2bacb6d8db578fb28cd64496a6043fbe2b9075846c14aac10d29b07285b",
+    "equal": true
+   },
+   "triangles": 684,
+   "vertices": 399
+  }
+ },
+ "triangles_total": 96684,
+ "bounds_gltf_yup_m": {
+  "min": [
+   -1.4415,
+   0.0,
+   -1.6934
+  ],
+  "max": [
+   1.6478,
+   5.49,
+   1.6254
+  ],
+  "size": [
+   3.0893,
+   5.49,
+   3.3188
+  ]
+ },
+ "images": {
+  "pine_p005_normal": {
+   "equal_bytes": true,
+   "sha256": {
+    "p005": "f69403cc1598a7cfe5c344db8f14c660555a961761b4bfc4e4d338addc5db4f5",
+    "pa001": "f69403cc1598a7cfe5c344db8f14c660555a961761b4bfc4e4d338addc5db4f5"
+   },
+   "bytes": 2172741
+  },
+  "pine_p005_albedo": {
+   "equal_bytes": false,
+   "sha256": {
+    "p005": "d78744962a169e961e8c54f4480c27e97ed5f9464fe93d660d971fed3dcefc82",
+    "pa001": "a675d141a37dcf94ce1ccfac0933bccd1338a00740b7d68541532d22f0e60820"
+   },
+   "bytes": {
+    "p005": 3876011,
+    "pa001": 1629747
+   },
+   "mode_size": {
+    "p005": [
+     "RGB",
+     [
+      2048,
+      2048
+     ]
+    ],
+    "pa001": [
+     "RGB",
+     [
+      2048,
+      2048
+     ]
+    ]
+   }
+  }
+ },
+ "albedo_texels": {
+  "total": 4194304,
+  "changed": 4116410,
+  "under_trunk_uv": {
+   "texels": 68122,
+   "changed": 0
+  },
+  "under_trunk_uv_grown_2": {
+   "texels": 70790,
+   "changed": 0
+  },
+  "under_crown_uv": {
+   "texels": 938737,
+   "changed": 938737
+  },
+  "under_both": 0,
+  "under_neither": {
+   "texels": 3184777,
+   "changed": 3177673
+  },
+  "changed_texels_that_were_brown": 0
+ },
+ "fails": [],
+ "result": "PASS"
+}

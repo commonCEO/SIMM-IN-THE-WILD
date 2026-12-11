@@ -1,0 +1,266 @@
+{
+ "asset": "pine_p005_pa001.glb",
+ "sha256": "c60619c64e37464858741602745cef384ef909365b051174066ccdb8fd3b7e73",
+ "bytes": 8733644,
+ "revision": "PA001: paint only on the held P005. The foliage albedo texels are the only change.",
+ "source_asset": {
+  "asset": "pine_p005.glb",
+  "sha256": "9a314630cad4a5f45ad8fc953fae2708b4cf4ff730c01205b077f7335df01250",
+  "bytes": 10979916
+ },
+ "editable_source": {
+  "file": "pine_p005_pa001.blend",
+  "sha256": "ed4c47f88d9705423ccbe8b0ba4ee5203c169fea5af6d32b0cd59d08733a99dc",
+  "note": "P005's blend with the packed albedo replaced; exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "nodes": [
+  "ENV005_Pine_P005_Crown",
+  "ENV005_Pine_P005_Trunk",
+  "ENV005_Pine_P005"
+ ],
+ "names_kept_from_p005": "node, mesh, material and image names are P005's, so that the glTF JSON is equal to P005's outside the buffer layout",
+ "triangles": {
+  "ENV005_Pine_P005_Crown": 96000,
+  "ENV005_Pine_P005_Trunk": 684,
+  "total": 96684
+ },
+ "vertices_gltf": {
+  "ENV005_Pine_P005_Crown": 78177,
+  "ENV005_Pine_P005_Trunk": 399
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.4415,
+   -1.6254,
+   0.0
+  ],
+  "max": [
+   1.6478,
+   1.6934,
+   5.49
+  ],
+  "size": [
+   3.0893,
+   3.3188,
+   5.49
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.4415,
+   1.6478
+  ],
+  "y": [
+   0.0,
+   5.49
+  ],
+  "z": [
+   -1.6934,
+   1.6254
+  ]
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "images": {
+  "pine_p005_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of both materials",
+   "changed_from_p005": true,
+   "png_sha256": {
+    "p005": "d78744962a169e961e8c54f4480c27e97ed5f9464fe93d660d971fed3dcefc82",
+    "pa001": "a675d141a37dcf94ce1ccfac0933bccd1338a00740b7d68541532d22f0e60820"
+   },
+   "png_bytes": {
+    "p005": 3876011,
+    "pa001": 1629747
+   }
+  },
+  "pine_p005_normal": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "Non-Color",
+   "use": "normalTexture of both materials",
+   "convention": "tangent space, OpenGL +Y (glTF)",
+   "changed_from_p005": false,
+   "png_sha256": "f69403cc1598a7cfe5c344db8f14c660555a961761b4bfc4e4d338addc5db4f5"
+  }
+ },
+ "materials": {
+  "pine_foliage": {
+   "parts": [
+    "ENV005_Pine_P005_Crown (fused limbs, sprays, tips, top, leader)"
+   ],
+   "baseColorTexture": "pine_p005_albedo",
+   "normalTexture": "pine_p005_normal",
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "specular_blender": 0.18,
+   "source_srgb": {
+    "body": "#143A31",
+    "gaps_and_undersides": "#081C1B",
+    "open_upper_faces": "#235740",
+    "light_partial": "#47885A",
+    "light_full": "#90BA62"
+   },
+   "paint": "PA001. Body #143A31 with P005's broad tint drift (+-5 %). Towards #081C1B: small AO (0.10 m) 0.25, large AO (0.90 m) 0.92, down-facing 0.78, and under the lowest tier (below 1.55 m, full at 1.15 m) 0.55. Open upper faces (large AO 0.58 to 0.94) 0.32 towards #235740. Lit fringe: on open upper faces the light rises from 0.48 m to 0.07 m in from the frond end (at most 0.84); frond ends that do not face down, within 0.22 m of the end, 0.60. The light is #47885A and turns to #90BA62 between light amounts 0.36 and 0.88, 0.30 less of it in the grooves between fingers (softened pointiness). The frond end is the crown's outer edge in the texel's own direction and height (5 degree by 0.05 m bins, longest frond within 0.25 m of height). No light direction, cast shadow, projection of the reference or emission painted in.",
+   "source_relief": "soft noise bump (scale 14, 4 mm) baked into the normal map; no needles, grooves or stripes",
+   "paint_changed_from_p005": true,
+   "gltf": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.800000011920929,
+    "KHR_materials_specular": {
+     "specularColorFactor": [
+      0.426844387560723,
+      0.426844387560723,
+      0.426844387560723
+     ]
+    },
+    "KHR_materials_ior": {
+     "ior": 1.4500000476837158
+    },
+    "doubleSided": true,
+    "equal_to_p005": true
+   }
+  },
+  "pine_bark": {
+   "parts": [
+    "ENV005_Pine_P005_Trunk"
+   ],
+   "baseColorTexture": "pine_p005_albedo",
+   "normalTexture": "pine_p005_normal",
+   "metallic": 0.0,
+   "roughness": 0.85,
+   "specular_blender": 0.15,
+   "source_srgb": {
+    "bark": "#7A4A2C",
+    "groove": "#44281A"
+   },
+   "paint": "P002's: warm cavity tint (0.78, 0.58, 0.44), floor 0.50, darker inside the crown (long-range AO, floor 0.55), convex edges 0.30 towards warm light",
+   "paint_changed_from_p005": false,
+   "gltf": {
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8500000238418579,
+    "KHR_materials_specular": {
+     "specularColorFactor": [
+      0.3557036563006025,
+      0.3557036563006025,
+      0.3557036563006025
+     ]
+    },
+    "KHR_materials_ior": {
+     "ior": 1.4500000476837158
+    },
+    "doubleSided": true,
+    "equal_to_p005": true
+   }
+  }
+ },
+ "paint_rule": {
+  "BODY": "143A31",
+  "DEEP": "081C1B",
+  "FACE": "235740",
+  "LIGHT": "47885A",
+  "LIGHT_HI": "90BA62",
+  "hi": [
+   0.36,
+   0.88
+  ],
+  "patch": [
+   0.94,
+   0.1
+  ],
+  "k_cav": 0.25,
+  "k_big": 0.92,
+  "k_down": 0.78,
+  "k_low": 0.55,
+  "low_z": [
+   1.55,
+   1.15
+  ],
+  "k_face": 0.32,
+  "open": [
+   0.58,
+   0.94
+  ],
+  "up_pow": 1.2,
+  "end_m": [
+   0.48,
+   0.07
+  ],
+  "tip_m": [
+   0.22,
+   0.02
+  ],
+  "k_fringe": 0.84,
+  "k_tip": 0.6,
+  "k_groove": 0.0,
+  "k_crest": 0.3,
+  "crest": [
+   0.502,
+   0.54
+  ],
+  "crest_soft": 6,
+  "env_az_bins": 72,
+  "env_z_bin": 0.05,
+  "env_z_reach": 0.25,
+  "dilate": 8
+ },
+ "atlas": {
+  "paint_coverage": 0.2149,
+  "albedo_texels": {
+   "foliage_coverage": {
+    "texels": 833981,
+    "changed": 833981
+   },
+   "foliage_dilation_ring": {
+    "texels": 1438078,
+    "changed": 1438076
+   },
+   "empty_fill": {
+    "texels": 1844353,
+    "changed": 1844353
+   },
+   "held_bark_mask_and_trunk_footprint": {
+    "texels": 77892,
+    "changed": 0
+   }
+  },
+  "albedo_texels_total": 4194304,
+  "albedo_texels_changed": 4116410,
+  "dilation_texels": {
+   "p005": 8,
+   "pa001": 8
+  },
+  "empty_fill_srgb": {
+   "p005": "0E2F2A",
+   "pa001": "23402D"
+  },
+  "ring": "the composed colour carried out from the foliage coverage by P005's dilation (8 steps, each the mean of the covered 4-neighbours); beyond it the mean foliage colour. P005 composed its ring from dilated inputs smoothed after the dilation, which faded to its dark fill.",
+  "held": "bark mask of P005's bake and every texel the trunk's UV triangles touch, grown by 3 texels: not written"
+ },
+ "painted_bake": "none new. Inputs are P005's own bakes (AO 0.10 m, AO 0.90 m, object-space normal, pointiness, position, material id), dumped from the unchanged P005 builder by p006_p005_paint_dump.py; composed in numpy by paint_pine_pa001.py and stored as sRGB bytes.",
+ "preservation": {
+  "script_check": "preservation_pa001.json",
+  "independent_check": "verify_pa001_preservation.json",
+  "mesh_buffers_equal": true,
+  "normal_map_bytes_equal": true,
+  "gltf_json_equal_outside_buffer_layout": true,
+  "albedo_texels_under_trunk_uv_changed": 0,
+  "blend_meshes_objects_materials_normal_equal": true
+ },
+ "glb_material_names": [
+  "pine_foliage",
+  "pine_bark"
+ ],
+ "glb_image_names": [
+  "pine_p005_normal",
+  "pine_p005_albedo"
+ ],
+ "not_in_the_glb": "colliders, cameras, lights, rig, animations, scripts",
+ "status": "REVIEW packet for Codex's native check. Not tested in Godot, not accepted, no parity claim."
+}
