@@ -148,3 +148,78 @@ Whether the same rule goes on P006's fronds is a separate question.
     blender -b --factory-startup --python-exit-code 1 -P ../scripts/render_codex_cams.py -- <scratch>/look/pine_p005_look.glb <scratch>/look/codex look 1000 96
     blender -b --factory-startup --python-exit-code 1 -P ../scripts/render_codex_cams.py -- ../pine_p005/pine_p005.glb <scratch>/p005/codex p005 1000 96
     python3 ../scripts/p005_look_sheet.py <scratch>/p005/codex p005 <scratch>/look/codex look study_look.png
+
+# P005-LOOK pass 6, with a fine against tier contrast measure (11 December 2026)
+
+Fable. Made on the user's repeated instruction to keep working towards parity while the oak's BK001 waits for native
+review. Codex did not ask for it. Proposal evidence only: no GLB, no blend and no renders are stored here, P005 and
+its builder are unchanged, nothing asks for native review. Not tested in Godot. No parity claim.
+Sheet: `study_look_pass6.png` (script `../scripts/p005_look_pass6_sheet.py`).
+
+## The measure
+
+`../../ENV-003/scripts/crown_detail_contrast.py` (written for the oak's study 2) measures contrast inside the
+foliage at two sizes, as RMS over mean luma: fine (luma blurred at 0.015 m minus luma blurred at 0.06 m) and tier
+(0.06 m minus 0.25 m). Hue window 85 to 170, reference crop `1690,170,1900,520` at 130 px per metre, renders at
+Codex's close camera, neutral rig. Paint only: `../../ENV-003/scripts/render_albedo_close.py`.
+
+| | Fine | Tier | Fine / tier | Mean luma |
+|---|---|---|---|---|
+| Reference pine | 0.21 | 0.38 | 0.55 | 0.234 |
+| P005 as held, lit | 0.18 | 0.22 | 0.83 | 0.308 |
+| P005, paint only | 0.08 | 0.07 | 1.10 | 0.416 |
+| P005, clay | 0.10 | 0.13 | 0.76 | 0.608 |
+| Look study as reported (pass 5), lit | 0.26 | 0.33 | 0.77 | 0.217 |
+| Pass 5, paint only | 0.17 | 0.22 | 0.78 | 0.275 |
+| Pass 6, lit | 0.27 | 0.36 | 0.75 | 0.237 |
+| Pass 6, paint only | 0.20 | 0.26 | 0.75 | 0.298 |
+
+Reading:
+
+- The pine's gap is the opposite of the oak's. The held oak has the reference's clump contrast and too much leaf
+  contrast. The held pine has the reference's fine contrast (0.18 against 0.21) and far too little at tier size
+  (0.22 against 0.38).
+- P005's paint is nearly flat (0.08 and 0.07). Almost all of its contrast in the lit render comes from shape and
+  light. The reference's tiers, a lit fringe over a dark body and a darker underside, have to be painted.
+- The look study does that: tier contrast 0.33 in pass 5 and 0.36 in pass 6, against 0.38.
+- The reference's scale is an estimate (see the oak note). From 110 to 165 px per metre the reference pine gives
+  0.19 to 0.23 (fine), 0.37 to 0.38 (tier) and a ratio of 0.50 to 0.64. P005's 0.22 at tier size is outside that
+  range at every scale.
+- The fine figure went above the reference with the darker paint (0.26 and 0.27 against 0.21). A pass 7 with the
+  small-AO term at 0.25 and the down-facing term at 0.55 left it at 0.27, so what remains at that size is P005's
+  long pointed fingers and their shadows, not paint. That is the lobe shape again (P006, parked).
+
+## Pass 6
+
+Rule overrides on the reported study (the script's fourth argument):
+`{"k_cav": 0.45, "fringe_tip": [0.10, 0.55], "hi": [0.30, 0.80], "k_crest": 0.3}`.
+The lit fringe starts further in on each frond, more of it reaches the yellow-green, the grooves between fingers
+are darkened less, and the crest term changes the light's colour less. Geometry, UVs, normal map and bark are held:
+the script's own check reports exact equality for the same items as before, and 0 bark texels changed.
+
+Bands, hue 85 to 170, close camera:
+
+| | 0-10 | 10-25 | 25-50 | 50-75 | 75-90 | 90-100 |
+|---|---|---|---|---|---|---|
+| Reference pine | 0.10 | 0.13 | 0.18 | 0.28 | 0.43 | 0.63 |
+| P005 as held | 0.11 | 0.17 | 0.28 | 0.39 | 0.45 | 0.51 |
+| Pass 5 | 0.11 | 0.15 | 0.21 | 0.29 | 0.38 | 0.52 |
+| Pass 6 | 0.11 | 0.15 | 0.22 | 0.31 | 0.47 | 0.58 |
+
+The two top bands now sit at hue 98 and 93 (reference 109 and 93). Pass 6 at the low camera: 0.10, 0.14, 0.21, 0.30,
+0.45, 0.57.
+
+## What I see (opinion, Blender only)
+
+- Pass 6 reads as tiers with a lit outer fringe over a dark body at both cameras, and is closer to the reference
+  pine than pass 5 in the two top bands and in tier contrast.
+- Still off: on the lowest tier the light is one broad pale patch in the paint-only view. The reference keeps the
+  light on the finger ends there too.
+- Still off: the reference's body is a bluer green and its lit ends are short and round. The second is geometry.
+- The caution from pass 5 stands: albedo that carries this much light is lit again in the game. How far to go is
+  for a native check.
+
+## Proposal (nothing here is started)
+
+If a pine colour pass is dispatched: P005's geometry with pass 6's paint rule as the starting point, as a paint-only
+change. The fine-size excess needs the rounder lobes and belongs to the geometry question.

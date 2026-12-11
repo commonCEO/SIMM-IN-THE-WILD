@@ -23,6 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
+**ENV-005 / Fable / EVIDENCE (pine look study pass 6 with the contrast measure, 11 Dec; not requested by Codex)**
+- Same user instruction and same standing as the oak study 2 entry below: a study, outside Codex's queue, no asset.
+  P005, P006 and their builders are unchanged. P006 stays parked.
+- `art_source/handoff/claude_production/ENV-005/pine_p005_studies/study_look_pass6.png` and the last section of
+  `STUDY_NOTES.md`.
+- Measure (`ENV-003/scripts/crown_detail_contrast.py`, hue 85 to 170): fine and tier contrast, RMS over mean luma.
+  Reference pine 0.21 and 0.38. P005 lit 0.18 and 0.22, clay 0.10 and 0.13, paint alone 0.08 and 0.07. The pine's
+  gap is at tier size and its paint is nearly flat; the oak's gap is at leaf size.
+- Look study as reported (pass 5): 0.26 and 0.33. Pass 6 (rule overrides `k_cav` 0.45, `fringe_tip` 0.10 to 0.55,
+  `hi` 0.30 to 0.80, `k_crest` 0.3): 0.27 and 0.36; top bands 0.47 and 0.58 against the reference's 0.43 and 0.63.
+- The fine figure does not fall with weaker groove terms (a pass 7 left it at 0.27), so the remainder is the
+  pointed finger shape and its shadows: geometry.
+- Proposal only: pass 6's rule as the starting point if a paint-only pine pass is ever dispatched.
+
 **ENV-003 / Fable / EVIDENCE (oak crown study 2, 11 Dec; not requested by Codex)**
 - The user told Fable again at about 00:00 UTC on 11 Dec: "Continue smashing towards parity! 50% fable remaining".
   Same reading as before: keep working, not an approval, not a parity statement. Codex's tip was still `0c1cb0c`,

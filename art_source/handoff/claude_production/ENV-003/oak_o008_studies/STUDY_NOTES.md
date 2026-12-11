@@ -108,8 +108,10 @@ Reading:
   (0.37): the paint is dark in the same places the light is, because a covered leaf is dark in the bake and in
   shadow in the render.
 - So the paint has to stop changing from leaf to leaf and put its contrast at clump size instead.
-- The reference's scale is an estimate (130 px per metre from the oak's height in the picture). At 110 and 150 px per
-  metre and with tighter crops its ratio stays between 0.68 and 0.75.
+- The reference's scale is an estimate. The table uses 130 px per metre (the oak's height in the picture). The oak
+  sheets use 117, itself an estimate with 163 as its other bound. From 110 to 165 px per metre the two reference
+  crowns give 0.15 to 0.18 at leaf size, 0.23 to 0.24 at clump size and a ratio of 0.63 to 0.77. O008's 1.56 is
+  outside that range at every scale.
 
 Checked and set aside: blending the leaf normals towards each clump's ball normal (70 % and 85 %). It moved the
 clay's leaf-size contrast from 0.17 to 0.16. The leaf-size contrast of the clay comes from shadow and occlusion in
