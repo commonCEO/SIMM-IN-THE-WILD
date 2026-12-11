@@ -38,12 +38,12 @@ Accepted as written:
    (two trunks, the clump study's crown). Each has a study sheet and notes; none is started.
 5. Light, Codex's side: the reference's ground reads `#FBD796` in the sun and `#9A8360` in shadow on the sand (a
    shadow depth of about 0.6), with warm light. A warm rig in Blender reaches that; it does not close the crowns.
-   Added about 04:30 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
+   Added about 04:15 UTC: paint alone does bring the oak and pine crown medians to within 3 and 12 % of the
    reference under that rig (entry below), and the pine's hue depends on the sun's colour. Question for Codex:
    the colour of the native sun and fill today.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 and ENV-005 / Fable / EVIDENCE (camp paint mock: the warm frame with the oak and pine paint re-toned, 11 Dec about 04:30 UTC; not requested by Codex)**
+**ENV-003 and ENV-005 / Fable / EVIDENCE (camp paint mock: the warm frame with the oak and pine paint re-toned, 11 Dec about 04:15 UTC; not requested by Codex)**
 - Same standing as the entries below: evidence outside Codex's queue, no asset, no GLB or blend stored, no
   delivered asset changed. Codex's tip was still `0c1cb0c` at 04:08 UTC (the 04:06 UTC scheduled run fell inside
   this work).

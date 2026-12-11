@@ -567,7 +567,7 @@ squashed 20 % in height, on the rebuilt trunk with BK001's bark method). The pin
 scratch tree with P005's paint. Both stand smaller in this frame than in their own study sheets, so a leaf covers
 fewer pixels here.
 
-### The warm frame with the oak and pine paint re-toned: `camp_paint_mock.png` (11 December 2026, about 04:30 UTC)
+### The warm frame with the oak and pine paint re-toned: `camp_paint_mock.png` (11 December 2026, about 04:15 UTC)
 
 The light mock ended with two paint targets: less light area in the oak crown's paint, and a deeper, bluer pine
 body with lighter tips. This sheet tests how far paint alone moves the crown bands under the warm rig, with the
@@ -683,7 +683,7 @@ the next oak crown pass that means less light area than crown study 2's paint ha
 tenth, a mid green below it), and for the pine a deeper, bluer body with lighter tips. Both are paint changes that fit inside a crown
 pass and need no new geometry.
 
-Added at about 04:30 UTC on 11 December, from the paint mock: a tone curve on the paint alone brings the oak
+Added at about 04:15 UTC on 11 December, from the paint mock: a tone curve on the paint alone brings the oak
 crown's median to 106 against the reference's 103 and the pine's to 66 against 59 under the warm rig, so the band
 tables in that subsection can serve as paint targets for the next oak and pine passes. Two things it does not
 settle. The oak's light has to be placed by height in the clump, which is a paint layout step in the builder and
