@@ -65,6 +65,24 @@ Accepted as written:
   wider (radius 0.41 m to 0.58 m), roots reaching 1.45 m from the axis where they reached 0.79 m, crown lowered by
   0.40 m. Read: the stance moves most of the way to the reference's. A deformation of the existing mesh, with
   stretched bark and blocky roots; it gives starting numbers for a trunk pass and is not one.
+- Correction and trunk proportion study (about 02:00 UTC, 11 Dec): `oak_o008_studies/study_trunk_proportions.png`
+  and a new section in `STUDY_NOTES.md`. A measure (`ENV-003/scripts/oak_proportions.py`) reads waist, flare,
+  visible bole and crown size from an image. In waists, close camera: reference whole height 4.76, visible bole
+  1.44, crown width 5.44, crown height 3.32, flare 1.77. BK001 as delivered: 6.43, 2.19, 5.74, 4.24, 2.22. So the
+  held trunk's girth is within about 5 % of the reference's for its crown, and the tree is 35 % too tall for its
+  trunk: the crown sits too high and is too tall. The proportion check above reached the height ratio by making the
+  trunk 44 % thicker (crown width 4.05 waists, flare 2.85), so its numbers are withdrawn as starting values.
+- The study itself: study 2's crown moved down 0.50 m and squashed to 0.80 of its height, on a trunk rebuilt from
+  an edited copy of the skeleton (fork at 1.05 m from 1.40 m, round sections, the seven root shells replaced by
+  toes drawn out of the bole's own surface, 6,042 triangles against 5,214). BK001's bark builder ran on it
+  unchanged. Result in waists: whole height 4.71, visible bole 1.48, crown width 5.24, crown height 3.22, flare
+  1.90. Scratch renders only: no GLB or blend stored, O008 and BK001 unchanged.
+- Limits: the reference crown's width is read by eye (the image cuts its left side), a bush hides part of its
+  flare, and the reference camera's pitch is unknown to Fable. The crown was squashed, not rebuilt. The one-shell
+  trunk's bark atlas has 1,052 overlapping texels (BK001: 0).
+- Decision this raises, for Codex and the user: the study's tree is 3.41 m high where the held envelope gives
+  4.44 m, at the same 4.05 m width. The envelope, the gameplay scale boards and any collider assumption are
+  Codex's. Fable starts nothing on it.
 - Proposal only. It is not an O009.
 
 **ENV-003 / Fable / REVIEW (Oak bark BK001, material and UV pass, 10 Dec, answers `0c1cb0c`)**

@@ -173,6 +173,10 @@ What the whole-tree view shows that the crown crops do not (opinion):
   much of the read it costs.
 - That is mesh and layout work on the trunk and the lobe plan, which no crown paint or bark pass reaches.
 
+Correction, 11 December, after measuring (the trunk proportion study below): the held trunk's girth is within about
+5 % of the reference's for its crown. What differs is height: the crown sits too high and is too tall. "Stout" and
+"narrow column" above describe the read and not the girth.
+
 Proportion check, the sheet's fourth column: the same combined tree with the trunk deformed smoothly. 0.40 m is
 taken out of the bole between 0.25 m and the fork (fork from 1.50 m to 1.10 m; limbs and crown move down with it),
 the bole is 40 % wider below 1.3 m, and the base flares by a further 45 % at the ground. Measured on the two scratch
@@ -183,13 +187,122 @@ stubs stay blocky wedges. My read: with those three numbers the tree's stance mo
 reference's, more than any crown change since O006 has moved it. What the deformation cannot show is the
 reference's long smooth roots and its visible limbs.
 
+Correction, 11 December: measured in the next section, this deformation makes the trunk 44 % thicker than the
+reference's for its crown, and the flare 2.85 waists against 1.77. Its three numbers are not starting values for a
+trunk step.
+
+## Trunk proportion study: `study_trunk_proportions.png` (11 December 2026)
+
+The preview above named the trunk's proportion as the largest remaining difference and gave three numbers from a
+deformation judged by eye. This section measures the proportions, corrects those numbers and tries a rebuilt trunk.
+It is proposal evidence: a sheet, this note and the scripts. No GLB or blend is stored, and O008 and BK001 are
+unchanged.
+
+### The measure: `../scripts/oak_proportions.py`
+
+It reads one image and reports, in image pixels: the bole's waist (the narrowest row of the trunk in the middle of
+the visible bole), the width of the root flare at its widest row near the ground, the height of the visible bole
+(from that row up to where the limbs split or the crown covers the trunk), and the crown's width and height.
+Ratios compare across images.
+
+Three limits of the reference figures:
+
+- The reference's left oak is cut off by the image's left border and stands on green ground, so its crown cannot be
+  found by colour. Its crown top (row 15 of crop `0,120,520,700`) and right edge (column 492) are read by eye from
+  an enlargement, and the crown's width is taken as twice the distance from the trunk's axis to that right edge
+  (555 px). The table gives every length in waists, so only the right half of the crown enters.
+- A bush stands in front of the left side of the reference's root flare. Its flare figure is a lower bound.
+- A height in the image is a foreshortened height. Our close camera looks down 35.7 degrees. I do not know the
+  reference's pitch; if its camera is steeper, part of the height difference below is camera and not tree.
+
+Close camera, 1000 px over 6.5 m. Lengths in waists (the waist itself in pixels):
+
+| | waist | flare | visible bole | crown width | crown height | whole height |
+|---|---|---|---|---|---|---|
+| Reference, left oak | 102 px | 1.77 | 1.44 | 5.44 | 3.32 | 4.76 |
+| BK001 as delivered | 101 px | 2.22 | 2.19 | 5.74 | 4.24 | 6.43 |
+| Study 2's crown on BK001's trunk | 101 px | 2.22 | 2.19 | 5.80 | 4.12 | 6.31 |
+| Deformation check (section above) | 145 px | 2.85 | 1.26 | 4.05 | 2.87 | 4.12 |
+| Trunk study (this section) | 112 px | 1.90 | 1.48 | 5.24 | 3.22 | 4.71 |
+
+What the first four rows say:
+
+- The held trunk's girth is close to the reference's. The crown is 5.74 waists wide against 5.44, so the trunk is
+  about 5 % thin for its crown.
+- The tree is tall for its trunk: 6.43 waists against 4.76. The visible bole is 2.19 waists against 1.44 and the
+  crown is 4.24 waists high against 3.32.
+- The deformation check reached the reference's whole height in waists by making the trunk 44 % thicker (145 px
+  against 101 px). Its crown is then 4.05 waists wide against 5.44 and its flare 2.85 waists against 1.77. So the
+  numbers I gave above (bole 40 % wider, roots to 1.45 m) were wrong for girth and flare. The measured correction
+  is a crown that sits lower and is flatter, on a trunk of nearly the held girth.
+
+### What the trunk study changes
+
+Scripts, in the order they run: `../scripts/o008_trunk_study_blend.py` (scratch blend and edited skeleton),
+`../scripts/build_bark_bk001.py` unchanged (bark on the new trunk), `../scripts/o008_trunk_study_preview_glb.py`
+(crown and trunk combined), `../scripts/o008_trunk_study_sheet.py`.
+
+- Crown: study 2's foliage and twigs are moved by z' = 1.8 + (z - 1.8) x 0.80 - 0.50 m. The lowest leaf comes down
+  from 2.26 m to 1.67 m and the top from 4.44 m to 3.41 m; the width stays 4.05 m. This squashes every leaf by
+  20 % in height and does not rebuild normals. It is a proportion check of the crown, as the deformation was for
+  the trunk, and not a rebuilt crown.
+- Trunk: rebuilt from an edited copy of `bk001_skeleton.json` with O006's method (skin modifier, one subdivision
+  level, ridges, ground cut, the same envelope factors). The fork is at 1.05 m (1.40 m in O008). The bole's
+  skeleton radius at the fork is 0.40 m (0.34 m in O008) and the bole is a column above 0.3 m. The measured waist
+  is 112 px against BK001's 101 px. Each limb is compressed in height between its start and its moved end, so the
+  limbs leave the fork at a flatter angle.
+- Round sections: the skin modifier gives a rounded square around each limb, which is the blocky read of the held
+  trunk. Here every vertex is moved to one radius around its limb's axis, away from the joints.
+- Roots: the seven root shells are gone. The bole goes on below the ground, is subdivided below the fork, and its
+  own surface is drawn out into seven toes, one where each root was. The longest toe reaches 0.32 m beyond the
+  bole at the ground; the toes start 0.60 m up and steepen downward.
+- Bark: BK001's builder ran on the scratch blend and the edited skeleton without a change to the script: one
+  shell, 17 islands, 480 px/m at the median (BK001: eight shells, 25 islands, 396 px/m). The atlas has 1,052
+  overlapping texels where BK001 has 0; a real pass would have to remove them.
+- Trunk triangles: 6,042 (BK001: 5,214).
+
+Two root constructions were set aside on the way:
+
+- Ridge roots as seven separate shells on a thicker bole (girth factor 1.25, roots 1.12 times as long, crown down
+  0.58 m at 0.83 of its height): waist 116 px, flare 2.18 waists, visible bole 1.23, whole height 4.52. Clean, but
+  each root meets the bole in a crease, and the trunk is about 7 % thick for the crown.
+- The same shells at a girth factor of 1.16 with roots 0.90 times as long: the root shells lie almost in the
+  bole's surface and cut through it in jagged pieces, and the bark atlas had 14,469 overlapping texels.
+
+### Result
+
+Four of the five ratios are within 4 % of the reference's: visible bole 1.48 waists against 1.44, crown width
+5.24 against 5.44, crown height 3.22 against 3.32, whole height 4.71 against 4.76. The flare is 7 % wider, 1.90
+against 1.77, and the reference's figure is a lower bound. BK001 as delivered is 35 % taller in waists than the
+reference (6.43 against 4.76) and its visible bole is 52 % longer (2.19 against 1.44). With toes of 0.45 m the
+flare was 2.21 waists; 0.32 m gives the 1.90 in the table.
+
+Read (opinion, Blender only):
+
+- This is the first render in which the whole oak has the reference's stance: a wide crown low on a short trunk,
+  and from the low camera the limbs spread under it.
+- The base is one surface that flares into toes, and the bark's grooves run down the bole and out along them. It
+  is the reference's kind of base, where the held trunk has seven wedges set against a column.
+- Still off, trunk: a faint ring shows where the subdivided bole meets the coarser mesh under the fork. The toes
+  are regular lobes; the reference's are uneven, with one long root.
+- Still off, crown: the limbs stay hidden from the close camera, and the undersides still read as scales in clay.
+  The crown was squashed, so its clumps are flatter than study 2's.
+- Not checked: whether study 2's twigs still meet the compressed limbs inside the crown. Neither camera shows it.
+
+What it would mean for the asset: the whole tree goes from 4.44 m to 3.41 m at the same 4.05 m width. The held
+envelope is Codex's (E043 names it as the taller one), and the gameplay scale boards and any collider assumption
+follow from it. So this is a decision for Codex and the user and not a pass I can take on my own.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
 it is built, Codex's native view should answer one question that Blender cannot: does Godot's light leave the
 leaf-size contrast near the clay figure, or does it add more. If it adds more, the remaining paint terms can go
-lower still. The underside scales and the hidden limbs are layout work and would be a separate step. The trunk's
-proportions (shorter, stouter, wider flare, lower fork) are the step I would put first after that, because the
-whole-tree preview shows them as the largest remaining difference. The proportion check gives starting numbers for
-it: bole about 0.4 m shorter and about 40 % wider (radius about 0.58 m), with roots reaching about 1.45 m from the
-axis.
+lower still. The underside scales and the hidden limbs are layout work and would be a separate step.
+
+The trunk and the tree's height are the step I would put first after that, because the measure shows them as the
+largest remaining difference, and it needs a decision before it can be dispatched: whether the oak's envelope may
+come down from 4.44 m to about 3.4 m at the same width. If yes, the trunk study gives the starting values: crown
+underside near 1.7 m, crown height times 0.80, fork at 1.05 m, girth 5 to 10 % up, and the base as one surface
+with toes in place of seven root shells. The crown would be rebuilt at the lower height, not squashed, and the bark
+builder's atlas would need its overlap removed for the one-shell trunk.
