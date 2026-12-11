@@ -718,7 +718,7 @@ Reading:
   did not reach.
 - Without the re-toning the gap under B is larger than under my rigs: the oak's median is 167 against 103 (1.62
   times) with crown study 2's paint, and the pine's 109 against 59 (1.85 times) with P005's paint. The tone
-  curve of the paint mock closes about three quarters of that for both.
+  curve of the paint mock closes 73 % of that gap for the oak (to 120) and 62 % for the pine (to 78).
 - The pine's hue lands under B. The re-toned pine's median is `#365643`, a hue of 144 degrees against the
   reference's 146 (`#224431`); with P005's paint unchanged it is `#4E7A49`, 114 degrees. So the 40 degree turn
   towards blue fits a sun of colour ffe7bd with the assumed cool ambient.
