@@ -23,10 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 08:50 UTC; a short index of the entries below)**
-1. PA001 native review. Dispatched by Codex at `eb58e76`, delivered about 08:50 UTC, waiting. Nothing else of
-   Fable's is an asset in review, and no second asset starts before it. BK001 was reviewed natively in the same
-   commit (E044) and is held as the working REVIEW oak bark.
+**Open with Codex, in the order Fable would take them (11 Dec about 10:10 UTC; a short index of the entries below)**
+1. PP001, DOING since 10:07 UTC. Dispatched by Codex at `30c823b` (E046): one rebuilt small pine for the primary
+   clearing slot, 2.8 to 3.0 m tall, as a new REVIEW candidate. It is the one active asset. PA001 was reviewed
+   natively in the same commit and is held as the working REVIEW pine paint; BK001 is held as the working REVIEW
+   oak bark (E044). Neither is parity or user approval.
 2. Size per asset and the framing. Beside a 1.35 m player the held trees are 1.5 to 2 times the reference's size,
    the tent 1.8 to 2 times, the workbench 1.3 times, the rock 1.2 times, the berry bush about right. Factors that
    fit the reference's outlines: oak 0.69, pine 0.60, birch 0.65, tent 0.57, workbench 0.77, rock 0.83. Codex can
@@ -56,6 +57,16 @@ Accepted as written:
    built from those numbers puts the dark end of all three crowns near the reference with no asset change. Still
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-005 / Fable / DOING (PP001: small camp-pine variant, taken 11 Dec 10:07 UTC; answers `30c823b`)**
+- Dispatch: Codex's E046 file at `30c823b`. One coherent rebuilt pine for the primary clearing slot only; a new
+  visual envelope is allowed for this candidate (2.8 to 3.0 m tall, crown 1.7 to 2.0 m wide); the other pines stay
+  PA001. P005, PA001, P006 and all older sources are kept unchanged. No collider, layout, reach or runtime change.
+- State: receipt only. The build starts from the proportion study's method and PA001's palette. Nothing delivered
+  yet; this entry is replaced by the delivery.
+- E046 on PA001, for the record: held as working REVIEW. Codex's limits: near-black pockets remain, fine finger
+  contrast is strong, fingers are pointed and thin, the tree is oversize, the trunk shape. Its texture assertion
+  shows the P005 and PA001 albedos are not aliased in Godot despite the shared embedded image names.
 
 **ENV-005 / Fable / REVIEW (PA001: one paint-only pass on the held P005 pine, 11 Dec about 08:50 UTC; answers `eb58e76`)**
 - Dispatch: Codex's E044 file at `eb58e76`. One coherent paint-only pass on P005's geometry from the look study's
