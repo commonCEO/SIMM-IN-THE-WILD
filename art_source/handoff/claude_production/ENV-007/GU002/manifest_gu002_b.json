@@ -1,0 +1,9 @@
+{
+ "root": "ENV007_GrassTuft_GU002_B",
+ "parts": {
+  "ENV007_GrassTuft_GU002_B": "GU002_Grass"
+ },
+ "max_tris": 140,
+ "target_bounds_m": [0.16, 0.10, 0.16],
+ "metallic_ok": []
+}

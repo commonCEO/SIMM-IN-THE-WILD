@@ -1,0 +1,137 @@
+{
+ "view": "35.7 degrees down, 212 px per metre, tufts cast no shadows",
+ "note": "reported for the record; the hidden-ground share is not a goal of GU002",
+ "patch": {
+  "patch_m": 2.0,
+  "tufts_per_m2": 50.0,
+  "least_distance_m": 0.085,
+  "seed": 7,
+  "counts": {
+   "a": 61,
+   "b": 81,
+   "c": 58
+  }
+ },
+ "layouts": {
+  "uniform": {
+   "what": "GU001's density preview, equal to GU001/renders/gu001_patch_layout.json",
+   "scale_range": [
+    0.75,
+    1.25
+   ],
+   "mean_scale": 1.0033
+  },
+  "height_only": {
+   "what": "a plausible test of height-only factors, NOT the native layout",
+   "height_factors": [
+    0.45,
+    0.8,
+    1.2
+   ],
+   "horizontal_range": [
+    0.7,
+    1.2
+   ],
+   "seed": 11,
+   "places_per_height_factor": {
+    "0.45": 67,
+    "0.8": 67,
+    "1.2": 66
+   },
+   "height_factor_by_variant": {
+    "a": {
+     "0.45": 22,
+     "0.8": 21,
+     "1.2": 18
+    },
+    "b": {
+     "0.45": 27,
+     "0.8": 22,
+     "1.2": 32
+    },
+    "c": {
+     "0.45": 18,
+     "0.8": 24,
+     "1.2": 16
+    }
+   },
+   "mean_height_scale": 0.8147,
+   "mean_horizontal_scale": 0.9438
+  }
+ },
+ "patch_px": 104906.7,
+ "frames": {
+  "gu001_uniform": {
+   "mask_px": 45857.9,
+   "ground_hidden_share": 0.4371,
+   "tuft_pixels_srgb": {
+    "e020": {
+     "pixels": 19084,
+     "mean": "A5A14A",
+     "darkest_tenth": "6C6D2F",
+     "lightest_tenth": "CBC15A"
+    },
+    "e020_turf": {
+     "pixels": 19084,
+     "mean": "A19F48",
+     "darkest_tenth": "5F662A",
+     "lightest_tenth": "C8C058"
+    }
+   }
+  },
+  "gu001_height_only": {
+   "mask_px": 40862.2,
+   "ground_hidden_share": 0.3895,
+   "tuft_pixels_srgb": {
+    "e020": {
+     "pixels": 15565,
+     "mean": "A7A34B",
+     "darkest_tenth": "737433",
+     "lightest_tenth": "C9C05A"
+    },
+    "e020_turf": {
+     "pixels": 15565,
+     "mean": "A3A149",
+     "darkest_tenth": "676D2E",
+     "lightest_tenth": "C6BE58"
+    }
+   }
+  },
+  "gu002_uniform": {
+   "mask_px": 24689.3,
+   "ground_hidden_share": 0.2353,
+   "tuft_pixels_srgb": {
+    "e020": {
+     "pixels": 3622,
+     "mean": "969445",
+     "darkest_tenth": "6D6F31",
+     "lightest_tenth": "BBB556"
+    },
+    "e020_turf": {
+     "pixels": 3622,
+     "mean": "898E3F",
+     "darkest_tenth": "566026",
+     "lightest_tenth": "B2B050"
+    }
+   }
+  },
+  "gu002_height_only": {
+   "mask_px": 21468.7,
+   "ground_hidden_share": 0.2046,
+   "tuft_pixels_srgb": {
+    "e020": {
+     "pixels": 2446,
+     "mean": "989748",
+     "darkest_tenth": "727335",
+     "lightest_tenth": "BAB457"
+    },
+    "e020_turf": {
+     "pixels": 2446,
+     "mean": "8D9142",
+     "darkest_tenth": "5B6529",
+     "lightest_tenth": "B0AF50"
+    }
+   }
+  }
+ }
+}

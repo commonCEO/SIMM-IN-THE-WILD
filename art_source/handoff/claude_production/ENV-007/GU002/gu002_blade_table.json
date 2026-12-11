@@ -1,0 +1,2050 @@
+{
+ "what": "blades of GU002 and GU001 measured on the delivered GLBs; lengths and widths in cm; a taper entry is [place along the blade, full width as a share of the blade's greatest]",
+ "summary": {
+  "gu001": {
+   "all_blades": {
+    "blades": 26,
+    "length_cm": [
+     6.17,
+     10.98
+    ],
+    "greatest_full_width_cm": [
+     2.223,
+     2.716
+    ],
+    "length_over_width": [
+     2.78,
+     4.12
+    ]
+   },
+   "blades_with_four_levels": {
+    "blades": 8,
+    "length_cm": [
+     8.58,
+     10.98
+    ],
+    "greatest_full_width_cm": [
+     2.522,
+     2.716
+    ],
+    "length_over_width": [
+     3.31,
+     4.12
+    ]
+   },
+   "blades_with_three_levels": {
+    "blades": 18,
+    "length_cm": [
+     6.17,
+     9.16
+    ],
+    "greatest_full_width_cm": [
+     2.223,
+     2.61
+    ],
+    "length_over_width": [
+     2.78,
+     3.51
+    ]
+   }
+  },
+  "gu002": {
+   "all_blades": {
+    "blades": 26,
+    "length_cm": [
+     6.18,
+     10.98
+    ],
+    "greatest_full_width_cm": [
+     0.8,
+     1.15
+    ],
+    "length_over_width": [
+     7.72,
+     9.55
+    ]
+   },
+   "blades_with_four_levels": {
+    "blades": 8,
+    "length_cm": [
+     8.98,
+     10.98
+    ],
+    "greatest_full_width_cm": [
+     1.05,
+     1.15
+    ],
+    "length_over_width": [
+     8.55,
+     9.55
+    ]
+   },
+   "blades_with_three_levels": {
+    "blades": 18,
+    "length_cm": [
+     6.18,
+     9.16
+    ],
+    "greatest_full_width_cm": [
+     0.8,
+     1.0
+    ],
+    "length_over_width": [
+     7.72,
+     9.16
+    ]
+   }
+  }
+ },
+ "variants": {
+  "A": {
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0,
+    "greatest_turn_of_heading_at_the_root_deg": 0.009,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "gu002": [
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 10.19,
+     "full_width_cm": [
+      0.805,
+      1.15,
+      0.789,
+      0.386
+     ],
+     "greatest_full_width_cm": 1.15,
+     "length_over_width": 8.86,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      8.3,
+      36.1
+     ],
+     "tip_height_cm": 9.46
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.38,
+     "full_width_cm": [
+      0.735,
+      1.05,
+      0.72,
+      0.353
+     ],
+     "greatest_full_width_cm": 1.05,
+     "length_over_width": 8.93,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      21.3,
+      62.3
+     ],
+     "tip_height_cm": 7.16
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.57,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 8.41,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      29.5,
+      66.8
+     ],
+     "tip_height_cm": 5.02
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.17,
+     "full_width_cm": [
+      0.7,
+      1.0,
+      0.544
+     ],
+     "greatest_full_width_cm": 1.0,
+     "length_over_width": 8.17,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.545
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      17.1,
+      50.1
+     ],
+     "tip_height_cm": 6.73
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.78,
+     "full_width_cm": [
+      0.77,
+      1.1,
+      0.754,
+      0.37
+     ],
+     "greatest_full_width_cm": 1.1,
+     "length_over_width": 8.9,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      12.8,
+      47.2
+     ],
+     "tip_height_cm": 8.54
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.17,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 7.96,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.545
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      27.5,
+      64.8
+     ],
+     "tip_height_cm": 4.93
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 8.98,
+     "full_width_cm": [
+      0.735,
+      1.05,
+      0.72,
+      0.353
+     ],
+     "greatest_full_width_cm": 1.05,
+     "length_over_width": 8.55,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      23.5,
+      66.1
+     ],
+     "tip_height_cm": 6.57
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.57,
+     "full_width_cm": [
+      0.595,
+      0.85,
+      0.463
+     ],
+     "greatest_full_width_cm": 0.85,
+     "length_over_width": 7.73,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      31.5,
+      68.8
+     ],
+     "tip_height_cm": 4.19
+    }
+   ],
+   "gu001": [
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 10.39,
+     "full_width_cm": [
+      1.04,
+      2.34,
+      2.522,
+      1.56
+     ],
+     "greatest_full_width_cm": 2.522,
+     "length_over_width": 4.12,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      10.5,
+      42.5
+     ],
+     "tip_height_cm": 9.37
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 8.97,
+     "full_width_cm": [
+      1.04,
+      2.34,
+      2.522,
+      1.56
+     ],
+     "greatest_full_width_cm": 2.522,
+     "length_over_width": 3.56,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      29.6,
+      75.0
+     ],
+     "tip_height_cm": 5.84
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.36,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 3.17,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      39.2,
+      79.3
+     ],
+     "tip_height_cm": 4.12
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.96,
+     "full_width_cm": [
+      1.0,
+      2.417,
+      1.8
+     ],
+     "greatest_full_width_cm": 2.417,
+     "length_over_width": 3.29,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      27.2,
+      67.3
+     ],
+     "tip_height_cm": 5.66
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.58,
+     "full_width_cm": [
+      1.04,
+      2.34,
+      2.522,
+      1.56
+     ],
+     "greatest_full_width_cm": 2.522,
+     "length_over_width": 3.8,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      16.9,
+      54.0
+     ],
+     "tip_height_cm": 7.96
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.36,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 3.17,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      37.2,
+      77.3
+     ],
+     "tip_height_cm": 4.32
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 8.58,
+     "full_width_cm": [
+      1.04,
+      2.34,
+      2.522,
+      1.56
+     ],
+     "greatest_full_width_cm": 2.522,
+     "length_over_width": 3.4,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      31.5,
+      75.2
+     ],
+     "tip_height_cm": 5.46
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.77,
+     "full_width_cm": [
+      0.92,
+      2.223,
+      1.656
+     ],
+     "greatest_full_width_cm": 2.223,
+     "length_over_width": 3.04,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      41.2,
+      81.3
+     ],
+     "tip_height_cm": 3.59
+    }
+   ]
+  },
+  "B": {
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0005,
+    "greatest_turn_of_heading_at_the_root_deg": 0.0129,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "gu002": [
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.77,
+     "full_width_cm": [
+      0.665,
+      0.95,
+      0.517
+     ],
+     "greatest_full_width_cm": 0.95,
+     "length_over_width": 8.17,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.3,
+      69.3
+     ],
+     "tip_height_cm": 4.85
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.58,
+     "full_width_cm": [
+      0.77,
+      1.1,
+      0.754,
+      0.37
+     ],
+     "greatest_full_width_cm": 1.1,
+     "length_over_width": 8.71,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      29.5,
+      72.1
+     ],
+     "tip_height_cm": 6.34
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.36,
+     "full_width_cm": [
+      0.7,
+      1.0,
+      0.544
+     ],
+     "greatest_full_width_cm": 1.0,
+     "length_over_width": 8.36,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.5,
+      70.8
+     ],
+     "tip_height_cm": 5.12
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.57,
+     "full_width_cm": [
+      0.595,
+      0.85,
+      0.463
+     ],
+     "greatest_full_width_cm": 0.85,
+     "length_over_width": 7.73,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.545
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      37.3,
+      73.3
+     ],
+     "tip_height_cm": 3.75
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.78,
+     "full_width_cm": [
+      0.77,
+      1.1,
+      0.754,
+      0.37
+     ],
+     "greatest_full_width_cm": 1.1,
+     "length_over_width": 8.89,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      29.5,
+      72.1
+     ],
+     "tip_height_cm": 6.47
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.97,
+     "full_width_cm": [
+      0.665,
+      0.95,
+      0.517
+     ],
+     "greatest_full_width_cm": 0.95,
+     "length_over_width": 8.38,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.3,
+      69.3
+     ],
+     "tip_height_cm": 4.97
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.17,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 7.97,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      37.3,
+      73.3
+     ],
+     "tip_height_cm": 4.09
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.76,
+     "full_width_cm": [
+      0.7,
+      1.0,
+      0.544
+     ],
+     "greatest_full_width_cm": 1.0,
+     "length_over_width": 8.76,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      27.3,
+      63.3
+     ],
+     "tip_height_cm": 6.12
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.39,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 8.21,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      10.1,
+      33.1
+     ],
+     "tip_height_cm": 6.82
+    }
+   ],
+   "gu001": [
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.76,
+     "full_width_cm": [
+      1.04,
+      2.513,
+      1.872
+     ],
+     "greatest_full_width_cm": 2.513,
+     "length_over_width": 3.09,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      39.0,
+      77.6
+     ],
+     "tip_height_cm": 4.44
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 8.98,
+     "full_width_cm": [
+      1.12,
+      2.52,
+      2.716,
+      1.68
+     ],
+     "greatest_full_width_cm": 2.716,
+     "length_over_width": 3.31,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      35.5,
+      79.2
+     ],
+     "tip_height_cm": 5.25
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.36,
+     "full_width_cm": [
+      1.08,
+      2.61,
+      1.944
+     ],
+     "greatest_full_width_cm": 2.61,
+     "length_over_width": 3.2,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      39.2,
+      79.3
+     ],
+     "tip_height_cm": 4.67
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.77,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 2.92,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      43.0,
+      81.6
+     ],
+     "tip_height_cm": 3.49
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.18,
+     "full_width_cm": [
+      1.12,
+      2.52,
+      2.716,
+      1.68
+     ],
+     "greatest_full_width_cm": 2.716,
+     "length_over_width": 3.38,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.5,
+      77.2
+     ],
+     "tip_height_cm": 5.61
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.96,
+     "full_width_cm": [
+      1.04,
+      2.513,
+      1.872
+     ],
+     "greatest_full_width_cm": 2.513,
+     "length_over_width": 3.17,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      39.0,
+      77.6
+     ],
+     "tip_height_cm": 4.55
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.37,
+     "full_width_cm": [
+      1.0,
+      2.417,
+      1.8
+     ],
+     "greatest_full_width_cm": 2.417,
+     "length_over_width": 3.05,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      43.0,
+      81.6
+     ],
+     "tip_height_cm": 3.8
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.76,
+     "full_width_cm": [
+      1.08,
+      2.61,
+      1.944
+     ],
+     "greatest_full_width_cm": 2.61,
+     "length_over_width": 3.35,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.2,
+      73.3
+     ],
+     "tip_height_cm": 5.59
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.18,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 3.1,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      11.4,
+      37.6
+     ],
+     "tip_height_cm": 6.59
+    }
+   ]
+  },
+  "C": {
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0005,
+    "greatest_turn_of_heading_at_the_root_deg": 0.0074,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "gu002": [
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 10.98,
+     "full_width_cm": [
+      0.805,
+      1.15,
+      0.789,
+      0.386
+     ],
+     "greatest_full_width_cm": 1.15,
+     "length_over_width": 9.55,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      23.2,
+      62.5
+     ],
+     "tip_height_cm": 8.26
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.38,
+     "full_width_cm": [
+      0.735,
+      1.05,
+      0.72,
+      0.353
+     ],
+     "greatest_full_width_cm": 1.05,
+     "length_over_width": 8.94,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.6,
+       0.686
+      ],
+      [
+       0.84,
+       0.336
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      19.1,
+      56.7
+     ],
+     "tip_height_cm": 7.54
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.56,
+     "full_width_cm": [
+      0.665,
+      0.95,
+      0.517
+     ],
+     "greatest_full_width_cm": 0.95,
+     "length_over_width": 9.01,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.545
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      29.5,
+      66.8
+     ],
+     "tip_height_cm": 5.68
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.78,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 8.64,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      14.8,
+      45.0
+     ],
+     "tip_height_cm": 6.67
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.18,
+     "full_width_cm": [
+      0.56,
+      0.8,
+      0.436
+     ],
+     "greatest_full_width_cm": 0.8,
+     "length_over_width": 7.72,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      23.2,
+      57.7
+     ],
+     "tip_height_cm": 4.66
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 9.16,
+     "full_width_cm": [
+      0.7,
+      1.0,
+      0.544
+     ],
+     "greatest_full_width_cm": 1.0,
+     "length_over_width": 9.16,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      31.5,
+      68.8
+     ],
+     "tip_height_cm": 5.85
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.57,
+     "full_width_cm": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "greatest_full_width_cm": 0.9,
+     "length_over_width": 8.41,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.545
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      27.3,
+      63.3
+     ],
+     "tip_height_cm": 5.29
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.18,
+     "full_width_cm": [
+      0.56,
+      0.8,
+      0.436
+     ],
+     "greatest_full_width_cm": 0.8,
+     "length_over_width": 7.72,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      21.1,
+      54.1
+     ],
+     "tip_height_cm": 4.85
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.37,
+     "full_width_cm": [
+      0.595,
+      0.85,
+      0.463
+     ],
+     "greatest_full_width_cm": 0.85,
+     "length_over_width": 8.67,
+     "taper": [
+      [
+       0.0,
+       0.7
+      ],
+      [
+       0.3,
+       1.0
+      ],
+      [
+       0.7,
+       0.544
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      33.5,
+      70.8
+     ],
+     "tip_height_cm": 4.51
+    }
+   ],
+   "gu001": [
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 10.98,
+     "full_width_cm": [
+      1.12,
+      2.52,
+      2.716,
+      1.68
+     ],
+     "greatest_full_width_cm": 2.716,
+     "length_over_width": 4.04,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      27.2,
+      67.6
+     ],
+     "tip_height_cm": 7.77
+    },
+    {
+     "levels": 4,
+     "triangles": 14,
+     "length_cm": 9.38,
+     "full_width_cm": [
+      1.08,
+      2.43,
+      2.619,
+      1.62
+     ],
+     "greatest_full_width_cm": 2.619,
+     "length_over_width": 3.58,
+     "taper": [
+      [
+       0.0,
+       0.412
+      ],
+      [
+       0.3,
+       0.928
+      ],
+      [
+       0.62,
+       1.0
+      ],
+      [
+       0.88,
+       0.619
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      25.1,
+      63.8
+     ],
+     "tip_height_cm": 6.96
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 8.56,
+     "full_width_cm": [
+      1.04,
+      2.513,
+      1.872
+     ],
+     "greatest_full_width_cm": 2.513,
+     "length_over_width": 3.41,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      37.0,
+      75.6
+     ],
+     "tip_height_cm": 5.12
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.97,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 3.44,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      22.2,
+      54.6
+     ],
+     "tip_height_cm": 6.41
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.17,
+     "full_width_cm": [
+      0.92,
+      2.223,
+      1.656
+     ],
+     "greatest_full_width_cm": 2.223,
+     "length_over_width": 2.78,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      30.8,
+      67.8
+     ],
+     "tip_height_cm": 4.24
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 9.16,
+     "full_width_cm": [
+      1.08,
+      2.61,
+      1.944
+     ],
+     "greatest_full_width_cm": 2.61,
+     "length_over_width": 3.51,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      39.0,
+      77.6
+     ],
+     "tip_height_cm": 5.23
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.57,
+     "full_width_cm": [
+      1.0,
+      2.417,
+      1.8
+     ],
+     "greatest_full_width_cm": 2.417,
+     "length_over_width": 3.13,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      34.8,
+      71.8
+     ],
+     "tip_height_cm": 4.82
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 6.18,
+     "full_width_cm": [
+      0.92,
+      2.223,
+      1.656
+     ],
+     "greatest_full_width_cm": 2.223,
+     "length_over_width": 2.78,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      28.6,
+      64.1
+     ],
+     "tip_height_cm": 4.45
+    },
+    {
+     "levels": 3,
+     "triangles": 10,
+     "length_cm": 7.56,
+     "full_width_cm": [
+      0.96,
+      2.32,
+      1.728
+     ],
+     "greatest_full_width_cm": 2.32,
+     "length_over_width": 3.26,
+     "taper": [
+      [
+       0.0,
+       0.414
+      ],
+      [
+       0.4,
+       1.0
+      ],
+      [
+       0.82,
+       0.745
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ],
+     "lean_deg": [
+      41.0,
+      79.6
+     ],
+     "tip_height_cm": 4.11
+    }
+   ]
+  }
+ },
+ "result": "PASS"
+}

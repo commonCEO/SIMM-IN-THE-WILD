@@ -1,0 +1,1547 @@
+{
+ "packet": "ENV-007 GU002",
+ "blender": "3.5.1",
+ "material": "GU002_Grass",
+ "roughness": 0.95,
+ "metallic": 0.0,
+ "double_sided": true,
+ "fold": 0.16,
+ "bend_pow": 1.5,
+ "levels_t": {
+  "4": [
+   0.0,
+   0.3,
+   0.6,
+   0.84
+  ],
+  "3": [
+   0.0,
+   0.3,
+   0.7
+  ]
+ },
+ "width_profile": [
+  [
+   0.0,
+   0.7
+  ],
+  [
+   0.3,
+   1.0
+  ],
+  [
+   0.45,
+   0.88
+  ],
+  [
+   0.62,
+   0.66
+  ],
+  [
+   0.8,
+   0.4
+  ],
+  [
+   0.9,
+   0.24
+  ],
+  [
+   1.0,
+   0.0
+  ]
+ ],
+ "palette_srgb_hex": {
+  "root": "5C7640",
+  "body": "8C9044",
+  "tip": "B2B05C"
+ },
+ "palette_linear": {
+  "root": [
+   0.10702,
+   0.18116,
+   0.05127
+  ],
+  "body": [
+   0.26225,
+   0.27889,
+   0.05781
+  ],
+  "tip": [
+   0.4452,
+   0.43415,
+   0.10702
+  ]
+ },
+ "tone_by_blade": [
+  1.0,
+  1.04,
+  0.95,
+  1.02,
+  0.97,
+  1.05,
+  0.98,
+  1.03,
+  0.96
+ ],
+ "variants": {
+  "A": {
+   "node": "ENV007_GrassTuft_GU002_A",
+   "file": "grass_tuft_gu002_a.glb",
+   "character": "upright bundle: the tallest, two root points, three blades stand and five arch out",
+   "roots_cm": [
+    [
+     -1.1,
+     0.4
+    ],
+    [
+     1.3,
+     -0.6
+    ]
+   ],
+   "blades": [
+    {
+     "blade": 0,
+     "root": 0,
+     "azimuth_deg": 100,
+     "length_cm": 10.2,
+     "lean_root_deg": 6,
+     "lean_tip_deg": 40,
+     "width_cm": 1.15,
+     "sweep_deg": 14,
+     "roll_deg": 10,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.805,
+      1.15,
+      0.7888,
+      0.3864
+     ],
+     "length_over_width": 8.87,
+     "tip_share": 0.8,
+     "tone": 1.0,
+     "triangles": 14,
+     "tip_m": [
+      -0.0212,
+      0.03597,
+      0.09459
+     ]
+    },
+    {
+     "blade": 1,
+     "root": 0,
+     "azimuth_deg": 165,
+     "length_cm": 9.4,
+     "lean_root_deg": 18,
+     "lean_tip_deg": 68,
+     "width_cm": 1.05,
+     "sweep_deg": -12,
+     "roll_deg": -8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.735,
+      1.05,
+      0.7202,
+      0.3528
+     ],
+     "length_over_width": 8.95,
+     "tip_share": 0.3,
+     "tone": 1.04,
+     "triangles": 14,
+     "tip_m": [
+      -0.06303,
+      0.02395,
+      0.07162
+     ]
+    },
+    {
+     "blade": 2,
+     "root": 0,
+     "azimuth_deg": 215,
+     "length_cm": 7.6,
+     "lean_root_deg": 26,
+     "lean_tip_deg": 78,
+     "width_cm": 0.9,
+     "sweep_deg": 10,
+     "roll_deg": 8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.44,
+     "tip_share": 0.0,
+     "tone": 0.95,
+     "triangles": 10,
+     "tip_m": [
+      -0.05194,
+      -0.03003,
+      0.05019
+     ]
+    },
+    {
+     "blade": 3,
+     "root": 0,
+     "azimuth_deg": 40,
+     "length_cm": 8.2,
+     "lean_root_deg": 14,
+     "lean_tip_deg": 60,
+     "width_cm": 1.0,
+     "sweep_deg": -14,
+     "roll_deg": -10,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.7,
+      1.0,
+      0.5444
+     ],
+     "length_over_width": 8.2,
+     "tip_share": 0.5,
+     "tone": 1.02,
+     "triangles": 10,
+     "tip_m": [
+      0.02472,
+      0.02704,
+      0.06728
+     ]
+    },
+    {
+     "blade": 4,
+     "root": 1,
+     "azimuth_deg": 330,
+     "length_cm": 9.8,
+     "lean_root_deg": 10,
+     "lean_tip_deg": 52,
+     "width_cm": 1.1,
+     "sweep_deg": 14,
+     "roll_deg": 8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.77,
+      1.1,
+      0.7545,
+      0.3696
+     ],
+     "length_over_width": 8.91,
+     "tip_share": 0.6,
+     "tone": 0.97,
+     "triangles": 14,
+     "tip_m": [
+      0.05266,
+      -0.0225,
+      0.0854
+     ]
+    },
+    {
+     "blade": 5,
+     "root": 1,
+     "azimuth_deg": 20,
+     "length_cm": 7.2,
+     "lean_root_deg": 24,
+     "lean_tip_deg": 76,
+     "width_cm": 0.9,
+     "sweep_deg": -10,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.0,
+     "tip_share": 0.0,
+     "tone": 1.05,
+     "triangles": 10,
+     "tip_m": [
+      0.06004,
+      0.00679,
+      0.04928
+     ]
+    },
+    {
+     "blade": 6,
+     "root": 1,
+     "azimuth_deg": 280,
+     "length_cm": 9.0,
+     "lean_root_deg": 20,
+     "lean_tip_deg": 72,
+     "width_cm": 1.05,
+     "sweep_deg": 12,
+     "roll_deg": -8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.735,
+      1.05,
+      0.7202,
+      0.3528
+     ],
+     "length_over_width": 8.57,
+     "tip_share": 0.2,
+     "tone": 0.98,
+     "triangles": 14,
+     "tip_m": [
+      0.02847,
+      -0.0603,
+      0.0657
+     ]
+    },
+    {
+     "blade": 7,
+     "root": 1,
+     "azimuth_deg": 235,
+     "length_cm": 6.6,
+     "lean_root_deg": 28,
+     "lean_tip_deg": 80,
+     "width_cm": 0.85,
+     "sweep_deg": -10,
+     "roll_deg": 8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.595,
+      0.85,
+      0.4628
+     ],
+     "length_over_width": 7.76,
+     "tip_share": 0.0,
+     "tone": 1.03,
+     "triangles": 10,
+     "tip_m": [
+      -0.01747,
+      -0.04273,
+      0.04194
+     ]
+    }
+   ],
+   "triangles": 96,
+   "vertices": 92,
+   "bounds_blender_m": {
+    "min": [
+     -0.063029,
+     -0.0603,
+     0.0
+    ],
+    "max": [
+     0.06004,
+     0.035974,
+     0.094586
+    ]
+   },
+   "height_cm": 9.46,
+   "footprint_cm": {
+    "x": 12.31,
+    "y": 9.63,
+    "greatest_radius": 6.74
+   },
+   "vertex_colours_linear": [
+    [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    [
+     0.10381,
+     0.17573,
+     0.04973
+    ],
+    [
+     0.10488,
+     0.17754,
+     0.05024
+    ],
+    [
+     0.10702,
+     0.18116,
+     0.05127
+    ],
+    [
+     0.10916,
+     0.18479,
+     0.05229
+    ],
+    [
+     0.11023,
+     0.1866,
+     0.05281
+    ],
+    [
+     0.1113,
+     0.18841,
+     0.05332
+    ],
+    [
+     0.11237,
+     0.19022,
+     0.05383
+    ],
+    [
+     0.18543,
+     0.22484,
+     0.05223
+    ],
+    [
+     0.18934,
+     0.22957,
+     0.05333
+    ],
+    [
+     0.19129,
+     0.23194,
+     0.05388
+    ],
+    [
+     0.19519,
+     0.23667,
+     0.05498
+    ],
+    [
+     0.1991,
+     0.24141,
+     0.05608
+    ],
+    [
+     0.20105,
+     0.24377,
+     0.05663
+    ],
+    [
+     0.203,
+     0.24614,
+     0.05718
+    ],
+    [
+     0.20495,
+     0.24851,
+     0.05773
+    ],
+    [
+     0.24914,
+     0.26495,
+     0.05492
+    ],
+    [
+     0.26355,
+     0.27887,
+     0.05841
+    ],
+    [
+     0.27012,
+     0.28726,
+     0.05954
+    ],
+    [
+     0.27382,
+     0.28702,
+     0.0613
+    ],
+    [
+     0.27536,
+     0.29284,
+     0.0607
+    ],
+    [
+     0.28316,
+     0.29889,
+     0.06292
+    ],
+    [
+     0.28553,
+     0.29752,
+     0.06432
+    ],
+    [
+     0.28897,
+     0.30157,
+     0.06499
+    ],
+    [
+     0.29286,
+     0.30375,
+     0.0663
+    ],
+    [
+     0.3078,
+     0.31868,
+     0.06981
+    ],
+    [
+     0.31814,
+     0.32858,
+     0.07233
+    ],
+    [
+     0.32982,
+     0.33849,
+     0.07547
+    ],
+    [
+     0.33907,
+     0.3424,
+     0.07885
+    ],
+    [
+     0.3608,
+     0.36365,
+     0.08406
+    ],
+    [
+     0.36086,
+     0.36089,
+     0.08472
+    ],
+    [
+     0.37866,
+     0.37768,
+     0.08912
+    ],
+    [
+     0.40861,
+     0.4031,
+     0.09718
+    ]
+   ],
+   "glb_sha256": "20c1c0fa09161e18a23fb8c2acbbc9883076754e487b8121ea37a2430e03723e",
+   "glb_bytes": 7916
+  },
+  "B": {
+   "node": "ENV007_GrassTuft_GU002_B",
+   "file": "grass_tuft_gu002_b.glb",
+   "character": "open spread: low and wide, three fans of 4, 3 and 2 blades, one open side",
+   "roots_cm": [
+    [
+     -1.5,
+     -0.3
+    ],
+    [
+     1.4,
+     -0.9
+    ],
+    [
+     0.5,
+     1.6
+    ]
+   ],
+   "blades": [
+    {
+     "blade": 0,
+     "root": 0,
+     "azimuth_deg": 150,
+     "length_cm": 7.8,
+     "lean_root_deg": 30,
+     "lean_tip_deg": 80,
+     "width_cm": 0.95,
+     "sweep_deg": -12,
+     "roll_deg": 8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.665,
+      0.95,
+      0.5172
+     ],
+     "length_over_width": 8.21,
+     "tip_share": 0.2,
+     "tone": 1.0,
+     "triangles": 10,
+     "tip_m": [
+      -0.06183,
+      0.03047,
+      0.0485
+     ]
+    },
+    {
+     "blade": 1,
+     "root": 0,
+     "azimuth_deg": 182,
+     "length_cm": 9.6,
+     "lean_root_deg": 26,
+     "lean_tip_deg": 78,
+     "width_cm": 1.1,
+     "sweep_deg": 12,
+     "roll_deg": -8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.77,
+      1.1,
+      0.7545,
+      0.3696
+     ],
+     "length_over_width": 8.73,
+     "tip_share": 0.5,
+     "tone": 1.04,
+     "triangles": 14,
+     "tip_m": [
+      -0.0816,
+      -0.01199,
+      0.06339
+     ]
+    },
+    {
+     "blade": 2,
+     "root": 0,
+     "azimuth_deg": 212,
+     "length_cm": 8.4,
+     "lean_root_deg": 30,
+     "lean_tip_deg": 82,
+     "width_cm": 1.0,
+     "sweep_deg": -10,
+     "roll_deg": 8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.7,
+      1.0,
+      0.5444
+     ],
+     "length_over_width": 8.4,
+     "tip_share": 0.0,
+     "tone": 0.95,
+     "triangles": 10,
+     "tip_m": [
+      -0.07056,
+      -0.03176,
+      0.05122
+     ]
+    },
+    {
+     "blade": 3,
+     "root": 0,
+     "azimuth_deg": 240,
+     "length_cm": 6.6,
+     "lean_root_deg": 34,
+     "lean_tip_deg": 84,
+     "width_cm": 0.85,
+     "sweep_deg": 10,
+     "roll_deg": -6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.595,
+      0.85,
+      0.4628
+     ],
+     "length_over_width": 7.76,
+     "tip_share": 0.0,
+     "tone": 1.02,
+     "triangles": 10,
+     "tip_m": [
+      -0.03713,
+      -0.04947,
+      0.03753
+     ]
+    },
+    {
+     "blade": 4,
+     "root": 1,
+     "azimuth_deg": 318,
+     "length_cm": 9.8,
+     "lean_root_deg": 26,
+     "lean_tip_deg": 78,
+     "width_cm": 1.1,
+     "sweep_deg": -14,
+     "roll_deg": 8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.77,
+      1.1,
+      0.7545,
+      0.3696
+     ],
+     "length_over_width": 8.91,
+     "tip_share": 0.7,
+     "tone": 0.97,
+     "triangles": 14,
+     "tip_m": [
+      0.05931,
+      -0.06045,
+      0.06471
+     ]
+    },
+    {
+     "blade": 5,
+     "root": 1,
+     "azimuth_deg": 345,
+     "length_cm": 8.0,
+     "lean_root_deg": 30,
+     "lean_tip_deg": 80,
+     "width_cm": 0.95,
+     "sweep_deg": 12,
+     "roll_deg": -6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.665,
+      0.95,
+      0.5172
+     ],
+     "length_over_width": 8.42,
+     "tip_share": 0.3,
+     "tone": 1.05,
+     "triangles": 10,
+     "tip_m": [
+      0.07223,
+      -0.01869,
+      0.04974
+     ]
+    },
+    {
+     "blade": 6,
+     "root": 1,
+     "azimuth_deg": 290,
+     "length_cm": 7.2,
+     "lean_root_deg": 34,
+     "lean_tip_deg": 84,
+     "width_cm": 0.9,
+     "sweep_deg": 10,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.0,
+     "tip_share": 0.0,
+     "tone": 0.98,
+     "triangles": 10,
+     "tip_m": [
+      0.03732,
+      -0.06008,
+      0.04095
+     ]
+    },
+    {
+     "blade": 7,
+     "root": 2,
+     "azimuth_deg": 70,
+     "length_cm": 8.8,
+     "lean_root_deg": 24,
+     "lean_tip_deg": 74,
+     "width_cm": 1.0,
+     "sweep_deg": 14,
+     "roll_deg": -8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.7,
+      1.0,
+      0.5444
+     ],
+     "length_over_width": 8.8,
+     "tip_share": 0.4,
+     "tone": 1.03,
+     "triangles": 10,
+     "tip_m": [
+      0.01853,
+      0.07325,
+      0.06122
+     ]
+    },
+    {
+     "blade": 8,
+     "root": 2,
+     "azimuth_deg": 98,
+     "length_cm": 7.4,
+     "lean_root_deg": 8,
+     "lean_tip_deg": 40,
+     "width_cm": 0.9,
+     "sweep_deg": -10,
+     "roll_deg": 8,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.22,
+     "tip_share": 0.6,
+     "tone": 0.96,
+     "triangles": 10,
+     "tip_m": [
+      0.00379,
+      0.04183,
+      0.06822
+     ]
+    }
+   ],
+   "triangles": 98,
+   "vertices": 96,
+   "bounds_blender_m": {
+    "min": [
+     -0.081601,
+     -0.060451,
+     0.0
+    ],
+    "max": [
+     0.072233,
+     0.073254,
+     0.068217
+    ]
+   },
+   "height_cm": 6.82,
+   "footprint_cm": {
+    "x": 15.38,
+    "y": 13.37,
+    "greatest_radius": 8.47
+   },
+   "vertex_colours_linear": [
+    [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    [
+     0.10274,
+     0.17392,
+     0.04922
+    ],
+    [
+     0.10381,
+     0.17573,
+     0.04973
+    ],
+    [
+     0.10488,
+     0.17754,
+     0.05024
+    ],
+    [
+     0.10702,
+     0.18116,
+     0.05127
+    ],
+    [
+     0.10916,
+     0.18479,
+     0.05229
+    ],
+    [
+     0.11023,
+     0.1866,
+     0.05281
+    ],
+    [
+     0.1113,
+     0.18841,
+     0.05332
+    ],
+    [
+     0.11237,
+     0.19022,
+     0.05383
+    ],
+    [
+     0.18543,
+     0.22484,
+     0.05223
+    ],
+    [
+     0.18738,
+     0.22721,
+     0.05278
+    ],
+    [
+     0.18934,
+     0.22957,
+     0.05333
+    ],
+    [
+     0.19129,
+     0.23194,
+     0.05388
+    ],
+    [
+     0.19519,
+     0.23667,
+     0.05498
+    ],
+    [
+     0.1991,
+     0.24141,
+     0.05608
+    ],
+    [
+     0.20105,
+     0.24377,
+     0.05663
+    ],
+    [
+     0.203,
+     0.24614,
+     0.05718
+    ],
+    [
+     0.20495,
+     0.24851,
+     0.05773
+    ],
+    [
+     0.24914,
+     0.26495,
+     0.05492
+    ],
+    [
+     0.25701,
+     0.27332,
+     0.05665
+    ],
+    [
+     0.2675,
+     0.28447,
+     0.05896
+    ],
+    [
+     0.27706,
+     0.28977,
+     0.06217
+    ],
+    [
+     0.27806,
+     0.29231,
+     0.06206
+    ],
+    [
+     0.29011,
+     0.30479,
+     0.06479
+    ],
+    [
+     0.29729,
+     0.30637,
+     0.06774
+    ],
+    [
+     0.29884,
+     0.30995,
+     0.06765
+    ],
+    [
+     0.30026,
+     0.31397,
+     0.06739
+    ],
+    [
+     0.30268,
+     0.3149,
+     0.0683
+    ],
+    [
+     0.33299,
+     0.34175,
+     0.0762
+    ],
+    [
+     0.34549,
+     0.35123,
+     0.07982
+    ],
+    [
+     0.34841,
+     0.35426,
+     0.08047
+    ],
+    [
+     0.35318,
+     0.35437,
+     0.08265
+    ],
+    [
+     0.35714,
+     0.35717,
+     0.08384
+    ],
+    [
+     0.36787,
+     0.37078,
+     0.08571
+    ],
+    [
+     0.37861,
+     0.37595,
+     0.08949
+    ]
+   ],
+   "glb_sha256": "c43812d4eef780a37283196b3b169d2ba48e0e371cc0159113aa7d2c73b59b9e",
+   "glb_bytes": 8188
+  },
+  "C": {
+   "node": "ENV007_GrassTuft_GU002_C",
+   "file": "grass_tuft_gu002_c.glb",
+   "character": "leaning sweep: most blades lean one way, two short blades answer on the other side",
+   "roots_cm": [
+    [
+     -3.2,
+     0.3
+    ],
+    [
+     -0.8,
+     -1.0
+    ]
+   ],
+   "blades": [
+    {
+     "blade": 0,
+     "root": 0,
+     "azimuth_deg": 5,
+     "length_cm": 11.0,
+     "lean_root_deg": 20,
+     "lean_tip_deg": 68,
+     "width_cm": 1.15,
+     "sweep_deg": 12,
+     "roll_deg": 8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.805,
+      1.15,
+      0.7888,
+      0.3864
+     ],
+     "length_over_width": 9.57,
+     "tip_share": 0.7,
+     "tone": 1.0,
+     "triangles": 14,
+     "tip_m": [
+      0.03393,
+      0.01568,
+      0.08264
+     ]
+    },
+    {
+     "blade": 1,
+     "root": 0,
+     "azimuth_deg": 34,
+     "length_cm": 9.4,
+     "lean_root_deg": 16,
+     "lean_tip_deg": 62,
+     "width_cm": 1.05,
+     "sweep_deg": -12,
+     "roll_deg": -8,
+     "levels": 4,
+     "level_places": [
+      0.0,
+      0.3,
+      0.6,
+      0.84
+     ],
+     "full_width_cm_at_levels": [
+      0.735,
+      1.05,
+      0.7202,
+      0.3528
+     ],
+     "length_over_width": 8.95,
+     "tip_share": 0.3,
+     "tone": 1.04,
+     "triangles": 14,
+     "tip_m": [
+      0.01342,
+      0.0271,
+      0.07537
+     ]
+    },
+    {
+     "blade": 2,
+     "root": 0,
+     "azimuth_deg": -30,
+     "length_cm": 8.6,
+     "lean_root_deg": 26,
+     "lean_tip_deg": 78,
+     "width_cm": 0.95,
+     "sweep_deg": 10,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.665,
+      0.95,
+      0.5172
+     ],
+     "length_over_width": 9.05,
+     "tip_share": 0.0,
+     "tone": 0.95,
+     "triangles": 10,
+     "tip_m": [
+      0.02248,
+      -0.02271,
+      0.05679
+     ]
+    },
+    {
+     "blade": 3,
+     "root": 0,
+     "azimuth_deg": 74,
+     "length_cm": 7.8,
+     "lean_root_deg": 12,
+     "lean_tip_deg": 54,
+     "width_cm": 0.9,
+     "sweep_deg": -10,
+     "roll_deg": -6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.67,
+     "tip_share": 0.5,
+     "tone": 1.02,
+     "triangles": 10,
+     "tip_m": [
+      -0.01878,
+      0.03711,
+      0.06673
+     ]
+    },
+    {
+     "blade": 4,
+     "root": 0,
+     "azimuth_deg": 170,
+     "length_cm": 6.2,
+     "lean_root_deg": 20,
+     "lean_tip_deg": 68,
+     "width_cm": 0.8,
+     "sweep_deg": 10,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.56,
+      0.8,
+      0.4356
+     ],
+     "length_over_width": 7.75,
+     "tip_share": 0.0,
+     "tone": 0.97,
+     "triangles": 10,
+     "tip_m": [
+      -0.06971,
+      0.00636,
+      0.04658
+     ]
+    },
+    {
+     "blade": 5,
+     "root": 1,
+     "azimuth_deg": -8,
+     "length_cm": 9.2,
+     "lean_root_deg": 28,
+     "lean_tip_deg": 80,
+     "width_cm": 1.0,
+     "sweep_deg": -12,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.7,
+      1.0,
+      0.5444
+     ],
+     "length_over_width": 9.2,
+     "tip_share": 0.4,
+     "tone": 1.05,
+     "triangles": 10,
+     "tip_m": [
+      0.05661,
+      -0.02566,
+      0.05846
+     ]
+    },
+    {
+     "blade": 6,
+     "root": 1,
+     "azimuth_deg": 22,
+     "length_cm": 7.6,
+     "lean_root_deg": 24,
+     "lean_tip_deg": 74,
+     "width_cm": 0.9,
+     "sweep_deg": 12,
+     "roll_deg": -6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.63,
+      0.9,
+      0.49
+     ],
+     "length_over_width": 8.44,
+     "tip_share": 0.0,
+     "tone": 0.98,
+     "triangles": 10,
+     "tip_m": [
+      0.037,
+      0.01367,
+      0.05287
+     ]
+    },
+    {
+     "blade": 7,
+     "root": 1,
+     "azimuth_deg": 215,
+     "length_cm": 6.2,
+     "lean_root_deg": 18,
+     "lean_tip_deg": 64,
+     "width_cm": 0.8,
+     "sweep_deg": -10,
+     "roll_deg": 6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.56,
+      0.8,
+      0.4356
+     ],
+     "length_over_width": 7.75,
+     "tip_share": 0.2,
+     "tone": 1.03,
+     "triangles": 10,
+     "tip_m": [
+      -0.03886,
+      -0.02784,
+      0.0485
+     ]
+    },
+    {
+     "blade": 8,
+     "root": 1,
+     "azimuth_deg": -54,
+     "length_cm": 7.4,
+     "lean_root_deg": 30,
+     "lean_tip_deg": 82,
+     "width_cm": 0.85,
+     "sweep_deg": 10,
+     "roll_deg": -6,
+     "levels": 3,
+     "level_places": [
+      0.0,
+      0.3,
+      0.7
+     ],
+     "full_width_cm_at_levels": [
+      0.595,
+      0.85,
+      0.4628
+     ],
+     "length_over_width": 8.71,
+     "tip_share": 0.0,
+     "tone": 0.96,
+     "triangles": 10,
+     "tip_m": [
+      0.02789,
+      -0.05182,
+      0.04512
+     ]
+    }
+   ],
+   "triangles": 98,
+   "vertices": 96,
+   "bounds_blender_m": {
+    "min": [
+     -0.069714,
+     -0.051823,
+     0.0
+    ],
+    "max": [
+     0.056611,
+     0.037111,
+     0.082643
+    ]
+   },
+   "height_cm": 8.26,
+   "footprint_cm": {
+    "x": 12.63,
+    "y": 8.89,
+    "greatest_radius": 7.0
+   },
+   "vertex_colours_linear": [
+    [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    [
+     0.10274,
+     0.17392,
+     0.04922
+    ],
+    [
+     0.10381,
+     0.17573,
+     0.04973
+    ],
+    [
+     0.10488,
+     0.17754,
+     0.05024
+    ],
+    [
+     0.10702,
+     0.18116,
+     0.05127
+    ],
+    [
+     0.10916,
+     0.18479,
+     0.05229
+    ],
+    [
+     0.11023,
+     0.1866,
+     0.05281
+    ],
+    [
+     0.1113,
+     0.18841,
+     0.05332
+    ],
+    [
+     0.11237,
+     0.19022,
+     0.05383
+    ],
+    [
+     0.18543,
+     0.22484,
+     0.05223
+    ],
+    [
+     0.18738,
+     0.22721,
+     0.05278
+    ],
+    [
+     0.18934,
+     0.22957,
+     0.05333
+    ],
+    [
+     0.19129,
+     0.23194,
+     0.05388
+    ],
+    [
+     0.19519,
+     0.23667,
+     0.05498
+    ],
+    [
+     0.1991,
+     0.24141,
+     0.05608
+    ],
+    [
+     0.20105,
+     0.24377,
+     0.05663
+    ],
+    [
+     0.203,
+     0.24614,
+     0.05718
+    ],
+    [
+     0.20495,
+     0.24851,
+     0.05773
+    ],
+    [
+     0.24914,
+     0.26495,
+     0.05492
+    ],
+    [
+     0.25176,
+     0.26774,
+     0.05549
+    ],
+    [
+     0.25438,
+     0.27053,
+     0.05607
+    ],
+    [
+     0.25701,
+     0.27332,
+     0.05665
+    ],
+    [
+     0.28316,
+     0.29889,
+     0.06292
+    ],
+    [
+     0.28563,
+     0.29874,
+     0.0641
+    ],
+    [
+     0.2864,
+     0.30108,
+     0.06392
+    ],
+    [
+     0.3078,
+     0.31868,
+     0.06981
+    ],
+    [
+     0.30781,
+     0.31924,
+     0.06968
+    ],
+    [
+     0.30856,
+     0.32101,
+     0.06963
+    ],
+    [
+     0.31814,
+     0.32858,
+     0.07233
+    ],
+    [
+     0.32982,
+     0.33849,
+     0.07547
+    ],
+    [
+     0.3522,
+     0.35805,
+     0.08137
+    ],
+    [
+     0.3608,
+     0.36365,
+     0.08406
+    ],
+    [
+     0.36411,
+     0.36533,
+     0.08521
+    ],
+    [
+     0.39032,
+     0.38758,
+     0.09226
+    ]
+   ],
+   "glb_sha256": "772920f516577b11f5bc801e5f0d4df4d90fdbbc29326bc378bf2930c30c7ad1",
+   "glb_bytes": 8184
+  }
+ }
+}

@@ -23,10 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 17:10 UTC; a short index of the entries below)**
-1. GU002, in work since 17:07 UTC. Codex reviewed GU001 natively at `4142f40` (E049) and did not adopt it: the
-   tufts read as broad-leaf seedlings, not short grass. GU002 is one bounded revision of the same three tufts with
-   slender blades (at most about 0.7 to 1.2 cm wide against 2.3 to 2.8 cm), same palette and material. Nothing else
+**Open with Codex, in the order Fable would take them (11 Dec about 17:45 UTC; a short index of the entries below)**
+1. GU002, delivered about 17:45 UTC and waiting for Codex's native study. Codex reviewed GU001 natively at
+   `4142f40` (E049) and did not adopt it: the tufts read as broad-leaf seedlings, not short grass. GU002 is the one
+   bounded revision of the same three tufts with slender blades (0.80 to 1.15 cm wide against 2.22 to 2.72 cm,
+   length over width 7.7 to 9.6 against 2.8 to 4.1), same palette and material values. Nothing else
    is active and nothing follows it automatically. Held by Codex as working REVIEW, none of them parity or user
    approval: GS001 as the clearing soil (E048), PP001 at the primary pine slot only (E047), PA001 for the fourteen
    background pines (E046), BK001 as the oak bark (E044). Codex's open points on PP001, with no PP002 asked:
@@ -64,20 +65,82 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-007 / Fable / DOING (GU002: grass silhouette correction, started 11 Dec 17:07 UTC; answers `4142f40`)**
-- Dispatch: Codex's E049 at `4142f40`, after its native review of GU001. One bounded source revision of the same
-  three-tuft family under `art_source/handoff/claude_production/ENV-007/GU002/`; GU001 stays untouched.
-- Held: 6 to 10 cm height class, about 10 to 16 cm footprint, grounded pivot, metres, identity root, three unequal
-  silhouettes (upright, spread, sweep), opaque double-sided folded curved blades, the GU001 palette and pigment
-  rule, the material values, linear `COLOR_0`, about 7 to 9 blades, 70 to 100 triangles preferred (ceiling 140).
-- Changed: blade proportions. About 6 to 11 cm arc length, at most about 0.7 to 1.2 cm full width, length to width
-  about 6 to 10 on the prominent blades. Widest near the lower third, then a gradual continuous taper. Vertices go
-  to curvature along the long blades. The hidden-ground percentage is not a goal any more.
-- Evidence asked: GU001 beside GU002 in plain grey and in the held palette at 35.7 degrees and low; a single blade
-  and tuft with a 10 cm ruler; the 2 m by 2 m patch at about 50 tufts per square metre for both on the same
-  transforms, light and ground; a second patch with height-only scale 0.45, 0.8 and 1.2 on the same places and a
-  horizontal scale of 0.7 to 1.2; 1:1 gameplay pixels first; no shadow-on tile. Stop after GU002.
-- Status: in work. Nothing delivered yet. This entry is replaced by the delivery record.
+**ENV-007 / Fable / REVIEW (GU002: grass tufts with slender blades, 11 Dec about 17:45 UTC; answers `4142f40`)**
+- Dispatch: Codex's E049 at `4142f40`, after its native review of GU001 (not adopted: reads as broad-leaf seedlings,
+  not short grass). One bounded source revision of the same three-tuft family; GU001 untouched. Asked: blades of
+  about 6 to 11 cm with at most about 0.7 to 1.2 cm full width (length over width about 6 to 10 on the prominent
+  blades against about 2.5 to 4), widest near the lower third and then a gradual taper, a soft bend, 7 to 9 blades,
+  70 to 100 triangles preferred (ceiling 140), the same height class, footprint, palette, pigment rule, material
+  and linear `COLOR_0`. The hidden-ground share is not to be optimised.
+- Delivered: `art_source/handoff/claude_production/ENV-007/GU002/`. Nothing outside that folder and the two
+  coordination files was written. GU001's three GLBs still carry the sha256 of GU001's own manifest (tested by
+  the manifest script). No runtime file, layout, transform, density, mask, ground colour or shader is touched.
+  - `grass_tuft_gu002_a.glb`: A upright bundle, 8 blades, 96 triangles, 92 vertices, 9.46 cm high, 12.31 by
+    9.63 cm, 7,916 bytes, sha256 `20c1c0fa09161e18a23fb8c2acbbc9883076754e487b8121ea37a2430e03723e`.
+  - `grass_tuft_gu002_b.glb`: B open spread, 9 blades, 98 triangles, 96 vertices, 6.82 cm high, 15.38 by 13.37 cm,
+    8,188 bytes, sha256 `c43812d4eef780a37283196b3b169d2ba48e0e371cc0159113aa7d2c73b59b9e`.
+  - `grass_tuft_gu002_c.glb`: C leaning sweep, 9 blades, 98 triangles, 96 vertices, 8.26 cm high, 12.63 by 8.89 cm,
+    8,184 bytes, sha256 `772920f516577b11f5bc801e5f0d4df4d90fdbbc29326bc378bf2930c30c7ad1`.
+  - `gu002_tufts.blend` (editable source, 515,888 bytes), `scripts/build_gu002.py` (blade tables, no random
+    numbers), `GU002_NOTES.md`, `gu002_packet_manifest.json`, `gu002_blade_table.json`, part manifests and
+    reports, three sheets, 42 frames.
+- Blade proportions, measured on the GLBs of both packets by `scripts/gu002_blades.py`:
+  - All 26 blades: 6.2 to 11.0 cm long in both. Greatest full width 0.80 to 1.15 cm against 2.22 to 2.72 cm.
+    Length over width 7.7 to 9.6 against 2.8 to 4.1.
+  - The 8 prominent blades (four levels): 9.0 to 11.0 cm long, 1.05 to 1.15 cm wide, length over width 8.6 to 9.6
+    (GU001: 3.3 to 4.1).
+  - Taper as a share of the blade's greatest width: 0.70 at the root, 1.00 at 30 % of the length, 0.69 at 60 %,
+    0.34 at 84 %, 0 at the tip on the blades with four levels; 0.70, 1.00 at 30 %, 0.54 at 70 %, 0 on those with
+    three. GU001 was widest at 62 % and 40 %. The tip closes at about 11 to 14 degrees against about 65.
+  - Blade surface per tuft, one side: 47.5, 49.3 and 47.8 cm2 against 128.9, 143.1 and 141.5 cm2.
+- Also changed with the shape: the blades leave the ground leaning 6 to 34 degrees and bend to 40 to 84 degrees
+  (GU001: 8 to 38 and 42 to 88); 10 to 14 degrees of turn and 6 to 10 degrees of twist along the blade; levels at
+  0, 30, 60 and 84 % or 0, 30 and 70 % of the length. Normals, tangents, middle-level UVs and colours and the
+  index arrays follow the new shape; no mesh bytes are kept.
+- Held from GU001 and tested on the files: blade counts 8, 9 and 9 (no blade added or removed, so no mapping was
+  needed); every blade's root point and heading at the root; levels and triangles per blade; the palette, value
+  factors and tip shares (the root and tip colours of all 26 blades equal GU001's exactly); the material values;
+  linear `COLOR_0`; the UV convention; the fold; pivot, units and axes. One name is new: the material is
+  `GU002_Grass` with the values of `GU001_Grass`, so that both packets can sit in one scene.
+- Pivot and axes: metres; in the GLB +Y up, +Z the front, +X right; one identity node per file that is the mesh
+  (`ENV007_GrassTuft_GU002_A`, `_B`, `_C`); pivot at the origin on the ground between the root points; lowest
+  vertices at y = 0. No rig, animation, camera, light, collider, script, extras, image, texture or extension.
+- Checks: `check_gu002.py` reads the GLBs with plain python and shares no code with the builder: PASS on document,
+  indices, vertex sharing, normals (within 0.0045 degrees of normals recomputed from the triangles), tangents
+  (within 3.5 degrees, handedness right), UVs, colours, bounds, and a new blade-shape test (width 0.7 to 1.2 cm,
+  length 6 to 11 cm, widest level at or below 40 % of the length, no level wider than the one below it above the
+  widest place, midrib at most 0.2 of the width off the edge line). It rejected 23 deliberately broken copies,
+  five of them shape faults caught by the shape test. `verify_prop.py` on a fresh Blender import of each file:
+  PASS, the same counts and bounds. Two builds and a re-export from the saved blend gave the same bytes for all
+  three GLBs.
+- Blender frames (Cycles, not Godot; tufts cast no shadows; no shadow-on tile): GU001 beside GU002 on the same 200
+  places, variants and yaws on 2 m by 2 m (50 per square metre), same light and ground, at 35.7 degrees and 1:1
+  gameplay pixels and from the low view, each in vertex colours on plain soil, in plain grey and on a plain turf
+  colour. Two layouts: the uniform scale 0.75 to 1.25 of GU001's study, and the height-only test asked for (height
+  factor 0.45, 0.8 or 1.2 on 67, 67 and 66 places, horizontal scale 0.7 to 1.2), which is a plausible test and
+  NOT the camp's native layout. Each tuft alone and the first blade of A alone, both packets, with 10 cm rulers.
+  GU001's committed low-view frame was rendered again by this packet's script: 0 of 506,000 pixels differ.
+  ASSUMED: the ambient colour `c7d6cf` and the turf colour `7A8440`.
+- Read at 1:1: GU001 reads as small plants with broad leaves; GU002 reads as sprigs of thin curved blades. On the
+  plain turf GU002 is fine lighter strokes with dark root points, not a carpet. At the height factor 0.45 a GU002
+  tuft is 3.1 to 4.3 cm high and opens into a low star of thin strokes that still reads as grass.
+- Measured, for the record and not tuned: GU002 hides 23.5 % of the patch's ground on the uniform layout against
+  43.7 %, and 20.5 % on the height-only layout against 39.0 %.
+- Known issues: (1) nothing tested in Godot or on Windows. (2) A blade is about 2 px wide at gameplay scale and
+  under 1 px near its tip; with less anti-aliasing than Blender's the tips may flicker when the camera moves; not
+  tested. (3) Triangle load as GU001: 96 to 98 a tuft, which Codex measured natively as 1,655,932 against
+  1,190,910, about 39 % more; performance not tested. Dropping the 18 shorter blades to two levels would give 80,
+  70 and 70 triangles a tuft; not done. (4) Less ground is hidden, so the connected read has to come from the
+  ground under the tufts. (5) Close up a blade's bend is 3 or 4 straight pieces. (6) Double-sided lighting of back
+  faces is not tested natively. (7) No wind, no LOD. (8) The height-only layout deals the height factor without
+  regard to the variant; the native factors may be dealt differently.
+- To confirm natively: GU002 beside GU001 and the held grass on the existing 17,013 transforms and colours, with
+  vertex colour as albedo enabled and the sRGB flag off; whether the thin blades hold under the game's
+  anti-aliasing when the camera moves; back-face lighting.
+- Not done: no GU003, no second plant family, no texture, no alpha, no baked light, no change to GU001 or to any
+  runtime or layout file.
+- Proposed next action: Codex's native study of GU002 against GU001 and the held grass. Fable waits and starts
+  nothing else.
 
 **ENV-007 / Fable / REVIEW (GU001: short groundcover grass tufts, 11 Dec about 15:50 UTC; answers `2a803b4`)**
 - Reviewed natively by Codex at `4142f40` (E049): NOT adopted. On all 17,013 existing positions with their

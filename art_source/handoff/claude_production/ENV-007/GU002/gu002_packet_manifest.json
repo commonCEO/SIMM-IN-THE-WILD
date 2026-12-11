@@ -1,0 +1,746 @@
+{
+ "asset": "ENV-007 GU002 short groundcover grass tufts, three variants of one family; GU001 with slender blades",
+ "status": "REVIEW candidate. Blender checks only, not tested in Godot.",
+ "revision_of": {
+  "packet": "ENV-007 GU001 (untouched; its three GLBs still carry the sha256 of its own manifest)",
+  "asked_by": "Codex's native review E049 at 4142f40: GU001 reads as broad-leaf seedlings, not short grass",
+  "changed": "blade proportions: greatest full width, width profile along the blade, lean and bend; the places of the levels along the blade. Normals, tangents, UV v values at the levels, colours at the levels and index arrays follow the new shape; no mesh bytes are kept from GU001.",
+  "held": "family and characters, blade counts, root points, each blade's azimuth, number of levels, value factor and tip share (26 blade rows compared table against table), palette, pigment rule, material values, linear COLOR_0, UV convention, fold share, pivot, units, axes",
+  "material_name": "GU002_Grass. The values are GU001_Grass's; the name is new so that both packets can sit in one scene without two different meshes sharing one material name."
+ },
+ "blade_shape": {
+  "width_profile": [
+   [
+    0.0,
+    0.7
+   ],
+   [
+    0.3,
+    1.0
+   ],
+   [
+    0.45,
+    0.88
+   ],
+   [
+    0.62,
+    0.66
+   ],
+   [
+    0.8,
+    0.4
+   ],
+   [
+    0.9,
+    0.24
+   ],
+   [
+    1.0,
+    0.0
+   ]
+  ],
+  "width_profile_meaning": "[place along the blade from 0 at the root to 1 at the tip, full width as a share of the blade's greatest]; straight lines between the entries",
+  "levels_at": {
+   "4": [
+    0.0,
+    0.3,
+    0.6,
+    0.84
+   ],
+   "3": [
+    0.0,
+    0.3,
+    0.7
+   ]
+  },
+  "taper_as_built": {
+   "four_levels": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     0.3,
+     1.0
+    ],
+    [
+     0.6,
+     0.686
+    ],
+    [
+     0.84,
+     0.336
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "three_levels": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     0.3,
+     1.0
+    ],
+    [
+     0.7,
+     0.544
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "measured": {
+   "gu001": {
+    "all_blades": {
+     "blades": 26,
+     "length_cm": [
+      6.17,
+      10.98
+     ],
+     "greatest_full_width_cm": [
+      2.223,
+      2.716
+     ],
+     "length_over_width": [
+      2.78,
+      4.12
+     ]
+    },
+    "blades_with_four_levels": {
+     "blades": 8,
+     "length_cm": [
+      8.58,
+      10.98
+     ],
+     "greatest_full_width_cm": [
+      2.522,
+      2.716
+     ],
+     "length_over_width": [
+      3.31,
+      4.12
+     ]
+    },
+    "blades_with_three_levels": {
+     "blades": 18,
+     "length_cm": [
+      6.17,
+      9.16
+     ],
+     "greatest_full_width_cm": [
+      2.223,
+      2.61
+     ],
+     "length_over_width": [
+      2.78,
+      3.51
+     ]
+    }
+   },
+   "gu002": {
+    "all_blades": {
+     "blades": 26,
+     "length_cm": [
+      6.18,
+      10.98
+     ],
+     "greatest_full_width_cm": [
+      0.8,
+      1.15
+     ],
+     "length_over_width": [
+      7.72,
+      9.55
+     ]
+    },
+    "blades_with_four_levels": {
+     "blades": 8,
+     "length_cm": [
+      8.98,
+      10.98
+     ],
+     "greatest_full_width_cm": [
+      1.05,
+      1.15
+     ],
+     "length_over_width": [
+      8.55,
+      9.55
+     ]
+    },
+    "blades_with_three_levels": {
+     "blades": 18,
+     "length_cm": [
+      6.18,
+      9.16
+     ],
+     "greatest_full_width_cm": [
+      0.8,
+      1.0
+     ],
+     "length_over_width": [
+      7.72,
+      9.16
+     ]
+    }
+   }
+  },
+  "fold": "the midrib stands 0.16 of the local width off the line between the two edges, as in GU001"
+ },
+ "units_and_axes": {
+  "unit": "metre",
+  "glb": "+Y up, +Z towards the viewer (the front), +X right; one node per file, identity transform, no parent",
+  "blender": "+Z up, -Y is the front",
+  "pivot": "the origin, on the ground (lowest vertices at y = 0), between the root points"
+ },
+ "material": {
+  "name": "GU002_Grass",
+  "same_in_all_three": true,
+  "metallic": 0.0,
+  "roughness": 0.95,
+  "specular": "Blender default 0.5; no specular extension in the GLB",
+  "base_color": "factor 1, no texture; the colour comes from COLOR_0",
+  "normal_map": "none",
+  "emission": "none",
+  "alpha": "opaque",
+  "double_sided": true,
+  "why_double_sided": "a blade is a folded sheet without thickness; a closed blade needs 6 triangles a level instead of 4"
+ },
+ "vertex_colours": {
+  "attribute": "COLOR_0, float RGBA, alpha 1, LINEAR light as glTF defines it (not sRGB encoded)",
+  "godot_import": "Codex found at E049 that Godot's import leaves vertex colour as albedo OFF. It has to be enabled on the material (vertex_color_use_as_albedo), with the sRGB flag left off.",
+  "blender": "colour attribute Col, face corner domain, float; wired to Base Color",
+  "palette_srgb_hex": {
+   "root": "5C7640",
+   "body": "8C9044",
+   "tip": "B2B05C"
+  },
+  "palette_linear": {
+   "root": [
+    0.10702,
+    0.18116,
+    0.05127
+   ],
+   "body": [
+    0.26225,
+    0.27889,
+    0.05781
+   ],
+   "tip": [
+    0.4452,
+    0.43415,
+    0.10702
+   ]
+  },
+  "rule": "root colour on the ground, body colour from about half way up, tip colour towards the tip on the blades with a tip share above 0; times one value factor per blade (0.95 to 1.05). As GU001; evaluated at each vertex's own place along the blade",
+  "no_light_baked": "no shadow, occlusion or directional light is in the colours; the root is the darkest tone on purpose, at a relative luminance of 0.15 against 0.26 for the body"
+ },
+ "uv": {
+  "attribute": "TEXCOORD_0, for a later shader; there is no texture",
+  "convention": "blade i of n takes the column u = (i + 0.1) / n to (i + 0.9) / n (left edge, midrib, right edge); in the GLB v = 0 at the root and v = 1 at the tip"
+ },
+ "variants": {
+  "A": {
+   "file": "grass_tuft_gu002_a.glb",
+   "sha256": "20c1c0fa09161e18a23fb8c2acbbc9883076754e487b8121ea37a2430e03723e",
+   "bytes": 7916,
+   "character": "upright bundle: the tallest, two root points, three blades stand and five arch out",
+   "node_and_mesh": "ENV007_GrassTuft_GU002_A",
+   "material": "GU002_Grass",
+   "blades": 8,
+   "triangles_per_blade": [
+    14,
+    14,
+    10,
+    10,
+    14,
+    10,
+    14,
+    10
+   ],
+   "blade_length_cm": [
+    6.57,
+    10.19
+   ],
+   "blade_greatest_full_width_cm": [
+    0.85,
+    1.15
+   ],
+   "blade_length_over_width": [
+    7.73,
+    8.93
+   ],
+   "surface_one_side_cm2": 47.45,
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0,
+    "greatest_turn_of_heading_at_the_root_deg": 0.009,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "triangles": 96,
+   "vertices": 92,
+   "re_imported": {
+    "triangles": 96,
+    "vertices": 92,
+    "bounds_godot_yup_m": {
+     "x": [
+      -0.063,
+      0.06
+     ],
+     "y": [
+      0.0,
+      0.0946
+     ],
+     "z": [
+      -0.036,
+      0.0603
+     ]
+    }
+   },
+   "height_cm": 9.46,
+   "footprint_cm": {
+    "x": 12.31,
+    "z": 9.63,
+    "greatest_radius_from_pivot": 6.74
+   },
+   "bounds_m_glb_axes": {
+    "min": [
+     -0.06303,
+     0.0,
+     -0.03597
+    ],
+    "max": [
+     0.06004,
+     0.09459,
+     0.0603
+    ],
+    "size": [
+     0.12307,
+     0.09459,
+     0.09627
+    ]
+   },
+   "root_points_cm_glb_axes": [
+    [
+     -1.09,
+     0.0,
+     -0.36
+    ],
+    [
+     1.26,
+     0.01,
+     0.58
+    ]
+   ],
+   "vertex_colour_range": {
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "ABAA58",
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.40861,
+     0.4031,
+     0.09718
+    ]
+   },
+   "re_export_identical": true
+  },
+  "B": {
+   "file": "grass_tuft_gu002_b.glb",
+   "sha256": "c43812d4eef780a37283196b3b169d2ba48e0e371cc0159113aa7d2c73b59b9e",
+   "bytes": 8188,
+   "character": "open spread: low and wide, three fans of 4, 3 and 2 blades, one open side",
+   "node_and_mesh": "ENV007_GrassTuft_GU002_B",
+   "material": "GU002_Grass",
+   "blades": 9,
+   "triangles_per_blade": [
+    10,
+    14,
+    10,
+    10,
+    14,
+    10,
+    10,
+    10,
+    10
+   ],
+   "blade_length_cm": [
+    6.57,
+    9.78
+   ],
+   "blade_greatest_full_width_cm": [
+    0.85,
+    1.1
+   ],
+   "blade_length_over_width": [
+    7.73,
+    8.89
+   ],
+   "surface_one_side_cm2": 49.34,
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0005,
+    "greatest_turn_of_heading_at_the_root_deg": 0.0129,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "triangles": 98,
+   "vertices": 96,
+   "re_imported": {
+    "triangles": 98,
+    "vertices": 96,
+    "bounds_godot_yup_m": {
+     "x": [
+      -0.0816,
+      0.0722
+     ],
+     "y": [
+      0.0,
+      0.0682
+     ],
+     "z": [
+      -0.0733,
+      0.0605
+     ]
+    }
+   },
+   "height_cm": 6.82,
+   "footprint_cm": {
+    "x": 15.38,
+    "z": 13.37,
+    "greatest_radius_from_pivot": 8.47
+   },
+   "bounds_m_glb_axes": {
+    "min": [
+     -0.0816,
+     0.0,
+     -0.07325
+    ],
+    "max": [
+     0.07223,
+     0.06822,
+     0.06045
+    ],
+    "size": [
+     0.15383,
+     0.06822,
+     0.1337
+    ]
+   },
+   "root_points_cm_glb_axes": [
+    [
+     -1.47,
+     0.02,
+     0.32
+    ],
+    [
+     1.37,
+     0.02,
+     0.88
+    ],
+    [
+     0.49,
+     0.02,
+     -1.57
+    ]
+   ],
+   "vertex_colour_range": {
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "A5A554",
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.37861,
+     0.37595,
+     0.08949
+    ]
+   },
+   "re_export_identical": true
+  },
+  "C": {
+   "file": "grass_tuft_gu002_c.glb",
+   "sha256": "772920f516577b11f5bc801e5f0d4df4d90fdbbc29326bc378bf2930c30c7ad1",
+   "bytes": 8184,
+   "character": "leaning sweep: most blades lean one way, two short blades answer on the other side",
+   "node_and_mesh": "ENV007_GrassTuft_GU002_C",
+   "material": "GU002_Grass",
+   "blades": 9,
+   "triangles_per_blade": [
+    14,
+    14,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "blade_length_cm": [
+    6.18,
+    10.98
+   ],
+   "blade_greatest_full_width_cm": [
+    0.8,
+    1.15
+   ],
+   "blade_length_over_width": [
+    7.72,
+    9.55
+   ],
+   "surface_one_side_cm2": 47.78,
+   "held_from_gu001": {
+    "blades": true,
+    "material_apart_from_its_name": true,
+    "levels_per_blade": true,
+    "greatest_root_shift_mm": 0.0005,
+    "greatest_turn_of_heading_at_the_root_deg": 0.0074,
+    "greatest_root_colour_difference": 0.0,
+    "greatest_tip_colour_difference": 0.0,
+    "result": "PASS"
+   },
+   "triangles": 98,
+   "vertices": 96,
+   "re_imported": {
+    "triangles": 98,
+    "vertices": 96,
+    "bounds_godot_yup_m": {
+     "x": [
+      -0.0697,
+      0.0566
+     ],
+     "y": [
+      0.0,
+      0.0826
+     ],
+     "z": [
+      -0.0371,
+      0.0518
+     ]
+    }
+   },
+   "height_cm": 8.26,
+   "footprint_cm": {
+    "x": 12.63,
+    "z": 8.89,
+    "greatest_radius_from_pivot": 7.0
+   },
+   "bounds_m_glb_axes": {
+    "min": [
+     -0.06971,
+     0.0,
+     -0.03711
+    ],
+    "max": [
+     0.05661,
+     0.08264,
+     0.05182
+    ],
+    "size": [
+     0.12633,
+     0.08264,
+     0.08893
+    ]
+   },
+   "root_points_cm_glb_axes": [
+    [
+     -3.24,
+     0.01,
+     -0.3
+    ],
+    [
+     -0.83,
+     0.02,
+     1.0
+    ]
+   ],
+   "vertex_colour_range": {
+    "darkest_srgb": "5A733E",
+    "lightest_srgb": "A8A756",
+    "linear_min": [
+     0.10167,
+     0.17211,
+     0.04871
+    ],
+    "linear_max": [
+     0.39032,
+     0.38758,
+     0.09226
+    ]
+   },
+   "re_export_identical": true
+  }
+ },
+ "triangles_total": 292,
+ "editable_source": {
+  "generator": "scripts/build_gu002.py (blade tables; no random numbers)",
+  "blend": {
+   "file": "gu002_tufts.blend",
+   "sha256": "fc3bcbc7a7fc8852dcc27fd0b5cd97f4632d6d2e580d57188c8c5611033d75f4",
+   "bytes": 515888,
+   "holds": "the three mesh objects at the origin, one collection each (GU002_A, GU002_B, GU002_C), and the material GU002_Grass; no light, camera, collider, script, rig or animation",
+   "note": "a blend file is not byte-reproducible between saves; the three GLBs are"
+  },
+  "blender": "3.5.1"
+ },
+ "density_preview": {
+  "view": "35.7 degrees down, 212 px per metre, tufts cast no shadows",
+  "note": "reported for the record; the hidden-ground share is not a goal of GU002",
+  "patch": {
+   "patch_m": 2.0,
+   "tufts_per_m2": 50.0,
+   "least_distance_m": 0.085,
+   "seed": 7,
+   "counts": {
+    "a": 61,
+    "b": 81,
+    "c": 58
+   }
+  },
+  "layouts": {
+   "uniform": {
+    "what": "GU001's density preview, equal to GU001/renders/gu001_patch_layout.json",
+    "scale_range": [
+     0.75,
+     1.25
+    ],
+    "mean_scale": 1.0033
+   },
+   "height_only": {
+    "what": "a plausible test of height-only factors, NOT the native layout",
+    "height_factors": [
+     0.45,
+     0.8,
+     1.2
+    ],
+    "horizontal_range": [
+     0.7,
+     1.2
+    ],
+    "seed": 11,
+    "places_per_height_factor": {
+     "0.45": 67,
+     "0.8": 67,
+     "1.2": 66
+    },
+    "height_factor_by_variant": {
+     "a": {
+      "0.45": 22,
+      "0.8": 21,
+      "1.2": 18
+     },
+     "b": {
+      "0.45": 27,
+      "0.8": 22,
+      "1.2": 32
+     },
+     "c": {
+      "0.45": 18,
+      "0.8": 24,
+      "1.2": 16
+     }
+    },
+    "mean_height_scale": 0.8147,
+    "mean_horizontal_scale": 0.9438
+   }
+  },
+  "patch_px": 104906.7,
+  "frames": {
+   "gu001_uniform": {
+    "mask_px": 45857.9,
+    "ground_hidden_share": 0.4371,
+    "tuft_pixels_srgb": {
+     "e020": {
+      "pixels": 19084,
+      "mean": "A5A14A",
+      "darkest_tenth": "6C6D2F",
+      "lightest_tenth": "CBC15A"
+     },
+     "e020_turf": {
+      "pixels": 19084,
+      "mean": "A19F48",
+      "darkest_tenth": "5F662A",
+      "lightest_tenth": "C8C058"
+     }
+    }
+   },
+   "gu001_height_only": {
+    "mask_px": 40862.2,
+    "ground_hidden_share": 0.3895,
+    "tuft_pixels_srgb": {
+     "e020": {
+      "pixels": 15565,
+      "mean": "A7A34B",
+      "darkest_tenth": "737433",
+      "lightest_tenth": "C9C05A"
+     },
+     "e020_turf": {
+      "pixels": 15565,
+      "mean": "A3A149",
+      "darkest_tenth": "676D2E",
+      "lightest_tenth": "C6BE58"
+     }
+    }
+   },
+   "gu002_uniform": {
+    "mask_px": 24689.3,
+    "ground_hidden_share": 0.2353,
+    "tuft_pixels_srgb": {
+     "e020": {
+      "pixels": 3622,
+      "mean": "969445",
+      "darkest_tenth": "6D6F31",
+      "lightest_tenth": "BBB556"
+     },
+     "e020_turf": {
+      "pixels": 3622,
+      "mean": "898E3F",
+      "darkest_tenth": "566026",
+      "lightest_tenth": "B2B050"
+     }
+    }
+   },
+   "gu002_height_only": {
+    "mask_px": 21468.7,
+    "ground_hidden_share": 0.2046,
+    "tuft_pixels_srgb": {
+     "e020": {
+      "pixels": 2446,
+      "mean": "989748",
+      "darkest_tenth": "727335",
+      "lightest_tenth": "BAB457"
+     },
+     "e020_turf": {
+      "pixels": 2446,
+      "mean": "8D9142",
+      "darkest_tenth": "5B6529",
+      "lightest_tenth": "B0AF50"
+     }
+    }
+   }
+  }
+ },
+ "blade_table": "gu002_blade_table.json: every blade of GU002 and of GU001 measured on the GLBs",
+ "provenance": "Built by scripts/build_gu002.py from hand-written blade tables, a revision of GU001's tables. No pixel of the approved reference or of any other image was read, copied or projected into the asset. No generator service, no purchased or downloaded asset. The palette is GU001's, picked by hand against mean colours measured in the reference's lit grass.",
+ "licence": "Made in this session for this project. Nothing from a third party is inside, so no outside licence applies.",
+ "check": "PASS"
+}
