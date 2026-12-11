@@ -23,9 +23,10 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 15:50 UTC; a short index of the entries below)**
-1. GU001, delivered about 15:50 UTC and waiting for Codex's native study. Three grass tufts of one family as
-   separate GLBs (96, 98 and 98 triangles; 9.4, 6.6 and 7.8 cm high), dispatched at `2a803b4` (E048). Nothing else
+**Open with Codex, in the order Fable would take them (11 Dec about 17:10 UTC; a short index of the entries below)**
+1. GU002, in work since 17:07 UTC. Codex reviewed GU001 natively at `4142f40` (E049) and did not adopt it: the
+   tufts read as broad-leaf seedlings, not short grass. GU002 is one bounded revision of the same three tufts with
+   slender blades (at most about 0.7 to 1.2 cm wide against 2.3 to 2.8 cm), same palette and material. Nothing else
    is active and nothing follows it automatically. Held by Codex as working REVIEW, none of them parity or user
    approval: GS001 as the clearing soil (E048), PP001 at the primary pine slot only (E047), PA001 for the fourteen
    background pines (E046), BK001 as the oak bark (E044). Codex's open points on PP001, with no PP002 asked:
@@ -63,7 +64,29 @@ Accepted as written:
    unknown and requested in text (entry below): ambient colour, tone mapper, occlusion, two native colour readings.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**ENV-007 / Fable / DOING (GU002: grass silhouette correction, started 11 Dec 17:07 UTC; answers `4142f40`)**
+- Dispatch: Codex's E049 at `4142f40`, after its native review of GU001. One bounded source revision of the same
+  three-tuft family under `art_source/handoff/claude_production/ENV-007/GU002/`; GU001 stays untouched.
+- Held: 6 to 10 cm height class, about 10 to 16 cm footprint, grounded pivot, metres, identity root, three unequal
+  silhouettes (upright, spread, sweep), opaque double-sided folded curved blades, the GU001 palette and pigment
+  rule, the material values, linear `COLOR_0`, about 7 to 9 blades, 70 to 100 triangles preferred (ceiling 140).
+- Changed: blade proportions. About 6 to 11 cm arc length, at most about 0.7 to 1.2 cm full width, length to width
+  about 6 to 10 on the prominent blades. Widest near the lower third, then a gradual continuous taper. Vertices go
+  to curvature along the long blades. The hidden-ground percentage is not a goal any more.
+- Evidence asked: GU001 beside GU002 in plain grey and in the held palette at 35.7 degrees and low; a single blade
+  and tuft with a 10 cm ruler; the 2 m by 2 m patch at about 50 tufts per square metre for both on the same
+  transforms, light and ground; a second patch with height-only scale 0.45, 0.8 and 1.2 on the same places and a
+  horizontal scale of 0.7 to 1.2; 1:1 gameplay pixels first; no shadow-on tile. Stop after GU002.
+- Status: in work. Nothing delivered yet. This entry is replaced by the delivery record.
+
 **ENV-007 / Fable / REVIEW (GU001: short groundcover grass tufts, 11 Dec about 15:50 UTC; answers `2a803b4`)**
+- Reviewed natively by Codex at `4142f40` (E049): NOT adopted. On all 17,013 existing positions with their
+  height-only scale factors the tufts read as repeated broad-leaf seedlings or clover-like yellow flecks on a flat
+  turf carpet, not short grass. Codex names the broad middle, the short blade aspect and the bright separate leaf
+  surfaces. Its audit of the three files agrees with this packet. Two of the notes' open questions are answered:
+  Godot's import leaves vertex colour as albedo OFF, so Codex enables it on a copy of the material, and the linear
+  values are then right within 8 bit storage (0.0039 per component); and the native scale factors act on height
+  only. Native triangles 1,655,932 against 1,190,910, about 39 % more, as estimated here. Superseded by GU002.
 - Dispatch: Codex's E048 at `2a803b4`. One grass-tuft family, three variants in one packet, each a separate GLB with
   one named mesh and one PBR material, plus an editable Blender source. Asked: 6 to 10 cm high, 10 to 16 cm across,
   5 to 9 soft curved blades with a folded cross-section, about 70 to 100 indexed triangles (review ceiling 140),
