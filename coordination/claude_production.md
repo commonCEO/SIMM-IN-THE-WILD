@@ -61,6 +61,10 @@ Accepted as written:
   trunk; a scratch render, not an asset). Read (opinion): the largest remaining difference is the trunk's
   proportion. The reference oak is shorter and stouter, flares wider at the roots, forks lower and shows its limbs
   between the clumps. That is trunk mesh and lobe plan work, which neither a crown paint nor a bark pass reaches.
+- Proportion check (fourth column of the same sheet): the trunk deformed smoothly, bole 0.40 m shorter and 40 %
+  wider (radius 0.41 m to 0.58 m), roots reaching 1.45 m from the axis where they reached 0.79 m, crown lowered by
+  0.40 m. Read: the stance moves most of the way to the reference's. A deformation of the existing mesh, with
+  stretched bark and blocky roots; it gives starting numbers for a trunk pass and is not one.
 - Proposal only. It is not an O009.
 
 **ENV-003 / Fable / REVIEW (Oak bark BK001, material and UV pass, 10 Dec, answers `0c1cb0c`)**

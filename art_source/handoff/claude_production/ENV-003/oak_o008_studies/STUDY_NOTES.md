@@ -159,9 +159,9 @@ Bands at the close camera (hue 45 to 130, reference crop 0,100,520,480): referen
 
 ## Preview of the whole tree: `study2_on_bk001_preview.png`
 
-Study 2's crown rendered on BK001's trunk, beside BK001 as delivered and the whole reference oak, at both cameras
-(script `../scripts/o008_study2_preview_sheet.py`). The combined tree exists only as a scratch render: it is not
-stored and is not an asset. BK001's GLB is unchanged.
+Study 2's crown rendered on BK001's trunk, beside BK001 as delivered and the whole reference oak, at both cameras.
+Scripts: `../scripts/o008_study2_preview_glb.py` (the scratch GLB) and `../scripts/o008_study2_preview_sheet.py`.
+The combined tree exists only as a scratch render: it is not stored and is not an asset. BK001's GLB is unchanged.
 
 What the whole-tree view shows that the crown crops do not (opinion):
 
@@ -173,6 +173,16 @@ What the whole-tree view shows that the crown crops do not (opinion):
   much of the read it costs.
 - That is mesh and layout work on the trunk and the lobe plan, which no crown paint or bark pass reaches.
 
+Proportion check, the sheet's fourth column: the same combined tree with the trunk deformed smoothly. 0.40 m is
+taken out of the bole between 0.25 m and the fork (fork from 1.50 m to 1.10 m; limbs and crown move down with it),
+the bole is 40 % wider below 1.3 m, and the base flares by a further 45 % at the ground. Measured on the two scratch
+GLBs: bole radius at 0.6 to 0.9 m up goes from 0.41 m to 0.58 m, and the roots reach 1.45 m from the axis where
+they reached 0.79 m.
+It is a deformation of the existing mesh and not a designed trunk: the bark texture stretches with it and the root
+stubs stay blocky wedges. My read: with those three numbers the tree's stance moves most of the way to the
+reference's, more than any crown change since O006 has moved it. What the deformation cannot show is the
+reference's long smooth roots and its visible limbs.
+
 ## Proposal (nothing here is started)
 
 If a crown pass is dispatched after BK001's review: one bounded O009 with study 2's clump plan, fan and paint. Before
@@ -180,4 +190,6 @@ it is built, Codex's native view should answer one question that Blender cannot:
 leaf-size contrast near the clay figure, or does it add more. If it adds more, the remaining paint terms can go
 lower still. The underside scales and the hidden limbs are layout work and would be a separate step. The trunk's
 proportions (shorter, stouter, wider flare, lower fork) are the step I would put first after that, because the
-whole-tree preview shows them as the largest remaining difference.
+whole-tree preview shows them as the largest remaining difference. The proportion check gives starting numbers for
+it: bole about 0.4 m shorter and about 40 % wider (radius about 0.58 m), with roots reaching about 1.45 m from the
+axis.
