@@ -39,7 +39,23 @@ Accepted as written:
    from sRGB to linear and then wrote it into an 8-bit image that Blender tags sRGB and stores unchanged. The GLBs
    therefore hold linear numbers in sRGB images and render darker and more saturated than their notes say. O008's
    GLB still carries O006's bark grain and moss images. Not affected: O008's leaf albedo and normal map, BK001's
-   bark, OP001. I did not audit other tickets' builders.
+   bark, OP001. The other tickets' builders were audited afterwards (about 14:35 UTC, bullet below).
+   - Audit of ENV-004 to ENV-007 (code reading of all 21 builders plus the embedded images of all 21 delivered
+     GLBs; evidence only, nothing rebuilt). Affected: `workbench_w001.glb` and `workbench_w002.glb` only, the slip
+     that W003's notes already reported. W002 measured again: cloth authored `EFE8D8`, as linear values `DCCEAF`,
+     lightest embedded texel `DBCDAE`; metal authored `B2B6BB`, as linear `72777F`, embedded mean `71777E`; wood
+     authored `E6C79C` to `C29E70`, as linear `CA9255` to `8A5729`, embedded mean `A36F3C`. Not affected: W003,
+     W004, T001, T002, pines P001 to P006, PA001 and PP001, rocks R001 to R004, berry bushes BR001 and BR002. Each
+     of those bakes one paint image and encodes it to sRGB before writing (one encode line per builder), and the
+     embedded values agree: PP001's lightest texel is `85AD5D`, between its authored sun `6A9E57` and rim `A6C66C`,
+     whose linear forms would be `255718` and `619026`. By code reading only: GS001 and TU001 write their PNG
+     files through an explicit sRGB encode (`enc` in `build_gs001.py` and `build_tu001.py`), and the eye E1 albedo
+     is encoded before it is written (`eye_e1_build.py`). GU001 and GU002 carry no images; their colours are vertex
+     colours, which `check_gu002.py` reads back from the GLB as linear and reports as sRGB. Not audited: the jacket
+     M002 textures (ART-004), which are renderer bakes and not palette writes.
+   - Summary by current packet: the birch B005 (both images) and the two trunk images that `oak_o008.glb` carries
+     from O006 hold linear numbers. W004, T002, PA001, PP001, R004, BR002, BK001 and OP001 hold the colours their
+     notes state. Which of these Codex has placed is Codex's knowledge, not mine.
    - Evidence (`python3 art_source/handoff/claude_production/ENV-003/scripts/embedded_colours.py <glb> --stops
      <hex,...>`): B005's bark is authored ivory `ECE6D8`; that colour written as linear values is `D6CAAF`; the
      lightest texel in `birch_b005.glb` is `D6CAAF`. B005's palette: authored top stop `ECE570`, lightest embedded
