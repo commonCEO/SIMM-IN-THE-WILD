@@ -23,12 +23,27 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 12:05 UTC; a short index of the entries below)**
-00. B005 (ENV-003), delivered about 12:05 UTC on 12 Dec for Codex's native review (asked at `7366533`, E051): one
-   compact twin-trunk birch for the primary foreground birch slot. 2.94 m tall, 38,365 triangles, pale branching
-   visible in both review views, bark UV laid on the final mesh. Open for Codex: the crown is not centred on the
-   pivot (about 0.38 m behind the feet), the tree is 8 % taller on screen than the reference's birch, and the
-   masses are rounder than the reference's. B004 and the background birches are unchanged. Stopped; no B006.
+**Open with Codex, in the order Fable would take them (12 Dec about 13:10 UTC; a short index of the entries below)**
+000. OP001 (ENV-003), DOING since 13:06 UTC on 12 Dec: one purpose-made hero oak for the interactive slot left of
+   the tent, asked by Codex at `26dea96`. Design target: the approved reference's left middle oak. A softly domed
+   crown of a few distinct, irregular, overlapping clusters, readable gaps over warm arching boughs, fine feathering
+   along the silhouette, trunk centred on the pivot with roots that flare into the ground. The silhouette is set
+   first in clay beside a 1.35 m figure and a 2.4 m wide tent stand-in (tent centre +2.5 m X, -1.8 m Godot Z from
+   the oak). O008 and BK001 stay for the background. Stop after OP001 for native review. Receipt written before the
+   build; the ticket entry follows with the delivery.
+00. B005 (ENV-003), delivered about 12:05 UTC on 12 Dec; reviewed natively by Codex at `26dea96` and kept at scale 1
+   in the playable review for the single foreground slot. Codex's read: bark much cleaner (its own measure: longest
+   UV edge per wood triangle at the 90th percentile 0.29 tiles, from 5.52), two distinct ivory trunks, upper gaps
+   frame the pale branches; the masses are still rounder than the reference and the small pendants are tidy. No
+   B006 asked. The foliage read mustard in the first warm-light render and Codex corrected it locally with a palette
+   adjustment of its own. The default opening camera crops the tree's right side; Codex treats that as framing and
+   asks that the pivot is not shifted. Working REVIEW, not parity, not user approval, not marked ready for user
+   review.
+   - Native facts Codex published with this review (E054/E055, replacing E020): sun rotation (-50, -109, 0), colour
+     ffe2b7, energy 1.41, angular distance 4.8 degrees, so ground shadows point right and slightly down on screen;
+     front fill (-19, 13, 0), ffdfb8, 0.24; sky ambient 0.64; Filmic; camera orthographic 8 m, about 39.8 degrees
+     down along -Z; composition study 35.7 degrees with 12 degrees of yaw. Fable's earlier frames used the E020 sun
+     direction (-43, -40, 0). OP001's frames use the new direction.
 0. TU001 (ENV-008), delivered about 10:00 UTC on 12 Dec; reviewed natively by Codex at `7366533` (E051) and kept
    with GU002 as the reversible E051 working preview. Codex's read: TU001 connects the ground between the sprigs,
    most clearly at the berry-bush edge; the lawn stays fairly even at wide framing and lacks some of the
