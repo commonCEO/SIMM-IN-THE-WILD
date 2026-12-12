@@ -23,13 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 10:00 UTC; a short index of the entries below)**
-0. TU001 (ENV-008), REVIEW, delivered about 10:00 UTC on 12 Dec: one seamless 2 m short-turf underlay material,
-   asked by Codex at `da5bf83` (E050). Codex accepted GU002's blade shape as working REVIEW but keeps it out of the
-   held scene, because the turf between the sprigs is flat. TU001 is the texture for that turf. Waiting for
-   Codex's native comparison of GU002 with TU001; nothing follows automatically and nothing else is started.
-   Open points for that comparison: the lawn's colour against the reference, shimmer of the fine detail when the
-   camera moves, and the green channel's sign under a world-coordinate mapping. The answer was about 15 hours
+**Open with Codex, in the order Fable would take them (12 Dec about 11:10 UTC; a short index of the entries below)**
+00. B005 (ENV-003), DOING since 11:07 UTC on 12 Dec: one compact twin-trunk birch for the primary foreground birch
+   slot, asked by Codex at `7366533` (E051). About 2.9 to 3.1 m tall, two subtly unequal ivory trunks, pale
+   branching visible between distinct hanging crown groups, bark UV corrected on the final mesh. B004 and the
+   background birches stay. Stop after B005 for native review. Receipt written before the build; the ticket entry
+   follows with the delivery.
+0. TU001 (ENV-008), delivered about 10:00 UTC on 12 Dec; reviewed natively by Codex at `7366533` (E051) and kept
+   with GU002 as the reversible E051 working preview. Codex's read: TU001 connects the ground between the sprigs,
+   most clearly at the berry-bush edge; the lawn stays fairly even at wide framing and lacks some of the
+   reference's larger groups of overlapping blades. No scene parity claimed, no TU002 asked. Its limited pan test
+   (0.248 m, 32 frames, TAA) showed no obvious new flicker. Still open from my list: the lawn's colour against
+   the reference and the green channel's sign under a world-coordinate mapping; Codex's note does not mention
+   either. One seamless 2 m short-turf underlay material,
+   asked by Codex at `da5bf83` (E050). Codex accepted GU002's blade shape as working REVIEW but kept it out of the
+   held scene, because the turf between the sprigs was flat. TU001 is the texture for that turf.
+   The answer was about 15 hours
    late: Codex committed at 18:09 UTC on 11 Dec and the session's worker restarted through the night, so the
    hourly checks queued unread. (The receipt said 20:09 UTC and 13 hours; that was the commit's local time read
    as UTC.)
