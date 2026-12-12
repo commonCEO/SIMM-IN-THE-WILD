@@ -1,0 +1,119 @@
+{
+ "method": "see ec001_sheet.py",
+ "reference_crop": [
+  1400,
+  620,
+  2048,
+  1270
+ ],
+ "texels": {
+  "as_delivered": {
+   "birch_foliage_palette": {
+    "darkest": "172805",
+    "lightest": "F5DA29",
+    "mean": "6D760D"
+   },
+   "birch_bark_b005": {
+    "darkest": "130E0B",
+    "lightest": "D6CAAF",
+    "mean": "C9BC9F"
+   }
+  },
+  "study_srgb_encoded": {
+   "birch_foliage_palette": {
+    "darkest": "556E26",
+    "lightest": "FBEE70",
+    "mean": "A8B13D"
+   },
+   "birch_bark_b005": {
+    "darkest": "4D423B",
+    "lightest": "ECE6D8",
+    "mean": "E6DECF"
+   }
+  }
+ },
+ "authored": {
+  "palette_stops": [
+   "5E7A2A",
+   "86A034",
+   "AEBB3C",
+   "CDD044",
+   "E0DA50",
+   "ECE570"
+  ],
+  "bark": {
+   "ivory": "ECE6D8",
+   "warm": "D8CDB8",
+   "band": "CFC6B6",
+   "fleck": "4A3F37"
+  }
+ },
+ "leaf": {
+  "reference": {
+   "pixels": 114815,
+   "p10": "5A5F18",
+   "p25": "71731B",
+   "p50": "93902E",
+   "p75": "B6AD38",
+   "p90": "E8D237"
+  },
+  "as_delivered_neutral": {
+   "pixels": 87962,
+   "p10": "525013",
+   "p25": "66601B",
+   "p50": "888027",
+   "p75": "B6A92B",
+   "p90": "D2C133"
+  },
+  "as_delivered_warm": {
+   "pixels": 89091,
+   "p10": "514816",
+   "p25": "625720",
+   "p50": "978420",
+   "p75": "C5A72F",
+   "p90": "E3BF3E"
+  },
+  "study_srgb_encoded_neutral": {
+   "pixels": 96335,
+   "p10": "616221",
+   "p25": "79772A",
+   "p50": "A39F40",
+   "p75": "DAD459",
+   "p90": "F6ED6A"
+  },
+  "study_srgb_encoded_warm": {
+   "pixels": 108657,
+   "p10": "54501A",
+   "p25": "675F27",
+   "p50": "A49437",
+   "p75": "E3CB52",
+   "p90": "FEE561"
+  }
+ },
+ "bark": {
+  "reference": {
+   "pixels": 17936,
+   "p10": "877A64",
+   "p25": "9A896D",
+   "p50": "B59F7E",
+   "p75": "D1B790",
+   "p90": "E5C9A1"
+  },
+  "as_delivered_neutral": {
+   "pixels": 26122,
+   "p10": "7D7462",
+   "p25": "897E68",
+   "p50": "B4A78D",
+   "p75": "CFC1A4",
+   "p90": "DCCEB0"
+  },
+  "study_srgb_encoded_neutral": {
+   "pixels": 29806,
+   "p10": "878274",
+   "p25": "938E82",
+   "p50": "C1BBAB",
+   "p75": "E5DDCC",
+   "p90": "F7EFDE"
+  }
+ }
+}

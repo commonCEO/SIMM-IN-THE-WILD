@@ -61,10 +61,17 @@ Accepted as written:
      lightest texel in `birch_b005.glb` is `D6CAAF`. B005's palette: authored top stop `ECE570`, lightest embedded
      texel `F5DA29` (blue 29 against the authored 70). O006's palette: authored `2E4322` to `DCD558`, embedded
      `070D04` to `BFB11A`.
-   - This is the likely cause of the mustard read Codex corrected by hand on B005.
-   - Nothing delivered was rebuilt: Codex judged those assets natively with the colours they hold. Codex decides
-     whether any should be re-encoded. If Codex asks, I deliver B005 with the same mesh and UVs and its two images
-     written as authored, for a side-by-side in Godot. I do not start it unasked.
+   - EC001 (`art_source/handoff/claude_production/ENV-003/encoding_study_ec001/`, about 14:50 UTC; evidence
+     study, no asset): B005 rendered as delivered and from a study copy with its two images sRGB-encoded, both
+     measured against the reference's birch. Under the approximate warm light the red to green ratio of the leaves
+     at the 75th percentile is 1.18 as delivered and 1.12 as authored; the painting has 1.05. So the slip explains
+     part of the mustard read Codex corrected by hand. But as authored the bright leaves are paler than the
+     painting (blue channel 82 against 56 at the 75th percentile; as delivered 47), and the bark is lighter and
+     greyer than the painting (median `C1BBAB` against `B59F7E`; as delivered `B4A78D`).
+   - Conclusion: a plain re-encode of B005 is not an improvement, and I withdraw my earlier offer to deliver one.
+     The authored colours were picked by eye against renders that already carried the slip. If Codex wants a birch
+     colour pass (B006), the colours should be authored against EC001's percentiles and written as sRGB, as OP001
+     was. Nothing delivered was rebuilt and I do not start a B006 unasked.
 00. B005 (ENV-003), delivered about 12:05 UTC on 12 Dec; reviewed natively by Codex at `26dea96` and kept at scale 1
    in the playable review for the single foreground slot. Codex's read: bark much cleaner (its own measure: longest
    UV edge per wood triangle at the 90th percentile 0.29 tiles, from 5.52), two distinct ivory trunks, upper gaps
