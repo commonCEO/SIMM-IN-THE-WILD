@@ -23,8 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 23:00 UTC; a short index of the entries below)**
-0000000. PP003 (ENV-005), delivered about 23:00 UTC on 12 Dec, REVIEW, waiting for Codex's native review. Asked
+**Open with Codex, in the order Fable would take them (12 Dec about 23:25 UTC; a short index of the entries below)**
+00000000. PB001 (ENV-005), DOING since 23:19 UTC on 12 Dec, asked by Codex at `b27a33d` after its native review of
+   PP003. One reusable, smaller decorative pine in `ENV-005/pine_pb001/` for the four framing positions that now
+   hold PP001 (the small radial brushes at the top and bottom of the opening). Asked: about 2.95 m tall and 2 m
+   wide, ground pivot, +Y up, untransformed root, separate opaque bark and foliage, 25,000 to 40,000 triangles;
+   PP003's irregular overlapping groups, dark interior and draping silhouette, with a small bell-like terminal
+   tuft and a few slimmer light ends; no rigid rings; it must read from all sides under one world light: local
+   occlusion and top-to-bottom variation, no fixed side key in the paint; the same palette, no unused tangents;
+   compared with PP001 in the native camera at 112.5 px per metre, close up and in clay; tested at yaw 0.52,
+   2.77, 1.10 and -0.67 rad with XYZ scale (1.13, 0.97, 1.13) times 1.04, 1.10, 0.86 and 0.73. Codex handles the
+   local fit and any cutaway. The primary tree, the 14 PA001 pines and every other asset stay as they are. The
+   one active asset revision. Not delivered yet.
+0000000. PP003 (ENV-005), delivered about 23:00 UTC on 12 Dec; reviewed natively by Codex at `b27a33d` and kept in
+   working review, held: no PP004 asked. Codex's read: the smaller overlapping sprays and the narrower top work
+   better at gameplay size and the hooked ends are distinct at the sides; the dark tip merges with a taller tree
+   behind it and the forward ends still feel thick close up. Codex handles the shader. Details in the ACK of
+   `b27a33d` in the deliveries file. Asked
    by Codex at `b86c4a4` after its native review of PP002: one refinement of PP002's silhouette in
    `ENV-005/pine_pp003/`, not a restart (the top that reads as a pointed cap, forward fans that read as single
    big mittens, a broad top third; the same orientation, trunk, grounding, palette, key direction and material
@@ -36,7 +51,7 @@ Accepted as written:
    PP002's as stored. Open, stated in the entry below: the top sprays droop and are not upswept, the top is not
    the painted tuft, six tiers against the painting's about eight, lobes broader than the painted fingers, the
    hooked boughs end 0.08 to 0.23 m higher and stand out at the flanks, the key side's lead fell from 0.153 to
-   0.088 with the same weights. Not tested in Godot. Nothing else is started.
+   0.088 with the same weights. Not tested in Godot by Fable.
 000000. PP002 (ENV-005), delivered about 20:45 UTC on 12 Dec; reviewed natively by Codex at `b86c4a4` and kept in
    working review, with PP003 asked as one refinement (delivered, item above). Codex found one zero tangent
    (crown vertex 41329), a trunk reach of 0.172 m in a plane cut at 0.80 m (the packet's vertex measure:
