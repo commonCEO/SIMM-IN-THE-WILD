@@ -1,0 +1,202 @@
+{
+ "packet": "ENV-003 oak OP001",
+ "glb_sha256": "4d0f98a694d23b61deeeac8505fd214a4a6bd6ca0b4ea8039317721374c1cc97",
+ "parts": [
+  {
+   "part": "oak_op001.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 2732672,
+   "sha256": "4d0f98a694d23b61deeeac8505fd214a4a6bd6ca0b4ea8039317721374c1cc97"
+  },
+  {
+   "part": "oak_op001.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1925842,
+   "sha256": "948e628b11fc535369dd1b82b3de52208e338776317a81503064807dcc311030"
+  },
+  {
+   "part": "oak_op001_build_info.json",
+   "role": "the builder's own counts, parameters and the colours it wrote",
+   "bytes": 4558,
+   "sha256": "259e8c977a68b34e27346b40fb8067260d3792f4930b58698fdf9dc5ea0a3b40"
+  },
+  {
+   "part": "manifest_op001.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 224,
+   "sha256": "2cd153ba5568729745bd8757f4ec1730f4e579ed816a96a5c4b5575054d2306f"
+  },
+  {
+   "part": "verify_op001.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1545,
+   "sha256": "c4ab5697c5eddf935da5e2c3613ac5a450976f7ba9b0a6a7c37f7393dbba2aad"
+  },
+  {
+   "part": "check_op001.json",
+   "role": "check_op001.py report on the re-imported GLB",
+   "bytes": 5867,
+   "sha256": "bbae3c38acfee51d24a61e0f51b8c61db97bde22a871dffdfa2dc84107ce3c85"
+  },
+  {
+   "part": "oak_op001_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 12342,
+   "sha256": "a1c1d8be3b1ee179fb173175189295bec02907167c41b93c6bbae2344f6866be"
+  },
+  {
+   "part": "OP001_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 23089,
+   "sha256": "c0d86f7443f0be2278a67a7d82a9bf0741a23403951dc4edf1dee98f2860b08f"
+  },
+  {
+   "part": "op001_sheet_views.png",
+   "role": "comparison sheet: reference beside OP001 in both review views, clay and colour",
+   "bytes": 5258789,
+   "sha256": "479c4288fede1ecbd3f4f7b3d700288207df3d3bc989724ff8cf9c944a3e1aa3"
+  },
+  {
+   "part": "op001_sheet_gameplay.png",
+   "role": "silhouette study and gameplay size: reference, stand-ins, the BK001 baseline",
+   "bytes": 5360597,
+   "sha256": "6e60c9ce36cfcd17d62482a0ce5edf53383a4b9bd9b2753568622a31ad7660e8"
+  },
+  {
+   "part": "op001_sheet_bark.png",
+   "role": "bark: reference trunk, delivered bark, UV checker, bark image",
+   "bytes": 1453391,
+   "sha256": "2a96657d0211b210bcf71085fc6898552c8f7d8f3324cea085db45031d827f6e"
+  },
+  {
+   "part": "colour_compare_op001.json",
+   "role": "op001_colour_compare.py report: leaf and bark colours by percentile, reference and frames",
+   "bytes": 1023,
+   "sha256": "538d4ae950a6fee5f83f3e489c072d354f9437905b73f1a27e8b60d2d3bc8213"
+  },
+  {
+   "part": "silhouette/oak_op001_silhouette.glb",
+   "role": "the silhouette study: the crown's lobes at full radius and the wood",
+   "bytes": 837012,
+   "sha256": "92cce83aa63d6a02b4404b2b7cedfd9e57a50b22302abce36023aef81cf64d4c"
+  },
+  {
+   "part": "silhouette/oak_op001_silhouette_build_info.json",
+   "role": "every lobe and the wood's skeleton in numbers",
+   "bytes": 21087,
+   "sha256": "2840d3ab7dd0065660cefdf501ef2e03db9982fa9148de95331c2d7eae5a915e"
+  },
+  {
+   "part": "renders/op001_frame_layout.json",
+   "role": "where the tree, the stand-ins and BK001 stand in each of the 19 frames, and the samples",
+   "bytes": 2946,
+   "sha256": "8f9b6d7b1a2a502abd2350c093f7a73337f0c8506bdc3542dde25f8538a7f670"
+  },
+  {
+   "part": "coverage/op001_cover.json",
+   "role": "birch_cover_pass.py report: leaf, core, wood and see-through pixels in three views",
+   "bytes": 868,
+   "sha256": "65877b9fedd7464a6289c9ab0861e4d78b610bbdc209a8546e32d9ba86d93957"
+  },
+  {
+   "part": "coverage/op001_cover_front.png",
+   "role": "ID map, front view: leaves green, bare core magenta, see-through red, wood brown",
+   "bytes": 24781,
+   "sha256": "04709cce29068af93bc0366ed524c4fc3af22b061acf0bdb96cbabe8569dc152"
+  },
+  {
+   "part": "coverage/op001_cover_ref.png",
+   "role": "ID map, 42 degrees down",
+   "bytes": 25849,
+   "sha256": "9415f7de55bf3bb28dbffc3ddd1dd8ee4cfa729de82f9247adf033df0a73583e"
+  },
+  {
+   "part": "coverage/op001_cover_alt.png",
+   "role": "ID map, alternate view",
+   "bytes": 23942,
+   "sha256": "2763a0c37528bf4e632874c7d350b05beb0b5d8735b632feb0ffc4cc9f05f295"
+  },
+  {
+   "part": "renders/op001_color_close.png",
+   "role": "essential: reference view (35.7 degrees down), colour, neutral light",
+   "bytes": 795022,
+   "sha256": "372da83fa3b2657ebb940192f73de78bed86d1016881f1b2bbff8028205346d1"
+  },
+  {
+   "part": "renders/op001_clay_close.png",
+   "role": "essential: reference view, clay",
+   "bytes": 610551,
+   "sha256": "a5885cf1576f95a76850e896e67c8b26071c8af6171982963cf9a27ec9323ed0"
+  },
+  {
+   "part": "renders/op001_color_low.png",
+   "role": "essential: alternate view (10 degrees down), colour, neutral light",
+   "bytes": 705908,
+   "sha256": "673a1e6a31043509bb486aa9b1508339e9a2e634a7172b6650ce0cfa78849242"
+  },
+  {
+   "part": "renders/op001_clay_low.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 569087,
+   "sha256": "96d175c6e1f3c8b0caff8067a8a9ab5016fd6eb1cda1ce9a52884dbf40bc93a7"
+  },
+  {
+   "part": "renders/op001_warm_close.png",
+   "role": "reference view, colour, approximate warm light",
+   "bytes": 849342,
+   "sha256": "4927e9e680151f431229da9b9eb50b7b15d6a7703b10c9a71c31eda2cf16ac16"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_op001.py",
+   "role": "builder: writes the .blend and the build info",
+   "sha256": "62b7b7431dd412c374e09d9dc75bb0df5afb93926b69462ca26b1c4f15373c45"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_op001.py",
+   "role": "OP001's own check",
+   "sha256": "318c4ae33d25ef33e9a1d984d87d77328fc344ec88bf3c439919b854c6481060"
+  },
+  {
+   "script": "birch_cover_pass.py",
+   "role": "coverage pass (the script that measured the birches)",
+   "sha256": "4360a7b3b90d0dffbe9dcd154ef0461126100fe8b4b3a49aaa0443cfbbef0c5b"
+  },
+  {
+   "script": "render_oak_op001.py",
+   "role": "all frames",
+   "sha256": "34f08f3b92bff7237c64fddfeb8508983c27dc727cc6ecc5f632c7a12ad107d8"
+  },
+  {
+   "script": "op001_sheet.py",
+   "role": "the three sheets",
+   "sha256": "394850285b0a29550a8c2ad52b85d1f1a8be83badabe0c8d25df8b2aa116a0ed"
+  },
+  {
+   "script": "op001_colour_compare.py",
+   "role": "colour percentiles of the reference's oak and of OP001's close frames",
+   "sha256": "0fcdfdf469af8e78ee435175b03b785e34fc29e0cd914e086064601aba33bc45"
+  },
+  {
+   "script": "embedded_colours.py",
+   "role": "prints the colours an embedded image holds (the encoding evidence in the notes)",
+   "sha256": "f342bfb0ba6e29fd84434cd2f922a3d14f4a9da7f706e594562155a602645c59"
+  },
+  {
+   "script": "op001_manifest.py",
+   "role": "this script",
+   "sha256": "fee2c8ad2711fe705020372b3e53ab7e962f10836ccc1469859f2162dfe5a7dd"
+  }
+ ]
+}

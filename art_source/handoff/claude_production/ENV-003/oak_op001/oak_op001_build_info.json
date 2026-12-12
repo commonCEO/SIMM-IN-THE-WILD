@@ -1,0 +1,342 @@
+{
+ "version": "OP001",
+ "seed": 1,
+ "leaves": 2760,
+ "sprays": 653,
+ "fill_leaves": 1125,
+ "fill_r": 0.44,
+ "leaf_tris": 12,
+ "core_tris": 5414,
+ "core_depth": 0.72,
+ "leaf_len_m": [
+  0.12,
+  0.155
+ ],
+ "cover": 1.0,
+ "masses": [
+  {
+   "mass": "front_low",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 332,
+   "fill_leaves": 133,
+   "top_m": 2.055,
+   "bottom_m": 1.534
+  },
+  {
+   "mass": "left_low",
+   "radius_m": 0.38,
+   "lobes": 6,
+   "leaves": 206,
+   "fill_leaves": 75,
+   "top_m": 1.972,
+   "bottom_m": 1.525
+  },
+  {
+   "mass": "left_up",
+   "radius_m": 0.42,
+   "lobes": 7,
+   "leaves": 266,
+   "fill_leaves": 109,
+   "top_m": 2.284,
+   "bottom_m": 1.734
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.5,
+   "lobes": 8,
+   "leaves": 439,
+   "fill_leaves": 181,
+   "top_m": 2.506,
+   "bottom_m": 1.842
+  },
+  {
+   "mass": "right_mid",
+   "radius_m": 0.36,
+   "lobes": 6,
+   "leaves": 212,
+   "fill_leaves": 83,
+   "top_m": 2.26,
+   "bottom_m": 1.808
+  },
+  {
+   "mass": "right_up",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 319,
+   "fill_leaves": 132,
+   "top_m": 2.249,
+   "bottom_m": 1.671
+  },
+  {
+   "mass": "right_low",
+   "radius_m": 0.34,
+   "lobes": 6,
+   "leaves": 169,
+   "fill_leaves": 68,
+   "top_m": 2.042,
+   "bottom_m": 1.592
+  },
+  {
+   "mass": "back_left",
+   "radius_m": 0.42,
+   "lobes": 7,
+   "leaves": 274,
+   "fill_leaves": 123,
+   "top_m": 2.144,
+   "bottom_m": 1.618
+  },
+  {
+   "mass": "back_right",
+   "radius_m": 0.4,
+   "lobes": 7,
+   "leaves": 273,
+   "fill_leaves": 119,
+   "top_m": 2.085,
+   "bottom_m": 1.524
+  },
+  {
+   "mass": "heart",
+   "radius_m": 0.33,
+   "lobes": 5,
+   "leaves": 163,
+   "fill_leaves": 61,
+   "top_m": 1.903,
+   "bottom_m": 1.433
+  },
+  {
+   "mass": "heart_right",
+   "radius_m": 0.29,
+   "lobes": 5,
+   "leaves": 107,
+   "fill_leaves": 41,
+   "top_m": 1.96,
+   "bottom_m": 1.574
+  }
+ ],
+ "lobes": 71,
+ "main_branches": 9,
+ "twigs": 15,
+ "trunk_tris": 5867,
+ "foliage_tris": 38534,
+ "triangles": 44401,
+ "bounds_min_m": [
+  -1.182,
+  -1.103,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.374,
+  1.111,
+  2.524
+ ],
+ "size_m": [
+  2.556,
+  2.214,
+  2.544
+ ],
+ "trunk_skin_radius_knee_m": 0.346,
+ "wood_collapse_ratio": 0.35,
+ "silhouette_only": false,
+ "feather": 0.34,
+ "leaf_width_over_length": [
+  0.66,
+  0.8
+ ],
+ "bark": {
+  "v_span_m": 3.2,
+  "u_repeats": 3,
+  "image": [
+   256,
+   1024
+  ],
+  "forks_m": [
+   0.96,
+   1.56
+  ],
+  "colours": {
+   "ridge": "B58552",
+   "base": "9A6B3C",
+   "groove": "6E4A2A",
+   "earth": "6A5830"
+  },
+  "longest_path_m": 2.599
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "1E3A16"
+  ],
+  [
+   0.27,
+   "2A4F1C"
+  ],
+  [
+   0.54,
+   "3B691D"
+  ],
+  [
+   0.76,
+   "588622"
+  ],
+  [
+   0.88,
+   "8FB02A"
+  ],
+  [
+   0.95,
+   "BCD03A"
+  ],
+  [
+   1.0,
+   "D6E450"
+  ]
+ ],
+ "palette_rows_hex": [
+  [
+   "1B3414",
+   "1E3915",
+   "203E16",
+   "234218",
+   "264719",
+   "294D19",
+   "2D521A",
+   "31581A",
+   "355E1A",
+   "3C661B",
+   "446E1D",
+   "4C751E",
+   "608521",
+   "7B9A25",
+   "A0B431",
+   "C1CD48"
+  ],
+  [
+   "1C3514",
+   "1F3A15",
+   "223F17",
+   "254418",
+   "27481A",
+   "2B4E1A",
+   "2F541A",
+   "335A1A",
+   "37601A",
+   "3E681C",
+   "46701D",
+   "4E781F",
+   "638822",
+   "7F9E26",
+   "A4B832",
+   "C6D249"
+  ],
+  [
+   "1E3714",
+   "203B16",
+   "234017",
+   "264519",
+   "294A1A",
+   "2D501A",
+   "31561A",
+   "355C1B",
+   "39621B",
+   "406A1C",
+   "49721E",
+   "517B1F",
+   "658B22",
+   "82A126",
+   "A8BC32",
+   "CBD64A"
+  ],
+  [
+   "1F3815",
+   "223D16",
+   "254218",
+   "284719",
+   "2A4C1A",
+   "2E521B",
+   "32581B",
+   "365E1B",
+   "3A641B",
+   "426C1D",
+   "4B751E",
+   "537D1F",
+   "688E23",
+   "86A427",
+   "ACC033",
+   "D0DB4B"
+  ],
+  [
+   "203915",
+   "233E16",
+   "264318",
+   "294819",
+   "2C4D1B",
+   "30531B",
+   "345A1B",
+   "38601B",
+   "3C661C",
+   "446F1D",
+   "4D771F",
+   "568020",
+   "6B9123",
+   "89A827",
+   "B1C434",
+   "D5DF4D"
+  ],
+  [
+   "223A15",
+   "253F17",
+   "284418",
+   "2B4A1A",
+   "2D4F1B",
+   "32551B",
+   "365C1C",
+   "3A621C",
+   "3E681C",
+   "47711D",
+   "4F7A1F",
+   "588220",
+   "6E9424",
+   "8DAB28",
+   "B5C835",
+   "DAE44E"
+  ],
+  [
+   "233B16",
+   "264017",
+   "294619",
+   "2C4B1A",
+   "2F501C",
+   "33571C",
+   "385D1C",
+   "3C641C",
+   "406A1D",
+   "49731E",
+   "527C1F",
+   "5B8521",
+   "719724",
+   "90AF29",
+   "B9CC35",
+   "DFE94F"
+  ],
+  [
+   "243C16",
+   "274217",
+   "2A4719",
+   "2E4C1A",
+   "31521C",
+   "35591C",
+   "395F1C",
+   "3E661D",
+   "426D1D",
+   "4B751E",
+   "547F20",
+   "5D8821",
+   "749A25",
+   "93B229",
+   "BDD036",
+   "E4ED50"
+  ]
+ ],
+ "bark_mean_hex_8px_grid": "986A3C"
+}

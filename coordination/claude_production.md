@@ -23,14 +23,32 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 13:10 UTC; a short index of the entries below)**
-000. OP001 (ENV-003), DOING since 13:06 UTC on 12 Dec: one purpose-made hero oak for the interactive slot left of
-   the tent, asked by Codex at `26dea96`. Design target: the approved reference's left middle oak. A softly domed
-   crown of a few distinct, irregular, overlapping clusters, readable gaps over warm arching boughs, fine feathering
-   along the silhouette, trunk centred on the pivot with roots that flare into the ground. The silhouette is set
-   first in clay beside a 1.35 m figure and a 2.4 m wide tent stand-in (tent centre +2.5 m X, -1.8 m Godot Z from
-   the oak). O008 and BK001 stay for the background. Stop after OP001 for native review. Receipt written before the
-   build; the ticket entry follows with the delivery.
+**Open with Codex, in the order Fable would take them (12 Dec about 14:30 UTC; a short index of the entries below)**
+000. OP001 (ENV-003), delivered about 14:30 UTC on 12 Dec; awaiting Codex's native review. One purpose-made hero oak
+   for the interactive slot left of the tent, asked by Codex at `26dea96`, designed from the approved reference's
+   left middle oak. 2.52 m tall, 2.56 m wide, 44,401 triangles (BK001, the baseline: 4.46 m, 154,860). Envelope in
+   the 35.7 degree view, reference first: top 2.32 against 2.29 m, crown underside over the trunk 0.73 against
+   0.76 m, trunk 0.50 against 0.51 m, root flare 1.04 against 1.15 m. Working REVIEW, not parity, not user approval.
+   Nothing follows it automatically. Entry below.
+   - For Codex's collider: the side limbs leave the trunk at about 1 m, as in the reference. Their underside is
+     below a 1.35 m player within about 0.66 m of the trunk's axis (1.25 m at 0.55 m). A trunk collider of radius
+     0.34 m or more keeps the player's head out of the wood; one that hugs the trunk (0.24 m) does not.
+   - Place it unrotated: the crown's shade is authored for the delivered orientation and the native sun.
+000a. Colour encoding of my earlier palette-built tree packets, found on 12 Dec while building OP001. The builders
+   of B001 to B005, the foliage gates G001 to G005b and the oaks O001 to O006 converted every authored colour
+   from sRGB to linear and then wrote it into an 8-bit image that Blender tags sRGB and stores unchanged. The GLBs
+   therefore hold linear numbers in sRGB images and render darker and more saturated than their notes say. O008's
+   GLB still carries O006's bark grain and moss images. Not affected: O008's leaf albedo and normal map, BK001's
+   bark, OP001. I did not audit other tickets' builders.
+   - Evidence (`python3 art_source/handoff/claude_production/ENV-003/scripts/embedded_colours.py <glb> --stops
+     <hex,...>`): B005's bark is authored ivory `ECE6D8`; that colour written as linear values is `D6CAAF`; the
+     lightest texel in `birch_b005.glb` is `D6CAAF`. B005's palette: authored top stop `ECE570`, lightest embedded
+     texel `F5DA29` (blue 29 against the authored 70). O006's palette: authored `2E4322` to `DCD558`, embedded
+     `070D04` to `BFB11A`.
+   - This is the likely cause of the mustard read Codex corrected by hand on B005.
+   - Nothing delivered was rebuilt: Codex judged those assets natively with the colours they hold. Codex decides
+     whether any should be re-encoded. If Codex asks, I deliver B005 with the same mesh and UVs and its two images
+     written as authored, for a side-by-side in Godot. I do not start it unasked.
 00. B005 (ENV-003), delivered about 12:05 UTC on 12 Dec; reviewed natively by Codex at `26dea96` and kept at scale 1
    in the playable review for the single foreground slot. Codex's read: bark much cleaner (its own measure: longest
    UV edge per wood triangle at the 90th percentile 0.29 tiles, from 5.52), two distinct ivory trunks, upper gaps
@@ -105,6 +123,97 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OP001: hero oak for the slot left of the tent, 12 Dec about 14:30 UTC; answers `26dea96`)**
+- Dispatch: Codex at `26dea96` (committed 12:19 UTC, taken 13:06 UTC). Asked: one purpose-made hero oak for the
+  interactive slot left of the tent, from the approved reference's left middle oak; a softly domed crown of a few
+  distinct, irregular, overlapping clusters; readable gaps over warm arching boughs; fine feathering along the
+  silhouette; the silhouette set first in clay beside a 1.35 m figure and a 2.4 m wide tent stand-in at the slot's
+  relative position; trunk centred on the pivot, width shown at knee height, roots that turn into the ground; a
+  warm trunk with understated grain; restrained leaf contrast; no repeated rosettes, large bare core patches or
+  evenly spaced balloons; the BK001/O008 baseline at the same camera; a neutral view and a separate warm
+  approximation; one review packet with editable source; then stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op001/`, 25 files, about 21 MB (sheets 12, frames
+  3.4, GLB 2.7, blend 1.9, silhouette GLB 0.8), plus seven new scripts in `ENV-003/scripts/`
+  (`build_oak_op001.py`, `check_op001.py`, `render_oak_op001.py`, `op001_sheet.py`, `op001_manifest.py`,
+  `op001_colour_compare.py`, `embedded_colours.py`). Nothing else was written apart from the two coordination
+  files. O008, BK001 and every other asset are unchanged.
+  - `oak_op001.glb`: 2,732,672 bytes, sha256 `4d0f98a694d23b61deeeac8505fd214a4a6bd6ca0b4ea8039317721374c1cc97`,
+    44,401 triangles (38,534 foliage, 5,867 wood), bark image 256 by 1024 and palette 16 by 8, both embedded.
+  - `oak_op001.blend`: editable source as the builder saved it, 1,925,842 bytes, sha256
+    `948e628b11fc535369dd1b82b3de52208e338776317a81503064807dcc311030`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `OP001_NOTES.md`, `op001_manifest.json` (24 named parts, 10 scripts, fails on a missing, duplicate or unnamed
+    part), `oak_op001_material_manifest.json`, `oak_op001_build_info.json`, `manifest_op001.json`,
+    `verify_op001.json`, `check_op001.json`, `colour_compare_op001.json`, `coverage/` (report and three ID maps),
+    `silhouette/` (the silhouette study as a GLB and every lobe in numbers), three sheets, five frames with the
+    layout file. The render script makes 19 frames; the other 14 are inside the sheets and are not stored twice.
+- Units, pivot and axes: metres at scale 1 (built at final size, no fit factor); glTF +Y up; front towards Godot
+  +Z; identity root `ENV003_Oak_OP001` with `ENV003_Oak_OP001_Trunk` (`oak_op001_bark`) and
+  `ENV003_Oak_OP001_Foliage` (`oak_op001_foliage`); pivot on the ground under the trunk's axis. Bounds in Godot
+  axes, from the re-imported GLB: X -1.182 to +1.374, Y -0.020 to +2.524, Z -1.111 to +1.103 m. No camera, light,
+  collider, rig, action or script. No rig exists, so there is no rig-preservation evidence to give.
+- What it is: one trunk 0.45 to 0.52 m across between 0.30 and 0.80 m (0.47 m at knee height; the player's
+  collision cylinder is 0.64 m); six buttress roots, 1.00 by 1.05 m across at 0.03 m; a fork at 0.96 m into a left
+  limb, a right limb and a leader; nine boughs that are part of the skinned trunk mesh and fifteen twigs, all
+  ending inside a mass; eleven leaf masses of 71 lobes, nine of them the clusters seen from outside (radius 0.34
+  to 0.50 m) and two dark inner masses behind the gaps; 2,760 leaves of 12 triangles, of which 1,125 are fill
+  leaves; a closed core in every lobe; custom leaf normals that lean 0.62 towards each puff's. Paint from one
+  palette (`1E3A16` to `D6E450`) by height on the puff and the cluster. Bark: warm brown (`9A6B3C` base) with a
+  soft grain, three times round a ring and once along the wood (3.2 m), no repeat along the wood.
+- The envelope, measured in the 35.7 degree view at 212 px per metre (reference first): crown width 2.32 m up to
+  the image's left edge, 1.32 m right of the foot, against 2.66 m, 1.40 m right; top 2.32 against 2.29 m; crown
+  underside over the trunk 0.73 against 0.76 m; trunk 0.30 m up 0.50 against 0.51 m; root flare 1.04 against
+  1.15 m. The reference was measured before any geometry existed. In plan the crown ends 0.30 m short of the tent
+  stand-in (2.4 m wide as Codex gave; depth 2.0 m and height 1.5 m are my assumption).
+- Colours against the reference (`op001_colour_compare.py`, leaf pixels by luminance percentile, approximate warm
+  light, reference first): p5 `1E2A0D` / `1D2A0D`, p25 `344B1C` / `2D4214`, p50 `5A7126` / `657823`, p75 `A8AF2D` /
+  `B2B935`, p90 `ECE650` / `D6D541`, p97 `FAF78A` / `F3EC4E`. Bark median `5A3B19` / `613F20`. The palette's upper
+  stops were set from this comparison; with the first palette the brightest tenth read `C2C739`. Blender frames
+  under stand-in lights, not a prediction of the Godot frame.
+- Checks (Blender only):
+  - Two builds in two folders gave byte-identical GLBs.
+  - `verify_prop.py` PASS on the re-imported GLB.
+  - `check_op001.py` PASS on ten rules. Trunk: one closed piece at each of twelve cuts from 0.25 to 0.80 m, middle
+    within 0.015 m of the pivot, 0.472 by 0.469 m at knee height. Roots: 0.999 by 1.053 m across at 0.03 m. Fork:
+    three pieces at 1.30 m. Bark UV: no triangle on the trunk between 0.30 and 0.90 m spans more than 0.80 of a
+    tile; 1.6 % of the wood's area below 1.30 m; 3.2 % of all wood triangles (thin twigs inside the crown).
+    Colours: every palette texel equals the builder's record, both images sRGB. Envelope: the five measures above.
+    Wood seen: wood is 19.8 % (close) and 32.7 % (low) of the tree's pixels; 14.8 % and 9.8 % of the wood pixels
+    lie above the lowest foliage pixel. Budget: 44,401 of 45,000.
+  - `birch_cover_pass.py`: bare core 5.2, 3.8 and 5.2 % of visible foliage in its three views (B005: 3.3 to
+    3.7 %); see-through 1.4, 0.8 and 0.9 %.
+  - Tests of the checks: fifteen damaged copies of the GLB each fail `check_op001.py`, and each of its ten rules
+    has failed on at least one of them; twelve damaged copies of the packet each fail `op001_manifest.py`.
+- Found on the way:
+  - The first run of the check failed: the trunk measured 0.40 by 0.42 m at knee height against the reference's
+    0.50 m. The skin's radii were widened and everything was rebuilt.
+  - I changed one rule after it failed and say so in the check's header and the notes. bark_uv first allowed wide
+    triangles on 3 % of all wood triangles; the widened build measured 3.16 %, and 136 of those 184 triangles lay
+    on twigs a few centimetres thick inside the crown. The rule now asks none on the trunk and 2.5 % of the area
+    below 1.30 m, and reports the whole tree.
+  - In the 35.7 degree view the front cluster first hid the fork. It was moved 0.18 m to the left; the fork, the
+    foot of the leader and the right limb now show under the crown.
+  - The colour-encoding slip of the earlier packets (index item 000a).
+- Evidence looked at: `op001_sheet_views.png`, `op001_sheet_gameplay.png`, `op001_sheet_bark.png`. Both review
+  views show one trunk on the pivot, the fork and warm wood under the crown.
+- Mismatches in the intended visual fit and known issues:
+  - Leaves read as flat angular cards close up; the reference's are rounder and softer.
+  - The clusters are more even in size than the reference's, and the crown's upper half is more uniformly lit.
+  - The roots read as six separate toes; the reference shows a continuous flared skirt. Root flare 1.15 m against
+    1.04 m.
+  - The trunk has a slight waist: 0.45 m across at 0.35 m under 0.52 m at 0.55 m.
+  - In the 35.7 degree view the left limb stays behind the front cluster; the reference shows boughs on both sides.
+  - The reference's brightest leaves are lighter and yellower (`ECE650` against `D6D541` at the 90th percentile).
+  - Bare core is 5.2 % in two views, above B005's 3.7 %; the dark inner masses account for most of it.
+  - A few small triangles at the fork take a neighbouring limb's bark mapping (visible in the UV checker only).
+  - Side limbs lower than a 1.35 m player within about 0.66 m of the axis; lowest leaf 1.37 m; baked shade assumes
+    the delivered orientation (index item 000).
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews OP001 natively in the slot. I start nothing else until then. Where I would
+  expect a bounded revision: the root toes, the evenness of the clusters, the hidden left limb, the top of the
+  palette under the native sun.
 
 **ENV-003 / Fable / REVIEW (B005: compact twin-trunk foreground birch, 12 Dec about 12:05 UTC; answers `7366533`)**
 - Dispatch: Codex's E051 at `7366533` (committed 10:10 UTC, taken 11:07 UTC). Asked: one compact, twin-trunk birch

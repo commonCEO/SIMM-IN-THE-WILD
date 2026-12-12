@@ -1,0 +1,592 @@
+{
+ "asset": "oak_op001.glb",
+ "sha256": "4d0f98a694d23b61deeeac8505fd214a4a6bd6ca0b4ea8039317721374c1cc97",
+ "bytes": 2732672,
+ "revision": "OP001: one purpose-made hero oak for the interactive slot left of the tent. New geometry, new bark image and UVs, new crown. O008 and BK001 stay as they are.",
+ "editable_source": {
+  "file": "oak_op001.blend",
+  "sha256": "948e628b11fc535369dd1b82b3de52208e338776317a81503064807dcc311030",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_oak_op001.py",
+  "seed": 1
+ },
+ "nodes": [
+  "ENV003_Oak_OP001_Foliage",
+  "ENV003_Oak_OP001_Trunk",
+  "ENV003_Oak_OP001"
+ ],
+ "triangles": {
+  "ENV003_Oak_OP001_Foliage": 38534,
+  "ENV003_Oak_OP001_Trunk": 5867,
+  "total": 44401
+ },
+ "vertices_gltf": {
+  "ENV003_Oak_OP001_Foliage": 41903,
+  "ENV003_Oak_OP001_Trunk": 5800
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.1816,
+   -1.1029,
+   -0.02
+  ],
+  "max": [
+   1.3739,
+   1.1108,
+   2.5241
+  ],
+  "size": [
+   2.5556,
+   2.2137,
+   2.5441
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.1816,
+   1.3739
+  ],
+  "y": [
+   -0.02,
+   2.5241
+  ],
+  "z": [
+   -1.1108,
+   1.1029
+  ]
+ },
+ "pivot": "on the ground under the trunk's axis; identity root; glTF +Y up; front towards Godot +Z; metres. The crown reaches further to the right (+X) than to the left (see bounds).",
+ "contains_none_of": [
+  "camera",
+  "light",
+  "collider",
+  "rig",
+  "animation",
+  "script"
+ ],
+ "trunk": {
+  "skin_radius_at_knee_m": 0.346,
+  "measured_width_at_0_45_m": [
+   0.472,
+   0.469
+  ],
+  "measured_slices": [
+   {
+    "z_m": 0.25,
+    "pieces": 1,
+    "middle_m": [
+     0.006,
+     -0.004
+    ],
+    "width_x_m": 0.49,
+    "width_y_m": 0.497
+   },
+   {
+    "z_m": 0.3,
+    "pieces": 1,
+    "middle_m": [
+     0.008,
+     0.001
+    ],
+    "width_x_m": 0.46,
+    "width_y_m": 0.458
+   },
+   {
+    "z_m": 0.35,
+    "pieces": 1,
+    "middle_m": [
+     0.008,
+     0.002
+    ],
+    "width_x_m": 0.452,
+    "width_y_m": 0.449
+   },
+   {
+    "z_m": 0.4,
+    "pieces": 1,
+    "middle_m": [
+     0.007,
+     0.002
+    ],
+    "width_x_m": 0.459,
+    "width_y_m": 0.456
+   },
+   {
+    "z_m": 0.45,
+    "pieces": 1,
+    "middle_m": [
+     0.007,
+     0.003
+    ],
+    "width_x_m": 0.472,
+    "width_y_m": 0.469
+   },
+   {
+    "z_m": 0.5,
+    "pieces": 1,
+    "middle_m": [
+     0.007,
+     0.003
+    ],
+    "width_x_m": 0.504,
+    "width_y_m": 0.501
+   },
+   {
+    "z_m": 0.55,
+    "pieces": 1,
+    "middle_m": [
+     0.008,
+     0.002
+    ],
+    "width_x_m": 0.522,
+    "width_y_m": 0.519
+   },
+   {
+    "z_m": 0.6,
+    "pieces": 1,
+    "middle_m": [
+     0.009,
+     0.001
+    ],
+    "width_x_m": 0.515,
+    "width_y_m": 0.515
+   },
+   {
+    "z_m": 0.65,
+    "pieces": 1,
+    "middle_m": [
+     0.011,
+     0.001
+    ],
+    "width_x_m": 0.508,
+    "width_y_m": 0.506
+   },
+   {
+    "z_m": 0.7,
+    "pieces": 1,
+    "middle_m": [
+     0.012,
+     -0.0
+    ],
+    "width_x_m": 0.493,
+    "width_y_m": 0.494
+   },
+   {
+    "z_m": 0.75,
+    "pieces": 1,
+    "middle_m": [
+     0.014,
+     -0.0
+    ],
+    "width_x_m": 0.478,
+    "width_y_m": 0.477
+   },
+   {
+    "z_m": 0.8,
+    "pieces": 1,
+    "middle_m": [
+     0.015,
+     -0.002
+    ],
+    "width_x_m": 0.462,
+    "width_y_m": 0.456
+   }
+  ],
+  "player_collision_cylinder_across_m": 0.64,
+  "roots": {
+   "cut_height_m": 0.03,
+   "pieces": 3,
+   "across_m": [
+    0.999,
+    1.053
+   ],
+   "over_width_at_knee": [
+    2.116,
+    2.246
+   ]
+  },
+  "fork": {
+   "cut_height_m": 1.3,
+   "pieces": 3,
+   "piece_widths_x_m": [
+    0.266,
+    0.203,
+    0.281
+   ]
+  },
+  "wood_collapse_ratio": 0.35
+ },
+ "envelope_close_view": {
+  "view": "close, 35.7 degrees down, 212 px per metre",
+  "measured": {
+   "crown_width_m": 2.656,
+   "crown_left_of_pivot_m": 1.259,
+   "crown_right_of_pivot_m": 1.396,
+   "top_m": 2.286,
+   "underside_over_trunk_m": 0.762,
+   "lowest_leaf_over_trunk_m": 0.72,
+   "trunk_width_0_30_m_up_m": 0.514,
+   "root_flare_m": 1.146
+  },
+  "reference": {
+   "crown_width_m": "2.32 up to the image's edge, about 2.6 if symmetric",
+   "top_m": 2.32,
+   "underside_over_trunk_m": 0.73,
+   "trunk_width_0_30_m_up_m": 0.5,
+   "root_flare_m": 1.04
+  }
+ },
+ "wood_seen": {
+  "close": {
+   "wood_share_of_tree_px": 0.1975,
+   "share_of_wood_px_above_lowest_foliage_px": 0.148,
+   "pass": true
+  },
+  "low": {
+   "wood_share_of_tree_px": 0.3271,
+   "share_of_wood_px_above_lowest_foliage_px": 0.098,
+   "pass": true
+  }
+ },
+ "reported_not_ruled": {
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.434,
+   "front_right": 1.469,
+   "back_left": 1.373,
+   "back_right": 1.448
+  },
+  "lowest_foliage_m": 1.373,
+  "plan_distance_to_tent_stand_in_m": 0.299,
+  "tent_stand_in_plan_m": {
+   "x": [
+    1.3,
+    3.7
+   ],
+   "y": [
+    0.8,
+    2.8
+   ]
+  },
+  "tent_depth": "2.0 m, assumed"
+ },
+ "crown": {
+  "masses": [
+   {
+    "mass": "front_low",
+    "radius_m": 0.44,
+    "lobes": 7,
+    "leaves": 332,
+    "fill_leaves": 133,
+    "top_m": 2.055,
+    "bottom_m": 1.534
+   },
+   {
+    "mass": "left_low",
+    "radius_m": 0.38,
+    "lobes": 6,
+    "leaves": 206,
+    "fill_leaves": 75,
+    "top_m": 1.972,
+    "bottom_m": 1.525
+   },
+   {
+    "mass": "left_up",
+    "radius_m": 0.42,
+    "lobes": 7,
+    "leaves": 266,
+    "fill_leaves": 109,
+    "top_m": 2.284,
+    "bottom_m": 1.734
+   },
+   {
+    "mass": "top",
+    "radius_m": 0.5,
+    "lobes": 8,
+    "leaves": 439,
+    "fill_leaves": 181,
+    "top_m": 2.506,
+    "bottom_m": 1.842
+   },
+   {
+    "mass": "right_mid",
+    "radius_m": 0.36,
+    "lobes": 6,
+    "leaves": 212,
+    "fill_leaves": 83,
+    "top_m": 2.26,
+    "bottom_m": 1.808
+   },
+   {
+    "mass": "right_up",
+    "radius_m": 0.44,
+    "lobes": 7,
+    "leaves": 319,
+    "fill_leaves": 132,
+    "top_m": 2.249,
+    "bottom_m": 1.671
+   },
+   {
+    "mass": "right_low",
+    "radius_m": 0.34,
+    "lobes": 6,
+    "leaves": 169,
+    "fill_leaves": 68,
+    "top_m": 2.042,
+    "bottom_m": 1.592
+   },
+   {
+    "mass": "back_left",
+    "radius_m": 0.42,
+    "lobes": 7,
+    "leaves": 274,
+    "fill_leaves": 123,
+    "top_m": 2.144,
+    "bottom_m": 1.618
+   },
+   {
+    "mass": "back_right",
+    "radius_m": 0.4,
+    "lobes": 7,
+    "leaves": 273,
+    "fill_leaves": 119,
+    "top_m": 2.085,
+    "bottom_m": 1.524
+   },
+   {
+    "mass": "heart",
+    "radius_m": 0.33,
+    "lobes": 5,
+    "leaves": 163,
+    "fill_leaves": 61,
+    "top_m": 1.903,
+    "bottom_m": 1.433
+   },
+   {
+    "mass": "heart_right",
+    "radius_m": 0.29,
+    "lobes": 5,
+    "leaves": 107,
+    "fill_leaves": 41,
+    "top_m": 1.96,
+    "bottom_m": 1.574
+   }
+  ],
+  "lobes": 71,
+  "main_branches": 9,
+  "twigs": 15,
+  "leaves": 2760,
+  "sprays": 653,
+  "fill_leaves": 1125,
+  "coverage": {
+   "script": "../scripts/birch_cover_pass.py",
+   "views": {
+    "front": {
+     "leaf_px": 72601,
+     "core_px": 3963,
+     "wood_px": 38744,
+     "crown_region_px": 77864,
+     "see_through_px": 1120,
+     "core_share": 0.0518,
+     "see_through_share": 0.0144,
+     "wood_in_crown_share": 0.0023
+    },
+    "ref": {
+     "leaf_px": 128431,
+     "core_px": 5056,
+     "wood_px": 16495,
+     "crown_region_px": 135007,
+     "see_through_px": 1109,
+     "core_share": 0.0379,
+     "see_through_share": 0.0082,
+     "wood_in_crown_share": 0.003
+    },
+    "alt": {
+     "leaf_px": 84355,
+     "core_px": 4633,
+     "wood_px": 27335,
+     "crown_region_px": 89835,
+     "see_through_px": 778,
+     "core_share": 0.0521,
+     "see_through_share": 0.0087,
+     "wood_in_crown_share": 0.0008
+    }
+   },
+   "note": "core share = bare core pixels / (leaf + core pixels) in a flat ID render"
+  },
+  "leaf_triangles": 12,
+  "leaf_length_m": [
+   0.12,
+   0.155
+  ],
+  "leaf_width_over_length": [
+   0.66,
+   0.8
+  ],
+  "feather": 0.34,
+  "core_triangles": 5414,
+  "core_depth": 0.72
+ },
+ "materials": {
+  "oak_op001_bark": {
+   "parts": [
+    "ENV003_Oak_OP001_Trunk (trunk, six roots, three limbs, nine boughs, twigs)"
+   ],
+   "gltf": {
+    "baseColorTexture": "oak_op001_bark",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.86,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.5216986723502289,
+       0.5216986723502289,
+       0.5216986723502289
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.86,
+    "specular": 0.22
+   },
+   "source_srgb": {
+    "ridge": "B58552",
+    "base": "9A6B3C",
+    "groove": "6E4A2A",
+    "earth": "6A5830"
+   },
+   "image_mean_srgb": "986A3C",
+   "paint": "warm brown with a soft grain along the wood, a little darker and earthier on the roots and gently darker at the two forks. No light, shadow or ambient occlusion painted in.",
+   "uv": {
+    "tiles_round_a_ring": 3,
+    "metres_of_wood_the_image_spans": 3.2,
+    "longest_path_of_wood_m": 2.599,
+    "measured": {
+     "triangles": 5867,
+     "u_span_tiles_median": 0.1936,
+     "u_span_tiles_p95": 0.601,
+     "u_span_tiles_max": 2.933,
+     "share_u_span_over_0_80": 0.0322,
+     "area_share_u_span_over_0_80": 0.0241,
+     "v_stretch_median": 0.681,
+     "v_stretch_p95": 0.999,
+     "share_v_stretch_over_1_6": 0.0,
+     "wide_triangles": 189,
+     "wide_triangles_above_1_30_m": 139,
+     "wide_triangles_on_trunk_0_30_to_0_90_m": 0,
+     "trunk_triangles_0_30_to_0_90_m": 198,
+     "area_share_wide_below_1_30_m": 0.0156,
+     "v_per_metre_of_height": 0.3116,
+     "v_per_metre_expected": 0.3125,
+     "u_range_round_a_ring_at_0_6_m": 3.001
+    }
+   }
+  },
+  "oak_op001_foliage": {
+   "parts": [
+    "ENV003_Oak_OP001_Foliage (leaves and lobe cores in one mesh)"
+   ],
+   "gltf": {
+    "baseColorTexture": "oak_op001_palette",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.72,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.758834419659976,
+       0.758834419659976,
+       0.758834419659976
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.72,
+    "specular": 0.32
+   },
+   "palette_stops_srgb": [
+    [
+     0.0,
+     "1E3A16"
+    ],
+    [
+     0.27,
+     "2A4F1C"
+    ],
+    [
+     0.54,
+     "3B691D"
+    ],
+    [
+     0.76,
+     "588622"
+    ],
+    [
+     0.88,
+     "8FB02A"
+    ],
+    [
+     0.95,
+     "BCD03A"
+    ],
+    [
+     1.0,
+     "D6E450"
+    ]
+   ],
+   "palette_darkest_and_lightest_texel": [
+    "1B3414",
+    "E4ED50"
+   ],
+   "paint": "one 16 by 8 palette image. A leaf's column is its authored light: its height on its puff and on its cluster, a small share for facing, and its cluster's offset (the two inner masses and the clusters away from the native sun are darker). This is authored shade and assumes the tree stands as delivered, front towards Godot +Z.",
+   "normals": "custom: each leaf vertex leans 0.62 towards its puff's normal"
+  }
+ },
+ "colour_encoding": "the images hold sRGB values as authored (check rule colours). The palette-built packets before this one wrote linear values into sRGB images; see OP001_NOTES.md.",
+ "images": {
+  "oak_op001_palette": {
+   "size": [
+    16,
+    8
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 274,
+   "sha256": "c0bde43f3394d7a0ab69fda222df76f683d17fee1c76de10b272a58592b2ecf4",
+   "embedded": true
+  },
+  "oak_op001_bark": {
+   "size": [
+    256,
+    1024
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 172948,
+   "sha256": "19844c0fb39835208cccefaceec49a1a26fd28a87b77e0daa8a56fe4b9887c1c",
+   "embedded": true
+  }
+ },
+ "provenance": "Built by the Claude production session with the Blender 3.5.1 script named under builder. Geometry, bark image and palette are computed by that script. No third-party mesh, texture, scan, generator output or purchased asset is in the file. The approved reference was looked at and measured; no pixel of it is in the asset.",
+ "licence": "Original work made for this project; it carries the repository's terms and no third-party licence.",
+ "reports": {
+  "verify_op001.json": "PASS",
+  "check_op001.json": "PASS"
+ }
+}

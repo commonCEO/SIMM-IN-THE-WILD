@@ -1,0 +1,316 @@
+{
+ "glb": "oak_op001.glb",
+ "sha256": "4d0f98a694d23b61deeeac8505fd214a4a6bd6ca0b4ea8039317721374c1cc97",
+ "result": "PASS",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV003_Oak_OP001"
+    ],
+    "meshes": {
+     "ENV003_Oak_OP001_Foliage": [
+      "oak_op001_foliage"
+     ],
+     "ENV003_Oak_OP001_Trunk": [
+      "oak_op001_bark"
+     ]
+    }
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "top_m": 2.524,
+    "bounds_min_m": [
+     -1.182,
+     -1.103,
+     -0.02
+    ],
+    "bounds_max_m": [
+     1.374,
+     1.111,
+     2.524
+    ],
+    "size_m": [
+     2.556,
+     2.214,
+     2.544
+    ]
+   }
+  },
+  "trunk": {
+   "pass": true,
+   "detail": {
+    "slices": [
+     {
+      "z_m": 0.25,
+      "pieces": 1,
+      "middle_m": [
+       0.006,
+       -0.004
+      ],
+      "width_x_m": 0.49,
+      "width_y_m": 0.497
+     },
+     {
+      "z_m": 0.3,
+      "pieces": 1,
+      "middle_m": [
+       0.008,
+       0.001
+      ],
+      "width_x_m": 0.46,
+      "width_y_m": 0.458
+     },
+     {
+      "z_m": 0.35,
+      "pieces": 1,
+      "middle_m": [
+       0.008,
+       0.002
+      ],
+      "width_x_m": 0.452,
+      "width_y_m": 0.449
+     },
+     {
+      "z_m": 0.4,
+      "pieces": 1,
+      "middle_m": [
+       0.007,
+       0.002
+      ],
+      "width_x_m": 0.459,
+      "width_y_m": 0.456
+     },
+     {
+      "z_m": 0.45,
+      "pieces": 1,
+      "middle_m": [
+       0.007,
+       0.003
+      ],
+      "width_x_m": 0.472,
+      "width_y_m": 0.469
+     },
+     {
+      "z_m": 0.5,
+      "pieces": 1,
+      "middle_m": [
+       0.007,
+       0.003
+      ],
+      "width_x_m": 0.504,
+      "width_y_m": 0.501
+     },
+     {
+      "z_m": 0.55,
+      "pieces": 1,
+      "middle_m": [
+       0.008,
+       0.002
+      ],
+      "width_x_m": 0.522,
+      "width_y_m": 0.519
+     },
+     {
+      "z_m": 0.6,
+      "pieces": 1,
+      "middle_m": [
+       0.009,
+       0.001
+      ],
+      "width_x_m": 0.515,
+      "width_y_m": 0.515
+     },
+     {
+      "z_m": 0.65,
+      "pieces": 1,
+      "middle_m": [
+       0.011,
+       0.001
+      ],
+      "width_x_m": 0.508,
+      "width_y_m": 0.506
+     },
+     {
+      "z_m": 0.7,
+      "pieces": 1,
+      "middle_m": [
+       0.012,
+       -0.0
+      ],
+      "width_x_m": 0.493,
+      "width_y_m": 0.494
+     },
+     {
+      "z_m": 0.75,
+      "pieces": 1,
+      "middle_m": [
+       0.014,
+       -0.0
+      ],
+      "width_x_m": 0.478,
+      "width_y_m": 0.477
+     },
+     {
+      "z_m": 0.8,
+      "pieces": 1,
+      "middle_m": [
+       0.015,
+       -0.002
+      ],
+      "width_x_m": 0.462,
+      "width_y_m": 0.456
+     }
+    ],
+    "knee_height_m": 0.45,
+    "width_at_knee_m": [
+     0.472,
+     0.469
+    ],
+    "player_collision_cylinder_across_m": 0.64
+   }
+  },
+  "roots": {
+   "pass": true,
+   "detail": {
+    "cut_height_m": 0.03,
+    "pieces": 3,
+    "across_m": [
+     0.999,
+     1.053
+    ],
+    "over_width_at_knee": [
+     2.116,
+     2.246
+    ]
+   }
+  },
+  "fork": {
+   "pass": true,
+   "detail": {
+    "cut_height_m": 1.3,
+    "pieces": 3,
+    "piece_widths_x_m": [
+     0.266,
+     0.203,
+     0.281
+    ]
+   }
+  },
+  "bark_uv": {
+   "pass": true,
+   "detail": {
+    "triangles": 5867,
+    "u_span_tiles_median": 0.1936,
+    "u_span_tiles_p95": 0.601,
+    "u_span_tiles_max": 2.933,
+    "share_u_span_over_0_80": 0.0322,
+    "area_share_u_span_over_0_80": 0.0241,
+    "v_stretch_median": 0.681,
+    "v_stretch_p95": 0.999,
+    "share_v_stretch_over_1_6": 0.0,
+    "wide_triangles": 189,
+    "wide_triangles_above_1_30_m": 139,
+    "wide_triangles_on_trunk_0_30_to_0_90_m": 0,
+    "trunk_triangles_0_30_to_0_90_m": 198,
+    "area_share_wide_below_1_30_m": 0.0156,
+    "v_per_metre_of_height": 0.3116,
+    "v_per_metre_expected": 0.3125,
+    "u_range_round_a_ring_at_0_6_m": 3.001
+   }
+  },
+  "colours": {
+   "pass": true,
+   "detail": {
+    "palette_px": [
+     16,
+     8
+    ],
+    "palette_colour_space": "sRGB",
+    "bark_colour_space": "sRGB",
+    "palette_darkest": "1B3414",
+    "documented_first_stop": "1E3A16",
+    "palette_lightest": "E4ED50",
+    "documented_last_stop": "D6E450",
+    "bark_mean": "986A3C",
+    "documented_bark_base": "9A6B3C",
+    "build_info": "oak_op001_build_info.json",
+    "palette_worst_difference_from_record": 0.0,
+    "bark_mean_8px_grid": "986A3C",
+    "bark_mean_difference_from_record": 0.12
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "view": "close, 35.7 degrees down, 212 px per metre",
+    "measured": {
+     "crown_width_m": 2.656,
+     "crown_left_of_pivot_m": 1.259,
+     "crown_right_of_pivot_m": 1.396,
+     "top_m": 2.286,
+     "underside_over_trunk_m": 0.762,
+     "lowest_leaf_over_trunk_m": 0.72,
+     "trunk_width_0_30_m_up_m": 0.514,
+     "root_flare_m": 1.146
+    },
+    "reference": {
+     "crown_width_m": "2.32 up to the image's edge, about 2.6 if symmetric",
+     "top_m": 2.32,
+     "underside_over_trunk_m": 0.73,
+     "trunk_width_0_30_m_up_m": 0.5,
+     "root_flare_m": 1.04
+    }
+   }
+  },
+  "wood_seen": {
+   "pass": true,
+   "detail": {
+    "close": {
+     "wood_share_of_tree_px": 0.1975,
+     "share_of_wood_px_above_lowest_foliage_px": 0.148,
+     "pass": true
+    },
+    "low": {
+     "wood_share_of_tree_px": 0.3271,
+     "share_of_wood_px_above_lowest_foliage_px": 0.098,
+     "pass": true
+    }
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV003_Oak_OP001_Foliage": 38534,
+     "ENV003_Oak_OP001_Trunk": 5867
+    },
+    "total": 44401
+   }
+  }
+ },
+ "reported": {
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.434,
+   "front_right": 1.469,
+   "back_left": 1.373,
+   "back_right": 1.448
+  },
+  "lowest_foliage_m": 1.373,
+  "plan_distance_to_tent_stand_in_m": 0.299,
+  "tent_stand_in_plan_m": {
+   "x": [
+    1.3,
+    3.7
+   ],
+   "y": [
+    0.8,
+    2.8
+   ]
+  },
+  "tent_depth": "2.0 m, assumed"
+ }
+}

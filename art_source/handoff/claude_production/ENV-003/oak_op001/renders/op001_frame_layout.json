@@ -1,0 +1,268 @@
+{
+ "samples": 96,
+ "frames": {
+  "op001_clay_close": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    2.04,
+    0.364
+   ]
+  },
+  "op001_color_close": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    2.04,
+    0.364
+   ]
+  },
+  "op001_warm_close": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    2.04,
+    0.364
+   ]
+  },
+  "op001_clay_low": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    1.968,
+    0.648
+   ]
+  },
+  "op001_color_low": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    1.968,
+    0.648
+   ]
+  },
+  "op001_warm_low": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    1.968,
+    0.648
+   ]
+  },
+  "op001_color_rear": {
+   "px_per_m": 212,
+   "tree": [
+    0,
+    0
+   ],
+   "figure": [
+    -2.04,
+    -0.364
+   ]
+  },
+  "sil_clay_close": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "sil_clay_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "scene_clay_close": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "scene_color_close": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "scene_clay_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "scene_color_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figure": [
+    1.15,
+    -0.85
+   ]
+  },
+  "pair_clay_close": {
+   "px_per_m": 112.5,
+   "bk001": [
+    -2.324,
+    -0.775
+   ],
+   "op001": [
+    1.85,
+    0.617
+   ],
+   "figure": [
+    0.19,
+    -0.885
+   ]
+  },
+  "pair_color_close": {
+   "px_per_m": 112.5,
+   "bk001": [
+    -2.324,
+    -0.775
+   ],
+   "op001": [
+    1.85,
+    0.617
+   ],
+   "figure": [
+    0.19,
+    -0.885
+   ]
+  },
+  "pair_clay_low": {
+   "px_per_m": 112.5,
+   "bk001": [
+    -2.191,
+    -1.096
+   ],
+   "op001": [
+    1.744,
+    0.872
+   ],
+   "figure": [
+    0.313,
+    -0.85
+   ]
+  },
+  "pair_color_low": {
+   "px_per_m": 112.5,
+   "bk001": [
+    -2.191,
+    -1.096
+   ],
+   "op001": [
+    1.744,
+    0.872
+   ],
+   "figure": [
+    0.313,
+    -0.85
+   ]
+  },
+  "op001_bark_color": {
+   "px_per_m": 400
+  },
+  "op001_bark_checker": {
+   "px_per_m": 400
+  }
+ }
+}
