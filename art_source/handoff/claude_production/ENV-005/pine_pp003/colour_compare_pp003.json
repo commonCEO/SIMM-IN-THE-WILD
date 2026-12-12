@@ -1,0 +1,411 @@
+{
+ "reference": {
+  "needles": {
+   "window_px": [
+    1690,
+    170,
+    1900,
+    520
+   ],
+   "pixels": 65717,
+   "share_of_window": 0.894,
+   "p3": "0B160F",
+   "p10": "0F1D15",
+   "p25": "14281C",
+   "p50": "1E3B2C",
+   "p75": "355D3D",
+   "p90": "638B4F",
+   "p97": "8DB669",
+   "mean": "2B482F",
+   "over_luminance_120_percent": 11.4,
+   "third_left": {
+    "mean": "405D35",
+    "over_luminance_120_percent": 26.5,
+    "pixels": 19819
+   },
+   "third_middle": {
+    "mean": "28452D",
+    "over_luminance_120_percent": 8.7,
+    "pixels": 21618
+   },
+   "third_right": {
+    "mean": "1E3A2D",
+    "over_luminance_120_percent": 1.4,
+    "pixels": 24280
+   }
+  },
+  "bark": {
+   "window_px": [
+    1752,
+    500,
+    1812,
+    585
+   ],
+   "pixels": 4493,
+   "p5": "2A1C09",
+   "p25": "30210F",
+   "p50": "342412",
+   "p75": "432C12",
+   "p95": "553819"
+  },
+  "crown_px": [
+   1590,
+   80,
+   1970,
+   600
+  ]
+ },
+ "window_share_of_crown": [
+  0.263,
+  0.173,
+  0.816,
+  0.846
+ ],
+ "glb_sha256": {
+  "pp003": "a49553fd7725190ac7b36273a474a85cfecd6443db54e3ec191827e55d6b3129",
+  "pp002": "97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61"
+ },
+ "samples": 96,
+ "frames": {
+  "pair_color_native": {
+   "pp002": {
+    "needles": {
+     "window_px": [
+      262,
+      242,
+      390,
+      394
+     ],
+     "pixels": 17703,
+     "share_of_window": 0.91,
+     "p3": "0A1514",
+     "p10": "10201E",
+     "p25": "152D28",
+     "p50": "244C3A",
+     "p75": "54845A",
+     "p90": "86B37B",
+     "p97": "A7D192",
+     "mean": "395C44",
+     "over_luminance_120_percent": 24.6,
+     "third_left": {
+      "mean": "527C59",
+      "over_luminance_120_percent": 47.9,
+      "pixels": 6263
+     },
+     "third_middle": {
+      "mean": "355840",
+      "over_luminance_120_percent": 20.7,
+      "pixels": 6486
+     },
+     "third_right": {
+      "mean": "1D392E",
+      "over_luminance_120_percent": 0.1,
+      "pixels": 4954
+     }
+    },
+    "needles_whole_crown": {
+     "window_px": [
+      201,
+      204,
+      432,
+      429
+     ],
+     "pixels": 27716,
+     "share_of_window": 0.533,
+     "p3": "0A1716",
+     "p10": "11221F",
+     "p25": "18322C",
+     "p50": "2C5541",
+     "p75": "669566",
+     "p90": "91BE82",
+     "p97": "B5DC9A",
+     "mean": "41644A",
+     "over_luminance_120_percent": 29.9,
+     "third_left": {
+      "mean": "638D64",
+      "over_luminance_120_percent": 58.2,
+      "pixels": 7867
+     },
+     "third_middle": {
+      "mean": "3A5E45",
+      "over_luminance_120_percent": 25.3,
+      "pixels": 14143
+     },
+     "third_right": {
+      "mean": "223E31",
+      "over_luminance_120_percent": 2.4,
+      "pixels": 5706
+     }
+    },
+    "bark": {
+     "window_px": [
+      292,
+      387,
+      336,
+      453
+     ],
+     "pixels": 1996,
+     "p5": "332015",
+     "p25": "372316",
+     "p50": "3A2517",
+     "p75": "48301F",
+     "p95": "5D3F2B"
+    }
+   },
+   "pp003": {
+    "needles": {
+     "window_px": [
+      630,
+      241,
+      758,
+      389
+     ],
+     "pixels": 17201,
+     "share_of_window": 0.908,
+     "p3": "0A1514",
+     "p10": "10211E",
+     "p25": "17312B",
+     "p50": "274F3D",
+     "p75": "53835B",
+     "p90": "89B57C",
+     "p97": "AED495",
+     "mean": "3A5E46",
+     "over_luminance_120_percent": 24.3,
+     "third_left": {
+      "mean": "527C5A",
+      "over_luminance_120_percent": 44.7,
+      "pixels": 5942
+     },
+     "third_middle": {
+      "mean": "375942",
+      "over_luminance_120_percent": 21.7,
+      "pixels": 6331
+     },
+     "third_right": {
+      "mean": "233F31",
+      "over_luminance_120_percent": 3.0,
+      "pixels": 4928
+     }
+    },
+    "needles_whole_crown": {
+     "window_px": [
+      570,
+      203,
+      800,
+      423
+     ],
+     "pixels": 27021,
+     "share_of_window": 0.534,
+     "p3": "0A1715",
+     "p10": "112320",
+     "p25": "18332D",
+     "p50": "2C5642",
+     "p75": "659365",
+     "p90": "98C286",
+     "p97": "BCE09D",
+     "mean": "42654B",
+     "over_luminance_120_percent": 29.5,
+     "third_left": {
+      "mean": "658E66",
+      "over_luminance_120_percent": 56.6,
+      "pixels": 6938
+     },
+     "third_middle": {
+      "mean": "3C6047",
+      "over_luminance_120_percent": 25.9,
+      "pixels": 13848
+     },
+     "third_right": {
+      "mean": "284435",
+      "over_luminance_120_percent": 7.2,
+      "pixels": 6235
+     }
+    },
+    "bark": {
+     "window_px": [
+      664,
+      387,
+      708,
+      453
+     ],
+     "pixels": 2122,
+     "p5": "2C1C12",
+     "p25": "342115",
+     "p50": "382416",
+     "p75": "462E1E",
+     "p95": "593C29"
+    }
+   }
+  },
+  "pair_warm_native": {
+   "pp002": {
+    "needles": {
+     "window_px": [
+      262,
+      242,
+      390,
+      394
+     ],
+     "pixels": 16234,
+     "share_of_window": 0.834,
+     "p3": "0A1511",
+     "p10": "0F1E18",
+     "p25": "12271F",
+     "p50": "1E3F2C",
+     "p75": "426A41",
+     "p90": "739757",
+     "p97": "8BAE66",
+     "mean": "2F4D32",
+     "over_luminance_120_percent": 16.2,
+     "third_left": {
+      "mean": "456740",
+      "over_luminance_120_percent": 34.9,
+      "pixels": 5177
+     },
+     "third_middle": {
+      "mean": "2E4B31",
+      "over_luminance_120_percent": 13.5,
+      "pixels": 6122
+     },
+     "third_right": {
+      "mean": "1A3325",
+      "over_luminance_120_percent": 0.0,
+      "pixels": 4935
+     }
+    },
+    "needles_whole_crown": {
+     "window_px": [
+      201,
+      204,
+      432,
+      429
+     ],
+     "pixels": 24406,
+     "share_of_window": 0.47,
+     "p3": "0B1612",
+     "p10": "0F1F19",
+     "p25": "142A22",
+     "p50": "22442F",
+     "p75": "497246",
+     "p90": "789D5A",
+     "p97": "8EB267",
+     "mean": "335135",
+     "over_luminance_120_percent": 18.5,
+     "third_left": {
+      "mean": "4D7044",
+      "over_luminance_120_percent": 40.8,
+      "pixels": 5730
+     },
+     "third_middle": {
+      "mean": "315034",
+      "over_luminance_120_percent": 16.8,
+      "pixels": 13005
+     },
+     "third_right": {
+      "mean": "1D3527",
+      "over_luminance_120_percent": 0.0,
+      "pixels": 5671
+     }
+    },
+    "bark": {
+     "window_px": [
+      292,
+      387,
+      336,
+      453
+     ],
+     "pixels": 2028,
+     "p5": "352112",
+     "p25": "3B2413",
+     "p50": "3F2614",
+     "p75": "4F301A",
+     "p95": "643E23"
+    }
+   },
+   "pp003": {
+    "needles": {
+     "window_px": [
+      630,
+      241,
+      758,
+      389
+     ],
+     "pixels": 15547,
+     "share_of_window": 0.821,
+     "p3": "0A1410",
+     "p10": "0F1E18",
+     "p25": "132A21",
+     "p50": "1F412D",
+     "p75": "406841",
+     "p90": "6A9254",
+     "p97": "88AB63",
+     "mean": "2E4C32",
+     "over_luminance_120_percent": 13.6,
+     "third_left": {
+      "mean": "42663F",
+      "over_luminance_120_percent": 28.9,
+      "pixels": 4818
+     },
+     "third_middle": {
+      "mean": "2C4931",
+      "over_luminance_120_percent": 12.3,
+      "pixels": 5804
+     },
+     "third_right": {
+      "mean": "1D3627",
+      "over_luminance_120_percent": 0.3,
+      "pixels": 4925
+     }
+    },
+    "needles_whole_crown": {
+     "window_px": [
+      570,
+      203,
+      800,
+      423
+     ],
+     "pixels": 23214,
+     "share_of_window": 0.459,
+     "p3": "0A1511",
+     "p10": "0F1F19",
+     "p25": "142A22",
+     "p50": "22432E",
+     "p75": "446C44",
+     "p90": "6E9456",
+     "p97": "89AE64",
+     "mean": "304E33",
+     "over_luminance_120_percent": 15.0,
+     "third_left": {
+      "mean": "476A42",
+      "over_luminance_120_percent": 32.9,
+      "pixels": 4689
+     },
+     "third_middle": {
+      "mean": "304E33",
+      "over_luminance_120_percent": 14.9,
+      "pixels": 12379
+     },
+     "third_right": {
+      "mean": "213A29",
+      "over_luminance_120_percent": 1.5,
+      "pixels": 6146
+     }
+    },
+    "bark": {
+     "window_px": [
+      664,
+      387,
+      708,
+      453
+     ],
+     "pixels": 2158,
+     "p5": "321E10",
+     "p25": "3A2312",
+     "p50": "3E2513",
+     "p75": "4C2E18",
+     "p95": "613C22"
+    }
+   }
+  }
+ }
+}
