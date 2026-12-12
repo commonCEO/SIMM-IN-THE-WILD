@@ -1,0 +1,222 @@
+{
+ "packet": "ENV-003 birch B005",
+ "glb_sha256": "4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962",
+ "parts": [
+  {
+   "part": "birch_b005.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 2134440,
+   "sha256": "4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962"
+  },
+  {
+   "part": "birch_b005.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1200672,
+   "sha256": "19a2abb19ff4fce7f2351993d479bbd1b30257cd07dc3256eae4f51740e0bfc2"
+  },
+  {
+   "part": "birch_b005_build_info.json",
+   "role": "the builder's own counts and parameters",
+   "bytes": 2444,
+   "sha256": "e5dccd064b34e52c229f3b8145a0a3185af3b6d0d276a56e88a5f0c72a026fd3"
+  },
+  {
+   "part": "manifest_b005.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 219,
+   "sha256": "587e9f16edce3ebd6e60247ae502908095aa916b8b06c0242d2527da6d5faf02"
+  },
+  {
+   "part": "verify_b005.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1528,
+   "sha256": "b5b3743d89c8d154f48a610e1a1645a077d47a26ea84e72231bb967e88238f5a"
+  },
+  {
+   "part": "check_b005.json",
+   "role": "check_b005.py report on the re-imported GLB",
+   "bytes": 5195,
+   "sha256": "a35a927e957ffc1caf5d734342ad76a188d527bda2d509a69f87d34f2ab8238e"
+  },
+  {
+   "part": "birch_b005_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 8984,
+   "sha256": "bc54e9c986d3234617ad4969757c73ffea0fd8b8e443623acd1e8dfbe5fa0191"
+  },
+  {
+   "part": "B005_NOTES.md",
+   "role": "notes: what was asked, what was built, checks, open points",
+   "bytes": 18276,
+   "sha256": "25c27932cc574cd21f5ba4ad899dcf6dcac48777df4721a6154f266b19ce070b"
+  },
+  {
+   "part": "b005_sheet_views.png",
+   "role": "comparison sheet: reference beside B005 in both review views, clay and colour",
+   "bytes": 5471228,
+   "sha256": "5566848d5ede5e5127833605ae86c810bcee297901a46bd8590fdad101c4841a"
+  },
+  {
+   "part": "b005_sheet_gameplay.png",
+   "role": "gameplay size: reference, B004 and B005 under one camera",
+   "bytes": 2637895,
+   "sha256": "c88e94fbcf55c91a2eee2dccd2ab9860763c5436f9f3670aabe528ec0d028929"
+  },
+  {
+   "part": "b005_sheet_bark.png",
+   "role": "bark: reference trunks, delivered bark, UV checker, bark tile",
+   "bytes": 1271956,
+   "sha256": "54f33122df1926fcef9388421d51c2b3dd3940c75223e9bcdf9e577c4a81e3be"
+  },
+  {
+   "part": "renders/b005_frame_layout.json",
+   "role": "where the tree, the stand-in and B004 stand in each frame",
+   "bytes": 1669,
+   "sha256": "ced583fc55d69cf89f968a7c26d062895ae25944eedefc4689b78be1574ed1a1"
+  },
+  {
+   "part": "coverage/b005_cover.json",
+   "role": "birch_cover_pass.py report: leaf, core, wood and see-through pixels in three views",
+   "bytes": 871,
+   "sha256": "259f530abb920e8d55ac77ccb8dd5324058cb1282cda0f70ab6957eb51e389d6"
+  },
+  {
+   "part": "coverage/b005_cover_front.png",
+   "role": "ID map, front view: leaves green, bare core magenta, see-through red, wood brown",
+   "bytes": 28986,
+   "sha256": "13b7c106d980ed7aeac8a2a9867f0e25943fae1ef117ae034c46073988ec1ab6"
+  },
+  {
+   "part": "coverage/b005_cover_ref.png",
+   "role": "ID map, 42 degrees down",
+   "bytes": 29117,
+   "sha256": "a0fe41c286a595b0fb55c6b474e40c80c756046ff249f8145c68ed7dc9a951e9"
+  },
+  {
+   "part": "coverage/b005_cover_alt.png",
+   "role": "ID map, alternate view",
+   "bytes": 26107,
+   "sha256": "370fd4cbb2d24a314833586f25600bb049174a39242f66ce7b467e133b9bb748"
+  },
+  {
+   "part": "renders/b005_color_close.png",
+   "role": "essential: reference view (35.7 degrees down), colour, neutral light",
+   "bytes": 856884,
+   "sha256": "356564c40e91dbf89ba7cd3975c38f07d75e20bbae4cecd225282cc73fc72ce0"
+  },
+  {
+   "part": "renders/b005_clay_close.png",
+   "role": "essential: reference view, clay",
+   "bytes": 651295,
+   "sha256": "1f9ff49b5878e3f0e0763bbee439759bf2e4ca128769fe8e645c5004746e1cf3"
+  },
+  {
+   "part": "renders/b005_color_low.png",
+   "role": "essential: alternate view (10 degrees down), colour, neutral light",
+   "bytes": 773598,
+   "sha256": "07066c7381a530948ae3e3ad450e891a0673b93f4aaef92ad04abe9d92fc462b"
+  },
+  {
+   "part": "renders/b005_clay_low.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 605465,
+   "sha256": "bda210680aab999787c7e42b99ed8df5659a7eaacaee740ef62e9c7474d71768"
+  },
+  {
+   "part": "renders/b005_warm_close.png",
+   "role": "reference view, colour, approximate warm light",
+   "bytes": 900666,
+   "sha256": "dfb9d1e85b646beeab211d08c443d27c55799c206f0e199b8f4d34bb8009507c"
+  },
+  {
+   "part": "renders/b005_warm_low.png",
+   "role": "alternate view, colour, approximate warm light",
+   "bytes": 860278,
+   "sha256": "1f2a3b1e5caffe310d8f0a9c12342756c3572799c004e3cb35e262df14c4d7a4"
+  },
+  {
+   "part": "renders/b005_color_rear.png",
+   "role": "the reference view from behind, colour",
+   "bytes": 817161,
+   "sha256": "8775e90c5c1317eecc8a276860c23c5fbb4eae665d4d58481acae54159a757a1"
+  },
+  {
+   "part": "renders/pair_color_close.png",
+   "role": "B004 and B005 under one camera, reference view, colour",
+   "bytes": 737845,
+   "sha256": "99af3f7a35f8f436356f84aba5c35e9658d07153e4825d89318141e47e7492a6"
+  },
+  {
+   "part": "renders/pair_clay_close.png",
+   "role": "B004 and B005 under one camera, reference view, clay",
+   "bytes": 523524,
+   "sha256": "a0903d8cca44c6c0cb86c9f9c5b74e33ab02d775960271178bd7540f2aac432d"
+  },
+  {
+   "part": "renders/pair_color_low.png",
+   "role": "B004 and B005 under one camera, alternate view, colour",
+   "bytes": 691481,
+   "sha256": "d1bcd902a5c42ba68f650064c8ebe782e89fc0526280867d9eb4a951ead96963"
+  },
+  {
+   "part": "renders/pair_clay_low.png",
+   "role": "B004 and B005 under one camera, alternate view, clay",
+   "bytes": 509696,
+   "sha256": "786f72fef65a34f50d21bdd3f686bd214f1b73aa4ff419485264e0af4a60f6f1"
+  },
+  {
+   "part": "renders/b005_bark_color.png",
+   "role": "bare trunks close up, delivered bark",
+   "bytes": 593898,
+   "sha256": "ef0e56589b5f8995776bdfda4213fea7fddeef5dcab4be73c634890b43890e26"
+  },
+  {
+   "part": "renders/b005_bark_checker.png",
+   "role": "bare trunks close up, UV checker in place of the bark",
+   "bytes": 635143,
+   "sha256": "3e59828684b344c2d1da86e909a72682879778a67332dcd930c43530a8e535da"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_birch_b005.py",
+   "role": "builder: writes the .blend and the build info",
+   "sha256": "42017132d9dac089899d53bf19e019a6cf78d1c86ff2a594ef2d45795cc530ed"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_b005.py",
+   "role": "B005's own check",
+   "sha256": "3d19722597f5370b6db257990801b9ca173c88cb5699481c5c67ed4b9d52953f"
+  },
+  {
+   "script": "birch_cover_pass.py",
+   "role": "coverage pass (the script that measured B003 and B004)",
+   "sha256": "4360a7b3b90d0dffbe9dcd154ef0461126100fe8b4b3a49aaa0443cfbbef0c5b"
+  },
+  {
+   "script": "render_birch_b005.py",
+   "role": "all frames",
+   "sha256": "5dc6135cf1f73990bc70d255628998124d1b4b7854bf0ca2b64c4d42f1df6f8b"
+  },
+  {
+   "script": "b005_sheet.py",
+   "role": "the three sheets",
+   "sha256": "17f2bbb707e27174330521e25256f67480fb3b53639332c1abb97f834739aa79"
+  },
+  {
+   "script": "b005_manifest.py",
+   "role": "this script",
+   "sha256": "d21160ea5f9788e4bd16a617ceffd59082c044be67b9f41ed6da98a779105965"
+  }
+ ]
+}

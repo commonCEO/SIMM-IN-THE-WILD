@@ -1,0 +1,174 @@
+{
+ "version": "B005",
+ "seed": 5,
+ "leaves": 2373,
+ "sprays": 679,
+ "fill_leaves": 771,
+ "fill_r": 0.52,
+ "leaf_tris": 10,
+ "core_tris": 7921,
+ "core_depth": 0.72,
+ "leaf_len_m": [
+  0.092,
+  0.12
+ ],
+ "cover": 1.0,
+ "masses": [
+  {
+   "mass": "left_low",
+   "radius_m": 0.36,
+   "lobes": 17,
+   "leaves": 443,
+   "fill_leaves": 161,
+   "top_m": 2.033,
+   "bottom_m": 1.288
+  },
+  {
+   "mass": "upper_left",
+   "radius_m": 0.34,
+   "lobes": 12,
+   "leaves": 298,
+   "fill_leaves": 95,
+   "top_m": 2.68,
+   "bottom_m": 2.049
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.42,
+   "lobes": 13,
+   "leaves": 516,
+   "fill_leaves": 172,
+   "top_m": 2.927,
+   "bottom_m": 2.113
+  },
+  {
+   "mass": "right",
+   "radius_m": 0.32,
+   "lobes": 16,
+   "leaves": 281,
+   "fill_leaves": 88,
+   "top_m": 2.139,
+   "bottom_m": 1.468
+  },
+  {
+   "mass": "back_left",
+   "radius_m": 0.26,
+   "lobes": 11,
+   "leaves": 177,
+   "fill_leaves": 52,
+   "top_m": 2.068,
+   "bottom_m": 1.526
+  },
+  {
+   "mass": "back_mid",
+   "radius_m": 0.28,
+   "lobes": 11,
+   "leaves": 237,
+   "fill_leaves": 81,
+   "top_m": 2.394,
+   "bottom_m": 1.824
+  },
+  {
+   "mass": "back_right",
+   "radius_m": 0.25,
+   "lobes": 10,
+   "leaves": 199,
+   "fill_leaves": 66,
+   "top_m": 2.01,
+   "bottom_m": 1.467
+  },
+  {
+   "mass": "right_hang",
+   "radius_m": 0.16,
+   "lobes": 8,
+   "leaves": 82,
+   "fill_leaves": 18,
+   "top_m": 1.675,
+   "bottom_m": 1.313
+  },
+  {
+   "mass": "mid_hang",
+   "radius_m": 0.17,
+   "lobes": 8,
+   "leaves": 89,
+   "fill_leaves": 27,
+   "top_m": 1.782,
+   "bottom_m": 1.384
+  },
+  {
+   "mass": "left_tail",
+   "radius_m": 0.13,
+   "lobes": 5,
+   "leaves": 51,
+   "fill_leaves": 11,
+   "top_m": 1.434,
+   "bottom_m": 1.128
+  }
+ ],
+ "lobes": 111,
+ "main_branches": 9,
+ "twigs": 11,
+ "trunk_tris": 6714,
+ "foliage_tris": 31651,
+ "triangles": 38365,
+ "bounds_min_m": [
+  -1.154,
+  -0.559,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.295,
+  1.324,
+  2.941
+ ],
+ "size_m": [
+  2.448,
+  1.884,
+  2.961
+ ],
+ "trunk_radius_knee_m": {
+  "left": 0.112,
+  "right": 0.141
+ },
+ "bark": {
+  "v_tile_m": 1.4,
+  "u_repeats": 2,
+  "image": [
+   256,
+   512
+  ],
+  "flecks": 10,
+  "colours": {
+   "ivory": "ECE6D8",
+   "warm": "D8CDB8",
+   "band": "CFC6B6",
+   "fleck": "4A3F37"
+  }
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "5E7A2A"
+  ],
+  [
+   0.25,
+   "86A034"
+  ],
+  [
+   0.5,
+   "AEBB3C"
+  ],
+  [
+   0.72,
+   "CDD044"
+  ],
+  [
+   0.88,
+   "E0DA50"
+  ],
+  [
+   1.0,
+   "ECE570"
+  ]
+ ]
+}

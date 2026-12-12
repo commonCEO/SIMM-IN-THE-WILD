@@ -1,0 +1,392 @@
+{
+ "asset": "birch_b005.glb",
+ "sha256": "4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962",
+ "bytes": 2134440,
+ "revision": "B005: a compact twin-trunk birch rebuilt for the primary foreground birch slot. New geometry, new bark image and UVs, new crown. B004 stays as it is.",
+ "editable_source": {
+  "file": "birch_b005.blend",
+  "sha256": "19a2abb19ff4fce7f2351993d479bbd1b30257cd07dc3256eae4f51740e0bfc2",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_birch_b005.py",
+  "seed": 5
+ },
+ "nodes": [
+  "ENV003_Birch_B005_Foliage",
+  "ENV003_Birch_B005_Trunk",
+  "ENV003_Birch_B005"
+ ],
+ "triangles": {
+  "ENV003_Birch_B005_Foliage": 31651,
+  "ENV003_Birch_B005_Trunk": 6714,
+  "total": 38365
+ },
+ "vertices_gltf": {
+  "ENV003_Birch_B005_Foliage": 33332,
+  "ENV003_Birch_B005_Trunk": 5115
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.1535,
+   -0.5593,
+   -0.02
+  ],
+  "max": [
+   1.2949,
+   1.3243,
+   2.941
+  ],
+  "size": [
+   2.4484,
+   1.8836,
+   2.961
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.1535,
+   1.2949
+  ],
+  "y": [
+   -0.02,
+   2.941
+  ],
+  "z": [
+   -1.3243,
+   0.5593
+  ]
+ },
+ "pivot": "on the ground midway between the two feet; identity root; glTF +Y up; front towards Godot +Z; metres. The crown's bounds are not centred on the pivot (see bounds).",
+ "contains_none_of": [
+  "camera",
+  "light",
+  "collider",
+  "rig",
+  "animation",
+  "script"
+ ],
+ "trunks": {
+  "count": 2,
+  "feet_apart_m": 0.272,
+  "skin_radius_at_0_4_m": {
+   "left": 0.112,
+   "right": 0.141
+  },
+  "measured_width_at_0_4_m": {
+   "z_m": 0.4,
+   "groups": 2,
+   "air_m": 0.088,
+   "left_width_m": 0.208,
+   "right_width_m": 0.261,
+   "right_over_left": 1.251
+  }
+ },
+ "crown": {
+  "masses": [
+   {
+    "mass": "left_low",
+    "radius_m": 0.36,
+    "lobes": 17,
+    "leaves": 443,
+    "fill_leaves": 161,
+    "top_m": 2.033,
+    "bottom_m": 1.288
+   },
+   {
+    "mass": "upper_left",
+    "radius_m": 0.34,
+    "lobes": 12,
+    "leaves": 298,
+    "fill_leaves": 95,
+    "top_m": 2.68,
+    "bottom_m": 2.049
+   },
+   {
+    "mass": "top",
+    "radius_m": 0.42,
+    "lobes": 13,
+    "leaves": 516,
+    "fill_leaves": 172,
+    "top_m": 2.927,
+    "bottom_m": 2.113
+   },
+   {
+    "mass": "right",
+    "radius_m": 0.32,
+    "lobes": 16,
+    "leaves": 281,
+    "fill_leaves": 88,
+    "top_m": 2.139,
+    "bottom_m": 1.468
+   },
+   {
+    "mass": "back_left",
+    "radius_m": 0.26,
+    "lobes": 11,
+    "leaves": 177,
+    "fill_leaves": 52,
+    "top_m": 2.068,
+    "bottom_m": 1.526
+   },
+   {
+    "mass": "back_mid",
+    "radius_m": 0.28,
+    "lobes": 11,
+    "leaves": 237,
+    "fill_leaves": 81,
+    "top_m": 2.394,
+    "bottom_m": 1.824
+   },
+   {
+    "mass": "back_right",
+    "radius_m": 0.25,
+    "lobes": 10,
+    "leaves": 199,
+    "fill_leaves": 66,
+    "top_m": 2.01,
+    "bottom_m": 1.467
+   },
+   {
+    "mass": "right_hang",
+    "radius_m": 0.16,
+    "lobes": 8,
+    "leaves": 82,
+    "fill_leaves": 18,
+    "top_m": 1.675,
+    "bottom_m": 1.313
+   },
+   {
+    "mass": "mid_hang",
+    "radius_m": 0.17,
+    "lobes": 8,
+    "leaves": 89,
+    "fill_leaves": 27,
+    "top_m": 1.782,
+    "bottom_m": 1.384
+   },
+   {
+    "mass": "left_tail",
+    "radius_m": 0.13,
+    "lobes": 5,
+    "leaves": 51,
+    "fill_leaves": 11,
+    "top_m": 1.434,
+    "bottom_m": 1.128
+   }
+  ],
+  "lobes": 111,
+  "main_branches": 9,
+  "twigs": 11,
+  "leaves": 2373,
+  "sprays": 679,
+  "fill_leaves": 771,
+  "coverage": {
+   "script": "../scripts/birch_cover_pass.py",
+   "views": {
+    "front": {
+     "leaf_px": 83128,
+     "core_px": 3124,
+     "wood_px": 42038,
+     "crown_region_px": 90430,
+     "see_through_px": 2194,
+     "core_share": 0.0362,
+     "see_through_share": 0.0243,
+     "wood_in_crown_share": 0.0219
+    },
+    "ref": {
+     "leaf_px": 94596,
+     "core_px": 3643,
+     "wood_px": 31582,
+     "crown_region_px": 100591,
+     "see_through_px": 1691,
+     "core_share": 0.0371,
+     "see_through_share": 0.0168,
+     "wood_in_crown_share": 0.0066
+    },
+    "alt": {
+     "leaf_px": 79355,
+     "core_px": 2730,
+     "wood_px": 23690,
+     "crown_region_px": 87330,
+     "see_through_px": 2399,
+     "core_share": 0.0333,
+     "see_through_share": 0.0275,
+     "wood_in_crown_share": 0.0326
+    }
+   },
+   "b003_core_share": "0.547 to 0.587",
+   "b004_core_share": "0.000",
+   "note": "core share = bare core pixels / (leaf + core pixels) in a flat ID render"
+  },
+  "leaf_triangles": 10,
+  "leaf_length_m": [
+   0.092,
+   0.12
+  ],
+  "core_triangles": 7921,
+  "core_depth": 0.72,
+  "separate_groups_at_0_05_m": 8
+ },
+ "materials": {
+  "birch_bark": {
+   "parts": [
+    "ENV003_Birch_B005_Trunk (two trunks, roots, nine main branches, twigs)"
+   ],
+   "gltf": {
+    "baseColorTexture": "birch_bark_b005",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.82,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.5928394036103495,
+       0.5928394036103495,
+       0.5928394036103495
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.82,
+    "specular": 0.25
+   },
+   "source_srgb": {
+    "ivory": "ECE6D8",
+    "warm": "D8CDB8",
+    "band": "CFC6B6",
+    "fleck": "4A3F37"
+   },
+   "paint": "ivory with a warm grain that changes round the ring and hardly along it, faint uneven paper bands across it (at most 20 % towards the band colour), and 10 flecks per tile, each wider than tall. No light, shadow or ambient occlusion painted in.",
+   "uv": {
+    "tiles_round_a_ring": 2,
+    "metres_per_tile_along": 1.4,
+    "measured": {
+     "triangles": 6714,
+     "u_span_tiles_median": 0.25,
+     "u_span_tiles_p95": 0.4,
+     "u_span_tiles_max": 1.992,
+     "share_u_span_over_0_55": 0.0158,
+     "area_share_u_span_over_0_55": 0.0097,
+     "v_stretch_median": 0.774,
+     "v_stretch_p95": 0.887,
+     "share_v_stretch_over_1_6": 0.0,
+     "v_per_metre_of_height": {
+      "left": 0.7219,
+      "right": 0.7189
+     },
+     "v_per_metre_expected": 0.7143,
+     "u_range_round_a_ring_at_0_6_m": {
+      "left": 2.25,
+      "right": 2.25
+     }
+    },
+    "b004_same_measures": {
+     "triangles": 4782,
+     "u_span_tiles_median": 0.3828,
+     "u_span_tiles_p95": 0.875,
+     "u_span_tiles_max": 2.243,
+     "share_u_span_over_0_55": 0.2537,
+     "area_share_u_span_over_0_55": 0.3169,
+     "v_stretch_median": 6.578,
+     "v_stretch_p95": 63.889,
+     "share_v_stretch_over_1_6": 0.734
+    }
+   }
+  },
+  "birch_foliage": {
+   "parts": [
+    "ENV003_Birch_B005_Foliage (leaves and lobe cores in one mesh)"
+   ],
+   "gltf": {
+    "baseColorTexture": "birch_foliage_palette",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.72,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.758834419659976,
+       0.758834419659976,
+       0.758834419659976
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.72,
+    "specular": 0.32
+   },
+   "palette_stops_srgb": [
+    [
+     0.0,
+     "5E7A2A"
+    ],
+    [
+     0.25,
+     "86A034"
+    ],
+    [
+     0.5,
+     "AEBB3C"
+    ],
+    [
+     0.72,
+     "CDD044"
+    ],
+    [
+     0.88,
+     "E0DA50"
+    ],
+    [
+     1.0,
+     "ECE570"
+    ]
+   ],
+   "paint": "one 16 by 8 palette image. A leaf's column is its authored light: its height on its whole mass, its lobe's own top a little lighter, a small rise with height in the crown. A leaf's row runs from its base to its tip. A core takes the light of a leaf at the same place less 0.10. No light direction, cast shadow or ambient occlusion painted in."
+  }
+ },
+ "images": {
+  "birch_foliage_palette": {
+   "size": [
+    16,
+    8
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 303,
+   "sha256": "a3f220c1629daa05571a063d4dd7f44c52a2471946fa8bf90f9855d200c0182c",
+   "embedded": true
+  },
+  "birch_bark_b005": {
+   "size": [
+    256,
+    512
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 55187,
+   "sha256": "826c3e3d161838d202fb85f69efbbec67aed7a789c599f1bb2d03b906cf5f205",
+   "embedded": true
+  }
+ },
+ "provenance": "Built by the Claude production session with the Blender 3.5.1 script named under builder. Geometry, bark image and palette are computed by that script. No third-party mesh, texture, scan, generator output or purchased asset is in the file. The approved reference was looked at and measured; no pixel of it is in the asset.",
+ "licence": "Original work made for this project; it carries the repository's terms and no third-party licence.",
+ "reports": {
+  "verify_b005.json": "PASS",
+  "check_b005.json": "PASS"
+ }
+}

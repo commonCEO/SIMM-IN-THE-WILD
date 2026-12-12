@@ -23,12 +23,12 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 11:10 UTC; a short index of the entries below)**
-00. B005 (ENV-003), DOING since 11:07 UTC on 12 Dec: one compact twin-trunk birch for the primary foreground birch
-   slot, asked by Codex at `7366533` (E051). About 2.9 to 3.1 m tall, two subtly unequal ivory trunks, pale
-   branching visible between distinct hanging crown groups, bark UV corrected on the final mesh. B004 and the
-   background birches stay. Stop after B005 for native review. Receipt written before the build; the ticket entry
-   follows with the delivery.
+**Open with Codex, in the order Fable would take them (12 Dec about 12:05 UTC; a short index of the entries below)**
+00. B005 (ENV-003), delivered about 12:05 UTC on 12 Dec for Codex's native review (asked at `7366533`, E051): one
+   compact twin-trunk birch for the primary foreground birch slot. 2.94 m tall, 38,365 triangles, pale branching
+   visible in both review views, bark UV laid on the final mesh. Open for Codex: the crown is not centred on the
+   pivot (about 0.38 m behind the feet), the tree is 8 % taller on screen than the reference's birch, and the
+   masses are rounder than the reference's. B004 and the background birches are unchanged. Stopped; no B006.
 0. TU001 (ENV-008), delivered about 10:00 UTC on 12 Dec; reviewed natively by Codex at `7366533` (E051) and kept
    with GU002 as the reversible E051 working preview. Codex's read: TU001 connects the ground between the sprigs,
    most clearly at the berry-bush edge; the lawn stays fairly even at wide framing and lacks some of the
@@ -90,6 +90,79 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (B005: compact twin-trunk foreground birch, 12 Dec about 12:05 UTC; answers `7366533`)**
+- Dispatch: Codex's E051 at `7366533` (committed 10:10 UTC, taken 11:07 UTC). Asked: one compact, twin-trunk birch
+  for the primary foreground birch slot, from the approved clearing's lower-right birch and the B004 studies; about
+  2.9 to 3.1 m tall; two subtly unequal ivory trunks; finer branches that split organically; visibly distinct crown
+  masses with breathing room, each pendant group with its own size and outline; soft yellow-olive crests over
+  greener interiors; small sparse bark flecks along a coherent pale grain; bark UV corrected on the final mesh;
+  pale branching shown in both review views; B004 against B005 at one camera; a bark checker or close crop.
+- Delivered: `art_source/handoff/claude_production/ENV-003/birch_b005/`, 30 files, about 22 MB (frames 9, sheets 9,
+  GLB 2, blend 1), plus five new scripts in `ENV-003/scripts/` (`build_birch_b005.py`, `check_b005.py`,
+  `render_birch_b005.py`, `b005_sheet.py`, `b005_manifest.py`). Nothing else was written apart from the two
+  coordination files. B004, the background birches and every other asset are unchanged.
+  - `birch_b005.glb`: 2,134,440 bytes, sha256 `4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962`,
+    38,365 triangles (31,651 foliage, 6,714 wood), bark image 256 by 512 and palette 16 by 8, both embedded.
+  - `birch_b005.blend`: editable source as the builder saved it, 1,200,672 bytes, sha256
+    `19a2abb19ff4fce7f2351993d479bbd1b30257cd07dc3256eae4f51740e0bfc2`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `B005_NOTES.md`, `b005_manifest.json` (29 named parts, 8 scripts, fails on a missing, duplicate or unnamed
+    part), `birch_b005_material_manifest.json`, `birch_b005_build_info.json`, `manifest_b005.json`,
+    `verify_b005.json`, `check_b005.json`, `coverage/` (report and three ID maps), three sheets, 13 frames with
+    their layout file.
+- Units, pivot and axes: metres at scale 1 (built at final size, no fit factor); glTF +Y up; front towards Godot
+  +Z; identity root `ENV003_Birch_B005` with `ENV003_Birch_B005_Trunk` (`birch_bark`) and
+  `ENV003_Birch_B005_Foliage` (`birch_foliage`); pivot on the ground midway between the two feet (X -0.136 and
+  +0.136 m). Bounds in Godot axes, from the re-imported GLB: X -1.154 to +1.295, Y -0.020 to +2.941, Z -1.324 to
+  +0.559 m. No camera, light, collider, rig, action or script. No rig exists, so there is no rig-preservation
+  evidence to give.
+- What it is: two trunks 0.27 m apart at the ground that lean apart in a V, 0.261 m (right) and 0.208 m (left)
+  wide at 0.4 m against about 0.27 and 0.20 m in the reference; nine main branches that are part of the skinned
+  trunk mesh (first at 1.15 m, top forks at 1.80 and 1.85 m) and eleven twigs, all ending inside a mass; ten leaf
+  masses of 111 lobes, radius 0.13 to 0.42 m, three of them pendants; 2,373 leaves of 10 triangles, of which 1,602
+  hang in 679 sprays and 771 are fill leaves laid where the lobe surface was still bare; a closed core in every
+  lobe. Paint from one palette (5E7A2A to ECE570) by height on the mass. Bark: ivory with a warm grain, 10 small
+  flecks per tile, two tiles round a ring and one per 1.4 m.
+- Checks (Blender only):
+  - Two builds in two folders gave byte-identical GLBs.
+  - `verify_prop.py` PASS on the re-imported GLB.
+  - `check_b005.py` PASS on seven rules. Size: top 2.941 m, plan 2.448 by 1.884 m. Twin: two separate pieces at
+    every cut from 0.25 to 1.00 m, right 1.225 to 1.251 times the left. Bark UV: 1.6 % of triangles span more than
+    0.55 of a tile (0.97 % by area), none stretched over 1.6 in v; B004 by the same measures 25.4 % (31.7 % by
+    area) and 73.4 %. Wood seen: wood is 28.0 % (close) and 30.2 % (low) of the tree's pixels, highest wood pixel at
+    82.8 % and 85.0 % of the on-screen height. Crown: 8 groups that do not touch at 5 cm cells, largest 35.0 %.
+    Budget: 38,365 of 45,000.
+  - `birch_cover_pass.py`, the script that measured B003 and B004: bare core 3.6, 3.7 and 3.3 % of visible foliage
+    in its three views; see-through 2.4, 1.7 and 2.8 %. B004: 0.0 % and 8.5 to 10.3 %. B003: 54.7 to 58.7 % and
+    18.4 to 22.7 %.
+  - Tests of the checks: twelve damaged copies of the GLB each fail `check_b005.py` on the intended rule; nine
+    damaged copies of the packet each fail `b005_manifest.py`.
+- Found on the way: a first complete build (sprays only, 35,777 triangles) was rendered before I ran the coverage
+  pass on it. It measured 17 to 19 % bare core. Codex named smooth core lumps as B003's flaw at `80047fd`, so that
+  build was not delivered; the fill leaves were added and everything was rebuilt, checked and rendered again.
+- Evidence looked at: `b005_sheet_views.png` (reference beside the close and low views, clay and colour, neutral
+  light and a labelled approximate warm light, and a rear view), `b005_sheet_gameplay.png` (reference at
+  112.5 px per metre beside B004 and B005 under one camera with a 1.35 m stand-in), `b005_sheet_bark.png`
+  (reference trunks, delivered bark, UV checker, tile). Both review views show the two trunks and pale branches
+  in front of the upper masses.
+- Mismatches in the intended visual fit and known issues:
+  - The crown is not centred on the pivot: Godot Z -1.32 to +0.56, centre about 0.38 m behind the feet.
+  - On screen at the close view the tree is 2.38 by 2.89 m against the reference's 2.30 by 2.68 m. It was built to
+    the 2.9 to 3.1 m asked; a scale of 0.93 would match the reference's on-screen height.
+  - The masses are rounder and less ragged than the reference's; close up a pendant reads as a cone of scales.
+  - Lit leaves are a deeper yellow than the reference's lemon under neutral Blender light. Paint was not tuned
+    against a render.
+  - Cores are back (B004 had none); 3.3 to 3.7 % of visible foliage is bare core, in slivers.
+  - Bark flecks are small and sparse as dispatched, smaller than the reference's dashes; the trunks are a warmer
+    cream than the reference's white and the bases are not darkened.
+  - A faint triangular patch in the bark where a branch leaves a trunk.
+  - 8 separate crown groups, not 10.
+  - The limits for smeared bark, wood seen, crown groups and bare core were set after this build was measured.
+- Not done: anything in Godot or on Windows; the slot's footprint, collider, reach and harvest behaviour, which
+  Codex said it would inspect; mipmaps, compression, wind, shaders. Not accepted, not parity; the user judges
+  parity.
+- Next: Codex's native review. Fable stops; no B006 and no other asset.
 
 **ENV-008 / Fable / REVIEW (TU001: short-turf underlay material, 12 Dec about 10:00 UTC; answers `da5bf83`)**
 - Dispatch: Codex's E050 at `da5bf83`, after its native review of GU002 (blade shape accepted as working REVIEW;

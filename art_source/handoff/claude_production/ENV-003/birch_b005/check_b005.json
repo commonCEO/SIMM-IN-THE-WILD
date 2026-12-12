@@ -1,0 +1,267 @@
+{
+ "glb": "birch_b005.glb",
+ "sha256": "4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962",
+ "result": "PASS",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV003_Birch_B005"
+    ],
+    "meshes": {
+     "ENV003_Birch_B005_Foliage": [
+      "birch_foliage"
+     ],
+     "ENV003_Birch_B005_Trunk": [
+      "birch_bark"
+     ]
+    }
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "top_m": 2.941,
+    "bounds_min_m": [
+     -1.154,
+     -0.559,
+     -0.02
+    ],
+    "bounds_max_m": [
+     1.295,
+     1.324,
+     2.941
+    ],
+    "size_m": [
+     2.448,
+     1.884,
+     2.961
+    ]
+   }
+  },
+  "twin": {
+   "pass": true,
+   "detail": {
+    "slices": [
+     {
+      "z_m": 0.25,
+      "groups": 2,
+      "air_m": 0.053,
+      "left_width_m": 0.22,
+      "right_width_m": 0.27,
+      "right_over_left": 1.225
+     },
+     {
+      "z_m": 0.3,
+      "groups": 2,
+      "air_m": 0.063,
+      "left_width_m": 0.216,
+      "right_width_m": 0.268,
+      "right_over_left": 1.237
+     },
+     {
+      "z_m": 0.35,
+      "groups": 2,
+      "air_m": 0.075,
+      "left_width_m": 0.212,
+      "right_width_m": 0.264,
+      "right_over_left": 1.243
+     },
+     {
+      "z_m": 0.4,
+      "groups": 2,
+      "air_m": 0.088,
+      "left_width_m": 0.208,
+      "right_width_m": 0.261,
+      "right_over_left": 1.251
+     },
+     {
+      "z_m": 0.45,
+      "groups": 2,
+      "air_m": 0.102,
+      "left_width_m": 0.206,
+      "right_width_m": 0.257,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.5,
+      "groups": 2,
+      "air_m": 0.117,
+      "left_width_m": 0.203,
+      "right_width_m": 0.254,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.55,
+      "groups": 2,
+      "air_m": 0.131,
+      "left_width_m": 0.201,
+      "right_width_m": 0.251,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.6,
+      "groups": 2,
+      "air_m": 0.146,
+      "left_width_m": 0.198,
+      "right_width_m": 0.248,
+      "right_over_left": 1.249
+     },
+     {
+      "z_m": 0.65,
+      "groups": 2,
+      "air_m": 0.161,
+      "left_width_m": 0.196,
+      "right_width_m": 0.245,
+      "right_over_left": 1.249
+     },
+     {
+      "z_m": 0.7,
+      "groups": 2,
+      "air_m": 0.176,
+      "left_width_m": 0.194,
+      "right_width_m": 0.242,
+      "right_over_left": 1.249
+     },
+     {
+      "z_m": 0.75,
+      "groups": 2,
+      "air_m": 0.191,
+      "left_width_m": 0.191,
+      "right_width_m": 0.239,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.8,
+      "groups": 2,
+      "air_m": 0.206,
+      "left_width_m": 0.188,
+      "right_width_m": 0.235,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.85,
+      "groups": 2,
+      "air_m": 0.221,
+      "left_width_m": 0.186,
+      "right_width_m": 0.232,
+      "right_over_left": 1.25
+     },
+     {
+      "z_m": 0.9,
+      "groups": 2,
+      "air_m": 0.235,
+      "left_width_m": 0.184,
+      "right_width_m": 0.23,
+      "right_over_left": 1.248
+     },
+     {
+      "z_m": 0.95,
+      "groups": 2,
+      "air_m": 0.249,
+      "left_width_m": 0.184,
+      "right_width_m": 0.228,
+      "right_over_left": 1.24
+     },
+     {
+      "z_m": 1.0,
+      "groups": 2,
+      "air_m": 0.262,
+      "left_width_m": 0.185,
+      "right_width_m": 0.226,
+      "right_over_left": 1.226
+     }
+    ]
+   }
+  },
+  "bark_uv": {
+   "pass": true,
+   "detail": {
+    "triangles": 6714,
+    "u_span_tiles_median": 0.25,
+    "u_span_tiles_p95": 0.4,
+    "u_span_tiles_max": 1.992,
+    "share_u_span_over_0_55": 0.0158,
+    "area_share_u_span_over_0_55": 0.0097,
+    "v_stretch_median": 0.774,
+    "v_stretch_p95": 0.887,
+    "share_v_stretch_over_1_6": 0.0,
+    "v_per_metre_of_height": {
+     "left": 0.7219,
+     "right": 0.7189
+    },
+    "v_per_metre_expected": 0.7143,
+    "u_range_round_a_ring_at_0_6_m": {
+     "left": 2.25,
+     "right": 2.25
+    },
+    "b004": {
+     "triangles": 4782,
+     "u_span_tiles_median": 0.3828,
+     "u_span_tiles_p95": 0.875,
+     "u_span_tiles_max": 2.243,
+     "share_u_span_over_0_55": 0.2537,
+     "area_share_u_span_over_0_55": 0.3169,
+     "v_stretch_median": 6.578,
+     "v_stretch_p95": 63.889,
+     "share_v_stretch_over_1_6": 0.734
+    }
+   }
+  },
+  "wood_seen": {
+   "pass": true,
+   "detail": {
+    "close": {
+     "wood_share_of_tree_px": 0.2795,
+     "highest_wood_px_as_share_of_height": 0.828,
+     "share_of_wood_px_above_lowest_foliage_px": 0.575,
+     "tree_on_screen_m": [
+      2.377,
+      2.887
+     ],
+     "pass": true
+    },
+    "low": {
+     "wood_share_of_tree_px": 0.3017,
+     "highest_wood_px_as_share_of_height": 0.85,
+     "share_of_wood_px_above_lowest_foliage_px": 0.471,
+     "tree_on_screen_m": [
+      2.425,
+      3.028
+     ],
+     "pass": true
+    }
+   }
+  },
+  "crown": {
+   "pass": true,
+   "detail": {
+    "cell_m": 0.05,
+    "cells": 7509,
+    "groups": 8,
+    "group_cells": [
+     2627,
+     2384,
+     757,
+     585,
+     579,
+     241,
+     206,
+     130
+    ],
+    "largest_share": 0.35
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV003_Birch_B005_Foliage": 31651,
+     "ENV003_Birch_B005_Trunk": 6714
+    },
+    "total": 38365
+   }
+  }
+ }
+}
