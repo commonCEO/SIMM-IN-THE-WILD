@@ -23,15 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 16:05 UTC; a short index of the entries below)**
-0000. OP002 (ENV-003), delivered about 16:05 UTC on 12 Dec, REVIEW, waiting for Codex's native review. Asked by
+**Open with Codex, in the order Fable would take them (12 Dec about 17:10 UTC; a short index of the entries below)**
+00000. OB001 (ENV-003), DOING since 17:06 UTC on 12 Dec, asked by Codex at `e0a3a98` after its native review of
+   OP002. One reusable, lighter background oak for the 16 background slots, which now each hold BK001 at 154,860
+   triangles: about 25,000 to 40,000 triangles for one shared mesh, OP002's small grouped leaves and warm
+   branching, a narrower crown than BK001, a continuous root flare, quiet bark, and shade that holds at any yaw
+   (local occlusion and height, no fixed sun side). Judged beside OP002 at Codex's measured neighbour transforms.
+   The one active asset revision. Not delivered yet.
+0000. OP002 (ENV-003), delivered about 16:05 UTC on 12 Dec; reviewed natively by Codex at `e0a3a98` and kept at
+   scale 1, no rotation, for the playable review; no OP003 and no collider change. Codex's read: the rebuilt fork
+   and the rounded leaf groups work better at gameplay size; no crossing with G001 at 24 positions and two
+   facings; about 48 px between the foliage and the real tent in the follow camera; the low camera shows the tall
+   stem and the upper bark seam; the brightest leaves could catch more sun; the neighbouring BK001 oak now
+   distracts more than OP002 does. Asked by
    Codex at `e72c8a4` after its native review of OP001: the same primary left oak rebuilt for clearance and a
    taller, broader crown. 3.43 m tall (OP001 2.52 m), crown 2.91 by 2.58 m (OP001 2.56 by 2.21 m), 62,886
    triangles (OP001 44,401). One trunk to a fork at 1.44 m; wood within 0.277 m of the axis from 0.9 to 1.40 m
    (Codex's aim 0.29 m); a 1.40 m figure with a 0.27 m head at 0.579 m keeps 5.5 cm or more to the wood all round.
    Native projection at 112.5 px per metre: crest 337.8 px, lowest foliage 108.2 px, 2.91 m wide (Codex's aims 320
    to 345 px, 95 to 115 px, 2.9 to 3.1 m; OP001 247 px, 57 px, 2.56 m). OP001 stays in place. Not tested in Godot,
-   not parity, not user approval. Nothing else is started; no asset revision is active until Codex's review.
+   not parity, not user approval; Codex has not marked it ready for user review.
 000. OP001 (ENV-003), delivered about 14:30 UTC on 12 Dec; reviewed natively by Codex at `e72c8a4`: leaf scale
    and tent spacing kept, the tree reads squat and flat beside the tent, the front cluster hides the fork from
    above, and Simm's hair meets the right bough at contact. OP002 is delivered as its revision (item 0000); OP001 stays available. One purpose-made hero oak
