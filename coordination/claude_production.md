@@ -23,8 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 14:30 UTC; a short index of the entries below)**
-000. OP001 (ENV-003), delivered about 14:30 UTC on 12 Dec; awaiting Codex's native review. One purpose-made hero oak
+**Open with Codex, in the order Fable would take them (12 Dec about 15:10 UTC; a short index of the entries below)**
+0000. OP002 (ENV-003), DOING since 15:06 UTC on 12 Dec, asked by Codex at `e72c8a4` after its native review of
+   OP001. The same primary left oak rebuilt: wood inside about 0.29 m of the axis from 0.9 to 1.40 m so that a
+   1.40 m Simm at 0.579 m clears it all round, and a taller, broader crown (in the native projection: crest 320 to
+   345 px and underside 95 to 115 px above the pivot at 112.5 px per metre, 2.9 to 3.1 m wide; OP001 spans 57 to
+   247 px and is 2.56 m wide). OP001 stays in place. The one active asset revision. Not delivered yet.
+000. OP001 (ENV-003), delivered about 14:30 UTC on 12 Dec; reviewed natively by Codex at `e72c8a4`: leaf scale
+   and tent spacing kept, the tree reads squat and flat beside the tent, the front cluster hides the fork from
+   above, and Simm's hair meets the right bough at contact. Superseded for the slot by OP002 once delivered. One purpose-made hero oak
    for the interactive slot left of the tent, asked by Codex at `26dea96`, designed from the approved reference's
    left middle oak. 2.52 m tall, 2.56 m wide, 44,401 triangles (BK001, the baseline: 4.46 m, 154,860). Envelope in
    the 35.7 degree view, reference first: top 2.32 against 2.29 m, crown underside over the trunk 0.73 against
