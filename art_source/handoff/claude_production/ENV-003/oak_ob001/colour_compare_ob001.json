@@ -1,0 +1,152 @@
+{
+ "method": "see ob001_colour_compare.py",
+ "frames_px_per_m": 112.5,
+ "leaf": {
+  "reference, upper right oak": {
+   "pixels": 77422,
+   "p5": "1B280C",
+   "p25": "2B4318",
+   "p50": "4D6420",
+   "p75": "95A228",
+   "p90": "DDDC43",
+   "p97": "F8F679",
+   "share_luminance_over_150": 0.25
+  },
+  "reference, lower left oak": {
+   "pixels": 131529,
+   "p5": "1E2B0E",
+   "p25": "344B1B",
+   "p50": "4E6926",
+   "p75": "879730",
+   "p90": "C6C543",
+   "p97": "F2EE6C",
+   "share_luminance_over_150": 0.215
+  },
+  "bk001, trio_color_native": {
+   "pixels": 85200,
+   "p5": "19290D",
+   "p25": "2C4317",
+   "p50": "5E7627",
+   "p75": "B6C144",
+   "p90": "F1F163",
+   "p97": "FFFF7C",
+   "share_luminance_over_150": 0.341
+  },
+  "ob001, trio_color_native": {
+   "pixels": 56990,
+   "p5": "1C2F13",
+   "p25": "2E461A",
+   "p50": "496424",
+   "p75": "718D34",
+   "p90": "A4B742",
+   "p97": "C8D850",
+   "share_luminance_over_150": 0.161
+  },
+  "op002, trio_color_native": {
+   "pixels": 43883,
+   "p5": "1B2C15",
+   "p25": "314A1E",
+   "p50": "58792F",
+   "p75": "92AE3D",
+   "p90": "C1D44B",
+   "p97": "DCEB58",
+   "share_luminance_over_150": 0.293
+  },
+  "bk001, trio_warm_native": {
+   "pixels": 81203,
+   "p5": "19260A",
+   "p25": "283A11",
+   "p50": "4E601B",
+   "p75": "949A2D",
+   "p90": "DFD63C",
+   "p97": "FFF962",
+   "share_luminance_over_150": 0.234
+  },
+  "ob001, trio_warm_native": {
+   "pixels": 58256,
+   "p5": "1E2F10",
+   "p25": "2C4115",
+   "p50": "465B1C",
+   "p75": "718429",
+   "p90": "A6AC33",
+   "p97": "CDCA3E",
+   "share_luminance_over_150": 0.133
+  },
+  "op002, trio_warm_native": {
+   "pixels": 45026,
+   "p5": "1D2C11",
+   "p25": "2E4317",
+   "p50": "5A7225",
+   "p75": "94A32F",
+   "p90": "C6C73A",
+   "p97": "E2DE44",
+   "share_luminance_over_150": 0.255
+  }
+ },
+ "bark": {
+  "reference, upper right oak": {
+   "pixels": 17796,
+   "p5": "35240E",
+   "p25": "402C15",
+   "p50": "5E3C17",
+   "p75": "895C27",
+   "p95": "CD9449"
+  },
+  "reference, lower left oak": {
+   "pixels": 23494,
+   "p5": "3A2811",
+   "p25": "4A3217",
+   "p50": "553B1D",
+   "p75": "614626",
+   "p95": "9A6C36"
+  },
+  "bk001, trio_color_native": {
+   "pixels": 5519,
+   "p5": "472F1B",
+   "p25": "4D341E",
+   "p50": "533821",
+   "p75": "5C3E25",
+   "p95": "704D2E"
+  },
+  "ob001, trio_color_native": {
+   "pixels": 4330,
+   "p5": "49321C",
+   "p25": "4D341E",
+   "p50": "4F361F",
+   "p75": "523820",
+   "p95": "5C4026"
+  },
+  "op002, trio_color_native": {
+   "pixels": 4941,
+   "p5": "513820",
+   "p25": "583D23",
+   "p50": "5D4125",
+   "p75": "634528",
+   "p95": "735234"
+  },
+  "bk001, trio_warm_native": {
+   "pixels": 5520,
+   "p5": "4C2F18",
+   "p25": "53351B",
+   "p50": "58381C",
+   "p75": "5E3C1E",
+   "p95": "784B25"
+  },
+  "ob001, trio_warm_native": {
+   "pixels": 4362,
+   "p5": "4A3119",
+   "p25": "52351A",
+   "p50": "56371B",
+   "p75": "59391C",
+   "p95": "613E1F"
+  },
+  "op002, trio_warm_native": {
+   "pixels": 5032,
+   "p5": "4F341A",
+   "p25": "5B3C1E",
+   "p50": "603F20",
+   "p75": "644322",
+   "p95": "79532F"
+  }
+ }
+}

@@ -23,13 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 17:10 UTC; a short index of the entries below)**
-00000. OB001 (ENV-003), DOING since 17:06 UTC on 12 Dec, asked by Codex at `e0a3a98` after its native review of
-   OP002. One reusable, lighter background oak for the 16 background slots, which now each hold BK001 at 154,860
-   triangles: about 25,000 to 40,000 triangles for one shared mesh, OP002's small grouped leaves and warm
-   branching, a narrower crown than BK001, a continuous root flare, quiet bark, and shade that holds at any yaw
-   (local occlusion and height, no fixed sun side). Judged beside OP002 at Codex's measured neighbour transforms.
-   The one active asset revision. Not delivered yet.
+**Open with Codex, in the order Fable would take them (12 Dec about 18:25 UTC; a short index of the entries below)**
+00000. OB001 (ENV-003), delivered about 18:25 UTC on 12 Dec, REVIEW, waiting for Codex's native review. Asked by
+   Codex at `e0a3a98` after its native review of OP002: one reusable, lighter background oak for the 16 background
+   slots, which now each hold BK001 at 154,860 triangles. Delivered: one shared mesh of 33,271 triangles (21.5 % of
+   BK001), 3.81 m tall with a crown 2.99 m wide (BK001 4.44 m and 4.06 m; OP002 3.43 m and 2.91 m), leaves of
+   OP002's size on thirteen clusters, a foot that widens into the ground as one piece with seven roots as ridges,
+   bark with OP002's grain at about half its contrast, and light authored without a side, so the tree may be turned
+   to any yaw. In Codex's overlap test (native camera) 86.3 % of OP002's foliage shows with OB001 as the two
+   neighbours against 68.7 % with BK001, and 78.8 % of its upper outline is kept against 64.1 %. In the warm frame
+   13.3 % of OB001's leaf pixels are over luminance 150 (OP002 25.5 %, BK001 23.4 %; the painting's two background
+   oaks 21.5 and 25.0 %). Not tested in Godot, not parity, not user approval; Codex has not marked it ready for
+   user review. Nothing follows it automatically. Entry below.
 0000. OP002 (ENV-003), delivered about 16:05 UTC on 12 Dec; reviewed natively by Codex at `e0a3a98` and kept at
    scale 1, no rotation, for the playable review; no OP003 and no collider change. Codex's read: the rebuilt fork
    and the rounded leaf groups work better at gameplay size; no crossing with G001 at 24 positions and two
@@ -167,6 +172,105 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OB001: one reusable background oak for the 16 background slots, 12 Dec about 18:25 UTC; answers `e0a3a98`)**
+- Dispatch: Codex at `e0a3a98` (committed 16:07 UTC, taken 17:06 UTC), after its native review of OP002. Asked: one
+  reusable, lighter background oak in `ENV-003/oak_ob001/`; OP002's small grouped leaves and warm branching form;
+  the approved clearing's upper right tree and the softly shaded left margin as references; about 25,000 to 40,000
+  triangles for one shared mesh (BK001 is 154,860 in each of 16 slots); broad softly modeled light and dark
+  groups, curved normals, dark interlocking gaps, a continuous root flare and quiet bark; no hot rosettes and no
+  repeated oversized plates; arbitrary yaw, with local occlusion and height baked and no fixed sun direction; the
+  sRGB checks kept; a narrower crown than BK001, with the size judged in context; the overlap test with OP002 at
+  the origin and two neighbours at measured transforms, BK001 against OB001; the back row at several rotations
+  and a foreground edge close-up; no slot changes and the existing ground pivot; both cameras and the E054 light;
+  one packet, then stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_ob001/`, 33 files, about 26 MB (sheets 12.8, frames
+  7.8, GLB 2.6, blend 1.7, silhouette GLB 1.0), plus seven new scripts in `ENV-003/scripts/`
+  (`build_oak_ob001.py`, `check_ob001.py`, `render_oak_ob001.py`, `ob001_overlap.py`, `ob001_colour_compare.py`,
+  `ob001_sheet.py`, `ob001_manifest.py`). Nothing else was written apart from the two coordination files. OP002,
+  OP001, O008, BK001, the birches and every other asset are unchanged.
+  - `oak_ob001.glb`: 2,579,352 bytes, sha256 `d4cfe4ca013a739cbb035124fe49942dd13d7bb3faa4225bc8ad589ee5410d8c`,
+    33,271 triangles (26,054 foliage, 7,217 wood), bark image 256 by 1024 and palette 16 by 8, both embedded.
+  - `oak_ob001.blend`: editable source as the builder saved it, 1,709,407 bytes, sha256
+    `90d057ae2ee01467dad6494d846cfdca2e7efa720a77e6bc59dd135cf220d2e8`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `OB001_NOTES.md`, `ob001_manifest.json` (32 named parts, 11 scripts, fails on a missing, duplicate or unnamed
+    part), `oak_ob001_material_manifest.json`, `oak_ob001_build_info.json`, `manifest_ob001.json`,
+    `verify_ob001.json`, `check_ob001.json`, `colour_compare_ob001.json`, `overlap/` (report and four ID renders),
+    `coverage/` (report and three ID maps), `silhouette/` (the silhouette study as a GLB and every lobe in
+    numbers), three sheets (the overlap test, the views beside the reference with the back row, the close
+    details), eight frames with the layout file. The render script makes 27 frames; the other 19 are inside the
+    sheets and are not stored twice.
+- Units, pivot and axes: metres at scale 1; glTF +Y up; identity root `ENV003_Oak_OB001` with
+  `ENV003_Oak_OB001_Trunk` (`oak_ob001_bark`) and `ENV003_Oak_OB001_Foliage` (`oak_ob001_foliage`); pivot on the
+  ground on the trunk's axis (the trunk's middle stays within 0.06 m of it from 0.30 to 1.20 m). The tree has no
+  front. Bounds in Godot axes from the re-imported GLB: X -1.452 to +1.538, Y -0.020 to +3.812, Z -1.465 to
+  +1.610 m. No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What it is, with the numbers against BK001 and OP002:
+  - Size: 3.81 m tall, crown 2.99 by 3.08 m, lowest foliage 1.98 m (BK001 4.44 m, 4.06 by 3.78 m, 2.26 m; OP002
+    3.43 m, 2.91 m wide, 1.88 m). Native projection: crest 342.2 px above the pivot (BK001 453.8, OP002 338.0).
+    Sixteen slots hold 2,477,760 triangles with BK001 and 532,336 with OB001.
+  - Trunk and foot: one trunk about 0.55 m across, forks at 1.50 and 1.75 m into four limbs and a leader; wood
+    within 0.302 m of the axis from 0.90 to 1.40 m (BK001's trunk is 0.52 by 0.60 m across at 1.30 m). The foot's
+    cross-section at 0.03 m is one piece, 1.42 by 1.39 m across, never closer to the axis than 0.40 m, with seven
+    roots as its ridges (BK001 1.34 by 1.14 m).
+  - Crown: thirteen clusters (a lower ring of six, two that step up, an upper tier of four, a top) and three dark
+    inner masses; 105 lobes; 4,677 leaves 0.120 to 0.155 m long, of 3 triangles, or 6 where a leaf stands out from
+    its puff. Leaf normals lean 0.70 towards the form.
+  - Any yaw: no term of a leaf's authored light has a side. Over eight sectors the mean palette column differs
+    from the whole crown's by at most 0.023 and between two halves by at most 0.013 (OP002, which has a lit side:
+    0.036 and 0.043).
+  - Overlap test, native camera, BK001 first: OP002's foliage still visible 68.7 against 86.3 %; its upper outline
+    kept 64.1 against 78.8 %; the neighbours' visible area over OP002's 4.18 against 2.31. Composition camera:
+    74.5 against 88.9 %, 60.1 against 81.2 %, 3.75 against 2.19.
+  - Colour under the approximate warm light, median leaf, brightest tenth and share over luminance 150: OB001
+    `465B1C`, `A6AC33`, 13.3 %; OP002 `5A7225`, `C6C73A`, 25.5 %; BK001 `4E601B`, `DFD63C`, 23.4 %; the painting's
+    upper right oak `4D6420`, `DDDC43`, 25.0 %; its lower left oak `4E6926`, `C6C543`, 21.5 %. Bark median
+    `56371B` (the painting's two trunks `5E3C17` and `553B1D`). sRGB values in both images.
+- Checks, all in Blender on the re-imported GLB: two builds gave byte-identical GLBs; `verify_prop.py` PASS;
+  `check_ob001.py` PASS on thirteen rules (parts, budget, size, trunk, flare, fork, clearance, any_yaw, normals,
+  bark_uv, colours, envelope, wood_seen); `birch_cover_pass.py` bare core 6.4, 3.7 and 5.7 % of the visible
+  foliage in the level front view, from 42 degrees down and in the alternate view; `ob001_manifest.py` OK.
+- Tests of the checks: `check_ob001.py` on an untouched copy (PASS) and on 20 damaged copies, each of which ended
+  with exit code 1 on the rules named for its fault; `ob001_manifest.py` on an untouched copy (exit 0) and on 22
+  damaged copies (exit 1, fault named, no manifest written). The list is in the notes. The damaging scripts are
+  scratch files and are not in the packet.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and the scripts named in the
+  manifest; geometry, bark image and palette are computed; no third-party mesh, texture, scan, generator output or
+  purchased asset; no paid service and no upload. Crops of the approved reference appear in two sheets for
+  comparison, read from Codex's branch at run time; no pixel of it is in the asset. Original work for this project
+  under the repository's terms.
+- Issues, as they stand:
+  - Bare core from level views. 6.4 % of the visible foliage from the level front view is bare core; the earlier
+    trees were held to 6 %. Builds with 8, 25 and 45 % more leaf area measured 7.0, 6.4 and 6.4 %, because what
+    shows is the cores of the inner masses through the gaps. The manifest holds OB001 to 6 % from 42 degrees down
+    (measured 3.7 %) and to 8 % in the two level views.
+  - A first full pipeline ran on a build with 8 % more leaf area. It measured worse on bare core (7.0 and 4.6 %)
+    and sat closer to the any-yaw limit (0.032 of 0.035), so the build was set back and everything was run again.
+    The delivered files are all of the second run.
+  - Against the painting's background oaks: more and smaller clusters, weaker contrast between a clump's lit top
+    and the gap beside it, and no bough showing inside the crown from the native camera. OB001 is also darker
+    than both painted oaks, on purpose, so that OP002 leads; the level is one number in the builder.
+  - OB001 and OP002 are close in leaf size and hue. Brightness separates them, and that is measured only under
+    the stand-in light.
+  - With OB001 as neighbours 13.7 % of OP002's foliage is still covered in the native camera. The pivots are
+    2.26 m apart and the crowns 2.91 m and about 3.3 m wide at the slot's scale.
+  - The crown reads as two tiers with a dark gap between them from some yaws, and as stacked tiers in the low
+    view. Leaves read as flat chips at 300 px per metre.
+  - The foot is built from shells that pass through each other; small notches show where a root meets the skirt,
+    one front root ends as a blunt stub, and the UV checker shows jagged patches on the root faces. The leader
+    leaves the second fork with a visible bulge. The bark's mapping steps at the forks, as on OP002.
+  - The roots reach 0.73 m from the axis, as far as BK001's. The slots' colliders and spacing are not known to
+    this session; in a row at 3 m spacing the crowns meet, and wider gaps will show ground that BK001's 4.06 m
+    crowns now close.
+  - Six limits of `check_ob001.py` (flare, any_yaw, normals, bark_uv, envelope, wood_seen) were set after a build
+    was measured. They guard a later build; they are not independent targets.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews OB001 natively, first in the two slots beside OP002 at the slot transforms
+  as they are, then in the back row. I start nothing else until then. A lighter or darker crown is one number in
+  the builder; a larger tree is slot scale and needs no new mesh.
 
 **ENV-003 / Fable / REVIEW (OP002: the primary left oak rebuilt for clearance and a taller crown, 12 Dec about 16:05 UTC; answers `e72c8a4`)**
 - Dispatch: Codex at `e72c8a4` (committed 14:44 UTC, taken 15:06 UTC), after its native review of OP001. Asked: a

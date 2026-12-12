@@ -1,0 +1,73 @@
+{
+ "scene": "OP002 at the origin with two neighbours at Codex's transforms (e0a3a98)",
+ "px_per_m": 225.0,
+ "frame_px": [
+  2000,
+  1600
+ ],
+ "glb_sha256": {
+  "ob001": "d4cfe4ca013a739cbb035124fe49942dd13d7bb3faa4225bc8ad589ee5410d8c",
+  "op002": "b89855c9006b39fddfc33e8aa26735be8a30bad27a694034f0a6ea9c5bae7959",
+  "bk001": "c5231d20d0ea5299ec59ef30161f10843e7b353bde1e9511a0b04017f96305de"
+ },
+ "views": {
+  "native": {
+   "degrees_down": 39.8,
+   "degrees_of_yaw_towards_plus_x": 0.0,
+   "op002_alone": {
+    "foliage_px": 181118,
+    "wood_px": 51952,
+    "crown_columns": 655
+   },
+   "neighbours": {
+    "bk001": {
+     "foliage_visible_share": 0.687,
+     "outline_kept_share": 0.6412,
+     "outline_backed_share": 0.0,
+     "neighbour_over_op002": 4.182,
+     "neighbour_px_above_crest_m2": 7.669,
+     "neighbour_visible_m2": 14.568,
+     "op002_visible_m2": 3.483
+    },
+    "ob001": {
+     "foliage_visible_share": 0.8627,
+     "outline_kept_share": 0.7878,
+     "outline_backed_share": 0.0719,
+     "neighbour_over_op002": 2.314,
+     "neighbour_px_above_crest_m2": 3.857,
+     "neighbour_visible_m2": 9.517,
+     "op002_visible_m2": 4.112
+    }
+   }
+  },
+  "composition": {
+   "degrees_down": 35.7,
+   "degrees_of_yaw_towards_plus_x": 12.0,
+   "op002_alone": {
+    "foliage_px": 170369,
+    "wood_px": 57422,
+    "crown_columns": 656
+   },
+   "neighbours": {
+    "bk001": {
+     "foliage_visible_share": 0.7449,
+     "outline_kept_share": 0.6006,
+     "outline_backed_share": 0.0,
+     "neighbour_over_op002": 3.754,
+     "neighbour_px_above_crest_m2": 8.294,
+     "neighbour_visible_m2": 13.667,
+     "op002_visible_m2": 3.64
+    },
+    "ob001": {
+     "foliage_visible_share": 0.8894,
+     "outline_kept_share": 0.8125,
+     "outline_backed_share": 0.1538,
+     "neighbour_over_op002": 2.192,
+     "neighbour_px_above_crest_m2": 4.372,
+     "neighbour_visible_m2": 9.043,
+     "op002_visible_m2": 4.126
+    }
+   }
+  }
+ }
+}

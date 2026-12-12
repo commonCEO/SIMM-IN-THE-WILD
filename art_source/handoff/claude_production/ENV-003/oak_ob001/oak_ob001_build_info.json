@@ -1,0 +1,433 @@
+{
+ "version": "OB001",
+ "seed": 1,
+ "foliage_size_m": [
+  2.99,
+  3.075,
+  1.832
+ ],
+ "foliage_lowest_m": 1.98,
+ "leaves": 4677,
+ "leaves_with_underside": 1592,
+ "leaf_tris": 18807,
+ "leaf_tris_each": [
+  3,
+  6
+ ],
+ "sprays": 1011,
+ "fill_leaves": 2180,
+ "fill_r": 0.44,
+ "core_tris": 7247,
+ "core_depth": 0.72,
+ "core_pieces_30_tris_or_more": 101,
+ "core_pieces_under_30_tris": 6,
+ "leaf_len_m": [
+  0.12,
+  0.155
+ ],
+ "leaf_width_over_length": [
+  0.66,
+  0.8
+ ],
+ "cover": 1.0,
+ "feather": 0.34,
+ "leaf_rim_rad": 2.5,
+ "crown_scale": 1.0,
+ "masses": [
+  {
+   "mass": "low_a",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 383,
+   "fill_leaves": 168,
+   "top_m": 2.865,
+   "bottom_m": 2.086
+  },
+  {
+   "mass": "low_b",
+   "radius_m": 0.5,
+   "lobes": 7,
+   "leaves": 292,
+   "fill_leaves": 126,
+   "top_m": 2.796,
+   "bottom_m": 2.113
+  },
+  {
+   "mass": "low_c",
+   "radius_m": 0.54,
+   "lobes": 7,
+   "leaves": 436,
+   "fill_leaves": 205,
+   "top_m": 3.01,
+   "bottom_m": 2.075
+  },
+  {
+   "mass": "low_d",
+   "radius_m": 0.5,
+   "lobes": 7,
+   "leaves": 380,
+   "fill_leaves": 161,
+   "top_m": 2.812,
+   "bottom_m": 2.044
+  },
+  {
+   "mass": "low_e",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 418,
+   "fill_leaves": 192,
+   "top_m": 2.901,
+   "bottom_m": 2.082
+  },
+  {
+   "mass": "low_f",
+   "radius_m": 0.48,
+   "lobes": 7,
+   "leaves": 309,
+   "fill_leaves": 148,
+   "top_m": 3.004,
+   "bottom_m": 2.285
+  },
+  {
+   "mass": "step_a",
+   "radius_m": 0.42,
+   "lobes": 6,
+   "leaves": 126,
+   "fill_leaves": 62,
+   "top_m": 3.08,
+   "bottom_m": 2.456
+  },
+  {
+   "mass": "step_b",
+   "radius_m": 0.42,
+   "lobes": 6,
+   "leaves": 102,
+   "fill_leaves": 44,
+   "top_m": 3.101,
+   "bottom_m": 2.443
+  },
+  {
+   "mass": "mid_a",
+   "radius_m": 0.56,
+   "lobes": 7,
+   "leaves": 308,
+   "fill_leaves": 160,
+   "top_m": 3.316,
+   "bottom_m": 2.548
+  },
+  {
+   "mass": "mid_b",
+   "radius_m": 0.54,
+   "lobes": 7,
+   "leaves": 189,
+   "fill_leaves": 92,
+   "top_m": 3.445,
+   "bottom_m": 2.609
+  },
+  {
+   "mass": "mid_c",
+   "radius_m": 0.56,
+   "lobes": 7,
+   "leaves": 313,
+   "fill_leaves": 166,
+   "top_m": 3.33,
+   "bottom_m": 2.611
+  },
+  {
+   "mass": "mid_d",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 270,
+   "fill_leaves": 130,
+   "top_m": 3.48,
+   "bottom_m": 2.664
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.58,
+   "lobes": 8,
+   "leaves": 473,
+   "fill_leaves": 199,
+   "top_m": 3.807,
+   "bottom_m": 2.978
+  },
+  {
+   "mass": "heart_a",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 229,
+   "fill_leaves": 112,
+   "top_m": 2.862,
+   "bottom_m": 2.161
+  },
+  {
+   "mass": "heart_b",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 214,
+   "fill_leaves": 101,
+   "top_m": 2.792,
+   "bottom_m": 2.155
+  },
+  {
+   "mass": "heart_c",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 235,
+   "fill_leaves": 114,
+   "top_m": 2.846,
+   "bottom_m": 2.235
+  }
+ ],
+ "lobes": 105,
+ "limbs": 4,
+ "main_branches": 13,
+ "twigs": 26,
+ "roots": 7,
+ "trunk_tris": 7217,
+ "foliage_tris": 26054,
+ "triangles": 33271,
+ "bounds_min_m": [
+  -1.452,
+  -1.61,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.538,
+  1.465,
+  3.811
+ ],
+ "size_m": [
+  2.99,
+  3.075,
+  3.831
+ ],
+ "wood_collapse_ratio": 0.34,
+ "silhouette_only": false,
+ "fork_heights_m": [
+  1.5,
+  1.75
+ ],
+ "foot": {
+  "relax_rounds": 16,
+  "flute": 0.12,
+  "flare_m": 0.12,
+  "flare_top_m": 0.9,
+  "flare_power": 1.7
+ },
+ "fork_relax_rounds": 8,
+ "fork_inflate_m": 0.03,
+ "bark": {
+  "v_span_m": 5.6,
+  "u_repeats": 3,
+  "image": [
+   256,
+   1024
+  ],
+  "forks_m": [
+   1.764,
+   2.015
+  ],
+  "ground_m": 0.26,
+  "colours": {
+   "ridge": "A47648",
+   "base": "8E6238",
+   "groove": "6F4C2B",
+   "earth": "66552E"
+  },
+  "grain_against_op002": 0.52,
+  "longest_path_m": 3.732
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "1A3A1F"
+  ],
+  [
+   0.27,
+   "254F27"
+  ],
+  [
+   0.54,
+   "386924"
+  ],
+  [
+   0.76,
+   "55811F"
+  ],
+  [
+   0.88,
+   "83A127"
+  ],
+  [
+   0.95,
+   "A6BC34"
+  ],
+  [
+   1.0,
+   "BFD044"
+  ]
+ ],
+ "palette_rows_hex": [
+  [
+   "153019",
+   "18341B",
+   "1A381D",
+   "1C3C1E",
+   "1E4120",
+   "22461F",
+   "264B1F",
+   "2A501E",
+   "2E561E",
+   "345B1C",
+   "3C611B",
+   "43671A",
+   "52731C",
+   "67811F",
+   "819528",
+   "9DAB38"
+  ],
+  [
+   "17321A",
+   "19361C",
+   "1C3A1E",
+   "1E3F1F",
+   "204321",
+   "244920",
+   "284E20",
+   "2C541F",
+   "30591F",
+   "375F1D",
+   "3F661C",
+   "466C1B",
+   "56771D",
+   "6C8720",
+   "879B29",
+   "A4B23A"
+  ],
+  [
+   "19341B",
+   "1B381D",
+   "1D3D1F",
+   "204120",
+   "224622",
+   "264C22",
+   "2A5121",
+   "2F5720",
+   "335D20",
+   "3A631E",
+   "426A1D",
+   "4A701C",
+   "5B7C1E",
+   "718C21",
+   "8EA12B",
+   "ABB93C"
+  ],
+  [
+   "1A361C",
+   "1D3A1E",
+   "1F3F20",
+   "224421",
+   "244923",
+   "284F23",
+   "2D5422",
+   "315A21",
+   "356021",
+   "3D671F",
+   "456E1E",
+   "4D741D",
+   "5F811E",
+   "769123",
+   "94A82C",
+   "B2C03E"
+  ],
+  [
+   "1C381D",
+   "1E3C1F",
+   "214121",
+   "244622",
+   "264B24",
+   "2B5124",
+   "2F5823",
+   "345E22",
+   "386422",
+   "406B20",
+   "48721F",
+   "51791E",
+   "63861F",
+   "7B9724",
+   "9AAE2E",
+   "BAC740"
+  ],
+  [
+   "1D3A1E",
+   "203F20",
+   "234422",
+   "254924",
+   "284E25",
+   "2D5425",
+   "315B24",
+   "366123",
+   "3B6723",
+   "436F21",
+   "4C7620",
+   "547D1E",
+   "678A20",
+   "809C25",
+   "A0B42F",
+   "C1CE41"
+  ],
+  [
+   "1F3B1F",
+   "224121",
+   "254623",
+   "274B25",
+   "2A5127",
+   "2F5726",
+   "345E25",
+   "396424",
+   "3D6B24",
+   "467222",
+   "4F7A21",
+   "58811F",
+   "6B8F21",
+   "85A126",
+   "A6BA30",
+   "C8D543"
+  ],
+  [
+   "213D20",
+   "244322",
+   "264824",
+   "294E26",
+   "2C5328",
+   "315A27",
+   "366126",
+   "3B6826",
+   "406F25",
+   "497623",
+   "527E22",
+   "5B8620",
+   "6F9422",
+   "8BA727",
+   "ACC032",
+   "D0DC45"
+  ]
+ ],
+ "bark_mean_hex_8px_grid": "8E6339",
+ "look": {
+  "mid": 0.56,
+  "up": 0.48,
+  "down": 0.36,
+  "cluster": 0.4,
+  "puff": 0.36,
+  "face": 0.06,
+  "crest_pow": 1.1,
+  "side_gain": 0.0,
+  "tuck": 0.34,
+  "crown_rise": 0.16,
+  "normal_lobe": 0.7,
+  "normal_mass": 0.4,
+  "core_dark": 0.1
+ }
+}
