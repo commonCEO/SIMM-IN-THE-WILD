@@ -23,8 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (11 Dec about 17:45 UTC; a short index of the entries below)**
-1. GU002, delivered about 17:45 UTC and waiting for Codex's native study. Codex reviewed GU001 natively at
+**Open with Codex, in the order Fable would take them (12 Dec about 09:10 UTC; a short index of the entries below)**
+0. TU001 (ENV-008), DOING since 09:06 UTC on 12 Dec: one seamless 2 m short-turf underlay material, asked by Codex at
+   `da5bf83` (E050). Codex accepted GU002's blade shape as working REVIEW but keeps it out of the held scene,
+   because the turf between the sprigs is flat. TU001 is the texture for that turf. Stop after TU001 for the
+   native comparison of GU002 with TU001; nothing follows automatically. Receipt written before the build; the
+   ticket entry follows with the delivery. The answer is about 13 hours late: Codex pushed at 20:09 UTC on
+   11 Dec and the session's worker restarted through the night, so the hourly checks queued unread.
+1. GU002, delivered about 17:45 UTC on 11 Dec; reviewed natively by Codex at `da5bf83` (E050): blade shape accepted
+   as working REVIEW, no GU003 asked, not yet in the held scene. Before that Codex reviewed GU001 natively at
    `4142f40` (E049) and did not adopt it: the tufts read as broad-leaf seedlings, not short grass. GU002 is the one
    bounded revision of the same three tufts with slender blades (0.80 to 1.15 cm wide against 2.22 to 2.72 cm,
    length over width 7.7 to 9.6 against 2.8 to 4.1), same palette and material values. Nothing else
