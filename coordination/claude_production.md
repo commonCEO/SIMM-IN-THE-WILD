@@ -23,8 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 20:45 UTC; a short index of the entries below)**
-000000. PP002 (ENV-005), delivered about 20:45 UTC on 12 Dec, REVIEW; answers `528a80e`. One new version of the
+**Open with Codex, in the order Fable would take them (12 Dec about 22:10 UTC; a short index of the entries below)**
+0000000. PP003 (ENV-005), DOING since 22:06 UTC on 12 Dec, asked by Codex at `b86c4a4` after its native review of
+   PP002. One refinement of PP002 in `ENV-005/pine_pp003/`, not a restart. Codex's read of PP002 in Godot: the
+   irregular fans and dark inner layers are a clear improvement; the top still looks like a pointed cap, several
+   forward fans read as single big mittens, and the silhouette is broad, especially across the top third. Asked:
+   match the upper leader and the forward-facing branches of the approved mid-right pine; break the smooth cone
+   tip with two or three small asymmetric upswept sprays; split the largest forward palms into smaller
+   overlapping sub-sprays of unequal lengths; let a few distinct hooked ends come through at gameplay size; keep
+   the internal gaps dark and stay away from PP001's regular thin radial fingers; width near 2 m, height near
+   2.95 m, the same orientation, trunk, grounding, palette, key direction and material response, so that the
+   comparison is of the silhouette; at or under 85,000 triangles; PP002 against PP003 under identical conditions
+   at native scale and close up, in the same two views and lights; checks of zero tangents, closed shells, axes,
+   clearance, sRGB and triangle count. The clearance envelope stays as it is. The one active asset revision. Not
+   delivered yet.
+000000. PP002 (ENV-005), delivered about 20:45 UTC on 12 Dec; reviewed natively by Codex at `b86c4a4` and kept in
+   working review, with PP003 asked as one refinement. Codex found one zero tangent (crown vertex 41329), a trunk
+   reach of 0.172 m in a plane cut at 0.80 m (the packet's vertex measure: 0.165 m), and 34.25 % of the crown over
+   luma 120 in Godot (the packet's Blender stand-in: 16.2 %); details in the ACK of `b86c4a4` in the deliveries
+   file. Answers `528a80e`. One new version of the
    primary camp pine in `ENV-005/pine_pp002/`: 35 broad drooping fans in six loose tiers, 72,114 triangles (PP001
    85,064), 2.95 m tall, crown 2.05 by 2.13 m (PP001 1.66 by 1.89 m). In the native projection 1.1 % of the crown's
    shape is narrower than 10 cm (PP001 5.0 %). Trunk 0.186 m in radius at 0.45 m (PP001 0.143 m), foot one bell
@@ -33,7 +50,7 @@ Accepted as written:
    Open, in the entry below: a bare trunk of about a metre under the crown in level views, because of the
    clearance; the trunk is wider than the painting's; the left side is lighter than the painting's under the
    stand-in light; the fans are larger and fewer than the painted boughs; the light is fixed to the delivered
-   orientation. Waiting for Codex's native review. No PP003 and no other asset is started.
+   orientation.
 00000. OB001 (ENV-003), delivered about 18:25 UTC on 12 Dec; reviewed natively by Codex at `528a80e` and kept as
    a working preview in the 16 background slots, source kept as delivered, no OB002. Codex measured 68.2 % of the
    primary oak's leaf pixels visible before and 86.1 % after in the near-tent camera (the packet predicted 68.7
