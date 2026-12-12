@@ -1,0 +1,431 @@
+{
+ "asset": "ENV-008 TU001 short-turf underlay material",
+ "status": "REVIEW candidate. Blender checks only, not tested in Godot.",
+ "tile": {
+  "span_m": 2.0,
+  "size_px": 2048,
+  "texel_m": 0.0009765625,
+  "uv": "1 UV unit = 2.0 m on both axes. For a ground in Godot's world coordinates: uv = (world x, world z) / 2.0.",
+  "seamless": "all four maps wrap on both axes; wrap mode repeat",
+  "pivot_and_axes": "a material has no pivot. The blend's plane TU001_Tile_2m is centred on the origin, 2.0 m by 2.0 m, normal +Z in Blender (+Y in Godot), u along Blender +X, v along Blender +Y."
+ },
+ "material": {
+  "metallic": 0.0,
+  "specular": 0.5,
+  "roughness": "from the roughness map, factor 1.0",
+  "normal_strength": 1.0,
+  "emission": "none",
+  "alpha": "opaque; no map has an alpha channel",
+  "filtering": "meant for trilinear mipmaps with anisotropic filtering; not tested in the engine"
+ },
+ "maps": {
+  "base_color": {
+   "file": "tu001_basecolor.png",
+   "sha256": "f44c10ac245270b1828fb17e0cf3778ae34eb8b0cb94fd8618a4cb1a64d6130e",
+   "bytes": 5879787,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "sRGB",
+   "bits_per_channel": 8,
+   "channels": "RGB",
+   "mean_srgb_hex": "7A8641",
+   "mean_linear": [
+    0.19495849559897943,
+    0.2385592482816789,
+    0.05277282662813825
+   ],
+   "darkest_1_percent_mean_hex": "5D6F37",
+   "lightest_1_percent_mean_hex": "929C4C",
+   "note": "no directional light, cast shadow or emission is painted in; blade roots and the infill between clumps are a deeper olive than the tips, see the notes"
+  },
+  "normal": {
+   "file": "tu001_normal.png",
+   "sha256": "e2b44634a5a90f8c27e1d2182d456ef159aa5e52610a603ba35243ade6223bb1",
+   "bytes": 6536439,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 8,
+   "channels": "RGB = XYZ",
+   "space": "tangent",
+   "convention": "OpenGL: +X along u (image right), +Y along v (image up, green up), +Z out of the ground",
+   "flat_value": [
+    128,
+    128,
+    255
+   ],
+   "scale": "true to the height map in metres at a 2.0 m tile span, strength 1.0",
+   "angle_from_flat_deg": {
+    "p50": 4.961273320195801,
+    "p90": 10.608218171447168,
+    "p99": 15.867950022376125,
+    "max": 26.378472116153546
+   }
+  },
+  "roughness": {
+   "file": "tu001_roughness.png",
+   "sha256": "e61623da765a9bb5d2f977614ced0d9cbab9c880195ba3339c4f88a0f175b9cc",
+   "bytes": 1320534,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 8,
+   "channels": "one grey channel",
+   "min": 0.9176470588235294,
+   "mean": 0.9519320955463485,
+   "max": 0.9764705882352941
+  },
+  "height": {
+   "file": "tu001_height.png",
+   "sha256": "58aa393ac632e3c912ab2df21aeaa8fdde489d694aafafed01f6b1b9567e4ef8",
+   "bytes": 7419469,
+   "size_px": [
+    2048,
+    2048
+   ],
+   "colour_space": "linear (non-colour)",
+   "bits_per_channel": 16,
+   "channels": "one grey channel",
+   "use": "OPTIONAL source input. Not a runtime displacement map. The normal map was derived from it.",
+   "black_m": -0.0007524616843415647,
+   "white_m": 0.0019603510071121667,
+   "range_mm": 2.712812691453731,
+   "local_span_mm_in_9_by_9_texels": {
+    "p50": 0.6313959255778405,
+    "p90": 0.8354726261022456,
+    "p99": 0.9798993214632296,
+    "max": 1.2235495160446996
+   },
+   "slope_deg": {
+    "p50": 5.006756445155728,
+    "p90": 10.578139413170929,
+    "p99": 15.896154505128026,
+    "max": 26.548358149010195
+   }
+  }
+ },
+ "numbers": {
+  "relative_luma_contrast": {
+   "at_1_to_1": 0.14882059307718143,
+   "after_box_reduction": {
+    "2 by 2": 0.13488676029583815,
+    "4 by 4": 0.12182246711994912,
+    "8 by 8": 0.1102448358750531,
+    "16 by 16": 0.09670336463566387
+   },
+   "note": "an 8 by 8 reduction is 128 px per metre; the native camera at size 8 on 900 px is 112.5 px per metre, the approved reference about 212"
+  },
+  "share_of_luma_variance_by_step": {
+   "1 to 2 texels": 0.17849050766385405,
+   "2 to 4 texels": 0.15142630865933104,
+   "4 to 8 texels": 0.12131307356181653,
+   "8 to 16 texels": 0.12653231218719402,
+   "16 to 32 texels": 0.14996697331094977,
+   "32 to 64 texels": 0.14257364677959886,
+   "64 to 128 texels": 0.09316558489452301,
+   "128 texels and more": 0.036531592942732526
+  },
+  "blades": {
+   "passes": 1188,
+   "places": 1216512,
+   "drawn": 1051525,
+   "mean_drawn_area_texels": 10.260024770571313,
+   "drawn_area_in_tile_areas": 2.572219979017973,
+   "length_mm": {
+    "min": 2.6000030300812087,
+    "p5": 3.0802403888921583,
+    "median": 5.614631826956582,
+    "p95": 10.022633508746813,
+    "max": 12.0
+   },
+   "width_mm": {
+    "min": 1.5659847879723001,
+    "p5": 1.6,
+    "median": 2.0571443420330584,
+    "p95": 3.5643922029548816,
+    "max": 4.13697074028624
+   }
+  },
+  "coverage": {
+   "infill_visible_share": 0.12392157316207886,
+   "infill_more_than_half_visible": 0.09116697311401367,
+   "moss_zone_share": 0.12348794937133789,
+   "moss_dab_visible_share": 0.09041614830493927,
+   "weak_clump_share": 0.08359375,
+   "clumps": 6400
+  }
+ },
+ "editable_source": {
+  "generator": "scripts/build_tu001.py",
+  "seed": 83,
+  "run_with": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "pillow": "13.0.0"
+  },
+  "settings": "every palette colour, strength, shape and height parameter is in tu001_build_info.json",
+  "blend": {
+   "file": "tu001_turf.blend",
+   "sha256": "8cbb13aad2516b04944bd6a53b1952a3747e77da253df328ef095b75ed44423c",
+   "bytes": 94807,
+   "written_with_blender": "3.5.1",
+   "holds": "material TU001_Turf on the 2.0 m plane TU001_Tile_2m; the four maps linked by relative path; no light, camera, collider, script or animation",
+   "verified": "verify_tu001_blend.json: PASS",
+   "note": "a blend file is not byte-reproducible between saves; the four maps are (two builds gave the same bytes)"
+  }
+ },
+ "parts": {
+  "scripts": [
+   {
+    "file": "scripts/build_tu001.py",
+    "sha256": "a1f8896175c619c02a7ed1a314233bf6050847303bcb09dd037a2a567b5a1cf1",
+    "bytes": 23693
+   },
+   {
+    "file": "scripts/check_tu001.py",
+    "sha256": "b83c79f009a349436d27886cc45c06a3f1cba0220f37a6e2aa65760c6629f8e2",
+    "bytes": 12794
+   },
+   {
+    "file": "scripts/make_tu001_blend.py",
+    "sha256": "eef02b78e610b8616fdfdefab4302b6932f1ba6b3008e19b4d075ca617e88fdf",
+    "bytes": 3616
+   },
+   {
+    "file": "scripts/verify_tu001_blend.py",
+    "sha256": "5b8996ee8b2ececb74567893e2387db53e53604c4842e150856ee98f92dab9cb",
+    "bytes": 8906
+   },
+   {
+    "file": "scripts/render_tu001.py",
+    "sha256": "c3d668054426958c1c628ff565df84a4a9380861ca83e0ed1b63c49f09aad49d",
+    "bytes": 16489
+   },
+   {
+    "file": "scripts/tu001_sheet.py",
+    "sha256": "cad4582cfa6764a0e4a10e53903cee41fb0aabb68c921803f93a670ba07d5c12",
+    "bytes": 12136
+   },
+   {
+    "file": "scripts/turf_contrast.py",
+    "sha256": "e789e7f5be5187ad044d9edfbe35d0546c86c40ac18b28700df67dbcda2a8257",
+    "bytes": 4351
+   },
+   {
+    "file": "scripts/tu001_manifest.py",
+    "sha256": "dcfe2903302b150fb0881580253856a8d1491a33e8d8af222a9c3cd9280392b9",
+    "bytes": 9400
+   }
+  ],
+  "reports": [
+   {
+    "file": "tu001_build_info.json",
+    "sha256": "3d10d142cbf4de27770a22fa262274337687accc99f81a00821f539fba86e567",
+    "bytes": 3255
+   },
+   {
+    "file": "check_tu001.json",
+    "sha256": "813674e1823ad0dfdf6da7e800ffe7945efdf70cbdfd61fb1fd2e2a00ce75550",
+    "bytes": 8947
+   },
+   {
+    "file": "verify_tu001_blend.json",
+    "sha256": "8bb3e1e71b5913a10f317372a937cdd183aa1032e9a412d6c1e8c930872f91e6",
+    "bytes": 4552
+   },
+   {
+    "file": "tu001_frame_numbers.json",
+    "sha256": "05f218042063b9690c03970bf245b5302942cd86cee81ee65b4b0332c0a4479d",
+    "bytes": 3282
+   }
+  ],
+  "sheets": [
+   {
+    "file": "tu001_sheet_views.png",
+    "sha256": "ff53531cc8636a3a95044c1058fa45bf881f7d408d42c44f133d09618f8d1f21",
+    "bytes": 7910315,
+    "size_px": [
+     2230,
+     3607
+    ]
+   },
+   {
+    "file": "tu001_sheet_flat.png",
+    "sha256": "fae4c77b5737b8251e1aa1b18d385ea7b48104e2d337fc16420e0818f177b123",
+    "bytes": 4671814,
+    "size_px": [
+     2078,
+     2020
+    ]
+   },
+   {
+    "file": "tu001_sheet_maps.png",
+    "sha256": "b85d16ab50a61b315c77d565883adad289e322088aeed1d0af4485247d30aaef",
+    "bytes": 3108677,
+    "size_px": [
+     2098,
+     1653
+    ]
+   },
+   {
+    "file": "tu001_sheet_repeat.png",
+    "sha256": "f764407c3f0bc915f945972e05b8b9f62a71b4d6c787131aa32bd02ee9cf58c9",
+    "bytes": 2900459,
+    "size_px": [
+     2002,
+     2575
+    ]
+   }
+  ],
+  "check_renders": [
+   {
+    "file": "renders/tu001_flat_ref35_neutral.png",
+    "sha256": "0c1c1bd8afe762f057ace2b47a0af875a180984a7c91d61ca9a2e0e71f2d9b12",
+    "bytes": 3684525,
+    "size_px": [
+     2048,
+     1270
+    ]
+   },
+   {
+    "file": "renders/tu001_flat_ref35_warm.png",
+    "sha256": "aa07b19cd4e3a35a690f9ffb2d5399dc3a6495c84bf5490a319ddf074090be79",
+    "bytes": 3599691,
+    "size_px": [
+     2048,
+     1270
+    ]
+   },
+   {
+    "file": "renders/tu001_flat_low_neutral.png",
+    "sha256": "22e1c2d2ecaa800bc4148b5fd369998921851f270bde2a93c7bda862c090bd94",
+    "bytes": 2071047,
+    "size_px": [
+     1600,
+     900
+    ]
+   },
+   {
+    "file": "renders/tu001_flat_grazing.png",
+    "sha256": "fe0f947502bdf8927e6f13e6faf0841bd93d4968551d3a345825c2c7c96d94d8",
+    "bytes": 1628034,
+    "size_px": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "file": "renders/tu001_patch_ref35_neutral.png",
+    "sha256": "baa99355841bacaab0b18a8287bfdb0eb5ed5e1fd585fc7e4943eb08bdee262b",
+    "bytes": 1120598,
+    "size_px": [
+     1100,
+     700
+    ]
+   },
+   {
+    "file": "renders/plain_patch_ref35_neutral.png",
+    "sha256": "acf99681427e608076cf1727b4a71ccff5e16f0fa0597d699e1d5581c3ab5cec",
+    "bytes": 808221,
+    "size_px": [
+     1100,
+     700
+    ]
+   },
+   {
+    "file": "renders/tu001_patch_ref35_warm.png",
+    "sha256": "d2fd89e7111a3072d15ab2df43c35de7649b9cb5003476c56c81726625ee0ba8",
+    "bytes": 1097485,
+    "size_px": [
+     1100,
+     700
+    ]
+   },
+   {
+    "file": "renders/plain_patch_ref35_warm.png",
+    "sha256": "85b2a26297dd29b8ebe067a157e481414421c62751a9289ebca1344a897a4ba5",
+    "bytes": 784503,
+    "size_px": [
+     1100,
+     700
+    ]
+   },
+   {
+    "file": "renders/tu001_patch_ref35_neutral_x2.png",
+    "sha256": "bdd4662937aa72db585ad10c91e97f62f077b32f6d553e5b8d818b588f367815",
+    "bytes": 4414313,
+    "size_px": [
+     2200,
+     1400
+    ]
+   },
+   {
+    "file": "renders/tu001_patch_low_neutral.png",
+    "sha256": "6bb8b0873c26e5824bede21c65fd45832221baec2df74ac7117e866be98f5b7f",
+    "bytes": 748743,
+    "size_px": [
+     1100,
+     460
+    ]
+   },
+   {
+    "file": "renders/plain_patch_low_neutral.png",
+    "sha256": "699ca0f8a56db1e5ee12e8f79eb1da9793207d5fedbc0e8935233fa23e232e8d",
+    "bytes": 526372,
+    "size_px": [
+     1100,
+     460
+    ]
+   },
+   {
+    "file": "renders/tu001_native_neutral.png",
+    "sha256": "4ec68cfea8ef7d8b4655edc94bc45519506ea3a3fe1c380f4ce8e23a7ae5936e",
+    "bytes": 1882840,
+    "size_px": [
+     1440,
+     900
+    ]
+   },
+   {
+    "file": "renders/plain_native_neutral.png",
+    "sha256": "6acc1dff92615c7f2251770f737683de091d27202ba6b0c0c4b821a130dfffa3",
+    "bytes": 1247470,
+    "size_px": [
+     1440,
+     900
+    ]
+   },
+   {
+    "file": "renders/tu001_native_warm.png",
+    "sha256": "997c67a772a20a6a3d4b6fc762d878aa25c380768df1e5667843dd942e9d9447",
+    "bytes": 1832441,
+    "size_px": [
+     1440,
+     900
+    ]
+   }
+  ],
+  "render_data": [
+   {
+    "file": "renders/tu001_patch_layout.json",
+    "sha256": "f6fe58860f4f91afd57d63561e3e7d478a26981d2157264d39997e963dac0137",
+    "bytes": 24252
+   }
+  ],
+  "essential_frames": {
+   "reference_view_clay": "renders/tu001_flat_grazing.png (a flat material has no clay form; the grazing light shows the relief alone)",
+   "reference_view_colour": "renders/tu001_patch_ref35_neutral.png",
+   "alternate_view_clay": "tu001_sheet_maps.png (normal and height, the relief without colour)",
+   "alternate_view_colour": "renders/tu001_patch_low_neutral.png",
+   "comparison_sheet": "tu001_sheet_views.png"
+  }
+ },
+ "provenance": "Drawn by scripts/build_tu001.py from seeded random numbers. No pixel of the approved reference or of any other image was read, copied or projected. No generator service, no purchased or downloaded asset. The palette was picked by hand, starting from the guide value 7A8440 in the dispatch. Made for this project; no third-party licence applies.",
+ "check": "PASS"
+}

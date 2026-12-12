@@ -1,0 +1,312 @@
+{
+ "rules": {
+  "files": {
+   "pass": true,
+   "detail": {
+    "tu001_basecolor.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "sha256": "f44c10ac245270b1828fb17e0cf3778ae34eb8b0cb94fd8618a4cb1a64d6130e",
+     "matches_build_info": true
+    },
+    "tu001_normal.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "sha256": "e2b44634a5a90f8c27e1d2182d456ef159aa5e52610a603ba35243ade6223bb1",
+     "matches_build_info": true
+    },
+    "tu001_roughness.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "L",
+     "sha256": "e61623da765a9bb5d2f977614ced0d9cbab9c880195ba3339c4f88a0f175b9cc",
+     "matches_build_info": true
+    },
+    "tu001_height.png": {
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "I;16",
+     "sha256": "58aa393ac632e3c912ab2df21aeaa8fdde489d694aafafed01f6b1b9567e4ef8",
+     "matches_build_info": true
+    }
+   }
+  },
+  "seams": {
+   "pass": true,
+   "detail": {
+    "basecolor columns": {
+     "wrap_step": 3.4837239583333335,
+     "inside_median": 3.5945638020833335,
+     "inside_max": 4.125,
+     "share_of_inside_steps_below_wrap": 0.23497801660967269
+    },
+    "basecolor rows": {
+     "wrap_step": 3.8277994791666665,
+     "inside_median": 3.60888671875,
+     "inside_max": 4.067545572916667,
+     "share_of_inside_steps_below_wrap": 0.9433317049340498
+    },
+    "normal columns": {
+     "wrap_step": 4.12158203125,
+     "inside_median": 4.111002604166667,
+     "inside_max": 4.537109375,
+     "share_of_inside_steps_below_wrap": 0.5266243282852956
+    },
+    "normal rows": {
+     "wrap_step": 4.074055989583333,
+     "inside_median": 4.125,
+     "inside_max": 4.56298828125,
+     "share_of_inside_steps_below_wrap": 0.33952125061064975
+    },
+    "roughness columns": {
+     "wrap_step": 0.95263671875,
+     "inside_median": 0.95263671875,
+     "inside_max": 1.07177734375,
+     "share_of_inside_steps_below_wrap": 0.49926722032242304
+    },
+    "roughness rows": {
+     "wrap_step": 0.97802734375,
+     "inside_median": 0.955078125,
+     "inside_max": 1.06494140625,
+     "share_of_inside_steps_below_wrap": 0.7489008304836345
+    },
+    "height columns": {
+     "wrap_step": 1770.6328125,
+     "inside_median": 1706.9619140625,
+     "inside_max": 1969.57958984375,
+     "share_of_inside_steps_below_wrap": 0.8055691255495847
+    },
+    "height rows": {
+     "wrap_step": 1763.9658203125,
+     "inside_median": 1712.427734375,
+     "inside_max": 1932.375,
+     "share_of_inside_steps_below_wrap": 0.7738153395212506
+    }
+   }
+  },
+  "bands": {
+   "pass": true,
+   "detail": {
+    "basecolor columns": {
+     "first_band_sigmas": 1.082736407034223,
+     "last_band_sigmas": 1.0175646112901309,
+     "largest_of_all_bands_sigmas": 2.554404674304494
+    },
+    "basecolor rows": {
+     "first_band_sigmas": -0.5732905583029937,
+     "last_band_sigmas": -0.049739691659227266,
+     "largest_of_all_bands_sigmas": 2.4424487175635767
+    },
+    "normal columns": {
+     "first_band_sigmas": 0.5179715608257474,
+     "last_band_sigmas": 1.1199561089704408,
+     "largest_of_all_bands_sigmas": 2.690409395956104
+    },
+    "normal rows": {
+     "first_band_sigmas": 1.036432340907686,
+     "last_band_sigmas": -0.6779197969744855,
+     "largest_of_all_bands_sigmas": 2.5239169387040965
+    },
+    "roughness columns": {
+     "first_band_sigmas": -0.8025686916078597,
+     "last_band_sigmas": -1.0263012542022267,
+     "largest_of_all_bands_sigmas": 3.0920506643572603
+    },
+    "roughness rows": {
+     "first_band_sigmas": 0.7041101054694047,
+     "last_band_sigmas": 0.09876715817376736,
+     "largest_of_all_bands_sigmas": 2.8390535613132775
+    },
+    "height columns": {
+     "first_band_sigmas": 0.40973668087985293,
+     "last_band_sigmas": 0.7546610286892415,
+     "largest_of_all_bands_sigmas": 2.3061853517310786
+    },
+    "height rows": {
+     "first_band_sigmas": 0.18065664272248066,
+     "last_band_sigmas": 0.19313200701146616,
+     "largest_of_all_bands_sigmas": 2.4822785517716754
+    }
+   }
+  },
+  "normal": {
+   "pass": true,
+   "detail": {
+    "length_min": 0.9946492758018444,
+    "length_max": 1.0053528400262595,
+    "z_min": 0.8980392156862744,
+    "mean_x_minus_127.5_levels": -0.0005135536193847656,
+    "mean_y_minus_127.5_levels": -5.2928924560546875e-05,
+    "rebuilt_from_height_opengl_max_level_difference": 1.0,
+    "rebuilt_from_height_opengl_texels_off_by_1": 8020,
+    "rebuilt_with_y_flipped_max_level_difference": 99.0,
+    "rebuilt_with_y_flipped_texels_off_by_more_than_1": 3826251,
+    "angle_from_flat_deg": {
+     "p50": 4.961273320195801,
+     "p90": 10.608218171447168,
+     "p99": 15.867950022376125,
+     "max": 26.378472116153546
+    }
+   }
+  },
+  "relief": {
+   "pass": true,
+   "detail": {
+    "slope_deg": {
+     "p50": 5.006756445155728,
+     "p90": 10.578139413170929,
+     "p99": 15.896154505128026,
+     "max": 26.548358149010195
+    },
+    "height_span_mm_in_9_by_9_texels": {
+     "p50": 0.6313959255778405,
+     "p90": 0.8354726261022456,
+     "p99": 0.9798993214632296,
+     "max": 1.2235495160446996
+    },
+    "height_range_mm": 2.712812691453731
+   }
+  },
+  "roughness": {
+   "pass": true,
+   "detail": {
+    "min": 0.9176470588235294,
+    "mean": 0.9519320955463485,
+    "max": 0.9764705882352941,
+    "p5": 0.9372549019607843,
+    "p95": 0.9647058823529412
+   }
+  },
+  "base": {
+   "pass": true,
+   "detail": {
+    "mean_srgb_hex": "7A8641",
+    "mean_linear": [
+     0.19495849559897943,
+     0.2385592482816789,
+     0.05277282662813825
+    ],
+    "darkest_1_percent_mean_hex": "5D6F37",
+    "lightest_1_percent_mean_hex": "929C4C",
+    "linear_luma": {
+     "min": 0.10939269713139996,
+     "p1": 0.1452867441701874,
+     "p5": 0.16316445760859788,
+     "p50": 0.21569423425748885,
+     "p95": 0.26953106588310605,
+     "p99": 0.29153929182028704,
+     "max": 0.3717607432901325
+    },
+    "relative_luma_contrast_std_over_mean": 0.14882059307718143,
+    "saturation": {
+     "p5": 0.5040650406504065,
+     "p50": 0.515625,
+     "p95": 0.523076923076923,
+     "max": 0.5370370370370371
+    },
+    "hue_deg": {
+     "min": 60.0,
+     "p5": 65.75342465753424,
+     "p50": 70.15384615384616,
+     "p95": 78.09523809523809,
+     "max": 81.50943396226413
+    },
+    "blue_is_the_smallest_channel_everywhere": true,
+    "correlation_of_luma_with_dh_du": 0.0004130458460388744,
+    "correlation_of_luma_with_dh_dv": 0.001306112461850518,
+    "correlation_of_luma_with_height": 0.4871728760813513,
+    "note": "luma follows the height because higher blade parts carry the lighter pigment; it does not follow the slope's direction, which is what a painted light would do"
+   }
+  },
+  "direction": {
+   "pass": true,
+   "detail": {
+    "coherence_of_the_whole_tile": 0.002959500272142313,
+    "coherence_of_25_cm_blocks": {
+     "min": 0.0035993973827427184,
+     "p50": 0.02024699793559067,
+     "p90": 0.042529925405501386,
+     "max": 0.06300360832057199
+    },
+    "scale": "0 = no preferred direction, 1 = every gradient along one line"
+   }
+  },
+  "lattice": {
+   "pass": true,
+   "detail": {
+    "strongest_frequencies": [
+     {
+      "times_the_median_of_its_ring": 21.473525602699763,
+      "cycles_per_tile": 384,
+      "kx": 187,
+      "ky": 335,
+      "wavelength_texels": 5.333333333333333
+     },
+     {
+      "times_the_median_of_its_ring": 18.61541171770815,
+      "cycles_per_tile": 416,
+      "kx": -413,
+      "ky": 46,
+      "wavelength_texels": 4.923076923076923
+     },
+     {
+      "times_the_median_of_its_ring": 18.074422447875968,
+      "cycles_per_tile": 428,
+      "kx": 428,
+      "ky": -7,
+      "wavelength_texels": 4.785046728971962
+     },
+     {
+      "times_the_median_of_its_ring": 16.48755806524429,
+      "cycles_per_tile": 421,
+      "kx": -281,
+      "ky": 314,
+      "wavelength_texels": 4.864608076009501
+     },
+     {
+      "times_the_median_of_its_ring": 16.47934705127978,
+      "cycles_per_tile": 380,
+      "kx": 10,
+      "ky": -380,
+      "wavelength_texels": 5.389473684210526
+     }
+    ],
+    "rings_tested": 509
+   }
+  },
+  "scales": {
+   "pass": true,
+   "detail": {
+    "share_of_luma_variance_by_step": {
+     "1 to 2 texels": 0.17849050766385405,
+     "2 to 4 texels": 0.15142630865933104,
+     "4 to 8 texels": 0.12131307356181653,
+     "8 to 16 texels": 0.12653231218719402,
+     "16 to 32 texels": 0.14996697331094977,
+     "32 to 64 texels": 0.14257364677959886,
+     "64 to 128 texels": 0.09316558489452301,
+     "128 texels and more": 0.036531592942732526
+    },
+    "relative_luma_contrast_at_1_to_1": 0.14882059307718143,
+    "relative_luma_contrast_after_box_reduction": {
+     "2 by 2": 0.13488676029583815,
+     "4 by 4": 0.12182246711994912,
+     "8 by 8": 0.1102448358750531,
+     "16 by 16": 0.09670336463566387
+    },
+    "note": "an 8 by 8 reduction is 128 px per metre; the native camera at size 8 on 900 px is 112.5 px per metre, the approved reference about 212"
+   }
+  }
+ },
+ "result": "PASS"
+}

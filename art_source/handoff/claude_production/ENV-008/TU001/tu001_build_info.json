@@ -1,0 +1,162 @@
+{
+ "name": "TU001 short-turf underlay",
+ "size_px": 2048,
+ "tile_span_m": 2.0,
+ "texel_m": 0.0009765625,
+ "seed": 83,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pillow": "13.0.0",
+ "files": {
+  "tu001_basecolor.png": {
+   "sha256": "f44c10ac245270b1828fb17e0cf3778ae34eb8b0cb94fd8618a4cb1a64d6130e",
+   "bytes": 5879787,
+   "mode": "RGB"
+  },
+  "tu001_normal.png": {
+   "sha256": "e2b44634a5a90f8c27e1d2182d456ef159aa5e52610a603ba35243ade6223bb1",
+   "bytes": 6536439,
+   "mode": "RGB"
+  },
+  "tu001_roughness.png": {
+   "sha256": "e61623da765a9bb5d2f977614ced0d9cbab9c880195ba3339c4f88a0f175b9cc",
+   "bytes": 1320534,
+   "mode": "L"
+  },
+  "tu001_height.png": {
+   "sha256": "58aa393ac632e3c912ab2df21aeaa8fdde489d694aafafed01f6b1b9567e4ef8",
+   "bytes": 7419469,
+   "mode": "I;16"
+  }
+ },
+ "height_m": {
+  "black": -0.0007524616843415647,
+  "white": 0.0019603510071121667,
+  "range_mm": 2.712812691453731
+ },
+ "local_height_span_mm_in_9_by_9_texels": {
+  "median": 0.6314135995947172,
+  "p90": 0.8354786151140086,
+  "p99": 0.9799080605524412,
+  "max": 1.2235483724011709
+ },
+ "slope_deg": {
+  "median": 5.006745519985179,
+  "p90": 10.578201891156258,
+  "p99": 15.896045844662138,
+  "max": 26.548474592556786
+ },
+ "blades": {
+  "passes": 1188,
+  "places": 1216512,
+  "drawn": 1051525,
+  "mean_drawn_area_texels": 10.260024770571313,
+  "drawn_area_in_tile_areas": 2.572219979017973,
+  "length_mm": {
+   "min": 2.6000030300812087,
+   "p5": 3.0802403888921583,
+   "median": 5.614631826956582,
+   "p95": 10.022633508746813,
+   "max": 12.0
+  },
+  "width_mm": {
+   "min": 1.5659847879723001,
+   "p5": 1.6,
+   "median": 2.0571443420330584,
+   "p95": 3.5643922029548816,
+   "max": 4.13697074028624
+  }
+ },
+ "coverage": {
+  "infill_visible_share": 0.12392157316207886,
+  "infill_more_than_half_visible": 0.09116697311401367,
+  "moss_zone_share": 0.12348794937133789,
+  "moss_dab_visible_share": 0.09041614830493927,
+  "weak_clump_share": 0.08359375,
+  "clumps": 6400
+ },
+ "roughness": {
+  "min": 0.9191331163231338,
+  "mean": 0.9519281346369297,
+  "max": 0.9755451077927391
+ },
+ "palette_srgb": {
+  "BODY": "848E44",
+  "WARM": "8A8C43",
+  "COOL": "71843F",
+  "DEEP": "596D38",
+  "MOSS": "6C803E",
+  "TIP": "A3A052"
+ },
+ "strengths": {
+  "K_DRIFT_VALUE": 0.022,
+  "K_PATCH_VALUE": 0.065,
+  "K_GROUP_VALUE": 0.055,
+  "K_DRIFT_HUE": 0.3,
+  "K_GROUP_HUE": 0.55,
+  "K_CLUMP_VALUE": 0.04,
+  "K_WEDGE": 0.05,
+  "K_BLADE_VALUE": 0.03,
+  "K_ROOT": 0.45,
+  "K_LAYER": 0.25,
+  "K_TIP": 0.6,
+  "K_MOSS": 0.6,
+  "K_INFILL_MOTTLE": 0.05
+ },
+ "shapes": {
+  "CLUMPS_PER_SIDE": 80,
+  "LEN_MM": [
+   3.0,
+   12.0
+  ],
+  "WIDTH_MM": [
+   1.6,
+   3.8
+  ],
+  "ASPECT": [
+   0.24,
+   0.42
+  ],
+  "MOSS_LEN_MM": [
+   2.6,
+   4.6
+  ],
+  "MOSS_ASPECT": [
+   0.6,
+   0.9
+  ],
+  "SPREAD": 0.45,
+  "CLUMP_TURN_DEG": 50.0,
+  "FAN": 0.3,
+  "WEDGE_LAYER": 0.18,
+  "COVER": 2.9,
+  "THIN_EDGE": 0.55,
+  "WEAK_SHARE": 0.3,
+  "WEAK_VIGOUR": [
+   0.25,
+   0.55
+  ]
+ },
+ "heights_m": {
+  "H_DRIFT": 0.00025,
+  "H_CUSHION": 0.00025,
+  "H_LAYER": 0.0006,
+  "H_BLADE": [
+   0.0002,
+   0.0005
+  ],
+  "H_INFILL": 4e-05,
+  "DEPTH_SOFT": 5e-05,
+  "SMOOTH_PX": 0.75
+ },
+ "roughness_terms": {
+  "R_BASE": 0.955,
+  "R_TOP": -0.04,
+  "R_INFILL": 0.02,
+  "R_MOSS": 0.012,
+  "R_RANGE": [
+   0.9,
+   0.99
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "scale": "212 px per metre, 35.7 degrees down; 1 px = 4.7 mm across the view",
+ "bands_sigma_px": {
+  "fine": [
+   0.7,
+   2
+  ],
+  "mid": [
+   2,
+   6
+  ],
+  "broad": [
+   6,
+   18
+  ]
+ },
+ "note": "guide numbers, not a parity score; the reference's boxes hold its painted light and soft focus",
+ "boxes": {
+  "reference lawn A": {
+   "box": [
+    850,
+    940,
+    950,
+    1005
+   ],
+   "size_px": [
+    100,
+    65
+   ],
+   "median_srgb_hex": "C1B34B",
+   "mean_linear_luma": 0.4286,
+   "fine_percent": 3.38,
+   "mid_percent": 6.86,
+   "broad_percent": 9.36
+  },
+  "reference lawn B": {
+   "box": [
+    945,
+    1000,
+    1025,
+    1070
+   ],
+   "size_px": [
+    80,
+    70
+   ],
+   "median_srgb_hex": "BDB547",
+   "mean_linear_luma": 0.4374,
+   "fine_percent": 2.55,
+   "mid_percent": 5.28,
+   "broad_percent": 7.53
+  },
+  "reference lawn C": {
+   "box": [
+    1380,
+    770,
+    1470,
+    850
+   ],
+   "size_px": [
+    90,
+    80
+   ],
+   "median_srgb_hex": "A3A246",
+   "mean_linear_luma": 0.3523,
+   "fine_percent": 5.02,
+   "mid_percent": 7.92,
+   "broad_percent": 13.95
+  },
+  "reference lawn D": {
+   "box": [
+    1540,
+    630,
+    1630,
+    690
+   ],
+   "size_px": [
+    90,
+    60
+   ],
+   "median_srgb_hex": "A19B42",
+   "mean_linear_luma": 0.3035,
+   "fine_percent": 4.59,
+   "mid_percent": 8.13,
+   "broad_percent": 13.02
+  },
+  "TU001 alone, neutral": {
+   "box": [
+    1100,
+    150,
+    1640,
+    490
+   ],
+   "size_px": [
+    540,
+    340
+   ],
+   "median_srgb_hex": "8B9753",
+   "mean_linear_luma": 0.2837,
+   "fine_percent": 3.99,
+   "mid_percent": 4.36,
+   "broad_percent": 2.46,
+   "frame": "renders/tu001_flat_ref35_neutral.png"
+  },
+  "TU001 alone, approximate warm": {
+   "box": [
+    1100,
+    150,
+    1640,
+    490
+   ],
+   "size_px": [
+    540,
+    340
+   ],
+   "median_srgb_hex": "83843C",
+   "mean_linear_luma": 0.2168,
+   "fine_percent": 4.07,
+   "mid_percent": 4.42,
+   "broad_percent": 2.5,
+   "frame": "renders/tu001_flat_ref35_warm.png"
+  },
+  "GU002 on TU001, neutral": {
+   "box": [
+    400,
+    290,
+    660,
+    440
+   ],
+   "size_px": [
+    260,
+    150
+   ],
+   "median_srgb_hex": "879350",
+   "mean_linear_luma": 0.2565,
+   "fine_percent": 5.96,
+   "mid_percent": 5.9,
+   "broad_percent": 6.18,
+   "frame": "renders/tu001_patch_ref35_neutral.png"
+  },
+  "GU002 on plain floor, neutral": {
+   "box": [
+    400,
+    290,
+    660,
+    440
+   ],
+   "size_px": [
+    260,
+    150
+   ],
+   "median_srgb_hex": "899551",
+   "mean_linear_luma": 0.258,
+   "fine_percent": 4.62,
+   "mid_percent": 4.37,
+   "broad_percent": 5.44,
+   "frame": "renders/plain_patch_ref35_neutral.png"
+  },
+  "GU002 on TU001, approximate warm": {
+   "box": [
+    400,
+    290,
+    660,
+    440
+   ],
+   "size_px": [
+    260,
+    150
+   ],
+   "median_srgb_hex": "82833A",
+   "mean_linear_luma": 0.1994,
+   "fine_percent": 6.65,
+   "mid_percent": 7.85,
+   "broad_percent": 11.32,
+   "frame": "renders/tu001_patch_ref35_warm.png"
+  },
+  "GU002 on plain floor, approximate warm": {
+   "box": [
+    400,
+    290,
+    660,
+    440
+   ],
+   "size_px": [
+    260,
+    150
+   ],
+   "median_srgb_hex": "83843B",
+   "mean_linear_luma": 0.2002,
+   "fine_percent": 5.39,
+   "mid_percent": 6.8,
+   "broad_percent": 10.84,
+   "frame": "renders/plain_patch_ref35_warm.png"
+  }
+ }
+}

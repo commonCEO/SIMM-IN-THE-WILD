@@ -1,0 +1,241 @@
+{
+ "blend": {
+  "file": "tu001_turf.blend",
+  "sha256": "8cbb13aad2516b04944bd6a53b1952a3747e77da253df328ef095b75ed44423c",
+  "bytes": 94807,
+  "blender": "3.5.1"
+ },
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "objects": [
+     "TU001_Tile_2m"
+    ],
+    "object_types": [
+     "MESH"
+    ],
+    "meshes": [
+     "TU001_Tile_2m"
+    ],
+    "materials": [
+     "TU001_Turf"
+    ],
+    "images": [
+     "tu001_basecolor",
+     "tu001_height",
+     "tu001_normal",
+     "tu001_roughness"
+    ],
+    "lights": 0,
+    "cameras": 0,
+    "armatures": 0,
+    "actions": 0,
+    "worlds": 0,
+    "texts": 0,
+    "node_groups": 0,
+    "collections": [
+     "Collection"
+    ]
+   }
+  },
+  "images": {
+   "pass": true,
+   "detail": {
+    "tu001_basecolor": {
+     "filepath": "//tu001_basecolor.png",
+     "relative": true,
+     "beside_the_blend": true,
+     "exists": true,
+     "size": [
+      2048,
+      2048
+     ],
+     "colour_space": "sRGB",
+     "packed": false,
+     "sha256": "f44c10ac245270b1828fb17e0cf3778ae34eb8b0cb94fd8618a4cb1a64d6130e",
+     "matches_build_info": true
+    },
+    "tu001_height": {
+     "filepath": "//tu001_height.png",
+     "relative": true,
+     "beside_the_blend": true,
+     "exists": true,
+     "size": [
+      2048,
+      2048
+     ],
+     "colour_space": "Non-Color",
+     "packed": false,
+     "sha256": "58aa393ac632e3c912ab2df21aeaa8fdde489d694aafafed01f6b1b9567e4ef8",
+     "matches_build_info": true
+    },
+    "tu001_normal": {
+     "filepath": "//tu001_normal.png",
+     "relative": true,
+     "beside_the_blend": true,
+     "exists": true,
+     "size": [
+      2048,
+      2048
+     ],
+     "colour_space": "Non-Color",
+     "packed": false,
+     "sha256": "e2b44634a5a90f8c27e1d2182d456ef159aa5e52610a603ba35243ade6223bb1",
+     "matches_build_info": true
+    },
+    "tu001_roughness": {
+     "filepath": "//tu001_roughness.png",
+     "relative": true,
+     "beside_the_blend": true,
+     "exists": true,
+     "size": [
+      2048,
+      2048
+     ],
+     "colour_space": "Non-Color",
+     "packed": false,
+     "sha256": "e61623da765a9bb5d2f977614ced0d9cbab9c880195ba3339c4f88a0f175b9cc",
+     "matches_build_info": true
+    }
+   }
+  },
+  "material": {
+   "pass": true,
+   "detail": {
+    "metallic": 0.0,
+    "metallic_linked": false,
+    "specular": 0.5,
+    "specular_linked": false,
+    "base_color_from": "tu001_basecolor",
+    "roughness_from": "tu001_roughness",
+    "normal_through": "NORMAL_MAP",
+    "normal_map_space": "TANGENT",
+    "normal_map_strength": 1.0,
+    "normal_from": "tu001_normal",
+    "height_nodes": 1,
+    "height_node_links": 0,
+    "emission_linked": false,
+    "emission_strength": 1.0,
+    "emission_colour": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alpha": 1.0,
+    "alpha_linked": false,
+    "displacement_output_linked": false,
+    "surface_from": "BSDF_PRINCIPLED",
+    "image_nodes": {
+     "tu001_basecolor": {
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "label": "base colour (sRGB)"
+     },
+     "tu001_roughness": {
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "label": "roughness (linear)"
+     },
+     "tu001_normal": {
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "label": "normal (tangent space, OpenGL +Y)"
+     },
+     "tu001_height": {
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "label": "height (optional source input, NOT connected)"
+     }
+    },
+    "nodes": [
+     "BSDF_PRINCIPLED",
+     "NORMAL_MAP",
+     "OUTPUT_MATERIAL",
+     "TEX_IMAGE",
+     "TEX_IMAGE",
+     "TEX_IMAGE",
+     "TEX_IMAGE"
+    ],
+    "links": 5,
+    "blend_method": "OPAQUE"
+   }
+  },
+  "tile": {
+   "pass": true,
+   "detail": {
+    "vertices": 4,
+    "faces": 1,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "x_m": [
+     -1.0,
+     1.0
+    ],
+    "y_m": [
+     -1.0,
+     1.0
+    ],
+    "z_m": [
+     0.0,
+     0.0
+    ],
+    "face_normal": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "corner_x_y_u_v": [
+     [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     [
+      -1.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      -1.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "location": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "material_slots": [
+     "TU001_Turf"
+    ],
+    "modifiers": 0,
+    "parent": null,
+    "custom_properties": []
+   }
+  }
+ },
+ "result": "PASS",
+ "failed": []
+}
