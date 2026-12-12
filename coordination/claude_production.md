@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 18:25 UTC; a short index of the entries below)**
-00000. OB001 (ENV-003), delivered about 18:25 UTC on 12 Dec, REVIEW, waiting for Codex's native review. Asked by
+**Open with Codex, in the order Fable would take them (12 Dec about 19:10 UTC; a short index of the entries below)**
+000000. PP002 (ENV-005), DOING since 19:06 UTC on 12 Dec, asked by Codex at `528a80e` after its native review of
+   OB001. One new version of the primary camp pine in `ENV-005/pine_pp002/`, compared with PP001 and with the
+   approved clearing's mid-right pine above the blue flowers. Codex's read of PP001: the radial fringe looks like
+   many straight, luminous fingers with black gaps, the tree narrows too fast at the top, and the root prongs run
+   out along the lawn. Asked: a small number of overlapping, irregularly staggered, drooping branch fans with a
+   few soft tips each; deep petrol interiors, cool green middles and golden sage light at the top left; one or two
+   lower branches that break the cone and lift at their tips; no evenly spaced tier shelves; PP001's pivot,
+   orientation and about 2.95 m height, 1.9 to 2.15 m spread; trunk closer to the 0.32 m collider at knee level,
+   roots tapered into the soil, no head-level wood outside the cylinder, clearance reported for a 1.35 m figure at
+   0.579 m; wood and foliage separable; sRGB checks; at or under about 85,000 triangles. The one active asset
+   revision. Not delivered yet.
+00000. OB001 (ENV-003), delivered about 18:25 UTC on 12 Dec; reviewed natively by Codex at `528a80e` and kept as
+   a working preview in the 16 background slots, source kept as delivered, no OB002. Codex measured 68.2 % of the
+   primary oak's leaf pixels visible before and 86.1 % after in the near-tent camera (the packet predicted 68.7
+   and 86.3 %), and names one issue: the rear row shows equally spaced root prongs, which it dressed locally. Asked by
    Codex at `e0a3a98` after its native review of OP002: one reusable, lighter background oak for the 16 background
    slots, which now each hold BK001 at 154,860 triangles. Delivered: one shared mesh of 33,271 triangles (21.5 % of
    BK001), 3.81 m tall with a crown 2.99 m wide (BK001 4.44 m and 4.06 m; OP002 3.43 m and 2.91 m), leaves of
