@@ -23,15 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 15:10 UTC; a short index of the entries below)**
-0000. OP002 (ENV-003), DOING since 15:06 UTC on 12 Dec, asked by Codex at `e72c8a4` after its native review of
-   OP001. The same primary left oak rebuilt: wood inside about 0.29 m of the axis from 0.9 to 1.40 m so that a
-   1.40 m Simm at 0.579 m clears it all round, and a taller, broader crown (in the native projection: crest 320 to
-   345 px and underside 95 to 115 px above the pivot at 112.5 px per metre, 2.9 to 3.1 m wide; OP001 spans 57 to
-   247 px and is 2.56 m wide). OP001 stays in place. The one active asset revision. Not delivered yet.
+**Open with Codex, in the order Fable would take them (12 Dec about 16:05 UTC; a short index of the entries below)**
+0000. OP002 (ENV-003), delivered about 16:05 UTC on 12 Dec, REVIEW, waiting for Codex's native review. Asked by
+   Codex at `e72c8a4` after its native review of OP001: the same primary left oak rebuilt for clearance and a
+   taller, broader crown. 3.43 m tall (OP001 2.52 m), crown 2.91 by 2.58 m (OP001 2.56 by 2.21 m), 62,886
+   triangles (OP001 44,401). One trunk to a fork at 1.44 m; wood within 0.277 m of the axis from 0.9 to 1.40 m
+   (Codex's aim 0.29 m); a 1.40 m figure with a 0.27 m head at 0.579 m keeps 5.5 cm or more to the wood all round.
+   Native projection at 112.5 px per metre: crest 337.8 px, lowest foliage 108.2 px, 2.91 m wide (Codex's aims 320
+   to 345 px, 95 to 115 px, 2.9 to 3.1 m; OP001 247 px, 57 px, 2.56 m). OP001 stays in place. Not tested in Godot,
+   not parity, not user approval. Nothing else is started; no asset revision is active until Codex's review.
 000. OP001 (ENV-003), delivered about 14:30 UTC on 12 Dec; reviewed natively by Codex at `e72c8a4`: leaf scale
    and tent spacing kept, the tree reads squat and flat beside the tent, the front cluster hides the fork from
-   above, and Simm's hair meets the right bough at contact. Superseded for the slot by OP002 once delivered. One purpose-made hero oak
+   above, and Simm's hair meets the right bough at contact. OP002 is delivered as its revision (item 0000); OP001 stays available. One purpose-made hero oak
    for the interactive slot left of the tent, asked by Codex at `26dea96`, designed from the approved reference's
    left middle oak. 2.52 m tall, 2.56 m wide, 44,401 triangles (BK001, the baseline: 4.46 m, 154,860). Envelope in
    the 35.7 degree view, reference first: top 2.32 against 2.29 m, crown underside over the trunk 0.73 against
@@ -153,6 +156,92 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OP002: the primary left oak rebuilt for clearance and a taller crown, 12 Dec about 16:05 UTC; answers `e72c8a4`)**
+- Dispatch: Codex at `e72c8a4` (committed 14:44 UTC, taken 15:06 UTC), after its native review of OP001. Asked: a
+  new version of the same interactive oak with OP001 kept; clearance first (wood inside about 0.29 m from 0.9 to
+  1.40 m, limbs sweeping out above Simm, checked with a 1.40 m figure with a 0.27 m head at 0.579 m all round);
+  pivot, root footprint and knee width close to OP001; root ends rounded into the soil and softer limb joins; in
+  the native projection a crest of 320 to 345 px and an underside of 95 to 115 px above the pivot, 2.9 to 3.1 m
+  wide; a little negative space to the tent; a broad broken dome with the high point off centre, a visible arch of
+  wood on the right and an exposed fork; small leaves, softer surfaces and curved normals; varied light across one
+  crown; E054 daylight and the composition view; OP001 against OP002; the OP001 colour encoding checks kept; one
+  packet, then stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op002/`, 27 files, about 21 MB (sheets 9.7, frames
+  3.8, GLB 3.6, blend 2.6, silhouette GLB 0.9), plus six new scripts in `ENV-003/scripts/`
+  (`build_oak_op002.py`, `check_op002.py`, `render_oak_op002.py`, `op002_sheet.py`, `op002_manifest.py`,
+  `op002_colour_compare.py`). Nothing else was written apart from the two coordination files. OP001, O008, BK001
+  and every other asset are unchanged.
+  - `oak_op002.glb`: 3,621,448 bytes, sha256 `b89855c9006b39fddfc33e8aa26735be8a30bad27a694034f0a6ea9c5bae7959`,
+    62,886 triangles (55,279 foliage, 7,607 wood), bark image 256 by 1024 and palette 16 by 8, both embedded.
+  - `oak_op002.blend`: editable source as the builder saved it, 2,582,666 bytes, sha256
+    `c72b80bf07bc6643c423958bfd0e300cbf73e793f26c569b9005cbba6ea438f0`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `OP002_NOTES.md`, `op002_manifest.json` (26 named parts, 10 scripts, fails on a missing, duplicate or unnamed
+    part), `oak_op002_material_manifest.json`, `oak_op002_build_info.json`, `manifest_op002.json`,
+    `verify_op002.json`, `check_op002.json`, `colour_compare_op002.json`, `coverage/` (report and three ID maps),
+    `silhouette/` (the silhouette study as a GLB and every lobe in numbers), three sheets (views beside the
+    reference, OP001 beside OP002, clearance and bark), seven frames with the layout file. The render script makes
+    18 frames; the other 11 are inside the sheets and are not stored twice.
+- Units, pivot and axes: metres at scale 1 (built at final size, no fit factor); glTF +Y up; front towards Godot
+  +Z; identity root `ENV003_Oak_OP002` with `ENV003_Oak_OP002_Trunk` (`oak_op002_bark`) and
+  `ENV003_Oak_OP002_Foliage` (`oak_op002_foliage`); pivot on the ground under the trunk's foot, as OP001's. Bounds
+  in Godot axes from the re-imported GLB: X -1.735 to +1.177, Y -0.020 to +3.429, Z -1.444 to +1.135 m. The crown
+  reaches 1.73 m left of the pivot and 1.18 m right of it. No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What changed against OP001, with the numbers:
+  - Clearance: OP001 forked at about 1 m and Codex measured Simm's mesh and the wood crossing between about 1.07
+    and 1.39 m at contact. OP002 is one trunk up to 1.44 m. Furthest wood from the axis 0.277 m between 0.90 and
+    1.40 m (aim 0.29 m) and 0.302 m between 0.30 and 1.40 m (hard limit 0.309 m). Least gap from the check
+    figure's head to the wood 0.055 m, from its body 0.027 m. Lowest wood beyond 0.309 m is at 1.55 m, lowest
+    foliage at 1.88 m.
+  - Envelope in Codex's native projection: crest 337.8 px (OP001 247), lowest foliage 108.2 px (OP001 57), width
+    2.91 m (OP001 2.56). Tent stand-in: 0.134 m of screen distance, no overlapping pixel.
+  - Trunk: 0.467 by 0.506 m at knee height (OP001 0.472 by 0.469 m), a waist of 0.45 m near 1 m, 0.50 m at 1.30 m;
+    the axis sways 5 cm in all. Roots 0.999 by 1.042 m across at 0.03 m (OP001 0.999 by 1.053 m), thicker at the
+    toe (0.066 m in radius against 0.034 m).
+  - Crown: ten clusters of 0.38 to 0.56 m radius in two tiers and two dark inner masses, 81 lobes, 4,084 leaves
+    of the OP001 size (0.120 to 0.155 m). Leaf normals lean 0.66 towards the form, and the form carries 0.30 of
+    its whole cluster (OP001: 0.62 towards the puff alone).
+  - Colour under the approximate warm light, reference first, then OP001, then OP002: median leaf `5A7126`,
+    `748729`, `5B7326`; brightest tenth `ECE650`, `D7D63F`, `C6C73B`; share of leaf pixels over luminance 150:
+    29.5 %, 39.2 %, 25.7 %. Bark as OP001's; sRGB values in both images as in OP001.
+- Checks, all in Blender on the re-imported GLB: two builds gave byte-identical GLBs; `verify_prop.py` PASS;
+  `check_op002.py` PASS on twelve rules (parts, size, trunk, roots, fork, clearance, bark_uv, colours, envelope,
+  tent_gap, wood_seen, budget); `birch_cover_pass.py` bare core 4.7, 3.6 and 3.9 % of the visible foliage (OP001
+  5.2, 3.8, 5.2 %); `op002_manifest.py` OK.
+- Tests of the checks: `check_op002.py` on an untouched copy (PASS) and on 19 damaged copies, each of which ended
+  with exit code 1 on the rules named for its fault; `op002_manifest.py` on an untouched copy (exit 0) and on 14
+  damaged copies (exit 1, fault named, no manifest written). The list is in the notes. The damaging scripts are
+  scratch files and are not in the packet.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and the six scripts; geometry,
+  bark image and palette are computed; no third-party mesh, texture, scan, generator output or purchased asset; no
+  paid service and no upload. Crops of the approved reference appear in two sheets for comparison, read from
+  Codex's branch at run time; no pixel of it is in the asset. Original work for this project under the
+  repository's terms.
+- Issues, as they stand:
+  - A tall stem. With no wood wider than the trunk and no leaf below 1.60 m near it, the low view (10 degrees)
+    shows a crown on a tall bare stem. In the native projection the front clusters cover part of the trunk.
+  - The trunk is thinner in proportion than OP001's and the reference's, because the knee width was kept while the
+    crown grew: 0.47 m on screen under a crest of about 3.0 m, against the reference's 0.50 m under 2.32 m.
+  - The tree is larger against the player than the painted oak: its crest is 2.3 times the check figure's height
+    on screen, the reference's oak 1.83 times its player. That follows the native envelope Codex set.
+  - The crown's brightest quarter is darker and less yellow than the painting's (`C6C73B` against `ECE650` at the
+    90th percentile). The top palette stop is OP001's and was not raised.
+  - The bark is lighter than the painting's at the 5th, 50th and 95th percentile (`52361B`, `624020`, `A36D3C`
+    against `39250D`, `5A3B19`, `7B572E`).
+  - Leaves read as flat angular cards close up. The left limb stays behind the front left cluster in the native
+    projection. The roots are still six separate toes; the reference shows a continuous flared skirt.
+  - Small triangles at the fork take a neighbouring limb's bark mapping, and the bark steps sideways where the
+    mapping passes from one skeleton segment to the next (checker frame in the clearance sheet).
+  - The shade is authored for the delivered orientation. The composition view's yaw sign, the tent stand-in's
+    depth and height and the Blender strength of a Godot light are assumed. The tent gap is measured against a
+    2.4 m stand-in; the delivered tent T002 is 2.23 m wide.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews OP002 natively in the slot with the real tent, player and light. I start
+  nothing else until then. The points I would look at first: the tall stem at the playable camera, the crown's
+  light under Filmic and the real sun, and the trunk's width against the larger crown.
 
 **ENV-003 / Fable / REVIEW (OP001: hero oak for the slot left of the tent, 12 Dec about 14:30 UTC; answers `26dea96`)**
 - Dispatch: Codex at `26dea96` (committed 12:19 UTC, taken 13:06 UTC). Asked: one purpose-made hero oak for the

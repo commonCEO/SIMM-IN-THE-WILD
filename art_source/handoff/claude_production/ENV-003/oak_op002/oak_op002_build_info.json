@@ -1,0 +1,381 @@
+{
+ "version": "OP002",
+ "seed": 1,
+ "native_px_above_pivot": [
+  108.1,
+  338.0
+ ],
+ "foliage_width_m": 2.912,
+ "foliage_lowest_m": 1.88,
+ "wood_max_radius_0p90_to_1p40_m": 0.2768,
+ "wood_max_radius_0p30_to_1p40_m": 0.2943,
+ "wood_lowest_outside_0p309_above_0p30_m": 1.552,
+ "leaves": 4084,
+ "sprays": 892,
+ "fill_leaves": 1728,
+ "fill_r": 0.44,
+ "leaf_tris": 12,
+ "core_tris": 6271,
+ "core_depth": 0.72,
+ "core_pieces_30_tris_or_more": 82,
+ "core_pieces_under_30_tris": 1,
+ "leaf_len_m": [
+  0.12,
+  0.155
+ ],
+ "cover": 1.0,
+ "masses": [
+  {
+   "mass": "front_left",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 372,
+   "fill_leaves": 137,
+   "top_m": 2.671,
+   "bottom_m": 2.105
+  },
+  {
+   "mass": "left_low",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 312,
+   "fill_leaves": 134,
+   "top_m": 2.497,
+   "bottom_m": 1.935
+  },
+  {
+   "mass": "left_back",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 360,
+   "fill_leaves": 144,
+   "top_m": 2.591,
+   "bottom_m": 1.985
+  },
+  {
+   "mass": "back",
+   "radius_m": 0.48,
+   "lobes": 7,
+   "leaves": 440,
+   "fill_leaves": 172,
+   "top_m": 2.667,
+   "bottom_m": 2.007
+  },
+  {
+   "mass": "right_back",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 314,
+   "fill_leaves": 140,
+   "top_m": 2.715,
+   "bottom_m": 2.138
+  },
+  {
+   "mass": "right_low",
+   "radius_m": 0.38,
+   "lobes": 6,
+   "leaves": 243,
+   "fill_leaves": 99,
+   "top_m": 2.775,
+   "bottom_m": 2.265
+  },
+  {
+   "mass": "right_mid",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 269,
+   "fill_leaves": 130,
+   "top_m": 3.268,
+   "bottom_m": 2.617
+  },
+  {
+   "mass": "front_mid",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 314,
+   "fill_leaves": 127,
+   "top_m": 3.186,
+   "bottom_m": 2.603
+  },
+  {
+   "mass": "upper_left",
+   "radius_m": 0.54,
+   "lobes": 8,
+   "leaves": 525,
+   "fill_leaves": 236,
+   "top_m": 3.118,
+   "bottom_m": 2.315
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.56,
+   "lobes": 8,
+   "leaves": 561,
+   "fill_leaves": 232,
+   "top_m": 3.42,
+   "bottom_m": 2.659
+  },
+  {
+   "mass": "heart",
+   "radius_m": 0.4,
+   "lobes": 5,
+   "leaves": 229,
+   "fill_leaves": 97,
+   "top_m": 2.611,
+   "bottom_m": 2.082
+  },
+  {
+   "mass": "heart_right",
+   "radius_m": 0.36,
+   "lobes": 5,
+   "leaves": 145,
+   "fill_leaves": 80,
+   "top_m": 2.665,
+   "bottom_m": 2.134
+  }
+ ],
+ "lobes": 81,
+ "main_branches": 10,
+ "twigs": 17,
+ "trunk_tris": 7607,
+ "foliage_tris": 55279,
+ "triangles": 62886,
+ "bounds_min_m": [
+  -1.735,
+  -1.136,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.177,
+  1.444,
+  3.429
+ ],
+ "size_m": [
+  2.912,
+  2.579,
+  3.449
+ ],
+ "trunk_skin_radius_knee_m": 0.335,
+ "wood_collapse_ratio": 0.45,
+ "silhouette_only": false,
+ "feather": 0.34,
+ "leaf_width_over_length": [
+  0.66,
+  0.8
+ ],
+ "bark": {
+  "v_span_m": 4.2,
+  "u_repeats": 3,
+  "image": [
+   256,
+   1024
+  ],
+  "forks_m": [
+   1.44,
+   2.32
+  ],
+  "colours": {
+   "ridge": "B58552",
+   "base": "9A6B3C",
+   "groove": "6E4A2A",
+   "earth": "6A5830"
+  },
+  "longest_path_m": 3.352
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "1A3A1F"
+  ],
+  [
+   0.27,
+   "254F27"
+  ],
+  [
+   0.54,
+   "386924"
+  ],
+  [
+   0.76,
+   "588622"
+  ],
+  [
+   0.88,
+   "8FB02A"
+  ],
+  [
+   0.95,
+   "BCD03A"
+  ],
+  [
+   1.0,
+   "D6E450"
+  ]
+ ],
+ "palette_rows_hex": [
+  [
+   "153019",
+   "18341B",
+   "1A381D",
+   "1C3C1E",
+   "1E4120",
+   "22461F",
+   "264B1F",
+   "2A501E",
+   "2E561E",
+   "355D1D",
+   "3D641D",
+   "456B1C",
+   "57791E",
+   "708C22",
+   "91A42C",
+   "AFBB42"
+  ],
+  [
+   "17321A",
+   "19361C",
+   "1C3A1E",
+   "1E3F1F",
+   "204321",
+   "244920",
+   "284E20",
+   "2C541F",
+   "30591F",
+   "38601E",
+   "40681E",
+   "496F1D",
+   "5C7E1F",
+   "769223",
+   "98AB2E",
+   "B8C344"
+  ],
+  [
+   "19341B",
+   "1B381D",
+   "1D3D1F",
+   "204120",
+   "224622",
+   "264C22",
+   "2A5121",
+   "2F5720",
+   "335D20",
+   "3B641F",
+   "446C1F",
+   "4C741E",
+   "608420",
+   "7B9824",
+   "9FB230",
+   "C0CB46"
+  ],
+  [
+   "1A361C",
+   "1D3A1E",
+   "1F3F20",
+   "224421",
+   "244923",
+   "284F23",
+   "2D5422",
+   "315A21",
+   "356021",
+   "3E6820",
+   "477020",
+   "50781F",
+   "648921",
+   "819E25",
+   "A6B931",
+   "C8D248"
+  ],
+  [
+   "1C381D",
+   "1E3C1F",
+   "214121",
+   "244622",
+   "264B24",
+   "2B5124",
+   "2F5823",
+   "345E22",
+   "386422",
+   "416C21",
+   "4A7421",
+   "537D20",
+   "698E22",
+   "86A426",
+   "ADC033",
+   "D0DA4B"
+  ],
+  [
+   "1D3A1E",
+   "203F20",
+   "234422",
+   "254924",
+   "284E25",
+   "2D5425",
+   "315B24",
+   "366123",
+   "3B6723",
+   "447022",
+   "4D7922",
+   "578121",
+   "6D9323",
+   "8BAA28",
+   "B3C734",
+   "D8E24D"
+  ],
+  [
+   "1F3B1F",
+   "224121",
+   "254623",
+   "274B25",
+   "2A5127",
+   "2F5726",
+   "345E25",
+   "396424",
+   "3D6B24",
+   "477423",
+   "517D23",
+   "5B8622",
+   "719824",
+   "91B029",
+   "BACE36",
+   "E0EA4F"
+  ],
+  [
+   "213D20",
+   "244322",
+   "264824",
+   "294E26",
+   "2C5328",
+   "315A27",
+   "366126",
+   "3B6826",
+   "406F25",
+   "4A7824",
+   "548124",
+   "5E8A23",
+   "769D25",
+   "96B62A",
+   "C1D437",
+   "E8F252"
+  ]
+ ],
+ "bark_mean_hex_8px_grid": "996B3C",
+ "look": {
+  "mid": 0.45,
+  "up": 0.55,
+  "down": 0.42,
+  "cluster": 0.4,
+  "puff": 0.38,
+  "face": 0.08,
+  "crest_pow": 1.05,
+  "side_gain": 0.14,
+  "tuck": 0.3,
+  "crown_rise": 0.12,
+  "normal_lobe": 0.66,
+  "normal_mass": 0.3,
+  "core_dark": 0.1
+ },
+ "fork_height_m": 1.44,
+ "limbs": 3,
+ "fork_relax_rounds": 8,
+ "fork_inflate_m": 0.03
+}
