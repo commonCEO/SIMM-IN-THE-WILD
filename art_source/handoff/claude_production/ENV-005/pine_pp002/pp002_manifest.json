@@ -1,0 +1,180 @@
+{
+ "packet": "ENV-005 pine PP002",
+ "glb_sha256": "97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61",
+ "parts": [
+  {
+   "part": "pine_pp002.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 2995264,
+   "sha256": "97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61"
+  },
+  {
+   "part": "pine_pp002.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 2112330,
+   "sha256": "6c663a906106c3b90cbbb562d7f6eec6a383bbc9fd8514227701ea4b66213ea0"
+  },
+  {
+   "part": "pine_pp002_build_info.json",
+   "role": "the builder's own counts, parameters, every fan in numbers and the colours it wrote",
+   "bytes": 17972,
+   "sha256": "389ad2bec354452594acd570b21b92ea595a781e3714ad71292d66d7fd0ec3f4"
+  },
+  {
+   "part": "manifest_pp002.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 238,
+   "sha256": "dda1981607ed7e1b2868778cce83cb3461255d15ff73f8c6ebc16fcce99c7f6b"
+  },
+  {
+   "part": "verify_pp002.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1552,
+   "sha256": "21dc80251ea4839b751afddb390001d84036b98b264e880d22dc37b14e025a50"
+  },
+  {
+   "part": "check_pp002.json",
+   "role": "check_pp002.py report on the re-imported GLB: budget, size, trunk, collider, foot, clearance, shells, colours, light, envelope, fringe",
+   "bytes": 9587,
+   "sha256": "768ff609639459556556ec43114d1ad11d7b0136053d55c3734b1f2a62d29f72"
+  },
+  {
+   "part": "measures_pp001.json",
+   "role": "the same measures taken on PP001's GLB for comparison (its rules are not expected to pass)",
+   "bytes": 8872,
+   "sha256": "e1988b85ed2c44d169d0c76e5187f502aacd7cd8664ed0c37da77a8d149f1740"
+  },
+  {
+   "part": "pine_pp002_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 26327,
+   "sha256": "29969270f78284968e922d2834e546efb6d278138befe1227f4f8cf4e2583313"
+  },
+  {
+   "part": "PP002_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 31930,
+   "sha256": "5d84e44d49de5f36f83547e78345302cc46a808b74a9571466bca25a6a44f85c"
+  },
+  {
+   "part": "pp002_sheet_compare.png",
+   "role": "comparison sheet: the painted pine, PP001 and PP002 as black shapes at gameplay size, and the pair in two views, warm, neutral and clay",
+   "bytes": 4142088,
+   "sha256": "69dd71ddb7de4dc90ad60de04a328b02be99fc2c4e7d3c5f190ca3fe3f06b93f"
+  },
+  {
+   "part": "pp002_sheet_clearance.png",
+   "role": "the trunk and lowest fans with the 1.35 m figure at 0.579 m, level and native; the foot",
+   "bytes": 2745812,
+   "sha256": "f2a4db41bf34c79978732cb4ea3bedc232096680a284ca69c646891770bf5e56"
+  },
+  {
+   "part": "pp002_sheet_detail.png",
+   "role": "the crown close beside the painted pine, PP002 at four yaws, the palette and bark images",
+   "bytes": 3945626,
+   "sha256": "d727dd6253f310a4e9a719e89d7a15626fcb5102a20a5d9a34231fc8bcaa081d"
+  },
+  {
+   "part": "colour_compare_pp002.json",
+   "role": "pp002_colour_compare.py report: needle and bark colours by percentile, painting, PP001 and PP002",
+   "bytes": 7966,
+   "sha256": "d773d4676c30cf9fcdd73f13806e2064fc7cbc259f060351def2608d69c71688"
+  },
+  {
+   "part": "renders/pp002_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and crown box in each of the 21 frames, the samples and the GLBs' hashes",
+   "bytes": 13116,
+   "sha256": "8706f0db7618837656d2e8009c86d524b4b5710f85c82354c970de6b969d76ca"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: PP001 and PP002 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 527901,
+   "sha256": "1360157a49dac6144281da65a0d7fcce0c811e08853706e87f079073315ff8a2"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 419494,
+   "sha256": "d6bc3b49877fee0517ff0dc6656244d6481ef5f36755af4a32579cd897fd2913"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view (35.7 degrees down, 12 degrees of yaw towards +X), colour, neutral light",
+   "bytes": 527486,
+   "sha256": "953b135ec01bf0ba0c70d98c2a25332ba22db417e631019cc62a329e0334a53c"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 414125,
+   "sha256": "41794488f40d4c0a0580bbb0f3e9382ec98102f3624a2b5c589645b75782df8f"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "native projection, colour, approximate warm light",
+   "bytes": 648224,
+   "sha256": "46b9702efc88c8ab136fa69200c3e0c92172f5151e32b16d85492718d2238d0c"
+  },
+  {
+   "part": "renders/pair_warm_comp.png",
+   "role": "alternate view, colour, approximate warm light",
+   "bytes": 645194,
+   "sha256": "1c6e446ab1b6ba4587890cb143d73d4b3f63fdd0ee06ba8a64577ea901ea7000"
+  },
+  {
+   "part": "renders/mask_native.png",
+   "role": "the pair as black shapes at gameplay size, native projection",
+   "bytes": 62578,
+   "sha256": "f622d955e6e5b3990c42822152fc3a56bd5672fd936f264c0dfdcc918b9876ce"
+  },
+  {
+   "part": "renders/clear_color_side.png",
+   "role": "level view: trunk and lowest fans with the figure at 0.579 m, colour",
+   "bytes": 569743,
+   "sha256": "e0c149b35c0aa4a3346cdb18de78823ea825a02e50a875799531bcf15c598f90"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_pine_pp002.py",
+   "role": "builder: writes the .blend and the build info",
+   "sha256": "26f3839915df0334fd5ea877d5595991999a9c029621ddec7c7ce3df4b09530d"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_pp002.py",
+   "role": "PP002's own check; with CHECK_STEM=PP001 the same measures on PP001",
+   "sha256": "4016b0b949afc799f24b833e31471d70f156275abdda7342e318c4cedc1a6530"
+  },
+  {
+   "script": "render_pine_pp002.py",
+   "role": "all frames",
+   "sha256": "810b70e4a6f55df397e4c64a4f2806460e32a26a6f044592ae8e7e451ab6fc14"
+  },
+  {
+   "script": "pp002_colour_compare.py",
+   "role": "colour percentiles of the painted pine and of the native frames",
+   "sha256": "4e6600cb6c5a1b95ea6f1344ad5803b5a778443127af4ca577fdbf9a0b3726ac"
+  },
+  {
+   "script": "pp002_sheet.py",
+   "role": "the three sheets",
+   "sha256": "37a803b47f8e55bdd2a123d3dc6120e868290c9aca60f0a9d686e68bbb13817a"
+  },
+  {
+   "script": "pp002_manifest.py",
+   "role": "this script",
+   "sha256": "6dfd9d9e073b46950b0e8715bb22999deae335ad37024d7a9fa66a91064ef7f7"
+  }
+ ]
+}

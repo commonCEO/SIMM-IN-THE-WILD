@@ -1,0 +1,1486 @@
+{
+ "asset": "pine_pp002.glb",
+ "sha256": "97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61",
+ "bytes": 2995264,
+ "revision": "PP002: the primary camp pine, second version, to Codex's dispatch at 528a80e. New geometry, bark image, palette and UVs. PP001, PA001 and every other asset stay as they are.",
+ "editable_source": {
+  "file": "pine_pp002.blend",
+  "sha256": "6c663a906106c3b90cbbb562d7f6eec6a383bbc9fd8514227701ea4b66213ea0",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_pine_pp002.py",
+  "seed": 1
+ },
+ "nodes": [
+  "ENV005_Pine_PP002_Crown",
+  "ENV005_Pine_PP002_Trunk",
+  "ENV005_Pine_PP002"
+ ],
+ "triangles": {
+  "ENV005_Pine_PP002_Crown": 71050,
+  "ENV005_Pine_PP002_Trunk": 1064,
+  "total": 72114,
+  "fans": 68098,
+  "liners": 2520,
+  "sleeve_and_leader": 432
+ },
+ "vertices_gltf": {
+  "ENV005_Pine_PP002_Crown": 51300,
+  "ENV005_Pine_PP002_Trunk": 553
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.0046,
+   -1.0072,
+   -0.048
+  ],
+  "max": [
+   1.0488,
+   1.1262,
+   2.95
+  ],
+  "size": [
+   2.0535,
+   2.1335,
+   2.998
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.0046,
+   1.0488
+  ],
+  "y": [
+   -0.048,
+   2.95
+  ],
+  "z": [
+   -1.1262,
+   1.0072
+  ]
+ },
+ "pivot": "on the ground on the trunk's axis, as PP001's; identity root; glTF +Y up; metres; front towards Godot +Z. The authored light belongs to this orientation: light at the upper left front.",
+ "contains_none_of": [
+  "camera",
+  "light",
+  "collider",
+  "rig",
+  "animation",
+  "script"
+ ],
+ "wood_and_foliage": "two meshes with one material each, so that the crown can be faded on its own",
+ "trunk": {
+  "profile_m": [
+   [
+    -0.048,
+    0.285
+   ],
+   [
+    0.0,
+    0.272
+   ],
+   [
+    0.05,
+    0.248
+   ],
+   [
+    0.12,
+    0.226
+   ],
+   [
+    0.22,
+    0.208
+   ],
+   [
+    0.34,
+    0.195
+   ],
+   [
+    0.45,
+    0.186
+   ],
+   [
+    0.6,
+    0.175
+   ],
+   [
+    0.78,
+    0.164
+   ],
+   [
+    0.95,
+    0.154
+   ],
+   [
+    1.15,
+    0.142
+   ],
+   [
+    1.4,
+    0.128
+   ],
+   [
+    1.7,
+    0.108
+   ],
+   [
+    2.0,
+    0.088
+   ],
+   [
+    2.3,
+    0.066
+   ],
+   [
+    2.55,
+    0.046
+   ],
+   [
+    2.72,
+    0.032
+   ]
+  ],
+  "sides": 28,
+  "lean_m_per_m": [
+   0.01,
+   -0.006
+  ],
+  "ridges_at_the_foot": 5,
+  "collider_radius_m": 0.32,
+  "measured_cuts": [
+   {
+    "height_m": 0.05,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.001,
+     0.004
+    ],
+    "mean_radius_m": 0.257
+   },
+   {
+    "height_m": 0.1,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.001,
+     0.003
+    ],
+    "mean_radius_m": 0.237
+   },
+   {
+    "height_m": 0.15,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.001,
+     0.002
+    ],
+    "mean_radius_m": 0.224
+   },
+   {
+    "height_m": 0.2,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.002,
+     0.0
+    ],
+    "mean_radius_m": 0.215
+   },
+   {
+    "height_m": 0.25,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.002,
+     -0.0
+    ],
+    "mean_radius_m": 0.207
+   },
+   {
+    "height_m": 0.3,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.003,
+     -0.001
+    ],
+    "mean_radius_m": 0.2
+   },
+   {
+    "height_m": 0.35,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.003,
+     -0.002
+    ],
+    "mean_radius_m": 0.194
+   },
+   {
+    "height_m": 0.4,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.004,
+     -0.002
+    ],
+    "mean_radius_m": 0.19
+   },
+   {
+    "height_m": 0.45,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.005,
+     -0.003
+    ],
+    "mean_radius_m": 0.186
+   },
+   {
+    "height_m": 0.5,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.005,
+     -0.003
+    ],
+    "mean_radius_m": 0.182
+   },
+   {
+    "height_m": 0.55,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.005,
+     -0.003
+    ],
+    "mean_radius_m": 0.178
+   },
+   {
+    "height_m": 0.6,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.006,
+     -0.004
+    ],
+    "mean_radius_m": 0.175
+   },
+   {
+    "height_m": 0.65,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.006,
+     -0.004
+    ],
+    "mean_radius_m": 0.172
+   },
+   {
+    "height_m": 0.7,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.007,
+     -0.004
+    ],
+    "mean_radius_m": 0.168
+   },
+   {
+    "height_m": 0.75,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.007,
+     -0.005
+    ],
+    "mean_radius_m": 0.166
+   },
+   {
+    "height_m": 0.8,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.008,
+     -0.005
+    ],
+    "mean_radius_m": 0.163
+   },
+   {
+    "height_m": 0.85,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.008,
+     -0.005
+    ],
+    "mean_radius_m": 0.159
+   },
+   {
+    "height_m": 0.9,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.009,
+     -0.005
+    ],
+    "mean_radius_m": 0.157
+   },
+   {
+    "height_m": 0.95,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.009,
+     -0.006
+    ],
+    "mean_radius_m": 0.154
+   },
+   {
+    "height_m": 1.0,
+    "loops": 1,
+    "closed": true,
+    "middle_m": [
+     0.01,
+     -0.006
+    ],
+    "mean_radius_m": 0.151
+   }
+  ],
+  "collider": {
+   "greatest_wood_radius_m": 0.315,
+   "collider_radius_m": 0.32,
+   "mean_radius_at_knee_m": {
+    "0.35": 0.194,
+    "0.45": 0.186,
+    "0.55": 0.178
+   },
+   "pp001_radius_at_0_54_m": 0.14
+  },
+  "foot": {
+   "heights_m": [
+    0.0,
+    0.05,
+    0.12,
+    0.22,
+    0.34,
+    0.45
+   ],
+   "mean_reach_m": [
+    0.283,
+    0.259,
+    0.232,
+    0.212,
+    0.196,
+    0.186
+   ],
+   "least_reach_at_ground_m": 0.272,
+   "greatest_reach_at_ground_m": 0.295,
+   "greatest_over_least_at_ground": 1.087,
+   "mean_radius_at_0_60_m": 0.175,
+   "least_at_ground_over_radius_at_0_60": 1.551,
+   "every_sector_falls_or_holds": true,
+   "greatest_rise_between_steps_m": -0.008
+  }
+ },
+ "clearance": {
+  "greatest_wood_radius_0_80_to_1_45_m": 0.165,
+  "lowest_foliage_m": 1.067,
+  "pp001_lowest_foliage_m": 0.84,
+  "figure": {
+   "height_m": 1.35,
+   "distance_m": 0.579,
+   "body_radius_m": 0.259,
+   "head_radius_m": 0.27,
+   "places": 72
+  },
+  "foliage_deepest_into_figure_m": 0.042,
+  "places_with_more_than_0_04_m": 1,
+  "places_with_any": 10,
+  "places_clear": 62,
+  "median_depth_m": 0.0,
+  "depth_by_place_m": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001,
+   0.013,
+   0.014,
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.003,
+   0.026,
+   0.04,
+   0.042,
+   0.032,
+   0.015,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "envelope_native_projection": {
+  "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+  "crown_crest_px": 253.9,
+  "crest_limits_px": [
+   245,
+   262
+  ],
+  "crown_lowest_px": 28.4,
+  "lowest_limits_px": [
+   5,
+   40
+  ],
+  "crown_width_m": 2.053,
+  "width_limits_m": [
+   1.9,
+   2.15
+  ],
+  "crown_left_of_pivot_m": 1.004,
+  "crown_right_of_pivot_m": 1.049,
+  "wood_share_of_tree_px": 0.1217
+ },
+ "fringe_native_projection": {
+  "share_of_silhouette_narrower_than_10_cm": 0.0106,
+  "limit": 0.025,
+  "share_narrower_than_4_cm": 0.0011,
+  "share_narrower_than_6_cm": 0.0034,
+  "share_narrower_than_8_cm": 0.0069,
+  "share_narrower_than_12_cm": 0.0206,
+  "outline_px_edges": 2820,
+  "hull_outline_px": 1387.1,
+  "outline_over_hull": 1.597,
+  "holes_of_8_px_or_more": 0,
+  "hole_sizes_px": [],
+  "crown_px": 112257,
+  "px_per_m": 225.0
+ },
+ "shells": {
+  "pieces": 41,
+  "edges": 106575,
+  "edges_not_shared_by_two_triangles": 0,
+  "pieces_facing_inwards": 0,
+  "triangles_largest_and_smallest_piece": [
+   2820,
+   432
+  ],
+  "crown_volume_m3": 0.768
+ },
+ "authored_light_measured": {
+  "key_side_azimuth_deg": 221.0,
+  "upward_faces_on_key_side": 0.328,
+  "upward_faces_on_far_side": 0.175,
+  "key_side_less_far_side": 0.153,
+  "upward_faces": 0.26,
+  "downward_faces": 0.043,
+  "upward_less_downward": 0.217,
+  "area_share_lighter_than_0_85": 0.031,
+  "area_share_darker_than_0_10": 0.707,
+  "edges_compared": 106575,
+  "edges_with_step_over_0_30": 0,
+  "share_of_edges_with_step_over_0_30": 0.0
+ },
+ "reported_not_ruled": {
+  "gap_between_bark_and_collider_at_knee_m": {
+   "0.35": 0.126,
+   "0.45": 0.134,
+   "0.55": 0.142
+  },
+  "lowest_foliage_over_the_figures_ring_m": {
+   "ring_m": [
+    0.32,
+    0.838
+   ],
+   "least": 1.267,
+   "median": 1.318,
+   "greatest": 1.367,
+   "by_sector_of_15_deg": [
+    1.348,
+    1.327,
+    1.328,
+    1.336,
+    1.336,
+    1.3,
+    1.298,
+    1.29,
+    1.299,
+    1.282,
+    1.267,
+    1.298,
+    1.3,
+    1.288,
+    1.277,
+    1.367,
+    1.362,
+    1.334,
+    1.32,
+    1.316,
+    1.324,
+    1.347,
+    1.299,
+    1.333
+   ]
+  },
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.161,
+   "front_right": 1.225,
+   "back_left": 1.067,
+   "back_right": 1.127
+  },
+  "trunk_width_on_screen_0_45_m_up_m": 0.369
+ },
+ "crown": {
+  "fans": 35,
+  "lobes": 280,
+  "tiers": [
+   {
+    "name": "t1",
+    "tipz": 1.2,
+    "reach": 1.03,
+    "n": 8,
+    "w": 0.32,
+    "lobes": [
+     8,
+     10
+    ],
+    "th0": 4,
+    "th1": -56,
+    "lift": 14,
+    "hold": 0.36,
+    "sag": 0.6,
+    "low": -0.02
+   },
+   {
+    "name": "t2",
+    "tipz": 1.55,
+    "reach": 0.88,
+    "n": 7,
+    "w": 0.3,
+    "lobes": [
+     8,
+     10
+    ],
+    "th0": -8,
+    "th1": -42,
+    "lift": 20,
+    "hold": 0.0,
+    "sag": 1.0,
+    "low": -0.05
+   },
+   {
+    "name": "t3",
+    "tipz": 1.9,
+    "reach": 0.7,
+    "n": 6,
+    "w": 0.275,
+    "lobes": [
+     7,
+     9
+    ],
+    "th0": -10,
+    "th1": -44,
+    "lift": 20,
+    "hold": 0.0,
+    "sag": 1.0,
+    "low": -0.05
+   },
+   {
+    "name": "t4",
+    "tipz": 2.21,
+    "reach": 0.52,
+    "n": 5,
+    "w": 0.25,
+    "lobes": [
+     6,
+     8
+    ],
+    "th0": -12,
+    "th1": -46,
+    "lift": 20,
+    "hold": 0.0,
+    "sag": 1.0,
+    "low": -0.05
+   },
+   {
+    "name": "t5",
+    "tipz": 2.41,
+    "reach": 0.36,
+    "n": 5,
+    "w": 0.19,
+    "lobes": [
+     5,
+     7
+    ],
+    "th0": -18,
+    "th1": -48,
+    "lift": 18,
+    "hold": 0.0,
+    "sag": 1.0,
+    "low": -0.05
+   },
+   {
+    "name": "t6",
+    "tipz": 2.57,
+    "reach": 0.23,
+    "n": 4,
+    "w": 0.125,
+    "lobes": [
+     5,
+     5
+    ],
+    "th0": -26,
+    "th1": -52,
+    "lift": 14,
+    "hold": 0.0,
+    "sag": 1.0,
+    "low": -0.05
+   }
+  ],
+  "lifted_fans": [
+   {
+    "tier": "t1",
+    "fan": 2,
+    "reach_factor": 1.05,
+    "lift_deg": 40,
+    "rise_m": 0.1
+   },
+   {
+    "tier": "t1",
+    "fan": 5,
+    "reach_factor": 1.05,
+    "lift_deg": 40,
+    "rise_m": 0.09
+   },
+   {
+    "tier": "t2",
+    "fan": 4,
+    "reach_factor": 1.05,
+    "lift_deg": 34,
+    "rise_m": 0.06
+   }
+  ],
+  "fan_shape": {
+   "widest_at_share_of_length": 0.52,
+   "lobes_from_to_deg": 100.0,
+   "palm_share": 0.64,
+   "lobe_fill": 0.76
+  },
+  "grid_m": {
+   "along_near_trunk": 0.042,
+   "along_at_end": 0.0255,
+   "across": 0.031
+  },
+  "fan_rows": [
+   {
+    "tier": "t1",
+    "azimuth_deg": 239.4,
+    "attach_m": 1.512,
+    "reach_m": 1.089,
+    "tip_height_m": 1.215,
+    "length_m": 1.152,
+    "half_width_m": 0.314,
+    "lobes": 10,
+    "lobe_radius_m": 0.063,
+    "lifted": false,
+    "triangles": 2820
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 285.4,
+    "attach_m": 1.501,
+    "reach_m": 0.992,
+    "tip_height_m": 1.278,
+    "length_m": 1.011,
+    "half_width_m": 0.311,
+    "lobes": 8,
+    "lobe_radius_m": 0.068,
+    "lifted": false,
+    "triangles": 2576
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 333.9,
+    "attach_m": 1.442,
+    "reach_m": 1.082,
+    "tip_height_m": 1.3,
+    "length_m": 1.059,
+    "half_width_m": 0.295,
+    "lobes": 10,
+    "lobe_radius_m": 0.055,
+    "lifted": true,
+    "triangles": 2680
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 18.2,
+    "attach_m": 1.56,
+    "reach_m": 0.925,
+    "tip_height_m": 1.33,
+    "length_m": 0.955,
+    "half_width_m": 0.344,
+    "lobes": 10,
+    "lobe_radius_m": 0.054,
+    "lifted": false,
+    "triangles": 2168
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 58.8,
+    "attach_m": 1.476,
+    "reach_m": 1.103,
+    "tip_height_m": 1.187,
+    "length_m": 1.157,
+    "half_width_m": 0.342,
+    "lobes": 9,
+    "lobe_radius_m": 0.068,
+    "lifted": false,
+    "triangles": 2578
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 102.7,
+    "attach_m": 1.432,
+    "reach_m": 1.082,
+    "tip_height_m": 1.29,
+    "length_m": 1.059,
+    "half_width_m": 0.308,
+    "lobes": 10,
+    "lobe_radius_m": 0.057,
+    "lifted": true,
+    "triangles": 2604
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 154.2,
+    "attach_m": 1.411,
+    "reach_m": 1.042,
+    "tip_height_m": 1.136,
+    "length_m": 1.091,
+    "half_width_m": 0.302,
+    "lobes": 10,
+    "lobe_radius_m": 0.055,
+    "lifted": false,
+    "triangles": 2676
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 204.0,
+    "attach_m": 1.489,
+    "reach_m": 0.914,
+    "tip_height_m": 1.268,
+    "length_m": 0.939,
+    "half_width_m": 0.306,
+    "lobes": 10,
+    "lobe_radius_m": 0.05,
+    "lifted": false,
+    "triangles": 2352
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 270.5,
+    "attach_m": 1.895,
+    "reach_m": 0.909,
+    "tip_height_m": 1.462,
+    "length_m": 0.97,
+    "half_width_m": 0.294,
+    "lobes": 10,
+    "lobe_radius_m": 0.051,
+    "lifted": false,
+    "triangles": 2468
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 319.0,
+    "attach_m": 2.061,
+    "reach_m": 0.777,
+    "tip_height_m": 1.613,
+    "length_m": 0.87,
+    "half_width_m": 0.323,
+    "lobes": 10,
+    "lobe_radius_m": 0.049,
+    "lifted": false,
+    "triangles": 2036
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 16.5,
+    "attach_m": 1.985,
+    "reach_m": 0.871,
+    "tip_height_m": 1.487,
+    "length_m": 0.977,
+    "half_width_m": 0.31,
+    "lobes": 10,
+    "lobe_radius_m": 0.054,
+    "lifted": false,
+    "triangles": 2412
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 72.8,
+    "attach_m": 2.152,
+    "reach_m": 0.826,
+    "tip_height_m": 1.679,
+    "length_m": 0.926,
+    "half_width_m": 0.323,
+    "lobes": 8,
+    "lobe_radius_m": 0.067,
+    "lifted": false,
+    "triangles": 2220
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 115.7,
+    "attach_m": 1.898,
+    "reach_m": 0.924,
+    "tip_height_m": 1.61,
+    "length_m": 0.924,
+    "half_width_m": 0.298,
+    "lobes": 9,
+    "lobe_radius_m": 0.056,
+    "lifted": true,
+    "triangles": 2356
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 169.2,
+    "attach_m": 1.998,
+    "reach_m": 0.778,
+    "tip_height_m": 1.626,
+    "length_m": 0.823,
+    "half_width_m": 0.274,
+    "lobes": 8,
+    "lobe_radius_m": 0.057,
+    "lifted": false,
+    "triangles": 2320
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 220.9,
+    "attach_m": 1.961,
+    "reach_m": 0.914,
+    "tip_height_m": 1.496,
+    "length_m": 0.994,
+    "half_width_m": 0.318,
+    "lobes": 10,
+    "lobe_radius_m": 0.054,
+    "lifted": false,
+    "triangles": 2340
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 263.1,
+    "attach_m": 2.315,
+    "reach_m": 0.737,
+    "tip_height_m": 1.886,
+    "length_m": 0.821,
+    "half_width_m": 0.296,
+    "lobes": 7,
+    "lobe_radius_m": 0.066,
+    "lifted": false,
+    "triangles": 2212
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 326.2,
+    "attach_m": 2.288,
+    "reach_m": 0.625,
+    "tip_height_m": 1.968,
+    "length_m": 0.663,
+    "half_width_m": 0.267,
+    "lobes": 9,
+    "lobe_radius_m": 0.044,
+    "lifted": false,
+    "triangles": 1892
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 7.9,
+    "attach_m": 2.258,
+    "reach_m": 0.689,
+    "tip_height_m": 1.873,
+    "length_m": 0.753,
+    "half_width_m": 0.29,
+    "lobes": 8,
+    "lobe_radius_m": 0.053,
+    "lifted": false,
+    "triangles": 2000
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 83.0,
+    "attach_m": 2.257,
+    "reach_m": 0.669,
+    "tip_height_m": 1.95,
+    "length_m": 0.692,
+    "half_width_m": 0.292,
+    "lobes": 8,
+    "lobe_radius_m": 0.053,
+    "lifted": false,
+    "triangles": 1836
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 148.2,
+    "attach_m": 2.265,
+    "reach_m": 0.728,
+    "tip_height_m": 1.867,
+    "length_m": 0.794,
+    "half_width_m": 0.254,
+    "lobes": 8,
+    "lobe_radius_m": 0.056,
+    "lifted": false,
+    "triangles": 2464
+   },
+   {
+    "tier": "t3",
+    "azimuth_deg": 198.3,
+    "attach_m": 2.304,
+    "reach_m": 0.656,
+    "tip_height_m": 1.988,
+    "length_m": 0.686,
+    "half_width_m": 0.272,
+    "lobes": 9,
+    "lobe_radius_m": 0.045,
+    "lifted": false,
+    "triangles": 1892
+   },
+   {
+    "tier": "t4",
+    "azimuth_deg": 287.9,
+    "attach_m": 2.526,
+    "reach_m": 0.541,
+    "tip_height_m": 2.177,
+    "length_m": 0.61,
+    "half_width_m": 0.253,
+    "lobes": 8,
+    "lobe_radius_m": 0.046,
+    "lifted": false,
+    "triangles": 1884
+   },
+   {
+    "tier": "t4",
+    "azimuth_deg": 357.5,
+    "attach_m": 2.553,
+    "reach_m": 0.488,
+    "tip_height_m": 2.245,
+    "length_m": 0.54,
+    "half_width_m": 0.242,
+    "lobes": 7,
+    "lobe_radius_m": 0.047,
+    "lifted": false,
+    "triangles": 1748
+   },
+   {
+    "tier": "t4",
+    "azimuth_deg": 81.3,
+    "attach_m": 2.467,
+    "reach_m": 0.549,
+    "tip_height_m": 2.165,
+    "length_m": 0.585,
+    "half_width_m": 0.264,
+    "lobes": 7,
+    "lobe_radius_m": 0.051,
+    "lifted": false,
+    "triangles": 1760
+   },
+   {
+    "tier": "t4",
+    "azimuth_deg": 154.7,
+    "attach_m": 2.52,
+    "reach_m": 0.487,
+    "tip_height_m": 2.254,
+    "length_m": 0.513,
+    "half_width_m": 0.25,
+    "lobes": 8,
+    "lobe_radius_m": 0.04,
+    "lifted": false,
+    "triangles": 1572
+   },
+   {
+    "tier": "t4",
+    "azimuth_deg": 210.0,
+    "attach_m": 2.476,
+    "reach_m": 0.551,
+    "tip_height_m": 2.16,
+    "length_m": 0.597,
+    "half_width_m": 0.269,
+    "lobes": 6,
+    "lobe_radius_m": 0.062,
+    "lifted": false,
+    "triangles": 1864
+   },
+   {
+    "tier": "t5",
+    "azimuth_deg": 245.9,
+    "attach_m": 2.598,
+    "reach_m": 0.389,
+    "tip_height_m": 2.379,
+    "length_m": 0.401,
+    "half_width_m": 0.198,
+    "lobes": 7,
+    "lobe_radius_m": 0.036,
+    "lifted": false,
+    "triangles": 1648
+   },
+   {
+    "tier": "t5",
+    "azimuth_deg": 335.7,
+    "attach_m": 2.601,
+    "reach_m": 0.344,
+    "tip_height_m": 2.417,
+    "length_m": 0.343,
+    "half_width_m": 0.177,
+    "lobes": 7,
+    "lobe_radius_m": 0.033,
+    "lifted": false,
+    "triangles": 1448
+   },
+   {
+    "tier": "t5",
+    "azimuth_deg": 33.0,
+    "attach_m": 2.66,
+    "reach_m": 0.378,
+    "tip_height_m": 2.411,
+    "length_m": 0.412,
+    "half_width_m": 0.195,
+    "lobes": 5,
+    "lobe_radius_m": 0.05,
+    "lifted": false,
+    "triangles": 1736
+   },
+   {
+    "tier": "t5",
+    "azimuth_deg": 107.9,
+    "attach_m": 2.591,
+    "reach_m": 0.318,
+    "tip_height_m": 2.418,
+    "length_m": 0.313,
+    "half_width_m": 0.173,
+    "lobes": 7,
+    "lobe_radius_m": 0.031,
+    "lifted": false,
+    "triangles": 1248
+   },
+   {
+    "tier": "t5",
+    "azimuth_deg": 177.1,
+    "attach_m": 2.616,
+    "reach_m": 0.357,
+    "tip_height_m": 2.372,
+    "length_m": 0.393,
+    "half_width_m": 0.198,
+    "lobes": 7,
+    "lobe_radius_m": 0.037,
+    "lifted": false,
+    "triangles": 1568
+   },
+   {
+    "tier": "t6",
+    "azimuth_deg": 288.8,
+    "attach_m": 2.707,
+    "reach_m": 0.226,
+    "tip_height_m": 2.569,
+    "length_m": 0.218,
+    "half_width_m": 0.115,
+    "lobes": 5,
+    "lobe_radius_m": 0.029,
+    "lifted": false,
+    "triangles": 680
+   },
+   {
+    "tier": "t6",
+    "azimuth_deg": 8.1,
+    "attach_m": 2.707,
+    "reach_m": 0.205,
+    "tip_height_m": 2.574,
+    "length_m": 0.199,
+    "half_width_m": 0.123,
+    "lobes": 5,
+    "lobe_radius_m": 0.029,
+    "lifted": false,
+    "triangles": 660
+   },
+   {
+    "tier": "t6",
+    "azimuth_deg": 99.5,
+    "attach_m": 2.702,
+    "reach_m": 0.236,
+    "tip_height_m": 2.555,
+    "length_m": 0.231,
+    "half_width_m": 0.117,
+    "lobes": 5,
+    "lobe_radius_m": 0.029,
+    "lifted": false,
+    "triangles": 696
+   },
+   {
+    "tier": "t6",
+    "azimuth_deg": 202.2,
+    "attach_m": 2.74,
+    "reach_m": 0.211,
+    "tip_height_m": 2.612,
+    "length_m": 0.201,
+    "half_width_m": 0.133,
+    "lobes": 5,
+    "lobe_radius_m": 0.031,
+    "lifted": false,
+    "triangles": 684
+   }
+  ],
+  "liners": [
+   {
+    "tier": "t1",
+    "outer_radius_m": 0.577,
+    "top_at_trunk_m": 1.394,
+    "top_at_edge_m": 1.425
+   },
+   {
+    "tier": "t2",
+    "outer_radius_m": 0.493,
+    "top_at_trunk_m": 1.924,
+    "top_at_edge_m": 1.758
+   },
+   {
+    "tier": "t3",
+    "outer_radius_m": 0.392,
+    "top_at_trunk_m": 2.211,
+    "top_at_edge_m": 2.074
+   },
+   {
+    "tier": "t4",
+    "outer_radius_m": 0.291,
+    "top_at_trunk_m": 2.443,
+    "top_at_edge_m": 2.341
+   },
+   {
+    "tier": "t5",
+    "outer_radius_m": 0.202,
+    "top_at_trunk_m": 2.582,
+    "top_at_edge_m": 2.509
+   }
+  ],
+  "sleeve_m": {
+   "from": 1.234,
+   "over_trunk": [
+    [
+     1.234,
+     -0.012
+    ],
+    [
+     1.284,
+     0.03
+    ],
+    [
+     1.8,
+     0.034
+    ],
+    [
+     2.2,
+     0.038
+    ],
+    [
+     2.45,
+     0.044
+    ],
+    [
+     2.58,
+     0.052
+    ]
+   ]
+  },
+  "leader_profile_m": [
+   [
+    2.66,
+    0.098
+   ],
+   [
+    2.72,
+    0.09
+   ],
+   [
+    2.79,
+    0.072
+   ],
+   [
+    2.85,
+    0.052
+   ],
+   [
+    2.9,
+    0.034
+   ],
+   [
+    2.934,
+    0.018
+   ]
+  ],
+  "lowest_m": 1.067,
+  "size_m": [
+   2.053,
+   2.133,
+   1.883
+  ]
+ },
+ "materials": {
+  "pine_pp002_bark": {
+   "parts": [
+    "ENV005_Pine_PP002_Trunk (one lathe: the foot's bell, the column, the stem inside the crown)"
+   ],
+   "gltf": {
+    "baseColorTexture": "pine_pp002_bark",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.86,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.3557036563006025,
+       0.3557036563006025,
+       0.3557036563006025
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.86,
+    "specular": 0.15
+   },
+   "source_srgb": {
+    "ridge": "73492B",
+    "base": "5F3D24",
+    "groove": "3A231A",
+    "earth": "4E3F27"
+   },
+   "image_mean_srgb": "50341F",
+   "paint": "warm dark brown with a soft grain along the trunk, earthier at the ground and darker up the stem. No light, shadow or ambient occlusion painted in.",
+   "uv": {
+    "tiles_round_the_trunk": 2,
+    "metres_of_trunk_the_image_spans": 3.0
+   }
+  },
+  "pine_pp002_foliage": {
+   "parts": [
+    "ENV005_Pine_PP002_Crown (35 fans, five liners, the sleeve and the leader in one mesh)"
+   ],
+   "gltf": {
+    "baseColorTexture": "pine_pp002_palette",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.5928394036103495,
+       0.5928394036103495,
+       0.5928394036103495
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.8,
+    "specular": 0.25
+   },
+   "palette_cool_row_srgb": [
+    [
+     0.0,
+     "0B2627"
+    ],
+    [
+     0.22,
+     "0F3632"
+    ],
+    [
+     0.45,
+     "174B43"
+    ],
+    [
+     0.68,
+     "236451"
+    ],
+    [
+     0.86,
+     "3A7E5E"
+    ],
+    [
+     1.0,
+     "5A976E"
+    ]
+   ],
+   "palette_warm_row_srgb": [
+    [
+     0.0,
+     "0D2824"
+    ],
+    [
+     0.22,
+     "133A30"
+    ],
+    [
+     0.45,
+     "1C5040"
+    ],
+    [
+     0.68,
+     "35744E"
+    ],
+    [
+     0.86,
+     "80AD6A"
+    ],
+    [
+     1.0,
+     "BCD698"
+    ]
+   ],
+   "palette_darkest_and_lightest_texel": [
+    "0B2627",
+    "BCD698"
+   ],
+   "light_parameters": {
+    "base": 0.04,
+    "sky": 0.5,
+    "key": 0.5,
+    "tip": 0.1,
+    "band": 0.48,
+    "ao": 0.16,
+    "rise": 0.05,
+    "warm_key": 1.15,
+    "warm_sky": 0.15,
+    "body": 0.06,
+    "key_direction_blender": [
+     -0.461,
+     -0.4009,
+     0.7917
+    ],
+    "ao_distance_m": 0.5,
+    "rays": {
+     "ambient": 28,
+     "sky": 20,
+     "key": 7,
+     "overhead": 7
+    },
+    "value_percentiles_5_25_50_75_90_97_100": [
+     0.0,
+     0.0,
+     0.038,
+     0.301,
+     0.702,
+     0.911,
+     1.0
+    ],
+    "warmth_percentiles_5_25_50_75_90_97_100": [
+     0.0,
+     0.0,
+     0.0,
+     0.027,
+     0.519,
+     0.81,
+     1.0
+    ]
+   },
+   "paint": "one 32 by 8 palette image. A vertex's place in it is its authored light: value along the image, warmth across it. Both come from rays cast against the tree itself (open surroundings, sky, a key light from the upper left front, the zenith) and are smoothed over the mesh. No image detail: the form's ribs and lobes carry the detail."
+  }
+ },
+ "colour_encoding": "the images hold sRGB values as authored; check rule colours compares every palette texel of the GLB with the builder's record.",
+ "images": {
+  "pine_pp002_palette": {
+   "size": [
+    32,
+    8
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 426,
+   "sha256": "c26eede7ac0c650b7b45f43184ee1c4fbbc4c2eb24bfb5435e989b83224c9a5a",
+   "embedded": true
+  },
+  "pine_pp002_bark": {
+   "size": [
+    256,
+    512
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 69907,
+   "sha256": "6e74631e4ef8bd18f8a80e7ab888a7048d4cabb8e6596a98e89fedc2ea14d40b",
+   "embedded": true
+  }
+ },
+ "provenance": "Built by the Claude production session with the Blender 3.5.1 script named under builder. Geometry, bark image and palette are computed by that script. No third-party mesh, texture, scan, generator output or purchased asset is in the file. The approved reference was looked at and measured; no pixel of it is in the asset.",
+ "licence": "Original work made for this project; it carries the repository's terms and no third-party licence.",
+ "reports": {
+  "verify_pp002.json": "PASS",
+  "check_pp002.json": "PASS"
+ }
+}

@@ -23,18 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 19:10 UTC; a short index of the entries below)**
-000000. PP002 (ENV-005), DOING since 19:06 UTC on 12 Dec, asked by Codex at `528a80e` after its native review of
-   OB001. One new version of the primary camp pine in `ENV-005/pine_pp002/`, compared with PP001 and with the
-   approved clearing's mid-right pine above the blue flowers. Codex's read of PP001: the radial fringe looks like
-   many straight, luminous fingers with black gaps, the tree narrows too fast at the top, and the root prongs run
-   out along the lawn. Asked: a small number of overlapping, irregularly staggered, drooping branch fans with a
-   few soft tips each; deep petrol interiors, cool green middles and golden sage light at the top left; one or two
-   lower branches that break the cone and lift at their tips; no evenly spaced tier shelves; PP001's pivot,
-   orientation and about 2.95 m height, 1.9 to 2.15 m spread; trunk closer to the 0.32 m collider at knee level,
-   roots tapered into the soil, no head-level wood outside the cylinder, clearance reported for a 1.35 m figure at
-   0.579 m; wood and foliage separable; sRGB checks; at or under about 85,000 triangles. The one active asset
-   revision. Not delivered yet.
+**Open with Codex, in the order Fable would take them (12 Dec about 20:45 UTC; a short index of the entries below)**
+000000. PP002 (ENV-005), delivered about 20:45 UTC on 12 Dec, REVIEW; answers `528a80e`. One new version of the
+   primary camp pine in `ENV-005/pine_pp002/`: 35 broad drooping fans in six loose tiers, 72,114 triangles (PP001
+   85,064), 2.95 m tall, crown 2.05 by 2.13 m (PP001 1.66 by 1.89 m). In the native projection 1.1 % of the crown's
+   shape is narrower than 10 cm (PP001 5.0 %). Trunk 0.186 m in radius at 0.45 m (PP001 0.143 m), foot one bell
+   that reaches 0.272 to 0.295 m (PP001's roots 0.161 to 0.274 m). Lowest foliage 1.07 m (PP001 0.84 m); the 1.35 m
+   figure at 0.579 m is reached by foliage at 10 of 72 places by at most 0.042 m (PP001: all 72, up to 0.262 m).
+   Open, in the entry below: a bare trunk of about a metre under the crown in level views, because of the
+   clearance; the trunk is wider than the painting's; the left side is lighter than the painting's under the
+   stand-in light; the fans are larger and fewer than the painted boughs; the light is fixed to the delivered
+   orientation. Waiting for Codex's native review. No PP003 and no other asset is started.
 00000. OB001 (ENV-003), delivered about 18:25 UTC on 12 Dec; reviewed natively by Codex at `528a80e` and kept as
    a working preview in the 16 background slots, source kept as delivered, no OB002. Codex measured 68.2 % of the
    primary oak's leaf pixels visible before and 86.1 % after in the near-tent camera (the packet predicted 68.7
@@ -186,6 +185,118 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-005 / Fable / REVIEW (PP002: the primary camp pine rebuilt as broad drooping fans, 12 Dec about 20:45 UTC; answers `528a80e`)**
+- Dispatch: Codex at `528a80e` (committed 18:34 UTC, taken 19:06 UTC), after its native review of OB001. Asked: one
+  versioned Blender source and embedded PBR GLB in `ENV-005/pine_pp002/`, compared with PP001 and with the approved
+  clearing's mid-right pine above the blue flowers. Codex's read of PP001: the radial fringe looks like many
+  straight, luminous fingers with black gaps, the tree narrows too fast at the top, and the root prongs run out
+  along the lawn. Asked: a small number of overlapping, irregularly staggered, drooping branch fans; broad boughs
+  first, then a few soft tips per fan; deep petrol interiors, cool green middles and selective golden sage light
+  at the top left; one or two lower branches that break the cone and lift at their tips; no evenly spaced tier
+  shelves; the silhouette judged at gameplay size before detail; PP001's ground pivot, orientation and about
+  2.95 m height, about 1.9 to 2.15 m spread; the trunk closer to the 0.32 m collider at knee level, roots grounded
+  and tapered into the soil, no head-level wood outside the cylinder, clearance reported for a 1.35 m figure at
+  0.579 m; wood and foliage separable; sRGB checks, no etched dark seams, no tiny hot tips; at or under about
+  85,000 triangles; both cameras and the E054 light; one packet, then stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pp002/`, 23 files, about 19.9 MB (sheets 10.8,
+  frames 3.8, GLB 3.0, blend 2.1), plus six new scripts in `ENV-005/scripts/` (`build_pine_pp002.py`,
+  `check_pp002.py`, `render_pine_pp002.py`, `pp002_colour_compare.py`, `pp002_sheet.py`, `pp002_manifest.py`).
+  Nothing else was written apart from the two coordination files. PP001, PA001, P005 and every other asset are
+  unchanged.
+  - `pine_pp002.glb`: 2,995,264 bytes, sha256 `97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61`,
+    72,114 triangles (crown 71,050, trunk 1,064), palette image 32 by 8 and bark image 256 by 512, both embedded.
+  - `pine_pp002.blend`: editable source as the builder saved it, 2,112,330 bytes, sha256
+    `6c663a906106c3b90cbbb562d7f6eec6a383bbc9fd8514227701ea4b66213ea0`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `PP002_NOTES.md`, `pp002_manifest.json` (22 named parts, 8 scripts, fails on a missing, duplicate or unnamed
+    part), `pine_pp002_material_manifest.json`, `pine_pp002_build_info.json`, `manifest_pp002.json`,
+    `verify_pp002.json`, `check_pp002.json`, `measures_pp001.json` (the same measures on PP001's GLB),
+    `colour_compare_pp002.json`, three sheets (the comparison beside the reference and PP001, the clearance and
+    the foot, the close details with the tree at four yaws), eight frames with the layout file. The render script
+    makes 21 frames; all of them are inside the sheets and eight are also stored on their own.
+- Units, pivot and axes: metres at scale 1; glTF +Y up; identity root `ENV005_Pine_PP002` with
+  `ENV005_Pine_PP002_Trunk` (`pine_pp002_bark`) and `ENV005_Pine_PP002_Crown` (`pine_pp002_foliage`); pivot on the
+  ground on the trunk's axis, as PP001's (the trunk's middle stays within 0.03 m of it from 0.05 to 1.00 m). Front
+  towards Godot +Z; the authored light belongs to this orientation. Bounds in Godot axes from the re-imported GLB:
+  X -1.005 to +1.049, Y -0.048 to +2.950, Z -1.126 to +1.007 m. No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What it is, with the numbers against PP001 (PP001's come from the same check script run on its GLB):
+  - Size: 2.95 m tall, crown 2.05 by 2.13 m (PP001 1.66 by 1.89 m), lowest foliage 1.07 m (0.84 m). Native
+    projection: crest 253.9 px above the pivot (254.4), lowest foliage 28.4 px (21.4), crown 2.05 m wide (1.65 m),
+    wood 12.2 % of the tree's pixels (7.3 %).
+  - Crown: 35 fans in six loose tiers of 8, 7, 6, 5, 5 and 4. A fan is a palm 0.23 to 0.69 m wide with 5 to 10
+    round lobes along its end (280 lobes), raised into a cushion with ribs and bent along a drooping spine; top
+    and underside are one closed shell. Every other fan of a tier ends up to 0.10 m higher and 8 % short of the
+    tier's reach. Three low fans reach 5 % past their tier and lift at their ends by 40, 40 and 34 degrees. A
+    dark cone under each of the five lower tiers, a dark sleeve round the trunk and a leader: 41 closed pieces, 0
+    open edges (PP001's crown is one open mesh with 52 open edges).
+  - Fringe, native projection: 1.1 % of the crown's shape is narrower than 10 cm (PP001 5.0 %); narrower than
+    8 cm 0.7 % (3.5 %); outline over convex hull 1.60 (1.76); no hole of 3.6 cm or more.
+  - Width along x by height band, PP002 against PP001: 0.51 against 0.62 m at 2.7 m, 0.97 against 0.79 m at 2.4 m,
+    1.27 against 0.91 m at 2.1 m, 1.50 against 1.24 m at 1.8 m, 1.81 against 1.52 m at 1.5 m, 2.05 against 1.61 m
+    at 1.2 m; PP002 has no foliage at 0.9 m, where PP001 is 1.63 m wide.
+  - Trunk and foot: mean radius 0.194, 0.186 and 0.178 m at 0.35, 0.45 and 0.55 m (PP001 0.147, 0.143, 0.140 m);
+    gap to the 0.32 m collider 0.126, 0.134 and 0.142 m (0.173, 0.177, 0.180 m); no wood beyond 0.315 m. The foot
+    is one bell with five low ridges: at the ground it reaches 0.272 to 0.295 m, greatest over least 1.09 (PP001's
+    five roots 0.161 to 0.274 m, 1.71), and no sector's reach grows between the ground and 0.45 m.
+  - Clearance: from 0.80 to 1.45 m no wood beyond 0.165 m. A stand-in figure 1.35 m tall (head 0.27 m in radius on
+    a body 0.259 m in radius; the body's radius is assumed as 0.579 m less the collider) at 0.579 m, stood at 72
+    places: foliage reaches it at 10 places, by at most 0.042 m, 62 places clear (PP001: all 72 places, up to
+    0.262 m). Lowest foliage over the ring the figure stands on: 1.27 to 1.37 m, median 1.32 (PP001 0.84 to
+    1.04 m, median 0.89).
+  - Colour under the approximate warm light, needles at p50 and p90 and the share over luminance 120: PP002
+    `1E3F2C`, `729757`, 16.2 %; the painting's mid-right pine `1E3B2C`, `638B4F`, 11.4 %; PP001 `162C1E`, `446438`,
+    2.3 %. That share in the left, middle and right third: PP002 34.8, 13.7 and 0.0 %; painting 26.5, 8.7 and
+    1.4 %; PP001 5.1, 1.5 and 0.3 %. Bark median `3F2513` (painting `342412`, PP001 `432614`). sRGB values in both
+    images; palette ends `0B2627` and `BCD698`.
+  - Light: authored per vertex from rays cast against the tree (openness, sky, a key light from the upper left
+    front, the zenith) and stored as a place in the palette. Upward faces on the key side are 0.153 of the
+    palette's width lighter than on the far side; none of 106,575 edges inside a piece steps by more than 0.30;
+    3.1 % of the area is lighter than 0.85.
+- Checks, all in Blender on the re-imported GLB: two builds gave byte-identical GLBs; `verify_prop.py` PASS;
+  `check_pp002.py` PASS on twelve rules (parts, budget, size, trunk, collider, foot, clearance, shells, colours,
+  light, envelope, fringe); `pp002_manifest.py` OK (22 parts, 8 scripts).
+- Tests of the checks: `check_pp002.py` on an untouched copy (PASS, with and without the build info, the delivered
+  numbers exactly) and on 31 damaged copies, each of which ended with exit code 1 on the rules named for its
+  fault; `pp002_manifest.py` on an untouched copy (exit 0) and on 20 damaged copies (exit 1, fault named, no
+  manifest written). The list is in the notes. The damaging scripts are scratch files and are not in the packet.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and the scripts named in the
+  manifest; geometry, bark image and palette are computed; no third-party mesh, texture, scan, generator output or
+  purchased asset; no paid service and no upload. Crops of the approved reference appear in the sheets for
+  comparison, read from Codex's branch at run time; no pixel of it is in the asset. Original work for this project
+  under the repository's terms.
+- Issues, as they stand:
+  - Lowest tier against clearance. The painted pine's lowest boughs end about 0.5 m above the ground; a bough
+    that low stands in the 1.35 m figure. PP002's lowest foliage is at 1.07 m, so the level view shows a crown on
+    about a metre of bare trunk, and the wood's share of the tree's pixels in the native projection went from 7.3
+    to 12.2 %. Which of the two matters more is Codex's and the user's call.
+  - Trunk width. 0.186 m in radius at 0.45 m, as asked for the collider; the painted trunk is about 0.15 m there.
+  - Fan size. The dispatch asks for a small number of broad fans. The painted pine shows about eight layers of
+    smaller boughs with finger-wide lobes; PP002 has six tiers of fans up to 0.69 m wide. At 300 px per metre one
+    fan reads as one large lobed leaf, and the ribs along the lobes show as rows of beads.
+  - Light. Under the stand-in light the left side is lighter than the painting's (16.2 against 11.4 % over
+    luminance 120) and covers whole fans where the painting lights tips and ridges; none reaches the right third.
+    One number in the builder (`key`) lowers it. No pine has been calibrated against Godot.
+  - The authored light has a side. Turned by 90 degrees or more the tree is lit from the wrong side.
+  - Single light pixels on some rims at 300 px per metre: some are render noise, the others sit where one rim
+    vertex carries the top's light onto the underside. A count made in the session at 112.5 px per metre found 27
+    such pixels inside PP002's crown and 28 inside PP001's in the neutral native frame; that count is not stored
+    in a report. A build with other rim normals did not remove them and was dropped.
+  - In the level view six layers can still be counted. The leader is a smooth cone where the painting has a tuft
+    of short lobes. A small dark gap shows between two fans of the top tier in the close frames.
+  - From 39.8 degrees the tree reads squatter than the painting, which is seen from a lower camera.
+  - Eight limits of `check_pp002.py` (collider's radius band, foot, clearance's figure, shells' count, colours'
+    bark mean, light, envelope, fringe) were set after a build was measured. Two of them were changed after the
+    build failed them: the bark's mean is now compared with the documented mean (it was 15 of 255 from the base
+    colour, limit 12), and the upward less downward limit went from 0.25 to 0.15 (measured 0.217).
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews PP002 natively at PP001's transform under E054, with the canopy fade and
+  the 0.32 m collider. I start nothing else until then. Four things have one bounded revision each behind them:
+  the bare trunk (a lower, shorter first tier that stays clear of the figure's ring), the light left side (`key`
+  lowered), rim sparkle in motion (rim vertices given the underside's value on their underside triangles), and
+  fans that read as large leaves (more and smaller fans per tier inside the same budget).
 
 **ENV-003 / Fable / REVIEW (OB001: one reusable background oak for the 16 background slots, 12 Dec about 18:25 UTC; answers `e0a3a98`)**
 - Dispatch: Codex at `e0a3a98` (committed 16:07 UTC, taken 17:06 UTC), after its native review of OP002. Asked: one

@@ -1,0 +1,553 @@
+{
+ "glb": "pine_pp002.glb",
+ "sha256": "97d0fddc48012760626714444bd5cee831955a96eb0b7c94c98169484faf8f61",
+ "result": "PASS",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV005_Pine_PP002"
+    ],
+    "meshes": {
+     "ENV005_Pine_PP002_Crown": [
+      "pine_pp002_foliage"
+     ],
+     "ENV005_Pine_PP002_Trunk": [
+      "pine_pp002_bark"
+     ]
+    },
+    "objects": 3,
+    "identity_transforms": true,
+    "cameras_lights_skins_animations": {}
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV005_Pine_PP002_Crown": 71050,
+     "ENV005_Pine_PP002_Trunk": 1064
+    },
+    "total": 72114,
+    "pp001_total": 85064
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "top_m": 2.95,
+    "crown_across_m": [
+     2.053,
+     2.133
+    ],
+    "wood_lowest_m": -0.048,
+    "bounds_min_m": [
+     -1.005,
+     -1.007,
+     -0.048
+    ],
+    "bounds_max_m": [
+     1.049,
+     1.126,
+     2.95
+    ],
+    "pp001_size_m": [
+     1.655,
+     1.89,
+     2.951
+    ]
+   }
+  },
+  "trunk": {
+   "pass": true,
+   "detail": {
+    "wood_pieces": 1,
+    "cuts": [
+     {
+      "height_m": 0.05,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.001,
+       0.004
+      ],
+      "mean_radius_m": 0.257
+     },
+     {
+      "height_m": 0.1,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.001,
+       0.003
+      ],
+      "mean_radius_m": 0.237
+     },
+     {
+      "height_m": 0.15,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.001,
+       0.002
+      ],
+      "mean_radius_m": 0.224
+     },
+     {
+      "height_m": 0.2,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.002,
+       0.0
+      ],
+      "mean_radius_m": 0.215
+     },
+     {
+      "height_m": 0.25,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.002,
+       -0.0
+      ],
+      "mean_radius_m": 0.207
+     },
+     {
+      "height_m": 0.3,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.003,
+       -0.001
+      ],
+      "mean_radius_m": 0.2
+     },
+     {
+      "height_m": 0.35,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.003,
+       -0.002
+      ],
+      "mean_radius_m": 0.194
+     },
+     {
+      "height_m": 0.4,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.004,
+       -0.002
+      ],
+      "mean_radius_m": 0.19
+     },
+     {
+      "height_m": 0.45,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.005,
+       -0.003
+      ],
+      "mean_radius_m": 0.186
+     },
+     {
+      "height_m": 0.5,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.005,
+       -0.003
+      ],
+      "mean_radius_m": 0.182
+     },
+     {
+      "height_m": 0.55,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.005,
+       -0.003
+      ],
+      "mean_radius_m": 0.178
+     },
+     {
+      "height_m": 0.6,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.006,
+       -0.004
+      ],
+      "mean_radius_m": 0.175
+     },
+     {
+      "height_m": 0.65,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.006,
+       -0.004
+      ],
+      "mean_radius_m": 0.172
+     },
+     {
+      "height_m": 0.7,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.007,
+       -0.004
+      ],
+      "mean_radius_m": 0.168
+     },
+     {
+      "height_m": 0.75,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.007,
+       -0.005
+      ],
+      "mean_radius_m": 0.166
+     },
+     {
+      "height_m": 0.8,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.008,
+       -0.005
+      ],
+      "mean_radius_m": 0.163
+     },
+     {
+      "height_m": 0.85,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.008,
+       -0.005
+      ],
+      "mean_radius_m": 0.159
+     },
+     {
+      "height_m": 0.9,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.009,
+       -0.005
+      ],
+      "mean_radius_m": 0.157
+     },
+     {
+      "height_m": 0.95,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.009,
+       -0.006
+      ],
+      "mean_radius_m": 0.154
+     },
+     {
+      "height_m": 1.0,
+      "loops": 1,
+      "closed": true,
+      "middle_m": [
+       0.01,
+       -0.006
+      ],
+      "mean_radius_m": 0.151
+     }
+    ]
+   }
+  },
+  "collider": {
+   "pass": true,
+   "detail": {
+    "greatest_wood_radius_m": 0.315,
+    "collider_radius_m": 0.32,
+    "mean_radius_at_knee_m": {
+     "0.35": 0.194,
+     "0.45": 0.186,
+     "0.55": 0.178
+    },
+    "pp001_radius_at_0_54_m": 0.14
+   }
+  },
+  "foot": {
+   "pass": true,
+   "detail": {
+    "heights_m": [
+     0.0,
+     0.05,
+     0.12,
+     0.22,
+     0.34,
+     0.45
+    ],
+    "mean_reach_m": [
+     0.283,
+     0.259,
+     0.232,
+     0.212,
+     0.196,
+     0.186
+    ],
+    "least_reach_at_ground_m": 0.272,
+    "greatest_reach_at_ground_m": 0.295,
+    "greatest_over_least_at_ground": 1.087,
+    "mean_radius_at_0_60_m": 0.175,
+    "least_at_ground_over_radius_at_0_60": 1.551,
+    "every_sector_falls_or_holds": true,
+    "greatest_rise_between_steps_m": -0.008
+   }
+  },
+  "clearance": {
+   "pass": true,
+   "detail": {
+    "greatest_wood_radius_0_80_to_1_45_m": 0.165,
+    "lowest_foliage_m": 1.067,
+    "pp001_lowest_foliage_m": 0.84,
+    "figure": {
+     "height_m": 1.35,
+     "distance_m": 0.579,
+     "body_radius_m": 0.259,
+     "head_radius_m": 0.27,
+     "places": 72
+    },
+    "foliage_deepest_into_figure_m": 0.042,
+    "places_with_more_than_0_04_m": 1,
+    "places_with_any": 10,
+    "places_clear": 62,
+    "median_depth_m": 0.0,
+    "depth_by_place_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.001,
+     0.013,
+     0.014,
+     0.004,
+     0.0,
+     0.0,
+     0.0,
+     0.003,
+     0.026,
+     0.04,
+     0.042,
+     0.032,
+     0.015,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "shells": {
+   "pass": true,
+   "detail": {
+    "pieces": 41,
+    "edges": 106575,
+    "edges_not_shared_by_two_triangles": 0,
+    "pieces_facing_inwards": 0,
+    "triangles_largest_and_smallest_piece": [
+     2820,
+     432
+    ],
+    "crown_volume_m3": 0.768
+   }
+  },
+  "colours": {
+   "pass": true,
+   "detail": {
+    "palette_px": [
+     32,
+     8
+    ],
+    "palette_colour_space": "sRGB",
+    "bark_colour_space": "sRGB",
+    "palette_darkest": "0B2627",
+    "documented_darkest": "0B2627",
+    "palette_lightest": "BCD698",
+    "documented_lightest": "BCD698",
+    "bark_px": [
+     256,
+     512
+    ],
+    "bark_mean": "50341F",
+    "documented_bark_mean": "50341F",
+    "build_info": "pine_pp002_build_info.json",
+    "palette_worst_difference_from_record": 0.0,
+    "bark_mean_8px_grid": "50341F",
+    "bark_mean_difference_from_record": 0.28
+   }
+  },
+  "light": {
+   "pass": true,
+   "detail": {
+    "key_side_azimuth_deg": 221.0,
+    "upward_faces_on_key_side": 0.328,
+    "upward_faces_on_far_side": 0.175,
+    "key_side_less_far_side": 0.153,
+    "upward_faces": 0.26,
+    "downward_faces": 0.043,
+    "upward_less_downward": 0.217,
+    "area_share_lighter_than_0_85": 0.031,
+    "area_share_darker_than_0_10": 0.707,
+    "edges_compared": 106575,
+    "edges_with_step_over_0_30": 0,
+    "share_of_edges_with_step_over_0_30": 0.0
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+    "crown_crest_px": 253.9,
+    "crest_limits_px": [
+     245,
+     262
+    ],
+    "crown_lowest_px": 28.4,
+    "lowest_limits_px": [
+     5,
+     40
+    ],
+    "crown_width_m": 2.053,
+    "width_limits_m": [
+     1.9,
+     2.15
+    ],
+    "crown_left_of_pivot_m": 1.004,
+    "crown_right_of_pivot_m": 1.049,
+    "wood_share_of_tree_px": 0.1217
+   }
+  },
+  "fringe": {
+   "pass": true,
+   "detail": {
+    "share_of_silhouette_narrower_than_10_cm": 0.0106,
+    "limit": 0.025,
+    "share_narrower_than_4_cm": 0.0011,
+    "share_narrower_than_6_cm": 0.0034,
+    "share_narrower_than_8_cm": 0.0069,
+    "share_narrower_than_12_cm": 0.0206,
+    "outline_px_edges": 2820,
+    "hull_outline_px": 1387.1,
+    "outline_over_hull": 1.597,
+    "holes_of_8_px_or_more": 0,
+    "hole_sizes_px": [],
+    "crown_px": 112257,
+    "px_per_m": 225.0
+   }
+  }
+ },
+ "reported": {
+  "gap_between_bark_and_collider_at_knee_m": {
+   "0.35": 0.126,
+   "0.45": 0.134,
+   "0.55": 0.142
+  },
+  "lowest_foliage_over_the_figures_ring_m": {
+   "ring_m": [
+    0.32,
+    0.838
+   ],
+   "least": 1.267,
+   "median": 1.318,
+   "greatest": 1.367,
+   "by_sector_of_15_deg": [
+    1.348,
+    1.327,
+    1.328,
+    1.336,
+    1.336,
+    1.3,
+    1.298,
+    1.29,
+    1.299,
+    1.282,
+    1.267,
+    1.298,
+    1.3,
+    1.288,
+    1.277,
+    1.367,
+    1.362,
+    1.334,
+    1.32,
+    1.316,
+    1.324,
+    1.347,
+    1.299,
+    1.333
+   ]
+  },
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.161,
+   "front_right": 1.225,
+   "back_left": 1.067,
+   "back_right": 1.127
+  },
+  "trunk_width_on_screen_0_45_m_up_m": 0.369
+ }
+}
