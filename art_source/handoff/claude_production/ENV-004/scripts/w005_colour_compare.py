@@ -14,7 +14,8 @@ Frames. pair_{neutral,warm}_{front,painted}: W004 (left) and W005 (right) under 
 mask_{front,painted} labels each pixel with its part and material (render_workbench_w005.py's MASK). Per bench:
   - median sRGB and luma of each part and material, and of the ground in a band in front of the bench;
   - separations, as luma differences in the colour frame (0 to 255):
-      top_vs_ground      median top luma minus the median ground luma 10 to 30 px below the bench's lowest pixel
+      top_vs_ground      median top luma minus the lit ground's luma: the median of the brighter half of the ground
+                         pixels within 40 px of the bench's pixels (the stand-in sand; its shadow excluded)
       handle_vs_top      hammer handle (Tools wood left of the bench's pivot) against the top within 4 px of it
       tray_vs_top        tray against the top within 4 px of it
       wrench_vs_frame    hanging wrench (Tools metal below the worktop) against the frame within 4 px of it
@@ -23,6 +24,8 @@ mask_{front,painted} labels each pixel with its part and material (render_workbe
                          joints and along the plank middles, both projected from the build's joint positions;
                          only where the mask shows the top at both.
   - frame_under_top: the frame's median luma, and the share of frame pixels under luma 90.
+  - top_vs_ground_deltaE: CIE76 colour difference (CIELAB, D65) between the top's and the lit ground's medians,
+    because the top can blend into the sand by hue as well as by value.
 Positive separations mean the first item is lighter. The painting's values are listed beside them for the same
 items where a box samples them. These are Blender renders under stand-in lights (render_workbench_w005.py), not
 Godot frames.
@@ -58,6 +61,15 @@ def med(px):
     return {"srgb": hexs(m), "luma": round(float(luma(m)), 1), "pixels": int(len(px))}
 
 
+def to_lab(c):
+    c = np.asarray(c, np.float64) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = M @ c / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+
+
 def near(mask, k):
     g = mask.copy()
     for _ in range(k):
@@ -71,11 +83,15 @@ win = ref[WIN[1]:WIN[3], WIN[0]:WIN[2]]
 painting = {k: med(win[y0:y1, x0:x1].reshape(-1, 3)) for k, (x0, y0, x1, y1) in PAINT_BOXES.items()}
 pl = {k: v["luma"] for k, v in painting.items()}
 painting_sep = {"top_vs_ground": round(pl["top_lit"] - pl["sand"], 1),
+                "top_vs_ground_deltaE": None,     # filled below, after to_lab
                 "under_top_vs_top_front": round(pl["under_top_dark"] - pl["top_front_face"], 1),
                 "lower_rail_vs_leg": round(pl["lower_rail"] - pl["leg_front"], 1),
                 "vise_side_vs_top_front": round(pl["vise_side"] - pl["top_front_face"], 1),
                 "cloth_shadow_vs_lit": round(pl["cloth_shadow"] - pl["cloth_lit"], 1)}
 
+box = lambda k: win[PAINT_BOXES[k][1]:PAINT_BOXES[k][3], PAINT_BOXES[k][0]:PAINT_BOXES[k][2]].reshape(-1, 3)
+painting_sep["top_vs_ground_deltaE"] = round(float(np.linalg.norm(to_lab(np.median(box("top_lit"), axis=0))
+                                                                  - to_lab(np.median(box("sand"), axis=0)))), 1)
 lay = json.load(open(os.path.join(FR, "w005_frame_layout.json")))
 info = json.load(open(os.path.join(PKT, "workbench_w005_build_info.json")))
 SEAMS = info["plank_joints_y"]
@@ -117,12 +133,14 @@ for view in ("front", "painted"):
             body = anyb & side
             piv = benches[b]["pivot_px"]
             r = {k: med(img[v]) for k, v in lab.items()}
-            low = rows[body].max()
-            gband = side & ~anyb & (rows > low + 10) & (rows < low + 30) & (np.abs(cols - piv[0]) < 60)
+            gnear = near(body, 40) & ~anyb & side
+            gband = gnear & (L >= np.median(L[gnear]))
             r["ground"] = med(img[gband])
             handle = lab["tools_wood"] & (cols < piv[0])
             sep = {}
             sep["top_vs_ground"] = round(float(np.median(L[lab["top"]]) - np.median(L[gband])), 1)
+            sep["top_vs_ground_deltaE"] = round(float(np.linalg.norm(to_lab(np.median(img[lab["top"]], axis=0))
+                                                                   - to_lab(np.median(img[gband], axis=0)))), 1)
             ring = near(handle, 4) & lab["top"]
             sep["handle_vs_top"] = round(float(np.median(L[handle]) - np.median(L[ring])), 1) if handle.any() and ring.any() else None
             ring = near(lab["tray"], 4) & lab["top"]

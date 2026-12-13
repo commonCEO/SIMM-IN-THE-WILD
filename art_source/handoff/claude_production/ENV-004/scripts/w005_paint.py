@@ -20,20 +20,20 @@ light direction in the paint and no outline.
 import numpy as np
 
 # wood groups: gain on the baked albedo (linear RGB) and the share of its grain kept (the rest is the group median)
-WOOD = {"top": ((1.00, 1.00, 1.00), 1.00), "leg": ((0.80, 0.74, 0.68), 0.90), "tray": ((0.90, 0.85, 0.80), 0.80),
-        "rail": ((0.42, 0.34, 0.27), 0.70), "cleat": ((0.40, 0.32, 0.26), 0.70), "handle": ((0.62, 0.48, 0.38), 0.35)}
+WOOD = {"top": ((1.00, 1.08, 1.10), 1.00), "leg": ((0.80, 0.74, 0.68), 0.90), "tray": ((0.82, 0.75, 0.68), 0.80),
+        "rail": ((0.30, 0.23, 0.17), 0.70), "cleat": ((0.30, 0.23, 0.17), 0.70), "handle": ((0.55, 0.40, 0.30), 0.35)}
 PLANK = (1.00, 0.91, 1.05, 0.95)          # tone of the four top planks, front to back
 STY = {  # cavity tint (linear), cavity floor, AO exponent, edge strength, top lift, underside drop
-    0.0: ((0.80, 0.50, 0.32), 0.16, 1.6, 0.55, 0.10, 0.30),
-    0.5: ((0.70, 0.76, 0.88), 0.30, 1.4, 0.70, 0.00, 0.00),
+    0.0: ((0.80, 0.50, 0.32), 0.16, 1.6, 0.65, 0.25, 0.30),
+    0.5: ((0.70, 0.76, 0.88), 0.30, 1.4, 0.80, 0.00, 0.00),
     1.0: ((0.88, 0.62, 0.44), 0.42, 1.4, 0.15, 0.06, 0.12)}
 AO_OPEN = 1.0                            # AO value taken as fully open (cav = ao / AO_OPEN, clipped)
-JOINT = ((0.34, 0.20, 0.12), 0.016, 0.010)   # joint colour factor, outer and inner half-width (m)
-METAL_GAIN = 0.62
-METAL_VALUE = (0.62, 0.70, 0.25)         # side value, extra for tops (x up^1.2), drop for undersides
-METAL_HL = (0.62, 0.64, 0.66)            # worn highlight (linear)
+JOINT = ((0.45, 0.30, 0.20), 0.016, 0.010)   # joint colour factor, outer and inner half-width (m)
+METAL_GAIN = 0.50
+METAL_VALUE = (0.42, 0.80, 0.20)         # side value, extra for tops (x up^1.2), drop for undersides
+METAL_HL = (0.80, 0.82, 0.84)            # worn highlight (linear)
 CLOTH_GAIN = (1.00, 0.95, 0.84)
-CLOTH_WARM = ((0.80, 0.56, 0.38), 0.30, 0.30)   # warm shadow colour, strength at the bend, in concave folds
+CLOTH_WARM = ((0.80, 0.56, 0.38), 0.45, 0.35)   # warm shadow colour, strength at the bend, in concave folds
 EDGE_LIGHT = {0.0: 1.55, 1.0: 1.10}      # rolled-edge colour: the group's base times this
 
 

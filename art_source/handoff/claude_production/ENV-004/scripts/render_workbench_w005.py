@@ -2,7 +2,7 @@
 
   blender -b --factory-startup --python-exit-code 1 -P render_workbench_w005.py -- <w004.glb> <w005.glb> <out_dir> [samples] [only]
 
-Both benches stand in every pair frame under the same light: W004 on the left, W005 on the right, 1.7 m apart,
+Both benches stand in every pair frame under the same light: W004 on the left, W005 on the right, 1.9 m apart,
 unturned, on a plain sand-coloured ground. The light rig, the view transform and the native camera are those of
 ../../ENV-005/scripts/render_pine_pb002.py, so the frames compare with the tree packets.
 
@@ -13,7 +13,7 @@ Cameras, all orthographic (Godot to Blender (x, y, z) -> (x, -z, y)):
   alt      25 degrees down from the back right (yaw 140 degrees): the back and right end
 
 Frames (name, size, scale):
-  pair_{neutral,warm}_{front,painted}    420 by 230 px at 112.5 px per metre: W004 left, W005 right
+  pair_{neutral,warm}_{front,painted}    460 by 240 px at 112.5 px per metre: W004 left, W005 right
   mask_{front,painted}                   the same pair, each part and material as a flat colour (see MASK), for
                                          per-part colour statistics (no light, no ground)
   close_{neutral,warm}_{w004,w005}       720 by 560 px at 450 px per metre, painted angle, one bench
@@ -246,7 +246,7 @@ POINTS = {"top_centre": (0.0, 0.05, TOP_Z), "top_front_edge": (-0.05, -0.45, TOP
           "hammer_handle": (-0.40, -0.03, TOP_Z + 0.04), "tray_front": (0.36, 0.07, TOP_Z + 0.09),
           "apron_front": (0.10, -0.39, 0.535), "stretcher": (0.0, -0.05, 0.18), "leg_front_left": (-0.465, -0.40, 0.30),
           "wrench": (-0.06, -0.43, 0.30), "vise": (0.45, -0.52, 0.66), "cloth_hang": (-0.36, -0.47, 0.55),
-          "ground_front": (0.0, -0.80, 0.0)}
+          "ground_right": (0.80, -0.20, 0.0)}
 
 
 def want(name):
@@ -298,10 +298,10 @@ def shot(name, kind, benches):
     print("RENDERED", name, state["w"], state["h"], "ortho scale %.4f m" % cam.data.ortho_scale)
 
 
-PAIR = [("w004", -0.85), ("w005", 0.85)]
+PAIR = [("w004", -0.95), ("w005", 0.95)]
 for view in ("front", "painted"):
     for kind in ("neutral", "warm", "mask"):
-        aim(view, (0.0, 0.0, 0.45), 420, 230, NAT)
+        aim(view, (0.0, 0.0, 0.45), 460, 240, NAT)
         shot("%s_%s" % ("pair_" + kind if kind != "mask" else "mask", view), kind, PAIR)
 for key in ("w004", "w005"):
     for kind in ("neutral", "warm"):
