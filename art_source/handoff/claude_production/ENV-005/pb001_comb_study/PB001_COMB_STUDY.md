@@ -67,6 +67,11 @@ slim ends themselves did not change (0.20 to 0.24 m).
 - The low boughs, the tuft without a waist and the stepped rise of the paint are as in PB001.
 - Seven trials came before this build: one with deeper lobes on the delivered grid, which made the pads
   smoother and not more fingered, and six comb trials.
+- One trial after it is not in the sheet: more and slimmer fingers (`PB001_PITCH=0.095`, 3 to 6 per fan with
+  more fans at 5 and 6) on a coarser grid along the fans (`PB001_GX_IN=0.085 PB001_GX_OUT=0.036`), with
+  `PB001_PALM_X=0.68` and `PB001_RIBX=0.65`. It has 37,684 triangles and its fringe reads finer, but it leaves
+  3 open edges and fails the rules shells, tuft and slim_ends. The sheet's build stays the sound one. More
+  fingers need the coarser grid kept off the tuft and the open edges found first.
 
 ## Reproduce
 
