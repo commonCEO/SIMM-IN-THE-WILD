@@ -1,0 +1,141 @@
+{
+ "version": "T003",
+ "seed": 5,
+ "parts": {
+  "ENV004_Tent_T003_Canvas": {
+   "tris": 28444,
+   "materials": [
+    "tent_canvas"
+   ]
+  },
+  "ENV004_Tent_T003_Poles": {
+   "tris": 13356,
+   "materials": [
+    "tent_wood",
+    "tent_canvas"
+   ]
+  },
+  "ENV004_Tent_T003_Vine": {
+   "tris": 9946,
+   "materials": [
+    "tent_leaf"
+   ]
+  }
+ },
+ "total_tris": 51746,
+ "bounds_blender": {
+  "min": [
+   -1.0731,
+   -1.1135,
+   0.0
+  ],
+  "max": [
+   1.1501,
+   1.1121,
+   1.5571
+  ],
+  "size": [
+   2.2232,
+   2.2256,
+   1.5571
+  ]
+ },
+ "review_size_m": "REVIEW mesh; exact bounds above, no collider implied",
+ "ridge_z": 1.4276,
+ "cross_z": 1.28,
+ "foot_x": 1.02,
+ "hem_x": 0.95,
+ "paint_atlas_cross_part_overlap_px_1024": 0,
+ "vine": {
+  "leaves": 30,
+  "flowers": 3,
+  "groups": {
+   "single": 3,
+   "C_upper": 5,
+   "B_canvas": 11,
+   "A_foot": 11,
+   "flowers": 3
+  },
+  "shoot_on_canvas_m": 0.526,
+  "canvas_leaf_lift_deg": [
+   21.6,
+   16.3,
+   25.2,
+   18.3,
+   25.0,
+   17.9,
+   14.4,
+   17.3,
+   15.9,
+   14.4,
+   17.1
+  ]
+ },
+ "paint": {
+  "texels": {
+   "side": 371957,
+   "back": 111458,
+   "flap": 64526,
+   "ground": 186337,
+   "ridge": 18969
+  },
+  "interior_texels": 753247,
+  "median_srgb": {
+   "side": [
+    85,
+    65,
+    40
+   ],
+   "back": [
+    83,
+    63,
+    38
+   ],
+   "flap": [
+    120,
+    93,
+    58
+   ],
+   "ground": [
+    71,
+    50,
+    26
+   ],
+   "ridge": [
+    63,
+    31,
+    8
+   ]
+  },
+  "leaf_luma_p10_p50_p90": [
+   89.5,
+   114.1,
+   167.8
+  ],
+  "outer_canvas_median_srgb": [
+   224,
+   209,
+   180
+  ]
+ },
+ "paint_dims": {
+  "YC": 0.8,
+  "DEP": 1.6,
+  "TP": [
+   0.054567478597164154,
+   1.4610666036605835
+  ],
+  "HP": [
+   0.949999988079071,
+   0.0
+  ],
+  "NT": [
+   0.8526168465614319,
+   0.5225366353988647
+  ],
+  "CZ": 1.427624282804389,
+  "RIDGE_Z": 1.427624282804389,
+  "GS_X": 0.77,
+  "GS_Y": 0.76
+ }
+}

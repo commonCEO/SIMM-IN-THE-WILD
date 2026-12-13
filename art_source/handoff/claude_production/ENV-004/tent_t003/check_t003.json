@@ -1,0 +1,105 @@
+{
+ "t002_glb_sha256": "6c3b53f96b92bbe1d929e09335e3d76346bc51b8b83a9218ab17b6e5756ba247",
+ "t003_glb_sha256": "a518f7888c7000604b8fd2fae8148d51984ed001f070f561ff94cab1eac89e18",
+ "preserved": {
+  "Canvas/0/tent_canvas": {
+   "material_same": true,
+   "triangles": [
+    28444,
+    28444
+   ],
+   "vertices": [
+    16727,
+    16727
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": false,
+   "indices_bytes_identical": false,
+   "TEXCOORD_0_accessor_bytes_identical": false,
+   "TANGENT_accessor_bytes_identical": false
+  },
+  "Poles/0/tent_wood": {
+   "material_same": true,
+   "triangles": [
+    7884,
+    7884
+   ],
+   "vertices": [
+    5507,
+    5507
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": false,
+   "indices_bytes_identical": false,
+   "TEXCOORD_0_accessor_bytes_identical": false,
+   "TANGENT_accessor_bytes_identical": false
+  },
+  "Poles/1/tent_canvas": {
+   "material_same": true,
+   "triangles": [
+    5472,
+    5472
+   ],
+   "vertices": [
+    6200,
+    6200
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": false,
+   "indices_bytes_identical": false,
+   "TEXCOORD_0_accessor_bytes_identical": false,
+   "TANGENT_accessor_bytes_identical": false
+  }
+ },
+ "door_max_share": 0.01,
+ "bounds_godot_yup_m": {
+  "t002": [
+   [
+    -1.073099970817566,
+    0.0,
+    -1.1121000051498413
+   ],
+   [
+    1.1543999910354614,
+    1.5571000576019287,
+    1.1627000570297241
+   ]
+  ],
+  "t003": [
+   [
+    -1.073099970817566,
+    0.0,
+    -1.1121000051498413
+   ],
+   [
+    1.1500999927520752,
+    1.5571000576019287,
+    1.1134999990463257
+   ]
+  ]
+ },
+ "vine_area_over_doorway_share": {
+  "t002": 0.1573,
+  "t003": 0.0
+ },
+ "vine_area_m2_two_sided": {
+  "t002": 0.6932,
+  "t003": 0.8335
+ },
+ "vine_area_in_pole_wrap_zone_share": {
+  "t002": 0.075,
+  "t003": 0.0424
+ },
+ "vine_triangles": {
+  "t002": 5846,
+  "t003": 9946
+ },
+ "fails": [],
+ "result": "PASS"
+}

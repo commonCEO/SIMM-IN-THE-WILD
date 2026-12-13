@@ -1,0 +1,387 @@
+{
+ "note": "sRGB 0-255 medians; luma Rec.709 on sRGB values; Cycles frames, not Godot",
+ "frames": {
+  "t002_neutral_front": {
+   "doorway_interior": {
+    "px": 1970,
+    "srgb": "332718",
+    "luma": 40.5
+   },
+   "outer_canvas": {
+    "px": 22749,
+    "srgb": "C4AF8E",
+    "luma": 177.0
+   },
+   "vine_green": {
+    "px": 1248,
+    "srgb": "618230",
+    "luma": 117.0
+   },
+   "sand": {
+    "srgb": "EECDA2",
+    "luma_p75": 209.9
+   }
+  },
+  "t002_warm_front": {
+   "doorway_interior": {
+    "px": 1970,
+    "srgb": "47331C",
+    "luma": 54.0
+   },
+   "outer_canvas": {
+    "px": 22749,
+    "srgb": "BF986E",
+    "luma": 157.0
+   },
+   "vine_green": {
+    "px": 1243,
+    "srgb": "597326",
+    "luma": 103.8
+   },
+   "sand": {
+    "srgb": "F0BE81",
+    "luma_p75": 197.6
+   }
+  },
+  "t002_native_neutral_front": {
+   "doorway_interior": {
+    "px": 1970,
+    "srgb": "8D7854",
+    "luma": 121.9
+   },
+   "outer_canvas": {
+    "px": 22749,
+    "srgb": "B9A88D",
+    "luma": 169.3
+   },
+   "vine_green": {
+    "px": 1247,
+    "srgb": "62892D",
+    "luma": 121.9
+   },
+   "sand": {
+    "srgb": "EDCCA0",
+    "luma_p75": 209.1
+   }
+  },
+  "t002_native_warm_front": {
+   "doorway_interior": {
+    "px": 1970,
+    "srgb": "6A5F3F",
+    "luma": 95.1
+   },
+   "outer_canvas": {
+    "px": 22749,
+    "srgb": "A19473",
+    "luma": 148.2
+   },
+   "vine_green": {
+    "px": 1248,
+    "srgb": "547825",
+    "luma": 106.3
+   },
+   "sand": {
+    "srgb": "F6C382",
+    "luma_p75": 202.1
+   }
+  },
+  "t003_neutral_front": {
+   "doorway_interior": {
+    "px": 2713,
+    "srgb": "160D05",
+    "luma": 14.1
+   },
+   "outer_canvas": {
+    "px": 22378,
+    "srgb": "C5AF8E",
+    "luma": 177.2
+   },
+   "vine_green": {
+    "px": 758,
+    "srgb": "77842F",
+    "luma": 123.5
+   },
+   "sand": {
+    "srgb": "EECDA2",
+    "luma_p75": 209.9
+   }
+  },
+  "t003_warm_front": {
+   "doorway_interior": {
+    "px": 2713,
+    "srgb": "1E1105",
+    "luma": 18.8
+   },
+   "outer_canvas": {
+    "px": 22378,
+    "srgb": "C0996E",
+    "luma": 158.0
+   },
+   "vine_green": {
+    "px": 738,
+    "srgb": "6A7122",
+    "luma": 106.1
+   },
+   "sand": {
+    "srgb": "F0BE81",
+    "luma_p75": 197.6
+   }
+  },
+  "t003_native_neutral_front": {
+   "doorway_interior": {
+    "px": 2713,
+    "srgb": "422E16",
+    "luma": 48.7
+   },
+   "outer_canvas": {
+    "px": 22378,
+    "srgb": "B9A88D",
+    "luma": 169.3
+   },
+   "vine_green": {
+    "px": 773,
+    "srgb": "788827",
+    "luma": 125.2
+   },
+   "sand": {
+    "srgb": "EDCCA0",
+    "luma_p75": 208.8
+   }
+  },
+  "t003_native_warm_front": {
+   "doorway_interior": {
+    "px": 2713,
+    "srgb": "322410",
+    "luma": 37.5
+   },
+   "outer_canvas": {
+    "px": 22378,
+    "srgb": "A19473",
+    "luma": 148.4
+   },
+   "vine_green": {
+    "px": 783,
+    "srgb": "63731D",
+    "luma": 105.8
+   },
+   "sand": {
+    "srgb": "F6C382",
+    "luma_p75": 202.1
+   }
+  },
+  "t002_neutral_tq": {
+   "doorway_interior": {
+    "px": 768,
+    "srgb": "2D2113",
+    "luma": 34.9
+   },
+   "outer_canvas": {
+    "px": 25339,
+    "srgb": "B7A284",
+    "luma": 164.2
+   },
+   "vine_green": {
+    "px": 1124,
+    "srgb": "608130",
+    "luma": 115.8
+   },
+   "sand": {
+    "srgb": "EFCEA3",
+    "luma_p75": 211.1
+   }
+  },
+  "t002_warm_tq": {
+   "doorway_interior": {
+    "px": 768,
+    "srgb": "453119",
+    "luma": 51.3
+   },
+   "outer_canvas": {
+    "px": 25339,
+    "srgb": "9F8866",
+    "luma": 138.4
+   },
+   "vine_green": {
+    "px": 1123,
+    "srgb": "566F25",
+    "luma": 100.2
+   },
+   "sand": {
+    "srgb": "F1BF82",
+    "luma_p75": 199.1
+   }
+  },
+  "t002_native_neutral_tq": {
+   "doorway_interior": {
+    "px": 768,
+    "srgb": "8B7552",
+    "luma": 119.2
+   },
+   "outer_canvas": {
+    "px": 25339,
+    "srgb": "B3A48A",
+    "luma": 165.2
+   },
+   "vine_green": {
+    "px": 1128,
+    "srgb": "61882E",
+    "luma": 121.4
+   },
+   "sand": {
+    "srgb": "EECDA1",
+    "luma_p75": 209.8
+   }
+  },
+  "t002_native_warm_tq": {
+   "doorway_interior": {
+    "px": 768,
+    "srgb": "685D3E",
+    "luma": 93.0
+   },
+   "outer_canvas": {
+    "px": 25339,
+    "srgb": "8C866C",
+    "luma": 133.4
+   },
+   "vine_green": {
+    "px": 1128,
+    "srgb": "527624",
+    "luma": 103.9
+   },
+   "sand": {
+    "srgb": "F7C483",
+    "luma_p75": 202.9
+   }
+  },
+  "t003_neutral_tq": {
+   "doorway_interior": {
+    "px": 995,
+    "srgb": "150C04",
+    "luma": 13.1
+   },
+   "outer_canvas": {
+    "px": 24675,
+    "srgb": "B7A283",
+    "luma": 163.8
+   },
+   "vine_green": {
+    "px": 1284,
+    "srgb": "76832A",
+    "luma": 121.8
+   },
+   "sand": {
+    "srgb": "EFCEA3",
+    "luma_p75": 211.1
+   }
+  },
+  "t003_warm_tq": {
+   "doorway_interior": {
+    "px": 995,
+    "srgb": "201205",
+    "luma": 19.7
+   },
+   "outer_canvas": {
+    "px": 24675,
+    "srgb": "9E8866",
+    "luma": 138.2
+   },
+   "vine_green": {
+    "px": 1273,
+    "srgb": "686F1F",
+    "luma": 103.5
+   },
+   "sand": {
+    "srgb": "F1BF82",
+    "luma_p75": 198.9
+   }
+  },
+  "t003_native_neutral_tq": {
+   "doorway_interior": {
+    "px": 995,
+    "srgb": "483118",
+    "luma": 52.1
+   },
+   "outer_canvas": {
+    "px": 24675,
+    "srgb": "B2A489",
+    "luma": 165.1
+   },
+   "vine_green": {
+    "px": 1285,
+    "srgb": "768725",
+    "luma": 124.5
+   },
+   "sand": {
+    "srgb": "EECDA1",
+    "luma_p75": 209.8
+   }
+  },
+  "t003_native_warm_tq": {
+   "doorway_interior": {
+    "px": 995,
+    "srgb": "362711",
+    "luma": 40.6
+   },
+   "outer_canvas": {
+    "px": 24675,
+    "srgb": "8C866B",
+    "luma": 133.3
+   },
+   "vine_green": {
+    "px": 1291,
+    "srgb": "60701C",
+    "luma": 102.7
+   },
+   "sand": {
+    "srgb": "F6C483",
+    "luma_p75": 202.9
+   }
+  }
+ },
+ "painting": {
+  "doorway_interior": {
+   "box": [
+    560,
+    520,
+    585,
+    585
+   ],
+   "px": 1625,
+   "srgb": "322009",
+   "luma": 34.2
+  },
+  "right_wall_lit": {
+   "box": [
+    635,
+    560,
+    655,
+    580
+   ],
+   "px": 400,
+   "srgb": "D0AC77",
+   "luma": 175.3
+  },
+  "ridge_leaves": {
+   "box": [
+    605,
+    430,
+    630,
+    450
+   ],
+   "px": 217,
+   "srgb": "98980E",
+   "luma": 141.5
+  },
+  "foot_leaves": {
+   "box": [
+    665,
+    605,
+    710,
+    630
+   ],
+   "px": 734,
+   "srgb": "464A06",
+   "luma": 68.2
+  }
+ }
+}

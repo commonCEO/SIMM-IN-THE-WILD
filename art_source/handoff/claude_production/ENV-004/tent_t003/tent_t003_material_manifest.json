@@ -1,0 +1,97 @@
+{
+ "asset": "tent_t003.glb",
+ "sha256": "a518f7888c7000604b8fd2fae8148d51984ed001f070f561ff94cab1eac89e18",
+ "bytes": 4261516,
+ "images": {
+  "tent_t003_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of every material"
+  },
+  "tent_t003_normal": {
+   "size": [
+    1024,
+    1024
+   ],
+   "colorspace": "Non-Color",
+   "use": "normalTexture of every material",
+   "convention": "tangent space, OpenGL +Y (glTF)"
+  }
+ },
+ "materials": {
+  "tent_canvas": {
+   "parts": [
+    "ENV004_Tent_T003_Canvas",
+    "ENV004_Tent_T003_Poles (rope lashings)"
+   ],
+   "baseColorTexture": "tent_t003_albedo",
+   "normalTexture": "tent_t003_normal",
+   "metallic": 0.0,
+   "roughness": 0.92,
+   "specular_blender": 0.15,
+   "source_srgb": {
+    "canvas": "#F0E1C3",
+    "twine": "#B08A5A",
+    "ground_sheet": "#C4AE86"
+   },
+   "paint": "T002's paint unchanged (warm tan cavity tint (0.94, 0.82, 0.62) (T001 0.84, 0.70, 0.56), floor 0.74 (T001 0.55), neutral share of the cavity shade 0.15 (T001 0.35), height gradient 0.06 (T001 0.12); unchanged: interior floor 0.34, edge and fold-crest 0.22 towards (1.00, 0.97, 0.90), top +0.06, underside -0.12), then T003 (t003_paint.py): the interior (inner face of the side canvas, back wall and door flap, ground sheet) multiplied by a warm tint (1.00, 0.70, 0.42) and a value falling from 0.50 at the doorway to 0.24 from 45 % of the depth on, times the large AO again (share 0.5); canvas within 0.10 m of the ground darkened by up to 0.30 towards it; the ground sheet behind the door flap by up to 0.35 over its front 0.14 m. Occlusion only, no light direction",
+   "source_texture": "unchanged from T002 (no checker weave; value-noise grain of about 2.5 cm cells and slub streaks, source normal tilt rms 0.85 deg (T001 4.2 deg, 80 % lower), albedo fine-detail std 80 % lower)"
+  },
+  "tent_wood": {
+   "parts": [
+    "ENV004_Tent_T003_Poles (A-frames, ridge, rail, stakes)"
+   ],
+   "baseColorTexture": "tent_t003_albedo",
+   "normalTexture": "tent_t003_normal",
+   "metallic": 0.0,
+   "roughness": 0.82,
+   "specular_blender": 0.18,
+   "source_srgb": {
+    "bark_light": "#C48C55",
+    "bark_dark": "#8A5630",
+    "bark_grey": "#9A8C78",
+    "cut_end": "#E3BC86"
+   },
+   "paint": "warm cavity tint (0.78, 0.58, 0.44), floor 0.50, interior floor 0.45, edge 0.40 towards (1.00, 0.82, 0.56), top +0.10, underside -0.16; T003: the ridge pole's underside inside the tent gets the interior multiply"
+  },
+  "tent_leaf": {
+   "parts": [
+    "ENV004_Tent_T003_Vine (stem, leaves, petals and flower centres)"
+   ],
+   "baseColorTexture": "tent_t003_albedo",
+   "normalTexture": "tent_t003_normal",
+   "metallic": 0.0,
+   "roughness": 0.62,
+   "specular_blender": 0.3,
+   "source_srgb": {
+    "leaf_base": "#668F2C",
+    "leaf_tip": "#A0B84A",
+    "midrib": "#C8D88A",
+    "stem": "#6C7C30",
+    "petal": "#F5EFE4",
+    "flower_centre": "#E9C24A"
+   },
+   "paint": "green cavity tint (0.58, 0.72, 0.46), floor 0.55, interior floor 0.60, edge 0.28 towards (0.95, 1.00, 0.70), top +0.16, underside -0.20; T003 on green texels only (petals and flower centres keep their colour): per-leaf hue from olive (1.30, 1.00, 0.45) to fresh (1.00, 1.00, 0.72) and value 0.80 to 1.10 by position noise (4.5 and 5.85 cm cells), inner leaves down to 0.78 by the large AO, outer leaves up to +0.30 towards (1.00, 0.96, 0.70) by large AO and up-facing",
+   "source_srgb_t002": {
+    "leaf_base": "#5E9A2E",
+    "leaf_tip": "#94C445",
+    "midrib": "#BEDB7C"
+   }
+  }
+ },
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over all parts; Cycles bakes of this model only: DIFFUSE colour (metallic 0), AO short range 0.10 m (160 samples), AO long range 0.90 m (96 samples, the tent interior), object-space normal, curvature (pointiness), height, object-space position (T003); composed in numpy per material (cavity tint and floor, worn-edge highlight, top lift, underside drop, slight darkening towards the ground), box-softened masks; stored as sRGB bytes exactly as computed. Tangent-space normal baked from the source normal maps (OpenGL +Y, glTF). No light direction or cast shadow painted in.",
+ "glb_material_names": [
+  "tent_canvas",
+  "tent_wood",
+  "tent_leaf"
+ ],
+ "glb_image_names": [
+  "tent_t003_normal",
+  "tent_t003_albedo"
+ ],
+ "bake_margin": "as T002: bakes with margin 0, every pass dilated 8 texels over texels no face covers. T003 also grows the finished sRGB paint 8 rings into the margin (mean of covered neighbours, as W005) and fills beyond it by push-pull. Cross-part UV overlap in the T003 atlas: 0 texels.",
+ "atlas_note": "The Paint atlas is re-packed because the vine changed: canvas and pole UVs (TEXCOORD_0) and tangents differ from T002; positions, normals and triangles do not (check_t003.json)."
+}

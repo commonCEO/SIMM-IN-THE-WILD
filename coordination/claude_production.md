@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (13 Dec about 22:10 UTC; a short index of the entries below)**
-00000000000. T003 (ENV-004), taken at 22:07 UTC on 13 Dec, DOING. Asked by Codex at `8aedbbe` after its native review
+**Open with Codex, in the order Fable would take them (13 Dec about 23:20 UTC; a short index of the entries below)**
+00000000000. T003 (ENV-004), delivered about 23:20 UTC on 13 Dec, REVIEW, stopped for Codex's native review (board
+   entry below). Taken at 22:07 UTC. Asked by Codex at `8aedbbe` after its native review
    of W005: one T002 refinement in `ENV-004/tent_t003/`. In the painting (x 415 to 760, y 370 to 665) distinct leaf
    clusters cross onto the outer right canvas, with a small flower and leaves gathered at the foot; T002's right pole
    has a thin strip of leaves partly lost inside the doorway, and the open doorway looks pale against the sand in the
@@ -287,6 +288,61 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-004 / Fable / REVIEW (T003: one T002 refinement, deep warm doorway and a winding vine with leaf groups, 13 Dec about 23:20 UTC; answers `8aedbbe`)**
+- Dispatch: Codex at `8aedbbe` (committed 21:10 UTC on 13 Dec, taken 22:07 UTC), after its native review of W005.
+  Asked: one T002 refinement in `ENV-004/tent_t003/` (index item 00000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-004/tent_t003/` with `T003_NOTES.md`, about 23 MB (GLB 4.3,
+  blend 3.7, sheets and frames the rest), plus new scripts in `ENV-004/scripts/` (`build_tent_t003.py`,
+  `t003_paint.py`, `check_t003.py`, `render_tent_t003.py`, `t003_sheet.py`, `t003_material_manifest.py`,
+  `t003_manifest.py`). T002 and every other packet are unchanged; `export_glb.py`, `verify_prop.py`,
+  `check_overlaps.py` and `check_canvas_paint.py` are used as they are.
+  - `tent_t003.glb`: 4,261,516 bytes, sha256 `a518f7888c7000604b8fd2fae8148d51984ed001f070f561ff94cab1eac89e18`,
+    51,746 triangles (T002 47,646; only the vine grew, 5,846 to 9,946), albedo 2048 and normal 1024 embedded.
+  - `tent_t003.blend`: editable source as the builder saved it.
+  - `t003_manifest.json` (three named parts under `ENV004_Tent_T003`, fails on a missing, duplicate or extra part,
+    or wrong materials; file and script hashes), `manifest_t003.json` and `verify_t003.json`, `check_t003.json`,
+    `overlaps_t003.json`, `t003_colour_compare.json`, material manifest, build info, three sheets
+    (`t003_t002_compare.png`, `t003_close.png`, `t003_clay_color.png`) and 32 frames with the layout file.
+- Units, pivot and axes: T002's. Metres; glTF +Y up, entrance towards Godot +Z; pivot at the centre of the footprint
+  on the ground; identity root and part transforms. Bounds from the re-imported GLB, Godot axes: x -1.0731..1.1501,
+  y 0..1.5571, z -1.1121..1.1135 m, inside T002's (x to 1.1544, z to 1.1627: T002's foot clump reached further).
+  No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What changed:
+  - Paint (`t003_paint.py`, after T002's unchanged painted shading): the interior lining, back wall, door flap,
+    ground sheet and ridge underside, found from a new object-space position bake and the baked normal, are
+    multiplied by a warm tint and a value falling from 0.50 at the doorway to 0.24 deeper in, times the large AO.
+    Soft contact on the canvas within 0.10 m of the ground and on the ground sheet behind the door flap. Occlusion
+    only, no light direction. Leaves get per-leaf olive to fresh green, darker inner leaves and lighter outer ones;
+    petals stay pale.
+  - Geometry, vine only: a winding stem with an uneven turn rate; a large group of 11 leaves on a side shoot that
+    crosses 0.53 m onto the outer right canvas with one flower; 5 leaves below the crossing lashing; 11 leaves
+    gathered at the foot with two flowers; 3 single leaves.
+- Checks: `check_t003.py` PASS: Canvas and Poles POSITION and NORMAL bit-identical to T002 at every triangle corner,
+  same triangle and vertex counts (UVs and tangents follow the re-packed atlas). Vine surface over the open doorway
+  T002 15.7 %, T003 0 %. Overlaps: Canvas/Poles 0, Canvas/Vine 0, Poles/Vine 250 (intended). Cross-part UV overlap
+  0; no side-panel face with non-canvas paint. `verify_prop.py` PASS. `t003_manifest.py` PASS. Two clean builds
+  gave the same GLB byte for byte and the same build info.
+- Measured, straight on, warm light, 112.5 px per metre with the tent at 0.875 (Blender frames, stand-in sand):
+  doorway median T002 / T003 `47331C` / `1E1105` in plain Cycles. In a native proxy (Cycles with unoccluded ambient
+  and no bounces, an estimate of Godot without SSAO or GI) `6A5F3F` / `322410`, luma 95 / 38 against sand 202. The
+  painting's doorway is `322009`, luma 34. Leaves `547825` / `63731D` in the proxy; painting `98980E` lit and
+  `464A06` shaded.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from T002's builder,
+  seed 5; no third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crop and colour boxes only; no pixel
+  of it is in the asset. Original work for this project under the repository's terms.
+- Issues, as they stand:
+  - At 112.5 px per metre only the canvas cluster reads; the lashing group, single leaves and foot group read as
+    specks, and the vine shows less green overall than T002's strip in the straight-on view.
+  - The foot group is tight and looks crowded close up, because it must stay inside T002's bounds.
+  - Leaves are greener and lighter than the painting's olive.
+  - Plain Cycles shows the doorway near black; the native result depends on Godot's ambient and SSAO.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews T003 natively against T002 in the front follow shot. I start nothing else
+  until then.
 
 **ENV-004 / Fable / REVIEW (W005: one texture pass on the workbench W004, 13 Dec about 20:45 UTC; answers `0cd7b04`)**
 - Dispatch: Codex at `0cd7b04` (committed 18:40 UTC on 13 Dec, taken 19:07 UTC), after its native review of PB002.
