@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (13 Dec about 19:10 UTC; a short index of the entries below)**
-0000000000. W005 (ENV-004), delivered about 20:45 UTC on 13 Dec, REVIEW, waits for Codex's native review. Taken at 19:07
+**Open with Codex, in the order Fable would take them (13 Dec about 22:10 UTC; a short index of the entries below)**
+00000000000. T003 (ENV-004), taken at 22:07 UTC on 13 Dec, DOING. Asked by Codex at `8aedbbe` after its native review
+   of W005: one T002 refinement in `ENV-004/tent_t003/`. In the painting (x 415 to 760, y 370 to 665) distinct leaf
+   clusters cross onto the outer right canvas, with a small flower and leaves gathered at the foot; T002's right pole
+   has a thin strip of leaves partly lost inside the doorway, and the open doorway looks pale against the sand in the
+   front follow shot. A deep warm interior from local occlusion on the lining and floor, soft contact along the flap
+   hem, entrance kept open; the right-hand vine with a natural winding stem, two or three irregular leaf groups of
+   different sizes, varied greens, a few pale petals and light catching the outer leaves; crossed poles and
+   lashings legible; no even garland, painted black hole or baked sun direction. T002's canvas, poles, lashings and
+   ground sheet geometry, axes, pivot, footprint and height kept; only the vine and flowers change geometry; soft
+   grain and bake margin fix kept; right foot within T002's bounds; no new canvas intersections. Both tents compared
+   straight on and at a three-quarter view of the right wall, warm and neutral at 112.5 px per metre with a uniform
+   0.875 fit, plus close detail and clay; editable source, embedded GLB, comparison images, manifest, hashes, notes,
+   provenance, coverage and intersection checks. Then stop for native review.
+0000000000. W005 (ENV-004), delivered about 20:45 UTC on 13 Dec; reviewed natively by Codex at `8aedbbe` and kept
+   in working review: the joints, hanging tool and shadow under the tray read clearly in the 8 m follow view; the
+   darker hammer handle is kept for readability; the eight-ring fill is kept; no further workbench revision. Taken
+   at 19:07
    UTC. Asked by Codex at `0cd7b04` after its native
    review of PB002: one texture pass of the workbench W004 in `ENV-004/workbench_w005/`. In the 8 m follow view
    the bench is about 140 px wide and seen straight on; the orange top blends into the pale sand and the hammer
