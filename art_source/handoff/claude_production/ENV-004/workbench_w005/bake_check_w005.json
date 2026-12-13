@@ -1,0 +1,241 @@
+{
+ "w004": "art_source/handoff/claude_production/ENV-004/workbench_w004/workbench_w004.glb",
+ "w005": "art_source/handoff/claude_production/ENV-004/workbench_w005/workbench_w005.glb",
+ "paint_ids": "art_source/handoff/claude_production/ENV-004/workbench_w005/workbench_w005_paint_ids.png",
+ "preservation": {
+  "nodes_same_after_rename": true,
+  "node_names_w005": [
+   "ENV004_Workbench_W005_Cloth",
+   "ENV004_Workbench_W005_Cup",
+   "ENV004_Workbench_W005_Frame",
+   "ENV004_Workbench_W005_Tools",
+   "ENV004_Workbench_W005_Top",
+   "ENV004_Workbench_W005_Tray",
+   "ENV004_Workbench_W005_Vise",
+   "ENV004_Workbench_W005"
+  ],
+  "materials_and_pbr_factors_same": true,
+  "materials": [
+   [
+    "workbench_cloth",
+    null,
+    0,
+    0.949999988079071,
+    true,
+    null
+   ],
+   [
+    "workbench_metal",
+    null,
+    0.3499999940395355,
+    0.550000011920929,
+    true,
+    null
+   ],
+   [
+    "workbench_wood",
+    null,
+    0,
+    0.800000011920929,
+    true,
+    null
+   ]
+  ],
+  "samplers_same": true,
+  "scenes_same_after_rename": true,
+  "arrays_identical": true,
+  "arrays_checked": 71,
+  "differing": [],
+  "normal_image_pixels_identical": true,
+  "normal_image_size": [
+   1024,
+   1024
+  ]
+ },
+ "parts": {
+  "Cloth": {
+   "workbench_cloth": {
+    "covered_texels": 159769,
+    "covered_texels_the_bake_also_covered": 159675,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 2,
+    "median_srgb_w004": [
+     210,
+     200,
+     184
+    ],
+    "median_srgb_w005": [
+     195,
+     169,
+     127
+    ]
+   }
+  },
+  "Cup": {
+   "workbench_metal": {
+    "covered_texels": 105903,
+    "covered_texels_the_bake_also_covered": 105897,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 0,
+    "median_srgb_w004": [
+     145,
+     151,
+     159
+    ],
+    "median_srgb_w005": [
+     59,
+     63,
+     67
+    ]
+   }
+  },
+  "Frame": {
+   "workbench_wood": {
+    "covered_texels": 1575517,
+    "covered_texels_the_bake_also_covered": 1575481,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 0,
+    "median_srgb_w004": [
+     184,
+     128,
+     75
+    ],
+    "median_srgb_w005": [
+     117,
+     63,
+     23
+    ]
+   }
+  },
+  "Tools": {
+   "workbench_wood": {
+    "covered_texels": 67997,
+    "covered_texels_the_bake_also_covered": 67995,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 0,
+    "median_srgb_w004": [
+     203,
+     138,
+     78
+    ],
+    "median_srgb_w005": [
+     115,
+     57,
+     21
+    ]
+   },
+   "workbench_metal": {
+    "covered_texels": 105148,
+    "covered_texels_the_bake_also_covered": 105135,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 1,
+    "median_srgb_w004": [
+     164,
+     171,
+     178
+    ],
+    "median_srgb_w005": [
+     126,
+     129,
+     132
+    ]
+   }
+  },
+  "Top": {
+   "workbench_wood": {
+    "covered_texels": 1273836,
+    "covered_texels_the_bake_also_covered": 1273820,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 1,
+    "median_srgb_w004": [
+     176,
+     120,
+     69
+    ],
+    "median_srgb_w005": [
+     114,
+     64,
+     24
+    ]
+   }
+  },
+  "Tray": {
+   "workbench_wood": {
+    "covered_texels": 356869,
+    "covered_texels_the_bake_also_covered": 356862,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 0,
+    "median_srgb_w004": [
+     179,
+     122,
+     70
+    ],
+    "median_srgb_w005": [
+     105,
+     52,
+     16
+    ]
+   }
+  },
+  "Vise": {
+   "workbench_metal": {
+    "covered_texels": 106929,
+    "covered_texels_the_bake_also_covered": 106921,
+    "bleed_texels_wrong_part": 0,
+    "bleed_texels_wrong_style": 0,
+    "unbaked_edge_texels_painted_for_another": 0,
+    "median_srgb_w004": [
+     155,
+     161,
+     169
+    ],
+    "median_srgb_w005": [
+     82,
+     84,
+     87
+    ]
+   }
+  }
+ },
+ "totals": {
+  "covered_texels": 3751968,
+  "bleed_texels_part": 0,
+  "bleed_texels_style": 0,
+  "texels_covered_by_two_parts_or_materials": 0,
+  "bleed_texels_outside_overlaps": 0,
+  "unbaked_edge_texels": 182,
+  "unbaked_edge_texels_painted_for_another": 4
+ },
+ "atlas": {
+  "albedo_px": 2048,
+  "coverage": 0.8945,
+  "bake_coverage_from_paint_ids": 0.8945,
+  "raster_covered_not_baked": 182,
+  "baked_not_raster_covered": 95,
+  "texels_outside_the_8_texel_margin": 103826
+ },
+ "dark_texels": {
+  "within_2px_of_an_island": {
+   "w004": 0,
+   "w005": 0
+  },
+  "anywhere_uncovered": {
+   "w004": 103831,
+   "w005": 0
+  },
+  "covered": {
+   "w004": 0,
+   "w005": 0
+  },
+  "rim_texels": 204067,
+  "uncovered_texels": 442336
+ },
+ "pass": true
+}
