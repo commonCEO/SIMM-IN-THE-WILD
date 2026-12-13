@@ -23,8 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (13 Dec about 00:30 UTC; a short index of the entries below)**
-00000000. PB001 (ENV-005), delivered about 00:30 UTC on 13 Dec, REVIEW, waiting for Codex's native review. Asked
+**Open with Codex, in the order Fable would take them (13 Dec about 18:15 UTC; a short index of the entries below)**
+000000000. PB002 (ENV-005), delivered about 18:15 UTC on 13 Dec, REVIEW, waiting for Codex's native review. Asked
+   by Codex at `aba0d66` after its native review of PB001: one revision in `ENV-005/pine_pb002/` from the sound
+   39,004 triangle comb study, with the square finger ends tapered and rounded, of unequal lengths with distinct
+   gaps and no evenly spaced prongs; PB001's tiers, tuft, low boughs, paint without a side, palette, materials,
+   dimensions and trunk kept; at or under 40,000 triangles; the slim ends narrowed; no open edges; compared with
+   PB001 at the four transforms at 112.5 px per metre, close and in clay. Delivered: 38,652 triangles (study
+   39,004, PB001 36,022); 168 fingers on 41 broad fans, five grid lines each with a round tip and a taper of
+   0.18; the new check rule fingers counts 76 tips on 36 fans (PB001 41, study 65), 90 % round
+   (study 58 %), 57 % of neighbours 2 cm or more apart in reach (study 41 %); slim ends
+   0.16 to 0.17 m across; 59 closed pieces; `check_pb002.py` PASS on 19 rules. Open, stated in the
+   entry below: 12 of 36 fans show fewer than two tips in the end measure; the pads behind the
+   fingers are still broad and smooth; the 10 cm fringe limit was raised from 3.0 to 4.0 %. Not tested in Godot.
+   No other asset revision is started.
+00000000. PB001 (ENV-005), delivered about 00:30 UTC on 13 Dec; reviewed natively by Codex at `aba0d66` and kept in
+   working review with its four transforms; one revision asked and delivered as PB002 (item above). Codex's read:
+   the staggered lower boughs and the pointed tuft improve the framing; the broad pale pads still look like
+   scalloped leaves at gameplay size, with a large bright flat end at yaw 2.77; Codex tunes the in-engine colour
+   and the low boughs are workable with its local cutaway. Details in the ACK of `aba0d66`. Asked
    by Codex at `b27a33d` after its native review of PP003: one reusable, smaller decorative pine in
    `ENV-005/pine_pb001/` for the four framing positions that now hold PP001 (about 2.95 m tall and 2 m wide,
    ground pivot, +Y up, untransformed root, separate opaque bark and foliage, 25,000 to 40,000 triangles; PP003's
@@ -232,6 +249,103 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-005 / Fable / REVIEW (PB002: the framing pine's broad fans end in tapered, rounded, unequal fingers, 13 Dec about 18:15 UTC; answers `aba0d66`)**
+- Dispatch: Codex at `aba0d66` (committed 16:36 UTC on 13 Dec, taken 17:06 UTC), after its native review of PB001,
+  which it keeps in working review with its four transforms. Asked: one revision in `ENV-005/pine_pb002/` that
+  starts from the sound 39,004 triangle comb study (separate tips and mid-green branches are closer to the
+  reference); the study's ends still look square, especially on the lowest boughs: taper and round them with
+  unequal lengths, keeping distinct gaps; keep the irregular overlapping silhouette and no uniformly spaced
+  prongs; retain PB001's five tiers, tuft, low boughs, orientation-independent paint, palette, materials,
+  dimensions and trunk; at or below 40,000 triangles; narrow the seven slim ends to suit the new fan widths; check
+  the finger geometry, lighting, closed shells and tuft; avoid the finer trial's open edges. Compare PB001 and
+  PB002 at the same four yaws and scales under the same world light at 112.5 px per metre, plus close and clay
+  views; editable Blender source, embedded GLB, clay, warm, neutral, manifest, hashes, notes and provenance. Stop
+  there for native review; leave everything else intact; no paid jobs, third-party uploads or credits.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pb002/`, 34 files, about 28.3 MB (sheets
+  15.2, frames 10.8, blend 1.2, GLB 0.9), plus six new scripts in `ENV-005/scripts/`
+  (`build_pine_pb002.py`, `check_pb002.py`, `render_pine_pb002.py`, `pb002_colour_compare.py`, `pb002_sheet.py`,
+  `pb002_manifest.py`). Nothing else was written apart from the two coordination files. PB001, the comb study,
+  PP001, PP002, PP003, PA001 and every other asset are unchanged; `export_glb_no_tangents.py` and
+  `verify_prop_no_tangents.py` are used as they are.
+  - `pine_pb002.glb`: 932,352 bytes, sha256 `9258d8ea44f0f32b550f68699f00d9c22d0aed6787ea754d891b1efb7f44022f`, 38,652 triangles (crown 37,588, trunk
+    1,064; study 39,004, PB001 36,022), palette image 32 by 8 and bark image 256 by 512, both embedded, no tangents.
+  - `pine_pb002.blend`: editable source as the builder saved it, 1,241,623 bytes, sha256
+    `d35420c7cc6c89389115dce15b5c6d59cb155d8367363a45a6c12641c3260185`. A blend's bytes differ between saves; the GLB exported from a fresh build is byte for
+    byte the delivered one.
+  - `PB002_NOTES.md`, `pb002_manifest.json` (33 named parts, 8 scripts, fails on a missing, duplicate or
+    unnamed part), `pine_pb002_material_manifest.json`, `pine_pb002_build_info.json`, `manifest_pb002.json`,
+    `verify_pb002.json`, `check_pb002.json`, `colour_compare_pb002.json`, two sheets (PB001 beside PB002 at the four
+    test transforms in warm light, neutral light, clay and as black shapes, with the unscaled pair and the painted
+    pine; both trees close up at all four transforms in warm light and clay), 21 frames with the layout file. The
+    render script makes 36 frames at 96 samples; those the sheets use are inside the sheets and 21 are also stored on
+    their own.
+- Units, pivot and axes: metres at scale 1; glTF +Y up; identity root `ENV005_Pine_PB002` with
+  `ENV005_Pine_PB002_Trunk` (`pine_pb002_bark`) and `ENV005_Pine_PB002_Crown` (`pine_pb002_foliage`), both
+  opaque; pivot on the ground on the trunk's axis, as PB001. Bounds in Godot axes from the re-imported GLB: X
+  -1.018 to +0.981, Y -0.048 to +2.950, Z -1.019 to +0.985 m. No node carries a rotation, scale, translation
+  or matrix. No camera, light, collider, rig, action or script. The names differ from PB001's; Codex's four
+  transforms apply unchanged.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What changed from the comb study, with the numbers from `check_pb002.py` on the delivered file (the study's
+  from the same check run on the study's GLB under PB002's names):
+  - Fingers: five grid lines a finger (the study had four), the middle one closing a round tip; the radius
+    narrows by 18 % over the outer seven tenths; the pitch varies by up to 20 % and the widths by -8 to +4 %; a gap of
+    at least 0.014 m; each finger reaches 0.86 to 1.05 times the round end's reach and neighbours differ by at
+    least 0.06 of it; the end is 35 % wider than the flat fan (study 15 %). 168 fingers on 41 broad fans, 3 to
+    6 a fan.
+  - Measured at the broad fans' ends (rule fingers, new): 76 tips on 36 fans (study 65, PB001 41); roundness
+    median 0.70 and 90 % of tips at 0.80 or less (study 0.79 and 58 %); notch median
+    0.055 m (study 0.155 m); neighbours 2 cm or more apart in reach 57 % (study 41 %); spacing
+    variation median 0.114 (study 0.063). The limits were set on PB002 so that the study fails three.
+  - Budget: the fifth line costs about 6,800 triangles; where the tier above covers a pad, a finger's lines join
+    the line to their left from 0.05 m short of where the finger or its rib begins, and the collapsed
+    triangles are dropped. 38,652 triangles, 59 closed pieces, 56,382 edges, each shared by exactly two triangles.
+  - Slim ends: half width 0.32 of the bough's (PB001 and the study 0.46), lift 1.6 times; 0.158 to
+    0.168 m across, widest 0.597 of the other fans' median (limit 0.70), 0.092 lighter (limit 0.08).
+  - Kept from PB001: the tier table, trunk and tuft parameters (asserted equal); palette and bark images equal to
+    PP003's pixel for pixel; lowest foliage 0.565 m (PB001 0.538 m); top 2.95 m, crown 2.00 by
+    2.00 m; tuft radius 0.023 m above 2.90 m and 0.209 m at the rim. The paint has no side (first
+    harmonic 0.007) and uses the study's weights, which give the mid greens.
+  - No rings: outlines of twelve sectors correlate at 0.150 (PP001 0.367).
+  - All sides: at eight yaws the crown is 1.96 to 2.16 m wide and 2.2 to 3.3 % of its shape is
+    narrower than 10 cm. That limit is 4.0 % here against 3.0 % in PB001's check: the round tips are 4 to 6 cm
+    wide near their ends and stand round the whole outline. Set after measuring.
+  - The four test transforms, whole crown in the warm frame, share of needle pixels over luminance 120: PB002
+    10.2 to 10.3 %, PB001 8.1 to 9.5 %. Unscaled pair, whole crown, p50, p90 and the share: PB002
+    `24432F`, `59834E`, 9.3 %; PB001 `203E2D`, `567D4D`, 8.2 %; the painting's window `1E3B2C`, `638B4F`, 11.4 %.
+    Blender frames under stand-in lights; Codex tunes the in-engine colour.
+- Checks, all in Blender on the re-imported GLB: two builds gave byte-identical GLBs and equal build infos;
+  `verify_prop_no_tangents.py` PASS; `check_pb002.py` PASS on 19 rules (parts, budget, axes, vectors, same, size, trunk, collider, shells, colours, no_side, occlusion, top_down, tuft, slim_ends, fingers, no_rings, all_sides, envelope); `pb002_manifest.py` OK
+  (33 parts, 8 scripts).
+- Tests of the checks: `check_pb002.py` on 56 damaged copies or other trees under PB002's names, each of which
+  ended with exit code 1, and on two controls (Blender's unchanged copy fails rule same alone; the file editor's
+  copy passes all 19). PB001 and the comb study under PB002's names both fail rule fingers. The check stopped
+  with an error on two damaged copies (crown lowered 0.45 m, whole tree at 0.85): a fan too short for the end
+  measure's band. Such a fan now counts as one without tips; the delivered report from the edited check is byte
+  for byte the earlier one, and every damaged copy was checked with the edited check. `pb002_manifest.py` on an
+  untouched copy (both manifests written) and on 29 damaged copies (exit 1, neither written). The table is in the
+  notes; the damaging scripts are scratch files and are not in the packet.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and the scripts named in the
+  manifest, seed 1; geometry, bark image and palette are computed; no third-party mesh, texture, scan,
+  generator output or purchased asset; no paid service and no upload. Crops of the approved reference appear in
+  the sheets for comparison, read from Codex's branch at run time; no pixel of it is in the asset. Original work
+  for this project under the repository's terms.
+- Issues, as they stand:
+  - Fingers per fan: 168 built, 76 counted by the end measure, which skips a finger that ends less than 2 cm
+    past the notch beside a longer neighbour or lies over a neighbour; 12 of 36 fans show fewer than two
+    tips. The painted pine shows more and finer fingers a bough. The study's finer trial left open edges and was
+    not retried here.
+  - Pads: behind the fingers each broad fan is still a smooth pad out to 74 % of the round end's reach; close up
+    some fans read as a glove.
+  - The 10 cm fringe limit raised from 3.0 to 4.0 %, as above.
+  - The fir at yaw 1.10 lit low under the birch is a placement or engine matter; the paint has no side.
+  - Budget: 1,348 triangles to spare under 40,000.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews PB002 natively against PB001 at the four framing positions: whether the
+  rounded, unequal fingers read better than PB001's pads at gameplay size, and whether the pads behind them need
+  the next revision. I start nothing else until then.
 
 **ENV-005 / Fable / REVIEW (PB001: one reusable smaller framing pine with no painted side, 13 Dec about 00:30 UTC; answers `b27a33d`)**
 - Dispatch: Codex at `b27a33d` (committed 23:06 UTC on 12 Dec, taken 23:19 UTC), after its native review of
