@@ -1,0 +1,1505 @@
+{
+ "samples": 96,
+ "glb_sha256": {
+  "w004": "26ef95531b6d11a0c65fa25f533af3f79ba4409842ef74ebe0d272e4347ee8bb",
+  "w005": "3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d"
+ },
+ "mask_colours_srgb": {
+  "Top/workbench_wood": "ff0000",
+  "Frame/workbench_wood": "00ff00",
+  "Tray/workbench_wood": "0000ff",
+  "Tools/workbench_wood": "ffff00",
+  "Tools/workbench_metal": "ff00ff",
+  "Vise/workbench_metal": "00ffff",
+  "Cup/workbench_metal": "ff8000",
+  "Cloth/workbench_cloth": "8000ff"
+ },
+ "note": "pixels are x from the left, y from the top; points are on each bench at its own offset",
+ "points_blender_m": {
+  "top_centre": [
+   0.0,
+   0.05,
+   0.74
+  ],
+  "top_front_edge": [
+   -0.05,
+   -0.45,
+   0.72
+  ],
+  "hammer_handle": [
+   -0.4,
+   -0.03,
+   0.78
+  ],
+  "tray_front": [
+   0.36,
+   0.07,
+   0.83
+  ],
+  "apron_front": [
+   0.1,
+   -0.39,
+   0.535
+  ],
+  "stretcher": [
+   0.0,
+   -0.05,
+   0.18
+  ],
+  "leg_front_left": [
+   -0.465,
+   -0.4,
+   0.3
+  ],
+  "wrench": [
+   -0.06,
+   -0.43,
+   0.3
+  ],
+  "vise": [
+   0.45,
+   -0.52,
+   0.66
+  ],
+  "cloth_hang": [
+   -0.36,
+   -0.47,
+   0.55
+  ],
+  "ground_right": [
+   0.8,
+   -0.2,
+   0.0
+  ]
+ },
+ "frames": {
+  "pair_neutral_front": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "front",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      123.1,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       123.1,
+       91.3
+      ],
+      "top_front_edge": [
+       117.5,
+       129.1
+      ],
+      "hammer_handle": [
+       78.1,
+       93.6
+      ],
+      "tray_front": [
+       163.6,
+       82.1
+      ],
+      "apron_front": [
+       134.4,
+       140.7
+      ],
+      "stretcher": [
+       123.1,
+       146.9
+      ],
+      "leg_front_left": [
+       70.8,
+       161.8
+      ],
+      "wrench": [
+       116.4,
+       163.9
+      ],
+      "vise": [
+       173.8,
+       139.3
+      ],
+      "cloth_hang": [
+       82.6,
+       145.2
+      ],
+      "ground_right": [
+       213.1,
+       173.3
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      336.9,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       336.9,
+       91.3
+      ],
+      "top_front_edge": [
+       331.2,
+       129.1
+      ],
+      "hammer_handle": [
+       291.9,
+       93.6
+      ],
+      "tray_front": [
+       377.4,
+       82.1
+      ],
+      "apron_front": [
+       348.1,
+       140.7
+      ],
+      "stretcher": [
+       336.9,
+       146.9
+      ],
+      "leg_front_left": [
+       284.6,
+       161.8
+      ],
+      "wrench": [
+       330.1,
+       163.9
+      ],
+      "vise": [
+       387.5,
+       139.3
+      ],
+      "cloth_hang": [
+       296.4,
+       145.2
+      ],
+      "ground_right": [
+       426.9,
+       173.3
+      ]
+     }
+    }
+   }
+  },
+  "pair_warm_front": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "front",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      123.1,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       123.1,
+       91.3
+      ],
+      "top_front_edge": [
+       117.5,
+       129.1
+      ],
+      "hammer_handle": [
+       78.1,
+       93.6
+      ],
+      "tray_front": [
+       163.6,
+       82.1
+      ],
+      "apron_front": [
+       134.4,
+       140.7
+      ],
+      "stretcher": [
+       123.1,
+       146.9
+      ],
+      "leg_front_left": [
+       70.8,
+       161.8
+      ],
+      "wrench": [
+       116.4,
+       163.9
+      ],
+      "vise": [
+       173.8,
+       139.3
+      ],
+      "cloth_hang": [
+       82.6,
+       145.2
+      ],
+      "ground_right": [
+       213.1,
+       173.3
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      336.9,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       336.9,
+       91.3
+      ],
+      "top_front_edge": [
+       331.2,
+       129.1
+      ],
+      "hammer_handle": [
+       291.9,
+       93.6
+      ],
+      "tray_front": [
+       377.4,
+       82.1
+      ],
+      "apron_front": [
+       348.1,
+       140.7
+      ],
+      "stretcher": [
+       336.9,
+       146.9
+      ],
+      "leg_front_left": [
+       284.6,
+       161.8
+      ],
+      "wrench": [
+       330.1,
+       163.9
+      ],
+      "vise": [
+       387.5,
+       139.3
+      ],
+      "cloth_hang": [
+       296.4,
+       145.2
+      ],
+      "ground_right": [
+       426.9,
+       173.3
+      ]
+     }
+    }
+   }
+  },
+  "mask_front": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "front",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      123.1,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       123.1,
+       91.3
+      ],
+      "top_front_edge": [
+       117.5,
+       129.1
+      ],
+      "hammer_handle": [
+       78.1,
+       93.6
+      ],
+      "tray_front": [
+       163.6,
+       82.1
+      ],
+      "apron_front": [
+       134.4,
+       140.7
+      ],
+      "stretcher": [
+       123.1,
+       146.9
+      ],
+      "leg_front_left": [
+       70.8,
+       161.8
+      ],
+      "wrench": [
+       116.4,
+       163.9
+      ],
+      "vise": [
+       173.8,
+       139.3
+      ],
+      "cloth_hang": [
+       82.6,
+       145.2
+      ],
+      "ground_right": [
+       213.1,
+       173.3
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      336.9,
+      158.9
+     ],
+     "points_px": {
+      "top_centre": [
+       336.9,
+       91.3
+      ],
+      "top_front_edge": [
+       331.2,
+       129.1
+      ],
+      "hammer_handle": [
+       291.9,
+       93.6
+      ],
+      "tray_front": [
+       377.4,
+       82.1
+      ],
+      "apron_front": [
+       348.1,
+       140.7
+      ],
+      "stretcher": [
+       336.9,
+       146.9
+      ],
+      "leg_front_left": [
+       284.6,
+       161.8
+      ],
+      "wrench": [
+       330.1,
+       163.9
+      ],
+      "vise": [
+       387.5,
+       139.3
+      ],
+      "cloth_hang": [
+       296.4,
+       145.2
+      ],
+      "ground_right": [
+       426.9,
+       173.3
+      ]
+     }
+    }
+   }
+  },
+  "pair_neutral_painted": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      137.4,
+      193.1
+     ],
+     "points_px": {
+      "top_centre": [
+       134.6,
+       126.0
+      ],
+      "top_front_edge": [
+       157.9,
+       160.7
+      ],
+      "hammer_handle": [
+       100.2,
+       142.0
+      ],
+      "tray_front": [
+       168.6,
+       104.0
+      ],
+      "apron_front": [
+       169.1,
+       167.6
+      ],
+      "stretcher": [
+       140.3,
+       180.7
+      ],
+      "leg_front_left": [
+       114.6,
+       208.9
+      ],
+      "wrench": [
+       155.8,
+       196.1
+      ],
+      "vise": [
+       210.5,
+       152.3
+      ],
+      "cloth_hang": [
+       128.8,
+       187.8
+      ],
+      "ground_right": [
+       226.6,
+       176.8
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      322.6,
+      124.7
+     ],
+     "points_px": {
+      "top_centre": [
+       319.7,
+       57.6
+      ],
+      "top_front_edge": [
+       343.0,
+       92.3
+      ],
+      "hammer_handle": [
+       285.3,
+       73.5
+      ],
+      "tray_front": [
+       353.7,
+       35.6
+      ],
+      "apron_front": [
+       354.2,
+       99.2
+      ],
+      "stretcher": [
+       325.4,
+       112.2
+      ],
+      "leg_front_left": [
+       299.8,
+       140.4
+      ],
+      "wrench": [
+       340.9,
+       127.7
+      ],
+      "vise": [
+       395.6,
+       83.9
+      ],
+      "cloth_hang": [
+       313.9,
+       119.4
+      ],
+      "ground_right": [
+       411.7,
+       108.4
+      ]
+     }
+    }
+   }
+  },
+  "pair_warm_painted": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      137.4,
+      193.1
+     ],
+     "points_px": {
+      "top_centre": [
+       134.6,
+       126.0
+      ],
+      "top_front_edge": [
+       157.9,
+       160.7
+      ],
+      "hammer_handle": [
+       100.2,
+       142.0
+      ],
+      "tray_front": [
+       168.6,
+       104.0
+      ],
+      "apron_front": [
+       169.1,
+       167.6
+      ],
+      "stretcher": [
+       140.3,
+       180.7
+      ],
+      "leg_front_left": [
+       114.6,
+       208.9
+      ],
+      "wrench": [
+       155.8,
+       196.1
+      ],
+      "vise": [
+       210.5,
+       152.3
+      ],
+      "cloth_hang": [
+       128.8,
+       187.8
+      ],
+      "ground_right": [
+       226.6,
+       176.8
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      322.6,
+      124.7
+     ],
+     "points_px": {
+      "top_centre": [
+       319.7,
+       57.6
+      ],
+      "top_front_edge": [
+       343.0,
+       92.3
+      ],
+      "hammer_handle": [
+       285.3,
+       73.5
+      ],
+      "tray_front": [
+       353.7,
+       35.6
+      ],
+      "apron_front": [
+       354.2,
+       99.2
+      ],
+      "stretcher": [
+       325.4,
+       112.2
+      ],
+      "leg_front_left": [
+       299.8,
+       140.4
+      ],
+      "wrench": [
+       340.9,
+       127.7
+      ],
+      "vise": [
+       395.6,
+       83.9
+      ],
+      "cloth_hang": [
+       313.9,
+       119.4
+      ],
+      "ground_right": [
+       411.7,
+       108.4
+      ]
+     }
+    }
+   }
+  },
+  "mask_painted": {
+   "px_per_m": 112.5,
+   "size_px": [
+    460,
+    240
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      137.4,
+      193.1
+     ],
+     "points_px": {
+      "top_centre": [
+       134.6,
+       126.0
+      ],
+      "top_front_edge": [
+       157.9,
+       160.7
+      ],
+      "hammer_handle": [
+       100.2,
+       142.0
+      ],
+      "tray_front": [
+       168.6,
+       104.0
+      ],
+      "apron_front": [
+       169.1,
+       167.6
+      ],
+      "stretcher": [
+       140.3,
+       180.7
+      ],
+      "leg_front_left": [
+       114.6,
+       208.9
+      ],
+      "wrench": [
+       155.8,
+       196.1
+      ],
+      "vise": [
+       210.5,
+       152.3
+      ],
+      "cloth_hang": [
+       128.8,
+       187.8
+      ],
+      "ground_right": [
+       226.6,
+       176.8
+      ]
+     }
+    },
+    "w005": {
+     "pivot_px": [
+      322.6,
+      124.7
+     ],
+     "points_px": {
+      "top_centre": [
+       319.7,
+       57.6
+      ],
+      "top_front_edge": [
+       343.0,
+       92.3
+      ],
+      "hammer_handle": [
+       285.3,
+       73.5
+      ],
+      "tray_front": [
+       353.7,
+       35.6
+      ],
+      "apron_front": [
+       354.2,
+       99.2
+      ],
+      "stretcher": [
+       325.4,
+       112.2
+      ],
+      "leg_front_left": [
+       299.8,
+       140.4
+      ],
+      "wrench": [
+       340.9,
+       127.7
+      ],
+      "vise": [
+       395.6,
+       83.9
+      ],
+      "cloth_hang": [
+       313.9,
+       119.4
+      ],
+      "ground_right": [
+       411.7,
+       108.4
+      ]
+     }
+    }
+   }
+  },
+  "close_neutral_w004": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    560
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      452.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       184.6
+      ],
+      "top_front_edge": [
+       441.8,
+       323.4
+      ],
+      "hammer_handle": [
+       210.9,
+       248.3
+      ],
+      "tray_front": [
+       484.5,
+       96.6
+      ],
+      "apron_front": [
+       486.7,
+       350.8
+      ],
+      "stretcher": [
+       371.3,
+       403.1
+      ],
+      "leg_front_left": [
+       268.8,
+       515.9
+      ],
+      "wrench": [
+       433.4,
+       465.1
+      ],
+      "vise": [
+       652.4,
+       289.6
+      ],
+      "cloth_hang": [
+       325.5,
+       431.8
+      ],
+      "ground_right": [
+       716.8,
+       387.5
+      ]
+     }
+    }
+   }
+  },
+  "close_warm_w004": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    560
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      452.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       184.6
+      ],
+      "top_front_edge": [
+       441.8,
+       323.4
+      ],
+      "hammer_handle": [
+       210.9,
+       248.3
+      ],
+      "tray_front": [
+       484.5,
+       96.6
+      ],
+      "apron_front": [
+       486.7,
+       350.8
+      ],
+      "stretcher": [
+       371.3,
+       403.1
+      ],
+      "leg_front_left": [
+       268.8,
+       515.9
+      ],
+      "wrench": [
+       433.4,
+       465.1
+      ],
+      "vise": [
+       652.4,
+       289.6
+      ],
+      "cloth_hang": [
+       325.5,
+       431.8
+      ],
+      "ground_right": [
+       716.8,
+       387.5
+      ]
+     }
+    }
+   }
+  },
+  "w004_clay_ref": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      472.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       204.6
+      ],
+      "top_front_edge": [
+       441.8,
+       343.4
+      ],
+      "hammer_handle": [
+       210.9,
+       268.3
+      ],
+      "tray_front": [
+       484.5,
+       116.6
+      ],
+      "apron_front": [
+       486.7,
+       370.8
+      ],
+      "stretcher": [
+       371.3,
+       423.1
+      ],
+      "leg_front_left": [
+       268.8,
+       535.9
+      ],
+      "wrench": [
+       433.4,
+       485.1
+      ],
+      "vise": [
+       652.4,
+       309.6
+      ],
+      "cloth_hang": [
+       325.5,
+       451.8
+      ],
+      "ground_right": [
+       716.8,
+       407.5
+      ]
+     }
+    }
+   }
+  },
+  "w004_clay_alt": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "alt",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      503.9
+     ],
+     "points_px": {
+      "top_centre": [
+       374.5,
+       209.4
+      ],
+      "top_front_edge": [
+       247.1,
+       138.6
+      ],
+      "hammer_handle": [
+       489.2,
+       132.5
+      ],
+      "tray_front": [
+       256.1,
+       219.6
+      ],
+      "apron_front": [
+       212.7,
+       241.1
+      ],
+      "stretcher": [
+       345.5,
+       423.2
+      ],
+      "leg_front_left": [
+       404.6,
+       266.5
+      ],
+      "wrench": [
+       256.3,
+       311.6
+      ],
+      "vise": [
+       54.5,
+       214.0
+      ],
+      "cloth_hang": [
+       348.1,
+       167.1
+      ],
+      "ground_right": [
+       26.4,
+       572.6
+      ]
+     }
+    }
+   }
+  },
+  "w004_color_ref": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "painted",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      472.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       204.6
+      ],
+      "top_front_edge": [
+       441.8,
+       343.4
+      ],
+      "hammer_handle": [
+       210.9,
+       268.3
+      ],
+      "tray_front": [
+       484.5,
+       116.6
+      ],
+      "apron_front": [
+       486.7,
+       370.8
+      ],
+      "stretcher": [
+       371.3,
+       423.1
+      ],
+      "leg_front_left": [
+       268.8,
+       535.9
+      ],
+      "wrench": [
+       433.4,
+       485.1
+      ],
+      "vise": [
+       652.4,
+       309.6
+      ],
+      "cloth_hang": [
+       325.5,
+       451.8
+      ],
+      "ground_right": [
+       716.8,
+       407.5
+      ]
+     }
+    }
+   }
+  },
+  "w004_color_alt": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "alt",
+   "benches": {
+    "w004": {
+     "pivot_px": [
+      360.0,
+      503.9
+     ],
+     "points_px": {
+      "top_centre": [
+       374.5,
+       209.4
+      ],
+      "top_front_edge": [
+       247.1,
+       138.6
+      ],
+      "hammer_handle": [
+       489.2,
+       132.5
+      ],
+      "tray_front": [
+       256.1,
+       219.6
+      ],
+      "apron_front": [
+       212.7,
+       241.1
+      ],
+      "stretcher": [
+       345.5,
+       423.2
+      ],
+      "leg_front_left": [
+       404.6,
+       266.5
+      ],
+      "wrench": [
+       256.3,
+       311.6
+      ],
+      "vise": [
+       54.5,
+       214.0
+      ],
+      "cloth_hang": [
+       348.1,
+       167.1
+      ],
+      "ground_right": [
+       26.4,
+       572.6
+      ]
+     }
+    }
+   }
+  },
+  "close_neutral_w005": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    560
+   ],
+   "view": "painted",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      452.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       184.6
+      ],
+      "top_front_edge": [
+       441.8,
+       323.4
+      ],
+      "hammer_handle": [
+       210.9,
+       248.3
+      ],
+      "tray_front": [
+       484.5,
+       96.6
+      ],
+      "apron_front": [
+       486.7,
+       350.8
+      ],
+      "stretcher": [
+       371.3,
+       403.1
+      ],
+      "leg_front_left": [
+       268.8,
+       515.9
+      ],
+      "wrench": [
+       433.4,
+       465.1
+      ],
+      "vise": [
+       652.4,
+       289.6
+      ],
+      "cloth_hang": [
+       325.5,
+       431.8
+      ],
+      "ground_right": [
+       716.8,
+       387.5
+      ]
+     }
+    }
+   }
+  },
+  "close_warm_w005": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    560
+   ],
+   "view": "painted",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      452.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       184.6
+      ],
+      "top_front_edge": [
+       441.8,
+       323.4
+      ],
+      "hammer_handle": [
+       210.9,
+       248.3
+      ],
+      "tray_front": [
+       484.5,
+       96.6
+      ],
+      "apron_front": [
+       486.7,
+       350.8
+      ],
+      "stretcher": [
+       371.3,
+       403.1
+      ],
+      "leg_front_left": [
+       268.8,
+       515.9
+      ],
+      "wrench": [
+       433.4,
+       465.1
+      ],
+      "vise": [
+       652.4,
+       289.6
+      ],
+      "cloth_hang": [
+       325.5,
+       431.8
+      ],
+      "ground_right": [
+       716.8,
+       387.5
+      ]
+     }
+    }
+   }
+  },
+  "w005_clay_ref": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "painted",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      472.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       204.6
+      ],
+      "top_front_edge": [
+       441.8,
+       343.4
+      ],
+      "hammer_handle": [
+       210.9,
+       268.3
+      ],
+      "tray_front": [
+       484.5,
+       116.6
+      ],
+      "apron_front": [
+       486.7,
+       370.8
+      ],
+      "stretcher": [
+       371.3,
+       423.1
+      ],
+      "leg_front_left": [
+       268.8,
+       535.9
+      ],
+      "wrench": [
+       433.4,
+       485.1
+      ],
+      "vise": [
+       652.4,
+       309.6
+      ],
+      "cloth_hang": [
+       325.5,
+       451.8
+      ],
+      "ground_right": [
+       716.8,
+       407.5
+      ]
+     }
+    }
+   }
+  },
+  "w005_clay_alt": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "alt",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      503.9
+     ],
+     "points_px": {
+      "top_centre": [
+       374.5,
+       209.4
+      ],
+      "top_front_edge": [
+       247.1,
+       138.6
+      ],
+      "hammer_handle": [
+       489.2,
+       132.5
+      ],
+      "tray_front": [
+       256.1,
+       219.6
+      ],
+      "apron_front": [
+       212.7,
+       241.1
+      ],
+      "stretcher": [
+       345.5,
+       423.2
+      ],
+      "leg_front_left": [
+       404.6,
+       266.5
+      ],
+      "wrench": [
+       256.3,
+       311.6
+      ],
+      "vise": [
+       54.5,
+       214.0
+      ],
+      "cloth_hang": [
+       348.1,
+       167.1
+      ],
+      "ground_right": [
+       26.4,
+       572.6
+      ]
+     }
+    }
+   }
+  },
+  "w005_color_ref": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "painted",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      472.9
+     ],
+     "points_px": {
+      "top_centre": [
+       348.7,
+       204.6
+      ],
+      "top_front_edge": [
+       441.8,
+       343.4
+      ],
+      "hammer_handle": [
+       210.9,
+       268.3
+      ],
+      "tray_front": [
+       484.5,
+       116.6
+      ],
+      "apron_front": [
+       486.7,
+       370.8
+      ],
+      "stretcher": [
+       371.3,
+       423.1
+      ],
+      "leg_front_left": [
+       268.8,
+       535.9
+      ],
+      "wrench": [
+       433.4,
+       485.1
+      ],
+      "vise": [
+       652.4,
+       309.6
+      ],
+      "cloth_hang": [
+       325.5,
+       451.8
+      ],
+      "ground_right": [
+       716.8,
+       407.5
+      ]
+     }
+    }
+   }
+  },
+  "w005_color_alt": {
+   "px_per_m": 450.0,
+   "size_px": [
+    720,
+    600
+   ],
+   "view": "alt",
+   "benches": {
+    "w005": {
+     "pivot_px": [
+      360.0,
+      503.9
+     ],
+     "points_px": {
+      "top_centre": [
+       374.5,
+       209.4
+      ],
+      "top_front_edge": [
+       247.1,
+       138.6
+      ],
+      "hammer_handle": [
+       489.2,
+       132.5
+      ],
+      "tray_front": [
+       256.1,
+       219.6
+      ],
+      "apron_front": [
+       212.7,
+       241.1
+      ],
+      "stretcher": [
+       345.5,
+       423.2
+      ],
+      "leg_front_left": [
+       404.6,
+       266.5
+      ],
+      "wrench": [
+       256.3,
+       311.6
+      ],
+      "vise": [
+       54.5,
+       214.0
+      ],
+      "cloth_hang": [
+       348.1,
+       167.1
+      ],
+      "ground_right": [
+       26.4,
+       572.6
+      ]
+     }
+    }
+   }
+  }
+ }
+}

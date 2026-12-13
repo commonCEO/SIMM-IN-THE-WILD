@@ -1,7 +1,7 @@
 {
  "glb": "workbench_w005.glb",
- "sha256": "2dfc1984ff7f2c92e7815674bbbc47f05ee678eaf29721e5c90fe7913f3f5599",
- "bytes": 6375500,
+ "sha256": "3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d",
+ "bytes": 6216072,
  "generator": "Khronos glTF Blender I/O v3.5.30",
  "nodes": [
   "ENV004_Workbench_W005_Cloth",

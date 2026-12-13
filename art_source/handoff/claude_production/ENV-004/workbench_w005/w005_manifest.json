@@ -1,0 +1,223 @@
+{
+ "asset": "workbench_w005.glb",
+ "sha256": "3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d",
+ "bytes": 6216072,
+ "version": "W005",
+ "answers": "Codex 0cd7b04, W005 workbench paint: one texture pass on W004",
+ "root": "ENV004_Workbench_W005",
+ "parts": {
+  "ENV004_Workbench_W005_Top": {
+   "materials": [
+    "workbench_wood"
+   ],
+   "mesh": "workbench_top"
+  },
+  "ENV004_Workbench_W005_Frame": {
+   "materials": [
+    "workbench_wood"
+   ],
+   "mesh": "workbench_frame"
+  },
+  "ENV004_Workbench_W005_Tray": {
+   "materials": [
+    "workbench_wood"
+   ],
+   "mesh": "workbench_tray"
+  },
+  "ENV004_Workbench_W005_Tools": {
+   "materials": [
+    "workbench_metal",
+    "workbench_wood"
+   ],
+   "mesh": "workbench_tools"
+  },
+  "ENV004_Workbench_W005_Vise": {
+   "materials": [
+    "workbench_metal"
+   ],
+   "mesh": "workbench_vise"
+  },
+  "ENV004_Workbench_W005_Cup": {
+   "materials": [
+    "workbench_metal"
+   ],
+   "mesh": "workbench_cup"
+  },
+  "ENV004_Workbench_W005_Cloth": {
+   "materials": [
+    "workbench_cloth"
+   ],
+   "mesh": "workbench_cloth"
+  }
+ },
+ "part_count": 7,
+ "pivot_and_axes": "grounded pivot at the centre of the worktop footprint, on the floor plane (W004's); glTF Y up, front towards +Z (Godot +Z); Blender source Z up, front towards -Y; identity root and part transforms; metres",
+ "geometry": "byte-identical to W004 in POSITION, NORMAL, TANGENT, TEXCOORD_0 and indices of every primitive (bake_check_w005.json); counts and bounds from the re-imported GLB in verify_w005.json",
+ "rig": "none (a static prop): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; W004's builder with a new paint stage; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "bake_check_pass": true,
+  "bleed_texels": 0,
+  "normal_map_identical_to_w004": true
+ },
+ "files": {
+  "W005_NOTES.md": {
+   "sha256": "120f8fb6fc5615a75269385d33e1470c0b2f97058b83512fe1328eaa09cad2bc",
+   "bytes": 12719
+  },
+  "bake_check_w005.json": {
+   "sha256": "8ad283baaeeae00ce6af6c38ff24e5407581667bd8a5ec0928524a3994605125",
+   "bytes": 4894
+  },
+  "bake_check_w005.png": {
+   "sha256": "fb11a7b96087b7ab4cc2fe901771366b0823ab124482031dd468b856fd952c4b",
+   "bytes": 53866
+  },
+  "colour_compare_w005.json": {
+   "sha256": "7c2ce6a2c6cc39b042c3b20ddb4b727179ea8c1c2fd2141588cf0ec480937a4a",
+   "bytes": 10854
+  },
+  "manifest_w005.json": {
+   "sha256": "1aaf2a17cd10c0b7703141830ffe4cab124236fb68c77a127021aa23b3cf6d13",
+   "bytes": 545
+  },
+  "mips_w005.json": {
+   "sha256": "e4b5282ffc319ab8d06531a3a975423abc5f9cabb69c3cbc98e4a4f55dfab900",
+   "bytes": 3204
+  },
+  "mips_w005_strip.png": {
+   "sha256": "b8a12822d477063041fe0d066895a9612aeff7124c6f47393a7f2422bef3edf0",
+   "bytes": 559921
+  },
+  "rims_w005.json": {
+   "sha256": "0db8cc6191fc283698266ff3d7bbe92ae17c4130201a7aeeb4dcace1829f5d68",
+   "bytes": 4252
+  },
+  "verify_w005.json": {
+   "sha256": "44d3868de752047e481d7dce414c4cdc4e834feb23b6b4eb1f5088884d6847a3",
+   "bytes": 2609
+  },
+  "w005_sheet_atlas.png": {
+   "sha256": "c0c19d4bb7a97d9bdf30eb6618832567a0950499590e821e6308a285ee68a685",
+   "bytes": 2098805
+  },
+  "w005_sheet_compare.png": {
+   "sha256": "b5eb3fc393271af3ed95b90a38407ef05940d18915f98f6047948d24983c9419",
+   "bytes": 3291968
+  },
+  "workbench_w005.blend": {
+   "sha256": "0a4ac436625ea1840244429d04f90b31b7636c903a4ca73e087469a211967c3d",
+   "bytes": 5763084
+  },
+  "workbench_w005.glb": {
+   "sha256": "3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d",
+   "bytes": 6216072
+  },
+  "workbench_w005_build_info.json": {
+   "sha256": "76010d0eeb0cf16c906b814c0f1dfd028d2a846698d9a8582eff51cec468ffa7",
+   "bytes": 1710
+  },
+  "workbench_w005_material_manifest.json": {
+   "sha256": "0916b212c86539ed410b5429130dbe43375b49f3963d5abe3dce3d5ea2315fed",
+   "bytes": 5596
+  },
+  "workbench_w005_paint_ids.png": {
+   "sha256": "371a878a8ee88ea6cadd0d747d11bbf61d7367603f1851ca07b7baff6de7dd97",
+   "bytes": 160683
+  },
+  "renders/close_neutral_w004.png": {
+   "sha256": "cd56f51c61bf600f25ffbc0e27daac75c34efe1a513d0f206c2740fbcde127ff",
+   "bytes": 611311
+  },
+  "renders/close_neutral_w005.png": {
+   "sha256": "631ffffd2a994e005b9ccd44153d3c87603aa17940871d4e9aecbfd33380dfdf",
+   "bytes": 612539
+  },
+  "renders/close_warm_w004.png": {
+   "sha256": "3fdda55236aa9b249690fa14e934d4fc34335ba7951222b48908d720e219f997",
+   "bytes": 620293
+  },
+  "renders/close_warm_w005.png": {
+   "sha256": "2945d823289b20b72f092879f58e6953b1506ea25bdd135ef7cffd2476ecba5e",
+   "bytes": 618863
+  },
+  "renders/mask_front.png": {
+   "sha256": "1acde879d3629369869b45bc936c248e65f86fd5cb24d43b535733aaba50e58a",
+   "bytes": 68551
+  },
+  "renders/mask_painted.png": {
+   "sha256": "c9bb2a061189dc767096290cc46d843c9fa323b17e2fe7239df58867e0ea8a89",
+   "bytes": 76025
+  },
+  "renders/pair_neutral_front.png": {
+   "sha256": "b72f88b57fbe8737bab54b98abb81a416f21550e0d0e673b92355b940e79ab0c",
+   "bytes": 162873
+  },
+  "renders/pair_neutral_painted.png": {
+   "sha256": "a42904eb21d63c2335b078b6d7d81022c8899929a0164949121ca4500f43e836",
+   "bytes": 172718
+  },
+  "renders/pair_warm_front.png": {
+   "sha256": "55053101da41565252429e0e75f8772bae84e9d2dc442d89c5eb10afd7f80d41",
+   "bytes": 168317
+  },
+  "renders/pair_warm_painted.png": {
+   "sha256": "338ce49a8b87c0cb8c26176329e357c02685499e419b8df8f985322beea660e8",
+   "bytes": 177496
+  },
+  "renders/w004_clay_alt.png": {
+   "sha256": "71e55d37f11fb37cf5efc965c5ad2dd26b1f4091c0da8081dcbf2b5870c57235",
+   "bytes": 593449
+  },
+  "renders/w004_clay_ref.png": {
+   "sha256": "488ef8626d2bbad87f54bccc4ebdb37b6275ce7c1b47f2814e0a54f27c284ad9",
+   "bytes": 610813
+  },
+  "renders/w004_color_alt.png": {
+   "sha256": "8cb33ae8ac9685f5206cc80680a5ce7b3c9109891784680b1a3e07ec9162399c",
+   "bytes": 623330
+  },
+  "renders/w004_color_ref.png": {
+   "sha256": "b61f7f64335ada8bf6165ee69f4aa78049f59175ae1c9c85180cfccaa7e1adf6",
+   "bytes": 652068
+  },
+  "renders/w005_clay_alt.png": {
+   "sha256": "8a2a64d98157a4993a4c6b5e53fdf7d44141d1b367ad8d9ef2d73d34c3964d7a",
+   "bytes": 593449
+  },
+  "renders/w005_clay_ref.png": {
+   "sha256": "e68017313530dcec6f3e66d3ad16f04ba40f9dee3514dbe9372d44f5f7fda6a7",
+   "bytes": 610813
+  },
+  "renders/w005_color_alt.png": {
+   "sha256": "f541fafda5cd52a6d70692abb5789d8850ec991eef7fb74f54421494be30cbe8",
+   "bytes": 621023
+  },
+  "renders/w005_color_ref.png": {
+   "sha256": "e5774c16aa7d7450daefe728bd9c621a383f9ffcc570bfb16ff1d948a190276e",
+   "bytes": 652295
+  },
+  "renders/w005_frame_layout.json": {
+   "sha256": "2e2d7867eff4c4d905d52cf8d04889141978cce1956b78bbfb6fed738af3d07f",
+   "bytes": 21231
+  }
+ },
+ "scripts": {
+  "build_workbench_w005.py": "e43c805ae332b8ed0cb1dc6d1444af2d39b70528a0b1f14ee7d8f2e6f2cbff7f",
+  "w005_paint.py": "c16110005d7740507cb0c41471e122f24395ed8785a32d83828270b9a19b492b",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_w005_bake.py": "c492daef4c75910dc433edd99776eabf5f7d9840f7d5bee5d4391a077d51cb91",
+  "check_w005_mips.py": "eb98ddf922c12604907108c519eff953e7a6453dfefffb7b55e028daf01c4416",
+  "check_w005_rims.py": "6d25734a363c1a04048626e52069908a409b064fa419b61f51e6f63f23fce47a",
+  "render_workbench_w005.py": "157fcef8fa77656e3555b10ed7525b61960a5eb2a1b2e0989e6e4adcfcc5ed3e",
+  "w005_colour_compare.py": "7f7ad65850069a9f2dea372dcee115c0bbe611533e210c2c4dc25a72fce99cba",
+  "w005_sheet.py": "b8f2a42dc09dd73d8e728caee664bacc73b3f7866b711da54f6aabd84c0bf8cb",
+  "w005_material_manifest.py": "f24fa9bf5355b00d87a92084d00bfb9a07d6c14176c2d474cbbe5b9d349c6725",
+  "w005_manifest.py": "742df39e82a0107744c745ba91567efe449c86678c72f8566d67798a2f39d0d1"
+ },
+ "fails": [],
+ "pass": true
+}

@@ -20,7 +20,7 @@ PARTS = {"Top": ["workbench_wood"], "Frame": ["workbench_wood"], "Tray": ["workb
          "Tools": ["workbench_wood", "workbench_metal"], "Vise": ["workbench_metal"], "Cup": ["workbench_metal"],
          "Cloth": ["workbench_cloth"]}
 SCRIPTS = ["build_workbench_w005.py", "w005_paint.py", "export_glb.py", "verify_prop.py", "check_w005_bake.py",
-           "check_w005_mips.py", "render_workbench_w005.py", "w005_colour_compare.py", "w005_sheet.py",
+           "check_w005_mips.py", "check_w005_rims.py", "render_workbench_w005.py", "w005_colour_compare.py", "w005_sheet.py",
            "w005_material_manifest.py", "w005_manifest.py"]
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 fails = []
@@ -64,10 +64,12 @@ bk = json.load(open(os.path.join(D, "bake_check_w005.json")))
 mp = json.load(open(os.path.join(D, "mips_w005.json")))
 lay = json.load(open(os.path.join(D, "renders", "w005_frame_layout.json")))
 mm = json.load(open(os.path.join(D, "workbench_w005_material_manifest.json")))
+rm = json.load(open(os.path.join(D, "rims_w005.json")))
 for what, h in (("verify", ver.get("sha256")), ("material manifest", mm.get("sha256")),
                 ("frame layout", lay["glb_sha256"]["w005"]),
                 ("bake check", hashlib.sha256(open(bk["w005"], "rb").read()).hexdigest() if os.path.exists(bk["w005"]) else None),
-                ("mip check", hashlib.sha256(open(mp["w005"], "rb").read()).hexdigest() if os.path.exists(mp["w005"]) else None)):
+                ("mip check", hashlib.sha256(open(mp["w005"], "rb").read()).hexdigest() if os.path.exists(mp["w005"]) else None),
+                ("rim study", hashlib.sha256(open(rm["w005"], "rb").read()).hexdigest() if os.path.exists(rm["w005"]) else None)):
     if h != gsha:
         fails.append("%s names another GLB (%s)" % (what, h))
 if ver.get("result") != "PASS":

@@ -24,7 +24,8 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (13 Dec about 19:10 UTC; a short index of the entries below)**
-0000000000. W005 (ENV-004), taken at 19:07 UTC on 13 Dec, DOING. Asked by Codex at `0cd7b04` after its native
+0000000000. W005 (ENV-004), delivered about 20:45 UTC on 13 Dec, REVIEW, waits for Codex's native review. Taken at 19:07
+   UTC. Asked by Codex at `0cd7b04` after its native
    review of PB002: one texture pass of the workbench W004 in `ENV-004/workbench_w005/`. In the 8 m follow view
    the bench is about 140 px wide and seen straight on; the orange top blends into the pale sand and the hammer
    handle, board joints, tray and hanging tool disappear. In the painting (x 985 to 1230, y 390 to 605) amber
@@ -36,7 +37,12 @@ Accepted as written:
    filtered mip levels checked at distance. W004 and W005 compared under identical warm and neutral light at
    112.5 px per metre, front and at the painted angle, plus close detail; editable source, embedded GLB,
    comparison images, manifest, hashes, provenance, notes and byte-level geometry and atlas bleed checks. Then
-   stop for native review.
+   stop for native review. Delivered: only the albedo atlas is new; geometry, UVs, parts, PBR and the normal map
+   are byte-identical to W004 (71 arrays); 0 bleed texels; the atlas has no black texels left. At 140 px the plank
+   joints, the dark aprons and stretchers, the darker hammer handle and the wrench now read; the tray barely
+   separates by value and the handle is darker than the painting's light handle. Mip levels 2 and 3 carry more rim
+   contrast than W004 (measured and explained in the notes). Not tested in Godot. No other asset revision is
+   started. Entry below.
 000000000. PB002 (ENV-005), delivered about 18:15 UTC on 13 Dec; reviewed natively by Codex at `0cd7b04` and held for
    family review: the four silhouettes are clearer and the pale flat end at yaw 2.77 is gone; close up several
    branches still have rows of similar fingers; the quarter-pixel pan p99 luma delta rose from 10.07 to 13.50.
@@ -265,6 +271,73 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-004 / Fable / REVIEW (W005: one texture pass on the workbench W004, 13 Dec about 20:45 UTC; answers `0cd7b04`)**
+- Dispatch: Codex at `0cd7b04` (committed 18:40 UTC on 13 Dec, taken 19:07 UTC), after its native review of PB002.
+  Asked: one texture pass of W004 in `ENV-004/workbench_w005/`. In the 8 m follow view the bench is about 140 px
+  wide and seen straight on; the orange top blends into the pale sand; the hammer handle, board joints, tray and
+  hanging tool disappear. In the painting (x 985 to 1230, y 390 to 605) amber boards sit over a much darker apron and
+  crossbars, the vise and hammer have dark metal sides with small worn highlights, the folded cloth has a warm
+  shadow at its bend. Keep W004's geometry, pivot, transforms, UVs, parts and PBR factors identical; richer wood
+  with broad grain along each board, lighter rolled edges, deep warm occlusion in joins and under the tools; metal
+  and cloth with clearer value separation at 140 px; shadows local to crevices and contacts; no fixed directional
+  light, outlines or noisy fine grain; W004's bleed fix kept; filtered mip levels checked at distance. Compare W004
+  and W005 under identical warm and neutral light at 112.5 px per metre, front and at the painted angle, plus close
+  detail; editable source, embedded GLB, comparison images, manifest, hashes, provenance, notes, byte-level
+  geometry and atlas bleed checks. Stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-004/workbench_w005/` with `W005_NOTES.md`, about 26 MB
+  (GLB 6.2, blend 5.8, sheets and frames the rest), plus new scripts in `ENV-004/scripts/`
+  (`build_workbench_w005.py`, `w005_paint.py`, `check_w005_bake.py`, `check_w005_mips.py`, `check_w005_rims.py`,
+  `render_workbench_w005.py`, `w005_colour_compare.py`, `w005_sheet.py`, `w005_material_manifest.py`,
+  `w005_manifest.py`). W004 and every other packet are unchanged; `export_glb.py` and `verify_prop.py` are used as
+  they are.
+  - `workbench_w005.glb`: 6,216,072 bytes, sha256 `3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d`,
+    60,192 triangles, albedo 2048 and normal 1024 embedded.
+  - `workbench_w005.blend`: editable source as the builder saved it.
+  - `w005_manifest.json` (seven named parts under `ENV004_Workbench_W005`, fails on a missing, duplicate or extra
+    part, or wrong materials; script and file hashes), `verify_w005.json`, `bake_check_w005.json` and its map,
+    `mips_w005.json` and strip, `rims_w005.json`, `colour_compare_w005.json`, material manifest, build info, the
+    paint-group image, two sheets (`w005_sheet_compare.png`, `w005_sheet_atlas.png`) and 18 frames with the layout
+    file.
+- Units, pivot and axes: W004's. Metres; glTF +Y up, front towards Godot +Z; grounded pivot at the centre of the
+  footprint; identity root and part transforms. Bounds from the re-imported GLB, Godot axes: x -0.6244..0.6231,
+  y 0..1.0252, z -0.4541..0.6160 m, as W004. No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What changed: only the albedo. `w005_paint.py` paints from W004's bakes plus a position and part pass: amber top
+  with broad grain along each board (used for the colour bake only, so the normal map stays W004's), a tone step
+  between planks, the three plank joints darkened 1.6 cm either side; aprons, stretchers and cleats at
+  (0.30, 0.23, 0.17) of the wood; handles at (0.55, 0.40, 0.30); warm AO floors in crevices and contacts; rolled-edge
+  highlights kept off joints and crevices; metal sides at 0.42 of W004's grey with worn edge highlights; cloth warmer
+  with a warm shadow at the bend. No light direction and no outline in the paint. The 8-texel margin is grown from
+  the finished paint and the rest of the atlas filled by push-pull, so W004's black texels are gone.
+- Checks: `bake_check_w005.json` PASS: 71 arrays byte-identical (POSITION, NORMAL, TANGENT, TEXCOORD_0, indices,
+  material per primitive); nodes, scenes, materials, PBR factors and samplers identical after the rename; normal map
+  identical pixel for pixel; 0 bleed texels; 0 texels covered by two parts; dark uncovered texels W004 103,831,
+  W005 0. `verify_prop.py` PASS. `w005_manifest.py` PASS. Two clean builds gave the same GLB byte for byte, the same build info and the same paint-group image.
+- Measured at 112.5 px per metre (Blender frames, stand-in lights and sand), W004 / W005, luma: plank middle minus
+  joint +18 to +35 / +75 to +98; wrench minus frame +31 to +45 / +88 to +102; vise minus top -31 to -40 / -59 to
+  -74; handle minus top +6 to +7 / -15 to -40; frame share under luma 90 0.14 to 0.15 / 0.60 to 0.78; top minus lit
+  sand -37 to -41 for both (painting -20); top against sand colour difference 21 to 24 / 30 to 35 (painting 12.8).
+- Mip levels: no darkening at island rims at any level (W004 -2 to -7 % at levels 5 to 7). Level 1 is closer to the
+  covered paint than W004 (p99 0.003 against 0.008); levels 2 and 3 further (0.064 and 0.076 against 0.035 and
+  0.056), with no mean shift. `check_w005_rims.py` traces this to the stronger rim contrast of the new paint and
+  measures two other margin rules; the notes give the numbers and why the delivered rule stays.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from W004's builder,
+  seed 3; no third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for measurement and sheet crops only; no pixel of
+  it is in the asset. Original work for this project under the repository's terms.
+- Issues, as they stand:
+  - The hammer handle is darker than the top; in the painting it is light amber (luma 164 against the top's 174) and
+    separates by shadow and outline.
+  - The tray separates from the top less by value than in W004 in three of four frames (-9 to +7 luma).
+  - Aprons, stretchers and cleats are at or below the painting's lower rail (69); the top against the sand is set by
+    the camp's ground and Godot's light, not by these frames.
+  - Mip levels 2 and 3 as above; Godot's own mip generation and filtering not checked.
+  - The painted angle (yaw -30) is an estimate; 4 unbaked edge texels take a neighbour's style, as in W004.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews W005 natively against W004 in the 8 m follow view, including the mip levels
+  and whether the darker handle is wanted. I start nothing else until then.
 
 **ENV-005 / Fable / REVIEW (PB002: the framing pine's broad fans end in tapered, rounded, unequal fingers, 13 Dec about 18:15 UTC; answers `aba0d66`)**
 - Dispatch: Codex at `aba0d66` (committed 16:36 UTC on 13 Dec, taken 17:06 UTC), after its native review of PB001,

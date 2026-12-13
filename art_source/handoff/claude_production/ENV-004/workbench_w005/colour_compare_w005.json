@@ -1,0 +1,626 @@
+{
+ "painting_window": [
+  985,
+  390,
+  1230,
+  605
+ ],
+ "painting_boxes": {
+  "top_lit": [
+   22,
+   74,
+   52,
+   86
+  ],
+  "top_front_face": [
+   85,
+   120,
+   125,
+   134
+  ],
+  "leg_front": [
+   128,
+   160,
+   150,
+   192
+  ],
+  "leg_left_end": [
+   18,
+   112,
+   40,
+   150
+  ],
+  "under_top_dark": [
+   158,
+   140,
+   178,
+   158
+  ],
+  "lower_rail": [
+   100,
+   150,
+   118,
+   160
+  ],
+  "sand": [
+   8,
+   188,
+   40,
+   212
+  ],
+  "vise_side": [
+   184,
+   110,
+   198,
+   132
+  ],
+  "cloth_lit": [
+   58,
+   104,
+   74,
+   130
+  ],
+  "cloth_shadow": [
+   50,
+   128,
+   62,
+   150
+  ],
+  "hammer_handle": [
+   66,
+   66,
+   86,
+   80
+  ],
+  "tray_front": [
+   165,
+   50,
+   195,
+   70
+  ]
+ },
+ "painting": {
+  "top_lit": {
+   "srgb": "#EAA45E",
+   "luma": 173.5,
+   "pixels": 360
+  },
+  "top_front_face": {
+   "srgb": "#9C6228",
+   "luma": 106.4,
+   "pixels": 560
+  },
+  "leg_front": {
+   "srgb": "#B16827",
+   "luma": 114.5,
+   "pixels": 704
+  },
+  "leg_left_end": {
+   "srgb": "#AE6424",
+   "luma": 111.1,
+   "pixels": 836
+  },
+  "under_top_dark": {
+   "srgb": "#4C2F1A",
+   "luma": 51.6,
+   "pixels": 360
+  },
+  "lower_rail": {
+   "srgb": "#65401A",
+   "luma": 69.1,
+   "pixels": 180
+  },
+  "sand": {
+   "srgb": "#EDBD74",
+   "luma": 193.9,
+   "pixels": 768
+  },
+  "vise_side": {
+   "srgb": "#685341",
+   "luma": 86.1,
+   "pixels": 308
+  },
+  "cloth_lit": {
+   "srgb": "#FBDC9F",
+   "luma": 222.2,
+   "pixels": 416
+  },
+  "cloth_shadow": {
+   "srgb": "#E7B572",
+   "luma": 186.8,
+   "pixels": 264
+  },
+  "hammer_handle": {
+   "srgb": "#E59856",
+   "luma": 163.6,
+   "pixels": 280
+  },
+  "tray_front": {
+   "srgb": "#BB7035",
+   "luma": 123.7,
+   "pixels": 600
+  }
+ },
+ "painting_separations": {
+  "top_vs_ground": -20.4,
+  "top_vs_ground_deltaE": 12.8,
+  "under_top_vs_top_front": -54.8,
+  "lower_rail_vs_leg": -45.4,
+  "vise_side_vs_top_front": -20.3,
+  "cloth_shadow_vs_lit": -35.4
+ },
+ "frames": {
+  "pair_neutral_front": {
+   "w004": {
+    "top": {
+     "srgb": "#DF9E62",
+     "luma": 167.5,
+     "pixels": 5535
+    },
+    "frame": {
+     "srgb": "#976133",
+     "luma": 105.2,
+     "pixels": 2094
+    },
+    "tray": {
+     "srgb": "#9B6437",
+     "luma": 108.4,
+     "pixels": 980
+    },
+    "tools_wood": {
+     "srgb": "#CE8A4F",
+     "luma": 148.2,
+     "pixels": 517
+    },
+    "tools_metal": {
+     "srgb": "#948D86",
+     "luma": 142.0,
+     "pixels": 898
+    },
+    "vise": {
+     "srgb": "#8A8176",
+     "luma": 130.1,
+     "pixels": 819
+    },
+    "cup": {
+     "srgb": "#615957",
+     "luma": 90.6,
+     "pixels": 597
+    },
+    "cloth": {
+     "srgb": "#DCC49C",
+     "luma": 198.2,
+     "pixels": 2214
+    },
+    "ground": {
+     "srgb": "#EECCA1",
+     "luma": 208.1,
+     "pixels": 13502
+    },
+    "frame_dark_share_under_90": 0.144,
+    "separations": {
+     "top_vs_ground": -40.6,
+     "top_vs_ground_deltaE": 23.5,
+     "handle_vs_top": 6.1,
+     "tray_vs_top": 3.0,
+     "wrench_vs_frame": 41.7,
+     "vise_vs_top": -40.3,
+     "joints_middle_minus_joint": 22.7,
+     "joint_samples": 311
+    }
+   },
+   "w005": {
+    "top": {
+     "srgb": "#ED9B4F",
+     "luma": 166.9,
+     "pixels": 5519
+    },
+    "frame": {
+     "srgb": "#83481E",
+     "luma": 81.5,
+     "pixels": 2103
+    },
+    "tray": {
+     "srgb": "#8E4D1F",
+     "luma": 87.5,
+     "pixels": 978
+    },
+    "tools_wood": {
+     "srgb": "#9D5429",
+     "luma": 96.4,
+     "pixels": 516
+    },
+    "tools_metal": {
+     "srgb": "#988D81",
+     "luma": 142.6,
+     "pixels": 900
+    },
+    "vise": {
+     "srgb": "#746A5D",
+     "luma": 107.2,
+     "pixels": 821
+    },
+    "cup": {
+     "srgb": "#2A2725",
+     "luma": 39.5,
+     "pixels": 591
+    },
+    "cloth": {
+     "srgb": "#D0B185",
+     "luma": 180.4,
+     "pixels": 2231
+    },
+    "ground": {
+     "srgb": "#EDCCA1",
+     "luma": 207.9,
+     "pixels": 13311
+    },
+    "frame_dark_share_under_90": 0.777,
+    "separations": {
+     "top_vs_ground": -41.3,
+     "top_vs_ground_deltaE": 34.1,
+     "handle_vs_top": -39.9,
+     "tray_vs_top": -8.8,
+     "wrench_vs_frame": 95.5,
+     "vise_vs_top": -73.6,
+     "joints_middle_minus_joint": 82.1,
+     "joint_samples": 320
+    }
+   }
+  },
+  "pair_warm_front": {
+   "w004": {
+    "top": {
+     "srgb": "#E3934D",
+     "luma": 159.0,
+     "pixels": 5535
+    },
+    "frame": {
+     "srgb": "#A0602D",
+     "luma": 105.9,
+     "pixels": 2094
+    },
+    "tray": {
+     "srgb": "#A16130",
+     "luma": 107.1,
+     "pixels": 980
+    },
+    "tools_wood": {
+     "srgb": "#D68441",
+     "luma": 144.6,
+     "pixels": 517
+    },
+    "tools_metal": {
+     "srgb": "#95846F",
+     "luma": 133.7,
+     "pixels": 898
+    },
+    "vise": {
+     "srgb": "#8D7C66",
+     "luma": 126.0,
+     "pixels": 819
+    },
+    "cup": {
+     "srgb": "#655B4F",
+     "luma": 92.3,
+     "pixels": 597
+    },
+    "cloth": {
+     "srgb": "#E1B87F",
+     "luma": 188.6,
+     "pixels": 2214
+    },
+    "ground": {
+     "srgb": "#F2BE80",
+     "luma": 196.6,
+     "pixels": 14040
+    },
+    "frame_dark_share_under_90": 0.148,
+    "separations": {
+     "top_vs_ground": -37.2,
+     "top_vs_ground_deltaE": 20.6,
+     "handle_vs_top": 6.6,
+     "tray_vs_top": 20.2,
+     "wrench_vs_frame": 31.1,
+     "vise_vs_top": -35.2,
+     "joints_middle_minus_joint": 17.7,
+     "joint_samples": 311
+    }
+   },
+   "w005": {
+    "top": {
+     "srgb": "#F2903D",
+     "luma": 158.8,
+     "pixels": 5519
+    },
+    "frame": {
+     "srgb": "#864619",
+     "luma": 80.4,
+     "pixels": 2103
+    },
+    "tray": {
+     "srgb": "#914B1A",
+     "luma": 86.3,
+     "pixels": 978
+    },
+    "tools_wood": {
+     "srgb": "#A45121",
+     "luma": 95.1,
+     "pixels": 516
+    },
+    "tools_metal": {
+     "srgb": "#9A866D",
+     "luma": 136.4,
+     "pixels": 900
+    },
+    "vise": {
+     "srgb": "#74634E",
+     "luma": 101.1,
+     "pixels": 821
+    },
+    "cup": {
+     "srgb": "#2C2621",
+     "luma": 38.9,
+     "pixels": 591
+    },
+    "cloth": {
+     "srgb": "#D6A76E",
+     "luma": 172.9,
+     "pixels": 2231
+    },
+    "ground": {
+     "srgb": "#F0BD80",
+     "luma": 195.4,
+     "pixels": 13307
+    },
+    "frame_dark_share_under_90": 0.776,
+    "separations": {
+     "top_vs_ground": -36.7,
+     "top_vs_ground_deltaE": 30.3,
+     "handle_vs_top": -36.9,
+     "tray_vs_top": 7.0,
+     "wrench_vs_frame": 87.8,
+     "vise_vs_top": -68.9,
+     "joints_middle_minus_joint": 75.0,
+     "joint_samples": 320
+    }
+   }
+  },
+  "pair_neutral_painted": {
+   "w004": {
+    "top": {
+     "srgb": "#DF9D61",
+     "luma": 166.7,
+     "pixels": 5707
+    },
+    "frame": {
+     "srgb": "#9F6637",
+     "luma": 110.7,
+     "pixels": 3702
+    },
+    "tray": {
+     "srgb": "#A1693A",
+     "luma": 113.5,
+     "pixels": 1160
+    },
+    "tools_wood": {
+     "srgb": "#D58E53",
+     "luma": 153.2,
+     "pixels": 546
+    },
+    "tools_metal": {
+     "srgb": "#9E9B97",
+     "luma": 155.3,
+     "pixels": 817
+    },
+    "vise": {
+     "srgb": "#8D8479",
+     "luma": 133.1,
+     "pixels": 784
+    },
+    "cup": {
+     "srgb": "#6D635B",
+     "luma": 100.5,
+     "pixels": 662
+    },
+    "cloth": {
+     "srgb": "#DEC69E",
+     "luma": 200.2,
+     "pixels": 2106
+    },
+    "ground": {
+     "srgb": "#EECCA1",
+     "luma": 208.1,
+     "pixels": 11229
+    },
+    "frame_dark_share_under_90": 0.154,
+    "separations": {
+     "top_vs_ground": -41.2,
+     "top_vs_ground_deltaE": 24.0,
+     "handle_vs_top": 7.1,
+     "tray_vs_top": -24.3,
+     "wrench_vs_frame": 44.7,
+     "vise_vs_top": -35.7,
+     "joints_middle_minus_joint": 35.3,
+     "joint_samples": 315
+    }
+   },
+   "w005": {
+    "top": {
+     "srgb": "#ED9A4D",
+     "luma": 166.1,
+     "pixels": 5717
+    },
+    "frame": {
+     "srgb": "#884B20",
+     "luma": 84.9,
+     "pixels": 3708
+    },
+    "tray": {
+     "srgb": "#975223",
+     "luma": 93.3,
+     "pixels": 1159
+    },
+    "tools_wood": {
+     "srgb": "#A85B2D",
+     "luma": 104.0,
+     "pixels": 555
+    },
+    "tools_metal": {
+     "srgb": "#9D938E",
+     "luma": 148.8,
+     "pixels": 815
+    },
+    "vise": {
+     "srgb": "#736D62",
+     "luma": 109.5,
+     "pixels": 783
+    },
+    "cup": {
+     "srgb": "#2F2D29",
+     "luma": 45.1,
+     "pixels": 599
+    },
+    "cloth": {
+     "srgb": "#D4B586",
+     "luma": 184.2,
+     "pixels": 2108
+    },
+    "ground": {
+     "srgb": "#ECCBA0",
+     "luma": 206.9,
+     "pixels": 11311
+    },
+    "frame_dark_share_under_90": 0.6,
+    "separations": {
+     "top_vs_ground": -41.2,
+     "top_vs_ground_deltaE": 34.8,
+     "handle_vs_top": -16.1,
+     "tray_vs_top": -7.9,
+     "wrench_vs_frame": 102.0,
+     "vise_vs_top": -66.9,
+     "joints_middle_minus_joint": 98.2,
+     "joint_samples": 323
+    }
+   }
+  },
+  "pair_warm_painted": {
+   "w004": {
+    "top": {
+     "srgb": "#E3934C",
+     "luma": 158.9,
+     "pixels": 5707
+    },
+    "frame": {
+     "srgb": "#A86430",
+     "luma": 110.7,
+     "pixels": 3702
+    },
+    "tray": {
+     "srgb": "#A66632",
+     "luma": 111.9,
+     "pixels": 1160
+    },
+    "tools_wood": {
+     "srgb": "#DF8944",
+     "luma": 150.3,
+     "pixels": 546
+    },
+    "tools_metal": {
+     "srgb": "#9E8F7C",
+     "luma": 144.8,
+     "pixels": 817
+    },
+    "vise": {
+     "srgb": "#907E68",
+     "luma": 128.2,
+     "pixels": 784
+    },
+    "cup": {
+     "srgb": "#746251",
+     "luma": 100.6,
+     "pixels": 662
+    },
+    "cloth": {
+     "srgb": "#E3BA80",
+     "luma": 190.5,
+     "pixels": 2106
+    },
+    "ground": {
+     "srgb": "#F1BD80",
+     "luma": 195.7,
+     "pixels": 11418
+    },
+    "frame_dark_share_under_90": 0.139,
+    "separations": {
+     "top_vs_ground": -37.3,
+     "top_vs_ground_deltaE": 20.7,
+     "handle_vs_top": 6.6,
+     "tray_vs_top": -24.4,
+     "wrench_vs_frame": 35.4,
+     "vise_vs_top": -31.3,
+     "joints_middle_minus_joint": 26.1,
+     "joint_samples": 315
+    }
+   },
+   "w005": {
+    "top": {
+     "srgb": "#F18F3C",
+     "luma": 157.8,
+     "pixels": 5717
+    },
+    "frame": {
+     "srgb": "#904A1B",
+     "luma": 85.5,
+     "pixels": 3708
+    },
+    "tray": {
+     "srgb": "#9C501D",
+     "luma": 92.5,
+     "pixels": 1159
+    },
+    "tools_wood": {
+     "srgb": "#AF5724",
+     "luma": 102.0,
+     "pixels": 555
+    },
+    "tools_metal": {
+     "srgb": "#9B8A73",
+     "luma": 140.0,
+     "pixels": 815
+    },
+    "vise": {
+     "srgb": "#766853",
+     "luma": 105.5,
+     "pixels": 783
+    },
+    "cup": {
+     "srgb": "#332B23",
+     "luma": 44.1,
+     "pixels": 599
+    },
+    "cloth": {
+     "srgb": "#D9A96E",
+     "luma": 174.9,
+     "pixels": 2108
+    },
+    "ground": {
+     "srgb": "#F0BD7F",
+     "luma": 195.4,
+     "pixels": 11311
+    },
+    "frame_dark_share_under_90": 0.597,
+    "separations": {
+     "top_vs_ground": -37.4,
+     "top_vs_ground_deltaE": 30.2,
+     "handle_vs_top": -14.9,
+     "tray_vs_top": -6.1,
+     "wrench_vs_frame": 94.1,
+     "vise_vs_top": -59.2,
+     "joints_middle_minus_joint": 88.0,
+     "joint_samples": 323
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "w004": "art_source/handoff/claude_production/ENV-004/workbench_w004/workbench_w004.glb",
+ "w005": "art_source/handoff/claude_production/ENV-004/workbench_w005/workbench_w005.glb",
+ "note": "differences are max channel over 255, in stored sRGB",
+ "w004_levels": [
+  {
+   "level": 1,
+   "texels_checked": 957643,
+   "p99_diff": 0.0078,
+   "max_diff": 0.2618,
+   "share_over_13": 0.0024,
+   "rim_texels": 36358,
+   "rim_mean_luma_change": 0.0006
+  },
+  {
+   "level": 2,
+   "texels_checked": 244651,
+   "p99_diff": 0.0348,
+   "max_diff": 0.2414,
+   "share_over_13": 0.0068,
+   "rim_texels": 13645,
+   "rim_mean_luma_change": 0.0014
+  },
+  {
+   "level": 3,
+   "texels_checked": 61957,
+   "p99_diff": 0.0555,
+   "max_diff": 0.1887,
+   "share_over_13": 0.0116,
+   "rim_texels": 5093,
+   "rim_mean_luma_change": 0.0029
+  },
+  {
+   "level": 4,
+   "texels_checked": 15721,
+   "p99_diff": 0.0763,
+   "max_diff": 0.2142,
+   "share_over_13": 0.02,
+   "rim_texels": 1468,
+   "rim_mean_luma_change": -0.0039
+  },
+  {
+   "level": 5,
+   "texels_checked": 3958,
+   "p99_diff": 0.1337,
+   "max_diff": 0.3767,
+   "share_over_13": 0.0298,
+   "rim_texels": 343,
+   "rim_mean_luma_change": -0.0239
+  },
+  {
+   "level": 6,
+   "texels_checked": 1003,
+   "p99_diff": 0.1485,
+   "max_diff": 0.3905,
+   "share_over_13": 0.0489,
+   "rim_texels": 89,
+   "rim_mean_luma_change": -0.0604
+  },
+  {
+   "level": 7,
+   "texels_checked": 254,
+   "p99_diff": 0.2505,
+   "max_diff": 0.3358,
+   "share_over_13": 0.0787,
+   "rim_texels": 30,
+   "rim_mean_luma_change": -0.071
+  }
+ ],
+ "w004_coverage": 0.8945,
+ "texels_per_metre": {
+  "p25": 581.0,
+  "median": 597.5,
+  "p75": 597.9
+ },
+ "w005_levels": [
+  {
+   "level": 1,
+   "texels_checked": 957643,
+   "p99_diff": 0.0029,
+   "max_diff": 0.2814,
+   "share_over_13": 0.0035,
+   "rim_texels": 36358,
+   "rim_mean_luma_change": -0.0002
+  },
+  {
+   "level": 2,
+   "texels_checked": 244651,
+   "p99_diff": 0.0635,
+   "max_diff": 0.3054,
+   "share_over_13": 0.013,
+   "rim_texels": 13645,
+   "rim_mean_luma_change": 0.0001
+  },
+  {
+   "level": 3,
+   "texels_checked": 61957,
+   "p99_diff": 0.0761,
+   "max_diff": 0.2604,
+   "share_over_13": 0.02,
+   "rim_texels": 5093,
+   "rim_mean_luma_change": 0.0011
+  },
+  {
+   "level": 4,
+   "texels_checked": 15721,
+   "p99_diff": 0.0785,
+   "max_diff": 0.219,
+   "share_over_13": 0.0257,
+   "rim_texels": 1468,
+   "rim_mean_luma_change": 0.0032
+  },
+  {
+   "level": 5,
+   "texels_checked": 3958,
+   "p99_diff": 0.0899,
+   "max_diff": 0.2275,
+   "share_over_13": 0.0253,
+   "rim_texels": 343,
+   "rim_mean_luma_change": 0.0132
+  },
+  {
+   "level": 6,
+   "texels_checked": 1003,
+   "p99_diff": 0.1127,
+   "max_diff": 0.3911,
+   "share_over_13": 0.0379,
+   "rim_texels": 89,
+   "rim_mean_luma_change": 0.0222
+  },
+  {
+   "level": 7,
+   "texels_checked": 254,
+   "p99_diff": 0.1609,
+   "max_diff": 0.271,
+   "share_over_13": 0.0591,
+   "rim_texels": 30,
+   "rim_mean_luma_change": 0.0309
+  }
+ ],
+ "w005_coverage": 0.8945,
+ "native_square_on_mip_level": {
+  "p25": 2.37,
+  "median": 2.41,
+  "p75": 2.41
+ },
+ "dilation_texels": 8,
+ "note_levels": "an 8-texel margin is one texel at level 3; from level 4 a mip texel at an island rim reaches past the margin"
+}

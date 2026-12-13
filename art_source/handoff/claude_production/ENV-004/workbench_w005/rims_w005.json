@@ -1,0 +1,224 @@
+{
+ "w004": "art_source/handoff/claude_production/ENV-004/workbench_w004/workbench_w004.glb",
+ "w005": "art_source/handoff/claude_production/ENV-004/workbench_w005/workbench_w005.glb",
+ "coverage": 0.8945,
+ "same_coverage": true,
+ "note": "max channel over 255, in stored sRGB; covered texels from the delivered atlases",
+ "rim_contrast": {
+  "w004": [
+   {
+    "level": 1,
+    "texels": 39346,
+    "p99": 0.0046,
+    "median": 0.0
+   },
+   {
+    "level": 2,
+    "texels": 24447,
+    "p99": 0.0716,
+    "median": 0.0029
+   },
+   {
+    "level": 3,
+    "texels": 11573,
+    "p99": 0.1423,
+    "median": 0.0107
+   },
+   {
+    "level": 4,
+    "texels": 5174,
+    "p99": 0.1789,
+    "median": 0.0236
+   }
+  ],
+  "w005": [
+   {
+    "level": 1,
+    "texels": 39346,
+    "p99": 0.015,
+    "median": 0.0
+   },
+   {
+    "level": 2,
+    "texels": 24447,
+    "p99": 0.1098,
+    "median": 0.0056
+   },
+   {
+    "level": 3,
+    "texels": 11573,
+    "p99": 0.2025,
+    "median": 0.0216
+   },
+   {
+    "level": 4,
+    "texels": 5174,
+    "p99": 0.2708,
+    "median": 0.0445
+   }
+  ]
+ },
+ "delivered_margin_rebuilt": {
+  "note": "the delivered rule re-applied to the delivered covered texels; the build grew it from the bake's coverage and unrounded paint, so a few texels differ",
+  "uncovered_p99": 0.0039,
+  "uncovered_share_over_2": 0.002
+ },
+ "margin_rules": {
+  "delivered": {
+   "mips": [
+    {
+     "level": 1,
+     "p99_diff": 0.0029,
+     "share_over_13": 0.0035,
+     "rim_mean_luma_change": -0.0002
+    },
+    {
+     "level": 2,
+     "p99_diff": 0.0635,
+     "share_over_13": 0.013,
+     "rim_mean_luma_change": 0.0001
+    },
+    {
+     "level": 3,
+     "p99_diff": 0.0761,
+     "share_over_13": 0.02,
+     "rim_mean_luma_change": 0.0011
+    },
+    {
+     "level": 4,
+     "p99_diff": 0.0785,
+     "share_over_13": 0.0257,
+     "rim_mean_luma_change": 0.0032
+    },
+    {
+     "level": 5,
+     "p99_diff": 0.0899,
+     "share_over_13": 0.0253,
+     "rim_mean_luma_change": 0.0132
+    }
+   ],
+   "level0_first_ring": {
+    "ring_texels": 130391,
+    "p99": 0.002,
+    "max": 0.3294
+   }
+  },
+  "pushpull": {
+   "mips": [
+    {
+     "level": 1,
+     "p99_diff": 0.0,
+     "share_over_13": 0.0,
+     "rim_mean_luma_change": 0.0
+    },
+    {
+     "level": 2,
+     "p99_diff": 0.0145,
+     "share_over_13": 0.0022,
+     "rim_mean_luma_change": 0.0002
+    },
+    {
+     "level": 3,
+     "p99_diff": 0.0551,
+     "share_over_13": 0.0114,
+     "rim_mean_luma_change": 0.0016
+    },
+    {
+     "level": 4,
+     "p99_diff": 0.0775,
+     "share_over_13": 0.0223,
+     "rim_mean_luma_change": 0.0028
+    },
+    {
+     "level": 5,
+     "p99_diff": 0.0793,
+     "share_over_13": 0.0278,
+     "rim_mean_luma_change": 0.0116
+    }
+   ],
+   "level0_first_ring": {
+    "ring_texels": 130391,
+    "p99": 0.6046,
+    "max": 0.8525
+   }
+  },
+  "grow1": {
+   "mips": [
+    {
+     "level": 1,
+     "p99_diff": 0.0026,
+     "share_over_13": 0.0035,
+     "rim_mean_luma_change": -0.0002
+    },
+    {
+     "level": 2,
+     "p99_diff": 0.0502,
+     "share_over_13": 0.0099,
+     "rim_mean_luma_change": 0.0013
+    },
+    {
+     "level": 3,
+     "p99_diff": 0.0689,
+     "share_over_13": 0.0161,
+     "rim_mean_luma_change": 0.0021
+    },
+    {
+     "level": 4,
+     "p99_diff": 0.0847,
+     "share_over_13": 0.0233,
+     "rim_mean_luma_change": 0.0061
+    },
+    {
+     "level": 5,
+     "p99_diff": 0.1076,
+     "share_over_13": 0.0291,
+     "rim_mean_luma_change": 0.0172
+    }
+   ],
+   "level0_first_ring": {
+    "ring_texels": 130391,
+    "p99": 0.0,
+    "max": 0.0
+   }
+  }
+ },
+ "w004_margin": {
+  "mips": [
+   {
+    "level": 1,
+    "p99_diff": 0.0078,
+    "share_over_13": 0.0024,
+    "rim_mean_luma_change": 0.0006
+   },
+   {
+    "level": 2,
+    "p99_diff": 0.0348,
+    "share_over_13": 0.0068,
+    "rim_mean_luma_change": 0.0014
+   },
+   {
+    "level": 3,
+    "p99_diff": 0.0555,
+    "share_over_13": 0.0116,
+    "rim_mean_luma_change": 0.0029
+   },
+   {
+    "level": 4,
+    "p99_diff": 0.0763,
+    "share_over_13": 0.02,
+    "rim_mean_luma_change": -0.0039
+   },
+   {
+    "level": 5,
+    "p99_diff": 0.1337,
+    "share_over_13": 0.0298,
+    "rim_mean_luma_change": -0.0239
+   }
+  ],
+  "level0_first_ring": {
+   "ring_texels": 130391,
+   "p99": 0.0549,
+   "max": 0.2588
+  }
+ }
+}

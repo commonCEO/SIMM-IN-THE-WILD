@@ -1,0 +1,88 @@
+{
+ "asset": "workbench_w005.glb",
+ "sha256": "3a1e4e561f0425a48437b0d3dc9abefe4369db8b32e4a34924042e5391bf784d",
+ "bytes": 6216072,
+ "images": {
+  "workbench_w005_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of every material"
+  },
+  "workbench_w005_normal": {
+   "size": [
+    1024,
+    1024
+   ],
+   "colorspace": "Non-Color",
+   "use": "normalTexture of every material",
+   "convention": "tangent space, OpenGL +Y (glTF)",
+   "note": "pixel-identical to workbench_w004_normal (bake_check_w005.json)"
+  }
+ },
+ "materials": {
+  "workbench_wood": {
+   "parts": [
+    "ENV004_Workbench_W005_Top",
+    "ENV004_Workbench_W005_Frame",
+    "ENV004_Workbench_W005_Tray",
+    "ENV004_Workbench_W005_Tools (handles)"
+   ],
+   "baseColorTexture": "workbench_w005_albedo",
+   "normalTexture": "workbench_w005_normal",
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "specular_blender": 0.2,
+   "source_palette_srgb": {
+    "light": "#D9A066",
+    "mid": "#C48A4E",
+    "dark": "#A8703C"
+   },
+   "paint": "warm cavity tint (0.78, 0.58, 0.44), floor 0.50, edge 0.40 towards (1.00, 0.80, 0.52), top +0.10, underside -0.16"
+  },
+  "workbench_metal": {
+   "parts": [
+    "ENV004_Workbench_W005_Tools (heads, blades, wrench, nail, ore)",
+    "ENV004_Workbench_W005_Vise",
+    "ENV004_Workbench_W005_Cup"
+   ],
+   "baseColorTexture": "workbench_w005_albedo",
+   "normalTexture": "workbench_w005_normal",
+   "metallic": 0.35,
+   "roughness": 0.55,
+   "specular_blender": 0.35,
+   "source_base_srgb": "#9AA0A7",
+   "paint": "cool cavity tint (0.62, 0.66, 0.76), floor 0.52, edge 0.50 towards (0.92, 0.93, 0.92), top +0.08, underside -0.14"
+  },
+  "workbench_cloth": {
+   "parts": [
+    "ENV004_Workbench_W005_Cloth (linen drape and parchment pad)"
+   ],
+   "baseColorTexture": "workbench_w005_albedo",
+   "normalTexture": "workbench_w005_normal",
+   "metallic": 0.0,
+   "roughness": 0.95,
+   "specular_blender": 0.12,
+   "source_srgb": {
+    "linen": "#EFE8D8",
+    "parchment": "#D9C29A"
+   },
+   "paint": "soft cavity tint (0.86, 0.78, 0.68), floor 0.62, edge 0.20, top +0.06, underside -0.10"
+  }
+ },
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over all parts; Cycles bakes of this model only: DIFFUSE colour (metallic 0), AO short range 0.12 m (160 samples), object-space normal, curvature (pointiness), height; composed in numpy per material (cavity tint and floor, worn-edge highlight, top lift, underside drop, slight darkening towards the ground), box-softened masks; stored as sRGB bytes exactly as computed. Tangent-space normal baked from the source normal maps (OpenGL +Y, glTF). No light direction or cast shadow painted in. W004: bakes use margin 0 (W003: 6 px EXTEND), coverage from the material-ID pass, and an 8-texel numpy dilation over texels no face covers; paint style chosen by the nearest material ID, so dilated margin texels between two materials are painted, not black. Covered texels take W003's material ID and paint constants unchanged.",
+ "glb_material_names": [
+  "workbench_cloth",
+  "workbench_metal",
+  "workbench_wood"
+ ],
+ "glb_image_names": [
+  "workbench_w005_normal",
+  "workbench_w005_albedo"
+ ],
+ "w001_w002_encoding_note": "W001 and W002 linearised their sRGB palettes before writing 8-bit images, so their stored albedo is darker and more saturated than their manifests state (W002 wood mean about (163, 111, 60) against a stated palette near (217, 183, 138)). Their GLBs are unchanged; W003 stores sRGB as given.",
+ "w004_bake_correction": "W003's 6 px EXTEND bake margin let parts whose UV islands lie within 6 texels of another part's island overwrite that island's rim, in colour and in the baked material ID, so the rim took the wrong paint style: wood rims grey (metal style), metal rims cream (cloth style). Counts in bake_check_w004.json. W004 corrects only those texels and the margin.",
+ "w005_paint": "W005 changes only the albedo atlas (w005_paint.py, called by build_workbench_w005.py). The colour bake reads a broad-grain wood texture (soft bands about 7 cm apart along each board, one darker line per band, no pores) in a deeper amber; the AO and normal bakes keep W004's texture, so the normal map is unchanged. One more emission bake gives position and part index per texel. Wood groups by part and position, each a gain on the baked colour (linear) and a share of grain kept: top planks (1.00, 1.08, 1.10), legs (0.80, 0.74, 0.68), tray (0.82, 0.75, 0.68), aprons and stretchers (0.30, 0.23, 0.17), cleats under the top the same, tool handles (0.55, 0.40, 0.30) with 35 % of the grain; a tone step between the four planks (1.00, 0.91, 1.05, 0.95); plank joints darkened to (0.45, 0.30, 0.20) over 1.6 cm either side of each joint on the upper bevels. Every material: AO cavity floor and warm tint (wood 0.16 and (0.80, 0.50, 0.32), metal 0.30 and (0.70, 0.76, 0.88), cloth 0.42 and (0.88, 0.62, 0.44)); wood up-facing lift 0.25 and underside drop 0.30; rolled-edge highlights (pointiness) at strength 0.65 for wood, kept off the plank joints and out of crevices. Metal: base 0.50 of the baked grey, sides at 0.42, tops up to 1.22, undersides lower, worn highlights (0.80, 0.82, 0.84) on the sharpest edges at strength 0.80. Cloth: warmer (1.00, 0.95, 0.84), a warm shadow (0.80, 0.56, 0.38) at the bend over the front edge (strength 0.45) and in concave folds (0.35). The 8-texel margin is grown from the finished paint of covered texels and texels beyond it take a push-pull fill (W004: margin painted from the dilated passes, black beyond). No light direction and no outline in the paint."
+}
