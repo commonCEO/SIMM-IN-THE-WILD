@@ -28,7 +28,8 @@ m["w005_paint"] = (
     "wood, kept off the plank joints and out of crevices. Metal: base 0.50 of the baked grey, sides at 0.42, tops up to "
     "1.22, undersides lower, worn highlights (0.80, 0.82, 0.84) on the sharpest edges at strength 0.80. Cloth: warmer "
     "(1.00, 0.95, 0.84), a warm shadow (0.80, 0.56, 0.38) at the bend over the front edge (strength 0.45) and in "
-    "concave folds (0.35). Texels outside the 8-texel margin take a push-pull fill (W004: black). No light direction "
+    "concave folds (0.35). The 8-texel margin is grown from the finished paint of covered texels and texels beyond it "
+    "take a push-pull fill (W004: margin painted from the dilated passes, black beyond). No light direction "
     "and no outline in the paint.")
 json.dump(m, open(f"{d5}/workbench_w005_material_manifest.json", "w"), indent=1)
 print("MM", m["sha256"][:12])

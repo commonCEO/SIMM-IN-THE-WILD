@@ -16,8 +16,10 @@ factors, the tangent normal bake and the W004 bleed fix (margin-0 bakes, coverag
     path, the builder also saves the passes the paint reads there (a tuning aid; the delivery build does not);
   - only the colour bake reads the W005 wood texture; the AO and normal bakes keep W004's, because Cycles weights
     the normal pass by the shader's colour;
-  - texels outside the 8-texel margin, which W004 left black, take a push-pull fill from the painted texels, so
-    coarse mip levels do not pull island rims towards black. Covered and margin texels are not changed by the fill.
+  - the 8-texel margin is grown from the finished paint of covered texels (W004 painted it from the dilated bake
+    passes), and texels beyond it, which W004 left black, take a push-pull fill, so a mip texel at an island rim
+    averages that island's own colours and coarse levels do not pull rims towards black. Covered texels keep their
+    paint; the bakes, their dilation and the nearest-ID styling are W004's.
 No fixed directional light and no outlines: the paint's shading is local (the 0.12 m AO, pointiness, whether a
 face points up or down). Writes workbench_w005_paint_ids.png (part, style and coverage per texel) for the checks.
 

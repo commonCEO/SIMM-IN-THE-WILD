@@ -9,7 +9,8 @@ paint(passes, dims) returns (albedo in sRGB 0..1, ids, info):
           zpos     height above the ground (m)
           mid      material id (0 wood, 0.5 metal, 1 cloth)
           pp       position x + 2, y + 2 (m) and 0.1 x part index (1 Top .. 7 Cloth), margin dilated by nearest
-          COV      texels the bake covered; COVD: COV grown by the 8-texel margin
+          COV      texels the bake covered; COVD: COV grown by the 8-texel margin (the same texels as the margin
+                   grow_mean() paints here)
   dims    TOP_Z, TOP_T, LEG, LEG_X, LEG_Y (m) and SEAMS, the y of the three plank joints
   ids     per texel: R part index x 32, G style (0 wood, 1 metal, 2 cloth) x 100 + 20, B 1 where the bake covered
           it (0 everywhere outside COVD), for check_w005_bake.py
@@ -40,6 +41,23 @@ EDGE_LIGHT = {0.0: 1.55, 1.0: 1.10}      # rolled-edge colour: the group's base 
 def smooth(x):
     x = np.clip(x, 0, 1)
     return x * x * (3 - 2 * x)
+
+
+def grow_mean(a, cov, steps):
+    """The builder's dilate() on a colour image: each ring of uncovered texels takes the mean of its covered
+    4-neighbours. Covered texels are not changed."""
+    a = a * cov[..., None]
+    cov = cov.copy()
+    for _ in range(steps):
+        acc = np.zeros_like(a)
+        w = np.zeros(cov.shape, dtype=np.float64)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            acc += np.roll(a * cov[..., None], (dy, dx), (0, 1))
+            w += np.roll(cov, (dy, dx), (0, 1))
+        new = (~cov) & (w > 0)
+        a[new] = acc[new] / w[new][:, None]
+        cov = cov | new
+    return a, cov
 
 
 def pushpull(a, valid):
@@ -121,7 +139,10 @@ def paint(P, dims):
     wc, wb, wf = CLOTH_WARM
     out = out * (1 - (wb * bend + wf * crease)[..., None] * (1 - np.array(wc)))
     srgb = to_srgb(out)
-    srgb = np.where(COVD[..., None], srgb, pushpull(srgb, COVD))   # outside the margin: push-pull fill
+    # the margin: 8 rings grown from the finished paint of covered texels (so a mip texel at an island rim averages
+    # that island's own colours), then a push-pull fill beyond. Covered texels keep their paint.
+    srgb, grown = grow_mean(srgb, COV.astype(bool), 8)
+    srgb = np.where(grown[..., None], srgb, pushpull(srgb, grown))
 
     ids = np.zeros(srgb.shape, np.float32)
     ids[..., 0] = np.clip(pidx, 0, 7) * 32 / 255.0
