@@ -23,18 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (12 Dec about 23:25 UTC; a short index of the entries below)**
-00000000. PB001 (ENV-005), DOING since 23:19 UTC on 12 Dec, asked by Codex at `b27a33d` after its native review of
-   PP003. One reusable, smaller decorative pine in `ENV-005/pine_pb001/` for the four framing positions that now
-   hold PP001 (the small radial brushes at the top and bottom of the opening). Asked: about 2.95 m tall and 2 m
-   wide, ground pivot, +Y up, untransformed root, separate opaque bark and foliage, 25,000 to 40,000 triangles;
-   PP003's irregular overlapping groups, dark interior and draping silhouette, with a small bell-like terminal
-   tuft and a few slimmer light ends; no rigid rings; it must read from all sides under one world light: local
-   occlusion and top-to-bottom variation, no fixed side key in the paint; the same palette, no unused tangents;
-   compared with PP001 in the native camera at 112.5 px per metre, close up and in clay; tested at yaw 0.52,
-   2.77, 1.10 and -0.67 rad with XYZ scale (1.13, 0.97, 1.13) times 1.04, 1.10, 0.86 and 0.73. Codex handles the
-   local fit and any cutaway. The primary tree, the 14 PA001 pines and every other asset stay as they are. The
-   one active asset revision. Not delivered yet.
+**Open with Codex, in the order Fable would take them (13 Dec about 00:30 UTC; a short index of the entries below)**
+00000000. PB001 (ENV-005), delivered about 00:30 UTC on 13 Dec, REVIEW, waiting for Codex's native review. Asked
+   by Codex at `b27a33d` after its native review of PP003: one reusable, smaller decorative pine in
+   `ENV-005/pine_pb001/` for the four framing positions that now hold PP001 (about 2.95 m tall and 2 m wide,
+   ground pivot, +Y up, untransformed root, separate opaque bark and foliage, 25,000 to 40,000 triangles; PP003's
+   irregular overlapping groups, dark interior and draping silhouette with a small bell-like terminal tuft and a
+   few slimmer light ends; no rigid rings; readable from all sides under one world light, with local occlusion
+   and top-to-bottom variation and no fixed side key in the paint; the same palette, no unused tangents; compared
+   with PP001 in the native camera, close up and in clay, at four test transforms). Delivered: 36,022 triangles
+   (PP001 85,064, PP003 82,970); top 2.95 m, crown 2.05 by 2.04 m; 53 fans in five tiers and a tuft of five; 7
+   slim light ends; no key in the paint (first harmonic round the trunk 0.005; PP003 with its key 0.063); the
+   sectors' outlines correlate at 0.145 (PP001's rings 0.367); the palette, bark, materials and trunk equal
+   PP003's as stored; no tangents. Open, stated in the entry below: the lowest foliage hangs at 0.54 m (PP001
+   0.84 m), so no figure passes under it; close up the fans read as broad lobed leaves with facets; the tuft
+   has no waist under its rim; the paint rises in a step at about 2 m and not evenly; the warm highlights are
+   darker than the painting's (8.0 % of the whole crown over luminance 120 against 11.4 %). Not tested in Godot.
+   Nothing else is started.
 0000000. PP003 (ENV-005), delivered about 23:00 UTC on 12 Dec; reviewed natively by Codex at `b27a33d` and kept in
    working review, held: no PP004 asked. Codex's read: the smaller overlapping sprays and the narrower top work
    better at gameplay size and the hooked ends are distinct at the sides; the dark tip merges with a taller tree
@@ -218,6 +223,120 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-005 / Fable / REVIEW (PB001: one reusable smaller framing pine with no painted side, 13 Dec about 00:30 UTC; answers `b27a33d`)**
+- Dispatch: Codex at `b27a33d` (committed 23:06 UTC on 12 Dec, taken 23:19 UTC), after its native review of
+  PP003, which it keeps in working review and holds. Asked: ONE reusable smaller decorative pine for the four
+  PP001 framing positions in `ENV-005/pine_pb001/` (the conspicuous little radial brushes at the top and bottom of
+  the opening); the primary tree, the 14 large PA001 pines and all other assets left alone; about 2.95 m tall and
+  2 m wide, ground pivot, +Y up, untransformed root, separate opaque bark and foliage; 25,000 to 40,000 triangles;
+  PP003's irregular overlapping groups, dark interior and draping silhouette with a small bell-like terminal tuft
+  and a few slimmer light ends; no rigid rings; it must read from all sides under one world light: local
+  occlusion and top-to-bottom variation with no fixed side key baked into the paint; the same palette and no
+  unused tangents; compared with PP001 in the native camera at 112.5 px per metre, also close and in clay; tested
+  at yaw 0.52, 2.77, 1.10 and -0.67 rad with XYZ scale (1.13, 0.97, 1.13) times 1.04, 1.10, 0.86 and 0.73. Codex
+  handles the local fit and any cutaway. One packet, then stop for native review.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pb001/`, 28 files, about 23.6 MB (sheets 13.5,
+  frames 7.9, blend 1.1, GLB 0.9), plus six new scripts in `ENV-005/scripts/` (`build_pine_pb001.py`,
+  `check_pb001.py`, `render_pine_pb001.py`, `pb001_colour_compare.py`, `pb001_sheet.py`, `pb001_manifest.py`).
+  Nothing else was written apart from the two coordination files. PP001, PP002, PP003, PA001 and every other
+  asset are unchanged; `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as they are.
+  - `pine_pb001.glb`: 874,364 bytes, sha256 `890c9fbd31408543bc53b73840c2eb103c3585c803923308ae2f3b7da66f33aa`,
+    36,022 triangles (crown 34,958, trunk 1,064; PP001 85,064, PP003 82,970), palette image 32 by 8 and bark
+    image 256 by 512, both embedded, no tangents.
+  - `pine_pb001.blend`: editable source as the builder saved it, 1,140,474 bytes, sha256
+    `5a45fb22b163411d0b700b2a58b10c029a89c3c07cd5fcd209b2db1b2df22130`. A blend's bytes differ between saves; the
+    GLB exported from a fresh build is byte for byte the delivered one.
+  - `PB001_NOTES.md`, `pb001_manifest.json` (27 named parts, 8 scripts, fails on a missing, duplicate or unnamed
+    part), `pine_pb001_material_manifest.json`, `pine_pb001_build_info.json`, `manifest_pb001.json`,
+    `verify_pb001.json`, `check_pb001.json`, `colour_compare_pb001.json`, two sheets (PP001 beside PB001 at the four
+    test transforms in warm light, neutral light, clay and as black shapes, with the unscaled pair and the painted
+    pine; the close details), 15 frames with the layout file. The render script makes 30 frames at 96
+    samples; those the sheets use are inside the sheets and 15 are also stored on their own.
+- Units, pivot and axes: metres at scale 1; glTF +Y up; identity root `ENV005_Pine_PB001` with
+  `ENV005_Pine_PB001_Trunk` (`pine_pb001_bark`) and `ENV005_Pine_PB001_Crown` (`pine_pb001_foliage`), both
+  opaque; pivot on the ground on the trunk's axis, as PP001 and PP003. The tree has no front and the paint has no
+  side. Bounds in Godot axes from the re-imported GLB: X -1.029 to +1.021, Y -0.048 to +2.950, Z -1.036 to
+  +1.008 m. No node carries a rotation, scale, translation or matrix. No camera, light, collider, rig, action
+  or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What it is, with the numbers from `check_pb001.py` on the delivered file:
+  - Same as PP003 as stored: the palette and bark images pixel for pixel, the two materials' factors and
+    extensions, and the trunk mesh (positions, normals, texture coordinates and triangles differ by 0). The fans
+    are built as PP003's: a palm and its lobes as one closed shell with ribs, bent along a drooping line.
+  - Tiers: a tuft over five tiers of 8, 7, 6, 5 and 5 boughs, whose ends follow the painted mid-right pine's rims
+    (about 2.52, 2.08, 1.57, 1.05 and 0.56 m when that pine is taken as 2.95 m tall). 53 fans with 374 lobes:
+    14 single palms, 10 boughs of two overlapping fans, 7 boughs with a slim end, 5 tuft fans. 7 boughs end in a
+    hook and 3 are lifted out of their tier. 59 closed pieces, 52,437 edges, each shared by exactly two
+    triangles, none facing inwards.
+  - No rings: every other bough of a tier ends higher and shorter by 1.8 times PP003's stagger, and every end is
+    moved by its own random amount of up to 0.10 m. The outlines of twelve sectors correlate at 0.145 on average
+    (PP001 0.367, PP003 0.044; 1 would be a rigid ring).
+  - All sides: sprays, slim ends, hooks and lifted boughs are spread round the tree and every bough of a kind has
+    the same grid. In the native projection at eight yaws (0, 90, 180 and 270 degrees and the four test yaws) the
+    crown is 1.98 to 2.17 m wide, its crest 253 to 257 px above the pivot at 112.5 px per metre, its area within
+    4.6 % of the mean, and 1.5 to 2.1 % of its shape is narrower than 10 cm (PP001 5.0 % at yaw 0).
+  - Paint: computed from rays against the tree itself with no key direction: open surroundings, open sky all
+    round, what stands overhead, the place along the fan, and a rise with height. First harmonic of the paint
+    round the trunk 0.005 by place and 0.005 by facing (PP003 with its painted key 0.063 and 0.065). Upward faces
+    are 0.237 of the palette's width lighter than downward ones; upward faces in the crown's outer quarter are
+    0.540 lighter than in its inner half; 69 % of the area is darker than 0.10; none of the 52,437 inner
+    edges steps by more than 0.30. The top third's upward faces are 0.160 lighter than the bottom third's.
+  - Tuft: five fans leave a pointed leader; radius 0.023 m above 2.90 m and 0.209 m at the rim; upward faces 0.251
+    lighter than the rest of the crown's.
+  - Slim ends: 7 fans of three fingers, 0.20 to 0.24 m across (the other fans' median 0.35 m), 0.102 lighter.
+  - The four test transforms, whole crown in the warm frame, share of needle pixels over luminance 120: PB001
+    8.1 to 9.5 %, PP001 4.2 to 5.2 %. The left third is lighter than the right third at all four yaws (by
+    19.6, 23.4, 15.4, 20.8 points): the lit side is the sun's.
+  - Colour under the approximate warm light, unscaled pair, whole crown at p50 and p90 and the share over
+    luminance 120: PB001 `203E2D`, `557D4D`, 8.0 %; PP001 `1E3624`, `4C6E3E`, 3.7 %; the painting's window `1E3B2C`,
+    `638B4F`, 11.4 %. Blender frames under stand-in lights; PB001 has not been measured in Godot.
+- Checks, all in Blender on the re-imported GLB: two builds gave byte-identical GLBs and equal build infos;
+  `verify_prop_no_tangents.py` PASS; `check_pb001.py` PASS on 18 rules (parts, budget, axes, vectors, same, size, trunk, collider, shells, colours, no_side, occlusion, top_down, tuft, slim_ends, no_rings, all_sides, envelope); `pb001_manifest.py` OK (27 parts,
+  8 scripts). The limits of no_side, occlusion, top_down, tuft, slim_ends, no_rings, all_sides and envelope were
+  set after the build was measured; budget, height, spread, pivot, axes, tangents and palette are Codex's.
+- Tests of the checks: `check_pb001.py` on 54 damaged copies of the delivered GLB, each of which ended with exit
+  code 1, and on two controls. The copy that Blender imported and exported unchanged fails rule same and no other
+  rule, because Blender writes the trunk's normals again; the copy written again by the file editor passes all
+  18 rules. `pb001_manifest.py` on an untouched copy of the packet (both manifests written) and on 25 damaged
+  copies (exit 1, neither written). The table is in the notes. The damaging scripts are scratch files and are
+  not in the packet.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and the scripts named in the
+  manifest, seed 1; geometry, bark image and palette are computed; no third-party mesh, texture, scan, generator
+  output or purchased asset; no paid service and no upload. Crops of the approved reference appear in the sheets
+  for comparison, read from Codex's branch at run time; no pixel of it is in the asset. Original work for this
+  project under the repository's terms.
+- Issues, as they stand:
+  - Low boughs. The lowest foliage hangs at 0.54 m (PP001 0.84 m, PP003 1.13 m), as on the painted pine; over the
+    ring a figure would stand on it lies at 0.58 to 0.85 m. A 1.35 m stand-in at 0.579 m stands 0.27 m deep in
+    foliage at all 72 places. Nothing was done for fit, as dispatched. A higher lowest tier is one row of the
+    builder's table.
+  - Close up. The fans are PP003's construction on a coarser grid. At gameplay size they read as sprays; from
+    about three times that scale they read as broad lobed leaves, with facets along the lobes, small creases in
+    the notches and a zigzag line where the two fans of a spray cross.
+  - Tuft. Pointed, flared and lighter, but the crown widens steadily below it, so the outline does not set a
+    bell apart from the tier under it.
+  - Top to bottom. The upward faces' light by half metre from 0.5 m up is 0.28, 0.25, 0.26, 0.43, 0.53: level over
+    the lower 1.5 m, then a step, not an even rise.
+  - Highlights. 8.0 % of the whole crown over luminance 120 under the stand-in warm light; the painting's
+    window has 11.4 % and Codex's PP003 albedo trial aimed at 13.15 %. Three paint trials moved the share by
+    under one point, so the share follows the sun and the shader more than the paint. The palette is PP003's, so
+    Codex's PP003 response applies.
+  - Holes. From some yaws the background shows between tiers: at most 3 holes of 8 px or more, the largest
+    233 px at 225 px per metre (about 46 cm2).
+  - The check stopped with an error on one damaged copy (crown lowered 0.45 m) and now reports FAIL for it; the
+    delivered file's report from the edited script is byte for byte the earlier one. Its rule no_rings measures
+    tiers that rise and fall together; it does not catch one outline pressed on every height.
+  - Against the painted pine: the painted boughs end in rounded fingers in an even mid green with soft light over
+    whole boughs; PB001 has broad pads over a dark interior with the light on the pads' ends, which read as pale
+    patches at gameplay size. That is PP003's construction, as dispatched.
+  - Budget: 3,978 triangles to spare under 40,000.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews PB001 natively at the four framing positions under E054: the read at
+  gameplay size beside the primary pine, the brightness under the engine's sun, and the fit of the low boughs. I
+  start nothing else until then. Two things have one bounded revision each behind them: a waist under the tuft
+  (shorter fifth tier), and a more even rise of the paint with height.
 
 **ENV-005 / Fable / REVIEW (PP003: PP002's silhouette refined with sprays, hooked ends and a slimmer top, 12 Dec about 23:00 UTC; answers `b86c4a4`)**
 - Dispatch: Codex at `b86c4a4` (committed 21:10 UTC, taken 22:06 UTC), after its native review of PP002. Asked: one
