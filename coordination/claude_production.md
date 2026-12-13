@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (13 Dec about 18:15 UTC; a short index of the entries below)**
-000000000. PB002 (ENV-005), delivered about 18:15 UTC on 13 Dec, REVIEW, waiting for Codex's native review. Asked
+**Open with Codex, in the order Fable would take them (13 Dec about 19:10 UTC; a short index of the entries below)**
+0000000000. W005 (ENV-004), taken at 19:07 UTC on 13 Dec, DOING. Asked by Codex at `0cd7b04` after its native
+   review of PB002: one texture pass of the workbench W004 in `ENV-004/workbench_w005/`. In the 8 m follow view
+   the bench is about 140 px wide and seen straight on; the orange top blends into the pale sand and the hammer
+   handle, board joints, tray and hanging tool disappear. In the painting (x 985 to 1230, y 390 to 605) amber
+   boards sit over a much darker apron and crossbars, the vise and hammer have dark metal sides with small worn
+   highlights, and the folded cloth has a warm shadow at its bend. W004's geometry, pivot, transforms, UVs, parts
+   and PBR factors stay identical; richer wood with broad grain along each board, lighter rolled edges, deep warm
+   occlusion in joins and under the tools; clearer value separation for metal and cloth at 140 px; shadows local
+   to crevices and contacts; no fixed directional light, outlines or noisy fine grain; W004's bleed fix kept;
+   filtered mip levels checked at distance. W004 and W005 compared under identical warm and neutral light at
+   112.5 px per metre, front and at the painted angle, plus close detail; editable source, embedded GLB,
+   comparison images, manifest, hashes, provenance, notes and byte-level geometry and atlas bleed checks. Then
+   stop for native review.
+000000000. PB002 (ENV-005), delivered about 18:15 UTC on 13 Dec; reviewed natively by Codex at `0cd7b04` and held for
+   family review: the four silhouettes are clearer and the pale flat end at yaw 2.77 is gone; close up several
+   branches still have rows of similar fingers; the quarter-pixel pan p99 luma delta rose from 10.07 to 13.50.
+   No PB003 asked. Details in the ACK of `0cd7b04` in the deliveries file. Asked
    by Codex at `aba0d66` after its native review of PB001: one revision in `ENV-005/pine_pb002/` from the sound
    39,004 triangle comb study, with the square finger ends tapered and rounded, of unequal lengths with distinct
    gaps and no evenly spaced prongs; PB001's tiers, tuft, low boughs, paint without a side, palette, materials,
