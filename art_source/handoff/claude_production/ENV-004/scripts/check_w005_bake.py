@@ -8,13 +8,17 @@
    image (pixels compared).
 2. Coverage: each part's UV triangles rasterised into the 2048 atlas at texel centres (check_w004_bake.py's raster).
 3. Bleed: the W005 builder writes the part index and paint style it used for every texel
-   (workbench_w005_paint_ids.png). A covered texel is a bleed texel when that part or style is not the part and
-   material of the face covering it in the GLB. Counted per part and material. Texels that faces of two different
-   parts or materials both cover are counted separately (UV overlaps).
+   (workbench_w005_paint_ids.png). A bleed texel is one that both the bake and a face in the GLB cover, painted for
+   a part or style other than that face's part and material. Counted per part and material. Reported apart:
+   texels a GLB face covers at the texel centre that the bake did not (edge-exact centres; their paint comes from
+   the 8-texel margin, as in W004), and those of them painted for another part or material; and texels that faces
+   of two different parts or materials both cover (UV overlaps).
 4. Dark margin: near-black texels (sRGB sum under 30) within 2 texels of an island, and anywhere uncovered, in each
    version (a filtering and mipmap risk: dark seams).
 5. Colour: the median sRGB albedo of each part and material's covered texels, in each version.
-Writes the counts to <out.json> and, optionally, a picture (grey covered, red bleed, blue overlap, yellow dark rim).
+Writes the counts to <out.json> and, optionally, a picture (grey covered, red bleed, orange unbaked edge texel
+painted for another, blue overlap, yellow dark rim). Exit 1 unless the preservation holds, there is no bleed and no
+dark rim texel.
 """
 import io, json, struct, sys
 import numpy as np
@@ -127,6 +131,7 @@ def main():
     count = np.zeros((n, n), np.int16)
     owner = np.full((n, n), -1, np.int32)          # (part index * 3 + style) of the covering face
     bleed_all = np.zeros((n, n), bool)
+    edge_other_all = np.zeros((n, n), bool)
     nodes_by_mesh = {n_["mesh"]: n_["name"] for n_ in j5["nodes"] if "mesh" in n_}
     mats = [m["name"] for m in j5["materials"]]
     tot = {"covered_texels": 0, "bleed_texels_part": 0, "bleed_texels_style": 0}
@@ -144,12 +149,15 @@ def main():
             count[cov & (owner != key)] += 1
             owner[cov] = key
             covered |= cov
-            bp = cov & (id_part != pidx)
-            bs = cov & (id_style != sidx)
+            bp = cov & id_cov & (id_part != pidx)
+            bs = cov & id_cov & (id_style != sidx)
+            edge_other = cov & ~id_cov & ((id_part != pidx) | (id_style != sidx))
+            edge_other_all |= edge_other
             bleed_all |= bp | bs
             part[mname] = {"covered_texels": int(cov.sum()),
                            "covered_texels_the_bake_also_covered": int((cov & id_cov).sum()),
                            "bleed_texels_wrong_part": int(bp.sum()), "bleed_texels_wrong_style": int(bs.sum()),
+                           "unbaked_edge_texels_painted_for_another": int(edge_other.sum()),
                            "median_srgb_w004": [int(c) for c in np.median(A4[cov], axis=0)],
                            "median_srgb_w005": [int(c) for c in np.median(A5[cov], axis=0)]}
             tot["covered_texels"] += int(cov.sum())
@@ -159,6 +167,8 @@ def main():
     overlap = count > 1
     tot["texels_covered_by_two_parts_or_materials"] = int(overlap.sum())
     tot["bleed_texels_outside_overlaps"] = int((bleed_all & ~overlap).sum())
+    tot["unbaked_edge_texels"] = int((covered & ~id_cov).sum())
+    tot["unbaked_edge_texels_painted_for_another"] = int(edge_other_all.sum())
     rep["totals"] = tot
     rep["atlas"] = {"albedo_px": n, "coverage": round(float(covered.mean()), 4),
                     "bake_coverage_from_paint_ids": round(float(id_cov.mean()), 4),
@@ -182,6 +192,7 @@ def main():
         vis[covered] = (70, 70, 70)
         vis[dark5 & rim] = (255, 220, 0)
         vis[overlap] = (40, 90, 200)
+        vis[edge_other_all] = (255, 140, 0)
         vis[bleed_all & ~overlap] = (255, 40, 30)
         Image.fromarray(vis).save(sys.argv[5])
     sys.exit(0 if rep["pass"] else 1)

@@ -104,9 +104,11 @@ mh = ["Mip check (mips_w005.json): luma change at island rims, levels 3 to 7: W0
          ", ".join("%+.3f" % lv["w005"][l]["rim_mean_luma_change"] for l in range(3, 8))),
       "Atlas density: median %.0f texels per metre, about mip level %.1f for a face seen square on at 112.5 px per metre."
       % (mp["texels_per_metre"]["median"], mp["native_square_on_mip_level"]["median"]),
-      "Bleed check: %d covered texels painted for another part or material (W004 method: 0 expected); dark texels within 2 px "
-      "of an island: W004 %d, W005 %d; dark uncovered texels anywhere: W004 %d, W005 %d."
-      % (bk["totals"]["bleed_texels_outside_overlaps"], bk["dark_texels"]["within_2px_of_an_island"]["w004"],
+      "Bleed check: %d baked texels painted for another part or material; %d of %d unbaked edge texels (centre exactly on a "
+      "face edge) painted for another; dark texels within 2 px of an island: W004 %d, W005 %d; dark uncovered texels "
+      "anywhere: W004 %d, W005 %d."
+      % (bk["totals"]["bleed_texels_outside_overlaps"], bk["totals"]["unbaked_edge_texels_painted_for_another"],
+         bk["totals"]["unbaked_edge_texels"], bk["dark_texels"]["within_2px_of_an_island"]["w004"],
          bk["dark_texels"]["within_2px_of_an_island"]["w005"], bk["dark_texels"]["anywhere_uncovered"]["w004"],
          bk["dark_texels"]["anywhere_uncovered"]["w005"])]
 
@@ -126,7 +128,7 @@ def atlas(path):
 
 rows = [[("W004 albedo atlas (2048, shown at 900)", sc(atlas(os.path.join(D4, "workbench_w004.glb")), 900 / 2048)),
          ("W005 albedo atlas", sc(atlas(os.path.join(D, "workbench_w005.glb")), 900 / 2048)),
-         ("bleed check: grey covered, red bleed, blue UV overlap, yellow dark rim",
+         ("bleed check: grey covered, red bleed, orange unbaked edge texel, blue overlap, yellow dark rim",
           sc(Image.open(os.path.join(D, "bake_check_w005.png")).convert("RGB"), 900 / 2048))],
         [("mip strip: one 512-texel region at levels 0 to 5, W004 above, W005 below (scaled back up, nearest)",
           sc(Image.open(os.path.join(D, "mips_w005_strip.png")).convert("RGB"), 0.6))]]

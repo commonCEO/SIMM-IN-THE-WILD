@@ -12,6 +12,10 @@ factors, the tangent normal bake and the W004 bleed fix (margin-0 bakes, coverag
   - cloth: a warmer linen, a warm shadow at the bend over the front edge and in the concave folds;
   - one more emission bake carries position x, y and the part index (Object Index), so the paint knows which board
     a texel is on; its margin is dilated by nearest covered neighbour, so no part index is averaged;
+  - the paint itself is w005_paint.py (numpy only), so it can be read and re-run on its own; with W005_DUMP set to a
+    path, the builder also saves the passes the paint reads there (a tuning aid; the delivery build does not);
+  - only the colour bake reads the W005 wood texture; the AO and normal bakes keep W004's, because Cycles weights
+    the normal pass by the shader's colour;
   - texels outside the 8-texel margin, which W004 left black, take a push-pull fill from the painted texels, so
     coarse mip levels do not pull island rims towards black. Covered and margin texels are not changed by the fill.
 No fixed directional light and no outlines: the paint's shading is local (the 0.12 m AO, pointiness, whether a
@@ -258,7 +262,8 @@ def to_image(name, arr, lin=True, non_color=False):
 
 w_alb, w_h = wood_maps()
 c_alb, c_h = cloth_maps()
-img_wood = to_image("workbench_wood_albedo", wood_paint())   # W005: broad grain; the normal keeps w_h (W004)
+img_wood = to_image("workbench_wood_albedo", w_alb)
+img_wood5 = to_image("workbench_wood_albedo_w005", wood_paint())   # W005: used for the colour bake only
 img_wood_n = to_image("workbench_wood_normal", normal_from_height(w_h, 1.3), lin=False, non_color=True)
 img_cloth = to_image("workbench_cloth_albedo", c_alb)
 img_cloth_n = to_image("workbench_cloth_normal", normal_from_height(c_h, 1.6), lin=False, non_color=True)
@@ -859,7 +864,13 @@ def dilate(a, cov, steps):
 for m in MAT.values():                                   # bake true base colour (Cycles scales by 1 - metallic)
     [n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"][0].inputs["Metallic"].default_value = 0.0
 img_c = new_img("bake_color", PAINT, non_color=False)
+# W005: the colour bake reads the W005 wood texture; every other bake keeps W004's, because Cycles weights the normal
+# pass by the shader's colour (with the W005 texture in place, 5 normal-map pixels moved by 1/255)
+wood_tex = [n for n in MAT["wood"].node_tree.nodes if n.type == "TEX_IMAGE" and n.image == img_wood]
+assert len(wood_tex) == 1
+wood_tex[0].image = img_wood5
 alb_lin = bake("DIFFUSE", img_c, pass_filter={"COLOR"}, samples=4)
+wood_tex[0].image = img_wood
 ao = bake("AO", new_img("bake_ao", PAINT), samples=160)[..., 0]
 nobj = bake("NORMAL", new_img("bake_nobj", PAINT), normal_space="OBJECT", samples=1) * 2.0 - 1.0
 img_n = new_img("workbench_w005_normal", NPAINT, float_buf=False)
@@ -951,107 +962,18 @@ img_n.update()
 print("BAKE_COVERAGE", round(float(COV.mean()), 4), round(float(cov_n.mean()), 4))
 point, zpos, mid = soften(eh[..., 0], 2), eh[..., 1], eh[..., 2] - 0.25
 ao = soften(ao, 2)
-edge = np.clip((point - 0.515) / 0.05, 0, 1)
-edge = edge * edge * (3 - 2 * edge)
-up = np.clip(nobj[..., 2], 0, 1)
-down = np.clip(-nobj[..., 2], 0, 1)
-zf = np.clip(zpos / TOP_Z, 0, 1)
-cav = np.clip(ao, 0, 1)
-KEYS = np.array([0.0, 0.5, 1.0])
-near = KEYS[np.abs(mid[..., None] - KEYS).argmin(axis=-1)]   # W004: nearest style, so dilated margin texels between
-wood, metal, cloth_ = near == 0.0, near == 0.5, near == 1.0  # two materials still get paint (covered texels: exact)
-px, py, pidx = pp[..., 0] - 2.0, pp[..., 1] - 2.0, np.rint(pp[..., 2] * 10).astype(int)   # 1 Top .. 7 Cloth
 
-# ---------------------------------------------------------------- W005 paint
-# wood groups: which board a texel is on, from the part index and position (legs: inside a leg's column)
-on_leg = (np.abs(np.abs(px) - LEG_X) < LEG / 2 + 0.015) & (np.abs(np.abs(py) - LEG_Y) < LEG / 2 + 0.015)
-UNDER = TOP_Z - TOP_T - 0.004
-GROUPS = {"top": wood & (pidx == 1) & (zpos > UNDER), "cleat": wood & (pidx == 1) & (zpos <= UNDER),
-          "leg": wood & (pidx == 2) & on_leg, "rail": wood & (pidx == 2) & ~on_leg,
-          "tray": wood & (pidx == 3), "handle": wood & (pidx == 4)}
-# per group: gain on the baked albedo (linear RGB), and the share of the grain kept (the rest is the group's median)
-WOOD = {"top": ((1.00, 1.00, 1.00), 1.00), "leg": ((0.80, 0.74, 0.68), 0.90), "tray": ((0.90, 0.85, 0.80), 0.80),
-        "rail": ((0.42, 0.34, 0.27), 0.70), "cleat": ((0.40, 0.32, 0.26), 0.70), "handle": ((0.62, 0.48, 0.38), 0.35)}
-base = alb_lin * np.array([0.80, 0.74, 0.68])                # wood texels in no group (margin only): the legs' gain
-info_groups = {}
-for g, sel in GROUPS.items():
-    gain, keep = WOOD[g]
-    med = np.median(alb_lin[sel & COV], axis=0) if (sel & COV).any() else np.zeros(3)
-    base[sel] = (np.array(gain) * (med + keep * (alb_lin - med)))[sel]
-    info_groups[g] = int((sel & COV).sum())
-# top boards: a small tone step between the four planks, and dark warm joints (kept to the upper bevels)
-plank = np.searchsorted(np.array(sorted(SEAMS)), py)
-PLANK = np.array([1.00, 0.91, 1.05, 0.95])
-top = GROUPS["top"]
-base[top] = (base * PLANK[np.clip(plank, 0, 3)][..., None])[top]
-dj = np.min(np.abs(py[..., None] - np.array(SEAMS)[None, None, :]), axis=-1)
-joint = np.clip((0.016 - dj) / 0.010, 0, 1)
-joint = joint * joint * (3 - 2 * joint) * top * (zpos > TOP_Z - 0.040)
-# metal: a darker base; cloth: a warmer linen and parchment
-base[metal] = (alb_lin * 0.62)[metal]
-base[cloth_] = (alb_lin * np.array([1.00, 0.95, 0.84]))[cloth_]
-
-STY = {  # cavity tint (linear), cavity floor, AO exponent, edge strength, top lift, underside drop
-    0.0: (np.array([0.80, 0.50, 0.32]), 0.16, 1.6, 0.55, 0.10, 0.30),
-    0.5: (np.array([0.70, 0.76, 0.88]), 0.30, 1.4, 0.70, 0.00, 0.00),
-    1.0: (np.array([0.88, 0.62, 0.44]), 0.42, 1.4, 0.15, 0.06, 0.12)}
-paint = np.zeros_like(alb_lin)
-for k, (ct, floor, aoe, es, lift, drop_) in STY.items():
-    sel = near == k
-    s = floor + (1 - floor) * cav ** aoe
-    col = base * (ct + (1 - ct) * s[..., None]) * s[..., None]
-    if k == 0.5:
-        # metal: sides darker than tops, undersides darker still; small worn highlights on the sharpest edges only
-        col = col * (0.62 + 0.70 * up ** 1.2 - 0.25 * down)[..., None]
-        ew = edge ** 1.5 * cav ** 2
-        hl = np.array([0.62, 0.64, 0.66])
-    else:
-        col = col * (1 + lift * up - drop_ * down)[..., None]
-        ew = edge * cav ** 2 * (1 - joint)               # rolled edges: not on plank joints, not in crevices
-        hl = np.clip(base * (1.55 if k == 0.0 else 1.10) + 0.02, 0, 1)
-    col = col * (0.80 + 0.20 * zf[..., None])            # lower parts darken a little towards the ground
-    col = col * (1 - es * ew[..., None]) + hl * es * ew[..., None]
-    paint[sel] = col[sel]
-# plank joints: deep warm
-paint = paint * (1 - joint[..., None] * (1 - np.array([0.34, 0.20, 0.12])))
-# cloth: a warm shadow at the bend over the front edge (lower arc and the top of the hang) and in concave folds
-BEND_Z = TOP_Z - 0.024                                   # the drape's edge radius R_e is 0.024
-linen = cloth_ & (px < 0.0)
-bend = np.clip(1 - np.abs(zpos - (BEND_Z - 0.020)) / 0.045, 0, 1) * linen * (zpos < TOP_Z - 0.004)
-crease = np.clip((0.505 - point) / 0.02, 0, 1) * cloth_
-warm = np.array([0.80, 0.56, 0.38])
-paint = paint * (1 - (0.30 * bend + 0.30 * crease)[..., None] * (1 - warm))
-paint = np.clip(paint, 0, 1)
-paint = np.where(paint <= 0.0031308, paint * 12.92, 1.055 * np.power(paint, 1 / 2.4) - 0.055)   # to sRGB for the byte image
-
-
-def pushpull(a, valid):
-    """Fill texels outside valid from a pyramid of valid-only means (pull), coarsest first (push)."""
-    levels = [(a * valid[..., None], valid.astype(np.float64))]
-    while levels[-1][1].shape[0] > 1:
-        c, w = levels[-1]
-        h = c.shape[0] // 2
-        levels.append((c.reshape(h, 2, h, 2, 3).sum(axis=(1, 3)), w.reshape(h, 2, h, 2).sum(axis=(1, 3))))
-    fill = levels[-1][0] / np.maximum(levels[-1][1], 1e-12)[..., None]
-    for c, w in reversed(levels[:-1]):
-        upf = np.repeat(np.repeat(fill, 2, 0), 2, 1)
-        fill = np.where((w > 0)[..., None], c / np.maximum(w, 1e-12)[..., None], upf)
-    return fill
-
-
-# W005: texels outside the 8-texel margin take a push-pull fill (W004 left them black); COVD texels are kept
-paint = np.where(COVD[..., None], paint, pushpull(paint, COVD))
-grp_srgb = {g: [int(round(c * 255)) for c in np.median(paint[sel & COV], axis=0)] for g, sel in GROUPS.items() if (sel & COV).any()}
-for nm, sel in (("metal", metal), ("cloth", cloth_), ("joint", joint > 0.5)):
-    grp_srgb[nm] = [int(round(c * 255)) for c in np.median(paint[sel & COV], axis=0)]
-print("PAINT_GROUPS", json.dumps({"texels": info_groups, "median_srgb": grp_srgb}))
-# the paint's ids per texel, for the bleed check: R part index x 32, G style (0 wood, 1 metal, 2 cloth) x 100 + 20,
-# B 255 where a face covers the texel. Texels outside the margin are 0.
-ids = np.zeros(paint.shape, np.float32)
-ids[..., 0] = np.clip(pidx, 0, 7) * 32 / 255.0
-ids[..., 1] = (np.rint(near * 2) * 100 + 20) / 255.0
-ids[..., 2] = COV
-ids[~COVD] = 0
+# ---------------------------------------------------------------- W005 paint (w005_paint.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+import w005_paint
+PASSES = {"alb_lin": alb_lin, "ao": ao, "nobj": nobj, "point": point, "zpos": zpos, "mid": mid, "pp": pp, "COV": COV,
+          "COVD": COVD}
+DIMS = {"TOP_Z": TOP_Z, "TOP_T": TOP_T, "LEG": LEG, "LEG_X": LEG_X, "LEG_Y": LEG_Y, "SEAMS": SEAMS}
+if os.environ.get("W005_DUMP"):                          # tuning aid: the passes the paint reads, nothing else
+    np.savez(os.environ["W005_DUMP"], **PASSES)
+paint, ids, paint_info = w005_paint.paint(PASSES, DIMS)
+print("PAINT_GROUPS", json.dumps(paint_info))
 img_ids = bpy.data.images.new("workbench_w005_paint_ids", PAINT, PAINT, alpha=False)
 img_ids.colorspace_settings.name = "Non-Color"
 img_ids.pixels.foreach_set(np.concatenate([ids, np.ones(ids.shape[:2] + (1,), np.float32)], axis=2).ravel())
@@ -1105,7 +1027,7 @@ pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
 mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
 mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
 info = {"version": "W005", "seed": SEED, "plank_joints_y": [round(s_, 4) for s_ in SEAMS],
-        "paint_group_texels": info_groups, "paint_group_median_srgb": grp_srgb, "parts": {o.name: {"tris": tri(o), "materials": [m.name for m in o.data.materials]}
+        "paint": paint_info, "parts": {o.name: {"tris": tri(o), "materials": [m.name for m in o.data.materials]}
                                                   for o in objs},
         "total_tris": sum(tri(o) for o in objs),
         "bounds_blender": {"min": [round(c, 4) for c in mn], "max": [round(c, 4) for c in mx],
