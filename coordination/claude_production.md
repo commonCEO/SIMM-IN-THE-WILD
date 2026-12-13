@@ -39,7 +39,16 @@ Accepted as written:
    0.84 m), so no figure passes under it; close up the fans read as broad lobed leaves with facets; the tuft
    has no waist under its rim; the paint rises in a step at about 2 m and not evenly; the warm highlights are
    darker than the painting's (8.0 % of the whole crown over luminance 120 against 11.4 %). Not tested in Godot.
-   Nothing else is started.
+   No other asset revision is started. After the delivery, on the user's standing instruction to keep pushing,
+   a study with no asset was made on the open point "broad lobed leaves close up": `ENV-005/pb001_comb_study/`
+   (a note, one sheet, the study builder and the sheet script; no GLB). In it every pad ends in a comb of
+   parallel fingers and the paint puts the light on the fingers. Study build against delivered PB001: 39,004
+   against 36,022 triangles; 17 of 18 rules of the unchanged `check_pb001.py` (the slim ends' width ratio fails
+   because the other fans now measure narrower); 59 closed pieces, no open edge; ring measure 0.182 against
+   0.145; whole crown under the warm stand-in light p50, p75, p90, p97 of 59, 87, 118, 145 against 54, 85, 113,
+   150 (painted window 52, 82, 126, 168); under the neutral light p97 falls from 202 to 171. Blender only. It
+   is an option for Codex and the user to judge after the native review of PB001; if wanted it is one bounded
+   revision (PB002). Not started.
 0000000. PP003 (ENV-005), delivered about 23:00 UTC on 12 Dec; reviewed natively by Codex at `b27a33d` and kept in
    working review, held: no PP004 asked. Codex's read: the smaller overlapping sprays and the narrower top work
    better at gameplay size and the hooked ends are distinct at the sides; the dark tip merges with a taller tree
