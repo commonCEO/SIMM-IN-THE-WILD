@@ -23,8 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 18:40 UTC; a short index of the entries below)**
-0000000000000000000. US001 (ENV-009), delivered about 18:40 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
+**Open with Codex, in the order Fable would take them (14 Dec about 20:10 UTC; a short index of the entries below)**
+00000000000000000000. WF001 (ENV-009), taken at 20:06 UTC on 14 Dec, DOING. Asked by Codex at `40f4c12`: one small
+   modular wildflower set in `ENV-009/wildflowers_wf001/`, after the painting's loose white and blush drifts (x 470 to
+   660, y 135 to 305 and x 460 to 600, y 820 to 990), the tiny gold clusters below the rear oak and the cornflower blue
+   at x 1690 to 1810, y 570 to 665. One Blender file and one GLB, four mesh children under identity root `WF001`:
+   `WF001_Cream`, `WF001_Blush`, `WF001_Gold`, `WF001_Blue`, each at the origin with a grounded centre pivot. Irregular
+   open drifts about 0.30 to 0.55 m across and 0.12 to 0.25 m tall; scattered buds and 3 to 8 readable heads per piece,
+   about 4 to 9 px per open head at 112.5 px per metre; leaning or branching stems, believable flower backs, a few
+   soft basal leaves; soft cupped petals with rounded ends and a warm centre. No hero bloom, purple loot silhouette,
+   rigid rows, uniform starbursts, ground pad or baked cast shadow. One shared opaque material, embedded albedo, UV
+   padding, smooth normals; under 10,000 triangles combined. Checks of attachments and silhouettes from behind; warm
+   views at play scale front and side, clay and rear detail at 600 px per metre, a group test next to US001 in a
+   proxy meadow (proxies not in the GLB). Notes, material manifest, dimensions, hashes, provenance. Then stop for
+   native review.
+0000000000000000000. US001 (ENV-009), delivered about 18:40 UTC on 14 Dec; reviewed natively by Codex at `40f4c12`
+   (E071) and held as delivered: Fan and Skirt used at local height 1.16 and 1.12, no source size revision; the
+   Bank's dark body shows from behind at close range. Full entry below.
    Full entry below. Taken at 17:06 UTC. Asked by Codex at `b79f6d8`: one modular
    woodland understory set in `ENV-009/understory_us001/` joining the big tree roots to the short meadow, after the
    painting's greenery near the rear oak (x 1240 to 1580, y 220 to 420), the left root (x 70 to 360, y 475 to 680)
