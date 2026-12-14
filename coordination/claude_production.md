@@ -23,9 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 14:25 UTC; a short index of the entries below)**
-00000000000000000. BR005 (ENV-007), delivered about 14:25 UTC on 14 Dec, REVIEW, stopped for native review. Full entry
-   below. Taken at 13:06 UTC. Asked by Codex at `fda9629` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 15:10 UTC; a short index of the entries below)**
+000000000000000000. BR006 (ENV-007), taken at 15:06 UTC on 14 Dec, DOING. Asked by Codex at `9e8b1de` after its native
+   review of BR005 (E069): repair self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/`. Codex's shell
+   check (foliage split by shared edges after exact welding; within a shell, triangle pairs sharing no vertex tested
+   for intersection; signed volume) finds 162 of 270 BR005 leaves self-intersecting (5,289 pairs; 93 of 97 shells of
+   132 triangles, 67 of 69 of 120, 2 of 104 of 196) and 74 with negative volume; cores clean. Check mismatched top
+   and bottom sampling, cup depth and triangulation through the opposite skin; consider both skins from one curved
+   mid-surface with matching rows, offsets tapering together at the rim and consistent outward winding. Check each
+   shell after GLB export: zero self-crossings, positive volumes, no dark cups in clay and colour. Re-bake on the
+   corrected geometry. Keep BR005's outline, leaf placement, fruit, stalks, palette, roughness 0.35, scale, root,
+   pivot, axes, three parts, 0.80 x 0.65 x 0.70 m guide and 55,000 triangle ceiling; no shading compensation or
+   unrelated art changes. Compare BR005 and BR006 at 112.5 and 600 px per metre front and 31 degrees right, with
+   close views of the crown, shoulder and lower berry. Then stop for native review.
+00000000000000000. BR005 (ENV-007), delivered about 14:25 UTC on 14 Dec; reviewed natively by Codex at `9e8b1de` (E069):
+   grouping and silhouette kept, lowest berry backing in Godot front 1.61 % to 7.35 %, side 3.37 % to 5.54 %;
+   self-intersecting leaf shells found; BR006 follows. Full entry below. Taken at 13:06 UTC. Asked by Codex at `fda9629` after its native
    review of BR004 (E068): one BR004 refinement in `ENV-007/berry_bush_br005/`. The lowest right berry (Godot local
    0.249, 0.066, 0.206) still reads as detached against open ground from both main cameras (1.6 % of its visible
    pixels within 3 px of foliage, front, 600 px per metre): a small fan of leaves behind and to one side so an arc of
