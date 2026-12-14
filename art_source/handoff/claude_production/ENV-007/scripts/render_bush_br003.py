@@ -15,7 +15,9 @@ Frames (name, size, scale):
                                        150 by 130 px at 112.5 px per metre (play size)
   detail_{neutral,warm,clay}_{front,side}_{br002,br003}
                                        560 by 480 px at 600 px per metre: the whole bush up close
-  {br002,br003}_{clay,color}_{front,alt}  760 by 640 px at 900 px per metre, neutral light (packet views)
+  {br002,br003}_packet_{clay,color}_{front,alt}
+                                       760 by 640 px at 900 px per metre, neutral light (packet views; the
+                                       'packet' prefix keeps them apart from the play-size clay frames)
 Mask frames: leaves 00ff00, the hidden inner core ff0000, berries 0000ff, stems ffff00, flat emission, no ground.
 The core is told apart from the leaves by connected pieces of the foliage mesh (vertices joined by position):
 every core piece has 163 vertices, every leaf 100 or 62.
@@ -379,7 +381,7 @@ for key in KEYS:
     for kind in ("clay", "color"):
         for view in ("front", "alt"):
             aim(view, TARGET, 760, 640, 900.0)
-            shot("%s_%s_%s" % (key, kind, view), kind, key)
+            shot("%s_packet_%s_%s" % (key, kind, view), kind, key)
 with open(os.path.join(OUT, "br003_frame_layout.json"), "w") as fh:
     json.dump({"samples": SAMPLES,
                "glb_sha256": {k: hashlib.sha256(open(p, "rb").read()).hexdigest() for k, p in (("br002", GLB2), ("br003", GLB3))},

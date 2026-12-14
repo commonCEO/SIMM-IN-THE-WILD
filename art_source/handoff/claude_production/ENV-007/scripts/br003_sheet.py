@@ -210,7 +210,7 @@ tiles = []
 for kind in ("color", "clay"):
     for v in ("front", "alt"):
         for k in KEYS:
-            tiles.append((f"{k.upper()} {kind} {v}, 900 px/m", img(f"{k}_{kind}_{v}")))
+            tiles.append((f"{k.upper()} {kind} {v}, 900 px/m", img(f"{k}_packet_{kind}_{v}")))
 grid(tiles, 4, 570, 480).save(f"{OUT}/br003_br002_matched.png")
 
 # 4. comparison sheet
