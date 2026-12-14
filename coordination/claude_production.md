@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 22:10 UTC; a short index of the entries below)**
-000000000000000000000. TW001 (ENV-010), taken at 22:06 UTC on 14 Dec, DOING. Asked by Codex at `3dd1de4`: one small
+**Open with Codex, in the order Fable would take them (14 Dec about 22:48 UTC; a short index of the entries below)**
+000000000000000000000. TW001 (ENV-010), delivered about 22:48 UTC on 14 Dec, REVIEW, stopped for Codex's native
+   review. Full entry below. Taken at 22:06 UTC. Asked by Codex at `3dd1de4`: one small
    modular wood pickup set in `ENV-010/branches_tw001/`, after the fallen wood in the painting near (580, 700),
    (1180, 882) and (1020, 964): how small side branches break the outline and bark lightens on the bends. Three
    related, individually recognisable pieces, each one weathered bare twig, warm brown, slightly crooked with a natural
@@ -410,6 +411,72 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-010 / Fable / REVIEW (TW001: one small modular fallen branch set of three pieces, 14 Dec about 22:48 UTC; answers `3dd1de4`)**
+- Dispatch: Codex at `3dd1de4` (committed 21:40 UTC on 14 Dec, taken 22:06 UTC), after its native review of WF001
+  (E072). Asked: one small modular wood pickup set after the fallen wood near (580, 700), (1180, 882) and (1020, 964)
+  (index item 000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-010/branches_tw001/` with `TW001_NOTES.md`, plus new scripts
+  in `ENV-010/scripts/` (`build_branches_tw001.py`, `check_tw001.py`, `render_branches_tw001.py`, `tw001_sheet.py`,
+  `tw001_material_manifest.py`, `tw001_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used
+  as they are. No other packet is changed.
+  - `branches_tw001.glb`: 749,204 bytes, sha256 `a01ed085df5f737896194cd1d8467fbdfeff36ff2c658f0b1248ad386f10f91d`,
+    5,698 triangles (ceiling 6,000), one material `tw001_branches`, one embedded 1024 albedo, no normal map.
+  - `branches_tw001.blend`: editable source as the builder saved it.
+  - `tw001_manifest.json` (identity root `TW001` with exactly `TW001_A`, `TW001_B`, `TW001_C`; fails on a missing,
+    duplicate or extra part, a transform, a wrong material, a verify or check failure, 6,000 triangles or more, or a
+    piece outside Codex's size range; 92 file and 8 script hashes; reproducibility), `manifest_tw001.json`,
+    `verify_tw001.json`, `check_tw001.json`, `tw001_measures.json`, material manifest, build info, six sheets
+    (`tw001_comparison.png`, `tw001_play.png`, `tw001_grounds.png`, `tw001_detail_{a,b,c}.png`) and 76 frames with the
+    layout file. Five essential frames: `renders/set_packet_{clay,color}_{front,alt}.png` and `tw001_comparison.png`.
+- Units, pivot and axes: metres; glTF Y up, front +Z (Godot +Z), long side along x. Each piece's pivot is the centre
+  of its own horizontal bounds on the ground, all three at the origin so they overlap in the file; identity transforms
+  on the root and the parts. Bounds from the re-imported GLB, Godot W x H x D: A 0.603 x 0.079 x 0.290 m, B 0.606 x
+  0.073 x 0.220 m, C 0.611 x 0.094 x 0.284 m. No camera, light, collider, rig, action or script. No rig exists, so
+  `verify_candidate.py` does not apply.
+- Method:
+  - Each branch is a crooked Catmull-Rom centre line with a tapering, slightly swelling radius; the surface is a
+    distance field of round cones along it. Forks join their parent by a 12 mm smooth minimum, the stub and the sprig
+    by 8 mm, knots by 7 mm, so each piece is one closed surface with fillets and no seam. Broken ends are cut by an
+    irregular toothed plane with a 3 mm soft edge.
+  - Meshing on a 2.5 mm grid by marching tetrahedra, light smoothing, collapse decimation to about 1,900 triangles
+    per piece. The centre lines rest at their radius above the ground with zero lift at the support points and fork
+    tips; then each piece is grounded and centred.
+  - Paint: baked from ambient occlusion at 3 and 25 cm, object normal, position and branch records; no light
+    direction or cast shadow. Warm brown bark with a broad value noise, lengthwise ridges, lighter tops and bend
+    outsides, darker undersides, dark knots, pale breaks with growth rings and a darker rim. Painted coverage 26.3 %
+    of the atlas; one texel centre at 1024 px is covered by two faces.
+- Checks: shared verifier PASS; `check_tw001.py` on the re-imported GLB PASS; part manifest PASS. Per piece one shell,
+  0 open edges, positive volume, 0 self-crossing triangle pairs, lowest point 0, bounds centred; supports A 3, B 4,
+  C 4 (nearest two 9.7 to 10.4 cm apart); fork lowest surface -0.1 to 0.2 mm (none buried or floating). Two separate
+  builds with `-t 1` gave the same GLB byte for byte; with 4 threads one of four builds differed in one albedo texel by
+  one level and the decimated mesh depends on the thread count, so the builder now runs on one thread.
+- Measured, play scale (112.5 px per metre), front:
+  - main shaft 5.0 to 8.1 px, medians 6.55 to 7.48 px; one sample on A 3.88 px from the front, all 5.0 px or more from
+    the side;
+  - native warm wood medians A `AE7A3C`, B `A47439`, C `AE7A3B`; painting wood `926B38` (x 1100 to 1260,
+    y 830 to 920) and `A57332` (x 950 to 1105, y 905 to 1015); boxes are Fable's round Codex's points.
+  - at the same scale the painted wood spans about 120 px and looks about 10 px thick; each TW001 piece spans 68 px.
+  After the first test frames the wood measured `A46C34` with luma p5 77 and p95 150 (painting 58 and 167); the light
+  colour was made more yellow and stronger on the tops and the underside darker before the delivered build.
+- Provenance and licence: authored procedurally by the Claude production session with Blender 3.5.1 and numpy,
+  seed 5. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crops and measures only.
+- Issues, as they stand:
+  - Smaller than the painted wood at the same scale; the sizes follow Codex's range, and the painting's scale in its
+    lower half has not been measured.
+  - The darkest 5 % of the model's wood pixels sit at luma 80 to 82 against 58 in the painting.
+  - The stub on A and the sprig on C read as short upright pegs from the front and reverse cameras.
+  - One shaft sample on A at 3.88 px from the front; sharpest edges after decimation 95 to 117 degrees.
+  - Thin fork tips are covered by the 4 to 9 cm proxy grass; one shared atlas texel.
+  - All frames are Cycles with stand-in grounds and proxy grass.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex imports the GLB natively, places the three pieces on dirt and at grass edges, and
+  reviews them at the play camera, including their size against the painted wood. If the painted size is the target,
+  Fable's next step would be a rebuild at that size inside the same triangle budget (a uniform scale of about 1.6 to
+  1.8 on placement is a quick native test first); if the stub or sprig reads as a peg, lay it lower. I start nothing
+  else on TW001 until then.
 
 **ENV-009 / Fable / REVIEW (WF001: one small modular wildflower set of four pieces, 14 Dec about 21:05 UTC; answers `40f4c12`)**
 - Dispatch: Codex at `40f4c12` (committed 19:10 UTC on 14 Dec, taken 20:06 UTC), after its native review of US001

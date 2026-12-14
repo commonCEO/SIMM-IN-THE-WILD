@@ -1,0 +1,700 @@
+{
+ "definitions": "painting wood pixels   inside a region, sRGB 0-255: r > g + 18, g > b + 8, r - b > 55, luma < 170 and\n                         r - b > 0.45 r (warm brown, darker than the soil)\n  painting soil pixels   luma > 170 and r > g > b\n                         Luma 0.2126 r + 0.7152 g + 0.0722 b.\n  model wood pixels      in the play frames, the pixels the mask frame of the same view marks ffff00\n  model ground pixels    in the trio dirt frames, the pixels that are not wood (mask) and not within 3 px of it\n  luma p5/p25/p50/p75/p95, median colour (per channel median) as hex.\n  warm and native_warm   the two light set-ups of the frames (render_branches_tw001.py); native_warm is the nearest\n                         proxy of the game's look without SSAO.",
+ "painting": {
+  "left": {
+   "box_xyxy": [
+    525,
+    655,
+    640,
+    740
+   ],
+   "wood": {
+    "pixels": 7288,
+    "luma_p5_25_50_75_95": [
+     73.2,
+     125.8,
+     135.6,
+     148.4,
+     162.0
+    ],
+    "median_colour": "A5854E"
+   },
+   "soil": {
+    "pixels": 578,
+    "luma_p5_25_50_75_95": [
+     170.5,
+     172.6,
+     176.6,
+     182.4,
+     188.1
+    ],
+    "median_colour": "D0B069"
+   }
+  },
+  "middle": {
+   "box_xyxy": [
+    1100,
+    830,
+    1260,
+    920
+   ],
+   "wood": {
+    "pixels": 3160,
+    "luma_p5_25_50_75_95": [
+     57.6,
+     80.7,
+     111.2,
+     148.8,
+     167.3
+    ],
+    "median_colour": "926B38"
+   },
+   "soil": {
+    "pixels": 10468,
+    "luma_p5_25_50_75_95": [
+     173.2,
+     180.2,
+     188.0,
+     197.4,
+     205.0
+    ],
+    "median_colour": "DFB97D"
+   }
+  },
+  "low": {
+   "box_xyxy": [
+    950,
+    905,
+    1105,
+    1015
+   ],
+   "wood": {
+    "pixels": 2173,
+    "luma_p5_25_50_75_95": [
+     57.6,
+     79.1,
+     121.8,
+     157.9,
+     168.1
+    ],
+    "median_colour": "A57332"
+   },
+   "soil": {
+    "pixels": 7805,
+    "luma_p5_25_50_75_95": [
+     171.3,
+     176.3,
+     185.1,
+     201.0,
+     207.5
+    ],
+    "median_colour": "D5BC5E"
+   }
+  },
+  "all_wood": {
+   "pixels": 12621,
+   "luma_p5_25_50_75_95": [
+    61.8,
+    104.1,
+    133.1,
+    149.4,
+    166.0
+   ],
+   "median_colour": "A38249"
+  }
+ },
+ "play": {
+  "a": {
+   "front": {
+    "wood_px": 520,
+    "warm": {
+     "pixels": 520,
+     "luma_p5_25_50_75_95": [
+      82.7,
+      102.2,
+      127.8,
+      143.7,
+      160.1
+     ],
+     "median_colour": "AE783B"
+    },
+    "native_warm": {
+     "pixels": 520,
+     "luma_p5_25_50_75_95": [
+      80.6,
+      100.4,
+      128.4,
+      146.1,
+      162.1
+     ],
+     "median_colour": "AE7A3C"
+    }
+   },
+   "side": {
+    "wood_px": 463,
+    "warm": {
+     "pixels": 463,
+     "luma_p5_25_50_75_95": [
+      82.7,
+      98.3,
+      125.1,
+      142.7,
+      157.4
+     ],
+     "median_colour": "A9763B"
+    },
+    "native_warm": {
+     "pixels": 463,
+     "luma_p5_25_50_75_95": [
+      79.6,
+      97.1,
+      126.1,
+      144.1,
+      160.3
+     ],
+     "median_colour": "AA783C"
+    }
+   },
+   "low": {
+    "wood_px": 459,
+    "warm": {
+     "pixels": 459,
+     "luma_p5_25_50_75_95": [
+      73.6,
+      86.7,
+      104.3,
+      132.8,
+      160.9
+     ],
+     "median_colour": "90632F"
+    },
+    "native_warm": {
+     "pixels": 459,
+     "luma_p5_25_50_75_95": [
+      72.6,
+      81.7,
+      102.7,
+      132.8,
+      163.1
+     ],
+     "median_colour": "866331"
+    }
+   }
+  },
+  "b": {
+   "front": {
+    "wood_px": 513,
+    "warm": {
+     "pixels": 513,
+     "luma_p5_25_50_75_95": [
+      77.0,
+      99.9,
+      121.9,
+      141.1,
+      157.9
+     ],
+     "median_colour": "A87338"
+    },
+    "native_warm": {
+     "pixels": 513,
+     "luma_p5_25_50_75_95": [
+      80.4,
+      96.7,
+      122.3,
+      143.2,
+      160.6
+     ],
+     "median_colour": "A47439"
+    }
+   },
+   "side": {
+    "wood_px": 487,
+    "warm": {
+     "pixels": 487,
+     "luma_p5_25_50_75_95": [
+      76.7,
+      97.8,
+      118.2,
+      139.5,
+      156.1
+     ],
+     "median_colour": "A27037"
+    },
+    "native_warm": {
+     "pixels": 487,
+     "luma_p5_25_50_75_95": [
+      80.5,
+      94.3,
+      119.7,
+      142.2,
+      160.4
+     ],
+     "median_colour": "A17238"
+    }
+   },
+   "low": {
+    "wood_px": 414,
+    "warm": {
+     "pixels": 414,
+     "luma_p5_25_50_75_95": [
+      74.7,
+      88.4,
+      102.2,
+      122.3,
+      153.7
+     ],
+     "median_colour": "8F602B"
+    },
+    "native_warm": {
+     "pixels": 414,
+     "luma_p5_25_50_75_95": [
+      75.6,
+      85.6,
+      98.9,
+      123.1,
+      153.8
+     ],
+     "median_colour": "815F30"
+    }
+   }
+  },
+  "c": {
+   "front": {
+    "wood_px": 481,
+    "warm": {
+     "pixels": 481,
+     "luma_p5_25_50_75_95": [
+      84.7,
+      102.6,
+      128.4,
+      145.1,
+      162.1
+     ],
+     "median_colour": "B17A3A"
+    },
+    "native_warm": {
+     "pixels": 481,
+     "luma_p5_25_50_75_95": [
+      82.3,
+      97.1,
+      128.7,
+      148.6,
+      166.5
+     ],
+     "median_colour": "AE7A3B"
+    }
+   },
+   "side": {
+    "wood_px": 422,
+    "warm": {
+     "pixels": 422,
+     "luma_p5_25_50_75_95": [
+      85.2,
+      103.0,
+      129.6,
+      145.8,
+      160.3
+     ],
+     "median_colour": "B17A3C"
+    },
+    "native_warm": {
+     "pixels": 422,
+     "luma_p5_25_50_75_95": [
+      82.7,
+      98.7,
+      128.6,
+      148.7,
+      163.6
+     ],
+     "median_colour": "AE7A3D"
+    }
+   },
+   "low": {
+    "wood_px": 443,
+    "warm": {
+     "pixels": 443,
+     "luma_p5_25_50_75_95": [
+      72.4,
+      86.9,
+      100.5,
+      126.5,
+      162.1
+     ],
+     "median_colour": "8E5E2A"
+    },
+    "native_warm": {
+     "pixels": 443,
+     "luma_p5_25_50_75_95": [
+      73.2,
+      80.9,
+      96.5,
+      124.9,
+      161.4
+     ],
+     "median_colour": "7F5C2C"
+    }
+   }
+  }
+ },
+ "trio": {
+  "front": {
+   "wood_px": 1508,
+   "warm": {
+    "wood": {
+     "pixels": 1508,
+     "luma_p5_25_50_75_95": [
+      82.3,
+      101.3,
+      125.6,
+      143.6,
+      159.0
+     ],
+     "median_colour": "AC773A"
+    },
+    "ground": {
+     "pixels": 25230,
+     "luma_p5_25_50_75_95": [
+      183.4,
+      184.4,
+      185.3,
+      185.5,
+      186.5
+     ],
+     "median_colour": "D9B773"
+    }
+   },
+   "native_warm": {
+    "wood": {
+     "pixels": 1508,
+     "luma_p5_25_50_75_95": [
+      81.0,
+      97.9,
+      126.6,
+      146.4,
+      161.8
+     ],
+     "median_colour": "AB783B"
+    },
+    "ground": {
+     "pixels": 25230,
+     "luma_p5_25_50_75_95": [
+      188.3,
+      189.2,
+      189.5,
+      190.2,
+      190.5
+     ],
+     "median_colour": "DFBB73"
+    }
+   }
+  },
+  "side": {
+   "wood_px": 1374,
+   "warm": {
+    "wood": {
+     "pixels": 1374,
+     "luma_p5_25_50_75_95": [
+      81.2,
+      99.1,
+      124.9,
+      142.5,
+      158.7
+     ],
+     "median_colour": "AA763A"
+    },
+    "ground": {
+     "pixels": 25395,
+     "luma_p5_25_50_75_95": [
+      184.4,
+      185.4,
+      186.3,
+      186.5,
+      187.5
+     ],
+     "median_colour": "DAB874"
+    }
+   },
+   "native_warm": {
+    "wood": {
+     "pixels": 1374,
+     "luma_p5_25_50_75_95": [
+      80.7,
+      96.0,
+      125.2,
+      144.8,
+      161.7
+     ],
+     "median_colour": "A8783B"
+    },
+    "ground": {
+     "pixels": 25395,
+     "luma_p5_25_50_75_95": [
+      189.3,
+      189.5,
+      190.5,
+      190.5,
+      191.5
+     ],
+     "median_colour": "E0BC74"
+    }
+   }
+  },
+  "low": {
+   "wood_px": 1316,
+   "warm": {
+    "wood": {
+     "pixels": 1316,
+     "luma_p5_25_50_75_95": [
+      73.2,
+      86.9,
+      102.4,
+      127.9,
+      159.4
+     ],
+     "median_colour": "8F602C"
+    },
+    "ground": {
+     "pixels": 17919,
+     "luma_p5_25_50_75_95": [
+      204.5,
+      205.5,
+      206.5,
+      207.4,
+      208.5
+     ],
+     "median_colour": "F0CC83"
+    }
+   },
+   "native_warm": {
+    "wood": {
+     "pixels": 1316,
+     "luma_p5_25_50_75_95": [
+      73.5,
+      82.4,
+      98.9,
+      127.0,
+      159.5
+     ],
+     "median_colour": "815F2E"
+    },
+    "ground": {
+     "pixels": 17919,
+     "luma_p5_25_50_75_95": [
+      204.7,
+      204.9,
+      205.9,
+      206.7,
+      207.2
+     ],
+     "median_colour": "F3CB7E"
+    }
+   }
+  }
+ },
+ "geometry": {
+  "TW001_A": {
+   "triangles": 1900,
+   "shells": 1,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.6026,
+    "height_z": 0.079,
+    "depth_y": 0.2899
+   },
+   "supports": {
+    "count": 3,
+    "groups": [
+     {
+      "centre_m": [
+       -0.223,
+       0.067,
+       0.002
+      ],
+      "vertices": 5,
+      "span_m": 0.037
+     },
+     {
+      "centre_m": [
+       0.15,
+       0.021,
+       0.002
+      ],
+      "vertices": 5,
+      "span_m": 0.037
+     },
+     {
+      "centre_m": [
+       0.168,
+       -0.11,
+       0.001
+      ],
+      "vertices": 15,
+      "span_m": 0.088
+     }
+    ],
+    "min_gap_m": 0.097
+   },
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 8,
+     "min": 3.88,
+     "median": 6.55,
+     "max": 7.88
+    },
+    "side": {
+     "samples": 8,
+     "min": 5.23,
+     "median": 6.61,
+     "max": 7.88
+    }
+   },
+   "crease_deg": {
+    "p99": 54.4,
+    "max": 116.6
+   }
+  },
+  "TW001_B": {
+   "triangles": 1900,
+   "shells": 1,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.6064,
+    "height_z": 0.0732,
+    "depth_y": 0.2203
+   },
+   "supports": {
+    "count": 4,
+    "groups": [
+     {
+      "centre_m": [
+       -0.271,
+       -0.044,
+       0.001
+      ],
+      "vertices": 5,
+      "span_m": 0.02
+     },
+     {
+      "centre_m": [
+       0.045,
+       -0.035,
+       0.002
+      ],
+      "vertices": 7,
+      "span_m": 0.062
+     },
+     {
+      "centre_m": [
+       0.107,
+       0.09,
+       0.001
+      ],
+      "vertices": 8,
+      "span_m": 0.061
+     },
+     {
+      "centre_m": [
+       0.218,
+       -0.092,
+       0.002
+      ],
+      "vertices": 12,
+      "span_m": 0.049
+     }
+    ],
+    "min_gap_m": 0.104
+   },
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 6,
+     "min": 5.12,
+     "median": 6.64,
+     "max": 7.43
+    },
+    "side": {
+     "samples": 6,
+     "min": 5.12,
+     "median": 6.61,
+     "max": 7.82
+    }
+   },
+   "crease_deg": {
+    "p99": 44.2,
+    "max": 95.2
+   }
+  },
+  "TW001_C": {
+   "triangles": 1898,
+   "shells": 1,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.6113,
+    "height_z": 0.094,
+    "depth_y": 0.284
+   },
+   "supports": {
+    "count": 4,
+    "groups": [
+     {
+      "centre_m": [
+       -0.273,
+       0.008,
+       0.002
+      ],
+      "vertices": 6,
+      "span_m": 0.025
+     },
+     {
+      "centre_m": [
+       -0.087,
+       0.11,
+       0.002
+      ],
+      "vertices": 16,
+      "span_m": 0.073
+     },
+     {
+      "centre_m": [
+       -0.001,
+       -0.026,
+       0.002
+      ],
+      "vertices": 9,
+      "span_m": 0.051
+     },
+     {
+      "centre_m": [
+       0.289,
+       -0.08,
+       0.002
+      ],
+      "vertices": 4,
+      "span_m": 0.021
+     }
+    ],
+    "min_gap_m": 0.101
+   },
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 8,
+     "min": 5.01,
+     "median": 7.48,
+     "max": 8.1
+    },
+    "side": {
+     "samples": 8,
+     "min": 5.01,
+     "median": 7.0,
+     "max": 8.1
+    }
+   },
+   "crease_deg": {
+    "p99": 44.0,
+    "max": 110.9
+   }
+  }
+ }
+}

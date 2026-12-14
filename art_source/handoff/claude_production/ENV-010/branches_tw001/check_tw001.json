@@ -1,0 +1,355 @@
+{
+ "glb": "branches_tw001.glb",
+ "definitions": "Per piece (Blender x long, y depth, z up; Godot width = x, height = z, depth = y). Vertices are joined by position\n(1e-5 m) before the tests.\n  shells        connected pieces of the mesh; each piece must be one shell\n  closed        every edge is used by exactly two faces\n  volume        signed volume from the face winding; positive means the shell faces out\n  self_crossing pairs of triangles that intersect and share no vertex position (Blender BVH overlap)\n  bounds        width 0.54 to 0.63 m, height 0.07 to 0.12 m, depth 0.18 to 0.33 m (Codex 3dd1de4)\n  grounding     lowest point at z = 0 (0.5 mm) and the horizontal bounds centred on the origin (0.5 mm)\n  supports      vertices within 3 mm of the ground, grouped so that points closer than 4 cm are one group; each\n                group is a separate support point. Two or more are required.\n  branches      from the build record (centre line and radius every third sample, in final coordinates): per\n                branch, the lowest surface point (centre height minus radius) and the highest. A fork is buried\n                when its lowest surface point is under the ground (below -1 mm); it floats when its lowest point\n                is 15 mm or more above the ground.\n  shaft px      the main shaft's visible thickness at 112.5 px per metre in the front view (39.8 degrees down) and\n                the side view (35 down, turned 31 degrees): at each recorded centre sample, rays from the camera\n                every 0.5 mm across the shaft's screen direction; the thickness is the span of rays that hit the\n                mesh within 1.6 radii of the centre. Samples within 4 cm of a fork or knot are left out.\n  creases       angle between the normals of faces that share an edge: 99th percentile and maximum, degrees\n  triangles     the three pieces together under 6,000\nFails (exit 1) on more than one shell, an open shell, a negative volume, a self-crossing, bounds out of range,\ngrounding off, fewer than two supports, a buried or floating fork, or 6,000 triangles or more.",
+ "pieces": {
+  "TW001_A": {
+   "triangles": 1900,
+   "vertex_positions": 952,
+   "shells": 1,
+   "open_edges": 0,
+   "volume_cm3": 1915.99,
+   "self_crossing_pairs": 0,
+   "bounds_blender_m": {
+    "min": [
+     -0.3013,
+     -0.145,
+     0.0
+    ],
+    "max": [
+     0.3013,
+     0.145,
+     0.079
+    ]
+   },
+   "size_godot_m": {
+    "width_x": 0.6026,
+    "height_z": 0.079,
+    "depth_y": 0.2899
+   },
+   "min_z_m": 0.0,
+   "horizontal_centre_m": [
+    0.0,
+    0.0
+   ],
+   "crease_deg": {
+    "p99": 54.4,
+    "max": 116.6
+   },
+   "supports": {
+    "count": 3,
+    "groups": [
+     {
+      "centre_m": [
+       -0.223,
+       0.067,
+       0.002
+      ],
+      "vertices": 5,
+      "span_m": 0.037
+     },
+     {
+      "centre_m": [
+       0.15,
+       0.021,
+       0.002
+      ],
+      "vertices": 5,
+      "span_m": 0.037
+     },
+     {
+      "centre_m": [
+       0.168,
+       -0.11,
+       0.001
+      ],
+      "vertices": 15,
+      "span_m": 0.088
+     }
+    ],
+    "min_gap_m": 0.097
+   },
+   "branches": [
+    {
+     "kind": "shaft",
+     "length_m": 0.5858,
+     "lowest_surface_m": 0.0012,
+     "highest_surface_m": 0.0782,
+     "tip_lowest_surface_m": 0.0082
+    },
+    {
+     "kind": "fork",
+     "length_m": 0.2213,
+     "lowest_surface_m": -0.0001,
+     "highest_surface_m": 0.0593,
+     "tip_lowest_surface_m": -0.0001
+    },
+    {
+     "kind": "stub",
+     "length_m": 0.075,
+     "lowest_surface_m": 0.0261,
+     "highest_surface_m": 0.0768,
+     "tip_lowest_surface_m": 0.0498
+    }
+   ],
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 8,
+     "min": 3.88,
+     "median": 6.55,
+     "max": 7.88
+    },
+    "side": {
+     "samples": 8,
+     "min": 5.23,
+     "median": 6.61,
+     "max": 7.88
+    }
+   },
+   "shaft_diameter_cm": {
+    "start": 7.2,
+    "end": 4.68
+   }
+  },
+  "TW001_B": {
+   "triangles": 1900,
+   "vertex_positions": 952,
+   "shells": 1,
+   "open_edges": 0,
+   "volume_cm3": 1703.81,
+   "self_crossing_pairs": 0,
+   "bounds_blender_m": {
+    "min": [
+     -0.3032,
+     -0.1101,
+     0.0
+    ],
+    "max": [
+     0.3032,
+     0.1101,
+     0.0732
+    ]
+   },
+   "size_godot_m": {
+    "width_x": 0.6064,
+    "height_z": 0.0732,
+    "depth_y": 0.2203
+   },
+   "min_z_m": 0.0,
+   "horizontal_centre_m": [
+    0.0,
+    0.0
+   ],
+   "crease_deg": {
+    "p99": 44.2,
+    "max": 95.2
+   },
+   "supports": {
+    "count": 4,
+    "groups": [
+     {
+      "centre_m": [
+       -0.271,
+       -0.044,
+       0.001
+      ],
+      "vertices": 5,
+      "span_m": 0.02
+     },
+     {
+      "centre_m": [
+       0.045,
+       -0.035,
+       0.002
+      ],
+      "vertices": 7,
+      "span_m": 0.062
+     },
+     {
+      "centre_m": [
+       0.107,
+       0.09,
+       0.001
+      ],
+      "vertices": 8,
+      "span_m": 0.061
+     },
+     {
+      "centre_m": [
+       0.218,
+       -0.092,
+       0.002
+      ],
+      "vertices": 12,
+      "span_m": 0.049
+     }
+    ],
+    "min_gap_m": 0.104
+   },
+   "branches": [
+    {
+     "kind": "shaft",
+     "length_m": 0.5824,
+     "lowest_surface_m": 0.0002,
+     "highest_surface_m": 0.0703,
+     "tip_lowest_surface_m": 0.0032
+    },
+    {
+     "kind": "fork",
+     "length_m": 0.242,
+     "lowest_surface_m": -0.0001,
+     "highest_surface_m": 0.0602,
+     "tip_lowest_surface_m": -0.0001
+    },
+    {
+     "kind": "fork",
+     "length_m": 0.1416,
+     "lowest_surface_m": 0.0001,
+     "highest_surface_m": 0.047,
+     "tip_lowest_surface_m": 0.0001
+    }
+   ],
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 6,
+     "min": 5.12,
+     "median": 6.64,
+     "max": 7.43
+    },
+    "side": {
+     "samples": 6,
+     "min": 5.12,
+     "median": 6.61,
+     "max": 7.82
+    }
+   },
+   "shaft_diameter_cm": {
+    "start": 6.78,
+    "end": 4.06
+   }
+  },
+  "TW001_C": {
+   "triangles": 1898,
+   "vertex_positions": 951,
+   "shells": 1,
+   "open_edges": 0,
+   "volume_cm3": 1845.95,
+   "self_crossing_pairs": 0,
+   "bounds_blender_m": {
+    "min": [
+     -0.3057,
+     -0.142,
+     0.0
+    ],
+    "max": [
+     0.3057,
+     0.142,
+     0.094
+    ]
+   },
+   "size_godot_m": {
+    "width_x": 0.6113,
+    "height_z": 0.094,
+    "depth_y": 0.284
+   },
+   "min_z_m": 0.0,
+   "horizontal_centre_m": [
+    0.0,
+    0.0
+   ],
+   "crease_deg": {
+    "p99": 44.0,
+    "max": 110.9
+   },
+   "supports": {
+    "count": 4,
+    "groups": [
+     {
+      "centre_m": [
+       -0.273,
+       0.008,
+       0.002
+      ],
+      "vertices": 6,
+      "span_m": 0.025
+     },
+     {
+      "centre_m": [
+       -0.087,
+       0.11,
+       0.002
+      ],
+      "vertices": 16,
+      "span_m": 0.073
+     },
+     {
+      "centre_m": [
+       -0.001,
+       -0.026,
+       0.002
+      ],
+      "vertices": 9,
+      "span_m": 0.051
+     },
+     {
+      "centre_m": [
+       0.289,
+       -0.08,
+       0.002
+      ],
+      "vertices": 4,
+      "span_m": 0.021
+     }
+    ],
+    "min_gap_m": 0.101
+   },
+   "branches": [
+    {
+     "kind": "shaft",
+     "length_m": 0.5828,
+     "lowest_surface_m": 0.0005,
+     "highest_surface_m": 0.0763,
+     "tip_lowest_surface_m": 0.0005
+    },
+    {
+     "kind": "fork",
+     "length_m": 0.1808,
+     "lowest_surface_m": 0.0002,
+     "highest_surface_m": 0.0548,
+     "tip_lowest_surface_m": 0.0005
+    },
+    {
+     "kind": "sprig",
+     "length_m": 0.09,
+     "lowest_surface_m": 0.0232,
+     "highest_surface_m": 0.091,
+     "tip_lowest_surface_m": 0.0708
+    }
+   ],
+   "shaft_px_at_112_5": {
+    "front": {
+     "samples": 8,
+     "min": 5.01,
+     "median": 7.48,
+     "max": 8.1
+    },
+    "side": {
+     "samples": 8,
+     "min": 5.01,
+     "median": 7.0,
+     "max": 8.1
+    }
+   },
+   "shaft_diameter_cm": {
+    "start": 7.24,
+    "end": 4.26
+   }
+  }
+ },
+ "root": [
+  "TW001"
+ ],
+ "root_identity": true,
+ "total_triangles": 5698,
+ "result": "PASS",
+ "fails": []
+}

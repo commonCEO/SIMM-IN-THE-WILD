@@ -1,0 +1,5 @@
+{"root": "TW001",
+ "parts": {"TW001_A": "tw001_branches", "TW001_B": "tw001_branches", "TW001_C": "tw001_branches"},
+ "max_tris": 5999,
+ "target_bounds_m": [0.63, 0.33, 0.12],
+ "metallic_ok": []}

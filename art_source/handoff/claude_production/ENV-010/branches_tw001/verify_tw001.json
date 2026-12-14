@@ -1,0 +1,96 @@
+{
+ "glb": "branches_tw001.glb",
+ "sha256": "a01ed085df5f737896194cd1d8467fbdfeff36ff2c658f0b1248ad386f10f91d",
+ "bytes": 749204,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "TW001_A",
+  "TW001_B",
+  "TW001_C",
+  "TW001"
+ ],
+ "materials": [
+  "tw001_branches"
+ ],
+ "textures_embedded": [
+  {
+   "name": "branches_tw001_albedo",
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "parts": {
+  "TW001_A": {
+   "triangles": 1900,
+   "vertices": 1362,
+   "materials": [
+    "tw001_branches"
+   ],
+   "uv_layers": 1
+  },
+  "TW001_B": {
+   "triangles": 1900,
+   "vertices": 1293,
+   "materials": [
+    "tw001_branches"
+   ],
+   "uv_layers": 1
+  },
+  "TW001_C": {
+   "triangles": 1898,
+   "vertices": 1318,
+   "materials": [
+    "tw001_branches"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 5698,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.3057,
+   -0.145,
+   0.0
+  ],
+  "max": [
+   0.3057,
+   0.145,
+   0.094
+  ],
+  "size": [
+   0.6113,
+   0.2899,
+   0.094
+  ]
+ },
+ "target_bounds_m": [
+  0.63,
+  0.33,
+  0.12
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.3057,
+   0.3057
+  ],
+  "y": [
+   0.0,
+   0.094
+  ],
+  "z": [
+   -0.145,
+   0.145
+  ]
+ },
+ "material_pbr": {
+  "tw001_branches": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8999999761581421
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}
