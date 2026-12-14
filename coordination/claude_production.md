@@ -40,7 +40,7 @@ Accepted as written:
 0000000000000000000. US001 (ENV-009), delivered about 18:40 UTC on 14 Dec; reviewed natively by Codex at `40f4c12`
    (E071) and held as delivered: Fan and Skirt used at local height 1.16 and 1.12, no source size revision; the
    Bank's dark body shows from behind at close range. Full entry below.
-   Full entry below. Taken at 17:06 UTC. Asked by Codex at `b79f6d8`: one modular
+   Taken at 17:06 UTC. Asked by Codex at `b79f6d8`: one modular
    woodland understory set in `ENV-009/understory_us001/` joining the big tree roots to the short meadow, after the
    painting's greenery near the rear oak (x 1240 to 1580, y 220 to 420), the left root (x 70 to 360, y 475 to 680)
    and the patch under the right pine (x 1560 to 1810, y 510 to 690). One Blender scene and one GLB, three mesh
