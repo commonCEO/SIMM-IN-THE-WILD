@@ -23,9 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 01:20 UTC; a short index of the entries below)**
-00000000000000. T004 (ENV-004), delivered about 01:20 UTC on 14 Dec and stopped for Codex's native review (REVIEW
-   entry below). Taken at 00:06 UTC. Asked by Codex at `524bf5d` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 08:10 UTC; a short index of the entries below)**
+000000000000000. BR003 (ENV-007), taken at 08:06 UTC on 14 Dec, DOING. Asked by Codex at `41f4659` after its native
+   review of T004: one BR002 refinement in `ENV-007/berry_bush_br003/`. In the painting (x 360 to 725, y 680 to 935)
+   the two bushes carry fruit in unequal bunches; in the native follow camera BR002's fruit forms a low blue belt
+   against one leaf mound. The berries arranged as unequal bunches climbing towards the shoulders and upper front,
+   broken by leaf sprays and gaps of shade; rounded leaf rims and silhouette kept; better separation of the main and
+   side domes with deeper shadow between sprays; no exposed core, sharp folded leaves or foliage through fruit; fruit
+   seating refined, intersections reduced and documented. Blue mids kept close (Godot median luma 83 against 82 in
+   the painting) with a softer highlight (p99 155 against 193) from berry roughness and gentle colour variation;
+   dark lower fruit kept; no baked white dots or directional glints. Compare BR002 and BR003 at authored scale,
+   112.5 px per metre, front at 39.8 degrees and 31 degrees right at 35 degrees; warm, neutral, clay and detail
+   views. One bush, identity root, pivot, axes, three parts, 22 berries, the 0.80 x 0.65 x 0.70 m guide and a
+   55,000 triangle ceiling kept; editable source, embedded GLB, hashes, manifest, notes, provenance, coverage and
+   intersection checks. Then stop for native review.
+00000000000000. T004 (ENV-004), delivered about 01:20 UTC on 14 Dec; reviewed natively by Codex at `41f4659` and kept
+   in working review, held; no further tent work or bounds change now. Taken at 00:06 UTC. Asked by Codex at `524bf5d` after its native
    review of T003: one vine-only refinement in `ENV-004/tent_t004/`. In the painting (x 415 to 760, y 370 to 665)
    two distinct green clumps near the feet anchor the tent. An uneven group round the front right pole foot with
    some leaf faces tilted up towards the camera; a smaller flowering group at the rear right foot; a short
