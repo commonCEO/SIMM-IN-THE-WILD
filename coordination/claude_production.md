@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 13:10 UTC; a short index of the entries below)**
-00000000000000000. BR005 (ENV-007), taken at 13:06 UTC on 14 Dec, DOING. Asked by Codex at `fda9629` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 14:25 UTC; a short index of the entries below)**
+00000000000000000. BR005 (ENV-007), delivered about 14:25 UTC on 14 Dec, REVIEW, stopped for native review. Full entry
+   below. Taken at 13:06 UTC. Asked by Codex at `fda9629` after its native
    review of BR004 (E068): one BR004 refinement in `ENV-007/berry_bush_br005/`. The lowest right berry (Godot local
    0.249, 0.066, 0.206) still reads as detached against open ground from both main cameras (1.6 % of its visible
    pixels within 3 px of foliage, front, 600 px per metre): a small fan of leaves behind and to one side so an arc of
@@ -349,6 +350,72 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-007 / Fable / REVIEW (BR005: one focused BR004 refinement, leaves behind the lowest right berry and a rounder outline, 14 Dec about 14:25 UTC; answers `fda9629`)**
+- Dispatch: Codex at `fda9629` (committed 12:37 UTC on 14 Dec, taken 13:06 UTC), after its native review of BR004
+  (E068). Asked: one BR004 refinement in `ENV-007/berry_bush_br005/` (index item 00000000000000000 above has the full
+  ask).
+- Delivered: `art_source/handoff/claude_production/ENV-007/berry_bush_br005/` with `BR005_NOTES.md`, plus new scripts
+  in `ENV-007/scripts/` (`build_berry_bush_br005.py`, `check_br005.py`, `measure_bush_views.py`,
+  `render_bush_br005.py`, `br005_sheet.py`, `br005_material_manifest.py`, `br005_manifest.py`). BR004 and every other
+  packet are unchanged; `check_leaf_contacts.py`, `export_glb.py`, `verify_prop.py` and `check_overlaps.py` are used
+  as they are.
+  - `berry_bush_br005.glb`: 7,499,964 bytes, sha256 `777c95fb904fee2f6a9794be2e0864463147ed27c1c4374b29aff348168bf4d9`,
+    52,711 triangles (BR004 48,874; ceiling 55,000), albedo and normal 2048 embedded.
+  - `berry_bush_br005.blend`: editable source as the builder saved it.
+  - `br005_manifest.json` (three named parts under `ENV007_BerryBush_BR005`, fails on a missing, duplicate or extra
+    part, wrong materials, a transform, a berry crossing a leaf or the core, or support other than 22 berries on one
+    stalk each; records the lowest right berry's backing; 86 file and 11 script hashes; reproducibility),
+    `manifest_br005.json`, `verify_br005.json`, `check_br005.json`, `leaf_contacts_br005.json`, `views_br005.json`,
+    `overlaps_br005.json`, `br005_measures.json`, material manifest, build info, five sheets (`br005_compare.png`,
+    `br005_play_scale.png`, `br005_detail.png`, `br005_low_stalks.png`, `br005_br004_matched.png`) and 68 frames with
+    the layout file. Five essential frames: `renders/br005_packet_{clay,color}_{front,alt}.png` and
+    `br005_compare.png`.
+- Units, pivot and axes: BR004's. Bounds from the re-imported GLB, Godot width x height x depth 0.789 x 0.641 x
+  0.647 m (BR004 0.732 x 0.623 x 0.657), inside the 0.80 x 0.65 x 0.70 guide. No camera, light, collider, rig, action
+  or script. No rig exists, so `verify_candidate.py` does not apply.
+- What changed (after BR004's passes, which run as before except that the core cover leaves use a 132-triangle leaf):
+  - Crown: 17 large blades in the 6 sprays above 45 cm replaced by 23 ovals of 12 to 15.5 cm, 32 to 42 degrees
+    apart, tilted 4 to 24 degrees at alternating angles, capped 1.5 cm under the old crown top.
+  - Shoulders: 6 new sprays, 21 leaves of 14 to 18 cm, 19 to 26 cm up on the widest part of the domes, turned half
+    way to the play cameras, each on a twig.
+  - Fan: 4 leaves 1.8 cm behind the lowest right berry, chosen from 30 candidate bases by a ray cast of the berry's
+    backing from the front and side cameras, on a twig.
+  - Leaflets: 3 small leaves along visible bare rachis (up to 10 allowed).
+  - Core: 14 patch leaves where the core still showed from any review view, then the core pushed in by up to 2.5 cm
+    round the 32 points still showing.
+  - Repair: 8 rounds (BR004 5).
+- Checks: `verify_prop.py` PASS; `br005_manifest.py` PASS. UV overlap 0; paint coverage 16.8 % to 13.5 %. 22 of 22
+  berries on one stalk, none crossed by a second stem piece; berry crossings with leaves 0 and core 0; smallest gap
+  berry to leaf 6.3 to 5.2 mm; pedicels crossing leaves 0; rachises crossing leaves 426 to 400 triangle pairs, rachises
+  with a seen crossing 1 to 4; leaflet attachments 79 triangle pairs. Leaf piercing by Codex's method 194 to 208
+  pairs, seen 73 to 79. Two clean builds gave the same GLB byte for byte and the same build info.
+- Measured, BR004 to BR005:
+  - ray cast at 600 px per metre (`measure_bush_views.py`, no light): lowest right berry within 3 px of a leaf front
+    0 % to 12.8 %, side 0 % to 11.7 %, low 18.2 % to 24.6 %; hidden core pixels front 2,951 to 1,258, side 3,107 to
+    1,402, low 3,206 to 970, alternate 1,578 to 2,006; front outline 439 to 474 px wide, 40 to 70 % of the height
+    412 / 399 / 363 / 358 to 436 / 446 / 431 / 403 px, right edge column at 50 to 70 % of the height 536 / 536 / 529
+    to 563 / 566 / 561;
+  - Cycles frames, not Godot: leaf luma 10th / 50th / 90th, warm at 112.5 px per metre, front 64 / 128 / 205 to
+    57 / 114 / 190, side 60 / 114 / 160 to 53 / 97 / 149 (painting left 55 / 112 / 171, right 57 / 98 / 159); blue
+    median / p99 native warm front 81.8 / 165.2 to 78.3 / 163.7; berry height in the silhouette front 0.48 to 0.51;
+    silhouette overlap with BR004 0.88 front, 0.89 side.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from BR004's builder,
+  seed 23. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crop and measures only.
+- Issues, as they stand:
+  - The berry fan's backing fell in the piercing repair (20.4 % to 12.8 % front in the builder's own measure).
+  - Core from the back (alternate view) up 1,578 to 2,006 pixels; front, side and low down 55 to 70 %.
+  - Piercing 194 to 208 pairs, seen 73 to 79; seen sibling crossings 11 to 26; 4 rachises with a seen crossing.
+  - Only 3 leaflets on the bare stalks; front stem pixels 2,130 to 2,244, so bare lines are not reduced.
+  - Wider and taller: 0.789 m (guide 0.80) and 0.641 m (guide 0.65).
+  - Leaves darker without a paint change, from the occlusion bake; Codex's BR004 leaf shade may now double.
+  - Busier crown at 900 px per metre with dark gaps between the smaller leaves.
+  - Paint coverage 16.8 % to 13.5 % of the atlas.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews BR005 natively against BR004 (front, 31 degrees right, low), with and without
+  its local leaf shade. I start nothing else on the bush until then.
 
 **ENV-007 / Fable / REVIEW (BR004: one BR003 refinement, fruit stalks and fewer leaf piercings, 14 Dec about 12:30 UTC; answers `27a9f94`)**
 - Dispatch: Codex at `27a9f94` (committed 10:11 UTC on 14 Dec, taken 11:06 UTC), after its native review of BR003

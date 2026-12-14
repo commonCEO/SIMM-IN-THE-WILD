@@ -1,0 +1,1127 @@
+{
+ "note": "Blender Z-up metres from the re-imported GLBs; front of the bush is Blender -Y (Godot +Z).",
+ "versions": {
+  "br004": {
+   "glb": "berry_bush_br004.glb",
+   "summary": {
+    "berries": 22,
+    "support": {
+     "stem_pieces": 75,
+     "grounded_pieces": 39,
+     "berries_supported": 22,
+     "berries_with_one_stalk": 22,
+     "berries_with_more_than_one_stem_crossing": 0,
+     "gap_to_other_stems_m": {
+      "min": 0.009,
+      "median": 0.0197
+     },
+     "pedicels_vs_leaves": {
+      "pieces": 22,
+      "pieces_crossing_a_leaf": 0,
+      "triangle_pairs": 0,
+      "pieces_with_a_crossing_seen": 0,
+      "leaflet_attachment_pairs": 0
+     },
+     "rachises_vs_leaves": {
+      "pieces": 8,
+      "pieces_crossing_a_leaf": 8,
+      "triangle_pairs": 426,
+      "pieces_with_a_crossing_seen": 1,
+      "leaflet_attachment_pairs": 0
+     }
+    },
+    "berry_radius_m": {
+     "min": 0.0342,
+     "median": 0.048,
+     "max": 0.0579
+    },
+    "berry_height_m": {
+     "min": 0.0669,
+     "median": 0.3552,
+     "max": 0.5166,
+     "share_above_0.30_m": 0.591,
+     "count_by_0.1_m_band": {
+      "0.0-0.1": 1,
+      "0.1-0.2": 1,
+      "0.2-0.3": 7,
+      "0.3-0.4": 5,
+      "0.4-0.5": 6,
+      "0.5-0.6": 2,
+      "0.6-0.7": 0
+     }
+    },
+    "berries_on_front_half": 16,
+    "bush_height_m": 0.6228,
+    "berry_height_over_bush_height_median": 0.57,
+    "leaf_gap_m": {
+     "min": 0.0063,
+     "median": 0.0106,
+     "berries_touching_or_within_2_mm": 0
+    },
+    "twig_gap_m": {
+     "min": 0.0,
+     "median": 0.0,
+     "berries_touching_or_within_2_mm": 22
+    },
+    "crossing_pairs": {
+     "leaf": 0,
+     "stem": 484,
+     "core": 0
+    },
+    "berries_with_crossings": {
+     "leaf": 0,
+     "stem": 22,
+     "core": 0
+    },
+    "foliage_pieces": {
+     "leaves": 94,
+     "core": 3
+    },
+    "triangles": {
+     "Berries": 5280,
+     "Foliage": 38842,
+     "Stems": 4752
+    },
+    "triangles_total": 48874,
+    "bounds_blender_m": {
+     "min": [
+      -0.3801,
+      -0.3192,
+      0.0
+     ],
+     "max": [
+      0.3519,
+      0.3381,
+      0.6228
+     ],
+     "size": [
+      0.7319,
+      0.6573,
+      0.6228
+     ]
+    }
+   },
+   "crossing_cells_blender_m": {
+    "leaf": {},
+    "stem": {
+     "+0.0,-0.1,+0.2": 22,
+     "+0.0,-0.1,+0.3": 4,
+     "+0.0,-0.1,+0.4": 25,
+     "+0.0,-0.1,+0.5": 3,
+     "+0.1,-0.0,+0.5": 8,
+     "+0.1,-0.1,+0.4": 4,
+     "+0.1,-0.1,+0.5": 10,
+     "+0.1,-0.2,+0.3": 2,
+     "+0.2,+0.0,+0.3": 15,
+     "+0.2,+0.0,+0.4": 15,
+     "+0.2,+0.0,+0.5": 5,
+     "+0.2,+0.1,+0.3": 7,
+     "+0.2,+0.1,+0.4": 7,
+     "+0.2,+0.1,+0.5": 17,
+     "+0.2,-0.0,+0.4": 22,
+     "+0.2,-0.1,+0.2": 8,
+     "+0.2,-0.2,+0.1": 22,
+     "+0.2,-0.2,+0.2": 47,
+     "+0.2,-0.2,+0.3": 9,
+     "-0.0,-0.0,+0.5": 22,
+     "-0.0,-0.1,+0.3": 4,
+     "-0.0,-0.1,+0.4": 8,
+     "-0.1,+0.0,+0.4": 16,
+     "-0.1,+0.1,+0.4": 20,
+     "-0.1,+0.1,+0.5": 22,
+     "-0.1,-0.1,+0.4": 22,
+     "-0.1,-0.2,+0.3": 5,
+     "-0.2,+0.0,+0.4": 6,
+     "-0.2,+0.1,+0.4": 2,
+     "-0.2,-0.1,+0.3": 14,
+     "-0.2,-0.2,+0.2": 32,
+     "-0.2,-0.2,+0.3": 29,
+     "-0.3,-0.1,+0.1": 22,
+     "-0.3,-0.1,+0.3": 8
+    },
+    "core": {}
+   },
+   "berries": [
+    {
+     "centre_m": [
+      -0.3029,
+      -0.1423,
+      0.1378
+     ],
+     "radius_m": 0.0376,
+     "height_m": 0.1378,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0075,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0097,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.009
+    },
+    {
+     "centre_m": [
+      -0.2869,
+      -0.1229,
+      0.317
+     ],
+     "radius_m": 0.0475,
+     "height_m": 0.317,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0063,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0279,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0119
+    },
+    {
+     "centre_m": [
+      -0.2624,
+      -0.2051,
+      0.2707
+     ],
+     "radius_m": 0.0559,
+     "height_m": 0.2707,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0114,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0207,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0239
+    },
+    {
+     "centre_m": [
+      -0.1862,
+      -0.2632,
+      0.2164
+     ],
+     "radius_m": 0.0537,
+     "height_m": 0.2164,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0076,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0304,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0197
+    },
+    {
+     "centre_m": [
+      -0.1647,
+      -0.2346,
+      0.2972
+     ],
+     "radius_m": 0.0477,
+     "height_m": 0.2972,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0086,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0284,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0249
+    },
+    {
+     "centre_m": [
+      -0.1896,
+      0.0005,
+      0.4181
+     ],
+     "radius_m": 0.0482,
+     "height_m": 0.4181,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0147,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0797,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0222
+    },
+    {
+     "centre_m": [
+      -0.1819,
+      0.0979,
+      0.4392
+     ],
+     "radius_m": 0.0554,
+     "height_m": 0.4392,
+     "triangles": 240,
+     "clearance_leaf_m": 0.013,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0871,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0207
+    },
+    {
+     "centre_m": [
+      -0.0927,
+      -0.1192,
+      0.3766
+     ],
+     "radius_m": 0.0436,
+     "height_m": 0.3766,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0083,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0307,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0239
+    },
+    {
+     "centre_m": [
+      -0.1249,
+      0.0895,
+      0.5102
+     ],
+     "radius_m": 0.0479,
+     "height_m": 0.5102,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0106,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.1092,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0164
+    },
+    {
+     "centre_m": [
+      -0.0353,
+      -0.0612,
+      0.5166
+     ],
+     "radius_m": 0.0557,
+     "height_m": 0.5166,
+     "triangles": 240,
+     "clearance_leaf_m": 0.017,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0952,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0172
+    },
+    {
+     "centre_m": [
+      -0.0038,
+      -0.1483,
+      0.3712
+     ],
+     "radius_m": 0.0579,
+     "height_m": 0.3712,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0106,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0643,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0218
+    },
+    {
+     "centre_m": [
+      0.0108,
+      -0.1119,
+      0.4527
+     ],
+     "radius_m": 0.0476,
+     "height_m": 0.4527,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0322,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0833,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0195
+    },
+    {
+     "centre_m": [
+      0.0392,
+      -0.1483,
+      0.2286
+     ],
+     "radius_m": 0.0342,
+     "height_m": 0.2286,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0106,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0289,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0123
+    },
+    {
+     "centre_m": [
+      0.0953,
+      -0.0879,
+      0.4913
+     ],
+     "radius_m": 0.0536,
+     "height_m": 0.4913,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0068,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0823,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0261
+    },
+    {
+     "centre_m": [
+      0.1681,
+      -0.2062,
+      0.2774
+     ],
+     "radius_m": 0.0458,
+     "height_m": 0.2774,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0094,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0146,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0171
+    },
+    {
+     "centre_m": [
+      0.2108,
+      0.0651,
+      0.4882
+     ],
+     "radius_m": 0.0435,
+     "height_m": 0.4882,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0082,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0895,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0169
+    },
+    {
+     "centre_m": [
+      0.2066,
+      -0.2541,
+      0.2058
+     ],
+     "radius_m": 0.0558,
+     "height_m": 0.2058,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0114,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0142,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0243
+    },
+    {
+     "centre_m": [
+      0.2422,
+      -0.0313,
+      0.3864
+     ],
+     "radius_m": 0.0441,
+     "height_m": 0.3864,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0076,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0793,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0201
+    },
+    {
+     "centre_m": [
+      0.2587,
+      -0.166,
+      0.246
+     ],
+     "radius_m": 0.0552,
+     "height_m": 0.246,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0105,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0081,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0162
+    },
+    {
+     "centre_m": [
+      0.2574,
+      0.0447,
+      0.4259
+     ],
+     "radius_m": 0.0519,
+     "height_m": 0.4259,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0154,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0852,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0201
+    },
+    {
+     "centre_m": [
+      0.2867,
+      0.0267,
+      0.3392
+     ],
+     "radius_m": 0.0509,
+     "height_m": 0.3392,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0117,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0753,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0197
+    },
+    {
+     "centre_m": [
+      0.2561,
+      -0.2123,
+      0.0669
+     ],
+     "radius_m": 0.0352,
+     "height_m": 0.0669,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0064,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.009,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0118
+    }
+   ]
+  },
+  "br005": {
+   "glb": "berry_bush_br005.glb",
+   "summary": {
+    "berries": 22,
+    "support": {
+     "stem_pieces": 82,
+     "grounded_pieces": 39,
+     "berries_supported": 22,
+     "berries_with_one_stalk": 22,
+     "berries_with_more_than_one_stem_crossing": 0,
+     "gap_to_other_stems_m": {
+      "min": 0.009,
+      "median": 0.0197
+     },
+     "pedicels_vs_leaves": {
+      "pieces": 22,
+      "pieces_crossing_a_leaf": 0,
+      "triangle_pairs": 0,
+      "pieces_with_a_crossing_seen": 0,
+      "leaflet_attachment_pairs": 0
+     },
+     "rachises_vs_leaves": {
+      "pieces": 8,
+      "pieces_crossing_a_leaf": 8,
+      "triangle_pairs": 400,
+      "pieces_with_a_crossing_seen": 4,
+      "leaflet_attachment_pairs": 79
+     }
+    },
+    "berry_radius_m": {
+     "min": 0.0342,
+     "median": 0.048,
+     "max": 0.0579
+    },
+    "berry_height_m": {
+     "min": 0.0669,
+     "median": 0.3552,
+     "max": 0.5166,
+     "share_above_0.30_m": 0.591,
+     "count_by_0.1_m_band": {
+      "0.0-0.1": 1,
+      "0.1-0.2": 1,
+      "0.2-0.3": 7,
+      "0.3-0.4": 5,
+      "0.4-0.5": 6,
+      "0.5-0.6": 2,
+      "0.6-0.7": 0
+     }
+    },
+    "berries_on_front_half": 16,
+    "bush_height_m": 0.6406,
+    "berry_height_over_bush_height_median": 0.554,
+    "leaf_gap_m": {
+     "min": 0.0052,
+     "median": 0.0081,
+     "berries_touching_or_within_2_mm": 0
+    },
+    "twig_gap_m": {
+     "min": 0.0,
+     "median": 0.0,
+     "berries_touching_or_within_2_mm": 22
+    },
+    "crossing_pairs": {
+     "leaf": 0,
+     "stem": 484,
+     "core": 0
+    },
+    "berries_with_crossings": {
+     "leaf": 0,
+     "stem": 22,
+     "core": 0
+    },
+    "foliage_pieces": {
+     "leaves": 120,
+     "core": 3
+    },
+    "triangles": {
+     "Berries": 5280,
+     "Foliage": 42434,
+     "Stems": 4997
+    },
+    "triangles_total": 52711,
+    "bounds_blender_m": {
+     "min": [
+      -0.3946,
+      -0.3062,
+      0.0
+     ],
+     "max": [
+      0.3948,
+      0.3411,
+      0.6406
+     ],
+     "size": [
+      0.7894,
+      0.6473,
+      0.6406
+     ]
+    }
+   },
+   "crossing_cells_blender_m": {
+    "leaf": {},
+    "stem": {
+     "+0.0,-0.1,+0.2": 22,
+     "+0.0,-0.1,+0.3": 4,
+     "+0.0,-0.1,+0.4": 25,
+     "+0.0,-0.1,+0.5": 3,
+     "+0.1,-0.0,+0.5": 8,
+     "+0.1,-0.1,+0.4": 4,
+     "+0.1,-0.1,+0.5": 10,
+     "+0.1,-0.2,+0.3": 2,
+     "+0.2,+0.0,+0.3": 15,
+     "+0.2,+0.0,+0.4": 15,
+     "+0.2,+0.0,+0.5": 5,
+     "+0.2,+0.1,+0.3": 7,
+     "+0.2,+0.1,+0.4": 7,
+     "+0.2,+0.1,+0.5": 17,
+     "+0.2,-0.0,+0.4": 22,
+     "+0.2,-0.1,+0.2": 8,
+     "+0.2,-0.2,+0.1": 22,
+     "+0.2,-0.2,+0.2": 47,
+     "+0.2,-0.2,+0.3": 9,
+     "-0.0,-0.0,+0.5": 22,
+     "-0.0,-0.1,+0.3": 4,
+     "-0.0,-0.1,+0.4": 8,
+     "-0.1,+0.0,+0.4": 16,
+     "-0.1,+0.1,+0.4": 20,
+     "-0.1,+0.1,+0.5": 22,
+     "-0.1,-0.1,+0.4": 22,
+     "-0.1,-0.2,+0.3": 5,
+     "-0.2,+0.0,+0.4": 6,
+     "-0.2,+0.1,+0.4": 2,
+     "-0.2,-0.1,+0.3": 14,
+     "-0.2,-0.2,+0.2": 32,
+     "-0.2,-0.2,+0.3": 29,
+     "-0.3,-0.1,+0.1": 22,
+     "-0.3,-0.1,+0.3": 8
+    },
+    "core": {}
+   },
+   "berries": [
+    {
+     "centre_m": [
+      -0.3029,
+      -0.1423,
+      0.1378
+     ],
+     "radius_m": 0.0376,
+     "height_m": 0.1378,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0075,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0128,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.009
+    },
+    {
+     "centre_m": [
+      -0.2869,
+      -0.1229,
+      0.317
+     ],
+     "radius_m": 0.0475,
+     "height_m": 0.317,
+     "triangles": 240,
+     "clearance_leaf_m": 0.008,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0329,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0119
+    },
+    {
+     "centre_m": [
+      -0.2624,
+      -0.2051,
+      0.2707
+     ],
+     "radius_m": 0.0559,
+     "height_m": 0.2707,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0081,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0351,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0239
+    },
+    {
+     "centre_m": [
+      -0.1862,
+      -0.2632,
+      0.2164
+     ],
+     "radius_m": 0.0537,
+     "height_m": 0.2164,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0102,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0361,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0197
+    },
+    {
+     "centre_m": [
+      -0.1647,
+      -0.2346,
+      0.2972
+     ],
+     "radius_m": 0.0477,
+     "height_m": 0.2972,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0117,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0361,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0249
+    },
+    {
+     "centre_m": [
+      -0.1896,
+      0.0005,
+      0.4181
+     ],
+     "radius_m": 0.0482,
+     "height_m": 0.4181,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0091,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0797,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0222
+    },
+    {
+     "centre_m": [
+      -0.1819,
+      0.0979,
+      0.4392
+     ],
+     "radius_m": 0.0554,
+     "height_m": 0.4392,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0076,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0871,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0207
+    },
+    {
+     "centre_m": [
+      -0.0927,
+      -0.1192,
+      0.3766
+     ],
+     "radius_m": 0.0436,
+     "height_m": 0.3766,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0079,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0307,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0239
+    },
+    {
+     "centre_m": [
+      -0.1249,
+      0.0895,
+      0.5102
+     ],
+     "radius_m": 0.0479,
+     "height_m": 0.5102,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0059,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.1092,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0164
+    },
+    {
+     "centre_m": [
+      -0.0353,
+      -0.0612,
+      0.5166
+     ],
+     "radius_m": 0.0557,
+     "height_m": 0.5166,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0224,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0952,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0172
+    },
+    {
+     "centre_m": [
+      -0.0038,
+      -0.1483,
+      0.3712
+     ],
+     "radius_m": 0.0579,
+     "height_m": 0.3712,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0092,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0643,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0218
+    },
+    {
+     "centre_m": [
+      0.0108,
+      -0.1119,
+      0.4527
+     ],
+     "radius_m": 0.0476,
+     "height_m": 0.4527,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0314,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0833,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0195
+    },
+    {
+     "centre_m": [
+      0.0392,
+      -0.1483,
+      0.2286
+     ],
+     "radius_m": 0.0342,
+     "height_m": 0.2286,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0093,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0289,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0123
+    },
+    {
+     "centre_m": [
+      0.0953,
+      -0.0879,
+      0.4913
+     ],
+     "radius_m": 0.0536,
+     "height_m": 0.4913,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0056,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0823,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0261
+    },
+    {
+     "centre_m": [
+      0.1681,
+      -0.2062,
+      0.2774
+     ],
+     "radius_m": 0.0458,
+     "height_m": 0.2774,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0061,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0231,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0171
+    },
+    {
+     "centre_m": [
+      0.2108,
+      0.0651,
+      0.4882
+     ],
+     "radius_m": 0.0435,
+     "height_m": 0.4882,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0089,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0895,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0169
+    },
+    {
+     "centre_m": [
+      0.2066,
+      -0.2541,
+      0.2058
+     ],
+     "radius_m": 0.0558,
+     "height_m": 0.2058,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0093,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0196,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0243
+    },
+    {
+     "centre_m": [
+      0.2422,
+      -0.0313,
+      0.3864
+     ],
+     "radius_m": 0.0441,
+     "height_m": 0.3864,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0062,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0793,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0201
+    },
+    {
+     "centre_m": [
+      0.2587,
+      -0.166,
+      0.246
+     ],
+     "radius_m": 0.0552,
+     "height_m": 0.246,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0081,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0255,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0162
+    },
+    {
+     "centre_m": [
+      0.2574,
+      0.0447,
+      0.4259
+     ],
+     "radius_m": 0.0519,
+     "height_m": 0.4259,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0066,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0852,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0201
+    },
+    {
+     "centre_m": [
+      0.2867,
+      0.0267,
+      0.3392
+     ],
+     "radius_m": 0.0509,
+     "height_m": 0.3392,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0112,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0753,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0197
+    },
+    {
+     "centre_m": [
+      0.2561,
+      -0.2123,
+      0.0669
+     ],
+     "radius_m": 0.0352,
+     "height_m": 0.0669,
+     "triangles": 240,
+     "clearance_leaf_m": 0.0052,
+     "crossings_leaf": 0,
+     "clearance_stem_m": 0.0,
+     "crossings_stem": 22,
+     "clearance_core_m": 0.0249,
+     "crossings_core": 0,
+     "stem_pieces_crossing": 1,
+     "supported": true,
+     "gap_to_other_stems_m": 0.0118
+    }
+   ]
+  }
+ }
+}
