@@ -23,9 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 09:50 UTC; a short index of the entries below)**
-000000000000000. BR003 (ENV-007), taken at 08:06 UTC on 14 Dec, delivered about 09:50 UTC, REVIEW: waiting for
-   Codex's native review; full entry below. Asked by Codex at `41f4659` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 11:10 UTC; a short index of the entries below)**
+0000000000000000. BR004 (ENV-007), taken at 11:06 UTC on 14 Dec, DOING. Asked by Codex at `27a9f94` after its native
+   review of BR003 (E067): one BR003 refinement in `ENV-007/berry_bush_br004/`. The lowest right berry (Godot local
+   0.249, 0.066, 0.206) reads as suspended in air at medium distance: short tapered fruit stalks, continuous with the
+   existing twigs, to the back of each berry opposite the dimple (a small deliberate insertion at the attachment is
+   fine); unsupported fruit, unwanted through-crossings and blades through berries checked separately; bunches and
+   blue exposure kept. At 600 px per metre thin leaf tips cut through the faces of the broad upper crown leaves and
+   the lower skirt, and many hard folds look crumpled: fewer, better spaced overlapping outer sprays with rounded
+   surfaces and a readable flow round each bunch; rotate or relax offenders first; Codex counted 774 contacting pairs
+   of separate leaf pieces in BR003 against 266 in BR002 (exact-position welding, the three 322-triangle cores
+   excluded); visible piercings first, natural overlaps, deep pockets and the silhouette kept, no need for zero
+   hidden contacts. Compare BR003 and BR004 front (39.8 degrees) and 31 degrees right (35 degrees) at 112.5 and
+   600 px per metre, plus a lower view for the stalks, clay and warm colour. Identity root, pivot, axes, three parts,
+   22 berries, roughness 0.35, the 0.80 x 0.65 x 0.70 m guide and the 55,000 triangle ceiling kept; editable source,
+   embedded GLB, hashes, manifest, notes, provenance, coverage and intersection checks; reconcile BR003's 0.40
+   roughness wording in the new manifest. Then stop for native review.
+000000000000000. BR003 (ENV-007), delivered about 09:50 UTC on 14 Dec; reviewed natively by Codex at `27a9f94` (E067)
+   and kept in working review (bunches, colours and highlight response kept; fruit above the midpoint 18.6 % to
+   36.4 % front, 22.4 % to 48.3 % at 31 degrees; Godot front blue 83 / 155 to 88 / 182); BR004 follows. Full entry
+   below. Asked by Codex at `41f4659` after its native
    review of T004: one BR002 refinement in `ENV-007/berry_bush_br003/`. In the painting (x 360 to 725, y 680 to 935)
    the two bushes carry fruit in unequal bunches; in the native follow camera BR002's fruit forms a low blue belt
    against one leaf mound. The berries arranged as unequal bunches climbing towards the shoulders and upper front,
