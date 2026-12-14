@@ -1,0 +1,222 @@
+{
+ "version": "WF001",
+ "seed": 7,
+ "pieces": {
+  "WF001_Cream": {
+   "placement": {
+    "units_tried": 50,
+    "units_kept": 29,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 20,
+    "refused_clear": 1,
+    "crown_crossings_kept": 0
+   },
+   "heads": 6,
+   "buds": 4,
+   "stems": 10,
+   "leaves": 19,
+   "tris": 2272,
+   "head_diameters_cm": [
+    5.72,
+    5.95,
+    5.98,
+    6.08,
+    6.35,
+    6.36
+   ],
+   "size_m": [
+    0.4174,
+    0.2997,
+    0.2203
+   ],
+   "pivot_shift_m": [
+    0.0013,
+    0.0229,
+    -0.0
+   ]
+  },
+  "WF001_Blush": {
+   "placement": {
+    "units_tried": 82,
+    "units_kept": 20,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 59,
+    "refused_clear": 3,
+    "crown_crossings_kept": 0
+   },
+   "heads": 5,
+   "buds": 3,
+   "stems": 8,
+   "leaves": 12,
+   "tris": 1626,
+   "head_diameters_cm": [
+    4.77,
+    4.88,
+    5.03,
+    5.21,
+    5.48
+   ],
+   "size_m": [
+    0.3497,
+    0.2685,
+    0.1645
+   ],
+   "pivot_shift_m": [
+    -0.0059,
+    0.0002,
+    -0.0
+   ]
+  },
+  "WF001_Gold": {
+   "placement": {
+    "units_tried": 61,
+    "units_kept": 33,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 22,
+    "refused_clear": 6,
+    "crown_crossings_kept": 20
+   },
+   "heads": 8,
+   "buds": 5,
+   "stems": 13,
+   "leaves": 20,
+   "tris": 1938,
+   "head_diameters_cm": [
+    4.08,
+    4.09,
+    4.14,
+    4.14,
+    4.21,
+    4.33,
+    4.43,
+    4.8
+   ],
+   "size_m": [
+    0.424,
+    0.2299,
+    0.1346
+   ],
+   "pivot_shift_m": [
+    -0.0076,
+    0.0027,
+    -0.0
+   ]
+  },
+  "WF001_Blue": {
+   "placement": {
+    "units_tried": 37,
+    "units_kept": 24,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 9,
+    "refused_clear": 4,
+    "crown_crossings_kept": 0
+   },
+   "heads": 5,
+   "buds": 4,
+   "stems": 9,
+   "leaves": 15,
+   "tris": 2100,
+   "head_diameters_cm": [
+    5.49,
+    5.67,
+    5.79,
+    5.87,
+    6.03
+   ],
+   "size_m": [
+    0.3022,
+    0.2442,
+    0.2092
+   ],
+   "pivot_shift_m": [
+    -0.0062,
+    0.0092,
+    -0.0
+   ]
+  }
+ },
+ "total_tris": 7936,
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.186,
+ "uv_overlap_px_1024": 0,
+ "palette_srgb": {
+  "petals": {
+   "Cream": {
+    "base": "D8C9A4",
+    "mid": "EADFC6",
+    "end": "F2EBDB",
+    "back": "D6D0B6",
+    "centre": "D9A230",
+    "ring": "B9782A"
+   },
+   "Blush": {
+    "base": "D98C86",
+    "mid": "EBB3AC",
+    "end": "F4D2CF",
+    "back": "EAD5CB",
+    "centre": "D8A43A",
+    "ring": "B87A2C"
+   },
+   "Gold": {
+    "base": "D5A724",
+    "mid": "E4CA36",
+    "end": "EDDC56",
+    "back": "DCCF60",
+    "centre": "B9761A",
+    "ring": "9E6418"
+   },
+   "Blue": {
+    "base": "356FD3",
+    "mid": "4B90F0",
+    "end": "68A9F8",
+    "back": "7EAEE8",
+    "centre": "E0C060",
+    "ring": "C79A3C"
+   }
+  },
+  "greens": {
+   "stem_low": "4E6A2A",
+   "stem_top": "6A8A34",
+   "calyx": "6E8C38",
+   "leaf": "748C38",
+   "leaf_alt": "7E8E30",
+   "leaf_lit": "9DB04C",
+   "leaf_shade": "556E2E",
+   "deep": "3E5A30"
+  }
+ },
+ "roughness": 0.85,
+ "specular": 0.2,
+ "bake": {
+  "ao_small_m": 0.03,
+  "ao_large_m": 0.25,
+  "samples": 96,
+  "dilate_px": 10,
+  "pieces_apart_for_bake_m": {
+   "WF001_Cream": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "WF001_Blush": [
+    1.5,
+    0.0,
+    0.0
+   ],
+   "WF001_Gold": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "WF001_Blue": [
+    4.5,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

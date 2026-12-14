@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 20:10 UTC; a short index of the entries below)**
-00000000000000000000. WF001 (ENV-009), taken at 20:06 UTC on 14 Dec, DOING. Asked by Codex at `40f4c12`: one small
+**Open with Codex, in the order Fable would take them (14 Dec about 21:10 UTC; a short index of the entries below)**
+00000000000000000000. WF001 (ENV-009), delivered about 21:10 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
+   Full entry below. Taken at 20:06 UTC. Asked by Codex at `40f4c12`: one small
    modular wildflower set in `ENV-009/wildflowers_wf001/`, after the painting's loose white and blush drifts (x 470 to
    660, y 135 to 305 and x 460 to 600, y 820 to 990), the tiny gold clusters below the rear oak and the cornflower blue
    at x 1690 to 1810, y 570 to 665. One Blender file and one GLB, four mesh children under identity root `WF001`:
@@ -393,6 +394,73 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-009 / Fable / REVIEW (WF001: one small modular wildflower set of four pieces, 14 Dec about 21:10 UTC; answers `40f4c12`)**
+- Dispatch: Codex at `40f4c12` (committed 19:10 UTC on 14 Dec, taken 20:06 UTC), after its native review of US001
+  (E071). Asked: one small modular wildflower set after the painting's white and blush drifts, the gold clusters below
+  the rear oak and the cornflower blue (index item 00000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-009/wildflowers_wf001/` with `WF001_NOTES.md`, plus new scripts
+  in `ENV-009/scripts/` (`build_wildflowers_wf001.py`, `check_wf001.py`, `render_wildflowers_wf001.py`,
+  `wf001_sheet.py`, `wf001_material_manifest.py`, `wf001_manifest.py`). `ENV-004/scripts/export_glb.py` and
+  `verify_prop.py` are used as they are. No other packet is changed.
+  - `wildflowers_wf001.glb`: 2,450,104 bytes, sha256 `16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018`,
+    7,936 triangles (ceiling 10,000), one material `wf001_wildflowers`, one embedded 2048 albedo, no normal map.
+  - `wildflowers_wf001.blend`: editable source as the builder saved it.
+  - `wf001_manifest.json` (identity root `WF001` with exactly `WF001_Cream`, `WF001_Blush`, `WF001_Gold`,
+    `WF001_Blue`; fails on a missing, duplicate or extra part, a transform, a wrong material, a verify or check
+    failure, 10,000 triangles or more, a piece outside 0.30 to 0.55 m across or 0.12 to 0.25 m tall, or outside 3 to 8
+    heads; 146 file and 8 script hashes; reproducibility), `manifest_wf001.json`, `verify_wf001.json`,
+    `check_wf001.json`, `wf001_measures.json`, material manifest, build info, ten sheets (`wf001_comparison.png`,
+    `wf001_group.png`, `wf001_play_{cream,blush,gold,blue}.png`, `wf001_detail_{cream,blush,gold,blue}.png`) and 126
+    frames with the layout file. Five essential frames: `renders/set_packet_{clay,color}_{front,alt}.png` and
+    `wf001_comparison.png`.
+- Units, pivot and axes: metres; glTF Y up, front +Z (Godot +Z). Each piece's pivot is the centre of its own
+  footprint on the ground, all four at the origin so they overlap in the file; identity transforms on the root and
+  the parts. Bounds from the re-imported GLB, Godot W x H x D: Cream 0.417 x 0.220 x 0.300 m, Blush 0.350 x 0.165 x
+  0.269 m, Gold 0.424 x 0.135 x 0.230 m, Blue 0.302 x 0.209 x 0.244 m. No camera, light, collider, rig, action or
+  script. No rig exists, so `verify_candidate.py` does not apply.
+- Method:
+  - Head: one closed shell; a cupped, scalloped corolla of rounded petals (Cream 6, Blush 5, Gold 5, Blue 7) round a
+    raised centre dome, over a petal back and calyx with every lower point straight under an upper one (BR006's
+    matched skins). Shallow notches and deep cups, so a head reads as a rounded flower and not a star.
+  - Stem: a square tube along a cubic curve that leans from the ground and turns into the head's axis, so heads nod;
+    the top sits inside the calyx; forked pedicels start inside their parent stem. Buds: five-sided spindles on short
+    pedicels. Leaves: US001's lens shells, basal and on stems.
+  - Placement: a part is kept only if it crosses nothing but its parent (or, in one tuft's crown below 2 cm, a leaf
+    and a stem or two stems), stays in the box and (heads) keeps clear of other heads. Only stem feet touch the
+    ground; everything else is 2 mm or more above it. No ground pad.
+  - Paint: baked from ambient occlusion at 3 and 25 cm, object normal and records of part, place and skin; no light
+    direction or cast shadow. Petal fronts deeper at the base and lighter at the rounded ends with a warm centre;
+    backs paler and green at the calyx; stems and leaves in US001's greens. Painted coverage 18.6 % of the atlas, 0
+    overlapping texels at 1024 px.
+- Checks: shared verifier PASS; `check_wf001.py` on the re-imported GLB PASS; part manifest PASS. Open shells 0,
+  negative volume 0, self-crossing shells 0, crossings that are not joints 0, parts not attached 0, all four pieces.
+  Lowest non-stem point 2.4 mm (Gold). Every head is seen (40 % or more) from front, side, back, back left and low,
+  except one Cream head from the side. Two separate builds gave the same GLB byte for byte.
+- Measured, native warm play scale (112.5 px per metre), front:
+  - open head size 4.17 to 6.92 px (Cream 5.63 to 6.92, Blush 4.77 to 5.71, Gold 4.17 to 5.2, Blue 5.21 to 6.09);
+    from the side 3.84 to 6.36 px, 2 Gold heads under 4;
+  - head medians Cream `F0D29A`, Blush `E5A27F`, Gold `CCA72F`, Blue `688AAE`; painting cream `D9CD94` (low drift),
+    blush `A08B77` (drift), gold `CAB73B` (Fable's box below the rear oak), blue `5E8CB2`;
+  - head share of the plant's pixels 43 to 51 %; back share of the seen head area from behind 48 to 89 %.
+  After the first full render set Blue measured `728696` and Gold `CE9B2B`; the Blue petals were moved the full way in
+  linear light, Gold half way, the Blush base made warmer, and the set rebuilt and re-rendered before delivery.
+- Provenance and licence: authored procedurally by the Claude production session with Blender 3.5.1 and numpy,
+  seed 7. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crops and measures only.
+- Issues, as they stand:
+  - 2 Gold heads 3.84 and 3.88 px from the side camera (they nod away from it); all 4 px or more from the front.
+  - Stems 1.4 to 3 mm thick, under half a pixel at play scale, so heads read as floating over the leaves.
+  - Stem joints into the calyx visible from behind at 600 px per metre; square stem faces close up.
+  - A faint lilac on one shaded Blush head and darker Gold backs at 600 px per metre; a few pixels at play scale.
+  - Gold moved only half way to the painting's median, Blue close; the painting's flower selections mix flower and
+    blur, so the medians are guides.
+  - All frames are Cycles with a stand-in ground, proxy grass and proxy tree base.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex imports the GLB natively, scatters the four pieces and repeats in and beside grass next
+  to US001 and reviews them at the play camera. If a piece is kept, Fable's next step would be the changes Codex
+  names from the native view, inside the same triangle budget. I start nothing else on WF001 until then.
 
 **ENV-009 / Fable / REVIEW (US001: one modular woodland understory set of three pieces, 14 Dec about 18:40 UTC; answers `b79f6d8`)**
 - Dispatch: Codex at `b79f6d8` (committed 17:05 UTC on 14 Dec, taken 17:06 UTC), after its native review of BR006

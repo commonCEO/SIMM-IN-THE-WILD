@@ -1,0 +1,105 @@
+{
+ "glb": "wildflowers_wf001.glb",
+ "sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+ "bytes": 2450104,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "WF001_Blue",
+  "WF001_Blush",
+  "WF001_Cream",
+  "WF001_Gold",
+  "WF001"
+ ],
+ "materials": [
+  "wf001_wildflowers"
+ ],
+ "textures_embedded": [
+  {
+   "name": "wildflowers_wf001_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "WF001_Blue": {
+   "triangles": 2100,
+   "vertices": 2354,
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "uv_layers": 1
+  },
+  "WF001_Blush": {
+   "triangles": 1626,
+   "vertices": 1708,
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "uv_layers": 1
+  },
+  "WF001_Cream": {
+   "triangles": 2272,
+   "vertices": 2505,
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "uv_layers": 1
+  },
+  "WF001_Gold": {
+   "triangles": 1938,
+   "vertices": 2350,
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 7936,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.212,
+   -0.1498,
+   0.0
+  ],
+  "max": [
+   0.212,
+   0.1498,
+   0.2203
+  ],
+  "size": [
+   0.424,
+   0.2997,
+   0.2203
+  ]
+ },
+ "target_bounds_m": [
+  0.55,
+  0.55,
+  0.25
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.212,
+   0.212
+  ],
+  "y": [
+   0.0,
+   0.2203
+  ],
+  "z": [
+   -0.1498,
+   0.1498
+  ]
+ },
+ "material_pbr": {
+  "wf001_wildflowers": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8500000238418579
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

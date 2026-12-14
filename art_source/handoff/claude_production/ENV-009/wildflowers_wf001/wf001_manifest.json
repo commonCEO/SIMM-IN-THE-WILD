@@ -1,0 +1,1414 @@
+{
+ "asset": "wildflowers_wf001.glb",
+ "sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+ "bytes": 2450104,
+ "version": "WF001",
+ "answers": "Codex 40f4c12, ENV-009 WF001: one small modular wildflower set (Cream, Blush, Gold, Blue), one GLB, one shared opaque material, under 10k triangles",
+ "root": "WF001",
+ "parts": {
+  "WF001_Cream": {
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "mesh": "WF001_Cream_mesh"
+  },
+  "WF001_Blush": {
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "mesh": "WF001_Blush_mesh"
+  },
+  "WF001_Gold": {
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "mesh": "WF001_Gold_mesh"
+  },
+  "WF001_Blue": {
+   "materials": [
+    "wf001_wildflowers"
+   ],
+   "mesh": "WF001_Blue_mesh"
+  }
+ },
+ "part_count": 4,
+ "pivot_and_axes": "each piece's pivot at the centre of its own footprint on the ground; glTF Y up, front towards +Z (Godot +Z); Blender source Z up, front towards -Y; identity root and part transforms, all four pieces at the origin (they overlap in the file, as asked: move them apart by translation for a sheet); metres",
+ "size_godot_m": {
+  "WF001_Cream": {
+   "width_x": 0.4174,
+   "height_y": 0.2203,
+   "depth_z": 0.2997,
+   "heads": 6,
+   "codex_aim": "0.30 to 0.55 m across, 0.12 to 0.25 m tall, 3 to 8 readable heads"
+  },
+  "WF001_Blush": {
+   "width_x": 0.3497,
+   "height_y": 0.1645,
+   "depth_z": 0.2685,
+   "heads": 5,
+   "codex_aim": "0.30 to 0.55 m across, 0.12 to 0.25 m tall, 3 to 8 readable heads"
+  },
+  "WF001_Gold": {
+   "width_x": 0.424,
+   "height_y": 0.1346,
+   "depth_z": 0.2299,
+   "heads": 8,
+   "codex_aim": "0.30 to 0.55 m across, 0.12 to 0.25 m tall, 3 to 8 readable heads"
+  },
+  "WF001_Blue": {
+   "width_x": 0.3022,
+   "height_y": 0.2092,
+   "depth_z": 0.2442,
+   "heads": 5,
+   "codex_aim": "0.30 to 0.55 m across, 0.12 to 0.25 m tall, 3 to 8 readable heads"
+  }
+ },
+ "triangles": 7936,
+ "triangles_per_piece": {
+  "WF001_Cream": 2272,
+  "WF001_Blush": 1626,
+  "WF001_Gold": 1938,
+  "WF001_Blue": 2100
+ },
+ "reproducibility": {
+  "first_build_glb_sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+  "second_build_glb_sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+  "identical": true,
+  "builds": "two separate runs of the builder, each GLB re-exported from its .blend by export_glb.py with -t 1, Blender 3.5.1"
+ },
+ "rig": "none (static environment pieces): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "geometry_result": "PASS",
+  "geometry": {
+   "WF001_Blue": {
+    "triangles": 2100,
+    "vertex_positions": 1116,
+    "parts": {
+     "head": 5,
+     "stem": 9,
+     "bud": 4,
+     "leaf": 15
+    },
+    "part_sizes": {
+     "head 114": 5,
+     "leaf 18": 15,
+     "stem 28": 5,
+     "stem 16": 3,
+     "bud 17": 4,
+     "stem 20": 1
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 3.3428,
+     "stem": 0.0905,
+     "bud": 0.3817,
+     "leaf": 0.7009
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 5,
+      "triangle_pairs": 172,
+      "seen": {
+       "front": 0,
+       "side": 0,
+       "back": 4,
+       "alt": 6,
+       "low": 4
+      },
+      "seen_any": 14,
+      "max_z_m": 0.182
+     },
+     "leaf with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 54,
+      "seen": {
+       "front": 31,
+       "side": 25,
+       "back": 33,
+       "alt": 46,
+       "low": 24
+      },
+      "seen_any": 53,
+      "max_z_m": 0.0802
+     },
+     "stem with stem": {
+      "part_pairs": 3,
+      "triangle_pairs": 30,
+      "seen": {
+       "front": 7,
+       "side": 15,
+       "back": 17,
+       "alt": 11,
+       "low": 9
+      },
+      "seen_any": 25,
+      "max_z_m": 0.1107
+     },
+     "bud with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 52,
+      "seen": {
+       "front": 22,
+       "side": 15,
+       "back": 19,
+       "alt": 27,
+       "low": 18
+      },
+      "seen_any": 43,
+      "max_z_m": 0.1437
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 6,
+    "head_size_px_at_112_5": {
+     "front": {
+      "min": 5.21,
+      "median": 5.68,
+      "max": 6.09,
+      "within_4_to_9": 5,
+      "all": [
+       5.21,
+       5.38,
+       5.68,
+       5.8,
+       6.09
+      ]
+     },
+     "side": {
+      "min": 5.39,
+      "median": 5.63,
+      "max": 5.99,
+      "within_4_to_9": 5,
+      "all": [
+       5.39,
+       5.51,
+       5.63,
+       5.76,
+       5.99
+      ]
+     }
+    },
+    "head_diameter_cm": [
+     5.66,
+     5.72,
+     6.03,
+     6.11,
+     6.27
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 65.44
+     },
+     "side": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 70.36
+     },
+     "back": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.596,
+      "head_area_cm2": 24.84
+     },
+     "alt": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.784,
+      "head_area_cm2": 20.04
+     },
+     "low": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.053,
+      "head_area_cm2": 38.24
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00294,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.1511,
+      -0.1221,
+      0.0
+     ],
+     "max": [
+      0.1511,
+      0.1221,
+      0.2092
+     ],
+     "size": [
+      0.3022,
+      0.2442,
+      0.2092
+     ]
+    }
+   },
+   "WF001_Blush": {
+    "triangles": 1626,
+    "vertex_positions": 869,
+    "parts": {
+     "head": 5,
+     "stem": 8,
+     "bud": 3,
+     "leaf": 12
+    },
+    "part_sizes": {
+     "head 82": 5,
+     "bud 17": 3,
+     "stem 16": 2,
+     "leaf 18": 12,
+     "stem 20": 1,
+     "stem 28": 5
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 2.2977,
+     "stem": 0.0898,
+     "bud": 0.4023,
+     "leaf": 0.95
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 5,
+      "triangle_pairs": 138,
+      "seen": {
+       "front": 0,
+       "side": 2,
+       "back": 17,
+       "alt": 17,
+       "low": 1
+      },
+      "seen_any": 30,
+      "max_z_m": 0.1447
+     },
+     "bud with stem": {
+      "part_pairs": 3,
+      "triangle_pairs": 39,
+      "seen": {
+       "front": 6,
+       "side": 15,
+       "back": 10,
+       "alt": 17,
+       "low": 12
+      },
+      "seen_any": 26,
+      "max_z_m": 0.0898
+     },
+     "stem with stem": {
+      "part_pairs": 2,
+      "triangle_pairs": 22,
+      "seen": {
+       "front": 6,
+       "side": 16,
+       "back": 7,
+       "alt": 16,
+       "low": 8
+      },
+      "seen_any": 20,
+      "max_z_m": 0.063
+     },
+     "leaf with stem": {
+      "part_pairs": 2,
+      "triangle_pairs": 46,
+      "seen": {
+       "front": 9,
+       "side": 13,
+       "back": 29,
+       "alt": 18,
+       "low": 24
+      },
+      "seen_any": 40,
+      "max_z_m": 0.0652
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 6,
+    "head_size_px_at_112_5": {
+     "front": {
+      "min": 4.77,
+      "median": 5.21,
+      "max": 5.71,
+      "within_4_to_9": 5,
+      "all": [
+       4.77,
+       4.88,
+       5.21,
+       5.4,
+       5.71
+      ]
+     },
+     "side": {
+      "min": 4.57,
+      "median": 5.0,
+      "max": 5.31,
+      "within_4_to_9": 5,
+      "all": [
+       4.57,
+       4.91,
+       5.0,
+       5.26,
+       5.31
+      ]
+     }
+    },
+    "head_diameter_cm": [
+     4.96,
+     5.14,
+     5.2,
+     5.34,
+     5.76
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 56.28
+     },
+     "side": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.015,
+      "head_area_cm2": 49.48
+     },
+     "back": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.485,
+      "head_area_cm2": 24.32
+     },
+     "alt": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.349,
+      "head_area_cm2": 24.16
+     },
+     "low": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.072,
+      "head_area_cm2": 36.84
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00386,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.1749,
+      -0.1342,
+      0.0
+     ],
+     "max": [
+      0.1749,
+      0.1342,
+      0.1645
+     ],
+     "size": [
+      0.3497,
+      0.2685,
+      0.1645
+     ]
+    }
+   },
+   "WF001_Cream": {
+    "triangles": 2272,
+    "vertex_positions": 1214,
+    "parts": {
+     "head": 6,
+     "stem": 10,
+     "bud": 4,
+     "leaf": 19
+    },
+    "part_sizes": {
+     "head 98": 6,
+     "leaf 18": 19,
+     "stem 28": 4,
+     "bud 17": 4,
+     "stem 16": 4,
+     "stem 20": 2
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 3.6196,
+     "stem": 0.0888,
+     "bud": 0.3466,
+     "leaf": 1.1634
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 6,
+      "triangle_pairs": 168,
+      "seen": {
+       "front": 0,
+       "side": 0,
+       "back": 11,
+       "alt": 8,
+       "low": 2
+      },
+      "seen_any": 17,
+      "max_z_m": 0.1905
+     },
+     "leaf with stem": {
+      "part_pairs": 2,
+      "triangle_pairs": 42,
+      "seen": {
+       "front": 32,
+       "side": 31,
+       "back": 21,
+       "alt": 33,
+       "low": 30
+      },
+      "seen_any": 40,
+      "max_z_m": 0.0508
+     },
+     "stem with stem": {
+      "part_pairs": 6,
+      "triangle_pairs": 76,
+      "seen": {
+       "front": 14,
+       "side": 21,
+       "back": 29,
+       "alt": 27,
+       "low": 13
+      },
+      "seen_any": 54,
+      "max_z_m": 0.1472
+     },
+     "bud with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 52,
+      "seen": {
+       "front": 9,
+       "side": 18,
+       "back": 13,
+       "alt": 21,
+       "low": 18
+      },
+      "seen_any": 36,
+      "max_z_m": 0.13
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 4,
+    "head_size_px_at_112_5": {
+     "front": {
+      "min": 5.63,
+      "median": 6.02,
+      "max": 6.92,
+      "within_4_to_9": 6,
+      "all": [
+       5.63,
+       5.78,
+       5.89,
+       6.15,
+       6.34,
+       6.92
+      ]
+     },
+     "side": {
+      "min": 5.25,
+      "median": 5.835,
+      "max": 6.36,
+      "within_4_to_9": 6,
+      "all": [
+       5.25,
+       5.34,
+       5.42,
+       6.25,
+       6.31,
+       6.36
+      ]
+     }
+    },
+    "head_diameter_cm": [
+     5.67,
+     6.23,
+     6.42,
+     6.43,
+     6.6,
+     6.88
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 106.12
+     },
+     "side": {
+      "heads_seen_40pct": 5,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 82.24
+     },
+     "back": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.883,
+      "head_area_cm2": 35.12
+     },
+     "alt": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.504,
+      "head_area_cm2": 42.68
+     },
+     "low": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.005,
+      "head_area_cm2": 75.2
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00262,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.2087,
+      -0.1498,
+      0.0
+     ],
+     "max": [
+      0.2087,
+      0.1498,
+      0.2203
+     ],
+     "size": [
+      0.4174,
+      0.2997,
+      0.2203
+     ]
+    }
+   },
+   "WF001_Gold": {
+    "triangles": 1938,
+    "vertex_positions": 1061,
+    "parts": {
+     "head": 8,
+     "stem": 13,
+     "bud": 5,
+     "leaf": 20
+    },
+    "part_sizes": {
+     "head 42": 8,
+     "leaf 18": 20,
+     "stem 28": 4,
+     "stem 20": 6,
+     "bud 17": 5,
+     "stem 16": 3
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 1.9619,
+     "stem": 0.0725,
+     "bud": 0.1264,
+     "leaf": 0.9771
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 8,
+      "triangle_pairs": 182,
+      "seen": {
+       "front": 0,
+       "side": 0,
+       "back": 61,
+       "alt": 54,
+       "low": 3
+      },
+      "seen_any": 74,
+      "max_z_m": 0.1161
+     },
+     "stem with stem": {
+      "part_pairs": 7,
+      "triangle_pairs": 92,
+      "seen": {
+       "front": 5,
+       "side": 17,
+       "back": 27,
+       "alt": 34,
+       "low": 23
+      },
+      "seen_any": 53,
+      "max_z_m": 0.0859
+     },
+     "bud with stem": {
+      "part_pairs": 5,
+      "triangle_pairs": 65,
+      "seen": {
+       "front": 10,
+       "side": 33,
+       "back": 31,
+       "alt": 59,
+       "low": 21
+      },
+      "seen_any": 62,
+      "max_z_m": 0.0818
+     },
+     "leaf with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 70,
+      "seen": {
+       "front": 33,
+       "side": 29,
+       "back": 48,
+       "alt": 51,
+       "low": 50
+      },
+      "seen_any": 65,
+      "max_z_m": 0.0306
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 6,
+    "head_size_px_at_112_5": {
+     "front": {
+      "min": 4.17,
+      "median": 4.455,
+      "max": 5.2,
+      "within_4_to_9": 8,
+      "all": [
+       4.17,
+       4.19,
+       4.4,
+       4.45,
+       4.46,
+       4.47,
+       4.54,
+       5.2
+      ]
+     },
+     "side": {
+      "min": 3.84,
+      "median": 4.279999999999999,
+      "max": 5.37,
+      "within_4_to_9": 6,
+      "all": [
+       3.84,
+       3.88,
+       4.05,
+       4.25,
+       4.31,
+       4.44,
+       4.88,
+       5.37
+      ]
+     }
+    },
+    "head_diameter_cm": [
+     4.24,
+     4.42,
+     4.53,
+     4.54,
+     4.61,
+     4.74,
+     4.95,
+     5.32
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 8,
+      "heads": 8,
+      "back_share_of_seen_head_area": 0.0,
+      "head_area_cm2": 82.08
+     },
+     "side": {
+      "heads_seen_40pct": 8,
+      "heads": 8,
+      "back_share_of_seen_head_area": 0.015,
+      "head_area_cm2": 74.56
+     },
+     "back": {
+      "heads_seen_40pct": 8,
+      "heads": 8,
+      "back_share_of_seen_head_area": 0.889,
+      "head_area_cm2": 36.88
+     },
+     "alt": {
+      "heads_seen_40pct": 8,
+      "heads": 8,
+      "back_share_of_seen_head_area": 0.701,
+      "head_area_cm2": 37.88
+     },
+     "low": {
+      "heads_seen_40pct": 8,
+      "heads": 8,
+      "back_share_of_seen_head_area": 0.026,
+      "head_area_cm2": 63.4
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00244,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.212,
+      -0.115,
+      0.0
+     ],
+     "max": [
+      0.212,
+      0.115,
+      0.1346
+     ],
+     "size": [
+      0.424,
+      0.2299,
+      0.1346
+     ]
+    }
+   }
+  }
+ },
+ "files": {
+  "WF001_NOTES.md": {
+   "sha256": "6448cf45b16f303e5bd847cfdc0db8004ea5ed0678847a10cfe6a8e93e694c29",
+   "bytes": 18519
+  },
+  "check_wf001.json": {
+   "sha256": "eb2c9008f85c16b7794961bdc8e999c29caf01fe3ade1af669b622163006eb08",
+   "bytes": 15163
+  },
+  "manifest_wf001.json": {
+   "sha256": "80c525cc1b5732b51327f690320a6e4e1950ece8a88f03541eaf9e1fda46e97f",
+   "bytes": 251
+  },
+  "verify_wf001.json": {
+   "sha256": "0da78e2d6e704adce7ca8da4d873885afbaccb4a1060e0a987de7d442e17fd99",
+   "bytes": 1607
+  },
+  "wf001_comparison.png": {
+   "sha256": "3f11553e65180c60c53c3dcaf9ee3dc94c18cb8da902ef3ff9582d772c9b19a5",
+   "bytes": 1880425
+  },
+  "wf001_detail_blue.png": {
+   "sha256": "27de29c75734449d37f513ff540c6e2b6b39760fd8c933e5fb991653e8971530",
+   "bytes": 934344
+  },
+  "wf001_detail_blush.png": {
+   "sha256": "a0cbc6c88365486cb661fe47180c2196e0cce1a8852371f39473ec6b4f8a0364",
+   "bytes": 893254
+  },
+  "wf001_detail_cream.png": {
+   "sha256": "dc7a1346f2c24484509d49dbf48272e2726160f92a17c6f64e2c5b2635279b00",
+   "bytes": 1265526
+  },
+  "wf001_detail_gold.png": {
+   "sha256": "be5bfad1f3ca37f057a976ecf59ff529b20d43461390d7755e15846a77b5eccc",
+   "bytes": 958847
+  },
+  "wf001_group.png": {
+   "sha256": "9c064d84b76a94da3f5c812d3a5a1ad9e80ec5af1c7314c289d796282b0bcd0d",
+   "bytes": 5016963
+  },
+  "wf001_measures.json": {
+   "sha256": "4eea4f51fd19727e50689901fbf5fb2f3f56d876ac7506b80624ad90f7f0b727",
+   "bytes": 30332
+  },
+  "wf001_play_blue.png": {
+   "sha256": "3a64d9cb23bb7b6d350e321e31e228f40d25371ea89066549938024f370b5ead",
+   "bytes": 358786
+  },
+  "wf001_play_blush.png": {
+   "sha256": "b0755c601418b14e8e7ad2beb531040b1d51e1592af4fe6b3bed6807635c660f",
+   "bytes": 372312
+  },
+  "wf001_play_cream.png": {
+   "sha256": "ad242f889ac2f4bc04f717ee6919b6f5a61721ebcc6f4c0ae38461db8c726b2d",
+   "bytes": 462487
+  },
+  "wf001_play_gold.png": {
+   "sha256": "138dc9a2ece3b1bbb187c6da104ddd1709733aa918dc43be2b9a8334e08315d6",
+   "bytes": 423914
+  },
+  "wildflowers_wf001.blend": {
+   "sha256": "53919be6905a6ffe52ac94596a9201e31a53a3374fe50d2f5df57e5a53c71d0a",
+   "bytes": 2401047
+  },
+  "wildflowers_wf001.glb": {
+   "sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+   "bytes": 2450104
+  },
+  "wildflowers_wf001_build_info.json": {
+   "sha256": "5a6f5c97caa746d2fb3652fe35d44571e56472c8e0263ee6788e750f0c92ad1f",
+   "bytes": 3390
+  },
+  "wildflowers_wf001_material_manifest.json": {
+   "sha256": "d8a4811e1a9adbf67c6a682b2f02b44cf89203bbef7ef0f62b272a26cd2ca9ab",
+   "bytes": 3769
+  },
+  "renders/blue_clay_alt.png": {
+   "sha256": "696c2ba97ae2f37d41967b5cfd9cca2bb854fe7be69e208cd9e7d3173aca5979",
+   "bytes": 5395
+  },
+  "renders/blue_clay_back.png": {
+   "sha256": "4eede55af5f9d5d72c86c1e6835802a810076dfb3f0fbba51fd73f3e8208b5b4",
+   "bytes": 5577
+  },
+  "renders/blue_clay_front.png": {
+   "sha256": "5986247004533714ae882b37227e097ba2ca8760814e781bb6d398e1c7c0bfc6",
+   "bytes": 5896
+  },
+  "renders/blue_clay_side.png": {
+   "sha256": "dcf0ddf7abe7e0eff060a1ab8457da90456b0693c3f58228554a6f36e3fb8471",
+   "bytes": 5840
+  },
+  "renders/blue_mask_alt.png": {
+   "sha256": "452aaa178ee67073b45792742e14831669433e7f954d8bbd4286c531be34fb6f",
+   "bytes": 3260
+  },
+  "renders/blue_mask_back.png": {
+   "sha256": "e0f28147452774941d5973c23750d2c5f405d65cc19729fa9aaa613f6da65d08",
+   "bytes": 3309
+  },
+  "renders/blue_mask_front.png": {
+   "sha256": "4f6a6d51826b0a72d346582525eb063081ae1d0717b5058763f0b69484f2721b",
+   "bytes": 3476
+  },
+  "renders/blue_mask_side.png": {
+   "sha256": "8b4cd3a615e4aa908e6472cdac2977602fcad10e88c09993d5feaec7fd21f332",
+   "bytes": 3435
+  },
+  "renders/blue_native_warm_alt.png": {
+   "sha256": "99da5e2b191e01e4cfd1040dbf33d7cc623fdb2db2e3b8d7974a73e214d92c17",
+   "bytes": 5446
+  },
+  "renders/blue_native_warm_back.png": {
+   "sha256": "25b2b298aed3ffeb44504abfab892b61266f70a105761c8e48a1be3f607eb412",
+   "bytes": 5753
+  },
+  "renders/blue_native_warm_front.png": {
+   "sha256": "9a675a897d8cf200d1aa5f344a2686d84450f3f853d73bb37d8f64ec7ecaa846",
+   "bytes": 5571
+  },
+  "renders/blue_native_warm_side.png": {
+   "sha256": "0bab2dd73e8cc8b60bff51d91d1176de88d30341ace17a0cc29b310423224d7f",
+   "bytes": 5642
+  },
+  "renders/blue_warm_alt.png": {
+   "sha256": "6e12447741393b6991c6f600dfa92fb3aa247548835b073965bf8662b25b530c",
+   "bytes": 5560
+  },
+  "renders/blue_warm_back.png": {
+   "sha256": "7a1d461bed4035fd929df38cd13614c081b236f2bc4297ef71910453bb7fcdae",
+   "bytes": 5866
+  },
+  "renders/blue_warm_front.png": {
+   "sha256": "0bee42d6c62ab335726cfdf8e2438cc75f6ccdfc042ad7d7b079c06f72340e3f",
+   "bytes": 5841
+  },
+  "renders/blue_warm_side.png": {
+   "sha256": "0549a400ea683cb1982532363881642941df523a086a168ea3a5f610edfc8002",
+   "bytes": 5821
+  },
+  "renders/blush_clay_alt.png": {
+   "sha256": "957325cb536fef701a16c0894f7f9930c80d5bb5416d35b39a54e1eb9ac65eb0",
+   "bytes": 5340
+  },
+  "renders/blush_clay_back.png": {
+   "sha256": "42eae5d49d64166920e058eec26c4df63d609ba85275f8ca5c9cb2aef3150e1e",
+   "bytes": 5519
+  },
+  "renders/blush_clay_front.png": {
+   "sha256": "4f866d1b0cb63cd1c896195b9023007e94fd59e27cac666cda3e9f970e32efe5",
+   "bytes": 5744
+  },
+  "renders/blush_clay_side.png": {
+   "sha256": "4a4b024bb407f0b2f28030b9dda61e41e483c4b236ecea76ec7efa45d4dbdf85",
+   "bytes": 5763
+  },
+  "renders/blush_mask_alt.png": {
+   "sha256": "aeb3a1efcefdc8ff236fc600597cd11e82dd7f3e2a44052258e9e33738f75dd0",
+   "bytes": 3118
+  },
+  "renders/blush_mask_back.png": {
+   "sha256": "fda7a776e1aa50a9b01a4a04e03af077d8a7a49e598b76b738b5fc2197a13606",
+   "bytes": 3097
+  },
+  "renders/blush_mask_front.png": {
+   "sha256": "2f3bda46288dfe189c00a7836a7f9b49a45ad1c24387396de3782e418bce94ad",
+   "bytes": 3192
+  },
+  "renders/blush_mask_side.png": {
+   "sha256": "01c0d94a9e3277d9d33fe5e2bfd1754fba10b74e73108665670c7d0d463f9ecd",
+   "bytes": 3240
+  },
+  "renders/blush_native_warm_alt.png": {
+   "sha256": "8d50ea9d89e19578f7bfda89501fa197572d4662c049b8e97b36bda395beab63",
+   "bytes": 5453
+  },
+  "renders/blush_native_warm_back.png": {
+   "sha256": "98a3ca91223c71717a2a7ac6a4ef6c01b97ebcffd404d483db76a9c7aa4cffa4",
+   "bytes": 5736
+  },
+  "renders/blush_native_warm_front.png": {
+   "sha256": "8213a85790e019c6576273a6bdea93b18b0fa0226c611fef95905385cd756d1e",
+   "bytes": 5548
+  },
+  "renders/blush_native_warm_side.png": {
+   "sha256": "92b1044fbb6c8eb1a17ef936479a8a20cc18b74a8924caabc524ddc1b0064584",
+   "bytes": 5577
+  },
+  "renders/blush_warm_alt.png": {
+   "sha256": "42110b18df2c0f7200b509c8bdb8a1b41c5b4b1ee8cd525a079d2efab8671120",
+   "bytes": 5618
+  },
+  "renders/blush_warm_back.png": {
+   "sha256": "93aa5935108611a879ea342ebf0c1d894fbe038cbc0897083ef823a333a2ad89",
+   "bytes": 5768
+  },
+  "renders/blush_warm_front.png": {
+   "sha256": "646217f5afeb414281299790bb55f614dd1aab05aceef86483080e3ea2eab9a1",
+   "bytes": 5868
+  },
+  "renders/blush_warm_side.png": {
+   "sha256": "c62dcaacffc2696d1319c97e27ff2a84dfedf5124a5d9c3768532031973299c3",
+   "bytes": 5750
+  },
+  "renders/cream_clay_alt.png": {
+   "sha256": "cbcc16534f731e7722f9e242b590b8adba5c6ed30f4c2ac36947b4c582ad165d",
+   "bytes": 7059
+  },
+  "renders/cream_clay_back.png": {
+   "sha256": "5c994a6ef528a2e72451e97453e2c819c518e4d52e54e159cfbc977e82d93d01",
+   "bytes": 7299
+  },
+  "renders/cream_clay_front.png": {
+   "sha256": "70cabda99d2e60afd90aa14bab36e45679c4028e356b927209b76af447c8c69b",
+   "bytes": 7801
+  },
+  "renders/cream_clay_side.png": {
+   "sha256": "e50f02cd0de4fa9e708e02e8b9aaf709c644b2726c7fa30cdbfe5ab79cfab19f",
+   "bytes": 7631
+  },
+  "renders/cream_mask_alt.png": {
+   "sha256": "770a7cb0caf5d5b8b227856833effb04d29ca4a5b5b6c3458658f8567d8b246b",
+   "bytes": 3967
+  },
+  "renders/cream_mask_back.png": {
+   "sha256": "64a63300ffcc3a0bd771def81a1614195a00c18cb8b415bc810e70986ef692be",
+   "bytes": 4063
+  },
+  "renders/cream_mask_front.png": {
+   "sha256": "2066a6e9c02de8ae8c6e226e6914bb5208afc13a7afb2703d60d06129d44e741",
+   "bytes": 4383
+  },
+  "renders/cream_mask_side.png": {
+   "sha256": "b999d166cf963ed8c351ba19757238f8fd4264d1435376334c5ac08ae018b5c5",
+   "bytes": 4091
+  },
+  "renders/cream_native_warm_alt.png": {
+   "sha256": "a5e48bf650837564fd9897decb6ae7696cfed2717912322c787a8c38c4703daa",
+   "bytes": 7142
+  },
+  "renders/cream_native_warm_back.png": {
+   "sha256": "f0adaf77ab2213dc0e381e1d30b6a9deafcb992c12c8ed90bd956a49e66f39a3",
+   "bytes": 7558
+  },
+  "renders/cream_native_warm_front.png": {
+   "sha256": "d5797bd818103c47a1cbbb9694ac870e91806f35d7f592bbbb32b757e5194a35",
+   "bytes": 7384
+  },
+  "renders/cream_native_warm_side.png": {
+   "sha256": "19ce0b5668d277aca6ee1227c030d562e0a406e9d6175e2d15ec20dd131cf7cb",
+   "bytes": 7379
+  },
+  "renders/cream_warm_alt.png": {
+   "sha256": "dfbf8cbd5b9cdb1b7b359546ebd783cb521491af3625fddff1949b95825583d5",
+   "bytes": 7333
+  },
+  "renders/cream_warm_back.png": {
+   "sha256": "4bdb5d3ca203666b8c91119a7c79912c5f82b1c8067e184b312af8dac5969c5e",
+   "bytes": 7537
+  },
+  "renders/cream_warm_front.png": {
+   "sha256": "ff6b657041f8a4dc6848bef28d930daba362b8e7d82536b9038dda96d940c275",
+   "bytes": 7830
+  },
+  "renders/cream_warm_side.png": {
+   "sha256": "898994273fdb9a26986a1ea1696643a2b75669e4152ed2726aede385e5dec315",
+   "bytes": 7546
+  },
+  "renders/detail_blue_clay_alt.png": {
+   "sha256": "212937cb531b8026213da2c9617cbcfb40bbd7815fa8b5e28c237bc90db23195",
+   "bytes": 108586
+  },
+  "renders/detail_blue_clay_back.png": {
+   "sha256": "db683f1d20445f837d695cce78c279829f9f1fc2c769cb81e4c10e9d12dd36f2",
+   "bytes": 111966
+  },
+  "renders/detail_blue_clay_front.png": {
+   "sha256": "71d44ef86f50c0935fefd7e06db160a40fa278237e2a6983930344bee7692926",
+   "bytes": 116316
+  },
+  "renders/detail_blue_clay_side.png": {
+   "sha256": "b337e7c27d66c4058a8c048fe28546e8c827791c91fdcfca1167078dba011b6a",
+   "bytes": 116948
+  },
+  "renders/detail_blue_mask_alt.png": {
+   "sha256": "97df1cd8a014325d5e16500a04981c735fe640f8b34838231909008f83fbbca5",
+   "bytes": 49108
+  },
+  "renders/detail_blue_mask_back.png": {
+   "sha256": "7a971dd45fea62e63790f23ad977456ff71621b801da1f5046756a2678f3c2d1",
+   "bytes": 49261
+  },
+  "renders/detail_blue_mask_front.png": {
+   "sha256": "6883c7a549b06133f07e6863884541afdd5986d1721d2f5dbaa4223e97af124a",
+   "bytes": 50501
+  },
+  "renders/detail_blue_mask_side.png": {
+   "sha256": "adb0f23cbc0e006a42b08bb094746b81c3e8c45908d75273872201c4cae61456",
+   "bytes": 50162
+  },
+  "renders/detail_blue_warm_alt.png": {
+   "sha256": "4d42eb1183f7888ce7aa86689ebbfccef33e8fb5a52874e9f95cf42cc4d76e7a",
+   "bytes": 115764
+  },
+  "renders/detail_blue_warm_back.png": {
+   "sha256": "4b35bec4ffa750cc3ae4130600058b3b74a1ee02491864c3eab8e9bdcfb80cdf",
+   "bytes": 120350
+  },
+  "renders/detail_blue_warm_front.png": {
+   "sha256": "43ec678b42ea6811279443784aa2e468c616311f0d957b40564cf412e7c1798d",
+   "bytes": 118373
+  },
+  "renders/detail_blue_warm_side.png": {
+   "sha256": "f452ae331919a69099c8bfed12dde1d6bb7b2910732aa5c9ac85f8aee8a5db14",
+   "bytes": 118683
+  },
+  "renders/detail_blush_clay_alt.png": {
+   "sha256": "88d2eba1217b9fec24fe1ab097be7cef634e07ae27e1b917f0019676b0954dcd",
+   "bytes": 106441
+  },
+  "renders/detail_blush_clay_back.png": {
+   "sha256": "c3b2edbd69a7d48137db62fb17ce3afeab730b290044c68bd5277f6151d52325",
+   "bytes": 107529
+  },
+  "renders/detail_blush_clay_front.png": {
+   "sha256": "a4d70a90103cf7f4651ec087d8ae59b93f283daf7151c2061a509b5db00f707a",
+   "bytes": 111341
+  },
+  "renders/detail_blush_clay_side.png": {
+   "sha256": "2a90d7392fc977c685246432d5772394c5c0f7b86233e87a5fbc64bbbbc2ad28",
+   "bytes": 112329
+  },
+  "renders/detail_blush_mask_alt.png": {
+   "sha256": "51ffec45f9199b49767c6b59fc27c618a3ed6950770ab66acbd5a485e48cb2da",
+   "bytes": 46669
+  },
+  "renders/detail_blush_mask_back.png": {
+   "sha256": "35eb240da812ba08b1de4f2c81ef4f33b4d7fb21983cd119f6a43e2d4cbfc917",
+   "bytes": 46091
+  },
+  "renders/detail_blush_mask_front.png": {
+   "sha256": "1803e9894c6b082129e53976c48edb119eec780ecd31e6fabb9c9bb34b2ff2da",
+   "bytes": 46812
+  },
+  "renders/detail_blush_mask_side.png": {
+   "sha256": "96aa208af787f4431dae3cb1d0d9c7df4ff451bc90a82033f796b066053a8b98",
+   "bytes": 47150
+  },
+  "renders/detail_blush_warm_alt.png": {
+   "sha256": "66454be4e694993632bfcdef0ea4a42953644d83cdddd643417dbd606bd56175",
+   "bytes": 113917
+  },
+  "renders/detail_blush_warm_back.png": {
+   "sha256": "bc0942953b83e0bfb3639e136f8fbc1447144041441bc3083d3c7f0baf6c1124",
+   "bytes": 116684
+  },
+  "renders/detail_blush_warm_front.png": {
+   "sha256": "97ba972795dd1c0f9a2700573e81a0598010db59eeb24a5c74052a696ad32f72",
+   "bytes": 114548
+  },
+  "renders/detail_blush_warm_side.png": {
+   "sha256": "90eea69607f5e63decf6ab699645063331bd1dfaf585f183aa3399d7639e252f",
+   "bytes": 114663
+  },
+  "renders/detail_cream_clay_alt.png": {
+   "sha256": "af5225174d3fc3a584fed333c5d8b93502e539c12e4321fd4f706d63521a1861",
+   "bytes": 148600
+  },
+  "renders/detail_cream_clay_back.png": {
+   "sha256": "08600b4142643f0ed39119714f43a53f49977a8733f591890fb22757f16f8ade",
+   "bytes": 151292
+  },
+  "renders/detail_cream_clay_front.png": {
+   "sha256": "f9ae96139212c9952dfdd9f6978eb814561da926288af61d4c84f81822588cf8",
+   "bytes": 159587
+  },
+  "renders/detail_cream_clay_side.png": {
+   "sha256": "21b951c686096ec0a42881a2f24673ef349dd5befb606a0b7873eb4256060e5b",
+   "bytes": 159164
+  },
+  "renders/detail_cream_mask_alt.png": {
+   "sha256": "ce4e6eb95d95cf479ccac3a6de2f6c509e6771c4ff68a30996ec0701cfe04543",
+   "bytes": 64893
+  },
+  "renders/detail_cream_mask_back.png": {
+   "sha256": "f1485ad14f45e2f334f10c7ad2a38f8956a36bee9d4d5413af20b1699d8aab05",
+   "bytes": 62690
+  },
+  "renders/detail_cream_mask_front.png": {
+   "sha256": "11ea512a2bb78e0623a7ccf3cf3883e18562ace70e9c344b24466280246116f1",
+   "bytes": 67884
+  },
+  "renders/detail_cream_mask_side.png": {
+   "sha256": "f616ffbaae805efa7e5171204c831d10908614cc72819166a47d3bc58c33ffa0",
+   "bytes": 66282
+  },
+  "renders/detail_cream_warm_alt.png": {
+   "sha256": "86867d9d09b6171abc02617c1b756545b9ad7712ff8d90144558045301bf6860",
+   "bytes": 159314
+  },
+  "renders/detail_cream_warm_back.png": {
+   "sha256": "32af8da00c7b7755437510e02f2c5866a9f23ed5997145b70144b994e0df125b",
+   "bytes": 162609
+  },
+  "renders/detail_cream_warm_front.png": {
+   "sha256": "df52bc79ab65dac26367e042cd559e03bc01e4ba14e540858ce2bcd258ac8af2",
+   "bytes": 162437
+  },
+  "renders/detail_cream_warm_side.png": {
+   "sha256": "9738aa329b7fb528f438d66c00475d4d8da169bba0bd9800cee4a07993f6bd1a",
+   "bytes": 160937
+  },
+  "renders/detail_gold_clay_alt.png": {
+   "sha256": "678685a01422fd0239696e59263a2bc18f547cfac4db5b3389e5ee961bc25768",
+   "bytes": 113371
+  },
+  "renders/detail_gold_clay_back.png": {
+   "sha256": "e9c2f41b891468e6292a384ea7edf5f2a681f4eef1154b4bd697fc9601ca0ddb",
+   "bytes": 115518
+  },
+  "renders/detail_gold_clay_front.png": {
+   "sha256": "b1c728a3b535dd022e1453e62b38a7d689b7e538023576773bdb9cb3d9ab313e",
+   "bytes": 118347
+  },
+  "renders/detail_gold_clay_side.png": {
+   "sha256": "7cf6054528269b95d8a5756376afe042a5dc33ef8945f3ef31ce0395f803b9f2",
+   "bytes": 118703
+  },
+  "renders/detail_gold_mask_alt.png": {
+   "sha256": "fca4d013410a7bfb0de67a53e951ecaaa59f81c380de1f054a2e090827915973",
+   "bytes": 50322
+  },
+  "renders/detail_gold_mask_back.png": {
+   "sha256": "afeee1a431278b3759c1bf387feb41e5702de2eb303a30b56b75ce4637ac4937",
+   "bytes": 49648
+  },
+  "renders/detail_gold_mask_front.png": {
+   "sha256": "d22b98c05d189a124ae1aa4cfd4ddac9d1009abe92bd2be325793b57b614bfb9",
+   "bytes": 50012
+  },
+  "renders/detail_gold_mask_side.png": {
+   "sha256": "8e4bc019738ee9228e9a9e59adf2b50379846e8cfbaa1c88254e4bf9c9d446b6",
+   "bytes": 49417
+  },
+  "renders/detail_gold_warm_alt.png": {
+   "sha256": "b7ba26b7bbcbd2da2949a37a884b1be83c7f2f640016faefd6e7d468f8526da9",
+   "bytes": 121076
+  },
+  "renders/detail_gold_warm_back.png": {
+   "sha256": "50783ba8736244750a7610d3219ae838e4621e0f5e26e865c7d52990fd33194e",
+   "bytes": 124068
+  },
+  "renders/detail_gold_warm_front.png": {
+   "sha256": "6eeda62e4e6688f016472f5edbf0cde522d41d325ee42257aabe18ff11a270ae",
+   "bytes": 121868
+  },
+  "renders/detail_gold_warm_side.png": {
+   "sha256": "d5734f8ce1592dd64375fab57d5f4040ae1581cf593a34e19f8756979137c78f",
+   "bytes": 120915
+  },
+  "renders/gold_clay_alt.png": {
+   "sha256": "691ecf15abd17b75c5d65e34f68fa2a9ea73bde4e26166007dba4bdda38d5cad",
+   "bytes": 5707
+  },
+  "renders/gold_clay_back.png": {
+   "sha256": "867794e3f5b1cf79b3d194d581a9191083e397b775bbef10e6696c9d7b439814",
+   "bytes": 5895
+  },
+  "renders/gold_clay_front.png": {
+   "sha256": "5ab165286d99b5f9b4677ff3d7f26fbbe49d77f671bd599e3f6851a13f9a4597",
+   "bytes": 6048
+  },
+  "renders/gold_clay_side.png": {
+   "sha256": "e3bb9f4c001b3beeab941fbaa3e9c844ddfa2d0c72d34a70b32a3300d6fdce0e",
+   "bytes": 5972
+  },
+  "renders/gold_mask_alt.png": {
+   "sha256": "33eaef4a89ce181e1e7bd35512f48daffb2a944e50f6d1abf5d29ba22d856aa2",
+   "bytes": 3281
+  },
+  "renders/gold_mask_back.png": {
+   "sha256": "5304acb51a8699d51fd1a5c02fd5fa54afcda28a7f56ff570194cbd8d0b301bd",
+   "bytes": 3310
+  },
+  "renders/gold_mask_front.png": {
+   "sha256": "fe77def983b82fcaca81acf1019a7e2e319f0ffec7ba6bce42587b84d6ed4407",
+   "bytes": 3312
+  },
+  "renders/gold_mask_side.png": {
+   "sha256": "ca695880d50e60581c188bb7f1d2cee5d3373e4df361061e08cdb0d22d207325",
+   "bytes": 3277
+  },
+  "renders/gold_native_warm_alt.png": {
+   "sha256": "998df1c88222cc9a619c47ef95fe0e369074b52cc14bc914babfa7d1772bef47",
+   "bytes": 5748
+  },
+  "renders/gold_native_warm_back.png": {
+   "sha256": "93cb3d06533beb58a43c00aa73a524a2a19e63180a9c2c8ec939fa57353d3219",
+   "bytes": 5960
+  },
+  "renders/gold_native_warm_front.png": {
+   "sha256": "1b2a7b3eb5587174c080dfdd3698417492e92d530f732e3d58ab726ebdaff596",
+   "bytes": 5817
+  },
+  "renders/gold_native_warm_side.png": {
+   "sha256": "b58b50cfc83db89c95543160b8fae07fb68fae7028a3136a7464939333012e9f",
+   "bytes": 5760
+  },
+  "renders/gold_warm_alt.png": {
+   "sha256": "ce739a513c3ca792a5bb088092f1b60fcb3b13d790ed609a32dae9c856f28ac5",
+   "bytes": 5898
+  },
+  "renders/gold_warm_back.png": {
+   "sha256": "e62df7ffa1e996d05b56091e9cab8999ad47a63a82e273b43e264f85dcb34956",
+   "bytes": 6042
+  },
+  "renders/gold_warm_front.png": {
+   "sha256": "4799a55b3f70f0f801d5158f1b274a690099fee2d251b3771a76fe6409aba21c",
+   "bytes": 6055
+  },
+  "renders/gold_warm_side.png": {
+   "sha256": "17de272053c3ae55c10feb5fdb000d96e901d16dae8061a64124f65d6255b80e",
+   "bytes": 5942
+  },
+  "renders/group_clay_front.png": {
+   "sha256": "94c06159c793d6498b96e79232928d6b6970fd21bb908f957df051f25fe87ef4",
+   "bytes": 114207
+  },
+  "renders/group_clay_side.png": {
+   "sha256": "0fa931e8cb1ef93fe7359f42c114605492127a5b1173668ef61a104585569094",
+   "bytes": 110007
+  },
+  "renders/group_detail_clay_front.png": {
+   "sha256": "74025cae795047b01d43c2189b9fdbe486c51e1d4dd0e4a1ae80a31314166d7c",
+   "bytes": 741590
+  },
+  "renders/group_detail_clay_side.png": {
+   "sha256": "beec4f41351a7b6195e3625678a10317f60d1c05346a0189922896f94a4b53fc",
+   "bytes": 719006
+  },
+  "renders/group_detail_warm_front.png": {
+   "sha256": "67b20991a465951d874d9b4002a3514b2311e829ca993cfc320e91503615f324",
+   "bytes": 702177
+  },
+  "renders/group_detail_warm_side.png": {
+   "sha256": "5a7f99920808f474f6be6255d2e08131cd91c5dc6487256f5ace30b1072f73fb",
+   "bytes": 683257
+  },
+  "renders/group_native_warm_front.png": {
+   "sha256": "3fc5a5c51d084e4793016fb9d58529defb67a3273e8081c582f7cd65d6b7211f",
+   "bytes": 100543
+  },
+  "renders/group_native_warm_side.png": {
+   "sha256": "22bb82f17021b6441bcfc88232ac9810b8deec5b1d3a6a62d1df52c968da2870",
+   "bytes": 98028
+  },
+  "renders/group_warm_front.png": {
+   "sha256": "718a35b85b345110c129297854eb4b8eb6e23b90dfd19f05d95892bea1644bde",
+   "bytes": 107912
+  },
+  "renders/group_warm_side.png": {
+   "sha256": "58738ef73b7141eaab719a1b65969c1d4b68e82837c68ea1b7c0d42d0e95646e",
+   "bytes": 105358
+  },
+  "renders/set_packet_clay_alt.png": {
+   "sha256": "f590db104e8341f87480536c192941a0b4a1ba94458cac3a302ec7d8b3edff87",
+   "bytes": 391353
+  },
+  "renders/set_packet_clay_front.png": {
+   "sha256": "80fb7a3e51917ef125ffb77144f7a106aea5371f465af595026805f92d43edaf",
+   "bytes": 405033
+  },
+  "renders/set_packet_color_alt.png": {
+   "sha256": "fb2e7886e91b11f48fec47159e1add4062b2b700b69961c9e5f2bad88e9807d4",
+   "bytes": 389752
+  },
+  "renders/set_packet_color_front.png": {
+   "sha256": "d0349665b8f6bcbbe29bc621864e45a1eee04e8252ae4f056023584fa53a6b63",
+   "bytes": 404124
+  },
+  "renders/wf001_frame_layout.json": {
+   "sha256": "276958d73995c5eb1c73e9d81350acf198979c0861930de712ec0ae4cca8c985",
+   "bytes": 30755
+  }
+ },
+ "scripts": {
+  "build_wildflowers_wf001.py": "fb37cc934f30bc2be281572fbb8c2af8c09645035120e07822bfe9419e9b1396",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_wf001.py": "f1be68e69bb472b787809a666cf8f840356e79bee3b95c852b847681a93088a1",
+  "render_wildflowers_wf001.py": "dce8fd1ee03df57500e968e5715950a05a2441533fb65b2b3821dee265996748",
+  "wf001_sheet.py": "98adcd94ad3c9a468c524892bca68239798d7b2546231e0054ab5a2b67a1a5bd",
+  "wf001_material_manifest.py": "df3713aaa59706650d5f1c1c384a6d61cf13c58945a5e4d5ef844b26c264038c",
+  "wf001_manifest.py": "63df3a7aafdb5ccc5abf57e9e926dc4378bccd5779396c8a9c6996749d8e17c8"
+ },
+ "fails": [],
+ "pass": true
+}

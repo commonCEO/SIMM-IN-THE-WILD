@@ -1,0 +1,99 @@
+{
+ "asset": "wildflowers_wf001.glb",
+ "sha256": "16a42e5123ea6314ac8ad6bcf382cd6a0fb13b952534ef92a6d199e2aa571018",
+ "bytes": 2450104,
+ "images": {
+  "wildflowers_wf001_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of the one material, all four pieces"
+  }
+ },
+ "materials": {
+  "wf001_wildflowers": {
+   "parts": [
+    "WF001_Cream",
+    "WF001_Blush",
+    "WF001_Gold",
+    "WF001_Blue"
+   ],
+   "opaque": true,
+   "baseColorTexture": "wildflowers_wf001_albedo",
+   "normalTexture": "none (smooth vertex normals only)",
+   "metallic": 0.0,
+   "roughness": 0.85,
+   "specular_blender": 0.2,
+   "source_srgb": {
+    "petals": {
+     "Cream": {
+      "base": "#D8C9A4",
+      "mid": "#EADFC6",
+      "end": "#F2EBDB",
+      "back": "#D6D0B6",
+      "centre": "#D9A230",
+      "ring": "#B9782A"
+     },
+     "Blush": {
+      "base": "#D98C86",
+      "mid": "#EBB3AC",
+      "end": "#F4D2CF",
+      "back": "#EAD5CB",
+      "centre": "#D8A43A",
+      "ring": "#B87A2C"
+     },
+     "Gold": {
+      "base": "#D5A724",
+      "mid": "#E4CA36",
+      "end": "#EDDC56",
+      "back": "#DCCF60",
+      "centre": "#B9761A",
+      "ring": "#9E6418"
+     },
+     "Blue": {
+      "base": "#356FD3",
+      "mid": "#4B90F0",
+      "end": "#68A9F8",
+      "back": "#7EAEE8",
+      "centre": "#E0C060",
+      "ring": "#C79A3C"
+     }
+    },
+    "greens": {
+     "stem_low": "#4E6A2A",
+     "stem_top": "#6A8A34",
+     "calyx": "#6E8C38",
+     "leaf": "#748C38",
+     "leaf_alt": "#7E8E30",
+     "leaf_lit": "#9DB04C",
+     "leaf_shade": "#556E2E",
+     "deep": "#3E5A30"
+    }
+   },
+   "paint": "Heads, front: the petal colour from base (inner half) through middle to a lighter rounded end (last third), each head x 0.95 to 1.05 in value, a fine noise of 4 %; a warm centre dome (centre colour) with a darker ring round it (ring colour) over the inner fifth; x 0.86 to 1.0 by short AO inside the cup. Heads, back: the paler back colour, x 0.88 to 1.0 by short AO, green calyx (#6E8C38) over the inner 22 to 42 % round the stem. Buds: calyx green, the petal middle colour x 0.92 over the last 20 to 50 %. Stems: from stem_low at the foot to stem_top. Leaves: leaf green, each leaf x 0.88 to 1.12 in value and up to 40 % towards leaf_alt; the first 45 % of each leaf up to 30 % towards leaf_shade; open faces that look up up to 45 % towards leaf_lit; faces that look down up to 25 % towards leaf_shade. Stems and leaves: soft local depth up to 45 % towards deep where the short and long AO are low. A broad soft noise (6 per metre) takes up to 6 % off everything. Floor: no texel darker than 0.92 x deep. No light direction or cast shadow is painted."
+  }
+ },
+ "glb_pbr": {
+  "wf001_wildflowers": {
+   "baseColorTexture": {
+    "index": 0
+   },
+   "metallicFactor": 0,
+   "roughnessFactor": 0.85
+  }
+ },
+ "note_specular": "The exporter writes KHR_materials_specular from Blender's Specular input; Godot's glTF importer may not read that extension. Roughness 0.85 keeps the look matte either way.",
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over the four pieces (smart UV project 66 degrees, islands averaged and packed with margin 0.004), baked with the pieces moved 1.5 m apart along x so no piece shades another: Cycles AO 0.03 m and 0.25 m (96 samples each), object-space normal, two per-vertex records (place along the part, per-part draw, kind; species, skin, petal middle line) and object position; margin 0 and a 10-texel numpy dilation over texels no face covers; composed in numpy and stored as sRGB bytes",
+ "paint_coverage": 0.186,
+ "uv_overlap_px_1024": 0,
+ "emissive": "none",
+ "alpha": "none (opaque)",
+ "glb_material_names": [
+  "wf001_wildflowers"
+ ],
+ "glb_image_names": [
+  "wildflowers_wf001_albedo"
+ ]
+}

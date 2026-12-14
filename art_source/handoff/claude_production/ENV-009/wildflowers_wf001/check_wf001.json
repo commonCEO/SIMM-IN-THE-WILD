@@ -1,0 +1,736 @@
+{
+ "glb": "wildflowers_wf001.glb",
+ "definitions": "Per piece, the mesh is split into shells: connected pieces with vertices joined by position (1e-5 m). A shell is told\napart by its number of vertex positions: a bud has 17; a leaf 4 x rings + 2 (14 to 30); a stem 4 x rings (16 to 40);\na head 41 or more.\n  closed        every edge (joined positions) is used by exactly two faces\n  volume        signed volume from the face winding; positive means the shell faces out\n  self_crossing pairs of triangles of one shell that intersect and share no vertex position (Blender BVH overlap)\n  crossings     pairs of triangles of two different shells that intersect, counted by the kinds of the two shells.\n                Joints, where one part grows out of another: stem with head, stem with bud, stem with stem (a fork,\n                or two stems in one crown), stem with leaf (a stem leaf, or a basal leaf in the crown). Any other\n                crossing (head with head, leaf or bud; leaf with leaf or bud; bud with bud) fails.\n  inside        a point is inside a shell when a ray from it first meets the shell from within (a face turned away)\n  attached      head: a stem's end is inside it; bud: it crosses a stem; stem: its foot is on the ground (z = 0) or it\n                crosses another stem, and it carries a head or a bud; leaf: it crosses a stem, or one of its vertices\n                is within 2.5 cm of a stem's foot (a basal leaf in a crown)\n  seen          a joint is seen from a view when a ray from that view's camera direction reaches the midpoint of\n                the two triangle centres within 3 mm (front 39.8 down, side 35 down yaw 31, back 25 down yaw 180,\n                alt 25 down yaw 220, low 12 down)\n  head size     each head's extent across the camera at 112.5 px per metre, front and side views\n  heads seen    per view, a ray every 2 mm: the heads with at least 40 % of their own projected area unhidden, and\n                the share of the seen head area that is the back of a head (faces turned away from the head's axis;\n                the axis is the head's thinnest direction, turned away from where its stem enters)\n  ground        lowest point of the piece (stem feet); lowest vertex of anything but stems (2 mm or more)\nFails (exit 1) on an open shell, a shell with negative volume, a self-crossing shell, a crossing that is not a joint,\na part that is not attached, a vertex of anything but a stem lower than 2 mm, or a lowest point not at z = 0 (0.5 mm).",
+ "pieces": {
+  "WF001_Blue": {
+   "triangles": 2100,
+   "vertex_positions": 1116,
+   "parts": {
+    "head": 5,
+    "stem": 9,
+    "bud": 4,
+    "leaf": 15
+   },
+   "part_sizes": {
+    "head 114": 5,
+    "leaf 18": 15,
+    "stem 28": 5,
+    "stem 16": 3,
+    "bud 17": 4,
+    "stem 20": 1
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 3.3428,
+    "stem": 0.0905,
+    "bud": 0.3817,
+    "leaf": 0.7009
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 5,
+     "triangle_pairs": 172,
+     "seen": {
+      "front": 0,
+      "side": 0,
+      "back": 4,
+      "alt": 6,
+      "low": 4
+     },
+     "seen_any": 14,
+     "max_z_m": 0.182
+    },
+    "leaf with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 54,
+     "seen": {
+      "front": 31,
+      "side": 25,
+      "back": 33,
+      "alt": 46,
+      "low": 24
+     },
+     "seen_any": 53,
+     "max_z_m": 0.0802
+    },
+    "stem with stem": {
+     "part_pairs": 3,
+     "triangle_pairs": 30,
+     "seen": {
+      "front": 7,
+      "side": 15,
+      "back": 17,
+      "alt": 11,
+      "low": 9
+     },
+     "seen_any": 25,
+     "max_z_m": 0.1107
+    },
+    "bud with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 52,
+     "seen": {
+      "front": 22,
+      "side": 15,
+      "back": 19,
+      "alt": 27,
+      "low": 18
+     },
+     "seen_any": 43,
+     "max_z_m": 0.1437
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 6,
+   "head_size_px_at_112_5": {
+    "front": {
+     "min": 5.21,
+     "median": 5.68,
+     "max": 6.09,
+     "within_4_to_9": 5,
+     "all": [
+      5.21,
+      5.38,
+      5.68,
+      5.8,
+      6.09
+     ]
+    },
+    "side": {
+     "min": 5.39,
+     "median": 5.63,
+     "max": 5.99,
+     "within_4_to_9": 5,
+     "all": [
+      5.39,
+      5.51,
+      5.63,
+      5.76,
+      5.99
+     ]
+    }
+   },
+   "head_diameter_cm": [
+    5.66,
+    5.72,
+    6.03,
+    6.11,
+    6.27
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 65.44
+    },
+    "side": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 70.36
+    },
+    "back": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.596,
+     "head_area_cm2": 24.84
+    },
+    "alt": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.784,
+     "head_area_cm2": 20.04
+    },
+    "low": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.053,
+     "head_area_cm2": 38.24
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00294,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.1511,
+     -0.1221,
+     0.0
+    ],
+    "max": [
+     0.1511,
+     0.1221,
+     0.2092
+    ],
+    "size": [
+     0.3022,
+     0.2442,
+     0.2092
+    ]
+   }
+  },
+  "WF001_Blush": {
+   "triangles": 1626,
+   "vertex_positions": 869,
+   "parts": {
+    "head": 5,
+    "stem": 8,
+    "bud": 3,
+    "leaf": 12
+   },
+   "part_sizes": {
+    "head 82": 5,
+    "bud 17": 3,
+    "stem 16": 2,
+    "leaf 18": 12,
+    "stem 20": 1,
+    "stem 28": 5
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 2.2977,
+    "stem": 0.0898,
+    "bud": 0.4023,
+    "leaf": 0.95
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 5,
+     "triangle_pairs": 138,
+     "seen": {
+      "front": 0,
+      "side": 2,
+      "back": 17,
+      "alt": 17,
+      "low": 1
+     },
+     "seen_any": 30,
+     "max_z_m": 0.1447
+    },
+    "bud with stem": {
+     "part_pairs": 3,
+     "triangle_pairs": 39,
+     "seen": {
+      "front": 6,
+      "side": 15,
+      "back": 10,
+      "alt": 17,
+      "low": 12
+     },
+     "seen_any": 26,
+     "max_z_m": 0.0898
+    },
+    "stem with stem": {
+     "part_pairs": 2,
+     "triangle_pairs": 22,
+     "seen": {
+      "front": 6,
+      "side": 16,
+      "back": 7,
+      "alt": 16,
+      "low": 8
+     },
+     "seen_any": 20,
+     "max_z_m": 0.063
+    },
+    "leaf with stem": {
+     "part_pairs": 2,
+     "triangle_pairs": 46,
+     "seen": {
+      "front": 9,
+      "side": 13,
+      "back": 29,
+      "alt": 18,
+      "low": 24
+     },
+     "seen_any": 40,
+     "max_z_m": 0.0652
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 6,
+   "head_size_px_at_112_5": {
+    "front": {
+     "min": 4.77,
+     "median": 5.21,
+     "max": 5.71,
+     "within_4_to_9": 5,
+     "all": [
+      4.77,
+      4.88,
+      5.21,
+      5.4,
+      5.71
+     ]
+    },
+    "side": {
+     "min": 4.57,
+     "median": 5.0,
+     "max": 5.31,
+     "within_4_to_9": 5,
+     "all": [
+      4.57,
+      4.91,
+      5.0,
+      5.26,
+      5.31
+     ]
+    }
+   },
+   "head_diameter_cm": [
+    4.96,
+    5.14,
+    5.2,
+    5.34,
+    5.76
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 56.28
+    },
+    "side": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.015,
+     "head_area_cm2": 49.48
+    },
+    "back": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.485,
+     "head_area_cm2": 24.32
+    },
+    "alt": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.349,
+     "head_area_cm2": 24.16
+    },
+    "low": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.072,
+     "head_area_cm2": 36.84
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00386,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.1749,
+     -0.1342,
+     0.0
+    ],
+    "max": [
+     0.1749,
+     0.1342,
+     0.1645
+    ],
+    "size": [
+     0.3497,
+     0.2685,
+     0.1645
+    ]
+   }
+  },
+  "WF001_Cream": {
+   "triangles": 2272,
+   "vertex_positions": 1214,
+   "parts": {
+    "head": 6,
+    "stem": 10,
+    "bud": 4,
+    "leaf": 19
+   },
+   "part_sizes": {
+    "head 98": 6,
+    "leaf 18": 19,
+    "stem 28": 4,
+    "bud 17": 4,
+    "stem 16": 4,
+    "stem 20": 2
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 3.6196,
+    "stem": 0.0888,
+    "bud": 0.3466,
+    "leaf": 1.1634
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 6,
+     "triangle_pairs": 168,
+     "seen": {
+      "front": 0,
+      "side": 0,
+      "back": 11,
+      "alt": 8,
+      "low": 2
+     },
+     "seen_any": 17,
+     "max_z_m": 0.1905
+    },
+    "leaf with stem": {
+     "part_pairs": 2,
+     "triangle_pairs": 42,
+     "seen": {
+      "front": 32,
+      "side": 31,
+      "back": 21,
+      "alt": 33,
+      "low": 30
+     },
+     "seen_any": 40,
+     "max_z_m": 0.0508
+    },
+    "stem with stem": {
+     "part_pairs": 6,
+     "triangle_pairs": 76,
+     "seen": {
+      "front": 14,
+      "side": 21,
+      "back": 29,
+      "alt": 27,
+      "low": 13
+     },
+     "seen_any": 54,
+     "max_z_m": 0.1472
+    },
+    "bud with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 52,
+     "seen": {
+      "front": 9,
+      "side": 18,
+      "back": 13,
+      "alt": 21,
+      "low": 18
+     },
+     "seen_any": 36,
+     "max_z_m": 0.13
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 4,
+   "head_size_px_at_112_5": {
+    "front": {
+     "min": 5.63,
+     "median": 6.02,
+     "max": 6.92,
+     "within_4_to_9": 6,
+     "all": [
+      5.63,
+      5.78,
+      5.89,
+      6.15,
+      6.34,
+      6.92
+     ]
+    },
+    "side": {
+     "min": 5.25,
+     "median": 5.835,
+     "max": 6.36,
+     "within_4_to_9": 6,
+     "all": [
+      5.25,
+      5.34,
+      5.42,
+      6.25,
+      6.31,
+      6.36
+     ]
+    }
+   },
+   "head_diameter_cm": [
+    5.67,
+    6.23,
+    6.42,
+    6.43,
+    6.6,
+    6.88
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 106.12
+    },
+    "side": {
+     "heads_seen_40pct": 5,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 82.24
+    },
+    "back": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.883,
+     "head_area_cm2": 35.12
+    },
+    "alt": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.504,
+     "head_area_cm2": 42.68
+    },
+    "low": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.005,
+     "head_area_cm2": 75.2
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00262,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.2087,
+     -0.1498,
+     0.0
+    ],
+    "max": [
+     0.2087,
+     0.1498,
+     0.2203
+    ],
+    "size": [
+     0.4174,
+     0.2997,
+     0.2203
+    ]
+   }
+  },
+  "WF001_Gold": {
+   "triangles": 1938,
+   "vertex_positions": 1061,
+   "parts": {
+    "head": 8,
+    "stem": 13,
+    "bud": 5,
+    "leaf": 20
+   },
+   "part_sizes": {
+    "head 42": 8,
+    "leaf 18": 20,
+    "stem 28": 4,
+    "stem 20": 6,
+    "bud 17": 5,
+    "stem 16": 3
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 1.9619,
+    "stem": 0.0725,
+    "bud": 0.1264,
+    "leaf": 0.9771
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 8,
+     "triangle_pairs": 182,
+     "seen": {
+      "front": 0,
+      "side": 0,
+      "back": 61,
+      "alt": 54,
+      "low": 3
+     },
+     "seen_any": 74,
+     "max_z_m": 0.1161
+    },
+    "stem with stem": {
+     "part_pairs": 7,
+     "triangle_pairs": 92,
+     "seen": {
+      "front": 5,
+      "side": 17,
+      "back": 27,
+      "alt": 34,
+      "low": 23
+     },
+     "seen_any": 53,
+     "max_z_m": 0.0859
+    },
+    "bud with stem": {
+     "part_pairs": 5,
+     "triangle_pairs": 65,
+     "seen": {
+      "front": 10,
+      "side": 33,
+      "back": 31,
+      "alt": 59,
+      "low": 21
+     },
+     "seen_any": 62,
+     "max_z_m": 0.0818
+    },
+    "leaf with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 70,
+     "seen": {
+      "front": 33,
+      "side": 29,
+      "back": 48,
+      "alt": 51,
+      "low": 50
+     },
+     "seen_any": 65,
+     "max_z_m": 0.0306
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 6,
+   "head_size_px_at_112_5": {
+    "front": {
+     "min": 4.17,
+     "median": 4.455,
+     "max": 5.2,
+     "within_4_to_9": 8,
+     "all": [
+      4.17,
+      4.19,
+      4.4,
+      4.45,
+      4.46,
+      4.47,
+      4.54,
+      5.2
+     ]
+    },
+    "side": {
+     "min": 3.84,
+     "median": 4.279999999999999,
+     "max": 5.37,
+     "within_4_to_9": 6,
+     "all": [
+      3.84,
+      3.88,
+      4.05,
+      4.25,
+      4.31,
+      4.44,
+      4.88,
+      5.37
+     ]
+    }
+   },
+   "head_diameter_cm": [
+    4.24,
+    4.42,
+    4.53,
+    4.54,
+    4.61,
+    4.74,
+    4.95,
+    5.32
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 8,
+     "heads": 8,
+     "back_share_of_seen_head_area": 0.0,
+     "head_area_cm2": 82.08
+    },
+    "side": {
+     "heads_seen_40pct": 8,
+     "heads": 8,
+     "back_share_of_seen_head_area": 0.015,
+     "head_area_cm2": 74.56
+    },
+    "back": {
+     "heads_seen_40pct": 8,
+     "heads": 8,
+     "back_share_of_seen_head_area": 0.889,
+     "head_area_cm2": 36.88
+    },
+    "alt": {
+     "heads_seen_40pct": 8,
+     "heads": 8,
+     "back_share_of_seen_head_area": 0.701,
+     "head_area_cm2": 37.88
+    },
+    "low": {
+     "heads_seen_40pct": 8,
+     "heads": 8,
+     "back_share_of_seen_head_area": 0.026,
+     "head_area_cm2": 63.4
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00244,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.212,
+     -0.115,
+     0.0
+    ],
+    "max": [
+     0.212,
+     0.115,
+     0.1346
+    ],
+    "size": [
+     0.424,
+     0.2299,
+     0.1346
+    ]
+   }
+  }
+ },
+ "result": "PASS",
+ "fails": []
+}

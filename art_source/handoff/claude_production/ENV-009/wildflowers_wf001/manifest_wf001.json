@@ -1,0 +1,5 @@
+{"root": "WF001",
+ "parts": {"WF001_Cream": "wf001_wildflowers", "WF001_Blush": "wf001_wildflowers", "WF001_Gold": "wf001_wildflowers", "WF001_Blue": "wf001_wildflowers"},
+ "max_tris": 9999,
+ "target_bounds_m": [0.55, 0.55, 0.25],
+ "metallic_ok": []}
