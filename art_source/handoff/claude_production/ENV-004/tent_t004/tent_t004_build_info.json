@@ -1,0 +1,182 @@
+{
+ "version": "T004",
+ "seed": 5,
+ "parts": {
+  "ENV004_Tent_T004_Canvas": {
+   "tris": 28444,
+   "materials": [
+    "tent_canvas"
+   ]
+  },
+  "ENV004_Tent_T004_Poles": {
+   "tris": 13356,
+   "materials": [
+    "tent_wood",
+    "tent_canvas"
+   ]
+  },
+  "ENV004_Tent_T004_Vine": {
+   "tris": 16244,
+   "materials": [
+    "tent_leaf"
+   ]
+  }
+ },
+ "total_tris": 58044,
+ "bounds_blender": {
+  "min": [
+   -1.0731,
+   -1.1135,
+   0.0
+  ],
+  "max": [
+   1.1452,
+   1.1121,
+   1.5571
+  ],
+  "size": [
+   2.2183,
+   2.2256,
+   1.5571
+  ]
+ },
+ "review_size_m": "REVIEW mesh; exact bounds above, no collider implied",
+ "ridge_z": 1.4276,
+ "cross_z": 1.28,
+ "foot_x": 1.02,
+ "hem_x": 0.95,
+ "paint_atlas_cross_part_overlap_px_1024": 0,
+ "vine": {
+  "leaves": 54,
+  "flowers": 4,
+  "groups": {
+   "single": 3,
+   "C_upper": 5,
+   "B_canvas": 11,
+   "A_front_foot": 17,
+   "D_rear_foot": 12,
+   "E_ridge": 6,
+   "flowers": 4
+  },
+  "shoot_on_canvas_m": 0.526,
+  "canvas_leaf_lift_deg": [
+   21.6,
+   16.3,
+   25.2,
+   18.3,
+   25.0,
+   17.9,
+   14.4,
+   17.3,
+   15.9,
+   14.4,
+   17.1
+  ],
+  "clump_leaf_scale": [
+   1.0,
+   0.65,
+   0.93,
+   1.0,
+   0.56,
+   0.8,
+   1.0,
+   0.42,
+   1.0,
+   0.52,
+   0.48,
+   1.0,
+   0.93,
+   0.31,
+   0.86,
+   1.0,
+   1.0,
+   0.56,
+   0.52,
+   0.86,
+   0.86,
+   0.8,
+   0.52,
+   0.93,
+   1.0,
+   1.0
+  ]
+ },
+ "atlas": {
+  "canvas_and_pole_uvs": "T003's, from tent_t003.glb sha256 a518f7888c7000604b8fd2fae8148d51984ed001f070f561ff94cab1eac89e18",
+  "vine": {
+   "islands": 656,
+   "pieces": 675,
+   "texels_per_m_2048": 263.3,
+   "free_clear_texels": 36,
+   "gap_texels": 4,
+   "free_cells_left_share": 0.061
+  }
+ },
+ "paint": {
+  "texels": {
+   "side": 371957,
+   "back": 111458,
+   "flap": 64526,
+   "ground": 186337,
+   "ridge": 18969
+  },
+  "interior_texels": 753247,
+  "median_srgb": {
+   "side": [
+    85,
+    65,
+    40
+   ],
+   "back": [
+    83,
+    63,
+    38
+   ],
+   "flap": [
+    120,
+    93,
+    58
+   ],
+   "ground": [
+    71,
+    50,
+    26
+   ],
+   "ridge": [
+    63,
+    31,
+    8
+   ]
+  },
+  "leaf_luma_p10_p50_p90": [
+   90.4,
+   116.3,
+   164.0
+  ],
+  "outer_canvas_median_srgb": [
+   223,
+   209,
+   180
+  ]
+ },
+ "paint_dims": {
+  "YC": 0.8,
+  "DEP": 1.6,
+  "TP": [
+   0.054567478597164154,
+   1.4610666036605835
+  ],
+  "HP": [
+   0.949999988079071,
+   0.0
+  ],
+  "NT": [
+   0.8526168465614319,
+   0.5225366353988647
+  ],
+  "CZ": 1.427624282804389,
+  "RIDGE_Z": 1.427624282804389,
+  "GS_X": 0.77,
+  "GS_Y": 0.76
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "asset": "tent_t004.glb",
+ "sha256": "de891578fe90a50dc231199bae8d1a21597044eea2270f0e9699adb304798ff1",
+ "bytes": 4813076,
+ "version": "T004",
+ "answers": "Codex 524bf5d, one vine-only T003 refinement: a clump at the front right foot, a smaller flowering group at the rear right foot and a short trail near the upper right ridge",
+ "root": "ENV004_Tent_T004",
+ "parts": {
+  "ENV004_Tent_T004_Canvas": {
+   "materials": [
+    "tent_canvas"
+   ],
+   "mesh": "tent_canvas"
+  },
+  "ENV004_Tent_T004_Poles": {
+   "materials": [
+    "tent_canvas",
+    "tent_wood"
+   ],
+   "mesh": "tent_poles"
+  },
+  "ENV004_Tent_T004_Vine": {
+   "materials": [
+    "tent_leaf"
+   ],
+   "mesh": "tent_vine"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "pivot at the centre of the footprint on the ground (T003's and T002's); glTF Y up, entrance towards +Z (Godot +Z); Blender source Z up, entrance towards -Y; identity root and part transforms; metres",
+ "geometry": "Canvas and Poles: every triangle corner's POSITION and NORMAL bit-identical to T003 (check_t004.json); only the vine changed; bounds inside T003's. Counts and bounds from the re-imported GLB in verify_t004.json",
+ "rig": "none (a static prop): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; T003's builder and paint with three added vine groups; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "preservation_result": "PASS",
+  "overlap_pairs": {
+   "Canvas/Poles": 0,
+   "Canvas/Vine": 0,
+   "Poles/Vine": 334
+  },
+  "paint_area_share_over_tolerance": {
+   "Canvas/0/tent_canvas": 0.0061,
+   "Poles/0/tent_wood": 0.0248,
+   "Poles/1/tent_canvas": 0.0
+  },
+  "visible_doorway_front_keep": 0.9982,
+  "visible_vine_px": {
+   "t002_front": 1274,
+   "t003_front": 810,
+   "t004_front": 1657,
+   "t002_side": 1187,
+   "t003_side": 1170,
+   "t004_side": 2279
+  }
+ },
+ "files": {
+  "T004_NOTES.md": {
+   "sha256": "a7edd43156ef764eb5d6975fb00c26b95b52019b3fed0a025f098ba7aee5d1aa",
+   "bytes": 13294
+  },
+  "check_t004.json": {
+   "sha256": "daa138afef00f8ec938a967ea116c392e2893cb56e9aec00b4900876ec424db1",
+   "bytes": 5215
+  },
+  "manifest_t004.json": {
+   "sha256": "98de0283cc55e6833982bd066d734be2c326f86a1b06d94bc6edbd39ef97e46e",
+   "bytes": 294
+  },
+  "overlaps_t004.json": {
+   "sha256": "495ecc160d533b2b84b9fb9ad45c61a22f74d1f42aee53761ff84d5e969b277b",
+   "bytes": 628
+  },
+  "t004_clay_color.png": {
+   "sha256": "1a8f3347891419445148f7c04ef501cc5a3c3672d2d6f9f8ec5a1f2ca3cc7f8e",
+   "bytes": 700800
+  },
+  "t004_compare.png": {
+   "sha256": "06c5e387c12f816702b061d31ced6211148c9228c7f6a56ded6d4d1a82d4b83a",
+   "bytes": 2417634
+  },
+  "t004_detail.png": {
+   "sha256": "87cf67e48a2fba2a3727f7f95b640b7ac29000cbc1184a22304a20ae39d50646",
+   "bytes": 4668987
+  },
+  "t004_view_stats.json": {
+   "sha256": "2a9d950efb3fea777157b0fccad462e6932b303307edccab17486e2a635340d2",
+   "bytes": 11291
+  },
+  "tent_t004.blend": {
+   "sha256": "35f233b206630ff38b235ba6767ac02fffe0a151fe0e9d11ab304aa0b69d37e2",
+   "bytes": 4089312
+  },
+  "tent_t004.glb": {
+   "sha256": "de891578fe90a50dc231199bae8d1a21597044eea2270f0e9699adb304798ff1",
+   "bytes": 4813076
+  },
+  "tent_t004_build_info.json": {
+   "sha256": "2a6e541907eb4bcb798679d6dc92a0ebba0a529334adb64955a8aed6bb28d2c3",
+   "bytes": 2463
+  },
+  "tent_t004_material_manifest.json": {
+   "sha256": "da3a7fd7f9fe6c5198f8cb2c354b709835ddd73c0947b07f3fc8fad40b43e560",
+   "bytes": 5586
+  },
+  "verify_t004.json": {
+   "sha256": "55d0632f9aa394e236f1382186ec79350c6bfb3a4ef036bd262ba79bfdac884d",
+   "bytes": 1806
+  },
+  "renders/close_foot_neutral_t003.png": {
+   "sha256": "8d947173f1f4031df1cc7376e15ee0d5694beead903b21f99fa5ae061763791c",
+   "bytes": 574799
+  },
+  "renders/close_foot_neutral_t004.png": {
+   "sha256": "46726882c24e701299e9aefc9345ced5f7d6f69cde4d49a2ae28ecbed0c388a9",
+   "bytes": 573032
+  },
+  "renders/close_foot_warm_t003.png": {
+   "sha256": "611a1bc5142cf2c8ab24ea2c4bd7dd6b3badb815343c21bb769a05f68506b3c4",
+   "bytes": 595317
+  },
+  "renders/close_foot_warm_t004.png": {
+   "sha256": "256b94cff8521d4f70409574e1e1e6fb12b9c0d8d06741ec351bd0b27225c17e",
+   "bytes": 592739
+  },
+  "renders/close_right_neutral_t003.png": {
+   "sha256": "d61bc742b75d12949f432f719aab219575fbb31b5b10e28683bba2ccc7d3ef29",
+   "bytes": 759569
+  },
+  "renders/close_right_neutral_t004.png": {
+   "sha256": "596660813d922525d0aebfe4dc38188bf83046ec44a63bf8e9585315513e5e2f",
+   "bytes": 769376
+  },
+  "renders/close_right_warm_t003.png": {
+   "sha256": "e6fc43eeab66636b854348d8085eb45e5c015b7ac9b4d1dd57bae9d7a9a80bf9",
+   "bytes": 786666
+  },
+  "renders/close_right_warm_t004.png": {
+   "sha256": "ab3d77b096c8f16ce908d9996393976d6ffccbb5d7dd1d1e112648f56b3c3a15",
+   "bytes": 794597
+  },
+  "renders/t002_mask_front.png": {
+   "sha256": "bdb0e6e0c92948254212d1380c458d5b8ee04776e52331ebd26032665afeb043",
+   "bytes": 52619
+  },
+  "renders/t002_mask_side.png": {
+   "sha256": "89fe963260e8cf4763fbb41defdb6df4799b74212dcac9e23b96aac8013d0bc2",
+   "bytes": 64216
+  },
+  "renders/t002_native_neutral_front.png": {
+   "sha256": "150c8dc074a7223b07b41ba4c1bf5b85fccb9f99028387f8744e9a5c9a3580b7",
+   "bytes": 118481
+  },
+  "renders/t002_native_neutral_side.png": {
+   "sha256": "fae70b306c1bafa0593ace7e9a0e9bd56c2e2b820bfedba8b3da5e0b9e4640d2",
+   "bytes": 146542
+  },
+  "renders/t002_native_warm_front.png": {
+   "sha256": "48c29e25f712ef47e9025558364d4f19e72bc0bf51e376e6808d44bfc716f6a0",
+   "bytes": 128186
+  },
+  "renders/t002_native_warm_side.png": {
+   "sha256": "b82551ce91f3c453fc87eb24d225c9685db590f39ed61468926f16544af73dd6",
+   "bytes": 156954
+  },
+  "renders/t002_neutral_front.png": {
+   "sha256": "4fd6f935739971a42b5c4c19e8b1eb0328fc2da68af8cc08f396b2006e2f8811",
+   "bytes": 137032
+  },
+  "renders/t002_neutral_side.png": {
+   "sha256": "46b8a2a0e82d1cd34e40cc0a43db8f936d8edc16f288f504decf884405cb38a5",
+   "bytes": 172348
+  },
+  "renders/t002_warm_front.png": {
+   "sha256": "5471be41ef2d1167fb3b3af1437da57a4c7306eba64adabd44d41087a6697928",
+   "bytes": 141248
+  },
+  "renders/t002_warm_side.png": {
+   "sha256": "a5fe44f48878ccf8d24af86c6d6687bdf88eb4184787c79bc2954356da92a867",
+   "bytes": 178214
+  },
+  "renders/t003_clay_alt.png": {
+   "sha256": "ae75bdd33404cabe0af06dd407651358b679c2a78742de3233c4729773cd15b5",
+   "bytes": 600405
+  },
+  "renders/t003_clay_side.png": {
+   "sha256": "b1d0669e024b6d32e2f50e94a282870f2375c7e9de3a679a3c545cb3d0a2ebd9",
+   "bytes": 640331
+  },
+  "renders/t003_color_alt.png": {
+   "sha256": "70bf9b475255b965471de3b23c83b5c546e18219438fad79cc91fa5b0f637545",
+   "bytes": 609383
+  },
+  "renders/t003_color_side.png": {
+   "sha256": "93f97f11ec63e2abc1d20dbe81e06bf9ddd652a6f6ebafff97e7501ef43387d2",
+   "bytes": 668168
+  },
+  "renders/t003_mask_front.png": {
+   "sha256": "ec0a81d7e0b46594659f45f2e74b73be65fe82885a3b3852c7b985f338477486",
+   "bytes": 51550
+  },
+  "renders/t003_mask_side.png": {
+   "sha256": "45b0de6337b276d03317f21fe8edaf85bbca6fa7e5a8feab9bfc832d8aca6d10",
+   "bytes": 63975
+  },
+  "renders/t003_native_neutral_front.png": {
+   "sha256": "dbc931e4a419e06cb341e8d3b193b25428a65bf0d6135542db2b3a9b60c1e3a1",
+   "bytes": 118646
+  },
+  "renders/t003_native_neutral_side.png": {
+   "sha256": "752cff523c521151941f2090664e9951f06011455bef8392f21b613b8eb215b3",
+   "bytes": 146840
+  },
+  "renders/t003_native_warm_front.png": {
+   "sha256": "15351bd113fe10fa3537faa2fcbcc1eca34bab760b7e02036cc387b914c2d17c",
+   "bytes": 128348
+  },
+  "renders/t003_native_warm_side.png": {
+   "sha256": "ec50097f744b94417cd004ef1e59dff4c64c9cf1694e4fbdb847b46dd761358e",
+   "bytes": 157585
+  },
+  "renders/t003_neutral_front.png": {
+   "sha256": "2f7a931fc972e812c3b4a09b7325840ba8da5afa33a97c4ff457f09a957be62d",
+   "bytes": 136589
+  },
+  "renders/t003_neutral_side.png": {
+   "sha256": "8ac8ececcf6b2a2195d8147935a8898ff26a5939cdb428fd98147653ceafe9d8",
+   "bytes": 172147
+  },
+  "renders/t003_warm_front.png": {
+   "sha256": "cfcff40f1e8b841f8fe95c310b1a2e4c8a51691f82be92a3ff4ae64495f82cd7",
+   "bytes": 140911
+  },
+  "renders/t003_warm_side.png": {
+   "sha256": "ccdeca13b08722bd26c0fd138e510bf349abcb272887f3e824aaaf82313b1216",
+   "bytes": 178389
+  },
+  "renders/t004_clay_alt.png": {
+   "sha256": "750c9a41c524b05ba9bc1af1220f33b220751319435d82eab5a9535eff80df67",
+   "bytes": 604002
+  },
+  "renders/t004_clay_side.png": {
+   "sha256": "1348f0a71cccfa7992f2645550be3af1180884ccd560867c2292f4a6e2eedd0f",
+   "bytes": 645024
+  },
+  "renders/t004_color_alt.png": {
+   "sha256": "db12f501734ad725a4f461c60e65c3c31132522559b222d75574d8bdeda7b536",
+   "bytes": 613955
+  },
+  "renders/t004_color_side.png": {
+   "sha256": "113e38f83ce59c4a830b978863061404e9e29da140146d363bd216d1cfc83d26",
+   "bytes": 674801
+  },
+  "renders/t004_frame_layout.json": {
+   "sha256": "3482e988c5570b7358039d326aee98d7aebd43478b51057bd88f23e1b0ff1852",
+   "bytes": 35393
+  },
+  "renders/t004_mask_front.png": {
+   "sha256": "c2b26395bcf1bfca46ff6af09cf457caed6d5789dc5572a1c8c5088c4a6164ad",
+   "bytes": 53042
+  },
+  "renders/t004_mask_side.png": {
+   "sha256": "d6d90115f64d4afb17992277814d7ffb7697b8aaa5de44c1cfd0075874d775bd",
+   "bytes": 65201
+  },
+  "renders/t004_native_neutral_front.png": {
+   "sha256": "4412ee0440a907474504dec0165210823ce9145b6fc19630a2a83de6813b2a08",
+   "bytes": 121044
+  },
+  "renders/t004_native_neutral_side.png": {
+   "sha256": "4cc67b2137b624b0e6f9bcf676115e7b9de9669f1478abc5f78a55073193035e",
+   "bytes": 149612
+  },
+  "renders/t004_native_warm_front.png": {
+   "sha256": "97f1bb6bbe8a1ca450c961c7d3a553f3451d596c5f8b715ff2abf1c03f2fb0d7",
+   "bytes": 130257
+  },
+  "renders/t004_native_warm_side.png": {
+   "sha256": "1d4032cd2f31586ab446a6852b3ebec26c3d98e052d4b81b7c63d530dbccfdc3",
+   "bytes": 160355
+  },
+  "renders/t004_neutral_front.png": {
+   "sha256": "f92a46ae9241b96e483ae6d8f99632540f349480a243146f4e8c6f027ed6b474",
+   "bytes": 138412
+  },
+  "renders/t004_neutral_side.png": {
+   "sha256": "f8292fa67c3e0775b24b7ecadc193d4b9012427891e12ec37957e2b39d95758d",
+   "bytes": 174250
+  },
+  "renders/t004_warm_front.png": {
+   "sha256": "9fb34af82cac3a0747c56c7fc18540cf39be686a1ef93e65202e4003c46ce1be",
+   "bytes": 142341
+  },
+  "renders/t004_warm_side.png": {
+   "sha256": "b8f2f7257f3fd5dd1aed8320922e5e591ba1bc0a3f57b3ae093d4a9381732139",
+   "bytes": 180173
+  }
+ },
+ "scripts": {
+  "build_tent_t004.py": "507c36a5557b3fde7b9669ef17ad9ee6d4925216820947b5ead3202eadb71b41",
+  "t003_paint.py": "394f5c7ea18ab4f055c906763539ebb3b5f61fd16b284c95eec07da884da68c5",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_overlaps.py": "bec8a080c3ee5ad252713bb97c1e2ccfdf9929eb7753b7ec9c4cbb6bf2033a0c",
+  "check_canvas_paint.py": "783002951eafadf70f5e12ea94579fd49fcc09882c4c61e3bb6ec56492ec61f2",
+  "check_t004.py": "a2f222aa078b8842cfac6c69bfd77e28ba1cff27489523dafeaffff72ee41784",
+  "render_tent_t004.py": "5270c67c51b5a63279ff985d0cd14c9d33423040127d0051f45ab898932f8b22",
+  "t004_sheet.py": "e16d7f07011500577e9e3878958e3a1d6637467aa6ee68e974fe32fffccd1727",
+  "t004_material_manifest.py": "6d19b91728e46c99a6e1bb3319418b4835b1c1ee4fbdb38fd810c8c90cbaef4c",
+  "t004_manifest.py": "0d691cb87533a8c86c945029cc25bd4f27d38d9e72f48be9885d491fbbeb59ca"
+ },
+ "fails": [],
+ "pass": true
+}

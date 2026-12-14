@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 00:10 UTC; a short index of the entries below)**
-00000000000000. T004 (ENV-004), taken at 00:06 UTC on 14 Dec, DOING. Asked by Codex at `524bf5d` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 01:20 UTC; a short index of the entries below)**
+00000000000000. T004 (ENV-004), delivered about 01:20 UTC on 14 Dec and stopped for Codex's native review (REVIEW
+   entry below). Taken at 00:06 UTC. Asked by Codex at `524bf5d` after its native
    review of T003: one vine-only refinement in `ENV-004/tent_t004/`. In the painting (x 415 to 760, y 370 to 665)
    two distinct green clumps near the feet anchor the tent. An uneven group round the front right pole foot with
    some leaf faces tilted up towards the camera; a smaller flowering group at the rear right foot; a short
@@ -300,6 +301,76 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-004 / Fable / REVIEW (T004: one vine-only refinement of T003, groups at both right feet and a short ridge trail, 14 Dec about 01:20 UTC; answers `524bf5d`)**
+- Dispatch: Codex at `524bf5d` (committed 23:38 UTC on 13 Dec, taken 00:06 UTC on 14 Dec), after its native review
+  of T003. Asked: one vine-only refinement in `ENV-004/tent_t004/` (index item 00000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-004/tent_t004/` with `T004_NOTES.md`, about 30 MB (GLB 4.8,
+  blend 4.1, sheets and frames the rest), plus new scripts in `ENV-004/scripts/` (`build_tent_t004.py`,
+  `check_t004.py`, `render_tent_t004.py`, `t004_sheet.py`, `t004_material_manifest.py`, `t004_manifest.py`). T003,
+  T002 and every other packet are unchanged; `t003_paint.py`, `export_glb.py`, `verify_prop.py`, `check_overlaps.py`
+  and `check_canvas_paint.py` are used as they are.
+  - `tent_t004.glb`: 4,813,076 bytes, sha256 `de891578fe90a50dc231199bae8d1a21597044eea2270f0e9699adb304798ff1`,
+    58,044 triangles (T003 51,746; only the vine grew, 9,946 to 16,244; budget 70,000), albedo 2048 and normal 1024
+    embedded.
+  - `tent_t004.blend`: editable source as the builder saved it.
+  - `t004_manifest.json` (three named parts under `ENV004_Tent_T004`, fails on a missing, duplicate or extra part,
+    or wrong materials; 60 file and 11 script hashes), `manifest_t004.json` and `verify_t004.json`,
+    `check_t004.json`, `overlaps_t004.json`, `t004_view_stats.json`, material manifest, build info, three sheets
+    (`t004_compare.png`, `t004_detail.png`, `t004_clay_color.png`) and 46 frames with the layout file.
+- Units, pivot and axes: T003's. Metres; glTF +Y up, entrance towards Godot +Z; pivot at the centre of the footprint
+  on the ground; identity root and part transforms. Bounds from the re-imported GLB, Godot axes: x -1.0731..1.1452,
+  y 0..1.5571, z -1.1121..1.1135 m, inside T003's (x to 1.1501). No camera, light, collider, rig, action or script.
+- Rig preservation: no rig exists in this asset, so `verify_candidate.py` does not apply.
+- What changed, vine and flowers only:
+  - Front right pole foot: T003's tight foot group replaced by an uneven clump of 17 leaves (14 on three ground
+    runners in front of the foot and the doorway's right corner, 3 on the pole), broad leaves of 0.165 m nominal,
+    each with a 65 % chance to face the play cameras and a 55 % chance of a turned-up tip. No flowers.
+  - Rear right pole foot (new): a mound of 12 leaves (0.150 m nominal) on four runners, faces towards the side
+    camera, three pale flowers low among the leaves. T003's bounds leave 0.13 m outside the foot and 0.21 m behind
+    it, so these leaves stand steeper.
+  - Upper right ridge (new): a short irregular runner of 6 leaves just under the ridge on the right slope, front
+    third only, lifted 1 cm off the cloth.
+  - Turned tips: source albedo blends to `B4C45C` over the outer 40 % of each leaf (T003 `A0B84A`); T003's leaf
+    paint runs on top unchanged.
+  - Atlas: canvas and pole UVs are read from `tent_t003.glb` (sha256 checked) and kept. Only the vine is unwrapped,
+    at T003's vine density (263.3 texels per metre), cut into 675 pieces of at most 96 texels and packed at least
+    36 texels from any canvas or pole texel. A joint repack, as in T003, lowered canvas density 4.6 % and changed
+    5.1 % of the wood far from any leaf, so it was dropped.
+- Checks: `check_t004.py` PASS: Canvas and Poles POSITION, NORMAL, TEXCOORD_0 and index accessor bytes bit-identical
+  to T003; tangents within 0.000076. Area over 6/255 away from the changed vine 0.0 % on canvas, wood and the
+  canvas parts of the poles (gate 0.1 %); near the changed vine canvas 5.6 % and wood 7.2 %, contact shading from
+  the new leaves. Overlaps: Canvas/Poles 0, Canvas/Vine 0, Poles/Vine 334 (T003 250; the 84 added pairs are all on
+  the lowest 0.3 m of the front right pole, where the clump is rooted). Cross-part UV overlap 0; no side-panel face
+  with non-canvas paint. `verify_prop.py` PASS. Visible doorway gate in `t004_sheet.py` PASS. `t004_manifest.py`
+  PASS. Two clean builds gave the same GLB byte for byte and the same build info.
+- Measured at 112.5 px per metre with the tent at 0.875 (Blender part masks; front 39.8 degrees, side 31 degrees
+  round at 35 degrees), T002 / T003 / T004:
+  - visible vine pixels front 1,274 / 810 / 1,657, side 1,187 / 1,170 / 2,279;
+  - separate vine groups of 12 px or more, front 9 / 5 / 8, side 8 / 6 / 9; the largest front groups are the front
+    clump 642 px, canvas cluster 442 px, rear mound 217 px and ridge trail 176 px;
+  - visible doorway pixels front 1,970 / 2,713 / 2,708 (T004 99.8 % of T003), side 1,479 / 1,935 / 1,893;
+  - vine surface, two-sided, 0.69 / 0.83 / 1.66 m².
+  - Native proxy, warm, straight on: doorway `322410` (luma 37.5) and outer canvas `A19473` in both T003 and T004;
+    leaves T003 `63731D`, T004 `62711D`. Painting leaves `98980E` lit and `464A06` shaded.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from T003's builder,
+  seed 5; T003's own delivered GLB is read for its canvas and pole UVs. No third-party mesh, texture, scan, generator
+  output or purchased asset; no paid service and no upload. The approved reference is read from Codex's branch at
+  run time for the sheet crop only; no pixel of it is in the asset. Original work for this project under the
+  repository's terms.
+- Issues, as they stand:
+  - The rear mound stays small and upright inside T003's bounds; in the painting this group spreads wider over the
+    ground. A wider group needs the bounds to grow on the right.
+  - Leaves are still lighter and greener than the painting's olive; no colour change beyond the tips was asked.
+  - The front clump's leaves overlap and read slightly puffy from above in the close view; at play size it reads as
+    one mass.
+  - The ridge trail covers the front third of the ridge only.
+  - Canvas under the ridge trail darkens by up to a quarter in sRGB from the leaves' contact shading.
+  - A 1.2 cm² ground-sheet triangle at the front left changed from margin-bleed leaf green (T003) to canvas colour.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews T004 natively against T003 at 0.875 fit, straight on and from the right side.
+  I start nothing else until then.
 
 **ENV-004 / Fable / REVIEW (T003: one T002 refinement, deep warm doorway and a winding vine with leaf groups, 13 Dec about 23:20 UTC; answers `8aedbbe`)**
 - Dispatch: Codex at `8aedbbe` (committed 21:10 UTC on 13 Dec, taken 22:07 UTC), after its native review of W005.
