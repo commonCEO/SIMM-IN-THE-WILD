@@ -6,8 +6,9 @@ T004 is T003 (build_tent_t003.py, unchanged and kept) with the vine changed and 
      short runners along the ground in front of and outside the front right pole foot, plus three leaves on the pole's
      front face; broad leaves, many with their faces turned up towards the play cameras (39.8 degrees straight on and
      35 degrees from 31 degrees right), some tips turned up. No flowers here.
-  2. rear right foot (new): a smaller clump on three runners outside and behind the rear right pole foot, with three
-     pale flowers, faces towards the right-side camera.
+  2. rear right foot (new): a smaller mound of 12 leaves on four runners behind the rear right pole foot and forward
+     along the outside of the ground rail, faces towards the right-side camera, with three pale flowers sitting low
+     among the leaves.
   3. upper right ridge (new): a short irregular runner from the front crossing lashing onto the right slope just under
      the ridge, six leaves of different sizes lying over the cloth with clearance.
   4. leaf albedo: lighter, yellower tips (tip colour B4C45C over the outer 40 % of each leaf; T003 A0B84A, linear).
@@ -15,9 +16,10 @@ Kept from T003, by construction: canvas, poles, lashings, rail, stakes, ground s
 the vine), the vine's stem, single leaves, the group under the lashing and the outer canvas group with its flower (the
 same random stream, consumed in the same order), T003's paint stage (t003_paint.py, imported unchanged: interior
 occlusion, hem contact, leaf variation, the 8-ring paint margin), soft grain, bake margin 0 plus dilation, the
-cross-part UV overlap stop, pivot, axes and bounds (asserted inside T003's below). The Paint atlas is re-packed because
-the vine changed, so canvas and pole UVs and tangents differ from T003 while their positions, normals and triangles
-do not (check_t003.py, run against T003).
+cross-part UV overlap stop, pivot, axes and bounds (asserted inside T003's below). Paint atlas: the canvas and pole
+UVs are read from the delivered T003 GLB (sha256 checked), so their texels and paint are T003's except where the new
+leaves add contact shading; only the vine is unwrapped and packed into free atlas space (see "Paint atlas" below).
+check_t004.py compares canvas and poles with T003.
 Same REVIEW status as T001 to T003: no runtime collider is derived or implied; exact bounds are in the build info.
 
   blender -b --factory-startup --python-exit-code 1 -P build_tent_t004.py -- <out_dir> [seed]
@@ -37,7 +39,7 @@ Blender Z-up metres, pivot at the centre of the footprint on the ground, front (
                               rear right foot; four small pale flowers                        tent_leaf
 Deterministic: same seed gives the same GLB.
 """
-import bpy, bmesh, math, random, sys, os, json
+import bpy, bmesh, math, random, sys, os, json, struct, hashlib
 import numpy as np
 from mathutils import Vector, Matrix, noise
 
@@ -1118,18 +1120,227 @@ for o in objs:
     uvp = o.data.uv_layers.new(name="Paint")
     o.data.uv_layers["UVMap"].active_render = True
     o.data.uv_layers.active = uvp
+
+# ---- Paint atlas (T004). The canvas and pole UVs are T003's, read from the delivered T003 GLB, so their texels, their
+# paint margins and their paint stay T003's wherever the new leaves add no contact shading. Only the vine is
+# unwrapped (T003's smart-project settings), at T003's vine texel density, and its islands are packed into atlas space
+# that lies at least FREE_CLEAR texels (2048) from every canvas and pole texel: twice the 8-ring margins of the 2048
+# paint and of the 1024 normal bake, so no margin of theirs meets a leaf island's. T003 packed all three parts
+# together, so its canvas and pole texel density fell when the vine grew; this keeps it.
+T003_GLB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tent_t003", "tent_t003.glb")
+T003_SHA = "a518f7888c7000604b8fd2fae8148d51984ed001f070f561ff94cab1eac89e18"
+ATLAS, CELL, FREE_CLEAR, VINE_GAP, PIECE = 2048, 2, 36, 4, 96
+VINE_DENSITY = 263.3        # T003's vine texels per metre at 2048 (its canvas 266.6, poles 264.5)
+
+
+def t003_corners():
+    """per T003 GLB part: triangle corner positions (float32, glTF Y up), UVs (glTF) and Blender-space face normals"""
+    raw = open(T003_GLB, "rb").read()
+    assert hashlib.sha256(raw).hexdigest() == T003_SHA, "tent_t003.glb is not the delivered T003"
+    clen = struct.unpack_from("<I", raw, 12)[0]
+    gj = json.loads(raw[20:20 + clen])
+    binc = raw[20 + clen + 8:]
+    ct = {5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+    nc = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}
+
+    def acc(i):
+        a = gj["accessors"][i]
+        bv = gj["bufferViews"][a["bufferView"]]
+        dt = np.dtype(ct[a["componentType"]])
+        k = nc[a["type"]]
+        assert bv.get("byteStride", 0) in (0, k * dt.itemsize)
+        return np.frombuffer(binc, dtype=dt, count=a["count"] * k,
+                             offset=bv.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(a["count"], k)
+    out = {}
+    for node in gj["nodes"]:
+        if "mesh" not in node:
+            continue
+        part = node["name"].rsplit("_", 1)[1]
+        pos, uv = [], []
+        for p in gj["meshes"][node["mesh"]]["primitives"]:
+            idx = acc(p["indices"]).ravel()
+            pos.append(acc(p["attributes"]["POSITION"])[idx].reshape(-1, 3, 3))
+            uv.append(acc(p["attributes"]["TEXCOORD_0"])[idx].reshape(-1, 3, 2))
+        pos, uv = np.concatenate(pos), np.concatenate(uv)
+        g = pos.astype(np.float64)
+        n = np.cross(g[:, 1] - g[:, 0], g[:, 2] - g[:, 0])
+        out[part] = (pos, uv, np.stack([n[:, 0], -n[:, 2], n[:, 1]], 1))
+    return out
+
+
+def transfer_t003_uvs(o, pos, uv, nrm):
+    """each polygon's Paint UVs from the T003 triangles that use only its vertices and face its way"""
+    me = o.data
+    co = np.array([v.co for v in me.vertices], dtype=np.float32)
+    key = [np.array([c[0], c[2], -c[1]], dtype=np.float32).tobytes() for c in co]
+    tri_of = {}
+    tkeys = [[pos[t, j].tobytes() for j in range(3)] for t in range(len(pos))]
+    for t, ks in enumerate(tkeys):
+        for k in ks:
+            tri_of.setdefault(k, []).append(t)
+    uvd = me.uv_layers["Paint"].data
+    for p in me.polygons:
+        kp = {key[v] for v in p.vertices}
+        tris = [t for t in tri_of.get(key[p.vertices[0]], []) if all(k in kp for k in tkeys[t]) and
+                float(np.dot(nrm[t], p.normal)) > 0]
+        assert tris, "no T003 triangle for %s polygon %d" % (o.name, p.index)
+        for li, v in zip(p.loop_indices, p.vertices):
+            found = {tuple(uv[t, j].tolist()) for t in tris for j in range(3) if tkeys[t][j] == key[v]}
+            assert len(found) == 1, "ambiguous T003 UV on %s polygon %d" % (o.name, p.index)
+            u, w = found.pop()
+            uvd[li].uv = (u, 1.0 - w)
+
+
+T3C = t003_corners()
+for o in objs[:2]:                                                   # Canvas, Poles
+    transfer_t003_uvs(o, *T3C[o.name.rsplit("_", 1)[1]])
+
+vine_ob = objs[2]
 bpy.ops.object.select_all(action="DESELECT")
-for o in objs:
-    o.select_set(True)
-bpy.context.view_layer.objects.active = objs[0]
+vine_ob.select_set(True)
+bpy.context.view_layer.objects.active = vine_ob
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.uv.select_all(action="SELECT")
 bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.0, area_weight=0.0, correct_aspect=True,
                          scale_to_bounds=False)
-bpy.ops.uv.select_all(action="SELECT")                   # pack every island (pack_islands moves selected UVs only)
-bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
 bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def coverage(objects, n):
+    """texels whose centres fall inside faces of the objects (Paint UVs)"""
+    cov = np.zeros((n, n), dtype=bool)
+    for o in objects:
+        uvd = o.data.uv_layers["Paint"].data
+        for p in o.data.polygons:
+            uv = [uvd[li].uv * n for li in p.loop_indices]
+            for t in range(1, len(uv) - 1):
+                a, b, c = uv[0], uv[t], uv[t + 1]
+                x0, x1 = max(0, int(min(a.x, b.x, c.x))), min(n - 1, int(max(a.x, b.x, c.x)) + 1)
+                y0, y1 = max(0, int(min(a.y, b.y, c.y))), min(n - 1, int(max(a.y, b.y, c.y)) + 1)
+                d = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y)
+                if abs(d) < 1e-12:
+                    continue
+                X, Y = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+                l1 = ((b.y - c.y) * (X - c.x) + (c.x - b.x) * (Y - c.y)) / d
+                l2 = ((c.y - a.y) * (X - c.x) + (a.x - c.x) * (Y - c.y)) / d
+                cov[y0:y1 + 1, x0:x1 + 1] |= (l1 >= 0) & (l2 >= 0) & (l1 + l2 <= 1)
+    return cov
+
+
+def pack_vine(o):
+    """vine islands, largest first, each at the first free place (row by row from v = 0) on a CELL-texel grid,
+    upright or turned 90 degrees, VINE_GAP texels apart and FREE_CLEAR texels from canvas and pole texels. An island
+    longer than PIECE texels (the long stem strips) is cut into PIECE-texel squares by its faces' UV centres first,
+    so it fits the free bands; the cuts are seams on the plain green stem."""
+    m = ATLAS // CELL
+    occ = coverage(objs[:2], ATLAS).reshape(m, CELL, m, CELL).any(axis=(1, 3))
+    r = -(-FREE_CLEAR // CELL) + 1                                    # cells: at least FREE_CLEAR texels
+    for ax in (0, 1):                                                 # square dilation, one axis at a time
+        occ2 = occ.copy()
+        for k in range(1, r + 1):
+            if ax == 0:
+                occ2[k:, :] |= occ[:-k, :]
+                occ2[:-k, :] |= occ[k:, :]
+            else:
+                occ2[:, k:] |= occ[:, :-k]
+                occ2[:, :-k] |= occ[:, k:]
+        occ = occ2
+    occ[0, :] = occ[-1, :] = occ[:, 0] = occ[:, -1] = True             # keep off the atlas edge
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    uvl = bm.loops.layers.uv["Paint"]
+    parent = list(range(len(bm.faces)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for e in bm.edges:
+        ls = list(e.link_loops)
+        if len(ls) != 2:
+            continue
+        l1, l2 = ls
+        a1, b1 = l1[uvl].uv, l1.link_loop_next[uvl].uv
+        a2, b2 = (l2[uvl].uv, l2.link_loop_next[uvl].uv) if l2.vert == l1.vert else (l2.link_loop_next[uvl].uv, l2[uvl].uv)
+        if (a1 - a2).length < 1e-6 and (b1 - b2).length < 1e-6:
+            parent[find(l1.face.index)] = find(l2.face.index)
+    isl = {}
+    for f in bm.faces:
+        isl.setdefault(find(f.index), []).append(f)
+    a3 = sum(f.calc_area() for f in bm.faces)
+    auv = 0.0
+    for f in bm.faces:
+        uv = [l[uvl].uv for l in f.loops]
+        auv += sum(abs((uv[t].x - uv[0].x) * (uv[t + 1].y - uv[0].y) - (uv[t + 1].x - uv[0].x) * (uv[t].y - uv[0].y))
+                   for t in range(1, len(uv) - 1)) / 2
+    s = VINE_DENSITY / (ATLAS * math.sqrt(auv / a3)) * ATLAS          # UV units to texels at the target density
+    def aligned(ls):
+        """texel coordinates of the loops' UVs, turned (not mirrored) so the piece's long axis runs along u, from 0"""
+        P = np.array([tuple(l[uvl].uv) for l in ls]) * s
+        c = P.mean(0)
+        ax = np.linalg.eigh(np.cov((P - c).T) + 1e-12 * np.eye(2))[1][:, 1]
+        Q = (P - c) @ np.array([[ax[0], -ax[1]], [ax[1], ax[0]]])
+        return Q - Q.min(0)
+    pieces = []
+    for faces in isl.values():
+        ls = [l for f in faces for l in f.loops]
+        Q = aligned(ls)
+        if Q.max() <= PIECE:
+            pieces.append(faces)
+            continue
+        cut, k = {}, 0
+        for f in faces:
+            n_ = len(f.loops)
+            cut.setdefault(int(Q[k:k + n_, 0].mean() // PIECE), []).append(f)
+            k += n_
+        pieces += [cut[j] for j in sorted(cut)]
+    items = []
+    for faces in pieces:
+        ls = [l for f in faces for l in f.loops]
+        Q = aligned(ls)
+        w, h = Q.max(0)
+        items.append((max(w, h), w * h, w, h, ls, Q))
+    items.sort(key=lambda it: (-it[0], -it[1]))
+    if os.environ.get("T004_ATLAS_DEBUG"):
+        print("ATLAS_DEBUG free_cells", int((~occ).sum()), "of", m * m, "s", round(s, 2), "uv_area_texels", round(auv * s * s),
+              "bbox_area_cells", sum(-(-int(math.ceil(it[2] + VINE_GAP)) // CELL) * -(-int(math.ceil(it[3] + VINE_GAP)) // CELL) for it in items),
+              "top", [(round(it[2]), round(it[3])) for it in items[:12]])
+    for n_placed, (big, _, w, h, ls, Q) in enumerate(items):
+        best = None
+        sat = np.zeros((m + 1, m + 1), dtype=np.int32)
+        sat[1:, 1:] = occ.astype(np.int32).cumsum(0).cumsum(1)
+        for rot in (False, True):
+            ww, hh = (h, w) if rot else (w, h)
+            cw, ch = -(-int(math.ceil(ww + VINE_GAP)) // CELL), -(-int(math.ceil(hh + VINE_GAP)) // CELL)
+            box = sat[ch:, cw:] - sat[:-ch, cw:] - sat[ch:, :-cw] + sat[:-ch, :-cw]
+            free = np.argwhere(box == 0)
+            if len(free) and (best is None or tuple(free[0]) < best[0]):
+                best = (tuple(free[0]), rot, cw, ch)
+        if best is None:
+            raise SystemExit("vine piece %.0f x %.0f texels does not fit the free atlas space (%d of %d placed)"
+                             % (w, h, n_placed, len(items)))
+        (cy, cx), rot, cw, ch = best
+        occ[cy:cy + ch, cx:cx + cw] = True
+        ox, oy = cx * CELL + VINE_GAP / 2, cy * CELL + VINE_GAP / 2
+        for l, (x, y) in zip(ls, Q):
+            if rot:
+                x, y = h - y, x                                        # turn 90 degrees, keep in the box
+            l[uvl].uv = ((ox + x) / ATLAS, (oy + y) / ATLAS)
+    bm.to_mesh(o.data)
+    bm.free()
+    return {"islands": len(isl), "pieces": len(items), "texels_per_m_2048": VINE_DENSITY, "free_clear_texels": FREE_CLEAR,
+            "gap_texels": VINE_GAP, "free_cells_left_share": round(float(1 - occ.mean()), 4)}
+
+
+ATLAS_INFO = {"canvas_and_pole_uvs": "T003's, from tent_t003.glb sha256 " + T003_SHA, "vine": pack_vine(vine_ob)}
+print("ATLAS", ATLAS_INFO)
+bpy.ops.object.select_all(action="DESELECT")             # the bakes below take every part, as T003 left them selected
+for o in objs:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = objs[0]
 
 
 def uv_overlap_px(objects, n=1024):
@@ -1337,7 +1548,7 @@ info = {"version": "T004", "seed": SEED,
         "review_size_m": "REVIEW mesh; exact bounds above, no collider implied",
         "ridge_z": round(RIDGE_Z, 4), "cross_z": CROSS_Z, "foot_x": FOOT_X, "hem_x": HEM_X,
         "paint_atlas_cross_part_overlap_px_1024": UV_OVERLAP,
-        "vine": VINE_STATS, "paint": paint_info, "paint_dims": {k: (list(v) if isinstance(v, tuple) else v) for k, v in DIMS.items()}}
+        "vine": VINE_STATS, "atlas": ATLAS_INFO, "paint": paint_info, "paint_dims": {k: (list(v) if isinstance(v, tuple) else v) for k, v in DIMS.items()}}
 # T004 keeps T003's bounds: the vine may only change inside them (T003 x -1.0731..1.1501, y -1.1135..1.1121, z 0..1.5571)
 T003_MIN, T003_MAX = (-1.0731, -1.1135, 0.0), (1.1501, 1.1121, 1.5571)
 assert all(mn[i] >= T003_MIN[i] - 1e-4 and mx[i] <= T003_MAX[i] + 1e-4 for i in range(3)), ("outside T003 bounds", mn, mx)
