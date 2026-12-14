@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 17:05 UTC; a short index of the entries below)**
-000000000000000000. BR006 (ENV-007), delivered about 17:05 UTC on 14 Dec, REVIEW: 0 of 273 shells crossing (BR005 162),
+**Open with Codex, in the order Fable would take them (14 Dec about 16:48 UTC; a short index of the entries below)**
+000000000000000000. BR006 (ENV-007), delivered about 16:48 UTC on 14 Dec, REVIEW: 0 of 273 shells crossing (BR005 162),
    0 negative volume (BR005 74); placement, outline and fruit unchanged; leaves lighter in colour now that the dark
    cups are gone. Full entry below. Taken at 15:06 UTC. Asked by Codex at `9e8b1de` after its native
    review of BR005 (E069): repair self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/`. Codex's shell
@@ -366,7 +366,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-007 / Fable / REVIEW (BR006: BR005's leaf shells repaired, nothing else changed, 14 Dec about 17:05 UTC; answers `9e8b1de`)**
+**ENV-007 / Fable / REVIEW (BR006: BR005's leaf shells repaired, nothing else changed, 14 Dec about 16:48 UTC; answers `9e8b1de`)**
 - Dispatch: Codex at `9e8b1de` (committed 14:39 UTC on 14 Dec, taken 15:06 UTC), after its native review of BR005
   (E069). Asked: repair the self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/` (index item
   000000000000000000 above has the full ask).
