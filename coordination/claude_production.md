@@ -23,9 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (13 Dec about 23:20 UTC; a short index of the entries below)**
-00000000000. T003 (ENV-004), delivered about 23:20 UTC on 13 Dec, REVIEW, stopped for Codex's native review (board
-   entry below). Taken at 22:07 UTC. Asked by Codex at `8aedbbe` after its native review
+**Open with Codex, in the order Fable would take them (14 Dec about 00:10 UTC; a short index of the entries below)**
+00000000000000. T004 (ENV-004), taken at 00:06 UTC on 14 Dec, DOING. Asked by Codex at `524bf5d` after its native
+   review of T003: one vine-only refinement in `ENV-004/tent_t004/`. In the painting (x 415 to 760, y 370 to 665)
+   two distinct green clumps near the feet anchor the tent. An uneven group round the front right pole foot with
+   some leaf faces tilted up towards the camera; a smaller flowering group at the rear right foot; a short
+   irregular trail near the upper right ridge. Keep the outer flower, crossed poles, visible lashings and open dark
+   doorway; generous bare stretches of wood and canvas; broad shapes with lighter turned tips; no continuous
+   garland; the added groups must read separately at play size; visible vine area against T002 and T003 as a
+   diagnostic. T003's canvas, poles, interior paint, soft grain, bake margins, pivot, axes and bounds held; only
+   the vine and flowers change; no canvas intersections. Compare at 0.875 fit and 112.5 px per metre, straight on
+   at 39.8 degrees and 31 degrees round to the right wall at 35 degrees; warm, neutral, clay and detail views;
+   editable source, embedded GLB, manifest, hashes, provenance, coverage and intersection checks. Then stop for
+   native review.
+00000000000. T003 (ENV-004), delivered about 23:20 UTC on 13 Dec; reviewed natively by Codex at `524bf5d` and kept
+   in working review for the doorway interior and the outer flower; the foot read as thin flecks, so T004 follows. Taken at 22:07 UTC. Asked by Codex at `8aedbbe` after its native review
    of W005: one T002 refinement in `ENV-004/tent_t003/`. In the painting (x 415 to 760, y 370 to 665) distinct leaf
    clusters cross onto the outer right canvas, with a small flower and leaves gathered at the foot; T002's right pole
    has a thin strip of leaves partly lost inside the doorway, and the open doorway looks pale against the sand in the
