@@ -18,10 +18,15 @@ BR002's leaf, twig, core, group domes, palette, materials and bake are kept. Wha
             a berry's skin, a twig 3 mm.
   Domes:    leaves near the junction of two domes sit up to 8 mm deeper and lie a little flatter, so a shallow
             crease forms between the main dome and the two front domes; the paint darkens that crease (a position term, no light
-            direction) and the shade between sprays a little more.
+            direction) and the gaps between sprays (short AO only). The open-face lift follows the large AO linearly at
+            80 % (BR002 big^1.5 at 70 %), so outward leaves on the denser bush stay as light as BR002's.
+  Core:     a cover pass ray-tests the hidden core from the two review cameras (front 39.8 degrees down; 31 degrees
+            right, 35 down) and adds a single leaf over each exposed patch, under a triangle cap of 53,500, without
+            covering any berry from either camera.
   Fruit:    per-berry colour variation (value +-7 %, a gentle shift between a lighter and a deeper blue) and a broader
-            bloom lift on up-facing skin; roughness 0.50 to 0.40 for a brighter but still broad highlight from the
-            light itself. Dark lower fruit kept; no painted highlight, dot or glint.
+            bloom lift on up-facing skin; roughness 0.50 to 0.35 for a brighter but still broad highlight from the
+            light itself; base colour x 0.86, because the higher berries catch more light and the blue mid tones
+            should stay at BR002's. Dark lower fruit kept; no painted highlight, dot or glint.
   Base:     a low spray whose leaf tip would hang more than 6 cm below its base near the ground is re-aimed (BR002's
             stray spray at the front right).
 
@@ -1097,14 +1102,18 @@ lf = lf * (1 - 0.10 * wm) + lin("7FA431") * 0.10 * wm
 RHO = np.stack([np.linalg.norm((P - np.array(g["c"], np.float32)) / np.array(g["r"], np.float32), axis=1) for g in GROUPS], 1)
 RHO.sort(axis=1)
 valley = (sstep(0.18, 0.0, RHO[:, 1] - RHO[:, 0]) * sstep(1.45, 1.0, RHO[:, 0])).reshape(PAINT, PAINT)[..., None]
-open_ = (np.clip(0.35 + 0.9 * up + 0.25 * side, 0, 1) * big ** 1.5 * cav)[..., None] * (1 - 0.5 * valley)
-lf = lf * (1 - 0.70 * open_) + LLIT * 0.70 * open_
+# BR003: the open-face lift follows the large AO linearly (BR002 big^1.5) at 80 % (BR002 70 %), so outward leaves on
+# the denser BR003 bush stay as light as BR002's while the gaps go deeper
+open_ = (np.clip(0.35 + 0.9 * up + 0.25 * side, 0, 1) * big * cav)[..., None] * (1 - 0.5 * valley)
+lf = lf * (1 - 0.80 * open_) + LLIT * 0.80 * open_
 rim = (convex * big * cav)[..., None]
 lf = lf * (1 - 0.25 * rim) + LRIM * 0.25 * rim
 lf = lf * (1 - 0.30 * down[..., None])
 deep = (1 - cav[..., None] ** 1.25 * big[..., None] ** 0.8)         # BR003: a little deeper between sprays (BR002 cav^1)
-lf = lf * (1 - 0.68 * deep) + LDEEP * 0.68 * deep
+lf = lf * (1 - 0.58 * deep) + LDEEP * 0.58 * deep                   # BR003 58 % (BR002 68 %), with the gap term below
 lf = lf * (1 - 0.40 * valley) + LDEEP * 0.40 * valley
+gapd = sstep(0.25, 0.60, 1 - cav)[..., None]                         # BR003: the gaps between sprays (short AO only)
+lf = lf * (1 - 0.35 * gapd) + LDEEP * 0.35 * gapd
 # berries: blue with a restrained bloom (a little grey-blue over all, a broad soft lift on top), deep blue round the
 # calyx and where they sit in the leaves; no specular highlight painted
 FMID, FBLOOM, FTOP, FDEEP = lin("3A5FC4"), lin("7086BC"), lin("93ACE6"), lin("16245E")
@@ -1122,7 +1131,8 @@ top = (sstep(0.10, 0.85, up) * big)[..., None]                    # BR003: broad
 fr = fr * (1 - 0.40 * top) + FTOP * 0.40 * top
 fd = (1 - cav[..., None]) ** 0.8
 fr = fr * (1 - 0.75 * fd) + FDEEP * 0.75 * fd
-fr = fr * (0.72 + 0.28 * big[..., None])
+fr = fr * (0.72 + 0.28 * big[..., None]) * 0.86                    # BR003: berries sit higher and catch more light;
+                                                                    # x 0.86 keeps the blue mid tones at BR002's
 # stems: warm brown bark, darker where they enter the bush
 SB, SD = lin("6E4628"), lin("33200F")
 sd = (1 - cav[..., None] * big[..., None])
@@ -1136,7 +1146,7 @@ img_p.update()
 img_p.pack()
 img_n.pack()
 
-PBR = {"stem": (0.90, 0.15, 0.0), "leaf": (0.72, 0.25, 0.0), "fruit": (0.40, 0.30, 0.0)}   # roughness, specular, metallic (BR003 fruit 0.50 to 0.40)
+PBR = {"stem": (0.90, 0.15, 0.0), "leaf": (0.72, 0.25, 0.0), "fruit": (0.35, 0.30, 0.0)}   # roughness, specular, metallic (BR003 fruit 0.50 to 0.35)
 for key, m in MAT.items():
     nt = m.node_tree
     for n in list(nt.nodes):
