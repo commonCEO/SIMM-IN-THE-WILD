@@ -1,0 +1,62 @@
+{
+ "asset": "understory_us001.glb",
+ "sha256": "029ccbea448107247f63af4cf02fae5cf83fb0df01f910f4e0a63cb1723bdea1",
+ "bytes": 2752304,
+ "images": {
+  "understory_us001_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of the one material, all three pieces"
+  }
+ },
+ "materials": {
+  "us001_understory": {
+   "parts": [
+    "US001_Bank",
+    "US001_Fan",
+    "US001_Skirt"
+   ],
+   "opaque": true,
+   "baseColorTexture": "understory_us001_albedo",
+   "normalTexture": "none (smooth vertex normals only)",
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "specular_blender": 0.18,
+   "source_srgb": {
+    "deep": "#3A5530",
+    "cool": "#4A683E",
+    "shade": "#56632A",
+    "mid": "#85892E",
+    "lit": "#ADAC3E",
+    "tip": "#C4C855",
+    "leaf_green_variation": "#7A8C34",
+    "exposed_body_top": "#5E6E2C"
+   },
+   "paint": "Bodies: deep cool green (deep), lifted towards a mix of cool and #5E6E2C where the body looks up into the open (object normal up x long AO x short AO), so a body showing between leaves reads as shaded leaf mass and not as a hole. Leaves: warm olive (mid), each leaf x 0.86 to 1.14 in value and up to 35 % towards a greener olive #7A8C34 (per-leaf draw); a broad soft noise (3 per metre) takes up to 8 % off; the first 45 % of each leaf up to 30 % towards shade; open faces that look up and sit outside (object normal up, long AO, short AO) up to 55 % towards lit; yellow-green tips (tip) on about a quarter of the leaves and half the blades, over the last 35 % of the leaf, only where open; faces that look down up to 30 % towards shade. Then soft local depth: where the short and long AO are low, up to 50 % towards a mix of cool and deep. Floor: no texel darker than 0.92 x deep (no near black). No light direction or cast shadow is painted."
+  }
+ },
+ "glb_pbr": {
+  "us001_understory": {
+   "baseColorTexture": {
+    "index": 0
+   },
+   "metallicFactor": 0,
+   "roughnessFactor": 0.88
+  }
+ },
+ "note_specular": "The exporter writes KHR_materials_specular from Blender's Specular input; Godot's glTF importer may not read that extension. Roughness 0.88 keeps the look matte either way.",
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over the three pieces (smart UV project 66 degrees, islands averaged and packed with margin 0.004), baked with the pieces moved 3 m apart along x so no piece shades another: Cycles AO 0.03 m and 0.25 m (96 samples each), object-space normal, a per-vertex record (place along the leaf, per-leaf draw, kind) and object position; margin 0 and a 10-texel numpy dilation over texels no face covers; composed in numpy and stored as sRGB bytes",
+ "paint_coverage": 0.1729,
+ "uv_overlap_px_1024": 0,
+ "emissive": "none",
+ "alpha": "none (opaque)",
+ "glb_material_names": [
+  "us001_understory"
+ ],
+ "glb_image_names": [
+  "understory_us001_albedo"
+ ]
+}

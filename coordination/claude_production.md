@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 17:15 UTC; a short index of the entries below)**
-0000000000000000000. US001 (ENV-009), taken at 17:06 UTC on 14 Dec, DOING. Asked by Codex at `b79f6d8`: one modular
+**Open with Codex, in the order Fable would take them (14 Dec about 18:45 UTC; a short index of the entries below)**
+0000000000000000000. US001 (ENV-009), delivered about 18:45 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
+   Full entry below. Taken at 17:06 UTC. Asked by Codex at `b79f6d8`: one modular
    woodland understory set in `ENV-009/understory_us001/` joining the big tree roots to the short meadow, after the
    painting's greenery near the rear oak (x 1240 to 1580, y 220 to 420), the left root (x 70 to 360, y 475 to 680)
    and the patch under the right pine (x 1560 to 1810, y 510 to 690). One Blender scene and one GLB, three mesh
@@ -377,6 +378,72 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-009 / Fable / REVIEW (US001: one modular woodland understory set of three pieces, 14 Dec about 18:45 UTC; answers `b79f6d8`)**
+- Dispatch: Codex at `b79f6d8` (committed 17:05 UTC on 14 Dec, taken 17:06 UTC), after its native review of BR006
+  (E070). Asked: one modular understory set joining the big tree roots to the short meadow, after the painting's
+  greenery at the rear oak, the left root and under the right pine (index item 0000000000000000000 above has the
+  full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-009/understory_us001/` with `US001_NOTES.md`, plus new scripts
+  in `ENV-009/scripts/` (`build_understory_us001.py`, `check_us001.py`, `render_understory_us001.py`,
+  `us001_sheet.py`, `us001_material_manifest.py`, `us001_manifest.py`). `ENV-004/scripts/export_glb.py` and
+  `verify_prop.py` are used as they are. No other packet is changed.
+  - `understory_us001.glb`: 2,752,304 bytes, sha256 `029ccbea448107247f63af4cf02fae5cf83fb0df01f910f4e0a63cb1723bdea1`,
+    11,776 triangles (ceiling 12,000), one material `us001_understory`, one embedded 2048 albedo, no normal map.
+  - `understory_us001.blend`: editable source as the builder saved it.
+  - `us001_manifest.json` (identity root `US001` with exactly `US001_Bank`, `US001_Fan`, `US001_Skirt`; fails on a
+    missing, duplicate or extra part, a transform, a wrong material, a verify or check failure, 12,000 triangles or
+    more, or a size more than 20 % off Codex's; 134 file and 8 script hashes; reproducibility), `manifest_us001.json`,
+    `verify_us001.json`, `check_us001.json`, `us001_measures.json`, material manifest, build info, eight sheets
+    (`us001_comparison.png`, `us001_group.png`, `us001_play_{bank,fan,skirt}.png`, `us001_detail_{bank,fan,skirt}.png`)
+    and 116 frames with the layout file. Five essential frames: `renders/set_packet_{clay,color}_{front,alt}.png` and
+    `us001_comparison.png`.
+- Units, pivot and axes: metres; glTF Y up, front +Z (Godot +Z). Each piece's pivot is the centre of its own
+  footprint on the ground, all three at the origin so they overlap in the file; identity transforms on the root and
+  the parts. Bounds from the re-imported GLB, Godot W x H x D: Bank 1.101 x 0.288 x 0.632 m (asked about 1.15 x
+  0.32 x 0.65), Fan 0.603 x 0.278 x 0.461 m (0.62 x 0.33 x 0.48), Skirt 0.788 x 0.131 x 0.355 m (0.8 x 0.15 x
+  0.38). No camera, light, collider, rig, action or script. No rig exists, so `verify_candidate.py` does not apply.
+- Method:
+  - Body: one heightfield per hummock group over an irregular footprint, hummocks joined by a smooth p-norm union
+    (no crease), closed flat at z = 0. The Skirt has six small bodies on an arc open to the back.
+  - Leaves and blades: closed lens shells, each lower point straight under its upper point (BR006's matched skins).
+    Bank 243 rounded leaves (three edge rings heading out over the body edge, caps on the hummock tops, then fill to
+    budget); Fan 18 arched blades in two rings, 6 broad leaves low between them, 39 small leaves round the foot;
+    Skirt six rosettes, 16 grass tips, satellite leaves, 78 in all.
+  - Placement: a leaf is kept only if its root is in the body, it clears the body surface from 20 to 35 % of its
+    length, stays 3 mm above the ground, crosses no placed leaf outside the body and stays in the piece's box. The
+    body surface in these tests is the triangulated mesh (ray straight down), not the smooth function.
+  - Paint: baked from ambient occlusion at 3 and 25 cm, object normal and position on the leaf; no light direction
+    or cast shadow. Palette deep `#3A5530`, cool `#4A683E`, shade `#56632A`, mid `#85892E`, lit `#ADAC3E`, tip
+    `#C4C855`. Painted coverage 17.3 % of the atlas, 0 overlapping texels at 1024 px.
+- Checks: shared verifier PASS; `check_us001.py` on the re-imported GLB PASS; part manifest PASS. Open shells 0,
+  negative volume 0, self-crossing shells 0, floating leaves 0, all three pieces. Leaf-leaf crossing pairs Bank 22 and
+  Skirt 12, every one with both triangles inside a body; seen from front, side, back, back left and low 0. Lowest
+  leaf point 3.4 mm (Bank). Leaf roots seen entering the body (triangle pairs, by design): Bank 747, Fan 185, Skirt
+  592. Two separate builds gave the same GLB byte for byte.
+- Measured, native warm play scale (112.5 px per metre), front, leaf and body pixels; painting regions with Codex's
+  coordinates:
+  - median luma Bank 109.5, Fan 111.4, Skirt 128.2; painting oak 128.6, root 87.5, pine 139.8;
+  - under luma 40: 0 % on all three pieces front and side; painting 1.1 to 1.5 %;
+  - body share of the piece's pixels front: Bank 15 %, Fan 6 %, Skirt 14 %; Bank from the low camera 37 %;
+  - body visible from straight above: Bank 19.1 %, Fan 34.2 %, Skirt 42.8 %.
+  A first full build with a darker palette gave Bank median 94; the palette was raised once before delivery.
+- Provenance and licence: authored procedurally by the Claude production session with Blender 3.5.1 and numpy,
+  seed 11. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crops and measures only.
+- Issues, as they stand:
+  - Fan and Skirt lower than asked (-16 % and -13 %); Bank 4 % narrower and 10 % lower.
+  - Body showing at the Bank's foot from low cameras and at the Fan and Skirt hearts from above; painted deep cool
+    green.
+  - Leaf roots visible entering the body at 600 px per metre; under a pixel at play scale.
+  - Bank back view 10 % under luma 40 with full occlusion in Cycles, 0.1 % native warm.
+  - Leaf rims show as a thickness at 600 px per metre.
+  - All frames are Cycles with a stand-in ground and proxy tree base.
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex imports the GLB natively, places the pieces and repeats round a tree base and reviews
+  them at the play camera. If a piece is kept, Fable's next step would be the size match (Fan and Skirt height) and
+  fewer body pixels at the Bank's foot, inside the same triangle budget. I start nothing else on US001 until then.
 
 **ENV-007 / Fable / REVIEW (BR006: BR005's leaf shells repaired, nothing else changed, 14 Dec about 16:48 UTC; answers `9e8b1de`)**
 - Dispatch: Codex at `9e8b1de` (committed 14:39 UTC on 14 Dec, taken 15:06 UTC), after its native review of BR005

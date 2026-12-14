@@ -1,0 +1,130 @@
+{
+ "version": "US001",
+ "seed": 11,
+ "pieces": {
+  "US001_Bank": {
+   "placement": {
+    "tried": 1791,
+    "kept": 243,
+    "refused_ground": 111,
+    "refused_body": 305,
+    "refused_base": 0,
+    "refused_box": 0,
+    "refused_leaf": 1132,
+    "hidden_crossings_kept": 22
+   },
+   "leaves_by_kind": {
+    "leaf": 243
+   },
+   "bodies": 1,
+   "body_tris": 560,
+   "tris": 6392,
+   "size_m": [
+    1.101,
+    0.6316,
+    0.2879
+   ],
+   "pivot_shift_m": [
+    -0.0041,
+    0.0005,
+    -0.0
+   ]
+  },
+  "US001_Fan": {
+   "placement": {
+    "tried": 917,
+    "kept": 63,
+    "refused_ground": 11,
+    "refused_body": 0,
+    "refused_base": 0,
+    "refused_box": 16,
+    "refused_leaf": 827,
+    "hidden_crossings_kept": 0
+   },
+   "leaves_by_kind": {
+    "blade": 18,
+    "broad": 6,
+    "leaf": 39
+   },
+   "bodies": 1,
+   "body_tris": 160,
+   "tris": 2488,
+   "size_m": [
+    0.6025,
+    0.4613,
+    0.2781
+   ],
+   "pivot_shift_m": [
+    -0.0087,
+    0.0007,
+    -0.0
+   ]
+  },
+  "US001_Skirt": {
+   "placement": {
+    "tried": 196,
+    "kept": 78,
+    "refused_ground": 0,
+    "refused_body": 5,
+    "refused_base": 0,
+    "refused_box": 46,
+    "refused_leaf": 67,
+    "hidden_crossings_kept": 12
+   },
+   "leaves_by_kind": {
+    "leaf": 62,
+    "blade": 16
+   },
+   "bodies": 6,
+   "body_tris": 768,
+   "tris": 2896,
+   "size_m": [
+    0.7884,
+    0.3552,
+    0.1308
+   ],
+   "pivot_shift_m": [
+    -0.0036,
+    0.0055,
+    -0.0
+   ]
+  }
+ },
+ "total_tris": 11776,
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.1729,
+ "uv_overlap_px_1024": 0,
+ "palette_srgb": {
+  "deep": "3A5530",
+  "cool": "4A683E",
+  "shade": "56632A",
+  "mid": "85892E",
+  "lit": "ADAC3E",
+  "tip": "C4C855"
+ },
+ "roughness": 0.88,
+ "specular": 0.18,
+ "bake": {
+  "ao_small_m": 0.03,
+  "ao_large_m": 0.25,
+  "samples": 96,
+  "dilate_px": 10,
+  "pieces_apart_for_bake_m": {
+   "US001_Bank": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "US001_Fan": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "US001_Skirt": [
+    6.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

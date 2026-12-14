@@ -1,0 +1,5 @@
+{"root": "US001",
+ "parts": {"US001_Bank": "us001_understory", "US001_Fan": "us001_understory", "US001_Skirt": "us001_understory"},
+ "max_tris": 11999,
+ "target_bounds_m": [1.15, 0.65, 0.32],
+ "metallic_ok": []}
