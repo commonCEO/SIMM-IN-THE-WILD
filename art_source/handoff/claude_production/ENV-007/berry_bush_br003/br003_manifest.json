@@ -1,0 +1,333 @@
+{
+ "asset": "berry_bush_br003.glb",
+ "sha256": "0a390a28943f386c8eb18c5cc56a07c0fe49ab884652a714a984036b5b8b4a3b",
+ "bytes": 7460988,
+ "version": "BR003",
+ "answers": "Codex 41f4659, one BR002 refinement: berries in unequal bunches climbing the shoulders and upper front, deeper shade between the domes and sprays, a softer blue highlight, fewer intersections",
+ "root": "ENV007_BerryBush_BR003",
+ "parts": {
+  "ENV007_BerryBush_BR003_Stems": {
+   "materials": [
+    "bush_stem"
+   ],
+   "mesh": "bush_stems"
+  },
+  "ENV007_BerryBush_BR003_Foliage": {
+   "materials": [
+    "bush_leaf"
+   ],
+   "mesh": "bush_foliage"
+  },
+  "ENV007_BerryBush_BR003_Berries": {
+   "materials": [
+    "bush_berry"
+   ],
+   "mesh": "bush_berries"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "pivot at the centre of the footprint on the ground (BR002's); glTF Y up, front towards +Z (Godot +Z); Blender source Z up, front towards -Y; identity root and part transforms; metres",
+ "size_godot_m": {
+  "width_x": 0.7818,
+  "height_y": 0.639,
+  "depth_z": 0.6665,
+  "guide": [
+   0.8,
+   0.65,
+   0.7
+  ]
+ },
+ "triangles": 52655,
+ "reproducibility": {
+  "first_build_glb_sha256": "0a390a28943f386c8eb18c5cc56a07c0fe49ab884652a714a984036b5b8b4a3b",
+  "second_build_glb_sha256": "0a390a28943f386c8eb18c5cc56a07c0fe49ab884652a714a984036b5b8b4a3b",
+  "identical": true,
+  "builds": "two separate runs, Blender 3.5.1 with -t 1"
+ },
+ "rig": "none (a static prop): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; BR002's builder, leaf section, palette and materials with new berry placement, a core cover pass and paint changes; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "overlap_pairs": {
+   "Berries/Foliage": 0,
+   "Berries/Stems": 0,
+   "Foliage/Stems": 3669
+  },
+  "berries": 22,
+  "berry_crossings": {
+   "leaf": 0,
+   "stem": 0,
+   "core": 0
+  },
+  "leaf_gap_min_m": 0.0054,
+  "twig_gap_min_m": 0.0144
+ },
+ "files": {
+  "BR003_NOTES.md": {
+   "sha256": "11b8e8ea11f82717ed173643ed86587012db9329305d6ec823fddedcda42430a",
+   "bytes": 14543
+  },
+  "berry_bush_br003.blend": {
+   "sha256": "2b04c04096749192c4e58fef65f9dd499638d741c735e95a8d90ad0e65c1c822",
+   "bytes": 7363716
+  },
+  "berry_bush_br003.glb": {
+   "sha256": "0a390a28943f386c8eb18c5cc56a07c0fe49ab884652a714a984036b5b8b4a3b",
+   "bytes": 7460988
+  },
+  "berry_bush_br003_build_info.json": {
+   "sha256": "415671b1658aa7cc7ea341491ed2f7a2c95e2732114428b3399318894a67aa05",
+   "bytes": 7242
+  },
+  "berry_bush_br003_material_manifest.json": {
+   "sha256": "5849878f9e5677f1546e551efefee2650f38693fd6af92fa04af906f7fb31986",
+   "bytes": 4466
+  },
+  "br003_br002_matched.png": {
+   "sha256": "411366d7d2f7436b70d23db7492f76e9fe2290f133534abec6a2f74ed3bb19da",
+   "bytes": 3183130
+  },
+  "br003_compare.png": {
+   "sha256": "4e9fe5f717b030ab9b312dd4f8d2e5c82f94f76d12fed8373082a29d439e65e3",
+   "bytes": 1424444
+  },
+  "br003_detail.png": {
+   "sha256": "9133ca2f6c03af3ca6270b37cef4945b2ecbbec2fa8a9400616ff5b466b34129",
+   "bytes": 5223141
+  },
+  "br003_measures.json": {
+   "sha256": "e67ac939c1f6fc6286ce7af5d0119c4d09fded3fd65b32c4f5fea5b84188a2e7",
+   "bytes": 18145
+  },
+  "br003_play_scale.png": {
+   "sha256": "fe3b3540ed46b8d73e029c2b55d73163dfe9d0444c193779ca0117990243e4a4",
+   "bytes": 1173012
+  },
+  "check_br003.json": {
+   "sha256": "3cd81bf1927ddb6c5ddda3b0843a4092a97713d3062e485f74aa72effb522861",
+   "bytes": 18122
+  },
+  "manifest_br003.json": {
+   "sha256": "29d38c6c1ede2413edcec701f95430f6f5209e92d7014aaac2730d4741b5b0d6",
+   "bytes": 277
+  },
+  "overlaps_br003.json": {
+   "sha256": "352fdbdcbaf901530416ea6977d3c8262f03910c9637bcdfe7065048700acebf",
+   "bytes": 1890
+  },
+  "verify_br003.json": {
+   "sha256": "0f8f304862bfa0667e4d7089eef492a9fda33973595acccc28f795eabb56b499",
+   "bytes": 1840
+  },
+  "renders/br002_clay_front.png": {
+   "sha256": "c550ebd430aea171bd162a1c7d48e95085630df1b6abe7c29e0aa824c1eb3537",
+   "bytes": 32057
+  },
+  "renders/br002_clay_side.png": {
+   "sha256": "2ed5731590b042fa65861eb9737ee2367ef99624b28c0afbc9aa5c607b328b91",
+   "bytes": 32031
+  },
+  "renders/br002_mask_front.png": {
+   "sha256": "ce31d930d808b00a5402e40c94a24090f88517332d6e89ebf97226fe9d556da4",
+   "bytes": 13472
+  },
+  "renders/br002_mask_side.png": {
+   "sha256": "64cb031cadb1604717d4fff421f0998b237f62666375520c9ec9801b405a4390",
+   "bytes": 13630
+  },
+  "renders/br002_native_neutral_front.png": {
+   "sha256": "710c8f6fa22b2873acb6d62e66176839eef0694bdafdddbaa5614102368b0016",
+   "bytes": 30584
+  },
+  "renders/br002_native_neutral_side.png": {
+   "sha256": "6238613e6a100ed66aa1c2fc72ebd823251e5c1168c5aafc9bf9ad37f340c167",
+   "bytes": 30496
+  },
+  "renders/br002_native_warm_front.png": {
+   "sha256": "12838b8955e63b594c1a96ef35f6bb5d9334b03ecd2a5e4dfaf7aa86a807ab2e",
+   "bytes": 32834
+  },
+  "renders/br002_native_warm_side.png": {
+   "sha256": "0a31ddddc15ba8edaea8ce0cedc4a4b3a75354d10662ab760514d86d8b072f26",
+   "bytes": 32606
+  },
+  "renders/br002_neutral_front.png": {
+   "sha256": "340b3768621968a281d92fac8e5558a7cea6828470b304727157367c297432a7",
+   "bytes": 33337
+  },
+  "renders/br002_neutral_side.png": {
+   "sha256": "e9c2016c95de77e717e5ea6030bb2e5a29bf48a00be54ab774cbbd9b7542be36",
+   "bytes": 33233
+  },
+  "renders/br002_packet_clay_alt.png": {
+   "sha256": "ce70153d78e83455ac023bcbf8ece5362d7a3f6437801bf5c402c178df8679db",
+   "bytes": 736021
+  },
+  "renders/br002_packet_clay_front.png": {
+   "sha256": "c3098a35cb5dcdd2c962838e815d98692510a28a49c3e0ab8266d880c2a51afc",
+   "bytes": 776089
+  },
+  "renders/br002_packet_color_alt.png": {
+   "sha256": "6134c2869c626cef12dc647f0d96e00e703f067b194c2e76caefd4dd3027304e",
+   "bytes": 745197
+  },
+  "renders/br002_packet_color_front.png": {
+   "sha256": "4a03e3d34a3cd2ec809f49bd9aa281d94b293e306f8f3a1ac11da6dec7e45214",
+   "bytes": 789201
+  },
+  "renders/br002_warm_front.png": {
+   "sha256": "0805593accd7d0db6709615d7deebf554c58f7581aabb87630037d069c542b32",
+   "bytes": 33647
+  },
+  "renders/br002_warm_side.png": {
+   "sha256": "45a75b8e9ab646b2d617e22f2c28a602603afd37f60fff576fe7647c6d58a4af",
+   "bytes": 33683
+  },
+  "renders/br003_clay_front.png": {
+   "sha256": "c4e2b1678bf9491a65becd53fecd9c6fd713fb13c001e0cddcd12f8837bfa816",
+   "bytes": 31791
+  },
+  "renders/br003_clay_side.png": {
+   "sha256": "4ea27f0aa2a1174b27956fb28c29dafd8f76a4fe385e1031d8e732655256609e",
+   "bytes": 31909
+  },
+  "renders/br003_frame_layout.json": {
+   "sha256": "4b2a5b9b99c3275ca59314d712555e088b652788a62c5f9c95870b08878fb402",
+   "bytes": 8912
+  },
+  "renders/br003_mask_front.png": {
+   "sha256": "a852648d32a46896fc1bc0ca3e1f32a579fe8f1fb05ea4c5fa1b3d72116efe6a",
+   "bytes": 13355
+  },
+  "renders/br003_mask_side.png": {
+   "sha256": "b679eea5bdd181f0cd94c23ae150d077d1b118dc1c08bbf0802b1bfde57275ed",
+   "bytes": 13145
+  },
+  "renders/br003_native_neutral_front.png": {
+   "sha256": "9b5509ade38ddb3005af4580fe8a6e2588b8443c6532c2f4efbc574192076733",
+   "bytes": 30508
+  },
+  "renders/br003_native_neutral_side.png": {
+   "sha256": "cfec6ee040b030bb327429fc6e37d2f62d8b78ef18a031b2cd3d9c2cc5c1f626",
+   "bytes": 30418
+  },
+  "renders/br003_native_warm_front.png": {
+   "sha256": "a7553e2f6f21ea8236e9cab2b356db1d5da3ceaa3536aad5fb71b2f7e9a911fe",
+   "bytes": 32737
+  },
+  "renders/br003_native_warm_side.png": {
+   "sha256": "8ee21116eabba8f0f32c789cf10681fa1ed9666ce4f982cf7d97ab63e1062705",
+   "bytes": 32480
+  },
+  "renders/br003_neutral_front.png": {
+   "sha256": "0daf2422b21c954085c79f58a44e94e0d2c781564583786892793f7cd7d2e730",
+   "bytes": 33134
+  },
+  "renders/br003_neutral_side.png": {
+   "sha256": "9f0c98f22dab16f3b8215d52508d6fb89ed4ad097c813388daf0e59f6a0b0f63",
+   "bytes": 33130
+  },
+  "renders/br003_packet_clay_alt.png": {
+   "sha256": "8afc61eb08138d5208afdab306f274ac83631439370593edc85e08a6f5fb4d91",
+   "bytes": 735618
+  },
+  "renders/br003_packet_clay_front.png": {
+   "sha256": "062f278dcba2cf3606f52facf4a6207f06a84922726991ca566d3763a5488c1d",
+   "bytes": 773544
+  },
+  "renders/br003_packet_color_alt.png": {
+   "sha256": "50511a7d82c2c684fd042ab05b5785a357f6080ec6d9513abde83037f3d3bda3",
+   "bytes": 756069
+  },
+  "renders/br003_packet_color_front.png": {
+   "sha256": "c6cf308068dbe5b0f3ab354df891b4b1ac0ff819b9f1aae427f7b1b9fc48153b",
+   "bytes": 792404
+  },
+  "renders/br003_warm_front.png": {
+   "sha256": "f247fe6c4c8468959f575fb0e7d2a4985bdd5c0214e947ccf7f6054fe7992c74",
+   "bytes": 33602
+  },
+  "renders/br003_warm_side.png": {
+   "sha256": "8a007a28cfeb8781d6dc5b0a625e87a0cda0e276913f3dd22b956b6fa28831c8",
+   "bytes": 33627
+  },
+  "renders/detail_clay_front_br002.png": {
+   "sha256": "d6375b4c13af2082da1aa52cecbc27a76fb7fd7e607634c2501463876fb08738",
+   "bytes": 428575
+  },
+  "renders/detail_clay_front_br003.png": {
+   "sha256": "a692b226bc5df18e8f14afbc70d7590b6062814831cc5a081d9a1f2b449e9af2",
+   "bytes": 426546
+  },
+  "renders/detail_clay_side_br002.png": {
+   "sha256": "ce8d74f5aabfb05f40e879a0d2a59ef767f9c533e77f44d37ba6731f5bad7504",
+   "bytes": 426835
+  },
+  "renders/detail_clay_side_br003.png": {
+   "sha256": "2d0ebb108697484a59913f65dc2bf9756d495553578b5d5102dfd366c8bb93c7",
+   "bytes": 423892
+  },
+  "renders/detail_mask_front_br002.png": {
+   "sha256": "0d4a729a2e296fbee70b0e5ae2dfc70d2b05abe6ba697e97601ade6b0ee0e87b",
+   "bytes": 151694
+  },
+  "renders/detail_mask_front_br003.png": {
+   "sha256": "0a984febd0dfcff22bdbfbc1308f11d7295055f2c09b4287020a16804e054d00",
+   "bytes": 150633
+  },
+  "renders/detail_mask_side_br002.png": {
+   "sha256": "6af9164fbb170f90810052ab2ccb48c553e18a1b98beafefb881765a36382c7e",
+   "bytes": 150315
+  },
+  "renders/detail_mask_side_br003.png": {
+   "sha256": "6e8a4c7927901ffe5d26f74ab37cec33546964f2ba3f7013da7f3be2d0213fe1",
+   "bytes": 152086
+  },
+  "renders/detail_neutral_front_br002.png": {
+   "sha256": "685b7e62552a737b951b5e0bb206ce8952bd4570ab6e78ddafe589dfaf8c88dc",
+   "bytes": 439024
+  },
+  "renders/detail_neutral_front_br003.png": {
+   "sha256": "ce302c7a23b1b63e24c389eb4c261ef118590e9721a0ec5565fc36c67a75a362",
+   "bytes": 439393
+  },
+  "renders/detail_neutral_side_br002.png": {
+   "sha256": "4bcd3b6445d5f9ebc85d5b8bd7124eeb7b8ba6cbf8552025efba7671b3805391",
+   "bytes": 437971
+  },
+  "renders/detail_neutral_side_br003.png": {
+   "sha256": "c216415bce1ef5478e12c186fe557281b80989e77a8993de002f81383fc9b1bb",
+   "bytes": 437584
+  },
+  "renders/detail_warm_front_br002.png": {
+   "sha256": "06aff5c88ed43f7792cd4ba9e5a7e66a5ef529fc7dcd8785b08a2515a43c58e7",
+   "bytes": 434911
+  },
+  "renders/detail_warm_front_br003.png": {
+   "sha256": "32d5e8e74bbdc755f97b995d6928a78031efc23c2bae18e217baafa4b097a39c",
+   "bytes": 436214
+  },
+  "renders/detail_warm_side_br002.png": {
+   "sha256": "60ddcd2594d08a77bec5700f6024089c17f1deef92e45dac0e689aace440f3d0",
+   "bytes": 434523
+  },
+  "renders/detail_warm_side_br003.png": {
+   "sha256": "2e34bbdf504906a815fd9e739fdf6c55ce2f3ef98b82a20fb2d0230a49089153",
+   "bytes": 433828
+  }
+ },
+ "scripts": {
+  "build_berry_bush_br003.py": "783627b740a44e058c49e439b827e669dba2721ec684e93ff1c0b03d14680ad9",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_overlaps.py": "bec8a080c3ee5ad252713bb97c1e2ccfdf9929eb7753b7ec9c4cbb6bf2033a0c",
+  "check_br003.py": "b068e7e2eccffa4686618e7bdbc37b1783235b9ed9e4f085f3dd85888a21190e",
+  "render_bush_br003.py": "f3b193821abcf4c4adf8f9e2b4b3462eb048b59e03c2ac3c361e0aa5194b3b24",
+  "br003_sheet.py": "709197a598cf6a914c5f4dd4f46b16898aec8b76c3dfa321b1506476e3babe3e",
+  "br003_material_manifest.py": "ecdcaf809029521f16d66ea87eaa3b61fb8ab7e4fce94b42689c56f274478597",
+  "br003_manifest.py": "c53cca52f0f164d831a46a580b805f0778bd860b0064d557c658e0f1cd57dc7a"
+ },
+ "fails": [],
+ "pass": true
+}

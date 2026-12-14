@@ -26,7 +26,9 @@ Measures:
   core: pixels of the hidden inner core (mask ff0000).
   silhouette: intersection over union of the BR002 and BR003 silhouettes in the same frame.
   leaves: luma of leaf pixels (mask 00ff00 in the matching mask frame), 10th, 50th and 90th percentiles, and the share
-        under luma 60 (deep shade between sprays).
+        under luma 60 (deep shade between sprays). In the painting, leaf pixels are g > b + 40 and g >= 0.9 r inside
+        each bush's interior box (left x 380-540, y 690-860; right x 600-720, y 800-930), so that little grass is
+        counted.
 """
 import io, json, subprocess, sys
 import numpy as np
@@ -122,6 +124,14 @@ A = arr(ref)
 for tag, box in (("both", PAINT), ("left", PAINT_L), ("right", PAINT_R)):
     c = A[box[1]:box[3], box[0]:box[2]]
     meas["painting"][tag] = {"box_xyxy": list(box), **{f"blue_t{t}": blue(c, t) for t in (0, 10, 20)}}
+PAINT_LEAF = {"left": (380, 690, 540, 860), "right": (600, 800, 720, 930)}
+for tag, box in PAINT_LEAF.items():
+    c = A[box[1]:box[3], box[0]:box[2]]
+    m = (c[..., 1] > c[..., 2] + 40) & (c[..., 1] >= 0.9 * c[..., 0])
+    Y = luma(c)[m]
+    meas["painting"][tag]["leaves"] = {"box_xyxy": list(box), "pixels": int(m.sum()),
+                                       "p10": round(float(np.percentile(Y, 10)), 1), "p50": round(float(np.median(Y)), 1),
+                                       "p90": round(float(np.percentile(Y, 90)), 1), "share_under_60": round(float((Y < 60).mean()), 3)}
 for tag, (top, base) in PAINT_ROWS.items():
     box = PAINT_L if tag == "left" else PAINT_R
     c = A[top:base, box[0]:box[2]]

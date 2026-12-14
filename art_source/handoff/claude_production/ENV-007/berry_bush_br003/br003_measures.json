@@ -1,0 +1,1042 @@
+{
+ "definitions": "blue: pixels with b > max(r, g) + 10 in 8-bit display values; Rec. 709 luma 0.2126 r + 0.7152 g + 0.0722 b; count,\n        median and 99th percentile. The threshold 10 is the one that reproduces Codex's figure for the first painted\n        bush most closely (82 and 193 in Codex's note; 81.6 and 188.7 here); 0 and 20 are listed for comparison.\n  berries (mask frames): berry pixels' height in the bush silhouette (0 at the lowest silhouette pixel, 1 at the\n        highest), median and share above half height; spread across and up (standard deviation of berry pixel x and\n        y, each over the silhouette width and height); separate berry patches (4-connected, at least 30 px at detail\n        scale, 3 px at play scale).\n  core: pixels of the hidden inner core (mask ff0000).\n  silhouette: intersection over union of the BR002 and BR003 silhouettes in the same frame.\n  leaves: luma of leaf pixels (mask 00ff00 in the matching mask frame), 10th, 50th and 90th percentiles, and the share\n        under luma 60 (deep shade between sprays). In the painting, leaf pixels are g > b + 40 and g >= 0.9 r inside\n        each bush's interior box (left x 380-540, y 690-860; right x 600-720, y 800-930), so that little grass is\n        counted.",
+ "painting": {
+  "both": {
+   "box_xyxy": [
+    360,
+    680,
+    725,
+    935
+   ],
+   "blue_t0": {
+    "pixels": 4291,
+    "median": 80.2,
+    "p99": 219.7
+   },
+   "blue_t10": {
+    "pixels": 3382,
+    "median": 83.7,
+    "p99": 203.2
+   },
+   "blue_t20": {
+    "pixels": 2581,
+    "median": 86.8,
+    "p99": 197.6
+   }
+  },
+  "left": {
+   "box_xyxy": [
+    360,
+    680,
+    560,
+    880
+   ],
+   "blue_t0": {
+    "pixels": 2210,
+    "median": 78.2,
+    "p99": 225.4
+   },
+   "blue_t10": {
+    "pixels": 1719,
+    "median": 81.6,
+    "p99": 188.7
+   },
+   "blue_t20": {
+    "pixels": 1306,
+    "median": 85.5,
+    "p99": 176.5
+   },
+   "leaves": {
+    "box_xyxy": [
+     380,
+     690,
+     540,
+     860
+    ],
+    "pixels": 18215,
+    "p10": 55.3,
+    "p50": 112.4,
+    "p90": 170.7,
+    "share_under_60": 0.13
+   },
+   "blue_height_in_bush_median": 0.495,
+   "blue_share_above_half_height": 0.45,
+   "bush_rows_by_eye": [
+    683,
+    867
+   ]
+  },
+  "right": {
+   "box_xyxy": [
+    560,
+    780,
+    725,
+    935
+   ],
+   "blue_t0": {
+    "pixels": 2081,
+    "median": 83.0,
+    "p99": 216.3
+   },
+   "blue_t10": {
+    "pixels": 1663,
+    "median": 86.0,
+    "p99": 210.2
+   },
+   "blue_t20": {
+    "pixels": 1275,
+    "median": 88.2,
+    "p99": 204.1
+   },
+   "leaves": {
+    "box_xyxy": [
+     600,
+     800,
+     720,
+     930
+    ],
+    "pixels": 9083,
+    "p10": 57.3,
+    "p50": 97.8,
+    "p90": 158.8,
+    "share_under_60": 0.123
+   },
+   "blue_height_in_bush_median": 0.438,
+   "blue_share_above_half_height": 0.292,
+   "bush_rows_by_eye": [
+    770,
+    930
+   ]
+  }
+ },
+ "play": {
+  "br002_front": {
+   "berries": {
+    "berry_px": 616,
+    "core_px": 29,
+    "silhouette_px": 5655,
+    "height_in_silhouette_median": 0.301,
+    "share_above_half_height": 0.193,
+    "spread_across_over_width": 0.211,
+    "spread_up_over_height": 0.145,
+    "patches": 11,
+    "patch_px": [
+     88,
+     86,
+     85,
+     77,
+     60,
+     59,
+     54,
+     41,
+     25,
+     23,
+     17
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 844,
+     "median": 75.9,
+     "p99": 140.9
+    },
+    "t10": {
+     "pixels": 789,
+     "median": 76.6,
+     "p99": 141.3
+    },
+    "t20": {
+     "pixels": 714,
+     "median": 77.7,
+     "p99": 141.6
+    }
+   },
+   "leaves_warm": {
+    "p10": 63.1,
+    "p50": 110.9,
+    "p90": 160.4,
+    "share_under_60": 0.077
+   },
+   "blue_native_warm": {
+    "t0": {
+     "pixels": 867,
+     "median": 72.7,
+     "p99": 142.9
+    },
+    "t10": {
+     "pixels": 824,
+     "median": 72.6,
+     "p99": 142.7
+    },
+    "t20": {
+     "pixels": 776,
+     "median": 72.5,
+     "p99": 142.9
+    }
+   },
+   "leaves_native_warm": {
+    "p10": 80.4,
+    "p50": 113.0,
+    "p90": 163.9,
+    "share_under_60": 0.001
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 927,
+     "median": 79.4,
+     "p99": 147.0
+    },
+    "t10": {
+     "pixels": 873,
+     "median": 79.7,
+     "p99": 147.3
+    },
+    "t20": {
+     "pixels": 829,
+     "median": 80.5,
+     "p99": 147.6
+    }
+   },
+   "leaves_neutral": {
+    "p10": 57.7,
+    "p50": 114.8,
+    "p90": 167.0,
+    "share_under_60": 0.113
+   },
+   "blue_native_neutral": {
+    "t0": {
+     "pixels": 898,
+     "median": 85.2,
+     "p99": 148.2
+    },
+    "t10": {
+     "pixels": 871,
+     "median": 85.0,
+     "p99": 148.4
+    },
+    "t20": {
+     "pixels": 831,
+     "median": 84.6,
+     "p99": 148.7
+    }
+   },
+   "leaves_native_neutral": {
+    "p10": 94.4,
+    "p50": 127.5,
+    "p90": 171.7,
+    "share_under_60": 0.0
+   }
+  },
+  "br003_front": {
+   "berries": {
+    "berry_px": 579,
+    "core_px": 2,
+    "silhouette_px": 5432,
+    "height_in_silhouette_median": 0.393,
+    "share_above_half_height": 0.371,
+    "spread_across_over_width": 0.233,
+    "spread_up_over_height": 0.2,
+    "patches": 16,
+    "patch_px": [
+     60,
+     55,
+     54,
+     53,
+     50,
+     47,
+     43,
+     37,
+     34,
+     34,
+     33,
+     30,
+     25,
+     13,
+     6,
+     5
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 853,
+     "median": 77.5,
+     "p99": 157.0
+    },
+    "t10": {
+     "pixels": 771,
+     "median": 79.5,
+     "p99": 157.1
+    },
+    "t20": {
+     "pixels": 693,
+     "median": 80.8,
+     "p99": 157.0
+    }
+   },
+   "leaves_warm": {
+    "p10": 54.7,
+    "p50": 102.4,
+    "p90": 168.1,
+    "share_under_60": 0.137
+   },
+   "blue_native_warm": {
+    "t0": {
+     "pixels": 868,
+     "median": 75.5,
+     "p99": 159.6
+    },
+    "t10": {
+     "pixels": 818,
+     "median": 76.3,
+     "p99": 160.0
+    },
+    "t20": {
+     "pixels": 769,
+     "median": 77.3,
+     "p99": 159.6
+    }
+   },
+   "leaves_native_warm": {
+    "p10": 70.5,
+    "p50": 106.8,
+    "p90": 171.3,
+    "share_under_60": 0.023
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 944,
+     "median": 80.6,
+     "p99": 162.2
+    },
+    "t10": {
+     "pixels": 884,
+     "median": 81.8,
+     "p99": 162.0
+    },
+    "t20": {
+     "pixels": 809,
+     "median": 84.0,
+     "p99": 161.9
+    }
+   },
+   "leaves_neutral": {
+    "p10": 49.1,
+    "p50": 103.2,
+    "p90": 172.6,
+    "share_under_60": 0.171
+   },
+   "blue_native_neutral": {
+    "t0": {
+     "pixels": 906,
+     "median": 87.3,
+     "p99": 162.3
+    },
+    "t10": {
+     "pixels": 858,
+     "median": 87.3,
+     "p99": 163.5
+    },
+    "t20": {
+     "pixels": 821,
+     "median": 87.6,
+     "p99": 162.3
+    }
+   },
+   "leaves_native_neutral": {
+    "p10": 83.4,
+    "p50": 122.3,
+    "p90": 178.0,
+    "share_under_60": 0.0
+   }
+  },
+  "silhouette_iou_front": 0.845,
+  "br002_side": {
+   "berries": {
+    "berry_px": 664,
+    "core_px": 62,
+    "silhouette_px": 5833,
+    "height_in_silhouette_median": 0.408,
+    "share_above_half_height": 0.229,
+    "spread_across_over_width": 0.206,
+    "spread_up_over_height": 0.12,
+    "patches": 10,
+    "patch_px": [
+     117,
+     100,
+     95,
+     93,
+     81,
+     63,
+     59,
+     22,
+     16,
+     15
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 892,
+     "median": 72.6,
+     "p99": 141.3
+    },
+    "t10": {
+     "pixels": 839,
+     "median": 73.4,
+     "p99": 142.3
+    },
+    "t20": {
+     "pixels": 757,
+     "median": 74.4,
+     "p99": 144.3
+    }
+   },
+   "leaves_warm": {
+    "p10": 64.2,
+    "p50": 107.6,
+    "p90": 149.4,
+    "share_under_60": 0.067
+   },
+   "blue_native_warm": {
+    "t0": {
+     "pixels": 923,
+     "median": 70.4,
+     "p99": 144.7
+    },
+    "t10": {
+     "pixels": 876,
+     "median": 70.3,
+     "p99": 145.7
+    },
+    "t20": {
+     "pixels": 830,
+     "median": 70.3,
+     "p99": 145.9
+    }
+   },
+   "leaves_native_warm": {
+    "p10": 80.9,
+    "p50": 110.7,
+    "p90": 153.2,
+    "share_under_60": 0.001
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 986,
+     "median": 76.7,
+     "p99": 147.1
+    },
+    "t10": {
+     "pixels": 942,
+     "median": 77.4,
+     "p99": 147.7
+    },
+    "t20": {
+     "pixels": 867,
+     "median": 78.8,
+     "p99": 147.4
+    }
+   },
+   "leaves_neutral": {
+    "p10": 60.3,
+    "p50": 112.9,
+    "p90": 157.3,
+    "share_under_60": 0.098
+   },
+   "blue_native_neutral": {
+    "t0": {
+     "pixels": 948,
+     "median": 82.9,
+     "p99": 149.0
+    },
+    "t10": {
+     "pixels": 925,
+     "median": 82.9,
+     "p99": 149.1
+    },
+    "t20": {
+     "pixels": 884,
+     "median": 82.4,
+     "p99": 148.8
+    }
+   },
+   "leaves_native_neutral": {
+    "p10": 95.4,
+    "p50": 127.2,
+    "p90": 162.1,
+    "share_under_60": 0.0
+   }
+  },
+  "br003_side": {
+   "berries": {
+    "berry_px": 538,
+    "core_px": 10,
+    "silhouette_px": 5563,
+    "height_in_silhouette_median": 0.494,
+    "share_above_half_height": 0.493,
+    "spread_across_over_width": 0.189,
+    "spread_up_over_height": 0.196,
+    "patches": 15,
+    "patch_px": [
+     70,
+     55,
+     53,
+     50,
+     49,
+     43,
+     37,
+     36,
+     35,
+     31,
+     26,
+     22,
+     14,
+     10,
+     7
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 775,
+     "median": 73.4,
+     "p99": 159.2
+    },
+    "t10": {
+     "pixels": 715,
+     "median": 73.9,
+     "p99": 158.3
+    },
+    "t20": {
+     "pixels": 631,
+     "median": 74.5,
+     "p99": 153.0
+    }
+   },
+   "leaves_warm": {
+    "p10": 54.3,
+    "p50": 94.5,
+    "p90": 141.5,
+    "share_under_60": 0.15
+   },
+   "blue_native_warm": {
+    "t0": {
+     "pixels": 805,
+     "median": 70.3,
+     "p99": 164.5
+    },
+    "t10": {
+     "pixels": 757,
+     "median": 70.3,
+     "p99": 164.5
+    },
+    "t20": {
+     "pixels": 686,
+     "median": 70.0,
+     "p99": 150.4
+    }
+   },
+   "leaves_native_warm": {
+    "p10": 68.5,
+    "p50": 101.5,
+    "p90": 141.9,
+    "share_under_60": 0.036
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 864,
+     "median": 78.9,
+     "p99": 164.2
+    },
+    "t10": {
+     "pixels": 812,
+     "median": 79.4,
+     "p99": 163.6
+    },
+    "t20": {
+     "pixels": 750,
+     "median": 81.0,
+     "p99": 164.3
+    }
+   },
+   "leaves_neutral": {
+    "p10": 48.5,
+    "p50": 96.2,
+    "p90": 146.7,
+    "share_under_60": 0.184
+   },
+   "blue_native_neutral": {
+    "t0": {
+     "pixels": 840,
+     "median": 83.3,
+     "p99": 166.1
+    },
+    "t10": {
+     "pixels": 805,
+     "median": 83.3,
+     "p99": 166.5
+    },
+    "t20": {
+     "pixels": 759,
+     "median": 82.8,
+     "p99": 165.8
+    }
+   },
+   "leaves_native_neutral": {
+    "p10": 81.2,
+    "p50": 117.4,
+    "p90": 154.3,
+    "share_under_60": 0.0
+   }
+  },
+  "silhouette_iou_side": 0.849
+ },
+ "detail": {
+  "br002_front": {
+   "berries": {
+    "berry_px": 23638,
+    "core_px": 3390,
+    "silhouette_px": 153138,
+    "height_in_silhouette_median": 0.299,
+    "share_above_half_height": 0.182,
+    "spread_across_over_width": 0.208,
+    "spread_up_over_height": 0.153,
+    "patches": 12,
+    "patch_px": [
+     3447,
+     3228,
+     2842,
+     2769,
+     2293,
+     2202,
+     2127,
+     1597,
+     1216,
+     923,
+     761,
+     200
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 24665,
+     "median": 75.3,
+     "p99": 143.5
+    },
+    "t10": {
+     "pixels": 24108,
+     "median": 75.6,
+     "p99": 143.6
+    },
+    "t20": {
+     "pixels": 22949,
+     "median": 76.5,
+     "p99": 144.2
+    }
+   },
+   "leaves_warm": {
+    "p10": 56.4,
+    "p50": 104.5,
+    "p90": 168.1,
+    "share_under_60": 0.136
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 25304,
+     "median": 79.9,
+     "p99": 148.0
+    },
+    "t10": {
+     "pixels": 24840,
+     "median": 80.3,
+     "p99": 148.1
+    },
+    "t20": {
+     "pixels": 24140,
+     "median": 80.8,
+     "p99": 148.3
+    }
+   },
+   "leaves_neutral": {
+    "p10": 46.1,
+    "p50": 107.7,
+    "p90": 175.0,
+    "share_under_60": 0.191
+   }
+  },
+  "br003_front": {
+   "berries": {
+    "berry_px": 23387,
+    "core_px": 592,
+    "silhouette_px": 148231,
+    "height_in_silhouette_median": 0.392,
+    "share_above_half_height": 0.373,
+    "spread_across_over_width": 0.234,
+    "spread_up_over_height": 0.198,
+    "patches": 19,
+    "patch_px": [
+     2226,
+     1994,
+     1992,
+     1991,
+     1954,
+     1869,
+     1802,
+     1547,
+     1446,
+     1427,
+     1391,
+     1193,
+     800,
+     730,
+     407,
+     332,
+     185,
+     53,
+     48
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 24514,
+     "median": 76.4,
+     "p99": 158.4
+    },
+    "t10": {
+     "pixels": 23700,
+     "median": 77.0,
+     "p99": 155.2
+    },
+    "t20": {
+     "pixels": 21963,
+     "median": 78.2,
+     "p99": 151.0
+    }
+   },
+   "leaves_warm": {
+    "p10": 44.8,
+    "p50": 93.5,
+    "p90": 173.9,
+    "share_under_60": 0.233
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 25240,
+     "median": 81.5,
+     "p99": 169.3
+    },
+    "t10": {
+     "pixels": 24684,
+     "median": 82.2,
+     "p99": 169.4
+    },
+    "t20": {
+     "pixels": 23843,
+     "median": 83.2,
+     "p99": 169.9
+    }
+   },
+   "leaves_neutral": {
+    "p10": 33.5,
+    "p50": 94.0,
+    "p90": 179.2,
+    "share_under_60": 0.27
+   }
+  },
+  "silhouette_iou_front": 0.84,
+  "br002_side": {
+   "berries": {
+    "berry_px": 24744,
+    "core_px": 5064,
+    "silhouette_px": 156356,
+    "height_in_silhouette_median": 0.335,
+    "share_above_half_height": 0.159,
+    "spread_across_over_width": 0.207,
+    "spread_up_over_height": 0.137,
+    "patches": 11,
+    "patch_px": [
+     3953,
+     3708,
+     3515,
+     3405,
+     2917,
+     2242,
+     2114,
+     1017,
+     947,
+     752,
+     174
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 25851,
+     "median": 72.1,
+     "p99": 144.4
+    },
+    "t10": {
+     "pixels": 25256,
+     "median": 72.4,
+     "p99": 144.7
+    },
+    "t20": {
+     "pixels": 24020,
+     "median": 73.2,
+     "p99": 145.3
+    }
+   },
+   "leaves_warm": {
+    "p10": 57.4,
+    "p50": 102.8,
+    "p90": 154.2,
+    "share_under_60": 0.124
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 26446,
+     "median": 77.6,
+     "p99": 149.4
+    },
+    "t10": {
+     "pixels": 26040,
+     "median": 78.0,
+     "p99": 149.5
+    },
+    "t20": {
+     "pixels": 25395,
+     "median": 78.5,
+     "p99": 150.1
+    }
+   },
+   "leaves_neutral": {
+    "p10": 48.9,
+    "p50": 107.4,
+    "p90": 162.0,
+    "share_under_60": 0.17
+   }
+  },
+  "br003_side": {
+   "berries": {
+    "berry_px": 21908,
+    "core_px": 1207,
+    "silhouette_px": 151138,
+    "height_in_silhouette_median": 0.504,
+    "share_above_half_height": 0.507,
+    "spread_across_over_width": 0.198,
+    "spread_up_over_height": 0.195,
+    "patches": 16,
+    "patch_px": [
+     2803,
+     2017,
+     1981,
+     1975,
+     1883,
+     1755,
+     1423,
+     1418,
+     1409,
+     1404,
+     1002,
+     816,
+     763,
+     580,
+     567,
+     59
+    ]
+   },
+   "blue_warm": {
+    "t0": {
+     "pixels": 22915,
+     "median": 71.7,
+     "p99": 151.0
+    },
+    "t10": {
+     "pixels": 22171,
+     "median": 72.1,
+     "p99": 148.2
+    },
+    "t20": {
+     "pixels": 20618,
+     "median": 72.8,
+     "p99": 146.5
+    }
+   },
+   "leaves_warm": {
+    "p10": 45.2,
+    "p50": 88.5,
+    "p90": 142.5,
+    "share_under_60": 0.237
+   },
+   "blue_neutral": {
+    "t0": {
+     "pixels": 23621,
+     "median": 78.1,
+     "p99": 163.2
+    },
+    "t10": {
+     "pixels": 23152,
+     "median": 78.3,
+     "p99": 163.5
+    },
+    "t20": {
+     "pixels": 22296,
+     "median": 79.1,
+     "p99": 163.4
+    }
+   },
+   "leaves_neutral": {
+    "p10": 35.6,
+    "p50": 89.6,
+    "p90": 147.5,
+    "share_under_60": 0.275
+   }
+  },
+  "silhouette_iou_side": 0.846
+ },
+ "geometry": {
+  "br002": {
+   "berries": 22,
+   "berry_radius_m": {
+    "min": 0.0342,
+    "median": 0.0502,
+    "max": 0.059
+   },
+   "berry_height_m": {
+    "min": 0.0792,
+    "median": 0.288,
+    "max": 0.4316,
+    "share_above_0.30_m": 0.455,
+    "count_by_0.1_m_band": {
+     "0.0-0.1": 1,
+     "0.1-0.2": 4,
+     "0.2-0.3": 7,
+     "0.3-0.4": 6,
+     "0.4-0.5": 4,
+     "0.5-0.6": 0,
+     "0.6-0.7": 0
+    }
+   },
+   "berries_on_front_half": 17,
+   "bush_height_m": 0.6455,
+   "berry_height_over_bush_height_median": 0.446,
+   "leaf_gap_m": {
+    "min": 0.0023,
+    "median": 0.0096,
+    "berries_touching_or_within_2_mm": 0
+   },
+   "twig_gap_m": {
+    "min": 0.0,
+    "median": 0.0019,
+    "berries_touching_or_within_2_mm": 11
+   },
+   "crossing_pairs": {
+    "leaf": 0,
+    "stem": 176,
+    "core": 163
+   },
+   "berries_with_crossings": {
+    "leaf": 0,
+    "stem": 11,
+    "core": 4
+   },
+   "foliage_pieces": {
+    "leaves": 123,
+    "core": 3
+   },
+   "triangles": {
+    "Berries": 5280,
+    "Foliage": 41582,
+    "Stems": 2384
+   },
+   "triangles_total": 49246,
+   "bounds_blender_m": {
+    "min": [
+     -0.3761,
+     -0.3277,
+     0.0
+    ],
+    "max": [
+     0.4152,
+     0.3527,
+     0.6455
+    ],
+    "size": [
+     0.7913,
+     0.6804,
+     0.6455
+    ]
+   }
+  },
+  "br003": {
+   "berries": 22,
+   "berry_radius_m": {
+    "min": 0.0342,
+    "median": 0.048,
+    "max": 0.0579
+   },
+   "berry_height_m": {
+    "min": 0.0669,
+    "median": 0.3552,
+    "max": 0.5166,
+    "share_above_0.30_m": 0.591,
+    "count_by_0.1_m_band": {
+     "0.0-0.1": 1,
+     "0.1-0.2": 1,
+     "0.2-0.3": 7,
+     "0.3-0.4": 5,
+     "0.4-0.5": 6,
+     "0.5-0.6": 2,
+     "0.6-0.7": 0
+    }
+   },
+   "berries_on_front_half": 16,
+   "bush_height_m": 0.639,
+   "berry_height_over_bush_height_median": 0.556,
+   "leaf_gap_m": {
+    "min": 0.0054,
+    "median": 0.0086,
+    "berries_touching_or_within_2_mm": 0
+   },
+   "twig_gap_m": {
+    "min": 0.0144,
+    "median": 0.045,
+    "berries_touching_or_within_2_mm": 0
+   },
+   "crossing_pairs": {
+    "leaf": 0,
+    "stem": 0,
+    "core": 0
+   },
+   "berries_with_crossings": {
+    "leaf": 0,
+    "stem": 0,
+    "core": 0
+   },
+   "foliage_pieces": {
+    "leaves": 173,
+    "core": 3
+   },
+   "triangles": {
+    "Berries": 5280,
+    "Foliage": 45306,
+    "Stems": 2069
+   },
+   "triangles_total": 52655,
+   "bounds_blender_m": {
+    "min": [
+     -0.3872,
+     -0.3254,
+     0.0
+    ],
+    "max": [
+     0.3946,
+     0.3411,
+     0.639
+    ],
+    "size": [
+     0.7818,
+     0.6665,
+     0.639
+    ]
+   }
+  }
+ }
+}

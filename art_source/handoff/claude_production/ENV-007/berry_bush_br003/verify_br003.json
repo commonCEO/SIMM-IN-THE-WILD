@@ -1,7 +1,7 @@
 {
  "glb": "berry_bush_br003.glb",
- "sha256": "35822f70a63b5bd3ea3f86f47e69e67687499bd43ad599fa0a2c964f728f284e",
- "bytes": 7359028,
+ "sha256": "0a390a28943f386c8eb18c5cc56a07c0fe49ab884652a714a984036b5b8b4a3b",
+ "bytes": 7460988,
  "generator": "Khronos glTF Blender I/O v3.5.30",
  "nodes": [
   "ENV007_BerryBush_BR003_Berries",
@@ -96,7 +96,7 @@
  "material_pbr": {
   "bush_berry": {
    "metallicFactor": 0,
-   "roughnessFactor": 0.4000000059604645
+   "roughnessFactor": 0.3499999940395355
   },
   "bush_leaf": {
    "metallicFactor": 0,
