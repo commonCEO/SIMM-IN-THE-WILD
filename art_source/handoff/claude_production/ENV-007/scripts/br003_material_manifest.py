@@ -3,7 +3,8 @@ import json, hashlib, struct, os
 os.chdir("/home/user/SIMM-IN-THE-WILD/art_source/handoff/claude_production/ENV-007")
 raw = open("berry_bush_br003/berry_bush_br003.glb", "rb").read(); cl = struct.unpack_from("<I", raw, 12)[0]; j = json.loads(raw[20:20 + cl])
 info = json.load(open("berry_bush_br003/berry_bush_br003_build_info.json"))
-pbr = {m["name"]: m.get("pbrMetallicRoughness", {}) for m in j["materials"]}
+pbr = {m["name"]: {k: (round(v, 3) if isinstance(v, float) else v) for k, v in m.get("pbrMetallicRoughness", {}).items()}
+       for m in j["materials"]}
 m = {"asset": "berry_bush_br003.glb", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
      "images": {"berry_bush_br003_albedo": {"size": [2048, 2048], "colorspace": "sRGB", "use": "baseColorTexture of all three materials"},
                 "berry_bush_br003_normal": {"size": [2048, 2048], "colorspace": "Non-Color", "use": "normalTexture of all three materials",

@@ -1,0 +1,476 @@
+{
+ "version": "BR003",
+ "seed": 23,
+ "parts": {
+  "ENV007_BerryBush_BR003_Stems": {
+   "tris": 2069,
+   "materials": [
+    "bush_stem"
+   ]
+  },
+  "ENV007_BerryBush_BR003_Foliage": {
+   "tris": 45306,
+   "materials": [
+    "bush_leaf"
+   ]
+  },
+  "ENV007_BerryBush_BR003_Berries": {
+   "tris": 5280,
+   "materials": [
+    "bush_berry"
+   ]
+  }
+ },
+ "total_tris": 52655,
+ "bounds_blender": {
+  "min": [
+   -0.3872,
+   -0.3254,
+   0.0
+  ],
+  "max": [
+   0.3946,
+   0.3411,
+   0.639
+  ],
+  "size": [
+   0.7818,
+   0.6665,
+   0.639
+  ]
+ },
+ "guide_m": {
+  "width": 0.8,
+  "depth": 0.7,
+  "height": 0.65
+ },
+ "composition": {
+  "berries": 22,
+  "clusters": 5,
+  "leaves_outer": 130,
+  "leaves_inner": 46,
+  "leaves_dropped_for_fruit": 6,
+  "leaves_dropped_buried": 16,
+  "twigs": 12,
+  "leaves_reaimed_hanging": 2,
+  "spray_twigs_skipped_for_fruit": 8,
+  "base_twigs_reaimed_for_fruit": 0,
+  "leaves_reaimed_box": 5,
+  "leaves_fill": 35,
+  "leaves_cover_core": 54,
+  "core_points_exposed_by_pass": [
+   95,
+   55,
+   48
+  ]
+ },
+ "groups": [
+  {
+   "c": [
+    0.03,
+    0.06,
+    0.0
+   ],
+   "r": [
+    0.28,
+    0.23,
+    0.56
+   ],
+   "m": 2.7,
+   "n": 28
+  },
+  {
+   "c": [
+    -0.15,
+    -0.09,
+    0.0
+   ],
+   "r": [
+    0.18,
+    0.17,
+    0.4
+   ],
+   "m": 2.4,
+   "n": 15
+  },
+  {
+   "c": [
+    0.15,
+    -0.11,
+    0.0
+   ],
+   "r": [
+    0.16,
+    0.16,
+    0.3
+   ],
+   "m": 2.4,
+   "n": 12
+  }
+ ],
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.1436,
+ "uv_overlap_px_1024": 0,
+ "bunches": [
+  {
+   "group": 0,
+   "azimuth_deg": 262,
+   "v": 0.56,
+   "size": 5,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "group": 1,
+   "azimuth_deg": 228,
+   "v": 0.6,
+   "size": 4,
+   "where": "front-left dome, upper front-left shoulder"
+  },
+  {
+   "group": 0,
+   "azimuth_deg": 352,
+   "v": 0.5,
+   "size": 4,
+   "where": "main dome, right shoulder"
+  },
+  {
+   "group": 2,
+   "azimuth_deg": 292,
+   "v": 0.6,
+   "size": 3,
+   "where": "front-right dome, upper front"
+  },
+  {
+   "group": 0,
+   "azimuth_deg": 205,
+   "v": 0.62,
+   "size": 3,
+   "where": "main dome, upper left shoulder"
+  }
+ ],
+ "deep": [
+  {
+   "group": 0,
+   "azimuth_deg": 272,
+   "v": 0.3,
+   "where": "between the front domes, low"
+  },
+  {
+   "group": 2,
+   "azimuth_deg": 320,
+   "v": 0.22,
+   "where": "front-right dome, low front-right"
+  },
+  {
+   "group": 1,
+   "azimuth_deg": 200,
+   "v": 0.28,
+   "where": "front-left dome, low left"
+  }
+ ],
+ "berries": [
+  {
+   "centre_blender_m": [
+    -0.0029,
+    -0.1339,
+    0.3662
+   ],
+   "radius_m": 0.0472,
+   "bunch": 0,
+   "group": 0,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "centre_blender_m": [
+    0.0118,
+    -0.0995,
+    0.4497
+   ],
+   "radius_m": 0.0385,
+   "bunch": 0,
+   "group": 0,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "centre_blender_m": [
+    0.0912,
+    -0.0775,
+    0.4818
+   ],
+   "radius_m": 0.0433,
+   "bunch": 0,
+   "group": 0,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "centre_blender_m": [
+    -0.034,
+    -0.0487,
+    0.5082
+   ],
+   "radius_m": 0.0448,
+   "bunch": 0,
+   "group": 0,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "centre_blender_m": [
+    -0.0898,
+    -0.1087,
+    0.373
+   ],
+   "radius_m": 0.0357,
+   "bunch": 0,
+   "group": 0,
+   "where": "main dome, front between the two front domes, climbing up the front"
+  },
+  {
+   "centre_blender_m": [
+    -0.2515,
+    -0.1972,
+    0.2642
+   ],
+   "radius_m": 0.0453,
+   "bunch": 1,
+   "group": 1,
+   "where": "front-left dome, upper front-left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    -0.2759,
+    -0.1229,
+    0.3112
+   ],
+   "radius_m": 0.0389,
+   "bunch": 1,
+   "group": 1,
+   "where": "front-left dome, upper front-left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    -0.1854,
+    -0.25,
+    0.2096
+   ],
+   "radius_m": 0.0432,
+   "bunch": 1,
+   "group": 1,
+   "where": "front-left dome, upper front-left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    -0.1628,
+    -0.2232,
+    0.2911
+   ],
+   "radius_m": 0.0384,
+   "bunch": 1,
+   "group": 1,
+   "where": "front-left dome, upper front-left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.2743,
+    0.0316,
+    0.3365
+   ],
+   "radius_m": 0.0416,
+   "bunch": 2,
+   "group": 0,
+   "where": "main dome, right shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.2449,
+    0.0451,
+    0.4183
+   ],
+   "radius_m": 0.0414,
+   "bunch": 2,
+   "group": 0,
+   "where": "main dome, right shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.2009,
+    0.0639,
+    0.4843
+   ],
+   "radius_m": 0.0365,
+   "bunch": 2,
+   "group": 0,
+   "where": "main dome, right shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.2349,
+    -0.0264,
+    0.379
+   ],
+   "radius_m": 0.0361,
+   "bunch": 2,
+   "group": 0,
+   "where": "main dome, right shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.2021,
+    -0.2407,
+    0.2003
+   ],
+   "radius_m": 0.045,
+   "bunch": 3,
+   "group": 2,
+   "where": "front-right dome, upper front"
+  },
+  {
+   "centre_blender_m": [
+    0.2494,
+    -0.1634,
+    0.2353
+   ],
+   "radius_m": 0.0449,
+   "bunch": 3,
+   "group": 2,
+   "where": "front-right dome, upper front"
+  },
+  {
+   "centre_blender_m": [
+    0.1658,
+    -0.1973,
+    0.2698
+   ],
+   "radius_m": 0.0377,
+   "bunch": 3,
+   "group": 2,
+   "where": "front-right dome, upper front"
+  },
+  {
+   "centre_blender_m": [
+    -0.1777,
+    0.0039,
+    0.4146
+   ],
+   "radius_m": 0.0394,
+   "bunch": 4,
+   "group": 0,
+   "where": "main dome, upper left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    -0.1705,
+    0.0944,
+    0.4307
+   ],
+   "radius_m": 0.045,
+   "bunch": 4,
+   "group": 0,
+   "where": "main dome, upper left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    -0.1162,
+    0.0907,
+    0.5001
+   ],
+   "radius_m": 0.0384,
+   "bunch": 4,
+   "group": 0,
+   "where": "main dome, upper left shoulder"
+  },
+  {
+   "centre_blender_m": [
+    0.0388,
+    -0.1394,
+    0.227
+   ],
+   "radius_m": 0.0281,
+   "bunch": -1,
+   "group": 0,
+   "where": "between the front domes, low"
+  },
+  {
+   "centre_blender_m": [
+    0.2493,
+    -0.2056,
+    0.0657
+   ],
+   "radius_m": 0.0284,
+   "bunch": -1,
+   "group": 2,
+   "where": "front-right dome, low front-right"
+  },
+  {
+   "centre_blender_m": [
+    -0.2939,
+    -0.1387,
+    0.136
+   ],
+   "radius_m": 0.0307,
+   "bunch": -1,
+   "group": 1,
+   "where": "front-left dome, low left"
+  }
+ ],
+ "clearance_m": {
+  "leaf_to_berry_skin": 0.005,
+  "twig_to_berry_skin": 0.003,
+  "between_bunches": 0.07
+ },
+ "footprint_half_box_m": [
+  0.395,
+  0.345
+ ],
+ "triangle_cap_for_cover_leaves": 53500,
+ "fruit_paint": {
+  "value": [
+   0.98,
+   0.973,
+   0.969,
+   1.046,
+   0.998,
+   1.03,
+   0.941,
+   1.039,
+   1.007,
+   0.952,
+   1.015,
+   0.973,
+   0.949,
+   0.936,
+   1.063,
+   0.99,
+   1.055,
+   1.028,
+   0.97,
+   1.017,
+   1.022,
+   1.039
+  ],
+  "hue_shift": [
+   0.893,
+   0.347,
+   0.709,
+   -0.168,
+   -0.609,
+   0.352,
+   -0.647,
+   -0.705,
+   0.706,
+   0.234,
+   -0.631,
+   0.215,
+   0.243,
+   -0.539,
+   -0.531,
+   -0.69,
+   0.805,
+   0.441,
+   0.049,
+   -0.872,
+   -0.77,
+   -0.173
+  ],
+  "roughness": 0.4
+ }
+}

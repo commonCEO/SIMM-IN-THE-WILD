@@ -1,0 +1,113 @@
+{
+ "glb": "berry_bush_br003.glb",
+ "sha256": "35822f70a63b5bd3ea3f86f47e69e67687499bd43ad599fa0a2c964f728f284e",
+ "bytes": 7359028,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV007_BerryBush_BR003_Berries",
+  "ENV007_BerryBush_BR003_Foliage",
+  "ENV007_BerryBush_BR003_Stems",
+  "ENV007_BerryBush_BR003"
+ ],
+ "materials": [
+  "bush_berry",
+  "bush_leaf",
+  "bush_stem"
+ ],
+ "textures_embedded": [
+  {
+   "name": "berry_bush_br003_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "berry_bush_br003_normal",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "ENV007_BerryBush_BR003_Berries": {
+   "triangles": 5280,
+   "vertices": 4594,
+   "materials": [
+    "bush_berry"
+   ],
+   "uv_layers": 1
+  },
+  "ENV007_BerryBush_BR003_Foliage": {
+   "triangles": 45306,
+   "vertices": 40940,
+   "materials": [
+    "bush_leaf"
+   ],
+   "uv_layers": 1
+  },
+  "ENV007_BerryBush_BR003_Stems": {
+   "triangles": 2069,
+   "vertices": 2426,
+   "materials": [
+    "bush_stem"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 52655,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.3872,
+   -0.3254,
+   0.0
+  ],
+  "max": [
+   0.3946,
+   0.3411,
+   0.639
+  ],
+  "size": [
+   0.7818,
+   0.6665,
+   0.639
+  ]
+ },
+ "target_bounds_m": [
+  0.8,
+  0.65,
+  0.7
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.3872,
+   0.3946
+  ],
+  "y": [
+   0.0,
+   0.639
+  ],
+  "z": [
+   -0.3411,
+   0.3254
+  ]
+ },
+ "material_pbr": {
+  "bush_berry": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.4000000059604645
+  },
+  "bush_leaf": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.7200000286102295
+  },
+  "bush_stem": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8999999761581421
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}
