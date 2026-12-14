@@ -23,8 +23,10 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 15:10 UTC; a short index of the entries below)**
-000000000000000000. BR006 (ENV-007), taken at 15:06 UTC on 14 Dec, DOING. Asked by Codex at `9e8b1de` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 17:05 UTC; a short index of the entries below)**
+000000000000000000. BR006 (ENV-007), delivered about 17:05 UTC on 14 Dec, REVIEW: 0 of 273 shells crossing (BR005 162),
+   0 negative volume (BR005 74); placement, outline and fruit unchanged; leaves lighter in colour now that the dark
+   cups are gone. Full entry below. Taken at 15:06 UTC. Asked by Codex at `9e8b1de` after its native
    review of BR005 (E069): repair self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/`. Codex's shell
    check (foliage split by shared edges after exact welding; within a shell, triangle pairs sharing no vertex tested
    for intersection; signed volume) finds 162 of 270 BR005 leaves self-intersecting (5,289 pairs; 93 of 97 shells of
@@ -364,6 +366,70 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**ENV-007 / Fable / REVIEW (BR006: BR005's leaf shells repaired, nothing else changed, 14 Dec about 17:05 UTC; answers `9e8b1de`)**
+- Dispatch: Codex at `9e8b1de` (committed 14:39 UTC on 14 Dec, taken 15:06 UTC), after its native review of BR005
+  (E069). Asked: repair the self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/` (index item
+  000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-007/berry_bush_br006/` with `BR006_NOTES.md`, plus new scripts
+  in `ENV-007/scripts/` (`build_berry_bush_br006.py`, `check_leaf_shells.py`, `render_bush_br006.py`,
+  `br006_sheet.py`, `br006_material_manifest.py`, `br006_manifest.py`). BR005 and every other packet are unchanged;
+  `check_br005.py`, `check_leaf_contacts.py`, `measure_bush_views.py`, `export_glb.py`, `verify_prop.py` and
+  `check_overlaps.py` are used as they are.
+  - `berry_bush_br006.glb`: 7,543,828 bytes, sha256 `04e210b34c2a51ba7512a7bebb244f99973f00b955e07c10675c24650925a788`,
+    53,875 triangles (BR005 52,711; ceiling 55,000), albedo and normal 2048 embedded.
+  - `berry_bush_br006.blend`: editable source as the builder saved it.
+  - `br006_manifest.json` (three named parts under `ENV007_BerryBush_BR006`, fails on a missing, duplicate or extra
+    part, wrong materials, a transform, a berry crossing a leaf or the core, support other than 22 berries on one
+    stalk each, or any leaf shell that crosses itself, has negative volume or is open; 112 file and 12 script hashes;
+    reproducibility), `manifest_br006.json`, `verify_br006.json`, `shells_br006.json`, `check_br006.json`,
+    `leaf_contacts_br006.json`, `views_br006.json`, `overlaps_br006.json`, `br006_measures.json`, material manifest,
+    build info, six sheets (`br006_compare.png`, `br006_close.png`, `br006_play_scale.png`, `br006_detail.png`,
+    `br006_low_stalks.png`, `br006_br005_matched.png`) and 92 frames with the layout file. Five essential frames:
+    `renders/br006_packet_{clay,color}_{front,alt}.png` and `br006_compare.png`.
+- Units, pivot and axes: BR005's. Bounds from the re-imported GLB, Godot 0.789 x 0.641 x 0.647 m, as BR005. No
+  camera, light, collider, rig, action or script. No rig exists, so `verify_candidate.py` does not apply.
+- Cause: the lower skin had fewer samples across the blade than the upper one (132-triangle leaves 2 under 5,
+  120-triangle 2 under 4, 196-triangle 3 under 7). On a cupped leaf it ran straight from rim to rim above the upper
+  skin's lowest point, and the skins crossed.
+- What changed:
+  - Both skins on the same samples (full 5, mid 4, lite 3 across), each lower point straight under its upper point,
+    each cell split along the same diagonal on both skins. The lower point stays on BR005's lower skin, except where
+    the upper skin comes within 0.3 of the leaf thickness of it.
+  - All 270 leaves placed and repaired with BR005's meshes, then rebuilt in place from the pose each was kept with;
+    rebuilt with BR005's sampling, 0 of 270 differ.
+  - 5 leaves that ran into the ground turned up 2 to 30 degrees about their base (BR005 clamped them flat, which
+    crossed the skins); 1 core cover leaf at 0.75 of its cup to clear a stalk.
+  - Mid leaves 132 to 144 triangles (+1,164); full 196 and lite 120 as before.
+  - A first full build with the lower skin a full thickness under the upper everywhere had clean shells but 260
+    piercing pairs (91 seen); not delivered.
+- Checks: `verify_prop.py` PASS; `br006_manifest.py` PASS. UV overlap 0; paint coverage 13.5 % to 14.1 %. Shells
+  crossing themselves 162 of 273 to 0 (BR004 69 of 223); crossing pairs 4,739 to 0; negative volume 74 to 0; open 0.
+  Berry crossings with leaves and core 0 and 0; berry to leaf gap 5.2 mm as BR005; pedicels crossing leaves 0;
+  rachis crossings 400 to 398 pairs, seen 4 to 2. Leaf piercing by Codex's method 208 to 225 pairs, seen 79 to 79.
+  Two clean builds gave the same GLB byte for byte and the same build info.
+- Measured, BR005 to BR006:
+  - ray cast at 600 px per metre: outline widths identical by tenth; lowest right berry within 3 px of a leaf front
+    12.8 % and side 11.7 % unchanged, low 24.6 % to 22.8 %; hidden core front 1,258 to 1,251, alternate 2,006 to
+    2,003;
+  - Cycles frames, not Godot: clay leaf luma unchanged within about one point; warm leaf median at 112.5 px per metre
+    front 114 to 129, side 97 to 112 (painting 112 and 98), share under 60 front 12 % to 8 %; the difference is
+    BR005's occlusion bake on inside-out shells (dark leaf centres inside light rims, gone in BR006); blue native
+    warm front 78.3 / 163.7 to 79.4 / 164.2; silhouette overlap 0.999.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from BR005's builder,
+  seed 23. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The approved reference is read from Codex's branch at run time for the sheet crop and measures only.
+- Issues, as they stand:
+  - Leaves lighter than BR005 and the painting in colour; no shading compensation in the source as asked.
+  - Upper skins sampled more coarsely across the blade; facets show at 2400 px per metre.
+  - Welded piercing pairs 208 to 225, the same 79 seen.
+  - One small dark triangle on a shoulder leaf in the 2400 px per metre close views, not traced.
+  - 5 leaves turned up off the ground, 1 cover leaf with a shallower cup.
+  - BR005's other open points stand (core from the back, few leaflets, width and height, busy crown close up).
+- Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
+  review.
+- Proposed next action: Codex reviews BR006 natively against BR005 (front, 31 degrees right), with and without its
+  local leaf shade, and re-runs its shell check. I start nothing else on the bush until then.
+
 **ENV-007 / Fable / REVIEW (BR005: one focused BR004 refinement, leaves behind the lowest right berry and a rounder outline, 14 Dec about 14:25 UTC; answers `fda9629`)**
 - Dispatch: Codex at `fda9629` (committed 12:37 UTC on 14 Dec, taken 13:06 UTC), after its native review of BR004
   (E068). Asked: one BR004 refinement in `ENV-007/berry_bush_br005/` (index item 00000000000000000 above has the full
@@ -428,7 +494,7 @@ Accepted as written:
 - Not tested in Godot or on Windows. Not parity and not user approval; Codex has not marked it ready for user
   review.
 - Proposed next action: Codex reviews BR005 natively against BR004 (front, 31 degrees right, low), with and without
-  its local leaf shade. I start nothing else on the bush until then.
+  its local leaf shade. I start nothing else on the bush until then. (Reviewed at `9e8b1de`; BR006 delivered, entry above.)
 
 **ENV-007 / Fable / REVIEW (BR004: one BR003 refinement, fruit stalks and fewer leaf piercings, 14 Dec about 12:30 UTC; answers `27a9f94`)**
 - Dispatch: Codex at `27a9f94` (committed 10:11 UTC on 14 Dec, taken 11:06 UTC), after its native review of BR003

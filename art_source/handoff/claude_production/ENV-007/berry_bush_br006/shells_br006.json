@@ -1,0 +1,585 @@
+{
+ "method": "ENV-007 BR006: leaf shell check on re-imported GLBs (Fable), following Codex's method at 9e8b1de.\n\n  blender -b --factory-startup --python-exit-code 1 -P check_leaf_shells.py -- <out.json> <tag>=<glb> [<tag>=<glb> ...]\n\nFor each GLB, the Foliage part's triangles are welded at exact positions and split into shells that are connected by\nshared EDGES (a spray's leaves that share only their root vertex stay separate shells). For each shell:\n- closed: every edge has exactly two faces, using it in opposite directions (consistent winding);\n- self crossings: pairs of the shell's triangles that share no vertex and intersect (mathutils BVHTree.overlap of\n  the shell's triangles with themselves, pairs sharing any vertex removed);\n- signed volume (divergence theorem; positive = outward winding).\nShells are grouped by triangle count (the leaf resolutions and the 322-triangle cores). Reported per GLB: shells, shells\nwith a self crossing, crossing pairs, shells with negative or near-zero volume, open or inconsistently wound shells,\nthe same by triangle count, and the worst shells (centre, triangles, crossings, volume). Exits 1 if a GLB has no Foliage\npart. Does not change any file.",
+ "results": {
+  "br004": {
+   "glb": "berry_bush_br004.glb",
+   "foliage_triangles": 38842,
+   "totals": {
+    "shells": 223,
+    "crossing_shells": 69,
+    "crossing_pairs": 1905,
+    "negative_volume": 34,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   },
+   "by_triangle_count": {
+    "120": {
+     "shells": 69,
+     "crossing_shells": 67,
+     "crossing_pairs": 1874,
+     "negative_volume": 34,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "196": {
+     "shells": 151,
+     "crossing_shells": 2,
+     "crossing_pairs": 31,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "322": {
+     "shells": 3,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    }
+   },
+   "leaf_volume_cm3": {
+    "min": -64.289,
+    "median": 44.048
+   },
+   "worst": [
+    {
+     "tris": 120,
+     "crossings": 33,
+     "volume_cm3": -13.738,
+     "closed": true,
+     "centre_m": [
+      0.135,
+      -0.032,
+      0.207
+     ],
+     "first_tri": 17766
+    },
+    {
+     "tris": 120,
+     "crossings": 32,
+     "volume_cm3": -18.549,
+     "closed": true,
+     "centre_m": [
+      0.207,
+      -0.042,
+      0.11
+     ],
+     "first_tri": 16996
+    },
+    {
+     "tris": 120,
+     "crossings": 32,
+     "volume_cm3": -12.16,
+     "closed": true,
+     "centre_m": [
+      -0.176,
+      0.12,
+      0.136
+     ],
+     "first_tri": 13776
+    },
+    {
+     "tris": 120,
+     "crossings": 32,
+     "volume_cm3": -9.687,
+     "closed": true,
+     "centre_m": [
+      0.011,
+      0.16,
+      0.367
+     ],
+     "first_tri": 14966
+    },
+    {
+     "tris": 120,
+     "crossings": 32,
+     "volume_cm3": -5.817,
+     "closed": true,
+     "centre_m": [
+      0.11,
+      -0.077,
+      0.198
+     ],
+     "first_tri": 17626
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -64.289,
+     "closed": true,
+     "centre_m": [
+      -0.09,
+      0.186,
+      0.224
+     ],
+     "first_tri": 13496
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -33.528,
+     "closed": true,
+     "centre_m": [
+      -0.159,
+      0.116,
+      0.245
+     ],
+     "first_tri": 14546
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -30.518,
+     "closed": true,
+     "centre_m": [
+      -0.108,
+      0.074,
+      0.363
+     ],
+     "first_tri": 14896
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -17.037,
+     "closed": true,
+     "centre_m": [
+      -0.164,
+      0.088,
+      0.172
+     ],
+     "first_tri": 13846
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -14.327,
+     "closed": true,
+     "centre_m": [
+      -0.042,
+      0.219,
+      0.217
+     ],
+     "first_tri": 13566
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -12.944,
+     "closed": true,
+     "centre_m": [
+      0.203,
+      -0.009,
+      0.219
+     ],
+     "first_tri": 14126
+    },
+    {
+     "tris": 120,
+     "crossings": 31,
+     "volume_cm3": -11.392,
+     "closed": true,
+     "centre_m": [
+      0.187,
+      0.042,
+      0.342
+     ],
+     "first_tri": 14756
+    }
+   ]
+  },
+  "br005": {
+   "glb": "berry_bush_br005.glb",
+   "foliage_triangles": 42434,
+   "totals": {
+    "shells": 273,
+    "crossing_shells": 162,
+    "crossing_pairs": 4739,
+    "negative_volume": 74,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   },
+   "by_triangle_count": {
+    "120": {
+     "shells": 69,
+     "crossing_shells": 67,
+     "crossing_pairs": 1854,
+     "negative_volume": 34,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "132": {
+     "shells": 97,
+     "crossing_shells": 93,
+     "crossing_pairs": 2839,
+     "negative_volume": 40,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "196": {
+     "shells": 104,
+     "crossing_shells": 2,
+     "crossing_pairs": 46,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "322": {
+     "shells": 3,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    }
+   },
+   "leaf_volume_cm3": {
+    "min": -64.289,
+    "median": 7.047
+   },
+   "worst": [
+    {
+     "tris": 132,
+     "crossings": 39,
+     "volume_cm3": -28.882,
+     "closed": true,
+     "centre_m": [
+      -0.248,
+      0.001,
+      0.147
+     ],
+     "first_tri": 17171
+    },
+    {
+     "tris": 132,
+     "crossings": 38,
+     "volume_cm3": -44.497,
+     "closed": true,
+     "centre_m": [
+      -0.125,
+      -0.132,
+      0.318
+     ],
+     "first_tri": 17633
+    },
+    {
+     "tris": 132,
+     "crossings": 38,
+     "volume_cm3": -15.939,
+     "closed": true,
+     "centre_m": [
+      -0.338,
+      0.012,
+      0.2
+     ],
+     "first_tri": 21637
+    },
+    {
+     "tris": 132,
+     "crossings": 38,
+     "volume_cm3": -11.36,
+     "closed": true,
+     "centre_m": [
+      -0.173,
+      -0.063,
+      0.339
+     ],
+     "first_tri": 17710
+    },
+    {
+     "tris": 132,
+     "crossings": 37,
+     "volume_cm3": -38.929,
+     "closed": true,
+     "centre_m": [
+      0.074,
+      0.023,
+      0.433
+     ],
+     "first_tri": 16786
+    },
+    {
+     "tris": 132,
+     "crossings": 37,
+     "volume_cm3": -33.003,
+     "closed": true,
+     "centre_m": [
+      -0.054,
+      -0.102,
+      0.269
+     ],
+     "first_tri": 17402
+    },
+    {
+     "tris": 132,
+     "crossings": 36,
+     "volume_cm3": -29.502,
+     "closed": true,
+     "centre_m": [
+      -0.2,
+      0.022,
+      0.105
+     ],
+     "first_tri": 17941
+    },
+    {
+     "tris": 132,
+     "crossings": 36,
+     "volume_cm3": -26.15,
+     "closed": true,
+     "centre_m": [
+      0.135,
+      0.083,
+      0.398
+     ],
+     "first_tri": 16940
+    },
+    {
+     "tris": 132,
+     "crossings": 36,
+     "volume_cm3": -23.959,
+     "closed": true,
+     "centre_m": [
+      0.25,
+      0.196,
+      0.297
+     ],
+     "first_tri": 21098
+    },
+    {
+     "tris": 132,
+     "crossings": 36,
+     "volume_cm3": -10.459,
+     "closed": true,
+     "centre_m": [
+      -0.185,
+      -0.081,
+      0.321
+     ],
+     "first_tri": 18403
+    },
+    {
+     "tris": 132,
+     "crossings": 35,
+     "volume_cm3": -34.176,
+     "closed": true,
+     "centre_m": [
+      0.295,
+      0.201,
+      0.266
+     ],
+     "first_tri": 21021
+    },
+    {
+     "tris": 132,
+     "crossings": 35,
+     "volume_cm3": -25.672,
+     "closed": true,
+     "centre_m": [
+      -0.206,
+      0.026,
+      0.145
+     ],
+     "first_tri": 17094
+    }
+   ]
+  },
+  "br006": {
+   "glb": "berry_bush_br006.glb",
+   "foliage_triangles": 43598,
+   "totals": {
+    "shells": 273,
+    "crossing_shells": 0,
+    "crossing_pairs": 0,
+    "negative_volume": 0,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   },
+   "by_triangle_count": {
+    "120": {
+     "shells": 69,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "144": {
+     "shells": 97,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "196": {
+     "shells": 104,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    },
+    "322": {
+     "shells": 3,
+     "crossing_shells": 0,
+     "crossing_pairs": 0,
+     "negative_volume": 0,
+     "near_zero_volume": 0,
+     "open_or_misoriented": 0
+    }
+   },
+   "leaf_volume_cm3": {
+    "min": 5.574,
+    "median": 37.94
+   },
+   "worst": [
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 5.574,
+     "closed": true,
+     "centre_m": [
+      -0.169,
+      -0.158,
+      0.29
+     ],
+     "first_tri": 42200
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 6.126,
+     "closed": true,
+     "centre_m": [
+      -0.138,
+      -0.174,
+      0.264
+     ],
+     "first_tri": 41768
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 7.221,
+     "closed": true,
+     "centre_m": [
+      -0.237,
+      -0.114,
+      0.263
+     ],
+     "first_tri": 41048
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 7.402,
+     "closed": true,
+     "centre_m": [
+      -0.239,
+      -0.162,
+      0.14
+     ],
+     "first_tri": 40616
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 7.731,
+     "closed": true,
+     "centre_m": [
+      -0.239,
+      -0.157,
+      0.188
+     ],
+     "first_tri": 41480
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 7.842,
+     "closed": true,
+     "centre_m": [
+      0.144,
+      -0.191,
+      0.212
+     ],
+     "first_tri": 41192
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 8.068,
+     "closed": true,
+     "centre_m": [
+      -0.225,
+      -0.087,
+      0.295
+     ],
+     "first_tri": 41912
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 8.823,
+     "closed": true,
+     "centre_m": [
+      -0.237,
+      -0.168,
+      0.138
+     ],
+     "first_tri": 41336
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 9.399,
+     "closed": true,
+     "centre_m": [
+      -0.127,
+      -0.161,
+      0.286
+     ],
+     "first_tri": 42344
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 9.773,
+     "closed": true,
+     "centre_m": [
+      -0.165,
+      -0.184,
+      0.226
+     ],
+     "first_tri": 40760
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 10.255,
+     "closed": true,
+     "centre_m": [
+      -0.102,
+      -0.018,
+      0.347
+     ],
+     "first_tri": 40184
+    },
+    {
+     "tris": 144,
+     "crossings": 0,
+     "volume_cm3": 10.405,
+     "closed": true,
+     "centre_m": [
+      0.136,
+      0.037,
+      0.469
+     ],
+     "first_tri": 40472
+    }
+   ]
+  }
+ }
+}

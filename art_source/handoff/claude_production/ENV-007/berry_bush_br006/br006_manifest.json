@@ -1,0 +1,629 @@
+{
+ "asset": "berry_bush_br006.glb",
+ "sha256": "04e210b34c2a51ba7512a7bebb244f99973f00b955e07c10675c24650925a788",
+ "bytes": 7543828,
+ "version": "BR006",
+ "answers": "Codex 9e8b1de, BR006: repair BR005's self-intersecting leaf shells only; every leaf rebuilt in place with both skins on the same section samples, BR005's placement, outline, fruit, stalks, palette, roughness and paint recipe kept, re-baked on the corrected geometry",
+ "root": "ENV007_BerryBush_BR006",
+ "parts": {
+  "ENV007_BerryBush_BR006_Stems": {
+   "materials": [
+    "bush_stem"
+   ],
+   "mesh": "bush_stems"
+  },
+  "ENV007_BerryBush_BR006_Foliage": {
+   "materials": [
+    "bush_leaf"
+   ],
+   "mesh": "bush_foliage"
+  },
+  "ENV007_BerryBush_BR006_Berries": {
+   "materials": [
+    "bush_berry"
+   ],
+   "mesh": "bush_berries"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "pivot at the centre of the footprint on the ground (as BR002 and BR004); glTF Y up, front towards +Z (Godot +Z); Blender source Z up, front towards -Y; identity root and part transforms; metres",
+ "size_godot_m": {
+  "width_x": 0.7894,
+  "height_y": 0.6406,
+  "depth_z": 0.6473,
+  "guide": [
+   0.8,
+   0.65,
+   0.7
+  ]
+ },
+ "triangles": 53875,
+ "reproducibility": {
+  "first_build_glb_sha256": "04e210b34c2a51ba7512a7bebb244f99973f00b955e07c10675c24650925a788",
+  "second_build_glb_sha256": "04e210b34c2a51ba7512a7bebb244f99973f00b955e07c10675c24650925a788",
+  "identical": true,
+  "builds": "two separate runs, Blender 3.5.1 with -t 1"
+ },
+ "rig": "none (a static prop): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; BR005's builder and placement (from BR004's), with each leaf rebuilt with both skins on matched section samples; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "overlap_pairs": {
+   "Berries/Foliage": 0,
+   "Berries/Stems": 484,
+   "Foliage/Stems": 5958
+  },
+  "berries": 22,
+  "berry_crossings": {
+   "leaf": 0,
+   "stem": 484,
+   "core": 0
+  },
+  "leaf_gap_min_m": 0.0052,
+  "stalks": {
+   "stem_pieces": 82,
+   "grounded_pieces": 39,
+   "berries_supported": 22,
+   "berries_with_one_stalk": 22,
+   "berries_with_more_than_one_stem_crossing": 0,
+   "gap_to_other_stems_m": {
+    "min": 0.009,
+    "median": 0.0197
+   },
+   "pedicels_vs_leaves": {
+    "pieces": 22,
+    "pieces_crossing_a_leaf": 0,
+    "triangle_pairs": 0,
+    "pieces_with_a_crossing_seen": 0,
+    "leaflet_attachment_pairs": 0
+   },
+   "rachises_vs_leaves": {
+    "pieces": 8,
+    "pieces_crossing_a_leaf": 8,
+    "triangle_pairs": 398,
+    "pieces_with_a_crossing_seen": 2,
+    "leaflet_attachment_pairs": 85
+   }
+  },
+  "leaf_contacts": {
+   "contacting_pairs": 225,
+   "leaves_with_contact": 111,
+   "visible_pairs_any_camera": 79,
+   "visible_pairs_by_camera": {
+    "front": 30,
+    "side": 32,
+    "alt": 38,
+    "low": 33
+   }
+  },
+  "lowest_right_berry_backing": {
+   "br005": {
+    "front": {
+     "px": 808,
+     "near_leaf_3px": 0.1275,
+     "near_leaf_or_core_3px": 0.1275
+    },
+    "side": {
+     "px": 839,
+     "near_leaf_3px": 0.1168,
+     "near_leaf_or_core_3px": 0.1168
+    },
+    "low": {
+     "px": 839,
+     "near_leaf_3px": 0.2455,
+     "near_leaf_or_core_3px": 0.2455
+    }
+   },
+   "br006": {
+    "front": {
+     "px": 808,
+     "near_leaf_3px": 0.1275,
+     "near_leaf_or_core_3px": 0.1275
+    },
+    "side": {
+     "px": 839,
+     "near_leaf_3px": 0.1168,
+     "near_leaf_or_core_3px": 0.1168
+    },
+    "low": {
+     "px": 839,
+     "near_leaf_3px": 0.2277,
+     "near_leaf_or_core_3px": 0.2277
+    }
+   }
+  },
+  "leaf_shells": {
+   "br004": {
+    "shells": 223,
+    "crossing_shells": 69,
+    "crossing_pairs": 1905,
+    "negative_volume": 34,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   },
+   "br005": {
+    "shells": 273,
+    "crossing_shells": 162,
+    "crossing_pairs": 4739,
+    "negative_volume": 74,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   },
+   "br006": {
+    "shells": 273,
+    "crossing_shells": 0,
+    "crossing_pairs": 0,
+    "negative_volume": 0,
+    "near_zero_volume": 0,
+    "open_or_misoriented": 0
+   }
+  }
+ },
+ "files": {
+  "BR006_NOTES.md": {
+   "sha256": "82320a17d8d162af670f46cb6d77b0c9a9fc0db4dfc833405923f7189ccf161d",
+   "bytes": 19332
+  },
+  "berry_bush_br006.blend": {
+   "sha256": "74bc8ac2322ecf4a03d44d987e0b6eccd1ea52c1f342f941304c1e665c534e07",
+   "bytes": 7368257
+  },
+  "berry_bush_br006.glb": {
+   "sha256": "04e210b34c2a51ba7512a7bebb244f99973f00b955e07c10675c24650925a788",
+   "bytes": 7543828
+  },
+  "berry_bush_br006_build_info.json": {
+   "sha256": "44ee504b081fd77f97b7c0c892fcaf76c9454844aaeee00eee270d64b1d31118",
+   "bytes": 22283
+  },
+  "berry_bush_br006_material_manifest.json": {
+   "sha256": "0b2a5595662f87c1ad178e0e93ee83727cbfbe7a885935a253afaffb58cbfd30",
+   "bytes": 4680
+  },
+  "br006_br005_matched.png": {
+   "sha256": "f670c6a43e0d79756d593e426a36ef992730c364c8d4ec8147ddda6261a23046",
+   "bytes": 3074611
+  },
+  "br006_close.png": {
+   "sha256": "0871f96989bacd41fbe659ef4dcdb068f362df5bc0bb6adf6ffad10131ed2fbd",
+   "bytes": 6968353
+  },
+  "br006_compare.png": {
+   "sha256": "f98ac5301bb4284628bfd4be608444a879f684adc77770d2ac1e619baceb7852",
+   "bytes": 1616262
+  },
+  "br006_detail.png": {
+   "sha256": "62e8789fe08c5c4fe77cc449a9e1370feff4fe78e0b7527abb9313a263cd67e8",
+   "bytes": 7158296
+  },
+  "br006_low_stalks.png": {
+   "sha256": "365603e860de142ec57ce172ac7a0f881f2de75ac1adc0160f0146dd9044a3cc",
+   "bytes": 1896791
+  },
+  "br006_measures.json": {
+   "sha256": "1083cf9721b2023475aece9db62a30696167a0497a3a30551bd9fa40ba81330a",
+   "bytes": 34747
+  },
+  "br006_play_scale.png": {
+   "sha256": "62e292b5846561bc2fa5ed1efd33564c41676470756d096d3428f16fdda6ae45",
+   "bytes": 1456224
+  },
+  "check_br006.json": {
+   "sha256": "d183b56c0c6ce89cdb86b9165489d9eafadebe2785b6af3b85d860eadfb2501c",
+   "bytes": 24831
+  },
+  "leaf_contacts_br006.json": {
+   "sha256": "a486026a99b5bccf5e9a69d65c602b73f2028e1cf37a941d5ac9c37f2959f510",
+   "bytes": 84402
+  },
+  "manifest_br006.json": {
+   "sha256": "ec3c651f704773586a52030dc1e7b8813b6312158ee9a99be776da273ee79994",
+   "bytes": 277
+  },
+  "overlaps_br006.json": {
+   "sha256": "486a1030f389fd1e49de6250b527890b431441533b0c53004396d3809464a9a9",
+   "bytes": 3702
+  },
+  "shells_br006.json": {
+   "sha256": "3590256fc6a3d1b46b6b785c493e294c76858686312adebb9780f1eff25529d0",
+   "bytes": 11199
+  },
+  "verify_br006.json": {
+   "sha256": "32310b85b603c95e7071f8bd6641f381c47c1f7d2a398d36df3e089d16ac747b",
+   "bytes": 1843
+  },
+  "views_br006.json": {
+   "sha256": "c2b0d1fd26436cc0075473f542e7cea2100f29b50c29e9f7478947f1e23059e9",
+   "bytes": 89550
+  },
+  "renders/br005_clay_front.png": {
+   "sha256": "20e1e0a0cc23e97e131eea4ad5004bcfde4712995f296b77d5d663d6d829d12c",
+   "bytes": 31343
+  },
+  "renders/br005_clay_low.png": {
+   "sha256": "8fb216f1375828b18ebe86a549f7f34aeb7742933e703d2ddaaa1584ce1e4012",
+   "bytes": 29417
+  },
+  "renders/br005_clay_side.png": {
+   "sha256": "c12985c07eaeca84d26a5117aea8f20ab450ee0915c4f9163bee49cf28a84653",
+   "bytes": 31194
+  },
+  "renders/br005_mask_front.png": {
+   "sha256": "c34120e9bf8683c235f1f4832209999d8a9bf891b0df0323541db2b394e462ad",
+   "bytes": 14341
+  },
+  "renders/br005_mask_low.png": {
+   "sha256": "f0ef3d763fc440a44b0ccb9995d0ca42dd2aa8af1f3b05aaf1f4863230e3e69d",
+   "bytes": 13179
+  },
+  "renders/br005_mask_side.png": {
+   "sha256": "c5d64549df44e611b2bd6cb85d0284910e49f195aebbf5c4eff7e2002aee4583",
+   "bytes": 13507
+  },
+  "renders/br005_native_neutral_front.png": {
+   "sha256": "b2599f35bb83d31ec96570e611a7ffa010fcd78c411109ca54e988e23241f8c4",
+   "bytes": 30678
+  },
+  "renders/br005_native_neutral_low.png": {
+   "sha256": "382ddea9cb0e71a0883e4f7e0aba41198235b2eac30a754718263f287865e69a",
+   "bytes": 28912
+  },
+  "renders/br005_native_neutral_side.png": {
+   "sha256": "0bd7ee4536b81e7ba0e3923dac1a9fa125b6daad6585bb843ad28eb0ebe19a76",
+   "bytes": 30204
+  },
+  "renders/br005_native_warm_front.png": {
+   "sha256": "fb7e2a4a8136ec766ef7eacc1be5d72153cbc893c2d1d1ad22784653752b22ea",
+   "bytes": 32892
+  },
+  "renders/br005_native_warm_low.png": {
+   "sha256": "cad457d4684c1c0bf8c2db99fda0e8c5e3dd8bbccef4903eb2d6e8f058dda538",
+   "bytes": 28956
+  },
+  "renders/br005_native_warm_side.png": {
+   "sha256": "f466e5b7ab7f312d11e9dcdb88b38e901662cc72ee75e091517f25173c175bb3",
+   "bytes": 32117
+  },
+  "renders/br005_neutral_front.png": {
+   "sha256": "c63e0e89b6b925b6a26957efd02634ff6291a00d9817508a9f98d287eae10ea9",
+   "bytes": 32866
+  },
+  "renders/br005_neutral_low.png": {
+   "sha256": "1600b5902d5154b971a5f81bc98efee1262a8fd6ee5f5a9188e2e8818ce150a1",
+   "bytes": 31114
+  },
+  "renders/br005_neutral_side.png": {
+   "sha256": "707ae6b2e8acb2995127c8a1a0651279f81e172691b8f0fb434b2eca7d71a676",
+   "bytes": 32461
+  },
+  "renders/br005_packet_clay_alt.png": {
+   "sha256": "42b666a62ea12755cc8c80a58e4f68287c2d240dbbc754c75f629c63a5ddf053",
+   "bytes": 730658
+  },
+  "renders/br005_packet_clay_front.png": {
+   "sha256": "f48c4ea6b35ddc732fdf6dad727a4dd2651806d4e591bf06902de3a21027121f",
+   "bytes": 755904
+  },
+  "renders/br005_packet_color_alt.png": {
+   "sha256": "381b6b0e1b731d90ddb5a8494d451e6ef26257be380dcf620f4f617d283f363a",
+   "bytes": 747345
+  },
+  "renders/br005_packet_color_front.png": {
+   "sha256": "caa3ab4ced596342e1afc460a2ccada918fc93df391b0911eb72e24a880ec14a",
+   "bytes": 775824
+  },
+  "renders/br005_warm_front.png": {
+   "sha256": "95ee51a34ba2f27745abd1e005e8c54af82a1df865e088ef9abfef3ad0f689f7",
+   "bytes": 33481
+  },
+  "renders/br005_warm_low.png": {
+   "sha256": "eb3b736e24d5b8febb7ac0a43ad010bdd0831b168d96decb077c7e32c4cac2e3",
+   "bytes": 32268
+  },
+  "renders/br005_warm_side.png": {
+   "sha256": "749ce46674fbaf1c7ae5d7f8cce904df88994367f5302cfc4ead7e94e965f6af",
+   "bytes": 33053
+  },
+  "renders/br006_clay_front.png": {
+   "sha256": "527b0895154ea5ea4f985bcd16414db9d89d68302d41d39e85b5b4483c41ee61",
+   "bytes": 31358
+  },
+  "renders/br006_clay_low.png": {
+   "sha256": "3d4efcf0a5e541276aa6fa792e568db8bb57fa95174625e90b0e6a043ed16ba4",
+   "bytes": 29274
+  },
+  "renders/br006_clay_side.png": {
+   "sha256": "3dc66514c5fcb2029a6757fa7b288853d8bc75e718b4d5247bf587f62cbe75d2",
+   "bytes": 31148
+  },
+  "renders/br006_frame_layout.json": {
+   "sha256": "e5b138885e6b5c1e29d3515cc6859333257afdfad35bbfec7a480f877ba1045a",
+   "bytes": 16882
+  },
+  "renders/br006_mask_front.png": {
+   "sha256": "925ebaf3321da4736c223ffc700dee5296fdbc035eb9e1b9df991d66c5318591",
+   "bytes": 14348
+  },
+  "renders/br006_mask_low.png": {
+   "sha256": "0556ff7a1ae3f79ca6ebf319a34b9f0fa58c9339d23dd93f8c2946792f576943",
+   "bytes": 13126
+  },
+  "renders/br006_mask_side.png": {
+   "sha256": "b1e631a87e9c9ec8b054d7e13f67d9f8b49be94df09af0564a8a44c82dd6b3fd",
+   "bytes": 13460
+  },
+  "renders/br006_native_neutral_front.png": {
+   "sha256": "a0c7d6542286d6162d57a60440672d9570589c8d1c6c9679a91745f54002b833",
+   "bytes": 30247
+  },
+  "renders/br006_native_neutral_low.png": {
+   "sha256": "a6e618606927bec53f2125af60317aaceee14f6d00150f92a01f72779cfb9de4",
+   "bytes": 28757
+  },
+  "renders/br006_native_neutral_side.png": {
+   "sha256": "ad6c6b915ad092377c127a4d90212ffd9141066a84f0d47e75262389434ca91e",
+   "bytes": 29794
+  },
+  "renders/br006_native_warm_front.png": {
+   "sha256": "341da45e6f1f6115ba0a9345cf2ea4a8e4a44b2c1454cc744c42b0690fd5caa8",
+   "bytes": 32403
+  },
+  "renders/br006_native_warm_low.png": {
+   "sha256": "40905066e3e9dce5bf8e50b707d6293b4f693434a4b8aab1282101db0a55f97f",
+   "bytes": 28785
+  },
+  "renders/br006_native_warm_side.png": {
+   "sha256": "d878ebe51e1b0c6e750b8aac8fe7ec9c66986151de74b9ed860cd6ea5fba799e",
+   "bytes": 31851
+  },
+  "renders/br006_neutral_front.png": {
+   "sha256": "81c7acb0852bac0f613bae7f5be70d512b08b7d6f2215b8380a54128c005a08c",
+   "bytes": 32643
+  },
+  "renders/br006_neutral_low.png": {
+   "sha256": "1d747c900cbeea1e90bfa6825400b36210adbe193a4614d087e9d5f0927cb1b1",
+   "bytes": 31018
+  },
+  "renders/br006_neutral_side.png": {
+   "sha256": "cf2810b267265b42fcddc6db78b2c4d9afba5ffed3b0c5f9f8ec66cff4416c67",
+   "bytes": 32318
+  },
+  "renders/br006_packet_clay_alt.png": {
+   "sha256": "9b7d76f92c4236847bb735e2c00972156d1f2b6af35a0a121e6b2f93e07e08cb",
+   "bytes": 729882
+  },
+  "renders/br006_packet_clay_front.png": {
+   "sha256": "23ee7ae219af2f60fa8f7e4d2bf3b645d3ae2192f992202a96d025c5c6a82e15",
+   "bytes": 755759
+  },
+  "renders/br006_packet_color_alt.png": {
+   "sha256": "068537d44c17fca471b303f7f41e10d065f7e4077dd41e7749baeba553e6e7c6",
+   "bytes": 744550
+  },
+  "renders/br006_packet_color_front.png": {
+   "sha256": "52658bfff752dd12b1e6e7580beda84d6f9c4dd034165dbfa91723e723decc8d",
+   "bytes": 769416
+  },
+  "renders/br006_warm_front.png": {
+   "sha256": "882d2080cfd28100694f64bccf1650e8eb559e79b4e0a01728eb9d94d03a9889",
+   "bytes": 33288
+  },
+  "renders/br006_warm_low.png": {
+   "sha256": "32bd9b044e020b9dfb2911bab920f754fa9c23c3fe941eab0d0dd830f255745f",
+   "bytes": 32185
+  },
+  "renders/br006_warm_side.png": {
+   "sha256": "ca204fc5165b38c9c5c73d5836924ff52dd44eaae4540f2cb12ef0da822d7c3b",
+   "bytes": 32864
+  },
+  "renders/close_crown_clay_front_br005.png": {
+   "sha256": "e3f23ab8b3a770b2533735628a2b5f642d683906c64bf17e611c49f93a43d9e3",
+   "bytes": 299228
+  },
+  "renders/close_crown_clay_front_br006.png": {
+   "sha256": "9b336cba5969cd9d83c56e88a07ba2f231da2eba2d3302d3cdcc6d19cbf85519",
+   "bytes": 299119
+  },
+  "renders/close_crown_clay_side_br005.png": {
+   "sha256": "ae253f2af4439d64456f23cbdada64e6d7c2423229d2a094e0c3eedf37899a84",
+   "bytes": 298454
+  },
+  "renders/close_crown_clay_side_br006.png": {
+   "sha256": "a545658e0ad9c864ae00579a1a9dc0d51f13bad1951db637b8260f9e66aba2ae",
+   "bytes": 298608
+  },
+  "renders/close_crown_color_front_br005.png": {
+   "sha256": "1080d29a1acbb6d320d24ae43dc1086baf0a3b122d7c746bd492824e5894dc00",
+   "bytes": 294068
+  },
+  "renders/close_crown_color_front_br006.png": {
+   "sha256": "4cb4abf3950619c3f9fba176cd33c64216f701aa2677f32fdc97eeb1d08aaef3",
+   "bytes": 297263
+  },
+  "renders/close_crown_color_side_br005.png": {
+   "sha256": "a5905b9226a72ac128a1c14485fe64fc24faf7f470107474762808aff9b8c27f",
+   "bytes": 297405
+  },
+  "renders/close_crown_color_side_br006.png": {
+   "sha256": "1f5e9d25bf559a573ea94a2a5fe87b14f1168dcd26dcf9b6108d24fb4f13b9ae",
+   "bytes": 300384
+  },
+  "renders/close_lowberry_clay_front_br005.png": {
+   "sha256": "2d763ea8ebdee6509a53da469a0fcd19c0a1591e1ac8ab98c5a41292b7c5da3a",
+   "bytes": 299138
+  },
+  "renders/close_lowberry_clay_front_br006.png": {
+   "sha256": "7f4ae7dbab2ad2259b9ca95116527eb2b2718d7bfc55bc5d12faae47e06455f7",
+   "bytes": 298763
+  },
+  "renders/close_lowberry_clay_side_br005.png": {
+   "sha256": "fbd8a3ed42247e5230d0ff7cdd9a6f488c94f3d0a63ba68aad567d4517e6e866",
+   "bytes": 303410
+  },
+  "renders/close_lowberry_clay_side_br006.png": {
+   "sha256": "7a16e0ebed6b1d0fb06b175dfbcc151254ae7985196f0f56c006fa6aa6248f4c",
+   "bytes": 303435
+  },
+  "renders/close_lowberry_color_front_br005.png": {
+   "sha256": "6281de1bb0cfc556ab763a6cf71dcbb875ab0618686482586a2dda4d338fb442",
+   "bytes": 293347
+  },
+  "renders/close_lowberry_color_front_br006.png": {
+   "sha256": "fb851e1bba6ad804959ecbae85168c5f2e9b4357d78ea13391d090eec044890a",
+   "bytes": 295022
+  },
+  "renders/close_lowberry_color_side_br005.png": {
+   "sha256": "0d65206129d9be7dae37e2e70026e75d69ce308f19bba7e94fe806b8edd29cde",
+   "bytes": 293813
+  },
+  "renders/close_lowberry_color_side_br006.png": {
+   "sha256": "23ceecc966a61c3d827797f06fd9dab41005aa751ec9a83943bd7537cf6dc42e",
+   "bytes": 297511
+  },
+  "renders/close_shoulder_clay_front_br005.png": {
+   "sha256": "0145b3b4defe9916fb604b0388abd13f3671513672749db3565fadd8b4e53cf6",
+   "bytes": 305479
+  },
+  "renders/close_shoulder_clay_front_br006.png": {
+   "sha256": "a93e2dd2e22c04277e82ca4c4a6d741c5fb51db563bd48944eb946f5ce4db380",
+   "bytes": 305338
+  },
+  "renders/close_shoulder_clay_side_br005.png": {
+   "sha256": "6f3750f3bd2f72bec08aae099ca39320b41fa7a3e520612f6f9b36aab536910b",
+   "bytes": 308968
+  },
+  "renders/close_shoulder_clay_side_br006.png": {
+   "sha256": "9bb0842d3a85ea2a54c2756a85e040b541727709bdc02a643721277ec1ef17ec",
+   "bytes": 309361
+  },
+  "renders/close_shoulder_color_front_br005.png": {
+   "sha256": "fde849bb93b463e8b7aba1720869ab08e303d2de16723be95c6d960ebbc10883",
+   "bytes": 296162
+  },
+  "renders/close_shoulder_color_front_br006.png": {
+   "sha256": "ef4a4a5c8d9e195b4eb2457b62f589f5df10160eaebb12e40a9bfd8771b585aa",
+   "bytes": 298555
+  },
+  "renders/close_shoulder_color_side_br005.png": {
+   "sha256": "e0bfb56e49e5d5f0e39017828340601e010bb6ba135c97cf8b4dc3860108cfe3",
+   "bytes": 288968
+  },
+  "renders/close_shoulder_color_side_br006.png": {
+   "sha256": "95febb5355b37e99164e9cb972b06b10b383ab4f4bc606a1d1c66115efd6af11",
+   "bytes": 293928
+  },
+  "renders/detail_clay_front_br005.png": {
+   "sha256": "93b06f6a6945af8326cde96cf13b0c27f9698b1f0ab79b6358842dc8fb2fac24",
+   "bytes": 418041
+  },
+  "renders/detail_clay_front_br006.png": {
+   "sha256": "633bb53aaae07d55ccb7b1737f347829df240266bd32087d67f4c2e0b980d0be",
+   "bytes": 417082
+  },
+  "renders/detail_clay_low_br005.png": {
+   "sha256": "120a257b22bd2ee9e3f44b44ba3f4e32e4488743f45a4f99d1e74624132eebbd",
+   "bytes": 406726
+  },
+  "renders/detail_clay_low_br006.png": {
+   "sha256": "5f2bcad5921917d958051db6a2a57a7a80568ace2cc780652992297f3c60b113",
+   "bytes": 406154
+  },
+  "renders/detail_clay_side_br005.png": {
+   "sha256": "b5eb5c7a29557c4d2b858b90125c3993fa990d3e9f261872c9e78d465f86d092",
+   "bytes": 414196
+  },
+  "renders/detail_clay_side_br006.png": {
+   "sha256": "e57d8af3af4bf21691bea667024809f5b2c1c84c9ca384f574d647e0b6757eba",
+   "bytes": 413405
+  },
+  "renders/detail_mask_front_br005.png": {
+   "sha256": "215df4b6c5653cee35f8666bc13a02751e57ab05e81458877ac7800474c4f771",
+   "bytes": 156726
+  },
+  "renders/detail_mask_front_br006.png": {
+   "sha256": "df4e7384ff138cf68d075f21db184f5c4d754b549acfb878841bc8325c8d3110",
+   "bytes": 156479
+  },
+  "renders/detail_mask_low_br005.png": {
+   "sha256": "b0dcedcb701de067c776d11a630036a82bf79ddca5a8422da9293926211caa87",
+   "bytes": 148736
+  },
+  "renders/detail_mask_low_br006.png": {
+   "sha256": "e82c04bdf724a9dd66c0fe29ac68fcb1be2a2569dc97fd7aa1580fd1d133cb0f",
+   "bytes": 148538
+  },
+  "renders/detail_mask_side_br005.png": {
+   "sha256": "13a639063dd61c5170386ca0ee2d75d15f850081cc0291f8771abe2868c0fbea",
+   "bytes": 151789
+  },
+  "renders/detail_mask_side_br006.png": {
+   "sha256": "af8a068921190460798067bbe8e8c7901e1f76189d18298fcf605dea5bbcbdc5",
+   "bytes": 151336
+  },
+  "renders/detail_neutral_front_br005.png": {
+   "sha256": "8cf8a52644c7ab175e4ca44778d5ae6201aad90a680ea3fb59486c9b7177bbeb",
+   "bytes": 432901
+  },
+  "renders/detail_neutral_front_br006.png": {
+   "sha256": "467ea0d607ed7d1149334ff8acf64a08366ff9c825bdb4487d6a5fee5aa1db5e",
+   "bytes": 428822
+  },
+  "renders/detail_neutral_low_br005.png": {
+   "sha256": "644359cacffbff4ea38013c247dfccf8f873f5808946892a00b2e4f233dd9b17",
+   "bytes": 421333
+  },
+  "renders/detail_neutral_low_br006.png": {
+   "sha256": "5ec353fe09742dbde4e2cb3c73a0818e73a188bc7139b736ab2832afc47189cc",
+   "bytes": 420527
+  },
+  "renders/detail_neutral_side_br005.png": {
+   "sha256": "a940f254a4fce5b7bf0f5738870f4fcca526855239f76145a6a1afae646c7140",
+   "bytes": 425181
+  },
+  "renders/detail_neutral_side_br006.png": {
+   "sha256": "ff1572eacc9bbdbda5a21e6a471ed570593b3baf27a357b513c3f704e419bfb3",
+   "bytes": 423657
+  },
+  "renders/detail_warm_front_br005.png": {
+   "sha256": "c81f56784636322e8e308cf02148bb78be3da3ce185f50d6a4e04433ff979f3f",
+   "bytes": 431652
+  },
+  "renders/detail_warm_front_br006.png": {
+   "sha256": "ba3f2572fc1695abbda225db5e4fae75712976d9cbbe638fe50c3d4a0b00f118",
+   "bytes": 427587
+  },
+  "renders/detail_warm_low_br005.png": {
+   "sha256": "a4fb10c81509ea1e5df1fc602c1c9c108648e9d61f39bd92d59671e0e4cd608d",
+   "bytes": 424114
+  },
+  "renders/detail_warm_low_br006.png": {
+   "sha256": "61e41d89b6aa332219e4774055e7cb8d04aaa32c4ff82f56f9742694fe3f6ddd",
+   "bytes": 422857
+  },
+  "renders/detail_warm_side_br005.png": {
+   "sha256": "9fbd89ac117aac9bce3880d6e4b1b24a5f062755898b17bf2855a56b6ccfc952",
+   "bytes": 425512
+  },
+  "renders/detail_warm_side_br006.png": {
+   "sha256": "30080e6789505bae28581b18334d6c5545d2975cdeb8d58a84928be504a795dd",
+   "bytes": 423707
+  }
+ },
+ "scripts": {
+  "build_berry_bush_br006.py": "ff710b851f72672679379dbf32a8bb90364fdb49d304ad45884fd5c786360ddb",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_overlaps.py": "bec8a080c3ee5ad252713bb97c1e2ccfdf9929eb7753b7ec9c4cbb6bf2033a0c",
+  "check_br005.py": "3896950b201e0c728cccdc550e9573be7e5c30e792c87f2281dc0786171df01c",
+  "check_leaf_contacts.py": "7506e215b1feaf37ef48865f6230b74fce6899f57ed05b3e588cec83118e78f6",
+  "check_leaf_shells.py": "5a49edd8f210a5ccdd9de9d507bb6317f3ca568e1cf2da81c91688b5a6b8c504",
+  "measure_bush_views.py": "d4f25029e50ea9ab08f5bacb07614d49c33a70d9b67638b08bc30f74aabdcf0d",
+  "render_bush_br006.py": "3e4c3374d3d4f528a210073d72319c7a69b8a5cd7b4b82bcc72b85aeb1ae0cbe",
+  "br006_sheet.py": "1c12a25474ff7b237bf9c25c24bbf78ffe0a71bbccacacbb6e3073569604b26d",
+  "br006_material_manifest.py": "4f4826a14c26a61f7aa037d3df11b5354e0e94559252e48d5e98a6f8e5dc3ab1",
+  "br006_manifest.py": "3ef281cef95b7aa3862eae2b2d9bbff73de0c9d25a38f74aef1374387695a0ef"
+ },
+ "fails": [],
+ "pass": true
+}
