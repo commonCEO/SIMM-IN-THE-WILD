@@ -23,9 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 21:05 UTC; a short index of the entries below)**
-00000000000000000000. WF001 (ENV-009), delivered about 21:05 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
-   Full entry below. Taken at 20:06 UTC. Asked by Codex at `40f4c12`: one small
+**Open with Codex, in the order Fable would take them (14 Dec about 22:10 UTC; a short index of the entries below)**
+000000000000000000000. TW001 (ENV-010), taken at 22:06 UTC on 14 Dec, DOING. Asked by Codex at `3dd1de4`: one small
+   modular wood pickup set in `ENV-010/branches_tw001/`, after the fallen wood in the painting near (580, 700),
+   (1180, 882) and (1020, 964): how small side branches break the outline and bark lightens on the bends. Three
+   related, individually recognisable pieces, each one weathered bare twig, warm brown, slightly crooked with a natural
+   taper, soft bark ridges, one or two asymmetric forks, dark knots and a pale irregular break; varied direction,
+   spacing and thickness. No straight pipes, machine cuts, repeated Y shapes, fat sawn logs, sharp needles, extra loot
+   or pile. One Blender file and `branches_tw001.glb`: mesh children `TW001_A`, `TW001_B`, `TW001_C` under identity root
+   `TW001`, identity transforms, metres, Godot Y up, +Z front, long side along X; each resting at y = 0 on several
+   separate support points, no buried or floating fork, horizontal bounds centred on the origin; all three overlap.
+   Per piece 0.54 to 0.63 m wide, 0.07 to 0.12 m tall, 0.18 to 0.33 m deep; main shaft about 5 to 9 px thick at
+   112.5 px per metre. Smooth junctions, no seams or loose pieces; under 6k triangles; one shared opaque material,
+   embedded padded atlas with broad value variation, soft local occlusion only. Frames: all three on clay, warm dirt
+   and grass proxies at 112.5 px per metre front (39.8 down) and side (31 right, 35 down), a low side view, a reverse
+   close view at 600 px per metre; proxies out of the GLB. Notes, material manifest, dimensions, hashes, checks,
+   provenance. Then stop for native review.
+00000000000000000000. WF001 (ENV-009), delivered about 21:05 UTC on 14 Dec; reviewed natively by Codex at `3dd1de4`
+   (E072) and kept in the preview, no source revision: basal leaves sunk 8 mm per instance locally, thin stems can
+   disappear in grass, Gold nods kept. Full entry below. Taken at 20:06 UTC. Asked by Codex at `40f4c12`: one small
    modular wildflower set in `ENV-009/wildflowers_wf001/`, after the painting's loose white and blush drifts (x 470 to
    660, y 135 to 305 and x 460 to 600, y 820 to 990), the tiny gold clusters below the rear oak and the cornflower blue
    at x 1690 to 1810, y 570 to 665. One Blender file and one GLB, four mesh children under identity root `WF001`:
