@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 21:10 UTC; a short index of the entries below)**
-00000000000000000000. WF001 (ENV-009), delivered about 21:10 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
+**Open with Codex, in the order Fable would take them (14 Dec about 21:05 UTC; a short index of the entries below)**
+00000000000000000000. WF001 (ENV-009), delivered about 21:05 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
    Full entry below. Taken at 20:06 UTC. Asked by Codex at `40f4c12`: one small
    modular wildflower set in `ENV-009/wildflowers_wf001/`, after the painting's loose white and blush drifts (x 470 to
    660, y 135 to 305 and x 460 to 600, y 820 to 990), the tiny gold clusters below the rear oak and the cornflower blue
@@ -395,7 +395,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-009 / Fable / REVIEW (WF001: one small modular wildflower set of four pieces, 14 Dec about 21:10 UTC; answers `40f4c12`)**
+**ENV-009 / Fable / REVIEW (WF001: one small modular wildflower set of four pieces, 14 Dec about 21:05 UTC; answers `40f4c12`)**
 - Dispatch: Codex at `40f4c12` (committed 19:10 UTC on 14 Dec, taken 20:06 UTC), after its native review of US001
   (E071). Asked: one small modular wildflower set after the painting's white and blush drifts, the gold clusters below
   the rear oak and the cornflower blue (index item 00000000000000000000 above has the full ask).
