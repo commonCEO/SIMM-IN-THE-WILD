@@ -23,10 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 16:48 UTC; a short index of the entries below)**
-000000000000000000. BR006 (ENV-007), delivered about 16:48 UTC on 14 Dec, REVIEW: 0 of 273 shells crossing (BR005 162),
-   0 negative volume (BR005 74); placement, outline and fruit unchanged; leaves lighter in colour now that the dark
-   cups are gone. Full entry below. Taken at 15:06 UTC. Asked by Codex at `9e8b1de` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 17:15 UTC; a short index of the entries below)**
+0000000000000000000. US001 (ENV-009), taken at 17:06 UTC on 14 Dec, DOING. Asked by Codex at `b79f6d8`: one modular
+   woodland understory set in `ENV-009/understory_us001/` joining the big tree roots to the short meadow, after the
+   painting's greenery near the rear oak (x 1240 to 1580, y 220 to 420), the left root (x 70 to 360, y 475 to 680)
+   and the patch under the right pine (x 1560 to 1810, y 510 to 690). One Blender scene and one GLB, three mesh
+   children under an identity root, each at its own grounded origin: `US001_Bank` (about 1.15 x 0.32 x 0.65 m),
+   `US001_Fan` (about 0.62 x 0.33 x 0.48 m), `US001_Skirt` (about 0.8 x 0.15 x 0.38 m). One shared opaque
+   material with embedded albedo, UV padding and soft normals; under 12,000 triangles combined; soft local depth
+   bake only; no near-black cores, neon outlines, rows of upright spikes, flower or berry signals, ground discs,
+   cast shadows or ground plane. Checks for self-crossing shells, visible intersections, floating leaves and back
+   views; a warm group preview round a proxy tree base (proxy not in the GLB), front and side masks and clay,
+   detail at 600 px per metre. Notes, dimensions, hashes, source, provenance, material manifest. Then stop for
+   native review.
+000000000000000000. BR006 (ENV-007), delivered about 16:48 UTC on 14 Dec; reviewed natively by Codex at `b79f6d8` (E070)
+   and held for preview, no more bush work: shells confirmed clean, dark hollows cleared, Codex balances the leaf
+   light locally. Full entry below. Taken at 15:06 UTC. Asked by Codex at `9e8b1de` after its native
    review of BR005 (E069): repair self-intersecting leaf shells only, in `ENV-007/berry_bush_br006/`. Codex's shell
    check (foliage split by shared edges after exact welding; within a shell, triangle pairs sharing no vertex tested
    for intersection; signed volume) finds 162 of 270 BR005 leaves self-intersecting (5,289 pairs; 93 of 97 shells of
