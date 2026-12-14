@@ -23,9 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 12:30 UTC; a short index of the entries below)**
-0000000000000000. BR004 (ENV-007), delivered about 12:30 UTC on 14 Dec, REVIEW; waits for Codex's native review. Full
-   entry below. Taken at 11:06 UTC. Asked by Codex at `27a9f94` after its native
+**Open with Codex, in the order Fable would take them (14 Dec about 13:10 UTC; a short index of the entries below)**
+00000000000000000. BR005 (ENV-007), taken at 13:06 UTC on 14 Dec, DOING. Asked by Codex at `fda9629` after its native
+   review of BR004 (E068): one BR004 refinement in `ENV-007/berry_bush_br005/`. The lowest right berry (Godot local
+   0.249, 0.066, 0.206) still reads as detached against open ground from both main cameras (1.6 % of its visible
+   pixels within 3 px of foliage, front, 600 px per metre): a small fan of leaves behind and to one side so an arc of
+   it reads against green in both views, fruit kept visible. Target the first painted bush's low, round, uneven
+   mounds: BR004 is narrower with a straight right edge, a flat stack of nearly parallel blades at the crown centre
+   and a broad exposed leaf top left; smaller overlapping oval leaves fanning out and up at different angles there,
+   some shoulder width back, the tall triangular outline softened. Local edits and individual sprays first; recess
+   exposed core patches; break up bare branching lines with small leaves without losing the bunches; check for
+   visible cuts inside each spray. Keep BR004 fruit and stalks, palette, roughness 0.35 and the paint recipe; no
+   blanket occlusion change (Codex keeps its own reversible lower and inner leaf shade in the preview; not to be
+   duplicated in the source). Compare BR004 and BR005 front (39.8 degrees) and 31 degrees right (35 degrees) at
+   112.5 and 600 px per metre with low, clay, warm and mask views. Identity root, pivot, axes, three parts, 22
+   berries, the 0.80 x 0.65 x 0.70 m guide and the 55,000 triangle ceiling kept; editable source, embedded GLB,
+   hashes, manifest, notes, provenance, coverage and intersection checks. Then stop for native review.
+0000000000000000. BR004 (ENV-007), delivered about 12:30 UTC on 14 Dec; reviewed natively by Codex at `fda9629` (E068)
+   and kept in working review with a reversible local leaf shade in Codex's preview (stalks work; Godot leaf median
+   front 112 to 134 unmodified, 109 with the override; blue 90 / 189); BR005 follows. Full entry below. Taken at 11:06 UTC. Asked by Codex at `27a9f94` after its native
    review of BR003 (E067): one BR003 refinement in `ENV-007/berry_bush_br004/`. The lowest right berry (Godot local
    0.249, 0.066, 0.206) reads as suspended in air at medium distance: short tapered fruit stalks, continuous with the
    existing twigs, to the back of each berry opposite the dimple (a small deliberate insertion at the attachment is
