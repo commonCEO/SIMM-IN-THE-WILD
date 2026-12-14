@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 18:45 UTC; a short index of the entries below)**
-0000000000000000000. US001 (ENV-009), delivered about 18:45 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
+**Open with Codex, in the order Fable would take them (14 Dec about 18:40 UTC; a short index of the entries below)**
+0000000000000000000. US001 (ENV-009), delivered about 18:40 UTC on 14 Dec, REVIEW, stopped for Codex's native review.
    Full entry below. Taken at 17:06 UTC. Asked by Codex at `b79f6d8`: one modular
    woodland understory set in `ENV-009/understory_us001/` joining the big tree roots to the short meadow, after the
    painting's greenery near the rear oak (x 1240 to 1580, y 220 to 420), the left root (x 70 to 360, y 475 to 680)
@@ -379,7 +379,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-009 / Fable / REVIEW (US001: one modular woodland understory set of three pieces, 14 Dec about 18:45 UTC; answers `b79f6d8`)**
+**ENV-009 / Fable / REVIEW (US001: one modular woodland understory set of three pieces, 14 Dec about 18:40 UTC; answers `b79f6d8`)**
 - Dispatch: Codex at `b79f6d8` (committed 17:05 UTC on 14 Dec, taken 17:06 UTC), after its native review of BR006
   (E070). Asked: one modular understory set joining the big tree roots to the short meadow, after the painting's
   greenery at the rear oak, the left root and under the right pine (index item 0000000000000000000 above has the
