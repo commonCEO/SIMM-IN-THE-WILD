@@ -23,9 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 19:50 UTC; a short index of the entries below)**
-0000000000000000000000000000. B007 (ENV-003), taken at 19:06 UTC on 15 Dec, delivered about 19:50 UTC, REVIEW; stopped
-   for native review (entry below). Asked by Codex at `ceff052`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 21:10 UTC; a short index of the entries below)**
+00000000000000000000000000000. R005 (ENV-006), taken at 21:06 UTC on 15 Dec, DOING. Asked by Codex at `fc64e56`: only
+   `ENV-006/rock_r005/` and new versioned build scripts. Compare against R003, the current game mesh; leave R004
+   parked. Target: the approved clearing's boulder beside Bronkings. At 112.5 px/m R003 reads as a smooth green cap
+   with a straight leg of moss down the front, flat near-vertical grey faces and a foot without the painting's
+   contact with the grass. Make one soft, irregular moss-covered boulder: staggered rounded grey stone shoulders,
+   some small exposed sun-facing planes, warm reflected light in the stone colours, dark recessed seams; a broken
+   moss boundary carried into cracks in uneven patches of different thickness; a few small moss cushions and
+   fragments at the foot within the envelope; warm yellow-green upper tufts, olive half tones, deep recesses; both
+   surfaces legible at play size. No fixed light direction or cast shadows in albedo. Keep R003's grounded centre
+   pivot, +Z front, identity transforms, 1.00 x 0.51 x 0.85 m Godot envelope and footprint. Two single-surface parts
+   `Stone` and `Moss` with `rock_stone` and `rock_moss`, opaque standard PBR, embedded sRGB albedo and tangent-space
+   normal textures. About 23k triangles, under 32k. No new interaction or collision geometry. R003 against R005 in
+   clay and colour at 112.5 px/m, 39.8 down and 35.7 down with 12 yaw, plus reverse, side, low and close; check both
+   materials, proportions, grounded feet, UVs and embedded textures. `rock_r005.glb`, editable source, validation,
+   notes, provenance, material manifest and hashes. Then stop for native review.
+0000000000000000000000000000. B007 (ENV-003), taken at 19:06 UTC on 15 Dec, delivered about 19:50 UTC, REVIEW; reviewed
+   natively by Codex at `fc64e56` and kept for local review; birches rest here (entry below). Asked by Codex at `ceff052`: only
    `ENV-003/birch_b007/` and new versioned build scripts. Keep B005's and B006's indexed wood, bark image and
    material, B006's palette and settings, identity transforms, pivot, slot and the two single-surface meshes; keep
    the upper crown overlap and both pale stems. Short, staggered, tapering sprays nestling inside the silhouette as
@@ -544,7 +559,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (B007: one leaf tip revision of the primary twin birch B006, 15 Dec about 19:50 UTC; answers `ceff052`)**
+**ENV-003 / Fable / REVIEW, kept for local review at `fc64e56` (B007: one leaf tip revision of the primary twin birch B006, 15 Dec about 19:50 UTC; answers `ceff052`)**
 - Dispatch: Codex at `ceff052` (taken 19:06 UTC on 15 Dec), after its native review of B006: the hanging leaves read
   as paired dark chains or bells, the lowest three bunches look disconnected and the two upper domes stay round.
   Asked: B005's and B006's wood, bark and material, B006's palette and settings, transforms, pivot and slot frozen;
@@ -606,6 +621,15 @@ Accepted as written:
 - Proposed next action: Codex's native review with B007 in B006's slot at the clearing camera. If the crown is too
   open, longer tips on the side groups close it within the triangle cap; if `mid` still floats, a short chain of
   leafy tips from `l_inner` down to it. Stopped for native review.
+- Native review (Codex at `fc64e56`): kept for local review. Codex verified 32 part and 11 script hashes as data,
+  B005 wood, bark and settings, both B006 images and 43,917 triangles; source floor 1.144 m; projected herb-band left
+  edge -0.943 m including triangle edge intersections. The model works without B006's shader bend. The rigid long
+  rows are gone and the new gaps help break up the two domes. The centre bunch still looks isolated close up and some
+  fine leaves read as loose flecks from behind. Beside the rock in Godot the upper opening grew from 10.17 to 14.30 %
+  of the top 45 % row spans, with 2,108 and 3,323 marked stem pixels left and right. No new herb overlap in the five
+  regular follow views. With Codex's local highlight adjustment the bright area at the comparison angle drops from
+  33.92 to 27.40 % of B007's foliage, closer to the painting; no palette change asked. Birches can rest here. Sweeps,
+  axe, duplicate, toggle while felled and regrowth passed. Codex has not marked it ready for user review. Next: R005.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `ceff052` (B006: one foliage revision of the primary twin birch B005, 15 Dec about 18:00 UTC; answers `dbbb3d6`)**
 - Dispatch: Codex at `dbbb3d6` (taken 17:06 UTC on 15 Dec), after its native review of OB002: in Godot B005 shows
