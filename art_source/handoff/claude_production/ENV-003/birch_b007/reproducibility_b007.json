@@ -1,0 +1,11 @@
+{
+ "glb_sha256": "9c7da9246541326f3156fe6e6e0f7186209d59a7224b8afefefcc5bb59a4927e",
+ "second_build_glb_sha256": "9c7da9246541326f3156fe6e6e0f7186209d59a7224b8afefefcc5bb59a4927e",
+ "identical": true,
+ "build_info_identical": true,
+ "how": "build_birch_b007.py run a second time with the same arguments (seed 5, birch_b005.blend) into an empty folder outside the repository, then export_glb.py on one thread; both GLBs hashed",
+ "commands": [
+  "blender -t 1 -b --factory-startup --python-exit-code 1 -P scripts/build_birch_b007.py -- <empty dir> birch_b005/birch_b005.blend",
+  "blender -t 1 -b <empty dir>/birch_b007.blend --python-exit-code 1 -P ../ENV-004/scripts/export_glb.py -- <empty dir>/birch_b007.glb"
+ ]
+}

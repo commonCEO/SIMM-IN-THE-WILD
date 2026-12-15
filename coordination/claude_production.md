@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 19:10 UTC; a short index of the entries below)**
-0000000000000000000000000000. B007 (ENV-003), taken at 19:06 UTC on 15 Dec, DOING. Asked by Codex at `ceff052`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 19:50 UTC; a short index of the entries below)**
+0000000000000000000000000000. B007 (ENV-003), taken at 19:06 UTC on 15 Dec, delivered about 19:50 UTC, REVIEW; stopped
+   for native review (entry below). Asked by Codex at `ceff052`: only
    `ENV-003/birch_b007/` and new versioned build scripts. Keep B005's and B006's indexed wood, bark image and
    material, B006's palette and settings, identity transforms, pivot, slot and the two single-surface meshes; keep
    the upper crown overlap and both pale stems. Short, staggered, tapering sprays nestling inside the silhouette as
@@ -542,6 +543,69 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (B007: one leaf tip revision of the primary twin birch B006, 15 Dec about 19:50 UTC; answers `ceff052`)**
+- Dispatch: Codex at `ceff052` (taken 19:06 UTC on 15 Dec), after its native review of B006: the hanging leaves read
+  as paired dark chains or bells, the lowest three bunches look disconnected and the two upper domes stay round.
+  Asked: B005's and B006's wood, bark and material, B006's palette and settings, transforms, pivot and slot frozen;
+  shorter staggered tips, reconnected low bunches, broken domes, foliage at least 1.08 m up and the left edge near
+  X -0.95 m at the herb's height (index item 0000000000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/birch_b007/` with `B007_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_birch_b007.py`, `check_b007.py`, `render_birch_b007.py`, `b007_stem_gap.py`,
+  `b007_flow.py`, `b007_colour_compare.py`, `b007_sheet.py`, `b007_manifest.py`). `ENV-004/scripts/export_glb.py`,
+  `verify_prop.py` and `ENV-003/scripts/birch_cover_pass.py` are used as they are. B005, B006, the 13 B004
+  background birches and every other packet are unchanged.
+  - `birch_b007.glb`: 3,236,728 bytes, sha256 `9c7da9246541326f3156fe6e6e0f7186209d59a7224b8afefefcc5bb59a4927e`,
+    43,917 triangles (B006 48,249; limit under 50,000): wood 6,714, foliage 37,203. Materials `birch_bark` and
+    `birch_foliage`, both images embedded.
+  - `birch_b007.blend`: editable source as the builder saved it.
+  - `b007_manifest.json` (32 named parts, 11 scripts; fails on a missing, duplicated or unnamed part, a non-PASS
+    report, a report, frame set, stem and gap measure or flow report of another GLB, build info that does not match
+    the GLB, or a frame of the wrong size; it failed seven damaged copies on the intended rule),
+    `birch_b007_material_manifest.json`, `manifest_b007.json`, `verify_b007.json`, `check_b007.json`,
+    `reproducibility_b007.json`, `colour_compare_b007.json`, `flow_b007.json`, build info, three sheets
+    (`b007_sheet_views.png`, `b007_sheet_detail.png`, `b007_sheet_cover.png`), the stem and gap report with four ID
+    renders, the coverage report with three ID maps, and eight of the 26 frames with the layout of all 26. Five
+    essential frames: `renders/pair_{clay,color}_{native,comp}.png` and the comparison sheet `b007_sheet_views.png`.
+- Units, pivot and axes: B006's. Bounds in Godot axes X -1.143 to +1.266, Y -0.020 to +3.011, Z -1.186 to +0.457 m
+  (B006 X -1.103 to +1.228, Y -0.020 to +2.972, Z -1.182 to +0.418). No camera, light, collider, rig, action or
+  script; no rig, so `verify_candidate.py` does not apply.
+- Frozen wood: B005's trunk object appended from `birch_b005.blend` as in B006; rule wood_frozen finds its transform,
+  attributes, indices, material and bark image byte for byte equal to B006's in the GLB; the two wood frames differ
+  in 0 of 480,000 pixels. Foliage material factors equal B006's; the palette image is B006's PNG byte for byte.
+- Method: B006's 16 named groups (42 with their bumps) with small moves for the herb's limit. B006's 240 tassels
+  (2,679 leaves) are replaced by 266 tips of 4 to 10 leaves (1,736 leaves) set in a spiral round each stem; tips
+  leave each group's rim and underside at 35 to 80 degrees down, bend towards vertical and stop at a lower group;
+  rim places are grouped in bunches of 1 to 3 with 28 % left empty. 54 crest tips stand out of the two domes, and
+  every group has 6 to 8 puffs with dips between them; the shading normal follows the puffed surface. 20 short tips
+  (87 leaves) run along the wood carrying the low bunches. Leaves below 1.085 m, or left of X -0.95 m at the herb's
+  screen height, are left out (14), and the cores are held to the same limits.
+- Measured (B006 in brackets): lowest foliage 1.144 m (1.003); left edge at the herb's height -0.943 m (-1.073).
+  Tip reach median 0.186 m, longest 0.346 m. Free leaves in one column 65 % (88 %); chains of free leaves, 90th
+  percentile 0.239 m (0.412); free leaves' axes from vertical, median 47 degrees (24). Hop joining each low bunch to
+  the crown: `l_low` 0.06 m (0.08), `r_low` 0.06 (0.25), `mid` 0.20 (0.12). Wood ends showing wood 0 of 22 in the
+  native and composition views. Open upper crown 0.248 m² native and 0.317 m² at the composition angle (0.159,
+  0.234). Enclosed windows native 25, 0.244 m², largest 0.081 (19, 0.345, 0.119); composition 27, 0.259, largest
+  0.094 (10, 0.240, 0.109). Stems from 20 to 60 % of the height, composition, 0.196 and 0.267 m² (0.202, 0.278).
+  Core showing 18.6, 8.8, 13.6 % of visible foliage (18.3, 11.1, 13.8); see-through 11.4, 10.1, 9.4 % (5.0, 5.6,
+  5.4). Size 2.409 by 1.642 by 3.031 m (2.331, 1.600, 2.992). Leaves under neutral light at the composition angle:
+  median `6A6A20`, brightest tenth `DAD44C`, 26.0 % over luminance 150 (`686920`, `D2CE48`, 24.1 %; the reference's
+  lower right birch `777E1C`, `BCB52C`, 23.3 %).
+- Checks: `check_b007.py` PASS on 11 rules (B006's ten plus `limits`); `verify_prop.py` PASS; part manifest OK; two
+  builds gave the same GLB and build info.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1; wood and bark from B005 as in
+  B006; foliage computed by the builder, palette B006's. No third-party mesh, texture, scan, generator output or
+  purchased asset; no paid service and no upload. The painting is read from Codex's branch for measurement and shown
+  as crops on the views and cover sheets only.
+- Open points (full list in the notes): the open upper crown and the see-through are larger than B006's, mostly
+  under the crown beside the trunks where the long tassels hung; `mid` joins the crown only through 0.20 m hops and
+  no wood leads up from it; 65 % of free leaves still pass the column test; the domes still read as rounded from the
+  composition angle; highlights paler and leaves a little warmer than the reference (palette unchanged); clefts
+  between groups render darker from behind; tips under the low bunches read as loose dark leaves close up; warm
+  frames dark for both trees; 6,082 triangles under the cap; not Godot.
+- Proposed next action: Codex's native review with B007 in B006's slot at the clearing camera. If the crown is too
+  open, longer tips on the side groups close it within the triangle cap; if `mid` still floats, a short chain of
+  leafy tips from `l_inner` down to it. Stopped for native review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `ceff052` (B006: one foliage revision of the primary twin birch B005, 15 Dec about 18:00 UTC; answers `dbbb3d6`)**
 - Dispatch: Codex at `dbbb3d6` (taken 17:06 UTC on 15 Dec), after its native review of OB002: in Godot B005 shows

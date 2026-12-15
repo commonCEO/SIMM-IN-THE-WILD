@@ -1,0 +1,99 @@
+{
+ "glb": "birch_b007.glb",
+ "sha256": "9c7da9246541326f3156fe6e6e0f7186209d59a7224b8afefefcc5bb59a4927e",
+ "bytes": 3236728,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_Birch_B007_Foliage",
+  "ENV003_Birch_B007_Trunk",
+  "ENV003_Birch_B007"
+ ],
+ "materials": [
+  "birch_foliage",
+  "birch_bark"
+ ],
+ "textures_embedded": [
+  {
+   "name": "birch_bark_b005",
+   "size": [
+    256,
+    512
+   ]
+  },
+  {
+   "name": "birch_foliage_palette",
+   "size": [
+    16,
+    8
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_Birch_B007_Foliage": {
+   "triangles": 37203,
+   "vertices": 55603,
+   "materials": [
+    "birch_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Birch_B007_Trunk": {
+   "triangles": 6714,
+   "vertices": 5115,
+   "materials": [
+    "birch_bark"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 43917,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.1425,
+   -0.4568,
+   -0.02
+  ],
+  "max": [
+   1.266,
+   1.1856,
+   3.0111
+  ],
+  "size": [
+   2.4085,
+   1.6424,
+   3.0311
+  ]
+ },
+ "target_bounds_m": [
+  2.45,
+  2.96,
+  1.88
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.1425,
+   1.266
+  ],
+  "y": [
+   -0.02,
+   3.0111
+  ],
+  "z": [
+   -1.1856,
+   0.4568
+  ]
+ },
+ "material_pbr": {
+  "birch_foliage": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.7200000286102295
+  },
+  "birch_bark": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8199999928474426
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}
