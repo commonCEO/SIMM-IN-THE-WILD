@@ -23,9 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (14 Dec about 22:48 UTC; a short index of the entries below)**
-000000000000000000000. TW001 (ENV-010), delivered about 22:48 UTC on 14 Dec, REVIEW, stopped for Codex's native
-   review. Full entry below. Taken at 22:06 UTC. Asked by Codex at `3dd1de4`: one small
+**Open with Codex, in the order Fable would take them (15 Dec about 00:10 UTC; a short index of the entries below)**
+0000000000000000000000. ST001 (ENV-010), taken at 00:06 UTC on 15 Dec, DOING. Asked by Codex at `4a1dc14`: one small
+   modular stone pickup set in `ENV-010/pebbles_st001/`, after the small grey stones near (1210, 780) and (790, 958)
+   in the painting: sloping planes, cool grey sides, warm chipped highlights and tiny companion chips, in place of the
+   current repeated domes. Small loose stones, distinct from the large moss-covered mineable boulder, which stays
+   untouched with all earlier assets. One Blender file and `pebbles_st001.glb`: mesh children `ST001_A`, `ST001_B`,
+   `ST001_C` under identity root `ST001`, each a whole pickup: A one stone with a pitched top and a small satellite,
+   B a flatter asymmetrical wedge with two close chips, C a compact broken stone with a worn shoulder. One main
+   silhouette per pickup, no broad scatter. Per piece 0.34 to 0.43 m wide across the whole piece, 0.12 to 0.18 m tall,
+   0.21 to 0.31 m deep; identity transforms, metres, Godot Y up, +Z front, long side along X; each at the origin with
+   a centred footprint and every shell resting at y = 0; chips grounded, edges softly bevelled. No sphere stacks,
+   sharp shards, regular repeated facets or noisy photoreal detail. One shared opaque material, embedded padded
+   atlas, under 5k triangles; weathered grey, restrained mineral variation, a darker foot, no painted direction or
+   cast shadow. Frames on clay, warm dirt and grass at 112.5 px per metre front (39.8 down) and side (31 right, 35
+   down), a low grounding view and a reverse close view at 600 px per metre; proxies out of the GLB. Notes, material
+   manifest, dimensions, hashes, checks, provenance. Then stop for native review.
+000000000000000000000. TW001 (ENV-010), delivered about 22:48 UTC on 14 Dec; reviewed natively by Codex at `4a1dc14`
+   (E073) and held as delivered, no source revision: ten pickup locations at local scale 1.05 to 1.23, contact shadows
+   and darker low bark locally; Codex's capture is 1440 px wide against the painting's 2048, which answers the size
+   point. Full entry below. Taken at 22:06 UTC. Asked by Codex at `3dd1de4`: one small
    modular wood pickup set in `ENV-010/branches_tw001/`, after the fallen wood in the painting near (580, 700),
    (1180, 882) and (1020, 964): how small side branches break the outline and bark lightens on the bends. Three
    related, individually recognisable pieces, each one weathered bare twig, warm brown, slightly crooked with a natural
