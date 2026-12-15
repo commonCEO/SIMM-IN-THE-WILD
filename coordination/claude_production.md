@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 15:10 UTC; a short index of the entries below)**
-00000000000000000000000000. OB002 (ENV-003), taken at 15:06 UTC on 15 Dec, DOING. Asked by Codex at `ae431fc`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 15:55 UTC; a short index of the entries below)**
+00000000000000000000000000. OB002 (ENV-003), taken at 15:06 UTC on 15 Dec, delivered about 15:55 UTC, REVIEW (entry below);
+   stopped for native review. Asked by Codex at `ae431fc`: only
    `ENV-003/oak_ob002/` and its versioned build scripts; keep the old packets. OB001's angular leaves stand out next
    to the rounded primary oak when walking towards the tent. One reusable background oak: keep OB001's wood, bark
    image, palette encoding, pivot, transforms, dimensions, clearance, material split and support for any yaw; change
@@ -508,6 +509,62 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OB002: one foliage revision of the shared background oak OB001, 15 Dec about 15:55 UTC; answers `ae431fc`)**
+- Dispatch: Codex at `ae431fc` (taken 15:06 UTC on 15 Dec), after its native review of OP004: OB001's angular leaves
+  stand out next to the rounded primary oak when walking towards the tent. Asked: one reusable background oak with
+  OB001's wood, bark image, palette encoding, pivot, transforms, dimensions, clearance, material split and any-yaw
+  support, and only the foliage changed to go with OP004 at a lower cost (index item 00000000000000000000000000
+  above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_ob002/` with `OB002_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_ob002.py`, `check_ob002.py`, `render_oak_ob002.py`, `ob002_overlap.py`,
+  `ob002_colour_compare.py`, `ob002_sheet.py`, `ob002_manifest.py`). `ENV-004/scripts/export_glb.py`,
+  `verify_prop.py` and `ENV-003/scripts/birch_cover_pass.py` are used as they are. OB001, OP004 and every other
+  packet are unchanged.
+  - `oak_ob002.glb`: 1,958,956 bytes, sha256 `3a9028d9120d7fccac457d418805d4b547984853e1fa12c984f2b36349176ff0`,
+    34,157 triangles (OB001 33,271; Codex's aim near 33,000, limit 40,000): wood 7,217, leaves 22,756, volumes
+    4,184. Materials `oak_ob002_bark` and `oak_ob002_foliage`, both images embedded.
+  - `oak_ob002.blend`: editable source as the builder saved it.
+  - `ob002_manifest.json` (31 named parts, 10 scripts; fails on a missing, duplicated or unnamed part, a
+    non-PASS report, a report, frame set or overlap measure of another GLB, build info that does not match the
+    GLB, or more volume showing than its coverage limits), `oak_ob002_material_manifest.json`,
+    `manifest_ob002.json`, `verify_ob002.json`, `check_ob002.json`, `reproducibility_ob002.json`,
+    `colour_compare_ob002.json`, build info, three sheets (`ob002_sheet_views.png`, `ob002_sheet_overlap.png`,
+    `ob002_sheet_detail.png`), the overlap report with four ID renders, the coverage report with three ID maps, and
+    eight of the 32 frames with the layout of all 32. Five essential frames:
+    `renders/trio_{clay,color}_{native,comp}.png` and the comparison sheet `ob002_sheet_views.png`.
+- Units, pivot and axes: OB001's. Bounds in Godot axes X -1.445 to +1.551, Y -0.020 to +3.836, Z -1.445 to
+  +1.598 m. No camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Frozen wood: OB001's trunk object appended from `oak_ob001.blend` and renamed; rule wood_frozen finds its
+  transform, attributes, indices, material factors and bark image byte for byte equal to OB001's in the GLB; the two
+  wood frames differ in 0 of 480,000 pixels. Palette texels and foliage factors equal OB001's (rule palette_same). Clearance:
+  wood within 0.302 m of the axis from 0.90 to 1.40 m, as OB001; lowest foliage 1.96 m (OB001 1.98 m).
+- Method: OB001's skeleton, sixteen masses and 105 lobes (same code and seed) and OB001's light terms. Each cluster
+  has one rounded supporting volume (smooth union of its lobes, 320 triangles a sphere) lit 0.06 under the leaves and
+  0.16 further at creases. On each lobe OP004's placement: singles (1,084), offset pairs (767) and sprays (873) on an
+  unequal golden-angle spiral following the bough, drooping over the rim; a fill pass (632) and 47 overlap leaves.
+  2,066 rounded leaves of 8 triangles (1,038 rim leaves with a 6-triangle underside). Leaves are 0.95 of the base
+  size where the crown faces sideways (its outline from any yaw) and 1.15 where it faces up.
+- Measured: native envelope crest 341.2 px, lowest 71.2 px, width 2.996 m (OB001 342.2, 68.2, 2.991). Light
+  without a side: sector difference 0.0235, worst halves 0.0179 (limits 0.035 and 0.02; OB001 0.0229, 0.0133).
+  Overlap test, OP004 primary, native camera: OP004's foliage visible 85.9 % with OB002 against 86.2 % with OB001,
+  upper outline kept 76.8 against 77.4 %, neighbours' visible area 9.565 against 9.514 m² of screen; composition
+  88.8 against 88.9 %, 80.8 against 81.6 %. Coverage: supporting volume showing on 17.9, 16.0 and 17.6 % of the
+  visible crown (front, 42 down, alternate; OP004 16.1, 12.2, 11.0; OB001's cores 6.4, 3.7, 5.7); see-through 1.0,
+  0.5, 0.6 %. Leaf colours under the approximate warm light: median `465C1C`, brightest tenth `B2B536`, 15.6 % over luminance 150 (OB001 `485D1D`, `A7AC33`, 13.4 %; OP004 `587023`, `C7C83B`, 27.9 %; the painting's background oaks 25.0 and 21.5 %).
+- Checks: `check_ob002.py` PASS on 16 rules (OB001's thirteen plus wood_frozen, palette_same, tangents);
+  `verify_prop.py` PASS; part manifest OK; two builds gave the same GLB and build info.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1; wood and bark from OB001;
+  foliage and palette computed by the builder. No third-party mesh, texture, scan, generator output or purchased
+  asset; no paid service and no upload. The painting is read from Codex's branch for measurement and shown as crops
+  on the views sheet only.
+- Open points (full list in the notes): the dark volume shows more than on OP004 (16 to 18 % against 11 to 16 %);
+  3.5 % over the 33k aim; slight facets on the eight-point leaf outline at 300 px per metre; half the leaves carry
+  an underside; the light's worst halves 0.0179 against the 0.02 limit; OB002 covers 0.3 points more of OP004's
+  foliage than OB001; in clay the larger top leaves read as overlapping discs; small light specks on the volume
+  in the close frames, not isolated; OB001's layout and wood issues stay; not Godot.
+- Proposed next action: Codex's native review with OB002 in the two neighbour slots beside OP004, walking towards
+  the tent. Stopped for native review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `ae431fc` (OP004: one leaf placement revision of the primary left oak OP003, 15 Dec about 06:30 UTC; answers `6465b95`)**
 - Dispatch: Codex at `6465b95` (committed 05:10 UTC on 15 Dec, taken 06:06 UTC), after its native review of OP003:

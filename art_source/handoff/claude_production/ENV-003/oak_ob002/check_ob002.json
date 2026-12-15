@@ -1,0 +1,575 @@
+{
+ "glb": "oak_ob002.glb",
+ "sha256": "3a9028d9120d7fccac457d418805d4b547984853e1fa12c984f2b36349176ff0",
+ "result": "PASS",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV003_Oak_OB002"
+    ],
+    "meshes": {
+     "ENV003_Oak_OB002_Foliage": [
+      "oak_ob002_foliage"
+     ],
+     "ENV003_Oak_OB002_Trunk": [
+      "oak_ob002_bark"
+     ]
+    },
+    "identity_transforms": true
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV003_Oak_OB002_Foliage": 26940,
+     "ENV003_Oak_OB002_Trunk": 7217
+    },
+    "total": 34157,
+    "ob001_total": 33271,
+    "codex_aim": 33000,
+    "limit": 40000
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "top_m": 3.836,
+    "bounds_min_m": [
+     -1.445,
+     -1.598,
+     -0.02
+    ],
+    "bounds_max_m": [
+     1.551,
+     1.445,
+     3.836
+    ],
+    "size_m": [
+     2.996,
+     3.043,
+     3.856
+    ],
+    "ob001_size_m": [
+     2.99,
+     3.075,
+     3.831
+    ]
+   }
+  },
+  "trunk": {
+   "pass": true,
+   "detail": {
+    "slices": [
+     {
+      "z_m": 0.3,
+      "pieces": 1,
+      "middle_m": [
+       0.014,
+       0.017
+      ],
+      "width_x_m": 0.82,
+      "width_y_m": 0.84
+     },
+     {
+      "z_m": 0.35,
+      "pieces": 1,
+      "middle_m": [
+       0.011,
+       0.006
+      ],
+      "width_x_m": 0.745,
+      "width_y_m": 0.766
+     },
+     {
+      "z_m": 0.4,
+      "pieces": 1,
+      "middle_m": [
+       0.01,
+       -0.002
+      ],
+      "width_x_m": 0.667,
+      "width_y_m": 0.694
+     },
+     {
+      "z_m": 0.45,
+      "pieces": 1,
+      "middle_m": [
+       0.016,
+       -0.008
+      ],
+      "width_x_m": 0.611,
+      "width_y_m": 0.62
+     },
+     {
+      "z_m": 0.5,
+      "pieces": 1,
+      "middle_m": [
+       0.02,
+       -0.009
+      ],
+      "width_x_m": 0.571,
+      "width_y_m": 0.575
+     },
+     {
+      "z_m": 0.55,
+      "pieces": 1,
+      "middle_m": [
+       0.023,
+       -0.011
+      ],
+      "width_x_m": 0.542,
+      "width_y_m": 0.541
+     },
+     {
+      "z_m": 0.6,
+      "pieces": 1,
+      "middle_m": [
+       0.025,
+       -0.011
+      ],
+      "width_x_m": 0.533,
+      "width_y_m": 0.534
+     },
+     {
+      "z_m": 0.65,
+      "pieces": 1,
+      "middle_m": [
+       0.026,
+       -0.012
+      ],
+      "width_x_m": 0.529,
+      "width_y_m": 0.53
+     },
+     {
+      "z_m": 0.7,
+      "pieces": 1,
+      "middle_m": [
+       0.026,
+       -0.011
+      ],
+      "width_x_m": 0.538,
+      "width_y_m": 0.539
+     },
+     {
+      "z_m": 0.75,
+      "pieces": 1,
+      "middle_m": [
+       0.025,
+       -0.011
+      ],
+      "width_x_m": 0.547,
+      "width_y_m": 0.548
+     },
+     {
+      "z_m": 0.8,
+      "pieces": 1,
+      "middle_m": [
+       0.024,
+       -0.011
+      ],
+      "width_x_m": 0.556,
+      "width_y_m": 0.556
+     },
+     {
+      "z_m": 0.85,
+      "pieces": 1,
+      "middle_m": [
+       0.023,
+       -0.01
+      ],
+      "width_x_m": 0.559,
+      "width_y_m": 0.559
+     },
+     {
+      "z_m": 0.9,
+      "pieces": 1,
+      "middle_m": [
+       0.021,
+       -0.008
+      ],
+      "width_x_m": 0.56,
+      "width_y_m": 0.561
+     },
+     {
+      "z_m": 0.95,
+      "pieces": 1,
+      "middle_m": [
+       0.019,
+       -0.006
+      ],
+      "width_x_m": 0.562,
+      "width_y_m": 0.562
+     },
+     {
+      "z_m": 1.0,
+      "pieces": 1,
+      "middle_m": [
+       0.017,
+       -0.003
+      ],
+      "width_x_m": 0.559,
+      "width_y_m": 0.559
+     },
+     {
+      "z_m": 1.05,
+      "pieces": 1,
+      "middle_m": [
+       0.015,
+       0.0
+      ],
+      "width_x_m": 0.555,
+      "width_y_m": 0.556
+     },
+     {
+      "z_m": 1.1,
+      "pieces": 1,
+      "middle_m": [
+       0.012,
+       0.003
+      ],
+      "width_x_m": 0.55,
+      "width_y_m": 0.551
+     },
+     {
+      "z_m": 1.15,
+      "pieces": 1,
+      "middle_m": [
+       0.009,
+       0.007
+      ],
+      "width_x_m": 0.544,
+      "width_y_m": 0.542
+     },
+     {
+      "z_m": 1.2,
+      "pieces": 1,
+      "middle_m": [
+       0.006,
+       0.011
+      ],
+      "width_x_m": 0.537,
+      "width_y_m": 0.533
+     }
+    ]
+   }
+  },
+  "flare": {
+   "pass": true,
+   "detail": {
+    "sectors": 24,
+    "outline_radius_m": {
+     "0.03": {
+      "pieces": 1,
+      "mean": 0.634,
+      "least": 0.396,
+      "most": 0.729
+     },
+     "0.10": {
+      "pieces": 1,
+      "mean": 0.593,
+      "least": 0.447,
+      "most": 0.646
+     },
+     "0.20": {
+      "pieces": 1,
+      "mean": 0.477,
+      "least": 0.411,
+      "most": 0.544
+     },
+     "0.35": {
+      "pieces": 1,
+      "mean": 0.375,
+      "least": 0.337,
+      "most": 0.406
+     },
+     "0.50": {
+      "pieces": 1,
+      "mean": 0.287,
+      "least": 0.253,
+      "most": 0.308
+     },
+     "0.80": {
+      "pieces": 1,
+      "mean": 0.276,
+      "least": 0.245,
+      "most": 0.304
+     }
+    },
+    "least_radius_at_0_03_over_mean_at_0_80": 1.436,
+    "least_radius_at_0_10_over_mean_at_0_80": 1.621,
+    "across_at_0_03_m": [
+     1.42,
+     1.39
+    ],
+    "bk001_across_at_0_03_m": [
+     1.338,
+     1.138
+    ]
+   }
+  },
+  "fork": {
+   "pass": true,
+   "detail": {
+    "lowest_height_with_more_than_one_piece_m": 1.6,
+    "pieces_at_2_00_m": 5,
+    "piece_widths_x_at_2_00_m": [
+     0.344,
+     0.567,
+     0.365,
+     0.114,
+     0.356
+    ]
+   }
+  },
+  "clearance": {
+   "pass": true,
+   "detail": {
+    "wood_samples": 122089,
+    "wood_max_radius_0_90_to_1_40_m": 0.3017,
+    "limit_m": 0.31,
+    "lowest_foliage_m": 1.96,
+    "lowest_foliage_limit_m": 1.95,
+    "ob001_lowest_foliage_m": 1.98
+   }
+  },
+  "any_yaw": {
+   "pass": true,
+   "detail": {
+    "mean_palette_column": 0.4552,
+    "by_sector_of_45_degrees": [
+     0.4596,
+     0.4458,
+     0.4385,
+     0.4702,
+     0.4318,
+     0.4693,
+     0.461,
+     0.4679
+    ],
+    "greatest_sector_difference": 0.0235,
+    "difference_between_halves": {
+     "front_back": 0.0031,
+     "left_right": 0.006,
+     "diagonal_a": 0.0179,
+     "diagonal_b": 0.0056
+    },
+    "op002_in_the_same_measure": {
+     "greatest_sector_difference": 0.036,
+     "greatest_difference_between_halves": 0.043
+    }
+   }
+  },
+  "normals": {
+   "pass": true,
+   "detail": {
+    "share_of_corners_over_25_degrees": 0.4733,
+    "median_angle_degrees": 24.0,
+    "op002_share": 0.6037
+   }
+  },
+  "bark_uv": {
+   "pass": true,
+   "detail": {
+    "triangles": 7217,
+    "u_span_tiles_median": 0.1937,
+    "u_span_tiles_p95": 0.7566,
+    "u_span_tiles_max": 2.926,
+    "share_u_span_over_0_80": 0.0472,
+    "area_share_u_span_over_0_80": 0.0428,
+    "v_stretch_median": 0.765,
+    "v_stretch_p95": 0.998,
+    "share_v_stretch_over_1_6": 0.0,
+    "wide_triangles": 341,
+    "wide_triangles_above_1_80_m": 237,
+    "wide_triangles_below_0_30_m": 86,
+    "wide_triangles_on_trunk_0_30_to_1_20_m": 0,
+    "trunk_triangles_0_30_to_1_20_m": 250,
+    "area_share_wide_below_1_80_m": 0.0516,
+    "v_per_metre_of_height": 0.1791,
+    "v_per_metre_expected": 0.1786,
+    "u_range_round_a_ring_at_0_8_m": 3.002
+   }
+  },
+  "colours": {
+   "pass": true,
+   "detail": {
+    "palette_px": [
+     16,
+     8
+    ],
+    "palette_colour_space": "sRGB",
+    "bark_colour_space": "sRGB",
+    "palette_darkest": "153019",
+    "documented_darkest": "153019",
+    "documented_first_stop": "1A3A1F",
+    "palette_lightest": "D0DC45",
+    "documented_lightest": "D0DC45",
+    "documented_last_stop": "BFD044",
+    "op002_documented_lightest": "E8F252",
+    "bark_mean": "8E6339",
+    "documented_bark_base": "8E6238",
+    "build_info": "oak_ob002_build_info.json",
+    "palette_worst_difference_from_record": 0.0
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+    "foliage_crest_px": 341.2,
+    "crest_limits_px": [
+     334.2,
+     350.2
+    ],
+    "foliage_lowest_px": 71.2,
+    "lowest_limits_px": [
+     60.2,
+     76.2
+    ],
+    "foliage_width_m": 2.996,
+    "width_limits_m": [
+     2.911,
+     3.071
+    ],
+    "foliage_left_of_pivot_m": 1.444,
+    "foliage_right_of_pivot_m": 1.551,
+    "ob001": {
+     "foliage_crest_px": 342.2,
+     "foliage_lowest_px": 68.2,
+     "foliage_width_m": 2.991
+    }
+   }
+  },
+  "wood_seen": {
+   "pass": true,
+   "detail": {
+    "wood_share_of_tree_px": 0.1717
+   }
+  },
+  "wood_frozen": {
+   "pass": true,
+   "detail": {
+    "ob001_glb": "oak_ob001.glb",
+    "ob001_glb_sha256": "d4cfe4ca013a739cbb035124fe49942dd13d7bb3faa4225bc8ad589ee5410d8c",
+    "equal": {
+     "transform": true,
+     "attributes": true,
+     "material_factors_0": true,
+     "bark_image_0": true
+    },
+    "attributes_equal": {
+     "0/NORMAL": true,
+     "0/POSITION": true,
+     "0/TANGENT": true,
+     "0/TEXCOORD_0": true,
+     "0/indices": true
+    },
+    "ob002": {
+     "transform": {},
+     "attributes": {
+      "0/NORMAL": {
+       "count": 7972,
+       "sha256": "b62a68b4c8565126be47e6489c37fa1978eade49719a216e7b7bd22e8379557d"
+      },
+      "0/POSITION": {
+       "count": 7972,
+       "sha256": "49ea2b1e5a53fed90b80aa8aecd8fd7aabfaec9cfb900e95a90d666010969e53"
+      },
+      "0/TANGENT": {
+       "count": 7972,
+       "sha256": "d045c9948c2bed0e4ef928953779a4d717ae28408323003aaa0e102d7ad6bfa6"
+      },
+      "0/TEXCOORD_0": {
+       "count": 7972,
+       "sha256": "422848c683385651c7876747b00508d4112d213ea697e4f5bd9a3d77b85dd229"
+      },
+      "0/indices": {
+       "count": 21651,
+       "sha256": "c9d7cc30759e98c85523dfd048f9c46f259b67b89295856938c630aec5ec9958"
+      }
+     },
+     "material_factors_0": {
+      "pbr": {
+       "metallicFactor": 0,
+       "roughnessFactor": 0.8799999952316284
+      },
+      "double_sided": false
+     },
+     "bark_image_0": {
+      "mime": "image/png",
+      "bytes": 145334,
+      "sha256": "8c0c82f2b50425386beae8d33ee54b193c01ec74ec5a8f58742e8cbb62a6f4aa"
+     }
+    }
+   }
+  },
+  "palette_same": {
+   "pass": true,
+   "detail": {
+    "factors_equal": true,
+    "ob002_factors": {
+     "pbr": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7400000095367432
+     },
+     "double_sided": false
+    },
+    "palette_size": [
+     8,
+     16
+    ],
+    "worst_texel_difference": 0.0,
+    "ob002_png_sha256": "604feb7e1e523e5682a11368bb908745c1fd8c39102ede79cfe1167eada84268",
+    "ob001_png_sha256": "604feb7e1e523e5682a11368bb908745c1fd8c39102ede79cfe1167eada84268"
+   }
+  },
+  "tangents": {
+   "pass": true,
+   "detail": {
+    "ENV003_Oak_OB002_Foliage/0/TANGENT": {
+     "count": 25467,
+     "finite": true,
+     "xyz_length_min": 1.0,
+     "xyz_length_max": 1.0,
+     "w_values": [
+      -1.0
+     ]
+    },
+    "ENV003_Oak_OB002_Foliage/0/NORMAL": {
+     "count": 25467,
+     "finite": true,
+     "xyz_length_min": 0.999918,
+     "xyz_length_max": 1.00008
+    },
+    "ENV003_Oak_OB002_Trunk/0/TANGENT": {
+     "count": 7972,
+     "finite": true,
+     "xyz_length_min": 1.0,
+     "xyz_length_max": 1.0,
+     "w_values": [
+      -1.0,
+      1.0
+     ]
+    },
+    "ENV003_Oak_OB002_Trunk/0/NORMAL": {
+     "count": 7972,
+     "finite": true,
+     "xyz_length_min": 0.999925,
+     "xyz_length_max": 1.00008
+    }
+   }
+  }
+ },
+ "reported": {
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.96,
+   "front_right": 2.071,
+   "back_left": 1.99,
+   "back_right": 2.019
+  },
+  "trunk_width_on_screen_0_45_m_up_m": 0.707
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "glb": "oak_ob002.glb",
+ "box": [
+  -1.445,
+  -1.598,
+  -0.02,
+  1.551,
+  1.445,
+  3.836
+ ],
+ "resolution": 900,
+ "foliage": {
+  "leaf_islands": 2066,
+  "core_islands": 16
+ },
+ "views": {
+  "front": {
+   "leaf_px": 62418,
+   "core_px": 13600,
+   "wood_px": 33974,
+   "crown_region_px": 77082,
+   "see_through_px": 800,
+   "core_share": 0.1789,
+   "see_through_share": 0.0104,
+   "wood_in_crown_share": 0.0034
+  },
+  "ref": {
+   "leaf_px": 92085,
+   "core_px": 17582,
+   "wood_px": 13592,
+   "crown_region_px": 110228,
+   "see_through_px": 549,
+   "core_share": 0.1603,
+   "see_through_share": 0.005,
+   "wood_in_crown_share": 0.0001
+  },
+  "alt": {
+   "leaf_px": 79701,
+   "core_px": 17023,
+   "wood_px": 24203,
+   "crown_region_px": 97372,
+   "see_through_px": 581,
+   "core_share": 0.176,
+   "see_through_share": 0.006,
+   "wood_in_crown_share": 0.0007
+  }
+ }
+}

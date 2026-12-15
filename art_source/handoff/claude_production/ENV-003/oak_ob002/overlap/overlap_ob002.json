@@ -1,0 +1,77 @@
+{
+ "scene": "OP004 at the origin with two neighbours at the transforms of OB001's test (e0a3a98), held fixed",
+ "px_per_m": 225.0,
+ "frame_px": [
+  2000,
+  1600
+ ],
+ "glb_sha256": {
+  "ob002": "3a9028d9120d7fccac457d418805d4b547984853e1fa12c984f2b36349176ff0",
+  "op004": "56c401d052f19b93ffb858ae0a836e3bc78cad6bb48a50ae8a66014fc2899797",
+  "ob001": "d4cfe4ca013a739cbb035124fe49942dd13d7bb3faa4225bc8ad589ee5410d8c"
+ },
+ "views": {
+  "native": {
+   "degrees_down": 39.8,
+   "degrees_of_yaw_towards_plus_x": 0.0,
+   "op004_alone": {
+    "foliage_px": 182345,
+    "wood_px": 52128,
+    "crown_columns": 659
+   },
+   "neighbours": {
+    "ob001": {
+     "foliage_visible_share": 0.8615,
+     "outline_kept_share": 0.7739,
+     "outline_backed_share": 0.0454,
+     "neighbour_over_primary": 2.302,
+     "neighbour_px_above_crest_m2": 3.928,
+     "neighbour_visible_m2": 9.514,
+     "op004_visible_m2": 4.133,
+     "neighbour_beyond_primary_m2": 7.909
+    },
+    "ob002": {
+     "foliage_visible_share": 0.8587,
+     "outline_kept_share": 0.7678,
+     "outline_backed_share": 0.042,
+     "neighbour_over_primary": 2.32,
+     "neighbour_px_above_crest_m2": 3.959,
+     "neighbour_visible_m2": 9.565,
+     "op004_visible_m2": 4.123,
+     "neighbour_beyond_primary_m2": 7.939
+    }
+   }
+  },
+  "composition": {
+   "degrees_down": 35.7,
+   "degrees_of_yaw_towards_plus_x": 12.0,
+   "op004_alone": {
+    "foliage_px": 171828,
+    "wood_px": 57447,
+    "crown_columns": 657
+   },
+   "neighbours": {
+    "ob001": {
+     "foliage_visible_share": 0.8889,
+     "outline_kept_share": 0.8158,
+     "outline_backed_share": 0.1458,
+     "neighbour_over_primary": 2.177,
+     "neighbour_px_above_crest_m2": 4.429,
+     "neighbour_visible_m2": 9.039,
+     "op004_visible_m2": 4.152,
+     "neighbour_beyond_primary_m2": 6.557
+    },
+    "ob002": {
+     "foliage_visible_share": 0.8878,
+     "outline_kept_share": 0.8082,
+     "outline_backed_share": 0.1427,
+     "neighbour_over_primary": 2.193,
+     "neighbour_px_above_crest_m2": 4.468,
+     "neighbour_visible_m2": 9.097,
+     "op004_visible_m2": 4.148,
+     "neighbour_beyond_primary_m2": 6.595
+    }
+   }
+  }
+ }
+}

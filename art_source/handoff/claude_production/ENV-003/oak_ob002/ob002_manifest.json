@@ -1,0 +1,244 @@
+{
+ "packet": "ENV-003 oak OB002",
+ "glb_sha256": "3a9028d9120d7fccac457d418805d4b547984853e1fa12c984f2b36349176ff0",
+ "parts": [
+  {
+   "part": "oak_ob002.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 1958956,
+   "sha256": "3a9028d9120d7fccac457d418805d4b547984853e1fa12c984f2b36349176ff0"
+  },
+  {
+   "part": "oak_ob002.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1608298,
+   "sha256": "61fc1d690dee8dcbf840173966d393d58d97910ab2a1bbe6f42511cf9106f97a"
+  },
+  {
+   "part": "oak_ob002_build_info.json",
+   "role": "the builder's own counts, parameters and the colours it wrote",
+   "bytes": 9883,
+   "sha256": "80d81fdb049aaed7df8c2c6a52f25a53c5e301f26f3d59e871db52fbb6c5606b"
+  },
+  {
+   "part": "manifest_ob002.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 235,
+   "sha256": "b7811b7b51078a60cec0e52f17c331fcc0b418ef004079ffb8de18c78696bf22"
+  },
+  {
+   "part": "verify_ob002.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1548,
+   "sha256": "6923e39ff1667d676850b3ba1e11b518d7337c91f999c68f64e6fad83928fe18"
+  },
+  {
+   "part": "check_ob002.json",
+   "role": "check_ob002.py report on the re-imported GLB: OB001's rules, the wood against OB001's GLB, the palette against OB001's",
+   "bytes": 11292,
+   "sha256": "448ceda27b23ab66dfe5327ff3394c22930ed2a3e6120b988cd9e1e78911b6b4"
+  },
+  {
+   "part": "reproducibility_ob002.json",
+   "role": "a second build from the script into an empty folder: the same GLB byte for byte",
+   "bytes": 703,
+   "sha256": "84ea99c6f8746bc4968587abc6bf761835371e2752496a5ee76f4d5be1b260c4"
+  },
+  {
+   "part": "oak_ob002_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 17643,
+   "sha256": "f2a949fd5cc5ddd322db91765e96a63995b65561f9236401aac21239d114f61a"
+  },
+  {
+   "part": "OB002_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 16932,
+   "sha256": "236b4d8975fde095832c3a8e3f82657b8d1431275eb0bf6b34a5c885bb841afd"
+  },
+  {
+   "part": "ob002_sheet_views.png",
+   "role": "the comparison sheet: the reference's background oaks beside OB001, OB002 and OP004 in the native, composition, reverse and low views, and the back rows",
+   "bytes": 8123996,
+   "sha256": "c4ebb06bdca779764ac5a50a190963b94718679bbad3e18936f80846b0463578"
+  },
+  {
+   "part": "ob002_sheet_overlap.png",
+   "role": "OB001's overlap test with OP004 in the primary slot: OB001 and OB002 as the neighbours, warm and clay, and the ID renders",
+   "bytes": 4756018,
+   "sha256": "25cf7c17ec822595a386b0949802227d5e57e164a5a7f37688c81fb844b5c0db"
+  },
+  {
+   "part": "ob002_sheet_detail.png",
+   "role": "the lower front of OB001 and OB002 at 300 px per metre in three lights, and the wood proof",
+   "bytes": 4030906,
+   "sha256": "1b336c159dcbd55eea61811c2fdd3d1060c4c3e91be3729dffa6e20c664199fa"
+  },
+  {
+   "part": "colour_compare_ob002.json",
+   "role": "ob002_colour_compare.py report: leaf and bark colours by percentile, reference and native frames",
+   "bytes": 3037,
+   "sha256": "8e6ec39079d0623f911f11f44fc970bc1cb03eda85eb59e4e36141af877b5235"
+  },
+  {
+   "part": "overlap/overlap_ob002.json",
+   "role": "ob002_overlap.py report: how much of OP004 shows with OB001 and with OB002 as neighbours, two cameras",
+   "bytes": 2147,
+   "sha256": "6d4bbd4e3d8dc31a0202afdac85841dff1a31f7dcc7e61c0c5c5f9f2dacaf299"
+  },
+  {
+   "part": "overlap/overlap_id_native_ob1.png",
+   "role": "ID render, native projection, OB001 as neighbours: OP004 foliage green, wood red, neighbours blue",
+   "bytes": 26847,
+   "sha256": "a9c175c9e345787a1761c0bdaedbea6d80e0dddf6abca25f4c4d9e48c1cd0bed"
+  },
+  {
+   "part": "overlap/overlap_id_native_ob2.png",
+   "role": "ID render, native projection, OB002 as neighbours",
+   "bytes": 26159,
+   "sha256": "c4816d1b2f4fe5de3343ee93154d43ec8f46c6dfe766eba416173b44dad543b8"
+  },
+  {
+   "part": "overlap/overlap_id_composition_ob1.png",
+   "role": "ID render, composition view, OB001 as neighbours",
+   "bytes": 26516,
+   "sha256": "fdcd1fff134840ae7555479d7edd4a5d4580d44a938b53aff88f8b31dc367938"
+  },
+  {
+   "part": "overlap/overlap_id_composition_ob2.png",
+   "role": "ID render, composition view, OB002 as neighbours",
+   "bytes": 25996,
+   "sha256": "bfeb4ecdfed9d61898d557be77dd6eca825f411fe42f96e5df908e19b33d9f7f"
+  },
+  {
+   "part": "renders/ob002_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and foliage box in each of the 32 frames, the samples and the GLBs' hashes",
+   "bytes": 27591,
+   "sha256": "8c9e69515d777919b0363740a116fe8ce7aeaacea45f319bd896268bfcb007d3"
+  },
+  {
+   "part": "coverage/ob002_cover.json",
+   "role": "birch_cover_pass.py report: leaf, volume, wood and see-through pixels in three views",
+   "bytes": 866,
+   "sha256": "e862607a811c6e1f6d2babdcf98fb4795773919edf6be2389b047e53213aee23"
+  },
+  {
+   "part": "coverage/ob002_cover_front.png",
+   "role": "ID map, front view: leaves green, supporting volume magenta, see-through red, wood brown",
+   "bytes": 30605,
+   "sha256": "6b386268a6ed5f541f14bd2b8563aabb30ff03e26b96bc26a4b020489a7fece0"
+  },
+  {
+   "part": "coverage/ob002_cover_ref.png",
+   "role": "ID map, 42 degrees down",
+   "bytes": 32127,
+   "sha256": "5c9a5a82026ccbc1a46b6d45feec4c5006ff1b7587048008b4dc6e96d27c0c70"
+  },
+  {
+   "part": "coverage/ob002_cover_alt.png",
+   "role": "ID map, alternate view",
+   "bytes": 33029,
+   "sha256": "792d9c525c573c1a985049625d001bd02836f5a0806564dce63bdfbcf7fd0f17"
+  },
+  {
+   "part": "renders/trio_color_native.png",
+   "role": "essential: OB001, OB002, OP004 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 958912,
+   "sha256": "95a769a1f109584c17580537572dcf9760b0c4251dd438d34cee3891e146f046"
+  },
+  {
+   "part": "renders/trio_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 667357,
+   "sha256": "5d6c054fc04bb16e59a066f946063417b17d067cc0949481cee48a8d6ac23cf3"
+  },
+  {
+   "part": "renders/trio_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour, neutral light",
+   "bytes": 955223,
+   "sha256": "0b9fcf6161aa8e27fd6352422aead930e06c5da3c3948a728b3f3a3825229076"
+  },
+  {
+   "part": "renders/trio_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 661010,
+   "sha256": "d234202c339ef08f38b294e28a49a7fe377b58bb1e8130ef6d3b8867cd03be98"
+  },
+  {
+   "part": "renders/trio_warm_native.png",
+   "role": "native projection, colour, approximate warm light",
+   "bytes": 1033604,
+   "sha256": "2bb0bdc0a64a735d2e35a5c25db6aecd170683a40fc4dec468737eec83a598da"
+  },
+  {
+   "part": "renders/overlap_warm_native_ob1.png",
+   "role": "the overlap test with OB001 as neighbours of OP004, native projection, warm",
+   "bytes": 892065,
+   "sha256": "0fe13de7c19c4af99927cf80f40445e854179d57df398e8301a387a00b3f947e"
+  },
+  {
+   "part": "renders/overlap_warm_native_ob2.png",
+   "role": "the overlap test with OB002 as neighbours of OP004, native projection, warm",
+   "bytes": 878506,
+   "sha256": "32b1a4907295ed921876b98749887c48d3fc0c4d8ccab440b847e80961537073"
+  },
+  {
+   "part": "renders/row_warm_native_ob2.png",
+   "role": "the back row: five OB002 at five yaws, native projection, warm",
+   "bytes": 1434394,
+   "sha256": "4df625b43d417675ca9b780336e269a2fc7703d18044e27a16b980ad8b5156c9"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_ob002.py",
+   "role": "builder: writes the .blend and the build info; appends OB001's wood from oak_ob001.blend",
+   "sha256": "d80dc99af119bd7957d3634e9a4f9c4de58664cdaca1ca69c35b99c11f088260"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_ob002.py",
+   "role": "OB002's own check (OB001's rules carried over, self-contained)",
+   "sha256": "e5c4b04a0f273907749c23a190b773a4d489884e0cdc827e801be0b66d14aed7"
+  },
+  {
+   "script": "birch_cover_pass.py",
+   "role": "coverage pass (the script that measured the birches, OP001, OP002 and OB001)",
+   "sha256": "4360a7b3b90d0dffbe9dcd154ef0461126100fe8b4b3a49aaa0443cfbbef0c5b"
+  },
+  {
+   "script": "render_oak_ob002.py",
+   "role": "all frames",
+   "sha256": "feeabb179ea92f51e0b7caa14340811a7fef7794dffcebdc2e59565b1e8d9555"
+  },
+  {
+   "script": "ob002_overlap.py",
+   "role": "the overlap measure and its ID renders",
+   "sha256": "98d794a97e963635ef9ddcf87b1eaa208e07155d0e0fa972d3715a68819f829d"
+  },
+  {
+   "script": "ob002_sheet.py",
+   "role": "the three sheets",
+   "sha256": "dcce102a8b2bf7ad7c5ce77be43c1af4b5cc54b2cd6e174fe946c7fc2f8fc607"
+  },
+  {
+   "script": "ob002_colour_compare.py",
+   "role": "colour percentiles of the reference's background oaks and of the native frames",
+   "sha256": "4a728541a039a0d3da07c51d32aff3f490a88eb04275e4daaa113092289a4b37"
+  },
+  {
+   "script": "ob002_manifest.py",
+   "role": "this script",
+   "sha256": "3789802e412dc1703838d81a2d3419eb29ed8d954c54b196ee5ef3c405568e09"
+  }
+ ]
+}
