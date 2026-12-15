@@ -1,0 +1,74 @@
+{
+ "asset": "herbs_hb001.glb",
+ "sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+ "bytes": 2159392,
+ "images": {
+  "herbs_hb001_albedo": {
+   "size": [
+    2048,
+    2048
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of the one material, all three herbs"
+  }
+ },
+ "materials": {
+  "hb001_herb": {
+   "parts": [
+    "HB001_A",
+    "HB001_B",
+    "HB001_C"
+   ],
+   "opaque": true,
+   "baseColorTexture": "herbs_hb001_albedo",
+   "normalTexture": "none (smooth vertex normals only)",
+   "metallic": 0.0,
+   "roughness": 0.85,
+   "specular_blender": 0.2,
+   "source_srgb": {
+    "petals": {
+     "base": "#9F48A6",
+     "mid": "#BF6AC4",
+     "end": "#D592D8",
+     "notch": "#8A3E98",
+     "back": "#C9A3D0",
+     "centre": "#ECBB4E",
+     "ring": "#C98A30"
+    },
+    "greens": {
+     "stem_low": "#4A6A2C",
+     "stem_top": "#668C38",
+     "calyx": "#6A9240",
+     "leaf": "#5E8A3C",
+     "leaf_alt": "#6C9036",
+     "leaf_lit": "#8CB04F",
+     "leaf_shade": "#456A30",
+     "deep": "#35532C"
+    }
+   },
+   "petal_hue_source": "game icon assets/art/diorama-items.png icon_magicFlower, median AE50C1 (hue 290), moved to about hue 297 for violet-pink",
+   "paint": "Blooms, front: petal base colour near the centre, mid colour from 18 to 55 % of the radius, end colour on the rounded ends from 66 %; along each notch between two petals (beyond 35 % of the radius) up to 55 % towards the notch colour, so the five petals separate at play scale; a small gold centre (7 to 13 % of the radius) with a deeper gold ring, blended into the petals by 20 %; a 4 % fine mottle and up to 14 % soft local depth. Backs: the paler back colour, turning to calyx green towards the stalk. Buds: calyx green with the petal colour showing at the tip. Stems: green, darker at the foot. Leaves: a slightly deeper, cooler green than the meadow, darker at the base, up to 45 % lighter on open faces that look up, up to 25 % shade on faces that look down; soft local depth up to 45 % towards deep on all greens. A 6 % broad tone change, floor 0.92 x deep. No light direction, ground or cast shadow is painted."
+  }
+ },
+ "glb_pbr": {
+  "hb001_herb": {
+   "baseColorTexture": {
+    "index": 0
+   },
+   "metallicFactor": 0,
+   "roughnessFactor": 0.85
+  }
+ },
+ "note_specular": "The exporter writes KHR_materials_specular from Blender's Specular input; Godot's glTF importer may not read that extension. Roughness 0.85 keeps the look matte either way.",
+ "painted_bake": "one unique UV atlas (TEXCOORD_0) over the three herbs (smart UV project 66 degrees, islands averaged and packed with margin 0.006), baked with the herbs moved 1.2 m apart along x so no herb shades another: Cycles AO 0.03 m and 0.25 m (96 samples each), object-space normal, per-vertex records (part kind, place along the part, skin, petal middle line) and object position; composed in numpy over the painted texels, dilated 10 texels into the texels no face covers, stored as sRGB bytes",
+ "paint_coverage": 0.163,
+ "uv_overlap_px_1024": 0,
+ "emissive": "none",
+ "alpha": "none (opaque)",
+ "glb_material_names": [
+  "hb001_herb"
+ ],
+ "glb_image_names": [
+  "herbs_hb001_albedo"
+ ]
+}

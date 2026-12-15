@@ -1,0 +1,96 @@
+{
+ "glb": "herbs_hb001.glb",
+ "sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+ "bytes": 2159392,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "HB001_A",
+  "HB001_B",
+  "HB001_C",
+  "HB001"
+ ],
+ "materials": [
+  "hb001_herb"
+ ],
+ "textures_embedded": [
+  {
+   "name": "herbs_hb001_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "HB001_A": {
+   "triangles": 2940,
+   "vertices": 2806,
+   "materials": [
+    "hb001_herb"
+   ],
+   "uv_layers": 1
+  },
+  "HB001_B": {
+   "triangles": 3062,
+   "vertices": 3038,
+   "materials": [
+    "hb001_herb"
+   ],
+   "uv_layers": 1
+  },
+  "HB001_C": {
+   "triangles": 2528,
+   "vertices": 2534,
+   "materials": [
+    "hb001_herb"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 8530,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.2007,
+   -0.1811,
+   0.0
+  ],
+  "max": [
+   0.2236,
+   0.1361,
+   0.4198
+  ],
+  "size": [
+   0.4243,
+   0.3172,
+   0.4198
+  ]
+ },
+ "target_bounds_m": [
+  0.43,
+  0.43,
+  0.43
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.2007,
+   0.2236
+  ],
+  "y": [
+   0.0,
+   0.4198
+  ],
+  "z": [
+   -0.1361,
+   0.1811
+  ]
+ },
+ "material_pbr": {
+  "hb001_herb": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8500000238418579
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

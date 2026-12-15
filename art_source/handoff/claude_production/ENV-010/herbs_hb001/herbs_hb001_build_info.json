@@ -1,0 +1,502 @@
+{
+ "version": "HB001",
+ "seed": 5,
+ "pieces": {
+  "HB001_A": {
+   "placement": {
+    "units_tried": 81,
+    "units_kept": 20,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 59,
+    "refused_clear": 2,
+    "crown_crossings_kept": 603
+   },
+   "design": [
+    {
+     "arch": "arch",
+     "attempts": 1,
+     "top_m": 0.377
+    },
+    {
+     "bloom": "arch_low",
+     "attempts": 1,
+     "centre_m": [
+      -0.0493,
+      -0.039,
+      0.3079
+     ],
+     "diameter_cm": 10.24,
+     "facing_az_tilt": [
+      -130,
+      34
+     ]
+    },
+    {
+     "bloom": "arch_top",
+     "attempts": 1,
+     "centre_m": [
+      0.0573,
+      -0.0625,
+      0.3734
+     ],
+     "diameter_cm": 10.48,
+     "facing_az_tilt": [
+      -95,
+      24
+     ]
+    },
+    {
+     "bloom": "arch_out",
+     "attempts": 3,
+     "centre_m": [
+      0.1582,
+      -0.0822,
+      0.3743
+     ],
+     "diameter_cm": 10.07,
+     "facing_az_tilt": [
+      -40,
+      48
+     ]
+    },
+    {
+     "bloom": "left",
+     "attempts": 1,
+     "centre_m": [
+      -0.12,
+      -0.05,
+      0.22
+     ],
+     "diameter_cm": 10.02,
+     "facing_az_tilt": [
+      -125,
+      40
+     ]
+    },
+    {
+     "bloom": "left_back",
+     "attempts": 1,
+     "centre_m": [
+      -0.15,
+      0.06,
+      0.15
+     ],
+     "diameter_cm": 10.92,
+     "facing_az_tilt": [
+      155,
+      55
+     ]
+    },
+    {
+     "stem_leaf": 0.055
+    },
+    {
+     "bloom": "front_low",
+     "attempts": 1,
+     "centre_m": [
+      0.07,
+      -0.1,
+      0.16
+     ],
+     "diameter_cm": 11.33,
+     "facing_az_tilt": [
+      -70,
+      46
+     ]
+    },
+    {
+     "bud": "front_bud",
+     "attempts": 1
+    },
+    {
+     "stem_leaf": 0.06
+    },
+    {
+     "rosette_leaves": 10,
+     "of": 10
+    }
+   ],
+   "blooms": 6,
+   "buds": 2,
+   "stems": 8,
+   "leaves": 12,
+   "tris": 2940,
+   "bloom_diameters_cm": [
+    10.02,
+    10.07,
+    10.24,
+    10.48,
+    10.92,
+    11.33
+   ],
+   "bloom_heights_m": [
+    0.15,
+    0.16,
+    0.22,
+    0.308,
+    0.373,
+    0.374
+   ],
+   "bounds_min_m": [
+    -0.1982,
+    -0.1573,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.2082,
+    0.119,
+    0.4198
+   ],
+   "size_m": [
+    0.4064,
+    0.2763,
+    0.4198
+   ]
+  },
+  "HB001_B": {
+   "placement": {
+    "units_tried": 57,
+    "units_kept": 19,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 38,
+    "refused_clear": 0,
+    "crown_crossings_kept": 712
+   },
+   "design": [
+    {
+     "bloom": "left",
+     "attempts": 1,
+     "centre_m": [
+      -0.155,
+      -0.035,
+      0.165
+     ],
+     "diameter_cm": 10.29,
+     "facing_az_tilt": [
+      -135,
+      46
+     ]
+    },
+    {
+     "bloom": "left_back",
+     "attempts": 1,
+     "centre_m": [
+      -0.115,
+      0.075,
+      0.24
+     ],
+     "diameter_cm": 10.07,
+     "facing_az_tilt": [
+      -160,
+      40
+     ]
+    },
+    {
+     "bloom": "right",
+     "attempts": 1,
+     "centre_m": [
+      0.155,
+      -0.05,
+      0.15
+     ],
+     "diameter_cm": 10.8,
+     "facing_az_tilt": [
+      -45,
+      46
+     ]
+    },
+    {
+     "bloom": "right_back",
+     "attempts": 1,
+     "centre_m": [
+      0.105,
+      0.07,
+      0.245
+     ],
+     "diameter_cm": 10.58,
+     "facing_az_tilt": [
+      -25,
+      40
+     ]
+    },
+    {
+     "bloom": "centre_top",
+     "attempts": 1,
+     "centre_m": [
+      -0.01,
+      -0.07,
+      0.31
+     ],
+     "diameter_cm": 10.04,
+     "facing_az_tilt": [
+      -90,
+      30
+     ]
+    },
+    {
+     "bloom": "front_low",
+     "attempts": 1,
+     "centre_m": [
+      0.05,
+      -0.13,
+      0.125
+     ],
+     "diameter_cm": 11.1,
+     "facing_az_tilt": [
+      -80,
+      52
+     ]
+    },
+    {
+     "stem_leaf": 0.05
+    },
+    {
+     "bloom": "back_top",
+     "attempts": 1,
+     "centre_m": [
+      -0.035,
+      0.085,
+      0.32
+     ],
+     "diameter_cm": 10.44,
+     "facing_az_tilt": [
+      95,
+      24
+     ]
+    },
+    {
+     "bud": "back_bud",
+     "attempts": 1
+    },
+    {
+     "rosette_leaves": 10,
+     "of": 10
+    }
+   ],
+   "blooms": 7,
+   "buds": 1,
+   "stems": 8,
+   "leaves": 11,
+   "tris": 3062,
+   "bloom_diameters_cm": [
+    10.04,
+    10.07,
+    10.29,
+    10.44,
+    10.58,
+    10.8,
+    11.1
+   ],
+   "bloom_heights_m": [
+    0.125,
+    0.15,
+    0.165,
+    0.24,
+    0.245,
+    0.31,
+    0.32
+   ],
+   "bounds_min_m": [
+    -0.2007,
+    -0.1811,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.2012,
+    0.1361,
+    0.3559
+   ],
+   "size_m": [
+    0.4019,
+    0.3172,
+    0.3559
+   ]
+  },
+  "HB001_C": {
+   "placement": {
+    "units_tried": 69,
+    "units_kept": 18,
+    "refused_box": 0,
+    "refused_ground": 0,
+    "refused_cross": 51,
+    "refused_clear": 0,
+    "crown_crossings_kept": 391
+   },
+   "design": [
+    {
+     "bloom": "top",
+     "attempts": 1,
+     "centre_m": [
+      0.095,
+      -0.02,
+      0.365
+     ],
+     "diameter_cm": 11.42,
+     "facing_az_tilt": [
+      -60,
+      34
+     ]
+    },
+    {
+     "bloom": "top_left",
+     "attempts": 1,
+     "centre_m": [
+      0.015,
+      -0.075,
+      0.3
+     ],
+     "diameter_cm": 11.3,
+     "facing_az_tilt": [
+      -112,
+      34
+     ]
+    },
+    {
+     "bloom": "top_right",
+     "attempts": 1,
+     "centre_m": [
+      0.175,
+      0.035,
+      0.3
+     ],
+     "diameter_cm": 10.94,
+     "facing_az_tilt": [
+      -10,
+      46
+     ]
+    },
+    {
+     "bud": "top_bud",
+     "attempts": 5
+    },
+    {
+     "stem_leaf": 0.06
+    },
+    {
+     "bloom": "left",
+     "attempts": 1,
+     "centre_m": [
+      -0.07,
+      0.03,
+      0.255
+     ],
+     "diameter_cm": 11.23,
+     "facing_az_tilt": [
+      165,
+      40
+     ]
+    },
+    {
+     "bud": "left_bud",
+     "attempts": 1
+    },
+    {
+     "bloom": "right_low",
+     "attempts": 3,
+     "centre_m": [
+      0.1564,
+      -0.0873,
+      0.1855
+     ],
+     "diameter_cm": 10.33,
+     "facing_az_tilt": [
+      -55,
+      46
+     ]
+    },
+    {
+     "rosette_leaves": 10,
+     "of": 10
+    }
+   ],
+   "blooms": 5,
+   "buds": 2,
+   "stems": 7,
+   "leaves": 11,
+   "tris": 2528,
+   "bloom_diameters_cm": [
+    10.33,
+    10.94,
+    11.23,
+    11.3,
+    11.42
+   ],
+   "bloom_heights_m": [
+    0.186,
+    0.255,
+    0.3,
+    0.3,
+    0.365
+   ],
+   "bounds_min_m": [
+    -0.1315,
+    -0.1514,
+    0.0
+   ],
+   "bounds_max_m": [
+    0.2236,
+    0.1035,
+    0.4056
+   ],
+   "size_m": [
+    0.3551,
+    0.2549,
+    0.4056
+   ]
+  }
+ },
+ "total_tris": 8530,
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.163,
+ "uv_overlap_px_1024": 0,
+ "palette_srgb": {
+  "petals": {
+   "base": "9F48A6",
+   "mid": "BF6AC4",
+   "end": "D592D8",
+   "notch": "8A3E98",
+   "back": "C9A3D0",
+   "centre": "ECBB4E",
+   "ring": "C98A30"
+  },
+  "greens": {
+   "stem_low": "4A6A2C",
+   "stem_top": "668C38",
+   "calyx": "6A9240",
+   "leaf": "5E8A3C",
+   "leaf_alt": "6C9036",
+   "leaf_lit": "8CB04F",
+   "leaf_shade": "456A30",
+   "deep": "35532C"
+  }
+ },
+ "petal_hue_source": "game icon assets/art/diorama-items.png icon_magicFlower, median AE50C1 (hue 290), moved to about hue 297 for violet-pink",
+ "roughness": 0.85,
+ "specular": 0.2,
+ "bake": {
+  "ao_small_m": 0.03,
+  "ao_large_m": 0.25,
+  "samples": 96,
+  "dilate_px": 10,
+  "uv_margin": 0.006,
+  "pieces_apart_for_bake_m": {
+   "HB001_A": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "HB001_B": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "HB001_C": [
+    2.4,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

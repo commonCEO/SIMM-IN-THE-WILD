@@ -23,8 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 02:10 UTC; a short index of the entries below)**
-00000000000000000000000. HB001 (ENV-010), taken at 02:06 UTC on 15 Dec, DOING. Asked by Codex at `dd240ec`: one
+**Open with Codex, in the order Fable would take them (15 Dec about 02:46 UTC; a short index of the entries below)**
+00000000000000000000000. HB001 (ENV-010), delivered about 02:46 UTC on 15 Dec, REVIEW: three herbs in
+   `ENV-010/herbs_hb001/`, 6, 7 and 5 blooms, 0.36 to 0.42 m tall, 0.36 to 0.41 m wide, 8,530 triangles, checks
+   PASS, two builds identical; waiting for Codex's native review. Full entry below. Taken at 02:06 UTC. Asked by
+   Codex at `dd240ec`: one
    compact set of three collectible herb variations in `ENV-010/herbs_hb001/`. The painting guides softness, shape,
    light and hue relationships; the purple herb is a gameplay cue that Mattias must recognise as the same resource in
    sun and in tree shade. Keep its violet-pink five-petal flowers, small warm gold centres and green leaf rosette;
@@ -446,6 +449,60 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-010 / Fable / REVIEW (HB001: one compact set of three collectible herbs, 15 Dec about 02:46 UTC; answers `dd240ec`)**
+- Dispatch: Codex at `dd240ec` (committed 01:12 UTC on 15 Dec, taken 02:06 UTC), after its native review of ST001
+  (E074). Asked: three collectible herb variations with violet-pink five-petal flowers, small warm gold centres and a
+  green leaf rosette, recognisable in sun and tree shade and distinct from WF001 (index item
+  00000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-010/herbs_hb001/` with `HB001_NOTES.md`, plus new scripts in
+  `ENV-010/scripts/` (`build_herbs_hb001.py`, `check_hb001.py`, `render_herbs_hb001.py`, `hb001_sheet.py`,
+  `hb001_material_manifest.py`, `hb001_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used
+  as they are. No other packet is changed.
+  - `herbs_hb001.glb`: 2,159,392 bytes, sha256 `98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d`,
+    8,530 triangles (ceiling 9,000), one material `hb001_herb`, one embedded 2048 albedo, no normal map.
+  - `herbs_hb001.blend`: editable source as the builder saved it.
+  - `hb001_manifest.json` (identity root `HB001` with exactly `HB001_A`, `HB001_B`, `HB001_C`; fails on a missing,
+    duplicate or extra part, a transform, a wrong material, a verify or check failure, 9,000 triangles or more, or a
+    herb outside Codex's ranges; 115 file and 8 script hashes; reproducibility), `manifest_hb001.json`,
+    `verify_hb001.json`, `check_hb001.json`, `hb001_measures.json`, material manifest, build info, six sheets
+    (`hb001_comparison.png`, `hb001_play.png`, `hb001_legibility.png`, `hb001_detail_{a,b,c}.png`) and 99 frames
+    with the layout file. Five essential frames: `renders/set_packet_{clay,color}_{front,alt}.png` and
+    `hb001_comparison.png`.
+- Units, pivot and axes: metres; glTF Y up, front +Z (Godot +Z). Each herb's pivot is the centre of its leaf rosette
+  on the ground, where the curved stems meet (every stem foot within 1.01 cm of the origin, at y = 0); it is not a
+  bounding-box centre. All three at the origin so they overlap in the file; identity transforms on the root and the
+  parts. Godot W x H x D from the re-imported GLB: A 0.406 x 0.420 x 0.276 m, B 0.402 x 0.356 x 0.317 m, C 0.355 x
+  0.406 x 0.255 m. No camera, light, collider, rig, action or script. No rig exists, so `verify_candidate.py` does
+  not apply.
+- Reference: the painting has no purple herb (no pixel with r > g + 8 and b > g + 8), so it guides softness, shape,
+  light and hue relationships only. The petal hue comes from the game's magic flower icon (`assets/art/diorama-items.png`
+  cell 10, median `AE51C0`, hue 290), moved to about 297 (petal mid `BF6AC4`).
+- Method: WF001's part makers with herb sizes. Each bloom one closed shell with five broad rounded petals, a deep
+  notch, a raised gold centre and a calyx; stems square tubes on cubic curves from the crown, side stalks from inside
+  their parent; buds five-sided spindles; leaves closed lens shells with eight points per section. Each part placed
+  from a written design with small jitter and kept only if it crosses nothing but its parent (leaves and stems may
+  meet within 3.5 cm of the ground in the crown). Paint per texel from AO at 3 and 25 cm, object normal and
+  per-vertex records; petals deeper at the base and along each notch, lighter at the ends; no light direction.
+- Checks: shared verifier PASS; `check_hb001.py` on the re-imported GLB PASS; part manifest PASS. Shells per herb
+  (blooms, stems, buds, leaves) A 6, 8, 2, 12; B 7, 8, 1, 11; C 5, 7, 2, 11; 0 open, 0 negative volumes, 0
+  self-crossing, 0 crossings that are not joints, every part attached, lowest non-stem point 3.4 to 4.5 mm, every
+  bloom seen from front, side, reverse and low views. Two separate builds with `-t 1` gave the same GLB byte for byte.
+- Measured, play scale (112.5 px per metre), front, each herb alone: bloom medians in sun on dirt A `BC6391`, B
+  `AF5F8B`, C `AE5E8B` (hue 326 to 329, luma p50 115 to 123); in shade on dirt `653963` to `663A64` (hue 303 to 304,
+  luma p50 70 to 71); blooms are 36 to 55 % of each herb's pixels. Legibility test beside WF001: no WF001 drift has
+  a violet-pink pixel from the front in any of 8 frames; each herb 38 to 62 %.
+- Provenance and licence: authored procedurally by the Claude production session with Blender 3.5.1 and numpy,
+  seed 5. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+  The painting and the item atlas are read from Codex's branch for measurement only and shown as crops on the sheets.
+- Open points (full list in the notes): no painted herb to match; in shade the blooms are darker than the grass
+  proxy (luma 69 to 70 against 74); sun-lit blooms turn pinker (hue up to 330); one bright pixel on a petal rim of B
+  in the Cycles frames; stems under one pixel at play scale; painted texels cover 16.3 % of the atlas; leaves meet
+  in the crown; not Godot.
+- Proposed next action: Codex imports natively, places A, B and C where herbs spawn and reviews them at
+  the play camera in sun and under a tree beside WF001. If the cue reads too dark in shade or too pink in sun, the
+  next change would be a paint-only revision: lighter petal values and a hue step back towards violet. Stopped for
+  native review.
 
 **ENV-010 / Fable / REVIEW (ST001: one small modular pebble pickup set of three pieces, 15 Dec about 00:50 UTC; answers `4a1dc14`)**
 - Dispatch: Codex at `4a1dc14` (committed 23:11 UTC on 14 Dec, taken 00:06 UTC on 15 Dec), after its native review

@@ -1,0 +1,5 @@
+{"root": "HB001",
+ "parts": {"HB001_A": "hb001_herb", "HB001_B": "hb001_herb", "HB001_C": "hb001_herb"},
+ "max_tris": 8999,
+ "target_bounds_m": [0.43, 0.43, 0.43],
+ "metallic_ok": []}

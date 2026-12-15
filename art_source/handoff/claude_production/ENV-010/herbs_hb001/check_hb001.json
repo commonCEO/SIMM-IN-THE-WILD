@@ -1,0 +1,639 @@
+{
+ "glb": "herbs_hb001.glb",
+ "definitions": "Per herb, the mesh is split into shells: connected pieces with vertices joined by position (1e-5 m). A shell is told\napart by its number of vertex positions: a bud has 17; a bloom 100 or more (122); a leaf 8 x sections + 2; a stem\n4 x rings.\n  closed        every edge (joined positions) is used by exactly two faces\n  volume        signed volume from the face winding; positive means the shell faces out\n  self_crossing pairs of triangles of one shell that intersect and share no vertex position (Blender BVH overlap)\n  crossings     pairs of triangles of two different shells that intersect, counted by the kinds of the two shells.\n                Joints, where one part grows out of another: stem with bloom, stem with bud, stem with stem (a side\n                stalk, or two stems in the crown), stem with leaf (a stem leaf, or a rosette leaf in the crown), and\n                leaf with leaf only in the crown (every crossing point 3.5 cm or less above the ground). Any other\n                crossing (bloom with bloom, leaf or bud; leaf with bud; bud with bud; leaves above the crown) fails.\n  inside        a point is inside a shell when a ray from it first meets the shell from within (a face turned away)\n  attached      bloom: a stem's end is inside it; bud: it crosses a stem; stem: its foot is on the ground (z = 0) or\n                it crosses another stem, and it carries a bloom or a bud; leaf: it crosses a stem, or one of its\n                vertices is within 2.5 cm of a stem's foot (a rosette leaf in the crown)\n  seen          a joint is seen from a view when a ray from that view's camera direction reaches the midpoint of\n                the two triangle centres within 3 mm (front 39.8 down, side 35 down yaw 31, reverse 35 down yaw 180,\n                alt 25 down yaw 220, low 8 down)\n  bloom size    each bloom's diameter: its larger extent across its own face (principal axes); its extent across\n                the camera at 112.5 px per metre, front and side views\n  blooms seen   per view, a ray every 2 mm: the blooms with at least 40 % of their own projected area unhidden, and\n                the share of the seen bloom area that is the back of a bloom\n  ground        lowest point of the herb (stem feet); lowest vertex of anything but stems (2 mm or more)\n  crown         every grounded stem foot within 1.5 cm of the origin (the stems meet the rosette at the origin)\n  brief         5 to 7 open blooms, diameters 0.09 to 0.12 m (5 mm tolerance), height 0.35 to 0.43 m, width (larger\n                horizontal side) 0.32 to 0.43 m\nFails (exit 1) on an open shell, a shell with negative volume, a self-crossing shell, a crossing that is not a joint,\na part that is not attached, a vertex of anything but a stem lower than 2 mm, a lowest point not at z = 0 (0.5 mm),\na stem foot away from the crown, or a brief value outside its range.",
+ "pieces": {
+  "HB001_A": {
+   "triangles": 2940,
+   "vertex_positions": 1526,
+   "parts": {
+    "head": 6,
+    "stem": 8,
+    "bud": 2,
+    "leaf": 12
+   },
+   "part_sizes": {
+    "head 122": 6,
+    "stem 24": 4,
+    "leaf 42": 12,
+    "stem 40": 2,
+    "stem 60": 1,
+    "stem 20": 1,
+    "bud 17": 2
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 19.0338,
+    "stem": 0.5597,
+    "bud": 1.7154,
+    "leaf": 1.8654
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 6,
+     "triangle_pairs": 190,
+     "seen": {
+      "front": 0,
+      "side": 25,
+      "reverse": 39,
+      "alt": 44,
+      "low": 24
+     },
+     "seen_any": 86,
+     "max_z_m": 0.3754
+    },
+    "stem with stem": {
+     "part_pairs": 5,
+     "triangle_pairs": 109,
+     "seen": {
+      "front": 19,
+      "side": 5,
+      "reverse": 51,
+      "alt": 32,
+      "low": 21
+     },
+     "seen_any": 73,
+     "max_z_m": 0.374
+    },
+    "leaf with stem": {
+     "part_pairs": 7,
+     "triangle_pairs": 109,
+     "seen": {
+      "front": 27,
+      "side": 31,
+      "reverse": 46,
+      "alt": 48,
+      "low": 15
+     },
+     "seen_any": 92,
+     "max_z_m": 0.2053
+    },
+    "leaf with leaf": {
+     "part_pairs": 14,
+     "triangle_pairs": 531,
+     "seen": {
+      "front": 97,
+      "side": 68,
+      "reverse": 85,
+      "alt": 83,
+      "low": 24
+     },
+     "seen_any": 223,
+     "max_z_m": 0.0307
+    },
+    "bud with stem": {
+     "part_pairs": 2,
+     "triangle_pairs": 29,
+     "seen": {
+      "front": 0,
+      "side": 8,
+      "reverse": 13,
+      "alt": 19,
+      "low": 10
+     },
+     "seen_any": 25,
+     "max_z_m": 0.3059
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 3,
+   "bloom_size_px_at_112_5": {
+    "front": {
+     "min": 8.87,
+     "median": 10.195,
+     "max": 12.09,
+     "all": [
+      8.87,
+      9.92,
+      10.19,
+      10.2,
+      11.74,
+      12.09
+     ]
+    },
+    "side": {
+     "min": 9.16,
+     "median": 10.78,
+     "max": 12.14,
+     "all": [
+      9.16,
+      9.21,
+      10.78,
+      10.78,
+      10.98,
+      12.14
+     ]
+    }
+   },
+   "bloom_diameter_cm": [
+    9.42,
+    9.79,
+    9.83,
+    10.62,
+    10.9,
+    11.01
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.028,
+     "head_area_cm2": 288.8
+    },
+    "side": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.042,
+     "head_area_cm2": 272.84
+    },
+    "reverse": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.384,
+     "head_area_cm2": 127.68
+    },
+    "alt": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.386,
+     "head_area_cm2": 166.48
+    },
+    "low": {
+     "heads_seen_40pct": 6,
+     "heads": 6,
+     "back_share_of_seen_head_area": 0.117,
+     "head_area_cm2": 210.2
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00448,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.1982,
+     -0.1573,
+     0.0
+    ],
+    "max": [
+     0.2082,
+     0.119,
+     0.4198
+    ],
+    "size": [
+     0.4064,
+     0.2763,
+     0.4198
+    ]
+   },
+   "crown": {
+    "grounded_stems": 3,
+    "max_foot_distance_from_origin_m": 0.0101,
+    "feet_beyond_1_5_cm": 0
+   },
+   "brief": {
+    "blooms": 6,
+    "buds": 2,
+    "height_m": 0.4198,
+    "width_m": 0.4064,
+    "depth_m": 0.2763,
+    "bloom_diameter_m_min_max": [
+     0.0942,
+     0.1101
+    ],
+    "outside_brief": []
+   }
+  },
+  "HB001_B": {
+   "triangles": 3062,
+   "vertex_positions": 1585,
+   "parts": {
+    "head": 7,
+    "stem": 8,
+    "bud": 1,
+    "leaf": 11
+   },
+   "part_sizes": {
+    "head 122": 7,
+    "stem 24": 3,
+    "stem 20": 1,
+    "leaf 42": 11,
+    "stem 40": 4,
+    "bud 17": 1
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 19.1553,
+    "stem": 0.429,
+    "bud": 2.1479,
+    "leaf": 1.3871
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 7,
+     "triangle_pairs": 212,
+     "seen": {
+      "front": 2,
+      "side": 2,
+      "reverse": 26,
+      "alt": 29,
+      "low": 5
+     },
+     "seen_any": 49,
+     "max_z_m": 0.3142
+    },
+    "stem with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 68,
+     "seen": {
+      "front": 11,
+      "side": 24,
+      "reverse": 18,
+      "alt": 13,
+      "low": 19
+     },
+     "seen_any": 47,
+     "max_z_m": 0.2398
+    },
+    "bud with stem": {
+     "part_pairs": 1,
+     "triangle_pairs": 14,
+     "seen": {
+      "front": 5,
+      "side": 3,
+      "reverse": 6,
+      "alt": 9,
+      "low": 9
+     },
+     "seen_any": 14,
+     "max_z_m": 0.2545
+    },
+    "leaf with leaf": {
+     "part_pairs": 11,
+     "triangle_pairs": 554,
+     "seen": {
+      "front": 98,
+      "side": 11,
+      "reverse": 87,
+      "alt": 78,
+      "low": 46
+     },
+     "seen_any": 220,
+     "max_z_m": 0.0282
+    },
+    "leaf with stem": {
+     "part_pairs": 9,
+     "triangle_pairs": 174,
+     "seen": {
+      "front": 49,
+      "side": 9,
+      "reverse": 48,
+      "alt": 27,
+      "low": 9
+     },
+     "seen_any": 104,
+     "max_z_m": 0.1381
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 4,
+   "bloom_size_px_at_112_5": {
+    "front": {
+     "min": 9.74,
+     "median": 10.79,
+     "max": 11.72,
+     "all": [
+      9.74,
+      10.32,
+      10.44,
+      10.79,
+      10.99,
+      11.04,
+      11.72
+     ]
+    },
+    "side": {
+     "min": 8.07,
+     "median": 10.73,
+     "max": 11.88,
+     "all": [
+      8.07,
+      9.39,
+      10.72,
+      10.73,
+      10.92,
+      11.16,
+      11.88
+     ]
+    }
+   },
+   "bloom_diameter_cm": [
+    9.41,
+    9.8,
+    10.08,
+    10.09,
+    10.21,
+    10.22,
+    10.49
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 7,
+     "heads": 7,
+     "back_share_of_seen_head_area": 0.022,
+     "head_area_cm2": 326.48
+    },
+    "side": {
+     "heads_seen_40pct": 7,
+     "heads": 7,
+     "back_share_of_seen_head_area": 0.033,
+     "head_area_cm2": 308.48
+    },
+    "reverse": {
+     "heads_seen_40pct": 7,
+     "heads": 7,
+     "back_share_of_seen_head_area": 0.39,
+     "head_area_cm2": 150.36
+    },
+    "alt": {
+     "heads_seen_40pct": 6,
+     "heads": 7,
+     "back_share_of_seen_head_area": 0.424,
+     "head_area_cm2": 167.88
+    },
+    "low": {
+     "heads_seen_40pct": 7,
+     "heads": 7,
+     "back_share_of_seen_head_area": 0.11,
+     "head_area_cm2": 233.52
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.00343,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.2007,
+     -0.1811,
+     0.0
+    ],
+    "max": [
+     0.2012,
+     0.1361,
+     0.3559
+    ],
+    "size": [
+     0.4019,
+     0.3172,
+     0.3559
+    ]
+   },
+   "crown": {
+    "grounded_stems": 4,
+    "max_foot_distance_from_origin_m": 0.0071,
+    "feet_beyond_1_5_cm": 0
+   },
+   "brief": {
+    "blooms": 7,
+    "buds": 1,
+    "height_m": 0.3559,
+    "width_m": 0.4019,
+    "depth_m": 0.3172,
+    "bloom_diameter_m_min_max": [
+     0.0941,
+     0.1049
+    ],
+    "outside_brief": []
+   }
+  },
+  "HB001_C": {
+   "triangles": 2528,
+   "vertex_positions": 1314,
+   "parts": {
+    "head": 5,
+    "stem": 7,
+    "bud": 2,
+    "leaf": 11
+   },
+   "part_sizes": {
+    "head 122": 5,
+    "bud 17": 2,
+    "leaf 42": 11,
+    "stem 20": 2,
+    "stem 40": 3,
+    "stem 24": 2
+   },
+   "open_shells": 0,
+   "negative_volume": 0,
+   "self_crossing_shells": 0,
+   "self_crossing_pairs": 0,
+   "volume_cm3_min_by_kind": {
+    "head": 22.8356,
+    "stem": 0.4802,
+    "bud": 1.4223,
+    "leaf": 1.8957
+   },
+   "crossings": {
+    "head with stem": {
+     "part_pairs": 5,
+     "triangle_pairs": 172,
+     "seen": {
+      "front": 7,
+      "side": 5,
+      "reverse": 26,
+      "alt": 33,
+      "low": 16
+     },
+     "seen_any": 57,
+     "max_z_m": 0.3585
+    },
+    "bud with stem": {
+     "part_pairs": 2,
+     "triangle_pairs": 30,
+     "seen": {
+      "front": 4,
+      "side": 7,
+      "reverse": 13,
+      "alt": 21,
+      "low": 16
+     },
+     "seen_any": 28,
+     "max_z_m": 0.3276
+    },
+    "leaf with leaf": {
+     "part_pairs": 15,
+     "triangle_pairs": 353,
+     "seen": {
+      "front": 56,
+      "side": 58,
+      "reverse": 92,
+      "alt": 87,
+      "low": 26
+     },
+     "seen_any": 184,
+     "max_z_m": 0.0251
+    },
+    "leaf with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 53,
+     "seen": {
+      "front": 9,
+      "side": 19,
+      "reverse": 14,
+      "alt": 22,
+      "low": 2
+     },
+     "seen_any": 34,
+     "max_z_m": 0.162
+    },
+    "stem with stem": {
+     "part_pairs": 4,
+     "triangle_pairs": 70,
+     "seen": {
+      "front": 21,
+      "side": 27,
+      "reverse": 21,
+      "alt": 37,
+      "low": 25
+     },
+     "seen_any": 53,
+     "max_z_m": 0.3087
+    }
+   },
+   "crossings_not_joints": [],
+   "not_attached": {
+    "head": 0,
+    "bud": 0,
+    "stem": 0,
+    "leaf": 0
+   },
+   "stem_feet_on_ground": 3,
+   "bloom_size_px_at_112_5": {
+    "front": {
+     "min": 8.37,
+     "median": 10.87,
+     "max": 12.37,
+     "all": [
+      8.37,
+      10.82,
+      10.87,
+      11.89,
+      12.37
+     ]
+    },
+    "side": {
+     "min": 10.86,
+     "median": 11.41,
+     "max": 12.22,
+     "all": [
+      10.86,
+      10.92,
+      11.41,
+      11.52,
+      12.22
+     ]
+    }
+   },
+   "bloom_diameter_cm": [
+    10.06,
+    10.56,
+    10.94,
+    10.99,
+    11.25
+   ],
+   "heads_seen": {
+    "front": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.024,
+     "head_area_cm2": 262.68
+    },
+    "side": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.049,
+     "head_area_cm2": 268.24
+    },
+    "reverse": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.354,
+     "head_area_cm2": 115.32
+    },
+    "alt": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.514,
+     "head_area_cm2": 145.24
+    },
+    "low": {
+     "heads_seen_40pct": 5,
+     "heads": 5,
+     "back_share_of_seen_head_area": 0.136,
+     "head_area_cm2": 182.88
+    }
+   },
+   "ground": {
+    "min_z_m": 0.0,
+    "non_stem_min_z_m": 0.0041,
+    "non_stem_vertices_below_2mm": 0
+   },
+   "bounds_blender_m": {
+    "min": [
+     -0.1315,
+     -0.1514,
+     0.0
+    ],
+    "max": [
+     0.2236,
+     0.1035,
+     0.4056
+    ],
+    "size": [
+     0.3551,
+     0.2549,
+     0.4056
+    ]
+   },
+   "crown": {
+    "grounded_stems": 3,
+    "max_foot_distance_from_origin_m": 0.0098,
+    "feet_beyond_1_5_cm": 0
+   },
+   "brief": {
+    "blooms": 5,
+    "buds": 2,
+    "height_m": 0.4056,
+    "width_m": 0.3551,
+    "depth_m": 0.2549,
+    "bloom_diameter_m_min_max": [
+     0.1006,
+     0.1125
+    ],
+    "outside_brief": []
+   }
+  }
+ },
+ "result": "PASS",
+ "fails": []
+}

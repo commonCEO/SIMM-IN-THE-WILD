@@ -1,0 +1,1224 @@
+{
+ "asset": "herbs_hb001.glb",
+ "sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+ "bytes": 2159392,
+ "version": "HB001",
+ "answers": "Codex dd240ec, ENV-010 HB001: one compact set of three collectible herbs (A a tall arch with a bud, B a lower spreading group, C a slightly leaning spray), violet-pink five-petal blooms with small warm gold centres over a green leaf rosette, one GLB, one opaque padded atlas, under 9k triangles",
+ "root": "HB001",
+ "parts": {
+  "HB001_A": {
+   "materials": [
+    "hb001_herb"
+   ],
+   "mesh": "HB001_A_mesh"
+  },
+  "HB001_B": {
+   "materials": [
+    "hb001_herb"
+   ],
+   "mesh": "HB001_B_mesh"
+  },
+  "HB001_C": {
+   "materials": [
+    "hb001_herb"
+   ],
+   "mesh": "HB001_C_mesh"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "each herb's pivot at the centre of its leaf rosette on the ground, where its curved stems meet (every stem foot within 1.5 cm of the origin, at y = 0); not a bounding-box centre. glTF Y up, front towards +Z (Godot +Z); Blender source Z up, front towards -Y; identity root and part transforms, all three herbs at the origin (they overlap in the file, as asked: move them apart by translation for a sheet); metres",
+ "size_godot_m": {
+  "HB001_A": {
+   "width_x": 0.4064,
+   "height_y": 0.4198,
+   "depth_z": 0.2763,
+   "godot_min_xyz": [
+    -0.1982,
+    0.0,
+    -0.119
+   ],
+   "godot_max_xyz": [
+    0.2082,
+    0.4198,
+    0.1573
+   ],
+   "blooms": 6,
+   "buds": 2,
+   "bloom_diameter_m_min_max": [
+    0.0942,
+    0.1101
+   ],
+   "codex_aim": "5 to 7 open blooms about 0.09 to 0.12 m across, 0.35 to 0.43 m tall, 0.32 to 0.43 m wide"
+  },
+  "HB001_B": {
+   "width_x": 0.4019,
+   "height_y": 0.3559,
+   "depth_z": 0.3172,
+   "godot_min_xyz": [
+    -0.2007,
+    0.0,
+    -0.1361
+   ],
+   "godot_max_xyz": [
+    0.2012,
+    0.3559,
+    0.1811
+   ],
+   "blooms": 7,
+   "buds": 1,
+   "bloom_diameter_m_min_max": [
+    0.0941,
+    0.1049
+   ],
+   "codex_aim": "5 to 7 open blooms about 0.09 to 0.12 m across, 0.35 to 0.43 m tall, 0.32 to 0.43 m wide"
+  },
+  "HB001_C": {
+   "width_x": 0.3551,
+   "height_y": 0.4056,
+   "depth_z": 0.2549,
+   "godot_min_xyz": [
+    -0.1315,
+    0.0,
+    -0.1035
+   ],
+   "godot_max_xyz": [
+    0.2236,
+    0.4056,
+    0.1514
+   ],
+   "blooms": 5,
+   "buds": 2,
+   "bloom_diameter_m_min_max": [
+    0.1006,
+    0.1125
+   ],
+   "codex_aim": "5 to 7 open blooms about 0.09 to 0.12 m across, 0.35 to 0.43 m tall, 0.32 to 0.43 m wide"
+  }
+ },
+ "triangles": 8530,
+ "triangles_per_piece": {
+  "HB001_A": 2940,
+  "HB001_B": 3062,
+  "HB001_C": 2528
+ },
+ "reproducibility": {
+  "first_build_glb_sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+  "second_build_glb_sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+  "identical": true,
+  "builds": "two separate runs of the builder with -t 1, each GLB re-exported from its .blend by export_glb.py with -t 1, Blender 3.5.1"
+ },
+ "rig": "none (static environment pieces): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; no external models, textures, scans or generators; no paid service. The approved painting and the game's item atlas (assets/art/diorama-items.png, the magic flower icon, petal hue measured) are read from Codex's branch at run time for measurement and comparison only, shown as crops on the sheets, and are neither copied into this packet as files nor sent anywhere. WF001 (ENV-009, Fable) is imported into the legibility frames only",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "geometry_result": "PASS",
+  "geometry": {
+   "HB001_A": {
+    "triangles": 2940,
+    "vertex_positions": 1526,
+    "parts": {
+     "head": 6,
+     "stem": 8,
+     "bud": 2,
+     "leaf": 12
+    },
+    "part_sizes": {
+     "head 122": 6,
+     "stem 24": 4,
+     "leaf 42": 12,
+     "stem 40": 2,
+     "stem 60": 1,
+     "stem 20": 1,
+     "bud 17": 2
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 19.0338,
+     "stem": 0.5597,
+     "bud": 1.7154,
+     "leaf": 1.8654
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 6,
+      "triangle_pairs": 190,
+      "seen": {
+       "front": 0,
+       "side": 25,
+       "reverse": 39,
+       "alt": 44,
+       "low": 24
+      },
+      "seen_any": 86,
+      "max_z_m": 0.3754
+     },
+     "stem with stem": {
+      "part_pairs": 5,
+      "triangle_pairs": 109,
+      "seen": {
+       "front": 19,
+       "side": 5,
+       "reverse": 51,
+       "alt": 32,
+       "low": 21
+      },
+      "seen_any": 73,
+      "max_z_m": 0.374
+     },
+     "leaf with stem": {
+      "part_pairs": 7,
+      "triangle_pairs": 109,
+      "seen": {
+       "front": 27,
+       "side": 31,
+       "reverse": 46,
+       "alt": 48,
+       "low": 15
+      },
+      "seen_any": 92,
+      "max_z_m": 0.2053
+     },
+     "leaf with leaf": {
+      "part_pairs": 14,
+      "triangle_pairs": 531,
+      "seen": {
+       "front": 97,
+       "side": 68,
+       "reverse": 85,
+       "alt": 83,
+       "low": 24
+      },
+      "seen_any": 223,
+      "max_z_m": 0.0307
+     },
+     "bud with stem": {
+      "part_pairs": 2,
+      "triangle_pairs": 29,
+      "seen": {
+       "front": 0,
+       "side": 8,
+       "reverse": 13,
+       "alt": 19,
+       "low": 10
+      },
+      "seen_any": 25,
+      "max_z_m": 0.3059
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 3,
+    "bloom_size_px_at_112_5": {
+     "front": {
+      "min": 8.87,
+      "median": 10.195,
+      "max": 12.09,
+      "all": [
+       8.87,
+       9.92,
+       10.19,
+       10.2,
+       11.74,
+       12.09
+      ]
+     },
+     "side": {
+      "min": 9.16,
+      "median": 10.78,
+      "max": 12.14,
+      "all": [
+       9.16,
+       9.21,
+       10.78,
+       10.78,
+       10.98,
+       12.14
+      ]
+     }
+    },
+    "bloom_diameter_cm": [
+     9.42,
+     9.79,
+     9.83,
+     10.62,
+     10.9,
+     11.01
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.028,
+      "head_area_cm2": 288.8
+     },
+     "side": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.042,
+      "head_area_cm2": 272.84
+     },
+     "reverse": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.384,
+      "head_area_cm2": 127.68
+     },
+     "alt": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.386,
+      "head_area_cm2": 166.48
+     },
+     "low": {
+      "heads_seen_40pct": 6,
+      "heads": 6,
+      "back_share_of_seen_head_area": 0.117,
+      "head_area_cm2": 210.2
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00448,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.1982,
+      -0.1573,
+      0.0
+     ],
+     "max": [
+      0.2082,
+      0.119,
+      0.4198
+     ],
+     "size": [
+      0.4064,
+      0.2763,
+      0.4198
+     ]
+    },
+    "crown": {
+     "grounded_stems": 3,
+     "max_foot_distance_from_origin_m": 0.0101,
+     "feet_beyond_1_5_cm": 0
+    },
+    "brief": {
+     "blooms": 6,
+     "buds": 2,
+     "height_m": 0.4198,
+     "width_m": 0.4064,
+     "depth_m": 0.2763,
+     "bloom_diameter_m_min_max": [
+      0.0942,
+      0.1101
+     ],
+     "outside_brief": []
+    }
+   },
+   "HB001_B": {
+    "triangles": 3062,
+    "vertex_positions": 1585,
+    "parts": {
+     "head": 7,
+     "stem": 8,
+     "bud": 1,
+     "leaf": 11
+    },
+    "part_sizes": {
+     "head 122": 7,
+     "stem 24": 3,
+     "stem 20": 1,
+     "leaf 42": 11,
+     "stem 40": 4,
+     "bud 17": 1
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 19.1553,
+     "stem": 0.429,
+     "bud": 2.1479,
+     "leaf": 1.3871
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 7,
+      "triangle_pairs": 212,
+      "seen": {
+       "front": 2,
+       "side": 2,
+       "reverse": 26,
+       "alt": 29,
+       "low": 5
+      },
+      "seen_any": 49,
+      "max_z_m": 0.3142
+     },
+     "stem with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 68,
+      "seen": {
+       "front": 11,
+       "side": 24,
+       "reverse": 18,
+       "alt": 13,
+       "low": 19
+      },
+      "seen_any": 47,
+      "max_z_m": 0.2398
+     },
+     "bud with stem": {
+      "part_pairs": 1,
+      "triangle_pairs": 14,
+      "seen": {
+       "front": 5,
+       "side": 3,
+       "reverse": 6,
+       "alt": 9,
+       "low": 9
+      },
+      "seen_any": 14,
+      "max_z_m": 0.2545
+     },
+     "leaf with leaf": {
+      "part_pairs": 11,
+      "triangle_pairs": 554,
+      "seen": {
+       "front": 98,
+       "side": 11,
+       "reverse": 87,
+       "alt": 78,
+       "low": 46
+      },
+      "seen_any": 220,
+      "max_z_m": 0.0282
+     },
+     "leaf with stem": {
+      "part_pairs": 9,
+      "triangle_pairs": 174,
+      "seen": {
+       "front": 49,
+       "side": 9,
+       "reverse": 48,
+       "alt": 27,
+       "low": 9
+      },
+      "seen_any": 104,
+      "max_z_m": 0.1381
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 4,
+    "bloom_size_px_at_112_5": {
+     "front": {
+      "min": 9.74,
+      "median": 10.79,
+      "max": 11.72,
+      "all": [
+       9.74,
+       10.32,
+       10.44,
+       10.79,
+       10.99,
+       11.04,
+       11.72
+      ]
+     },
+     "side": {
+      "min": 8.07,
+      "median": 10.73,
+      "max": 11.88,
+      "all": [
+       8.07,
+       9.39,
+       10.72,
+       10.73,
+       10.92,
+       11.16,
+       11.88
+      ]
+     }
+    },
+    "bloom_diameter_cm": [
+     9.41,
+     9.8,
+     10.08,
+     10.09,
+     10.21,
+     10.22,
+     10.49
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 7,
+      "heads": 7,
+      "back_share_of_seen_head_area": 0.022,
+      "head_area_cm2": 326.48
+     },
+     "side": {
+      "heads_seen_40pct": 7,
+      "heads": 7,
+      "back_share_of_seen_head_area": 0.033,
+      "head_area_cm2": 308.48
+     },
+     "reverse": {
+      "heads_seen_40pct": 7,
+      "heads": 7,
+      "back_share_of_seen_head_area": 0.39,
+      "head_area_cm2": 150.36
+     },
+     "alt": {
+      "heads_seen_40pct": 6,
+      "heads": 7,
+      "back_share_of_seen_head_area": 0.424,
+      "head_area_cm2": 167.88
+     },
+     "low": {
+      "heads_seen_40pct": 7,
+      "heads": 7,
+      "back_share_of_seen_head_area": 0.11,
+      "head_area_cm2": 233.52
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.00343,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.2007,
+      -0.1811,
+      0.0
+     ],
+     "max": [
+      0.2012,
+      0.1361,
+      0.3559
+     ],
+     "size": [
+      0.4019,
+      0.3172,
+      0.3559
+     ]
+    },
+    "crown": {
+     "grounded_stems": 4,
+     "max_foot_distance_from_origin_m": 0.0071,
+     "feet_beyond_1_5_cm": 0
+    },
+    "brief": {
+     "blooms": 7,
+     "buds": 1,
+     "height_m": 0.3559,
+     "width_m": 0.4019,
+     "depth_m": 0.3172,
+     "bloom_diameter_m_min_max": [
+      0.0941,
+      0.1049
+     ],
+     "outside_brief": []
+    }
+   },
+   "HB001_C": {
+    "triangles": 2528,
+    "vertex_positions": 1314,
+    "parts": {
+     "head": 5,
+     "stem": 7,
+     "bud": 2,
+     "leaf": 11
+    },
+    "part_sizes": {
+     "head 122": 5,
+     "bud 17": 2,
+     "leaf 42": 11,
+     "stem 20": 2,
+     "stem 40": 3,
+     "stem 24": 2
+    },
+    "open_shells": 0,
+    "negative_volume": 0,
+    "self_crossing_shells": 0,
+    "self_crossing_pairs": 0,
+    "volume_cm3_min_by_kind": {
+     "head": 22.8356,
+     "stem": 0.4802,
+     "bud": 1.4223,
+     "leaf": 1.8957
+    },
+    "crossings": {
+     "head with stem": {
+      "part_pairs": 5,
+      "triangle_pairs": 172,
+      "seen": {
+       "front": 7,
+       "side": 5,
+       "reverse": 26,
+       "alt": 33,
+       "low": 16
+      },
+      "seen_any": 57,
+      "max_z_m": 0.3585
+     },
+     "bud with stem": {
+      "part_pairs": 2,
+      "triangle_pairs": 30,
+      "seen": {
+       "front": 4,
+       "side": 7,
+       "reverse": 13,
+       "alt": 21,
+       "low": 16
+      },
+      "seen_any": 28,
+      "max_z_m": 0.3276
+     },
+     "leaf with leaf": {
+      "part_pairs": 15,
+      "triangle_pairs": 353,
+      "seen": {
+       "front": 56,
+       "side": 58,
+       "reverse": 92,
+       "alt": 87,
+       "low": 26
+      },
+      "seen_any": 184,
+      "max_z_m": 0.0251
+     },
+     "leaf with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 53,
+      "seen": {
+       "front": 9,
+       "side": 19,
+       "reverse": 14,
+       "alt": 22,
+       "low": 2
+      },
+      "seen_any": 34,
+      "max_z_m": 0.162
+     },
+     "stem with stem": {
+      "part_pairs": 4,
+      "triangle_pairs": 70,
+      "seen": {
+       "front": 21,
+       "side": 27,
+       "reverse": 21,
+       "alt": 37,
+       "low": 25
+      },
+      "seen_any": 53,
+      "max_z_m": 0.3087
+     }
+    },
+    "crossings_not_joints": [],
+    "not_attached": {
+     "head": 0,
+     "bud": 0,
+     "stem": 0,
+     "leaf": 0
+    },
+    "stem_feet_on_ground": 3,
+    "bloom_size_px_at_112_5": {
+     "front": {
+      "min": 8.37,
+      "median": 10.87,
+      "max": 12.37,
+      "all": [
+       8.37,
+       10.82,
+       10.87,
+       11.89,
+       12.37
+      ]
+     },
+     "side": {
+      "min": 10.86,
+      "median": 11.41,
+      "max": 12.22,
+      "all": [
+       10.86,
+       10.92,
+       11.41,
+       11.52,
+       12.22
+      ]
+     }
+    },
+    "bloom_diameter_cm": [
+     10.06,
+     10.56,
+     10.94,
+     10.99,
+     11.25
+    ],
+    "heads_seen": {
+     "front": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.024,
+      "head_area_cm2": 262.68
+     },
+     "side": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.049,
+      "head_area_cm2": 268.24
+     },
+     "reverse": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.354,
+      "head_area_cm2": 115.32
+     },
+     "alt": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.514,
+      "head_area_cm2": 145.24
+     },
+     "low": {
+      "heads_seen_40pct": 5,
+      "heads": 5,
+      "back_share_of_seen_head_area": 0.136,
+      "head_area_cm2": 182.88
+     }
+    },
+    "ground": {
+     "min_z_m": 0.0,
+     "non_stem_min_z_m": 0.0041,
+     "non_stem_vertices_below_2mm": 0
+    },
+    "bounds_blender_m": {
+     "min": [
+      -0.1315,
+      -0.1514,
+      0.0
+     ],
+     "max": [
+      0.2236,
+      0.1035,
+      0.4056
+     ],
+     "size": [
+      0.3551,
+      0.2549,
+      0.4056
+     ]
+    },
+    "crown": {
+     "grounded_stems": 3,
+     "max_foot_distance_from_origin_m": 0.0098,
+     "feet_beyond_1_5_cm": 0
+    },
+    "brief": {
+     "blooms": 5,
+     "buds": 2,
+     "height_m": 0.4056,
+     "width_m": 0.3551,
+     "depth_m": 0.2549,
+     "bloom_diameter_m_min_max": [
+      0.1006,
+      0.1125
+     ],
+     "outside_brief": []
+    }
+   }
+  }
+ },
+ "files": {
+  "HB001_NOTES.md": {
+   "sha256": "3932d4945191f6348f25ac50c36721c2bf2bf1514cf3bd9958abed5dad84dcae",
+   "bytes": 16423
+  },
+  "check_hb001.json": {
+   "sha256": "d0e535a7e70624f6b051ed4f76e2041a7f76e37a7f1a704ea112b11d4f825b74",
+   "bytes": 14144
+  },
+  "hb001_comparison.png": {
+   "sha256": "4416d2983e1015351c5078eaebb1ffa3e9444a189c67276e9ba5716f8fe67666",
+   "bytes": 1463051
+  },
+  "hb001_detail_a.png": {
+   "sha256": "da678e901e6813efa2e99a868a28f8a7b918886e33427f4347a2cc04ae4503e9",
+   "bytes": 1088408
+  },
+  "hb001_detail_b.png": {
+   "sha256": "f50ed3ead446e376a8902540a7e19193465d93073b7434e77aa0bfedaad13ff8",
+   "bytes": 1097159
+  },
+  "hb001_detail_c.png": {
+   "sha256": "e0369c6cfa50ddef91af165c22e95c45e948a6eb0a3b5e0f81223d44d0f68986",
+   "bytes": 1083029
+  },
+  "hb001_legibility.png": {
+   "sha256": "389b4c5dd5a464d72ad80d4e0c53585308b0e0f101b6139e47d21ba3072d2007",
+   "bytes": 3829334
+  },
+  "hb001_measures.json": {
+   "sha256": "379fc8d98b7cf127aee948b19ab0d44bbc2d86015c4b555ad37889be6938332d",
+   "bytes": 36973
+  },
+  "hb001_play.png": {
+   "sha256": "900c17106c8d5772d949cad869ebcbff7e9fcfa7bb93148c2b1b5d9fc48de1c2",
+   "bytes": 2977165
+  },
+  "herbs_hb001.blend": {
+   "sha256": "205fdd6fba89ced4b25925fe7215b2dbe8e623469bc07a043b3444fad30d5cdc",
+   "bytes": 2123464
+  },
+  "herbs_hb001.glb": {
+   "sha256": "98cb3238cfd7618ecb6f9fd493f8e781b6f8cb8fd91c17ba6e47df8eff97e85d",
+   "bytes": 2159392
+  },
+  "herbs_hb001_build_info.json": {
+   "sha256": "db00e9f3f7375aba68d8de56fe7ba9967c29eb6a6c442440f0c6859380bdfdf3",
+   "bytes": 7324
+  },
+  "herbs_hb001_material_manifest.json": {
+   "sha256": "8df8635109c53aeea9d3c57c05c96db123d0749420705a6abaa3be391796a8da",
+   "bytes": 3166
+  },
+  "manifest_hb001.json": {
+   "sha256": "c8d51295f6e78a04caf4a71a0f0fc0641438e5d38085dd2fe12cd1cb94b83ccb",
+   "bytes": 184
+  },
+  "verify_hb001.json": {
+   "sha256": "31fb85fedefc700161c7b36251451ac8382576b2d485903acb04dcde5aaea51b",
+   "bytes": 1395
+  },
+  "renders/a_clay_front.png": {
+   "sha256": "d9f4afa58b7fe54a7cfee2cf1d85daa1c41b0df6227d033616d34501fe8e6091",
+   "bytes": 6404
+  },
+  "renders/a_clay_side.png": {
+   "sha256": "9e33e5e4d11c9af010d40108cb8099fd53f62387b759455f4a5a11c31da4623d",
+   "bytes": 6253
+  },
+  "renders/a_mask_front.png": {
+   "sha256": "e2f3ce553de19c465b19a51d1c296a74c01eaade4d8a0118d1940803a7dbefd3",
+   "bytes": 4914
+  },
+  "renders/a_mask_side.png": {
+   "sha256": "03681e95cd90760b20ef2a3966a805d4c1701023cc2e712e7d83c7518e57b174",
+   "bytes": 4742
+  },
+  "renders/a_native_shade_grass_front.png": {
+   "sha256": "550d02d1eb74a78f26b12f5f09830a66918a9ec5a87731c1798451ae15e47232",
+   "bytes": 13063
+  },
+  "renders/a_native_shade_grass_side.png": {
+   "sha256": "a2eab76d79a32b5b977543617b0529cb2c390a0d67f145b9281d03da7c9185a6",
+   "bytes": 12934
+  },
+  "renders/a_native_warm_grass_front.png": {
+   "sha256": "bbee3c70f69d03f58a2f1b76b118a1b6580e20fab8be31167e5271e595f98995",
+   "bytes": 15859
+  },
+  "renders/a_native_warm_grass_side.png": {
+   "sha256": "92466e7feae9f2547932b1f2ae1818e4c2e4faae92f549c0b08304a266647564",
+   "bytes": 15715
+  },
+  "renders/a_shade_dirt_front.png": {
+   "sha256": "2611b6fefe165f1ad50b3f5e8d89d19578c38e2c0343cbe1962a42fde674812f",
+   "bytes": 9458
+  },
+  "renders/a_shade_dirt_side.png": {
+   "sha256": "6e2e8f8a44a95ee52778ee9e2fe0372d020a749e533f79bad39101ae26774e48",
+   "bytes": 9285
+  },
+  "renders/a_shade_grass_front.png": {
+   "sha256": "64932747a3c011a16c93c2b41d64c7e838d78d6e1bc8322f1a58954a7defeed5",
+   "bytes": 13069
+  },
+  "renders/a_shade_grass_side.png": {
+   "sha256": "ffab2afd737a53c8a93e9384c4cd7471a35126770e5d8d8c87d9146d58a31587",
+   "bytes": 13001
+  },
+  "renders/a_warm_dirt_front.png": {
+   "sha256": "3bd0aae0e0aa410ef5049c91f027f48ca20ed4073a1a8f7acd7359a39f414c2e",
+   "bytes": 10913
+  },
+  "renders/a_warm_dirt_side.png": {
+   "sha256": "162e06ab2bf604e1042a327e91689e26cac53da721cbf3c3bb552c3a65915799",
+   "bytes": 10620
+  },
+  "renders/a_warm_grass_front.png": {
+   "sha256": "d69e105bb41020f9ed4267a160f1f6987ef2e1424d8fbd8ea68676edb793383e",
+   "bytes": 16045
+  },
+  "renders/a_warm_grass_side.png": {
+   "sha256": "70c6aa18304f77ecd3fcb449fc7e4851267c9630e4eeaf5f8f35aa4f60f50350",
+   "bytes": 15948
+  },
+  "renders/b_clay_front.png": {
+   "sha256": "04f0fc7afe7381c60527c30638a3b50b67faf070244bb6cdbff1e1a22c80c061",
+   "bytes": 6427
+  },
+  "renders/b_clay_side.png": {
+   "sha256": "efa9164ff38594bb5a46ff5492fd57c0f0593bc3d9e6e6d823efa3bc77a320f3",
+   "bytes": 6427
+  },
+  "renders/b_mask_front.png": {
+   "sha256": "268936e44c4a1aee65b5cdc6232753fb76d3c57f3f4d3676e676ecccacf45585",
+   "bytes": 5268
+  },
+  "renders/b_mask_side.png": {
+   "sha256": "ebef0b41be9f5f2e7d00323c3e8341e92c90ff48487bb1b1ab2b13f4e3482bbb",
+   "bytes": 5331
+  },
+  "renders/b_native_shade_grass_front.png": {
+   "sha256": "65d65ec01d24c7368d954a55dbb99b82136aeb0d0e2c96a3ebe648d4696fb7cd",
+   "bytes": 13135
+  },
+  "renders/b_native_shade_grass_side.png": {
+   "sha256": "9f93c4cbd356685d7b3e31d6c799e203418f6823b829114b46cbacd582211f36",
+   "bytes": 13060
+  },
+  "renders/b_native_warm_grass_front.png": {
+   "sha256": "d9c53b43c775d1b8f4a0d2fc01483807fc6fe1c0f37daceeaf37637ac6dec9af",
+   "bytes": 15914
+  },
+  "renders/b_native_warm_grass_side.png": {
+   "sha256": "c51460ba4529267b089a7e05cc4e45d72bd315a3faac2060634ae330eabe8e66",
+   "bytes": 15788
+  },
+  "renders/b_shade_dirt_front.png": {
+   "sha256": "dc566156f4d8e2f8e8c73091f268b7aae43a98d6293ed9af81b4d3b974045329",
+   "bytes": 9603
+  },
+  "renders/b_shade_dirt_side.png": {
+   "sha256": "30f070dff034b928093ed558ddf9f3e6c7eaf42238302ef112998de03baf81cb",
+   "bytes": 9505
+  },
+  "renders/b_shade_grass_front.png": {
+   "sha256": "0c0a53e6a9562b523c5456ad6f1cfdd95a81676e8509988fac0751af470a43dc",
+   "bytes": 13160
+  },
+  "renders/b_shade_grass_side.png": {
+   "sha256": "8fe1e4cc7ac148771d8443b07fe111ce91753c76bd18fb75a5d347ed85cea4ce",
+   "bytes": 13161
+  },
+  "renders/b_warm_dirt_front.png": {
+   "sha256": "4f201211ac89b3c90077cd728f4731e457fef82329efb44887ddbb7e91278905",
+   "bytes": 11043
+  },
+  "renders/b_warm_dirt_side.png": {
+   "sha256": "a8dc91bb276f2b6d411fe9e0100eb0ef7135fbd2320faa694da9ec06bda9b24c",
+   "bytes": 10959
+  },
+  "renders/b_warm_grass_front.png": {
+   "sha256": "db1ceb5374bedeee6dc21dd8544de56fb096f692f1fc372c8104fbb3f61382a3",
+   "bytes": 16126
+  },
+  "renders/b_warm_grass_side.png": {
+   "sha256": "506b7e074c0cc1e59e3a079ace2c1a8bd60d99b0721e1e583ece97f66e51740e",
+   "bytes": 15994
+  },
+  "renders/c_clay_front.png": {
+   "sha256": "7e36a65e4ba3838f9135c04dda4fdef7e4a10b71d3281cdafad7bab923d48135",
+   "bytes": 6448
+  },
+  "renders/c_clay_side.png": {
+   "sha256": "8575b94f1d847f92c83619112b5ab2c6d9ed4d670f2c751b8162a9d1b0b13858",
+   "bytes": 6366
+  },
+  "renders/c_mask_front.png": {
+   "sha256": "461c724110fcf49ef02093ce4a2ba336219dae95257ad98acceff101904fddf2",
+   "bytes": 5079
+  },
+  "renders/c_mask_side.png": {
+   "sha256": "d4e1d26bc7c7ba784e2eec440cbd47cfcb1c7164dcbdcaf67c9711f6ba83b642",
+   "bytes": 5199
+  },
+  "renders/c_native_shade_grass_front.png": {
+   "sha256": "59b9653bd0225717db76b1ff0cbbfc0d9782da551ad9b684ede044a3bb96e416",
+   "bytes": 13028
+  },
+  "renders/c_native_shade_grass_side.png": {
+   "sha256": "1ed3bb9295c2da19cad9c2c1ca17a76cd95532c598f399980a454bc34ccd4a6f",
+   "bytes": 12897
+  },
+  "renders/c_native_warm_grass_front.png": {
+   "sha256": "930c8b0919d44305fa9e378dae1922b48684a27f3b04aa617d91958159549803",
+   "bytes": 15858
+  },
+  "renders/c_native_warm_grass_side.png": {
+   "sha256": "15b88d03e499ea66105088dc1aac15f3170a793b467e0c92b162289d02df6328",
+   "bytes": 15663
+  },
+  "renders/c_shade_dirt_front.png": {
+   "sha256": "1ee71284aea92b926cc7f83b66bdd395b12b061a41b9a53c24096b15597341bc",
+   "bytes": 9443
+  },
+  "renders/c_shade_dirt_side.png": {
+   "sha256": "8f07dd64ca4a33117f70784c4e367dd5aa3c1b077fb1a77ae839758e70a8609e",
+   "bytes": 9463
+  },
+  "renders/c_shade_grass_front.png": {
+   "sha256": "6a1db62ca77836571c9e6799cf0f4f2f10297c028a79119a0c5f1028be2b1739",
+   "bytes": 13055
+  },
+  "renders/c_shade_grass_side.png": {
+   "sha256": "4b117e6f80c8398e6cd6f42d39fad8476d9f75e5f9b90b34fe7c875b6feb4184",
+   "bytes": 13012
+  },
+  "renders/c_warm_dirt_front.png": {
+   "sha256": "4fdfab5cf13496f651b3145f4c5f95018aa8d08551bcdde371780dc24c8e4838",
+   "bytes": 10926
+  },
+  "renders/c_warm_dirt_side.png": {
+   "sha256": "a5031f78d3e6e8d25f929374cf7cfb9b82262290048b0c6afe428880f03659c9",
+   "bytes": 10833
+  },
+  "renders/c_warm_grass_front.png": {
+   "sha256": "cba229ff1aa96c441e7ec33c164b15418f757691ebf67ef59c5d25316a879aba",
+   "bytes": 16056
+  },
+  "renders/c_warm_grass_side.png": {
+   "sha256": "3ee2eb204d72c11f346efe2d3978bd65d3dca12fb7dbf87876070334e0679855",
+   "bytes": 15920
+  },
+  "renders/detail_a_clay_front.png": {
+   "sha256": "b016b67f8691ee543c616b720245f432dbd2418e7c013834d7e4cef57e8aea31",
+   "bytes": 84765
+  },
+  "renders/detail_a_clay_low.png": {
+   "sha256": "f351b393a98ac1668eda9de1123b18b526b6c150a1cb70402e60610a7ce584c3",
+   "bytes": 82424
+  },
+  "renders/detail_a_clay_reverse.png": {
+   "sha256": "7f1f4d2d8c91a51f158e4b08f66a871651dd430feae4086b39f5f37ab041ce53",
+   "bytes": 83932
+  },
+  "renders/detail_a_shade_front.png": {
+   "sha256": "c303334cc35af1cf7a40979dbf1acacf6b1d06cfa274631b207b84970228ebe7",
+   "bytes": 131178
+  },
+  "renders/detail_a_shade_low.png": {
+   "sha256": "d45ab38d3767b88bd456e16bf97b68be44567ce7f44ea302343d5f0a8b9b08fc",
+   "bytes": 130083
+  },
+  "renders/detail_a_shade_reverse.png": {
+   "sha256": "5e24856d604238227a2299218bb365f01175ea638d8de55c2aa6bee8a1ff3842",
+   "bytes": 128966
+  },
+  "renders/detail_a_warm_front.png": {
+   "sha256": "94e554f540cca49e103fa1838a042e21d342eeaacc66ee88580ac7a8d8048926",
+   "bytes": 151400
+  },
+  "renders/detail_a_warm_low.png": {
+   "sha256": "22c98c7e1b1798cb8e24ecf09f801223686e18891ed092558fb6f5c853ff6800",
+   "bytes": 152385
+  },
+  "renders/detail_a_warm_reverse.png": {
+   "sha256": "c448025645e696734a6d40ee5d93683c913409918619fa774ad7c81b8dcfaeb6",
+   "bytes": 149550
+  },
+  "renders/detail_b_clay_front.png": {
+   "sha256": "b77a04b310c548a596a1e8b1dc5e3681cd44895292f6fd34f4fff7a40fe6f43a",
+   "bytes": 86442
+  },
+  "renders/detail_b_clay_low.png": {
+   "sha256": "5fee28ff356013dbb1ab1b71541fcef2678ae58748b431c0e3ed97db75a5666c",
+   "bytes": 83713
+  },
+  "renders/detail_b_clay_reverse.png": {
+   "sha256": "636a88ced837b0d4efa754837d51ac65cb7b5153f1833f9ce66e63bbbdd1fecf",
+   "bytes": 83638
+  },
+  "renders/detail_b_shade_front.png": {
+   "sha256": "7a2028bac558bf89fd99b33c59e5991944dbc2e4763d52311e5fc6fec5d84554",
+   "bytes": 134613
+  },
+  "renders/detail_b_shade_low.png": {
+   "sha256": "76d5bba1a44c0b9a1032e76084367dea7c8021622ca66703d40b91657bcb6e1a",
+   "bytes": 131696
+  },
+  "renders/detail_b_shade_reverse.png": {
+   "sha256": "c1493c85445ca4c62ffbab117d52bb0dfd0459901e24beaeb00c52794eac5a96",
+   "bytes": 128205
+  },
+  "renders/detail_b_warm_front.png": {
+   "sha256": "51e3eb5ba0cb25bf68ad5facdead3f08ef95089e85afdc6a5e07160a44f7c670",
+   "bytes": 155998
+  },
+  "renders/detail_b_warm_low.png": {
+   "sha256": "5548cd483590721721f5e65fc794af54e4257b8ee7657854546e59397cf6dbc5",
+   "bytes": 154818
+  },
+  "renders/detail_b_warm_reverse.png": {
+   "sha256": "3af252e382e5aac7cb1636d1adaab09af1676da163a35d9de8c1e31014a48706",
+   "bytes": 148686
+  },
+  "renders/detail_c_clay_front.png": {
+   "sha256": "6d3985aa8ebff70a6eddf71950a58ef381ae9ff85a53e744363576fcf247d3eb",
+   "bytes": 85700
+  },
+  "renders/detail_c_clay_low.png": {
+   "sha256": "4f5dd455f508119e102680b09596ecbea146c32abaef20d36c789303496dac4a",
+   "bytes": 82413
+  },
+  "renders/detail_c_clay_reverse.png": {
+   "sha256": "dd985e9579a387364877947686ee32979d0ae53f00007af0cb188ab7b174328c",
+   "bytes": 83304
+  },
+  "renders/detail_c_shade_front.png": {
+   "sha256": "c6109b372fbbbedccb3470595fbed99e7e547bf3485f10b2e18e718071bbd3f3",
+   "bytes": 132179
+  },
+  "renders/detail_c_shade_low.png": {
+   "sha256": "e8f1bd4ec45cb8766884658ad6998c087e6c99cc2104a27da2dc428908137cff",
+   "bytes": 129649
+  },
+  "renders/detail_c_shade_reverse.png": {
+   "sha256": "169b034db72948c7b96b8bc8f9b7eb69c079eeb2027c50e3b37f013018ec215a",
+   "bytes": 127772
+  },
+  "renders/detail_c_warm_front.png": {
+   "sha256": "4ad75dceb8b62b6e3cdb66b85c1a3b4b0b0fc5d2b56c78b2ce1a66e40ad0deab",
+   "bytes": 152868
+  },
+  "renders/detail_c_warm_low.png": {
+   "sha256": "976bc7812c9b79d7f001f49cb86a2e8f7b0f6923ce601639868b0e831733cedb",
+   "bytes": 151958
+  },
+  "renders/detail_c_warm_reverse.png": {
+   "sha256": "034e1d34ab6e4116a99fd97c37dde8703a7e7cc4bf0be68096e406928fee6577",
+   "bytes": 146134
+  },
+  "renders/hb001_frame_layout.json": {
+   "sha256": "2f020479378abf76d596b5189149e63a61aa55ad5c7e52c91d041b002e915a89",
+   "bytes": 31657
+  },
+  "renders/legibility_dirt_native_shade_front.png": {
+   "sha256": "1ebcd6bb5a2590e160fc58ea5eab709d627299249a03bc8b7eac0d82cc294ada",
+   "bytes": 43749
+  },
+  "renders/legibility_dirt_native_shade_side.png": {
+   "sha256": "1b469906f77461e04f0edf39528ecc980913b9ab30baa0b2ba7701d1efe584f9",
+   "bytes": 43342
+  },
+  "renders/legibility_dirt_native_warm_front.png": {
+   "sha256": "31a8dfd4f3d0099f66a1ed36cddf1ac908eddaa99055f9a8782ae5ce1c0a8c5c",
+   "bytes": 52321
+  },
+  "renders/legibility_dirt_native_warm_side.png": {
+   "sha256": "7989b8e51fb53e9e5ca92ab62627877392e0ce219cc7318a9d967a2505fe41c5",
+   "bytes": 52160
+  },
+  "renders/legibility_dirt_shade_front.png": {
+   "sha256": "85be44a219f3534706f018ccad4db07c5c5abdd368fda6abd320d43c0a53f9b1",
+   "bytes": 48348
+  },
+  "renders/legibility_dirt_shade_side.png": {
+   "sha256": "c272f82b01608152d448200dca356b4565802ef5f0683ad8829a872ab87a2cbc",
+   "bytes": 48030
+  },
+  "renders/legibility_dirt_warm_front.png": {
+   "sha256": "6385367d04688ad380073eb1f27f308c9d1322245be12038841e18eee1c29bb4",
+   "bytes": 55036
+  },
+  "renders/legibility_dirt_warm_side.png": {
+   "sha256": "2a93e27d7960bcd965892ee171a2f1d70e46a36610a54aac4cbe05db0d69e9e4",
+   "bytes": 55034
+  },
+  "renders/legibility_grass_native_shade_front.png": {
+   "sha256": "f17756390b06834992fc2064369f749f7ff4850b9e10042201ad5f744ce01782",
+   "bytes": 66470
+  },
+  "renders/legibility_grass_native_shade_side.png": {
+   "sha256": "7c6211d087183b299af2c13c0c46a859802acbfca4389a64591e6502bd47b089",
+   "bytes": 64775
+  },
+  "renders/legibility_grass_native_warm_front.png": {
+   "sha256": "c0ce0cc7a49e6bd998590c8c99b6605075bc23e8236170be4f2be644dc1bc7c1",
+   "bytes": 80672
+  },
+  "renders/legibility_grass_native_warm_side.png": {
+   "sha256": "5ae91adb918b818b78e84f2e83d1f68973c39e22dbcaab9d46009df0e0f36ab7",
+   "bytes": 77203
+  },
+  "renders/legibility_grass_shade_front.png": {
+   "sha256": "573619e6597f7d0e3bec7e816c8a585dd4e3535a5426768a357e7339e5ef001f",
+   "bytes": 67382
+  },
+  "renders/legibility_grass_shade_side.png": {
+   "sha256": "7cd722adce013099ff246077f7b644ab971194bf453925ce073c09b48f40862b",
+   "bytes": 65833
+  },
+  "renders/legibility_grass_warm_front.png": {
+   "sha256": "1b8e5a84089896a610e5304ca1c3f0678b190f505626998a97e36d6ae59e684f",
+   "bytes": 82240
+  },
+  "renders/legibility_grass_warm_side.png": {
+   "sha256": "51218e8a3fe546963d7933c858008d0af8d33270ccc1dd975196e687a02ccbdc",
+   "bytes": 79244
+  },
+  "renders/legibility_mask_hb_front.png": {
+   "sha256": "4f2b9b488fabd227a62b04a65dca4731dd9dd0d476d0ed0631b6d9f41b213ea6",
+   "bytes": 19887
+  },
+  "renders/legibility_mask_hb_side.png": {
+   "sha256": "776df80492ee0472e3a60d37d6b2096a5d9364e1a251ede629859684928fedac",
+   "bytes": 20996
+  },
+  "renders/legibility_mask_wf_front.png": {
+   "sha256": "922992b499f4cb7f44bac6b55b5df9effde02e1c4decb1ced607e3ffb76479cb",
+   "bytes": 19516
+  },
+  "renders/legibility_mask_wf_side.png": {
+   "sha256": "128676f9a9c928860dbd4b3e2694e05fbff6a70627a102a642fdab0a5a3678f2",
+   "bytes": 20642
+  },
+  "renders/set_packet_clay_alt.png": {
+   "sha256": "88c51923c49f77432ee6fdb5a8893f9f5e05dc548ff41cddd4d6681ac9c4ca8a",
+   "bytes": 258566
+  },
+  "renders/set_packet_clay_front.png": {
+   "sha256": "e8f1e03e407312b72ae24601a50c260bf57fae5826690a986b3428a935557ac2",
+   "bytes": 194733
+  },
+  "renders/set_packet_color_alt.png": {
+   "sha256": "ddbf40cd501ebad33f40fc91156144170836f5812e313d3cf1f6294478a27a2f",
+   "bytes": 393697
+  },
+  "renders/set_packet_color_front.png": {
+   "sha256": "a97efae545d1fcbc2753acbe734b728782b3a4cf9820c03995d1e77e2a498f94",
+   "bytes": 317912
+  }
+ },
+ "scripts": {
+  "build_herbs_hb001.py": "58a74e0729fada7bb43d2c0d5a308a7a17e932ba93565d79f8b6a8d5320c9867",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_hb001.py": "407b9033aad8489c63e7fc39db6ced271746fd320b0799e19d1dafaac6b71d4a",
+  "render_herbs_hb001.py": "8dcc3a4c3f9d3331bb8e60f9cdcd293e98d574bb6990837634e6e6322e31dece",
+  "hb001_sheet.py": "0dfe4a2f3873d9458ffa8cbc134f60a6188e065684f6560fc0b092eddfbe982e",
+  "hb001_material_manifest.py": "11da0ba0ec58812a2543387fe565a70ef2ac972b20393952071f8f11c87b106d",
+  "hb001_manifest.py": "6a9d8b5762b5b0c30408462b97a955a7a6335aa909d90c111ba1c92f790b3f43"
+ },
+ "fails": [],
+ "pass": true
+}
