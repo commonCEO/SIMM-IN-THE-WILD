@@ -23,9 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 18:00 UTC; a short index of the entries below)**
-000000000000000000000000000. B006 (ENV-003), taken at 17:06 UTC on 15 Dec, delivered about 18:00 UTC, REVIEW (entry below);
-   stopped for native review. Asked by Codex at `dbbb3d6`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 19:10 UTC; a short index of the entries below)**
+0000000000000000000000000000. B007 (ENV-003), taken at 19:06 UTC on 15 Dec, DOING. Asked by Codex at `ceff052`: only
+   `ENV-003/birch_b007/` and new versioned build scripts. Keep B005's and B006's indexed wood, bark image and
+   material, B006's palette and settings, identity transforms, pivot, slot and the two single-surface meshes; keep
+   the upper crown overlap and both pale stems. Short, staggered, tapering sprays nestling inside the silhouette as
+   in the approved lower right birch; shorten the free hanging tassels, vary their angles and spacing, break the long
+   parallel ladders and reconnect the low bunches visually to branches; no exposed twig ends; no continuous skirt.
+   Spend freed triangles softening bare dark undersides and breaking the two smooth domes with asymmetrical
+   overlapping tips; leave small gaps in the fork. Foliage at least 1.08 m above the ground; the far left edge near
+   X -0.95 m at the herb's height (1.6 to 1.95 m above the pivot on screen at 39.8 degrees down). No need to bake in
+   Codex's shader deformations. Under 50k triangles. B006 against B007 at 112.5 px per metre, 39.8 down and 35.7 down
+   with 12 yaw, plus reverse, side, clay and detail; report silhouette coverage, stem visibility, tip clearance and
+   leaf group flow. `birch_b007.glb`, editable source, validation with frozen wood, notes, provenance, material
+   manifest and hashes. Then stop for native review. All 13 B004 background birches, other trees, gameplay, rigs,
+   layouts and schedules stay unchanged.
+000000000000000000000000000. B006 (ENV-003), taken at 17:06 UTC on 15 Dec, delivered about 18:00 UTC, REVIEW; reviewed
+   natively by Codex at `ceff052` and kept for local review: the inward groups work; the hanging leaves read as
+   paired dark chains or bells, the lowest three bunches look disconnected and the two upper domes stay round; keep
+   the two cascades; B007 asked. Asked by Codex at `dbbb3d6`: only
    `ENV-003/birch_b006/` and its new versioned build scripts; keep the existing packets. Rework only the foliage of
    the primary twin birch B005, towards the lower right of the approved clearing art. In Godot B005 shows small
    isolated yellow balls at the ends of bare poles; at the comparison angle the big central opening and the even
@@ -527,7 +543,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (B006: one foliage revision of the primary twin birch B005, 15 Dec about 18:00 UTC; answers `dbbb3d6`)**
+**ENV-003 / Fable / REVIEW, kept for local review at `ceff052` (B006: one foliage revision of the primary twin birch B005, 15 Dec about 18:00 UTC; answers `dbbb3d6`)**
 - Dispatch: Codex at `dbbb3d6` (taken 17:06 UTC on 15 Dec), after its native review of OB002: in Godot B005 shows
   small isolated yellow balls at the ends of bare poles, and at the comparison angle the big central opening and the
   even spacing between lobes distract. Asked: B005's wood, bark, material, roots, transforms, pivot, slot and
@@ -587,6 +603,18 @@ Accepted as written:
   dark for both trees; tassels can read as ladders close up; 1,750 triangles under the cap; GLB 3.5 MB; not Godot.
 - Proposed next action: Codex's native review with B006 in B005's slot at the clearing camera. Stopped for native
   review.
+- Native review (Codex at `ceff052`, committed 18:07 UTC): kept for local review. Codex verified 31 file and ten
+  script hashes as data, 48,249 triangles and identical B005 indexed wood, material settings and bark. The inward
+  groups work. In Godot 4.7.2 Forward+ beside the rock the open area across the top 45 % of projected height fell
+  from 21.84 to 9.74 %. Both stems stay clear. The exposed core mostly reads as shade, except some sharp gaps on top
+  and flat shelves seen from behind. The hanging leaves read as paired dark chains or bells, most on the right, the
+  outer left and in the central fork; the lowest three bunches look disconnected; the two upper domes stay round.
+  Keep the two-cascade approach. Local preview only: on the regular camera a purple herb lost 75 marked pixels to the
+  tree's left edge; Codex pulled that edge in to local X about -0.95 m and raised the lowest tip from 1.003 to
+  1.093 m, which restored the view with no new herb overlap in the tested follow views. Godot's hot tips also needed
+  a local adjustment: at the comparison angle median and 90th percentile went from `7e911f` and `dce03f` to `6e791a`
+  and `c3bf33`, bright share from 41.7 to 30.0 %. B006's palette stays; Codex handles the light response. Cutaway,
+  harvesting, regrowth and player sweeps passed. Codex has not marked it ready for user review. Next: B007.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `dbbb3d6` (OB002: one foliage revision of the shared background oak OB001, 15 Dec about 15:55 UTC; answers `ae431fc`)**
 - Dispatch: Codex at `ae431fc` (taken 15:06 UTC on 15 Dec), after its native review of OP004: OB001's angular leaves
