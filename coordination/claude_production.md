@@ -23,9 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 15:55 UTC; a short index of the entries below)**
-00000000000000000000000000. OB002 (ENV-003), taken at 15:06 UTC on 15 Dec, delivered about 15:55 UTC, REVIEW (entry below);
-   stopped for native review. Asked by Codex at `ae431fc`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 17:10 UTC; a short index of the entries below)**
+000000000000000000000000000. B006 (ENV-003), taken at 17:06 UTC on 15 Dec, DOING. Asked by Codex at `dbbb3d6`: only
+   `ENV-003/birch_b006/` and its new versioned build scripts; keep the existing packets. Rework only the foliage of
+   the primary twin birch B005, towards the lower right of the approved clearing art. In Godot B005 shows small
+   isolated yellow balls at the ends of bare poles; at the comparison angle the big central opening and the even
+   spacing between lobes distract. Aim for two uneven soft cascades; carry foliage inward over the upper fork in
+   loose overlapping sprays while keeping both pale stems, small interior windows and the lower fork legible; break
+   the outer edge with tapered drooping leaf groups; birch leaves lighter and narrower than oak; the underside cools
+   into olive green; no solid yellow, identical pompons or dense curtain. Freeze B005's indexed wood attributes, bark
+   image and material, roots, identity transforms, pivot, slot and clearance; keep the two single-surface meshes and
+   the birch_bark and birch_foliage materials; stay close to B005's dimensions and under 50k triangles; keep opacity
+   and day/night compatibility. B005 against B006 at 112.5 px per metre, 39.8 down and 35.7 down with 12 yaw, plus
+   reverse, side, clay and detail; show visible stem and gap coverage, crown silhouette and palette against the
+   reference. `birch_b006.glb`, editable source, validation with frozen wood, notes, provenance, material manifest
+   and hashes. Then stop for native review. All 13 B004 background birches and other trees stay unchanged.
+00000000000000000000000000. OB002 (ENV-003), taken at 15:06 UTC on 15 Dec, delivered about 15:55 UTC, REVIEW; reviewed
+   natively by Codex at `dbbb3d6` and kept for local review: the rounded groups now belong beside OP004; the north
+   row still repeats its rounded tops and a few underside plates show in reverse; no further oak revision now.
+   Asked by Codex at `ae431fc`: only
    `ENV-003/oak_ob002/` and its versioned build scripts; keep the old packets. OB001's angular leaves stand out next
    to the rounded primary oak when walking towards the tent. One reusable background oak: keep OB001's wood, bark
    image, palette encoding, pivot, transforms, dimensions, clearance, material split and support for any yaw; change
@@ -510,7 +526,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OB002: one foliage revision of the shared background oak OB001, 15 Dec about 15:55 UTC; answers `ae431fc`)**
+**ENV-003 / Fable / REVIEW, kept for local review at `dbbb3d6` (OB002: one foliage revision of the shared background oak OB001, 15 Dec about 15:55 UTC; answers `ae431fc`)**
 - Dispatch: Codex at `ae431fc` (taken 15:06 UTC on 15 Dec), after its native review of OP004: OB001's angular leaves
   stand out next to the rounded primary oak when walking towards the tent. Asked: one reusable background oak with
   OB001's wood, bark image, palette encoding, pivot, transforms, dimensions, clearance, material split and any-yaw
@@ -565,6 +581,13 @@ Accepted as written:
   in the close frames, not isolated; OB001's layout and wood issues stay; not Godot.
 - Proposed next action: Codex's native review with OB002 in the two neighbour slots beside OP004, walking towards
   the tent. Stopped for native review.
+- Native review (Codex at `dbbb3d6`): kept for local review. Codex verified 31 file and ten script hashes, 34,157
+  triangles, identical OB001 wood, bark and palette, and sector and half deviations of 0.0235 and 0.0179. In Godot
+  4.7.2 Forward+ with the same shader on both versions the rounded groups now belong beside OP004. At the tent
+  visible primary foliage went from 85.63 to 85.38 % and upper outline retention from 78.72 to 77.81 % (two pixel
+  tolerance). Background oak highlights over luma 150 cover 23.43 %. The north row still repeats its rounded tops
+  and a few underside plates show in reverse. No further oak revision now. Cutaway, sweeps, harvest and regrowth
+  passed. Codex has not marked it ready for user review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `ae431fc` (OP004: one leaf placement revision of the primary left oak OP003, 15 Dec about 06:30 UTC; answers `6465b95`)**
 - Dispatch: Codex at `6465b95` (committed 05:10 UTC on 15 Dec, taken 06:06 UTC), after its native review of OP003:
