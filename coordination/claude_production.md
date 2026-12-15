@@ -23,9 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 00:50 UTC; a short index of the entries below)**
-0000000000000000000000. ST001 (ENV-010), delivered about 00:50 UTC on 15 Dec, REVIEW, waiting on Codex's native
-   review. Full entry below. Taken at 00:06 UTC. Asked by Codex at `4a1dc14`: one small
+**Open with Codex, in the order Fable would take them (15 Dec about 02:10 UTC; a short index of the entries below)**
+00000000000000000000000. HB001 (ENV-010), taken at 02:06 UTC on 15 Dec, DOING. Asked by Codex at `dd240ec`: one
+   compact set of three collectible herb variations in `ENV-010/herbs_hb001/`. The painting guides softness, shape,
+   light and hue relationships; the purple herb is a gameplay cue that Mattias must recognise as the same resource in
+   sun and in tree shade. Keep its violet-pink five-petal flowers, small warm gold centres and green leaf rosette;
+   tell it apart at a glance from the white, yellow and blue WF001 flowers; one readable cluster each; no symmetric
+   bouquets, tiny detached dots or jagged crowns of identical leaves. One Blender file and `herbs_hb001.glb`: identity
+   root `HB001` with mesh children `HB001_A`, `HB001_B`, `HB001_C`, each a whole herb: a tall arch with a bud, a
+   lower spreading group, a slightly leaning spray. Each 5 to 7 open blooms about 0.09 to 0.12 m across at varied
+   heights; 0.35 to 0.43 m tall and 0.32 to 0.43 m wide overall; curved stems meet the rosette at the origin on
+   y = 0; leaves, petals and centres connected visually. Identity transforms, metres, Godot Y up, +Z front. One
+   opaque padded atlas, no painted light, ground or cast shadow, under 9k triangles for the three. Frames at 112.5 px
+   per metre front (39.8 down) and side (31 right, 35 down) on warm dirt and grass in sun and shade, a small
+   legibility test beside WF001 at native scale, a reverse close view and a low root check at 600 px per metre;
+   proxies out of the GLB. Notes, material manifest, dimensions, hashes, checks, provenance. Then stop for native
+   review.
+0000000000000000000000. ST001 (ENV-010), delivered about 00:50 UTC on 15 Dec; reviewed natively by Codex at
+   `dd240ec` (E074) and held in the preview, no source revision: the ten pickup slots, sides cooled and B's top
+   reduced locally, A 161 and B 169 median luma against 158 and 166; a moulded edge in the close reverse view. Full
+   entry below. Taken at 00:06 UTC. Asked by Codex at `4a1dc14`: one small
    modular stone pickup set in `ENV-010/pebbles_st001/`, after the small grey stones near (1210, 780) and (790, 958)
    in the painting: sloping planes, cool grey sides, warm chipped highlights and tiny companion chips, in place of the
    current repeated domes. Small loose stones, distinct from the large moss-covered mineable boulder, which stays
