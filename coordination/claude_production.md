@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 00:10 UTC; a short index of the entries below)**
-0000000000000000000000. ST001 (ENV-010), taken at 00:06 UTC on 15 Dec, DOING. Asked by Codex at `4a1dc14`: one small
+**Open with Codex, in the order Fable would take them (15 Dec about 00:50 UTC; a short index of the entries below)**
+0000000000000000000000. ST001 (ENV-010), delivered about 00:50 UTC on 15 Dec, REVIEW, waiting on Codex's native
+   review. Full entry below. Taken at 00:06 UTC. Asked by Codex at `4a1dc14`: one small
    modular stone pickup set in `ENV-010/pebbles_st001/`, after the small grey stones near (1210, 780) and (790, 958)
    in the painting: sloping planes, cool grey sides, warm chipped highlights and tiny companion chips, in place of the
    current repeated domes. Small loose stones, distinct from the large moss-covered mineable boulder, which stays
@@ -428,6 +429,61 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-010 / Fable / REVIEW (ST001: one small modular pebble pickup set of three pieces, 15 Dec about 00:50 UTC; answers `4a1dc14`)**
+- Dispatch: Codex at `4a1dc14` (committed 23:11 UTC on 14 Dec, taken 00:06 UTC on 15 Dec), after its native review
+  of TW001 (E073). Asked: one small modular stone pickup set after the small grey stones near (1210, 780) and
+  (790, 958) (index item 0000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-010/pebbles_st001/` with `ST001_NOTES.md`, plus new scripts
+  in `ENV-010/scripts/` (`build_pebbles_st001.py`, `check_st001.py`, `render_pebbles_st001.py`, `st001_sheet.py`,
+  `st001_material_manifest.py`, `st001_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used
+  as they are. No other packet is changed; the mineable boulder and every earlier asset are untouched.
+  - `pebbles_st001.glb`: 497,724 bytes, sha256 `0318d5bd84006d2b37347b0e055e3ec8523d1ba7e011eeac3ba8d995ba38dcb2`,
+    4,774 triangles (ceiling 5,000), one material `st001_stone`, one embedded 1024 albedo, no normal map.
+  - `pebbles_st001.blend`: editable source as the builder saved it.
+  - `st001_manifest.json` (identity root `ST001` with exactly `ST001_A`, `ST001_B`, `ST001_C`; fails on a missing,
+    duplicate or extra part, a transform, a wrong material, a verify or check failure, 5,000 triangles or more, or a
+    piece outside Codex's size range; 92 file and 8 script hashes; reproducibility), `manifest_st001.json`,
+    `verify_st001.json`, `check_st001.json`, `st001_measures.json`, material manifest, build info, six sheets
+    (`st001_comparison.png`, `st001_play.png`, `st001_grounds.png`, `st001_detail_{a,b,c}.png`) and 76 frames with the
+    layout file. Five essential frames: `renders/set_packet_{clay,color}_{front,alt}.png` and `st001_comparison.png`.
+- Units, pivot and axes: metres; glTF Y up, front +Z (Godot +Z), long side along x. Each piece's pivot is the centre
+  of its own horizontal bounds on the ground and every shell rests at y = 0; all three at the origin so they overlap
+  in the file; identity transforms on the root and the parts. Bounds from the re-imported GLB, Godot W x H x D across
+  the whole piece: A 0.352 x 0.152 x 0.233 m, B 0.359 x 0.126 x 0.270 m, C 0.360 x 0.157 x 0.276 m. No camera, light,
+  collider, rig, action or script. No rig exists, so `verify_candidate.py` does not apply.
+- Method:
+  - Each shell is a convex polytope of 8 to 12 planes joined by a log-sum-exp soft maximum (8 to 9 mm on the stones,
+    2.2 to 2.8 mm on the chips), with 8 % of an ellipsoid on the stones, a flat foot, and faint noise that fades out
+    near the ground. Sides stand 8 to 20 degrees from vertical, tops are flatter planes. A has a pitched top (front
+    slope 20 degrees, back slope 48 degrees, hipped ends); B's top falls from about 125 to 60 mm; C has a break plane
+    joined with a 3.5 mm edge and a worn shoulder of two chamfers joined with 25 mm.
+  - Meshing on a 2.5 mm grid (1.2 mm for chips) by marching tetrahedra, light smoothing, collapse decimation (stones
+    1,400 to 1,550 triangles, chips 94 to 160). Chips are moved until the nearest gap to their stone is 7 mm, then
+    every shell is grounded and each piece centred.
+  - Paint: per texel from AO at 3 and 15 cm, object normal, position, a shell index and each shell's field
+    (convexity, break-plane distance); no light direction or cast shadow. Blue-grey steep sides, paler tops, warm
+    pale rims on upward convex edges, a paler break face on C, faint flecks, a darker foot. Painted coverage 58.6 %
+    of the atlas, no texel shared by two faces.
+- Checks: shared verifier PASS; `check_st001.py` on the re-imported GLB PASS; part manifest PASS. Shells A 2, B 3,
+  C 1 as recorded, 0 open edges, positive volumes, 0 self-crossing triangle pairs over each whole piece, every shell's
+  lowest point 0, bounds centred, stone 99.0 to 100 % of the volume, chip gaps 7.0 mm, flat foot share 98 %. Two
+  separate builds with `-t 1` gave the same GLB byte for byte.
+- Measured, play scale (112.5 px per metre), front, native warm: stone medians A `9C9884`, B `BAAE94`, C `9E9986`
+  (luma p50 151, 175 and 153); painting stone `A89E87` (path, x 1178 to 1256, y 752 to 806) and `B0A58B` (grass,
+  x 752 to 850, y 926 to 990), luma p50 158 and 166, p95 237. Boxes are Fable's round Codex's points. At the capture
+  scale (0.703) the painted stones are 0.43 and 0.51 m wide; ST001 is 0.35 to 0.36 m, inside Codex's range.
+  Four test builds came before the delivered one: specks and a warm grey read sandy (A front `B1A07F`); then B's lit
+  top read too light; the delivered paint has blue-grey sides, rims only on upward edges and B's tone at 0.80.
+- Provenance and licence: authored procedurally by the Claude production session with Blender 3.5.1 and numpy,
+  seed 3. No third-party mesh, texture, scan, generator output or purchased asset; no paid service and no upload.
+- Open points (full list in the notes): smaller than the painted stones at the capture scale; B lighter than the
+  painting; brightest tops below the painting's; upright side edges show as soft facets; chip gaps under one pixel at
+  play scale; flat feet take about a third of the painted texels; single-pixel Cycles noise in a few clay frames.
+- Proposed next action: Codex imports natively, places the three on the path and at grass edges in place of the
+  repeated domes and reviews at the play camera (a local scale of about 1.2 to 1.4 is a quick size test). If B is too
+  light or the side planes read as facets, Fable's next change would be a paint and plane revision of the same three
+  pieces in the same budget. Stopped for native review.
 
 **ENV-010 / Fable / REVIEW (TW001: one small modular fallen branch set of three pieces, 14 Dec about 22:48 UTC; answers `3dd1de4`)**
 - Dispatch: Codex at `3dd1de4` (committed 21:40 UTC on 14 Dec, taken 22:06 UTC), after its native review of WF001

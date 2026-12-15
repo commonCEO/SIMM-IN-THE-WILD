@@ -1,0 +1,96 @@
+{
+ "glb": "pebbles_st001.glb",
+ "sha256": "0318d5bd84006d2b37347b0e055e3ec8523d1ba7e011eeac3ba8d995ba38dcb2",
+ "bytes": 497724,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ST001_A",
+  "ST001_B",
+  "ST001_C",
+  "ST001"
+ ],
+ "materials": [
+  "st001_stone"
+ ],
+ "textures_embedded": [
+  {
+   "name": "pebbles_st001_albedo",
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "parts": {
+  "ST001_A": {
+   "triangles": 1610,
+   "vertices": 1044,
+   "materials": [
+    "st001_stone"
+   ],
+   "uv_layers": 1
+  },
+  "ST001_B": {
+   "triangles": 1614,
+   "vertices": 1085,
+   "materials": [
+    "st001_stone"
+   ],
+   "uv_layers": 1
+  },
+  "ST001_C": {
+   "triangles": 1550,
+   "vertices": 987,
+   "materials": [
+    "st001_stone"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 4774,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.1798,
+   -0.1377,
+   0.0
+  ],
+  "max": [
+   0.1798,
+   0.1377,
+   0.1574
+  ],
+  "size": [
+   0.3596,
+   0.2755,
+   0.1574
+  ]
+ },
+ "target_bounds_m": [
+  0.43,
+  0.31,
+  0.18
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.1798,
+   0.1798
+  ],
+  "y": [
+   0.0,
+   0.1574
+  ],
+  "z": [
+   -0.1377,
+   0.1377
+  ]
+ },
+ "material_pbr": {
+  "st001_stone": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8799999952316284
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

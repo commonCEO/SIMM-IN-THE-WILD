@@ -1,0 +1,513 @@
+{
+ "definitions": "painting stone pixels  inside a measure box, sRGB 0-255: max - min < 55 (grey), luma > 60, and not green\n                         (g > r + 4 and g > b + 20 is green). Luma 0.2126 r + 0.7152 g + 0.0722 b.\n  model stone pixels     in the play frames, the pixels the mask frame of the same view marks ffff00\n  model ground pixels    in the trio dirt frames, the pixels that are not stone (mask) and not within 3 px of it\n  luma p5/p25/p50/p75/p95, median colour (per channel median) as hex.\n  warm and native_warm   the two light set-ups of the frames (render_pebbles_st001.py); native_warm is the nearest\n                         proxy of the game's look without SSAO.",
+ "painting": {
+  "path": {
+   "box_xyxy": [
+    1178,
+    752,
+    1256,
+    806
+   ],
+   "stone": {
+    "pixels": 1567,
+    "luma_p5_25_50_75_95": [
+     85.6,
+     116.9,
+     158.4,
+     197.2,
+     237.0
+    ],
+    "median_colour": "A89E87"
+   },
+   "stone_extent_px": [
+    68,
+    45
+   ],
+   "stone_width_m_at_capture_scale": 0.425
+  },
+  "grass": {
+   "box_xyxy": [
+    752,
+    926,
+    850,
+    990
+   ],
+   "stone": {
+    "pixels": 2157,
+    "luma_p5_25_50_75_95": [
+     93.4,
+     109.5,
+     165.6,
+     190.6,
+     237.5
+    ],
+    "median_colour": "B0A58B"
+   },
+   "stone_extent_px": [
+    82,
+    45
+   ],
+   "stone_width_m_at_capture_scale": 0.512
+  },
+  "all_stone": {
+   "pixels": 3724,
+   "luma_p5_25_50_75_95": [
+    90.2,
+    111.5,
+    161.3,
+    192.6,
+    237.3
+   ],
+   "median_colour": "ADA189"
+  }
+ },
+ "play": {
+  "a": {
+   "front": {
+    "stone_px": 677,
+    "warm": {
+     "pixels": 677,
+     "luma_p5_25_50_75_95": [
+      93.9,
+      107.1,
+      153.3,
+      197.0,
+      217.4
+     ],
+     "median_colour": "A49981"
+    },
+    "native_warm": {
+     "pixels": 677,
+     "luma_p5_25_50_75_95": [
+      92.1,
+      100.5,
+      151.3,
+      200.1,
+      221.2
+     ],
+     "median_colour": "9C9884"
+    }
+   },
+   "side": {
+    "stone_px": 629,
+    "warm": {
+     "pixels": 629,
+     "luma_p5_25_50_75_95": [
+      86.5,
+      104.6,
+      133.6,
+      196.0,
+      212.3
+     ],
+     "median_colour": "8F8671"
+    },
+    "native_warm": {
+     "pixels": 629,
+     "luma_p5_25_50_75_95": [
+      86.0,
+      98.6,
+      133.2,
+      199.7,
+      218.0
+     ],
+     "median_colour": "898574"
+    }
+   },
+   "low": {
+    "stone_px": 536,
+    "warm": {
+     "pixels": 536,
+     "luma_p5_25_50_75_95": [
+      93.1,
+      105.7,
+      127.9,
+      183.5,
+      207.1
+     ],
+     "median_colour": "8A8068"
+    },
+    "native_warm": {
+     "pixels": 536,
+     "luma_p5_25_50_75_95": [
+      90.7,
+      98.8,
+      125.2,
+      182.3,
+      209.8
+     ],
+     "median_colour": "7F7E6C"
+    }
+   }
+  },
+  "b": {
+   "front": {
+    "stone_px": 802,
+    "warm": {
+     "pixels": 802,
+     "luma_p5_25_50_75_95": [
+      88.1,
+      120.1,
+      171.7,
+      177.9,
+      198.6
+     ],
+     "median_colour": "B7AB92"
+    },
+    "native_warm": {
+     "pixels": 802,
+     "luma_p5_25_50_75_95": [
+      84.3,
+      117.6,
+      174.7,
+      182.0,
+      202.2
+     ],
+     "median_colour": "BAAE94"
+    }
+   },
+   "side": {
+    "stone_px": 758,
+    "warm": {
+     "pixels": 758,
+     "luma_p5_25_50_75_95": [
+      80.8,
+      109.9,
+      171.9,
+      178.8,
+      196.7
+     ],
+     "median_colour": "B7AB92"
+    },
+    "native_warm": {
+     "pixels": 758,
+     "luma_p5_25_50_75_95": [
+      80.9,
+      106.2,
+      175.1,
+      182.8,
+      198.5
+     ],
+     "median_colour": "BAAE94"
+    }
+   },
+   "low": {
+    "stone_px": 525,
+    "warm": {
+     "pixels": 525,
+     "luma_p5_25_50_75_95": [
+      87.8,
+      104.0,
+      134.8,
+      177.7,
+      197.5
+     ],
+     "median_colour": "908671"
+    },
+    "native_warm": {
+     "pixels": 525,
+     "luma_p5_25_50_75_95": [
+      83.8,
+      99.1,
+      130.8,
+      179.0,
+      194.3
+     ],
+     "median_colour": "888373"
+    }
+   }
+  },
+  "c": {
+   "front": {
+    "stone_px": 907,
+    "warm": {
+     "pixels": 907,
+     "luma_p5_25_50_75_95": [
+      95.3,
+      105.8,
+      155.9,
+      198.8,
+      209.0
+     ],
+     "median_colour": "A69B84"
+    },
+    "native_warm": {
+     "pixels": 907,
+     "luma_p5_25_50_75_95": [
+      91.7,
+      98.6,
+      152.6,
+      203.0,
+      212.8
+     ],
+     "median_colour": "9E9986"
+    }
+   },
+   "side": {
+    "stone_px": 832,
+    "warm": {
+     "pixels": 832,
+     "luma_p5_25_50_75_95": [
+      89.9,
+      101.7,
+      124.2,
+      199.0,
+      205.8
+     ],
+     "median_colour": "847C68"
+    },
+    "native_warm": {
+     "pixels": 832,
+     "luma_p5_25_50_75_95": [
+      86.6,
+      95.8,
+      119.1,
+      203.1,
+      210.2
+     ],
+     "median_colour": "78786B"
+    }
+   },
+   "low": {
+    "stone_px": 660,
+    "warm": {
+     "pixels": 660,
+     "luma_p5_25_50_75_95": [
+      93.0,
+      103.6,
+      112.8,
+      162.4,
+      211.2
+     ],
+     "median_colour": "77715F"
+    },
+    "native_warm": {
+     "pixels": 660,
+     "luma_p5_25_50_75_95": [
+      88.8,
+      96.8,
+      106.9,
+      159.5,
+      212.1
+     ],
+     "median_colour": "6B6C63"
+    }
+   }
+  }
+ },
+ "trio": {
+  "front": {
+   "stone_px": 2383,
+   "warm": {
+    "stone": {
+     "pixels": 2383,
+     "luma_p5_25_50_75_95": [
+      91.9,
+      108.0,
+      161.4,
+      193.8,
+      211.3
+     ],
+     "median_colour": "AEA186"
+    },
+    "ground": {
+     "pixels": 24878,
+     "luma_p5_25_50_75_95": [
+      183.4,
+      184.4,
+      185.3,
+      185.5,
+      186.5
+     ],
+     "median_colour": "D9B773"
+    }
+   },
+   "native_warm": {
+    "stone": {
+     "pixels": 2383,
+     "luma_p5_25_50_75_95": [
+      88.3,
+      101.9,
+      160.3,
+      197.0,
+      213.8
+     ],
+     "median_colour": "AAA089"
+    },
+    "ground": {
+     "pixels": 24878,
+     "luma_p5_25_50_75_95": [
+      188.3,
+      189.2,
+      189.5,
+      190.2,
+      190.5
+     ],
+     "median_colour": "DFBB74"
+    }
+   }
+  },
+  "side": {
+   "stone_px": 2207,
+   "warm": {
+    "stone": {
+     "pixels": 2207,
+     "luma_p5_25_50_75_95": [
+      86.5,
+      103.9,
+      153.6,
+      190.8,
+      206.6
+     ],
+     "median_colour": "A69980"
+    },
+    "ground": {
+     "pixels": 25117,
+     "luma_p5_25_50_75_95": [
+      184.4,
+      185.4,
+      186.3,
+      186.5,
+      187.5
+     ],
+     "median_colour": "DAB874"
+    }
+   },
+   "native_warm": {
+    "stone": {
+     "pixels": 2207,
+     "luma_p5_25_50_75_95": [
+      84.2,
+      97.8,
+      152.3,
+      194.1,
+      210.2
+     ],
+     "median_colour": "A19883"
+    },
+    "ground": {
+     "pixels": 25117,
+     "luma_p5_25_50_75_95": [
+      189.3,
+      189.5,
+      190.5,
+      190.5,
+      191.5
+     ],
+     "median_colour": "E0BC74"
+    }
+   }
+  },
+  "low": {
+   "stone_px": 1714,
+   "warm": {
+    "stone": {
+     "pixels": 1714,
+     "luma_p5_25_50_75_95": [
+      88.9,
+      104.0,
+      124.0,
+      175.2,
+      207.4
+     ],
+     "median_colour": "847C66"
+    },
+    "ground": {
+     "pixels": 17938,
+     "luma_p5_25_50_75_95": [
+      204.5,
+      205.5,
+      206.5,
+      207.4,
+      208.6
+     ],
+     "median_colour": "F0CC83"
+    }
+   },
+   "native_warm": {
+    "stone": {
+     "pixels": 1714,
+     "luma_p5_25_50_75_95": [
+      87.6,
+      97.8,
+      120.2,
+      176.6,
+      210.1
+     ],
+     "median_colour": "7C7969"
+    },
+    "ground": {
+     "pixels": 17938,
+     "luma_p5_25_50_75_95": [
+      204.7,
+      204.9,
+      205.9,
+      206.7,
+      207.9
+     ],
+     "median_colour": "F3CB7E"
+    }
+   }
+  }
+ },
+ "geometry": {
+  "ST001_A": {
+   "triangles": 1610,
+   "shells": 2,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.3523,
+    "height_z": 0.1518,
+    "depth_y": 0.2333
+   },
+   "gap_to_stone_m": [
+    0.007
+   ],
+   "main_share": 0.9903,
+   "contact_share": 0.9821,
+   "crease_deg": {
+    "p99": 48.2,
+    "max": 61.1
+   }
+  },
+  "ST001_B": {
+   "triangles": 1614,
+   "shells": 3,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.359,
+    "height_z": 0.1255,
+    "depth_y": 0.2698
+   },
+   "gap_to_stone_m": [
+    0.007,
+    0.007
+   ],
+   "main_share": 0.9937,
+   "contact_share": 0.9827,
+   "crease_deg": {
+    "p99": 47.9,
+    "max": 61.5
+   }
+  },
+  "ST001_C": {
+   "triangles": 1550,
+   "shells": 1,
+   "open_edges": 0,
+   "self_crossing_pairs": 0,
+   "size_godot_m": {
+    "width_x": 0.3596,
+    "height_z": 0.1574,
+    "depth_y": 0.2755
+   },
+   "gap_to_stone_m": [],
+   "main_share": 1.0,
+   "contact_share": 0.9857,
+   "crease_deg": {
+    "p99": 50.3,
+    "max": 63.2
+   }
+  }
+ }
+}

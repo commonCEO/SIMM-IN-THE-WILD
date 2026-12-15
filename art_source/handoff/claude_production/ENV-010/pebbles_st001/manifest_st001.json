@@ -1,0 +1,5 @@
+{"root": "ST001",
+ "parts": {"ST001_A": "st001_stone", "ST001_B": "st001_stone", "ST001_C": "st001_stone"},
+ "max_tris": 4999,
+ "target_bounds_m": [0.43, 0.31, 0.18],
+ "metallic_ok": []}
