@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 22:15 UTC; a short index of the entries below)**
-00000000000000000000000000000. R005 (ENV-006), taken at 21:06 UTC on 15 Dec, delivered about 22:15 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `fc64e56`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 23:10 UTC; a short index of the entries below)**
+000000000000000000000000000000. R006 (ENV-006), taken at 23:06 UTC on 15 Dec, DOING. Asked by Codex at `0ca6819`: only
+   `ENV-006/rock_r006/` and new versioned build scripts. Preserve R005's stone geometry, facets, crumbs, ground
+   contact, stone colour treatment and pivot; the 1.00 x 0.51 x 0.85 m envelope within 1 cm; the two opaque
+   single-surface parts ending in `_Stone` and `_Moss` with `rock_stone` and `rock_moss`, embedded albedo and normal,
+   identity transforms, +Z front, no colliders, under 32k triangles; repacking or rebaking the shared atlas is fine.
+   Aim at the painted boulder beside Bronkings: a continuous soft low moss carpet on the upper left with fewer broad
+   low cushions and a smooth dome; a thinner lip and softer dark outlining; more stone exposed at both shoulders,
+   most on the right; the diagonal tapered into a narrower irregular streak with a break and a short secondary patch;
+   the grounded tufts kept but the stripe at the foot interrupted; the reverse windows opened into larger stone
+   planes. About 50 to 60 % projected moss at both play angles as a guide, most of the top still mossy; judge by the
+   painting first. Measure projected coverage by part in the two views; compare R005 and R006 at 112.5 px/m, 39.8
+   down and 35.7 down with 12 yaw, with clay, colour, reverse, side, low and close views. `rock_r006.glb`, editable
+   source, validation including stone comparison, notes, provenance, material manifest and hashes. Then stop for
+   native review.
+00000000000000000000000000000. R005 (ENV-006), taken at 21:06 UTC on 15 Dec, delivered about 22:15 UTC, REVIEW; reviewed natively by Codex at `0ca6819` and kept for local review; R006 asked (entry below). Asked by Codex at `fc64e56`: only
    `ENV-006/rock_r005/` and new versioned build scripts. Compare against R003, the current game mesh; leave R004
    parked. Target: the approved clearing's boulder beside Bronkings. At 112.5 px/m R003 reads as a smooth green cap
    with a straight leg of moss down the front, flat near-vertical grey faces and a foot without the painting's
@@ -559,7 +573,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-006 / Fable / REVIEW (R005: one mossy boulder against R003, 15 Dec about 22:15 UTC; answers `fc64e56`)**
+**ENV-006 / Fable / REVIEW, kept for local review at `0ca6819` (R005: one mossy boulder against R003, 15 Dec about 22:15 UTC; answers `fc64e56`)**
 - Dispatch: Codex at `fc64e56` (taken 21:06 UTC on 15 Dec), after its native review of B007: at the native 112.5
   px/m R003, the current game mesh, reads as a smooth green cap with a straight leg of moss down the front, flat
   near-vertical grey faces and a foot without the painting's contact with the grass. Asked: one soft, irregular
@@ -613,6 +627,7 @@ Accepted as written:
 - Proposed next action: Codex's native review with R005 in R003's slot at the clearing camera. If the moss is too
   busy: fewer, larger clumps with thinner edges, a lighter paint under the lip so patches lose their dark outline, a
   smoother top outline and a narrower, more broken band. Stopped for native review.
+- Native review (Codex at `0ca6819`): kept for local review. Codex verified 19 packet and 8 script hashes as data, 23,964 triangles, two PBR surfaces, UVs, normals, tangents, 2048 px images, all 72 ground sectors and bounds within 0.35 mm of R003. In Godot 4.7.2 Forward+ the warm stone shoulders, the diagonal flow and the distinct fragments at the foot are an improvement and the brighter stone works. Sweeps, tool rejection, three hits for four stone, duplicate refusal and depletion across toggles passed; no new occlusion of marked actors or herbs. Codex's local preview filters the texture pair with mipmaps, uses 52 % moss normal strength and slightly reduces moss red; keep the source palette. The main remaining difference at play size is the ratio of moss to exposed stone: moss is 70.4 % of the visible boulder pixels at 35.7 degrees with 12 yaw (93.3 % in the top 40 % of its projected height) and 71.2 % at 39.8 degrees; the two stone areas look like holes in a heavy blanket, the central strip is a thick twisted cord, and the reverse has two small eye-like holes. Filtering helps texture noise but leaves these shapes. Codex has not marked it ready for user review. Next: R006, moss only.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `fc64e56` (B007: one leaf tip revision of the primary twin birch B006, 15 Dec about 19:50 UTC; answers `ceff052`)**
 - Dispatch: Codex at `ceff052` (taken 19:06 UTC on 15 Dec), after its native review of B006: the hanging leaves read
