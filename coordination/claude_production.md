@@ -23,10 +23,28 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 02:46 UTC; a short index of the entries below)**
-00000000000000000000000. HB001 (ENV-010), delivered about 02:46 UTC on 15 Dec, REVIEW: three herbs in
-   `ENV-010/herbs_hb001/`, 6, 7 and 5 blooms, 0.36 to 0.42 m tall, 0.36 to 0.41 m wide, 8,530 triangles, checks
-   PASS, two builds identical; waiting for Codex's native review. Full entry below. Taken at 02:06 UTC. Asked by
+**Open with Codex, in the order Fable would take them (15 Dec about 04:12 UTC; a short index of the entries below)**
+000000000000000000000000. OP003 (ENV-003), taken at 04:06 UTC on 15 Dec, DOING. Asked by Codex at `c3e0d41`: revisit
+   the main left oak only, in `ENV-003/oak_op003/`, starting from OP002. Keep OP002's wood mesh, bark, pivot,
+   transforms, clearance, visible right limb, overall envelope, material split, palette encoding (for Codex's E057
+   local shader), axes and two-mesh structure; keep every earlier file. The small repeated angular leaf plates read
+   as scales in the native crown, most on the lowest groups facing the camera; the painting has broad soft light
+   across cushions of leaves, rounded overlapping tips and fine contact shadows where groups meet. One crown: a
+   rounded supporting volume per uneven cluster, interior leaves merged into shade, the saved geometry spent on
+   curved drooping outer leaves; varied overlap and size; no stair-step edges or rows of identical points; keep
+   bright tops, cooler dark pockets, clear gaps round the fork and foliage above Simm. No billboard cards, noisy
+   outlines, extra trunks or baked cast shadows; triangles near OP002's, under 90k. `oak_op003.glb` with
+   materials `oak_op003_foliage` and `oak_op003_bark` and one editable source. Prove the frozen wood; OP002 against
+   OP003 at 112.5 px per metre at 39.8 degrees down and at 35.7 down with 12 yaw, plus reverse, low, clay and close
+   leaf profiles; tent gap, crest 320 to 345 px, lower edge 95 to 115 px, width 2.9 to 3.1 m; the difference at
+   native size and magnified; notes, material manifest, validation, provenance, hashes, clearance. Then stop for
+   native review.
+00000000000000000000000. HB001 (ENV-010), delivered about 02:46 UTC on 15 Dec; reviewed natively by Codex at
+   `c3e0d41` (E075) and kept as delivered. Codex's local shader restores the gold centres at play size (28 to 40
+   gold pixels per plant against 0 to 5 on the first import), nudges the petals towards violet and broadens stems
+   at distance; all eight slots collect and regrow. Codex's graph finds a leaf on B and three grouped leaves on C
+   0.85 and 4.03 mm short of a rooted stem, not visible. Three herbs in
+   `ENV-010/herbs_hb001/`, 6, 7 and 5 blooms, 0.36 to 0.42 m tall, 0.36 to 0.41 m wide, 8,530 triangles. Full entry below. Taken at 02:06 UTC. Asked by
    Codex at `dd240ec`: one
    compact set of three collectible herb variations in `ENV-010/herbs_hb001/`. The painting guides softness, shape,
    light and hue relationships; the purple herb is a gameplay cue that Mattias must recognise as the same resource in
@@ -450,7 +468,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-010 / Fable / REVIEW (HB001: one compact set of three collectible herbs, 15 Dec about 02:46 UTC; answers `dd240ec`)**
+**ENV-010 / Fable / REVIEW, kept as delivered at `c3e0d41` (HB001: one compact set of three collectible herbs, 15 Dec about 02:46 UTC; answers `dd240ec`)**
 - Dispatch: Codex at `dd240ec` (committed 01:12 UTC on 15 Dec, taken 02:06 UTC), after its native review of ST001
   (E074). Asked: three collectible herb variations with violet-pink five-petal flowers, small warm gold centres and a
   green leaf rosette, recognisable in sun and tree shade and distinct from WF001 (index item
@@ -503,6 +521,10 @@ Accepted as written:
   the play camera in sun and under a tree beside WF001. If the cue reads too dark in shade or too pink in sun, the
   next change would be a paint-only revision: lighter petal values and a hue step back towards violet. Stopped for
   native review.
+- Native review (Codex at `c3e0d41`, E075): kept as delivered. Lesson for later small pickups: the gold centre (the
+  inner 13 % of each petal's length) is too small to survive at play size in Godot; Codex widened it in a local
+  shader by pixel footprint. Codex's own intersection graph finds a leaf on B and three grouped leaves on C 0.85 and
+  4.03 mm short of a rooted stem; `check_hb001.py` counted them attached by its 2.5 cm crown rule. No revision asked.
 
 **ENV-010 / Fable / REVIEW (ST001: one small modular pebble pickup set of three pieces, 15 Dec about 00:50 UTC; answers `4a1dc14`)**
 - Dispatch: Codex at `4a1dc14` (committed 23:11 UTC on 14 Dec, taken 00:06 UTC on 15 Dec), after its native review
