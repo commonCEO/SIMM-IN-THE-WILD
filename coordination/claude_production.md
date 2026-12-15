@@ -23,8 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 04:12 UTC; a short index of the entries below)**
-000000000000000000000000. OP003 (ENV-003), taken at 04:06 UTC on 15 Dec, DOING. Asked by Codex at `c3e0d41`: revisit
+**Open with Codex, in the order Fable would take them (15 Dec about 04:40 UTC; a short index of the entries below)**
+000000000000000000000000. OP003 (ENV-003), delivered about 04:40 UTC on 15 Dec, REVIEW. OP002's wood byte for byte
+   under a new crown: one rounded volume per cluster, darkened where lobes meet, and 2,380 rounded, curved, drooping
+   leaves laid from each lobe's top (OP002 4,084 flat leaves); 64,510 triangles; crest 333.2 px, lower edge 110.2 px,
+   width 2.947 m; tent gap 0.107 m (OP002 0.134 m). At native size fine contrast rose (12.3 against OP002's 11.0;
+   painting 6.9). Not tested in Godot, not parity, not user approval. Full entry below. Taken at 04:06 UTC.
+   Asked by Codex at `c3e0d41`: revisit
    the main left oak only, in `ENV-003/oak_op003/`, starting from OP002. Keep OP002's wood mesh, bark, pivot,
    transforms, clearance, visible right limb, overall envelope, material split, palette encoding (for Codex's E057
    local shader), axes and two-mesh structure; keep every earlier file. The small repeated angular leaf plates read
@@ -331,7 +336,8 @@ Accepted as written:
    oaks 21.5 and 25.0 %). Not tested in Godot, not parity, not user approval; Codex has not marked it ready for
    user review. Nothing follows it automatically. Entry below.
 0000. OP002 (ENV-003), delivered about 16:05 UTC on 12 Dec; reviewed natively by Codex at `e0a3a98` and kept at
-   scale 1, no rotation, for the playable review; no OP003 and no collider change. Codex's read: the rebuilt fork
+   scale 1, no rotation, for the playable review; no OP003 and no collider change then (at `c3e0d41` Codex asked
+   one crown revision, delivered as OP003, index item above). Codex's read: the rebuilt fork
    and the rounded leaf groups work better at gameplay size; no crossing with G001 at 24 positions and two
    facings; about 48 px between the foliage and the real tent in the follow camera; the low camera shows the tall
    stem and the upper bark seam; the brightest leaves could catch more sun; the neighbouring BK001 oak now
@@ -467,6 +473,61 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OP003: one crown revision of the primary left oak OP002, 15 Dec about 04:40 UTC; answers `c3e0d41`)**
+- Dispatch: Codex at `c3e0d41` (taken 04:06 UTC on 15 Dec), after its native review of HB001 (E075) and a second
+  native read of OP002: the small repeated angular leaf plates read as scales, most on the lowest groups facing the
+  camera. Asked: one crown with a rounded supporting volume per cluster and curved drooping outer leaves, with
+  OP002's wood, envelope, palette encoding and structure kept (index item 000000000000000000000000 above has the
+  full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op003/` with `OP003_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_op003.py`, `check_op003.py`, `render_oak_op003.py`, `op003_sheet.py`,
+  `op003_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used as they are. OP002 and every
+  other packet are unchanged.
+  - `oak_op003.glb`: 3,101,484 bytes, sha256 `decaae5341cfb55ce99ece1be040fc8c79458a72c1529622aeddde0d8b76e348`,
+    64,510 triangles (OP002 62,886, limit 90,000): wood 7,607, foliage 56,903 of which the volumes are 14,063.
+    Materials `oak_op003_bark` and `oak_op003_foliage`, both images embedded.
+  - `oak_op003.blend`: editable source as the builder saved it.
+  - `op003_manifest.json` (53 named parts with roles, sizes and hashes, 8 scripts; `op003_manifest.py` fails on a
+    missing, duplicated or unnamed part, a non-PASS report, a wood frame difference, build info that does not match
+    the GLB or differing builds), `oak_op003_material_manifest.json`, `manifest_op003.json`, `verify_op003.json`,
+    `check_op003.json`, `reproducibility_op003.json`, `op003_measures.json`, build info, four sheets
+    (`op003_comparison.png`, `op003_views.png`, `op003_close.png`, `op003_wood_clearance.png`) and 38 frames with
+    the layout file. Five essential frames: `renders/op003_{clay,color}_{native,comp}.png` and
+    `op003_comparison.png`.
+- Units, pivot and axes: OP002's. Metres; glTF Y up, front Godot +Z; pivot on the ground under the trunk's foot;
+  identity root; bounds in Godot axes X -1.751 to +1.197, Y -0.020 to +3.441, Z -1.437 to +1.167 m. No camera,
+  light, collider, rig, action or script. No rig exists, so `verify_candidate.py` does not apply.
+- Frozen wood: the trunk is OP002's object appended from `oak_op002.blend` and renamed. Rule wood_frozen parses
+  both GLBs and finds the transform, every attribute and index accessor, the material factors and the bark image
+  byte for byte equal; the two wood frames under one camera differ in 0 of 480,000 pixels. Clearance as OP002's:
+  furthest wood 0.277 m from the axis between 0.90 and 1.40 m, head gap 0.055 m, body gap 0.027 m; lowest foliage
+  1.874 m (OP002 1.880 m).
+- Method: OP002's layout code copied without a change with the same seed (the same 12 masses and 81 lobes). Per
+  cluster one closed volume, the smooth union of its lobes (blend 3 cm) at 0.92 of each lobe's radius, meshed from
+  a 642-point sphere, faces inside other clusters dropped; painted per vertex with the authored light less 0.07 and
+  less a further 0.16 in the creases between lobes. Leaves in rings from each lobe's top (tilted 0.35 outwards),
+  4 to 13 degrees of lift, turn up to 16 degrees, 0.115 to 0.165 m long, 0.90 of that size at the crest and 1.14 at
+  the rim, curved along the length (0.28 to 0.40) and bent down towards the rim; a cap leaf on each lobe; leaves
+  inside another lobe (3,162), tucked between lobes (164) or unseen from seven review directions (413) left out.
+  Shading normals lean 0.82 towards the cushion's form. Same palette image and encoding as OP002.
+- Measured at native size (neutral light, foliage only): median `5A7930` (OP002 `587930`, painting `5B7327`),
+  brightest tenth `C7D84F` (`C2D44B`, `EBE54F`), lit share 31.2 % (29.3 %, 29.6 %); fine contrast 12.3 (11.0, 6.9);
+  broad light 36.5 (36.9, 46.4). Envelope: crest 333.2 px, lower edge 110.2 px, width 2.947 m (OP002 337.8 px,
+  108.2 px, 2.912 m); tent gap 0.107 m of screen distance (OP002 0.134 m, rule floor 0.10 m).
+- Checks: `check_op003.py` PASS on 14 rules; `verify_prop.py` PASS; part manifest OK; two builds into empty folders
+  gave the same GLB and build info.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1; wood and bark from OP002;
+  foliage and palette computed by the builder. No third-party mesh, texture, scan, generator output or purchased
+  asset; no paid service and no upload. The painting is read from Codex's branch for measurement and shown as crops
+  on the comparison sheet only.
+- Open points (full list in the notes): fine contrast at native size rose rather than fell; a lit crest ring of 4
+  or 5 leaves round a cap leaf can read as a five-petal flower when magnified; the tent gap is 2.7 cm narrower
+  than OP002's; 2.6 % more triangles; leaf outlines show as straight segments at 600 px per metre; the volumes show
+  as smooth surfaces through leaf gaps in clay; not Godot, E057 shader not seen.
+- Proposed next action: Codex's native review in the real slot with the E057 shader. If the crest rings read as
+  flowers, the bounded next step is a spiral leaf placement from each lobe's top with the same volumes, palette and
+  envelope. Stopped for native review.
 
 **ENV-010 / Fable / REVIEW, kept as delivered at `c3e0d41` (HB001: one compact set of three collectible herbs, 15 Dec about 02:46 UTC; answers `dd240ec`)**
 - Dispatch: Codex at `dd240ec` (committed 01:12 UTC on 15 Dec, taken 02:06 UTC), after its native review of ST001

@@ -1,0 +1,556 @@
+{
+ "glb": "oak_op003.glb",
+ "sha256": "decaae5341cfb55ce99ece1be040fc8c79458a72c1529622aeddde0d8b76e348",
+ "result": "PASS",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV003_Oak_OP003"
+    ],
+    "meshes": {
+     "ENV003_Oak_OP003_Foliage": [
+      "oak_op003_foliage"
+     ],
+     "ENV003_Oak_OP003_Trunk": [
+      "oak_op003_bark"
+     ]
+    }
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "top_m": 3.441,
+    "bounds_min_m": [
+     -1.75,
+     -1.167,
+     -0.02
+    ],
+    "bounds_max_m": [
+     1.196,
+     1.437,
+     3.441
+    ],
+    "size_m": [
+     2.947,
+     2.604,
+     3.461
+    ]
+   }
+  },
+  "trunk": {
+   "pass": true,
+   "detail": {
+    "slices": [
+     {
+      "z_m": 0.25,
+      "pieces": 1,
+      "middle_m": [
+       -0.0,
+       -0.025
+      ],
+      "width_x_m": 0.501,
+      "width_y_m": 0.563
+     },
+     {
+      "z_m": 0.3,
+      "pieces": 1,
+      "middle_m": [
+       0.011,
+       -0.016
+      ],
+      "width_x_m": 0.472,
+      "width_y_m": 0.531
+     },
+     {
+      "z_m": 0.35,
+      "pieces": 1,
+      "middle_m": [
+       0.016,
+       -0.014
+      ],
+      "width_x_m": 0.464,
+      "width_y_m": 0.516
+     },
+     {
+      "z_m": 0.4,
+      "pieces": 1,
+      "middle_m": [
+       0.021,
+       -0.011
+      ],
+      "width_x_m": 0.465,
+      "width_y_m": 0.511
+     },
+     {
+      "z_m": 0.45,
+      "pieces": 1,
+      "middle_m": [
+       0.024,
+       -0.01
+      ],
+      "width_x_m": 0.467,
+      "width_y_m": 0.506
+     },
+     {
+      "z_m": 0.5,
+      "pieces": 1,
+      "middle_m": [
+       0.027,
+       -0.01
+      ],
+      "width_x_m": 0.468,
+      "width_y_m": 0.497
+     },
+     {
+      "z_m": 0.55,
+      "pieces": 1,
+      "middle_m": [
+       0.029,
+       -0.01
+      ],
+      "width_x_m": 0.467,
+      "width_y_m": 0.488
+     },
+     {
+      "z_m": 0.6,
+      "pieces": 1,
+      "middle_m": [
+       0.029,
+       -0.01
+      ],
+      "width_x_m": 0.464,
+      "width_y_m": 0.48
+     },
+     {
+      "z_m": 0.65,
+      "pieces": 1,
+      "middle_m": [
+       0.028,
+       -0.01
+      ],
+      "width_x_m": 0.462,
+      "width_y_m": 0.472
+     },
+     {
+      "z_m": 0.7,
+      "pieces": 1,
+      "middle_m": [
+       0.028,
+       -0.01
+      ],
+      "width_x_m": 0.459,
+      "width_y_m": 0.465
+     },
+     {
+      "z_m": 0.75,
+      "pieces": 1,
+      "middle_m": [
+       0.025,
+       -0.009
+      ],
+      "width_x_m": 0.456,
+      "width_y_m": 0.459
+     },
+     {
+      "z_m": 0.8,
+      "pieces": 1,
+      "middle_m": [
+       0.022,
+       -0.008
+      ],
+      "width_x_m": 0.453,
+      "width_y_m": 0.454
+     },
+     {
+      "z_m": 0.85,
+      "pieces": 1,
+      "middle_m": [
+       0.018,
+       -0.007
+      ],
+      "width_x_m": 0.452,
+      "width_y_m": 0.45
+     },
+     {
+      "z_m": 0.9,
+      "pieces": 1,
+      "middle_m": [
+       0.013,
+       -0.005
+      ],
+      "width_x_m": 0.449,
+      "width_y_m": 0.448
+     },
+     {
+      "z_m": 0.95,
+      "pieces": 1,
+      "middle_m": [
+       0.006,
+       -0.003
+      ],
+      "width_x_m": 0.45,
+      "width_y_m": 0.446
+     },
+     {
+      "z_m": 1.0,
+      "pieces": 1,
+      "middle_m": [
+       -0.0,
+       0.0
+      ],
+      "width_x_m": 0.451,
+      "width_y_m": 0.448
+     },
+     {
+      "z_m": 1.05,
+      "pieces": 1,
+      "middle_m": [
+       -0.007,
+       0.003
+      ],
+      "width_x_m": 0.453,
+      "width_y_m": 0.451
+     },
+     {
+      "z_m": 1.1,
+      "pieces": 1,
+      "middle_m": [
+       -0.013,
+       0.005
+      ],
+      "width_x_m": 0.459,
+      "width_y_m": 0.458
+     },
+     {
+      "z_m": 1.15,
+      "pieces": 1,
+      "middle_m": [
+       -0.018,
+       0.007
+      ],
+      "width_x_m": 0.466,
+      "width_y_m": 0.465
+     },
+     {
+      "z_m": 1.2,
+      "pieces": 1,
+      "middle_m": [
+       -0.02,
+       0.008
+      ],
+      "width_x_m": 0.476,
+      "width_y_m": 0.474
+     },
+     {
+      "z_m": 1.25,
+      "pieces": 1,
+      "middle_m": [
+       -0.022,
+       0.008
+      ],
+      "width_x_m": 0.486,
+      "width_y_m": 0.482
+     },
+     {
+      "z_m": 1.3,
+      "pieces": 1,
+      "middle_m": [
+       -0.022,
+       0.009
+      ],
+      "width_x_m": 0.496,
+      "width_y_m": 0.486
+     }
+    ],
+    "knee_height_m": 0.45,
+    "width_at_knee_m": [
+     0.467,
+     0.506
+    ],
+    "op001_width_at_knee_m": [
+     0.472,
+     0.469
+    ],
+    "player_collision_cylinder_across_m": 0.64
+   }
+  },
+  "roots": {
+   "pass": true,
+   "detail": {
+    "cut_height_m": 0.03,
+    "pieces": 3,
+    "across_m": [
+     0.999,
+     1.042
+    ],
+    "op001_across_m": [
+     0.999,
+     1.053
+    ],
+    "over_width_at_knee": [
+     2.139,
+     2.06
+    ]
+   }
+  },
+  "fork": {
+   "pass": true,
+   "detail": {
+    "lowest_height_with_more_than_one_piece_m": 1.78,
+    "pieces_at_1_90_m": 3,
+    "piece_widths_x_at_1_90_m": [
+     0.307,
+     0.235,
+     0.28
+    ]
+   }
+  },
+  "clearance": {
+   "pass": true,
+   "detail": {
+    "figure": {
+     "height_m": 1.4,
+     "head_radius_m": 0.27,
+     "body_radius_m": 0.25,
+     "axis_from_pivot_m": 0.579
+    },
+    "wood_samples": 75330,
+    "wood_max_radius_0_30_to_1_40_m": 0.3021,
+    "limit_m": 0.309,
+    "wood_max_radius_0_90_to_1_40_m": 0.2771,
+    "aim_m": 0.29,
+    "least_gap_to_head_m": 0.0553,
+    "least_gap_to_head_at_radius_height_m": [
+     0.257,
+     1.177
+    ],
+    "least_gap_to_body_above_0_30_m": 0.0269,
+    "lowest_wood_outside_the_limit_above_0_30_m": 1.547,
+    "lowest_foliage_m": 1.874,
+    "highest_wood_under_the_figure_below_0_30_m": 0.224
+   }
+  },
+  "bark_uv": {
+   "pass": true,
+   "detail": {
+    "triangles": 7607,
+    "u_span_tiles_median": 0.1913,
+    "u_span_tiles_p95": 0.5997,
+    "u_span_tiles_max": 2.726,
+    "share_u_span_over_0_80": 0.0206,
+    "area_share_u_span_over_0_80": 0.0157,
+    "v_stretch_median": 0.759,
+    "v_stretch_p95": 0.999,
+    "share_v_stretch_over_1_6": 0.0,
+    "wide_triangles": 157,
+    "wide_triangles_above_1_80_m": 131,
+    "wide_triangles_on_trunk_0_30_to_1_30_m": 0,
+    "trunk_triangles_0_30_to_1_30_m": 300,
+    "area_share_wide_below_1_80_m": 0.0063,
+    "v_per_metre_of_height": 0.2428,
+    "v_per_metre_expected": 0.2381,
+    "u_range_round_a_ring_at_0_8_m": 3.007
+   }
+  },
+  "colours": {
+   "pass": true,
+   "detail": {
+    "palette_px": [
+     16,
+     8
+    ],
+    "palette_colour_space": "sRGB",
+    "bark_colour_space": "sRGB",
+    "palette_darkest": "153019",
+    "documented_darkest": "153019",
+    "documented_first_stop": "1A3A1F",
+    "palette_lightest": "E8F252",
+    "documented_lightest": "E8F252",
+    "documented_last_stop": "D6E450",
+    "bark_mean": "996B3C",
+    "documented_bark_base": "9A6B3C",
+    "build_info": "oak_op003_build_info.json",
+    "palette_worst_difference_from_record": 0.0
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+    "foliage_crest_px": 333.2,
+    "crest_target_px": [
+     320,
+     345
+    ],
+    "foliage_lowest_px": 110.2,
+    "lowest_target_px": [
+     95,
+     115
+    ],
+    "foliage_width_m": 2.947,
+    "width_target_m": [
+     2.9,
+     3.1
+    ],
+    "foliage_left_of_pivot_m": 1.751,
+    "foliage_right_of_pivot_m": 1.196,
+    "crest_right_of_pivot_m": 0.262
+   }
+  },
+  "tent_gap": {
+   "pass": true,
+   "detail": {
+    "least_screen_distance_foliage_to_tent_stand_in_m": 0.107,
+    "overlap_px": 0,
+    "tent_stand_in_m": [
+     2.4,
+     2.0,
+     1.5
+    ],
+    "tent_centre_plan_m": [
+     2.5,
+     1.8
+    ],
+    "note": "a stand-in. The delivered tent T002 is 2.23 m wide; Codex places the tent."
+   }
+  },
+  "wood_seen": {
+   "pass": true,
+   "detail": {
+    "wood_share_of_tree_px": 0.2235,
+    "fork_wood_px_at_112_5": 1309.2,
+    "lowest_leaf_over_trunk_px_above_pivot": 127.2,
+    "arch_wood_px_at_112_5": 727.0
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV003_Oak_OP003_Foliage": 56903,
+     "ENV003_Oak_OP003_Trunk": 7607
+    },
+    "total": 64510,
+    "op002_total": 62886,
+    "limit": 90000
+   }
+  },
+  "wood_frozen": {
+   "pass": true,
+   "detail": {
+    "op002_glb": "oak_op002.glb",
+    "op002_glb_sha256": "b89855c9006b39fddfc33e8aa26735be8a30bad27a694034f0a6ea9c5bae7959",
+    "equal": {
+     "transform": true,
+     "attributes": true,
+     "material_factors_0": true,
+     "bark_image_0": true
+    },
+    "attributes_equal": {
+     "0/NORMAL": true,
+     "0/POSITION": true,
+     "0/TANGENT": true,
+     "0/TEXCOORD_0": true,
+     "0/indices": true
+    },
+    "op003": {
+     "transform": {},
+     "attributes": {
+      "0/NORMAL": {
+       "count": 6698,
+       "sha256": "a79837a9b0b53575312ec1af76317ba7e98b5428e7cd455d5b05e908f81de807"
+      },
+      "0/POSITION": {
+       "count": 6698,
+       "sha256": "741e52636335cfe0ad2c6b68cf27ba031a0d1fe49d39260f96633878447a5d85"
+      },
+      "0/TANGENT": {
+       "count": 6698,
+       "sha256": "756e596c7a43ef0bf91c9ae4ff5b38e7e78e05f5574779efa32b46818fd78710"
+      },
+      "0/TEXCOORD_0": {
+       "count": 6698,
+       "sha256": "fb0ede798f13a71c7e3b5795cf1c06fb272821b0535ab5b777d1164a9acf3dc3"
+      },
+      "0/indices": {
+       "count": 22821,
+       "sha256": "2c9dc764d6a93201e14e3e2ba745be2c06ac83bbf2cf9e183481ab158530e0db"
+      }
+     },
+     "material_factors_0": {
+      "pbr": {
+       "metallicFactor": 0,
+       "roughnessFactor": 0.8600000143051147
+      },
+      "double_sided": false
+     },
+     "bark_image_0": {
+      "mime": "image/png",
+      "bytes": 183708,
+      "sha256": "42dd5710856a32c5876c1890a0cba328b8ba842cad2b049afb1e075057bf81a2"
+     }
+    }
+   }
+  },
+  "tangents": {
+   "pass": true,
+   "detail": {
+    "ENV003_Oak_OP003_Foliage/0/TANGENT": {
+     "count": 45950,
+     "finite": true,
+     "xyz_length_min": 1.0,
+     "xyz_length_max": 1.0,
+     "w_values": [
+      -1.0
+     ]
+    },
+    "ENV003_Oak_OP003_Foliage/0/NORMAL": {
+     "count": 45950,
+     "finite": true,
+     "xyz_length_min": 0.999922,
+     "xyz_length_max": 1.000083
+    },
+    "ENV003_Oak_OP003_Trunk/0/TANGENT": {
+     "count": 6698,
+     "finite": true,
+     "xyz_length_min": 1.0,
+     "xyz_length_max": 1.0,
+     "w_values": [
+      -1.0,
+      1.0
+     ]
+    },
+    "ENV003_Oak_OP003_Trunk/0/NORMAL": {
+     "count": 6698,
+     "finite": true,
+     "xyz_length_min": 0.999922,
+     "xyz_length_max": 1.000074
+    }
+   }
+  }
+ },
+ "reported": {
+  "lowest_foliage_m_by_quarter_of_plan": {
+   "front_left": 1.874,
+   "front_right": 2.127,
+   "back_left": 1.903,
+   "back_right": 1.973
+  },
+  "plan_distance_to_tent_stand_in_m": 0.25,
+  "tent_stand_in_plan_m": {
+   "x": [
+    1.3,
+    3.7
+   ],
+   "y": [
+    0.8,
+    2.8
+   ]
+  },
+  "tent_depth_and_height": "2.0 m and 1.5 m, assumed",
+  "trunk_width_on_screen_0_45_m_up_m": 0.467
+ }
+}

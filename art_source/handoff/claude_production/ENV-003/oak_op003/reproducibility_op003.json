@@ -1,0 +1,15 @@
+{
+ "how": "two separate runs of build_oak_op003.py (blender -t 1) each followed by export_glb.py on one thread, into two empty folders",
+ "builds": [
+  {
+   "build": "f1",
+   "glb_sha256": "decaae5341cfb55ce99ece1be040fc8c79458a72c1529622aeddde0d8b76e348",
+   "build_info_sha256": "412a78aeddf173e20867b0cc335425a225cb6ab9e83fd14e2baeb8100e4e29c8"
+  },
+  {
+   "build": "f2",
+   "glb_sha256": "decaae5341cfb55ce99ece1be040fc8c79458a72c1529622aeddde0d8b76e348",
+   "build_info_sha256": "412a78aeddf173e20867b0cc335425a225cb6ab9e83fd14e2baeb8100e4e29c8"
+  }
+ ]
+}
