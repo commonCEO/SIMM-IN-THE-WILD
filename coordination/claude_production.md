@@ -23,8 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 17:10 UTC; a short index of the entries below)**
-000000000000000000000000000. B006 (ENV-003), taken at 17:06 UTC on 15 Dec, DOING. Asked by Codex at `dbbb3d6`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 18:00 UTC; a short index of the entries below)**
+000000000000000000000000000. B006 (ENV-003), taken at 17:06 UTC on 15 Dec, delivered about 18:00 UTC, REVIEW (entry below);
+   stopped for native review. Asked by Codex at `dbbb3d6`: only
    `ENV-003/birch_b006/` and its new versioned build scripts; keep the existing packets. Rework only the foliage of
    the primary twin birch B005, towards the lower right of the approved clearing art. In Godot B005 shows small
    isolated yellow balls at the ends of bare poles; at the comparison angle the big central opening and the even
@@ -525,6 +526,67 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (B006: one foliage revision of the primary twin birch B005, 15 Dec about 18:00 UTC; answers `dbbb3d6`)**
+- Dispatch: Codex at `dbbb3d6` (taken 17:06 UTC on 15 Dec), after its native review of OB002: in Godot B005 shows
+  small isolated yellow balls at the ends of bare poles, and at the comparison angle the big central opening and the
+  even spacing between lobes distract. Asked: B005's wood, bark, material, roots, transforms, pivot, slot and
+  clearance frozen, only the foliage reworked towards the lower right birch of the approved clearing art as two
+  uneven soft cascades (index item 000000000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/birch_b006/` with `B006_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_birch_b006.py`, `check_b006.py`, `render_birch_b006.py`, `b006_stem_gap.py`,
+  `b006_colour_compare.py`, `b006_sheet.py`, `b006_manifest.py`). `ENV-004/scripts/export_glb.py`,
+  `verify_prop.py` and `ENV-003/scripts/birch_cover_pass.py` are used as they are. B005, the 13 B004 background
+  birches and every other packet are unchanged.
+  - `birch_b006.glb`: 3,536,896 bytes, sha256 `9a061abb7725d771e2c3619f9bea4ef1920b79dcc3eeac3250ea0da19ed50069`,
+    48,249 triangles (B005 38,365; limit under 50,000): wood 6,714, leaves 36,348, cores 5,187. Materials
+    `birch_bark` and `birch_foliage`, both images embedded.
+  - `birch_b006.blend`: editable source as the builder saved it.
+  - `b006_manifest.json` (31 named parts, 10 scripts; fails on a missing, duplicated or unnamed part, a non-PASS
+    report, a report, frame set or stem and gap measure of another GLB or another B005, build info that does not
+    match the GLB, or a frame of the wrong size; it failed six damaged copies on the intended rule),
+    `birch_b006_material_manifest.json`, `manifest_b006.json`, `verify_b006.json`, `check_b006.json`,
+    `reproducibility_b006.json`, `colour_compare_b006.json`, build info, three sheets (`b006_sheet_views.png`,
+    `b006_sheet_detail.png`, `b006_sheet_cover.png`), the stem and gap report with four ID renders, the coverage
+    report with three ID maps, and eight of the 26 frames with the layout of all 26. Five essential frames:
+    `renders/pair_{clay,color}_{native,comp}.png` and the comparison sheet `b006_sheet_views.png`.
+- Units, pivot and axes: B005's. Bounds in Godot axes X -1.103 to +1.228, Y -0.020 to +2.972, Z -1.182 to +0.418 m
+  (B005 X -1.154 to +1.295, Y -0.020 to +2.941, Z -1.324 to +0.559). No camera, light, collider, rig, action or
+  script; no rig, so `verify_candidate.py` does not apply.
+- Frozen wood: B005's trunk object appended from `birch_b005.blend` and renamed; rule wood_frozen finds its
+  transform, attributes, indices, material and bark image byte for byte equal to B005's in the GLB; the two wood
+  frames differ in 0 of 480,000 pixels. Foliage material factors equal B005's (opaque, roughness 0.72, metallic 0,
+  no emission, single-sided). Lowest foliage 1.003 m (B005 1.073 m), see the open points.
+- Method: 16 named groups in a left and a right cascade, each with 1 to 3 smaller bumps (42 groups in all) and 4 to
+  6 soft puffs on its upper side; two inner groups carry foliage over the fork. Sprays (2,131 leaves) and a fill
+  pass (1,248) on every group; 240 tassels (2,679 leaves) hang from the rims in bunches, tapering and darkening to
+  the tip; the three front branch ends carry weeping bunches. 6,058 pointed diamond leaves of 6 triangles, 0.078 to
+  0.104 m long and 0.58 to 0.68 as wide (B005 2,373 leaves, 0.092 to 0.120 m, 0.92 to 1.05). Dark olive cores at
+  0.84 of each group. A new palette written as sRGB, stops `2B3812` to `F2EA62`; the light painted into it follows
+  height only. Custom normals shade each leaf as part of its group and cascade, and each side of a leaf leans
+  towards its own side, which removed black tassels from the first full render.
+- Measured (B005 in brackets): foliage masses in 0.05 m cells 2, the largest 98 % (8, 35 %). Open background in the
+  upper crown 0.159 m² native and 0.234 m² at the composition angle (0.399, 0.413). Enclosed windows native 19,
+  0.345 m², largest 0.119 (8, 0.423, 0.256); composition 10, 0.240, largest 0.109 (10, 0.245, 0.092). Stems seen
+  from 20 to 60 % of the height, composition, 0.202 and 0.278 m² (0.206, 0.277). Wood share of the tree's pixels
+  25.4 % at both angles (28.1, 29.0). Core showing 18.3, 11.1, 13.8 % of visible foliage (3.6, 3.7, 3.3);
+  see-through 5.0, 5.6, 5.4 % (2.4, 1.7, 2.8). Size 2.331 by 1.600 by 2.992 m (2.448, 1.884, 2.961). Leaves under
+  neutral light at the composition angle: median `686920`, brightest tenth `D2CE48`, 24.1 % over luminance 150
+  (B005 `525114`, `97902D`, 6.9 %; the reference's lower right birch `777E1C`, `BCB52C`, 23.3 %).
+- Checks: `check_b006.py` PASS on 10 rules (parts, budget, size, near_b005, twin, bark_uv, wood_frozen, material,
+  tangents, wood_seen); `verify_prop.py` PASS; part manifest OK; two builds gave the same GLB and build info.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1; wood and bark from B005;
+  foliage and palette computed by the builder. No third-party mesh, texture, scan, generator output or purchased
+  asset; no paid service and no upload. The painting is read from Codex's branch for measurement and shown as crops
+  on the views and cover sheets only.
+- Open points (full list in the notes): groups still read as rounded balls from some angles and the front bunches
+  somewhat like bells; the core shows on 11 to 18 % of visible foliage (B005 3 to 4 %); see-through 5 % (B005 2 %);
+  the largest composition window 0.109 m² against 0.092 and a deeper top dip there (0.127 against 0.104 m); depth
+  0.85 of B005's; lowest leaf 0.07 m lower than B005's (one builder parameter raises it); tassels longer and darker
+  than the painting's hanging leaves; highlights paler and leaves a little warmer than the reference; warm frames
+  dark for both trees; tassels can read as ladders close up; 1,750 triangles under the cap; GLB 3.5 MB; not Godot.
+- Proposed next action: Codex's native review with B006 in B005's slot at the clearing camera. Stopped for native
+  review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `dbbb3d6` (OB002: one foliage revision of the shared background oak OB001, 15 Dec about 15:55 UTC; answers `ae431fc`)**
 - Dispatch: Codex at `ae431fc` (taken 15:06 UTC on 15 Dec), after its native review of OP004: OB001's angular leaves

@@ -1,0 +1,10 @@
+{
+ "root": "ENV003_Birch_B006",
+ "parts": {
+  "ENV003_Birch_B006_Trunk": "birch_bark",
+  "ENV003_Birch_B006_Foliage": "birch_foliage"
+ },
+ "max_tris": 49999,
+ "target_bounds_m": [2.45, 2.96, 1.88],
+ "metallic_ok": []
+}

@@ -1,0 +1,48 @@
+{
+ "glb": "birch_b006.glb",
+ "box": [
+  -1.154,
+  -0.559,
+  -0.02,
+  1.295,
+  1.324,
+  2.941
+ ],
+ "resolution": 900,
+ "foliage": {
+  "leaf_islands": 6058,
+  "core_islands": 42
+ },
+ "views": {
+  "front": {
+   "leaf_px": 83451,
+   "core_px": 18734,
+   "wood_px": 40181,
+   "crown_region_px": 110085,
+   "see_through_px": 5520,
+   "core_share": 0.1833,
+   "see_through_share": 0.0501,
+   "wood_in_crown_share": 0.0216
+  },
+  "ref": {
+   "leaf_px": 98238,
+   "core_px": 12300,
+   "wood_px": 29745,
+   "crown_region_px": 118057,
+   "see_through_px": 6576,
+   "core_share": 0.1113,
+   "see_through_share": 0.0557,
+   "wood_in_crown_share": 0.008
+  },
+  "alt": {
+   "leaf_px": 70797,
+   "core_px": 11371,
+   "wood_px": 22525,
+   "crown_region_px": 88917,
+   "see_through_px": 4791,
+   "core_share": 0.1384,
+   "see_through_share": 0.0539,
+   "wood_in_crown_share": 0.022
+  }
+ }
+}

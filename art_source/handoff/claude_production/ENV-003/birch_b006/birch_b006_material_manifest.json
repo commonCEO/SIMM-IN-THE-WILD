@@ -1,0 +1,682 @@
+{
+ "asset": "birch_b006.glb",
+ "sha256": "9a061abb7725d771e2c3619f9bea4ef1920b79dcc3eeac3250ea0da19ed50069",
+ "bytes": 3536896,
+ "revision": "B006: B005's twin birch with a new crown of foliage, to Codex's brief at dbbb3d6. The wood is B005's, appended unchanged; the two-mesh split, the materials' names and settings, the pivot and transforms are B005's. B005, the 13 B004 background birches and every other asset stay as they are.",
+ "editable_source": {
+  "file": "birch_b006.blend",
+  "sha256": "2af795db5bcf1b1400a26e259554cee5760c640ace2477f1d9a4f789cf54ad49",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_birch_b006.py",
+  "seed": 5,
+  "wood_from": {
+   "file": "birch_b005.blend",
+   "sha256": "19a2abb19ff4fce7f2351993d479bbd1b30257cd07dc3256eae4f51740e0bfc2",
+   "object": "ENV003_Birch_B005_Trunk",
+   "triangles": 6714
+  }
+ },
+ "nodes": [
+  "ENV003_Birch_B006_Foliage",
+  "ENV003_Birch_B006_Trunk",
+  "ENV003_Birch_B006"
+ ],
+ "triangles": {
+  "ENV003_Birch_B006_Foliage": 41535,
+  "ENV003_Birch_B006_Trunk": 6714,
+  "total": 48249
+ },
+ "vertices_gltf": {
+  "ENV003_Birch_B006_Foliage": 61315,
+  "ENV003_Birch_B006_Trunk": 5115
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.1035,
+   -0.4179,
+   -0.02
+  ],
+  "max": [
+   1.2277,
+   1.1822,
+   2.9721
+  ],
+  "size": [
+   2.3312,
+   1.6001,
+   2.9921
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.1035,
+   1.2277
+  ],
+  "y": [
+   -0.02,
+   2.9721
+  ],
+  "z": [
+   -1.1822,
+   0.4179
+  ]
+ },
+ "pivot": "on the ground midway between the two feet; identity root; glTF +Y up; metres; front towards Godot +Z. B005's pivot and transforms.",
+ "contains_none_of": [
+  "camera",
+  "light",
+  "collider",
+  "rig",
+  "animation",
+  "script"
+ ],
+ "wood_frozen": {
+  "transform": true,
+  "attributes": true,
+  "material_0": true,
+  "image_0": true
+ },
+ "near_b005": {
+  "width_over_b005": 0.952,
+  "height_over_b005": 1.011,
+  "depth_over_b005_reported": 0.85,
+  "inside_b005_bounds_grown_by_0_05_m": true,
+  "b005_bounds_min_m": [
+   -1.154,
+   -0.559,
+   -0.02
+  ],
+  "b005_bounds_max_m": [
+   1.295,
+   1.324,
+   2.941
+  ],
+  "b005_size_m": [
+   2.448,
+   1.884,
+   2.961
+  ]
+ },
+ "wood_seen": {
+  "native": {
+   "wood_share_of_tree_px": 0.254,
+   "highest_wood_px_as_share_of_height": 0.749,
+   "share_of_wood_px_above_lowest_foliage_px": 0.653,
+   "pass": true
+  },
+  "composition": {
+   "wood_share_of_tree_px": 0.2542,
+   "highest_wood_px_as_share_of_height": 0.756,
+   "share_of_wood_px_above_lowest_foliage_px": 0.593,
+   "pass": true
+  },
+  "b005_reported": {
+   "native": {
+    "wood_share_of_tree_px": 0.281,
+    "highest_wood_px_as_share_of_height": 0.816,
+    "share_of_wood_px_above_lowest_foliage_px": 0.622,
+    "pass": true
+   },
+   "composition": {
+    "wood_share_of_tree_px": 0.2896,
+    "highest_wood_px_as_share_of_height": 0.821,
+    "share_of_wood_px_above_lowest_foliage_px": 0.578,
+    "pass": true
+   }
+  }
+ },
+ "reported_not_ruled": {
+  "foliage_lowest_m": {
+   "b006": 1.003,
+   "b005": 1.073
+  },
+  "foliage_masses_0_05_m_cells": {
+   "b006": {
+    "cells": 8053,
+    "groups": 2,
+    "largest_share": 0.982
+   },
+   "b005": {
+    "cells": 7509,
+    "groups": 8,
+    "largest_share": 0.35
+   }
+  }
+ },
+ "stems_and_gaps": {
+  "native": {
+   "b005": {
+    "open_in_upper_crown": {
+     "m2": 0.3985,
+     "share_of_row_spans": 0.2006
+    },
+    "tree_height_on_screen_m": 2.896,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.4638
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2487
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.1834
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0015
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2048,
+     "right_m2": 0.2774,
+     "foliage_over_them_m2": 1.0139
+    },
+    "windows": {
+     "count": 8,
+     "total_m2": 0.4229,
+     "largest_m2": 0.2564,
+     "largest_box_px": [
+      352,
+      177,
+      433,
+      426
+     ],
+     "areas_m2": [
+      0.2564,
+      0.0739,
+      0.0301,
+      0.0211,
+      0.0131,
+      0.0117,
+      0.011,
+      0.0056
+     ]
+    },
+    "top_dip_m": 0.146,
+    "top_dip_column_from_mid_m": 0.085,
+    "foliage_box_m": {
+     "width": 2.443,
+     "top_above_bottom": 2.892,
+     "lowest_above_bottom": 0.764
+    }
+   },
+   "b006": {
+    "open_in_upper_crown": {
+     "m2": 0.1594,
+     "share_of_row_spans": 0.077
+    },
+    "tree_height_on_screen_m": 2.877,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5016
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.295
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.073
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2149,
+     "right_m2": 0.287,
+     "foliage_over_them_m2": 0.8672
+    },
+    "windows": {
+     "count": 19,
+     "total_m2": 0.345,
+     "largest_m2": 0.1189,
+     "largest_box_px": [
+      357,
+      281,
+      433,
+      468
+     ],
+     "areas_m2": [
+      0.1189,
+      0.0773,
+      0.0651,
+      0.0301,
+      0.0107,
+      0.01,
+      0.0098,
+      0.005,
+      0.0044,
+      0.0026,
+      0.0015,
+      0.0015
+     ]
+    },
+    "top_dip_m": 0.038,
+    "top_dip_column_from_mid_m": 0.278,
+    "foliage_box_m": {
+     "width": 2.325,
+     "top_above_bottom": 2.873,
+     "lowest_above_bottom": 0.67
+    }
+   }
+  },
+  "composition": {
+   "b005": {
+    "open_in_upper_crown": {
+     "m2": 0.4128,
+     "share_of_row_spans": 0.2005
+    },
+    "tree_height_on_screen_m": 2.906,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5553
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2427
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.1998
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0017
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2057,
+     "right_m2": 0.2772,
+     "foliage_over_them_m2": 0.9517
+    },
+    "windows": {
+     "count": 10,
+     "total_m2": 0.2451,
+     "largest_m2": 0.0916,
+     "largest_box_px": [
+      469,
+      247,
+      544,
+      382
+     ],
+     "areas_m2": [
+      0.0916,
+      0.0429,
+      0.0384,
+      0.0242,
+      0.0121,
+      0.0108,
+      0.0082,
+      0.0078,
+      0.0048,
+      0.0044
+     ]
+    },
+    "top_dip_m": 0.104,
+    "top_dip_column_from_mid_m": 0.217,
+    "foliage_box_m": {
+     "width": 2.425,
+     "top_above_bottom": 2.901,
+     "lowest_above_bottom": 0.877
+    }
+   },
+   "b006": {
+    "open_in_upper_crown": {
+     "m2": 0.2336,
+     "share_of_row_spans": 0.1085
+    },
+    "tree_height_on_screen_m": 2.882,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5527
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2841
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.0795
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2017,
+     "right_m2": 0.2784,
+     "foliage_over_them_m2": 0.8107
+    },
+    "windows": {
+     "count": 10,
+     "total_m2": 0.2395,
+     "largest_m2": 0.109,
+     "largest_box_px": [
+      276,
+      287,
+      331,
+      415
+     ],
+     "areas_m2": [
+      0.109,
+      0.0792,
+      0.0174,
+      0.0144,
+      0.0102,
+      0.0028,
+      0.0026,
+      0.0017,
+      0.0013,
+      0.001
+     ]
+    },
+    "top_dip_m": 0.127,
+    "top_dip_column_from_mid_m": 1.118,
+    "foliage_box_m": {
+     "width": 2.316,
+     "top_above_bottom": 2.877,
+     "lowest_above_bottom": 0.769
+    }
+   }
+  }
+ },
+ "crown": {
+  "groups": 42,
+  "named_groups": 16,
+  "leaves": 6058,
+  "spray_leaves": 2131,
+  "fill_leaves": 1248,
+  "tassels": 240,
+  "tassel_leaves": 2679,
+  "core_triangles": 5187,
+  "leaf_triangles": 36348,
+  "leaf_triangles_each": 6,
+  "cascades": {
+   "left": {
+    "top_m": 2.63,
+    "bottom_m": 1.33,
+    "x_m": [
+     -1.084,
+     0.07
+    ]
+   },
+   "right": {
+    "top_m": 2.91,
+    "bottom_m": 1.57,
+    "x_m": [
+     -0.346,
+     1.204
+    ]
+   }
+  },
+  "wood_ends_inside_crown": {
+   "left_low": 0.243,
+   "mid_hang": 0.283,
+   "up_left": 0.188,
+   "back_left": 0.169,
+   "right": 0.154,
+   "top_left": 0.258,
+   "top_right": 0.417,
+   "back_mid": 0.323,
+   "back_right": 0.352,
+   "trunk_left": 0.19,
+   "trunk_right": 0.258,
+   "twig0": 0.348,
+   "twig1": 0.47,
+   "twig2": 0.513,
+   "twig3": 0.014,
+   "twig4": 0.631,
+   "twig5": 0.483,
+   "twig6": 0.166,
+   "twig7": 0.478,
+   "twig8": 0.207,
+   "twig9": 0.646,
+   "twig10": 0.257
+  },
+  "coverage": {
+   "script": "../scripts/birch_cover_pass.py",
+   "views": {
+    "front": {
+     "leaf_px": 83451,
+     "core_px": 18734,
+     "wood_px": 40181,
+     "crown_region_px": 110085,
+     "see_through_px": 5520,
+     "core_share": 0.1833,
+     "see_through_share": 0.0501,
+     "wood_in_crown_share": 0.0216
+    },
+    "ref": {
+     "leaf_px": 98238,
+     "core_px": 12300,
+     "wood_px": 29745,
+     "crown_region_px": 118057,
+     "see_through_px": 6576,
+     "core_share": 0.1113,
+     "see_through_share": 0.0557,
+     "wood_in_crown_share": 0.008
+    },
+    "alt": {
+     "leaf_px": 70797,
+     "core_px": 11371,
+     "wood_px": 22525,
+     "crown_region_px": 88917,
+     "see_through_px": 4791,
+     "core_share": 0.1384,
+     "see_through_share": 0.0539,
+     "wood_in_crown_share": 0.022
+    }
+   },
+   "note": "core share = core pixels / (leaf + core pixels) in a flat ID render; an island of 30 triangles or more counts as core"
+  },
+  "parameters": {
+   "leaf_len_m": [
+    0.078,
+    0.104
+   ],
+   "leaf_width_over_length": [
+    0.58,
+    0.68
+   ],
+   "spray_n": [
+    3,
+    6
+   ],
+   "cover": 0.9,
+   "step": 0.62,
+   "rim": 1.7,
+   "fill_r": 0.4,
+   "tassel_polar_rad": [
+    1.2,
+    1.75
+   ],
+   "tassel_spread_rad": 2.2,
+   "tassel_step": 0.32,
+   "tassel_taper": 0.4,
+   "tassel_side": 0.3,
+   "tassel_gap": 0.25,
+   "tassel_dark": 0.2,
+   "tassel_bunch": 2.5,
+   "tassel_density_scale": 1.5,
+   "puffs_per_group": [
+    4,
+    6
+   ],
+   "puff_height": 0.2,
+   "puff_width_rad": 0.55,
+   "bunch_rim": 1.6,
+   "z_floor_m": 1.05,
+   "core_depth": 0.84,
+   "core_dark": 0.07,
+   "under_dark_columns": 2.2,
+   "look": [
+    0.46,
+    0.42,
+    0.36
+   ],
+   "normal_form": 0.8,
+   "normal_cascade": 0.35,
+   "normal_side_min_cos": 0.15
+  }
+ },
+ "materials": {
+  "birch_bark": {
+   "parts": [
+    "ENV003_Birch_B006_Trunk (B005's two trunks, roots, branches and twigs, unchanged)"
+   ],
+   "gltf": {
+    "baseColorTexture": "birch_bark_b005",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.82,
+    "doubleSided": false,
+    "alphaMode": "OPAQUE",
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.5928394036103495,
+       0.5928394036103495,
+       0.5928394036103495
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.82,
+    "specular": 0.25
+   },
+   "paint": "B005's bark image birch_bark_b005, unchanged."
+  },
+  "birch_foliage": {
+   "parts": [
+    "ENV003_Birch_B006_Foliage (leaves, tassels and the groups' cores in one mesh)"
+   ],
+   "gltf": {
+    "baseColorTexture": "birch_foliage_palette",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.72,
+    "doubleSided": false,
+    "alphaMode": "OPAQUE",
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.758834419659976,
+       0.758834419659976,
+       0.758834419659976
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "blender": {
+    "roughness": 0.72,
+    "specular": 0.32
+   },
+   "palette_stops_srgb": [
+    [
+     0.0,
+     "2B3812"
+    ],
+    [
+     0.2,
+     "465418"
+    ],
+    [
+     0.42,
+     "6E791E"
+    ],
+    [
+     0.62,
+     "9C9E26"
+    ],
+    [
+     0.8,
+     "BDBC2C"
+    ],
+    [
+     0.92,
+     "D8D23C"
+    ],
+    [
+     1.0,
+     "F2EA62"
+    ]
+   ],
+   "palette_encoding": "sRGB values as authored",
+   "palette_darkest_and_lightest_texel": [
+    "283411",
+    "FCF162"
+   ],
+   "paint": "a 16 by 8 palette image (B005's size and name): a leaf's column is its authored light (height on its group and on its cascade; no term knows a compass direction), its row the place along the leaf; an underside sits 2.2 columns lower, a tassel darkens by 0.20 of the light to its tip, a core sits 0.07 under the leaves.",
+   "normals": "custom: each leaf vertex leans 0.80 towards its form's normal, which is the group's normal with 0.35 of the cascade's; the top and the underside of a leaf have their own corners, and each side's normal leans at least to 0.15 cosine towards that side"
+  }
+ },
+ "colour_encoding": "the palette holds sRGB values as authored. B005's palette held linear values in an sRGB image and rendered darker; the bark image is B005's and unchanged.",
+ "images": {
+  "birch_foliage_palette": {
+   "size": [
+    16,
+    8
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 252,
+   "sha256": "d815e218c7ec7f09d186ba28f118c2340b39921aaf1e774c2a14bc1b610a63ee",
+   "embedded": true
+  },
+  "birch_bark_b005": {
+   "size": [
+    256,
+    512
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 55187,
+   "sha256": "826c3e3d161838d202fb85f69efbbec67aed7a789c599f1bb2d03b906cf5f205",
+   "embedded": true
+  }
+ },
+ "provenance": "Built by the Claude production session with the Blender 3.5.1 script named under builder. The wood and bark image are B005's, appended from birch_b005.blend; the foliage and palette are computed by the script. No third-party mesh, texture, scan, generator output or purchased asset is in the file. The approved reference was looked at and measured; no pixel of it is in the asset.",
+ "licence": "Original work made for this project; it carries the repository's terms and no third-party licence.",
+ "reports": {
+  "verify_b006.json": "PASS",
+  "check_b006.json": "PASS"
+ }
+}

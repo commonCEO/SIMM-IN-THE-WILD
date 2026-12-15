@@ -1,0 +1,104 @@
+{
+ "method": "see b006_colour_compare.py",
+ "leaf": {
+  "reference, top right crown": {
+   "pixels": 18887,
+   "p5": "4A5619",
+   "p25": "6E751D",
+   "p50": "858A24",
+   "p75": "A4A224",
+   "p90": "C3C449",
+   "p97": "FDF17D",
+   "share_luminance_over_150": 0.275,
+   "mean_r_over_g": 0.975
+  },
+  "reference, top left crown": {
+   "pixels": 14689,
+   "p5": "676D0E",
+   "p25": "929022",
+   "p50": "A39F2D",
+   "p75": "B5AE2F",
+   "p90": "CCC12C",
+   "p97": "FDF056",
+   "share_luminance_over_150": 0.526,
+   "mean_r_over_g": 1.026
+  },
+  "reference, left cascade": {
+   "pixels": 20378,
+   "p5": "2E3C13",
+   "p25": "4E5B1B",
+   "p50": "727916",
+   "p75": "999817",
+   "p90": "C7BE26",
+   "p97": "FCF05A",
+   "share_luminance_over_150": 0.207,
+   "mean_r_over_g": 0.961
+  },
+  "reference, right cascade": {
+   "pixels": 24116,
+   "p5": "253213",
+   "p25": "475113",
+   "p50": "5F6816",
+   "p75": "717A1E",
+   "p90": "8A8E1E",
+   "p97": "A7A52B",
+   "share_luminance_over_150": 0.045,
+   "mean_r_over_g": 0.923
+  },
+  "reference, all four windows": {
+   "pixels": 78070,
+   "p5": "313E12",
+   "p25": "5A6317",
+   "p50": "777E1C",
+   "p75": "9E9C26",
+   "p90": "BCB52C",
+   "p97": "F2E75C",
+   "share_luminance_over_150": 0.233,
+   "mean_r_over_g": 0.971
+  },
+  "b005, b005_color_comp": {
+   "pixels": 43010,
+   "p5": "282B08",
+   "p25": "3F4111",
+   "p50": "525114",
+   "p75": "696519",
+   "p90": "97902D",
+   "p97": "BAAF3B",
+   "share_luminance_over_150": 0.069,
+   "mean_r_over_g": 1.012
+  },
+  "b005, b005_warm_comp": {
+   "pixels": 24537,
+   "p5": "2A2B07",
+   "p25": "393A0B",
+   "p50": "46450F",
+   "p75": "535111",
+   "p90": "5F5B16",
+   "p97": "726D20",
+   "share_luminance_over_150": 0.0,
+   "mean_r_over_g": 1.015
+  },
+  "b006, b006_color_comp": {
+   "pixels": 106392,
+   "p5": "2F3310",
+   "p25": "4C4F1A",
+   "p50": "686920",
+   "p75": "9C9A31",
+   "p90": "D2CE48",
+   "p97": "ECE653",
+   "share_luminance_over_150": 0.241,
+   "mean_r_over_g": 0.999
+  },
+  "b006, b006_warm_comp": {
+   "pixels": 67223,
+   "p5": "33340F",
+   "p25": "474815",
+   "p50": "5A5719",
+   "p75": "69651C",
+   "p90": "75701F",
+   "p97": "8C8424",
+   "share_luminance_over_150": 0.001,
+   "mean_r_over_g": 1.026
+  }
+ }
+}

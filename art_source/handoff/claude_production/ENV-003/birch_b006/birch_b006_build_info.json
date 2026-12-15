@@ -1,0 +1,966 @@
+{
+ "version": "B006",
+ "seed": 5,
+ "wood_from": {
+  "file": "birch_b005.blend",
+  "sha256": "19a2abb19ff4fce7f2351993d479bbd1b30257cd07dc3256eae4f51740e0bfc2",
+  "object": "ENV003_Birch_B005_Trunk",
+  "triangles": 6714
+ },
+ "wood_ends_inside_crown": {
+  "left_low": 0.243,
+  "mid_hang": 0.283,
+  "up_left": 0.188,
+  "back_left": 0.169,
+  "right": 0.154,
+  "top_left": 0.258,
+  "top_right": 0.417,
+  "back_mid": 0.323,
+  "back_right": 0.352,
+  "trunk_left": 0.19,
+  "trunk_right": 0.258,
+  "twig0": 0.348,
+  "twig1": 0.47,
+  "twig2": 0.513,
+  "twig3": 0.014,
+  "twig4": 0.631,
+  "twig5": 0.483,
+  "twig6": 0.166,
+  "twig7": 0.478,
+  "twig8": 0.207,
+  "twig9": 0.646,
+  "twig10": 0.257
+ },
+ "wood_end_limit": 0.85,
+ "wood_tip_gap_m": {
+  "left_low": 0.0029,
+  "mid_hang": 0.0024,
+  "up_left": 0.0029,
+  "back_left": 0.0027,
+  "right": 0.003,
+  "top_left": 0.0026,
+  "top_right": 0.0026,
+  "back_mid": 0.0026,
+  "back_right": 0.0025,
+  "trunk_left": 0.0042,
+  "trunk_right": 0.0051,
+  "twig0": 0.007,
+  "twig1": 0.007,
+  "twig2": 0.007,
+  "twig3": 0.007,
+  "twig4": 0.007,
+  "twig5": 0.007,
+  "twig6": 0.007,
+  "twig7": 0.007,
+  "twig8": 0.007,
+  "twig9": 0.007,
+  "twig10": 0.007
+ },
+ "leaves": 6058,
+ "spray_leaves": 2131,
+ "fill_leaves": 1248,
+ "tassel_leaves": 2679,
+ "sprays": 829,
+ "tassels": 240,
+ "core_tris": 5187,
+ "core_tris_dropped": 1053,
+ "leaf_tris": 36348,
+ "leaf_tris_each": 6,
+ "groups": 42,
+ "main_groups": 16,
+ "group_list": [
+  {
+   "group": "l_crown",
+   "cascade": "left",
+   "centre_m": [
+    -0.44,
+    0.22,
+    2.4
+   ],
+   "rx_m": 0.34,
+   "rz_m": 0.23,
+   "tassel_length_m": 0.26,
+   "tassels_per_m_of_rim": 16.5,
+   "puffs": 5,
+   "leaves": 451
+  },
+  {
+   "group": "l_crown_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.631,
+    0.288,
+    2.423
+   ],
+   "rx_m": 0.147,
+   "rz_m": 0.128,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 4,
+   "leaves": 21
+  },
+  {
+   "group": "l_crown_bump1",
+   "cascade": "left",
+   "centre_m": [
+    -0.577,
+    0.064,
+    2.377
+   ],
+   "rx_m": 0.184,
+   "rz_m": 0.162,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 5,
+   "leaves": 50
+  },
+  {
+   "group": "l_crown_bump2",
+   "cascade": "left",
+   "centre_m": [
+    -0.336,
+    0.059,
+    2.365
+   ],
+   "rx_m": 0.146,
+   "rz_m": 0.136,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 4,
+   "leaves": 5
+  },
+  {
+   "group": "l_inner",
+   "cascade": "left",
+   "centre_m": [
+    -0.18,
+    0.14,
+    2.28
+   ],
+   "rx_m": 0.17,
+   "rz_m": 0.14,
+   "tassel_length_m": 0.56,
+   "tassels_per_m_of_rim": 27.0,
+   "puffs": 4,
+   "leaves": 240
+  },
+  {
+   "group": "l_inner_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.113,
+    0.067,
+    2.314
+   ],
+   "rx_m": 0.073,
+   "rz_m": 0.066,
+   "tassel_length_m": 0.392,
+   "tassels_per_m_of_rim": 16.2,
+   "puffs": 4,
+   "leaves": 15
+  },
+  {
+   "group": "l_outer",
+   "cascade": "left",
+   "centre_m": [
+    -0.76,
+    0.04,
+    2.08
+   ],
+   "rx_m": 0.27,
+   "rz_m": 0.25,
+   "tassel_length_m": 0.38,
+   "tassels_per_m_of_rim": 18.0,
+   "puffs": 5,
+   "leaves": 431
+  },
+  {
+   "group": "l_outer_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.902,
+    0.046,
+    2.135
+   ],
+   "rx_m": 0.142,
+   "rz_m": 0.133,
+   "tassel_length_m": 0.266,
+   "tassels_per_m_of_rim": 10.8,
+   "puffs": 6,
+   "leaves": 49
+  },
+  {
+   "group": "l_outer_bump1",
+   "cascade": "left",
+   "centre_m": [
+    -0.806,
+    -0.122,
+    2.144
+   ],
+   "rx_m": 0.119,
+   "rz_m": 0.108,
+   "tassel_length_m": 0.266,
+   "tassels_per_m_of_rim": 10.8,
+   "puffs": 5,
+   "leaves": 17
+  },
+  {
+   "group": "l_side",
+   "cascade": "left",
+   "centre_m": [
+    -0.84,
+    -0.1,
+    1.74
+   ],
+   "rx_m": 0.24,
+   "rz_m": 0.24,
+   "tassel_length_m": 0.42,
+   "tassels_per_m_of_rim": 19.5,
+   "puffs": 4,
+   "leaves": 345
+  },
+  {
+   "group": "l_side_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.98,
+    -0.092,
+    1.803
+   ],
+   "rx_m": 0.104,
+   "rz_m": 0.086,
+   "tassel_length_m": 0.294,
+   "tassels_per_m_of_rim": 11.7,
+   "puffs": 5,
+   "leaves": 5
+  },
+  {
+   "group": "l_side_bump1",
+   "cascade": "left",
+   "centre_m": [
+    -0.889,
+    -0.258,
+    1.733
+   ],
+   "rx_m": 0.127,
+   "rz_m": 0.104,
+   "tassel_length_m": 0.294,
+   "tassels_per_m_of_rim": 11.7,
+   "puffs": 6,
+   "leaves": 101
+  },
+  {
+   "group": "l_low",
+   "cascade": "left",
+   "centre_m": [
+    -0.5,
+    -0.24,
+    1.42
+   ],
+   "rx_m": 0.13,
+   "rz_m": 0.09,
+   "tassel_length_m": 0.42,
+   "tassels_per_m_of_rim": 30.0,
+   "puffs": 0,
+   "leaves": 300
+  },
+  {
+   "group": "l_back",
+   "cascade": "left",
+   "centre_m": [
+    -0.58,
+    0.64,
+    1.96
+   ],
+   "rx_m": 0.26,
+   "rz_m": 0.23,
+   "tassel_length_m": 0.3,
+   "tassels_per_m_of_rim": 13.5,
+   "puffs": 4,
+   "leaves": 278
+  },
+  {
+   "group": "l_back_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.618,
+    0.806,
+    2.0
+   ],
+   "rx_m": 0.126,
+   "rz_m": 0.115,
+   "tassel_length_m": 0.21,
+   "tassels_per_m_of_rim": 8.1,
+   "puffs": 6,
+   "leaves": 38
+  },
+  {
+   "group": "l_back_bump1",
+   "cascade": "left",
+   "centre_m": [
+    -0.742,
+    0.7,
+    2.05
+   ],
+   "rx_m": 0.122,
+   "rz_m": 0.115,
+   "tassel_length_m": 0.21,
+   "tassels_per_m_of_rim": 8.1,
+   "puffs": 6,
+   "leaves": 71
+  },
+  {
+   "group": "l_back_up",
+   "cascade": "left",
+   "centre_m": [
+    -0.34,
+    0.52,
+    2.2
+   ],
+   "rx_m": 0.24,
+   "rz_m": 0.21,
+   "tassel_length_m": 0.22,
+   "tassels_per_m_of_rim": 10.5,
+   "puffs": 6,
+   "leaves": 132
+  },
+  {
+   "group": "l_back_up_bump0",
+   "cascade": "left",
+   "centre_m": [
+    -0.366,
+    0.682,
+    2.272
+   ],
+   "rx_m": 0.133,
+   "rz_m": 0.112,
+   "tassel_length_m": 0.154,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 4,
+   "leaves": 52
+  },
+  {
+   "group": "l_back_up_bump1",
+   "cascade": "left",
+   "centre_m": [
+    -0.49,
+    0.547,
+    2.26
+   ],
+   "rx_m": 0.112,
+   "rz_m": 0.099,
+   "tassel_length_m": 0.154,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 6,
+   "leaves": 19
+  },
+  {
+   "group": "mid",
+   "cascade": "left",
+   "centre_m": [
+    -0.04,
+    -0.22,
+    1.66
+   ],
+   "rx_m": 0.11,
+   "rz_m": 0.08,
+   "tassel_length_m": 0.34,
+   "tassels_per_m_of_rim": 30.0,
+   "puffs": 0,
+   "leaves": 217
+  },
+  {
+   "group": "r_crown",
+   "cascade": "right",
+   "centre_m": [
+    0.42,
+    0.4,
+    2.64
+   ],
+   "rx_m": 0.4,
+   "rz_m": 0.27,
+   "tassel_length_m": 0.26,
+   "tassels_per_m_of_rim": 16.5,
+   "puffs": 4,
+   "leaves": 494
+  },
+  {
+   "group": "r_crown_bump0",
+   "cascade": "right",
+   "centre_m": [
+    0.234,
+    0.232,
+    2.693
+   ],
+   "rx_m": 0.216,
+   "rz_m": 0.188,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 4,
+   "leaves": 120
+  },
+  {
+   "group": "r_crown_bump1",
+   "cascade": "right",
+   "centre_m": [
+    0.534,
+    0.171,
+    2.614
+   ],
+   "rx_m": 0.186,
+   "rz_m": 0.178,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 6,
+   "leaves": 39
+  },
+  {
+   "group": "r_crown_bump2",
+   "cascade": "right",
+   "centre_m": [
+    0.646,
+    0.451,
+    2.672
+   ],
+   "rx_m": 0.189,
+   "rz_m": 0.174,
+   "tassel_length_m": 0.182,
+   "tassels_per_m_of_rim": 9.9,
+   "puffs": 4,
+   "leaves": 49
+  },
+  {
+   "group": "r_inner",
+   "cascade": "right",
+   "centre_m": [
+    0.12,
+    0.22,
+    2.4
+   ],
+   "rx_m": 0.17,
+   "rz_m": 0.15,
+   "tassel_length_m": 0.56,
+   "tassels_per_m_of_rim": 27.0,
+   "puffs": 6,
+   "leaves": 358
+  },
+  {
+   "group": "r_inner_bump0",
+   "cascade": "right",
+   "centre_m": [
+    0.038,
+    0.143,
+    2.405
+   ],
+   "rx_m": 0.098,
+   "rz_m": 0.087,
+   "tassel_length_m": 0.392,
+   "tassels_per_m_of_rim": 16.2,
+   "puffs": 4,
+   "leaves": 41
+  },
+  {
+   "group": "r_outer",
+   "cascade": "right",
+   "centre_m": [
+    0.8,
+    0.18,
+    2.3
+   ],
+   "rx_m": 0.28,
+   "rz_m": 0.26,
+   "tassel_length_m": 0.38,
+   "tassels_per_m_of_rim": 18.0,
+   "puffs": 4,
+   "leaves": 319
+  },
+  {
+   "group": "r_outer_bump0",
+   "cascade": "right",
+   "centre_m": [
+    0.887,
+    0.014,
+    2.272
+   ],
+   "rx_m": 0.161,
+   "rz_m": 0.154,
+   "tassel_length_m": 0.266,
+   "tassels_per_m_of_rim": 10.8,
+   "puffs": 4,
+   "leaves": 51
+  },
+  {
+   "group": "r_outer_bump1",
+   "cascade": "right",
+   "centre_m": [
+    0.994,
+    0.158,
+    2.291
+   ],
+   "rx_m": 0.161,
+   "rz_m": 0.133,
+   "tassel_length_m": 0.266,
+   "tassels_per_m_of_rim": 10.8,
+   "puffs": 5,
+   "leaves": 42
+  },
+  {
+   "group": "r_side",
+   "cascade": "right",
+   "centre_m": [
+    0.92,
+    -0.04,
+    1.94
+   ],
+   "rx_m": 0.25,
+   "rz_m": 0.25,
+   "tassel_length_m": 0.44,
+   "tassels_per_m_of_rim": 19.5,
+   "puffs": 5,
+   "leaves": 396
+  },
+  {
+   "group": "r_side_bump0",
+   "cascade": "right",
+   "centre_m": [
+    1.02,
+    -0.125,
+    2.035
+   ],
+   "rx_m": 0.123,
+   "rz_m": 0.106,
+   "tassel_length_m": 0.308,
+   "tassels_per_m_of_rim": 11.7,
+   "puffs": 6,
+   "leaves": 16
+  },
+  {
+   "group": "r_side_bump1",
+   "cascade": "right",
+   "centre_m": [
+    1.067,
+    -0.005,
+    2.025
+   ],
+   "rx_m": 0.138,
+   "rz_m": 0.131,
+   "tassel_length_m": 0.308,
+   "tassels_per_m_of_rim": 11.7,
+   "puffs": 6,
+   "leaves": 38
+  },
+  {
+   "group": "r_low",
+   "cascade": "right",
+   "centre_m": [
+    0.62,
+    -0.25,
+    1.66
+   ],
+   "rx_m": 0.12,
+   "rz_m": 0.09,
+   "tassel_length_m": 0.4,
+   "tassels_per_m_of_rim": 30.0,
+   "puffs": 0,
+   "leaves": 96
+  },
+  {
+   "group": "r_back",
+   "cascade": "right",
+   "centre_m": [
+    0.6,
+    0.8,
+    1.94
+   ],
+   "rx_m": 0.26,
+   "rz_m": 0.24,
+   "tassel_length_m": 0.3,
+   "tassels_per_m_of_rim": 13.5,
+   "puffs": 6,
+   "leaves": 443
+  },
+  {
+   "group": "r_back_bump0",
+   "cascade": "right",
+   "centre_m": [
+    0.73,
+    0.857,
+    2.044
+   ],
+   "rx_m": 0.13,
+   "rz_m": 0.108,
+   "tassel_length_m": 0.21,
+   "tassels_per_m_of_rim": 8.1,
+   "puffs": 5,
+   "leaves": 21
+  },
+  {
+   "group": "r_back_bump1",
+   "cascade": "right",
+   "centre_m": [
+    0.632,
+    0.941,
+    1.921
+   ],
+   "rx_m": 0.14,
+   "rz_m": 0.131,
+   "tassel_length_m": 0.21,
+   "tassels_per_m_of_rim": 8.1,
+   "puffs": 6,
+   "leaves": 50
+  },
+  {
+   "group": "r_back_up",
+   "cascade": "right",
+   "centre_m": [
+    0.3,
+    0.72,
+    2.3
+   ],
+   "rx_m": 0.27,
+   "rz_m": 0.22,
+   "tassel_length_m": 0.22,
+   "tassels_per_m_of_rim": 10.5,
+   "puffs": 6,
+   "leaves": 260
+  },
+  {
+   "group": "r_back_up_bump0",
+   "cascade": "right",
+   "centre_m": [
+    0.467,
+    0.82,
+    2.259
+   ],
+   "rx_m": 0.138,
+   "rz_m": 0.126,
+   "tassel_length_m": 0.154,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 5,
+   "leaves": 27
+  },
+  {
+   "group": "r_back_up_bump1",
+   "cascade": "right",
+   "centre_m": [
+    0.28,
+    0.906,
+    2.359
+   ],
+   "rx_m": 0.136,
+   "rz_m": 0.126,
+   "tassel_length_m": 0.154,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 6,
+   "leaves": 38
+  },
+  {
+   "group": "back_mid",
+   "cascade": "right",
+   "centre_m": [
+    -0.08,
+    0.86,
+    2.08
+   ],
+   "rx_m": 0.25,
+   "rz_m": 0.22,
+   "tassel_length_m": 0.25,
+   "tassels_per_m_of_rim": 10.5,
+   "puffs": 5,
+   "leaves": 252
+  },
+  {
+   "group": "back_mid_bump0",
+   "cascade": "right",
+   "centre_m": [
+    -0.112,
+    1.018,
+    2.093
+   ],
+   "rx_m": 0.142,
+   "rz_m": 0.13,
+   "tassel_length_m": 0.175,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 6,
+   "leaves": 55
+  },
+  {
+   "group": "back_mid_bump1",
+   "cascade": "right",
+   "centre_m": [
+    -0.233,
+    0.923,
+    2.143
+   ],
+   "rx_m": 0.113,
+   "rz_m": 0.096,
+   "tassel_length_m": 0.175,
+   "tassels_per_m_of_rim": 6.3,
+   "puffs": 4,
+   "leaves": 16
+  }
+ ],
+ "cascades": {
+  "left": {
+   "top_m": 2.63,
+   "bottom_m": 1.33,
+   "x_m": [
+    -1.084,
+    0.07
+   ]
+  },
+  "right": {
+   "top_m": 2.91,
+   "bottom_m": 1.57,
+   "x_m": [
+    -0.346,
+    1.204
+   ]
+  }
+ },
+ "foliage_lowest_m": 1.003,
+ "trunk_tris": 6714,
+ "foliage_tris": 41535,
+ "triangles": 48249,
+ "bounds_min_m": [
+  -1.103,
+  -0.418,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.228,
+  1.182,
+  2.972
+ ],
+ "size_m": [
+  2.331,
+  1.6,
+  2.992
+ ],
+ "params": {
+  "leaf_len_m": [
+   0.078,
+   0.104
+  ],
+  "leaf_width_over_length": [
+   0.58,
+   0.68
+  ],
+  "spray_n": [
+   3,
+   6
+  ],
+  "cover": 0.9,
+  "step": 0.62,
+  "rim": 1.7,
+  "fill_r": 0.4,
+  "tassel_polar_rad": [
+   1.2,
+   1.75
+  ],
+  "tassel_spread_rad": 2.2,
+  "tassel_step": 0.32,
+  "tassel_taper": 0.4,
+  "tassel_side": 0.3,
+  "tassel_gap": 0.25,
+  "tassel_dark": 0.2,
+  "tassel_bunch": 2.5,
+  "tassel_density_scale": 1.5,
+  "puffs_per_group": [
+   4,
+   6
+  ],
+  "puff_height": 0.2,
+  "puff_width_rad": 0.55,
+  "bunch_rim": 1.6,
+  "z_floor_m": 1.05,
+  "core_depth": 0.84,
+  "core_dark": 0.07,
+  "under_dark_columns": 2.2,
+  "look": [
+   0.46,
+   0.42,
+   0.36
+  ],
+  "normal_form": 0.8,
+  "normal_cascade": 0.35,
+  "normal_side_min_cos": 0.15
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "2B3812"
+  ],
+  [
+   0.2,
+   "465418"
+  ],
+  [
+   0.42,
+   "6E791E"
+  ],
+  [
+   0.62,
+   "9C9E26"
+  ],
+  [
+   0.8,
+   "BDBC2C"
+  ],
+  [
+   0.92,
+   "D8D23C"
+  ],
+  [
+   1.0,
+   "F2EA62"
+  ]
+ ],
+ "palette_encoding": "sRGB values as authored",
+ "palette_rows_hex": [
+  [
+   "283411",
+   "303D13",
+   "394514",
+   "414E16",
+   "4C5918",
+   "58631A",
+   "636D1B",
+   "70791E",
+   "7F8420",
+   "8D8F23",
+   "999A25",
+   "A4A527",
+   "B0AF29",
+   "BEBA31",
+   "CDC73E",
+   "E1DA5B"
+  ],
+  [
+   "293511",
+   "313E13",
+   "3A4715",
+   "424F17",
+   "4E5A18",
+   "59641A",
+   "656F1C",
+   "727A1E",
+   "818620",
+   "8F9223",
+   "9C9D25",
+   "A7A727",
+   "B3B229",
+   "C1BD32",
+   "D0CA3E",
+   "E5DD5C"
+  ],
+  [
+   "2A3611",
+   "333F13",
+   "3B4815",
+   "445117",
+   "4F5B19",
+   "5B661A",
+   "67711C",
+   "747C1E",
+   "838821",
+   "929423",
+   "9E9F26",
+   "AAAA28",
+   "B6B42A",
+   "C4C032",
+   "D4CD3F",
+   "E9E05D"
+  ],
+  [
+   "2B3611",
+   "344013",
+   "3C4915",
+   "455217",
+   "515D19",
+   "5D681B",
+   "69721C",
+   "777E1F",
+   "858A21",
+   "949624",
+   "A1A126",
+   "ADAC28",
+   "B9B72A",
+   "C8C333",
+   "D7D040",
+   "EDE45E"
+  ],
+  [
+   "2C3711",
+   "354013",
+   "3E4A15",
+   "475317",
+   "535E19",
+   "5E691B",
+   "6A741D",
+   "79801F",
+   "888C21",
+   "979824",
+   "A4A426",
+   "B0AF29",
+   "BCBA2B",
+   "CBC633",
+   "DBD340",
+   "F0E75F"
+  ],
+  [
+   "2D3812",
+   "364114",
+   "3F4B16",
+   "485418",
+   "545F19",
+   "606B1B",
+   "6C761D",
+   "7B821F",
+   "8A8E22",
+   "999B24",
+   "A7A627",
+   "B3B129",
+   "BFBC2B",
+   "CEC934",
+   "DED641",
+   "F4EA60"
+  ],
+  [
+   "2E3912",
+   "374214",
+   "404C16",
+   "495518",
+   "56611A",
+   "626C1B",
+   "6E771D",
+   "7D8420",
+   "8C9022",
+   "9C9D25",
+   "A9A827",
+   "B6B429",
+   "C2BF2C",
+   "D1CB34",
+   "E2D942",
+   "F8EE61"
+  ],
+  [
+   "2F3A12",
+   "384314",
+   "414D16",
+   "4B5718",
+   "57621A",
+   "646E1C",
+   "70791D",
+   "7F8620",
+   "8F9223",
+   "9E9F25",
+   "ACAB28",
+   "B9B62A",
+   "C5C22C",
+   "D5CE35",
+   "E5DC42",
+   "FCF162"
+  ]
+ ]
+}

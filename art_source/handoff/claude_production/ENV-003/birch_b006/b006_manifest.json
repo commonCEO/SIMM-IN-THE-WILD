@@ -1,0 +1,244 @@
+{
+ "packet": "ENV-003 birch B006",
+ "glb_sha256": "9a061abb7725d771e2c3619f9bea4ef1920b79dcc3eeac3250ea0da19ed50069",
+ "parts": [
+  {
+   "part": "birch_b006.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 3536896,
+   "sha256": "9a061abb7725d771e2c3619f9bea4ef1920b79dcc3eeac3250ea0da19ed50069"
+  },
+  {
+   "part": "birch_b006.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 2087823,
+   "sha256": "2af795db5bcf1b1400a26e259554cee5760c640ace2477f1d9a4f789cf54ad49"
+  },
+  {
+   "part": "birch_b006_build_info.json",
+   "role": "the builder's own counts, parameters, groups and the colours it wrote",
+   "bytes": 14756,
+   "sha256": "40769a43404973473d9527b45331cb3dac606e74b8ac9058cfd762b71665fd9e"
+  },
+  {
+   "part": "manifest_b006.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 219,
+   "sha256": "afa24ced7e052c82454bec059934c5d879d3ca4f2adab7eb8d283806f9194bc1"
+  },
+  {
+   "part": "verify_b006.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1531,
+   "sha256": "dc2eaae5c9c642d0335e499b199d5f9a6c5f86680c1bd2dbc06b6e1e1875a2a1"
+  },
+  {
+   "part": "check_b006.json",
+   "role": "check_b006.py report on the re-imported GLB and the GLB files: B005's rules on the wood, the wood and foliage material against B005's GLB, budget, size, wood seen",
+   "bytes": 9085,
+   "sha256": "d82e0b31ece144a73f612c9b410a575f8d76c7d0f35b41bbd48b294916192c61"
+  },
+  {
+   "part": "reproducibility_b006.json",
+   "role": "a second build from the script into an empty folder: the same GLB byte for byte",
+   "bytes": 718,
+   "sha256": "35dbfac7b9413767308a6a689779a393b2d8e6b6a3a88e8acc5c3f7895f685bb"
+  },
+  {
+   "part": "birch_b006_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 14719,
+   "sha256": "ca4f33d8d267041ce7d74fa0c3f2658aa68f70fd2fe0ac82730eba35d2bc9386"
+  },
+  {
+   "part": "B006_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 20048,
+   "sha256": "70dfcdf566c5be79d4cad05a4bfde05cbc1f837ad4df38bfacc7060c96996bce"
+  },
+  {
+   "part": "b006_sheet_views.png",
+   "role": "the comparison sheet: the reference's twin birch beside B005 and B006, then the two under one camera in the native, composition, reverse, side and low views",
+   "bytes": 7855871,
+   "sha256": "bdb57ad096bdaae923a724a41060362d4d062abee4d51e3ff347a82440854967"
+  },
+  {
+   "part": "b006_sheet_detail.png",
+   "role": "the upper fork of B005 and B006 at 300 px per metre, both from behind, and the wood proof",
+   "bytes": 4066980,
+   "sha256": "8b79f66ffae53043b4db70caa02a7331a11aa9bd1d98f1a5783fd70d413c2255"
+  },
+  {
+   "part": "b006_sheet_cover.png",
+   "role": "stems, windows, the upper outline's dip, coverage maps and leaf colours against the reference",
+   "bytes": 486939,
+   "sha256": "73cfff099bb620aef9fb7aba3d208ba31840fca47cea8044a132e414f38e9523"
+  },
+  {
+   "part": "colour_compare_b006.json",
+   "role": "b006_colour_compare.py report: leaf colours by percentile, reference birch, B005 and B006",
+   "bytes": 2207,
+   "sha256": "f0e58d398cf485e2d879a4b6f1a406b1c786f43c6331c2a14232eae33448457f"
+  },
+  {
+   "part": "stem_gap/stem_gap_b006.json",
+   "role": "b006_stem_gap.py report: wood by height, both stems, windows, open upper crown, outline dip; B005 and B006, two views",
+   "bytes": 5150,
+   "sha256": "08f201252e18ce8657ae972e30a29db4ee7c0eac32be71c63460cb03fc646b2c"
+  },
+  {
+   "part": "stem_gap/stem_gap_native_b005.png",
+   "role": "ID map, native projection, B005: wood red, foliage green, windows blue",
+   "bytes": 21238,
+   "sha256": "f766a2156a36b0093cd241ed84c8f304081fc21181cf412788d643081344400b"
+  },
+  {
+   "part": "stem_gap/stem_gap_native_b006.png",
+   "role": "ID map, native projection, B006",
+   "bytes": 26651,
+   "sha256": "25e259f86687ab4050cf21e5261d44f6fe529b851ea4003ab666b019234ab248"
+  },
+  {
+   "part": "stem_gap/stem_gap_composition_b005.png",
+   "role": "ID map, composition view, B005",
+   "bytes": 21186,
+   "sha256": "823efff5c169a03f97cd41294b27f4ba4e185fa0b8d5ca835df46339903aa4a0"
+  },
+  {
+   "part": "stem_gap/stem_gap_composition_b006.png",
+   "role": "ID map, composition view, B006",
+   "bytes": 26179,
+   "sha256": "c3a609527bf14a61a6d0d50c3b16ea661fabe60843e926402e9685886a80d272"
+  },
+  {
+   "part": "renders/b006_frame_layout.json",
+   "role": "scale, size and every tree's pivot pixel in each frame of render_birch_b006.py, the samples and the GLBs' hashes",
+   "bytes": 9055,
+   "sha256": "a1d34ed846d185bf2666182642b9aae334b2f23b4ce5542114e9694771d26b58"
+  },
+  {
+   "part": "coverage/b006_cover.json",
+   "role": "birch_cover_pass.py report (B005's box): leaf, core, wood and see-through pixels in three views",
+   "bytes": 872,
+   "sha256": "9a478b92f6cdcc8efd3a37444b840ae025e3a91f7cf5241b6a00c4a11206bbe3"
+  },
+  {
+   "part": "coverage/b006_cover_front.png",
+   "role": "ID map, front view",
+   "bytes": 39165,
+   "sha256": "7f902af82727cefedbdade683580dc3236836d0e15e00f6c4e97ba197ebf3753"
+  },
+  {
+   "part": "coverage/b006_cover_ref.png",
+   "role": "ID map, 42 degrees down",
+   "bytes": 43867,
+   "sha256": "aebb5d28eb23ed24d2cefa0b1a5d53757509ab7b6e9c8fc42f16699bead92a89"
+  },
+  {
+   "part": "coverage/b006_cover_alt.png",
+   "role": "ID map, alternate view",
+   "bytes": 34675,
+   "sha256": "0934a9082f314299ce49ce321083446d68fd78b8c0c7fce92fcb76ec0a3503d2"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: B005 and B006 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 682573,
+   "sha256": "d3b12dca77a8c4b1b7d1eff8193a0048729631ba3a9e049de02ef5dbf861e220"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 499191,
+   "sha256": "1ae63e7ed595251cd93c9ea30c76f3241ddfe6729c4bba598b7c7520da103400"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour",
+   "bytes": 675582,
+   "sha256": "f5ef3d5b7f70341a8e12b1dc26675c60039d8011f7f311906a57cd2893cf861e"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 490580,
+   "sha256": "01bbe8443a7055a185bc2ab5ff7a36ff61f0f43b7d2622abb58c620bf0072235"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "native projection, approximate warm light",
+   "bytes": 753003,
+   "sha256": "2ee355b3c46041dd89043906ace3e42eddece1041af42b0262f4bc10ccb43f78"
+  },
+  {
+   "part": "renders/b006_color_comp.png",
+   "role": "B006 alone at the reference's scale (212 px per metre), composition view, neutral (colour compare input)",
+   "bytes": 723473,
+   "sha256": "0b293839db804d328e7b6bfc0fd170a2b2f7dee9faa08dd0452832b88056910b"
+  },
+  {
+   "part": "renders/b006_warm_comp.png",
+   "role": "the same, warm (colour compare input)",
+   "bytes": 779931,
+   "sha256": "c93bb2d0313fb9af41fbc4bc2361d77accb109eff836f764290e6fecdb987c9a"
+  },
+  {
+   "part": "renders/detail_color_b006.png",
+   "role": "B006's upper fork and inner shoulders at 300 px per metre, neutral",
+   "bytes": 822107,
+   "sha256": "d7adbfe1676eb341d5231c10ecd62a6e41504bacb0684de50b21aeb40637a476"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_birch_b006.py",
+   "role": "builder: writes the .blend and the build info; appends B005's wood from birch_b005.blend",
+   "sha256": "4f0f7223c09c71bb3aeecfaa73e2556d057ef2ed148d35ddf5b0ba0018ac173a"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_b006.py",
+   "role": "B006's own check (self-contained)",
+   "sha256": "f396aa76627aee5c7ea055c5c29ce8c026b20aa8543bb8a24e0e63589655f93a"
+  },
+  {
+   "script": "birch_cover_pass.py",
+   "role": "coverage pass (the script that measured B003, B004 and B005)",
+   "sha256": "4360a7b3b90d0dffbe9dcd154ef0461126100fe8b4b3a49aaa0443cfbbef0c5b"
+  },
+  {
+   "script": "b006_stem_gap.py",
+   "role": "stems, windows and the upper outline, with its ID maps",
+   "sha256": "3eb12385ca0c1ed752a99c2e1d6fcd06a92e327c4242d4275ea040c0655b2135"
+  },
+  {
+   "script": "render_birch_b006.py",
+   "role": "all frames",
+   "sha256": "340b32f14989dbb1cfaf5c02581a60acf8c9696dc89db421dc11cef2e11552da"
+  },
+  {
+   "script": "b006_colour_compare.py",
+   "role": "leaf colour percentiles of the reference's twin birch and of the frames",
+   "sha256": "8d0df4838cf9933b4079f0941c83a606c9633a7aea211273ce3e4a6118ba7f0c"
+  },
+  {
+   "script": "b006_sheet.py",
+   "role": "the three sheets",
+   "sha256": "f7b6ca08a7f932bef3047912ceb9c57f9abe9c53700955e67e2ab61727d1dbfc"
+  },
+  {
+   "script": "b006_manifest.py",
+   "role": "this script",
+   "sha256": "b497d1f1047a0e053b7c0cfad4698ec31172413ee8aedf651fa4cb94f741493f"
+  }
+ ]
+}

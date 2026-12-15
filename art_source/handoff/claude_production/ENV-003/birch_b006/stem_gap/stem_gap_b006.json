@@ -1,0 +1,274 @@
+{
+ "method": "see b006_stem_gap.py",
+ "px_per_m": 212,
+ "size_px": [
+  800,
+  800
+ ],
+ "glb_sha256": {
+  "b006": "9a061abb7725d771e2c3619f9bea4ef1920b79dcc3eeac3250ea0da19ed50069",
+  "b005": "4929e603f4e5e84fb6ec6677fbb109d63f605a05e1cdd9f4034c4bc205517962"
+ },
+ "views": {
+  "native": {
+   "b005": {
+    "open_in_upper_crown": {
+     "m2": 0.3985,
+     "share_of_row_spans": 0.2006
+    },
+    "tree_height_on_screen_m": 2.896,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.4638
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2487
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.1834
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0015
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2048,
+     "right_m2": 0.2774,
+     "foliage_over_them_m2": 1.0139
+    },
+    "windows": {
+     "count": 8,
+     "total_m2": 0.4229,
+     "largest_m2": 0.2564,
+     "largest_box_px": [
+      352,
+      177,
+      433,
+      426
+     ],
+     "areas_m2": [
+      0.2564,
+      0.0739,
+      0.0301,
+      0.0211,
+      0.0131,
+      0.0117,
+      0.011,
+      0.0056
+     ]
+    },
+    "top_dip_m": 0.146,
+    "top_dip_column_from_mid_m": 0.085,
+    "foliage_box_m": {
+     "width": 2.443,
+     "top_above_bottom": 2.892,
+     "lowest_above_bottom": 0.764
+    }
+   },
+   "b006": {
+    "open_in_upper_crown": {
+     "m2": 0.1594,
+     "share_of_row_spans": 0.077
+    },
+    "tree_height_on_screen_m": 2.877,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5016
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.295
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.073
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2149,
+     "right_m2": 0.287,
+     "foliage_over_them_m2": 0.8672
+    },
+    "windows": {
+     "count": 19,
+     "total_m2": 0.345,
+     "largest_m2": 0.1189,
+     "largest_box_px": [
+      357,
+      281,
+      433,
+      468
+     ],
+     "areas_m2": [
+      0.1189,
+      0.0773,
+      0.0651,
+      0.0301,
+      0.0107,
+      0.01,
+      0.0098,
+      0.005,
+      0.0044,
+      0.0026,
+      0.0015,
+      0.0015
+     ]
+    },
+    "top_dip_m": 0.038,
+    "top_dip_column_from_mid_m": 0.278,
+    "foliage_box_m": {
+     "width": 2.325,
+     "top_above_bottom": 2.873,
+     "lowest_above_bottom": 0.67
+    }
+   }
+  },
+  "composition": {
+   "b005": {
+    "open_in_upper_crown": {
+     "m2": 0.4128,
+     "share_of_row_spans": 0.2005
+    },
+    "tree_height_on_screen_m": 2.906,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5553
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2427
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.1998
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0017
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2057,
+     "right_m2": 0.2772,
+     "foliage_over_them_m2": 0.9517
+    },
+    "windows": {
+     "count": 10,
+     "total_m2": 0.2451,
+     "largest_m2": 0.0916,
+     "largest_box_px": [
+      469,
+      247,
+      544,
+      382
+     ],
+     "areas_m2": [
+      0.0916,
+      0.0429,
+      0.0384,
+      0.0242,
+      0.0121,
+      0.0108,
+      0.0082,
+      0.0078,
+      0.0048,
+      0.0044
+     ]
+    },
+    "top_dip_m": 0.104,
+    "top_dip_column_from_mid_m": 0.217,
+    "foliage_box_m": {
+     "width": 2.425,
+     "top_above_bottom": 2.901,
+     "lowest_above_bottom": 0.877
+    }
+   },
+   "b006": {
+    "open_in_upper_crown": {
+     "m2": 0.2336,
+     "share_of_row_spans": 0.1085
+    },
+    "tree_height_on_screen_m": 2.882,
+    "wood_by_height": [
+     {
+      "band": "0 to 20 %",
+      "wood_share_of_tree_px": 1.0
+     },
+     {
+      "band": "20 to 40 %",
+      "wood_share_of_tree_px": 0.5527
+     },
+     {
+      "band": "40 to 60 %",
+      "wood_share_of_tree_px": 0.2841
+     },
+     {
+      "band": "60 to 80 %",
+      "wood_share_of_tree_px": 0.0795
+     },
+     {
+      "band": "80 to 100 %",
+      "wood_share_of_tree_px": 0.0
+     }
+    ],
+    "stems_20_to_60_pct": {
+     "left_m2": 0.2017,
+     "right_m2": 0.2784,
+     "foliage_over_them_m2": 0.8107
+    },
+    "windows": {
+     "count": 10,
+     "total_m2": 0.2395,
+     "largest_m2": 0.109,
+     "largest_box_px": [
+      276,
+      287,
+      331,
+      415
+     ],
+     "areas_m2": [
+      0.109,
+      0.0792,
+      0.0174,
+      0.0144,
+      0.0102,
+      0.0028,
+      0.0026,
+      0.0017,
+      0.0013,
+      0.001
+     ]
+    },
+    "top_dip_m": 0.127,
+    "top_dip_column_from_mid_m": 1.118,
+    "foliage_box_m": {
+     "width": 2.316,
+     "top_above_bottom": 2.877,
+     "lowest_above_bottom": 0.769
+    }
+   }
+  }
+ }
+}
