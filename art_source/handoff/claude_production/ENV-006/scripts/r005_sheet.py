@@ -1,0 +1,118 @@
+"""ENV-006 rock R005 review sheets (Fable). Deterministic; resize, crop and paste only. The approved reference is read
+from Codex's branch with `git cat-file` at run time and not stored here. Blender renders, not Godot frames.
+
+  python3 r005_sheet.py <r005_dir> <frames_dir>
+
+<frames_dir> holds the frames of render_rock_r005.py and r005_frame_layout.json. Writes into <r005_dir>:
+  r005_sheet_views.png   the comparison sheet. Row 1: the reference boulder, R003 and R005 close in colour (600 px/m,
+                         comp direction) and R005 close in clay. Row 2, play size: the reference boulder scaled to
+                         112.5 px/m (it is about 175 px/m in the painting) beside R003 and R005 cut from the native and
+                         comp play frames, each at 1x and 3x nearest. Rows 3 to 7: the pair frames at 300 px/m (native,
+                         comp, reverse, side, low), colour beside clay. Last row: the play frames whole, warm light.
+  r005_sheet_close.png   R003 and R005 close at 600 px/m: clay, colour and warm from the comp direction, colour from
+                         behind; the check report's results and the stone albedo by side.
+"""
+import io, json, subprocess, sys
+from PIL import Image, ImageDraw
+
+d, fr = sys.argv[1], sys.argv[2]
+raw = subprocess.run(["git", "cat-file", "-p",
+                      "origin/codex/simm-art-handoff:art_source/handoff/claude_simm/APPROVED_REFERENCE.png"],
+                     check=True, capture_output=True).stdout
+ref = Image.open(io.BytesIO(raw)).convert("RGB")
+lay = json.load(open(fr + "/r005_frame_layout.json"))["frames"]
+chk = json.load(open(d + "/check_r005.json"))
+BG, FG, LBL = (28, 28, 28), (230, 230, 230), 20
+REF_ROCK = (1185, 560, 1420, 745)            # the boulder beside the smith, right of the camp (as R003 and R004)
+REF_PPM = 175.0                              # the boulder is about 175 px across in the painting and 1.0 m wide
+
+
+def F(name):
+    return Image.open(f"{fr}/{name}.png").convert("RGB")
+
+
+def rock_cut(name, rock, w_m=1.3, h_m=0.9):
+    """The rock's own box out of a pair or play frame, from its pivot pixel in the layout."""
+    L = lay[name]
+    ppm = L["px_per_m"]
+    px = [r["pivot_px"] for r in L["rocks"] if r["rock"] == rock][0]
+    cx, cy = px[0], px[1] - 0.25 * ppm
+    return F(name).crop((round(cx - w_m / 2 * ppm), round(cy - h_m / 2 * ppm), round(cx + w_m / 2 * ppm),
+                         round(cy + h_m / 2 * ppm)))
+
+
+def row(tiles, height):
+    ims = []
+    for label, im in tiles:
+        w = round(im.size[0] * height / im.size[1])
+        ims.append((label, im.resize((w, height), Image.LANCZOS if w < im.size[0] else Image.NEAREST)))
+    W = sum(im.size[0] for _, im in ims) + 8 * (len(ims) - 1)
+    g = Image.new("RGB", (W, height + LBL), BG)
+    dr = ImageDraw.Draw(g)
+    x = 0
+    for label, im in ims:
+        g.paste(im, (x, LBL))
+        dr.text((x + 4, 4), label, fill=FG)
+        x += im.size[0] + 8
+    return g
+
+
+def stack(rows, header):
+    W = max(r.size[0] for r in rows)
+    H = sum(r.size[1] for r in rows) + 10 * len(rows) + 16 * len(header) + 10
+    g = Image.new("RGB", (W, H), BG)
+    dr = ImageDraw.Draw(g)
+    y = 6
+    for line in header:
+        dr.text((6, y), line, fill=FG)
+        y += 16
+    y += 4
+    for r in rows:
+        g.paste(r, (0, y))
+        y += r.size[1] + 10
+    return g
+
+
+def nearest(im, k):
+    return im.resize((im.size[0] * k, im.size[1] * k), Image.NEAREST)
+
+
+refc = ref.crop(REF_ROCK)
+rows = [row([("approved reference, boulder beside the smith", refc),
+             ("R003 colour, close, 600 px/m", F("r003_color_close")), ("R005 colour, close", F("r005_color_close")),
+             ("R005 clay, close", F("r005_clay_close"))], 330)]
+k = 112.5 / REF_PPM
+refp = refc.resize((round(refc.size[0] * k), round(refc.size[1] * k)), Image.LANCZOS)
+play = [("reference at 112.5 px/m", refp)]
+for v in ("native", "comp"):
+    for r in ("r003", "r005"):
+        play.append(("%s %s" % (r.upper(), v), rock_cut("play_color_%s" % v, r)))
+rows.append(row(play, refp.size[1]))
+rows.append(row([(lbl + ", 3x nearest", nearest(im, 3)) for lbl, im in play], refp.size[1] * 3))
+for v in ("native", "comp", "reverse", "side", "low"):
+    rows.append(row([("pair %s, colour, 300 px/m: %s" % (v, "R005 left, R003 right (from behind)" if v == "reverse" else "R003 left, R005 right"),
+                      F("pair_color_%s" % v)), ("clay", F("pair_clay_%s" % v))], 360))
+rows.append(row([("play native, warm, 112.5 px/m", F("play_warm_native")), ("play comp, warm", F("play_warm_comp")),
+                 ("play native, clay", F("play_clay_native"))], 300))
+R5, R3 = chk["reported"]["r005"], chk["reported"]["r003"]
+head = ["ENV-006 R005 mossy boulder against R003 (Fable). Blender Cycles under stand-in lights, not Godot frames.",
+        "moss share of area R005 %.1f %% (R003 %.1f %%); of area looking up %.1f %% (R003 %.1f %%); moss outermost at the ground in %.0f %% of 72 directions (R003 %.0f %%)"
+        % (100 * R5["moss_share_of_area"], 100 * R3["moss_share_of_area"], 100 * R5["moss_share_of_area_looking_up"],
+           100 * R3["moss_share_of_area_looking_up"], 100 * R5["moss_outermost_at_ground_share"], 100 * R3["moss_outermost_at_ground_share"]),
+        "stone albedo luminance, faces looking up against sideways: R005 %.3f / %.3f (R003 %.3f / %.3f); moss albedo by area p5 %s p50 %s p95 %s (R003 %s %s %s)"
+        % (*R5["stone_albedo_luminance_up_vs_side"], *R3["stone_albedo_luminance_up_vs_side"],
+           R5["moss_albedo_by_area"]["p5"], R5["moss_albedo_by_area"]["p50"], R5["moss_albedo_by_area"]["p95"],
+           R3["moss_albedo_by_area"]["p5"], R3["moss_albedo_by_area"]["p50"], R3["moss_albedo_by_area"]["p95"])]
+stack(rows, head).save(d + "/r005_sheet_views.png")
+
+rows = []
+for r in ("r003", "r005"):
+    rows.append(row([("%s clay, comp, 600 px/m" % r.upper(), F("%s_clay_close" % r)), ("colour", F("%s_color_close" % r)),
+                     ("warm", F("%s_warm_close" % r)), ("colour from behind", F("%s_color_reverse_close" % r))], 300))
+head = ["ENV-006 R005 close (Fable). Blender Cycles under stand-in lights, not Godot frames.",
+        "check_r005.json: %s; rules %s" % (chk["result"], ", ".join("%s %s" % (k, "PASS" if v["pass"] else "FAIL") for k, v in chk["rules"].items())),
+        "stone albedo by side (+X, -X, +Z, -Z): R005 %s, ratio %.3f; R003 ratio %.3f"
+        % (" ".join("%.3f" % x for x in R5["stone_albedo_luminance_facing"].values()), R5["stone_albedo_luminance_ratio_sideways"],
+           R3["stone_albedo_luminance_ratio_sideways"])]
+stack(rows, head).save(d + "/r005_sheet_close.png")
+print("SHEETS", Image.open(d + "/r005_sheet_views.png").size, Image.open(d + "/r005_sheet_close.png").size)

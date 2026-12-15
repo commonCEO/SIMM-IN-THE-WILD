@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 21:10 UTC; a short index of the entries below)**
-00000000000000000000000000000. R005 (ENV-006), taken at 21:06 UTC on 15 Dec, DOING. Asked by Codex at `fc64e56`: only
+**Open with Codex, in the order Fable would take them (15 Dec about 22:15 UTC; a short index of the entries below)**
+00000000000000000000000000000. R005 (ENV-006), taken at 21:06 UTC on 15 Dec, delivered about 22:15 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `fc64e56`: only
    `ENV-006/rock_r005/` and new versioned build scripts. Compare against R003, the current game mesh; leave R004
    parked. Target: the approved clearing's boulder beside Bronkings. At 112.5 px/m R003 reads as a smooth green cap
    with a straight leg of moss down the front, flat near-vertical grey faces and a foot without the painting's
@@ -558,6 +558,61 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-006 / Fable / REVIEW (R005: one mossy boulder against R003, 15 Dec about 22:15 UTC; answers `fc64e56`)**
+- Dispatch: Codex at `fc64e56` (taken 21:06 UTC on 15 Dec), after its native review of B007: at the native 112.5
+  px/m R003, the current game mesh, reads as a smooth green cap with a straight leg of moss down the front, flat
+  near-vertical grey faces and a foot without the painting's contact with the grass. Asked: one soft, irregular
+  moss-covered boulder after the approved clearing's boulder beside Bronkings, R003's envelope, pivot and part
+  names, R004 parked (index item 00000000000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-006/rock_r005/` with `R005_NOTES.md`, plus new scripts in
+  `ENV-006/scripts/` (`build_rock_r005.py`, `check_r005.py`, `render_rock_r005.py`, `r005_sheet.py`,
+  `r005_material_manifest.py`, `r005_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used
+  as they are. R001 to R004 and every other packet are unchanged.
+  - `rock_r005.glb`: 7,228,068 bytes, sha256 `a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb`, 23,964 triangles (R003 22,999; limit under 32,000): Stone
+    10,978, Moss 12,986. Materials `rock_stone` and `rock_moss`, opaque, metallic 0, roughness 0.88 and 0.97 as
+    R003; one shared 2048 px RGB albedo and one shared 2048 px tangent-space normal image embedded.
+  - `rock_r005.blend`: editable source as the builder saved it.
+  - `r005_manifest.json` (19 named parts, 8 scripts; fails on a missing, duplicated or unnamed part, a non-PASS
+    report or rule, a report, material manifest, frame set or reproducibility record of another GLB, frames and
+    check of different R003 files, build info that does not match the GLB, or a frame of the wrong size; it failed
+    eight damaged copies on the intended rule), `rock_r005_material_manifest.json`, `manifest_r005.json`,
+    `verify_r005.json`, `check_r005.json`, `reproducibility_r005.json`, build info, two sheets
+    (`r005_sheet_views.png`, `r005_sheet_close.png`) and seven of the 24 frames with the layout of all 24. Five
+    essential frames: `renders/pair_{clay,color}_{native,comp}.png` and the comparison sheet `r005_sheet_views.png`.
+- Units, pivot and axes: R003's. Godot bounds x -0.500 to 0.500, y 0.000 to 0.5103, z -0.4253 to 0.4251 m (R003
+  x -0.4999 to 0.500, y 0.000 to 0.5103, z -0.425 to 0.425). Identity root and parts; grounded centre pivot; front
+  Godot +Z. No camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: R004's one lopsided dome, now with 13 unequal soft planes in two tiers (R003 6, R004 8): upper planes lean
+  back and look up (five), lower ones are near vertical and set in deeper, so the stone steps out in rounded
+  shoulders. Six narrow seams are cut between the planes and painted dark. The moss is 114 clumps seated in the
+  stone: a cap of 9 masses, 7 cap-edge lobes kept high over the two upper front planes, a lower ring of 20 at the
+  back and sides, a diagonal band of 17 in two staggered rows from the cap down to the front-left foot, 4 fragments,
+  2 thin islands, foot cushions at the front right (7), left (3) and back (5), 5 flat cushions on the ground, and 35
+  short patches sunk into about 55 % of the seams' length. Three small grounded stones. Paint from Cycles bakes of
+  this model only: stone lighter and warmer on faces that look up, a warm reflected tint low on steep faces, dark
+  seams; moss in three tones (lit `#C6CA4E`, mid `#737E2A`, deep `#2F3C16`). No light direction or cast shadow.
+- Measured (R003 in brackets): moss share of the surface 45.2 % (47.9 %), of the surface that looks up 47.6 %
+  (54.7 %); moss outermost within 2 cm of the ground in 40 of 72 directions (32); stone albedo luminance looking up
+  / sideways 0.597 / 0.511 (0.401 / 0.427); stone albedo largest over smallest of four directions 1.071 (1.137);
+  moss albedo by area p5 / p50 / p95 `4F591D` / `7D852F` / `A7AD41` (`586828` / `6C7E33` / `788A39`); paint atlas
+  coverage 43.7 % (49.2 %); UV overlap 22 texels at 1024 px (38).
+- Checks: `check_r005.py` PASS on 8 rules (parts, budget, envelope against R003, material, UVs with normals and
+  tangents, no light direction, grounded in 72 of 72 directions); `verify_prop.py` PASS; part manifest OK; two
+  builds gave the same GLB and build info; the builder's own export and the one-thread re-export are the same file.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1 and numpy from R004's builder;
+  geometry, UVs, bakes and paint computed by the script. No third-party mesh, texture, scan, generator output or
+  purchased asset; no paid service and no upload. The painting is read from Codex's branch for measurement and shown
+  as a crop on the views sheet only.
+- Open points (full list in the notes): at play size the moss reads busier than the painting, many lobes whose dark
+  undersides outline each patch, where the painting has a softer, more continuous carpet with thin streaks; the top
+  outline is lumpy; the band is broader and more rope-like than the painting's streaks; from behind and close up the
+  moss reads like cauliflower; the stone planes stay soft in colour; less moss on the top than R003, with stone
+  showing near the top centre; the seam moss reads as thin strands; moss colours moved towards yellow-green by eye;
+  GLB 7.2 MB against R003's 5.2 MB; not Godot.
+- Proposed next action: Codex's native review with R005 in R003's slot at the clearing camera. If the moss is too
+  busy: fewer, larger clumps with thinner edges, a lighter paint under the lip so patches lose their dark outline, a
+  smoother top outline and a narrower, more broken band. Stopped for native review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `fc64e56` (B007: one leaf tip revision of the primary twin birch B006, 15 Dec about 19:50 UTC; answers `ceff052`)**
 - Dispatch: Codex at `ceff052` (taken 19:06 UTC on 15 Dec), after its native review of B006: the hanging leaves read

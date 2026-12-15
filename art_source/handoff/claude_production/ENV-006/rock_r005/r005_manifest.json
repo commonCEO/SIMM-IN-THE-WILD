@@ -1,0 +1,162 @@
+{
+ "packet": "ENV-006 rock R005",
+ "glb_sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb",
+ "parts": [
+  {
+   "part": "rock_r005.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 7228068,
+   "sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb"
+  },
+  {
+   "part": "rock_r005.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 7305738,
+   "sha256": "f89ebfeefadf62d859d12f2a75d17710037fd094adaa620280ef4adf578545bb"
+  },
+  {
+   "part": "rock_r005_build_info.json",
+   "role": "the builder's own counts, bounds, fit, planes, seams, clumps and paint coverage",
+   "bytes": 870,
+   "sha256": "ec033152ffea49da890f855f109f0e6dbc2a0741b1ee66f76b4d6907a6070d08"
+  },
+  {
+   "part": "manifest_r005.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit, target bounds",
+   "bytes": 208,
+   "sha256": "4adb0b1604706bbc129b5d6c4c15fe31603406d49913b117093c00ef9974f715"
+  },
+  {
+   "part": "verify_r005.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1491,
+   "sha256": "24a50a323fabc5019015bf8bae99eae04a2636457c1d3294831b21da749856a0"
+  },
+  {
+   "part": "check_r005.json",
+   "role": "check_r005.py report from the GLB files of R005 and R003: parts, budget, envelope against R003, materials and embedded textures, UVs, normals and tangents, no light direction in the stone albedo, grounded foot; and the moss and stone measures of both, reported",
+   "bytes": 4070,
+   "sha256": "443c765ebb7966c10b7ad53693181c2d49cb1b6ee54a3a047e162ba395333eb1"
+  },
+  {
+   "part": "reproducibility_r005.json",
+   "role": "a second build from the script into an empty folder: the same GLB byte for byte",
+   "bytes": 806,
+   "sha256": "a49ff4dca52f6703df92cb055f99372b06911ed8297b9f444ad6893a24e757b2"
+  },
+  {
+   "part": "rock_r005_material_manifest.json",
+   "role": "materials, images, paint colours and the changes from R003 (r005_material_manifest.py)",
+   "bytes": 4522,
+   "sha256": "5e04fbcb6ea6b8eff3aab82bab773181e31fb9dd0e6081469968cf13682eff7b"
+  },
+  {
+   "part": "R005_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, issues, provenance, next action",
+   "bytes": 16596,
+   "sha256": "81beb184fd647b141f7b2fe942d8436cd5720d880dad2fa622f95033a1f5837a"
+  },
+  {
+   "part": "r005_sheet_views.png",
+   "role": "the comparison sheet: the reference's boulder beside R003 and R005 close up, the play-size row at 112.5 px per metre with the reference scaled to it, the same at three times, and the pairs in the native, composition, reverse, side and low views",
+   "bytes": 3067175,
+   "sha256": "80cc6c6bb1a8e3b91235a8066f2233190e7bea2fcead7afef368b6be23fe7d1d"
+  },
+  {
+   "part": "r005_sheet_close.png",
+   "role": "R003 and R005 close up in clay, colour and warm light, front and back",
+   "bytes": 943401,
+   "sha256": "af98a6371d1cf153ad8e85ebe1d81d6b216fc35b173c5b16c07818fa860864ae"
+  },
+  {
+   "part": "renders/r005_frame_layout.json",
+   "role": "scale, size and each rock's pivot pixel in every frame of render_rock_r005.py, the samples and the GLBs' hashes",
+   "bytes": 9145,
+   "sha256": "9afd3758620716537c6ff5093f546a891c9cccefa8ad08c6ee6e7739b88ff002"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: R003 and R005 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 528137,
+   "sha256": "5582217528a0aa9e0b6ac32d4312381961627ab0251b74ea51995284bf2db26c"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 336135,
+   "sha256": "43839ac8bf4424b92c07ff2f70516d6ba3be79fec2a58a03a7403fdc4bbe2a1f"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour",
+   "bytes": 523817,
+   "sha256": "8b4c4d64668dc22ce934506299970e2f45f9947ec5085dc58e6d6afcbac8092d"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 334657,
+   "sha256": "abc9c53b5325c78bb442b2a03fb162492ac8e9023d22f8ae8fd8da4039f1d7af"
+  },
+  {
+   "part": "renders/play_color_native.png",
+   "role": "R003 and R005 at play size, 112.5 px per metre, native projection, colour, with a 1 m ruler",
+   "bytes": 142783,
+   "sha256": "b6dfb6ca043f2913736dfdf69cb1d84a82f5eb54ec7e98c2d18a55caf5f52613"
+  },
+  {
+   "part": "renders/play_color_comp.png",
+   "role": "the same in the composition view",
+   "bytes": 142525,
+   "sha256": "9b64ae3204774f472fb26b0929e9d15315d4429127a7c6ed4ebce853b1c08c1d"
+  },
+  {
+   "part": "renders/r005_color_close.png",
+   "role": "R005 alone at 600 px per metre, composition view, colour",
+   "bytes": 511482,
+   "sha256": "60b8fcda21bedc50626650796894731ff9187b2d664235d94b62d54a33576c1d"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_rock_r005.py",
+   "role": "builder: field, mesh, decimation, UVs, bakes and paint; writes the .blend and the build info",
+   "sha256": "2dc89bbc0a6cf60a66a16ab093a53babfc81feeda627032c098798bb4f59f13e"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_r005.py",
+   "role": "R005's own check from the GLB files (self-contained: Python, numpy, PIL)",
+   "sha256": "5868e766f722d48ddacfdffc286b49d229aa1a6cdf2cfa1efed0a316ed59c085"
+  },
+  {
+   "script": "r005_material_manifest.py",
+   "role": "the material manifest",
+   "sha256": "72d6b2af3c65cd5ade75e1f8aeabd60abd92f7c2fec3c834d365724becacf21b"
+  },
+  {
+   "script": "render_rock_r005.py",
+   "role": "all frames",
+   "sha256": "bdb75a1a9d5e72baa53db269d941751fb810d6de9f434f2edf43a8442dfd27cf"
+  },
+  {
+   "script": "r005_sheet.py",
+   "role": "the two sheets",
+   "sha256": "788a7841f46cdcc8baa44c058fa44e25e07bc64a835e89e7cc7f7543308d8036"
+  },
+  {
+   "script": "r005_manifest.py",
+   "role": "this script",
+   "sha256": "8974c678790b34454dc9a62504860589ae99eebdbcf8c8d94d6183a29a3ccee9"
+  }
+ ]
+}

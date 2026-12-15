@@ -1,0 +1,99 @@
+{
+ "glb": "rock_r005.glb",
+ "sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb",
+ "bytes": 7228068,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV006_Rock_R005_Moss",
+  "ENV006_Rock_R005_Stone",
+  "ENV006_Rock_R005"
+ ],
+ "materials": [
+  "rock_moss",
+  "rock_stone"
+ ],
+ "textures_embedded": [
+  {
+   "name": "rock_r005_albedo",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "rock_r005_normal",
+   "size": [
+    2048,
+    2048
+   ]
+  }
+ ],
+ "parts": {
+  "ENV006_Rock_R005_Moss": {
+   "triangles": 12986,
+   "vertices": 13079,
+   "materials": [
+    "rock_moss"
+   ],
+   "uv_layers": 1
+  },
+  "ENV006_Rock_R005_Stone": {
+   "triangles": 10978,
+   "vertices": 7611,
+   "materials": [
+    "rock_stone"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 23964,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.5,
+   -0.4251,
+   0.0
+  ],
+  "max": [
+   0.5,
+   0.4253,
+   0.5103
+  ],
+  "size": [
+   1.0,
+   0.8505,
+   0.5103
+  ]
+ },
+ "target_bounds_m": [
+  1.0,
+  0.51,
+  0.85
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   0.0,
+   0.5103
+  ],
+  "z": [
+   -0.4253,
+   0.4251
+  ]
+ },
+ "material_pbr": {
+  "rock_moss": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.9700000286102295
+  },
+  "rock_stone": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8799999952316284
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

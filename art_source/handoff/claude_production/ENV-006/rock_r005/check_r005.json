@@ -1,0 +1,217 @@
+{
+ "result": "PASS",
+ "fails": [],
+ "glb_sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb",
+ "r003_glb_sha256": "30d5ff78c8e4904fd5ffe15f0088ef20cb903000d0a33e84721f010d2158b492",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "root": "ENV006_Rock_R005",
+    "children": [
+     "ENV006_Rock_R005_Moss",
+     "ENV006_Rock_R005_Stone"
+    ],
+    "materials": {
+     "ENV006_Rock_R005_Moss": "rock_moss",
+     "ENV006_Rock_R005_Stone": "rock_stone"
+    },
+    "identity_transforms": true
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV006_Rock_R005_Moss": 12986,
+     "ENV006_Rock_R005_Stone": 10978
+    },
+    "total": 23964,
+    "aim": 23000
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "godot_min": [
+     -0.5,
+     0.0,
+     -0.4253000020980835
+    ],
+    "godot_max": [
+     0.5,
+     0.5102999806404114,
+     0.4250999987125397
+    ],
+    "size": [
+     1.0,
+     0.5102999806404114,
+     0.8504999876022339
+    ],
+    "r003_min": [
+     -0.4999000132083893,
+     0.0,
+     -0.42500001192092896
+    ],
+    "r003_max": [
+     0.5,
+     0.5102999806404114,
+     0.42500001192092896
+    ]
+   }
+  },
+  "material": {
+   "pass": true,
+   "detail": {
+    "rock_stone": {
+     "alphaMode": "OPAQUE",
+     "metallic": 0,
+     "roughness": 0.8799999952316284,
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "textures": true,
+     "albedo": {
+      "mime": "image/png",
+      "mode": "RGB",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal": {
+      "mime": "image/png",
+      "size": [
+       2048,
+       2048
+      ],
+      "mean_blue": 0.998
+     }
+    },
+    "rock_moss": {
+     "alphaMode": "OPAQUE",
+     "metallic": 0,
+     "roughness": 0.9700000286102295,
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "textures": true,
+     "albedo": {
+      "mime": "image/png",
+      "mode": "RGB",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal": {
+      "mime": "image/png",
+      "size": [
+       2048,
+       2048
+      ],
+      "mean_blue": 0.998
+     }
+    }
+   }
+  },
+  "uvs": {
+   "pass": true,
+   "detail": {
+    "ENV006_Rock_R005_Moss": {
+     "uv_in_unit_square": true,
+     "finite": true,
+     "normal_len_err": 8e-05,
+     "tangent_len_err": 0.0
+    },
+    "ENV006_Rock_R005_Stone": {
+     "uv_in_unit_square": true,
+     "finite": true,
+     "normal_len_err": 7.4e-05,
+     "tangent_len_err": 0.0
+    },
+    "uv_overlap_px_1024_from_build": 22
+   }
+  },
+  "no_light_direction": {
+   "pass": true,
+   "detail": {
+    "r005": {
+     "+X": 0.5168,
+     "-X": 0.4942,
+     "+Z": 0.5294,
+     "-Z": 0.5014
+    },
+    "r005_ratio": 1.0712,
+    "r003": {
+     "+X": 0.4075,
+     "-X": 0.4342,
+     "+Z": 0.4601,
+     "-Z": 0.4048
+    },
+    "r003_ratio": 1.1366
+   }
+  },
+  "grounded": {
+   "pass": true,
+   "detail": {
+    "r005_bins_touching": 72,
+    "r003_bins_touching": 72
+   }
+  }
+ },
+ "reported": {
+  "r005": {
+   "moss_share_of_area": 0.4521,
+   "moss_share_of_area_looking_up": 0.476,
+   "azimuth_bins_touching_ground": 72,
+   "moss_outermost_at_ground_share": 0.5556,
+   "stone_albedo_luminance_facing": {
+    "+X": 0.5168,
+    "-X": 0.4942,
+    "+Z": 0.5294,
+    "-Z": 0.5014
+   },
+   "stone_albedo_luminance_ratio_sideways": 1.0712,
+   "stone_albedo_luminance_up_vs_side": [
+    0.5972,
+    0.5114
+   ],
+   "moss_albedo_by_area": {
+    "p5": "4F591D",
+    "p25": "636C25",
+    "p50": "7D852F",
+    "p75": "939939",
+    "p95": "A7AD41"
+   }
+  },
+  "r003": {
+   "moss_share_of_area": 0.4788,
+   "moss_share_of_area_looking_up": 0.5467,
+   "azimuth_bins_touching_ground": 72,
+   "moss_outermost_at_ground_share": 0.4444,
+   "stone_albedo_luminance_facing": {
+    "+X": 0.4075,
+    "-X": 0.4342,
+    "+Z": 0.4601,
+    "-Z": 0.4048
+   },
+   "stone_albedo_luminance_ratio_sideways": 1.1366,
+   "stone_albedo_luminance_up_vs_side": [
+    0.4012,
+    0.4274
+   ],
+   "moss_albedo_by_area": {
+    "p5": "586828",
+    "p25": "64762E",
+    "p50": "6C7E33",
+    "p75": "728436",
+    "p95": "788A39"
+   }
+  }
+ }
+}
