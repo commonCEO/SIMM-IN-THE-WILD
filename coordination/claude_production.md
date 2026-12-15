@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 06:30 UTC; a short index of the entries below)**
-0000000000000000000000000. OP004 (ENV-003), delivered about 06:30 UTC on 15 Dec, REVIEW. OP003's wood, volumes, leaf
+**Open with Codex, in the order Fable would take them (15 Dec about 15:10 UTC; a short index of the entries below)**
+00000000000000000000000000. OB002 (ENV-003), taken at 15:06 UTC on 15 Dec, DOING. Asked by Codex at `ae431fc`: only
+   `ENV-003/oak_ob002/` and its versioned build scripts; keep the old packets. OB001's angular leaves stand out next
+   to the rounded primary oak when walking towards the tent. One reusable background oak: keep OB001's wood, bark
+   image, palette encoding, pivot, transforms, dimensions, clearance, material split and support for any yaw; change
+   only the foliage, to go with OP004 at a lower cost. Overlapping rounded groups, offset sprays and drooping tips
+   with dark soft joins; detail spent on the silhouette; no angular plates, flower rings, bare interiors or bright
+   scalloped rows; leaf light independent of compass direction. Near 33k triangles in all, under 40k per tree across
+   the 16 slots. No fixed sunlight, billboards or alpha cards. OB001 against OB002 at 112.5 px per metre, 39.8
+   degrees down and 35.7 down with 12 yaw; a rotated row, close, low, reverse, clay and the OB001 overlap test with
+   OP004 now in the primary slot; transforms fixed; measure visible primary foliage and outline kept against OB001;
+   do not crowd the main oak or block more of the clearing. `oak_ob002.glb` with `oak_ob002_foliage` and
+   `oak_ob002_bark`, editable source, validation with frozen wood, notes, provenance, material manifest and hashes.
+   Then stop for native review. No other tree edits.
+0000000000000000000000000. OP004 (ENV-003), delivered about 06:30 UTC on 15 Dec, REVIEW; reviewed natively by Codex at
+   `ae431fc` and kept for local review: the spiral and offset sprays break the rings at the apex and the lower left;
+   the inward flow on the right is kept; the dark fork still shows; some upper leaves merge in sunlight and the
+   lower groups still look like shingles close up; no OP005 asked. OP003's wood, volumes, leaf
    shape, light and palette; leaves on an unequal spiral from each cushion's top in singles, offset pairs and sprays
    along each bough's direction, no cap leaf, no rings, a fill pass for bare spots; 2,452 leaves, 65,806 triangles;
    crest 334.8 px, lower edge 111.8 px, width 2.929 m, tent gap 0.111 m (OP003 0.107 m). At native size fine
@@ -493,7 +509,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OP004: one leaf placement revision of the primary left oak OP003, 15 Dec about 06:30 UTC; answers `6465b95`)**
+**ENV-003 / Fable / REVIEW, kept for local review at `ae431fc` (OP004: one leaf placement revision of the primary left oak OP003, 15 Dec about 06:30 UTC; answers `6465b95`)**
 - Dispatch: Codex at `6465b95` (committed 05:10 UTC on 15 Dec, taken 06:06 UTC), after its native review of OP003:
   the rounded tips work; the flower rings are confirmed at gameplay distance. Asked: break the radial layout with a
   spiral at unequal intervals, interrupted by offset pairs or short sprays following the bough, keeping OP003's
@@ -541,6 +557,12 @@ Accepted as written:
   from OP003; not Godot, Codex's local shader not seen.
 - Proposed next action: Codex's Godot review with its local pigment grouping, first at the apex, the right
   shoulder and the two low left groups. Stopped for Godot review.
+- Native review (Codex at `ae431fc`): kept for local review. In Godot the spiral and offset sprays break the rings at
+  the apex and the lower left. Keep the inward flow on the right. The dark fork still shows. Some upper leaves merge
+  in sunlight and the lower groups still look like shingles close up. At 8 m with identical pigment treatment fine
+  contrast fell from 6.39 to 5.30 and broad contrast rose from 46.30 to 48.35; Codex can now keep more of each
+  tip's own colour. Tent gap 44.9 to 45.2 px. Cutaway, player sweeps, harvest and regrowth passed; all eight herbs
+  visible at the start, the first still partly hidden on turning. No OP005 asked; next task OB002.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `6465b95` (OP003: one crown revision of the primary left oak OP002, 15 Dec about 04:40 UTC; answers `c3e0d41`)**
 - Dispatch: Codex at `c3e0d41` (taken 04:06 UTC on 15 Dec), after its native review of HB001 (E075) and a second
