@@ -1,0 +1,371 @@
+{
+ "packet": "ENV-003 oak OP004",
+ "glb_sha256": "56c401d052f19b93ffb858ae0a836e3bc78cad6bb48a50ae8a66014fc2899797",
+ "parts": [
+  {
+   "part": "oak_op004.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 3170316,
+   "sha256": "56c401d052f19b93ffb858ae0a836e3bc78cad6bb48a50ae8a66014fc2899797"
+  },
+  {
+   "part": "oak_op004.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 2862462,
+   "sha256": "578626d18011d170f21d31dd9dc57994b18d285f6dcf82221413ec77955b13c1"
+  },
+  {
+   "part": "oak_op004_build_info.json",
+   "role": "the builder's own counts, parameters and the colours it wrote",
+   "bytes": 7459,
+   "sha256": "918f011ea5aed202735583713e83e07ff8296719798105b20048d5186933dd58"
+  },
+  {
+   "part": "manifest_op004.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 235,
+   "sha256": "699d6f56f34a764ca0cf91f8ae7d2ab53d5b69fa9abc2de324d083f982e0d69c"
+  },
+  {
+   "part": "verify_op004.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1545,
+   "sha256": "6c0ce201ae400fa25f0d3db15b2bb7fdada6b08f471345d8239e0cfcd897d708"
+  },
+  {
+   "part": "check_op004.json",
+   "role": "check_op004.py report on the re-imported GLB and on the GLB files: OP003's rules, wood frozen against OP003, tent gap at least OP003's",
+   "bytes": 10824,
+   "sha256": "0d88ea572f4cd834a5dd75dfc0fe3e1512be895589b93bb96a02eb1eff72d01c"
+  },
+  {
+   "part": "reproducibility_op004.json",
+   "role": "two separate builds and exports and the sha256 of each GLB",
+   "bytes": 559,
+   "sha256": "2cc56d35cc1209f828c5b4c6bea81a971d46a4b56b07056e03e5b958e43a968a"
+  },
+  {
+   "part": "op004_measures.json",
+   "role": "op004_sheet.py measures: foliage colour, fine contrast and broad light, wood frames, envelope",
+   "bytes": 2899,
+   "sha256": "3d8cf87378d316dba3a5f1b424c25773e77c98d4435a9314455f7f4a832c5838"
+  },
+  {
+   "part": "oak_op004_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 19383,
+   "sha256": "a887c07045a4fdd1e8bc17b67a8f9816755b6515e2f19fbc1cf32782ac63861f"
+  },
+  {
+   "part": "OP004_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 13348,
+   "sha256": "44bd4237397f63f8e6c1f64f6b2708f5003a99974150daed0d5fb3caa770beaf"
+  },
+  {
+   "part": "op004_comparison.png",
+   "role": "comparison sheet: reference, OP003 and OP004 at native size and magnified, warm and clay",
+   "bytes": 4105216,
+   "sha256": "e58700ef1d57ab1d5e095b7e5601402c9e7e1815bee56ef2acc345c87a0de2a8"
+  },
+  {
+   "part": "op004_views.png",
+   "role": "OP003 against OP004: composition view, from behind, low view; colour, clay, warm",
+   "bytes": 5894751,
+   "sha256": "1bd507c96292f973b24bc1baff8d9247a68e14d50e97ecbfc2a0d2b4c8a720ff"
+  },
+  {
+   "part": "op004_close.png",
+   "role": "the lowest front cluster at 600 px per metre: native direction and leaf profile, OP003 against OP004",
+   "bytes": 3744463,
+   "sha256": "010ef4162723c6d2e5dfbbdb3b73824d6c449d045252110d60ce8b42d231c17b"
+  },
+  {
+   "part": "op004_wood_clearance.png",
+   "role": "OP003's and OP004's wood under one camera with their difference; clearance frames",
+   "bytes": 1314075,
+   "sha256": "65481d1ca706008a6aa33133daedf9d2aa647c0dacf7f33b050cf2174ed967c6"
+  },
+  {
+   "part": "renders/op004_frame_layout.json",
+   "role": "where the tree and the stand-ins stand in each frame, and the samples",
+   "bytes": 7196,
+   "sha256": "05fa28bcafdf2840f7a882a37071c952faeb18946a964e4e458b97e1f9a4db0d"
+  },
+  {
+   "part": "renders/op003_clay_native.png",
+   "role": "OP003, clay, native view",
+   "bytes": 540712,
+   "sha256": "78c4250f3e4e6b54805464f0a4bb66465780d432f4abb7ae0685c006bf213426"
+  },
+  {
+   "part": "renders/op003_color_native.png",
+   "role": "OP003, color, native view",
+   "bytes": 595322,
+   "sha256": "da5d97a894821cef3204df5e0b92a4c9e9129ddccdb5e1adc0e96736f99b6b81"
+  },
+  {
+   "part": "renders/op003_warm_native.png",
+   "role": "OP003, warm, native view",
+   "bytes": 651064,
+   "sha256": "6dc2dbb59d0988789051a18afae1120a114249ca3a0b3b1486dbcbcace641160"
+  },
+  {
+   "part": "renders/op003_clay_comp.png",
+   "role": "OP003, clay, comp view",
+   "bytes": 535371,
+   "sha256": "e26b0f8aabb1fa11156d381830fae12e6f001a1e032cf950c269c5f689f65eff"
+  },
+  {
+   "part": "renders/op003_color_comp.png",
+   "role": "OP003, color, comp view",
+   "bytes": 592391,
+   "sha256": "b4d74de494eeaab7f9cec384c0fb0b725d2b84550458e6dfb6c1ad2be25f70ad"
+  },
+  {
+   "part": "renders/op003_warm_comp.png",
+   "role": "OP003, warm, comp view",
+   "bytes": 649834,
+   "sha256": "66cdb04201f57212e9714f600532a45c62ad12b6b8a50d515d6e6cc19f1426b6"
+  },
+  {
+   "part": "renders/op003_clay_reverse.png",
+   "role": "OP003, clay, reverse view",
+   "bytes": 493094,
+   "sha256": "1d65139a1d36f3f9c6eaa542d5052c7449f630b83ce407550591f9f9139dbf82"
+  },
+  {
+   "part": "renders/op003_color_reverse.png",
+   "role": "OP003, color, reverse view",
+   "bytes": 562223,
+   "sha256": "3e970ee85f1fdcd44427c615a63bfaf2bba7460b6fb7189f8edba4ed2cd61103"
+  },
+  {
+   "part": "renders/op003_clay_low.png",
+   "role": "OP003, clay, low view",
+   "bytes": 470498,
+   "sha256": "0718c5579f5fc984d9793c7a63d85993237a19be78e587ea89249a9910a69ad5"
+  },
+  {
+   "part": "renders/op003_color_low.png",
+   "role": "OP003, color, low view",
+   "bytes": 517578,
+   "sha256": "0374b60478833fe76567d3f62a2f9e524ff85dcb6e0834eb8c84dfcc5e187c93"
+  },
+  {
+   "part": "renders/mask_op003_native.png",
+   "role": "OP003, native: wood red, foliage green (for the measures)",
+   "bytes": 601913,
+   "sha256": "f9f252677af9631c68b62672fb4589f71f2061489fa13ef5ddea42ce3bf1549e"
+  },
+  {
+   "part": "renders/close_op003_clay_native.png",
+   "role": "OP003, lowest front cluster, clay, native, 600 px per metre",
+   "bytes": 274445,
+   "sha256": "d6b22e35981ccf110812e967f98e183539d4173c6589ac43d0376fcb3a0ff618"
+  },
+  {
+   "part": "renders/close_op003_clay_profile.png",
+   "role": "OP003, lowest front cluster, clay, profile, 600 px per metre",
+   "bytes": 267932,
+   "sha256": "b7db8bbeb04b6afc8bc1b2d43c25ef70f40cbd145e62b8cff424502c786a089c"
+  },
+  {
+   "part": "renders/close_op003_color_native.png",
+   "role": "OP003, lowest front cluster, color, native, 600 px per metre",
+   "bytes": 411381,
+   "sha256": "12a55a627d53f9584e06397aa59edea63e5d942e98f5cd0cd7b85c4382b50d8c"
+  },
+  {
+   "part": "renders/close_op003_color_profile.png",
+   "role": "OP003, lowest front cluster, color, profile, 600 px per metre",
+   "bytes": 373415,
+   "sha256": "4fc3062b8a81a48783093d8acae33a6555513f1394769fc3b097bc925882dcbb"
+  },
+  {
+   "part": "renders/close_op003_warm_native.png",
+   "role": "OP003, lowest front cluster, warm, native, 600 px per metre",
+   "bytes": 401648,
+   "sha256": "5150a83735e45a46b3c9d5ca01e1ba9265db28fb2589ad828f5db7e5884b9802"
+  },
+  {
+   "part": "renders/close_op003_warm_profile.png",
+   "role": "OP003, lowest front cluster, warm, profile, 600 px per metre",
+   "bytes": 360764,
+   "sha256": "513500bb51a3e46cb8310e02b2d82ef9f58b170cf872794a04dec638b11977ac"
+  },
+  {
+   "part": "renders/wood_op003.png",
+   "role": "OP003's wood alone, low direction, 300 px per metre",
+   "bytes": 477663,
+   "sha256": "f999c438046684212691f7bb1848df4e62a4265533f468f7c02233cd8fa552be"
+  },
+  {
+   "part": "renders/op004_clay_native.png",
+   "role": "essential: OP004, clay, native view",
+   "bytes": 539747,
+   "sha256": "6953d4c9c413c3614d2f16039036cd400b5490a3bd1731b5efa60ce2f17fcbff"
+  },
+  {
+   "part": "renders/op004_color_native.png",
+   "role": "essential: OP004, color, native view",
+   "bytes": 595594,
+   "sha256": "d2423587d256f9330abe01813eff6503cee63ce1a8bb9c41b376b39f3549c514"
+  },
+  {
+   "part": "renders/op004_warm_native.png",
+   "role": "OP004, warm, native view",
+   "bytes": 650224,
+   "sha256": "f142d84082cc6d929d8f8f8edd7c11ab2871d33bc52cf3c20d74f8e660e46c10"
+  },
+  {
+   "part": "renders/op004_clay_comp.png",
+   "role": "essential: OP004, clay, comp view",
+   "bytes": 533853,
+   "sha256": "36d97551f695beefb8c797d150bf37f72284febe008a3713c7252ac1589383c9"
+  },
+  {
+   "part": "renders/op004_color_comp.png",
+   "role": "essential: OP004, color, comp view",
+   "bytes": 590282,
+   "sha256": "0a5ffcacc60c411daef1d9bc493d8e3d3c3f45043955d48f213305a849928cb3"
+  },
+  {
+   "part": "renders/op004_warm_comp.png",
+   "role": "OP004, warm, comp view",
+   "bytes": 647521,
+   "sha256": "95cbcb3fdd9603335f5fa0977536e08c0ba015dc4a6c16514187513dd29ba818"
+  },
+  {
+   "part": "renders/op004_clay_reverse.png",
+   "role": "OP004, clay, reverse view",
+   "bytes": 492197,
+   "sha256": "25902d52ba0c6c59784b1bd0b117c00c2ecb1402c9555d77454632eb9b15468e"
+  },
+  {
+   "part": "renders/op004_color_reverse.png",
+   "role": "OP004, color, reverse view",
+   "bytes": 560404,
+   "sha256": "34e3d1bff74f2516a6c2da083764dc6a7ab7a68cde51666d3485582dbdfff39d"
+  },
+  {
+   "part": "renders/op004_clay_low.png",
+   "role": "OP004, clay, low view",
+   "bytes": 469699,
+   "sha256": "c968443800f45aef42d21504c35aa6a02a005fb12e69baf8fa1226ebe398580f"
+  },
+  {
+   "part": "renders/op004_color_low.png",
+   "role": "OP004, color, low view",
+   "bytes": 516667,
+   "sha256": "54adbd7d3ebc49645b30a16ed7446dd4dbe91637c04e2112ae21ecd0f53d4019"
+  },
+  {
+   "part": "renders/mask_op004_native.png",
+   "role": "OP004, native: wood red, foliage green (for the measures)",
+   "bytes": 601218,
+   "sha256": "7a6943b573252fcb31fbd60f257db280c79e6bd97898bc66c32adafe0e5bb600"
+  },
+  {
+   "part": "renders/close_op004_clay_native.png",
+   "role": "OP004, lowest front cluster, clay, native, 600 px per metre",
+   "bytes": 277585,
+   "sha256": "9ff48877297dfca163b3ca222e01aa2ffaf374fc3dfd9d4d86983b7b47115cd0"
+  },
+  {
+   "part": "renders/close_op004_clay_profile.png",
+   "role": "OP004, lowest front cluster, clay, profile, 600 px per metre",
+   "bytes": 268543,
+   "sha256": "36445345897bf8b222ba33281a991cb544ce729f6a0b894362c1abde1e9f2ccc"
+  },
+  {
+   "part": "renders/close_op004_color_native.png",
+   "role": "OP004, lowest front cluster, color, native, 600 px per metre",
+   "bytes": 419920,
+   "sha256": "0fc4b1674625469cb9c0519f7d9673883e34de6d952eafa48a3bac474a6958cd"
+  },
+  {
+   "part": "renders/close_op004_color_profile.png",
+   "role": "OP004, lowest front cluster, color, profile, 600 px per metre",
+   "bytes": 372868,
+   "sha256": "81055bb4fb28ea84e13bd03438a402e68552178ff0ecaca3ca4af85560c9ff94"
+  },
+  {
+   "part": "renders/close_op004_warm_native.png",
+   "role": "OP004, lowest front cluster, warm, native, 600 px per metre",
+   "bytes": 410834,
+   "sha256": "5723ad478be8e53767f24fd5e375a6c1e5660a3ab63739b4314b0b90011e6de6"
+  },
+  {
+   "part": "renders/close_op004_warm_profile.png",
+   "role": "OP004, lowest front cluster, warm, profile, 600 px per metre",
+   "bytes": 360862,
+   "sha256": "3a1cc5425d2de27088bfc54cde800f71b00d3aa1c430151c2dc8286a59464ca6"
+  },
+  {
+   "part": "renders/wood_op004.png",
+   "role": "OP004's wood alone, low direction, 300 px per metre",
+   "bytes": 477663,
+   "sha256": "a5182f0fc4b5cd0fac99913f69e45d0f0a1cc829f94b558b5d733bc7c9ba4edd"
+  },
+  {
+   "part": "renders/clear_front.png",
+   "role": "clearance: level camera from the front, check figures at contact right and left",
+   "bytes": 549018,
+   "sha256": "f24a8fa32f9dd60e3b0aa5bc44204a6c3f5e77e8b4b1107737df2567850471fc"
+  },
+  {
+   "part": "renders/clear_side.png",
+   "role": "clearance: level camera from the side, check figures at contact back and front",
+   "bytes": 530602,
+   "sha256": "25c306ba6271defffb0d70c7deb9b159b9597a9cd982f7609aa111cafacf0088"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_op004.py",
+   "role": "builder: writes the .blend and the build info (OP003's builder with a new leaf placement)",
+   "sha256": "90fc0e57d9a68d15ca249a190a257773456788fb78dcdd14acc166e2ff03ec53"
+  },
+  {
+   "script": "build_oak_op003.py",
+   "role": "OP003's builder: the source of the volumes, the leaf and the light, and of the wood file",
+   "sha256": "64912a24d03117cdaf2cd91b40925df17fc47cfeba0801e4d76182cf9af8fa2b"
+  },
+  {
+   "script": "build_oak_op002.py",
+   "role": "OP002's builder: the source of the layout code and of the wood",
+   "sha256": "8a77f044ecfd97fc679c2a1d1717fb6458e6a397d7d7cb62f20ddc8f5abf3646"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_op004.py",
+   "role": "OP004's own check",
+   "sha256": "807a2c995f2312caef0cda9a5db2b17a6bb1ef4bd291794019cf8d24a7121bb4"
+  },
+  {
+   "script": "render_oak_op004.py",
+   "role": "all frames",
+   "sha256": "e0754d806cf36e05450e6fd7d14853ea06a0993497210301e7235d2bab6b8d03"
+  },
+  {
+   "script": "op004_sheet.py",
+   "role": "measures and the four sheets",
+   "sha256": "b1d88dd89afe4496763018bfde4a0bd3d4009ea4d2d3cca15024da0dc966c575"
+  },
+  {
+   "script": "op004_manifest.py",
+   "role": "this script",
+   "sha256": "240d21755fe635d14cb7621f9ac181566d0f82ae345c04d2dcebe7ed915abedc"
+  }
+ ]
+}

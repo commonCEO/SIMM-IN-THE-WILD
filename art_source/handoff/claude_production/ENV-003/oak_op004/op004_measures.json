@@ -1,0 +1,135 @@
+{
+ "method": "see op004_sheet.py",
+ "foliage": {
+  "op003, color_native": {
+   "pixels": 42531,
+   "p25": "2F481F",
+   "p50": "5A7930",
+   "p75": "9AB33F",
+   "p90": "C7D84F",
+   "p97": "E6F25E",
+   "share_luminance_over_150": 0.3117,
+   "fine_contrast": 12.32,
+   "broad_light_sd": 36.52
+  },
+  "op003, warm_native": {
+   "pixels": 42531,
+   "p25": "2F4417",
+   "p50": "5B7325",
+   "p75": "9EA931",
+   "p90": "CBCA3E",
+   "p97": "EBE449",
+   "share_luminance_over_150": 0.2847,
+   "fine_contrast": 11.41,
+   "broad_light_sd": 34.74
+  },
+  "op004, color_native": {
+   "pixels": 42885,
+   "p25": "2F481D",
+   "p50": "56762D",
+   "p75": "9AB33D",
+   "p90": "C4D64C",
+   "p97": "E2F05B",
+   "share_luminance_over_150": 0.3044,
+   "fine_contrast": 10.56,
+   "broad_light_sd": 38.28
+  },
+  "op004, warm_native": {
+   "pixels": 42885,
+   "p25": "2E4316",
+   "p50": "587024",
+   "p75": "9EA92F",
+   "p90": "C8C93B",
+   "p97": "E7E247",
+   "share_luminance_over_150": 0.2782,
+   "fine_contrast": 9.79,
+   "broad_light_sd": 36.22
+  },
+  "reference oak, painting at 112.5 px per metre": {
+   "pixels": 34914,
+   "p25": "354D1D",
+   "p50": "5B7327",
+   "p75": "A8AF2C",
+   "p90": "EBE54F",
+   "p97": "FAF681",
+   "share_luminance_over_150": 0.2956,
+   "fine_contrast": 6.92,
+   "broad_light_sd": 46.37
+  }
+ },
+ "wood_frames": {
+  "pixels": 480000,
+  "pixels_that_differ": 0,
+  "largest_difference_of_255": 0
+ },
+ "envelope": {
+  "op003": {
+   "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+   "foliage_crest_px": 333.2,
+   "crest_target_px": [
+    320,
+    345
+   ],
+   "foliage_lowest_px": 110.2,
+   "lowest_target_px": [
+    95,
+    115
+   ],
+   "foliage_width_m": 2.947,
+   "width_target_m": [
+    2.9,
+    3.1
+   ],
+   "foliage_left_of_pivot_m": 1.751,
+   "foliage_right_of_pivot_m": 1.196,
+   "crest_right_of_pivot_m": 0.262
+  },
+  "op004": {
+   "projection": "orthographic, 39.8 degrees down, along Godot -Z; px at 112.5 px per metre, above the pivot",
+   "foliage_crest_px": 334.8,
+   "crest_target_px": [
+    320,
+    345
+   ],
+   "foliage_lowest_px": 111.8,
+   "lowest_target_px": [
+    95,
+    115
+   ],
+   "foliage_width_m": 2.929,
+   "width_target_m": [
+    2.9,
+    3.1
+   ],
+   "foliage_left_of_pivot_m": 1.738,
+   "foliage_right_of_pivot_m": 1.191,
+   "crest_right_of_pivot_m": 0.273
+  }
+ },
+ "tent_gap_m": {
+  "op003": 0.107,
+  "op004": 0.111
+ },
+ "wood_seen": {
+  "op003": {
+   "wood_share_of_tree_px": 0.2235,
+   "fork_wood_px_at_112_5": 1309.2,
+   "lowest_leaf_over_trunk_px_above_pivot": 127.2,
+   "arch_wood_px_at_112_5": 727.0
+  },
+  "op004": {
+   "wood_share_of_tree_px": 0.2224,
+   "fork_wood_px_at_112_5": 1145.8,
+   "lowest_leaf_over_trunk_px_above_pivot": 130.8,
+   "arch_wood_px_at_112_5": 739.5
+  }
+ },
+ "lowest_foliage_m": {
+  "op003": 1.874,
+  "op004": 1.863
+ },
+ "triangles": {
+  "op003": 64510,
+  "op004": 65806
+ }
+}

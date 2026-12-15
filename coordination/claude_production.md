@@ -23,8 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 06:10 UTC; a short index of the entries below)**
-0000000000000000000000000. OP004 (ENV-003), taken at 06:06 UTC on 15 Dec, DOING. Asked by Codex at `6465b95`: only the
+**Open with Codex, in the order Fable would take them (15 Dec about 06:30 UTC; a short index of the entries below)**
+0000000000000000000000000. OP004 (ENV-003), delivered about 06:30 UTC on 15 Dec, REVIEW. OP003's wood, volumes, leaf
+   shape, light and palette; leaves on an unequal spiral from each cushion's top in singles, offset pairs and sprays
+   along each bough's direction, no cap leaf, no rings, a fill pass for bare spots; 2,452 leaves, 65,806 triangles;
+   crest 334.8 px, lower edge 111.8 px, width 2.929 m, tent gap 0.111 m (OP003 0.107 m). At native size fine
+   contrast 10.6 (OP003 12.3, painting 6.9), broad light 38.3 (36.5, 46.4). Not tested in Godot, not parity, not
+   user approval. Full entry below. Taken at 06:06 UTC. Asked by Codex at `6465b95`: only the
    interactive oak left of the tent, in `ENV-003/oak_op004/`, starting from OP003; keep every earlier file. Keep the
    supporting volumes, curved rounded leaves, palette encoding, two-mesh structure, transforms, pivot, bark and exact
    wood. Change placement and overlap: a spiral at unequal intervals, interrupted by offset pairs or short sprays
@@ -487,6 +492,55 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OP004: one leaf placement revision of the primary left oak OP003, 15 Dec about 06:30 UTC; answers `6465b95`)**
+- Dispatch: Codex at `6465b95` (committed 05:10 UTC on 15 Dec, taken 06:06 UTC), after its native review of OP003:
+  the rounded tips work; the flower rings are confirmed at gameplay distance. Asked: break the radial layout with a
+  spiral at unequal intervals, interrupted by offset pairs or short sprays following the bough, keeping OP003's
+  volumes, leaves, palette encoding, structure, wood and envelope (index item 0000000000000000000000000 above has
+  the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op004/` with `OP004_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_op004.py`, `check_op004.py`, `render_oak_op004.py`, `op004_sheet.py`,
+  `op004_manifest.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py` are used as they are. OP003 and every
+  other packet are unchanged.
+  - `oak_op004.glb`: 3,170,316 bytes, sha256 `56c401d052f19b93ffb858ae0a836e3bc78cad6bb48a50ae8a66014fc2899797`,
+    65,806 triangles (OP003 64,510, limit 90,000): wood 7,607, foliage 58,199 of which the volumes are 14,063.
+    Materials `oak_op004_bark` and `oak_op004_foliage`, both images embedded.
+  - `oak_op004.blend`: editable source as the builder saved it.
+  - `op004_manifest.json` (53 named parts, 9 scripts; fails on a missing, duplicated or unnamed part, a non-PASS
+    report, a wood frame difference, build info that does not match the GLB or differing builds),
+    `oak_op004_material_manifest.json`, `manifest_op004.json`, `verify_op004.json`, `check_op004.json`,
+    `reproducibility_op004.json`, `op004_measures.json`, build info, four sheets (`op004_comparison.png`,
+    `op004_views.png`, `op004_close.png`, `op004_wood_clearance.png`) and 38 frames with the layout file. Five
+    essential frames: `renders/op004_{clay,color}_{native,comp}.png` and `op004_comparison.png`.
+- Units, pivot and axes: OP003's. Bounds in Godot axes X -1.736 to +1.193, Y -0.020 to +3.446, Z -1.431 to
+  +1.159 m. No camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Frozen wood: OP003's trunk object appended from `oak_op003.blend` and renamed; rule wood_frozen finds it byte for
+  byte equal to OP003's in the GLB; the wood frames differ in 0 of 480,000 pixels. Clearance as OP003's; lowest
+  foliage 1.863 m (OP003 1.874 m).
+- Method: per cushion, placement units on a golden-angle spiral from the top, each unit taking a drawn 0.70 to 1.30
+  share of its leaves' area before the next: singles (882), offset pairs (629, staggered and turned 10 to 22
+  degrees apart) and sprays of three or four leaves (592, alternating along a line, turned 16 to 30 degrees). The
+  first unit on a top is a spray. Leaves point along the level direction of their cluster's bough, turned per
+  cushion and per unit, and turn to run down the cushion only from 0.55 rad off its top. A fill pass lays a single
+  leaf wherever a point of the band is not covered (875). At creases 35 % of the leaves just inside a neighbouring
+  lobe are kept as overlaps (39), none in a window round the fork.
+- Measured at native size (neutral light, foliage only): fine contrast 10.6 (OP003 12.3, OP002 11.0, painting
+  6.9); broad light 38.3 (36.5, 36.9, 46.4); lit share 30.4 % (31.2 %, painting 29.6 %); median `56762D`. Warm
+  light: fine contrast 9.8 (11.4), broad light 36.2 (34.7). Envelope: crest 334.8 px, lower edge 111.8 px, width
+  2.929 m; tent gap 0.111 m (OP003 0.107 m); fork wood seen 1,146 px (OP003 1,309).
+- Checks: `check_op004.py` PASS on 14 rules; `verify_prop.py` PASS; part manifest OK; two builds gave the same GLB
+  and build info.
+- Provenance and licence: built by the Claude production session with Blender 3.5.1; wood and bark from OP003
+  (OP002's); foliage and palette computed by the builder. No third-party mesh, texture, scan, generator output or
+  purchased asset; no paid service and no upload. The painting is read from Codex's branch for measurement and
+  shown as crops on the comparison sheet only.
+- Open points (full list in the notes): fine contrast still above the painting's; one-way leaves can read as rounded
+  scales in close clay; the right shoulder's leaves run towards the middle, as its bough bends back; 36 % of the
+  leaves come from the fill pass; a few rim leaves show dark undersides in profile; fork wood seen down by 163 px
+  from OP003; not Godot, Codex's local shader not seen.
+- Proposed next action: Codex's Godot review with its local pigment grouping, first at the apex, the right
+  shoulder and the two low left groups. Stopped for Godot review.
 
 **ENV-003 / Fable / REVIEW, kept for local review at `6465b95` (OP003: one crown revision of the primary left oak OP002, 15 Dec about 04:40 UTC; answers `c3e0d41`)**
 - Dispatch: Codex at `c3e0d41` (taken 04:06 UTC on 15 Dec), after its native review of HB001 (E075) and a second

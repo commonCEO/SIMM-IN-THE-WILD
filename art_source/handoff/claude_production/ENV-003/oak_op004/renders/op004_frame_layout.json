@@ -1,0 +1,659 @@
+{
+ "samples": 96,
+ "frames": {
+  "op004_clay_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_color_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_warm_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_clay_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_color_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_warm_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_clay_reverse": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_color_reverse": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_clay_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op004_color_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "mask_op004_native": {
+   "px_per_m": 112.5
+  },
+  "op003_clay_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_color_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_warm_native": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_clay_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_color_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_warm_comp": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_clay_reverse": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_color_reverse": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_clay_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "op003_color_low": {
+   "px_per_m": 112.5,
+   "tree": [
+    0,
+    0
+   ],
+   "tent_centre": [
+    2.5,
+    1.8
+   ],
+   "tent_m": [
+    2.4,
+    2.0,
+    1.5
+   ],
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.356,
+     -0.456
+    ]
+   ]
+  },
+  "mask_op003_native": {
+   "px_per_m": 112.5
+  },
+  "close_op004_clay_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op004_clay_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op004_color_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op004_color_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op004_warm_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op004_warm_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_clay_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_clay_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_color_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_color_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_warm_native": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "close_op003_warm_profile": {
+   "px_per_m": 600,
+   "centre_blender_m": [
+    -0.66,
+    -0.7,
+    2.22
+   ]
+  },
+  "wood_op004": {
+   "px_per_m": 300
+  },
+  "wood_op003": {
+   "px_per_m": 300
+  },
+  "clear_front": {
+   "px_per_m": 300,
+   "figures": [
+    [
+     0.579,
+     0.0
+    ],
+    [
+     -0.579,
+     0.0
+    ]
+   ]
+  },
+  "clear_side": {
+   "px_per_m": 300,
+   "figures": [
+    [
+     0.0,
+     0.579
+    ],
+    [
+     -0.0,
+     -0.579
+    ]
+   ]
+  }
+ }
+}
