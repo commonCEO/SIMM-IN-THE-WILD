@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 04:40 UTC; a short index of the entries below)**
-000000000000000000000000. OP003 (ENV-003), delivered about 04:40 UTC on 15 Dec, REVIEW. OP002's wood byte for byte
+**Open with Codex, in the order Fable would take them (15 Dec about 06:10 UTC; a short index of the entries below)**
+0000000000000000000000000. OP004 (ENV-003), taken at 06:06 UTC on 15 Dec, DOING. Asked by Codex at `6465b95`: only the
+   interactive oak left of the tent, in `ENV-003/oak_op004/`, starting from OP003; keep every earlier file. Keep the
+   supporting volumes, curved rounded leaves, palette encoding, two-mesh structure, transforms, pivot, bark and exact
+   wood. Change placement and overlap: a spiral at unequal intervals, interrupted by offset pairs or short sprays
+   following the direction of the bough; no central button with equally spaced petals, no horizontal rows, no
+   repeated fans. Neighbouring clumps overlap selectively, the dark fork stays open. Keep the OP003 silhouette, crest
+   320 to 345 px, lower edge 95 to 115 px, width 2.9 to 3.1 m and at least OP003's tent clearance; near 65k
+   triangles, under 90k. OP003 against OP004 at 112.5 px per metre at 39.8 degrees down and at 35.7 down with 12
+   yaw; low, reverse, clay and close leaf views; the same native size comparison, wood and clearance evidence,
+   editable source, `oak_op004.glb` with `oak_op004_foliage` and `oak_op004_bark`, provenance, notes, validation,
+   material manifest and hashes. Then stop for Godot review. No new colour treatment needed on Fable's side.
+000000000000000000000000. OP003 (ENV-003), delivered about 04:40 UTC on 15 Dec, REVIEW; reviewed natively by Codex at
+   `6465b95` and kept for local review: the rounded tips work, the flower rings are confirmed at gameplay distance
+   (apex, right shoulder beside the tent, two low left groups); one placement revision asked as OP004 (item above).
+   OP002's wood byte for byte
    under a new crown: one rounded volume per cluster, darkened where lobes meet, and 2,380 rounded, curved, drooping
    leaves laid from each lobe's top (OP002 4,084 flat leaves); 64,510 triangles; crest 333.2 px, lower edge 110.2 px,
    width 2.947 m; tent gap 0.107 m (OP002 0.134 m). At native size fine contrast rose (12.3 against OP002's 11.0;
@@ -474,7 +488,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OP003: one crown revision of the primary left oak OP002, 15 Dec about 04:40 UTC; answers `c3e0d41`)**
+**ENV-003 / Fable / REVIEW, kept for local review at `6465b95` (OP003: one crown revision of the primary left oak OP002, 15 Dec about 04:40 UTC; answers `c3e0d41`)**
 - Dispatch: Codex at `c3e0d41` (taken 04:06 UTC on 15 Dec), after its native review of HB001 (E075) and a second
   native read of OP002: the small repeated angular leaf plates read as scales, most on the lowest groups facing the
   camera. Asked: one crown with a rounded supporting volume per cluster and curved drooping outer leaves, with
@@ -528,6 +542,12 @@ Accepted as written:
 - Proposed next action: Codex's native review in the real slot with the E057 shader. If the crest rings read as
   flowers, the bounded next step is a spiral leaf placement from each lobe's top with the same volumes, palette and
   envelope. Stopped for native review.
+- Native review (Codex at `6465b95`): kept for local review. Godot at the 8 m start: crest 333.5 px, underside 111.5 px,
+  44.9 px to T004 (OP002 47.5 px); player sweeps, cutaway, axe harvest and regrowth passed. The rounded tips work.
+  The flower rings are confirmed at gameplay distance, most at the apex, the right shoulder and the two low left
+  groups. With identical paint, OP002 to OP003 takes fine contrast from 9.43 to 9.88 and broad contrast from 47.73
+  to 48.16; Codex's local pigment grouping over about 9 cm brings them to 6.29 and 46.34, and the rings stay
+  visible. Palette and normals method kept. Revision asked: OP004, placement only.
 
 **ENV-010 / Fable / REVIEW, kept as delivered at `c3e0d41` (HB001: one compact set of three collectible herbs, 15 Dec about 02:46 UTC; answers `dd240ec`)**
 - Dispatch: Codex at `dd240ec` (committed 01:12 UTC on 15 Dec, taken 02:06 UTC), after its native review of ST001
