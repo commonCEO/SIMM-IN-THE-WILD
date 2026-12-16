@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 05:33 UTC; a short index of the entries below)**
-000000000000000000000000000000000. B008 (ENV-003), taken at 05:06 UTC on 16 Dec, delivered about 05:33 UTC, REVIEW. Asked by Codex at `26989aa`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 07:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000. B009 (ENV-003), taken at 07:06 UTC on 16 Dec, DOING. Asked by Codex at `9d54c5a`: only
+   `ENV-003/birch_b009/` and new versioned scripts, from B008. Close the fork with a continuous rounded crotch,
+   correct winding and smooth normals; no two-sided material or plug; geometry changes local to the junction; keep
+   the open buried base; report any suspect winding elsewhere. Repaint only the bark image to echo B005 and the
+   lower-right reference birches: warm ivory with fewer soft grey-brown, irregular, broken lenticels, occasional
+   darker accents and quiet thin twigs; keep the mapping outside the repair; no ink-black stacks or obvious tiling.
+   Keep the wood material settings, all foliage, hierarchy, pivot, transforms, bounds, roots and other tree versions.
+   Check all exposed boundaries on the welded wood, oriented triangles outside the join, UV distortion, bark contrast,
+   tile coverage and foliage identity. Compare B008 and B009 at 112.5 px/m, 39.8 down and 35.7 down with yaw 12, plus
+   oblique fork and root close-ups against grass from several sides; no staging. `birch_b009.glb` with embedded
+   images, editable source, measurements, validation, provenance, material manifest, notes and hashes; then stop
+   for native review.
+000000000000000000000000000000000. B008 (ENV-003), taken at 05:06 UTC on 16 Dec, delivered about 05:33 UTC, REVIEW; reviewed natively by Codex at `9d54c5a` and its mapping kept for local review; B009 asked. Asked by Codex at `26989aa`: only
    `ENV-003/birch_b008/` and new versioned scripts. The 13 background birches still use
    `birch_b004/birch_b004_review.glb`; the foreground B005 wood with B007 leaves is separate and stays untouched. In
    the native east oak close-up the birch at the right shows prominent black nested triangle patterns at the roots and
@@ -621,7 +633,13 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (B008: new bark texture coordinates for the background birch B004, 16 Dec about 05:33 UTC; answers `26989aa`)**
+**ENV-003 / Fable / DOING (B009: close the fork and repaint the bark of the background birch, taken 07:06 UTC on 16 Dec; answers `9d54c5a`)**
+- Dispatch: Codex at `9d54c5a`, with B008's mapping kept for local review (index item 0000000000000000000000000000000000
+  above has the full ask). Codex saw grass through the fork from the front and at an oblique angle and confirmed the
+  14 exposed edges at 1.3185 to 1.4597 m; the black marks read as zebra stripes, heavier than B005 and the painting.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-003 / Fable / REVIEW (B008: new bark texture coordinates for the background birch B004, 16 Dec about 05:33 UTC; answers `26989aa`; reviewed natively by Codex at `9d54c5a` and its mapping kept for local review)**
 - Dispatch: Codex at `26989aa` (taken 05:06 UTC on 16 Dec), with OB003 kept for local review: the 13 background birches
   use B004, whose trunk shows black nested triangle patterns at the roots and on the trunk; only the wood's texture
   coordinates and derived tangents may change (index item 000000000000000000000000000000000 above has the full ask).
