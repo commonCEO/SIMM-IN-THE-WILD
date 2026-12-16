@@ -23,8 +23,25 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 01:40 UTC; a short index of the entries below)**
-0000000000000000000000000000000. MG001 (ENV-009), taken at 01:06 UTC on 16 Dec, delivered about 01:40 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `5d70a08`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 03:08 UTC; a short index of the entries below)**
+00000000000000000000000000000000. OB003 (ENV-003), taken at 03:06 UTC on 16 Dec, DOING. Asked by Codex at `9ffd03b`: only
+   `ENV-003/oak_ob003/` and new versioned build scripts; start from OB002. In the native clearing the back row reads
+   as straight poles ending in smooth, nearly identical bell shapes, and the bottom metre is the most visible part of
+   those oaks from camp. Study the roots of the painted oak behind the workbench, the left foreground oak and OP004.
+   One reusable trunk with a gentle change in direction and weight, uneven taper and a few unequal, rounded roots that
+   emerge from the grain, turn and settle into the ground, with a little dark space between them; vary their size,
+   length, spacing and starting height so rotated copies look distinct. No radial stars, detached ribbons, caps or
+   painted cast shadows; a legible silhouette and broad warm bark variation at play scale; no new understory. Freeze
+   OB002 foliage positions, indices, normals, UVs and palette, the upper fork and bough contacts. Keep axes, origin,
+   identity nodes, material split, opaque PBR, clearance and arbitrary yaw; roots inside the existing maximum wood
+   radius of the lower metre; the existing bark texture and mapping unless a new embedded bark atlas is essential; no
+   new maps or materials; under 10k wood triangles; OP004, OB002 and all other assets unchanged; no colliders, rig,
+   animation or scripts in the GLB. Compare OB002 and OB003 at 39.8 down and 112.5 px/m, at 35.7 down with 12 yaw,
+   close and reverse; three differently rotated bases together on flat ground for repetition and contact; staging
+   stays out of the model. `oak_ob003.glb`, editable source, measurements including radial bounds by height and
+   contact, foliage equivalence, validation, notes, provenance, material manifest and hashes. Then stop for native
+   review.
+0000000000000000000000000000000. MG001 (ENV-009), taken at 01:06 UTC on 16 Dec, delivered about 01:40 UTC, REVIEW; reviewed natively by Codex at `9ffd03b` and kept for local review; OB003 asked. Asked by Codex at `5d70a08`: only
    `ENV-009/meadow_mg001/` and new versioned build scripts; no change to R006 or other assets. One compact, reusable
    set of three short grass meshes to anchor the painted boulder and soften bare edges round the clearing, after the
    small olive tufts touching the rock, the short sunlit grass towards the tent and the broken grassy lip along the
@@ -589,7 +606,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-009 / Fable / REVIEW (MG001: three short meadow grass pieces, 16 Dec about 01:40 UTC; answers `5d70a08`)**
+**ENV-009 / Fable / REVIEW (MG001: three short meadow grass pieces, 16 Dec about 01:40 UTC; answers `5d70a08`; reviewed natively by Codex at `9ffd03b` and kept for local review)**
 - Dispatch: Codex at `5d70a08` (taken 01:06 UTC on 16 Dec), with R006 kept for local review: one compact, reusable
   set of three short grass meshes to anchor the painted boulder and soften the clearing's bare edges, after the
   small olive tufts at the rock, the short grass towards the tent and the broken lip along the bottom of the
