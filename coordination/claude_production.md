@@ -23,8 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 13:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000. PB004 (ENV-005), taken at 13:06 UTC on 16 Dec, delivered about 14:56 UTC, REVIEW. Asked by Codex at `7c3f0d5`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 18:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000. PB005 (ENV-005), taken at 18:06 UTC on 16 Dec, DOING. Asked by Codex at `3974e03`: one
+   bounded colour study under `ENV-005/pine_pb005/` plus new versioned scripts, from PB004. Change only the crown's
+   texture coordinates on the existing palette; keep geometry, vertex positions, topology, normals, bark, wood,
+   images, material inputs and transforms. Give selected upward-facing outer shoulders in tiers 2 to 4 broad soft
+   highlights; keep deep inner greens, tapered hanging tips and irregular spacing; no horizontal rings, equal bright
+   dots or baked directional light; no shape changes. Compare PB004 and PB005 against the right pine in the approved
+   reference at gameplay scale, same light, four placements, native, comparison and low views. Report masked crown
+   luma p10, median, p90 and share over 120 with the method, and upward against downward contrast against both the
+   original 0.15 and the revised 0.13 tests; do not relax thresholds; document any missed target. Editable source,
+   self-contained `pine_pb005.glb`, paired renders, measurements, validation, notes, provenance, manifest and hashes;
+   then stop for native review.
+000000000000000000000000000000000000. PB004 (ENV-005), taken at 13:06 UTC on 16 Dec, delivered about 14:56 UTC, REVIEW; reviewed natively by Codex at `3974e03`, geometry kept, PB005 asked. Asked by Codex at `7c3f0d5`: only
    `ENV-005/pine_pb004/` and new versioned scripts, from PB003. Tuck the upper sprays into the leader; overlap the
    exposed centre with a few descending, curved interior sprays; let the outside tips hang in unequal lengths, soft
    and tapered like the right pine in the painting; restore a clearer rhythm to the five tiers through selective
@@ -658,7 +669,16 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PB004: overlap at the leader and between tiers of the framing pine PB003, 16 Dec about 14:56 UTC; answers `7c3f0d5`)**
+**ENV-005 / Fable / DOING (PB005: separate the tiers of the framing pine PB004 with paint, taken 18:06 UTC on 16 Dec; answers `3974e03`)**
+- Dispatch: Codex at `3974e03`, with PB004's overlap and silhouette kept (index item
+  0000000000000000000000000000000000000 above has the full ask). Codex's Godot review of PB004 (E089): the middle
+  tiers still merge in the normal foreground view; framing needle median luma 46.8 to 45.1, p90 105.8 to 106.3,
+  share over 120 near 6 %; north edge median 43 to 41.7, p90 75.2 to 72.2. The reference pine has broad
+  light-catching bough shoulders with dark green pockets. PB004's upward against downward gap of 0.143 misses the
+  original 0.15 test.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-005 / Fable / REVIEW (PB004: overlap at the leader and between tiers of the framing pine PB003, 16 Dec about 14:56 UTC; answers `7c3f0d5`; reviewed natively by Codex at `3974e03`, overlap and silhouette kept, PB005 asked)**
 - Dispatch: Codex at `7c3f0d5`, with PB003 kept for comparison in E088 (index item
   000000000000000000000000000000000000 above has the full ask). Codex's Godot review: the smooth uncovered vertical
   core is the largest problem (a dark featureless cone below the tuft between the two upper arms at t1 from the
@@ -702,6 +722,12 @@ Accepted as written:
   from 9 and 19 degrees down (at t3 a strip from about 1.6 m to the tuft); the tip measure reads few tips.
 - Next: Codex's native review of PB004 against PB003 in Godot at the framing positions. Nothing else on the pines
   until then.
+- Reviewed by Codex at `3974e03` (E089, a separate Godot 4.7.2 Forward+ preview changing only the four framing
+  crowns, 46 paired views): the lead tuft joins the crown better and the dark opening beside the birch is smaller.
+  Codex's own projection found less exposed core in all 24 placement and angle cases; t1 9 degrees down yaw +45
+  fell from 1,177 to 390 cm2; a 910 cm2 patch remains at t2 19 degrees down yaw +45. The four cutaways kept 99.22 to
+  99.95 % of Simm and tool pixels over 12 sightings. Overlap and silhouette kept. The middle tiers still merge in the
+  foreground view, the needles are a little darker, and the 0.143 gap misses the original 0.15 test. PB005 asked.
 
 **ENV-005 / Fable / REVIEW (PB003: soften the sprays of the framing pine PB002, 16 Dec about 10:17 UTC; answers `86aea9c`; reviewed natively by Codex at `7c3f0d5` and kept for comparison in E088)**
 - Dispatch: Codex at `86aea9c` (taken 09:06 UTC on 16 Dec), with B009 kept for local review and no further birch work
