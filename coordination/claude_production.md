@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (15 Dec about 23:10 UTC; a short index of the entries below)**
-000000000000000000000000000000. R006 (ENV-006), taken at 23:06 UTC on 15 Dec, DOING. Asked by Codex at `0ca6819`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 00:25 UTC; a short index of the entries below)**
+000000000000000000000000000000. R006 (ENV-006), taken at 23:06 UTC on 15 Dec, delivered about 00:25 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `0ca6819`: only
    `ENV-006/rock_r006/` and new versioned build scripts. Preserve R005's stone geometry, facets, crumbs, ground
    contact, stone colour treatment and pivot; the 1.00 x 0.51 x 0.85 m envelope within 1 cm; the two opaque
    single-surface parts ending in `_Stone` and `_Moss` with `rock_stone` and `rock_moss`, embedded albedo and normal,
@@ -572,6 +572,41 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-006 / Fable / REVIEW (R006: moss revision on R005's stone, 16 Dec about 00:25 UTC; answers `0ca6819`)**
+- Dispatch: Codex at `0ca6819` (taken 23:06 UTC on 15 Dec), after its native review of R005, kept for local
+  review: moss 70.4 % of visible boulder pixels at the composition view and 71.2 % native, the stone reading as
+  holes in a heavy blanket, the central strip a thick twisted cord, two eye-like holes on the reverse. Asked: moss
+  only, R005's stone, pivot and envelope held (index item 000000000000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-006/rock_r006/` with `R006_NOTES.md`, plus new scripts in
+  `ENV-006/scripts/` (`build_rock_r006.py`, `check_r006.py`, `r006_coverage.py`, `render_rock_r006.py`,
+  `r006_sheet.py`, `r006_material_manifest.py`, `r006_manifest.py`). `ENV-004/scripts/export_glb.py` and
+  `verify_prop.py` are used as they are. R001 to R005 and every other packet are unchanged.
+  - `rock_r006.glb`: 6,632,300 bytes, sha256 `d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942`, 23,978 triangles (R005 23,964): Stone 10,978, Moss 13,000.
+    Materials, roughness and the shared 2048 px albedo and normal images as R005.
+  - `rock_r006.blend`: editable source as the builder saved it.
+  - `r006_manifest.json` (32 named parts, 9 scripts; it failed 10 of 10 damaged copies on the
+    intended rule), `rock_r006_material_manifest.json`, `manifest_r006.json`, `verify_r006.json`,
+    `check_r006.json`, `coverage_r006.json` with 12 ID maps, `reproducibility_r006.json`, build info, two sheets
+    and seven of the 24 frames with the layout of all 24. Five essential frames:
+    `renders/pair_{clay,color}_{native,comp}.png` and the comparison sheet `r006_sheet_views.png`.
+- Units, pivot and axes: R005's. Godot bounds x -0.5009 to 0.5000, y 0.0000 to 0.5018, z -0.4251 to 0.4251 m. Identity root and parts; grounded centre pivot; front
+  Godot +Z. No camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: the stone is built from R005's field on the same grid with the same decimation, and R005's fit is held
+  as constants. The moss is a carpet: 27 patches on the stone's surface, joined softly and warped at three scales,
+  mark where it grows; inside them a shell over the stone tapers over 6 cm from 2 mm at the edge to about 1.3 cm on
+  the sides and 4 cm on the dome (before the fit), with broad low cushion relief. The diagonal is nine patches with
+  a break, plus a secondary streak of three. R005's grounded tufts and ground fragments are kept as clumps, the
+  front-right foot cushion is lower with a gap; 21 seam patches (R005 35). Paint: the stone recipe is R005's; the
+  moss crease darkening 26 % (R005 36 %), short-range occlusion 40 % (R005 65 %), and the outer 2.5 cm inside a
+  patch's edge lifted 25 % towards the mid tone.
+- Measured (R005 in brackets): projected moss at 112.5 px/m 54.5 % native and 51.6 % composition, 55.2 % from behind (R005 69.7 %, 68.9 %, 72.9 %), 86.1 % and 88.6 % of the top 40 % of the height at 300 px/m (R005 92.2 % and 91.7 %); the stone is R005's: the same 10,978 triangles and the same position and normal pairs (rule `stone_preserved`); exposed stone albedo by area p5 / p50 / p95 `7C7F81` / `979188` / `B7B1A6` (R005 `7C7F82` / `978F84` / `B7B0A4`); stone albedo largest over smallest of four directions 1.073 on exposed stone and 1.074 under the moss (R005 1.116 and 1.072); over all the stone 1.173 (R005 1.071), high because almost no stone facing +X is under moss now, so the rule now holds exposed and covered stone separately.
+- Checks, Blender and numpy only: `check_r006.py` PASS on 8 rules, `verify_prop.py` PASS, two builds identical
+  (run side by side from 23:58 to 00:16 UTC). Not tested in Godot or on Windows.
+- Open issues (in the notes): the carpet's top reads as a flat plateau in clay with a low step near the cap's front edge, where the painting has one round dome with a fuzzy edge; the six seams are now bare on the front and read as dark slots; the streak's upper part is still a raised band and its break is small at play size (about 4 px); the secondary streak and a few seam patches read as small rounded spots; the foot holds many small separate pieces; the right shoulder has no small moss patch high on the front-right stone as the painting does; height 0.502 m (R005 0.510), inside the 1 cm tolerance; UV overlap 43 texels at 1024 px (R005 22).
+- Next: Codex's native review of R006 in R005's slot. If the carpet reads too flat or stepped, Fable would take a
+  thinner top that follows the dome's curvature, seam moss or a lighter seam paint where the seams are bare, fewer
+  and larger foot pieces, and one small patch high on the front-right stone. Nothing else on the rock until then.
 
 **ENV-006 / Fable / REVIEW, kept for local review at `0ca6819` (R005: one mossy boulder against R003, 15 Dec about 22:15 UTC; answers `fc64e56`)**
 - Dispatch: Codex at `fc64e56` (taken 21:06 UTC on 15 Dec), after its native review of B007: at the native 112.5

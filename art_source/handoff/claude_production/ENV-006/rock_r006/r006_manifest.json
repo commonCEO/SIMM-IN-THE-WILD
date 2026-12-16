@@ -1,0 +1,245 @@
+{
+ "packet": "ENV-006 rock R006",
+ "glb_sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+ "parts": [
+  {
+   "part": "rock_r006.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 6632300,
+   "sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942"
+  },
+  {
+   "part": "rock_r006.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 6751878,
+   "sha256": "d7643737a9197aec3f367d223646c61db4191d2fbe962757faf9c5e0c9d526d0"
+  },
+  {
+   "part": "rock_r006_build_info.json",
+   "role": "the builder's own counts, bounds, the fit held from R005, planes, seams, tufts, carpet patches and thickness, and paint coverage",
+   "bytes": 1072,
+   "sha256": "28601976fe1d4f4637ddf0bbf798ae405cb8551567dd18a599d3ebdc4ae90854"
+  },
+  {
+   "part": "manifest_r006.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit, target bounds",
+   "bytes": 216,
+   "sha256": "6cfec933e2cb6737b2ff16ba411943ca15236d2ebb0b97bcb585bc5d35859168"
+  },
+  {
+   "part": "verify_r006.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1500,
+   "sha256": "5c1d6a74be3c46b5e72d7bcead9ee69d6f3c4362fa8058e8343b4c99b3cbe671"
+  },
+  {
+   "part": "check_r006.json",
+   "role": "check_r006.py report from the GLB files of R006 and R005: parts, budget, envelope against R005, the stone preserved from R005 (triangles, positions and normals), materials and embedded textures, UVs, normals and tangents, no light direction in the stone albedo, grounded foot; and the moss and stone measures of both, reported",
+   "bytes": 6628,
+   "sha256": "92457a7334751e12de83882fe315363df35ec901b1612d4b56789c0326ccfe54"
+  },
+  {
+   "part": "coverage_r006.json",
+   "role": "r006_coverage.py report: projected stone and moss pixels of R005 and R006 in the native, composition and reverse views at 112.5 and 300 px per metre, moss share overall and in the top 40 % of the height",
+   "bytes": 2473,
+   "sha256": "a4af28d866ea1ebdccd05ab1061fe99700c282e773351974c89e2dcc92e38bd3"
+  },
+  {
+   "part": "reproducibility_r006.json",
+   "role": "a second build from the script into an empty folder: the same GLB byte for byte",
+   "bytes": 978,
+   "sha256": "8c405b6884aa940eae18045398248871d88b3e3e0d35e3425ba10cd2bfc78114"
+  },
+  {
+   "part": "rock_r006_material_manifest.json",
+   "role": "materials, images, paint colours and the changes from R005 (r006_material_manifest.py)",
+   "bytes": 4724,
+   "sha256": "47bd462d51f60fbaea4afcdf91a7317f1aba6b256fa5a635dc96afd2c2a5ec3d"
+  },
+  {
+   "part": "R006_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, issues, provenance, next action",
+   "bytes": 18684,
+   "sha256": "9c7d80b3c129f53cc5068e507a95b6696bd1d8e110dda4800e87eeef6fb19318"
+  },
+  {
+   "part": "r006_sheet_views.png",
+   "role": "the comparison sheet: the reference's boulder beside R005 and R006 close up, the play-size row at 112.5 px per metre with the reference scaled to it, the same at three times, the coverage ID maps with their moss shares, and the pairs in the native, composition, reverse, side and low views",
+   "bytes": 3248600,
+   "sha256": "91add33e8a3979c2d880be551ed53c13f1ebddec7af7ec1427934acf8f1c19aa"
+  },
+  {
+   "part": "r006_sheet_close.png",
+   "role": "R005 and R006 close up in clay, colour and warm light, front and back",
+   "bytes": 992014,
+   "sha256": "b3797c625519dd878f9ac2ec6bea818d698ea3fd4dfb72a332660bd80249ff93"
+  },
+  {
+   "part": "renders/r006_frame_layout.json",
+   "role": "scale, size and each rock's pivot pixel in every frame of render_rock_r006.py, the samples and the GLBs' hashes",
+   "bytes": 9145,
+   "sha256": "6535da228a1e8bf56e35dc1092361ece3590bfb47211b6aa08d9677160d161eb"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: R005 and R006 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 530197,
+   "sha256": "2c431ac114abffd8d2e10b5d0115126d6792c2eb4661d4676b0e6a704eb3f62c"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 338678,
+   "sha256": "48977545d7e91cada799f2c64e622a1ae1d45898339a8f70bfab7cb3f9ddd518"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour",
+   "bytes": 529042,
+   "sha256": "2818991c1c0537a09588d390f93b65880c0f74ca8306e31c8c76814364e35822"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 336776,
+   "sha256": "5376d2d08fe81513901e94a7ad9abadd3a17bb175f3192b33337c1d36783d797"
+  },
+  {
+   "part": "renders/play_color_native.png",
+   "role": "R005 and R006 at play size, 112.5 px per metre, native projection, colour, with a 2 m ruler",
+   "bytes": 142318,
+   "sha256": "46f35b62fc0fdbb0e6b37ec663d64db1f72becbfd5c89ae223ca435914920b83"
+  },
+  {
+   "part": "renders/play_color_comp.png",
+   "role": "the same in the composition view",
+   "bytes": 142598,
+   "sha256": "cc87b1cf6693be6d3bb7ac6f73116edea092eba846b5c9510b90b03565c94cd6"
+  },
+  {
+   "part": "renders/r006_color_close.png",
+   "role": "R006 alone at 600 px per metre, composition view, colour",
+   "bytes": 493464,
+   "sha256": "5f9cd5549355572fe28365c63cabd70dbac42caef971f71c95edc664bdb982bd"
+  },
+  {
+   "part": "coverage/r005_native.png",
+   "role": "ID map of R005 in the native view at 300 px per metre: stone red, moss green",
+   "bytes": 245291,
+   "sha256": "7e0224f31cc44a13ed9efdd122b26d66335f02dc175ee3fc326505881bf370a0"
+  },
+  {
+   "part": "coverage/r005_native_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 36334,
+   "sha256": "9beb2dc9d3a4ff4604ba15213cb8c0414fdbec37c5c3586a27a86847604f8d55"
+  },
+  {
+   "part": "coverage/r005_comp.png",
+   "role": "ID map of R005 in the composition view at 300 px per metre: stone red, moss green",
+   "bytes": 245996,
+   "sha256": "dc04601fccf69440466d6f28c380caea6094bcb22467f4eef8d18f7ea06bffdd"
+  },
+  {
+   "part": "coverage/r005_comp_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 36529,
+   "sha256": "f87e49a0b0103b5d5f50960087fef6709f388dcd88247396d75f2a7802a8a2c1"
+  },
+  {
+   "part": "coverage/r005_reverse.png",
+   "role": "ID map of R005 in the reverse view at 300 px per metre: stone red, moss green",
+   "bytes": 243376,
+   "sha256": "140479d67f19cf641f114fd48fab50c99ecff2e19ad854e56b340742247f8a6c"
+  },
+  {
+   "part": "coverage/r005_reverse_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 35932,
+   "sha256": "b9d636c3862aa742468a702d49e0e6b213b4d8308a42599cd3e102dbde100f90"
+  },
+  {
+   "part": "coverage/r006_native.png",
+   "role": "ID map of R006 in the native view at 300 px per metre: stone red, moss green",
+   "bytes": 245292,
+   "sha256": "d147139c653bd5ac0654f24bf2505ad5261dba4830b1cf2be17d637518a6712e"
+  },
+  {
+   "part": "coverage/r006_native_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 36221,
+   "sha256": "f716dedb033a344b2b02955885a4b43619fd8642bb6db94ea54a56ae3638f7ae"
+  },
+  {
+   "part": "coverage/r006_comp.png",
+   "role": "ID map of R006 in the composition view at 300 px per metre: stone red, moss green",
+   "bytes": 245257,
+   "sha256": "e71178905993cac8f7b648f386f44e5d18a3ca94bb66e087d7f9df6eb3d9334d"
+  },
+  {
+   "part": "coverage/r006_comp_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 36327,
+   "sha256": "bdfd61d361d3d08a9a9fe93d2aa629c65e7d1bab862c6c1bd84019c52fca3d86"
+  },
+  {
+   "part": "coverage/r006_reverse.png",
+   "role": "ID map of R006 in the reverse view at 300 px per metre: stone red, moss green",
+   "bytes": 242797,
+   "sha256": "e67a3ba6ef9bde5811aacf991621ff4f7a506681e046a83625dfd004b0c7baed"
+  },
+  {
+   "part": "coverage/r006_reverse_112.png",
+   "role": "the same at 112.5 px per metre",
+   "bytes": 36018,
+   "sha256": "fbc94b4383859558c8d2494530d943037550f88456e52b9c9962a76a652c254d"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_rock_r006.py",
+   "role": "builder: field, mesh, decimation, UVs, bakes and paint; writes the .blend and the build info",
+   "sha256": "d37ae6b4fb7ecae50d813e2ac78ed534efd43600a058b92e50288f3b8271a905"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_r006.py",
+   "role": "R006's own check from the GLB files (self-contained: Python, numpy, PIL)",
+   "sha256": "a7f087bfb768cca14ac0c734422ae42ac9c00605ecf646b0f9e0574f7d84a319"
+  },
+  {
+   "script": "r006_material_manifest.py",
+   "role": "the material manifest",
+   "sha256": "fd00da7f275a4b4824ed26515bd6e34bc69e7c4cd5a2a831fd16909ee53764ec"
+  },
+  {
+   "script": "r006_coverage.py",
+   "role": "projected coverage by part and the ID maps",
+   "sha256": "8a3f5f4d4c2d4e58b396c87e620d038ba7598e96f2d7330d068d8346afaef14f"
+  },
+  {
+   "script": "render_rock_r006.py",
+   "role": "all frames",
+   "sha256": "8b1e72bbd33a8a4eb265871a8320aea43ebfe5daef968071fe2d581aabd106d6"
+  },
+  {
+   "script": "r006_sheet.py",
+   "role": "the two sheets",
+   "sha256": "2f4b628cb7ae1974fd680de56a7876e2f6489cdbbd9b849603ed104f9d80573f"
+  },
+  {
+   "script": "r006_manifest.py",
+   "role": "this script",
+   "sha256": "d69e353b924dede9349be033b32df4fbf6e72b59cedc0b919788bc171307bcb4"
+  }
+ ]
+}

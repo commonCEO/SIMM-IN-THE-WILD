@@ -1,0 +1,122 @@
+{
+ "engine": "Blender Cycles, emission ID colours, 1 sample per pixel, box filter",
+ "scales": {
+  "views": {
+   "px_per_m": 300.0,
+   "size_px": [
+    1000,
+    600
+   ]
+  },
+  "views_112_5": {
+   "px_per_m": 112.5,
+   "size_px": [
+    375,
+    225
+   ]
+  }
+ },
+ "top_band": "top 40 % of the rock's projected height",
+ "rocks": {
+  "r005": {
+   "glb": "rock_r005.glb",
+   "glb_sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb",
+   "views": {
+    "native": {
+     "stone_px": 14086,
+     "moss_px": 32571,
+     "moss_share": 0.6981,
+     "moss_share_top40": 0.9225,
+     "height_px": 232
+    },
+    "comp": {
+     "stone_px": 14496,
+     "moss_px": 32271,
+     "moss_share": 0.69,
+     "moss_share_top40": 0.9172,
+     "height_px": 227
+    },
+    "reverse": {
+     "stone_px": 11903,
+     "moss_px": 32258,
+     "moss_share": 0.7305,
+     "moss_share_top40": 0.9741,
+     "height_px": 214
+    }
+   },
+   "views_112_5": {
+    "native": {
+     "stone_px": 1989,
+     "moss_px": 4575,
+     "moss_share": 0.697,
+     "moss_share_top40": 0.9246,
+     "height_px": 87
+    },
+    "comp": {
+     "stone_px": 2046,
+     "moss_px": 4534,
+     "moss_share": 0.6891,
+     "moss_share_top40": 0.917,
+     "height_px": 85
+    },
+    "reverse": {
+     "stone_px": 1686,
+     "moss_px": 4530,
+     "moss_share": 0.7288,
+     "moss_share_top40": 0.9709,
+     "height_px": 80
+    }
+   }
+  },
+  "r006": {
+   "glb": "rock_r006.glb",
+   "glb_sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+   "views": {
+    "native": {
+     "stone_px": 20715,
+     "moss_px": 24909,
+     "moss_share": 0.546,
+     "moss_share_top40": 0.8608,
+     "height_px": 233
+    },
+    "comp": {
+     "stone_px": 22184,
+     "moss_px": 23498,
+     "moss_share": 0.5144,
+     "moss_share_top40": 0.8857,
+     "height_px": 229
+    },
+    "reverse": {
+     "stone_px": 19657,
+     "moss_px": 24318,
+     "moss_share": 0.553,
+     "moss_share_top40": 0.9283,
+     "height_px": 215
+    }
+   },
+   "views_112_5": {
+    "native": {
+     "stone_px": 2917,
+     "moss_px": 3499,
+     "moss_share": 0.5454,
+     "moss_share_top40": 0.859,
+     "height_px": 87
+    },
+    "comp": {
+     "stone_px": 3112,
+     "moss_px": 3313,
+     "moss_share": 0.5156,
+     "moss_share_top40": 0.8903,
+     "height_px": 86
+    },
+    "reverse": {
+     "stone_px": 2774,
+     "moss_px": 3420,
+     "moss_share": 0.5521,
+     "moss_share_top40": 0.9307,
+     "height_px": 81
+    }
+   }
+  }
+ }
+}

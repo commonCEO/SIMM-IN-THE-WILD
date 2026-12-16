@@ -1,0 +1,14 @@
+{
+ "root": "ENV006_Rock_R006",
+ "parts": {
+  "ENV006_Rock_R006_Stone": "rock_stone",
+  "ENV006_Rock_R006_Moss": "rock_moss"
+ },
+ "max_tris": 32000,
+ "target_bounds_m": [
+  1.0,
+  0.51,
+  0.85
+ ],
+ "metallic_ok": []
+}

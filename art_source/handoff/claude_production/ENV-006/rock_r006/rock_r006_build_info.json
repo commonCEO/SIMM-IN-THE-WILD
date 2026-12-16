@@ -1,0 +1,73 @@
+{
+ "version": "R006",
+ "seed": 11,
+ "parts": {
+  "ENV006_Rock_R006_Stone": {
+   "tris": 10978,
+   "materials": [
+    "rock_stone"
+   ]
+  },
+  "ENV006_Rock_R006_Moss": {
+   "tris": 13000,
+   "materials": [
+    "rock_moss"
+   ]
+  }
+ },
+ "total_tris": 23978,
+ "bounds_blender": {
+  "min": [
+   -0.5009,
+   -0.4251,
+   0.0
+  ],
+  "max": [
+   0.5,
+   0.4251,
+   0.5018
+  ],
+  "size": [
+   1.0009,
+   0.8502,
+   0.5018
+  ]
+ },
+ "guide_m": {
+  "width": 1.0,
+  "depth": 0.85,
+  "height": 0.51
+ },
+ "fit_scale_xyz": [
+  0.8314,
+  0.8383,
+  0.8471
+ ],
+ "field_grid_step_m": 0.005,
+ "paint_atlas_px": 2048,
+ "paint_coverage": 0.5292,
+ "uv_overlap_px_1024": 43,
+ "flat_uv_faces": {
+  "ENV006_Rock_R006_Stone": 0,
+  "ENV006_Rock_R006_Moss": 0
+ },
+ "stone_planes": 13,
+ "planes_looking_up": 5,
+ "seams": 6,
+ "seam_segments": 78,
+ "moss_tufts": 14,
+ "carpet_patches": 27,
+ "carpet_thickness_m_before_fit": {
+  "edge": 0.002,
+  "sides": 0.013,
+  "top": 0.04
+ },
+ "fit_held_from_r005": true,
+ "fit_own_would_be": [
+  0.8306,
+  0.8381,
+  0.8611
+ ],
+ "seam_moss_patches": 21,
+ "pebbles": 3
+}

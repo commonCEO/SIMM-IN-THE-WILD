@@ -1,0 +1,16 @@
+{
+ "glb_sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+ "second_build_glb_sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+ "identical": true,
+ "builder_export_sha256": [
+  "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+  "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942"
+ ],
+ "reexport_sha256": [
+  "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+  "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942"
+ ],
+ "build_info_identical": true,
+ "build_info_sha256": "28601976fe1d4f4637ddf0bbf798ae405cb8551567dd18a599d3ebdc4ae90854",
+ "method": "two builds of ../scripts/build_rock_r006.py with blender -t 1 into empty folders, run side by side on 15 and 16 Dec 2026 from 23:58 to 00:16 UTC, each followed by the one-thread re-export with ../../ENV-004/scripts/export_glb.py; the builder's own export and the re-export are the same file in both builds"
+}

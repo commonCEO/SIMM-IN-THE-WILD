@@ -1,0 +1,328 @@
+{
+ "result": "PASS",
+ "fails": [],
+ "glb_sha256": "d087eecbc96b9a80ff3cd510b1923b3cd180affbcdfd96c305348fedb9e42942",
+ "r005_glb_sha256": "a587aa77e7cc1872446b3413d1387f401a5d6ee8e538691321109199368ccefb",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "root": "ENV006_Rock_R006",
+    "children": [
+     "ENV006_Rock_R006_Moss",
+     "ENV006_Rock_R006_Stone"
+    ],
+    "materials": {
+     "ENV006_Rock_R006_Moss": "rock_moss",
+     "ENV006_Rock_R006_Stone": "rock_stone"
+    },
+    "identity_transforms": true
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "ENV006_Rock_R006_Moss": 13000,
+     "ENV006_Rock_R006_Stone": 10978
+    },
+    "total": 23978,
+    "r005_triangles": {
+     "ENV006_Rock_R005_Moss": 12986,
+     "ENV006_Rock_R005_Stone": 10978
+    },
+    "r005_total": 23964
+   }
+  },
+  "envelope": {
+   "pass": true,
+   "detail": {
+    "godot_min": [
+     -0.5008999705314636,
+     0.0,
+     -0.4250999987125397
+    ],
+    "godot_max": [
+     0.5,
+     0.501800000667572,
+     0.4250999987125397
+    ],
+    "size": [
+     1.0009000301361084,
+     0.501800000667572,
+     0.8501999974250793
+    ],
+    "r005_min": [
+     -0.5,
+     0.0,
+     -0.4253000020980835
+    ],
+    "r005_max": [
+     0.5,
+     0.5102999806404114,
+     0.4250999987125397
+    ],
+    "r005_size": [
+     1.0,
+     0.5102999806404114,
+     0.8504999876022339
+    ]
+   }
+  },
+  "stone_preserved": {
+   "pass": true,
+   "detail": {
+    "r006_triangles": 10978,
+    "r005_triangles": 10978,
+    "same_triangle_set": true,
+    "same_positions": true,
+    "position_normal_pairs": [
+     5984,
+     5984
+    ],
+    "max_normal_difference_thousandths": 0,
+    "r006_stone_min": [
+     -0.42480000853538513,
+     0.0,
+     -0.400299996137619
+    ],
+    "r006_stone_max": [
+     0.5,
+     0.462799996137619,
+     0.4250999987125397
+    ],
+    "r005_stone_min": [
+     -0.42480000853538513,
+     0.0,
+     -0.400299996137619
+    ],
+    "r005_stone_max": [
+     0.5,
+     0.462799996137619,
+     0.4250999987125397
+    ]
+   }
+  },
+  "material": {
+   "pass": true,
+   "detail": {
+    "rock_stone": {
+     "alphaMode": "OPAQUE",
+     "metallic": 0,
+     "roughness": 0.8799999952316284,
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "textures": true,
+     "albedo": {
+      "mime": "image/png",
+      "mode": "RGB",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal": {
+      "mime": "image/png",
+      "size": [
+       2048,
+       2048
+      ],
+      "mean_blue": 0.9982
+     }
+    },
+    "rock_moss": {
+     "alphaMode": "OPAQUE",
+     "metallic": 0,
+     "roughness": 0.9700000286102295,
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "textures": true,
+     "albedo": {
+      "mime": "image/png",
+      "mode": "RGB",
+      "size": [
+       2048,
+       2048
+      ]
+     },
+     "normal": {
+      "mime": "image/png",
+      "size": [
+       2048,
+       2048
+      ],
+      "mean_blue": 0.9982
+     }
+    }
+   }
+  },
+  "uvs": {
+   "pass": true,
+   "detail": {
+    "ENV006_Rock_R006_Moss": {
+     "uv_in_unit_square": true,
+     "finite": true,
+     "normal_len_err": 7.8e-05,
+     "tangent_len_err": 0.0
+    },
+    "ENV006_Rock_R006_Stone": {
+     "uv_in_unit_square": true,
+     "finite": true,
+     "normal_len_err": 7.4e-05,
+     "tangent_len_err": 0.0
+    },
+    "uv_overlap_px_1024_from_build": 43
+   }
+  },
+  "no_light_direction": {
+   "pass": true,
+   "detail": {
+    "r006_exposed": {
+     "+X": 0.5867,
+     "-X": 0.5541,
+     "+Z": 0.5947,
+     "-Z": 0.5643
+    },
+    "r006_ratio_exposed": 1.0733,
+    "r006_under_moss": {
+     "+X": 0.4635,
+     "-X": 0.4419,
+     "+Z": 0.4597,
+     "-Z": 0.4745
+    },
+    "r006_ratio_under_moss": 1.0738,
+    "r006_all_stone_reported": {
+     "+X": 0.577,
+     "-X": 0.4919,
+     "+Z": 0.5384,
+     "-Z": 0.5324
+    },
+    "r006_ratio_all_stone_reported": 1.173,
+    "r005_ratio_exposed": 1.1158,
+    "r005_ratio_under_moss": 1.0716,
+    "r005_ratio_all_stone": 1.0712
+   }
+  },
+  "grounded": {
+   "pass": true,
+   "detail": {
+    "r006_bins_touching": 72,
+    "r005_bins_touching": 72
+   }
+  }
+ },
+ "reported": {
+  "r006": {
+   "moss_share_of_area": 0.3696,
+   "moss_share_of_area_looking_up": 0.3831,
+   "azimuth_bins_touching_ground": 72,
+   "moss_outermost_at_ground_share": 0.5139,
+   "stone_albedo_luminance_facing": {
+    "+X": 0.577,
+    "-X": 0.4919,
+    "+Z": 0.5384,
+    "-Z": 0.5324
+   },
+   "stone_albedo_luminance_ratio_sideways": 1.173,
+   "stone_share_of_area_under_moss": 0.4449,
+   "stone_albedo_luminance_facing_exposed": {
+    "+X": 0.5867,
+    "-X": 0.5541,
+    "+Z": 0.5947,
+    "-Z": 0.5643
+   },
+   "stone_albedo_luminance_ratio_sideways_exposed": 1.0733,
+   "stone_albedo_luminance_facing_under_moss": {
+    "+X": 0.4635,
+    "-X": 0.4419,
+    "+Z": 0.4597,
+    "-Z": 0.4745
+   },
+   "stone_albedo_luminance_ratio_sideways_under_moss": 1.0738,
+   "stone_albedo_by_area_exposed": {
+    "p5": "7C7F81",
+    "p25": "8A8782",
+    "p50": "979188",
+    "p75": "A7A298",
+    "p95": "B7B1A6"
+   },
+   "stone_albedo_luminance_up_vs_side": [
+    0.6143,
+    0.5335
+   ],
+   "stone_albedo_by_area": {
+    "p5": "6A6661",
+    "p25": "7D7F81",
+    "p50": "928A80",
+    "p75": "A19C92",
+    "p95": "B2ADA5"
+   },
+   "moss_albedo_by_area": {
+    "p5": "5A6321",
+    "p25": "6C7328",
+    "p50": "7F8630",
+    "p75": "939938",
+    "p95": "A6AC41"
+   }
+  },
+  "r005": {
+   "moss_share_of_area": 0.4521,
+   "moss_share_of_area_looking_up": 0.476,
+   "azimuth_bins_touching_ground": 72,
+   "moss_outermost_at_ground_share": 0.5556,
+   "stone_albedo_luminance_facing": {
+    "+X": 0.5168,
+    "-X": 0.4942,
+    "+Z": 0.5294,
+    "-Z": 0.5014
+   },
+   "stone_albedo_luminance_ratio_sideways": 1.0712,
+   "stone_share_of_area_under_moss": 0.6116,
+   "stone_albedo_luminance_facing_exposed": {
+    "+X": 0.563,
+    "-X": 0.5632,
+    "+Z": 0.6157,
+    "-Z": 0.5518
+   },
+   "stone_albedo_luminance_ratio_sideways_exposed": 1.1158,
+   "stone_albedo_luminance_facing_under_moss": {
+    "+X": 0.47,
+    "-X": 0.4386,
+    "+Z": 0.4601,
+    "-Z": 0.4685
+   },
+   "stone_albedo_luminance_ratio_sideways_under_moss": 1.0716,
+   "stone_albedo_by_area_exposed": {
+    "p5": "7C7F82",
+    "p25": "8D8780",
+    "p50": "978F84",
+    "p75": "A7A299",
+    "p95": "B7B0A4"
+   },
+   "stone_albedo_luminance_up_vs_side": [
+    0.5972,
+    0.5114
+   ],
+   "stone_albedo_by_area": {
+    "p5": "696560",
+    "p25": "747472",
+    "p50": "898783",
+    "p75": "98948D",
+    "p95": "B0ABA3"
+   },
+   "moss_albedo_by_area": {
+    "p5": "4F591D",
+    "p25": "636C25",
+    "p50": "7D852F",
+    "p75": "939939",
+    "p95": "A7AD41"
+   }
+  }
+ }
+}
