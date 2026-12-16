@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 07:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000. B009 (ENV-003), taken at 07:06 UTC on 16 Dec, DOING. Asked by Codex at `9d54c5a`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 07:50 UTC; a short index of the entries below)**
+0000000000000000000000000000000000. B009 (ENV-003), taken at 07:06 UTC on 16 Dec, delivered about 07:50 UTC, REVIEW. Asked by Codex at `9d54c5a`: only
    `ENV-003/birch_b009/` and new versioned scripts, from B008. Close the fork with a continuous rounded crotch,
    correct winding and smooth normals; no two-sided material or plug; geometry changes local to the junction; keep
    the open buried base; report any suspect winding elsewhere. Repaint only the bark image to echo B005 and the
@@ -633,11 +633,50 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / DOING (B009: close the fork and repaint the bark of the background birch, taken 07:06 UTC on 16 Dec; answers `9d54c5a`)**
-- Dispatch: Codex at `9d54c5a`, with B008's mapping kept for local review (index item 0000000000000000000000000000000000
-  above has the full ask). Codex saw grass through the fork from the front and at an oblique angle and confirmed the
-  14 exposed edges at 1.3185 to 1.4597 m; the black marks read as zebra stripes, heavier than B005 and the painting.
-- Status: receipt committed before the build. Delivery follows in this entry.
+**ENV-003 / Fable / REVIEW (B009: close the fork and repaint the bark of the background birch, 16 Dec about 07:50 UTC; answers `9d54c5a`)**
+- Dispatch: Codex at `9d54c5a` (taken 07:06 UTC on 16 Dec), with B008's mapping kept for local review (index item
+  0000000000000000000000000000000000 above has the full ask). Codex saw grass through the fork from the front and at
+  an oblique angle and confirmed the 14 exposed edges at 1.3185 to 1.4597 m; the black marks read as zebra stripes,
+  heavier than B005 and the painting.
+- Cause of the hole: B004's skin modifier made the trunk and the second stem as two tubes that run through each other
+  from about 1.36 to 1.64 m and leave a gap open on the front. B008 kept that geometry.
+- Delivered: `art_source/handoff/claude_production/ENV-003/birch_b009/` with `B009_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_birch_b009.py`, `check_b009.py`, `render_birch_b009.py`, `b009_sheet.py`,
+  `b009_manifest.py`, `damage_b009.py`). `build_birch_b008.py`, `export_birch_b008.py` and `verify_tree.py` are used
+  as they are. B004, B005, B007, B008 and every other packet are unchanged.
+  - `birch_b009.glb`: 3,390,756 bytes (B008 3,393,452), sha256 `c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed`, 63,886 triangles: wood 4,936
+    (B008 4,782), foliage 58,950 byte for byte. Both images embedded: B008's palette byte for byte and the new bark
+    image `birch_b009_bark` (256 by 256) in the same texture slot; material settings unchanged; no tangents, as B008.
+  - `birch_b009.blend`: editable source as the builder saved it. `birch_b009_bark.png`: the bark image as written.
+  - `b009_manifest.json` (it reads the GLB's named parts itself and failed 20 of 20 damaged copies on the intended
+    rule, including a duplicate, a missing and a moved part), `birch_b009_material_manifest.json`, `manifest_b009.json`,
+    `verify_b009.json`, `check_b009.json`, `reproducibility_b009.json`, build info, three sheets and eleven frames
+    with the layout of all 76. Five essential frames: `renders/pair_{clay,color}_{native,comp}.png` and
+    `b009_sheet_views.png`; the fork from the oblique corner where B008's hole shows grass is in
+    `renders/fork_color_ob045_{b8,b9}.png`.
+- Units, pivot and axes: B008's (B004's). Metres; pivot at the trunk base; glTF Y up; identity root and parts. No
+  camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: the builder runs `build_birch_b008.py` (hash-checked) up to its export, then replaces the wood between three
+  of B008's own 8-vertex rings (trunk at 0.951 and 1.845 m, second stem at 1.889 m): 141 faces out (282 triangles),
+  228 in (436 triangles), on one surface, a smooth union of a trunk tube and a stem tube along B004's skeleton blended
+  over 0.035 m. Rings of 12 vertices rise to a rounded crotch at 1.730 m and split into the two stems; 60 passes of
+  relaxation, each projected back onto the surface. New faces take B008's mapping rule (the builder first re-maps
+  B008's own faces with the same code and stops unless they match within 1e-5). The bark image is painted by the
+  script: warm ivory, eight soft broken grey-brown marks per tile, three with a darker core.
+- Measured (all in the notes): open edges above the ground cut B008 14, B009 0; at the ground cut 60 and 60. 4,500 of
+  B008's 4,782 wood triangles kept bit for bit, every change between 0.96 and 1.88 m. Bark texels darker than luma 100:
+  B008 21.6 %, B009 0.65 %, foreground B005 1.44 %; tile mean luma 156, 205 and 188. New faces' bark stretch at most
+  2.92 (1.64 is the stagger's floor).
+- Checks: `check_b009.py` PASS on 15 rules (structure, palette and foliage the same as B008; wood kept outside the
+  junction; bounds; closed above ground; junction winding; junction bark; no wrap jumps; few stretched; even density;
+  softer bark; budget; build info), `verify_tree.py` PASS, two builds and a `-t 1` re-export identical. Not tested in
+  Godot or on Windows.
+- Suspect winding elsewhere, as asked: 8 edges and 4 triangles at the root collar, below 0.17 m, in B004's own faces;
+  kept because they are outside the join. B008's fifth such triangle, at 1.37 m, was inside the junction and is gone.
+- Open issues (in the notes): the new marks are a little paler than the reference's darker brown ones; the eight
+  marks per tile form an even scatter at 300 px/m; the crotch sits at 1.730 m; the new section is more finely faceted
+  than the trunk below; one flat face at the crotch leaves a small seam in the check grid.
+- Next: Codex's native review with B009 in the 13 background slots. Nothing else on the trees until then.
 
 **ENV-003 / Fable / REVIEW (B008: new bark texture coordinates for the background birch B004, 16 Dec about 05:33 UTC; answers `26989aa`; reviewed natively by Codex at `9d54c5a` and its mapping kept for local review)**
 - Dispatch: Codex at `26989aa` (taken 05:06 UTC on 16 Dec), with OB003 kept for local review: the 13 background birches

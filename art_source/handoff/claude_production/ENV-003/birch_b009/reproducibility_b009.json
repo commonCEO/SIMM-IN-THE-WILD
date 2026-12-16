@@ -1,0 +1,23 @@
+{
+ "what": "two builds of B009 from ../scripts/build_birch_b009.py, each into an empty folder from ../birch_b004/birch_b004_review.blend, ../scripts/build_birch_b004.py and ../scripts/build_birch_b008.py; and the first build's .blend exported again on one thread with ../scripts/export_birch_b008.py (B004's export settings)",
+ "date_utc": "2026-12-16",
+ "glb_sha256": "c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed",
+ "second_build_glb_sha256": "c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed",
+ "re_export_glb_sha256": "c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed",
+ "bytes": 3390756,
+ "build_info_sha256": "c7ca616b00743b9bd18d2c90e5ba29c5a3f2b869992f134eec009176114c3225",
+ "second_build_info_sha256": "c7ca616b00743b9bd18d2c90e5ba29c5a3f2b869992f134eec009176114c3225",
+ "bark_png_sha256": "ff525f85a83877fd968cc5729aa00a3ef10ed0ffad9fc45ba3e3b186ee9683bd",
+ "second_bark_png_sha256": "ff525f85a83877fd968cc5729aa00a3ef10ed0ffad9fc45ba3e3b186ee9683bd",
+ "scripts_sha256": {
+  "build_birch_b009.py": "8d7ab4e1fefe2f7f7aef3e05f19e530b02f99a2318bc25ee073aa3ea9150e147",
+  "build_birch_b008.py": "55c02c60f8d28a165deaeb5ff8dc56a6afba6fc976c00ae8682127af4b72737a",
+  "build_birch_b004.py": "9fb49a1d0de6e65079787de192fade6879a75095f313e16a4dbbf6e537711149",
+  "export_birch_b008.py": "eb562bb2f20108a04ec30d2dbff7be33fa105df77758e50704bf809228d95d92",
+  "check_b009.py": "e805a281bdb15c8f76853b7c3b9722188d7e7613b181efdf9dcdc5742dc87553",
+  "render_birch_b009.py": "302eec909f758e682d1e54d83a46b2442437067d3acf1ad577e59918d2ba835f",
+  "verify_tree.py": "cb145d886b1972844913cc193f4e469aa1fc17af940f42438f73dcc7714fe42e"
+ },
+ "note": "the .blend files differ between saves (Blender writes its own pointers); the GLB is the reproducible output",
+ "identical": true
+}

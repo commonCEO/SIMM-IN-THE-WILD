@@ -1,0 +1,204 @@
+{
+ "packet": "ENV-003 birch B009",
+ "glb_sha256": "c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed",
+ "b008_glb_sha256": "739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01",
+ "parts": [
+  {
+   "part": "birch_b009.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 3390756,
+   "sha256": "c5b45469b96273a6821e6582e39eaca7430a97c88802761f3323c01924e30fed"
+  },
+  {
+   "part": "birch_b009.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1781784,
+   "sha256": "cfdb3ee85d5c4a68229706767cf6f6d0ef64d6d666d90f9bb15c512c667591c5"
+  },
+  {
+   "part": "birch_b009_bark.png",
+   "role": "the new bark image as the builder wrote it (the same bytes are embedded in the GLB)",
+   "bytes": 32978,
+   "sha256": "ff525f85a83877fd968cc5729aa00a3ef10ed0ffad9fc45ba3e3b186ee9683bd"
+  },
+  {
+   "part": "birch_b009_build_info.json",
+   "role": "the builder's own counts, the junction's rings, crotch, relaxation and checks, and the bark image's colours and marks",
+   "bytes": 3480,
+   "sha256": "c7ca616b00743b9bd18d2c90e5ba29c5a3f2b869992f134eec009176114c3225"
+  },
+  {
+   "part": "manifest_b009.json",
+   "role": "input of verify_tree.py: root, parts, materials, triangle limit, target bounds",
+   "bytes": 205,
+   "sha256": "7e3a4abc54632eb8ae14377b5bc7231695b75d3d5bdf9577d79fd38049abb488"
+  },
+  {
+   "part": "verify_b009.json",
+   "role": "verify_tree.py report on the re-imported GLB",
+   "bytes": 1146,
+   "sha256": "ed3c1ebb255e3d82d48fcd0ed602c9d385e50579fe3832543515c20b422900a3"
+  },
+  {
+   "part": "check_b009.json",
+   "role": "check_b009.py report on B009, B008 and the foreground B005 read raw: what stayed B008's, the closed fork, winding, the bark mapping by height band, and the three bark images",
+   "bytes": 15324,
+   "sha256": "4f82e71f77c335d0bf04e2c1ad2d5f6d51053cf7a397cf0200024289e691cdfc"
+  },
+  {
+   "part": "reproducibility_b009.json",
+   "role": "a second build into an empty folder and a one-thread re-export: the same GLB, build info and bark image byte for byte",
+   "bytes": 1821,
+   "sha256": "f9fde7bcb8ff3c5b945a799e8fa7fb1209cbade8ba6b748729f485e5f8d4073e"
+  },
+  {
+   "part": "B009_NOTES.md",
+   "role": "notes: what was asked, what changed, measurements, checks, open points",
+   "bytes": 14765,
+   "sha256": "260a772938eca9fac21c0659286ca4387b72658db9c5cb741aa54191718d100a"
+  },
+  {
+   "part": "b009_sheet_views.png",
+   "role": "the comparison sheet: the painted birches beside B008 and B009 in the native, composition, reverse and low views at 112.5 px per metre",
+   "bytes": 9149505,
+   "sha256": "96b63f507d7448fd1ac21bc33d2866e5c55358636f5e7ea302e019b5b342240a"
+  },
+  {
+   "part": "b009_sheet_fork.png",
+   "role": "the fork of B008 and B009 at 300 px per metre from five sides and the four oblique corners against the grass, clay from three, and the check grid",
+   "bytes": 3812252,
+   "sha256": "9ccca73511382cc2c197aeef38525034164633a0a0eaa1f2aff5621c42220e81"
+  },
+  {
+   "part": "b009_sheet_bark.png",
+   "role": "the bark images of B008, B009 and B005 alone and tiled, the lower 1.6 m from six sides, the root collar from the four oblique corners, the limbs and all the wood",
+   "bytes": 3999067,
+   "sha256": "3d39396b7d99b82def16e2e6930af813f1bde750f7e613d414a5ac2a48136d94"
+  },
+  {
+   "part": "renders/b009_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and foliage box in each of the 76 frames, the samples and the GLBs' hashes",
+   "bytes": 31509,
+   "sha256": "4910644bb6e6a2bfa6cce9a5d7a659f94d011eb76c36a0bfadc06ce5611dd75c"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: B008 and B009 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 948498,
+   "sha256": "ca7339d40ed6e91e755e2eb42c67f4c734ad60b180a7c2ca8f7c83db6a700ba0"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 934994,
+   "sha256": "d55400072d5288231d70aaf30c0863158261eff5fea1fc30407b48568827505e"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour, neutral light",
+   "bytes": 949275,
+   "sha256": "0308e9e994f242b2ce806dcf51ced2724bf4f35b7e4a78c2915e4fed2a08da0e"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 936329,
+   "sha256": "43b55e10457c8ed00794117ad861668f23c17645e3b714ccc18af38c245440f2"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "native projection, colour, approximate warm light",
+   "bytes": 942502,
+   "sha256": "8fc8430b53c04a54e4a9987ccf80f0b92dbddc7a5e9a086f50533160ef9fe6b9"
+  },
+  {
+   "part": "renders/fork_color_ob045_b8.png",
+   "role": "B008's fork, foliage hidden, 300 px per metre, oblique 20 degrees down from yaw 45: the hole shows grass",
+   "bytes": 499478,
+   "sha256": "61c5e7d0063fb87d5a1bb20866af5951ced5b49f3b66b9050a6aae2a8999cb0d"
+  },
+  {
+   "part": "renders/fork_color_ob045_b9.png",
+   "role": "B009's fork, the same",
+   "bytes": 488558,
+   "sha256": "926c038bc8bd61cd8659508ad2bc2f8232c4cfe9a11529b7207140b202b87e42"
+  },
+  {
+   "part": "renders/fork_clay_ob045_b9.png",
+   "role": "B009's fork, the same in clay",
+   "bytes": 472109,
+   "sha256": "9ed92f9e728e58bd451f777aba8cba7ef42d445f8db42519b07f1a6dd60179b5"
+  },
+  {
+   "part": "renders/fork_color_native_b9.png",
+   "role": "B009's fork from the native direction",
+   "bytes": 504866,
+   "sha256": "5adc21958e2124d3c12018f6e878121559a2fb4996722a8cf4070d224c32aba8"
+  },
+  {
+   "part": "renders/root_color_ob045_b9.png",
+   "role": "B009's root collar, 300 px per metre, oblique from yaw 45",
+   "bytes": 473684,
+   "sha256": "a67bfce9002866fc478607ecebf3052c183842f92281b9874e6b9f744e3b37c5"
+  },
+  {
+   "part": "renders/close_warm_native_b9.png",
+   "role": "B009's lower 1.6 m, native direction, approximate warm light",
+   "bytes": 493658,
+   "sha256": "d73a856c1c261e10ca90deeda165643904232bbf6fb3f6978c11b6e062a652e3"
+  },
+  {
+   "part": "birch_b009_material_manifest.json",
+   "role": "materials, images, counts, bounds, the junction and the bark image (written by this script)",
+   "bytes": 21907,
+   "sha256": "e8864ec618083b2158a93337284ff7f06d37f186318e668c2526d370aa4e7cb7"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_birch_b009.py",
+   "role": "builder: runs build_birch_b008.py (hash-checked) up to its export, rebuilds the wood between three of its rings as one rounded surface, maps the new faces by B008's rule, paints the new bark image, writes the .blend, the GLB, the PNG and the build info",
+   "sha256": "8d7ab4e1fefe2f7f7aef3e05f19e530b02f99a2318bc25ee073aa3ea9150e147"
+  },
+  {
+   "script": "build_birch_b008.py",
+   "role": "B008's builder, run by the B009 builder up to its export (unchanged)",
+   "sha256": "55c02c60f8d28a165deaeb5ff8dc56a6afba6fc976c00ae8682127af4b72737a"
+  },
+  {
+   "script": "export_birch_b008.py",
+   "role": "one-thread GLB export of a saved .blend with B004's export settings (no tangents; unchanged)",
+   "sha256": "eb562bb2f20108a04ec30d2dbff7be33fa105df77758e50704bf809228d95d92"
+  },
+  {
+   "script": "verify_tree.py",
+   "role": "re-import verifier (unchanged, as B004 used it)",
+   "sha256": "cb145d886b1972844913cc193f4e469aa1fc17af940f42438f73dcc7714fe42e"
+  },
+  {
+   "script": "check_b009.py",
+   "role": "B009's own check (self-contained; shares no code with the builder)",
+   "sha256": "e805a281bdb15c8f76853b7c3b9722188d7e7613b181efdf9dcdc5742dc87553"
+  },
+  {
+   "script": "render_birch_b009.py",
+   "role": "all frames",
+   "sha256": "302eec909f758e682d1e54d83a46b2442437067d3acf1ad577e59918d2ba835f"
+  },
+  {
+   "script": "b009_sheet.py",
+   "role": "the three sheets",
+   "sha256": "bedb0f34e9e100b6362fbccd5208e029d49d56e0be1e51ac7dedef89fe81255d"
+  },
+  {
+   "script": "b009_manifest.py",
+   "role": "this script",
+   "sha256": "65d658eff22b9770789d340098f037dbcfe270687c25ec2f01d097cab77e9f68"
+  },
+  {
+   "script": "damage_b009.py",
+   "role": "damages copies of the packet and confirms that this script catches each case",
+   "sha256": "50f0ba3ed2e2c00ebaca0b5f20df934e5f9180cbc830666a5c01cc6f9456746b"
+  }
+ ]
+}
