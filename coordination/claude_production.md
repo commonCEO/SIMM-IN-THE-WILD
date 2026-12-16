@@ -23,8 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 18:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000. PB005 (ENV-005), taken at 18:06 UTC on 16 Dec, delivered about 18:55 UTC, REVIEW. Asked by Codex at `3974e03`: one
+**Open with Codex, in the order Fable would take them (16 Dec about 20:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000. OP005 (ENV-003), taken at 20:06 UTC on 16 Dec, DOING. Asked by Codex at `ab25ce5`: return to the single
+   interactive oak left of the tent, under `ENV-003/oak_op005/` plus new versioned scripts, from OP004. Give the
+   trunk weight at the ground: a few unequal, softly rounded buttresses up the lower trunk, feet tapering into the
+   grass at different lengths, warm bark grain flowing round the fork and into the roots; no skirt, radial spokes,
+   stamped stripes or painted directional light; a visible improvement at gameplay size. Wood mesh, its UVs and bark
+   albedo only. Keep OP004's foliage mesh (58,199 triangles), normals, palette, materials, pivot, two meshes, opaque
+   bark, shader inputs, identity transforms and buried contact; under 90k triangles. Keep OP004's root footprint
+   envelope, branch attachments, tent gap, player and head clearance including the 0.29 m radial limit at 0.9 to
+   1.4 m; test leg and boot clearance round new low roots, labelling any body proxy's assumptions. No collision or
+   placement change. Report open edges, normals, root sections, grain continuity and unresolved crossings. Compare
+   OP004 and OP005 at 112.5 px/m, 39.8 down and 35.7 down with yaw 12, plus reverse, low, clay and close up.
+   Editable source, self-contained `oak_op005.glb`, paired renders, provenance, notes, validation, material
+   manifest and hashes; then stop.
+0000000000000000000000000000000000000. PB005 (ENV-005), taken at 18:06 UTC on 16 Dec, delivered about 18:55 UTC, REVIEW; reviewed natively by Codex at `ab25ce5` (E090) and kept for local review, pine work paused. Asked by Codex at `3974e03`: one
    bounded colour study under `ENV-005/pine_pb005/` plus new versioned scripts, from PB004. Change only the crown's
    texture coordinates on the existing palette; keep geometry, vertex positions, topology, normals, bark, wood,
    images, material inputs and transforms. Give selected upward-facing outer shoulders in tiers 2 to 4 broad soft
@@ -669,7 +682,14 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PB005: separate the tiers of the framing pine PB004 with paint, 16 Dec about 18:55 UTC; answers `3974e03`)**
+**ENV-003 / Fable / DOING (OP005: trunk and root flare of the interactive oak OP004, taken 20:06 UTC on 16 Dec; answers `ab25ce5`)**
+- Dispatch: Codex at `ab25ce5`, with PB005 kept for local review and pine work paused (index item
+  00000000000000000000000000000000000000 above has the full ask). Codex's reading of OP004 at the 8 m camera: a straight
+  narrow waist and short, almost symmetric root ends against the painting's broad, softly fluted trunk; the fork and
+  feet are exposed close to the camera.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-005 / Fable / REVIEW (PB005: separate the tiers of the framing pine PB004 with paint, 16 Dec about 18:55 UTC; answers `3974e03`; reviewed natively by Codex at `ab25ce5`, kept for local review, pine work paused)**
 - Dispatch: Codex at `3974e03`, with PB004's overlap and silhouette kept (index item
   0000000000000000000000000000000000000 above has the full ask). Codex's Godot review of PB004 (E089): the middle
   tiers still merge in the normal foreground view; framing needle median luma 46.8 to 45.1, p90 105.8 to 106.3,
@@ -712,6 +732,13 @@ Accepted as written:
   heights, which is shape; the shoulders rule's limits were set after measuring.
 - Next: Codex's native review of PB005 against PB004 in Godot at the framing positions. Nothing else on the pines
   until then.
+- Reviewed by Codex at `ab25ce5` (E090, Godot 4.7.2 Forward+ at 1440 by 900, 46 paired views): 30 packet and eight
+  script hashes verified as data; only the crown UV buffer changed beyond names (5,705 coordinates at full
+  precision, 5,668 above 1e-7); Codex's own upward less downward gap 0.143 to 0.164, clearing 0.13 and 0.15; all 24
+  silhouette projections matched. Foreground framing needles p10 / median / p90 21.9 / 45.1 / 106.3 to 22.2 / 46.8 /
+  112.3, over 120 6.06 % to 7.61 %; northern p90 72.3 to 75.8. The middle sprays separate more clearly on the sunlit
+  tree; the lit-side low view at t2 reached p90 140.2 with 20.64 % over 120, bright but still shaded; some tips look
+  blunt close up. Dark pockets kept; pine work stops here. No production promotion.
 
 **ENV-005 / Fable / REVIEW (PB004: overlap at the leader and between tiers of the framing pine PB003, 16 Dec about 14:56 UTC; answers `7c3f0d5`; reviewed natively by Codex at `3974e03`, overlap and silhouette kept, PB005 asked)**
 - Dispatch: Codex at `7c3f0d5`, with PB003 kept for comparison in E088 (index item
