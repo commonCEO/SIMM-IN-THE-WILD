@@ -1,0 +1,1844 @@
+{
+ "version": "B008",
+ "from": {
+  "blend": "birch_b004_review.blend",
+  "blend_sha256": "092fffd7de6abcc980415df0748d4f710c9b75d6cab8f09d9c4826daf4075d1a",
+  "skeleton_script": "build_birch_b004.py",
+  "skeleton_script_sha256": "9fb49a1d0de6e65079787de192fade6879a75095f313e16a4dbbf6e537711149",
+  "seed": 11,
+  "fit_factors": [
+   0.8567986217041825,
+   0.8567986217041825,
+   0.9948599308382897
+  ]
+ },
+ "changed": "the wood's texture coordinates only",
+ "wood_triangles": 4782,
+ "foliage_triangles": 58950,
+ "wood_parts": {
+  "total": 83,
+  "skinned": 1,
+  "tubes": 82
+ },
+ "chains": [
+  {
+   "name": "trunk",
+   "kind": "skin",
+   "nodes": 14,
+   "segments": [
+    {
+     "tile_m": 0.2963,
+     "radius_m": 0.0943,
+     "v0": 0.0
+    },
+    {
+     "tile_m": 0.3077,
+     "radius_m": 0.098,
+     "v0": 0.5373
+    },
+    {
+     "tile_m": 0.3647,
+     "radius_m": 0.1161,
+     "v0": 1.4753
+    },
+    {
+     "tile_m": 0.3024,
+     "radius_m": 0.0962,
+     "v0": 2.567
+    },
+    {
+     "tile_m": 0.2779,
+     "radius_m": 0.0885,
+     "v0": 3.8832
+    },
+    {
+     "tile_m": 0.2474,
+     "radius_m": 0.0787,
+     "v0": 5.3168
+    },
+    {
+     "tile_m": 0.2325,
+     "radius_m": 0.074,
+     "v0": 6.9318
+    },
+    {
+     "tile_m": 0.2076,
+     "radius_m": 0.0661,
+     "v0": 8.6501
+    },
+    {
+     "tile_m": 0.182,
+     "radius_m": 0.0579,
+     "v0": 10.5746
+    },
+    {
+     "tile_m": 0.1555,
+     "radius_m": 0.0495,
+     "v0": 12.7665
+    },
+    {
+     "tile_m": 0.1283,
+     "radius_m": 0.0408,
+     "v0": 15.3278
+    },
+    {
+     "tile_m": 0.1006,
+     "radius_m": 0.032,
+     "v0": 18.4318
+    },
+    {
+     "tile_m": 0.0868,
+     "radius_m": 0.0276,
+     "v0": 22.3873
+    }
+   ]
+  },
+  {
+   "name": "stem_2",
+   "kind": "skin",
+   "nodes": 8,
+   "segments": [
+    {
+     "tile_m": 0.2238,
+     "radius_m": 0.0712,
+     "v0": 3.8832
+    },
+    {
+     "tile_m": 0.2036,
+     "radius_m": 0.0648,
+     "v0": 4.7872
+    },
+    {
+     "tile_m": 0.1645,
+     "radius_m": 0.0523,
+     "v0": 6.213
+    },
+    {
+     "tile_m": 0.1401,
+     "radius_m": 0.0446,
+     "v0": 8.2468
+    },
+    {
+     "tile_m": 0.117,
+     "radius_m": 0.0372,
+     "v0": 11.3311
+    },
+    {
+     "tile_m": 0.0934,
+     "radius_m": 0.0297,
+     "v0": 15.8089
+    },
+    {
+     "tile_m": 0.0816,
+     "radius_m": 0.026,
+     "v0": 21.9403
+    }
+   ]
+  },
+  {
+   "name": "root_1",
+   "kind": "skin",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.2759,
+     "radius_m": 0.0878,
+     "v0": 0.0
+    },
+    {
+     "tile_m": 0.2759,
+     "radius_m": 0.0878,
+     "v0": 0.5706
+    }
+   ]
+  },
+  {
+   "name": "root_2",
+   "kind": "skin",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.2397,
+     "radius_m": 0.0763,
+     "v0": 0.0
+    },
+    {
+     "tile_m": 0.2397,
+     "radius_m": 0.0763,
+     "v0": 0.6231
+    }
+   ]
+  },
+  {
+   "name": "root_3",
+   "kind": "skin",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.2422,
+     "radius_m": 0.0771,
+     "v0": 0.0
+    },
+    {
+     "tile_m": 0.2422,
+     "radius_m": 0.0771,
+     "v0": 0.6851
+    }
+   ]
+  },
+  {
+   "name": "root_4",
+   "kind": "skin",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.2426,
+     "radius_m": 0.0772,
+     "v0": 0.0
+    },
+    {
+     "tile_m": 0.2426,
+     "radius_m": 0.0772,
+     "v0": 0.5898
+    }
+   ]
+  },
+  {
+   "name": "branch_01",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0851,
+     "radius_m": 0.0135,
+     "v0": 2.1246
+    },
+    {
+     "tile_m": 0.0806,
+     "radius_m": 0.0128,
+     "v0": 3.211
+    },
+    {
+     "tile_m": 0.066,
+     "radius_m": 0.0105,
+     "v0": 4.1043
+    },
+    {
+     "tile_m": 0.0579,
+     "radius_m": 0.0092,
+     "v0": 5.2208
+    }
+   ]
+  },
+  {
+   "name": "branch_02",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1023,
+     "radius_m": 0.0163,
+     "v0": 0.9787
+    },
+    {
+     "tile_m": 0.0955,
+     "radius_m": 0.0152,
+     "v0": 2.5453
+    },
+    {
+     "tile_m": 0.0764,
+     "radius_m": 0.0122,
+     "v0": 4.2207
+    },
+    {
+     "tile_m": 0.0658,
+     "radius_m": 0.0105,
+     "v0": 5.7892
+    }
+   ]
+  },
+  {
+   "name": "branch_03",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0916,
+     "radius_m": 0.0146,
+     "v0": 2.8328
+    },
+    {
+     "tile_m": 0.0866,
+     "radius_m": 0.0138,
+     "v0": 4.2937
+    },
+    {
+     "tile_m": 0.0701,
+     "radius_m": 0.0112,
+     "v0": 5.5917
+    },
+    {
+     "tile_m": 0.0612,
+     "radius_m": 0.0097,
+     "v0": 7.2394
+    }
+   ]
+  },
+  {
+   "name": "branch_04",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0949,
+     "radius_m": 0.0151,
+     "v0": 1.6869
+    },
+    {
+     "tile_m": 0.0894,
+     "radius_m": 0.0142,
+     "v0": 3.0331
+    },
+    {
+     "tile_m": 0.0723,
+     "radius_m": 0.0115,
+     "v0": 4.4814
+    },
+    {
+     "tile_m": 0.0629,
+     "radius_m": 0.01,
+     "v0": 5.8021
+    }
+   ]
+  },
+  {
+   "name": "branch_05",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1033,
+     "radius_m": 0.0164,
+     "v0": 0.541
+    },
+    {
+     "tile_m": 0.0964,
+     "radius_m": 0.0153,
+     "v0": 1.9241
+    },
+    {
+     "tile_m": 0.0768,
+     "radius_m": 0.0122,
+     "v0": 3.2021
+    },
+    {
+     "tile_m": 0.0662,
+     "radius_m": 0.0105,
+     "v0": 5.0393
+    }
+   ]
+  },
+  {
+   "name": "branch_06",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1032,
+     "radius_m": 0.0164,
+     "v0": 2.3951
+    },
+    {
+     "tile_m": 0.0963,
+     "radius_m": 0.0153,
+     "v0": 4.4119
+    },
+    {
+     "tile_m": 0.0761,
+     "radius_m": 0.0121,
+     "v0": 5.6487
+    },
+    {
+     "tile_m": 0.0649,
+     "radius_m": 0.0103,
+     "v0": 7.6857
+    }
+   ]
+  },
+  {
+   "name": "branch_07",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1146,
+     "radius_m": 0.0182,
+     "v0": 1.2492
+    },
+    {
+     "tile_m": 0.1059,
+     "radius_m": 0.0169,
+     "v0": 2.9054
+    },
+    {
+     "tile_m": 0.083,
+     "radius_m": 0.0132,
+     "v0": 4.5467
+    },
+    {
+     "tile_m": 0.0702,
+     "radius_m": 0.0112,
+     "v0": 6.4411
+    }
+   ]
+  },
+  {
+   "name": "branch_08",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1089,
+     "radius_m": 0.0173,
+     "v0": 0.1033
+    },
+    {
+     "tile_m": 0.101,
+     "radius_m": 0.0161,
+     "v0": 2.1471
+    },
+    {
+     "tile_m": 0.0798,
+     "radius_m": 0.0127,
+     "v0": 4.0022
+    },
+    {
+     "tile_m": 0.0675,
+     "radius_m": 0.0107,
+     "v0": 5.6465
+    }
+   ]
+  },
+  {
+   "name": "branch_09",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1083,
+     "radius_m": 0.0172,
+     "v0": 1.9574
+    },
+    {
+     "tile_m": 0.1006,
+     "radius_m": 0.016,
+     "v0": 3.546
+    },
+    {
+     "tile_m": 0.0795,
+     "radius_m": 0.0126,
+     "v0": 5.0865
+    },
+    {
+     "tile_m": 0.0679,
+     "radius_m": 0.0108,
+     "v0": 6.855
+    }
+   ]
+  },
+  {
+   "name": "branch_10",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1139,
+     "radius_m": 0.0181,
+     "v0": 0.8115
+    },
+    {
+     "tile_m": 0.1056,
+     "radius_m": 0.0168,
+     "v0": 2.864
+    },
+    {
+     "tile_m": 0.0829,
+     "radius_m": 0.0132,
+     "v0": 4.3772
+    },
+    {
+     "tile_m": 0.0702,
+     "radius_m": 0.0112,
+     "v0": 6.4848
+    }
+   ]
+  },
+  {
+   "name": "branch_11",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0956,
+     "radius_m": 0.0152,
+     "v0": 2.6656
+    },
+    {
+     "tile_m": 0.0898,
+     "radius_m": 0.0143,
+     "v0": 4.1029
+    },
+    {
+     "tile_m": 0.072,
+     "radius_m": 0.0115,
+     "v0": 5.6244
+    },
+    {
+     "tile_m": 0.0623,
+     "radius_m": 0.0099,
+     "v0": 7.2676
+    }
+   ]
+  },
+  {
+   "name": "branch_12",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1005,
+     "radius_m": 0.016,
+     "v0": 1.5197
+    },
+    {
+     "tile_m": 0.0942,
+     "radius_m": 0.015,
+     "v0": 3.8197
+    },
+    {
+     "tile_m": 0.075,
+     "radius_m": 0.0119,
+     "v0": 5.6062
+    },
+    {
+     "tile_m": 0.0647,
+     "radius_m": 0.0103,
+     "v0": 8.1582
+    }
+   ]
+  },
+  {
+   "name": "branch_13",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0999,
+     "radius_m": 0.0159,
+     "v0": 0.3738
+    },
+    {
+     "tile_m": 0.0936,
+     "radius_m": 0.0149,
+     "v0": 2.1205
+    },
+    {
+     "tile_m": 0.0749,
+     "radius_m": 0.0119,
+     "v0": 3.4935
+    },
+    {
+     "tile_m": 0.0644,
+     "radius_m": 0.0102,
+     "v0": 5.065
+    }
+   ]
+  },
+  {
+   "name": "branch_14",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0934,
+     "radius_m": 0.0149,
+     "v0": 2.2279
+    },
+    {
+     "tile_m": 0.0879,
+     "radius_m": 0.014,
+     "v0": 3.8657
+    },
+    {
+     "tile_m": 0.0707,
+     "radius_m": 0.0113,
+     "v0": 5.0519
+    },
+    {
+     "tile_m": 0.0615,
+     "radius_m": 0.0098,
+     "v0": 6.5999
+    }
+   ]
+  },
+  {
+   "name": "branch_15",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0982,
+     "radius_m": 0.0156,
+     "v0": 1.082
+    },
+    {
+     "tile_m": 0.092,
+     "radius_m": 0.0146,
+     "v0": 2.4959
+    },
+    {
+     "tile_m": 0.0737,
+     "radius_m": 0.0117,
+     "v0": 3.7929
+    },
+    {
+     "tile_m": 0.0637,
+     "radius_m": 0.0101,
+     "v0": 5.3309
+    }
+   ]
+  },
+  {
+   "name": "branch_16",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.1103,
+     "radius_m": 0.0176,
+     "v0": 2.9361
+    },
+    {
+     "tile_m": 0.1023,
+     "radius_m": 0.0163,
+     "v0": 5.0524
+    },
+    {
+     "tile_m": 0.0806,
+     "radius_m": 0.0128,
+     "v0": 6.836
+    },
+    {
+     "tile_m": 0.0687,
+     "radius_m": 0.0109,
+     "v0": 8.901
+    }
+   ]
+  },
+  {
+   "name": "branch_17",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0827,
+     "radius_m": 0.0132,
+     "v0": 1.7902
+    },
+    {
+     "tile_m": 0.0789,
+     "radius_m": 0.0126,
+     "v0": 4.2145
+    },
+    {
+     "tile_m": 0.065,
+     "radius_m": 0.0103,
+     "v0": 6.2467
+    },
+    {
+     "tile_m": 0.0572,
+     "radius_m": 0.0091,
+     "v0": 8.3914
+    }
+   ]
+  },
+  {
+   "name": "branch_18",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0997,
+     "radius_m": 0.0159,
+     "v0": 0.6443
+    },
+    {
+     "tile_m": 0.0935,
+     "radius_m": 0.0149,
+     "v0": 2.4769
+    },
+    {
+     "tile_m": 0.0749,
+     "radius_m": 0.0119,
+     "v0": 4.1121
+    },
+    {
+     "tile_m": 0.0644,
+     "radius_m": 0.0102,
+     "v0": 5.8283
+    }
+   ]
+  },
+  {
+   "name": "branch_19",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0839,
+     "radius_m": 0.0134,
+     "v0": 2.4984
+    },
+    {
+     "tile_m": 0.0799,
+     "radius_m": 0.0127,
+     "v0": 4.8282
+    },
+    {
+     "tile_m": 0.0657,
+     "radius_m": 0.0105,
+     "v0": 6.9257
+    },
+    {
+     "tile_m": 0.0582,
+     "radius_m": 0.0093,
+     "v0": 9.7613
+    }
+   ]
+  },
+  {
+   "name": "branch_20",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0888,
+     "radius_m": 0.0141,
+     "v0": 1.3525
+    },
+    {
+     "tile_m": 0.0842,
+     "radius_m": 0.0134,
+     "v0": 2.6812
+    },
+    {
+     "tile_m": 0.068,
+     "radius_m": 0.0108,
+     "v0": 3.5172
+    },
+    {
+     "tile_m": 0.0599,
+     "radius_m": 0.0095,
+     "v0": 5.1965
+    }
+   ]
+  },
+  {
+   "name": "branch_21",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0652,
+     "radius_m": 0.0104,
+     "v0": 0.2067
+    },
+    {
+     "tile_m": 0.064,
+     "radius_m": 0.0102,
+     "v0": 1.1957
+    },
+    {
+     "tile_m": 0.055,
+     "radius_m": 0.0088,
+     "v0": 2.2507
+    },
+    {
+     "tile_m": 0.0509,
+     "radius_m": 0.0081,
+     "v0": 3.7702
+    }
+   ]
+  },
+  {
+   "name": "branch_22",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0819,
+     "radius_m": 0.013,
+     "v0": 2.0608
+    },
+    {
+     "tile_m": 0.078,
+     "radius_m": 0.0124,
+     "v0": 3.0765
+    },
+    {
+     "tile_m": 0.0642,
+     "radius_m": 0.0102,
+     "v0": 3.7741
+    },
+    {
+     "tile_m": 0.0568,
+     "radius_m": 0.009,
+     "v0": 4.959
+    }
+   ]
+  },
+  {
+   "name": "branch_23",
+   "kind": "tube",
+   "nodes": 5,
+   "segments": [
+    {
+     "tile_m": 0.0648,
+     "radius_m": 0.0103,
+     "v0": 0.9149
+    },
+    {
+     "tile_m": 0.064,
+     "radius_m": 0.0102,
+     "v0": 2.1099
+    },
+    {
+     "tile_m": 0.0558,
+     "radius_m": 0.0089,
+     "v0": 3.3482
+    },
+    {
+     "tile_m": 0.0516,
+     "radius_m": 0.0082,
+     "v0": 4.4383
+    }
+   ]
+  },
+  {
+   "name": "twig_01",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 2.769
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 3.9795
+    }
+   ]
+  },
+  {
+   "name": "twig_02",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 1.6231
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 2.8895
+    }
+   ]
+  },
+  {
+   "name": "twig_03",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 0.4772
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.2012
+    }
+   ]
+  },
+  {
+   "name": "twig_04",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.3313
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 4.0961
+    }
+   ]
+  },
+  {
+   "name": "twig_05",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 1.1854
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 3.3479
+    }
+   ]
+  },
+  {
+   "name": "twig_06",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0428,
+     "radius_m": 0.0068,
+     "v0": 0.0395
+    },
+    {
+     "tile_m": 0.0428,
+     "radius_m": 0.0068,
+     "v0": 1.6441
+    }
+   ]
+  },
+  {
+   "name": "twig_07",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 1.8936
+    },
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 3.839
+    }
+   ]
+  },
+  {
+   "name": "twig_08",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 0.7477
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 2.4869
+    }
+   ]
+  },
+  {
+   "name": "twig_09",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0431,
+     "radius_m": 0.0069,
+     "v0": 2.6018
+    },
+    {
+     "tile_m": 0.0431,
+     "radius_m": 0.0069,
+     "v0": 4.4085
+    }
+   ]
+  },
+  {
+   "name": "twig_10",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 1.4559
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 3.3143
+    }
+   ]
+  },
+  {
+   "name": "twig_11",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 0.31
+    },
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 2.2242
+    }
+   ]
+  },
+  {
+   "name": "twig_12",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0428,
+     "radius_m": 0.0068,
+     "v0": 2.1641
+    },
+    {
+     "tile_m": 0.0428,
+     "radius_m": 0.0068,
+     "v0": 4.1281
+    }
+   ]
+  },
+  {
+   "name": "twig_13",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 1.0182
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 3.3361
+    }
+   ]
+  },
+  {
+   "name": "twig_14",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0438,
+     "radius_m": 0.007,
+     "v0": 2.8723
+    },
+    {
+     "tile_m": 0.0438,
+     "radius_m": 0.007,
+     "v0": 5.2395
+    }
+   ]
+  },
+  {
+   "name": "twig_15",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 1.7264
+    },
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 3.7023
+    }
+   ]
+  },
+  {
+   "name": "twig_16",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 0.5805
+    },
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 3.376
+    }
+   ]
+  },
+  {
+   "name": "twig_17",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 2.4346
+    },
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 5.1898
+    }
+   ]
+  },
+  {
+   "name": "twig_18",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 1.2887
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 4.2437
+    }
+   ]
+  },
+  {
+   "name": "twig_19",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 0.1428
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 2.6533
+    }
+   ]
+  },
+  {
+   "name": "twig_20",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 1.9969
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 4.5368
+    }
+   ]
+  },
+  {
+   "name": "twig_21",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 0.851
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 2.8655
+    }
+   ]
+  },
+  {
+   "name": "twig_22",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 2.7051
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 5.2819
+    }
+   ]
+  },
+  {
+   "name": "twig_23",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 1.5592
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 3.5328
+    }
+   ]
+  },
+  {
+   "name": "twig_24",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 0.4133
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.7583
+    }
+   ]
+  },
+  {
+   "name": "twig_25",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 2.2674
+    },
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 4.7703
+    }
+   ]
+  },
+  {
+   "name": "twig_26",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 1.1215
+    },
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 3.214
+    }
+   ]
+  },
+  {
+   "name": "twig_27",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0432,
+     "radius_m": 0.0069,
+     "v0": 2.9756
+    },
+    {
+     "tile_m": 0.0432,
+     "radius_m": 0.0069,
+     "v0": 5.606
+    }
+   ]
+  },
+  {
+   "name": "twig_28",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 1.8297
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 3.5613
+    }
+   ]
+  },
+  {
+   "name": "twig_29",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 0.6838
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 2.451
+    }
+   ]
+  },
+  {
+   "name": "twig_30",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0438,
+     "radius_m": 0.007,
+     "v0": 2.5379
+    },
+    {
+     "tile_m": 0.0438,
+     "radius_m": 0.007,
+     "v0": 5.2718
+    }
+   ]
+  },
+  {
+   "name": "twig_31",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 1.392
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 4.5856
+    }
+   ]
+  },
+  {
+   "name": "twig_32",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 0.2461
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 3.1451
+    }
+   ]
+  },
+  {
+   "name": "twig_33",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 2.1002
+    },
+    {
+     "tile_m": 0.0429,
+     "radius_m": 0.0068,
+     "v0": 4.2375
+    }
+   ]
+  },
+  {
+   "name": "twig_34",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 0.9543
+    },
+    {
+     "tile_m": 0.043,
+     "radius_m": 0.0068,
+     "v0": 3.2949
+    }
+   ]
+  },
+  {
+   "name": "twig_35",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.8084
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 5.1283
+    }
+   ]
+  },
+  {
+   "name": "twig_36",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 1.6625
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 3.5783
+    }
+   ]
+  },
+  {
+   "name": "twig_37",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 0.5166
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 2.1092
+    }
+   ]
+  },
+  {
+   "name": "twig_38",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 2.3707
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 3.876
+    }
+   ]
+  },
+  {
+   "name": "twig_39",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0431,
+     "radius_m": 0.0069,
+     "v0": 1.2248
+    },
+    {
+     "tile_m": 0.0431,
+     "radius_m": 0.0069,
+     "v0": 2.8185
+    }
+   ]
+  },
+  {
+   "name": "twig_40",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 0.0789
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 2.6667
+    }
+   ]
+  },
+  {
+   "name": "twig_41",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 1.933
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 4.5735
+    }
+   ]
+  },
+  {
+   "name": "twig_42",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 0.7871
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 3.8963
+    }
+   ]
+  },
+  {
+   "name": "twig_43",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.6412
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 5.2267
+    }
+   ]
+  },
+  {
+   "name": "twig_44",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.044,
+     "radius_m": 0.007,
+     "v0": 1.4953
+    },
+    {
+     "tile_m": 0.044,
+     "radius_m": 0.007,
+     "v0": 4.0156
+    }
+   ]
+  },
+  {
+   "name": "twig_45",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 0.3494
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 2.9645
+    }
+   ]
+  },
+  {
+   "name": "twig_46",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 2.2035
+    },
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 4.175
+    }
+   ]
+  },
+  {
+   "name": "twig_47",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 1.0576
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 3.0206
+    }
+   ]
+  },
+  {
+   "name": "twig_48",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.9117
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 4.986
+    }
+   ]
+  },
+  {
+   "name": "twig_49",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 1.7659
+    },
+    {
+     "tile_m": 0.0437,
+     "radius_m": 0.007,
+     "v0": 4.498
+    }
+   ]
+  },
+  {
+   "name": "twig_50",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 0.62
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 2.855
+    }
+   ]
+  },
+  {
+   "name": "twig_51",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 2.4741
+    },
+    {
+     "tile_m": 0.0439,
+     "radius_m": 0.007,
+     "v0": 4.7355
+    }
+   ]
+  },
+  {
+   "name": "twig_52",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.044,
+     "radius_m": 0.007,
+     "v0": 1.3282
+    },
+    {
+     "tile_m": 0.044,
+     "radius_m": 0.007,
+     "v0": 2.5829
+    }
+   ]
+  },
+  {
+   "name": "twig_53",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 0.1823
+    },
+    {
+     "tile_m": 0.0434,
+     "radius_m": 0.0069,
+     "v0": 1.7272
+    }
+   ]
+  },
+  {
+   "name": "twig_54",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.0364
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 3.3096
+    }
+   ]
+  },
+  {
+   "name": "twig_55",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 0.8905
+    },
+    {
+     "tile_m": 0.0436,
+     "radius_m": 0.0069,
+     "v0": 1.9213
+    }
+   ]
+  },
+  {
+   "name": "twig_56",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 2.7446
+    },
+    {
+     "tile_m": 0.0435,
+     "radius_m": 0.0069,
+     "v0": 3.8265
+    }
+   ]
+  },
+  {
+   "name": "twig_57",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 1.5987
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.8989
+    }
+   ]
+  },
+  {
+   "name": "twig_58",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 0.4528
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 1.2615
+    }
+   ]
+  },
+  {
+   "name": "twig_59",
+   "kind": "tube",
+   "nodes": 3,
+   "segments": [
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 2.3069
+    },
+    {
+     "tile_m": 0.0433,
+     "radius_m": 0.0069,
+     "v0": 3.6443
+    }
+   ]
+  }
+ ],
+ "faces": 2549,
+ "faces_mapped_flat": 133,
+ "junction_faces_flat_by_lower_stretch": 97,
+ "corners_on_axis_mean_u": 434,
+ "params": {
+  "tiles_round_skinned_wood": 2,
+  "tiles_round_a_tube": 1,
+  "reference_trunk": "back (+Y)",
+  "reference_roots_branches_twigs": "down (-Z)",
+  "v_tile": "the tile's own width round the wood, from the measured mean radius of each segment's faces, averaged with its neighbours along the chain",
+  "tube_offsets": "u and v offsets by the golden ratio times the chain's index",
+  "stagger_u_per_v_tile": 0.5
+ }
+}

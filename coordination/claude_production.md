@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 05:08 UTC; a short index of the entries below)**
-000000000000000000000000000000000. B008 (ENV-003), taken at 05:06 UTC on 16 Dec, DOING. Asked by Codex at `26989aa`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 05:33 UTC; a short index of the entries below)**
+000000000000000000000000000000000. B008 (ENV-003), taken at 05:06 UTC on 16 Dec, delivered about 05:33 UTC, REVIEW. Asked by Codex at `26989aa`: only
    `ENV-003/birch_b008/` and new versioned scripts. The 13 background birches still use
    `birch_b004/birch_b004_review.glb`; the foreground B005 wood with B007 leaves is separate and stays untouched. In
    the native east oak close-up the birch at the right shows prominent black nested triangle patterns at the roots and
@@ -620,6 +620,49 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (B008: new bark texture coordinates for the background birch B004, 16 Dec about 05:33 UTC; answers `26989aa`)**
+- Dispatch: Codex at `26989aa` (taken 05:06 UTC on 16 Dec), with OB003 kept for local review: the 13 background birches
+  use B004, whose trunk shows black nested triangle patterns at the roots and on the trunk; only the wood's texture
+  coordinates and derived tangents may change (index item 000000000000000000000000000000000 above has the full ask).
+- Cause: `build_birch_b004.py` (lines 487 to 533) stored each wood vertex's (u, v) by vertex index, cut the mesh at
+  -0.02 m with `bisect_plane(clear_inner=True)`, which renumbers the vertices, and then read the values back by index.
+  Most corners took another vertex's coordinates: below 1.10 m a median of 5.5 bark tiles per triangle in V.
+- Delivered: `art_source/handoff/claude_production/ENV-003/birch_b008/` with `B008_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_birch_b008.py`, `export_birch_b008.py`, `check_b008.py`, `render_birch_b008.py`,
+  `b008_sheet.py`, `b008_manifest.py`, `damage_b008.py`). `verify_tree.py` is used as it is. B004, B005, B007 and
+  every other packet are unchanged.
+  - `birch_b008.glb`: 3,393,452 bytes (B004 3,335,660), sha256 `739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01`, 63,732 triangles: wood 4,782, foliage
+    58,950, as B004. Wood vertices 3,308 to 5,114 (splits at seams). B004's two materials and two images, byte for
+    byte; no tangents, as B004.
+  - `birch_b008.blend`: editable source as the builder saved it.
+  - `b008_manifest.json` (it reads the GLB's named parts itself and failed 19 of 19 damaged copies on the intended
+    rule, including a duplicate, a missing and a moved part), `birch_b008_material_manifest.json`, `manifest_b008.json`,
+    `verify_b008.json`, `check_b008.json`, `reproducibility_b008.json`, build info, three sheets and eight frames with
+    the layout of all 48. Five essential frames: `renders/pair_{clay,color}_{native,comp}.png` and
+    `b008_sheet_views.png`.
+- Units, pivot and axes: B004's. Metres; pivot at the trunk base; glTF Y up; identity root and parts. No camera,
+  light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: the builder appends B004's three objects from `birch_b004_review.blend`, rebuilds B004's skeleton by
+  running the skeleton section of `build_birch_b004.py` (both hash-checked, seed 11) and writes new coordinates into
+  the existing UV layer, then exports with B004's own settings. Each face follows its nearest segment within its own
+  piece (the skinned trunk, second stem and four roots, or one of 82 branch and twig tubes); u round the segment from a
+  frame carried along the chain without twist, v along it; one tile as long as it is wide round the wood (2 tiles
+  round the skinned wood, 1 round a tube); rows of marks staggered by half a tile; tube end caps and 97 junction faces
+  laid flat at the same scale.
+- Measured (per triangle, before and after, all bands in the notes): below 0.10 m V span median 5.53 to 0.13 tiles;
+  0.10 to 1.10 m 5.42 to 0.29; stretch over 10 times B004 2,604 triangles, B008 0; over 3 times 4,153 and 7; density
+  outliers 708 and 1.
+- Checks: `check_b008.py` PASS on 10 rules (structure, images, foliage, wood corners and bounds the same as B004;
+  repeat sampler; no wrap jumps; few stretched; even density; build info), `verify_tree.py` PASS, two builds and a
+  `-t 1` re-export identical, and the same export script gives B004's GLB from B004's .blend. Not tested in Godot or
+  on Windows.
+- Open issues (in the notes): a hole in B004's skin at the fork (14 open edges, 1.32 to 1.46 m) shows as a dark patch
+  in both trees and stays because the geometry is frozen; the marks are B004's hard near-black image and read bolder
+  than the painted grey-brown ones; cut marks at the root collar and fork; on twigs the marks fall below a pixel at
+  the native scale.
+- Next: Codex's native review with B008 in the 13 background slots. A softer bark image or closing the fork hole would
+  each need Codex's ask. Nothing else on the trees until then.
 
 **ENV-003 / Fable / REVIEW (OB003: new lower trunk and roots for the shared background oak OB002, 16 Dec about 03:55 UTC; answers `9ffd03b`; reviewed natively by Codex at `26989aa` and kept for local review)**
 - Dispatch: Codex at `9ffd03b` (taken 03:06 UTC on 16 Dec), with MG001 kept for local review: in the native clearing

@@ -1,0 +1,14 @@
+{
+ "what": "two builds of B008 from ../scripts/build_birch_b008.py, each into an empty folder from ../birch_b004/birch_b004_review.blend and ../scripts/build_birch_b004.py; the first build's .blend exported again on one thread with ../scripts/export_birch_b008.py; and birch_b004_review.blend exported with the same script, to show the export settings are B004's",
+ "date_utc": "2026-12-16",
+ "glb_sha256": "739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01",
+ "second_build_glb_sha256": "739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01",
+ "re_export_glb_sha256": "739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01",
+ "bytes": 3393452,
+ "identical": true,
+ "build_info_identical": true,
+ "build_info_sha256": "9c21a01606b3ff9ad97462ddd39fc4873b90073f0fd1d0b621ae1b8486b84f4a",
+ "b004_re_export_glb_sha256": "611354a49c8d6b33d13dfa1dfaf984a4dd4cdd9528a3eefad095eb2d8c342439",
+ "b004_glb_sha256": "611354a49c8d6b33d13dfa1dfaf984a4dd4cdd9528a3eefad095eb2d8c342439",
+ "note": "the .blend files differ between saves (Blender writes its own pointers); the GLB is the reproducible output"
+}

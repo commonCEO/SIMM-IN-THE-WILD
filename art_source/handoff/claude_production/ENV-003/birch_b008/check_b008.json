@@ -1,0 +1,535 @@
+{
+ "glb": {
+  "b008": {
+   "file": "birch_b008.glb",
+   "sha256": "739c58e6acf865f3d2a84748e344ef7c2c1ee116b1b5aadc2d27443641288a01",
+   "bytes": 3393452
+  },
+  "b004": {
+   "file": "birch_b004_review.glb",
+   "sha256": "611354a49c8d6b33d13dfa1dfaf984a4dd4cdd9528a3eefad095eb2d8c342439",
+   "bytes": 3335660
+  }
+ },
+ "result": "PASS",
+ "rules": {
+  "structure_same": {
+   "pass": true,
+   "detail": "nodes ['ENV003_Birch_B008_Foliage', 'ENV003_Birch_B008_Trunk', 'ENV003_Birch_B008']; materials ['birch_foliage', 'birch_bark']; attributes on the wood ['NORMAL', 'POSITION', 'TEXCOORD_0']"
+  },
+  "images_same_bytes": {
+   "pass": true,
+   "detail": [
+    {
+     "image": "birch_foliage_palette",
+     "bytes": 282,
+     "sha256": "8b82735609448bf9b4b8b7016a35bbc0d68037c79d4aa0fe15ce781e48013bfa",
+     "same": true
+    },
+    {
+     "image": "birch_bark_marks",
+     "bytes": 38099,
+     "sha256": "2a2a7f0b4e231c131a345ff994a5c252a3a2f1aebe3c5f07d5af14c388ad7cec",
+     "same": true
+    }
+   ]
+  },
+  "foliage_same_bytes": {
+   "pass": true,
+   "detail": {
+    "NORMAL": "same",
+    "POSITION": "same",
+    "TEXCOORD_0": "same",
+    "indices": "same"
+   }
+  },
+  "wood_corners_same": {
+   "pass": true,
+   "detail": {
+    "triangles": [
+     4782,
+     4782
+    ],
+    "vertices": [
+     5114,
+     3308
+    ],
+    "positions_per_corner": "same",
+    "normals_per_corner": "same"
+   }
+  },
+  "wood_bounds_same": {
+   "pass": true,
+   "detail": {
+    "min": [
+     -0.8328170776367188,
+     -0.019897200167179108,
+     -0.8658435344696045
+    ],
+    "max": [
+     0.9862465858459473,
+     4.771223545074463,
+     0.8428662419319153
+    ]
+   }
+  },
+  "samplers_repeat": {
+   "pass": true,
+   "detail": {
+    "bark_sampler": {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   }
+  },
+  "no_wrap_jumps": {
+   "pass": true,
+   "detail": {
+    "b008_triangles_stretch_over_10": 0,
+    "b004_triangles_stretch_over_10": 2604,
+    "b008_max_stretch": 9.02
+   }
+  },
+  "few_stretched": {
+   "pass": true,
+   "detail": {
+    "b008_triangles_stretch_over_3": 7,
+    "limit": 23,
+    "b004_triangles_stretch_over_3": 4153,
+    "b008_area_stretch_over_3_m2": 0.0059
+   }
+  },
+  "density_even": {
+   "pass": true,
+   "detail": {
+    "b008_outliers": 1,
+    "limit": 23,
+    "b004_outliers": 708
+   }
+  },
+  "build_info_matches": {
+   "pass": true,
+   "detail": {
+    "build_info": [
+     4782,
+     58950
+    ]
+   }
+  }
+ },
+ "wood_pieces": {
+  "b008": 83,
+  "b004": 83,
+  "note": "the largest piece is the skinned trunk, stems and roots; the rest are branch and twig tubes"
+ },
+ "wood_open_edges": {
+  "b008": {
+   "open_edges": 74,
+   "open_edges_above_ground_cut": 14,
+   "their_heights_m": [
+    1.324,
+    1.459
+   ]
+  },
+  "b004": {
+   "open_edges": 74,
+   "open_edges_above_ground_cut": 14,
+   "their_heights_m": [
+    1.324,
+    1.459
+   ]
+  },
+  "note": "the same mesh: B004's skin has a hole at the fork that B008 keeps (geometry frozen)"
+ },
+ "uv_by_band": {
+  "b004": {
+   "skinned trunk, z<0.10": {
+    "triangles": 369,
+    "area_m2": 0.2713,
+    "u_span": {
+     "median": 0.457,
+     "p95": 0.875,
+     "max": 2.236
+    },
+    "u_span_round_the_wood": {
+     "median": 0.457,
+     "p95": 0.875,
+     "max": 2.236
+    },
+    "v_span": {
+     "median": 5.528,
+     "p95": 6.544,
+     "max": 6.843
+    },
+    "density_px_per_m": {
+     "median": 6825.5,
+     "p5": 1032.09,
+     "p95": 27543.054
+    },
+    "stretch": {
+     "median": 30.077,
+     "p95": 604.91,
+     "max": "inf"
+    },
+    "stretch_over_3": 339,
+    "stretch_over_10": 273,
+    "density_outside_a_third_to_3x_median": 108
+   },
+   "skinned trunk, 0.10-1.10": {
+    "triangles": 259,
+    "area_m2": 0.8799,
+    "u_span": {
+     "median": 0.615,
+     "p95": 1.455,
+     "max": 2.243
+    },
+    "u_span_round_the_wood": {
+     "median": 0.615,
+     "p95": 1.455,
+     "max": 2.243
+    },
+    "v_span": {
+     "median": 5.423,
+     "p95": 6.386,
+     "max": 6.599
+    },
+    "density_px_per_m": {
+     "median": 3659.5,
+     "p5": 568.511,
+     "p95": 9941.536
+    },
+    "stretch": {
+     "median": 19.23,
+     "p95": 309.418,
+     "max": 158933.99133131374
+    },
+    "stretch_over_3": 239,
+    "stretch_over_10": 184,
+    "density_outside_a_third_to_3x_median": 48
+   },
+   "skinned trunk, 1.10-2.50": {
+    "triangles": 595,
+    "area_m2": 1.1232,
+    "u_span": {
+     "median": 0.468,
+     "p95": 1.059,
+     "max": 1.849
+    },
+    "u_span_round_the_wood": {
+     "median": 0.468,
+     "p95": 1.059,
+     "max": 1.849
+    },
+    "v_span": {
+     "median": 1.958,
+     "p95": 6.196,
+     "max": 6.35
+    },
+    "density_px_per_m": {
+     "median": 3065.9,
+     "p5": 523.278,
+     "p95": 8451.557
+    },
+    "stretch": {
+     "median": 10.847,
+     "p95": 281.644,
+     "max": 51721.842669112004
+    },
+    "stretch_over_3": 528,
+    "stretch_over_10": 308,
+    "density_outside_a_third_to_3x_median": 120
+   },
+   "skinned trunk, above 2.50": {
+    "triangles": 1623,
+    "area_m2": 0.9352,
+    "u_span": {
+     "median": 0.375,
+     "p95": 0.875,
+     "max": 1.323
+    },
+    "u_span_round_the_wood": {
+     "median": 0.375,
+     "p95": 0.875,
+     "max": 1.323
+    },
+    "v_span": {
+     "median": 1.131,
+     "p95": 2.837,
+     "max": 6.388
+    },
+    "density_px_per_m": {
+     "median": 4169.8,
+     "p5": 1058.402,
+     "p95": 8569.55
+    },
+    "stretch": {
+     "median": 6.415,
+     "p95": 54.295,
+     "max": 2922.8526816598755
+    },
+    "stretch_over_3": 1290,
+    "stretch_over_10": 637,
+    "density_outside_a_third_to_3x_median": 165
+   },
+   "tubes, 1.10-2.50": {
+    "triangles": 600,
+    "area_m2": 0.4336,
+    "u_span": {
+     "median": 0.385,
+     "p95": 0.803,
+     "max": 1.307
+    },
+    "u_span_round_the_wood": {
+     "median": 0.385,
+     "p95": 0.803,
+     "max": 1.307
+    },
+    "v_span": {
+     "median": 0.14,
+     "p95": 0.761,
+     "max": 3.979
+    },
+    "density_px_per_m": {
+     "median": 1306.8,
+     "p5": 318.52,
+     "p95": 4531.428
+    },
+    "stretch": {
+     "median": 15.811,
+     "p95": 342.491,
+     "max": "inf"
+    },
+    "stretch_over_3": 548,
+    "stretch_over_10": 416,
+    "density_outside_a_third_to_3x_median": 95
+   },
+   "tubes, above 2.50": {
+    "triangles": 1336,
+    "area_m2": 0.9761,
+    "u_span": {
+     "median": 0.32,
+     "p95": 0.797,
+     "max": 0.981
+    },
+    "u_span_round_the_wood": {
+     "median": 0.32,
+     "p95": 0.797,
+     "max": 0.981
+    },
+    "v_span": {
+     "median": 0.206,
+     "p95": 0.943,
+     "max": 1.326
+    },
+    "density_px_per_m": {
+     "median": 1522.0,
+     "p5": 360.27,
+     "p95": 4872.907
+    },
+    "stretch": {
+     "median": 13.216,
+     "p95": 345.963,
+     "max": "inf"
+    },
+    "stretch_over_3": 1209,
+    "stretch_over_10": 786,
+    "density_outside_a_third_to_3x_median": 172
+   }
+  },
+  "b008": {
+   "skinned trunk, z<0.10": {
+    "triangles": 369,
+    "area_m2": 0.2713,
+    "u_span": {
+     "median": 0.276,
+     "p95": 0.411,
+     "max": 0.569
+    },
+    "u_span_round_the_wood": {
+     "median": 0.243,
+     "p95": 0.417,
+     "max": 0.588
+    },
+    "v_span": {
+     "median": 0.127,
+     "p95": 0.314,
+     "max": 0.516
+    },
+    "density_px_per_m": {
+     "median": 1099.4,
+     "p5": 840.325,
+     "p95": 1428.105
+    },
+    "stretch": {
+     "median": 1.67,
+     "p95": 2.36,
+     "max": 8.29914198577016
+    },
+    "stretch_over_3": 4,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 1
+   },
+   "skinned trunk, 0.10-1.10": {
+    "triangles": 259,
+    "area_m2": 0.8799,
+    "u_span": {
+     "median": 0.382,
+     "p95": 0.478,
+     "max": 0.59
+    },
+    "u_span_round_the_wood": {
+     "median": 0.25,
+     "p95": 0.456,
+     "max": 0.739
+    },
+    "v_span": {
+     "median": 0.289,
+     "p95": 0.476,
+     "max": 0.542
+    },
+    "density_px_per_m": {
+     "median": 754.0,
+     "p5": 601.548,
+     "p95": 1055.326
+    },
+    "stretch": {
+     "median": 1.633,
+     "p95": 2.413,
+     "max": 9.021274037061602
+    },
+    "stretch_over_3": 2,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 0
+   },
+   "skinned trunk, 1.10-2.50": {
+    "triangles": 595,
+    "area_m2": 1.1232,
+    "u_span": {
+     "median": 0.422,
+     "p95": 0.462,
+     "max": 0.647
+    },
+    "u_span_round_the_wood": {
+     "median": 0.25,
+     "p95": 0.3,
+     "max": 0.655
+    },
+    "v_span": {
+     "median": 0.364,
+     "p95": 0.546,
+     "max": 0.949
+    },
+    "density_px_per_m": {
+     "median": 1237.4,
+     "p5": 856.176,
+     "p95": 1904.166
+    },
+    "stretch": {
+     "median": 1.636,
+     "p95": 1.875,
+     "max": 3.456568938701256
+    },
+    "stretch_over_3": 1,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 0
+   },
+   "skinned trunk, above 2.50": {
+    "triangles": 1623,
+    "area_m2": 0.9352,
+    "u_span": {
+     "median": 0.428,
+     "p95": 0.474,
+     "max": 0.489
+    },
+    "u_span_round_the_wood": {
+     "median": 0.25,
+     "p95": 0.252,
+     "max": 0.258
+    },
+    "v_span": {
+     "median": 0.357,
+     "p95": 0.452,
+     "max": 0.477
+    },
+    "density_px_per_m": {
+     "median": 2692.3,
+     "p5": 1370.599,
+     "p95": 3579.861
+    },
+    "stretch": {
+     "median": 1.634,
+     "p95": 1.694,
+     "max": 2.1036431061087106
+    },
+    "stretch_over_3": 0,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 0
+   },
+   "tubes, 1.10-2.50": {
+    "triangles": 600,
+    "area_m2": 0.4336,
+    "u_span": {
+     "median": 1.051,
+     "p95": 1.658,
+     "max": 2.212
+    },
+    "u_span_round_the_wood": {
+     "median": 0.204,
+     "p95": 0.444,
+     "max": 1.976
+    },
+    "v_span": {
+     "median": 1.736,
+     "p95": 3.017,
+     "max": 4.222
+    },
+    "density_px_per_m": {
+     "median": 5350.5,
+     "p5": 2459.871,
+     "p95": 5906.003
+    },
+    "stretch": {
+     "median": 1.671,
+     "p95": 1.787,
+     "max": 1.8200167546717891
+    },
+    "stretch_over_3": 0,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 0
+   },
+   "tubes, above 2.50": {
+    "triangles": 1336,
+    "area_m2": 0.9761,
+    "u_span": {
+     "median": 1.08,
+     "p95": 1.807,
+     "max": 2.327
+    },
+    "u_span_round_the_wood": {
+     "median": 0.204,
+     "p95": 0.444,
+     "max": 2.33
+    },
+    "v_span": {
+     "median": 1.821,
+     "p95": 3.457,
+     "max": 4.45
+    },
+    "density_px_per_m": {
+     "median": 5366.0,
+     "p5": 2546.93,
+     "p95": 5897.366
+    },
+    "stretch": {
+     "median": 1.67,
+     "p95": 1.78,
+     "max": 1.8159152288409381
+    },
+    "stretch_over_3": 0,
+    "stretch_over_10": 0,
+    "density_outside_a_third_to_3x_median": 0
+   }
+  }
+ },
+ "units": "spans in texture tiles (the 256 px bark tiles both ways); density in px of that texture per metre of surface; stretch is the largest over the smallest singular value of the map from surface to texture (1 is no stretch; B008's stagger of half a tile per tile makes 1.64 on every untouched face)"
+}
