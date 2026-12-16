@@ -1,0 +1,160 @@
+{
+ "how": "for each mode: python3 damage_op005.py <mode> oak_op005.glb ../oak_op004/oak_op004.glb <dir>, then blender -b --factory-startup --python-exit-code 1 -P check_op005.py -- <dir>/oak_op005.glb <dir>/check.json ../oak_op004/oak_op004.glb oak_op005_build_info.json; exit is Blender's exit code (0 PASS, 1 FAIL)",
+ "summary": "16 cases: control PASS; 15 of 15 damaged copies fail",
+ "cases": [
+  {
+   "mode": "control",
+   "exit": 0,
+   "result": "PASS",
+   "glb_sha256": "e8e68304dba3b1170a7a155591735f6791f3c7f624484e44952df5f53d337f18",
+   "rules_failed": []
+  },
+  {
+   "mode": "op004_as_op005",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "6fcdf206dab9a3fd1ce4f52bf6bc2039b3c2bc72bb667e27941dcaae4235f816",
+   "rules_failed": [
+    "legs",
+    "lower_wood",
+    "grain"
+   ]
+  },
+  {
+   "mode": "foliage_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "55eb410cb75cda1397c183c82c0e882ade9e6ac8638107d2b4fb1a6ad6ee7d13",
+   "rules_failed": [
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "foliage_low",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "a20c58db95a598685ce3f8936a5b37e1a06d3e043b37cf2baa44a053b8e333d2",
+   "rules_failed": [
+    "clearance",
+    "envelope",
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "palette_rename",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "5044075d9e73517e78b2d20b5f75400b81951272c8c16c08a12fcbe27982d151",
+   "rules_failed": [
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "trunk_wide",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "7d13e3ae3d36154bda9ed9abb59c64133abe944da089a0198f3fe01c7932e250",
+   "rules_failed": [
+    "clearance"
+   ]
+  },
+  {
+   "mode": "leg_zone",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "8e7bd5ac1e660cbf0ca8c88064c0bda00427c895e2c087a55ba35ab0b20b54f2",
+   "rules_failed": [
+    "legs",
+    "lower_wood",
+    "grain"
+   ]
+  },
+  {
+   "mode": "kept_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "71b2b59c15cddc6854158088959593ade464e5b393c10079405f1c577e8af381",
+   "rules_failed": [
+    "lower_wood",
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "kept_uv",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "11d93a49ba038fefb002d41ecfcfa6c6d37590cec3b776a3d01920b9c93d2a80",
+   "rules_failed": [
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "seam_low",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "44123961c2f5f95f04f41d842df01aeb10f208235ea3f40104fb6b9952ed031e",
+   "rules_failed": [
+    "grain"
+   ]
+  },
+  {
+   "mode": "hole",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "ec95c8a4ffc023c3fad68905ea4918d9a87edfbd72125d6aa58bc1054b5225ad",
+   "rules_failed": [
+    "lower_wood"
+   ]
+  },
+  {
+   "mode": "flip",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "c4446c34c9cd953ab03649bae90551da98ea28bb884e802b579d6fd0965c6ecc",
+   "rules_failed": [
+    "lower_wood"
+   ]
+  },
+  {
+   "mode": "bark_factor",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "d5c9bab355eca475429335ff33d70c09e07514117f5438048991b72cdc8d4637",
+   "rules_failed": [
+    "material"
+   ]
+  },
+  {
+   "mode": "node_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "dcd2de02ffa4202e4165820eebcecf40a69949d765c41e62acd8ac6d53fffd86",
+   "rules_failed": [
+    "legs",
+    "lower_wood",
+    "grain",
+    "material",
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "foliage_normal",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "b3d54acc928f40d3fc01ebd196126f242c4c81466704524ff22cd9bbefe977e2",
+   "rules_failed": [
+    "foliage_frozen",
+    "tangents"
+   ]
+  },
+  {
+   "mode": "head_gap",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "bdc852fe44c318fcd7b3dcf7dec0e7fb43b6da0f9f0a07d843d0af8665d4f2e2",
+   "rules_failed": [
+    "clearance"
+   ]
+  }
+ ]
+}

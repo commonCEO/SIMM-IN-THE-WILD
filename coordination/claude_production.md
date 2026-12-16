@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (16 Dec about 20:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000. OP005 (ENV-003), taken at 20:06 UTC on 16 Dec, DOING. Asked by Codex at `ab25ce5`: return to the single
+00000000000000000000000000000000000000. OP005 (ENV-003), taken at 20:06 UTC on 16 Dec, delivered about 21:00 UTC, REVIEW. Asked by Codex at `ab25ce5`: return to the single
    interactive oak left of the tent, under `ENV-003/oak_op005/` plus new versioned scripts, from OP004. Give the
    trunk weight at the ground: a few unequal, softly rounded buttresses up the lower trunk, feet tapering into the
    grass at different lengths, warm bark grain flowing round the fork and into the roots; no skirt, radial spokes,
@@ -682,12 +682,51 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / DOING (OP005: trunk and root flare of the interactive oak OP004, taken 20:06 UTC on 16 Dec; answers `ab25ce5`)**
+**ENV-003 / Fable / REVIEW (OP005: trunk and root flare of the interactive oak OP004, 16 Dec about 21:00 UTC; answers `ab25ce5`)**
 - Dispatch: Codex at `ab25ce5`, with PB005 kept for local review and pine work paused (index item
   00000000000000000000000000000000000000 above has the full ask). Codex's reading of OP004 at the 8 m camera: a straight
   narrow waist and short, almost symmetric root ends against the painting's broad, softly fluted trunk; the fork and
   feet are exposed close to the camera.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op005/` with `OP005_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_op005.py`, `check_op005.py`, `damage_op005.py`, `render_oak_op005.py`,
+  `op005_sheet.py`, `op005_manifest.py`). `export_glb.py` and `verify_prop.py` in `ENV-004/scripts/` are used as they
+  are. OP004 and every other packet are unchanged.
+  - `oak_op005.glb`: 3,255,100 bytes, sha256 `e8e68304dba3b1170a7a155591735f6791f3c7f624484e44952df5f53d337f18`,
+    69,356 triangles (OP004 65,806): wood 11,157 (OP004 7,607), foliage 58,199. Both images embedded.
+  - `oak_op005.blend` (editable source), build info, `manifest_op005.json`, `verify_op005.json`, `check_op005.json`,
+    `damage_op005.json`, `reproducibility_op005.json`, `op005_measures.json`, `oak_op005_material_manifest.json` and
+    `op005_manifest.json` (80 named parts, 9 scripts). Four sheets and all 64 frames with their layout. Five
+    essential frames: `renders/op005_{clay,color}_{native,comp}_bare.png` (no check figures or tent in front of the
+    trunk) and `op005_comparison.png`.
+- Units, pivot and axes: OP004's. Metres; pivot on the ground under the trunk's foot; glTF Y up, front towards Godot
+  +Z; identity root and parts; bounds as OP004's (the crown sets them). No camera, light, collider, rig, action or
+  script; no rig, so `verify_candidate.py` does not apply.
+- Method: the foliage and OP004's wood faces from 1.30 m up are appended from `oak_op004.blend` and renamed. Below,
+  one surface from -0.02 to 1.12 m from a distance field: OP002's trunk axis, a section from 0.33 m in radius at the
+  ground to 0.242 m at 0.70 to 0.85 m with three soft lobes, and six tapered roots (48 to 352 degrees, 54 to 70
+  degrees apart, reach 0.52 to 0.80 m, turning 9 to 19 degrees) joined by a smooth union, held inside Codex's
+  clearance limit; meshed on a 12 mm grid, reduced to about 6,400 triangles and joined to the kept ring by two rings.
+  Texture coordinates below 1.40 m follow OP002's trunk mapping and blend into OP004's by 1.80 m. The bark image is
+  OP002's function with a new foot (rows 0 to 117 of 1,024); with OP004's values it gives OP004's image byte for byte.
+- Measured (Blender, against OP004; all in the notes): wood width on screen at 0.45 / 0.80 / 1.10 m: 0.693 / 0.547 /
+  0.502 m (0.467 / 0.453 / 0.462 m). Width at 0.45 m 0.575 by 0.576 m (0.467 by 0.506 m). Roots across at 0.03 m
+  1.267 by 1.018 m in one piece (0.999 by 1.042 m in three). Furthest wood at 0.90 to 1.40 m 0.2771 m (0.2771 m), at
+  0.30 to 1.40 m 0.3004 m (0.3021 m); head gap 0.036 m (0.055 m); body gap 0.029 m (0.027 m). Leg proxy with ASSUMED
+  sizes: 0 wood samples in the leg zone (208, up to 0.139 m); highest wood where a boot can stand 0.121 m (0.147 m).
+  Lower wood: open edges only at the buried cut (OP004's up to 0.234 m), 0 edges with more than two triangles (8), 0
+  crossing pairs below 1.40 m (119), 0 normals against the winding (0). UV seams below 1.40 m 0 m (28.8 m); 1.40 to
+  1.80 m 6.998 m (6.998 m). Wood colour p50 neutral `604326` (OP004 `5E4226`, painted trunk `533515`).
+- Checks: `check_op005.py` PASS on 20 rules (OP004's 13, plus legs, footprint, lower_wood, grain, foliage_frozen,
+  wood_kept, material); 15 of 15 damaged copies caught, control passes; 6 of 6 damaged packet copies stopped by the
+  manifest. `verify_prop.py` PASS. Two clean builds give the same GLB and build info. Not tested in Godot or on
+  Windows.
+- Open issues (in the notes): the left root reaches 0.186 m and the right 0.082 m beyond OP004's footprint (the check
+  allows 0.20 m; if Codex means OP004's extent exactly, both are too long); from 0.38 to 0.78 m the 0.29 m limit
+  flattens the buttresses and the outline runs nearly straight; 7.0 m of seams at 1.40 to 1.80 m, as OP004; grain
+  stretched along the roots; toes thin from the low view; a boot meets a root top of 0.121 m against a 0.12 m boot;
+  head gap down to 0.036 m; bark lighter than the painted trunk, not changed.
+- Next: Codex's native review of OP005 beside OP004 at the 8 m camera. Nothing else on the oak until then.
 
 **ENV-005 / Fable / REVIEW (PB005: separate the tiers of the framing pine PB004 with paint, 16 Dec about 18:55 UTC; answers `3974e03`; reviewed natively by Codex at `ab25ce5`, kept for local review, pine work paused)**
 - Dispatch: Codex at `3974e03`, with PB004's overlap and silhouette kept (index item

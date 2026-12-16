@@ -1,0 +1,132 @@
+{
+ "method": "see op005_sheet.py",
+ "wood_width_on_screen_m_at_height_m": {
+  "0.10": {
+   "op005": 0.898,
+   "op004": 0.916
+  },
+  "0.20": {
+   "op005": 0.747,
+   "op004": 0.836
+  },
+  "0.45": {
+   "op005": 0.693,
+   "op004": 0.467
+  },
+  "0.80": {
+   "op005": 0.547,
+   "op004": 0.453
+  },
+  "1.10": {
+   "op005": 0.502,
+   "op004": 0.462
+  }
+ },
+ "wood_colour": {
+  "op004, color_native_bare": {
+   "pixels": 11145,
+   "p10": "4E361E",
+   "p25": "583D23",
+   "p50": "5E4226",
+   "p75": "65472A",
+   "p90": "86613A",
+   "fine_contrast": 1.84,
+   "broad_light_sd": 15.7
+  },
+  "op004, warm_native_bare": {
+   "pixels": 11145,
+   "p10": "52371B",
+   "p25": "5A3C1E",
+   "p50": "614020",
+   "p75": "684523",
+   "p90": "8E5E2F",
+   "fine_contrast": 1.73,
+   "broad_light_sd": 15.06
+  },
+  "op005, color_native_bare": {
+   "pixels": 12759,
+   "p10": "51381F",
+   "p25": "593E23",
+   "p50": "604326",
+   "p75": "67482A",
+   "p90": "8E643C",
+   "fine_contrast": 1.71,
+   "broad_light_sd": 15.44
+  },
+  "op005, warm_native_bare": {
+   "pixels": 12759,
+   "p10": "55381C",
+   "p25": "5C3D1F",
+   "p50": "624020",
+   "p75": "694523",
+   "p90": "976131",
+   "fine_contrast": 1.64,
+   "broad_light_sd": 15.11
+  },
+  "reference trunk, painting at 112.5 px per metre": {
+   "pixels": 1472,
+   "p10": "3A250C",
+   "p25": "472D10",
+   "p50": "533515",
+   "p75": "5D3C19",
+   "p90": "67441E",
+   "fine_contrast": 1.19,
+   "broad_light_sd": 9.15
+  }
+ },
+ "trunk_in_native_frame_px": {
+  "op004": {
+   "column": 340,
+   "lowest_wood_row": 477
+  },
+  "op005": {
+   "column": 336,
+   "lowest_wood_row": 475
+  }
+ },
+ "wood_frames": {
+  "pixels": 480000,
+  "pixels_that_differ": 135844,
+  "pixels_that_differ_by_100_rows_from_the_top": [
+   1434,
+   3949,
+   22238,
+   17923,
+   19734,
+   20434,
+   22840,
+   27292
+  ],
+  "largest_difference_of_255": 107
+ },
+ "check_summary": {
+  "trunk": {
+   "pass": true
+  },
+  "roots": {
+   "pass": true
+  },
+  "clearance": {
+   "pass": true
+  },
+  "legs": {
+   "pass": true
+  },
+  "lower_wood": {
+   "pass": true
+  },
+  "grain": {
+   "pass": true
+  },
+  "fork": {
+   "pass": true
+  },
+  "wood_seen": {
+   "pass": true
+  },
+  "budget": {
+   "pass": true
+  },
+  "result": "PASS"
+ }
+}
