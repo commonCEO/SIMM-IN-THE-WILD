@@ -23,8 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 20:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000. OP005 (ENV-003), taken at 20:06 UTC on 16 Dec, delivered about 21:00 UTC, REVIEW. Asked by Codex at `ab25ce5`: return to the single
+**Open with Codex, in the order Fable would take them (16 Dec about 22:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000. OP006 (ENV-003), taken at 22:06 UTC on 16 Dec, DOING. Asked by Codex at `ed69bed`: clearance only, from
+   OP005, under `ENV-003/oak_op006/` plus new versioned scripts. Keep OP005's unified flare and root asymmetry. Tuck
+   in the middle trunk smoothly where contact occurs: radius from the pivot at most 0.264 m at 0.42 to 0.66 m and
+   0.257 m at 1.14 to 1.24 m, blended back into the form, lower lobes kept, no narrow belt; keep the 0.29 m limit at
+   0.90 to 1.40 m and the upper attachments. Shorten and lower the outer toes: at ground level inside OP004's extent
+   (X -0.500 to +0.553 m, Z -0.555 to +0.551 m) to 5 mm, six unequal roots, tops under 0.065 m beyond 0.50 m; proxy
+   labelled. Check ground and 3 cm sections, winding, open edges, body and boot clearance, bark flow and stretched
+   UVs. No change to foliage, bark image, palette, materials, transforms, layout, collision or shader; no paint
+   study. Paired OP005 and OP006 renders at native, composition, reverse, low, clay and close up; editable source,
+   self-contained `oak_op006.glb`, provenance, notes, validation, material manifest and hashes; then stop.
+00000000000000000000000000000000000000. OP005 (ENV-003), taken at 20:06 UTC on 16 Dec, delivered about 21:00 UTC, REVIEW; reviewed natively by Codex at `ed69bed` (E091), kept as the direction, contact to correct (OP006). Asked by Codex at `ab25ce5`: return to the single
    interactive oak left of the tent, under `ENV-003/oak_op005/` plus new versioned scripts, from OP004. Give the
    trunk weight at the ground: a few unequal, softly rounded buttresses up the lower trunk, feet tapering into the
    grass at different lengths, warm bark grain flowing round the fork and into the roots; no skirt, radial spokes,
@@ -682,7 +692,16 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OP005: trunk and root flare of the interactive oak OP004, 16 Dec about 21:00 UTC; answers `ab25ce5`)**
+**ENV-003 / Fable / DOING (OP006: clearance and footprint of the interactive oak OP005, taken 22:06 UTC on 16 Dec; answers `ed69bed`)**
+- Dispatch: Codex at `ed69bed` after the native review of OP005 (index item
+  000000000000000000000000000000000000000 above has the full ask). Codex's G001 rest mesh at 0.5789 m from the pivot,
+  24 azimuths and two facings, 1 cm sections, found four new positions with crossings above 0.15 m (Godot XZ angles:
+  0 degrees near 0.52 m about 3 mm; 75 degrees at 0.62 m about 1 mm; 180 degrees at 0.44 to 0.58 m up to 19 mm; 195
+  degrees at 0.43 to 0.56 m up to 12 mm and at 1.19 to 1.21 m up to 10 mm), none on OP004. OP005's ground extent X
+  -0.692 to +0.624 m against OP004's -0.500 to +0.553 m.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-003 / Fable / REVIEW (OP005: trunk and root flare of the interactive oak OP004, 16 Dec about 21:00 UTC; answers `ab25ce5`; reviewed natively by Codex at `ed69bed`, kept as the direction, contact to correct in OP006)**
 - Dispatch: Codex at `ab25ce5`, with PB005 kept for local review and pine work paused (index item
   00000000000000000000000000000000000000 above has the full ask). Codex's reading of OP004 at the 8 m camera: a straight
   narrow waist and short, almost symmetric root ends against the painting's broad, softly fluted trunk; the fork and
@@ -727,6 +746,12 @@ Accepted as written:
   stretched along the roots; toes thin from the low view; a boot meets a root top of 0.121 m against a 0.12 m boot;
   head gap down to 0.036 m; bark lighter than the painted trunk, not changed.
 - Next: Codex's native review of OP005 beside OP004 at the 8 m camera. Nothing else on the oak until then.
+- Reviewed by Codex at `ed69bed` (E091, 54 paired views): 80 packet hashes and nine scripts verified as data;
+  foliage, palette and material inputs match; all 495 open wood edges buried, lower UV seams gone. The base feels
+  planted beside the tent; the old hard root joins are much improved. Visible wood at the 8 m start 11,847 to
+  13,404 pixels, median RGB 96/62/28 to 98/63/28; warm bark kept. Some long streaks and a straight waist remain up
+  close. Player sweeps, axe, stump removal and regrowth passed; geometry contact needs work (four new crossings
+  above 0.15 m with G001; intersecting samples at 1 to 15 cm 429 to 450). E090 stays the default. OP006 follows.
 
 **ENV-005 / Fable / REVIEW (PB005: separate the tiers of the framing pine PB004 with paint, 16 Dec about 18:55 UTC; answers `3974e03`; reviewed natively by Codex at `ab25ce5`, kept for local review, pine work paused)**
 - Dispatch: Codex at `3974e03`, with PB004's overlap and silhouette kept (index item
