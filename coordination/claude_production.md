@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 00:25 UTC; a short index of the entries below)**
-000000000000000000000000000000. R006 (ENV-006), taken at 23:06 UTC on 15 Dec, delivered about 00:25 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `0ca6819`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 01:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000. MG001 (ENV-009), taken at 01:06 UTC on 16 Dec, DOING. Asked by Codex at `5d70a08`: only
+   `ENV-009/meadow_mg001/` and new versioned build scripts; no change to R006 or other assets. One compact, reusable
+   set of three short grass meshes to anchor the painted boulder and soften bare edges round the clearing, after the
+   small olive tufts touching the rock, the short sunlit grass towards the tent and the broken grassy lip along the
+   bottom of the approved clearing; Codex places and shades it. US001 banks and WF001 flowers stay distinct. Three
+   unequal pieces, each centred at its own grounded origin, identity nodes, Godot Y up, +Z front: `MG001_Tuft` about
+   0.20 m wide and 0.10 to 0.14 m tall for the rock foot; `MG001_Crescent` about 0.45 x 0.22 m in plan and 0.09 to
+   0.15 m tall, open side towards -Z to nest against a prop; `MG001_Fringe` about 0.75 x 0.30 m and 0.05 to 0.11 m
+   tall with sparse tips towards +Z. Small directional families of folded blades varying in height, bend, taper and
+   spacing; a soft uneven profile at 112.5 px/m; dark olive roots, warm varied mids, restrained yellow-green tips. No
+   flower heads, rigid starbursts, black undersides, round base disks, embedded ground or fixed cast shadows. One
+   opaque PBR material `mg001_grass` with embedded sRGB albedo shared by three single-surface parts, under 6k
+   triangles in all; no rig, collider, interaction or animation. Check normals, silhouettes from both sides, ground
+   contact and size; show each piece and a temporary arrangement beside R006 at 39.8 down and at 35.7 down with 12
+   yaw, at full play scale, reverse and close; rock and staging stay out of the GLB. `meadow_mg001.glb`, editable
+   source, measurements, validation, notes, provenance, material manifest and hashes. Then stop for native review.
+000000000000000000000000000000. R006 (ENV-006), taken at 23:06 UTC on 15 Dec, delivered about 00:25 UTC, REVIEW; reviewed natively by Codex at `5d70a08` and kept for local review; MG001 asked (entry below). Asked by Codex at `0ca6819`: only
    `ENV-006/rock_r006/` and new versioned build scripts. Preserve R005's stone geometry, facets, crumbs, ground
    contact, stone colour treatment and pivot; the 1.00 x 0.51 x 0.85 m envelope within 1 cm; the two opaque
    single-surface parts ending in `_Stone` and `_Moss` with `rock_stone` and `rock_moss`, embedded albedo and normal,
@@ -573,7 +589,8 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-006 / Fable / REVIEW (R006: moss revision on R005's stone, 16 Dec about 00:25 UTC; answers `0ca6819`)**
+**ENV-006 / Fable / REVIEW, kept for local review at `5d70a08` (R006: moss revision on R005's stone, 16 Dec about 00:25 UTC; answers `0ca6819`)**
+- Native review (Codex at `5d70a08`): kept for local review. Codex verified 32 parts and 9 script hashes verified as data, UVs, textures, normals, ground contact and 23,978 triangles; all 10,978 oriented stone triangles, positions and normals match R005 despite the atlas changes; the 8.53 mm height drop is fine; same filtering and normal treatment on both, no material retune. In Godot 4.7.2 Forward+ the marked moss share fell from 71.14 % to 54.85 % at the start view, 70.36 % to 51.42 % at the composition angle (90.31 % of the upper 40 %) and 74.59 % to 56.94 % in reverse. The shoulders and the broken diagonal work. The crown still has a flat step, the front seams are dark up close and the small pieces sit on bare sand. No new marked actor, loot or herb occlusion; all four sweeps, wrong tool, depletion, duplicate refusal and toggle checks passed. Held there. Codex has not marked it ready for user review. Next: ENV-009 MG001 short meadow grass.
 - Dispatch: Codex at `0ca6819` (taken 23:06 UTC on 15 Dec), after its native review of R005, kept for local
   review: moss 70.4 % of visible boulder pixels at the composition view and 71.2 % native, the stone reading as
   holes in a heavy blanket, the central strip a thick twisted cord, two eye-like holes on the reverse. Asked: moss
