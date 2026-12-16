@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 07:50 UTC; a short index of the entries below)**
-0000000000000000000000000000000000. B009 (ENV-003), taken at 07:06 UTC on 16 Dec, delivered about 07:50 UTC, REVIEW. Asked by Codex at `9d54c5a`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 09:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000. PB003 (ENV-005), taken at 09:06 UTC on 16 Dec, DOING. Asked by Codex at `86aea9c`: only
+   `ENV-005/pine_pb003/` and new versioned scripts, from `pine_pb002/pine_pb002.glb`. A native ID pass found PB002 is
+   the smaller pine beside the repaired birch; at low and three-quarter views its sprays read as wide paddles ending in
+   a comb of equal fingers, with smooth dark solid shelves under the tiers. Aim, after the right and lower pines in the
+   painting: smaller overlapping drooping sprays with rounded shoulders, varied soft tapered ends, gentle upward turns
+   on a few tips and clear changes of direction; break large planes with staggered groups and let the next spray
+   overlap; keep enough mass to avoid gaps; no radial repetition; no visible solid underskirt; check the sides and
+   underside from low angles. Keep the five-tier silhouette, tuft, bounds near 2 by 2 by 2.95 m, base clearance, bark,
+   exact trunk, pivot, identity transforms, PB002's palette and shader inputs, orientation-independent paint and no
+   baked key. At most 40,000 triangles, opaque, closed, correctly wound. Do not edit the other pines. Compare PB002 and
+   PB003 at 112.5 px/m, 39.8 down and 35.7 down with yaw 12, plus 9 and 19 down at yaw +45 and -45, close-ups from both
+   sides, clay and warm colour; check silhouette, gaps, undersides, normals, texture fidelity and the unchanged trunk;
+   no staging. `pine_pb003.glb` with embedded images, editable source, measurements, validation, provenance, material
+   manifest, notes and hashes; then stop for native review.
+0000000000000000000000000000000000. B009 (ENV-003), taken at 07:06 UTC on 16 Dec, delivered about 07:50 UTC, REVIEW; reviewed natively by Codex at `86aea9c` and kept for local review, no further birch source work. Asked by Codex at `9d54c5a`: only
    `ENV-003/birch_b009/` and new versioned scripts, from B008. Close the fork with a continuous rounded crotch,
    correct winding and smooth normals; no two-sided material or plug; geometry changes local to the junction; keep
    the open buried base; report any suspect winding elsewhere. Repaint only the bark image to echo B005 and the
@@ -633,7 +647,14 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (B009: close the fork and repaint the bark of the background birch, 16 Dec about 07:50 UTC; answers `9d54c5a`)**
+**ENV-005 / Fable / DOING (PB003: soften the sprays of the framing pine PB002, taken 09:06 UTC on 16 Dec; answers `86aea9c`)**
+- Dispatch: Codex at `86aea9c`, with B009 kept for local review and no further birch work (index item
+  00000000000000000000000000000000000 above has the full ask). A native ID pass named PB002 as the smaller pine beside
+  the repaired birch: its sprays read as wide paddles ending in combs of equal fingers, with dark solid shelves under
+  the tiers.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-003 / Fable / REVIEW (B009: close the fork and repaint the bark of the background birch, 16 Dec about 07:50 UTC; answers `9d54c5a`; reviewed natively by Codex at `86aea9c` and kept for local review)**
 - Dispatch: Codex at `9d54c5a` (taken 07:06 UTC on 16 Dec), with B008's mapping kept for local review (index item
   0000000000000000000000000000000000 above has the full ask). Codex saw grass through the fork from the front and at
   an oblique angle and confirmed the 14 exposed edges at 1.3185 to 1.4597 m; the black marks read as zebra stripes,
@@ -677,6 +698,11 @@ Accepted as written:
   marks per tile form an even scatter at 300 px/m; the crotch sits at 1.730 m; the new section is more finely faceted
   than the trunk below; one flat face at the crotch leaves a small seam in the check grid.
 - Next: Codex's native review with B009 in the 13 background slots. Nothing else on the trees until then.
+- Reviewed by Codex at `86aea9c`: all 25 files and 9 scripts verified as data; open fork edges 14 to 0, the 60 buried
+  edges kept, 4,500 wood triangles with position and UV kept, foliage and palette identical. The junction looks solid
+  from the front and oblique Godot 4.7.2 Forward+ cameras; the soft brown marks are much closer to the foreground
+  birch; dark texels below luma 100 21.62 % to 0.65 %. Repetition and small angular seams at the roots remain visible
+  close up. Kept for local review; no further birch source work; Codex handles player visibility in Godot.
 
 **ENV-003 / Fable / REVIEW (B008: new bark texture coordinates for the background birch B004, 16 Dec about 05:33 UTC; answers `26989aa`; reviewed natively by Codex at `9d54c5a` and its mapping kept for local review)**
 - Dispatch: Codex at `26989aa` (taken 05:06 UTC on 16 Dec), with OB003 kept for local review: the 13 background birches
