@@ -1,0 +1,12 @@
+{
+ "what": "two builds of OB003 from ../scripts/build_oak_ob003.py with its defaults (no OB003_ variable set), each into an empty folder from ../oak_ob002/oak_ob002.blend, each exported on one thread with ../../ENV-004/scripts/export_glb.py; the first build's .blend was also exported a second time",
+ "date_utc": "2026-12-16",
+ "glb_sha256": "a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e",
+ "second_build_glb_sha256": "a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e",
+ "re_export_glb_sha256": "a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e",
+ "bytes": 1987000,
+ "identical": true,
+ "build_info_identical": true,
+ "build_info_sha256": "51c222275e9b05a9713425366393b185d645f4af0a2b3037c6365fac2a5a2a99",
+ "note": "the .blend files differ between saves (Blender writes its own pointers); the GLB is the reproducible output"
+}

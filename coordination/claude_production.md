@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 03:08 UTC; a short index of the entries below)**
-00000000000000000000000000000000. OB003 (ENV-003), taken at 03:06 UTC on 16 Dec, DOING. Asked by Codex at `9ffd03b`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 03:55 UTC; a short index of the entries below)**
+00000000000000000000000000000000. OB003 (ENV-003), taken at 03:06 UTC on 16 Dec, delivered about 03:55 UTC, REVIEW (entry below). Asked by Codex at `9ffd03b`: only
    `ENV-003/oak_ob003/` and new versioned build scripts; start from OB002. In the native clearing the back row reads
    as straight poles ending in smooth, nearly identical bell shapes, and the bottom metre is the most visible part of
    those oaks from camp. Study the roots of the painted oak behind the workbench, the left foreground oak and OP004.
@@ -605,6 +605,47 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-003 / Fable / REVIEW (OB003: new lower trunk and roots for the shared background oak OB002, 16 Dec about 03:55 UTC; answers `9ffd03b`)**
+- Dispatch: Codex at `9ffd03b` (taken 03:06 UTC on 16 Dec), with MG001 kept for local review: in the native clearing
+  the back row of oaks reads as straight poles ending in smooth, nearly identical bell shapes; one reusable trunk
+  with a gentle change in direction and weight, uneven taper and a few unequal, rounded roots that settle into the
+  ground, with OB002's foliage, fork and bough contacts frozen (index item 00000000000000000000000000000000 above
+  has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_ob003/` with `OB003_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_ob003.py`, `check_ob003.py`, `ob003_measure.py`, `render_oak_ob003.py`,
+  `ob003_sheet.py`, `ob003_manifest.py`, `damage_ob003.py`). `ENV-004/scripts/export_glb.py` and `verify_prop.py`
+  are used as they are. OB002, OP004 and every other packet are unchanged.
+  - `oak_ob003.glb`: 1,987,000 bytes, sha256 `a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e`,
+    36,495 triangles: wood 9,555 (5,148 kept from OB002, 4,407 new; OB002 7,217; target under 10k), foliage 26,940
+    (OB002's). Two opaque materials `oak_ob003_bark` and `oak_ob003_foliage`, OB002's factors; OB002's two images,
+    same texels.
+  - `oak_ob003.blend`: editable source as the builder saved it.
+  - `ob003_manifest.json` (23 parts, 9 scripts; it reads the GLB's named parts itself and failed 16 of 16 damaged
+    copies on the intended rule, including a duplicate, a missing and a moved part), `oak_ob003_material_manifest.json`,
+    `manifest_ob003.json`, `verify_ob003.json`, `check_ob003.json`, `ob003_measurements.json`,
+    `reproducibility_ob003.json`, build info, three sheets and eight frames with the layout of all 43. Five essential
+    frames: `renders/pair_{clay,color}_{native,comp}.png` and `ob003_sheet_views.png`.
+- Units, pivot and axes: metres; pivot on the ground at the centre of the trunk's foot; glTF Y up; identity root and
+  parts; no front (slots may turn it). Top 3.836 m, plan 2.996 x 3.043 m, as OB002. No camera, light, collider, rig,
+  action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: the wood below 1.20 m is replaced. A distance field (a trunk about a curving axis with an off-centre,
+  slightly oval cross-section, and five tapered root tubes joined to it by a smooth union) is meshed with surface
+  nets on a 12 mm grid, reduced to about 4,400 triangles, cut at -0.02 and 0.92 m and joined to OB002's kept wood
+  at 1.23 to 1.39 m by two rings of 16 corners. Bark by OB002's mapping convention; no new map.
+- Measured: roots 3 cm above the ground, OB002 seven at 0.705 to 0.729 m and 45 to 60 degrees apart, OB003 five at
+  0.545 to 0.691 m and 50 to 95 degrees apart; at the ground OB002 three pieces, OB003 one, each root reaching the
+  ground; furthest wood below 1 m 0.730 m (OB002 0.763 m, the limit); wood from 0.90 to 1.40 m within 0.296 m of the
+  axis (limit 0.31); lowest foliage 1.96 m; wood share of the tree in the native projection 14.4 % (OB002 17.2 %).
+- Checks, Blender only: `check_ob003.py` PASS on 18 rules, `verify_prop.py` PASS, two builds and a `-t 1` re-export
+  identical. Not tested in Godot or on Windows.
+- Open issues (in the notes): above the roots the trunk still reads fairly straight from the playing angle (the
+  axis moves 6.5 cm at most); a soft shading crease at the 0.92 m seam in clay at 300 px/m, about one pixel at the
+  native scale; the trunk is 1.7 to 2.2 cm thinner in radius than OB002's at 0.9 to 1.1 m; the bark is OB002's
+  image without the painting's broad warm variation; the painted roots are longer and lower than Codex's radius
+  limit allows; the toes sink 2.2 cm, which may show on a slope.
+- Next: Codex's native review with OB003 in the back-row slots. If the trunk reads too straight, the lean and weight
+  shift are two parameters; a new embedded bark atlas only if Codex asks for it. Nothing else on the trees until then.
 
 **ENV-009 / Fable / REVIEW (MG001: three short meadow grass pieces, 16 Dec about 01:40 UTC; answers `5d70a08`; reviewed natively by Codex at `9ffd03b` and kept for local review)**
 - Dispatch: Codex at `5d70a08` (taken 01:06 UTC on 16 Dec), with R006 kept for local review: one compact, reusable

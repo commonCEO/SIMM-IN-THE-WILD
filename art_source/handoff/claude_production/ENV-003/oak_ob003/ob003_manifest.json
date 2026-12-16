@@ -1,0 +1,191 @@
+{
+ "packet": "ENV-003 oak OB003",
+ "glb_sha256": "a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e",
+ "parts": [
+  {
+   "part": "oak_ob003.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 1987000,
+   "sha256": "a0046969c628abf0663cd6fe68d199d8259267d8850800ab4d39710aeabae45e"
+  },
+  {
+   "part": "oak_ob003.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1888416,
+   "sha256": "01ef53729c0a969b6541453254be5e7105f5bd573693463ebdb4bfd42c486606"
+  },
+  {
+   "part": "oak_ob003_build_info.json",
+   "role": "the builder's own counts, parameters and radial bounds of the new wood",
+   "bytes": 4712,
+   "sha256": "51c222275e9b05a9713425366393b185d645f4af0a2b3037c6365fac2a5a2a99"
+  },
+  {
+   "part": "manifest_ob003.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 235,
+   "sha256": "ed0dad727a342a23396808888406708cfc88a805aade2d3cb906faa4338cf7b9"
+  },
+  {
+   "part": "verify_ob003.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1548,
+   "sha256": "ae0cd5a5b3e1a509872cacf7dffb624624b356eb0d875d09005636fd5bf18fe4"
+  },
+  {
+   "part": "check_ob003.json",
+   "role": "check_ob003.py report on the re-imported GLB: roots, contact, OB002's rules, the kept wood, frozen foliage and same materials against OB002's GLB",
+   "bytes": 13860,
+   "sha256": "2ba2df5c81ea43d16c2cfeff1002c3ba9c2cc3e8d65341b1899ce4d209d34074"
+  },
+  {
+   "part": "reproducibility_ob003.json",
+   "role": "a second build from the script into an empty folder and a second export: the same GLB byte for byte",
+   "bytes": 880,
+   "sha256": "531f0a03d46cfdf5133f0e14f804219d0997c6e20707688a00a2b08b24ad64c3"
+  },
+  {
+   "part": "ob003_measurements.json",
+   "role": "ob003_measure.py report: OB002's and OB003's lower wood every 0.05 m up to 1.40 m (solid pieces, area, middle, outline radius, furthest vertex), roots, footprint at the ground, foliage hashes",
+   "bytes": 20989,
+   "sha256": "0218e498a828223890afd257d6ee1f8711b09ab5649f046ec853dd351e1db7d4"
+  },
+  {
+   "part": "oak_ob003_material_manifest.json",
+   "role": "materials, images, counts, bounds and roots (written by this script)",
+   "bytes": 30611,
+   "sha256": "bcbf838d420b224143ac87aa2ab553d7c05f85b62f87c579b2190e90c024a3b1"
+  },
+  {
+   "part": "OB003_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 16595,
+   "sha256": "5c2c7bb5acff5cc8373782c02ff577181bbbf6f26d9feba71abd6179aafe9595"
+  },
+  {
+   "part": "ob003_sheet_views.png",
+   "role": "the comparison sheet: three painted oaks' feet beside OB002 and OB003 in the native, composition, reverse and low views",
+   "bytes": 6473769,
+   "sha256": "394767d703b13c7d0cc3b20af5854c096357d9182ddac73a3558464aab133a2d"
+  },
+  {
+   "part": "ob003_sheet_close.png",
+   "role": "the lower 1.4 m of OB002 and OB003 at 300 px per metre in five views and three lights, and the wood proof",
+   "bytes": 4537083,
+   "sha256": "55967728a22f41bcbd6b3760186ef3cd0378d14f94122943a09b61fe4033e5de"
+  },
+  {
+   "part": "ob003_sheet_bases.png",
+   "role": "three OB003 bases turned by 0, 125 and 250 degrees on flat ground in four views against OB002's, and the back rows",
+   "bytes": 4096992,
+   "sha256": "7148a4cace7b7f34ad1ffcbca4f2bab19bc905387cbb2f259634f972dcccf68f"
+  },
+  {
+   "part": "renders/ob003_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and foliage box in each of the 43 frames, the samples and the GLBs' hashes",
+   "bytes": 28412,
+   "sha256": "8206f7b58e45cdb744ded7a12c29c3aafcd40cf88fdba4de2d7dd46d78352e3c"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: OB002 and OB003 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 754125,
+   "sha256": "b6d88ac00c9d0cd161b4313a889be1e87ee701f5e268122812dcd5b442e7b61f"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 538151,
+   "sha256": "03a09b89b482bfc2ef7b7d5e377ec7a550dfd3d0b355971faef6f1b25f532d40"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view, the composition view (35.7 degrees down, 12 degrees of yaw), colour, neutral light",
+   "bytes": 747317,
+   "sha256": "90386edd1db642ae0b68f571812898b300eabd595488c42747fad4c7f9a00b28"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 534644,
+   "sha256": "1b9e85a937817cd75d419dad18027a18aa1e4ae2f4a7b2c1f2443e0f3350bbe9"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "native projection, colour, approximate warm light",
+   "bytes": 827291,
+   "sha256": "ce595b71e17c9af621d7ad1cc94666c0b195a6d8bc35de959189d652be570d23"
+  },
+  {
+   "part": "renders/close_warm_native_ob3.png",
+   "role": "OB003's lower 1.4 m, wood only, 300 px per metre, native direction, warm",
+   "bytes": 470337,
+   "sha256": "1906b9b2ed92af7ff4c9998705dc0547291ae4049d76b04fd4849e14a6154426"
+  },
+  {
+   "part": "renders/bases_warm_native_ob3.png",
+   "role": "three OB003 bases turned by 0, 125 and 250 degrees, wood only, native direction, warm",
+   "bytes": 738353,
+   "sha256": "be76970d5fc0ece4f67550cb90916a6a08dd467d3d37af8d095f0c6d9de77629"
+  },
+  {
+   "part": "renders/row_warm_native_ob3.png",
+   "role": "the back row: five OB003 at five yaws, native projection, warm",
+   "bytes": 1431478,
+   "sha256": "a58af008cd29143379b09cb386a8c3ab765eed3feb34879f5d4f0519656e9bda"
+  },
+  {
+   "part": "oak_ob003_material_manifest.json",
+   "role": "materials, images, counts, bounds and roots (written by this script)",
+   "bytes": 30611,
+   "sha256": "bcbf838d420b224143ac87aa2ab553d7c05f85b62f87c579b2190e90c024a3b1"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_ob003.py",
+   "role": "builder: writes the .blend and the build info; appends OB002's two objects from oak_ob002.blend",
+   "sha256": "8144009f348139f831faf9eaddcbf58aa36570cea09d13f3c9711734231f6caf"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_ob003.py",
+   "role": "OB003's own check (self-contained; shares no code with the builder)",
+   "sha256": "e2bf0fcd47da77014b187a22ac1d05986aea67428791179b02ac90ec2d126e7e"
+  },
+  {
+   "script": "ob003_measure.py",
+   "role": "the measurements of OB002's and OB003's lower wood",
+   "sha256": "21a5334812d0cb0daea9439310c0e8527a1934d0bd2952df34bc264c967cff71"
+  },
+  {
+   "script": "render_oak_ob003.py",
+   "role": "all frames",
+   "sha256": "8def6127c3deb06333894ec40d11aa1d51e3ac48ab67c05e525341cf2982314b"
+  },
+  {
+   "script": "ob003_sheet.py",
+   "role": "the three sheets",
+   "sha256": "7caf10301f78ddc5cc18648fb5ff5b9a740d7e29f08e0d54654b6306f8df061c"
+  },
+  {
+   "script": "ob003_manifest.py",
+   "role": "this script",
+   "sha256": "852de669355a53ed1f952162df65990088c34c2eab5dfede52732246b9d1c301"
+  },
+  {
+   "script": "damage_ob003.py",
+   "role": "damages copies of the packet and confirms that this script catches each case",
+   "sha256": "995f12527ca5c5a54057df1c2b775a3f7012a12aac9194c368ead37f96624596"
+  }
+ ]
+}
