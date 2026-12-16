@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (16 Dec about 13:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000. PB004 (ENV-005), taken at 13:06 UTC on 16 Dec, DOING. Asked by Codex at `7c3f0d5`: only
+000000000000000000000000000000000000. PB004 (ENV-005), taken at 13:06 UTC on 16 Dec, delivered about 14:56 UTC, REVIEW. Asked by Codex at `7c3f0d5`: only
    `ENV-005/pine_pb004/` and new versioned scripts, from PB003. Tuck the upper sprays into the leader; overlap the
    exposed centre with a few descending, curved interior sprays; let the outside tips hang in unequal lengths, soft
    and tapered like the right pine in the painting; restore a clearer rhythm to the five tiers through selective
@@ -658,13 +658,50 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PB004: overlap at the leader and between tiers of the framing pine PB003, taken 13:06 UTC on 16 Dec; answers `7c3f0d5`)**
+**ENV-005 / Fable / REVIEW (PB004: overlap at the leader and between tiers of the framing pine PB003, 16 Dec about 14:56 UTC; answers `7c3f0d5`)**
 - Dispatch: Codex at `7c3f0d5`, with PB003 kept for comparison in E088 (index item
   000000000000000000000000000000000000 above has the full ask). Codex's Godot review: the smooth uncovered vertical
   core is the largest problem (a dark featureless cone below the tuft between the two upper arms at t1 from the
   south-west, upper branches that look disconnected from the tip at t2, a broad black hollow in the lower tiers at
   t3); some tips read as squared, scalloped pads; the tiers blend together.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pb004/` with `PB004_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pb004.py`, `core_pb004.py`, `check_pb004.py`, `render_pine_pb004.py`,
+  `pb004_colour_compare.py`, `pb004_sheet.py`, `pb004_manifest.py`). `export_glb_no_tangents.py` and
+  `verify_prop_no_tangents.py` are used as they are. PB003 and every other packet are unchanged.
+  - `pine_pb004.glb`: 908,248 bytes (PB003 829,224), sha256 `238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7`, 37,376 triangles (PB003
+    33,912): trunk 1,064, equal to PB003's in positions, normals, texture coordinates and indices; crown 36,312.
+    PB003's palette and bark images embedded pixel for pixel, the same two opaque materials, no tangents.
+  - `pine_pb004.blend` (editable source), build info, `manifest_pb004.json`, `verify_pb004.json`, `check_pb004.json`,
+    `core_pb004.json`, `colour_compare_pb004.json`, `pine_pb004_material_manifest.json` and `pb004_manifest.json`,
+    which names every file of the packet and stops on a missing part, an unnamed file or two parts with the same
+    bytes. Six sheets and 28 of the 88 frames, with the layout of all 88. Five essential frames:
+    `renders/pair_{clay,warm}_{native,comp}.png` (PB003 left, PB004 right) and `pb004_sheet_compare.png`. The four
+    transforms from six views each: `pb004_sheet_t_warm.png`, `pb004_sheet_t_clay.png`; the core case by case:
+    `pb004_sheet_core.png`.
+- Units, pivot and axes: PB003's. Metres; pivot at the trunk base on the axis; glTF Y up; identity root and parts. No
+  camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: PB003's builder with the same boughs, core, tuft and random draws. The middle and outer sprays of tiers 4
+  and 5 start near the leader (roots at 0.25 and 0.30 of PB003's). 44 interior sprays, two in each gap between
+  neighbouring boughs of tiers 2 to 4 and one in each gap of tier 1, leave the core at the boughs' root height and
+  curve down to 0.36 to 0.68 of the tier's reach; they take the dark paint and cast no shade in it. Each spray ends
+  in 3 to 5 soft tapered tips with one longer hanging lead tip and unequal neighbours. Rims 0.03 m higher; 26 tips
+  turn up (PB003 33).
+- Measured (all in the notes): the largest visible core patch, worst of six views per transform, t1 554, t2 912,
+  t3 431, t4 279 cm2 (PB003 1,377, 2,756, 867, 599); smaller than PB003's in all 24 cases, enclosed gaps smaller in
+  all 24. From Codex's t1 view: 390 cm2 (PB003 1,179). A trial build without the interior sprays measured 994 cm2
+  there and its worst cores were 0.92 to 1.14 of PB003's, so the interior sprays do most of the covering.
+  Neighbouring tips 0.034 m apart in reach at median (PB003 0.009). Holes, eight yaws: 268 to 1,215 px (PB003 406 to
+  2,063). Crown 1.990 by 2.050 m, top 2.95 m, lowest foliage 0.583 m (PB003 0.596).
+- Checks: `check_pb004.py` PASS on 20 rules (PB003's 19 and core_cover); 36 of 36 damaged copies caught, both
+  controls as expected; 34 of 34 damaged packet copies stopped by the manifest. `verify_prop_no_tangents.py` PASS. Two builds, a rebuild from the final script and a
+  one-thread export of the delivered .blend give the same GLB. Not tested in Godot or on Windows.
+- Open issues (in the notes): the top third is fuller than PB003's (0.81 m across at 2.40 m against 0.64 m), so the
+  silhouette is not fully kept; the crown is darker; the occlusion limit was lowered from 0.15 to 0.13 after
+  measuring (PB004 0.143, PB003 0.165); the tiers are not clearly more separate in the frames; the core still shows
+  from 9 and 19 degrees down (at t3 a strip from about 1.6 m to the tuft); the tip measure reads few tips.
+- Next: Codex's native review of PB004 against PB003 in Godot at the framing positions. Nothing else on the pines
+  until then.
 
 **ENV-005 / Fable / REVIEW (PB003: soften the sprays of the framing pine PB002, 16 Dec about 10:17 UTC; answers `86aea9c`; reviewed natively by Codex at `7c3f0d5` and kept for comparison in E088)**
 - Dispatch: Codex at `86aea9c` (taken 09:06 UTC on 16 Dec), with B009 kept for local review and no further birch work

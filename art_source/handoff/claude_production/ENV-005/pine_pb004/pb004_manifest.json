@@ -1,0 +1,323 @@
+{
+ "packet": "ENV-005 pine PB004",
+ "glb_sha256": "238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7",
+ "parts": [
+  {
+   "part": "pine_pb004.glb",
+   "role": "the asset: glTF binary, textures embedded, no tangents",
+   "bytes": 908248,
+   "sha256": "238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7"
+  },
+  {
+   "part": "pine_pb004.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1184988,
+   "sha256": "3caa8c5e310c1052161574c7335f12999c155b79109520a775b93b01f05f8db0"
+  },
+  {
+   "part": "pine_pb004_build_info.json",
+   "role": "the builder's own counts, parameters, every bough and spray in numbers and the colours it wrote",
+   "bytes": 125477,
+   "sha256": "85719092be2ebdeaff42f0bb694f5b52ecbefa28fd9e831a47770437259c526c"
+  },
+  {
+   "part": "manifest_pb004.json",
+   "role": "input of verify_prop_no_tangents.py: root, parts, materials, triangle limit",
+   "bytes": 237,
+   "sha256": "554b61934c2ae224af518c45a45eb1975c14cc1b5c01b5ef433ecfb4fb3f2a50"
+  },
+  {
+   "part": "verify_pb004.json",
+   "role": "verify_prop_no_tangents.py report on the re-imported GLB",
+   "bytes": 1550,
+   "sha256": "fc91957853630901cc740b1fbc83cedffef26a4fb45bee1169516adedd644c9e"
+  },
+  {
+   "part": "check_pb004.json",
+   "role": "check_pb004.py report on the GLB with PP003's, PP001's and PB003's GLBs and core_pb004.json beside it: parts, budget, axes, vectors, same, size, trunk, collider, shells, colours, no_side, occlusion, top_down, tuft, sprays, no_rings, all_sides, no_shelves, envelope, core_cover",
+   "bytes": 26462,
+   "sha256": "effc719bfeda98d6a6b366f02c694e1071d7bef2a9968da132567e4d1b78f1b4"
+  },
+  {
+   "part": "core_pb004.json",
+   "role": "core_pb004.py report: PB003 and PB004 at Codex's four test transforms from six views, case by case: the visible core under the leader (pixels, largest patch in square centimetres, patches) and the enclosed gaps",
+   "bytes": 17923,
+   "sha256": "9a08fc0c6206a5cf1a3752f2c106c2c3d723886e7f323cd5b57f1653e3300171"
+  },
+  {
+   "part": "pb004_sheet_t_warm.png",
+   "role": "PB003 (left) and PB004 (right) at each test transform from the native view, the comp view, Codex's t1 view (9 down, yaw +45), the mirrored yaw and 19 degrees down, approximate warm light, half size",
+   "bytes": 3248048,
+   "sha256": "659aa08b433b4e8d626cc690de5c60300518c2166081f4ee2c10f889cf637198"
+  },
+  {
+   "part": "pb004_sheet_t_clay.png",
+   "role": "the same in clay",
+   "bytes": 1759506,
+   "sha256": "05f114d7ea75235a7db47ef997c2b00a6454a276559384ab7c4b81a93c8a7fb8"
+  },
+  {
+   "part": "pb004_sheet_core.png",
+   "role": "the same 24 cases as core ID frames, PB003 and PB004 side by side, each with its largest core patch and enclosed gaps",
+   "bytes": 376536,
+   "sha256": "216cd18008fe6746e4d58d4fefd2c3b1f5c8a131713af933b17da2ffddc4b193"
+  },
+  {
+   "part": "pine_pb004_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 154687,
+   "sha256": "bc318e0663449e9388daf7817563cceddf83fbc711197fa4cba86f2793c1fa05"
+  },
+  {
+   "part": "PB004_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 37600,
+   "sha256": "f6a50ab0639d1bd9888079d9f5ef70e3bcfa72a0ab32c35a011a3cf1f7339e67"
+  },
+  {
+   "part": "pb004_sheet_compare.png",
+   "role": "comparison sheet: PB003 and PB004 at the four test transforms in warm light, clay and as black shapes; the unscaled pair in the native projection and at 35.7 degrees down with yaw 12; the painted pine",
+   "bytes": 5194733,
+   "sha256": "ed6d2a7e05b3fe6396358caa13b0bbb4d3ffb131864f3f7a51d10c00e088d6a9"
+  },
+  {
+   "part": "pb004_sheet_low.png",
+   "role": "the unscaled pair at 9 and 19 degrees down, yaw +45 and -45, warm and clay",
+   "bytes": 3843372,
+   "sha256": "61a4d4bd0772aaa1c04722ce7c964a0d1b113dfe5fba7f6bdaab7500d7e2278f"
+  },
+  {
+   "part": "pb004_sheet_detail.png",
+   "role": "close up at 225 px per metre: each tree from the native direction and from the other side, and from 9 degrees down at yaw 45 and 225 for the undersides, warm and clay; PB004's top beside the painted top",
+   "bytes": 7813475,
+   "sha256": "4e0dac023ab23c842af00744066c55d7df41a1ebef90529bd4be9a1c0c06d4b2"
+  },
+  {
+   "part": "colour_compare_pb004.json",
+   "role": "pb004_colour_compare.py report: needle and bark colours by percentile, painting, PB003 and PB004, and the spread over the four test transforms",
+   "bytes": 14498,
+   "sha256": "42d07667b6d00323eb23307432c57d07d42800c847693c269a3339bfb12fec14"
+  },
+  {
+   "part": "renders/pb004_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and crown box in each frame, the four test transforms, the samples and the GLBs' hashes",
+   "bytes": 58970,
+   "sha256": "f5fa2660dd7b2650e14580b385e93473c9bc087130ad9f371d6f0ff8bda663cc"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "essential: PB003 (left) and PB004 (right) unscaled in the native projection (39.8 degrees down), colour, approximate warm light",
+   "bytes": 657911,
+   "sha256": "fc3182eb55736dca3bf8a6dc28d1605059977bb6ef86171d6a241b8488389aee"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 386991,
+   "sha256": "b8e79ac5b5a3c2e1266767a305b071e2beb6680b1cfcdb02d0b5ac4d5b51e257"
+  },
+  {
+   "part": "renders/pair_warm_comp.png",
+   "role": "essential: alternate view (35.7 degrees down, yaw 12), colour, approximate warm light",
+   "bytes": 654220,
+   "sha256": "c6775e93df63ebcddcdcebe245a41123e7873db6c05b905c840bec74723e47af"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 385904,
+   "sha256": "a7b936d059d9fac2ea8f690b3264cf5f5171ff39042a3699e8174af1fb728951"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "native projection, colour, neutral light",
+   "bytes": 548745,
+   "sha256": "9d3237e5529d7468523349b77bbfbaf06692b841f5f7c303bb07559e73d0e51d"
+  },
+  {
+   "part": "renders/mask_native.png",
+   "role": "the native pair as black shapes",
+   "bytes": 68570,
+   "sha256": "a8ef1d9e5836b9d1278df66ce48dde68a52fdeb367db56c337749c554e8dfe77"
+  },
+  {
+   "part": "renders/pair_warm_d9_y45.png",
+   "role": "the pair 9 degrees down, yaw +45, approximate warm light",
+   "bytes": 650166,
+   "sha256": "7bef0232e935923db70c9b9aed4122eacd3d39655e7bac802c699eee3210d846"
+  },
+  {
+   "part": "renders/pair_clay_d9_y45.png",
+   "role": "the same, clay",
+   "bytes": 376731,
+   "sha256": "4c767e922d54ea5f4682332e78c95f047e4a3c1ec3b27f227c9675d5d29efa31"
+  },
+  {
+   "part": "renders/pair_warm_d9_y-45.png",
+   "role": "the pair 9 degrees down, yaw -45, approximate warm light",
+   "bytes": 659366,
+   "sha256": "1dac3083608a299b10178944dfc36bca71c0822d9af625c0053a4132f12cca85"
+  },
+  {
+   "part": "renders/pair_clay_d9_y-45.png",
+   "role": "the same, clay",
+   "bytes": 382452,
+   "sha256": "9c9b91c015ae9ebc25f447f5a5e77ca08aec6effbafffaf5a1dd3c6ab4a39020"
+  },
+  {
+   "part": "renders/pair_warm_d19_y45.png",
+   "role": "the pair 19 degrees down, yaw +45, approximate warm light",
+   "bytes": 652548,
+   "sha256": "fee46c8d5e0f87dd274230364aa2a555161fa66e46f3c597ddda33815bb0ffeb"
+  },
+  {
+   "part": "renders/pair_clay_d19_y45.png",
+   "role": "the same, clay",
+   "bytes": 377814,
+   "sha256": "353a45fcc1af3e81e6d13dd2e425a6bfe92c694980cff6b0ea8af6a2cf23600d"
+  },
+  {
+   "part": "renders/pair_warm_d19_y-45.png",
+   "role": "the pair 19 degrees down, yaw -45, approximate warm light",
+   "bytes": 638545,
+   "sha256": "5c464192c85503e0c2de6e001ce136c79dfd098a34a4650048d214acf3b6781d"
+  },
+  {
+   "part": "renders/pair_clay_d19_y-45.png",
+   "role": "the same, clay",
+   "bytes": 385368,
+   "sha256": "7f2760e91b4a37408363be22ccedc42534602e670a25b1f199990df745ea2dc4"
+  },
+  {
+   "part": "renders/close_warm_pb004_front.png",
+   "role": "close up, 225 px per metre: PB004 from the native direction, approximate warm light",
+   "bytes": 576749,
+   "sha256": "3294161b8d9c163ebf62a4038903ae119b32f578e339a738490498ac1184f4dc"
+  },
+  {
+   "part": "renders/close_clay_pb004_front.png",
+   "role": "the same, clay",
+   "bytes": 347268,
+   "sha256": "993863054b7bb84f4284a89271a2eb244a96b0b3a880995da57de0e6efa77994"
+  },
+  {
+   "part": "renders/close_warm_pb004_back.png",
+   "role": "close up: PB004 from the other side (yaw 180), approximate warm light",
+   "bytes": 583803,
+   "sha256": "ff25ef724b1313061f07d8bd1f5f3f3043af68a84affa8a248e3958f6587ecc5"
+  },
+  {
+   "part": "renders/close_clay_pb004_back.png",
+   "role": "the same, clay",
+   "bytes": 344066,
+   "sha256": "e9b01a270417ecf648171291ce9fb6eb9bdfb42ba38037e672e35e1949d26009"
+  },
+  {
+   "part": "renders/under_warm_pb004_y45.png",
+   "role": "PB004 from 9 degrees down at yaw 45, 225 px per metre: the undersides, approximate warm light",
+   "bytes": 692480,
+   "sha256": "3b51de3626e388bcbdb743a04f39a8b4a7470f21d9dacdae2d4bbf5b3dfaa81d"
+  },
+  {
+   "part": "renders/under_clay_pb004_y45.png",
+   "role": "the same, clay",
+   "bytes": 409857,
+   "sha256": "5e42dadb716c4476338ea000599377ac02ba37627e5a9c09a3841998abcc9ff5"
+  },
+  {
+   "part": "renders/under_warm_pb004_y225.png",
+   "role": "PB004 from 9 degrees down at yaw 225, approximate warm light",
+   "bytes": 721194,
+   "sha256": "e1db326109b0da2b9ff4c7349a9ade48674175999401e0217b912f3864cdc0e6"
+  },
+  {
+   "part": "renders/under_clay_pb004_y225.png",
+   "role": "the same, clay",
+   "bytes": 415219,
+   "sha256": "09561863fce51b5bdaadb1edae13808ba8bc26a7cec4da6c6380eda5ca47f16b"
+  },
+  {
+   "part": "renders/tpair_warm_t1_d9_y45.png",
+   "role": "PB003 (left) and PB004 (right) at test transform t1 from Codex's t1 view (9 degrees down, yaw +45), approximate warm light",
+   "bytes": 663735,
+   "sha256": "2cdf6ce83fdecd353ba95a1209858fab372d899fb4669abce04442512f71c0e6"
+  },
+  {
+   "part": "renders/tpair_clay_t1_d9_y45.png",
+   "role": "the same, clay",
+   "bytes": 386878,
+   "sha256": "da47a1674fb08e67aed8e7098c6dd22dbc63203db3335c9a477c932117c5a548"
+  },
+  {
+   "part": "renders/tpair_warm_t2_comp.png",
+   "role": "the pair at t2 from the comp view (35.7 degrees down, yaw 12), where PB003's core showed most, approximate warm light",
+   "bytes": 671605,
+   "sha256": "6a431e4ef76b118417421c81ba653e2ccf7dc708a090ebba6955ca63d07a2910"
+  },
+  {
+   "part": "renders/tpair_clay_t2_comp.png",
+   "role": "the same, clay",
+   "bytes": 401955,
+   "sha256": "5fc629946c01bff60b4029673bcba0239f19bd14caaf55ec7a80dc6cd0c4313f"
+  },
+  {
+   "part": "renders/tpair_warm_t3_native.png",
+   "role": "the pair at t3 in the native projection, approximate warm light",
+   "bytes": 645332,
+   "sha256": "80f52c78ace7770b922b17e9537b114d02d2ba6b6aeaa95eba55d9c8dbda7774"
+  },
+  {
+   "part": "renders/tpair_clay_t3_native.png",
+   "role": "the same, clay",
+   "bytes": 379303,
+   "sha256": "8467e39a41b6cc48f13de00fdaadbeb1d8bb6ffd2cc3f5808bc95ece6d01a811"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_pine_pb004.py",
+   "role": "builder: writes the .blend and the build info",
+   "sha256": "70b27d242f8a185966f4abe634142467311dd97d3f3f3bbdf07e29cf75bee34c"
+  },
+  {
+   "script": "export_glb_no_tangents.py",
+   "role": "one-thread GLB export of the saved .blend, without tangents",
+   "sha256": "731cf951eb4fde530f427d898dce30f1debe70323425c269a15c24c3e9fcaf8c"
+  },
+  {
+   "script": "verify_prop_no_tangents.py",
+   "role": "re-import verifier (the shared one, less its demand for tangents)",
+   "sha256": "9cf7b8d6f3fbc94507d1c63a8d2371bccac1a173d16a16cea68957a5e85c94d9"
+  },
+  {
+   "script": "check_pb004.py",
+   "role": "PB004's own check, with PP003's GLB (palette), PP001's GLB (rings), PB003's GLB (same trunk, sprays, shelves) and core_pb004.json as comparisons",
+   "sha256": "37401643d2ba879e3885f8018f15173d6d5db5b4c885460a52f5f59ef1333ad0"
+  },
+  {
+   "script": "core_pb004.py",
+   "role": "the visible core and the gaps at the four test transforms, case by case, for PB003 and PB004",
+   "sha256": "c64e0ad90d737907b088ac5f34de5497b39ff040746329064a9f7f3bcabdfd6c"
+  },
+  {
+   "script": "render_pine_pb004.py",
+   "role": "all frames",
+   "sha256": "42ca42a75c3d916f640d38b9228e8d9a5aa0e355f4879b9099c5ccc644952aa8"
+  },
+  {
+   "script": "pb004_colour_compare.py",
+   "role": "colour percentiles of the painted pine and of the native frames",
+   "sha256": "748a87fe642dfeb4dfabe9921a2864f5a2d417e9491d68d83371d6ec7e91dc2d"
+  },
+  {
+   "script": "pb004_sheet.py",
+   "role": "the six sheets",
+   "sha256": "b189284a5cb31bff3304a3cdb59a3ffaac42c3c99580d58b8406af3211467f58"
+  },
+  {
+   "script": "pb004_manifest.py",
+   "role": "this script",
+   "sha256": "bb28434e0f27f6d3ea1ef212afaf3c94bdc9096d808c5d25ad55b7220e3509fa"
+  }
+ ]
+}
