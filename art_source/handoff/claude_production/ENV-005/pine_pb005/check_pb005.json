@@ -1,0 +1,454 @@
+{
+ "glb": "pine_pb005.glb",
+ "sha256": "f0eeaeecee94e781c1b2cebc846e223c0b8a90d750b4385539d0722ffbeebae2",
+ "build_info": "pine_pb005_build_info.json",
+ "build_info_sha256": "f90208ac40ce43ff0b1ae3fa2ccfea44285a2eaefd8c7639f9f691a83f669b86",
+ "compared_with": "pine_pb004.glb",
+ "compared_with_sha256": "238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7",
+ "pb004_check": "check_pb004.json",
+ "pb004_check_sha256": "effc719bfeda98d6a6b366f02c694e1071d7bef2a9968da132567e4d1b78f1b4",
+ "result": "PASS",
+ "rules": {
+  "uv_only": {
+   "pass": true,
+   "detail": {
+    "json_equal_after_names": true,
+    "binary_chunk_bytes": [
+     905248,
+     905248
+    ],
+    "buffer_views": 10,
+    "buffer_views_that_differ": [
+     "ENV005_Pine_PB005_Crown TEXCOORD_0"
+    ],
+    "allowed_to_differ": [
+     "ENV005_Pine_PB005_Crown TEXCOORD_0"
+    ],
+    "crown_vertices_as_stored": 18530,
+    "vertices_changed": 5668,
+    "least_change_along_the_palette": 0.0,
+    "greatest_change_along_the_palette": 0.409,
+    "least_change_in_warmth": -0.0,
+    "greatest_change_in_warmth": 0.39,
+    "share_of_crown_vertices_changed": 0.306
+   }
+  },
+  "pb004_check": {
+   "pass": true,
+   "detail": {
+    "result": "PASS",
+    "its_glb_sha256": "238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7",
+    "pb004_glb_sha256": "238cd736c3e87e14d5bb7f5ddb8d3c2306573a6eb5453c323cae58feec1f90c7",
+    "rules_carried": [
+     "all_sides",
+     "axes",
+     "budget",
+     "collider",
+     "colours",
+     "core_cover",
+     "envelope",
+     "no_rings",
+     "no_shelves",
+     "parts",
+     "same",
+     "shells",
+     "size",
+     "sprays",
+     "trunk",
+     "tuft",
+     "vectors"
+    ]
+   }
+  },
+  "parts": {
+   "pass": true,
+   "detail": {
+    "roots": [
+     "ENV005_Pine_PB005"
+    ],
+    "meshes": {
+     "ENV005_Pine_PB005_Crown": [
+      "pine_pb005_foliage"
+     ],
+     "ENV005_Pine_PB005_Trunk": [
+      "pine_pb005_bark"
+     ]
+    },
+    "objects": 3,
+    "identity_transforms": true,
+    "alpha_modes": {
+     "pine_pb005_foliage": "OPAQUE",
+     "pine_pb005_bark": "OPAQUE"
+    },
+    "cameras_lights_skins_animations": {}
+   }
+  },
+  "no_side": {
+   "pass": true,
+   "detail": {
+    "limit": 0.03,
+    "pb005": {
+     "by_place_round_the_trunk": {
+      "amplitude": 0.001,
+      "lightest_towards_deg": 103.4
+     },
+     "by_direction_a_face_looks_in": {
+      "amplitude": 0.001,
+      "lightest_towards_deg": 322.3
+     },
+     "upward_faces_by_sector_of_30_deg": [
+      0.263,
+      0.261,
+      0.312,
+      0.282,
+      0.278,
+      0.241,
+      0.27,
+      0.274,
+      0.324,
+      0.267,
+      0.244,
+      0.284
+     ],
+     "sector_spread": 0.083
+    },
+    "pb004": {
+     "by_place_round_the_trunk": {
+      "amplitude": 0.004,
+      "lightest_towards_deg": 87.0
+     },
+     "by_direction_a_face_looks_in": {
+      "amplitude": 0.003,
+      "lightest_towards_deg": 53.5
+     },
+     "upward_faces_by_sector_of_30_deg": [
+      0.238,
+      0.25,
+      0.272,
+      0.242,
+      0.256,
+      0.237,
+      0.248,
+      0.246,
+      0.269,
+      0.237,
+      0.227,
+      0.27
+     ],
+     "sector_spread": 0.045
+    }
+   }
+  },
+  "occlusion": {
+   "pass": true,
+   "detail": {
+    "limits": {
+     "upward_less_downward": 0.15,
+     "outer_less_inner": 0.15
+    },
+    "by_test": {
+     "pb005": {
+      "all_faces": {
+       "upward_less_downward": 0.164,
+       "passes_0_15": true,
+       "passes_0_13": true
+      },
+      "faces_seen": {
+       "upward_faces": 0.395,
+       "downward_faces": 0.234,
+       "upward_less_downward": 0.162,
+       "passes_0_15": true,
+       "passes_0_13": true
+      }
+     },
+     "pb004": {
+      "all_faces": {
+       "upward_less_downward": 0.143,
+       "passes_0_15": false,
+       "passes_0_13": true
+      },
+      "faces_seen": {
+       "upward_faces": 0.368,
+       "downward_faces": 0.226,
+       "upward_less_downward": 0.142,
+       "passes_0_15": false,
+       "passes_0_13": true
+      }
+     },
+     "area_share_seen": 0.391
+    },
+    "upward_faces": 0.274,
+    "downward_faces": 0.11,
+    "upward_less_downward": 0.164,
+    "upward_faces_in_the_outer_quarter_of_the_radius": 0.487,
+    "upward_faces_in_the_inner_half_of_the_radius": 0.036,
+    "outer_less_inner": 0.451,
+    "area_share_lighter_than_0_95": 0.0,
+    "area_share_lighter_than_0_85": 0.01,
+    "area_share_darker_than_0_10": 0.542,
+    "edges_compared": 54468,
+    "edges_with_step_over_0_30": 67,
+    "share_of_edges_with_step_over_0_30": 0.00123,
+    "note": "PB005 is held to check_pb003.py's 0.15, not check_pb004.py's 0.13. by_test gives both trees against both limits, on all faces and on the faces a camera sees from 24 directions"
+   }
+  },
+  "top_down": {
+   "pass": true,
+   "detail": {
+    "limit": 0.05,
+    "crown_from_to_m": [
+     0.583,
+     2.95
+    ],
+    "pb005": {
+     "upward_faces_bottom_third": 0.271,
+     "upward_faces_middle_third": 0.239,
+     "upward_faces_top_third": 0.388,
+     "upward_faces_by_half_metre": {
+      "0.5 to 1.0": 0.295,
+      "1.0 to 1.5": 0.236,
+      "1.5 to 2.0": 0.255,
+      "2.0 to 2.5": 0.317,
+      "2.5 to 3.0": 0.589
+     },
+     "top_less_bottom": 0.117
+    },
+    "pb004": {
+     "upward_faces_bottom_third": 0.248,
+     "upward_faces_middle_third": 0.208,
+     "upward_faces_top_third": 0.372,
+     "upward_faces_by_half_metre": {
+      "0.5 to 1.0": 0.294,
+      "1.0 to 1.5": 0.198,
+      "1.5 to 2.0": 0.221,
+      "2.0 to 2.5": 0.298,
+      "2.5 to 3.0": 0.589
+     },
+     "top_less_bottom": 0.124
+    }
+   }
+  },
+  "tuft_light": {
+   "pass": true,
+   "detail": {
+    "limit": 0.08,
+    "pb005": {
+     "upward_faces_above_2_62_m": 0.597,
+     "upward_faces_below": 0.27,
+     "tuft_less_rest": 0.327
+    },
+    "pb004": {
+     "tuft_less_rest": 0.353
+    }
+   }
+  },
+  "shoulders": {
+   "pass": true,
+   "detail": {
+    "record_matches_mesh": true,
+    "sprays_changed": 48,
+    "changed_outside_t2_t4_or_interior": [],
+    "selected": {
+     "t2": {
+      "boughs": 7,
+      "boughs_with_light": 5,
+      "boughs_without": [
+       1,
+       5
+      ],
+      "sprays_not_interior": 30,
+      "sprays_with_light": 20
+     },
+     "t3": {
+      "boughs": 6,
+      "boughs_with_light": 4,
+      "boughs_without": [
+       2,
+       4
+      ],
+      "sprays_not_interior": 28,
+      "sprays_with_light": 18
+     },
+     "t4": {
+      "boughs": 5,
+      "boughs_with_light": 3,
+      "boughs_without": [
+       0,
+       3
+      ],
+      "sprays_not_interior": 16,
+      "sprays_with_light": 10
+     }
+    },
+    "not_a_ring": {
+     "t2": {
+      "added_light_on_upward_faces_by_sector_of_30_deg": [
+       0.064,
+       0.038,
+       0.091,
+       0.094,
+       0.071,
+       0.0,
+       0.028,
+       0.057,
+       0.094,
+       0.052,
+       0.0,
+       0.005
+      ],
+      "least_over_greatest": 0.0
+     },
+     "t3": {
+      "added_light_on_upward_faces_by_sector_of_30_deg": [
+       0.0,
+       0.004,
+       0.04,
+       0.036,
+       0.0,
+       0.008,
+       0.048,
+       0.053,
+       0.102,
+       0.096,
+       0.081,
+       0.041
+      ],
+      "least_over_greatest": 0.0
+     },
+     "t4": {
+      "added_light_on_upward_faces_by_sector_of_30_deg": [
+       0.053,
+       0.027,
+       0.025,
+       0.02,
+       0.0,
+       0.019,
+       0.035,
+       0.041,
+       0.011,
+       0.0,
+       0.005,
+       0.024
+      ],
+      "least_over_greatest": 0.0
+     }
+    },
+    "not_a_ring_limit": 0.25,
+    "unequal": {
+     "lit_sprays_greatest_added_light_mean": 0.175,
+     "least": 0.003,
+     "greatest": 0.369,
+     "coefficient_of_variation": 0.617,
+     "limit": 0.15
+    },
+    "deep": {
+     "pb004_area_p10": 0.0,
+     "pb005_area_p10": 0.0,
+     "pb004_area_p25": 0.004,
+     "pb005_area_p25": 0.007,
+     "inner_half_upward_pb004": 0.034,
+     "inner_half_upward_pb005": 0.036,
+     "limits": {
+      "percentiles": 0.005,
+      "inner_half": 0.02
+     }
+    },
+    "soft": {
+     "edges_with_added_light": 17255,
+     "added_light_change_per_cm_50_90_99_100": [
+      0.0019,
+      0.0141,
+      0.0355,
+      0.469
+     ],
+     "pb004_paint_change_per_cm_50_90_99_100": [
+      0.0063,
+      0.0779,
+      0.1613,
+      8.665
+     ],
+     "edge_length_cm_50_99": [
+      4.75,
+      11.97
+     ],
+     "limits": {
+      "p99_per_cm": 0.06,
+      "share_of_pb004_p99": 0.5
+     }
+    },
+    "tips": {
+     "lit_sprays_mean_gain_last_12_percent_of_reach": 0.02,
+     "lit_sprays_mean_gain_40_to_85_percent": 0.039,
+     "ratio": 0.528,
+     "limit": 0.6,
+     "mean_gain_by_tenth_of_reach": [
+      0.037,
+      0.029,
+      0.045,
+      0.057,
+      0.066,
+      0.069,
+      0.035,
+      0.03,
+      0.026,
+      0.018
+     ]
+    },
+    "added_light_by_tier_area_weighted": {
+     "t1": 0.0,
+     "t2": 0.03,
+     "t3": 0.025,
+     "t4": 0.014,
+     "t5": 0.0,
+     "tuft": 0.0
+    },
+    "parts_passing": {
+     "where": true,
+     "selected": true,
+     "not_a_ring": true,
+     "unequal": true,
+     "deep": true,
+     "soft": true,
+     "tips": true
+    }
+   }
+  }
+ },
+ "reported": {
+  "crown_light_area_weighted_percentiles_10_25_50_75_90_97": {
+   "pb005": [
+    0.0,
+    0.007,
+    0.073,
+    0.346,
+    0.6,
+    0.783
+   ],
+   "pb004": [
+    0.0,
+    0.004,
+    0.068,
+    0.323,
+    0.57,
+    0.753
+   ]
+  },
+  "upward_faces_light_by_height": {
+   "pb005": {
+    "0.5 to 1.0": 0.295,
+    "1.0 to 1.5": 0.236,
+    "1.5 to 2.0": 0.255,
+    "2.0 to 2.5": 0.317,
+    "2.5 to 3.0": 0.589
+   },
+   "pb004": {
+    "0.5 to 1.0": 0.294,
+    "1.0 to 1.5": 0.198,
+    "1.5 to 2.0": 0.221,
+    "2.0 to 2.5": 0.298,
+    "2.5 to 3.0": 0.589
+   }
+  },
+  "area_share_with_added_light_over_0_02": 0.143
+ }
+}

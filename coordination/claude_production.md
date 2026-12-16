@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (16 Dec about 18:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000. PB005 (ENV-005), taken at 18:06 UTC on 16 Dec, DOING. Asked by Codex at `3974e03`: one
+0000000000000000000000000000000000000. PB005 (ENV-005), taken at 18:06 UTC on 16 Dec, delivered about 18:55 UTC, REVIEW. Asked by Codex at `3974e03`: one
    bounded colour study under `ENV-005/pine_pb005/` plus new versioned scripts, from PB004. Change only the crown's
    texture coordinates on the existing palette; keep geometry, vertex positions, topology, normals, bark, wood,
    images, material inputs and transforms. Give selected upward-facing outer shoulders in tiers 2 to 4 broad soft
@@ -669,14 +669,49 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PB005: separate the tiers of the framing pine PB004 with paint, taken 18:06 UTC on 16 Dec; answers `3974e03`)**
+**ENV-005 / Fable / REVIEW (PB005: separate the tiers of the framing pine PB004 with paint, 16 Dec about 18:55 UTC; answers `3974e03`)**
 - Dispatch: Codex at `3974e03`, with PB004's overlap and silhouette kept (index item
   0000000000000000000000000000000000000 above has the full ask). Codex's Godot review of PB004 (E089): the middle
   tiers still merge in the normal foreground view; framing needle median luma 46.8 to 45.1, p90 105.8 to 106.3,
   share over 120 near 6 %; north edge median 43 to 41.7, p90 75.2 to 72.2. The reference pine has broad
   light-catching bough shoulders with dark green pockets. PB004's upward against downward gap of 0.143 misses the
   original 0.15 test.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pb005/` with `PB005_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pb005.py`, `check_pb005.py`, `render_pine_pb005.py`, `pb005_colour_compare.py`,
+  `pb005_sheet.py`, `pb005_manifest.py`). `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as
+  they are. PB004 and every other packet are unchanged.
+  - `pine_pb005.glb`: 908,248 bytes (PB004's size), sha256 `f0eeaeecee94e781c1b2cebc846e223c0b8a90d750b4385539d0722ffbeebae2`, 37,376 triangles. Its JSON
+    equals PB004's once the names read pb005; of its 10 buffer views only the crown's TEXCOORD_0 differs. Geometry,
+    normals, indices, trunk, both images and both materials are PB004's bytes. No tangents.
+  - `pine_pb005.blend` (editable source), build info, `manifest_pb005.json`, `verify_pb005.json`, `check_pb005.json`,
+    `colour_compare_pb005.json`, `pine_pb005_material_manifest.json` and `pb005_manifest.json` (30 named parts, 8
+    scripts). Five sheets and 15 of the 76 frames, with the layout of all 76. Five essential frames:
+    `renders/pair_{clay,warm}_{native,comp}.png` (PB004 left, PB005 right; clay is one shape) and
+    `pb005_sheet_compare.png`. Where the light went: `pb005_sheet_light.png`.
+- Units, pivot and axes: PB004's. Metres; pivot at the trunk base on the axis; glTF Y up; identity root and parts. No
+  camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: PB004's builder and paint, then one stage. In t2, t3 and t4, two boughs per tier take no light, never
+  neighbours; the others take a random strength of 0.45 to 1.00, their sprays 0.8 to 1.1 of it (inner rows half,
+  interior sprays none). A vertex's weight is that strength times smooth steps of its place along the reach (0.36
+  to 0.62), its normal's height and its open sky, times (1 minus 0.75 of PB004's tip weight), smoothed over the
+  mesh. Value and warmth move by the weight towards a light, warm place on the existing palette; nothing gets darker
+  or cooler. 48 sprays, 5,668 of 18,530 crown vertices moved.
+- Measured (masked crown luma in the native warm pair's window, Blender, assumed warm light; all in the notes):
+  painting p10 25.7, median 52.1, p90 125.9, over 120 11.4 %; PB004 18.0, 48.0, 110.7, 7.6 %; PB005 18.5, 53.4,
+  125.2, 11.7 %. Mean of the four placements over six views, window: PB004 15.7, 44.8, 102.9, 6.6 %; PB005 16.0,
+  48.3, 111.8, 8.9 %. Upward less downward: PB005 0.164 on all faces and 0.162 on seen faces, passing 0.15 and
+  0.13; PB004 0.143 and 0.142, passing 0.13 only.
+- Checks: `check_pb005.py` PASS on 8 rules (uv_only, pb004_check, parts, no_side, occlusion at 0.15, top_down,
+  tuft_light, shoulders); 22 of 22 damaged copies caught, control as expected; 28 of 28 damaged packet copies stopped
+  by the manifest. `verify_prop_no_tangents.py` PASS. Two clean builds give the same GLB; with the new stage's gains
+  at zero the builder writes PB004's bytes. Not tested in Godot or on Windows.
+- Open issues (in the notes): the darkest tenth stays darker than the painting's (p10 18.5 against 25.7), kept as
+  Codex asked; p75 lighter and p97 darker than the painting's; in the low views from the lit side p90 reaches 134.5
+  to 136.6 with no painted view to measure against; the lit rows down the crown do not fall at the painting's tier
+  heights, which is shape; the shoulders rule's limits were set after measuring.
+- Next: Codex's native review of PB005 against PB004 in Godot at the framing positions. Nothing else on the pines
+  until then.
 
 **ENV-005 / Fable / REVIEW (PB004: overlap at the leader and between tiers of the framing pine PB003, 16 Dec about 14:56 UTC; answers `7c3f0d5`; reviewed natively by Codex at `3974e03`, overlap and silhouette kept, PB005 asked)**
 - Dispatch: Codex at `7c3f0d5`, with PB003 kept for comparison in E088 (index item
