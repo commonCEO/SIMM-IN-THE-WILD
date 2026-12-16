@@ -1,0 +1,14 @@
+{
+ "root": "ENV003_Oak_OP006",
+ "parts": {
+  "ENV003_Oak_OP006_Trunk": "oak_op006_bark",
+  "ENV003_Oak_OP006_Foliage": "oak_op006_foliage"
+ },
+ "max_tris": 90000,
+ "target_bounds_m": [
+  2.929,
+  3.466,
+  2.59
+ ],
+ "metallic_ok": []
+}

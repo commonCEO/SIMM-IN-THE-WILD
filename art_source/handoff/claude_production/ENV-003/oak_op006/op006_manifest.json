@@ -1,0 +1,538 @@
+{
+ "packet": "ENV-003 oak OP006",
+ "glb_sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812",
+ "parts": [
+  {
+   "part": "oak_op006.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 3250064,
+   "sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812"
+  },
+  {
+   "part": "oak_op006.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 2761335,
+   "sha256": "cc6e4e327a5537ead910fa2ef494d6d64015a0238055d638489789fbdd8e5b91"
+  },
+  {
+   "part": "oak_op006_build_info.json",
+   "role": "the builder's own counts, parameters, bark UV and bark image facts",
+   "bytes": 8037,
+   "sha256": "d85a01315ee80cc7cf54e6b6b444bec6eb44de960080b2036db2d426a2226b21"
+  },
+  {
+   "part": "manifest_op006.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 235,
+   "sha256": "274b135238fcf4ea056de19cdf96aefc05fbd86c9c0a4dc2c3cf88b68d820574"
+  },
+  {
+   "part": "verify_op006.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1546,
+   "sha256": "d00b1265db14514834d11707e329c4540575641fcfeb7685baed74e1067de244"
+  },
+  {
+   "part": "check_op006.json",
+   "role": "check_op006.py report on the re-imported GLB, OP005's and OP004's: trunk, roots, fork, clearance, tuck under Codex's limits, ground box, toes, unequal roots, no belt, legs, lower wood, grain, frozen foliage, material, kept wood",
+   "bytes": 36492,
+   "sha256": "2541ef01281432d07ffe0fb316e0357a71adce7282f5f1c236edcf4240013663"
+  },
+  {
+   "part": "reproducibility_op006.json",
+   "role": "two separate builds and exports and the sha256 of each GLB, and the zero test with preset op005",
+   "bytes": 836,
+   "sha256": "caade2f6a01ad8be8bdb1ad67dd79d7e0d6b3e14ce55636768a73f42eb89f58d"
+  },
+  {
+   "part": "damage_op006.json",
+   "role": "damage_op006.py copies of the GLB and check_op006.py's result on each",
+   "bytes": 4695,
+   "sha256": "ea3a8f6fb32ddd6ad062a44883c16223d517befeb12d7816713a900244641080"
+  },
+  {
+   "part": "op006_measures.json",
+   "role": "op006_sheet.py measures: wood width on screen, wood colour against the painted trunk, wood frames",
+   "bytes": 2378,
+   "sha256": "0829146293147bd3d5d7dbdbbe6c24a292c4b70930036639720640bedc7261bd"
+  },
+  {
+   "part": "oak_op006_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 41290,
+   "sha256": "b066f93056873acbb56af36396f046f8f5d9e1149e17af6fd38e70d31aa9951b"
+  },
+  {
+   "part": "OP006_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 20727,
+   "sha256": "fb85fe85fd65d557ff7d919ced3a06256078cdf71981424e299891472318d344"
+  },
+  {
+   "part": "op006_comparison.png",
+   "role": "essential: comparison sheet: reference, OP005 and OP006 at native size, trunk windows x3, warm, clay, composition view",
+   "bytes": 3756236,
+   "sha256": "d6c9caf0719135617e2d14bf1b7e8e1b58f52a9cf885a04720c509c6f532695a"
+  },
+  {
+   "part": "op006_views.png",
+   "role": "OP005 against OP006 with the stand-ins: native, composition view, from behind, low view; colour, clay, warm",
+   "bytes": 4898323,
+   "sha256": "b64470658ed8721fb3835bf3a1e52cbe6bc6bc8c68f9b6f1e2ce259e3860b35e"
+  },
+  {
+   "part": "op006_foot.png",
+   "role": "trunk and roots at 280 px per metre (shown at 210): OP005 against OP006 in four views",
+   "bytes": 3660265,
+   "sha256": "54d24d8d631c6dd1106dc4a863b666d8b39aec1f32f388cc03337632dc01156e"
+  },
+  {
+   "part": "op006_wood_clearance.png",
+   "role": "both trees' wood under one camera and their difference; clearance frames; leg and boot proxy",
+   "bytes": 3168396,
+   "sha256": "7015107d51a24a8161a981668987daae92f968bfd13c4b482d5ab3e87845cb3e"
+  },
+  {
+   "part": "renders/op006_frame_layout.json",
+   "role": "where the tree and the stand-ins stand in each frame, and the samples",
+   "bytes": 10894,
+   "sha256": "3cad5a4767fff64963bba60cc524ff4a006ee14ab72f90ab890a3e400375429f"
+  },
+  {
+   "part": "renders/op005_clay_native.png",
+   "role": "OP005, clay, native view, with stand-ins",
+   "bytes": 540064,
+   "sha256": "d701a59ce9429bb5d99f6c9d951b32d65e3dd1f99d8194e12a1d8d01d522ab01"
+  },
+  {
+   "part": "renders/op005_clay_native_bare.png",
+   "role": "OP005, clay, native view, no stand-ins",
+   "bytes": 366548,
+   "sha256": "c3c9a5e71c8028ca351ed315af2e548f0630c1e601afe25b3d3bda2156fd1e12"
+  },
+  {
+   "part": "renders/op005_color_native.png",
+   "role": "OP005, color, native view, with stand-ins",
+   "bytes": 595864,
+   "sha256": "65867640a182559a1f4f365832304a6d91e43eb8518aeac7cf66fe9199bb2c9b"
+  },
+  {
+   "part": "renders/op005_color_native_bare.png",
+   "role": "OP005, color, native view, no stand-ins",
+   "bytes": 527348,
+   "sha256": "a6199c20559fa3f2fa2204da083aa7a2fd3bc670006ad28cf254554c39e5bf34"
+  },
+  {
+   "part": "renders/op005_warm_native.png",
+   "role": "OP005, warm, native view, with stand-ins",
+   "bytes": 650529,
+   "sha256": "dea4ebc87d87e8bd684d22a6f57035eedcf429c0a36911b4d31cadbe07b13407"
+  },
+  {
+   "part": "renders/op005_warm_native_bare.png",
+   "role": "OP005, warm, native view, no stand-ins",
+   "bytes": 623137,
+   "sha256": "7c075e444009c5a9bdbd0c0e96bcc8402c9d32f0442c91e5f57f3be081371af9"
+  },
+  {
+   "part": "renders/op005_clay_comp.png",
+   "role": "OP005, clay, comp view, with stand-ins",
+   "bytes": 533593,
+   "sha256": "b2ac191a65b2bdd8aad5fb7dc0c78018d9f1f92e76aba50c24b55e60e56db8c6"
+  },
+  {
+   "part": "renders/op005_clay_comp_bare.png",
+   "role": "OP005, clay, comp view, no stand-ins",
+   "bytes": 365792,
+   "sha256": "3935df3d2de2eb20ccaf5c385f2c8ad34773dc5ff1d799af3a58afaf60ab69b7"
+  },
+  {
+   "part": "renders/op005_color_comp.png",
+   "role": "OP005, color, comp view, with stand-ins",
+   "bytes": 590442,
+   "sha256": "0280a5e5470bd7bf80e5def29ea99feafa24fef293d99e79a73daa2ee7fcc311"
+  },
+  {
+   "part": "renders/op005_color_comp_bare.png",
+   "role": "OP005, color, comp view, no stand-ins",
+   "bytes": 522439,
+   "sha256": "76f1d75a85b13a0406e4f1bddaa0577c23f4a76dc6e782de5df9446797a99083"
+  },
+  {
+   "part": "renders/op005_warm_comp.png",
+   "role": "OP005, warm, comp view, with stand-ins",
+   "bytes": 647249,
+   "sha256": "0650c86d19dcc10a6b18329a57ef264370fc3eb1a5696553c21ae3fa0285f4d2"
+  },
+  {
+   "part": "renders/op005_warm_comp_bare.png",
+   "role": "OP005, warm, comp view, no stand-ins",
+   "bytes": 617445,
+   "sha256": "e89026b1142d8dc79d7554261bb53ca4f7479352b9fec5178a8c022ceae7e7ac"
+  },
+  {
+   "part": "renders/op005_clay_reverse.png",
+   "role": "OP005, clay, reverse view, with stand-ins",
+   "bytes": 492484,
+   "sha256": "17c7632e75133ca488d238c9c87a103a486418b2b75a684c2d51d33f1749a4e8"
+  },
+  {
+   "part": "renders/op005_color_reverse.png",
+   "role": "OP005, color, reverse view, with stand-ins",
+   "bytes": 561652,
+   "sha256": "dcddcaa204909bb1de38e0b5bc1866b08d2db12321dcb1a9760a33390bbc6148"
+  },
+  {
+   "part": "renders/op005_clay_low.png",
+   "role": "OP005, clay, low view, with stand-ins",
+   "bytes": 469608,
+   "sha256": "e23315d267e6944274950cb2c324fe7ca51e9c5eed6ccef5ea925b314d566c43"
+  },
+  {
+   "part": "renders/op005_color_low.png",
+   "role": "OP005, color, low view, with stand-ins",
+   "bytes": 516843,
+   "sha256": "fa83b9c9e687baee49f0f8eaefc34b8bb04cd5f0d561fd77ea524d13eeef93fe"
+  },
+  {
+   "part": "renders/mask_op005_native.png",
+   "role": "OP005, native: wood red, foliage green (for the measures)",
+   "bytes": 600420,
+   "sha256": "52aedd334acd84f98157dd2c7733da9a03403c6b35116563ae708767f8eee3ed"
+  },
+  {
+   "part": "renders/foot_op005_clay_native.png",
+   "role": "OP005, trunk and roots, clay, native view, 280 px per metre",
+   "bytes": 327097,
+   "sha256": "e9953cb4458e0f5ad0b4e51304495d1c3ceb27bc0805988d64bd62de30f14af5"
+  },
+  {
+   "part": "renders/foot_op005_color_native.png",
+   "role": "OP005, trunk and roots, color, native view, 280 px per metre",
+   "bytes": 510150,
+   "sha256": "a2c6cb682cae809d77fd1782db5ff3474cbe194403c036614cc9e467eb77f432"
+  },
+  {
+   "part": "renders/foot_op005_warm_native.png",
+   "role": "OP005, trunk and roots, warm, native view, 280 px per metre",
+   "bytes": 508730,
+   "sha256": "d551f9e12e9c61ebd592a511c0d0674ab402012a5d7292fa64c9e3147794f4c5"
+  },
+  {
+   "part": "renders/foot_op005_clay_comp.png",
+   "role": "OP005, trunk and roots, clay, comp view, 280 px per metre",
+   "bytes": 315708,
+   "sha256": "d3fa2242080cda59c2c7926fa130b4d829539f1a2f6f58782ea353dab1797f52"
+  },
+  {
+   "part": "renders/foot_op005_color_comp.png",
+   "role": "OP005, trunk and roots, color, comp view, 280 px per metre",
+   "bytes": 489059,
+   "sha256": "f4d4e096c097e08c7cd04587156ce9505174c31462f64fe1c1cc3e8fb959b12f"
+  },
+  {
+   "part": "renders/foot_op005_warm_comp.png",
+   "role": "OP005, trunk and roots, warm, comp view, 280 px per metre",
+   "bytes": 488428,
+   "sha256": "a08db2c78898dc4396aacf8b50b10a0cdebb2e5b439119a8327bb6d59d4698ca"
+  },
+  {
+   "part": "renders/foot_op005_clay_reverse.png",
+   "role": "OP005, trunk and roots, clay, reverse view, 280 px per metre",
+   "bytes": 349724,
+   "sha256": "a66a7392c8d6c5ee192dad37effff51853758ed973e1fbcd11b4cc6c27f7c25d"
+  },
+  {
+   "part": "renders/foot_op005_color_reverse.png",
+   "role": "OP005, trunk and roots, color, reverse view, 280 px per metre",
+   "bytes": 539532,
+   "sha256": "b9f2ee814b0078314d0dbaedb557842042e6ef9af400d7c2cadc34b401821754"
+  },
+  {
+   "part": "renders/foot_op005_clay_low.png",
+   "role": "OP005, trunk and roots, clay, low view, 280 px per metre",
+   "bytes": 288954,
+   "sha256": "936d25d2b49c3dcbc1e2d350cec70b1235bf9ac68d7b23258ac8097d6192df69"
+  },
+  {
+   "part": "renders/foot_op005_color_low.png",
+   "role": "OP005, trunk and roots, color, low view, 280 px per metre",
+   "bytes": 419082,
+   "sha256": "246cf3e3317bf11971a1607ba6b02fa8d84ecd2fc4a89d19bf4e7deac7ac7934"
+  },
+  {
+   "part": "renders/wood_op005.png",
+   "role": "OP005's wood alone, low direction, 300 px per metre",
+   "bytes": 479264,
+   "sha256": "2edf5cd564f91cacf5c4b7c4d7d1acc224c14a9cc304ea6ce01ec8668409523f"
+  },
+  {
+   "part": "renders/wood_op005_native.png",
+   "role": "OP005's wood alone, native direction, 300 px per metre",
+   "bytes": 538864,
+   "sha256": "0c8356553a8142777977722da233c4eec619a6031fff93ff63b631a60417c59c"
+  },
+  {
+   "part": "renders/legs_op005_front.png",
+   "role": "OP005's wood and the leg and boot proxy (ASSUMED sizes) at contact, level from the front",
+   "bytes": 256530,
+   "sha256": "139fe61e381ca7bcc659f3bb99683920ed2aa574c23defe82a678ab87672e204"
+  },
+  {
+   "part": "renders/legs_op005_side.png",
+   "role": "OP005's wood and the leg and boot proxy (ASSUMED sizes) at contact, level from the side",
+   "bytes": 255650,
+   "sha256": "fdb305fa5375d71eb8ee80f3f859487455d4012321d9e0381d412ae010dd8a8d"
+  },
+  {
+   "part": "renders/op006_clay_native.png",
+   "role": "OP006, clay, native view, with stand-ins",
+   "bytes": 539130,
+   "sha256": "dd8d3ff6b27313fc460701549c379ef2884e3b0509866f1e489d99761b4e5f2c"
+  },
+  {
+   "part": "renders/op006_clay_native_bare.png",
+   "role": "essential: OP006, clay, native view, no stand-ins",
+   "bytes": 365723,
+   "sha256": "9c3e19d6be874fc547b7500b1d9040f229e8855e3bf508fbbda2d941c9c062c4"
+  },
+  {
+   "part": "renders/op006_color_native.png",
+   "role": "OP006, color, native view, with stand-ins",
+   "bytes": 595122,
+   "sha256": "442f40922502c3e18512979eb4f5a0b748b4dd3be8315132985eb15b68616c49"
+  },
+  {
+   "part": "renders/op006_color_native_bare.png",
+   "role": "essential: OP006, color, native view, no stand-ins",
+   "bytes": 525264,
+   "sha256": "07cea852c7023c89a2409753485bdd755c2d0cd8576168cf7167f8aa8b75b0c3"
+  },
+  {
+   "part": "renders/op006_warm_native.png",
+   "role": "OP006, warm, native view, with stand-ins",
+   "bytes": 650064,
+   "sha256": "f2eeb4fbf47ef155e196a3422192fe93fc0c51bb168d4b345c3c3c21bcd3e6a7"
+  },
+  {
+   "part": "renders/op006_warm_native_bare.png",
+   "role": "OP006, warm, native view, no stand-ins",
+   "bytes": 622194,
+   "sha256": "772350ae0e1e8905859e17e98897cbabbfe48fab2e13c5fb96ca752fc1b01135"
+  },
+  {
+   "part": "renders/op006_clay_comp.png",
+   "role": "OP006, clay, comp view, with stand-ins",
+   "bytes": 533538,
+   "sha256": "a7dca535946be6a614bb89a16570ed0bc6033e804c69d07ca94bb150ce64a91f"
+  },
+  {
+   "part": "renders/op006_clay_comp_bare.png",
+   "role": "essential: OP006, clay, comp view, no stand-ins",
+   "bytes": 364714,
+   "sha256": "7caac5cfb9ebae5560b3d979766a656881d7ea761c70968a844b3ea6ed0e362c"
+  },
+  {
+   "part": "renders/op006_color_comp.png",
+   "role": "OP006, color, comp view, with stand-ins",
+   "bytes": 590056,
+   "sha256": "1d51c9eab9d4e5c94a2cfa6a29b18e4921ea757c7282c09bc4672a630d66782f"
+  },
+  {
+   "part": "renders/op006_color_comp_bare.png",
+   "role": "essential: OP006, color, comp view, no stand-ins",
+   "bytes": 519949,
+   "sha256": "8fcb462be8944d410e2f389d86fd9460e9721b62662d62e633aaf9187ecc72ec"
+  },
+  {
+   "part": "renders/op006_warm_comp.png",
+   "role": "OP006, warm, comp view, with stand-ins",
+   "bytes": 646866,
+   "sha256": "3cb15c2365df28188cae751b70d4a7f79defa32751f421f57eef3553180b64bc"
+  },
+  {
+   "part": "renders/op006_warm_comp_bare.png",
+   "role": "OP006, warm, comp view, no stand-ins",
+   "bytes": 616666,
+   "sha256": "6dcdf02ca6ce4f9a6447fdf281d37ee60d10d1a599965100789e969a9c17420c"
+  },
+  {
+   "part": "renders/op006_clay_reverse.png",
+   "role": "OP006, clay, reverse view, with stand-ins",
+   "bytes": 491561,
+   "sha256": "7f3471e1abef4a2fe4502f4bf3481944e319fb854de707c8a98d9943adb28e96"
+  },
+  {
+   "part": "renders/op006_color_reverse.png",
+   "role": "OP006, color, reverse view, with stand-ins",
+   "bytes": 560039,
+   "sha256": "f2a251e0daf461d88c7c69f1e427dbee8876b4d3e44323e58ca493476bc16c9c"
+  },
+  {
+   "part": "renders/op006_clay_low.png",
+   "role": "OP006, clay, low view, with stand-ins",
+   "bytes": 469688,
+   "sha256": "59a682fc1947f1c99073f0c5432c6e65c03bfafc8df6c72da688fbf7da13069d"
+  },
+  {
+   "part": "renders/op006_color_low.png",
+   "role": "OP006, color, low view, with stand-ins",
+   "bytes": 516756,
+   "sha256": "cf48fa0ba8d272e4e519199b17c5755f556e6629052e64f3dff1722c14f506b6"
+  },
+  {
+   "part": "renders/mask_op006_native.png",
+   "role": "OP006, native: wood red, foliage green (for the measures)",
+   "bytes": 599846,
+   "sha256": "0530fc87bb33cf12c19e7029f3cf2f3e4d1b832b274ab40ab575d0536f714bdc"
+  },
+  {
+   "part": "renders/foot_op006_clay_native.png",
+   "role": "OP006, trunk and roots, clay, native view, 280 px per metre",
+   "bytes": 324187,
+   "sha256": "01e6d69c05b6363bb1a4730992134d7fec47fdd1a6b68d21d5ea84dc9af9f143"
+  },
+  {
+   "part": "renders/foot_op006_color_native.png",
+   "role": "OP006, trunk and roots, color, native view, 280 px per metre",
+   "bytes": 507345,
+   "sha256": "43c0ad82c8b8d589c276cd332bf9ad24d841a318a04464dbd12e5c6bd6dbb0fa"
+  },
+  {
+   "part": "renders/foot_op006_warm_native.png",
+   "role": "OP006, trunk and roots, warm, native view, 280 px per metre",
+   "bytes": 506695,
+   "sha256": "d079e1ed8286de58ad18fe604d5a42d3f174b3e271ac6120bbc48cc6f5463094"
+  },
+  {
+   "part": "renders/foot_op006_clay_comp.png",
+   "role": "OP006, trunk and roots, clay, comp view, 280 px per metre",
+   "bytes": 313534,
+   "sha256": "9109e34d446917b427747c9ce3ab750d6453a1abb60cdb40125dbec9a9134f72"
+  },
+  {
+   "part": "renders/foot_op006_color_comp.png",
+   "role": "OP006, trunk and roots, color, comp view, 280 px per metre",
+   "bytes": 486498,
+   "sha256": "46fb49bb5e7f218f850ff5d17a95d5c00eaf27e4b5128ab12a9bd1829517bb5e"
+  },
+  {
+   "part": "renders/foot_op006_warm_comp.png",
+   "role": "OP006, trunk and roots, warm, comp view, 280 px per metre",
+   "bytes": 486760,
+   "sha256": "72998deda8ac01572975e906f39e1d9380b4b2367930224327b820a8914ba807"
+  },
+  {
+   "part": "renders/foot_op006_clay_reverse.png",
+   "role": "OP006, trunk and roots, clay, reverse view, 280 px per metre",
+   "bytes": 347983,
+   "sha256": "1799582c08fbf423637c0f9e6821e3c510c8bc486ae79332f40535f69092764f"
+  },
+  {
+   "part": "renders/foot_op006_color_reverse.png",
+   "role": "OP006, trunk and roots, color, reverse view, 280 px per metre",
+   "bytes": 537412,
+   "sha256": "9e0b8396aef9f63e6b55f402b9d901e45b7c0c06d3a00281c26b3cd97931eef7"
+  },
+  {
+   "part": "renders/foot_op006_clay_low.png",
+   "role": "OP006, trunk and roots, clay, low view, 280 px per metre",
+   "bytes": 287904,
+   "sha256": "59dc64a98f7f28714f31faab0568c30830d57019eac70763ddc25d30a6b5bfd0"
+  },
+  {
+   "part": "renders/foot_op006_color_low.png",
+   "role": "OP006, trunk and roots, color, low view, 280 px per metre",
+   "bytes": 415348,
+   "sha256": "a5f19902ebff00a4ef32a2b6b3246d08ef51053b250271eddf48266f9b079ce6"
+  },
+  {
+   "part": "renders/wood_op006.png",
+   "role": "OP006's wood alone, low direction, 300 px per metre",
+   "bytes": 476979,
+   "sha256": "e0f1c1e672100088deac700ad6053f546f31bc851abc7f534113947277b195fd"
+  },
+  {
+   "part": "renders/wood_op006_native.png",
+   "role": "OP006's wood alone, native direction, 300 px per metre",
+   "bytes": 537881,
+   "sha256": "20e0fd705c8ed84f6c8002fc667067a360cecedce243ada6b303344fc83f64a3"
+  },
+  {
+   "part": "renders/legs_op006_front.png",
+   "role": "OP006's wood and the leg and boot proxy (ASSUMED sizes) at contact, level from the front",
+   "bytes": 252065,
+   "sha256": "e1be8834f7bafe4432ef8af7ca90fabe9f98ba4f18d757d0426c23d829221944"
+  },
+  {
+   "part": "renders/legs_op006_side.png",
+   "role": "OP006's wood and the leg and boot proxy (ASSUMED sizes) at contact, level from the side",
+   "bytes": 251883,
+   "sha256": "a48d034abfcd0ace63a9ab2e8004c9a4cae728f87ffe2403fb925b2681e2c067"
+  },
+  {
+   "part": "renders/clear_front.png",
+   "role": "OP006 clearance: level camera from the front, check figures at contact right and left",
+   "bytes": 549328,
+   "sha256": "2da5f5c490a38b810ee34ce2cc1a3a7746f9a6b64357422809bac3a6a1b0b821"
+  },
+  {
+   "part": "renders/clear_side.png",
+   "role": "OP006 clearance: level camera from the side, check figures at contact back and front",
+   "bytes": 530137,
+   "sha256": "3e1613cac439fb9e14972c12e44eddc198ca4a74d8fdba4cbec9b7a1238af4f1"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_op006.py",
+   "role": "builder: build_oak_op005.py with an op006 preset (slimmer middle trunk, shorter and lower roots, cut at 1.25 m); OP005's foliage and bark image, OP004's upper wood, new lower trunk and roots; writes the .blend and the build info. With OP006_PRESET=op005 it gives OP005's GLB byte for byte",
+   "sha256": "787421be1cdd7aac8d8bb257152afa31ff665426e47fb9e12fa75cae69b44cfb"
+  },
+  {
+   "script": "build_oak_op005.py",
+   "role": "OP005's builder, the base of build_oak_op006.py (kept for the diff)",
+   "sha256": "d20bfb6e8fe077fe12334bad21ebac28d3bc60809a8e2a87bb47e646212f56b1"
+  },
+  {
+   "script": "build_oak_op002.py",
+   "role": "OP002's builder: the source of the trunk axis and of the bark image function, copied into build_oak_op005.py and from there into build_oak_op006.py",
+   "sha256": "8a77f044ecfd97fc679c2a1d1717fb6458e6a397d7d7cb62f20ddc8f5abf3646"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_op006.py",
+   "role": "OP006's own check",
+   "sha256": "f0ea394f03b4da9d5fd852a84fb3479fd231b228f97860a865b14667d34d88f4"
+  },
+  {
+   "script": "damage_op006.py",
+   "role": "damaged copies of the GLB for the check",
+   "sha256": "9fa1d3f49ca1d61c550ab8d11a426a6bee799b77e2bb1676fa22f33d31ffed4d"
+  },
+  {
+   "script": "render_oak_op006.py",
+   "role": "all frames",
+   "sha256": "97aec0588b3732868c7e1d9d6fe6f8a42574b4b3f107caf2b21589719cafaee5"
+  },
+  {
+   "script": "op006_sheet.py",
+   "role": "measures and the four sheets",
+   "sha256": "1d60775e64cc3dca66014dd5342f1ec5dd4e87404ca17c773cf0f3e57b8e6bd2"
+  },
+  {
+   "script": "op006_manifest.py",
+   "role": "this script",
+   "sha256": "eac6ae4f95009b6a9e83be1bed4823d0c8849bdc45c0d1b40504926760003a70"
+  }
+ ]
+}

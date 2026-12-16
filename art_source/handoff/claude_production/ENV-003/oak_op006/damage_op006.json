@@ -1,0 +1,206 @@
+{
+ "how": "for each mode: python3 damage_op006.py <mode> oak_op006.glb ../oak_op005/oak_op005.glb <dir>, then blender -b --factory-startup --python-exit-code 1 -P check_op006.py -- <dir>/oak_op006.glb <dir>/check.json ../oak_op005/oak_op005.glb ../oak_op004/oak_op004.glb oak_op006_build_info.json; exit is Blender's exit code (0 PASS, 1 FAIL)",
+ "summary": "21 cases: control PASS; 20 of 20 damaged copies fail",
+ "cases": [
+  {
+   "mode": "control",
+   "exit": 0,
+   "result": "PASS",
+   "glb_sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812",
+   "rules_failed": []
+  },
+  {
+   "mode": "op005_as_op006",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "ede96aa80aba904f801835ad2efc6149a58a1ba65ce0732834c1251860364fac",
+   "rules_failed": [
+    "tuck",
+    "ground_box",
+    "toes"
+   ]
+  },
+  {
+   "mode": "foliage_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "6f16e36ba2d955098295cacff0bd078632104e03fd2d2ca95c3eac45a0115dfe",
+   "rules_failed": [
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "foliage_low",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "18a9d88aa7843711b2db7543d3a5720740ec0a3bf629e92779d5c37f4fedfcdb",
+   "rules_failed": [
+    "clearance",
+    "envelope",
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "palette_rename",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "468b03d34d0847754ba9e066767da9f31567c478596c81162cc2cce9326e5cd6",
+   "rules_failed": [
+    "foliage_frozen"
+   ]
+  },
+  {
+   "mode": "trunk_wide",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "3d73d7fb72d691f534a004f2750a3e5265fa935b577e6f8c464863938c98556a",
+   "rules_failed": [
+    "clearance"
+   ]
+  },
+  {
+   "mode": "leg_zone",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "5702879022847f58823048aa5ab78fe2f55a0dc79a84669d6c7abe2a6ee00f92",
+   "rules_failed": [
+    "legs",
+    "lower_wood",
+    "grain"
+   ]
+  },
+  {
+   "mode": "kept_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "54793d78c3cb6c5b349efcb69522a2a4d894ddd989688556c2ebe14f3729e771",
+   "rules_failed": [
+    "lower_wood",
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "kept_uv",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "0a2202a4c7ac48f453c2eae71bcd0b4396f489f72fc5b04295b8627ec2e0bd57",
+   "rules_failed": [
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "seam_low",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "1e497526f98048fc750363d70edbd43aab3e9be4e72955f49175aa9ebea45ee8",
+   "rules_failed": [
+    "grain"
+   ]
+  },
+  {
+   "mode": "hole",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "f5b5601872741084ce8e71cdd938bce3b7fb8e183b4d89ef1bd6de18eb076ac2",
+   "rules_failed": [
+    "lower_wood"
+   ]
+  },
+  {
+   "mode": "flip",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "e0d3148253c352d54387bd118d8d0b3f8fe11056eb27b36962bd1640a981963c",
+   "rules_failed": [
+    "lower_wood"
+   ]
+  },
+  {
+   "mode": "bark_factor",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "4bf64bf814079873e07a64480004bc6489dc5f10237e84534d0a1b2b3784f25a",
+   "rules_failed": [
+    "material"
+   ]
+  },
+  {
+   "mode": "node_move",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "075e41dce96303099808637b17bbb5a8a379c3551308bdc64d342c78f8d766d4",
+   "rules_failed": [
+    "legs",
+    "lower_wood",
+    "grain",
+    "material",
+    "wood_kept"
+   ]
+  },
+  {
+   "mode": "foliage_normal",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "49ae83817a4f6977b743241aa4c9e7b88e9f638aaf867866f12ef8eed11661e4",
+   "rules_failed": [
+    "foliage_frozen",
+    "tangents"
+   ]
+  },
+  {
+   "mode": "head_gap",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "515074775fc9d9010ee5728d4ace8dea191e61c6967eedd5693f7b64910e8a47",
+   "rules_failed": [
+    "clearance"
+   ]
+  },
+  {
+   "mode": "tuck_low",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "610af9a910cba8ab136c0bf82463ad19e1003b6f6034a9594c085fba138a121b",
+   "rules_failed": [
+    "tuck"
+   ]
+  },
+  {
+   "mode": "tuck_high",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "36ca4e064a2fd1a40cf4c8f8ec59473974d109661588e2bda034fc38343d78e7",
+   "rules_failed": [
+    "tuck"
+   ]
+  },
+  {
+   "mode": "toe_high",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "9e70eb300356571d2f64aa218013c041e2eb2862353f98300960908c96c39a7a",
+   "rules_failed": [
+    "toes",
+    "grain"
+   ]
+  },
+  {
+   "mode": "ground_out",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "01d04e720f5454acd2d6bc68f571bf4555bc5c9992bcea77842b85d8ca840b82",
+   "rules_failed": [
+    "ground_box"
+   ]
+  },
+  {
+   "mode": "belt",
+   "exit": 1,
+   "result": "FAIL",
+   "glb_sha256": "2be5cdbac3fc3ade052ec6dd1ecec0850a02a91d90c5c7668320741478b5c11c",
+   "rules_failed": [
+    "no_belt"
+   ]
+  }
+ ]
+}

@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 22:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000. OP006 (ENV-003), taken at 22:06 UTC on 16 Dec, DOING. Asked by Codex at `ed69bed`: clearance only, from
+**Open with Codex, in the order Fable would take them (16 Dec about 22:55 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000. OP006 (ENV-003), taken at 22:06 UTC on 16 Dec, delivered about 22:55 UTC, REVIEW; waits for Codex's G001 retest. Asked by Codex at `ed69bed`: clearance only, from
    OP005, under `ENV-003/oak_op006/` plus new versioned scripts. Keep OP005's unified flare and root asymmetry. Tuck
    in the middle trunk smoothly where contact occurs: radius from the pivot at most 0.264 m at 0.42 to 0.66 m and
    0.257 m at 1.14 to 1.24 m, blended back into the form, lower lobes kept, no narrow belt; keep the 0.29 m limit at
@@ -692,14 +692,52 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / DOING (OP006: clearance and footprint of the interactive oak OP005, taken 22:06 UTC on 16 Dec; answers `ed69bed`)**
+**ENV-003 / Fable / REVIEW (OP006: clearance and footprint of the interactive oak OP005, 16 Dec about 22:55 UTC; answers `ed69bed`)**
 - Dispatch: Codex at `ed69bed` after the native review of OP005 (index item
   000000000000000000000000000000000000000 above has the full ask). Codex's G001 rest mesh at 0.5789 m from the pivot,
   24 azimuths and two facings, 1 cm sections, found four new positions with crossings above 0.15 m (Godot XZ angles:
   0 degrees near 0.52 m about 3 mm; 75 degrees at 0.62 m about 1 mm; 180 degrees at 0.44 to 0.58 m up to 19 mm; 195
   degrees at 0.43 to 0.56 m up to 12 mm and at 1.19 to 1.21 m up to 10 mm), none on OP004. OP005's ground extent X
   -0.692 to +0.624 m against OP004's -0.500 to +0.553 m.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op006/` with `OP006_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_op006.py`, `check_op006.py`, `damage_op006.py`, `render_oak_op006.py`,
+  `op006_sheet.py`, `op006_manifest.py`). `export_glb.py` and `verify_prop.py` in `ENV-004/scripts/` are used as they
+  are. OP005 and every other packet are unchanged.
+  - `oak_op006.glb`: 3,250,064 bytes, sha256 `19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812`,
+    69,293 triangles (OP005 69,356): wood 11,094 (OP005 11,157), foliage 58,199. Both images embedded.
+  - `oak_op006.blend` (editable source), build info, `manifest_op006.json`, `verify_op006.json`, `check_op006.json`,
+    `damage_op006.json`, `reproducibility_op006.json`, `op006_measures.json`, `oak_op006_material_manifest.json` and
+    `op006_manifest.json` (80 named parts, 10 scripts). Four sheets and all 64 frames with their layout. Five
+    essential frames: `renders/op006_{clay,color}_{native,comp}_bare.png` and `op006_comparison.png`.
+- Units, pivot and axes: OP005's. Metres; pivot on the ground under the trunk's foot; glTF Y up, front towards Godot
+  +Z; identity root and parts; bounds as OP005's (the crown sets them). No camera, light, collider, rig, action or
+  script; no rig, so `verify_candidate.py` does not apply.
+- Method: `build_oak_op006.py` is `build_oak_op005.py` with an op006 preset; with `OP006_PRESET=op005` it writes
+  OP005's GLB byte for byte. The preset draws the trunk's radius slimmer from 0.34 to 1.24 m and wider again from
+  1.14 m into OP004's kept ring, moves the cut to the kept wood from 1.12 to 1.25 m, runs each root's centre line up
+  one flare profile scaled per root (0.80 to 1.00), shortens five roots (reach 0.520 to 0.686 m against 0.520 to
+  0.800 m) and caps the toe tops. The builder's clearance clamp stays as a safety net and touches 0 % of the surface.
+  Foliage, bark image, palette, materials and the wood from 1.30 m up are unchanged.
+- Measured (Blender, against OP005; all in the notes): furthest wood from the pivot at 0.42 to 0.66 m 0.2588 m
+  (0.2902 m; limit 0.264 m), at 1.14 to 1.24 m 0.2515 m (0.2742 m; limit 0.257 m), at 0.90 to 1.40 m 0.2771 m
+  (0.2771 m). Within 15 degrees of Codex's four contact directions the wood moves in by 11 to 44 mm. Ground section
+  in Godot X -0.501 to +0.529 m, Z -0.479 to +0.482 m (OP004 -0.500 to +0.553 and -0.555 to +0.551 m; OP005 X -0.692
+  to +0.624 m). Toe tops beyond 0.50 m 0.051 m (0.105 m). Root reach at the ground 0.509 to 0.628 m (0.496 to
+  0.731 m). Head gap 0.070 m (0.036 m); body gap 0.041 m (0.029 m); leg proxy (ASSUMED sizes) 0 samples in the leg
+  zone; highest wood where a boot can stand 0.120 m (0.121 m). Lower wood open only at the buried cut, 0 crossing
+  pairs, 0 normals against the winding. UV seams below 1.40 m 0 m. Wood width on screen at 0.45 / 0.80 / 1.10 m
+  0.498 / 0.480 / 0.453 m (0.693 / 0.547 / 0.502 m). Wood colour p50 neutral `604326`, as OP005.
+- Checks: `check_op006.py` PASS on 24 rules (OP005's 20 with footprint replaced by ground_box, plus tuck, toes,
+  roots_unequal and no_belt); 20 of 20 damaged copies caught, control passes; 9 of 9 damaged packet copies stopped
+  by the manifest. `verify_prop.py` PASS. Two clean builds give the same GLB and build info. Not tested in Godot or
+  on Windows.
+- Open issues (in the notes): the trunk reads narrower than OP005's at gameplay size, close to OP004's; the lower
+  lobes are smaller and the flare parts into six roots at 0.35 m from the axis; margins under Codex's limits are 5.2
+  and 5.5 mm on the mesh and G001 has not been run on OP006; the trunk widens quickly from 1.24 m into the fork;
+  grain stretched along the roots; a boot meets a root top of 0.120 m; 7.0 m of seams at 1.40 to 1.80 m, as OP005;
+  bark lighter than the painted trunk, not changed.
+- Next: Codex's G001 retest and native look at the 8 m camera. Nothing else on the oak until then.
 
 **ENV-003 / Fable / REVIEW (OP005: trunk and root flare of the interactive oak OP004, 16 Dec about 21:00 UTC; answers `ab25ce5`; reviewed natively by Codex at `ed69bed`, kept as the direction, contact to correct in OP006)**
 - Dispatch: Codex at `ab25ce5`, with PB005 kept for local review and pine work paused (index item

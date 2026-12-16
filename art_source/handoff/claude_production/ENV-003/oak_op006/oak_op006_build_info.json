@@ -1,0 +1,683 @@
+{
+ "version": "OP006",
+ "preset": "op006",
+ "from": {
+  "file": "oak_op004.blend",
+  "sha256": "578626d18011d170f21d31dd9dc57994b18d285f6dcf82221413ec77955b13c1",
+  "objects": [
+   "ENV003_Oak_OP004_Trunk",
+   "ENV003_Oak_OP004_Foliage"
+  ]
+ },
+ "kept_wood": {
+  "lowest_corner_at_least_m": 1.3,
+  "faces": 5185,
+  "triangles": 5270,
+  "op004_wood_triangles": 7607,
+  "ring_corners": 16,
+  "ring_heights_m": [
+   1.316,
+   1.317,
+   1.318,
+   1.319,
+   1.322,
+   1.328,
+   1.328,
+   1.33,
+   1.332,
+   1.336,
+   1.344,
+   1.346,
+   1.346,
+   1.359,
+   1.365,
+   1.385
+  ]
+ },
+ "new_wood": {
+  "triangles": 5824,
+  "surface_nets": {
+   "cells": 28848,
+   "quads": 28566
+  },
+  "cell_m": 0.012,
+  "cut_m": [
+   -0.02,
+   1.25
+  ],
+  "rings_to_kept_wood": 2,
+  "faces_against_the_field": 0,
+  "hole_edges_closed": 0
+ },
+ "open_edges": {
+  "count": 452,
+  "highest_m": -0.0198
+ },
+ "top_cut": {
+  "corners": 98,
+  "largest_offset_from_plane_m": 0.000144
+ },
+ "bark_uv": {
+  "trunk_convention_below_m": 1.4,
+  "own_above_m": 1.8,
+  "kept_faces_blended": 654,
+  "kept_faces_below_own_above_held_by_disagreement": 53,
+  "v_tile_m": 4.2,
+  "u_tiles_round": 3
+ },
+ "bark_image": {
+  "size": [
+   256,
+   1024
+  ],
+  "foot_earth": [
+   0.4,
+   0.06
+  ],
+  "op004_foot_earth": [
+   0.45,
+   0.16
+  ],
+  "low_wander": [
+   0.035,
+   0.11,
+   0.5
+  ],
+  "zero_test_max_byte_difference_to_op004": 0,
+  "zero_test_pixels_different": 0,
+  "rows_changed": [
+   0,
+   117
+  ],
+  "rows_changed_m_of_wood": [
+   0.0,
+   0.484
+  ],
+  "mean_hex_8px_grid": "996B3C"
+ },
+ "trunk_tris": 11094,
+ "foliage_tris": 58199,
+ "triangles": 69293,
+ "wood_radius_by_height": [
+  {
+   "z_m": [
+    -0.02,
+    0.08
+   ],
+   "rho_max_m": 0.6456,
+   "rho_min_m": 0.2812
+  },
+  {
+   "z_m": [
+    0.08,
+    0.18
+   ],
+   "rho_max_m": 0.4678,
+   "rho_min_m": 0.2819
+  },
+  {
+   "z_m": [
+    0.18,
+    0.28
+   ],
+   "rho_max_m": 0.3605,
+   "rho_min_m": 0.2694
+  },
+  {
+   "z_m": [
+    0.28,
+    0.38
+   ],
+   "rho_max_m": 0.2959,
+   "rho_min_m": 0.2443
+  },
+  {
+   "z_m": [
+    0.38,
+    0.48
+   ],
+   "rho_max_m": 0.2666,
+   "rho_min_m": 0.2355
+  },
+  {
+   "z_m": [
+    0.48,
+    0.58
+   ],
+   "rho_max_m": 0.2566,
+   "rho_min_m": 0.232
+  },
+  {
+   "z_m": [
+    0.58,
+    0.68
+   ],
+   "rho_max_m": 0.2575,
+   "rho_min_m": 0.227
+  },
+  {
+   "z_m": [
+    0.68,
+    0.78
+   ],
+   "rho_max_m": 0.2573,
+   "rho_min_m": 0.2126
+  },
+  {
+   "z_m": [
+    0.78,
+    0.88
+   ],
+   "rho_max_m": 0.2417,
+   "rho_min_m": 0.2191
+  },
+  {
+   "z_m": [
+    0.88,
+    0.98
+   ],
+   "rho_max_m": 0.2374,
+   "rho_min_m": 0.2144
+  },
+  {
+   "z_m": [
+    0.98,
+    1.08
+   ],
+   "rho_max_m": 0.2253,
+   "rho_min_m": 0.2152
+  },
+  {
+   "z_m": [
+    1.08,
+    1.18
+   ],
+   "rho_max_m": 0.2405,
+   "rho_min_m": 0.2216
+  },
+  {
+   "z_m": [
+    1.18,
+    1.28
+   ],
+   "rho_max_m": 0.2624,
+   "rho_min_m": 0.2153
+  },
+  {
+   "z_m": [
+    1.28,
+    1.38
+   ],
+   "rho_max_m": 0.2768,
+   "rho_min_m": 0.2226
+  },
+  {
+   "z_m": [
+    1.38,
+    1.48
+   ],
+   "rho_max_m": 0.2772,
+   "rho_min_m": 0.2101
+  }
+ ],
+ "params": {
+  "radius": [
+   [
+    -0.1,
+    0.33
+   ],
+   [
+    0.0,
+    0.32
+   ],
+   [
+    0.08,
+    0.296
+   ],
+   [
+    0.16,
+    0.278
+   ],
+   [
+    0.26,
+    0.264
+   ],
+   [
+    0.34,
+    0.245
+   ],
+   [
+    0.42,
+    0.23
+   ],
+   [
+    0.5,
+    0.222
+   ],
+   [
+    0.6,
+    0.218
+   ],
+   [
+    0.75,
+    0.218
+   ],
+   [
+    0.9,
+    0.221
+   ],
+   [
+    1.05,
+    0.224
+   ],
+   [
+    1.14,
+    0.228
+   ],
+   [
+    1.24,
+    0.234
+   ],
+   [
+    1.32,
+    0.25
+   ],
+   [
+    1.4,
+    0.25
+   ]
+  ],
+  "weight_1": [
+   [
+    0.0,
+    0.05
+   ],
+   [
+    0.45,
+    0.036
+   ],
+   [
+    0.8,
+    0.014
+   ],
+   [
+    1.05,
+    0.0
+   ]
+  ],
+  "weight_1_dir_deg": [
+   [
+    0.0,
+    205.0
+   ],
+   [
+    0.45,
+    170.0
+   ],
+   [
+    1.05,
+    140.0
+   ]
+  ],
+  "weight_2": [
+   [
+    0.0,
+    0.03
+   ],
+   [
+    0.6,
+    0.02
+   ],
+   [
+    1.05,
+    0.0
+   ]
+  ],
+  "weight_2_dir_deg": 105.0,
+  "weight_3": [
+   [
+    0.0,
+    0.014
+   ],
+   [
+    0.6,
+    0.01
+   ],
+   [
+    1.05,
+    0.0
+   ]
+  ],
+  "weight_3_dir_deg": 40.0,
+  "limit": [
+   [
+    -0.1,
+    2.0
+   ],
+   [
+    0.06,
+    1.0
+   ],
+   [
+    0.12,
+    0.424
+   ],
+   [
+    0.18,
+    0.424
+   ],
+   [
+    0.4,
+    0.424
+   ],
+   [
+    0.42,
+    0.263
+   ],
+   [
+    0.68,
+    0.263
+   ],
+   [
+    0.8,
+    0.282
+   ],
+   [
+    1.04,
+    0.282
+   ],
+   [
+    1.12,
+    0.257
+   ],
+   [
+    1.24,
+    0.257
+   ],
+   [
+    1.34,
+    0.286
+   ],
+   [
+    2.2,
+    0.286
+   ]
+  ],
+  "limit_blend_m": 0.012,
+  "field_axis": {
+   "x": [
+    [
+     -0.1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2,
+     0.006
+    ],
+    [
+     0.42,
+     0.02
+    ],
+    [
+     0.66,
+     0.034
+    ],
+    [
+     0.9,
+     0.016
+    ],
+    [
+     1.14,
+     -0.008
+    ],
+    [
+     1.32,
+     -0.02
+    ],
+    [
+     1.44,
+     0.0
+    ],
+    [
+     2.2,
+     0.0
+    ]
+   ],
+   "y": [
+    [
+     -0.1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2,
+     0.0
+    ],
+    [
+     0.42,
+     -0.004
+    ],
+    [
+     0.66,
+     -0.012
+    ],
+    [
+     0.9,
+     -0.006
+    ],
+    [
+     1.14,
+     0.003
+    ],
+    [
+     1.32,
+     0.01
+    ],
+    [
+     1.44,
+     0.008
+    ],
+    [
+     2.2,
+     0.008
+    ]
+   ]
+  },
+  "flare": [
+   [
+    -0.1,
+    0.62
+   ],
+   [
+    0.02,
+    0.52
+   ],
+   [
+    0.06,
+    0.46
+   ],
+   [
+    0.1,
+    0.415
+   ],
+   [
+    0.15,
+    0.37
+   ],
+   [
+    0.21,
+    0.325
+   ],
+   [
+    0.27,
+    0.29
+   ],
+   [
+    0.33,
+    0.263
+   ],
+   [
+    0.39,
+    0.245
+   ],
+   [
+    0.44,
+    0.236
+   ],
+   [
+    2.2,
+    0.236
+   ]
+  ],
+  "grow": {
+   "root_left": 1.0,
+   "root_front_left": 0.92,
+   "root_front_right": 0.97,
+   "root_right": 0.88,
+   "root_back_right": 0.8,
+   "root_back": 0.95
+  },
+  "toe_top": [
+   [
+    0.0,
+    3.0
+   ],
+   [
+    0.34,
+    0.3
+   ],
+   [
+    0.42,
+    0.085
+   ],
+   [
+    0.47,
+    0.054
+   ],
+   [
+    0.56,
+    0.036
+   ],
+   [
+    0.7,
+    0.012
+   ],
+   [
+    0.8,
+    0.0
+   ]
+  ],
+  "knee": 1.7,
+  "knee_radius_m": 0.4,
+  "bed": 1.6,
+  "toe_sink": 0.05,
+  "ridge_m": 0.03,
+  "root_segments": 30,
+  "lower_tris_aim": 6400,
+  "roots": [
+   {
+    "name": "root_left",
+    "dir_deg": 186.0,
+    "turn_deg": 16.0,
+    "ridge_top_m": 0.98,
+    "reach_m": 0.552,
+    "radius_m": [
+     0.19,
+     0.048
+    ],
+    "height_over_width": 0.7,
+    "union_m": 0.066,
+    "start_from_axis_m": 0.062,
+    "knee_at_s": 0.764,
+    "top_at_knee_m": 0.089
+   },
+   {
+    "name": "root_front_left",
+    "dir_deg": 243.0,
+    "turn_deg": -15.0,
+    "ridge_top_m": 0.64,
+    "reach_m": 0.665,
+    "radius_m": [
+     0.165,
+     0.044
+    ],
+    "height_over_width": 0.76,
+    "union_m": 0.058,
+    "start_from_axis_m": 0.083,
+    "knee_at_s": 0.589,
+    "top_at_knee_m": 0.114
+   },
+   {
+    "name": "root_front_right",
+    "dir_deg": 298.0,
+    "turn_deg": 11.0,
+    "ridge_top_m": 0.8,
+    "reach_m": 0.64,
+    "radius_m": [
+     0.18,
+     0.046
+    ],
+    "height_over_width": 0.72,
+    "union_m": 0.062,
+    "start_from_axis_m": 0.069,
+    "knee_at_s": 0.631,
+    "top_at_knee_m": 0.11
+   },
+   {
+    "name": "root_right",
+    "dir_deg": 352.0,
+    "turn_deg": -19.0,
+    "ridge_top_m": 0.58,
+    "reach_m": 0.617,
+    "radius_m": [
+     0.168,
+     0.045
+    ],
+    "height_over_width": 0.74,
+    "union_m": 0.06,
+    "start_from_axis_m": 0.08,
+    "knee_at_s": 0.65,
+    "top_at_knee_m": 0.103
+   },
+   {
+    "name": "root_back_right",
+    "dir_deg": 48.0,
+    "turn_deg": 9.0,
+    "ridge_top_m": 0.38,
+    "reach_m": 0.52,
+    "radius_m": [
+     0.13,
+     0.04
+    ],
+    "height_over_width": 0.82,
+    "union_m": 0.052,
+    "start_from_axis_m": 0.137,
+    "knee_at_s": 0.767,
+    "top_at_knee_m": 0.072
+   },
+   {
+    "name": "root_back",
+    "dir_deg": 118.0,
+    "turn_deg": 17.0,
+    "ridge_top_m": 0.72,
+    "reach_m": 0.686,
+    "radius_m": [
+     0.175,
+     0.045
+    ],
+    "height_over_width": 0.72,
+    "union_m": 0.062,
+    "start_from_axis_m": 0.073,
+    "knee_at_s": 0.576,
+    "top_at_knee_m": 0.115
+   }
+  ]
+ }
+}

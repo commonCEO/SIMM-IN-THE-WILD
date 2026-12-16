@@ -1,0 +1,20 @@
+{
+ "how": "two separate runs of build_oak_op006.py (blender -t 1) on oak_op004.blend, each followed by export_glb.py on one thread, into two empty folders; and one run with OP006_PRESET=op005, which must give OP005's delivered GLB byte for byte",
+ "builds": [
+  {
+   "build": "F1",
+   "glb_sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812",
+   "build_info_sha256": "d85a01315ee80cc7cf54e6b6b444bec6eb44de960080b2036db2d426a2226b21"
+  },
+  {
+   "build": "F2",
+   "glb_sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812",
+   "build_info_sha256": "d85a01315ee80cc7cf54e6b6b444bec6eb44de960080b2036db2d426a2226b21"
+  }
+ ],
+ "zero_test": {
+  "preset": "op005",
+  "glb_sha256": "e8e68304dba3b1170a7a155591735f6791f3c7f624484e44952df5f53d337f18",
+  "equals_delivered_oak_op005_glb": true
+ }
+}
