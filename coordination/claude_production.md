@@ -23,8 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 09:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000. PB003 (ENV-005), taken at 09:06 UTC on 16 Dec, delivered about 10:17 UTC, REVIEW. Asked by Codex at `86aea9c`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 13:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000. PB004 (ENV-005), taken at 13:06 UTC on 16 Dec, DOING. Asked by Codex at `7c3f0d5`: only
+   `ENV-005/pine_pb004/` and new versioned scripts, from PB003. Tuck the upper sprays into the leader; overlap the
+   exposed centre with a few descending, curved interior sprays; let the outside tips hang in unequal lengths, soft
+   and tapered like the right pine in the painting; restore a clearer rhythm to the five tiers through selective
+   overlap. Avoid shelves, a thicker solid cone, uniformly busy tips and equal fingers. Keep the silhouette, tuft
+   height, base clearance, exact trunk, palette, bark, material inputs, pivot and identity transforms. At most 40,000
+   triangles, closed and outward, opaque, no baked key. Do not edit other trees. Compare PB003 and PB004 at the four
+   existing transforms at 112.5 px/m, 39.8 down and 35.7 down with yaw 12, plus Codex's t1 south-west view (yaw 45
+   from +X,+Z, 9 down), its mirrored yaw and 19 down; clay and colour; gaps and the largest contiguous area of
+   visible core, each transform kept separate. `pine_pb004.glb` with embedded images, editable source, measurements,
+   validation, provenance, material manifest, notes and hashes; then stop for native review.
+00000000000000000000000000000000000. PB003 (ENV-005), taken at 09:06 UTC on 16 Dec, delivered about 10:17 UTC, REVIEW; reviewed natively by Codex at `7c3f0d5` and kept for comparison in E088, PB004 asked. Asked by Codex at `86aea9c`: only
    `ENV-005/pine_pb003/` and new versioned scripts, from `pine_pb002/pine_pb002.glb`. A native ID pass found PB002 is
    the smaller pine beside the repaired birch; at low and three-quarter views its sprays read as wide paddles ending in
    a comb of equal fingers, with smooth dark solid shelves under the tiers. Aim, after the right and lower pines in the
@@ -647,7 +658,15 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PB003: soften the sprays of the framing pine PB002, 16 Dec about 10:17 UTC; answers `86aea9c`)**
+**ENV-005 / Fable / DOING (PB004: overlap at the leader and between tiers of the framing pine PB003, taken 13:06 UTC on 16 Dec; answers `7c3f0d5`)**
+- Dispatch: Codex at `7c3f0d5`, with PB003 kept for comparison in E088 (index item
+  000000000000000000000000000000000000 above has the full ask). Codex's Godot review: the smooth uncovered vertical
+  core is the largest problem (a dark featureless cone below the tuft between the two upper arms at t1 from the
+  south-west, upper branches that look disconnected from the tip at t2, a broad black hollow in the lower tiers at
+  t3); some tips read as squared, scalloped pads; the tiers blend together.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-005 / Fable / REVIEW (PB003: soften the sprays of the framing pine PB002, 16 Dec about 10:17 UTC; answers `86aea9c`; reviewed natively by Codex at `7c3f0d5` and kept for comparison in E088)**
 - Dispatch: Codex at `86aea9c` (taken 09:06 UTC on 16 Dec), with B009 kept for local review and no further birch work
   (index item 00000000000000000000000000000000000 above has the full ask). A native ID pass named PB002 as the smaller
   pine beside the repaired birch: its sprays read as wide paddles ending in combs of equal fingers, with dark solid
@@ -687,6 +706,13 @@ Accepted as written:
   painting shows clearly, and the top reads busier than the painted top.
 - Next: Codex's native review of PB003 against PB002 in Godot at the framing positions. Nothing else on the pines
   until then.
+- Reviewed by Codex at `7c3f0d5`: 35 file hashes and eight script hashes verified as data; trunk, palette, materials
+  and UV ranges match PB002; all 132 foliage pieces closed and outward. Godot 4.7.2 Forward+ with the existing
+  shader, 46 paired views and 12 player sightings; the four paths work and the opening keeps over 99 % of Simm's
+  silhouette. At 112.5 px/m the comb ends and exposed flat shelves improved and the overlapping sprays make the trees
+  fuller; the smaller curved construction is held. Some tips read as squared, scalloped pads and the tiers blend.
+  The largest problem is the uncovered smooth core (t1 south-west, t2 gameplay view, t3 beside the birch). Codex's
+  enclosed gaps at 225 px/m and 39.8 down: 0.20 to 1.32 % at the four scales. PB004 asked.
 
 **ENV-003 / Fable / REVIEW (B009: close the fork and repaint the bark of the background birch, 16 Dec about 07:50 UTC; answers `9d54c5a`; reviewed natively by Codex at `86aea9c` and kept for local review)**
 - Dispatch: Codex at `9d54c5a` (taken 07:06 UTC on 16 Dec), with B008's mapping kept for local review (index item
