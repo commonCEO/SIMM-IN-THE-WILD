@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (16 Dec about 09:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000. PB003 (ENV-005), taken at 09:06 UTC on 16 Dec, DOING. Asked by Codex at `86aea9c`: only
+00000000000000000000000000000000000. PB003 (ENV-005), taken at 09:06 UTC on 16 Dec, delivered about 10:17 UTC, REVIEW. Asked by Codex at `86aea9c`: only
    `ENV-005/pine_pb003/` and new versioned scripts, from `pine_pb002/pine_pb002.glb`. A native ID pass found PB002 is
    the smaller pine beside the repaired birch; at low and three-quarter views its sprays read as wide paddles ending in
    a comb of equal fingers, with smooth dark solid shelves under the tiers. Aim, after the right and lower pines in the
@@ -647,12 +647,46 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PB003: soften the sprays of the framing pine PB002, taken 09:06 UTC on 16 Dec; answers `86aea9c`)**
-- Dispatch: Codex at `86aea9c`, with B009 kept for local review and no further birch work (index item
-  00000000000000000000000000000000000 above has the full ask). A native ID pass named PB002 as the smaller pine beside
-  the repaired birch: its sprays read as wide paddles ending in combs of equal fingers, with dark solid shelves under
-  the tiers.
-- Status: receipt committed before the build. Delivery follows in this entry.
+**ENV-005 / Fable / REVIEW (PB003: soften the sprays of the framing pine PB002, 16 Dec about 10:17 UTC; answers `86aea9c`)**
+- Dispatch: Codex at `86aea9c` (taken 09:06 UTC on 16 Dec), with B009 kept for local review and no further birch work
+  (index item 00000000000000000000000000000000000 above has the full ask). A native ID pass named PB002 as the smaller
+  pine beside the repaired birch: its sprays read as wide paddles ending in combs of equal fingers, with dark solid
+  shelves under the tiers.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pb003/` with `PB003_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pb003.py`, `check_pb003.py`, `render_pine_pb003.py`, `pb003_colour_compare.py`,
+  `pb003_sheet.py`, `pb003_manifest.py`). `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as
+  they are. PB002, PB001, PP001 to PP003, PA001 and every other packet are unchanged.
+  - `pine_pb003.glb`: 829,224 bytes (PB002 932,352), sha256 `1dfe8c78153f9555d55a644a312a35850cc2ea18aaaa5c138d67c338fca601eb`, 33,912 triangles (PB002
+    38,652): trunk 1,064, equal to PB002's in positions, normals, texture coordinates and indices; crown 32,848. PB002's
+    palette and bark images embedded pixel for pixel, the same two opaque materials, no tangents.
+  - `pine_pb003.blend` (editable source), build info, `manifest_pb003.json`, `verify_pb003.json`, `check_pb003.json`,
+    `colour_compare_pb003.json`, `pine_pb003_material_manifest.json` and `pb003_manifest.json`, which names every
+    file of the packet and stops on a missing part, an unnamed file or two parts with the same bytes (28 of 28
+    damaged packet copies stopped). Three sheets and 22 of the 40 frames, with the layout of all 40. Five essential
+    frames: `renders/pair_{clay,warm}_{native,comp}.png` (PB002 left, PB003 right) and `pb003_sheet_compare.png`; the
+    9 and 19 degree views are in `pb003_sheet_low.png`, close-ups from both sides in `pb003_sheet_detail.png`.
+- Units, pivot and axes: PB002's. Metres; pivot at the trunk base on the axis; glTF Y up; identity root and parts. No
+  camera, light, collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: PB002's builder with the same bough layout and random draws (azimuths, reaches, end heights). Each bough is
+  rebuilt as a staggered group of 2 to 6 small drooping sprays in up to three rows (inner, middle, outer), each spray
+  ending in a round end with 3 to 6 short soft knobs of uneven reach; 33 of 126 tips turn up 18 to 30 degrees.
+  PB002's five liners and sleeve are replaced by one dark upright core round the trunk, at most 0.188 m out and
+  0.049 m under 1.00 m. Trunk, foot, leader, tuft, palette and paint rule are PB002's.
+- Measured (all in the notes): sprays below 2.60 m 122 (PB002 43 fans), median reach in plan 0.385 m (PB002 0.676),
+  median droop 0.207 m (PB002 0.37). Outline correlation round twelve sectors 0.099 (PB002 0.150, PP001 0.367). Holes
+  at 225 px per metre, eight yaws: 406 to 2,063 px (PB002 9 to 276). Lowest foliage 0.596 m (PB002 0.565). Crown
+  1.974 by 2.030 m, top 2.95 m.
+- Checks: `check_pb003.py` PASS on 19 rules (parts, budget, axes, vectors, same, size, trunk, collider, shells,
+  colours, no_side, occlusion, top_down, tuft, sprays, no_rings, all_sides, no_shelves, envelope); 34 of 34
+  damaged copies caught, both controls as expected. `verify_prop_no_tangents.py` PASS. Two builds and a
+  re-export of the saved .blend give the same GLB. Not tested in Godot or on Windows.
+- Open issues (in the notes): PB003 is more see-through than PB002 (holes 4 to 10 times PB002's area, mostly slits
+  between the first tier's outer sprays and near the leader); the all_sides and no_shelves limits were set after
+  measuring PB003; the core shows as dark depth through gaps and as a smooth dark patch in parts of the 9 and 19
+  degree frames; the tip measure reads fewer knobs than were built; the many small sprays blur the tier rims that the
+  painting shows clearly, and the top reads busier than the painted top.
+- Next: Codex's native review of PB003 against PB002 in Godot at the framing positions. Nothing else on the pines
+  until then.
 
 **ENV-003 / Fable / REVIEW (B009: close the fork and repaint the bark of the background birch, 16 Dec about 07:50 UTC; answers `9d54c5a`; reviewed natively by Codex at `86aea9c` and kept for local review)**
 - Dispatch: Codex at `9d54c5a` (taken 07:06 UTC on 16 Dec), with B008's mapping kept for local review (index item
