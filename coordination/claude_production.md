@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 01:10 UTC; a short index of the entries below)**
-0000000000000000000000000000000. MG001 (ENV-009), taken at 01:06 UTC on 16 Dec, DOING. Asked by Codex at `5d70a08`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 01:40 UTC; a short index of the entries below)**
+0000000000000000000000000000000. MG001 (ENV-009), taken at 01:06 UTC on 16 Dec, delivered about 01:40 UTC, REVIEW; stopped for native review (entry below). Asked by Codex at `5d70a08`: only
    `ENV-009/meadow_mg001/` and new versioned build scripts; no change to R006 or other assets. One compact, reusable
    set of three short grass meshes to anchor the painted boulder and soften bare edges round the clearing, after the
    small olive tufts touching the rock, the short sunlit grass towards the tent and the broken grassy lip along the
@@ -588,6 +588,44 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**ENV-009 / Fable / REVIEW (MG001: three short meadow grass pieces, 16 Dec about 01:40 UTC; answers `5d70a08`)**
+- Dispatch: Codex at `5d70a08` (taken 01:06 UTC on 16 Dec), with R006 kept for local review: one compact, reusable
+  set of three short grass meshes to anchor the painted boulder and soften the clearing's bare edges, after the
+  small olive tufts at the rock, the short grass towards the tent and the broken lip along the bottom of the
+  clearing (index item 0000000000000000000000000000000 above has the full ask).
+- Delivered: `art_source/handoff/claude_production/ENV-009/meadow_mg001/` with `MG001_NOTES.md`, plus new scripts
+  in `ENV-009/scripts/` (`build_meadow_mg001.py`, `check_mg001.py`, `render_meadow_mg001.py`, `mg001_sheet.py`,
+  `mg001_material_manifest.py`, `mg001_manifest.py`, `damage_mg001.py`). `ENV-004/scripts/export_glb.py` and
+  `verify_prop.py` are used as they are. R006, US001, WF001 and every other packet are unchanged.
+  - `meadow_mg001.glb`: 450,068 bytes, sha256 `8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4`, 5,628 triangles (limit under 6,000): Tuft 1,188, Crescent
+    1,804, Fringe 2,636. One opaque single-sided material `mg001_grass` (roughness 0.92, metallic 0), one embedded
+    512 px sRGB albedo, no normal map.
+  - `meadow_mg001.blend`: editable source as the builder saved it.
+  - `mg001_manifest.json` (3 named parts, 57 files, 9 scripts; it failed 12 of 12 damaged copies on the intended
+    rule, including a duplicate, a missing and an extra part), `meadow_mg001_material_manifest.json`,
+    `manifest_mg001.json`, `verify_mg001.json`, `check_mg001.json`, `mg001_colour_measures.json`, build info, three
+    sheets and all 44 frames with their layout. Five essential frames: `renders/set_{clay,color}_{native,comp}.png`
+    and `mg001_sheet_comparison.png`.
+- Units, pivot and axes: metres; each piece's pivot at the centre of its own footprint on the ground; glTF Y up, front
+  Godot +Z; identity root and parts, all three at the origin. Sizes (width x height x depth): Tuft 0.20 x 0.13 x
+  0.19, Crescent 0.45 x 0.14 x 0.20 (open to -Z), Fringe 0.75 x 0.095 x 0.29 (sparse towards +Z). No camera, light,
+  collider, rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: every blade is a tapered strip folded in a shallow V, two sheets 0.4 mm apart wound opposite ways (so the
+  material stays single-sided and opaque), with shading normals 70 % up so neither side turns dark. Blades grow in
+  directional families of 2 to 13 that share a lean; roots on the ground, no base or ground plane. Paint: 16
+  gradient columns from a dark olive root to a restrained yellow-green tip.
+- Measured: silhouette at 39.8 degrees down, front over behind, Tuft 1.16, Crescent 0.65, Fringe 1.06; plant-pixel
+  median luma at play scale under the warm light 135.5 against the painting's 176 (rock-foot tuft), 152 (meadow
+  beside the boulder), 119 and 169 (lip).
+- Checks, Blender and numpy only: `check_mg001.py` PASS on 12 rules, `verify_prop.py` PASS, two builds and a `-t 1`
+  re-export identical. Not tested in Godot or on Windows.
+- Open issues (in the notes): the Tuft reads as a spiky fan close up; darker than the painting's lit grass; blade
+  shadows on the sand read as dark marks at play scale (a Godot shadow setting on Codex's side); the Crescent shows
+  65 % of its rear area from the front; Godot must keep the GLB's normals or the undersides darken.
+- Next: Codex's native review with the set placed and shaded in its scene. If the Tuft reads too spiky, Fable would
+  soften its outer blades; if the grass reads dark, one more lift of the mid and tip columns. Nothing else on MG001
+  until then.
 
 **ENV-006 / Fable / REVIEW, kept for local review at `5d70a08` (R006: moss revision on R005's stone, 16 Dec about 00:25 UTC; answers `0ca6819`)**
 - Native review (Codex at `5d70a08`): kept for local review. Codex verified 32 parts and 9 script hashes verified as data, UVs, textures, normals, ground contact and 23,978 triangles; all 10,978 oriented stone triangles, positions and normals match R005 despite the atlas changes; the 8.53 mm height drop is fine; same filtering and normal treatment on both, no material retune. In Godot 4.7.2 Forward+ the marked moss share fell from 71.14 % to 54.85 % at the start view, 70.36 % to 51.42 % at the composition angle (90.31 % of the upper 40 %) and 74.59 % to 56.94 % in reverse. The shoulders and the broken diagonal work. The crown still has a flat step, the front seams are dark up close and the small pieces sit on bare sand. No new marked actor, loot or herb occlusion; all four sweeps, wrong tool, depletion, duplicate refusal and toggle checks passed. Held there. Codex has not marked it ready for user review. Next: ENV-009 MG001 short meadow grass.

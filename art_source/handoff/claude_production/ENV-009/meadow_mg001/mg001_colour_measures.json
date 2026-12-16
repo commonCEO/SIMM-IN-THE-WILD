@@ -1,0 +1,117 @@
+{
+ "definitions": "Painting regions (Codex's 5d70a08 ask, full-size painting pixels): rock_foot x 1205-1245 y 665-715 (the small olive\ntuft touching the boulder's left foot), meadow x 1340-1480 y 740-820 (the short grass just right of and below the\nboulder), lip x 640-1000 y 840-960 and lip_right x 1000-1360 y 820-940 (the broken grassy lip along the bottom of the\nclearing), tent x 560-800 y 560-700 (the short grass towards the tent, in the tent's shade). A first rock_foot box\n(x 1150-1250, y 690-790) took in a pale pebble and was narrowed.\n\nMeasures:\n  plant pixels   pixels with g > b + 25 and g >= 0.9 r (green and olive; the sand, the stone, the shadows on the sand\n                 and the brown ground are out). Luma 0.2126 r + 0.7152 g + 0.0722 b, sRGB 0-255.\n  painting       per region: plant pixels, luma p5/p25/p50/p75/p95, share under luma 40 (near black), median colour\n  model          the same over the warm-light frames of the three pieces alone on the stand-in sand\n                 (pieces_warm_native, pieces_warm_comp at 600 px per metre, and the two _play frames at 112.5)\nSheets:\n  mg001_sheet_comparison.png  painting crops on top (rock foot, lip, tent grass); below, the temporary arrangement at\n                              112.5 px per metre (native and comp, warm light; enlarged 3x by nearest neighbour), the\n                              comp frame at 300 px per metre and the warm close frame\n  mg001_sheet_views.png       the arrangement in clay and colour from native, comp, reverse and low at 300 px per metre\n  mg001_sheet_pieces.png      the three pieces in clay and colour from native, comp, reverse and side, and each piece\n                              close from the comp and reverse directions in clay and colour",
+ "measures": {
+  "painting": {
+   "rock_foot": {
+    "pixels": 378,
+    "luma_p5_25_50_75_95": [
+     76.7,
+     147.5,
+     175.6,
+     196.5,
+     225.8
+    ],
+    "share_under_40": 0.0,
+    "median_colour": "C6B444"
+   },
+   "meadow": {
+    "pixels": 10723,
+    "luma_p5_25_50_75_95": [
+     132.3,
+     144.3,
+     152.1,
+     160.3,
+     177.3
+    ],
+    "share_under_40": 0.0,
+    "median_colour": "A39E42"
+   },
+   "lip": {
+    "pixels": 14400,
+    "luma_p5_25_50_75_95": [
+     51.5,
+     83.3,
+     119.0,
+     161.6,
+     205.0
+    ],
+    "share_under_40": 0.0072,
+    "median_colour": "7B7D32"
+   },
+   "lip_right": {
+    "pixels": 12498,
+    "luma_p5_25_50_75_95": [
+     76.3,
+     148.3,
+     169.1,
+     180.1,
+     191.8
+    ],
+    "share_under_40": 0.0022,
+    "median_colour": "B7AF48"
+   },
+   "tent": {
+    "pixels": 4238,
+    "luma_p5_25_50_75_95": [
+     43.7,
+     65.7,
+     82.9,
+     100.3,
+     140.4
+    ],
+    "share_under_40": 0.0262,
+    "median_colour": "57580D"
+   }
+  },
+  "model_warm": {
+   "pieces_warm_native": {
+    "pixels": 17471,
+    "luma_p5_25_50_75_95": [
+     54.1,
+     92.5,
+     144.4,
+     172.6,
+     190.7
+    ],
+    "share_under_40": 0.014,
+    "median_colour": "A29536"
+   },
+   "pieces_warm_comp": {
+    "pixels": 16145,
+    "luma_p5_25_50_75_95": [
+     55.5,
+     92.8,
+     142.6,
+     170.2,
+     188.5
+    ],
+    "share_under_40": 0.0113,
+    "median_colour": "9F9335"
+   },
+   "pieces_warm_native_play": {
+    "pixels": 359,
+    "luma_p5_25_50_75_95": [
+     82.6,
+     113.2,
+     135.5,
+     157.1,
+     172.6
+    ],
+    "share_under_40": 0.0,
+    "median_colour": "988B33"
+   },
+   "pieces_warm_comp_play": {
+    "pixels": 336,
+    "luma_p5_25_50_75_95": [
+     81.4,
+     109.4,
+     131.0,
+     153.2,
+     170.8
+    ],
+    "share_under_40": 0.003,
+    "median_colour": "928731"
+   }
+  }
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "glb": "meadow_mg001.glb",
+ "definitions": "Per piece, the mesh is split into sheets: connected pieces with vertices joined by position (1e-5 m). Each blade is\ntwo sheets, front and back.\n  parts          the root MG001 and exactly MG001_Tuft, MG001_Crescent and MG001_Fringe, with identity transforms\n  budget         all triangles together under 6000\n  size           width (x), depth (z) and height (y) of each piece inside its window: Tuft 0.17 to 0.23 wide and 0.10\n                 to 0.14 tall; Crescent 0.40 to 0.50 wide, 0.18 to 0.27 deep and 0.09 to 0.15 tall; Fringe 0.68 to\n                 0.82 wide, 0.22 to 0.34 deep and 0.05 to 0.11 tall\n  grounded       the lowest point of each piece at y = 0 (1 mm), nothing below the ground, and the footprint's centre\n                 (the middle of the x and z bounds) within 5 mm of the piece's origin\n  rooted         every sheet's lowest vertex at y = 0 (1 mm): no floating blade\n  no_base        no triangle with all three vertices below 5 mm: no base disk, plate or embedded ground\n  two_sided      every sheet has a twin: a sheet with the same number of vertices, each within 0.6 mm of its partner,\n                 whose triangles face the other way (mean dot of paired geometric normals below -0.9)\n  normals        every exported shading normal is unit length (1e-3) and points up by at least 0.25 (y component)\n  material       one material, mg001_grass, on every primitive: opaque, not double-sided, metallic 0, roughness\n                 0.85 or more, an embedded PNG base colour texture, no normal, occlusion or emissive texture\n  albedo         the embedded image has no near-black texel (no texel with all channels below 40 of 255) and no\n                 texel with alpha below 255\n  crescent_open  the Crescent's roots bow to the front and leave a mouth at the back: the median z of the middle\n                 roots (|x| below 0.06 m) at least 0.04 m in front of the median z of the end roots (|x| above\n                 0.12 m), and at most 2 % of all roots in the mouth (|x| below 0.06 m and z behind the end roots'\n                 median z)\n  fringe_sparse  the Fringe's root density (roots per square metre of its bounds) in its front third is under half\n                 the density in its back third\nRoots in crescent_open and fringe_sparse are counted once per sheet, so twice per blade; the shares and the ratio\nare the same as per blade.\nMeasures (not rules): blade counts, tip heights (median and 90th percentile), share of tips above the piece's\nmid height, root spread, the silhouette area at 39.8 degrees down from the front and from the back (a 2 mm grid of\nthe projected triangles), and the albedo's root row and tip row medians.\nFails (exit 1) on any rule.",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "meshes": [
+     "MG001_Crescent",
+     "MG001_Fringe",
+     "MG001_Tuft"
+    ],
+    "root": [
+     "MG001"
+    ],
+    "identity_transforms": true,
+    "objects": [
+     "MG001",
+     "MG001_Crescent",
+     "MG001_Fringe",
+     "MG001_Tuft"
+    ]
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": 5628,
+    "limit": 6000
+   }
+  },
+  "size": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "grounded": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "rooted": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "no_base": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "two_sided": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "normals": {
+   "pass": true,
+   "detail": {
+    "failing_pieces": []
+   }
+  },
+  "crescent_open": {
+   "pass": true,
+   "detail": {
+    "roots": 250,
+    "middle_roots_median_z_m": 0.0094,
+    "end_roots_median_z_m": -0.056,
+    "bow_m": 0.0654,
+    "share_of_roots_in_mouth": 0.0
+   }
+  },
+  "fringe_sparse": {
+   "pass": true,
+   "detail": {
+    "roots_per_m2_back_third": 1915.3,
+    "roots_per_m2_front_third": 506.2,
+    "ratio_front_to_back": 0.264
+   }
+  },
+  "material": {
+   "pass": true,
+   "detail": {
+    "materials": [
+     "mg001_grass"
+    ],
+    "primitives": 3,
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "metallicFactor": 0,
+    "roughnessFactor": 0.9200000166893005,
+    "base_colour_texture_png_embedded": true,
+    "other_textures": []
+   }
+  },
+  "albedo": {
+   "pass": true,
+   "detail": {
+    "size_px": [
+     512,
+     512
+    ],
+    "near_black_texels": 0,
+    "texels_alpha_below_255": 0,
+    "darkest_texel_max_channel": 68
+   }
+  }
+ },
+ "pieces": {
+  "MG001_Tuft": {
+   "triangles": 1188,
+   "vertices": 1296,
+   "sheets": 162,
+   "blades": 81,
+   "bounds_godot_m": {
+    "min": [
+     -0.1,
+     0.0,
+     -0.0938
+    ],
+    "max": [
+     0.1,
+     0.13,
+     0.0938
+    ]
+   },
+   "width_depth_height_m": [
+    0.2,
+    0.1875,
+    0.13
+   ],
+   "footprint_centre_xz_m": [
+    0.0,
+    0.0
+   ],
+   "lowest_y_m": 0.0,
+   "floating_sheets": 0,
+   "base_triangles_below_5mm": 0,
+   "unmatched_sheets": 0,
+   "twin_max_vertex_gap_m": 0.000445,
+   "twin_worst_mean_normal_dot": -1.0,
+   "normal_length_max_error": 0.0,
+   "normal_min_up": 0.8152,
+   "normal_mean_up": 0.8904,
+   "tip_height_m": {
+    "median": 0.0601,
+    "p90": 0.1083,
+    "max": 0.13
+   },
+   "share_of_tips_above_mid_height": 0.469,
+   "silhouette_m2_39_8_down": {
+    "front": 0.01408,
+    "back": 0.01217
+   },
+   "size_window": {
+    "width": [
+     0.17,
+     0.23
+    ],
+    "height": [
+     0.1,
+     0.14
+    ]
+   },
+   "size_ok": true,
+   "grounded_ok": true
+  },
+  "MG001_Crescent": {
+   "triangles": 1804,
+   "vertices": 1978,
+   "sheets": 250,
+   "blades": 125,
+   "bounds_godot_m": {
+    "min": [
+     -0.225,
+     0.0,
+     -0.1008
+    ],
+    "max": [
+     0.225,
+     0.14,
+     0.1008
+    ]
+   },
+   "width_depth_height_m": [
+    0.45,
+    0.2016,
+    0.14
+   ],
+   "footprint_centre_xz_m": [
+    0.0,
+    0.0
+   ],
+   "lowest_y_m": 0.0,
+   "floating_sheets": 0,
+   "base_triangles_below_5mm": 0,
+   "unmatched_sheets": 0,
+   "twin_max_vertex_gap_m": 0.00043,
+   "twin_worst_mean_normal_dot": -1.0,
+   "normal_length_max_error": 0.0,
+   "normal_min_up": 0.8631,
+   "normal_mean_up": 0.918,
+   "tip_height_m": {
+    "median": 0.0686,
+    "p90": 0.1002,
+    "max": 0.14
+   },
+   "share_of_tips_above_mid_height": 0.48,
+   "silhouette_m2_39_8_down": {
+    "front": 0.02144,
+    "back": 0.03276
+   },
+   "size_window": {
+    "width": [
+     0.4,
+     0.5
+    ],
+    "depth": [
+     0.18,
+     0.27
+    ],
+    "height": [
+     0.09,
+     0.15
+    ]
+   },
+   "size_ok": true,
+   "grounded_ok": true
+  },
+  "MG001_Fringe": {
+   "triangles": 2636,
+   "vertices": 3082,
+   "sheets": 442,
+   "blades": 221,
+   "bounds_godot_m": {
+    "min": [
+     -0.375,
+     0.0,
+     -0.1462
+    ],
+    "max": [
+     0.375,
+     0.095,
+     0.1462
+    ]
+   },
+   "width_depth_height_m": [
+    0.75,
+    0.2924,
+    0.095
+   ],
+   "footprint_centre_xz_m": [
+    0.0,
+    0.0
+   ],
+   "lowest_y_m": 0.0,
+   "floating_sheets": 0,
+   "base_triangles_below_5mm": 0,
+   "unmatched_sheets": 0,
+   "twin_max_vertex_gap_m": 0.000456,
+   "twin_worst_mean_normal_dot": -1.0,
+   "normal_length_max_error": 0.0,
+   "normal_min_up": 0.8711,
+   "normal_mean_up": 0.9252,
+   "tip_height_m": {
+    "median": 0.0529,
+    "p90": 0.0759,
+    "max": 0.095
+   },
+   "share_of_tips_above_mid_height": 0.679,
+   "silhouette_m2_39_8_down": {
+    "front": 0.04226,
+    "back": 0.03984
+   },
+   "size_window": {
+    "width": [
+     0.68,
+     0.82
+    ],
+    "depth": [
+     0.22,
+     0.34
+    ],
+    "height": [
+     0.05,
+     0.11
+    ]
+   },
+   "size_ok": true,
+   "grounded_ok": true
+  }
+ },
+ "albedo": {
+  "root_row_median": "44451b",
+  "mid_row_median": "a8a847",
+  "tip_row_median": "c3bd52",
+  "tip_row_lightest_column": "ddd15b"
+ },
+ "triangles_total": 5628,
+ "pass": true
+}

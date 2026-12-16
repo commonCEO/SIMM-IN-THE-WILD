@@ -1,0 +1,5 @@
+{"root": "MG001",
+ "parts": {"MG001_Tuft": "mg001_grass", "MG001_Crescent": "mg001_grass", "MG001_Fringe": "mg001_grass"},
+ "max_tris": 5999,
+ "target_bounds_m": [0.75, 0.14, 0.30],
+ "metallic_ok": []}

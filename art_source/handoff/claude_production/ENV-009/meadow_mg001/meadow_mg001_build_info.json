@@ -1,0 +1,98 @@
+{
+ "version": "MG001",
+ "seed": 11,
+ "pieces": {
+  "MG001_Tuft": {
+   "blades": 81,
+   "tris": 1188,
+   "verts": 1296,
+   "fit_scale_xyz": [
+    0.7484,
+    0.7484,
+    1.1209
+   ],
+   "bounds_blender": {
+    "min": [
+     -0.1,
+     -0.0938,
+     0.0
+    ],
+    "max": [
+     0.1,
+     0.0938,
+     0.13
+    ]
+   },
+   "target_width_m": 0.2,
+   "target_height_m": 0.13,
+   "depth_m": 0.1875
+  },
+  "MG001_Crescent": {
+   "blades": 125,
+   "tris": 1804,
+   "verts": 1978,
+   "fit_scale_xyz": [
+    0.8785,
+    0.8785,
+    1.0829
+   ],
+   "bounds_blender": {
+    "min": [
+     -0.225,
+     -0.1008,
+     0.0
+    ],
+    "max": [
+     0.225,
+     0.1008,
+     0.14
+    ]
+   },
+   "target_width_m": 0.45,
+   "target_height_m": 0.14,
+   "depth_m": 0.2016
+  },
+  "MG001_Fringe": {
+   "blades": 221,
+   "tris": 2636,
+   "verts": 3082,
+   "fit_scale_xyz": [
+    0.9735,
+    0.9735,
+    1.1566
+   ],
+   "bounds_blender": {
+    "min": [
+     -0.375,
+     -0.1462,
+     0.0
+    ],
+    "max": [
+     0.375,
+     0.1462,
+     0.095
+    ]
+   },
+   "target_width_m": 0.75,
+   "target_height_m": 0.095,
+   "depth_m": 0.2924
+  }
+ },
+ "total_tris": 5628,
+ "albedo_px": 512,
+ "tone_columns": 16,
+ "palette_srgb": {
+  "root": "474619",
+  "root_cool": "3D441D",
+  "mid_low": "767830",
+  "mid": "9A9A40",
+  "mid_warm": "A6A03A",
+  "high": "B0B652",
+  "tip": "C2BC50",
+  "tip_warm": "CEC254"
+ },
+ "roughness": 0.92,
+ "specular_blender": 0.15,
+ "blade_sheets": "front and back, 0.4 mm apart, opposite winding; material single-sided",
+ "shading_normals": "30 % sheet normal, 70 % up, at least 0.3 up"
+}

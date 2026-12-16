@@ -1,0 +1,649 @@
+{
+ "asset": "meadow_mg001.glb",
+ "sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+ "bytes": 450068,
+ "version": "MG001",
+ "answers": "Codex 5d70a08, ENV-009 MG001: one compact, reusable set of three short grass meshes (Tuft, Crescent, Fringe) to anchor the painted boulder and soften bare edges round the clearing, one GLB, one shared opaque material mg001_grass, under 6k triangles",
+ "root": "MG001",
+ "parts": {
+  "MG001_Tuft": {
+   "materials": [
+    "mg001_grass"
+   ],
+   "mesh": "MG001_Tuft"
+  },
+  "MG001_Crescent": {
+   "materials": [
+    "mg001_grass"
+   ],
+   "mesh": "MG001_Crescent"
+  },
+  "MG001_Fringe": {
+   "materials": [
+    "mg001_grass"
+   ],
+   "mesh": "MG001_Fringe"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "each piece's pivot at the centre of its own footprint on the ground (the middle of its x and z bounds, y = 0); glTF Y up, front towards +Z (Godot +Z); the Crescent opens towards -Z and the Fringe thins towards +Z; Blender source Z up, front towards -Y; identity root and part transforms, all three pieces at the origin (they overlap in the file: move them apart by translation for a sheet); metres",
+ "essential_frames": [
+  "renders/set_clay_native.png",
+  "renders/set_color_native.png",
+  "renders/set_clay_comp.png",
+  "renders/set_color_comp.png",
+  "mg001_sheet_comparison.png"
+ ],
+ "size_godot_m": {
+  "MG001_Tuft": {
+   "width_x": 0.2,
+   "depth_z": 0.1875,
+   "height_y": 0.13,
+   "codex": {
+    "about_width": 0.2,
+    "height_range": [
+     0.1,
+     0.14
+    ],
+    "about_depth": null
+   },
+   "width_ratio": 1.0,
+   "depth_ratio": null
+  },
+  "MG001_Crescent": {
+   "width_x": 0.45,
+   "depth_z": 0.2016,
+   "height_y": 0.14,
+   "codex": {
+    "about_width": 0.45,
+    "height_range": [
+     0.09,
+     0.15
+    ],
+    "about_depth": 0.22
+   },
+   "width_ratio": 1.0,
+   "depth_ratio": 0.916
+  },
+  "MG001_Fringe": {
+   "width_x": 0.75,
+   "depth_z": 0.2924,
+   "height_y": 0.095,
+   "codex": {
+    "about_width": 0.75,
+    "height_range": [
+     0.05,
+     0.11
+    ],
+    "about_depth": 0.3
+   },
+   "width_ratio": 1.0,
+   "depth_ratio": 0.975
+  }
+ },
+ "triangles": 5628,
+ "triangles_per_piece": {
+  "MG001_Tuft": 1188,
+  "MG001_Crescent": 1804,
+  "MG001_Fringe": 2636
+ },
+ "reproducibility": {
+  "first_build_glb_sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+  "second_build_glb_sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+  "reexport_from_blend_glb_sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+  "identical": true,
+  "builds": "two separate runs of the builder, each writing its GLB directly (no bake, no random state outside the seeded numpy generator), and the first run's .blend re-exported by export_glb.py with -t 1, Blender 3.5.1"
+ },
+ "rig": "none (static environment pieces): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Blender 3.5.1 and numpy; no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for measurement and comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "geometry_result": "PASS",
+  "geometry": {
+   "rules": {
+    "parts": {
+     "pass": true,
+     "detail": {
+      "meshes": [
+       "MG001_Crescent",
+       "MG001_Fringe",
+       "MG001_Tuft"
+      ],
+      "root": [
+       "MG001"
+      ],
+      "identity_transforms": true,
+      "objects": [
+       "MG001",
+       "MG001_Crescent",
+       "MG001_Fringe",
+       "MG001_Tuft"
+      ]
+     }
+    },
+    "budget": {
+     "pass": true,
+     "detail": {
+      "triangles": 5628,
+      "limit": 6000
+     }
+    },
+    "size": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "grounded": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "rooted": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "no_base": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "two_sided": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "normals": {
+     "pass": true,
+     "detail": {
+      "failing_pieces": []
+     }
+    },
+    "crescent_open": {
+     "pass": true,
+     "detail": {
+      "roots": 250,
+      "middle_roots_median_z_m": 0.0094,
+      "end_roots_median_z_m": -0.056,
+      "bow_m": 0.0654,
+      "share_of_roots_in_mouth": 0.0
+     }
+    },
+    "fringe_sparse": {
+     "pass": true,
+     "detail": {
+      "roots_per_m2_back_third": 1915.3,
+      "roots_per_m2_front_third": 506.2,
+      "ratio_front_to_back": 0.264
+     }
+    },
+    "material": {
+     "pass": true,
+     "detail": {
+      "materials": [
+       "mg001_grass"
+      ],
+      "primitives": 3,
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "metallicFactor": 0,
+      "roughnessFactor": 0.9200000166893005,
+      "base_colour_texture_png_embedded": true,
+      "other_textures": []
+     }
+    },
+    "albedo": {
+     "pass": true,
+     "detail": {
+      "size_px": [
+       512,
+       512
+      ],
+      "near_black_texels": 0,
+      "texels_alpha_below_255": 0,
+      "darkest_texel_max_channel": 68
+     }
+    }
+   },
+   "pieces": {
+    "MG001_Tuft": {
+     "triangles": 1188,
+     "vertices": 1296,
+     "sheets": 162,
+     "blades": 81,
+     "bounds_godot_m": {
+      "min": [
+       -0.1,
+       0.0,
+       -0.0938
+      ],
+      "max": [
+       0.1,
+       0.13,
+       0.0938
+      ]
+     },
+     "width_depth_height_m": [
+      0.2,
+      0.1875,
+      0.13
+     ],
+     "footprint_centre_xz_m": [
+      0.0,
+      0.0
+     ],
+     "lowest_y_m": 0.0,
+     "floating_sheets": 0,
+     "base_triangles_below_5mm": 0,
+     "unmatched_sheets": 0,
+     "twin_max_vertex_gap_m": 0.000445,
+     "twin_worst_mean_normal_dot": -1.0,
+     "normal_length_max_error": 0.0,
+     "normal_min_up": 0.8152,
+     "normal_mean_up": 0.8904,
+     "tip_height_m": {
+      "median": 0.0601,
+      "p90": 0.1083,
+      "max": 0.13
+     },
+     "share_of_tips_above_mid_height": 0.469,
+     "silhouette_m2_39_8_down": {
+      "front": 0.01408,
+      "back": 0.01217
+     },
+     "size_window": {
+      "width": [
+       0.17,
+       0.23
+      ],
+      "height": [
+       0.1,
+       0.14
+      ]
+     },
+     "size_ok": true,
+     "grounded_ok": true
+    },
+    "MG001_Crescent": {
+     "triangles": 1804,
+     "vertices": 1978,
+     "sheets": 250,
+     "blades": 125,
+     "bounds_godot_m": {
+      "min": [
+       -0.225,
+       0.0,
+       -0.1008
+      ],
+      "max": [
+       0.225,
+       0.14,
+       0.1008
+      ]
+     },
+     "width_depth_height_m": [
+      0.45,
+      0.2016,
+      0.14
+     ],
+     "footprint_centre_xz_m": [
+      0.0,
+      0.0
+     ],
+     "lowest_y_m": 0.0,
+     "floating_sheets": 0,
+     "base_triangles_below_5mm": 0,
+     "unmatched_sheets": 0,
+     "twin_max_vertex_gap_m": 0.00043,
+     "twin_worst_mean_normal_dot": -1.0,
+     "normal_length_max_error": 0.0,
+     "normal_min_up": 0.8631,
+     "normal_mean_up": 0.918,
+     "tip_height_m": {
+      "median": 0.0686,
+      "p90": 0.1002,
+      "max": 0.14
+     },
+     "share_of_tips_above_mid_height": 0.48,
+     "silhouette_m2_39_8_down": {
+      "front": 0.02144,
+      "back": 0.03276
+     },
+     "size_window": {
+      "width": [
+       0.4,
+       0.5
+      ],
+      "depth": [
+       0.18,
+       0.27
+      ],
+      "height": [
+       0.09,
+       0.15
+      ]
+     },
+     "size_ok": true,
+     "grounded_ok": true
+    },
+    "MG001_Fringe": {
+     "triangles": 2636,
+     "vertices": 3082,
+     "sheets": 442,
+     "blades": 221,
+     "bounds_godot_m": {
+      "min": [
+       -0.375,
+       0.0,
+       -0.1462
+      ],
+      "max": [
+       0.375,
+       0.095,
+       0.1462
+      ]
+     },
+     "width_depth_height_m": [
+      0.75,
+      0.2924,
+      0.095
+     ],
+     "footprint_centre_xz_m": [
+      0.0,
+      0.0
+     ],
+     "lowest_y_m": 0.0,
+     "floating_sheets": 0,
+     "base_triangles_below_5mm": 0,
+     "unmatched_sheets": 0,
+     "twin_max_vertex_gap_m": 0.000456,
+     "twin_worst_mean_normal_dot": -1.0,
+     "normal_length_max_error": 0.0,
+     "normal_min_up": 0.8711,
+     "normal_mean_up": 0.9252,
+     "tip_height_m": {
+      "median": 0.0529,
+      "p90": 0.0759,
+      "max": 0.095
+     },
+     "share_of_tips_above_mid_height": 0.679,
+     "silhouette_m2_39_8_down": {
+      "front": 0.04226,
+      "back": 0.03984
+     },
+     "size_window": {
+      "width": [
+       0.68,
+       0.82
+      ],
+      "depth": [
+       0.22,
+       0.34
+      ],
+      "height": [
+       0.05,
+       0.11
+      ]
+     },
+     "size_ok": true,
+     "grounded_ok": true
+    }
+   },
+   "albedo": {
+    "root_row_median": "44451b",
+    "mid_row_median": "a8a847",
+    "tip_row_median": "c3bd52",
+    "tip_row_lightest_column": "ddd15b"
+   }
+  }
+ },
+ "files": {
+  "MG001_NOTES.md": {
+   "sha256": "1c7269b98709d64ea7fcf9790c4956d7e41b8860ab4be60ccd883ca37163855c",
+   "bytes": 14461
+  },
+  "check_mg001.json": {
+   "sha256": "80da1fbe840db48a15af5c93b851d8c396030926a27dc805393734be3c666687",
+   "bytes": 7871
+  },
+  "manifest_mg001.json": {
+   "sha256": "c6cecfb803f013380c5d38deb6efb945439bd8b8a9130331c1f2ce4831d57bd3",
+   "bytes": 202
+  },
+  "meadow_mg001.blend": {
+   "sha256": "b2c2c67e21389557d9c236fda661905d8d21a60b8f20b4dc0c337b01f0b09584",
+   "bytes": 487743
+  },
+  "meadow_mg001.glb": {
+   "sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+   "bytes": 450068
+  },
+  "meadow_mg001_build_info.json": {
+   "sha256": "45fadb1aa5e8b63caf2b88ff4d36d740d0958503e2524a21e7c0086ca4258e94",
+   "bytes": 1577
+  },
+  "meadow_mg001_material_manifest.json": {
+   "sha256": "313c1fd79b4ecbbade07b97c50450f7142794a44e6fe80e80e8dba674c45bcf5",
+   "bytes": 2820
+  },
+  "mg001_colour_measures.json": {
+   "sha256": "ebcc738fca2d5d78ae37dcdd461f69ca4c02d08016f14aea246b4b52db3d500d",
+   "bytes": 3637
+  },
+  "mg001_sheet_comparison.png": {
+   "sha256": "292c8b2869b765543d432c55e473b2b0ea188fed4a7f98939d10249f23508855",
+   "bytes": 1274487
+  },
+  "mg001_sheet_pieces.png": {
+   "sha256": "3a19f330d8446214b5d3bd8a7e9e3dd6a9039f26ad4b71d54dbce22507821a53",
+   "bytes": 6585589
+  },
+  "mg001_sheet_views.png": {
+   "sha256": "443331e71bfd177cf9181bcb4558ab68877b04cf3e3a49e01fa45b74612d6751",
+   "bytes": 1963784
+  },
+  "verify_mg001.json": {
+   "sha256": "1b586dc30e46d6142f4bb3ddf973aa33b5eba1eebfd36607ca6c4f3c30eefb92",
+   "bytes": 1416
+  },
+  "renders/crescent_clay_comp_close.png": {
+   "sha256": "fdee9e6dda26c1417e46b42a52671f61f135425e89622706114b06e7f7ec37a8",
+   "bytes": 444715
+  },
+  "renders/crescent_clay_reverse_close.png": {
+   "sha256": "eed166a21ea997397592c81b4329965c89e9947a0d076ade75ed59c821bf2f32",
+   "bytes": 454150
+  },
+  "renders/crescent_color_comp_close.png": {
+   "sha256": "a75257dcf2221459ab5cd4a01ec83819ecabfe8f35147cc7ffc0565f69d8a011",
+   "bytes": 446710
+  },
+  "renders/crescent_color_reverse_close.png": {
+   "sha256": "7ec84b8c2a527e7d45ed7b3d59fcac33a6fa6f28ebf9bbd53aa25409c4319822",
+   "bytes": 453889
+  },
+  "renders/fringe_clay_comp_close.png": {
+   "sha256": "5a41d991137051d697ebc11c9b47eb9ba4cf1f47d09cee29da77e954c15e537c",
+   "bytes": 436225
+  },
+  "renders/fringe_clay_reverse_close.png": {
+   "sha256": "d067f7cc0ea1fcbceb1e8d9e7ffbbfa09b48f4b1d9820f262e40d4389afe62e5",
+   "bytes": 427334
+  },
+  "renders/fringe_color_comp_close.png": {
+   "sha256": "ef49edd053ab3c6f773a31a74bf0238b32f5602f19bccd97399a4f08043595fa",
+   "bytes": 438584
+  },
+  "renders/fringe_color_reverse_close.png": {
+   "sha256": "abb7b53a77bf3b4dc9056ce84957329d714aeaac1126fa33f662d1fb137d7c5e",
+   "bytes": 429433
+  },
+  "renders/mg001_frame_layout.json": {
+   "sha256": "dd18889e794ecd99f71a504ccceb39b59df7eef15b5009a5be8fbed76fbc08f8",
+   "bytes": 30380
+  },
+  "renders/pieces_clay_comp.png": {
+   "sha256": "c764c0cef4d2fa277c1feb7b29eed6060496ce1a471a13c7b0e68fc10d958263",
+   "bytes": 552709
+  },
+  "renders/pieces_clay_comp_play.png": {
+   "sha256": "23a93c4c917ff67e6330fa5e3e29168f44f23f8840018a6b69c257e76e4beb4c",
+   "bytes": 39213
+  },
+  "renders/pieces_clay_native.png": {
+   "sha256": "ee72cc7e1179c9f6eb2b72ed079ee4aff0ee778477d60c815d3ca9dd972c9f05",
+   "bytes": 542759
+  },
+  "renders/pieces_clay_native_play.png": {
+   "sha256": "b5ba6dd86a5c5d351dde489d6ec86aa9b6c0d0b3d8539425eae4584ce15c1a26",
+   "bytes": 38949
+  },
+  "renders/pieces_clay_reverse.png": {
+   "sha256": "e0ff082b7460c02ceaa1f582544a822171dc372aef4147533dbee9b637a9e186",
+   "bytes": 540054
+  },
+  "renders/pieces_clay_side.png": {
+   "sha256": "14edb708379e4f30bb0f754e00eec425bbdcf46e8933d4464c175c5d39ddce8e",
+   "bytes": 469310
+  },
+  "renders/pieces_color_comp.png": {
+   "sha256": "fa0a9be33893d8b16a1e07c88eddc34b75bc7e4ccac4489ab239ef9f8b903805",
+   "bytes": 555441
+  },
+  "renders/pieces_color_comp_play.png": {
+   "sha256": "d7b464b44c55eac04f5b980d9dea870913bd5a141e079d2e1383c3ae7926f8ce",
+   "bytes": 39359
+  },
+  "renders/pieces_color_native.png": {
+   "sha256": "b3d54dc1a53d614736cc542e48452e33acc0120ffefd8332ceead747bde6da9b",
+   "bytes": 545460
+  },
+  "renders/pieces_color_native_play.png": {
+   "sha256": "4374bce4089f8493ce7fd859e4ac10e554ce39aaf8b93e2f34d27afdb6b32f15",
+   "bytes": 38812
+  },
+  "renders/pieces_color_reverse.png": {
+   "sha256": "4e4b92e65ec9f68b729c259154ac1bd54f46e0d58b5f50dd166b8cabaf9fe7e2",
+   "bytes": 542190
+  },
+  "renders/pieces_color_side.png": {
+   "sha256": "4f9011cd4616b8f9992e2b11d24ba0e65708218929d2d01f8d15da7f94ede7a3",
+   "bytes": 472373
+  },
+  "renders/pieces_warm_comp.png": {
+   "sha256": "df84aa25ed049a4c6a935de4ac0ba50975b81c9527c3cafbcf8b7007053efd4c",
+   "bytes": 580800
+  },
+  "renders/pieces_warm_comp_play.png": {
+   "sha256": "61e65487298f5e96706217681780d6b4a04a77faa40fc2ae8f83cf39147d6d5d",
+   "bytes": 41672
+  },
+  "renders/pieces_warm_native.png": {
+   "sha256": "dda63dd6f7a36ab77c6fc95cdc863f49337dd09a880fc8d221019d63e4245c3b",
+   "bytes": 568824
+  },
+  "renders/pieces_warm_native_play.png": {
+   "sha256": "3bbbba0624006fac96c19e6ff740fcc02d493a835de5281a9bf6f15c61868d72",
+   "bytes": 41390
+  },
+  "renders/set_clay_comp.png": {
+   "sha256": "7cfffc6cd60fde798de082b5884dec2b71738523f9c917872261fe43fce4c48e",
+   "bytes": 175346
+  },
+  "renders/set_clay_comp_300.png": {
+   "sha256": "d9532d661906e3850c09e398763472d7942656df7e6295da42639b690e7233c8",
+   "bytes": 600357
+  },
+  "renders/set_clay_low.png": {
+   "sha256": "03d7e56d9e96bbe94bed3dc7a0634ee3b66b5a6ba8a871bec6227d23c559015d",
+   "bytes": 575496
+  },
+  "renders/set_clay_native.png": {
+   "sha256": "f8613cbb7cc54628bc4ab9f0078afd06ea5d5291318a6e47d8a094e3d3c0f156",
+   "bytes": 173753
+  },
+  "renders/set_clay_native_300.png": {
+   "sha256": "2f95fff8ce7e57e06565efdfc9e71024bfb2f9026371eb6eea0395d6f677e426",
+   "bytes": 602529
+  },
+  "renders/set_clay_reverse.png": {
+   "sha256": "c25fd52f944d6215c8ec8005616d5744e74a0e3c73f7e97c452219d57d5811b6",
+   "bytes": 576701
+  },
+  "renders/set_color_close.png": {
+   "sha256": "6b46907e88e47598cdbb81827abfa942b10fd027e7dc32403a94d0eec97148be",
+   "bytes": 703235
+  },
+  "renders/set_color_comp.png": {
+   "sha256": "aa55a21a23b26b100ca6cb2f8ac03c442b9a0e24708540f116c5d8487484de29",
+   "bytes": 176418
+  },
+  "renders/set_color_comp_300.png": {
+   "sha256": "7ce19490d19afba5bad408f8a899e4dab5e4f813194a82be979bb604301bf551",
+   "bytes": 604352
+  },
+  "renders/set_color_low.png": {
+   "sha256": "a9f064c2cdd5a797403864981daf9fc7ec2b5c1ec0437820b989464e923d1e16",
+   "bytes": 582069
+  },
+  "renders/set_color_native.png": {
+   "sha256": "317527d34f7c5321a58b1de756f79e5dde3d5ce4229ddd33304054c612a07388",
+   "bytes": 174408
+  },
+  "renders/set_color_native_300.png": {
+   "sha256": "3279892d94a664a380b710ddf1a4e4ab05d35c9435c34194bff3a9f8f4036879",
+   "bytes": 607589
+  },
+  "renders/set_color_reverse.png": {
+   "sha256": "532442e5fba309c264f0a4a2f58e88ae4eb9aafce9937137929978842fedf641",
+   "bytes": 584193
+  },
+  "renders/set_warm_close.png": {
+   "sha256": "4f5dc1b1e7a6cc59a2d21c853f50436162d2860e58a498e7dde4c4355c664cb2",
+   "bytes": 712616
+  },
+  "renders/set_warm_comp.png": {
+   "sha256": "a790702b8f931b5afef0a90f60a5a8895224040e00cb3d37b038a482ba12bffc",
+   "bytes": 186619
+  },
+  "renders/set_warm_native.png": {
+   "sha256": "1c55012b46785be662281715b95480cc6f8547b0c1accc9af001c92c79b6b66a",
+   "bytes": 185498
+  },
+  "renders/tuft_clay_comp_close.png": {
+   "sha256": "0f59979bd3dd6d5eb3c817b40af604891510066fa31ff35b00bcc2f863d8f102",
+   "bytes": 486417
+  },
+  "renders/tuft_clay_reverse_close.png": {
+   "sha256": "4324ceb349298d7787dc37a50c3ba21166ebb21e54b1030e8fe213005fe06dc4",
+   "bytes": 480684
+  },
+  "renders/tuft_color_comp_close.png": {
+   "sha256": "b0507deb56016a2a9602a22c7e900c275f506ee2fc80ec261487f9d01df9445f",
+   "bytes": 483242
+  },
+  "renders/tuft_color_reverse_close.png": {
+   "sha256": "52a0e0b2f4d529ae21dd76d77826c23942d195362ff036232ec257e2dfcedf39",
+   "bytes": 479187
+  }
+ },
+ "scripts": {
+  "build_meadow_mg001.py": "cb98487df169916211cb1479a042b0b77da3a4d3418bce8b9afe206f5548fe3d",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_mg001.py": "e0a6f2083696a2a9dabf0512a96ba488905df54e78b498eb97ab6619a03976f0",
+  "render_meadow_mg001.py": "53500b39e533eca579e7118004effd9c25e5c34f8f7b1de7290188e857b586e5",
+  "mg001_sheet.py": "05b9d1232c16664d88fa45fb17ffeb512f1ec082a4039af1e69b1cac7fce1966",
+  "mg001_material_manifest.py": "f2069e8e55b8e55725f6dcd5d0601ad2853344ab6a09bc2777c996909f2d5830",
+  "mg001_manifest.py": "dc4b24e3ce93415b90bdf944bdbea91ec29b76199a6ac035af8d2bfebe6c9991",
+  "damage_mg001.py": "944d9cea8c85166b97eb5669a704cd300ac53120ccc3e635211d27a4c5d9bca1"
+ },
+ "fails": [],
+ "pass": true
+}

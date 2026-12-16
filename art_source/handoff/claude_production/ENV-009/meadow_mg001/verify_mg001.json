@@ -1,0 +1,96 @@
+{
+ "glb": "meadow_mg001.glb",
+ "sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+ "bytes": 450068,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "MG001_Crescent",
+  "MG001_Fringe",
+  "MG001_Tuft",
+  "MG001"
+ ],
+ "materials": [
+  "mg001_grass"
+ ],
+ "textures_embedded": [
+  {
+   "name": "meadow_mg001_albedo",
+   "size": [
+    512,
+    512
+   ]
+  }
+ ],
+ "parts": {
+  "MG001_Crescent": {
+   "triangles": 1804,
+   "vertices": 1978,
+   "materials": [
+    "mg001_grass"
+   ],
+   "uv_layers": 1
+  },
+  "MG001_Fringe": {
+   "triangles": 2636,
+   "vertices": 3082,
+   "materials": [
+    "mg001_grass"
+   ],
+   "uv_layers": 1
+  },
+  "MG001_Tuft": {
+   "triangles": 1188,
+   "vertices": 1296,
+   "materials": [
+    "mg001_grass"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 5628,
+ "bounds_blender_zup_m": {
+  "min": [
+   -0.375,
+   -0.1462,
+   0.0
+  ],
+  "max": [
+   0.375,
+   0.1462,
+   0.14
+  ],
+  "size": [
+   0.75,
+   0.2924,
+   0.14
+  ]
+ },
+ "target_bounds_m": [
+  0.75,
+  0.14,
+  0.3
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -0.375,
+   0.375
+  ],
+  "y": [
+   0.0,
+   0.14
+  ],
+  "z": [
+   -0.1462,
+   0.1462
+  ]
+ },
+ "material_pbr": {
+  "mg001_grass": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.9200000166893005
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

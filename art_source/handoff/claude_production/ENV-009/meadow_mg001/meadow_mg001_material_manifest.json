@@ -1,0 +1,68 @@
+{
+ "asset": "meadow_mg001.glb",
+ "sha256": "8435fe99b9533795141767045ce03b4f735f9dd6ccb2d79eed5f8b4faa9761a4",
+ "bytes": 450068,
+ "images": {
+  "meadow_mg001_albedo": {
+   "size": [
+    512,
+    512
+   ],
+   "colorspace": "sRGB",
+   "use": "baseColorTexture of the one material, all three pieces"
+  }
+ },
+ "materials": {
+  "mg001_grass": {
+   "parts": [
+    "MG001_Tuft",
+    "MG001_Crescent",
+    "MG001_Fringe"
+   ],
+   "opaque": true,
+   "double_sided": false,
+   "baseColorTexture": "meadow_mg001_albedo",
+   "normalTexture": "none (custom shading normals in the mesh, bent towards the sky)",
+   "metallic": 0.0,
+   "roughness": 0.92,
+   "specular_blender": 0.15,
+   "source_srgb": {
+    "root": "#474619",
+    "root_cool": "#3D441D",
+    "mid_low": "#767830",
+    "mid": "#9A9A40",
+    "mid_warm": "#A6A03A",
+    "high": "#B0B652",
+    "tip": "#C2BC50",
+    "tip_warm": "#CEC254"
+   },
+   "paint": "16 tone columns, each a vertical gradient from the root (v = 0) to the tip (v = 1): root olive (a mix of root and root_cool), then mid_low at 12 %, mid (towards mid_warm on warmer columns) at 36 %, high at 66 %, and towards tip (towards tip_warm on warmer columns) at the tip, smoothstep between keys. Each column scaled in value 0.88 to 1.08 (darker and cooler columns first), a faint 3 % streak along the blade and a 6 % lighter midrib across it. Families deep inside a piece and low blades use the darker columns; tall outer blades and the Fringe's front tips the lighter ones. Floor: no texel darker than 0.92 x root. No light direction, cast shadow or ambient occlusion is painted."
+  }
+ },
+ "albedo_measured": {
+  "root_row_median": "44451b",
+  "mid_row_median": "a8a847",
+  "tip_row_median": "c3bd52",
+  "tip_row_lightest_column": "ddd15b"
+ },
+ "glb_pbr": {
+  "mg001_grass": {
+   "baseColorTexture": {
+    "index": 0
+   },
+   "metallicFactor": 0,
+   "roughnessFactor": 0.92
+  }
+ },
+ "note_specular": "The exporter writes KHR_materials_specular from Blender's Specular input (0.15); Godot's glTF importer may not read that extension. Roughness 0.92 keeps the look matte either way.",
+ "note_two_sided": "Every blade is two sheets 0.4 mm apart, wound opposite ways, so the material stays single-sided (back-face culling on) and opaque and still shows both sides of each blade. Turning culling off in Godot is not needed and would draw each blade twice.",
+ "note_normals": "Shading normals are 30 % the sheet's own normal and 70 % straight up (at least 0.3 up after the fit), exported as glTF NORMAL with TANGENT; both sheets of a blade shade like a surface that faces the sky, so there are no dark undersides. A Godot import that recomputes normals would lose this.",
+ "emissive": "none",
+ "alpha": "none (opaque)",
+ "glb_material_names": [
+  "mg001_grass"
+ ],
+ "glb_image_names": [
+  "meadow_mg001_albedo"
+ ]
+}
