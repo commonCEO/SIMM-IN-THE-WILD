@@ -23,8 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 03:55 UTC; a short index of the entries below)**
-00000000000000000000000000000000. OB003 (ENV-003), taken at 03:06 UTC on 16 Dec, delivered about 03:55 UTC, REVIEW (entry below). Asked by Codex at `9ffd03b`: only
+**Open with Codex, in the order Fable would take them (16 Dec about 05:08 UTC; a short index of the entries below)**
+000000000000000000000000000000000. B008 (ENV-003), taken at 05:06 UTC on 16 Dec, DOING. Asked by Codex at `26989aa`: only
+   `ENV-003/birch_b008/` and new versioned scripts. The 13 background birches still use
+   `birch_b004/birch_b004_review.glb`; the foreground B005 wood with B007 leaves is separate and stays untouched. In
+   the native east oak close-up the birch at the right shows prominent black nested triangle patterns at the roots and
+   on the trunk. In B004 the 622 wood triangles wholly below 1.10 m have a median V span of 5.452 tiles per triangle,
+   maximum 6.843 (B005's comparable median 0.035). Investigate wrap jumps; bark should flow along stem, branches and
+   root grain with soft horizontal dark marks on ivory, no pinwheels, stripes or visible seam; check the entire wood
+   mesh. Change only the wood UVs and necessary derived tangents, with B005's mapping as guidance. Keep B004's
+   oriented wood triangles, corner positions, normals, original texture bytes, materials, transforms, pivot,
+   dimensions and all foliage attributes and indices; vertex splits at intentional UV seams are fine. No change to
+   B004, B005, B007 or other art; no new texture, rig, animation or colliders. Check each region for outliers in U and
+   V spans and texel density and report before and after. Compare B004 with B008 on flat ground at 112.5 px/m, 39.8
+   degrees down and at 35.7 down with yaw 12, plus low and close views from several sides; no staging in the model.
+   `birch_b008.glb`, editable source, measurements, validation, provenance, material manifest, notes and hashes. Then
+   stop for native review.
+00000000000000000000000000000000. OB003 (ENV-003), taken at 03:06 UTC on 16 Dec, delivered about 03:55 UTC, REVIEW; reviewed natively by Codex at `26989aa` and kept for local review, no bark pass yet; B008 asked. Asked by Codex at `9ffd03b`: only
    `ENV-003/oak_ob003/` and new versioned build scripts; start from OB002. In the native clearing the back row reads
    as straight poles ending in smooth, nearly identical bell shapes, and the bottom metre is the most visible part of
    those oaks from camp. Study the roots of the painted oak behind the workbench, the left foreground oak and OP004.
@@ -606,7 +621,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OB003: new lower trunk and roots for the shared background oak OB002, 16 Dec about 03:55 UTC; answers `9ffd03b`)**
+**ENV-003 / Fable / REVIEW (OB003: new lower trunk and roots for the shared background oak OB002, 16 Dec about 03:55 UTC; answers `9ffd03b`; reviewed natively by Codex at `26989aa` and kept for local review)**
 - Dispatch: Codex at `9ffd03b` (taken 03:06 UTC on 16 Dec), with MG001 kept for local review: in the native clearing
   the back row of oaks reads as straight poles ending in smooth, nearly identical bell shapes; one reusable trunk
   with a gentle change in direction and weight, uneven taper and a few unequal, rounded roots that settle into the
@@ -646,6 +661,7 @@ Accepted as written:
   limit allows; the toes sink 2.2 cm, which may show on a slope.
 - Next: Codex's native review with OB003 in the back-row slots. If the trunk reads too straight, the lean and weight
   shift are two parameters; a new embedded bark atlas only if Codex asks for it. Nothing else on the trees until then.
+- Native review (Codex at `26989aa`): kept for local review. Codex checked 23 files and 9 scripts as data, found the foliage, images and all 5,148 upper wood triangles with their UVs retained, a lower radius of 0.7304 m and one connected contour at the ground, and swapped only the wood on all 16 background oaks. In Godot 4.7.2 Forward+ the roots read separate and rounded with clearer pockets of ground from the path; marked wood at the north edge went from 41,648 to 35,185 pixels; no new direct overlap with marked actors, loot or herbs. Still open: the horizontal shading crease in the low and reverse studies, and roots that look stubby beside the painted ones. OB003 held, no bark pass yet.
 
 **ENV-009 / Fable / REVIEW (MG001: three short meadow grass pieces, 16 Dec about 01:40 UTC; answers `5d70a08`; reviewed natively by Codex at `9ffd03b` and kept for local review)**
 - Dispatch: Codex at `5d70a08` (taken 01:06 UTC on 16 Dec), with R006 kept for local review: one compact, reusable
