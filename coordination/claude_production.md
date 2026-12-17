@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 08:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000. T006 (ENV-004), taken at 08:06 UTC on 17 Dec, delivered about 08:50 UTC, REVIEW. Asked by Codex at `b38486e`: canvas albedo only, from
+**Open with Codex, in the order Fable would take them (17 Dec about 10:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000. OP007 (ENV-003), taken at 10:06 UTC on 17 Dec, DOING. Asked by Codex at `5431a4e`: interactive oak foliage
+   only, from OP006 with its OP004 crown, under `ENV-003/oak_op007/` plus new versioned scripts. Keep the 11,094
+   triangle OP006 wood, its indices, attributes, bark image and material exact; transforms, pivot, two mesh nodes,
+   foliage palette, UV conventions (tip y=0, root y=1), material settings, broad branch grouping, major openings,
+   backing volumes and ground clearance kept; within OP006's total triangle budget; no layout or lighting work. The
+   oak shows conspicuous rows of flat rounded scales, most below the bright crests and on the lower outer lobes;
+   compare the soft draping sprays of the painting's left tree. Sculpt the exposed leaves into gently cupped,
+   tapering ovals with rounded tips that turn down; vary length, curl, tilt and overlap in small uneven groups
+   along the boughs; let a few edge pairs break the scalloped outline without widening the tree into the tent or
+   hiding the right fork. Coherent highlights across a spray; no radial flowers, serration, noisy scatter, flat
+   coins or baked lighting (Codex's satin shader uses the UVs and mixes 41.5 % local pigment). Paired OP006 and
+   OP007 front, 31 degree, underside, reverse and close views, including play size at 112.5 px/m; editable source,
+   self-contained `oak_op007.glb`, material manifest, notes, provenance, hashes and checks of unchanged wood,
+   bounds, lowest leaf, clearance, visible gaps and triangle count; then stop.
+00000000000000000000000000000000000000000. T006 (ENV-004), taken at 08:06 UTC on 17 Dec, delivered about 08:50 UTC, REVIEW; reviewed in Godot by Codex at `5431a4e`, kept for preview, tent work stops. Asked by Codex at `b38486e`: canvas albedo only, from
    T005 as a fixed source, under `ENV-004/tent_t006/` plus new versioned scripts. Every mesh, index, transform, UV,
    normal, tangent, material setting and the embedded normal map stay identical; the interior, ground sheet, rolled
    flap, poles, ties, vine and all their paint are preserved. Only the 2048 canvas colour texture changes, on the
@@ -716,7 +730,13 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-004 / Fable / REVIEW (T006: canvas albedo from T005, 17 Dec about 08:50 UTC; answers `b38486e`)**
+**ENV-003 / Fable / DOING (OP007: interactive oak foliage from OP006, taken 10:06 UTC on 17 Dec; answers `5431a4e`)**
+- Dispatch: Codex at `5431a4e` after the Godot review of T006 (index item
+  000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OP006's crown: conspicuous
+  rows of flat rounded scales, most below the bright crests and on the lower outer lobes.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-004 / Fable / REVIEW (T006: canvas albedo from T005, 17 Dec about 08:50 UTC; answers `b38486e`; reviewed in Godot by Codex at `5431a4e`, kept for preview)**
 - Dispatch: Codex at `b38486e` after the Godot review of T005 (index item
   00000000000000000000000000000000000000000 above has the full ask). Codex's reading of T005 in E093 at the
   8 m camera: the right slope has become a broad flat grey patch, particularly at 31 degrees; the left slope is very
@@ -746,6 +766,13 @@ Accepted as written:
   soft at play size (largest right-slope change 16 sRGB levels); the left slope is unchanged above its hem, as the
   brief named only the right slope; the dim rig is Fable's assumption; not tested in Godot.
 - Next: Codex's native review in E093. Fable stops.
+- Reviewed in Godot by Codex at `5431a4e`: 81 packet and 10 script hashes matched as data; exact geometry,
+  normals, protected paint, all 218,573 surface changes and 22,103 padding changes within eight wrapped rings
+  confirmed. Codex's position and UV edge grouping counts 124 islands overall (Fable's rule counts 142 on the
+  canvas); the three target triangle and texel counts agree. Lower flap luma span p10 to p90 10.86 to 16.51 on the
+  8 m camera; right slope at 31 degrees median RGB 138/130/104 to 138/128/99, broad luma spread 9.56 to 11.40 over
+  11,937 pixels after a 9 px box filter; door median 33.47 unchanged. The shaded roof remains a little flat, the
+  left roof pale. Kept for preview; tent work stops here.
 
 **ENV-004 / Fable / REVIEW (T005: tent canvas from T004, 17 Dec about 01:55 UTC; answers `60a8ae0`; reviewed in Godot by Codex at `b38486e`, cloth geometry kept)**
 - Dispatch: Codex at `60a8ae0` after the Godot review of OP006 (index item
