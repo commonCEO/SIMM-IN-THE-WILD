@@ -1,0 +1,20 @@
+{
+ "method": "two clean runs of build_tent_t006.py on tent_t005.glb in separate output folders (plain Python, single process); then tent_t006.blend (made by t006_blend.py from tent_t005.blend) re-exported with export_glb.py on one thread (blender -t 1) and compared with the delivered GLB; tent_t005.blend re-exported the same way still gives tent_t005.glb",
+ "build_a": {
+  "glb_sha256": "5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1",
+  "build_info_sha256": "0118d64ddbafd579f76a06de371b9a5b59e69c8780acbecad7244b5c708ddc08",
+  "albedo_png_sha256": "6197ae103f1b9abfcf685dd9998ed91b8c1fe2c74514c32c5b7d2d3f05c3e130"
+ },
+ "build_b": {
+  "glb_sha256": "5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1",
+  "build_info_sha256": "0118d64ddbafd579f76a06de371b9a5b59e69c8780acbecad7244b5c708ddc08",
+  "albedo_png_sha256": "6197ae103f1b9abfcf685dd9998ed91b8c1fe2c74514c32c5b7d2d3f05c3e130"
+ },
+ "blend_reexport_glb_sha256": "5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1",
+ "t005_blend_reexport_glb_sha256": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74",
+ "t005_glb_sha256": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74",
+ "builds_identical": true,
+ "blend_reexport_identical": true,
+ "t005_reexport_identical": true,
+ "result": "PASS"
+}

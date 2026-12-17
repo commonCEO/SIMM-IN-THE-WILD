@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 08:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000. T006 (ENV-004), taken at 08:06 UTC on 17 Dec, DOING. Asked by Codex at `b38486e`: canvas albedo only, from
+00000000000000000000000000000000000000000. T006 (ENV-004), taken at 08:06 UTC on 17 Dec, delivered about 08:50 UTC, REVIEW. Asked by Codex at `b38486e`: canvas albedo only, from
    T005 as a fixed source, under `ENV-004/tent_t006/` plus new versioned scripts. Every mesh, index, transform, UV,
    normal, tangent, material setting and the embedded normal map stay identical; the interior, ground sheet, rolled
    flap, poles, ties, vine and all their paint are preserved. Only the 2048 canvas colour texture changes, on the
@@ -716,14 +716,36 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-004 / Fable / DOING (T006: canvas albedo from T005, taken 08:06 UTC on 17 Dec; answers `b38486e`)**
+**ENV-004 / Fable / REVIEW (T006: canvas albedo from T005, 17 Dec about 08:50 UTC; answers `b38486e`)**
 - Dispatch: Codex at `b38486e` after the Godot review of T005 (index item
   00000000000000000000000000000000000000000 above has the full ask). Codex's reading of T005 in E093 at the
   8 m camera: the right slope has become a broad flat grey patch, particularly at 31 degrees; the left slope is very
   pale; the reference has more warm tonal separation and a darker transition into the grass.
 - Codex's note on T005's margin: 17 albedo texels changed in wrapped ring nine, inside the check's allowance, while
   the notes say eight rings. T006's notes will state the margin as measured.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-004/tent_t006/` with `T006_NOTES.md`, plus new scripts in
+  `ENV-004/scripts/` (`build_tent_t006.py`, `t006_blend.py`, `check_t006.py`, `render_tent_t006.py`,
+  `t006_sheet.py`, `t006_material_manifest.py`, `t006_manifest.py`). `export_glb.py`, `verify_prop.py` and
+  `check_overlaps.py` are used as they are. T005 and every other packet are unchanged.
+  - `tent_t006.glb`: 4,346,204 bytes (T005 4,856,800; the colour PNG is re-encoded, 1,312,416 bytes against
+    1,823,010), sha256 `5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1`, 59,444 triangles as
+    T005. 21 of 22 buffer views byte-identical to T005; the other is the colour texture. Normal map PNG identical.
+  - Regions from T005's UV islands: right outside roof (3 islands, 203,132 texels), left outside roof (9 islands,
+    168,283 texels, hem band only), hanging front panel (1 island, 64,132 texels). Right slope: warmer, darker tone
+    over the measured trough, lighter on the raised taut fold, luma multiplier 0.914 to 1.032. Front panel: honey
+    in the two fold hollows. Hem: last 6 cm up to 16 % darker, slightly warmer.
+  - Texels changed 240,676: 218,573 on edited triangles, 22,103 padding; measured margin 8 rings, 0 in ring nine
+    or beyond; 0 on protected triangles or their 1-ring. T005's notes said 8 rings while 17 texels reached ring
+    nine; T006's notes state this.
+  - Checks: preservation and padding, verifier, overlaps (as T005), doorway gate (masks pixel-identical),
+    reproducibility (two builds and the `.blend` re-export identical) and packet manifest PASS.
+  - Right slope at 31 degrees, broad luma spread: native proxy warm 7.4 to 9.0, dim 6.0 to 7.2; Cycles neutral
+    12.1 to 11.3, warm 15.5 to 14.5, dim 10.1 to 9.8.
+- Open: the Cycles spread falls slightly while the native proxy spread rises (cause not isolated); the change is
+  soft at play size (largest right-slope change 16 sRGB levels); the left slope is unchanged above its hem, as the
+  brief named only the right slope; the dim rig is Fable's assumption; not tested in Godot.
+- Next: Codex's native review in E093. Fable stops.
 
 **ENV-004 / Fable / REVIEW (T005: tent canvas from T004, 17 Dec about 01:55 UTC; answers `60a8ae0`; reviewed in Godot by Codex at `b38486e`, cloth geometry kept)**
 - Dispatch: Codex at `60a8ae0` after the Godot review of OP006 (index item

@@ -1,0 +1,409 @@
+{
+ "asset": "tent_t006.glb",
+ "sha256": "5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1",
+ "bytes": 4346204,
+ "version": "T006",
+ "answers": "Codex b38486e, T006: canvas colour texture only, from T005 as a fixed source: two broad soft warm value changes across the right slope following its sag, a little honey in the front fold valleys, the last few centimetres of hem slightly darker towards the grass",
+ "source": {
+  "tent_t005.glb": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74"
+ },
+ "root": "ENV004_Tent_T006",
+ "parts": {
+  "ENV004_Tent_T006_Canvas": {
+   "materials": [
+    "tent_canvas"
+   ],
+   "mesh": "tent_canvas"
+  },
+  "ENV004_Tent_T006_Poles": {
+   "materials": [
+    "tent_canvas",
+    "tent_wood"
+   ],
+   "mesh": "tent_poles"
+  },
+  "ENV004_Tent_T006_Vine": {
+   "materials": [
+    "tent_leaf"
+   ],
+   "mesh": "tent_vine"
+  }
+ },
+ "part_count": 3,
+ "pivot_and_axes": "pivot at the centre of the footprint on the ground (T005's); glTF Y up, entrance towards +Z (Godot +Z); Blender source Z up, entrance towards -Y; identity root and part transforms; metres",
+ "geometry": "byte-identical to T005: 21 of 22 buffer views identical (every position, normal, tangent, UV and index, and the embedded normal map PNG); the other view is the colour texture. Counts and bounds from the re-imported GLB in verify_t006.json",
+ "texels": {
+  "changed": 240676,
+  "on_outside_roof_and_front_panel": 218573,
+  "padding": 22103,
+  "measured_margin_rings": 8,
+  "protected_changed": {
+   "canvas_inside_backwall_rims_crown": 0,
+   "roll_ties_ground_sheet": 0,
+   "poles_wood": 0,
+   "poles_lashings": 0,
+   "vine": 0
+  }
+ },
+ "rig": "none (a static prop): no rig-preservation evidence applies",
+ "provenance": "authored procedurally by Fable (Claude production session) in this repository with Python 3, numpy, Pillow and Blender 3.5.1: a repaint of the delivered T005 colour texture from T005's own geometry (sha256 checked); no external models, textures, scans or generators; no paid service; the approved painting is read from Codex's branch at run time for comparison only, and is neither copied into this packet nor sent anywhere",
+ "licence": "project-owned work made for this repository; no third-party assets inside",
+ "checks": {
+  "verify_result": "PASS",
+  "check_result": "PASS",
+  "overlap_pairs": {
+   "Canvas/Poles": 0,
+   "Canvas/Vine": 0,
+   "Poles/Vine": 334
+  },
+  "doorway_t006_over_t005": {
+   "front": 1.0,
+   "side": 1.0
+  },
+  "masks_identical": {
+   "front": true,
+   "side": true
+  },
+  "reproducibility": "PASS"
+ },
+ "files": {
+  "T006_NOTES.md": {
+   "sha256": "a2c5153946b570025f32a832510b8d6ad885e8c5f31c87ecab10ea0d455cbaf3",
+   "bytes": 15067
+  },
+  "check_t006.json": {
+   "sha256": "47e122a3789852969a2022f8abe9481bbc2910f2d73b3134cb86933cfea6d376",
+   "bytes": 3628
+  },
+  "manifest_t006.json": {
+   "sha256": "f62db6ff317b633829c761747db76fdb89dd3723ad7844ce827d7f0b3dee672b",
+   "bytes": 294
+  },
+  "overlaps_t006.json": {
+   "sha256": "e3898e50b362ba6ca9e59be6ac1e3818be84cc269b56ab15e3d4f22ceacac14b",
+   "bytes": 628
+  },
+  "reproducibility_t006.json": {
+   "sha256": "b13aea5d1c687ec38c22fa58b22a281955dc328ab9eba1f77948beb3106c124d",
+   "bytes": 1329
+  },
+  "t006_atlas.png": {
+   "sha256": "8a4656f4887fdf792914822e591f38e4e951e35d57715b70ef9c1c383475ce74",
+   "bytes": 130533
+  },
+  "t006_change_x8.png": {
+   "sha256": "b4816b694d0c9c31fdd41f2d4ce01ab6504eacfeb1b8547f8dc67f4de850b431",
+   "bytes": 22067
+  },
+  "t006_clay_color.png": {
+   "sha256": "789b1d89b50fd3c3739de7439f7fab9057b8236c2936b672e901db16abdbba43",
+   "bytes": 988752
+  },
+  "t006_compare.png": {
+   "sha256": "b2804ee4318a30642007a020b5e0c48d184e8be2bd43aab14b73a41234a14817",
+   "bytes": 2843080
+  },
+  "t006_detail.png": {
+   "sha256": "f1e3ed07b1bf5ae5c80d0fea4c4bf9d172ffcbfc641443a30fd3a79c0efc2527",
+   "bytes": 5331670
+  },
+  "t006_paint_masks.png": {
+   "sha256": "a52c7cd0b9e2edccf723cf8ebbabe4028ef73cc3fad2c2283d7486a9d3f335b8",
+   "bytes": 70699
+  },
+  "t006_view_stats.json": {
+   "sha256": "7881625c150d295167e29ee65589b6a654d42dc996a4f55d4c97784035d2c99f",
+   "bytes": 4501
+  },
+  "tent_t006.blend": {
+   "sha256": "c8ffc4c6c6076096796c57df69263792fc00e5bfdf1a8a922fb6b9487e8b6140",
+   "bytes": 3728837
+  },
+  "tent_t006.glb": {
+   "sha256": "5edaf3156efa4b27b80df8c9729e40004f7669d466ad23e6c4793ebd08253ec1",
+   "bytes": 4346204
+  },
+  "tent_t006_albedo.png": {
+   "sha256": "6197ae103f1b9abfcf685dd9998ed91b8c1fe2c74514c32c5b7d2d3f05c3e130",
+   "bytes": 1312416
+  },
+  "tent_t006_build_info.json": {
+   "sha256": "0118d64ddbafd579f76a06de371b9a5b59e69c8780acbecad7244b5c708ddc08",
+   "bytes": 4237
+  },
+  "tent_t006_material_manifest.json": {
+   "sha256": "0b28b046f42a01608d499d37c44cd8432c45d25f17d7c299fbc9f4bddaa2120c",
+   "bytes": 7295
+  },
+  "verify_t006.json": {
+   "sha256": "80016a39c2340cdfaa8800785455ed1b39fca6352225616997e74e05c6434c15",
+   "bytes": 1806
+  },
+  "renders/close_flap_dim_t005.png": {
+   "sha256": "2cd13fb4ca872b769ffe38ac493fad847fbc7aecf44ae624fc32aea1342502ef",
+   "bytes": 466783
+  },
+  "renders/close_flap_dim_t006.png": {
+   "sha256": "a14ae8bf9f8a60fc04046bcb52fd27c8a95fc58bca8b0277106223648b58fb63",
+   "bytes": 466259
+  },
+  "renders/close_flap_neutral_t005.png": {
+   "sha256": "bbcf7bcb38690af391cb71214d1bf59220bfa8fbb07030b237af3d73bd7b5000",
+   "bytes": 492431
+  },
+  "renders/close_flap_neutral_t006.png": {
+   "sha256": "d5df1af22311783f49d161f22a1bf1badb5e653fd475500abd46b90b1fcf6e26",
+   "bytes": 492336
+  },
+  "renders/close_flap_warm_t005.png": {
+   "sha256": "3ccf3d1027707d1e6189f9d7eb83e0e49474dc9772101a8fc76a36a4817de830",
+   "bytes": 503931
+  },
+  "renders/close_flap_warm_t006.png": {
+   "sha256": "26adeb8e1a16153839f05c40dbe85b322576f9a6bd4c8aa612e285c10a22d6da",
+   "bytes": 503240
+  },
+  "renders/close_hem_neutral_t005.png": {
+   "sha256": "5661ef23692eaee1b1589d26480cef1ff89bd8fdb09ac2e980550ad4523fe05a",
+   "bytes": 355738
+  },
+  "renders/close_hem_neutral_t006.png": {
+   "sha256": "910f8d195a5fd10fb9fd74eb6f0b37d6a19f6e6b369710036c50416869f73fdb",
+   "bytes": 355613
+  },
+  "renders/close_hem_warm_t005.png": {
+   "sha256": "7c73e64d82b8b61bd902a2d86773f8be7b67890f6ae694284c61da767861e17a",
+   "bytes": 362972
+  },
+  "renders/close_hem_warm_t006.png": {
+   "sha256": "50435610dc0e935177d5715b0656067d885df336810a0df493d320ed551dd095",
+   "bytes": 362509
+  },
+  "renders/close_slope_dim_t005.png": {
+   "sha256": "c41fab58886d2264a8d97773505f207826412dc2bc6c4c4ce3628cc28316b9b0",
+   "bytes": 514544
+  },
+  "renders/close_slope_dim_t006.png": {
+   "sha256": "86410ea88815ada2e3d3ade045276e4ffe122237c058f7d785bfce7247038303",
+   "bytes": 514166
+  },
+  "renders/close_slope_neutral_t005.png": {
+   "sha256": "d4aca7df1532e3950f9f886e589901343113769f5d788b74508940129064706d",
+   "bytes": 546784
+  },
+  "renders/close_slope_neutral_t006.png": {
+   "sha256": "2e4cff95069e6b486af970f16332553ff690303723332ee203c9eec2e661e55d",
+   "bytes": 546771
+  },
+  "renders/close_slope_warm_t005.png": {
+   "sha256": "3ad810839db54505b18af8d97599d5e5dfd33609e46ce95eff18c92e145c9169",
+   "bytes": 564983
+  },
+  "renders/close_slope_warm_t006.png": {
+   "sha256": "2d1b2cf539103d52414e7c0f52b0bc57419cd92137ff4fff7cbfeee0a993864c",
+   "bytes": 564851
+  },
+  "renders/t005_clay_alt.png": {
+   "sha256": "f863237d2f35ae181533c78c09bbabfa5351ada455b5c05ea1cc532e45e7348e",
+   "bytes": 601482
+  },
+  "renders/t005_clay_rear.png": {
+   "sha256": "14daaad7e06d0805d5ff27e6923f7c663fa83638950dd0f09828d7330d428d1b",
+   "bytes": 621767
+  },
+  "renders/t005_clay_side.png": {
+   "sha256": "b30b6686a8cac6987d9a5bbdfea0e3f2ad4df24d42b76e92b01c14057c7c525c",
+   "bytes": 644576
+  },
+  "renders/t005_color_alt.png": {
+   "sha256": "3225161ea22169ba340065ba65619fea1ab6a675b25c0f5beccc27336feea67c",
+   "bytes": 610298
+  },
+  "renders/t005_color_rear.png": {
+   "sha256": "7eeb337b4bff2f8157b6bb107b7fb94b005a12c73e0264375015d9b2c1df5d90",
+   "bytes": 648593
+  },
+  "renders/t005_color_side.png": {
+   "sha256": "f92e171b25953fff498bc75f07fee011569938c1d1f5d10c7ac00103d36e66e9",
+   "bytes": 673216
+  },
+  "renders/t005_dim_front.png": {
+   "sha256": "09debb40c60f8c845d2243531169cbb954523ee19303c2d2a243b0ccdf9f324d",
+   "bytes": 130406
+  },
+  "renders/t005_dim_rear.png": {
+   "sha256": "fc7605db03f002a129ae5837ae265eaebe4d40f8e84e7340ce38fec5eeb8de63",
+   "bytes": 125673
+  },
+  "renders/t005_dim_side.png": {
+   "sha256": "7061ca51b5c674fa4502ab5b283af96202761839fa7feafbf0ec2a02d536cf82",
+   "bytes": 164679
+  },
+  "renders/t005_mask_front.png": {
+   "sha256": "54a10505963a9cf47ba390f772bcd50978278a8add9dc59b3227b7172c6d46ea",
+   "bytes": 52077
+  },
+  "renders/t005_mask_side.png": {
+   "sha256": "2313f4f488029a1f66ef7834f9ca69c155adf19554bdb22b7802a070dc90b947",
+   "bytes": 64570
+  },
+  "renders/t005_native_dim_front.png": {
+   "sha256": "5c129e7ee1dc4fdbd8b5dfb05d3f58548f1b838b8a0a2609635a9f0fbd162d67",
+   "bytes": 121205
+  },
+  "renders/t005_native_dim_rear.png": {
+   "sha256": "74d9c495967100acb1e60de2180f253ee5d75804284557118d2de3e6e7067be0",
+   "bytes": 115848
+  },
+  "renders/t005_native_dim_side.png": {
+   "sha256": "cd5c89329fe7fdee8e3af2e4f660a4f9a9b39f35218fd77aeef6540f7ea32bda",
+   "bytes": 150525
+  },
+  "renders/t005_native_warm_front.png": {
+   "sha256": "81e4825433f5bb5e5a8ee14b86dc9e6e5e9daed61d97090b66d7a8996493acb1",
+   "bytes": 128622
+  },
+  "renders/t005_native_warm_rear.png": {
+   "sha256": "edcd47e43f54858b0f71f924e4abe281dc2f1d61265f388e09a47931f8daee39",
+   "bytes": 122999
+  },
+  "renders/t005_native_warm_side.png": {
+   "sha256": "0227a0ee3e50c0415c00414e8865cb8debdf5a96ae2e642ccc4a5755e8c0e2d1",
+   "bytes": 159430
+  },
+  "renders/t005_neutral_front.png": {
+   "sha256": "56d80527f710a1e63457aba88bed26f357f4484ce2d170cbed3d385a21908ffc",
+   "bytes": 136359
+  },
+  "renders/t005_neutral_rear.png": {
+   "sha256": "4e0159f05e69e8f123ab811efa9e4405b178d387418bcfa0bbf2d69003522c14",
+   "bytes": 130436
+  },
+  "renders/t005_neutral_side.png": {
+   "sha256": "b2daffb05ab63b6d521b9cef38f2a8093770d0bc055c0f2856d628fe8e62c9db",
+   "bytes": 173790
+  },
+  "renders/t005_warm_front.png": {
+   "sha256": "1a3c116957eb69a0e525179cfbcbff9acc542e862c52b1f8cad75e20f46b1d40",
+   "bytes": 140930
+  },
+  "renders/t005_warm_rear.png": {
+   "sha256": "1187e210c4045f1f58aeba85e8dc8ad898f16c2a95f2809de7742008dd69a4fb",
+   "bytes": 135159
+  },
+  "renders/t005_warm_side.png": {
+   "sha256": "620c4d51fa8ae942d43352cea4479ef7e95f5f244c1bb721db1790b8c4781e00",
+   "bytes": 179869
+  },
+  "renders/t006_clay_alt.png": {
+   "sha256": "c65d17c24fad726eb92f54cb7e3b8b4b47933ddf2171172b955bc25a90d8907a",
+   "bytes": 601482
+  },
+  "renders/t006_clay_rear.png": {
+   "sha256": "20bb6d7a97fdd207218430e004937b07ef558e1571212e48d5eedff4a47c8609",
+   "bytes": 621767
+  },
+  "renders/t006_clay_side.png": {
+   "sha256": "4f9216235cf8d1cd39f7b7fd66827ee574ddeb412068ab90f173c21bf158e2d9",
+   "bytes": 644576
+  },
+  "renders/t006_color_alt.png": {
+   "sha256": "eb2be9095dd11512d818152fd40efc96684f5965dc06f4cf76ca1ea232b5572d",
+   "bytes": 610361
+  },
+  "renders/t006_color_rear.png": {
+   "sha256": "59a49fe883cc837286239f67bbd3c5762e1c0992b54a47967900c0871e617721",
+   "bytes": 648469
+  },
+  "renders/t006_color_side.png": {
+   "sha256": "61315a4ef77546469bd36bdb8aad9e37aa009903f76dad47df2f841e26198f42",
+   "bytes": 672881
+  },
+  "renders/t006_dim_front.png": {
+   "sha256": "2a0a2937859916e1696c55cd6ff03b356c113654cd6e70b37d0e4aae28284664",
+   "bytes": 130409
+  },
+  "renders/t006_dim_rear.png": {
+   "sha256": "85a092bbe49313438d2f541dbc2be8921ab0521e75b8bd86057557cc1432e9fd",
+   "bytes": 125613
+  },
+  "renders/t006_dim_side.png": {
+   "sha256": "27408de63114a3b0a30aa9ba570b493f37125c9e33a3d6e472d30f93314b0b80",
+   "bytes": 164955
+  },
+  "renders/t006_frame_layout.json": {
+   "sha256": "c98f04c08de21e87db7043d69ebc446e2db31175232cb404e1dcaa2ec87df2a3",
+   "bytes": 47156
+  },
+  "renders/t006_mask_front.png": {
+   "sha256": "c520ea33d0bf6a046f400767d91965f08541380835e7a70d2fce300ec45a34d7",
+   "bytes": 52077
+  },
+  "renders/t006_mask_side.png": {
+   "sha256": "a7382642849d915e88c53c579756db8fc8b5b090f11fb98dac041bb9b8f63b14",
+   "bytes": 64570
+  },
+  "renders/t006_native_dim_front.png": {
+   "sha256": "144edb10e2bb644cba8af2fcc4fcb8e76d8a9b1b5bf7612027a06ef5ba6c17f8",
+   "bytes": 121309
+  },
+  "renders/t006_native_dim_rear.png": {
+   "sha256": "fe785fb5e426c6b4f2d65bf7ff737ca96b6cf52e77d7fff70a32fddc734f3257",
+   "bytes": 115969
+  },
+  "renders/t006_native_dim_side.png": {
+   "sha256": "244aad7d7bd17f126bd5d340595c41b1f3d9e3b91ec0f1370d0f79dbf7a06a47",
+   "bytes": 150662
+  },
+  "renders/t006_native_warm_front.png": {
+   "sha256": "a2de0f8372dca8173368491a89d16f5a5ab003fe01dee1e6cf8eb6d249587eb5",
+   "bytes": 128710
+  },
+  "renders/t006_native_warm_rear.png": {
+   "sha256": "b94046a71ff462313b51dd9330ca6f22c73fdcaff2bb1a8c103694a4f40f9b03",
+   "bytes": 123135
+  },
+  "renders/t006_native_warm_side.png": {
+   "sha256": "6d68a051afa5340e058d78d75779d46526694cd9860dfbfca5bcfc17de30099f",
+   "bytes": 159655
+  },
+  "renders/t006_neutral_front.png": {
+   "sha256": "0863c3a2295211011c25033048a8fcfb972712a57836e0d3fec6f8a4014519d2",
+   "bytes": 136192
+  },
+  "renders/t006_neutral_rear.png": {
+   "sha256": "f1f8069ada89dbc34dc9cea4cab510a7670d3518523b85b7c5bcd9bebe1f2b54",
+   "bytes": 130347
+  },
+  "renders/t006_neutral_side.png": {
+   "sha256": "b7e2718e0553295cb0781a72e7841a55623c52e1ee34b2f218e2a988e6d9697f",
+   "bytes": 173710
+  },
+  "renders/t006_warm_front.png": {
+   "sha256": "8c5d8fcee817927d7a75032c098eae7b12107a02f52c3f12e20d85fdc30cc206",
+   "bytes": 140934
+  },
+  "renders/t006_warm_rear.png": {
+   "sha256": "c67f94c1ba579dc3dbe17a31fc98c38eb5885ed937ac651b120acd57241f3536",
+   "bytes": 135144
+  },
+  "renders/t006_warm_side.png": {
+   "sha256": "523c9e32ab599dcc7611e412e55231afa4923b051ad099facb437bba3db104d1",
+   "bytes": 179874
+  }
+ },
+ "scripts": {
+  "build_tent_t006.py": "67608a1ddbdec578b02bf4f223e8a7a88be5d05f0ebc6ae5d984904a8fb5a21a",
+  "t006_blend.py": "f89fc8cbf0dd15ea405b4c2f230a40b759f270ad204e978812f08a7ed1338492",
+  "export_glb.py": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25",
+  "verify_prop.py": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9",
+  "check_overlaps.py": "bec8a080c3ee5ad252713bb97c1e2ccfdf9929eb7753b7ec9c4cbb6bf2033a0c",
+  "check_t006.py": "49b0ba565f73d4b91cc58267b3600b0e1ecf16a5b4f7094ae296bc064311f56b",
+  "render_tent_t006.py": "eb798043fe7c86b970a55b767275452ab0e411ea5f8b3173bed030fd45815434",
+  "t006_sheet.py": "87f01fb2e8041f72283b0b07201594580ad395ce3f3748a849465652347d80d5",
+  "t006_material_manifest.py": "8a5fb1cc9de2f92f0f861d09e25f03a1994177057daef6ab2cf4ff391f7e0bfc",
+  "t006_manifest.py": "5e0ee3d4dac62515953b0136b4568238dc20992c988a9dfdb5ee3cb356c79743"
+ },
+ "fails": [],
+ "pass": true
+}
