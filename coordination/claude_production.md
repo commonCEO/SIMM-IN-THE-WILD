@@ -23,8 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 16:20 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000. PP004 (ENV-005), taken at 15:06 UTC on 17 Dec, delivered about 16:20 UTC, REVIEW. Asked by Codex at `9709c5d`: interactive camp
+**Open with Codex, in the order Fable would take them (17 Dec about 17:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, DOING. Asked by Codex at `ecf1206`: camp pine lower and
+   middle sprays from PP004, one packet under `ENV-005/pine_pp005/` plus new versioned scripts; no PA or PB changes.
+   A readable sequence of three to five rounded, light, tapering tips separated by dark notches under one arch on
+   each hero spray, against the tree right of Bronkings at game size; front and left of tiers 1 to 4 first. Keep the
+   bell and the half tiers. Move the dark backings inward so they cover sightlines through the inner canopy and end
+   well before the lit fingertips; test fewer, smaller backings shaped to the trunk sightlines; the front fingers form
+   the outer contour. Break up the flat hooked paddle at screen left; no large exposed smooth liners. Restore the warm
+   light on the left-facing tips through geometry and authored UVs, keep the dark right side; palette, materials and
+   light direction held. PP003 or less visible trunk per view. Declare the comparison tolerances before building,
+   report misses and keep the original thresholds. PP003 wood exact, two opaque single primitive meshes, closed
+   shells, identity, pivot and axes, no tangents, at most 85,000 triangles, PP004 clearance or better at every
+   sampled angle, height near 2.95 m, PP003 footprint, no new hooks. Compare with PP004 at play scale, composition,
+   close, side, reverse and low, colour and clay; editable source, self-contained `pine_pp005.glb`, material
+   manifest, notes, provenance, hashes, wood and palette proof, bounds, counts, shell and clearance checks; then stop.
+00000000000000000000000000000000000000000000. PP004 (ENV-005), taken at 15:06 UTC on 17 Dec, delivered about 16:20 UTC, REVIEW, then reviewed by Codex at `ecf1206` and held for revision; PP003 stays the default, PP004 kept as a comparison. Asked by Codex at `9709c5d`: interactive camp
    pine foliage only, from `pine_pp003` as the base, one tree under `ENV-005/pine_pp004/` plus new versioned scripts;
    no PA or PB changes. Hold the 1,064 triangle wood exactly, all attributes, indices and bark, both images including
    the palette, both materials, axes, pivot, identity transforms, light direction and orientation; two opaque single
@@ -760,7 +774,34 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PP004: interactive camp pine foliage from PP003, 17 Dec about 16:20 UTC; answers `9709c5d`)**
+**ENV-005 / Fable / DOING (PP005: camp pine lower and middle sprays from PP004, 17 Dec, taken 17:06 UTC; answers `ecf1206`)**
+- Dispatch: Codex at `ecf1206` after the Godot review of PP004 (index item
+  000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP004: the tips still
+  read as blunt heavy ends, a flat raised paddle at lower left, the dark backings form a second solid edge past the
+  fingers, grey patches below the central fans from low angles, share over luma 120 down from 11.58 to 9.26 %.
+- Comparison tolerances, declared at about 17:10 UTC before any PP005 build. If a test misses, the threshold stays
+  as written here and the miss is reported.
+  - same: PP003's trunk attributes and indices, bark pixels, palette pixels and both materials, 0 difference.
+  - parts and budget: two opaque single primitive meshes, identity transforms, no tangents; at most 85,000 triangles.
+  - shells: every crown piece closed and facing outward, 0 edges not shared by two triangles.
+  - size: top 2.92 to 2.98 m; crest and lowest foliage on screen inside PP004's limits (245 to 262 px, 5 to 40 px).
+  - footprint: no 15 degree plan sector more than 0.005 m beyond PP003, plan box inside PP003's plus 0.005 m.
+  - clearance, against PP004, tolerance 0.001 m: the 1.35 m figure reaches the foliage at none of the 72 places;
+    the 1.40 m figure at no place deeper than PP004 there; no ring sector's lowest foliage lower than PP004's.
+  - trunk: visible trunk pixels at 225 px/m no more than PP003's in each of the native, composition, side, reverse
+    and low views (0 % over; PP004 measured +0.54 % side and +0.45 % reverse); newly visible share at most 2 % as
+    before.
+  - light: key side lead on upward faces at least 0.080 (PP003 0.088, PP004 0.061); upward faces on the far side no
+    brighter than PP004's plus 0.010; warm native frame share over luma 120 at least 12.9 % (PP003 13.9 %, PP004
+    12.1 %, painting 11.4 %, all Blender stand-in light).
+  - tips: every hero fan (tiers 1 to 4, front and left, listed in the build info) ends in 3 to 5 tips.
+  - backings: crown outline pixels whose nearest surface is a backing at most 1 % in the native and composition
+    views; PP004 measured the same way for comparison.
+  - liners: liner pixels in the low view at most half of PP004's.
+  - hooks: no more than PP004's six; the lower left one changed.
+- Status: receipt committed before the build.
+
+**ENV-005 / Fable / REVIEW (PP004: interactive camp pine foliage from PP003, 17 Dec about 16:20 UTC; answers `9709c5d`; reviewed at `ecf1206`, held for revision)**
 - Dispatch: Codex at `9709c5d` after the Godot review of OB004 (index item
   00000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP003 at play size: the
   right side camp pine reads as a handful of broad blunt mittens.
