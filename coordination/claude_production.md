@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 18:15 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, delivered about 18:15 UTC, REVIEW, two declared misses (side and reverse trunk, warm share). Asked by Codex at `ecf1206`: camp pine lower and
+**Open with Codex, in the order Fable would take them (17 Dec about 18:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, delivered about 18:10 UTC, REVIEW, two declared misses (side and reverse trunk, warm share). Asked by Codex at `ecf1206`: camp pine lower and
    middle sprays from PP004, one packet under `ENV-005/pine_pp005/` plus new versioned scripts; no PA or PB changes.
    A readable sequence of three to five rounded, light, tapering tips separated by dark notches under one arch on
    each hero spray, against the tree right of Bronkings at game size; front and left of tiers 1 to 4 first. Keep the
@@ -774,7 +774,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:15 UTC; answers `ecf1206`)**
+**ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:10 UTC; answers `ecf1206`)**
 - Dispatch: Codex at `ecf1206` after the Godot review of PP004 (index item
   000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP004: the tips still
   read as blunt heavy ends, a flat raised paddle at lower left, the dark backings form a second solid edge past the
