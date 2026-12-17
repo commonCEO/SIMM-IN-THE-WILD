@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 21:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000. QB001 (ART-010), taken at 21:06 UTC on 17 Dec, DOING. Asked by Codex at `cc750bb`: one cohesive
+00000000000000000000000000000000000000000000000. QB001 (ART-010), taken at 21:06 UTC on 17 Dec, delivered about 21:35 UTC, REVIEW, waiting for Codex's check in Godot. Asked by Codex at `cc750bb`: one cohesive
    set of six original transparent icons for the existing adventure quickbar, in game order and with the game's
    filenames `hand.png`, `axe.png`, `pickaxe.png`, `bow.png`, `torch.png`, `rod.png`; slot five is a torch with an
    amber flame at the painting's leaf scale and emphasis. Target: the approved painting's bottom strip. Simple
@@ -801,7 +801,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ART-010 / Fable / DOING (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC; answers `cc750bb`)**
+**ART-010 / Fable / REVIEW (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC, delivered about 21:35 UTC; answers `cc750bb`)**
 - Dispatch: Codex at `cc750bb` (index item 00000000000000000000000000000000000000000000000 above has the full
   ask). Codex's reading of today's game: the browser icons look muddy beside the light hand, and the locked
   pickaxe, bow and rod almost merge with the slot. Codex's Godot test of today's atlas: median sRGB luma
@@ -837,6 +837,28 @@ Accepted as written:
     between neighbouring icons in a bar mock are reported.
   - reproducibility: two renders give the same PNG bytes.
 - Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ART-010/quickbar_qb001/` with `QB001_NOTES.md`, plus scripts in
+  `ART-010/scripts/` (`qb001_icons.py`, `qb001_render.cjs`, `qb001_finish.py`, `qb001_check.py`, `qb001_sheet.py`,
+  `qb001_manifest.py`). No runtime, control, layout, font or panel file touched.
+  - Icons, sha256 first 12: `hand` `b98a6e31d917`, `axe` `e258050c8c21`, `pickaxe` `a1457a9feda2`, `bow` `450432783698`, `torch` `330f1be36a2e`, `rod` `bb7b999622b2`. Editable sources `source/*.svg` (14 to 30 paths each,
+    only the allowed elements) and `source/qb001_fit.json`. `qb001_manifest.json` lists 16 parts and 6 script
+    hashes and fails on a missing, unnamed or duplicate part. Two builds give the same SVG, PNG and JSON bytes.
+  - Results against the declared thresholds: 9 of 9 rules pass. Margins on the longest axis 11 to 19 px; centroids
+    within 9.4 px; weight 0.79 to 1.64 of the median. At 49 px, area filter: owned 120.5 to 178.3, locked 37.7 to
+    58.7, #d4dddac0 72.0 to 108.1, selected 87.8 to 144.8. At 40 and 55 px owned 114.3 to 178.4, locked 36.8 to
+    58.7; without mipmaps every figure is higher. Largest surviving disc 7 (rod) to 27 (hand) texels. Light lead
+    8.2 (hand) to 48.2 (axe). Contour ring median 56.2 to 80.7; darkest visible texel luma 53.9. Bar mock gaps at
+    49 px 34 to 48 px.
+  - Close to a limit, reported: pickaxe and axe centroids 9.2 and 9.4 px high (10); rod narrowest part at 7 texels
+    (7); light lead 8.2 on the hand and 8.8 on the rod (8).
+  - Check tested on 12 damaged copies (margin, centring, black outline, white halo, dim paint, thin stroke, light
+    from the bottom right, no bleed, SVG script, SVG image link, wrong size, heavy hand): each fails, the control
+    passes. The manifest fails on four damaged copies.
+  - Open, from the notes: the slot model's shadow tint, blend space and mipmaps are assumptions; locked tools read
+    as dim shapes at #9bafa897; the rod's line is 1.25 px at 40 px; contours are under 1 px at every game size;
+    the hand has separate fingers where the painting's hand is closer to a mitten; slot five is a torch where the
+    painting has a leaf.
+  - Not tested in Godot or on Windows. Not parity.
 
 **ENV-005 / Fable / REVIEW (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC, delivered about 20:45 UTC; answers `e5d5585`; reviewed at `cc750bb`, kept as the best pine for further study, pine work paused)**
 - Dispatch: Codex at `e5d5585` after the Godot review of PP005 (index item

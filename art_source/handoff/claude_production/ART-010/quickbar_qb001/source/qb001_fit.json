@@ -1,0 +1,63 @@
+{
+ "extent_px": 226.0,
+ "margin_limits_px": [
+  10.0,
+  20.0
+ ],
+ "icons": {
+  "hand": {
+   "scale": 0.959539,
+   "dx": 12.288,
+   "dy": -3.75,
+   "centroid_before_shift": [
+    115.71,
+    136.13
+   ]
+  },
+  "axe": {
+   "scale": 0.960488,
+   "dx": -1.985,
+   "dy": 3.75,
+   "centroid_before_shift": [
+    129.99,
+    114.79
+   ]
+  },
+  "pickaxe": {
+   "scale": 1.103456,
+   "dx": -1.758,
+   "dy": 4.0,
+   "centroid_before_shift": [
+    129.76,
+    114.75
+   ]
+  },
+  "bow": {
+   "scale": 1.198592,
+   "dx": -3.047,
+   "dy": 3.365,
+   "centroid_before_shift": [
+    131.05,
+    124.63
+   ]
+  },
+  "torch": {
+   "scale": 0.861531,
+   "dx": 2.762,
+   "dy": 3.75,
+   "centroid_before_shift": [
+    125.24,
+    123.14
+   ]
+  },
+  "rod": {
+   "scale": 0.98647,
+   "dx": -4.886,
+   "dy": -3.75,
+   "centroid_before_shift": [
+    132.89,
+    133.03
+   ]
+  }
+ }
+}

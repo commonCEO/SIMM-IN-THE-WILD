@@ -1,0 +1,134 @@
+{
+ "packet": "ART-010 QB001 adventure quickbar icons",
+ "parts": [
+  {
+   "path": "QB001_NOTES.md",
+   "role": "notes, provenance and issue list",
+   "bytes": 14952,
+   "sha256": "ff290737e0bc92a8a08f6210d1722a964c07343d19649dfeb969e6e428591af4"
+  },
+  {
+   "path": "check_qb001.json",
+   "role": "measures against the declared thresholds",
+   "bytes": 41418,
+   "sha256": "bb6b9d01baa46a8ae3d7364edbc716d7cf5a77a63f210630e28ed569bbf31eb6"
+  },
+  {
+   "path": "icons/axe.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 14539,
+   "sha256": "e258050c8c211e6874e79eef8a99b8a0cb902cbc482b013d3921bb58c02ecc9f"
+  },
+  {
+   "path": "icons/bow.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 29524,
+   "sha256": "4504327836988fc7986a98a31d1bb823a5714c7d51e7d9b144f1797a0c946b3a"
+  },
+  {
+   "path": "icons/hand.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 21990,
+   "sha256": "b98a6e31d917a76c8c2524232efc903441513945d05040417c43d5d4e673be80"
+  },
+  {
+   "path": "icons/pickaxe.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 19563,
+   "sha256": "a1457a9feda2faa7d097f7594b852c3b664f82e758ba1a3d6fcdf65ab517489e"
+  },
+  {
+   "path": "icons/rod.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 18426,
+   "sha256": "bb7b999622b2e081936a0d4ad5bfa10f1a4406a2de85bacd6fb373fc29a2a228"
+  },
+  {
+   "path": "icons/torch.png",
+   "role": "icon, 256 by 256 sRGB straight alpha RGBA",
+   "bytes": 14930,
+   "sha256": "330f1be36a2e463ca5ab7bd82e50a3c49a9c218f558814ac6b7fd493a3f3ef52"
+  },
+  {
+   "path": "qb001_contact_sheet.png",
+   "role": "contact sheet at 256, 40, 49 and 55 px",
+   "bytes": 925814,
+   "sha256": "61511d35067257ec0d7717e1087fd8e796467190b7eff22aad1d8bccc22db2b2"
+  },
+  {
+   "path": "source/axe.svg",
+   "role": "editable passive vector source",
+   "bytes": 24904,
+   "sha256": "079378b596a0cb5d73802904b6a2dde6b094b9003eb064a4df4b8cee2bf5f577"
+  },
+  {
+   "path": "source/bow.svg",
+   "role": "editable passive vector source",
+   "bytes": 51698,
+   "sha256": "0e35d7b4658a34055d696af77ee66a39f71a29e593a3d1a093480008c548e560"
+  },
+  {
+   "path": "source/hand.svg",
+   "role": "editable passive vector source",
+   "bytes": 46777,
+   "sha256": "03193c19a82fb385e90677103d8947c6def85a26eb51ce6e10cb9cde11fb38f1"
+  },
+  {
+   "path": "source/pickaxe.svg",
+   "role": "editable passive vector source",
+   "bytes": 35663,
+   "sha256": "edb42a455aaa84b070cd5f96f7afac8ddb3fb5a9913e659e24bf9abeba7ac184"
+  },
+  {
+   "path": "source/qb001_fit.json",
+   "role": "scale and offset each source was fitted with",
+   "bytes": 856,
+   "sha256": "552ad911eca66e1ec4d621537d408aef16e9c763a82b7b0fe301432d03e156ca"
+  },
+  {
+   "path": "source/rod.svg",
+   "role": "editable passive vector source",
+   "bytes": 43153,
+   "sha256": "4b026ba08bfd7d4c17cca198d3419aac971cd3fc010b3d6dcbb979f96222d65b"
+  },
+  {
+   "path": "source/torch.svg",
+   "role": "editable passive vector source",
+   "bytes": 17380,
+   "sha256": "a037e8331db08b149008234dda0ac7e716694ba49fcfe58c49725961cf11e099"
+  }
+ ],
+ "scripts": [
+  {
+   "path": "../scripts/qb001_icons.py",
+   "bytes": 27294,
+   "sha256": "056b174494c01702a2059d0582bccb3129f0e8b59702b317c3dd729b86b2feea"
+  },
+  {
+   "path": "../scripts/qb001_render.cjs",
+   "bytes": 1235,
+   "sha256": "7aec00eb0eb0a064b5b24c50b4b900c5c9cd33e29f4d64b226800051ff431e2f"
+  },
+  {
+   "path": "../scripts/qb001_finish.py",
+   "bytes": 2913,
+   "sha256": "9eef8778033c6dbc61657763d56be82bede07c906cbd85baed218c7e4721b0aa"
+  },
+  {
+   "path": "../scripts/qb001_check.py",
+   "bytes": 17352,
+   "sha256": "bdc23ee9e1e48d367356a23740a90d94d70704e8be16a322788e4d3b33f47c79"
+  },
+  {
+   "path": "../scripts/qb001_sheet.py",
+   "bytes": 5348,
+   "sha256": "e8db3ace87958f9307c4980f90d4fccfe8c3ae5f57aa47164ad21b7a440518ec"
+  },
+  {
+   "path": "../scripts/qb001_manifest.py",
+   "bytes": 3409,
+   "sha256": "1ff5ff97d589f105274a82a1127e7267e0ccd27c0ef25036e35d4e25408987d6"
+  }
+ ],
+ "check_result": "PASS"
+}
