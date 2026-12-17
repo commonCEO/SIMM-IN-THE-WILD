@@ -1,0 +1,3544 @@
+{
+ "version": "PP006",
+ "seed": 1,
+ "silhouette_only": false,
+ "triangles": 79788,
+ "trunk_tris": 1064,
+ "crown_tris": 78724,
+ "fan_tris": 72744,
+ "liner_tris": 2520,
+ "sleeve_tris": 360,
+ "bounds_min_m": [
+  -0.945,
+  -0.939,
+  -0.048
+ ],
+ "bounds_max_m": [
+  0.965,
+  1.12,
+  2.952
+ ],
+ "size_m": [
+  1.91,
+  2.058,
+  3.0
+ ],
+ "crown_size_m": [
+  1.91,
+  2.058,
+  1.82
+ ],
+ "crown_lowest_m": 1.132,
+ "fans": [
+  {
+   "tier": "t1",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 62.8,
+      "radius_m": 0.0664,
+      "free_length_m": 0.081,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0932,
+      "lifted_m": 0.0
+     },
+     {
+      "rim_deg": 40.5,
+      "radius_m": 0.066,
+      "free_length_m": 0.0915,
+      "turn": 0.35,
+      "pp005_free_length_m": 0.0931,
+      "lifted_m": 0.0208
+     },
+     {
+      "rim_deg": 1.7,
+      "radius_m": 0.0649,
+      "free_length_m": 0.093,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.093,
+      "lifted_m": 0.132
+     },
+     {
+      "rim_deg": -39.1,
+      "radius_m": 0.0659,
+      "free_length_m": 0.1157,
+      "turn": 0.15,
+      "pp005_free_length_m": 0.0844,
+      "lifted_m": 0.0462
+     },
+     {
+      "rim_deg": -60.4,
+      "radius_m": 0.068,
+      "free_length_m": 0.129,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.091,
+      "lifted_m": 0.0
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 239.4,
+   "attach_m": 1.532,
+   "reach_m": 1.089,
+   "tip_height_m": 1.235,
+   "length_m": 1.152,
+   "half_width_m": 0.168,
+   "lobes": 5,
+   "lobe_radius_m": 0.066,
+   "triangles": 1524,
+   "tips": 5,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.853,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 55.6,
+      "radius_m": 0.0681,
+      "free_length_m": 0.0797,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0915
+     },
+     {
+      "rim_deg": 28.3,
+      "radius_m": 0.07,
+      "free_length_m": 0.1005,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.0935
+     },
+     {
+      "rim_deg": -22.9,
+      "radius_m": 0.076,
+      "free_length_m": 0.0948,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0957
+     },
+     {
+      "rim_deg": -58.8,
+      "radius_m": 0.0678,
+      "free_length_m": 0.1319,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0862
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 251.1,
+   "attach_m": 1.512,
+   "reach_m": 0.972,
+   "tip_height_m": 1.338,
+   "length_m": 0.982,
+   "half_width_m": 0.149,
+   "lobes": 4,
+   "lobe_radius_m": 0.07,
+   "triangles": 1236,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.901,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 60.5,
+      "radius_m": 0.0758,
+      "free_length_m": 0.0915,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0936,
+      "lifted_m": 0.0
+     },
+     {
+      "rim_deg": 30.6,
+      "radius_m": 0.0734,
+      "free_length_m": 0.1029,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.1009,
+      "lifted_m": 0.0643
+     },
+     {
+      "rim_deg": -24.2,
+      "radius_m": 0.0738,
+      "free_length_m": 0.0909,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0919,
+      "lifted_m": 0.0741
+     },
+     {
+      "rim_deg": -56.7,
+      "radius_m": 0.0725,
+      "free_length_m": 0.1341,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.1004,
+      "lifted_m": 0.0
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 228.0,
+   "attach_m": 1.512,
+   "reach_m": 1.009,
+   "tip_height_m": 1.296,
+   "length_m": 1.039,
+   "half_width_m": 0.144,
+   "lobes": 4,
+   "lobe_radius_m": 0.074,
+   "triangles": 1292,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -57.4,
+      "radius_m": 0.0793,
+      "free_length_m": 0.0931,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.1128
+     },
+     {
+      "rim_deg": -31.0,
+      "radius_m": 0.0713,
+      "free_length_m": 0.0993,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.0974
+     },
+     {
+      "rim_deg": 27.6,
+      "radius_m": 0.0724,
+      "free_length_m": 0.0872,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0881
+     },
+     {
+      "rim_deg": 57.2,
+      "radius_m": 0.0748,
+      "free_length_m": 0.1404,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0943
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 285.4,
+   "attach_m": 1.521,
+   "reach_m": 0.992,
+   "tip_height_m": 1.298,
+   "length_m": 1.011,
+   "half_width_m": 0.158,
+   "lobes": 4,
+   "lobe_radius_m": 0.074,
+   "triangles": 1320,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.856,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -53.5,
+      "radius_m": 0.0805,
+      "free_length_m": 0.0978,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0981,
+      "lifted_m": 0.0
+     },
+     {
+      "rim_deg": 9.6,
+      "radius_m": 0.0759,
+      "free_length_m": 0.0918,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.092,
+      "lifted_m": 0.0755
+     },
+     {
+      "rim_deg": 55.3,
+      "radius_m": 0.0789,
+      "free_length_m": 0.149,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.1125,
+      "lifted_m": 0.0
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 297.2,
+   "attach_m": 1.501,
+   "reach_m": 0.877,
+   "tip_height_m": 1.366,
+   "length_m": 0.865,
+   "half_width_m": 0.143,
+   "lobes": 3,
+   "lobe_radius_m": 0.078,
+   "triangles": 1096,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0064,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.893,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -60.1,
+      "radius_m": 0.0661,
+      "free_length_m": 0.0797,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0795
+     },
+     {
+      "rim_deg": -30.2,
+      "radius_m": 0.069,
+      "free_length_m": 0.1,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.0907
+     },
+     {
+      "rim_deg": 23.5,
+      "radius_m": 0.0681,
+      "free_length_m": 0.0895,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0905
+     },
+     {
+      "rim_deg": 59.5,
+      "radius_m": 0.0678,
+      "free_length_m": 0.1299,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0862
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 274.8,
+   "attach_m": 1.501,
+   "reach_m": 0.905,
+   "tip_height_m": 1.342,
+   "length_m": 0.902,
+   "half_width_m": 0.14,
+   "lobes": 4,
+   "lobe_radius_m": 0.068,
+   "triangles": 1084,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0183,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 2,
+   "lifted": true,
+   "hooked": true,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 333.9,
+   "attach_m": 1.462,
+   "reach_m": 1.082,
+   "tip_height_m": 1.467,
+   "length_m": 1.073,
+   "half_width_m": 0.157,
+   "lobes": 4,
+   "lobe_radius_m": 0.071,
+   "triangles": 1304,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0216,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 2,
+   "lifted": true,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.853,
+   "fingers": true,
+   "azimuth_deg": 322.6,
+   "attach_m": 1.442,
+   "reach_m": 0.954,
+   "tip_height_m": 1.363,
+   "length_m": 0.916,
+   "half_width_m": 0.143,
+   "lobes": 4,
+   "lobe_radius_m": 0.068,
+   "triangles": 1084,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0043,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 2,
+   "lifted": true,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.893,
+   "fingers": true,
+   "azimuth_deg": 344.5,
+   "attach_m": 1.442,
+   "reach_m": 0.995,
+   "tip_height_m": 1.374,
+   "length_m": 0.959,
+   "half_width_m": 0.141,
+   "lobes": 4,
+   "lobe_radius_m": 0.07,
+   "triangles": 1160,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "swing": {
+    "deg": -9.0,
+    "from_radius_m": 0.84,
+    "whole_from_radius_m": 0.9
+   },
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 18.2,
+   "attach_m": 1.56,
+   "reach_m": 0.925,
+   "tip_height_m": 1.33,
+   "length_m": 0.955,
+   "half_width_m": 0.344,
+   "lobes": 5,
+   "lobe_radius_m": 0.074,
+   "triangles": 1896,
+   "tips": 5,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0189,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 4,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 58.8,
+   "attach_m": 1.476,
+   "reach_m": 1.103,
+   "tip_height_m": 1.187,
+   "length_m": 1.157,
+   "half_width_m": 0.342,
+   "lobes": 9,
+   "lobe_radius_m": 0.068,
+   "triangles": 1028,
+   "raised_to_keep_pp005_clearance_m": 0.0021,
+   "raised_to_pp005_lowest_m": 0.0002
+  },
+  {
+   "tier": "t1",
+   "bough": 5,
+   "lifted": true,
+   "hooked": false,
+   "swing": {
+    "deg": -7.0,
+    "from_radius_m": 0.84,
+    "whole_from_radius_m": 0.92,
+    "held_beyond_radius_m": 0.885,
+    "held_at_or_above_azimuth_deg": 93.5,
+    "held_within_plus_y_m": 1.12
+   },
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 102.7,
+   "attach_m": 1.432,
+   "reach_m": 1.082,
+   "tip_height_m": 1.29,
+   "length_m": 1.059,
+   "half_width_m": 0.308,
+   "lobes": 10,
+   "lobe_radius_m": 0.057,
+   "triangles": 1048,
+   "raised_to_keep_pp005_clearance_m": 0.0131,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 6,
+   "lifted": false,
+   "hooked": true,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 154.2,
+   "attach_m": 1.449,
+   "reach_m": 1.062,
+   "tip_height_m": 1.37,
+   "length_m": 1.054,
+   "half_width_m": 0.152,
+   "lobes": 4,
+   "lobe_radius_m": 0.075,
+   "triangles": 1336,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0011,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 6,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.827,
+   "fingers": true,
+   "azimuth_deg": 165.8,
+   "attach_m": 1.429,
+   "reach_m": 0.892,
+   "tip_height_m": 1.31,
+   "length_m": 0.871,
+   "half_width_m": 0.147,
+   "lobes": 4,
+   "lobe_radius_m": 0.065,
+   "triangles": 1040,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0052,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 6,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.91,
+   "fingers": true,
+   "azimuth_deg": 143.8,
+   "attach_m": 1.429,
+   "reach_m": 0.979,
+   "tip_height_m": 1.307,
+   "length_m": 0.96,
+   "half_width_m": 0.13,
+   "lobes": 4,
+   "lobe_radius_m": 0.071,
+   "triangles": 1120,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0093,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 7,
+   "lifted": false,
+   "hooked": true,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 204.0,
+   "attach_m": 1.509,
+   "reach_m": 0.951,
+   "tip_height_m": 1.483,
+   "length_m": 0.939,
+   "half_width_m": 0.155,
+   "lobes": 4,
+   "lobe_radius_m": 0.068,
+   "triangles": 1164,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 7,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.802,
+   "fingers": true,
+   "azimuth_deg": 217.4,
+   "attach_m": 1.489,
+   "reach_m": 0.786,
+   "tip_height_m": 1.407,
+   "length_m": 0.753,
+   "half_width_m": 0.139,
+   "lobes": 3,
+   "lobe_radius_m": 0.073,
+   "triangles": 892,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t1",
+   "bough": 7,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.912,
+   "fingers": true,
+   "azimuth_deg": 191.6,
+   "attach_m": 1.489,
+   "reach_m": 0.887,
+   "tip_height_m": 1.411,
+   "length_m": 0.856,
+   "half_width_m": 0.132,
+   "lobes": 3,
+   "lobe_radius_m": 0.078,
+   "triangles": 1028,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -54.9,
+      "radius_m": 0.0695,
+      "free_length_m": 0.0852,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0923
+     },
+     {
+      "rim_deg": -26.4,
+      "radius_m": 0.0749,
+      "free_length_m": 0.0945,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.0963
+     },
+     {
+      "rim_deg": 27.1,
+      "radius_m": 0.0712,
+      "free_length_m": 0.098,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0934
+     },
+     {
+      "rim_deg": 59.6,
+      "radius_m": 0.0678,
+      "free_length_m": 0.1258,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0828
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 270.5,
+   "attach_m": 1.895,
+   "reach_m": 0.909,
+   "tip_height_m": 1.462,
+   "length_m": 0.97,
+   "half_width_m": 0.151,
+   "lobes": 4,
+   "lobe_radius_m": 0.071,
+   "triangles": 1200,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.853,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -50.2,
+      "radius_m": 0.0725,
+      "free_length_m": 0.0856,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0928
+     },
+     {
+      "rim_deg": -9.9,
+      "radius_m": 0.0747,
+      "free_length_m": 0.1009,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.1013
+     },
+     {
+      "rim_deg": 52.1,
+      "radius_m": 0.0748,
+      "free_length_m": 0.1403,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.1042
+     }
+    ],
+    "notches": 2
+   },
+   "azimuth_deg": 285.1,
+   "attach_m": 1.865,
+   "reach_m": 0.778,
+   "tip_height_m": 1.487,
+   "length_m": 0.828,
+   "half_width_m": 0.138,
+   "lobes": 3,
+   "lobe_radius_m": 0.074,
+   "triangles": 964,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.926,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 56.6,
+      "radius_m": 0.0626,
+      "free_length_m": 0.0742,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0825
+     },
+     {
+      "rim_deg": 27.4,
+      "radius_m": 0.0695,
+      "free_length_m": 0.0899,
+      "turn": 0.317,
+      "pp005_free_length_m": 0.0919
+     },
+     {
+      "rim_deg": -28.6,
+      "radius_m": 0.0661,
+      "free_length_m": 0.0951,
+      "turn": 0.183,
+      "pp005_free_length_m": 0.0931
+     },
+     {
+      "rim_deg": -57.4,
+      "radius_m": 0.0644,
+      "free_length_m": 0.1224,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0924
+     }
+    ],
+    "notches": 3
+   },
+   "azimuth_deg": 257.7,
+   "attach_m": 1.875,
+   "reach_m": 0.841,
+   "tip_height_m": 1.466,
+   "length_m": 0.898,
+   "half_width_m": 0.132,
+   "lobes": 4,
+   "lobe_radius_m": 0.066,
+   "triangles": 972,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 319.0,
+   "attach_m": 2.061,
+   "reach_m": 0.777,
+   "tip_height_m": 1.613,
+   "length_m": 0.87,
+   "half_width_m": 0.166,
+   "lobes": 4,
+   "lobe_radius_m": 0.069,
+   "triangles": 1164,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.841,
+   "fingers": true,
+   "azimuth_deg": 301.3,
+   "attach_m": 2.031,
+   "reach_m": 0.656,
+   "tip_height_m": 1.649,
+   "length_m": 0.731,
+   "half_width_m": 0.159,
+   "lobes": 3,
+   "lobe_radius_m": 0.074,
+   "triangles": 968,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.935,
+   "fingers": true,
+   "azimuth_deg": 333.6,
+   "attach_m": 2.041,
+   "reach_m": 0.726,
+   "tip_height_m": 1.616,
+   "length_m": 0.813,
+   "half_width_m": 0.15,
+   "lobes": 3,
+   "lobe_radius_m": 0.076,
+   "triangles": 1032,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 2,
+   "lifted": false,
+   "hooked": true,
+   "swing": {
+    "deg": -10.0,
+    "from_radius_m": 0.62,
+    "whole_from_radius_m": 0.8
+   },
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 16.5,
+   "attach_m": 1.984,
+   "reach_m": 0.906,
+   "tip_height_m": 1.637,
+   "length_m": 1.003,
+   "half_width_m": 0.31,
+   "lobes": 5,
+   "lobe_radius_m": 0.074,
+   "triangles": 2172,
+   "tips": 5,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 72.8,
+   "attach_m": 2.152,
+   "reach_m": 0.826,
+   "tip_height_m": 1.679,
+   "length_m": 0.926,
+   "half_width_m": 0.323,
+   "lobes": 8,
+   "lobe_radius_m": 0.067,
+   "triangles": 888,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 4,
+   "lifted": true,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 115.7,
+   "attach_m": 1.898,
+   "reach_m": 0.924,
+   "tip_height_m": 1.61,
+   "length_m": 0.924,
+   "half_width_m": 0.298,
+   "lobes": 9,
+   "lobe_radius_m": 0.056,
+   "triangles": 932,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 5,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 169.2,
+   "attach_m": 1.998,
+   "reach_m": 0.778,
+   "tip_height_m": 1.626,
+   "length_m": 0.823,
+   "half_width_m": 0.274,
+   "lobes": 4,
+   "lobe_radius_m": 0.073,
+   "triangles": 2036,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 6,
+   "lifted": false,
+   "hooked": true,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 220.9,
+   "attach_m": 1.96,
+   "reach_m": 0.95,
+   "tip_height_m": 1.641,
+   "length_m": 1.036,
+   "half_width_m": 0.161,
+   "lobes": 4,
+   "lobe_radius_m": 0.075,
+   "triangles": 1372,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 6,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.839,
+   "fingers": true,
+   "azimuth_deg": 236.1,
+   "attach_m": 1.93,
+   "reach_m": 0.81,
+   "tip_height_m": 1.534,
+   "length_m": 0.87,
+   "half_width_m": 0.145,
+   "lobes": 4,
+   "lobe_radius_m": 0.065,
+   "triangles": 1036,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t2",
+   "bough": 6,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.885,
+   "fingers": true,
+   "azimuth_deg": 208.6,
+   "attach_m": 1.94,
+   "reach_m": 0.856,
+   "tip_height_m": 1.55,
+   "length_m": 0.917,
+   "half_width_m": 0.141,
+   "lobes": 4,
+   "lobe_radius_m": 0.068,
+   "triangles": 1116,
+   "tips": 4,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 56.8,
+      "radius_m": 0.0773,
+      "free_length_m": 0.0903,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.1039
+     },
+     {
+      "rim_deg": 6.8,
+      "radius_m": 0.0702,
+      "free_length_m": 0.0984,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.0985
+     },
+     {
+      "rim_deg": -52.5,
+      "radius_m": 0.0706,
+      "free_length_m": 0.133,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0967
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 263.1,
+   "attach_m": 2.28,
+   "reach_m": 0.679,
+   "tip_height_m": 1.888,
+   "length_m": 0.751,
+   "half_width_m": 0.146,
+   "lobes": 3,
+   "lobe_radius_m": 0.073,
+   "triangles": 944,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.81,
+   "fingers": true,
+   "sweep": {
+    "side": "-Y",
+    "tips": [
+     {
+      "rim_deg": 53.7,
+      "radius_m": 0.069,
+      "free_length_m": 0.0817,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0988,
+      "lifted_m": 0.0
+     },
+     {
+      "rim_deg": 5.0,
+      "radius_m": 0.068,
+      "free_length_m": 0.0819,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.082,
+      "lifted_m": 0.0547
+     },
+     {
+      "rim_deg": -55.2,
+      "radius_m": 0.069,
+      "free_length_m": 0.1275,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0947,
+      "lifted_m": 0.0
+     }
+    ],
+    "notches": 2
+   },
+   "azimuth_deg": 243.7,
+   "attach_m": 2.25,
+   "reach_m": 0.556,
+   "tip_height_m": 1.928,
+   "length_m": 0.609,
+   "half_width_m": 0.134,
+   "lobes": 3,
+   "lobe_radius_m": 0.069,
+   "triangles": 720,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.89,
+   "fingers": true,
+   "sweep": {
+    "side": "+Y",
+    "tips": [
+     {
+      "rim_deg": -49.6,
+      "radius_m": 0.0665,
+      "free_length_m": 0.0801,
+      "turn": 0.45,
+      "pp005_free_length_m": 0.0839
+     },
+     {
+      "rim_deg": -6.0,
+      "radius_m": 0.0711,
+      "free_length_m": 0.0889,
+      "turn": 0.25,
+      "pp005_free_length_m": 0.089
+     },
+     {
+      "rim_deg": 55.0,
+      "radius_m": 0.0716,
+      "free_length_m": 0.1363,
+      "turn": 0.05,
+      "pp005_free_length_m": 0.0882
+     }
+    ],
+    "notches": 0
+   },
+   "azimuth_deg": 279.9,
+   "attach_m": 2.26,
+   "reach_m": 0.604,
+   "tip_height_m": 1.903,
+   "length_m": 0.668,
+   "half_width_m": 0.127,
+   "lobes": 3,
+   "lobe_radius_m": 0.07,
+   "triangles": 776,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 1,
+   "lifted": false,
+   "hooked": true,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 326.2,
+   "attach_m": 2.251,
+   "reach_m": 0.605,
+   "tip_height_m": 2.041,
+   "length_m": 0.635,
+   "half_width_m": 0.135,
+   "lobes": 3,
+   "lobe_radius_m": 0.069,
+   "triangles": 768,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.816,
+   "fingers": true,
+   "azimuth_deg": 306.8,
+   "attach_m": 2.221,
+   "reach_m": 0.501,
+   "tip_height_m": 1.971,
+   "length_m": 0.519,
+   "half_width_m": 0.114,
+   "lobes": 3,
+   "lobe_radius_m": 0.057,
+   "triangles": 520,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.899,
+   "fingers": true,
+   "azimuth_deg": 340.9,
+   "attach_m": 2.231,
+   "reach_m": 0.553,
+   "tip_height_m": 1.984,
+   "length_m": 0.571,
+   "half_width_m": 0.112,
+   "lobes": 3,
+   "lobe_radius_m": 0.058,
+   "triangles": 568,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 7.9,
+   "attach_m": 2.227,
+   "reach_m": 0.635,
+   "tip_height_m": 1.875,
+   "length_m": 0.688,
+   "half_width_m": 0.276,
+   "lobes": 4,
+   "lobe_radius_m": 0.072,
+   "triangles": 1768,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 83.0,
+   "attach_m": 2.226,
+   "reach_m": 0.617,
+   "tip_height_m": 1.946,
+   "length_m": 0.633,
+   "half_width_m": 0.278,
+   "lobes": 8,
+   "lobe_radius_m": 0.05,
+   "triangles": 712,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 4,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 148.2,
+   "attach_m": 2.234,
+   "reach_m": 0.671,
+   "tip_height_m": 1.87,
+   "length_m": 0.726,
+   "half_width_m": 0.242,
+   "lobes": 8,
+   "lobe_radius_m": 0.052,
+   "triangles": 936,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 5,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 198.3,
+   "attach_m": 2.27,
+   "reach_m": 0.605,
+   "tip_height_m": 1.982,
+   "length_m": 0.626,
+   "half_width_m": 0.137,
+   "lobes": 3,
+   "lobe_radius_m": 0.066,
+   "triangles": 740,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 5,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.848,
+   "fingers": true,
+   "azimuth_deg": 180.5,
+   "attach_m": 2.24,
+   "reach_m": 0.518,
+   "tip_height_m": 1.99,
+   "length_m": 0.531,
+   "half_width_m": 0.128,
+   "lobes": 3,
+   "lobe_radius_m": 0.06,
+   "triangles": 624,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "bough": 5,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 2,
+   "share_of_bough_length": 0.893,
+   "fingers": true,
+   "azimuth_deg": 214.6,
+   "attach_m": 2.25,
+   "reach_m": 0.542,
+   "tip_height_m": 1.987,
+   "length_m": 0.559,
+   "half_width_m": 0.119,
+   "lobes": 3,
+   "lobe_radius_m": 0.06,
+   "triangles": 588,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 280.2,
+   "attach_m": 2.481,
+   "reach_m": 0.474,
+   "tip_height_m": 2.181,
+   "length_m": 0.524,
+   "half_width_m": 0.131,
+   "lobes": 3,
+   "lobe_radius_m": 0.06,
+   "triangles": 628,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.82,
+   "fingers": true,
+   "azimuth_deg": 304.9,
+   "attach_m": 2.456,
+   "reach_m": 0.397,
+   "tip_height_m": 2.21,
+   "length_m": 0.43,
+   "half_width_m": 0.111,
+   "lobes": 3,
+   "lobe_radius_m": 0.049,
+   "triangles": 424,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 357.5,
+   "attach_m": 2.504,
+   "reach_m": 0.427,
+   "tip_height_m": 2.24,
+   "length_m": 0.463,
+   "half_width_m": 0.217,
+   "lobes": 3,
+   "lobe_radius_m": 0.071,
+   "triangles": 1648,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 81.3,
+   "attach_m": 2.429,
+   "reach_m": 0.48,
+   "tip_height_m": 2.169,
+   "length_m": 0.503,
+   "half_width_m": 0.237,
+   "lobes": 7,
+   "lobe_radius_m": 0.045,
+   "triangles": 684,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 154.7,
+   "attach_m": 2.476,
+   "reach_m": 0.426,
+   "tip_height_m": 2.248,
+   "length_m": 0.44,
+   "half_width_m": 0.225,
+   "lobes": 3,
+   "lobe_radius_m": 0.071,
+   "triangles": 1556,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 4,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 0,
+   "share_of_bough_length": 1.0,
+   "fingers": true,
+   "azimuth_deg": 202.0,
+   "attach_m": 2.436,
+   "reach_m": 0.482,
+   "tip_height_m": 2.165,
+   "length_m": 0.513,
+   "half_width_m": 0.137,
+   "lobes": 3,
+   "lobe_radius_m": 0.061,
+   "triangles": 636,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "bough": 4,
+   "lifted": false,
+   "hooked": false,
+   "kind": "spray fan",
+   "fan_of_bough": 1,
+   "share_of_bough_length": 0.834,
+   "fingers": true,
+   "azimuth_deg": 225.8,
+   "attach_m": 2.411,
+   "reach_m": 0.407,
+   "tip_height_m": 2.179,
+   "length_m": 0.428,
+   "half_width_m": 0.12,
+   "lobes": 3,
+   "lobe_radius_m": 0.049,
+   "triangles": 452,
+   "tips": 3,
+   "hero": true,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 245.9,
+   "attach_m": 2.565,
+   "reach_m": 0.335,
+   "tip_height_m": 2.382,
+   "length_m": 0.335,
+   "half_width_m": 0.175,
+   "lobes": 3,
+   "lobe_radius_m": 0.056,
+   "triangles": 1340,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 335.7,
+   "attach_m": 2.567,
+   "reach_m": 0.297,
+   "tip_height_m": 2.414,
+   "length_m": 0.285,
+   "half_width_m": 0.156,
+   "lobes": 3,
+   "lobe_radius_m": 0.051,
+   "triangles": 1048,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 33.0,
+   "attach_m": 2.62,
+   "reach_m": 0.326,
+   "tip_height_m": 2.412,
+   "length_m": 0.344,
+   "half_width_m": 0.172,
+   "lobes": 5,
+   "lobe_radius_m": 0.043,
+   "triangles": 560,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 107.9,
+   "attach_m": 2.558,
+   "reach_m": 0.273,
+   "tip_height_m": 2.415,
+   "length_m": 0.26,
+   "half_width_m": 0.153,
+   "lobes": 7,
+   "lobe_radius_m": 0.027,
+   "triangles": 388,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "bough": 4,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": true,
+   "azimuth_deg": 177.1,
+   "attach_m": 2.579,
+   "reach_m": 0.307,
+   "tip_height_m": 2.376,
+   "length_m": 0.327,
+   "half_width_m": 0.175,
+   "lobes": 3,
+   "lobe_radius_m": 0.055,
+   "triangles": 1304,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t6",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 288.8,
+   "attach_m": 2.683,
+   "reach_m": 0.196,
+   "tip_height_m": 2.569,
+   "length_m": 0.18,
+   "half_width_m": 0.103,
+   "lobes": 5,
+   "lobe_radius_m": 0.025,
+   "triangles": 496,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t6",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 8.1,
+   "attach_m": 2.681,
+   "reach_m": 0.179,
+   "tip_height_m": 2.573,
+   "length_m": 0.163,
+   "half_width_m": 0.111,
+   "lobes": 5,
+   "lobe_radius_m": 0.025,
+   "triangles": 512,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t6",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 99.5,
+   "attach_m": 2.678,
+   "reach_m": 0.205,
+   "tip_height_m": 2.557,
+   "length_m": 0.191,
+   "half_width_m": 0.105,
+   "lobes": 5,
+   "lobe_radius_m": 0.025,
+   "triangles": 204,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "t6",
+   "bough": 3,
+   "lifted": false,
+   "hooked": false,
+   "kind": "palm",
+   "fingers": false,
+   "azimuth_deg": 202.2,
+   "attach_m": 2.712,
+   "reach_m": 0.183,
+   "tip_height_m": 2.607,
+   "length_m": 0.164,
+   "half_width_m": 0.119,
+   "lobes": 5,
+   "lobe_radius_m": 0.026,
+   "triangles": 528,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h23",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 227.1,
+   "attach_m": 2.104,
+   "reach_m": 0.663,
+   "tip_height_m": 1.728,
+   "length_m": 0.725,
+   "half_width_m": 0.209,
+   "lobes": 4,
+   "lobe_radius_m": 0.066,
+   "triangles": 2148,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h23",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 297.2,
+   "attach_m": 2.113,
+   "reach_m": 0.681,
+   "tip_height_m": 1.761,
+   "length_m": 0.727,
+   "half_width_m": 0.19,
+   "lobes": 3,
+   "lobe_radius_m": 0.073,
+   "triangles": 1956,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h23",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 356.3,
+   "attach_m": 2.14,
+   "reach_m": 0.721,
+   "tip_height_m": 1.735,
+   "length_m": 0.793,
+   "half_width_m": 0.19,
+   "lobes": 4,
+   "lobe_radius_m": 0.066,
+   "triangles": 2168,
+   "tips": 4,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h34",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 255.1,
+   "attach_m": 2.431,
+   "reach_m": 0.535,
+   "tip_height_m": 2.084,
+   "length_m": 0.603,
+   "half_width_m": 0.178,
+   "lobes": 3,
+   "lobe_radius_m": 0.071,
+   "triangles": 1596,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h34",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 325.2,
+   "attach_m": 2.308,
+   "reach_m": 0.493,
+   "tip_height_m": 2.041,
+   "length_m": 0.519,
+   "half_width_m": 0.166,
+   "lobes": 3,
+   "lobe_radius_m": 0.066,
+   "triangles": 1360,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h34",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 118.8,
+   "attach_m": 2.368,
+   "reach_m": 0.504,
+   "tip_height_m": 2.075,
+   "length_m": 0.543,
+   "half_width_m": 0.179,
+   "lobes": 3,
+   "lobe_radius_m": 0.067,
+   "triangles": 1500,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h45",
+   "bough": 0,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 206.3,
+   "attach_m": 2.55,
+   "reach_m": 0.373,
+   "tip_height_m": 2.294,
+   "length_m": 0.414,
+   "half_width_m": 0.136,
+   "lobes": 3,
+   "lobe_radius_m": 0.052,
+   "triangles": 884,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h45",
+   "bough": 1,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 293.5,
+   "attach_m": 2.501,
+   "reach_m": 0.361,
+   "tip_height_m": 2.29,
+   "length_m": 0.374,
+   "half_width_m": 0.122,
+   "lobes": 3,
+   "lobe_radius_m": 0.048,
+   "triangles": 736,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  },
+  {
+   "tier": "h45",
+   "bough": 2,
+   "lifted": false,
+   "hooked": false,
+   "kind": "half tier",
+   "fingers": true,
+   "azimuth_deg": 14.4,
+   "attach_m": 2.504,
+   "reach_m": 0.376,
+   "tip_height_m": 2.293,
+   "length_m": 0.385,
+   "half_width_m": 0.135,
+   "lobes": 3,
+   "lobe_radius_m": 0.051,
+   "triangles": 820,
+   "tips": 3,
+   "hero": false,
+   "raised_to_keep_pp005_clearance_m": 0.0,
+   "raised_to_pp005_lowest_m": 0.0
+  }
+ ],
+ "fan_count": 68,
+ "lobes": 283,
+ "boughs": 35,
+ "palms": 22,
+ "spray_fans": 37,
+ "half_tier_fans": 9,
+ "fingered_fans": 55,
+ "tips": {
+  "beta": 70.0,
+  "palm": 0.81,
+  "palm_palms": 0.81,
+  "gap": 0.15,
+  "length": [
+   0.2,
+   0.45
+  ],
+  "rmax": 0.075,
+  "fill": 1.0,
+  "taper": 0.0,
+  "turn": 0.45,
+  "rib": 0.22,
+  "droop": [
+   0.004,
+   0.01
+  ],
+  "count": [
+   3,
+   5
+  ],
+  "light_from_share": 0.55,
+  "grid_share_on_spray_fans": 0.9,
+  "fans": 55,
+  "total": 192
+ },
+ "swing": [
+  {
+   "tier": "t1",
+   "bough": 3,
+   "deg": -9.0,
+   "from_radius_m": 0.84,
+   "whole_from_radius_m": 0.9
+  },
+  {
+   "tier": "t2",
+   "bough": 2,
+   "deg": -10.0,
+   "from_radius_m": 0.62,
+   "whole_from_radius_m": 0.8
+  },
+  {
+   "tier": "t1",
+   "bough": 5,
+   "deg": -7.0,
+   "from_radius_m": 0.84,
+   "whole_from_radius_m": 0.92,
+   "held_beyond_radius_m": 0.885,
+   "held_at_or_above_azimuth_deg": 93.5,
+   "held_within_plus_y_m": 1.12
+  }
+ ],
+ "sweep": {
+  "free": [
+   1.2,
+   1.9
+  ],
+  "turn": [
+   0.45,
+   0.05
+  ],
+  "xclamp": 1,
+  "notch": 0.015,
+  "notch_r": 0.024,
+  "notch_skip": 11.0,
+  "notch_tiers": [
+   "t2",
+   "t3"
+  ],
+  "level": 1.0,
+  "level_skip": 20.0,
+  "flat": 1,
+  "boughs": [
+   [
+    "t1",
+    0
+   ],
+   [
+    "t1",
+    1
+   ],
+   [
+    "t2",
+    0
+   ],
+   [
+    "t3",
+    0
+   ]
+  ],
+  "side_dead_deg": 3.0,
+  "fans": 12
+ },
+ "hero": {
+  "tiers": [
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "azimuth_deg": [
+   150.0,
+   300.0
+  ],
+  "fans": [
+   {
+    "tier": "t1",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 239.4,
+    "tips": 5
+   },
+   {
+    "tier": "t1",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 251.1,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 228.0,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 1,
+    "kind": "spray fan",
+    "azimuth_deg": 285.4,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 1,
+    "kind": "spray fan",
+    "azimuth_deg": 297.2,
+    "tips": 3
+   },
+   {
+    "tier": "t1",
+    "bough": 1,
+    "kind": "spray fan",
+    "azimuth_deg": 274.8,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 6,
+    "kind": "spray fan",
+    "azimuth_deg": 154.2,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 6,
+    "kind": "spray fan",
+    "azimuth_deg": 165.8,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 7,
+    "kind": "spray fan",
+    "azimuth_deg": 204.0,
+    "tips": 4
+   },
+   {
+    "tier": "t1",
+    "bough": 7,
+    "kind": "spray fan",
+    "azimuth_deg": 217.4,
+    "tips": 3
+   },
+   {
+    "tier": "t1",
+    "bough": 7,
+    "kind": "spray fan",
+    "azimuth_deg": 191.6,
+    "tips": 3
+   },
+   {
+    "tier": "t2",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 270.5,
+    "tips": 4
+   },
+   {
+    "tier": "t2",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 285.1,
+    "tips": 3
+   },
+   {
+    "tier": "t2",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 257.7,
+    "tips": 4
+   },
+   {
+    "tier": "t2",
+    "bough": 5,
+    "kind": "palm",
+    "azimuth_deg": 169.2,
+    "tips": 4
+   },
+   {
+    "tier": "t2",
+    "bough": 6,
+    "kind": "spray fan",
+    "azimuth_deg": 220.9,
+    "tips": 4
+   },
+   {
+    "tier": "t2",
+    "bough": 6,
+    "kind": "spray fan",
+    "azimuth_deg": 236.1,
+    "tips": 4
+   },
+   {
+    "tier": "t2",
+    "bough": 6,
+    "kind": "spray fan",
+    "azimuth_deg": 208.6,
+    "tips": 4
+   },
+   {
+    "tier": "t3",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 263.1,
+    "tips": 3
+   },
+   {
+    "tier": "t3",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 243.7,
+    "tips": 3
+   },
+   {
+    "tier": "t3",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 279.9,
+    "tips": 3
+   },
+   {
+    "tier": "t3",
+    "bough": 5,
+    "kind": "spray fan",
+    "azimuth_deg": 198.3,
+    "tips": 3
+   },
+   {
+    "tier": "t3",
+    "bough": 5,
+    "kind": "spray fan",
+    "azimuth_deg": 180.5,
+    "tips": 3
+   },
+   {
+    "tier": "t3",
+    "bough": 5,
+    "kind": "spray fan",
+    "azimuth_deg": 214.6,
+    "tips": 3
+   },
+   {
+    "tier": "t4",
+    "bough": 0,
+    "kind": "spray fan",
+    "azimuth_deg": 280.2,
+    "tips": 3
+   },
+   {
+    "tier": "t4",
+    "bough": 3,
+    "kind": "palm",
+    "azimuth_deg": 154.7,
+    "tips": 3
+   },
+   {
+    "tier": "t4",
+    "bough": 4,
+    "kind": "spray fan",
+    "azimuth_deg": 202.0,
+    "tips": 3
+   },
+   {
+    "tier": "t4",
+    "bough": 4,
+    "kind": "spray fan",
+    "azimuth_deg": 225.8,
+    "tips": 3
+   }
+  ]
+ },
+ "pp004_fingers_drawn_for_the_random_numbers": {
+  "palm": 0.44,
+  "length": [
+   0.72,
+   1.0
+  ],
+  "reach": 0.42,
+  "fill": 0.66,
+  "taper": 0.1,
+  "bend": 0.05,
+  "droop": [
+   0.02,
+   0.045
+  ],
+  "splay_deg": 30.0,
+  "gap_m": 0.105
+ },
+ "half_tiers": [
+  {
+   "name": "h23",
+   "tipz": 1.735,
+   "reach": 0.7,
+   "w": 0.2,
+   "az": [
+    229.0,
+    293.0,
+    354.0
+   ],
+   "th0": -10,
+   "th1": -46,
+   "lift": 18,
+   "lobes": [
+    6,
+    7
+   ]
+  },
+  {
+   "name": "h34",
+   "tipz": 2.055,
+   "reach": 0.52,
+   "w": 0.17,
+   "az": [
+    252.0,
+    331.0,
+    118.0
+   ],
+   "th0": -12,
+   "th1": -46,
+   "lift": 18,
+   "lobes": [
+    5,
+    6
+   ]
+  },
+  {
+   "name": "h45",
+   "tipz": 2.315,
+   "reach": 0.37,
+   "w": 0.13,
+   "az": [
+    211.0,
+    291.0,
+    20.0
+   ],
+   "th0": -16,
+   "th1": -48,
+   "lift": 16,
+   "lobes": [
+    4,
+    5
+   ]
+  }
+ ],
+ "boughs_as_sprays": {
+  "of_three": [
+   [
+    "t1",
+    0
+   ],
+   [
+    "t1",
+    1
+   ],
+   [
+    "t1",
+    2
+   ],
+   [
+    "t1",
+    6
+   ],
+   [
+    "t1",
+    7
+   ],
+   [
+    "t2",
+    0
+   ],
+   [
+    "t2",
+    1
+   ],
+   [
+    "t2",
+    6
+   ],
+   [
+    "t3",
+    0
+   ],
+   [
+    "t3",
+    1
+   ],
+   [
+    "t3",
+    5
+   ]
+  ],
+  "of_two": [
+   [
+    "t4",
+    0
+   ],
+   [
+    "t4",
+    4
+   ]
+  ]
+ },
+ "spray": {
+  "least_scale": 0.6,
+  "lobes": "fingers"
+ },
+ "hooks": [
+  {
+   "tier": "t1",
+   "bough": 2,
+   "end_pitch_deg": 50,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.0,
+   "rise_m": 0.02,
+   "raised_to_keep_the_clearance_m": 0.127,
+   "end_height_m": 1.447,
+   "end_height_without_hook_m": 1.3
+  },
+  {
+   "tier": "t1",
+   "bough": 6,
+   "end_pitch_deg": 34,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.02,
+   "rise_m": 0.03,
+   "raised_to_keep_the_clearance_m": 0.184,
+   "end_height_m": 1.35,
+   "end_height_without_hook_m": 1.136
+  },
+  {
+   "tier": "t1",
+   "bough": 7,
+   "end_pitch_deg": 46,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.04,
+   "rise_m": 0.06,
+   "raised_to_keep_the_clearance_m": 0.135,
+   "end_height_m": 1.463,
+   "end_height_without_hook_m": 1.268
+  },
+  {
+   "tier": "t2",
+   "bough": 2,
+   "end_pitch_deg": 44,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.04,
+   "rise_m": 0.05,
+   "raised_to_keep_the_clearance_m": 0.099,
+   "end_height_m": 1.637,
+   "end_height_without_hook_m": 1.487
+  },
+  {
+   "tier": "t2",
+   "bough": 6,
+   "end_pitch_deg": 48,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.04,
+   "rise_m": 0.05,
+   "raised_to_keep_the_clearance_m": 0.095,
+   "end_height_m": 1.641,
+   "end_height_without_hook_m": 1.496
+  },
+  {
+   "tier": "t3",
+   "bough": 1,
+   "end_pitch_deg": 44,
+   "turn_from_share": 0.7,
+   "reach_factor": 1.05,
+   "rise_m": 0.04,
+   "raised_to_keep_the_clearance_m": 0.038,
+   "end_height_m": 2.041,
+   "end_height_without_hook_m": 1.963
+  }
+ ],
+ "bell": {
+  "pieces": 1,
+  "triangles": 2208,
+  "sides": 48,
+  "profile_r_z_weight_skirt": [
+   [
+    0.0,
+    2.952,
+    0.0,
+    0
+   ],
+   [
+    0.01,
+    2.94,
+    0.0,
+    0
+   ],
+   [
+    0.021,
+    2.917,
+    0.1,
+    0
+   ],
+   [
+    0.036,
+    2.89,
+    0.4,
+    0
+   ],
+   [
+    0.053,
+    2.868,
+    0.8,
+    0
+   ],
+   [
+    0.066,
+    2.853,
+    1.0,
+    0
+   ],
+   [
+    0.057,
+    2.846,
+    1.0,
+    0
+   ],
+   [
+    0.036,
+    2.851,
+    0.3,
+    0
+   ],
+   [
+    0.03,
+    2.841,
+    0.0,
+    0
+   ],
+   [
+    0.043,
+    2.826,
+    0.3,
+    1
+   ],
+   [
+    0.065,
+    2.803,
+    0.6,
+    1
+   ],
+   [
+    0.088,
+    2.781,
+    0.85,
+    1
+   ],
+   [
+    0.106,
+    2.763,
+    1.0,
+    1
+   ],
+   [
+    0.094,
+    2.755,
+    1.0,
+    1
+   ],
+   [
+    0.059,
+    2.762,
+    0.3,
+    1
+   ],
+   [
+    0.047,
+    2.748,
+    0.0,
+    1
+   ],
+   [
+    0.06,
+    2.73,
+    0.3,
+    2
+   ],
+   [
+    0.09,
+    2.705,
+    0.6,
+    2
+   ],
+   [
+    0.122,
+    2.682,
+    0.85,
+    2
+   ],
+   [
+    0.142,
+    2.664,
+    1.0,
+    2
+   ],
+   [
+    0.128,
+    2.656,
+    1.0,
+    2
+   ],
+   [
+    0.08,
+    2.664,
+    0.3,
+    2
+   ],
+   [
+    0.062,
+    2.65,
+    0.0,
+    2
+   ],
+   [
+    0.062,
+    2.6,
+    0.0,
+    2
+   ],
+   [
+    0.0,
+    2.6,
+    0.0,
+    2
+   ]
+  ],
+  "skirts": [
+   {
+    "lobes": 5,
+    "phase": 12.0,
+    "swell": 0.22,
+    "hang": 0.02
+   },
+   {
+    "lobes": 6,
+    "phase": 40.0,
+    "swell": 0.24,
+    "hang": 0.03
+   },
+   {
+    "lobes": 7,
+    "phase": 25.0,
+    "swell": 0.24,
+    "hang": 0.036
+   }
+  ],
+  "tip_m": 2.952
+ },
+ "back_grid_factor": 1.6,
+ "no_fingers": [
+  "t6"
+ ],
+ "backing": {
+  "pieces": 6,
+  "triangles": 892,
+  "mode": "inward",
+  "tiers": [
+   "t1",
+   "t2"
+  ],
+  "azimuth_windows_deg": [
+   [
+    320.0,
+    360.0
+   ],
+   [
+    0.0,
+    40.0
+   ]
+  ],
+  "outline": "the fan's own outline without its tips, drawn in to 0.80 of its size",
+  "from_share_of_length": 0.1,
+  "to_share_of_length": 0.55,
+  "width_times_the_fan": 2.2,
+  "also_under_fans_without_tips": false,
+  "lower_m": 0.015,
+  "grid_coarser": 2.8,
+  "rows": [
+   {
+    "tier": "t1",
+    "azimuth_deg": 333.9,
+    "triangles": 128,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 322.6,
+    "triangles": 120,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 344.5,
+    "triangles": 116,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   },
+   {
+    "tier": "t1",
+    "azimuth_deg": 18.2,
+    "triangles": 192,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 333.6,
+    "triangles": 104,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   },
+   {
+    "tier": "t2",
+    "azimuth_deg": 16.5,
+    "triangles": 232,
+    "raised_to_keep_pp005_clearance_m": 0.0
+   }
+  ]
+ },
+ "liner_out_share_of_reach": 0.4,
+ "tip_drop_m": 0.06,
+ "tip_drop_tiers": [
+  "t1",
+  "t2"
+ ],
+ "tip_drop_front": {
+  "m": 0.13,
+  "facing_azimuths_deg": [
+   270.0,
+   0.0,
+   90.0
+  ],
+  "within_deg": 50.0,
+  "ramp_deg": 30.0
+ },
+ "finger_t1": {
+  "fill": 0.66,
+  "palm": 0.44,
+  "palm_palms": 0.5
+ },
+ "hang_m": {
+  "from_radius": [
+   0.84,
+   0.96
+  ],
+  "from_height": [
+   1.46,
+   1.54
+  ]
+ },
+ "keep": {
+  "figure_distance_m": 0.579,
+  "body_radius_m": 0.259,
+  "head_radius_m": 0.27,
+  "figure_heights_m": [
+   1.35,
+   1.4
+  ],
+  "ring_sector_deg": 15,
+  "places": 72,
+  "below_m": 1.46,
+  "lift_fades_m": [
+   0.86,
+   0.98
+  ],
+  "pp003_spray": {
+   "grid": 0.8,
+   "palm": 0.56,
+   "gap": 0.125,
+   "splay": 38.0
+  },
+  "pp003_back_grid_factor": 1.3,
+  "against": "pine_pp005.glb's crown",
+  "pp005_glb_sha256": "ee9397551d328f204950e8452cae25a190f3588819ce24ac680b8e466929138b",
+  "fans_raised": 10,
+  "greatest_raise_m": 0.0216,
+  "backings_raised": 0,
+  "liners_raised": 1,
+  "floor_m": 1.132,
+  "fans_raised_to_the_floor": 1,
+  "greatest_raise_to_the_floor_m": 0.0002
+ },
+ "fan_shape": {
+  "widest_at_share_of_length": 0.52,
+  "lobes_from_to_deg": 100.0,
+  "palm_share": 0.64,
+  "lobe_fill": 0.76
+ },
+ "tiers": [
+  {
+   "name": "t1",
+   "tipz": 1.2,
+   "reach": 1.03,
+   "n": 8,
+   "w": 0.32,
+   "lobes": [
+    8,
+    10
+   ],
+   "th0": 4,
+   "th1": -56,
+   "lift": 14,
+   "hold": 0.36,
+   "sag": 0.6,
+   "low": -0.02
+  },
+  {
+   "name": "t2",
+   "tipz": 1.55,
+   "reach": 0.88,
+   "n": 7,
+   "w": 0.3,
+   "lobes": [
+    8,
+    10
+   ],
+   "th0": -8,
+   "th1": -42,
+   "lift": 20,
+   "hold": 0.0,
+   "sag": 1.0,
+   "low": -0.05
+  },
+  {
+   "name": "t3",
+   "tipz": 1.9,
+   "reach": 0.645,
+   "n": 6,
+   "w": 0.262,
+   "lobes": [
+    7,
+    9
+   ],
+   "th0": -10,
+   "th1": -44,
+   "lift": 20,
+   "hold": 0.0,
+   "sag": 1.0,
+   "low": -0.05
+  },
+  {
+   "name": "t4",
+   "tipz": 2.21,
+   "reach": 0.455,
+   "n": 5,
+   "w": 0.225,
+   "lobes": [
+    6,
+    8
+   ],
+   "th0": -12,
+   "th1": -46,
+   "lift": 20,
+   "hold": 0.0,
+   "sag": 1.0,
+   "low": -0.05
+  },
+  {
+   "name": "t5",
+   "tipz": 2.41,
+   "reach": 0.31,
+   "n": 5,
+   "w": 0.168,
+   "lobes": [
+    5,
+    7
+   ],
+   "th0": -18,
+   "th1": -48,
+   "lift": 18,
+   "hold": 0.0,
+   "sag": 1.0,
+   "low": -0.05
+  },
+  {
+   "name": "t6",
+   "tipz": 2.57,
+   "reach": 0.2,
+   "n": 4,
+   "w": 0.112,
+   "lobes": [
+    5,
+    5
+   ],
+   "th0": -26,
+   "th1": -52,
+   "lift": 14,
+   "hold": 0.0,
+   "sag": 1.0,
+   "low": -0.05
+  }
+ ],
+ "breakers": [
+  {
+   "tier": "t1",
+   "fan": 2,
+   "reach_factor": 1.05,
+   "lift_deg": 40,
+   "rise_m": 0.1
+  },
+  {
+   "tier": "t1",
+   "fan": 5,
+   "reach_factor": 1.05,
+   "lift_deg": 40,
+   "rise_m": 0.09
+  },
+  {
+   "tier": "t2",
+   "fan": 4,
+   "reach_factor": 1.05,
+   "lift_deg": 34,
+   "rise_m": 0.06
+  }
+ ],
+ "grid_m": {
+  "along_near_trunk": 0.042,
+  "along_at_end": 0.0255,
+  "across": 0.031
+ },
+ "wrap": 0.7,
+ "liners": [
+  {
+   "tier": "t1",
+   "outer_radius_m": 0.412,
+   "top_at_trunk_m": 1.394,
+   "top_at_edge_m": 1.419,
+   "raised_to_keep_pp005_clearance_m": 0.0009
+  },
+  {
+   "tier": "t2",
+   "outer_radius_m": 0.352,
+   "top_at_trunk_m": 1.924,
+   "top_at_edge_m": 1.847,
+   "raised_to_keep_pp005_clearance_m": 0.0
+  },
+  {
+   "tier": "t3",
+   "outer_radius_m": 0.258,
+   "top_at_trunk_m": 2.182,
+   "top_at_edge_m": 2.125,
+   "raised_to_keep_pp005_clearance_m": 0.0
+  },
+  {
+   "tier": "t4",
+   "outer_radius_m": 0.182,
+   "top_at_trunk_m": 2.407,
+   "top_at_edge_m": 2.37,
+   "raised_to_keep_pp005_clearance_m": 0.0
+  },
+  {
+   "tier": "t5",
+   "outer_radius_m": 0.124,
+   "top_at_trunk_m": 2.551,
+   "top_at_edge_m": 2.526,
+   "raised_to_keep_pp005_clearance_m": 0.0
+  }
+ ],
+ "collider_radius_m": 0.32,
+ "crown_triangle_ranges": [
+  {
+   "kind": "fan",
+   "from": 0,
+   "to": 72744,
+   "first_triangle_middle_m": [
+    -0.0259,
+    -0.0358,
+    1.5447
+   ]
+  },
+  {
+   "kind": "backing",
+   "from": 72744,
+   "to": 73636,
+   "first_triangle_middle_m": [
+    0.1581,
+    -0.1341,
+    1.4731
+   ]
+  },
+  {
+   "kind": "bell",
+   "from": 73636,
+   "to": 75844,
+   "first_triangle_middle_m": [
+    0.0361,
+    -0.0172,
+    2.944
+   ]
+  },
+  {
+   "kind": "liner",
+   "from": 75844,
+   "to": 78364,
+   "first_triangle_middle_m": [
+    0.0538,
+    -0.0013,
+    1.3953
+   ]
+  },
+  {
+   "kind": "sleeve",
+   "from": 78364,
+   "to": 78724,
+   "first_triangle_middle_m": [
+    0.095,
+    0.0072,
+    1.234
+   ]
+  }
+ ],
+ "trunk": {
+  "sides": 28,
+  "profile_m": [
+   [
+    -0.048,
+    0.285
+   ],
+   [
+    0.0,
+    0.272
+   ],
+   [
+    0.05,
+    0.248
+   ],
+   [
+    0.12,
+    0.226
+   ],
+   [
+    0.22,
+    0.208
+   ],
+   [
+    0.34,
+    0.195
+   ],
+   [
+    0.45,
+    0.186
+   ],
+   [
+    0.6,
+    0.175
+   ],
+   [
+    0.78,
+    0.164
+   ],
+   [
+    0.95,
+    0.154
+   ],
+   [
+    1.15,
+    0.142
+   ],
+   [
+    1.4,
+    0.128
+   ],
+   [
+    1.7,
+    0.108
+   ],
+   [
+    2.0,
+    0.088
+   ],
+   [
+    2.3,
+    0.066
+   ],
+   [
+    2.55,
+    0.046
+   ],
+   [
+    2.72,
+    0.032
+   ]
+  ],
+  "ridges": [
+   [
+    18,
+    1.0,
+    20
+   ],
+   [
+    92,
+    0.8,
+    24
+   ],
+   [
+    158,
+    0.95,
+    19
+   ],
+   [
+    236,
+    0.85,
+    23
+   ],
+   [
+    304,
+    0.9,
+    21
+   ]
+  ],
+  "ridge_share": 0.085,
+  "radius_m": {
+   "0.00": {
+    "least": 0.27,
+    "greatest": 0.297
+   },
+   "0.15": {
+    "least": 0.22,
+    "greatest": 0.231
+   },
+   "0.30": {
+    "least": 0.199,
+    "greatest": 0.202
+   },
+   "0.45": {
+    "least": 0.186,
+    "greatest": 0.186
+   },
+   "0.60": {
+    "least": 0.175,
+    "greatest": 0.175
+   },
+   "0.90": {
+    "least": 0.157,
+    "greatest": 0.157
+   },
+   "1.20": {
+    "least": 0.139,
+    "greatest": 0.139
+   }
+  },
+  "lean_m_per_m": [
+   0.01,
+   -0.006
+  ]
+ },
+ "sleeve_m": {
+  "from": 1.234,
+  "over_trunk": [
+   [
+    1.234,
+    -0.012
+   ],
+   [
+    1.284,
+    0.03
+   ],
+   [
+    1.8,
+    0.034
+   ],
+   [
+    2.2,
+    0.038
+   ],
+   [
+    2.45,
+    0.044
+   ],
+   [
+    2.58,
+    0.052
+   ]
+  ]
+ },
+ "leader_profile_m": [
+  [
+   2.66,
+   0.058
+  ],
+  [
+   2.72,
+   0.05
+  ],
+  [
+   2.78,
+   0.04
+  ],
+  [
+   2.82,
+   0.03
+  ]
+ ],
+ "light": {
+  "base": 0.04,
+  "sky": 0.42,
+  "key": 0.56,
+  "tip": 0.1,
+  "band": 0.48,
+  "ao": 0.16,
+  "rise": 0.05,
+  "warm_key": 1.15,
+  "warm_sky": 0.15,
+  "body": 0.06,
+  "tip_key": 0.2,
+  "warm_tip": 0.35,
+  "notch": 0.06,
+  "key_direction_blender": [
+   -0.461,
+   -0.4009,
+   0.7917
+  ],
+  "ao_distance_m": 0.5,
+  "rays": {
+   "ambient": 28,
+   "sky": 20,
+   "key": 7,
+   "overhead": 7
+  },
+  "value_percentiles_5_25_50_75_90_97_100": [
+   0.0,
+   0.0,
+   0.0,
+   0.145,
+   0.624,
+   0.927,
+   1.0
+  ],
+  "warmth_percentiles_5_25_50_75_90_97_100": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.46,
+   0.911,
+   1.0
+  ]
+ },
+ "palette_cool": [
+  [
+   0.0,
+   "0B2627"
+  ],
+  [
+   0.22,
+   "0F3632"
+  ],
+  [
+   0.45,
+   "174B43"
+  ],
+  [
+   0.68,
+   "236451"
+  ],
+  [
+   0.86,
+   "3A7E5E"
+  ],
+  [
+   1.0,
+   "5A976E"
+  ]
+ ],
+ "palette_warm": [
+  [
+   0.0,
+   "0D2824"
+  ],
+  [
+   0.22,
+   "133A30"
+  ],
+  [
+   0.45,
+   "1C5040"
+  ],
+  [
+   0.68,
+   "35744E"
+  ],
+  [
+   0.86,
+   "80AD6A"
+  ],
+  [
+   1.0,
+   "BCD698"
+  ]
+ ],
+ "palette_rows_hex": [
+  [
+   "0B2627",
+   "0C2829",
+   "0C2B2A",
+   "0D2D2C",
+   "0D2F2D",
+   "0E322F",
+   "0F3431",
+   "0F3732",
+   "103935",
+   "113C37",
+   "133F3A",
+   "14423C",
+   "15453E",
+   "164841",
+   "174B43",
+   "194F45",
+   "1A5247",
+   "1C5649",
+   "1E594B",
+   "1F5D4D",
+   "21604F",
+   "236451",
+   "276853",
+   "2B6D55",
+   "2F7258",
+   "33765A",
+   "377B5C",
+   "3D805F",
+   "448663",
+   "4B8B67",
+   "53916A",
+   "5A976E"
+  ],
+  [
+   "0B2627",
+   "0C2928",
+   "0D2B2A",
+   "0D2D2B",
+   "0E302D",
+   "0E322F",
+   "0F3530",
+   "103732",
+   "113A35",
+   "123D37",
+   "134039",
+   "14433C",
+   "15463E",
+   "174940",
+   "184C43",
+   "1A5045",
+   "1C5347",
+   "1E5749",
+   "205B4B",
+   "225F4C",
+   "23624E",
+   "256650",
+   "2B6B53",
+   "307156",
+   "357658",
+   "3B7C5B",
+   "40815E",
+   "478761",
+   "4F8D66",
+   "57936B",
+   "609A6F",
+   "68A074"
+  ],
+  [
+   "0C2726",
+   "0C2928",
+   "0D2B29",
+   "0E2E2B",
+   "0E302D",
+   "0F332E",
+   "103530",
+   "103832",
+   "123B34",
+   "133E37",
+   "144139",
+   "15443B",
+   "16473E",
+   "174A40",
+   "194D42",
+   "1B5144",
+   "1D5546",
+   "1F5848",
+   "215C4A",
+   "24604C",
+   "26644E",
+   "286850",
+   "2E6E53",
+   "357556",
+   "3C7B59",
+   "43815C",
+   "4A875F",
+   "518E63",
+   "5A9569",
+   "649B6F",
+   "6DA274",
+   "76A97A"
+  ],
+  [
+   "0C2726",
+   "0D2927",
+   "0D2C29",
+   "0E2E2B",
+   "0F312C",
+   "0F332E",
+   "103630",
+   "113832",
+   "123B34",
+   "133E36",
+   "144139",
+   "16443B",
+   "17473D",
+   "184A40",
+   "194D42",
+   "1C5244",
+   "1E5646",
+   "215A48",
+   "235E4A",
+   "26624C",
+   "28664E",
+   "2B6B50",
+   "327153",
+   "3A7856",
+   "427F5A",
+   "4B865D",
+   "538D61",
+   "5B9565",
+   "669C6C",
+   "70A373",
+   "7AAB79",
+   "84B280"
+  ],
+  [
+   "0C2725",
+   "0D2A27",
+   "0E2C29",
+   "0E2F2A",
+   "0F312C",
+   "10342E",
+   "11362F",
+   "123931",
+   "133C34",
+   "143F36",
+   "154238",
+   "16453A",
+   "18483D",
+   "194B3F",
+   "1A4E41",
+   "1D5243",
+   "1F5745",
+   "225B47",
+   "256049",
+   "28644B",
+   "2A684D",
+   "2D6D4F",
+   "367453",
+   "3F7C57",
+   "49845B",
+   "528C5E",
+   "5C9462",
+   "669C67",
+   "71A36F",
+   "7CAB77",
+   "87B37E",
+   "92BB86"
+  ],
+  [
+   "0C2725",
+   "0D2A27",
+   "0E2D28",
+   "0F2F2A",
+   "10322C",
+   "10342D",
+   "11372F",
+   "123931",
+   "133C33",
+   "153F36",
+   "164338",
+   "17463A",
+   "18493C",
+   "194C3F",
+   "1B4F41",
+   "1E5343",
+   "215845",
+   "245D47",
+   "276149",
+   "2A664B",
+   "2D6A4D",
+   "306F4F",
+   "3A7753",
+   "458057",
+   "4F895B",
+   "5A9160",
+   "659A64",
+   "70A26A",
+   "7CAB72",
+   "88B37B",
+   "94BC83",
+   "A0C48C"
+  ],
+  [
+   "0D2824",
+   "0E2A26",
+   "0E2D28",
+   "0F302A",
+   "10322B",
+   "11352D",
+   "12372F",
+   "133A31",
+   "143D33",
+   "154035",
+   "164337",
+   "18463A",
+   "19493C",
+   "1A4C3E",
+   "1B5041",
+   "1F5442",
+   "225944",
+   "255E46",
+   "286348",
+   "2C684A",
+   "2F6C4C",
+   "32714E",
+   "3E7A53",
+   "4A8457",
+   "568D5C",
+   "629761",
+   "6EA065",
+   "7AA96C",
+   "87B275",
+   "94BB7F",
+   "A1C488",
+   "AECD92"
+  ],
+  [
+   "0D2824",
+   "0E2B26",
+   "0F2D28",
+   "103029",
+   "11332B",
+   "11352D",
+   "12382F",
+   "133B30",
+   "143E33",
+   "164135",
+   "174437",
+   "184739",
+   "1A4A3C",
+   "1B4D3E",
+   "1C5040",
+   "205542",
+   "235A44",
+   "275F46",
+   "2A6448",
+   "2E694A",
+   "316F4C",
+   "35744E",
+   "417D53",
+   "4F8858",
+   "5C925D",
+   "6A9C62",
+   "77A667",
+   "85B06E",
+   "93BA78",
+   "A0C383",
+   "AECD8D",
+   "BCD698"
+  ]
+ ],
+ "bark": {
+  "colours": {
+   "ridge": "73492B",
+   "base": "5F3D24",
+   "groove": "3A231A",
+   "earth": "4E3F27"
+  },
+  "grain": 0.6,
+  "v_span_m": 3.0,
+  "u_repeats": 2,
+  "image": [
+   256,
+   512
+  ]
+ },
+ "bark_mean_hex_8px_grid": "50341F"
+}

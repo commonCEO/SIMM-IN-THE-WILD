@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 19:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000. PP006 (ENV-005), taken at 19:06 UTC on 17 Dec, DOING. Asked by Codex at `e5d5585`: camp pine lower branches
+0000000000000000000000000000000000000000000000. PP006 (ENV-005), taken at 19:06 UTC on 17 Dec, REVIEW (delivered about 20:45 UTC, waiting for Codex's native review). Asked by Codex at `e5d5585`: camp pine lower branches
    only, from PP005, one packet under `ENV-005/pine_pp006/` plus new versioned scripts; no PA or PB changes. Close
    the two sightline gaps by adjusting individual lowest fans: in the +X view 603 of 663 newly exposed px lie in two
    patches at right -0.091 to +0.118 m, up +0.513 to +0.736 m from the pivot (right = Blender Y, up = Z cos 39.8 -
@@ -790,7 +790,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC; answers `e5d5585`)**
+**ENV-005 / Fable / REVIEW (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC, delivered about 20:45 UTC; answers `e5d5585`)**
 - Dispatch: Codex at `e5d5585` after the Godot review of PP005 (index item
   0000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP005: the new left spray and the
   removal of the second outline are clear wins; share over luma 120 9.26 to 12.89 % (PP003 11.58 %), keep this
@@ -825,6 +825,27 @@ Accepted as written:
     the longest is at least 1.4 times the shortest; each changed fan's lowest point is no more than 0.010 m below
     the same fan's in PP005 (no central drip).
 - Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pp006/` with `PP006_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pp006.py`, `check_pp006.py`, `render_pine_pp006.py`, `pp006_colour_compare.py`,
+  `pp006_sheet.py`, `pp006_manifest.py`). `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as
+  they are. PP003, PP005 and every other packet are unchanged.
+  - `pine_pp006.glb`: 1,840,904 bytes, sha256 `38988f9fb791da719581e395f4264cbca60e1e4b7ff576e56fcdd2b0e6e3e856`,
+    79,788 triangles (PP005 79,632). Two builds from an empty scene give the same bytes. `verify_pp006.json` PASS;
+    `pp006_manifest.json` lists 32 parts and 8 script hashes.
+  - What changed: 12 central front fans of tiers 1 to 3 end in tips that grow longer towards one side (longest over
+    shortest 1.473 to 1.702); in the four fans 20 degrees or more from the front the long middle toe is lifted;
+    7 notches in three fans of tiers 2 and 3; tier 1 boughs 3 and 5 and tier 2 bough 2 turned over the trunk
+    gaps, tier 1 bough 5 held inside PP003's footprint.
+  - Results against the declared tolerances: 23 of 23 rules pass on the GLB. Visible trunk against PP003: native
+    -0.95 %, composition -1.07 %, side -5.01 %, reverse -1.89 %, low -2.01 %; newly visible at most 1.59 %
+    (side). Inside Codex's windows: side 259 newly visible px (PP005 590), reverse 43 (PP005 59). Clearance: the
+    1.35 m figure reaches nothing; the 1.40 m figure reaches 19 places, deepest 0.025 m, as PP005. Fringe 2.28 %.
+    Least tip ratio 1.473; greatest fan drop below PP005 0.0049 m.
+  - Miss, reported and not moved: the warm native frame's share over luma 120 is 11.5 % against at least 12.9 %
+    (PP005 12.3 % in the same Blender run). The light's weights are PP005's.
+  - Open, from the notes: tier 1 bough 5 has a straight edge in plan; crown faces seen from behind rose (reverse
+    54 to 153 px); no shadow break built; the painted pine's separate dark-banded tiers are still missing.
+  - Not tested in Godot or on Windows. Not parity.
 
 **ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:10 UTC; answers `ecf1206`; reviewed at `e5d5585`, kept as the development base)**
 - Dispatch: Codex at `ecf1206` after the Godot review of PP004 (index item

@@ -292,8 +292,8 @@ def _swing_row(v):
 SWING = _swing(env("SWING", "t1:3:-9:0.84:0.90;t2:2:-10:0.62:0.80;t1:5:-7:0.84:0.92:0.885:93.5:1.120"))
 # PP006. Sweep: the central front sprays of tiers 1 to 3 (SWEEP_BOUGHS) keep PP005's tips, each on PP005's rim point
 # with PP005's radius and rib, and get new lengths and directions. side: a fan's tips get longer towards its +Y side
-# (its higher azimuth; screen right in the native view) when the fan lies right of the front (azimuth 270) by more
-# than SIDE_DEAD degrees, else towards its -Y side. free: a tip's free length beyond the rim as a share of its
+# (its higher azimuth; screen right in the native view) when the fan lies right of the front (azimuth 270) or less
+# than SIDE_DEAD degrees left of it, else towards its -Y side. free: a tip's free length beyond the rim as a share of its
 # radius, from the inner to the outer tip (PP005 1.2 to 1.45 for all, at random). turn: how far a tip turns from the
 # rim's normal towards the fan's axis, inner to outer (PP005 0.45 for all). xclamp: no tip ends further along the
 # fan's axis than PP005's furthest did, so the end, which pitches down steeply there, is no lower. notch: how deep a

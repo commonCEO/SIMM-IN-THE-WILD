@@ -180,10 +180,10 @@ material_manifest = {
     "asset": "pine_pp006.glb", "sha256": glb_sha, "bytes": len(raw),
     "revision": "PP006: one revision of PP005, to Codex's dispatch at e5d5585. Three fans next to the side and "
                 "reverse sightline gaps (tier 1 boughs 3 and 5, tier 2 bough 2) turn their outer part sideways into "
-                "the gaps. The twelve central front sprays of tiers 1 to 3 keep PP005's tips in place with new "
+                "the gaps; tier 1 bough 5's turned part is held inside PP003's footprint. The twelve central front sprays of tiers 1 to 3 keep PP005's tips in place with new "
                 "lengths: each fan's tips get longer towards one side, so its ends form one diagonal row and the "
-                "longest tip is an outer one; no tip reaches further along the fan than PP005's furthest; the fans "
-                "beside the trunk have notches cut between their tips; in the fans well to the side the tips that "
+                "longest tip is an outer one; no tip reaches further along the fan than PP005's furthest; the tier 2 "
+                "and 3 fans beside the trunk have notches cut between their tips; in the fans well to the side the tips that "
                 "reach furthest are lifted, which takes out PP005's long middle toe at the lower left. Every other "
                 "fan, the backings, liners, bell, half tiers, hooks, trunk, bark image, palette, the light's weights "
                 "and direction and the material factors are PP005's. PP003, PP005 and every other asset stay as "

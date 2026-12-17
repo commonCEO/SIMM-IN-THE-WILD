@@ -948,8 +948,9 @@ def fan_lows(path, inf, node_name):
     v = np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)                       # glTF Y up to Blender Z up
     tri = accessor(gj_, blob_, prim["indices"]).reshape(-1, 3).astype(np.int64)
     out, s = [], 0
-    for fr in inf["fans"]:
-        out.append(float(v[tri[s:s + fr["triangles"]].ravel(), 2].min()))
+    for fr in inf["fans"]:                     # a fan the crown has no triangles left for reads as nan and fails rule ends
+        t = tri[s:s + fr["triangles"]].ravel()
+        out.append(float(v[t, 2].min()) if len(t) else float("nan"))
         s += fr["triangles"]
     return out, s, len(tri)
 
@@ -960,25 +961,28 @@ swept, tips_ok, ends_ok = [], True, used6 <= all6 and used5 <= all5 and len(info
 for i, fr in enumerate(info["fans"]):
     if "sweep" not in fr:
         continue
-    f5 = info4["fans"][i]
+    f5 = info4["fans"][i] if i < len(info4["fans"]) else {}
     tp = fr["sweep"]["tips"]
     L = [q["free_length_m"] for q in tp]
     mid = min(range(len(tp)), key=lambda k: abs(tp[k]["rim_deg"]))
     lng = max(range(len(L)), key=lambda k: L[k])
     ratio = max(L) / min(L)
     ok_t = lng != mid and ratio >= TIP_RATIO
-    same_fan = (fr["tier"], fr["bough"], fr["azimuth_deg"]) == (f5["tier"], f5["bough"], f5["azimuth_deg"])
-    drop = lows5[i] - lows6[i]
-    ok_e = same_fan and drop <= END_DROP_MAX + 1e-9
+    same_fan = (fr["tier"], fr["bough"], fr["azimuth_deg"]) == (f5.get("tier"), f5.get("bough"), f5.get("azimuth_deg"))
+    drop = lows5[i] - lows6[i] if i < len(lows5) else float("nan")
+    fin = lambda q: None if q != q else round(q, 4)
+    ok_e = same_fan and drop <= END_DROP_MAX + 1e-9      # False when either lowest point is nan
     tips_ok &= ok_t
     ends_ok &= ok_e
     swept.append({"fan": i, "tier": fr["tier"], "bough": fr["bough"], "azimuth_deg": fr["azimuth_deg"], "side": fr["sweep"]["side"],
                   "notches": fr["sweep"]["notches"], "free_lengths_m": L, "middle_tip": mid, "longest_tip": lng,
-                  "longest_over_shortest": round(ratio, 3), "tips_pass": ok_t, "lowest_m": round(lows6[i], 4),
-                  "pp005_lowest_m": round(lows5[i], 4), "below_pp005_m": round(drop, 4), "same_fan_in_pp005": same_fan, "ends_pass": ok_e})
+                  "longest_over_shortest": round(ratio, 3), "tips_pass": ok_t, "lowest_m": fin(lows6[i]),
+                  "pp005_lowest_m": fin(lows5[i]) if i < len(lows5) else None, "below_pp005_m": fin(drop),
+                  "same_fan_in_pp005": same_fan, "ends_pass": ok_e})
 rule("sweep", len(swept) > 0 and tips_ok, least_ratio=TIP_RATIO, swept_fans=len(swept),
      least_longest_over_shortest=round(min(q["longest_over_shortest"] for q in swept), 3) if swept else None, fans=swept)
 rule("ends", len(swept) > 0 and ends_ok, limit_below_pp005_m=END_DROP_MAX, swept_fans=len(swept),
-     greatest_drop_below_pp005_m=round(max(q["below_pp005_m"] for q in swept), 4) if swept else None,
+     greatest_drop_below_pp005_m=max((q["below_pp005_m"] for q in swept if q["below_pp005_m"] is not None), default=None),
+     fans_without_a_lowest_point=sum(1 for q in swept if q["below_pp005_m"] is None),
      fan_triangles_counted={"pp006": used6, "pp006_crown": all6, "pp005": used5, "pp005_crown": all5})
 finish()
