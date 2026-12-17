@@ -1,0 +1,216 @@
+{
+ "packet": "ENV-005 pine PP004",
+ "glb_sha256": "9a46f9d7e923e4e35b23047e7f174490035cfb708a83dbf2e22fda1f19a6cab3",
+ "parts": [
+  {
+   "part": "pine_pp004.glb",
+   "role": "the asset: glTF binary, textures embedded, no tangents",
+   "bytes": 1900624,
+   "sha256": "9a46f9d7e923e4e35b23047e7f174490035cfb708a83dbf2e22fda1f19a6cab3"
+  },
+  {
+   "part": "pine_pp004.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 2338967,
+   "sha256": "01ca3f8998ae183858a648d653012ee78997ad4cd5e5d6971c1cdf75c9f4f41e"
+  },
+  {
+   "part": "pine_pp004_build_info.json",
+   "role": "the builder's own counts, parameters, every fan in numbers and the colours it wrote",
+   "bytes": 43950,
+   "sha256": "5e17490afaa2ba08b4065123d4cb3bd60baa68b129f2582bd63fa96afeae87a7"
+  },
+  {
+   "part": "manifest_pp004.json",
+   "role": "input of verify_prop_no_tangents.py: root, parts, materials, triangle limit",
+   "bytes": 236,
+   "sha256": "08c031fc7fd558ca21af3fc92a77972216ba3e02e9aed8240da50237fe5d4084"
+  },
+  {
+   "part": "verify_pp004.json",
+   "role": "verify_prop_no_tangents.py report on the re-imported GLB",
+   "bytes": 1549,
+   "sha256": "b84d0ffd142c86463b4babc583912b8b611f80c585ae1badc29f65892b7a1606"
+  },
+  {
+   "part": "check_pp004.json",
+   "role": "check_pp004.py report on the GLB with PP003's GLB beside it: parts, budget, axes, vectors, same, size, trunk, collider, foot, clearance, shells, colours, light, footprint, exposure, envelope, fringe",
+   "bytes": 20554,
+   "sha256": "0ae9a467afe2d7ead5edc56d71d2df6fd4366db1cacd7450d5f9a425648227b4"
+  },
+  {
+   "part": "pine_pp004_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 63804,
+   "sha256": "bbfa1bb0ec3de4ada1054c2cd2cd736f693a27fde7a68fe89e96d8997831dabc"
+  },
+  {
+   "part": "PP004_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 25338,
+   "sha256": "e4056612b13f254e8fe8e1adfe1401b7d82e0e59a12a57af9b14a2d503ec494e"
+  },
+  {
+   "part": "pp004_sheet_compare.png",
+   "role": "comparison sheet: the painted pine, PP003 and PP004 as black shapes at gameplay size from four views, and the pair in the native, composition, side, reverse and low views, warm, neutral and clay",
+   "bytes": 6359112,
+   "sha256": "d0077ad6a7ac870a8b56d10598a3f2bae7364a80e0270c608d34b2cefd004f12"
+  },
+  {
+   "part": "pp004_sheet_detail.png",
+   "role": "close up, native direction: PP003 beside PP004 beside the painted pine, warm, neutral and clay; the two tops beside the painted top",
+   "bytes": 5323003,
+   "sha256": "a067da5ef01ba6177a65696eb6acdc11d126b4ff30dd41f1f50024910a666d3a"
+  },
+  {
+   "part": "pp004_sheet_angles.png",
+   "role": "close up from the composition, side, reverse and low views: PP003 beside PP004, warm and clay",
+   "bytes": 8444711,
+   "sha256": "ffe41c4510b03df2f8a117e2de8a12c0f9ce5f9baaa18fa141515307a1b14ba6"
+  },
+  {
+   "part": "pp004_sheet_clearance.png",
+   "role": "the trunk and lowest boughs with the 1.35 m figure at 0.579 m, level and native",
+   "bytes": 2144771,
+   "sha256": "b3294112d2b5aebfbea6ad9e7c9e7bfd6b5b8835ca639f9a2f6685e16f8723af"
+  },
+  {
+   "part": "colour_compare_pp004.json",
+   "role": "pp004_colour_compare.py report: needle and bark colours by percentile, painting, PP003 and PP004",
+   "bytes": 7973,
+   "sha256": "e38dc5caaf8e386a22ef64d2d6bd7c1a7e37614dc09840b20d92792b417a4ba7"
+  },
+  {
+   "part": "renders/pp004_frame_layout.json",
+   "role": "scale, size, every tree's pivot pixel and crown box in each of the 46 frames, the samples and the GLBs' hashes",
+   "bytes": 23322,
+   "sha256": "d66bbc1db1460485dc3a6068fe1464fe325563a0b428468f848a471228612455"
+  },
+  {
+   "part": "renders/pair_color_native.png",
+   "role": "essential: PP003 and PP004 in the native projection (39.8 degrees down), colour, neutral light",
+   "bytes": 528476,
+   "sha256": "ee2b07e0e476aa5dc14fbaaa319a82b164ec6315256dbc2474d338223cd7bd55"
+  },
+  {
+   "part": "renders/pair_clay_native.png",
+   "role": "essential: the same in clay",
+   "bytes": 417472,
+   "sha256": "5bf1c320f1641d8d5088318c46b2623b780c1c66305b49c5a5059820c13e84d6"
+  },
+  {
+   "part": "renders/pair_color_comp.png",
+   "role": "essential: alternate view (35.7 degrees down, 12 degrees of yaw towards +X), colour, neutral light",
+   "bytes": 527889,
+   "sha256": "b8dc7b94156f0114ec39b58b1ab4685bf3f33d2bc1986ba74b40bfbbcca88082"
+  },
+  {
+   "part": "renders/pair_clay_comp.png",
+   "role": "essential: alternate view, clay",
+   "bytes": 413712,
+   "sha256": "e19290b663d20df28814baf17f241dad146e615ed78e3ed187fa005ca6dce3f7"
+  },
+  {
+   "part": "renders/pair_warm_native.png",
+   "role": "native projection, colour, approximate warm light",
+   "bytes": 652708,
+   "sha256": "c29373363106a385c7e21605b9840e8435b03a4285150569e84ec51c8afb0316"
+  },
+  {
+   "part": "renders/pair_warm_comp.png",
+   "role": "alternate view, colour, approximate warm light",
+   "bytes": 652063,
+   "sha256": "630fe81bb0ac7ff8c5eab556cc8212482c79f784cee09965f877ff0fa8ebaa87"
+  },
+  {
+   "part": "renders/mask_native.png",
+   "role": "the pair as black shapes at gameplay size, native projection",
+   "bytes": 63356,
+   "sha256": "17ef4c0f6cca916f7fa7412215d70efea79e7380f2ab751b32a451054e7aa6d8"
+  },
+  {
+   "part": "renders/pair_warm_side90.png",
+   "role": "side view (39.8 degrees down from Godot +X), colour, approximate warm light",
+   "bytes": 607355,
+   "sha256": "3bff0e825c3dbcd4ef4c54e2f60b1a32708ab0cfe504042a99440e0da62d05c2"
+  },
+  {
+   "part": "renders/pair_warm_reverse.png",
+   "role": "reverse view (39.8 degrees down from Godot -Z), colour, approximate warm light",
+   "bytes": 642564,
+   "sha256": "16f30840bdfe9a3d758c0e8aa0e4fcd6e919f12770e207097828e58d34b21288"
+  },
+  {
+   "part": "renders/pair_clay_low.png",
+   "role": "low view (10 degrees down), clay",
+   "bytes": 407273,
+   "sha256": "fd36ee533c97c3d7bfacfc51de58db8469cde67468bd1b40083a84c1959a807b"
+  },
+  {
+   "part": "renders/detail_warm_pp003.png",
+   "role": "close up, 300 px per metre: PP003 alone, approximate warm light",
+   "bytes": 829608,
+   "sha256": "545753d3da427ba67618478924c90d6a186e591b9ac9e828262a1b69b5a4c94d"
+  },
+  {
+   "part": "renders/detail_warm_pp004.png",
+   "role": "close up: PP004 under the same camera and light",
+   "bytes": 826387,
+   "sha256": "51267d720a3c4076fd8222354ab4607142d2956c65cc782d7800c427e0c0d978"
+  },
+  {
+   "part": "renders/detail_clay_pp004.png",
+   "role": "close up: PP004 in clay",
+   "bytes": 492857,
+   "sha256": "6483a688131f467b8a472339d0ea768cad592afbae801e48307871415be00388"
+  },
+  {
+   "part": "renders/clear_color_side.png",
+   "role": "level view: trunk and lowest boughs with the figure at 0.579 m, colour",
+   "bytes": 573184,
+   "sha256": "226cd41cfb133dd776a001953ee7249d9129164008b812befb226ed9d56ce98e"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_pine_pp004.py",
+   "role": "builder: writes the .blend and the build info",
+   "sha256": "faae9b07b3a7c3585cfe17dd987fa2b786f32e80c368b9ec9fe6ebcaf17326ee"
+  },
+  {
+   "script": "export_glb_no_tangents.py",
+   "role": "one-thread GLB export of the saved .blend, without tangents",
+   "sha256": "731cf951eb4fde530f427d898dce30f1debe70323425c269a15c24c3e9fcaf8c"
+  },
+  {
+   "script": "verify_prop_no_tangents.py",
+   "role": "re-import verifier (the shared one, less its demand for tangents)",
+   "sha256": "9cf7b8d6f3fbc94507d1c63a8d2371bccac1a173d16a16cea68957a5e85c94d9"
+  },
+  {
+   "script": "check_pp004.py",
+   "role": "PP004's own check, with PP003's GLB as the comparison",
+   "sha256": "71d5216b3d9a5c975fba99fa1bd441785ab7ed0df0619497a218004766131208"
+  },
+  {
+   "script": "render_pine_pp004.py",
+   "role": "all frames",
+   "sha256": "40dd94b9a4ba9797af80ee87d16df988f503fc79835f1421891ddcd46551554e"
+  },
+  {
+   "script": "pp004_colour_compare.py",
+   "role": "colour percentiles of the painted pine and of the native frames",
+   "sha256": "c8bdbbf1a101934a22994a11fe5b134eaaa41df35d347e0b6257b2c65173cf79"
+  },
+  {
+   "script": "pp004_sheet.py",
+   "role": "the four sheets",
+   "sha256": "b38b24703f978f8d0d99ea4b4bb171b0e4692fcfb21cc22d0a427b0a13e0aaa2"
+  },
+  {
+   "script": "pp004_manifest.py",
+   "role": "this script",
+   "sha256": "313443dcc493ae43d146b5329594be8b29d0e459cf266c0e5a47489616b08c48"
+  }
+ ]
+}

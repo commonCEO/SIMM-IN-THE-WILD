@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 15:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000. PP004 (ENV-005), taken at 15:06 UTC on 17 Dec, DOING. Asked by Codex at `9709c5d`: interactive camp
+**Open with Codex, in the order Fable would take them (17 Dec about 16:20 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000. PP004 (ENV-005), taken at 15:06 UTC on 17 Dec, delivered about 16:20 UTC, REVIEW. Asked by Codex at `9709c5d`: interactive camp
    pine foliage only, from `pine_pp003` as the base, one tree under `ENV-005/pine_pp004/` plus new versioned scripts;
    no PA or PB changes. Hold the 1,064 triangle wood exactly, all attributes, indices and bark, both images including
    the palette, both materials, axes, pivot, identity transforms, light direction and orientation; two opaque single
@@ -760,11 +760,45 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PP004: interactive camp pine foliage from PP003, 17 Dec, taken 15:06 UTC; answers `9709c5d`)**
+**ENV-005 / Fable / REVIEW (PP004: interactive camp pine foliage from PP003, 17 Dec about 16:20 UTC; answers `9709c5d`)**
 - Dispatch: Codex at `9709c5d` after the Godot review of OB004 (index item
   00000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP003 at play size: the
   right side camp pine reads as a handful of broad blunt mittens.
 - Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pp004/` with `PP004_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pp004.py`, `check_pp004.py`, `render_pine_pp004.py`, `pp004_colour_compare.py`,
+  `pp004_sheet.py`, `pp004_manifest.py`). `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as
+  they are. PP003 and every other packet are unchanged.
+  - `pine_pp004.glb`: 1,900,624 bytes, sha256 `9a46f9d7e923e4e35b23047e7f174490035cfb708a83dbf2e22fda1f19a6cab3`,
+    82,488 triangles (PP003 82,970): trunk 1,064, crown 81,424 (fans 73,076, backings 3,260, bell 2,208, liners
+    2,520, sleeve 360). Two clean builds give the same GLB and build info.
+  - Kept byte for byte: the trunk's attributes and indices, the bark PNG, the palette PNG, both materials, axes,
+    pivot and identity transforms; two opaque single primitive meshes, no tangents, as PP003.
+  - Foliage: 66 fans (23 palms, 34 spray fans, 9 half tier fans in 3 offset half tiers); 53 forward fans carry
+    fingers, 544 lobes against PP003's 455. A finger's free part is 0.72 to 1 times the longest of its fan, at most
+    30 degrees off the fan's axis (PP003 38), 0.105 m apart (PP003 0.125). The leader ends in one closed bell, a
+    tapered cone to 2.952 m over three short skirts with 5, 6 and 7 hanging lobes. 25 backings with PP003's palm and lobes, drawn in to 0.96 and 0.035 m lower, sit under the fingered fans of
+    tiers 1 and 2. 98 closed pieces (PP003 66).
+  - Size: crown 2.016 by 2.112 m (PP003 2.051 by 2.138), top 2.952 m, lowest foliage 1.132 m (PP003 1.130); at
+    most 0.0008 m beyond PP003 in any plan sector. Extent along x at 1.20 m 1.88 m (PP003 1.68), at 1.50 m 1.90 m
+    (1.95), at 2.10 m 1.02 m (1.09). Fringe narrower than 10 cm 1.51 % (1.67 %); outline over hull 1.651 (1.623).
+  - Clearance at 72 places: 1.35 m figure touches nothing (PP003 7 places, 0.035 m); 1.40 m figure at most 0.027 m
+    deep, 0 places over 0.04 m (PP003 0.084 m, 9 places). 5 ring sectors lower by at most 0.0002 m.
+  - Visible trunk against PP003 at 225 px/m: native -1.0 %, composition -0.7 %, side +0.54 %, reverse +0.45 %,
+    low -0.1 %.
+  - Light: key side lead on upward faces 0.061 (PP003 0.088), up minus down 0.162. Warm native share over luma 120
+    12.1 % (PP003 13.9 %, painting 11.4 %).
+  - Checks: `verify_pp004.json` PASS, `check_pp004.json` PASS (17 rules); 39 damaged copies all exit 1, the
+    Blender round-trip control fails only rule same and the file-edit control passes (table in the notes);
+    `pp004_manifest.json` PASS (28 parts, 8 scripts; 24 damaged
+    manifest cases all refused). The light limit (0.06), the shell range (55 to 110) and the trunk excess limit
+    (1 %) were set after measuring; the notes say so.
+  - Issues (in the notes): not tested in Godot; with the backings the outline stays close to PP003's in many places
+    and the fingers read mainly as light tips over darker gaps; a little more trunk in side and reverse; key side
+    lead 0.061 against 0.088; tiers 1 and 2 hang up to 0.06 m lower beyond the figure's ring (front left lowest
+    1.141 m against 1.207); a dark speck on the left hook from a folded backing rim seen from behind (73 such px
+    in the reverse view against 61); seven of nine half tier fans face the cameras.
+  - Proposed next action: Codex's native review beside PP003. Fable stops here.
 
 **ENV-003 / Fable / REVIEW (OB004: background oak foliage from OB003, 17 Dec about 14:15 UTC; answers `4f84fca`; reviewed at `9709c5d`, kept for local preview)**
 - Dispatch: Codex at `4f84fca` after the Godot review of OP007 (index item
