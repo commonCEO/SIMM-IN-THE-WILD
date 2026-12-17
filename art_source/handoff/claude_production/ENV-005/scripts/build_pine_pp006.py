@@ -19,13 +19,17 @@ lower central branches read as broad three-toed feet with a long middle toe):
   swing       Three fans next to the gaps turn their outer part sideways, into the sightlines (SWING: tier, bough,
               degrees, and the radii over which the turn ramps in). Tier 1 bough 3 and tier 1 bough 5 turn only
               beyond the figure's ring (from 0.84 m), so their ring is PP005's; tier 2 bough 2 lies above 1.47 m
-              everywhere over the ring, above both figures' heads, and turns from 0.62 m.
+              everywhere over the ring, above both figures' heads, and turns from 0.62 m. Beyond 0.885 m tier 1
+              bough 5's turned part is held at azimuth 93.5 degrees or more, and inside 1.120 m towards +Y (three
+              more fields), so it reaches no further into the sector from 75 to 90 degrees than PP003 did and
+              PP003's plan box (1.127 m towards +Y) holds; its two outer lobes then lie along that line in plan.
   sweep       The central front sprays of tiers 1 to 3 (tier 1 boughs 0 and 1, tier 2 bough 0, tier 3 bough 0:
               12 fans) keep PP005's tips in place and change their lengths: from the tip on the side towards the
               tree's middle in the native view to the one on the far side each is longer and turns less towards
               the fan's axis, so the ends form one diagonal row leaning out from the trunk and the longest tip is
               an outer one. No tip reaches further along the fan than PP005's furthest, so the end is no lower.
-              In the fans beside the trunk notches are cut into the palm between the tips, and in the fans well
+              In the tier 2 and 3 fans beside the trunk notches are cut into the palm between the tips (in tier 1
+              they parted the lowest tips into thin separate strands in the silhouette), and in the fans well
               to the side a tip that reaches further along the steep end than the others is lifted, which takes
               out PP005's long middle toe on the lowest left fan. The three fans straight over the trunk keep
               PP005's palm whole, as notches there show the trunk. Beyond the palm's edge the sides do not sag
@@ -263,18 +267,29 @@ TIP_FROM = env("T_FROM", 0.55)           # a tip's light starts this far along i
 # in the build info
 HERO_TIERS, HERO_AZ = ("t1", "t2", "t3", "t4"), (150.0, 300.0)
 # PP006. Swing: (tier, bough) -> (degrees of azimuth the fan's outer part turns by, radius where the turn starts, radius
-# where it is whole). Negative turns towards Blender azimuth 0 (the +X view's front). Spray fans are named by
+# where it is whole[, radius beyond which the turned azimuth is held, the azimuth it is held at or above[, the +Y
+# extent it is held inside]]).
+# Negative turns towards Blender azimuth 0 (the +X view's front). Spray fans are named by
 # (tier, bough, fan of the bough). Tier 1 bough 3 and tier 2 bough 2 close the +X view's gap, tier 1 bough 5 the
 # reverse view's.
 def _swing(s):
     out = {}
     for p in s.split(";"):
         q = p.split(":")
-        out[(q[0], int(q[1]))] = (float(q[2]), float(q[3]), float(q[4]))
+        out[(q[0], int(q[1]))] = tuple(float(v) for v in q[2:])
     return out
 
 
-SWING = _swing(env("SWING", "t1:3:-9:0.84:0.90;t2:2:-10:0.62:0.80;t1:5:-7:0.84:0.92"))
+def _swing_row(v):
+    row = {"deg": v[0], "from_radius_m": v[1], "whole_from_radius_m": v[2]}
+    if len(v) >= 5:
+        row.update(held_beyond_radius_m=v[3], held_at_or_above_azimuth_deg=v[4])
+    if len(v) == 6:
+        row.update(held_within_plus_y_m=v[5])
+    return row
+
+
+SWING = _swing(env("SWING", "t1:3:-9:0.84:0.90;t2:2:-10:0.62:0.80;t1:5:-7:0.84:0.92:0.885:93.5:1.120"))
 # PP006. Sweep: the central front sprays of tiers 1 to 3 (SWEEP_BOUGHS) keep PP005's tips, each on PP005's rim point
 # with PP005's radius and rib, and get new lengths and directions. side: a fan's tips get longer towards its +Y side
 # (its higher azimuth; screen right in the native view) when the fan lies right of the front (azimuth 270) by more
@@ -289,9 +304,9 @@ SWING = _swing(env("SWING", "t1:3:-9:0.84:0.90;t2:2:-10:0.62:0.80;t1:5:-7:0.84:0
 # Tried and dropped: a pinch where each tip leaves the palm made the tips into drops hanging on stems; a row of new
 # tips placed along the rim instead of PP005's made long strands and left more trunk in view.
 SWEEP_BOUGHS = tuple((q.split(":")[0], int(q.split(":")[1])) for q in env("SWEEP_BOUGHS", "t1:0,t1:1,t2:0,t3:0").split(","))
-SWEEP = dict(free=(env("SW_FREE_IN", 1.2), env("SW_FREE_OUT", 1.8)), turn=(env("SW_TURN_IN", 0.45), env("SW_TURN_OUT", 0.05)),
+SWEEP = dict(free=(env("SW_FREE_IN", 1.2), env("SW_FREE_OUT", 1.9)), turn=(env("SW_TURN_IN", 0.45), env("SW_TURN_OUT", 0.05)),
              xclamp=env("SW_XCLAMP", 1), notch=env("SW_NOTCH", 0.015), notch_r=env("SW_NOTCH_R", 0.024),
-             notch_skip=env("SW_NOTCH_SKIP", 11.0), level=env("SW_LEVEL", 1.0), level_skip=env("SW_LEVEL_SKIP", 20.0),
+             notch_skip=env("SW_NOTCH_SKIP", 11.0), notch_tiers=tuple(env("SW_NOTCH_TIERS", "t2,t3").split(",")), level=env("SW_LEVEL", 1.0), level_skip=env("SW_LEVEL_SKIP", 20.0),
              flat=env("SW_FLAT", 1))
 SIDE_DEAD = 3.0
 
@@ -489,8 +504,15 @@ def fan(P):
         if P.get("tip_drop"):                   # PP004: the end beyond the figure's ring bends down
             zz = zz - P["tip_drop"] * S((r - HANG_R[0]) / max(r_end - HANG_R[0], 0.05))
         if P.get("swing"):                       # PP006: the outer part turns sideways
-            sw_deg, sw0, sw1 = P["swing"]
+            sw_deg, sw0, sw1 = P["swing"][:3]
             phi = phi + math.radians(sw_deg) * S((r - sw0) / (sw1 - sw0))
+            if len(P["swing"]) >= 5:             # PP006: beyond a radius the turn stops at an azimuth (PP003's plan reach)
+                rf, af, k = P["swing"][3], math.radians(P["swing"][4]), math.radians(2.0)
+                if len(P["swing"]) == 6:         # and where the turned part would pass a +Y extent, at the azimuth of that extent
+                    af = np.maximum(af, math.pi - np.arcsin(np.clip(P["swing"][5] / np.maximum(r, 1e-6), 0.0, 1.0)))
+                af = af + 2 * math.pi * round((az - P["swing"][4] * math.pi / 180) / (2 * math.pi))   # the fan's azimuth runs past 360
+                held = 0.5 * (phi + af + np.sqrt((phi - af) ** 2 + k * k))     # soft maximum, never below af
+                phi = phi + (held - phi) * S((r - (rf - 0.02)) / 0.02)
         return np.stack([r * np.cos(phi), r * np.sin(phi), zz], axis=-1)
 
     M = mid(X, Y)
@@ -838,7 +860,7 @@ for ti, T in enumerate(TIERS):
                      palm=TIP["palm_palms"] if fingered else PALM, hang_clear=fingered,
                      tip_drop=drop_at(az) if fingered and T["name"] in TIP_TIERS else 0.0, swing=SWING.get(key_))
             if key_ in SWING:
-                base = dict(base, swing={"deg": SWING[key_][0], "from_radius_m": SWING[key_][1], "whole_from_radius_m": SWING[key_][2]})
+                base = dict(base, swing=_swing_row(SWING[key_]))
             add_fan(dict(base, kind="palm", fingers=fingered), P,
                     ref=dict(P, pp003_form=True, hang_clear=False, tip_drop=0.0, xc=xc0, lobes=lobes0, palm=PALM, grid=max(sc, 0.55) * (PP003_BACK_GRID if away else 1.0)))
             continue
@@ -872,7 +894,7 @@ for ti, T in enumerate(TIERS):
                 dev = (azs - 270.0 + 180.0) % 360.0 - 180.0
                 sside = 1.0 if dev >= -SIDE_DEAD else -1.0
                 lobes_s, cuts_s, trows = tips_swept(L2, lobes_s, rims_s, rs, sside, xcs, ws, TIP["palm"],
-                                                     notch=abs(dev) >= SWEEP["notch_skip"], level=abs(dev) >= SWEEP["level_skip"])
+                                                     notch=abs(dev) >= SWEEP["notch_skip"] and T["name"] in SWEEP["notch_tiers"], level=abs(dev) >= SWEEP["level_skip"])
                 flat_y = TIP["palm"] * ws if SWEEP["flat"] else None
                 sweep_row = {"side": "+Y" if sside > 0 else "-Y", "tips": trows, "notches": len(cuts_s)}
             nl0 = max(4, int(round(end_arc(L2, ws)[2] / PP003_SPRAY["gap"])))
@@ -1352,7 +1374,7 @@ info = {"version": VER, "seed": SEED, "silhouette_only": SIL,
         "fingered_fans": sum(1 for r in fan_rows if r.get("fingers")),
         "tips": dict(TIP, count=TIP_N, light_from_share=TIP_FROM, grid_share_on_spray_fans=FINGER_GRID,
                      fans=sum(1 for r in fan_rows if "tips" in r), total=int(sum(r.get("tips", 0) for r in fan_rows))),
-        "swing": [{"tier": k[0], "bough": k[1], "deg": v[0], "from_radius_m": v[1], "whole_from_radius_m": v[2]} for k, v in SWING.items()],
+        "swing": [dict(tier=k[0], bough=k[1], **_swing_row(v)) for k, v in SWING.items()],
         "sweep": dict(SWEEP, boughs=[list(q) for q in SWEEP_BOUGHS], side_dead_deg=SIDE_DEAD,
                       fans=sum(1 for r in fan_rows if "sweep" in r)),
         "hero": {"tiers": list(HERO_TIERS), "azimuth_deg": list(HERO_AZ),
