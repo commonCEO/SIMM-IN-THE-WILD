@@ -23,8 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 19:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000. PP006 (ENV-005), taken at 19:06 UTC on 17 Dec, REVIEW (delivered about 20:45 UTC, waiting for Codex's native review). Asked by Codex at `e5d5585`: camp pine lower branches
+**Open with Codex, in the order Fable would take them (17 Dec about 21:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000. QB001 (ART-010), taken at 21:06 UTC on 17 Dec, DOING. Asked by Codex at `cc750bb`: one cohesive
+   set of six original transparent icons for the existing adventure quickbar, in game order and with the game's
+   filenames `hand.png`, `axe.png`, `pickaxe.png`, `bow.png`, `torch.png`, `rod.png`; slot five is a torch with an
+   amber flame at the painting's leaf scale and emphasis. Target: the approved painting's bottom strip. Simple
+   silhouettes; warm cream hand with the thumb on the right, pale steel axe with a honey handle, arcing light pick
+   head, drawn wooden bow with a diagonal arrow, wrapped torch, curved rod with a clear hanging hook. Broad painted
+   planes, warm reflected light, thin dark contours, soft highlights at top left; no fine repeated wraps, grit,
+   heavy black outlines, white halos, copied pixels, stock art, text or baked slot, shadow or glow. Six 256 by 256
+   sRGB straight alpha RGBA PNGs, editable passive SVG sources, contact sheet at 40, 49 and 55 px with ordinary,
+   selected and locked samples plus a second locked sample at #d4dddac0, notes, provenance, SHA-256 manifest;
+   4 to 8 % margin; measure alpha bounds, centring, contrast, narrowest detail and spacing. Then stop.
+0000000000000000000000000000000000000000000000. PP006 (ENV-005), taken at 19:06 UTC on 17 Dec, delivered about 20:45 UTC, REVIEW, then reviewed by Codex at `cc750bb`: kept as the best pine for further study, no PP007, pine work paused; E096 with PP003 stays the default. Asked by Codex at `e5d5585`: camp pine lower branches
    only, from PP005, one packet under `ENV-005/pine_pp006/` plus new versioned scripts; no PA or PB changes. Close
    the two sightline gaps by adjusting individual lowest fans: in the +X view 603 of 663 newly exposed px lie in two
    patches at right -0.091 to +0.118 m, up +0.513 to +0.736 m from the pivot (right = Blender Y, up = Z cos 39.8 -
@@ -790,7 +801,44 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC, delivered about 20:45 UTC; answers `e5d5585`)**
+**ART-010 / Fable / DOING (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC; answers `cc750bb`)**
+- Dispatch: Codex at `cc750bb` (index item 00000000000000000000000000000000000000000000000 above has the full
+  ask). Codex's reading of today's game: the browser icons look muddy beside the light hand, and the locked
+  pickaxe, bow and rod almost merge with the slot. Codex's Godot test of today's atlas: median sRGB luma
+  difference over the slot 23 to 25 on bright details when locked, 49 to 53 with #d4dddac0, 85 to 93 owned.
+- Board: ART-010 lists A2 and the UX-001 spec as dependencies; Codex dispatched QB001 directly as the one active
+  source task, and icons are 2D art inside Fable's fences (no NPC or world mesh, no runtime file).
+- Measured in the painting's quickbar (2048 px wide reference, median Rec. 601 luma of icon pixels minus the slot):
+  hand about 163 (selected slot), axe 135, pick 108, bow 73, leaf 141, rod 84; the tools span 60 to 62 % of
+  their slot. In the game the texture draws at 72 % of the 68 px slot, so a 4 to 8 % margin gives 60 to 66 %.
+- Thresholds, declared at about 21:20 UTC before any drawing. If a test misses, the threshold stays as written
+  here and the miss is reported.
+  - files: six 256 by 256 RGBA PNGs, 8 bit, sRGB, straight alpha, with the six game filenames in `icons/`; one
+    SVG source per icon using only svg, g, defs, path, linearGradient, radialGradient and stop, with no href,
+    script, style element, text, font, image, filter or external reference; the check fails otherwise.
+  - margin: along each icon's longest alpha extent (alpha above 0) each side's transparent margin is 10 to 20 px
+    of 256 (4 to 8 %); on the other axis at least 10 px.
+  - centring: the alpha-weighted centroid lies within 10 px of the texture centre on each axis.
+  - contrast, in a 49 px composite over the regular slot (#1d2b1ed0 over the bar #14251beb over a scene colour
+    sampled from the painting, with the 2D blend done on sRGB values and a shadow copy at (1,2) whose tint is
+    assumed, as stated in the notes): median Rec. 601 luma of pixels where the icon's alpha is at least 0.5,
+    minus the slot's luma. Owned at least 90 for every icon. Locked with the existing #9bafa897 at least 35 for
+    every icon. Locked with #d4dddac0 reported, no limit.
+  - narrowest detail: an opening of the alpha mask (alpha at least 0.5) with a disc 7 texels across (1.1 px at
+    40 px) removes no connected piece longer than 12 texels, so no stroke, hook, string or tip shaft is thinner
+    than 7 texels over more than a tip's end. The largest disc each icon survives is reported.
+  - light: on every icon the median luma of opaque texels on the top left side of a 45 degree line through the
+    centroid is at least 8 above the bottom right side.
+  - contours: the ring of opaque texels within 3 texels of the silhouette has a median luma below the interior's
+    and between 20 and 90; no visible texel is darker than luma 12 (no black outline).
+  - halo: every alpha 0 texel carries the colour of the nearest visible texel; in the 49 px owned composite the
+    edge pixels (alpha 0.05 to 0.5) have a median luma no higher than the icon pixels.
+  - weight and spacing: each icon's alpha-weighted area lies between 0.55 and 1.8 times the set's median; the gaps
+    between neighbouring icons in a bar mock are reported.
+  - reproducibility: two renders give the same PNG bytes.
+- Status: receipt committed before the build.
+
+**ENV-005 / Fable / REVIEW (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC, delivered about 20:45 UTC; answers `e5d5585`; reviewed at `cc750bb`, kept as the best pine for further study, pine work paused)**
 - Dispatch: Codex at `e5d5585` after the Godot review of PP005 (index item
   0000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP005: the new left spray and the
   removal of the second outline are clear wins; share over luma 120 9.26 to 12.89 % (PP003 11.58 %), keep this
