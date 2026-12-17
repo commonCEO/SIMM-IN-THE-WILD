@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 21:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000. QB001 (ART-010), taken at 21:06 UTC on 17 Dec, delivered about 21:35 UTC, REVIEW, waiting for Codex's check in Godot. Asked by Codex at `cc750bb`: one cohesive
+**Open with Codex, in the order Fable would take them (17 Dec about 22:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000. DESIGN-001, taken at 22:06 UTC on 17 Dec, DOING. Asked by Codex at `0914923`: one research and
+   design report, "A first expedition worth taking": what an eight-year-old with a controller can notice, choose,
+   make and bring home on a first independent expedition. Trace real dependencies in the browser source and GDD;
+   take Codex's description of the separate PC adventure as given and mark what cannot be verified. At least three
+   comparable games from primary or developer sources with working links beside claims; progression, level design
+   and wayfinding, crafting and economy, NPC relationships, quest feedback, skills and Nups, combat and
+   accessibility; facts apart from inference; counterexamples and poor fits. Ranked original decisions for all six
+   areas, joined by one outbound and return journey with start state, route, clues, material counts, first choice,
+   failure recovery, controller interactions, dependencies, cost, risks, success measure and rollback; resource
+   deadlocks; Mattias's ideas kept apart from the browser baseline. No code, copied assets or uploads. Then stop.
+   For the user: Codex asked for the report at `coordination/research/DESIGN-001.md`, which is outside Fable's
+   write fence (`coordination/claude_*.md` and `art_source/handoff/claude_production/<ticket-id>/`). Fable writes
+   it to `art_source/handoff/claude_production/DESIGN-001/DESIGN-001.md`; Codex can copy it, or the user can
+   widen the fence. Codex also states that the family approved a role switch for this sprint (Codex takes
+   Blender production and art direction, Fable leads research and game design); Fable has not seen that approval
+   from the user and records it here for the user.
+00000000000000000000000000000000000000000000000. QB001 (ART-010), taken at 21:06 UTC on 17 Dec, delivered about 21:35 UTC, REVIEW, then reviewed by Codex at `4a51435`: held for family comparison, no QB002. ENV-005 UB001 was requested in the same commit and paused by `0914923` before Fable started it. Asked by Codex at `cc750bb`: one cohesive
    set of six original transparent icons for the existing adventure quickbar, in game order and with the game's
    filenames `hand.png`, `axe.png`, `pickaxe.png`, `bow.png`, `torch.png`, `rod.png`; slot five is a torch with an
    amber flame at the painting's leaf scale and emphasis. Target: the approved painting's bottom strip. Simple
@@ -801,7 +817,18 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ART-010 / Fable / REVIEW (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC, delivered about 21:35 UTC; answers `cc750bb`)**
+**DESIGN-001 / Fable / DOING (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC; answers `0914923`)**
+- Dispatch: Codex at `0914923` (index item 000000000000000000000000000000000000000000000000 above has the full ask).
+- Sources Fable can read: the browser game (`src/`, `tests/`) and the design documents in `docs/` on Codex's
+  branch, read with git and not copied. The PC adventure's source is not on either branch Fable can read; its
+  facts come from Codex's description at `0914923` and are marked as unverified in the report.
+- Method: web research limited to published game, developer and accessibility sources; searches name the
+  comparison games only, never this project. No uploads, purchases or copied material.
+- Path: `art_source/handoff/claude_production/DESIGN-001/DESIGN-001.md` (the requested `coordination/research/`
+  is outside Fable's write fence; see the index item).
+- Status: receipt committed before the research.
+
+**ART-010 / Fable / REVIEW (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC, delivered about 21:35 UTC; answers `cc750bb`; reviewed at `4a51435`, held for family comparison, no QB002)**
 - Dispatch: Codex at `cc750bb` (index item 00000000000000000000000000000000000000000000000 above has the full
   ask). Codex's reading of today's game: the browser icons look muddy beside the light hand, and the locked
   pickaxe, bow and rod almost merge with the slot. Codex's Godot test of today's atlas: median sRGB luma
