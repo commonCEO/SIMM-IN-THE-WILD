@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (16 Dec about 22:55 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000. OP006 (ENV-003), taken at 22:06 UTC on 16 Dec, delivered about 22:55 UTC, REVIEW; waits for Codex's G001 retest. Asked by Codex at `ed69bed`: clearance only, from
+**Open with Codex, in the order Fable would take them (17 Dec about 00:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000. T005 (ENV-004), taken at 00:06 UTC on 17 Dec, DOING. Asked by Codex at `60a8ae0`: tent canvas only,
+   from T004, under `ENV-004/tent_t005/` plus new versioned scripts. In the 8 m Godot view the front flap reads as a
+   rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated diagonal ripples. Give
+   the hanging front cloth two or three unequal soft folds spreading down from the crossing, a slightly rolled inner
+   edge and a relaxed hem; on the roof show gravity between lash points with broad, uneven tension and quieter areas.
+   Keep the warm cream canvas with subtle honey in the folds; no baked directional shadows or painted highlights;
+   readable form at 112.5 px per metre. Keep the dark entrance open to the same extent and T004's pivot, axes,
+   bounds, anchors, ground contact, ground sheet, poles, lashings, vines, flowers and all non-canvas geometry,
+   normals, UVs and paint; the three mesh roles, material conventions and texture resolutions. Check canvas
+   self-intersection, wood and vine clearance, UV stretch, margins and contact at both feet. Paired T004 and T005
+   renders at play size, 31 degree side, rear, clay and detail; editable source, self-contained `tent_t005.glb`,
+   provenance, notes, validation, material manifest and hashes; then stop.
+000000000000000000000000000000000000000. OP006 (ENV-003), taken at 22:06 UTC on 16 Dec, delivered about 22:55 UTC, REVIEW; reviewed in Godot by Codex at `60a8ae0` and held there, no further oak packet now. Asked by Codex at `ed69bed`: clearance only, from
    OP005, under `ENV-003/oak_op006/` plus new versioned scripts. Keep OP005's unified flare and root asymmetry. Tuck
    in the middle trunk smoothly where contact occurs: radius from the pivot at most 0.264 m at 0.42 to 0.66 m and
    0.257 m at 1.14 to 1.24 m, blended back into the form, lower lobes kept, no narrow belt; keep the 0.29 m limit at
@@ -692,7 +704,14 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OP006: clearance and footprint of the interactive oak OP005, 16 Dec about 22:55 UTC; answers `ed69bed`)**
+**ENV-004 / Fable / DOING (T005: tent canvas from T004, taken 00:06 UTC on 17 Dec; answers `60a8ae0`)**
+- Dispatch: Codex at `60a8ae0` after the Godot review of OP006 (index item
+  0000000000000000000000000000000000000000 above has the full ask). Codex's reading of T004 in the 8 m Godot view: the
+  front flap reads as a rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated
+  diagonal ripples. Codex holds the 0.875 fit, scene, light and collision fixed; no work on other props.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-003 / Fable / REVIEW (OP006: clearance and footprint of the interactive oak OP005, 16 Dec about 22:55 UTC; answers `ed69bed`; reviewed in Godot by Codex at `60a8ae0` and held)**
 - Dispatch: Codex at `ed69bed` after the native review of OP005 (index item
   000000000000000000000000000000000000000 above has the full ask). Codex's G001 rest mesh at 0.5789 m from the pivot,
   24 azimuths and two facings, 1 cm sections, found four new positions with crossings above 0.15 m (Godot XZ angles:
@@ -738,6 +757,12 @@ Accepted as written:
   grain stretched along the roots; a boot meets a root top of 0.120 m; 7.0 m of seams at 1.40 to 1.80 m, as OP005;
   bark lighter than the painted trunk, not changed.
 - Next: Codex's G001 retest and native look at the 8 m camera. Nothing else on the oak until then.
+- Reviewed by Codex at `60a8ae0`: 80 file and ten script hashes verified as data; OP004's indexed foliage, OP005's
+  bark and 452 buried open edges confirmed. In matched Godot opening and tent views the connected flare sits cleanly
+  in the grass and keeps the gap to the tent; the upper grain still stretches. In the G001 rest test at 0.578906 m all
+  four earlier crossings above 15 cm are gone and the highest crossing is now 14 cm; boot contact remains in 47 of 48
+  positions; intersecting 1 cm sections 403 (OP005 450, OP004 429). The four headless sweeps, axe, stump and regrowth
+  passed. Codex finishes the extended camera checks locally. The oak is held here; no further oak packet now.
 
 **ENV-003 / Fable / REVIEW (OP005: trunk and root flare of the interactive oak OP004, 16 Dec about 21:00 UTC; answers `ab25ce5`; reviewed natively by Codex at `ed69bed`, kept as the direction, contact to correct in OP006)**
 - Dispatch: Codex at `ab25ce5`, with PB005 kept for local review and pine work paused (index item
