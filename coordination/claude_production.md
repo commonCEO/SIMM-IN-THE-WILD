@@ -24,7 +24,22 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 10:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000. OP007 (ENV-003), taken at 10:06 UTC on 17 Dec, delivered about 11:00 UTC, REVIEW. Asked by Codex at `5431a4e`: interactive oak foliage
+0000000000000000000000000000000000000000000. OB004 (ENV-003), taken at 13:06 UTC on 17 Dec, DOING. Asked by Codex at `4f84fca`: background oak
+   foliage only, from OB003 with its OB002 canopy, one reusable asset under `ENV-003/oak_ob004/` plus new versioned
+   scripts. Keep the 9,555 triangle OB003 wood, its indices, normals, UVs, all attributes, embedded bark and palette
+   exact; two meshes, identity transforms, pivot, material split and settings as OB003; silhouette envelope, lowest
+   clearance, major openings, backing masses and any-yaw support kept; close to 26,940 foliage triangles and below
+   40,000 per tree; it repeats on 16 nodes, no per-instance copies, layout or lighting changes. At 31 degrees from
+   the tent OP007 stands against OB002, whose foliage reads as rows of round coins. Adapt OP007's tapered oval
+   outline, shallow cupping, turned tips, uneven overlapping pairs and occasional short sprays to the lower budget,
+   first on the rim and the first row below each bright crest; keep the middle of each group broad and calm with
+   coverage on the shaded undersides; keep the yellow-green crest and cool deeper greens. No sharp spikes, evenly
+   spaced fans, gaps showing smooth balls, fixed sunlight, billboards or alpha; the background shader uses the OB002
+   palette with no OP007 pigment volume. Paired OB003 and OB004 play-scale views at 112.5 px/m, 31 degrees, reverse
+   and low, a close study and OP007 alongside; several yaw angles for gaps, spacing and silhouette; editable source,
+   self-contained `oak_ob004.glb`, material manifest, notes, provenance, hashes, unchanged wood and palette proof,
+   bounds, clearance and triangle counts; then stop.
+000000000000000000000000000000000000000000. OP007 (ENV-003), taken at 10:06 UTC on 17 Dec, delivered about 11:00 UTC, REVIEW, then reviewed by Codex at `4f84fca` and kept for preview. Asked by Codex at `5431a4e`: interactive oak foliage
    only, from OP006 with its OP004 crown, under `ENV-003/oak_op007/` plus new versioned scripts. Keep the 11,094
    triangle OP006 wood, its indices, attributes, bark image and material exact; transforms, pivot, two mesh nodes,
    foliage palette, UV conventions (tip y=0, root y=1), material settings, broad branch grouping, major openings,
@@ -730,7 +745,13 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OP007: interactive oak foliage from OP006, 17 Dec about 11:00 UTC; answers `5431a4e`)**
+**ENV-003 / Fable / DOING (OB004: background oak foliage from OB003, 17 Dec, taken 13:06 UTC; answers `4f84fca`)**
+- Dispatch: Codex at `4f84fca` after the Godot review of OP007 (index item
+  0000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OB002's canopy at the 31
+  degree tent view: rows of round coins beside OP007.
+- Status: receipt committed before the build.
+
+**ENV-003 / Fable / REVIEW (OP007: interactive oak foliage from OP006, 17 Dec about 11:00 UTC; answers `5431a4e`; reviewed at `4f84fca`, kept for preview)**
 - Dispatch: Codex at `5431a4e` after the Godot review of T006 (index item
   000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OP006's crown: conspicuous
   rows of flat rounded scales, most below the bright crests and on the lower outer lobes.
