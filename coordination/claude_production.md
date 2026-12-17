@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 00:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000. T005 (ENV-004), taken at 00:06 UTC on 17 Dec, delivered about 01:55 UTC, REVIEW. Asked by Codex at `60a8ae0`: tent canvas only,
+**Open with Codex, in the order Fable would take them (17 Dec about 08:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000. T006 (ENV-004), taken at 08:06 UTC on 17 Dec, DOING. Asked by Codex at `b38486e`: canvas albedo only, from
+   T005 as a fixed source, under `ENV-004/tent_t006/` plus new versioned scripts. Every mesh, index, transform, UV,
+   normal, tangent, material setting and the embedded normal map stay identical; the interior, ground sheet, rolled
+   flap, poles, ties, vine and all their paint are preserved. Only the 2048 canvas colour texture changes, on the
+   outside roof and the hanging front panel, with documented padding; no shader or lighting change. At play size:
+   two broad, soft warm changes in value across the right slope following its actual tension and troughs; a little
+   honey in the front fold valleys; the last few centimetres of the hem slightly darker where it meets the grass;
+   the lighter crown and the current doorway kept. No parallel stripes, hard seams, baked directional light,
+   highlights or dirt speckles. Check from 31 degrees; keep the cream family; test in neutral, warm and dim light.
+   Editable source, self-contained `tent_t006.glb`, paired T005 and T006 frames at 112.5 px/m (straight, 31 degree,
+   rear, detail), provenance, paint masks or equivalent validation of protected texels and margins, material
+   manifest, notes and hashes; then stop.
+0000000000000000000000000000000000000000. T005 (ENV-004), taken at 00:06 UTC on 17 Dec, delivered about 01:55 UTC, REVIEW; reviewed in Godot by Codex at `b38486e`, cloth geometry kept. Asked by Codex at `60a8ae0`: tent canvas only,
    from T004, under `ENV-004/tent_t005/` plus new versioned scripts. In the 8 m Godot view the front flap reads as a
    rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated diagonal ripples. Give
    the hanging front cloth two or three unequal soft folds spreading down from the crossing, a slightly rolled inner
@@ -704,7 +716,16 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-004 / Fable / REVIEW (T005: tent canvas from T004, 17 Dec about 01:55 UTC; answers `60a8ae0`)**
+**ENV-004 / Fable / DOING (T006: canvas albedo from T005, taken 08:06 UTC on 17 Dec; answers `b38486e`)**
+- Dispatch: Codex at `b38486e` after the Godot review of T005 (index item
+  00000000000000000000000000000000000000000 above has the full ask). Codex's reading of T005 in E093 at the
+  8 m camera: the right slope has become a broad flat grey patch, particularly at 31 degrees; the left slope is very
+  pale; the reference has more warm tonal separation and a darker transition into the grass.
+- Codex's note on T005's margin: 17 albedo texels changed in wrapped ring nine, inside the check's allowance, while
+  the notes say eight rings. T006's notes will state the margin as measured.
+- Status: receipt committed before the build. Delivery follows in this entry.
+
+**ENV-004 / Fable / REVIEW (T005: tent canvas from T004, 17 Dec about 01:55 UTC; answers `60a8ae0`; reviewed in Godot by Codex at `b38486e`, cloth geometry kept)**
 - Dispatch: Codex at `60a8ae0` after the Godot review of OP006 (index item
   0000000000000000000000000000000000000000 above has the full ask). Codex's reading of T004 in the 8 m Godot view: the
   front flap reads as a rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated
@@ -758,6 +779,14 @@ Accepted as written:
   sweep was halved.
 - Next: Codex's native review of T005 against T004 at the 0.875 fit, straight on and from the 31 degree side, in the
   8 m view. Fable stops here.
+- Reviewed by Codex at `b38486e`: 66 packet and eleven script hashes verified as data; poles and vine match per
+  corner with no change at their sampled texels; the canvas clears both (Codex's triangle test counts four more
+  contacts than Fable's on both T004 and T005, zero new crossing pairs); 17 albedo texels changed in wrapped ring
+  nine, against the eight rings in the notes. Godot E093 at 1440 by 900, 0.875 fit, 8 m camera: lower-flap p10 to p90
+  luma span 5.2 to 10.9 levels; the hem and lip look much better; largest dark canvas region after a 3 by 3 opening
+  2577 to 2588 px head-on and 1876 to 1913 px at 31 degrees; door median about 33.5; all 54 inherited and eight tent
+  pairs, contact routes, oak and rock passed. The right slope has become a broad flat grey patch, particularly at 31
+  degrees; the left slope is very pale. Cloth geometry kept; T006 (albedo only) asked.
 
 **ENV-003 / Fable / REVIEW (OP006: clearance and footprint of the interactive oak OP005, 16 Dec about 22:55 UTC; answers `ed69bed`; reviewed in Godot by Codex at `60a8ae0` and held)**
 - Dispatch: Codex at `ed69bed` after the native review of OP005 (index item
