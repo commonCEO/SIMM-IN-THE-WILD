@@ -1,0 +1,287 @@
+{
+ "packet": "ENV-003 background oak OB004",
+ "glb_sha256": "c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9",
+ "parts": [
+  {
+   "part": "oak_ob004.glb",
+   "role": "the asset: glTF binary, textures embedded",
+   "bytes": 2064616,
+   "sha256": "c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9"
+  },
+  {
+   "part": "oak_ob004.blend",
+   "role": "editable source as the builder saved it",
+   "bytes": 1715867,
+   "sha256": "277de7cd015e243c5a78be88164f9e0304d9e3db5f4a0973bd55886054ab8b05"
+  },
+  {
+   "part": "oak_ob004_build_info.json",
+   "role": "the builder's own counts, parameters, bounds, palette and leaf counts",
+   "bytes": 11200,
+   "sha256": "df753e390269897fb86d92ee9f4c0d90c5508ab044a20d9d1f739e66cd9af032"
+  },
+  {
+   "part": "manifest_ob004.json",
+   "role": "input of verify_prop.py: root, parts, materials, triangle limit",
+   "bytes": 238,
+   "sha256": "4c7d81d474eadb13c13babf789f8932eb2b7942eeec591a3f9eaf26c3bf77cbc"
+  },
+  {
+   "part": "verify_ob004.json",
+   "role": "verify_prop.py report on the re-imported GLB",
+   "bytes": 1549,
+   "sha256": "efa474a25a1fc84fc4ffa181080e209825784b8584bb24b3a101c46fd0d599ac"
+  },
+  {
+   "part": "check_ob004.json",
+   "role": "check_ob004.py report: parts, transforms, unchanged wood, bark and palette, kept volumes, leaves, triangle counts, bounds, clearance, envelope, any yaw, silhouette, openings and bare volume over eight yaws",
+   "bytes": 14397,
+   "sha256": "048fb44b200094d0d6cc95cfb8d288456225b1bb0df48990528d38b9967f4f3b"
+  },
+  {
+   "part": "reproducibility_ob004.json",
+   "role": "two separate builds and exports and the sha256 of each GLB and build info",
+   "bytes": 865,
+   "sha256": "73d9c455db80927154d879f5acb705707a66f4527498e8940d970827e19b7190"
+  },
+  {
+   "part": "damage_ob004.json",
+   "role": "damage_ob004.py: damaged copies of the GLB and check_ob004.py's result on each",
+   "bytes": 1909,
+   "sha256": "68d7433136b698147ee70488e0589a0e3ec8933f1f5811b82551e65280d437c7"
+  },
+  {
+   "part": "ob004_measures.json",
+   "role": "ob004_sheet.py measures: foliage colour, fine contrast and broad light by yaw against OB003 and the painted background oaks, figures from the check",
+   "bytes": 8484,
+   "sha256": "1e450973f60bb97bfb2b92ec71fc6bb6ebc60c397751ec132149aac81684f027"
+  },
+  {
+   "part": "oak_ob004_material_manifest.json",
+   "role": "materials, images, counts and bounds (written by this script)",
+   "bytes": 16818,
+   "sha256": "c639e1a8bc70bcc99c0f2944013b60981be30b972f9b741902834ed8fa5c523f"
+  },
+  {
+   "part": "OB004_NOTES.md",
+   "role": "notes: what was asked, what was built, measurements, checks, open points",
+   "bytes": 18071,
+   "sha256": "2a08a1233d267a740c045eb8c2fe9fd26c450ba787ad1199b08e93020ca2f295"
+  },
+  {
+   "part": "ob004_comparison.png",
+   "role": "essential: comparison sheet: OB003 and OB004 at play scale in the native, 31 degree, reverse and low views, colour and warm, OP007 alongside, the painted background oaks",
+   "bytes": 5201054,
+   "sha256": "11d5729ea7635b1487d4701401bedb45eb86fd03991896eb206bd3c2edf63bd2"
+  },
+  {
+   "part": "ob004_clay.png",
+   "role": "OB003 and OB004 in clay in the same four views",
+   "bytes": 1242842,
+   "sha256": "86cac9f77e386ac842c5bb2b7b38ad3ccf8ed15d0ea2b4abbaab096d084df605"
+  },
+  {
+   "part": "ob004_yaw.png",
+   "role": "OB003 and OB004 turned every 45 degrees: colour and masks",
+   "bytes": 1653192,
+   "sha256": "667fce3baa54c83a43bc6283b819a392845674ef7087f795e0048c34fa03f5ee"
+  },
+  {
+   "part": "ob004_close.png",
+   "role": "the cluster low_a at 300 px per metre, native and low, colour, warm and clay, with OP007's front_left cluster",
+   "bytes": 4362354,
+   "sha256": "69645babf8550b009ac60773bdd469ed70dfae0357cfa5e2f2578ffe99c6aee0"
+  },
+  {
+   "part": "renders/ob004_frame_layout.json",
+   "role": "every frame of render_oak_ob004.py with its view and scale, and the samples",
+   "bytes": 8783,
+   "sha256": "46895ab4ca7d61d771dde307e600a0b4ac8bfdc459d3ae0831a6efc9e8037a0f"
+  },
+  {
+   "part": "renders/ob003_color_native.png",
+   "role": "OB003, color, native view, 39.8 down, 112.5 px per metre",
+   "bytes": 293259,
+   "sha256": "b762aa28abe697348a2fd5d25edbb3c488ab91296df9115c0831a1dff83d5ecf"
+  },
+  {
+   "part": "renders/ob003_color_side31.png",
+   "role": "OB003, color, 31 degree view, 112.5 px per metre",
+   "bytes": 290814,
+   "sha256": "4bf1e7b731dadb3f242aea37625cccb5fd7e9d224090a3eef678776c42c86ced"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_000.png",
+   "role": "OB003, 39.8 down, yaw 0: wood red, leaves green, volume blue (for the check)",
+   "bytes": 169654,
+   "sha256": "1c01445ac125a64292c4c72c12c6457d48fdd06e41c78830a1380f3494e9aaf8"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_045.png",
+   "role": "OB003, 39.8 down, yaw 45: wood red, leaves green, volume blue (for the check)",
+   "bytes": 170838,
+   "sha256": "b364b90a5752eb0089d3752aee689edad696d20d76a02d7b2be9b04eb68b6fdb"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_090.png",
+   "role": "OB003, 39.8 down, yaw 90: wood red, leaves green, volume blue (for the check)",
+   "bytes": 176932,
+   "sha256": "b4fee535a8ecb1c27b3efe26622180a7998eddd1e817cbad9fea90b6306e5afd"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_135.png",
+   "role": "OB003, 39.8 down, yaw 135: wood red, leaves green, volume blue (for the check)",
+   "bytes": 176149,
+   "sha256": "ba80fd19839e8e454f96caf44dfe438482d80656ba5c58b57bcc53cad1858c35"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_180.png",
+   "role": "OB003, 39.8 down, yaw 180: wood red, leaves green, volume blue (for the check)",
+   "bytes": 175556,
+   "sha256": "3cb9dd0c0f7f17a0149d18372c877d22fa445887230cbe7d157ee4542da9234c"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_225.png",
+   "role": "OB003, 39.8 down, yaw 225: wood red, leaves green, volume blue (for the check)",
+   "bytes": 174681,
+   "sha256": "05dd7a95e6cf500b540862df5794e6995b8ffbc65c63c1a280e5b72ecc65feaf"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_270.png",
+   "role": "OB003, 39.8 down, yaw 270: wood red, leaves green, volume blue (for the check)",
+   "bytes": 174768,
+   "sha256": "720100116150b3e5691fb04ba8713a1afeff5f6ccc598d6beda967e3ca871ab2"
+  },
+  {
+   "part": "renders/yaw_ob003_mask_315.png",
+   "role": "OB003, 39.8 down, yaw 315: wood red, leaves green, volume blue (for the check)",
+   "bytes": 173741,
+   "sha256": "519fe24f3fe15685a1b5ad0e04c406e8e06745e357ae7101bc1397d61e0591e3"
+  },
+  {
+   "part": "renders/ob004_clay_native.png",
+   "role": "essential: OB004, clay, native view, 39.8 down, 112.5 px per metre",
+   "bytes": 193840,
+   "sha256": "e2bfcbda67f79dd289f67d7a9befe02294b37cf700c8cec23ace82b5d8be92ad"
+  },
+  {
+   "part": "renders/ob004_color_native.png",
+   "role": "essential: OB004, color, native view, 39.8 down, 112.5 px per metre",
+   "bytes": 295836,
+   "sha256": "23ebb940f7e494e09e550372bf3d662d23c8f70dbf9dd1d84aa6e7d4c9752653"
+  },
+  {
+   "part": "renders/ob004_clay_side31.png",
+   "role": "essential: OB004, clay, 31 degree view, 112.5 px per metre",
+   "bytes": 192764,
+   "sha256": "4e6bde31f15cbfa2b3684f73d6d79214fe54a01199005a0d92d036bd7969289e"
+  },
+  {
+   "part": "renders/ob004_color_side31.png",
+   "role": "essential: OB004, color, 31 degree view, 112.5 px per metre",
+   "bytes": 292357,
+   "sha256": "261c51099ff9bdc20a762193e1563e254d4f27ed8fcf7e0fa5b14daf10db9370"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_000.png",
+   "role": "OB004, 39.8 down, yaw 0: wood red, leaves green, volume blue (for the check)",
+   "bytes": 173652,
+   "sha256": "a91ae835147b4cf89cebb42853d1389a820c3c1b573d6eb58cfb8c4098512e5a"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_045.png",
+   "role": "OB004, 39.8 down, yaw 45: wood red, leaves green, volume blue (for the check)",
+   "bytes": 172847,
+   "sha256": "df3ab21bf89ff38dc020ea3d22424b199be032af004bca916d93af4c94cb529f"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_090.png",
+   "role": "OB004, 39.8 down, yaw 90: wood red, leaves green, volume blue (for the check)",
+   "bytes": 176380,
+   "sha256": "995b20df48367d7481caa1d048df3467a96745e5369c2752ed46332ffd21da78"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_135.png",
+   "role": "OB004, 39.8 down, yaw 135: wood red, leaves green, volume blue (for the check)",
+   "bytes": 175361,
+   "sha256": "e564db5362d5e1559ffcf5d1c7eed22f49b3c499c195de2d9019d7e1f045ec53"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_180.png",
+   "role": "OB004, 39.8 down, yaw 180: wood red, leaves green, volume blue (for the check)",
+   "bytes": 173984,
+   "sha256": "282ec2399b653f05b708d9e4b7905d8c621e34a499b69e40c2a0a5c07180a184"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_225.png",
+   "role": "OB004, 39.8 down, yaw 225: wood red, leaves green, volume blue (for the check)",
+   "bytes": 173876,
+   "sha256": "0709d866040443d4201316b619915102afe792347de7865e0ec71cce2c478fb8"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_270.png",
+   "role": "OB004, 39.8 down, yaw 270: wood red, leaves green, volume blue (for the check)",
+   "bytes": 174976,
+   "sha256": "f2a361e02439903e664395d9dcebb01aa811b6e76d69f6b81076fb69b7345de5"
+  },
+  {
+   "part": "renders/yaw_ob004_mask_315.png",
+   "role": "OB004, 39.8 down, yaw 315: wood red, leaves green, volume blue (for the check)",
+   "bytes": 176393,
+   "sha256": "38fa1cacfde2daca2fa854c972e33857929ce462a76a578f39c49ced6f866bb0"
+  },
+  {
+   "part": "renders/op007_color_side31.png",
+   "role": "OP007 alone, colour, 31 degree view, 112.5 px per metre, for comparison",
+   "bytes": 347808,
+   "sha256": "4e6a58d21efd9040c8b0d504d36c9402f9354e43f93322657be66367c710181f"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "build_oak_ob004.py",
+   "role": "builder: OB003's wood and foliage material appended unchanged, OB002's layout and supporting volumes, new leaves; writes the .blend and the build info",
+   "sha256": "1a1b679263c1fd3193d0abfe6d1f79a6d10445e48dd40011da8cd95a604f6cf7"
+  },
+  {
+   "script": "build_oak_ob002.py",
+   "role": "OB002's builder, the source of the layout, volume, light and test code copied into build_oak_ob004.py (kept for the diff)",
+   "sha256": "d80dc99af119bd7957d3634e9a4f9c4de58664cdaca1ca69c35b99c11f088260"
+  },
+  {
+   "script": "../../ENV-004/scripts/export_glb.py",
+   "role": "one-thread GLB export of the saved .blend",
+   "sha256": "3d98af78cd8ff9f28f166ec5cb6c5566340ebce237f2ab23679373f79d273d25"
+  },
+  {
+   "script": "../../ENV-004/scripts/verify_prop.py",
+   "role": "re-import verifier",
+   "sha256": "b76c47e8fab7e2d956b70c35d8693a8eb9f37c7e09eef633c9dea6b78a56dbf9"
+  },
+  {
+   "script": "check_ob004.py",
+   "role": "OB004's own check (plain Python on the GLB bytes and the yaw mask frames)",
+   "sha256": "0dfa307c70af1ceb8b9bdee9023ec6ee4ffd8b4c866bec6b55a7dbe1523e8412"
+  },
+  {
+   "script": "damage_ob004.py",
+   "role": "damaged copies of the GLB for the check",
+   "sha256": "b1446a49afe65414b497bdea1bfebf6512fabe1bc5fc2239b37b7798e9cc9448"
+  },
+  {
+   "script": "render_oak_ob004.py",
+   "role": "all frames",
+   "sha256": "56b344cfb1d23dd81436a7f874a39b28899cac252026c9a7c4a7b6890ccf55cb"
+  },
+  {
+   "script": "ob004_sheet.py",
+   "role": "measures and the four sheets",
+   "sha256": "fbdbcfb462a7d02ab38ba6fbf0adac185e166c1067f56d78de38344145f0ccfe"
+  },
+  {
+   "script": "ob004_manifest.py",
+   "role": "this script",
+   "sha256": "f51fd1bb2c8a2775b0ad094e540dfdf1a3068b33e8c9687ceb6b149ad97593ea"
+  }
+ ]
+}

@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 10:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000. OB004 (ENV-003), taken at 13:06 UTC on 17 Dec, DOING. Asked by Codex at `4f84fca`: background oak
+**Open with Codex, in the order Fable would take them (17 Dec about 14:15 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000. OB004 (ENV-003), taken at 13:06 UTC on 17 Dec, delivered about 14:15 UTC, REVIEW. Asked by Codex at `4f84fca`: background oak
    foliage only, from OB003 with its OB002 canopy, one reusable asset under `ENV-003/oak_ob004/` plus new versioned
    scripts. Keep the 9,555 triangle OB003 wood, its indices, normals, UVs, all attributes, embedded bark and palette
    exact; two meshes, identity transforms, pivot, material split and settings as OB003; silhouette envelope, lowest
@@ -745,11 +745,44 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / DOING (OB004: background oak foliage from OB003, 17 Dec, taken 13:06 UTC; answers `4f84fca`)**
+**ENV-003 / Fable / REVIEW (OB004: background oak foliage from OB003, 17 Dec about 14:15 UTC; answers `4f84fca`)**
 - Dispatch: Codex at `4f84fca` after the Godot review of OP007 (index item
   0000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OB002's canopy at the 31
   degree tent view: rows of round coins beside OP007.
 - Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_ob004/` with `OB004_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_ob004.py`, `render_oak_ob004.py`, `check_ob004.py`, `damage_ob004.py`,
+  `ob004_sheet.py`, `ob004_manifest.py`). `export_glb.py` and `verify_prop.py` are used as they are. OB003 and
+  every other packet are unchanged.
+  - `oak_ob004.glb`: 2,064,616 bytes, sha256 `c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9`,
+    35,839 triangles (OB003 36,495): wood 9,555, volumes 4,184, leaves 22,100. Two clean builds give the same GLB
+    and build info.
+  - Kept byte for byte (rules wood_unchanged, bark_unchanged, palette_unchanged, volumes_kept): the trunk's
+    positions, normals, UVs, tangents and indices; the bark PNG, bark material and sampler; the palette PNG and
+    foliage material; the first 4,184 foliage triangles. Root and two mesh nodes, no transforms.
+  - Leaves: 1,871 (OB003 2,066 of 8 triangles, 1,038 with a 6 triangle underside). Tapering cupped ovals widest at
+    42 % of the length: 509 calm crest leaves of 8 triangles, W/L 0.62 to 0.74; 1,362 turned leaves of 10, W/L
+    0.55 to 0.66 (OB002 0.64 to 0.80), tips curled down 26 to 46 degrees under the crest and 44 to 72 at the rim;
+    1,102 turned leaves with a 4 triangle underside. Dart throwing on each cushion, so no spiral rows: 338 sprays
+    of 3 or 4, 1,398 pairs and 2,102 singles laid out, then 408 fill and 52 overlap leaves. 65 % of each leaf's
+    light is its unit's. Every leaf corner sits on a palette texel centre, v 0.0625 at the tip and 0.9375 at the
+    root, as OB003.
+  - Limits: no corner more than 2 cm past OB003's foliage in its own 5 degree sector (most 1.98 cm) or outside
+    OB003's plan box plus 2 cm; top 3.8486 m against 3.8364; lowest leaf 1.9622 m (OB003 1.9596), no corner below
+    OB003's foliage in the 3 by 3 plan cells of 0.25 m round it. Native crest 349.3 px (OB003 341.4), lowest 69.6
+    px (71.4), width 3.0269 m (2.9961).
+  - Crown top: undersides have their own corners with the top's normal reversed; 60 leaves within 0.30 m of the
+    top whose back a 39.8 degree camera sees against the sky are laid down (3), turned towards level (30) or left
+    out (27).
+  - Masks at eight yaws, 112.5 px per metre: envelope IoU against OB003 0.966 to 0.970 (raw pixel IoU 0.920 to
+    0.926); see-through gaps 13,405 px against 13,680; bare volume 15.67 % of the foliage pixels against 14.10 %.
+  - Checks: `verify_ob004.json` PASS, `check_ob004.json` PASS (15 rules), `damage_ob004.json` PASS (seven damaged
+    copies each fail their rule, control passes), `ob004_manifest.json` PASS (39 parts, 9 scripts).
+  - Issues (in the notes): bare volume 15.67 % against OB003's 14.10 %; the groups separate less, broad light SD
+    31.25 against 32.30 (painting 45.14) and fine contrast 7.51 against 7.20 (painting 1.80), means of eight yaws;
+    a few rear undersides show over the crest as darker leaves; undersides now shade with their own normal, which
+    Godot may show lighter or darker than OB003's; not tested in Godot.
+  - Proposed next action: Codex's native review against OB003. Fable stops here.
 
 **ENV-003 / Fable / REVIEW (OP007: interactive oak foliage from OP006, 17 Dec about 11:00 UTC; answers `5431a4e`; reviewed at `4f84fca`, kept for preview)**
 - Dispatch: Codex at `5431a4e` after the Godot review of T006 (index item

@@ -1,0 +1,790 @@
+{
+ "version": "OB004",
+ "seed": 1,
+ "from": {
+  "file": "oak_ob003.blend",
+  "sha256": "01ef53729c0a969b6541453254be5e7105f5bd573693463ebdb4bfd42c486606",
+  "trunk_object": "ENV003_Oak_OB003_Trunk",
+  "trunk_triangles": 9555,
+  "foliage_triangles": 26940,
+  "total_triangles": 36495,
+  "foliage_bounds_min_m": [
+   -1.4453,
+   -1.5978,
+   1.9596
+  ],
+  "foliage_bounds_max_m": [
+   1.5508,
+   1.4453,
+   3.8364
+  ]
+ },
+ "native_px_above_pivot": [
+  69.6,
+  349.3
+ ],
+ "foliage_bounds_min_m": [
+  -1.4639,
+  -1.6098,
+  1.9622
+ ],
+ "foliage_bounds_max_m": [
+  1.563,
+  1.4628,
+  3.8486
+ ],
+ "foliage_lowest_m": 1.9622,
+ "leaves": 1871,
+ "leaf_kinds": {
+  "calm": 509,
+  "turned": 1362
+ },
+ "leaves_with_underside": 1102,
+ "leaf_tris": 22100,
+ "leaf_tris_each": {
+  "calm": 8,
+  "turned": 10,
+  "underside": 4
+ },
+ "leaves_on_outline": 1629,
+ "leaves_on_face": 242,
+ "units": {
+  "single": 2102,
+  "pair": 1398,
+  "spray": 338
+ },
+ "fill_leaves": 408,
+ "overlap_leaves": 52,
+ "leaves_laid_down_near_the_limits": 8,
+ "leaves_laid_down_to_hide_their_back": 3,
+ "leaves_laid_level_to_hide_their_back": 30,
+ "leaves_left_out": {
+  "inside_another_lobe": 4218,
+  "tucked_in": 0,
+  "unseen": 1156,
+  "beyond_the_band": 110,
+  "past_the_limits": 83,
+  "back_against_the_sky": 27
+ },
+ "volume_tris": 4184,
+ "volume_tris_dropped_inside_other_clusters": 936,
+ "volumes": [
+  {
+   "mass": "low_a",
+   "points": 156,
+   "reach_m": 0.758
+  },
+  {
+   "mass": "low_b",
+   "points": 160,
+   "reach_m": 0.717
+  },
+  {
+   "mass": "low_c",
+   "points": 156,
+   "reach_m": 0.831
+  },
+  {
+   "mass": "low_d",
+   "points": 155,
+   "reach_m": 0.772
+  },
+  {
+   "mass": "low_e",
+   "points": 162,
+   "reach_m": 0.758
+  },
+  {
+   "mass": "low_f",
+   "points": 154,
+   "reach_m": 0.756
+  },
+  {
+   "mass": "step_a",
+   "points": 129,
+   "reach_m": 0.59
+  },
+  {
+   "mass": "step_b",
+   "points": 123,
+   "reach_m": 0.605
+  },
+  {
+   "mass": "mid_a",
+   "points": 153,
+   "reach_m": 0.842
+  },
+  {
+   "mass": "mid_b",
+   "points": 114,
+   "reach_m": 0.853
+  },
+  {
+   "mass": "mid_c",
+   "points": 144,
+   "reach_m": 0.803
+  },
+  {
+   "mass": "mid_d",
+   "points": 142,
+   "reach_m": 0.81
+  },
+  {
+   "mass": "top",
+   "points": 138,
+   "reach_m": 0.859
+  },
+  {
+   "mass": "heart_a",
+   "points": 157,
+   "reach_m": 0.696
+  },
+  {
+   "mass": "heart_b",
+   "points": 152,
+   "reach_m": 0.648
+  },
+  {
+   "mass": "heart_c",
+   "points": 157,
+   "reach_m": 0.662
+  }
+ ],
+ "masses": [
+  {
+   "mass": "low_a",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 179,
+   "mean_light": 0.528,
+   "azimuth_deg": 22.0,
+   "bough_direction_xy": [
+    0.951,
+    -0.31
+   ],
+   "top_m": 2.865,
+   "bottom_m": 2.086
+  },
+  {
+   "mass": "low_b",
+   "radius_m": 0.5,
+   "lobes": 7,
+   "leaves": 128,
+   "mean_light": 0.4574,
+   "azimuth_deg": 80.0,
+   "bough_direction_xy": [
+    0.935,
+    0.354
+   ],
+   "top_m": 2.796,
+   "bottom_m": 2.113
+  },
+  {
+   "mass": "low_c",
+   "radius_m": 0.54,
+   "lobes": 7,
+   "leaves": 220,
+   "mean_light": 0.5077,
+   "azimuth_deg": 141.0,
+   "bough_direction_xy": [
+    -0.992,
+    -0.127
+   ],
+   "top_m": 3.01,
+   "bottom_m": 2.075
+  },
+  {
+   "mass": "low_d",
+   "radius_m": 0.5,
+   "lobes": 7,
+   "leaves": 191,
+   "mean_light": 0.4795,
+   "azimuth_deg": 203.0,
+   "bough_direction_xy": [
+    -0.974,
+    0.226
+   ],
+   "top_m": 2.812,
+   "bottom_m": 2.044
+  },
+  {
+   "mass": "low_e",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 193,
+   "mean_light": 0.505,
+   "azimuth_deg": 262.0,
+   "bough_direction_xy": [
+    -0.91,
+    -0.414
+   ],
+   "top_m": 2.901,
+   "bottom_m": 2.082
+  },
+  {
+   "mass": "low_f",
+   "radius_m": 0.48,
+   "lobes": 7,
+   "leaves": 176,
+   "mean_light": 0.4959,
+   "azimuth_deg": 321.0,
+   "bough_direction_xy": [
+    0.922,
+    0.388
+   ],
+   "top_m": 3.004,
+   "bottom_m": 2.285
+  },
+  {
+   "mass": "step_a",
+   "radius_m": 0.42,
+   "lobes": 6,
+   "leaves": 64,
+   "mean_light": 0.5652,
+   "azimuth_deg": 108.0,
+   "bough_direction_xy": [
+    0.941,
+    0.339
+   ],
+   "top_m": 3.08,
+   "bottom_m": 2.456
+  },
+  {
+   "mass": "step_b",
+   "radius_m": 0.42,
+   "lobes": 6,
+   "leaves": 45,
+   "mean_light": 0.6968,
+   "azimuth_deg": 290.0,
+   "bough_direction_xy": [
+    -0.98,
+    0.199
+   ],
+   "top_m": 3.101,
+   "bottom_m": 2.443
+  },
+  {
+   "mass": "mid_a",
+   "radius_m": 0.56,
+   "lobes": 7,
+   "leaves": 119,
+   "mean_light": 0.6794,
+   "azimuth_deg": 52.0,
+   "bough_direction_xy": [
+    0.617,
+    0.787
+   ],
+   "top_m": 3.316,
+   "bottom_m": 2.548
+  },
+  {
+   "mass": "mid_b",
+   "radius_m": 0.54,
+   "lobes": 7,
+   "leaves": 90,
+   "mean_light": 0.6406,
+   "azimuth_deg": 150.0,
+   "bough_direction_xy": [
+    -0.905,
+    0.424
+   ],
+   "top_m": 3.445,
+   "bottom_m": 2.609
+  },
+  {
+   "mass": "mid_c",
+   "radius_m": 0.56,
+   "lobes": 7,
+   "leaves": 140,
+   "mean_light": 0.6096,
+   "azimuth_deg": 228.0,
+   "bough_direction_xy": [
+    -0.665,
+    -0.747
+   ],
+   "top_m": 3.33,
+   "bottom_m": 2.611
+  },
+  {
+   "mass": "mid_d",
+   "radius_m": 0.52,
+   "lobes": 7,
+   "leaves": 90,
+   "mean_light": 0.7162,
+   "azimuth_deg": 332.0,
+   "bough_direction_xy": [
+    0.84,
+    -0.543
+   ],
+   "top_m": 3.48,
+   "bottom_m": 2.664
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.58,
+   "lobes": 8,
+   "leaves": 183,
+   "mean_light": 0.7306,
+   "azimuth_deg": 170.0,
+   "bough_direction_xy": [
+    0.0,
+    -1.0
+   ],
+   "top_m": 3.807,
+   "bottom_m": 2.978
+  },
+  {
+   "mass": "heart_a",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 21,
+   "mean_light": 0.2594,
+   "azimuth_deg": 100.0,
+   "bough_direction_xy": [
+    -0.174,
+    0.985
+   ],
+   "top_m": 2.862,
+   "bottom_m": 2.161
+  },
+  {
+   "mass": "heart_b",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 20,
+   "mean_light": 0.2443,
+   "azimuth_deg": 222.0,
+   "bough_direction_xy": [
+    -0.743,
+    -0.669
+   ],
+   "top_m": 2.792,
+   "bottom_m": 2.155
+  },
+  {
+   "mass": "heart_c",
+   "radius_m": 0.46,
+   "lobes": 5,
+   "leaves": 12,
+   "mean_light": 0.269,
+   "azimuth_deg": 342.0,
+   "bough_direction_xy": [
+    0.951,
+    -0.309
+   ],
+   "top_m": 2.846,
+   "bottom_m": 2.235
+  }
+ ],
+ "lobes": 105,
+ "twigs": 26,
+ "trunk_tris": 9555,
+ "foliage_tris": 26284,
+ "triangles": 35839,
+ "bounds_min_m": [
+  -1.4639,
+  -1.6098,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.563,
+  1.4628,
+  3.8486
+ ],
+ "size_m": [
+  3.0269,
+  3.0726,
+  3.8686
+ ],
+ "params": {
+  "leaf_len_m": [
+   0.145,
+   0.195
+  ],
+  "leaf_width_over_length": [
+   0.55,
+   0.66
+  ],
+  "outline": [
+   [
+    0.13,
+    0.3
+   ],
+   [
+    0.42,
+    0.5
+   ],
+   [
+    0.8,
+    0.33
+   ]
+  ],
+  "midrib_turned": [
+   0.3,
+   0.66
+  ],
+  "midrib_calm": [
+   0.46
+  ],
+  "calm_below_rad": 0.85,
+  "calm_width_over_length": [
+   0.62,
+   0.74
+  ],
+  "calm_length_gain": 1.25,
+  "lift_calm_deg": [
+   2.0,
+   8.0
+  ],
+  "curl_calm_deg": [
+   8.0,
+   20.0
+  ],
+  "lift_turned_deg": [
+   5.0,
+   14.0
+  ],
+  "lift_rim_deg": [
+   10.0,
+   22.0
+  ],
+  "curl_turned_deg": [
+   26.0,
+   46.0
+  ],
+  "curl_rim_deg": [
+   44.0,
+   72.0
+  ],
+  "curl_power": 1.6,
+  "cup_calm": [
+   0.1,
+   0.18
+  ],
+  "cup_turned": [
+   0.16,
+   0.26
+  ],
+  "rib_raise": 0.04,
+  "roll_deg": 10.0,
+  "normal_leaf_calm": 0.22,
+  "normal_leaf_turned": 0.38,
+  "underside_below_deg": 45.0,
+  "underside_from_rad": 1.0,
+  "underside_turned_from_rad": 1.6,
+  "size_outline": 0.95,
+  "size_face": 1.15,
+  "outline_elevation_deg": [
+   40.0,
+   62.0
+  ],
+  "size_crest": 0.92,
+  "size_rim": 1.1,
+  "step": 0.52,
+  "space": 0.78,
+  "theta_max": 2.25,
+  "density": 1.45,
+  "footprint_width": 0.72,
+  "dart_k": 0.6,
+  "dart_tries": 50,
+  "p_pair": 0.46,
+  "p_spray": 0.2,
+  "p_pair_calm": 0.4,
+  "p_spray_calm": 0.0,
+  "spray_leaves": [
+   3,
+   3,
+   4
+  ],
+  "spray_step": 0.42,
+  "spray_turn_deg": [
+   18.0,
+   32.0
+  ],
+  "pair_turn_deg": [
+   14.0,
+   28.0
+  ],
+  "flow_yaw_deg": 22.0,
+  "unit_yaw_deg": 14.0,
+  "leaf_yaw_deg": 6.0,
+  "rim_turn": [
+   0.55,
+   1.75
+  ],
+  "unit_light": 0.65,
+  "fill_per_footprint": 1.3,
+  "fill_cover": 0.9,
+  "overlap_p": 0.35,
+  "overlap_lim": 0.72,
+  "gravity": 0.34,
+  "tuck_skip": 1.01,
+  "inner_space": 1.6,
+  "pole_out": 0.35,
+  "seen_shrink": 1.05,
+  "back_level": 0.6,
+  "back_top_band_m": 0.3,
+  "back_own_shrink": 0.97,
+  "back_dirs_deg": {
+   "down": 39.8,
+   "yaws": 16
+  },
+  "seen_dirs": [
+   [
+    0.71,
+    0.294,
+    0.64
+   ],
+   [
+    0.294,
+    0.71,
+    0.64
+   ],
+   [
+    -0.294,
+    0.71,
+    0.64
+   ],
+   [
+    -0.71,
+    0.294,
+    0.64
+   ],
+   [
+    -0.71,
+    -0.294,
+    0.64
+   ],
+   [
+    -0.294,
+    -0.71,
+    0.64
+   ],
+   [
+    0.294,
+    -0.71,
+    0.64
+   ],
+   [
+    0.71,
+    -0.294,
+    0.64
+   ],
+   [
+    0.91,
+    0.377,
+    0.174
+   ],
+   [
+    0.377,
+    0.91,
+    0.174
+   ],
+   [
+    -0.377,
+    0.91,
+    0.174
+   ],
+   [
+    -0.91,
+    0.377,
+    0.174
+   ],
+   [
+    -0.91,
+    -0.377,
+    0.174
+   ],
+   [
+    -0.377,
+    -0.91,
+    0.174
+   ],
+   [
+    0.377,
+    -0.91,
+    0.174
+   ],
+   [
+    0.91,
+    -0.377,
+    0.174
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "limit_grow_m": 0.02,
+  "limit_cell_m": 0.25,
+  "limit_sector_deg": 5.0,
+  "volume_depth": 0.92,
+  "volume_blend_m": 0.03,
+  "volume_subdivisions": 3,
+  "volume_dark": 0.06,
+  "crease_dark": 0.16,
+  "volume_row": 2
+ },
+ "palette_rows_hex": [
+  [
+   "153019",
+   "18341B",
+   "1A381D",
+   "1C3C1E",
+   "1E4120",
+   "22461F",
+   "264B1F",
+   "2A501E",
+   "2E561E",
+   "345B1C",
+   "3C611B",
+   "43671A",
+   "52731C",
+   "67811F",
+   "819528",
+   "9DAB38"
+  ],
+  [
+   "17321A",
+   "19361C",
+   "1C3A1E",
+   "1E3F1F",
+   "204321",
+   "244920",
+   "284E20",
+   "2C541F",
+   "30591F",
+   "375F1D",
+   "3F661C",
+   "466C1B",
+   "56771D",
+   "6C8720",
+   "879B29",
+   "A4B23A"
+  ],
+  [
+   "19341B",
+   "1B381D",
+   "1D3D1F",
+   "204120",
+   "224622",
+   "264C22",
+   "2A5121",
+   "2F5720",
+   "335D20",
+   "3A631E",
+   "426A1D",
+   "4A701C",
+   "5B7C1E",
+   "718C21",
+   "8EA12B",
+   "ABB93C"
+  ],
+  [
+   "1A361C",
+   "1D3A1E",
+   "1F3F20",
+   "224421",
+   "244923",
+   "284F23",
+   "2D5422",
+   "315A21",
+   "356021",
+   "3D671F",
+   "456E1E",
+   "4D741D",
+   "5F811E",
+   "769123",
+   "94A82C",
+   "B2C03E"
+  ],
+  [
+   "1C381D",
+   "1E3C1F",
+   "214121",
+   "244622",
+   "264B24",
+   "2B5124",
+   "2F5823",
+   "345E22",
+   "386422",
+   "406B20",
+   "48721F",
+   "51791E",
+   "63861F",
+   "7B9724",
+   "9AAE2E",
+   "BAC740"
+  ],
+  [
+   "1D3A1E",
+   "203F20",
+   "234422",
+   "254924",
+   "284E25",
+   "2D5425",
+   "315B24",
+   "366123",
+   "3B6723",
+   "436F21",
+   "4C7620",
+   "547D1E",
+   "678A20",
+   "809C25",
+   "A0B42F",
+   "C1CE41"
+  ],
+  [
+   "1F3B1F",
+   "224121",
+   "254623",
+   "274B25",
+   "2A5127",
+   "2F5726",
+   "345E25",
+   "396424",
+   "3D6B24",
+   "467222",
+   "4F7A21",
+   "58811F",
+   "6B8F21",
+   "85A126",
+   "A6BA30",
+   "C8D543"
+  ],
+  [
+   "213D20",
+   "244322",
+   "264824",
+   "294E26",
+   "2C5328",
+   "315A27",
+   "366126",
+   "3B6826",
+   "406F25",
+   "497623",
+   "527E22",
+   "5B8620",
+   "6F9422",
+   "8BA727",
+   "ACC032",
+   "D0DC45"
+  ]
+ ],
+ "look": {
+  "mid": 0.56,
+  "up": 0.48,
+  "down": 0.36,
+  "cluster": 0.4,
+  "puff": 0.36,
+  "face": 0.06,
+  "crest_pow": 1.1,
+  "side_gain": 0.0,
+  "tuck": 0.34,
+  "crown_rise": 0.16,
+  "jitter": 0.04,
+  "normal_form": 0.88,
+  "normal_mass": 0.55
+ }
+}

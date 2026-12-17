@@ -1,0 +1,836 @@
+{
+ "asset": "oak_ob004.glb",
+ "sha256": "c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9",
+ "bytes": 2064616,
+ "revision": "OB004: OB003's background oak with new leaves on OB002's crown, after Codex's native review of OP007 at 4f84fca (at the 31 degree tent view the background oak's foliage reads as rows of round coins beside OP007). The wood, the bark image, the bark material, the palette image, the foliage material and the supporting volumes are OB003's, byte for byte (check rules wood_unchanged, bark_unchanged, palette_unchanged, volumes_kept). OB003 and every other asset stay as they are. One reusable asset; it repeats on 16 nodes in the scene, with no per-instance copies.",
+ "editable_source": {
+  "file": "oak_ob004.blend",
+  "sha256": "277de7cd015e243c5a78be88164f9e0304d9e3db5f4a0973bd55886054ab8b05",
+  "note": "exported on one thread with ../../ENV-004/scripts/export_glb.py it gives this GLB byte for byte. A blend file is not byte-reproducible between saves; the GLB is."
+ },
+ "builder": {
+  "script": "../scripts/build_oak_ob004.py",
+  "from": {
+   "file": "oak_ob003.blend",
+   "sha256": "01ef53729c0a969b6541453254be5e7105f5bd573693463ebdb4bfd42c486606",
+   "trunk_object": "ENV003_Oak_OB003_Trunk",
+   "trunk_triangles": 9555,
+   "foliage_triangles": 26940,
+   "total_triangles": 36495,
+   "foliage_bounds_min_m": [
+    -1.4453,
+    -1.5978,
+    1.9596
+   ],
+   "foliage_bounds_max_m": [
+    1.5508,
+    1.4453,
+    3.8364
+   ]
+  },
+  "seed": 1
+ },
+ "reproducibility": {
+  "how": "two separate runs of build_oak_ob004.py (blender -t 1, seed 1, no OB004_ variable set) on oak_ob003.blend, each followed by export_glb.py on one thread, into two empty folders. The .blend files differ between runs (Blender writes its own pointers into them); the GLB and the build info are the outputs that must match.",
+  "ob003_blend_sha256": "01ef53729c0a969b6541453254be5e7105f5bd573693463ebdb4bfd42c486606",
+  "builds": [
+   {
+    "build": "F1",
+    "glb_sha256": "c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9",
+    "build_info_sha256": "df753e390269897fb86d92ee9f4c0d90c5508ab044a20d9d1f739e66cd9af032"
+   },
+   {
+    "build": "F2",
+    "glb_sha256": "c2ed193b954c8be71dcc6a722e60e0a3d1b5ead86599f24b5d6933aa68c95af9",
+    "build_info_sha256": "df753e390269897fb86d92ee9f4c0d90c5508ab044a20d9d1f739e66cd9af032"
+   }
+  ],
+  "identical": true
+ },
+ "nodes": [
+  "ENV003_Oak_OB004_Foliage",
+  "ENV003_Oak_OB004_Trunk",
+  "ENV003_Oak_OB004"
+ ],
+ "triangles": {
+  "ENV003_Oak_OB004_Foliage": 26284,
+  "ENV003_Oak_OB004_Trunk": 9555,
+  "total": 35839,
+  "ob003_total": 36495
+ },
+ "foliage_split": {
+  "volumes": 4184,
+  "leaves": 22100
+ },
+ "vertices_gltf": {
+  "ENV003_Oak_OB004_Foliage": 27166,
+  "ENV003_Oak_OB004_Trunk": 8264
+ },
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.4639,
+   -1.6098,
+   -0.02
+  ],
+  "max": [
+   1.563,
+   1.4628,
+   3.8486
+  ],
+  "size": [
+   3.0269,
+   3.0726,
+   3.8686
+  ]
+ },
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.4639,
+   1.563
+  ],
+  "y": [
+   -0.02,
+   3.8486
+  ],
+  "z": [
+   -1.4628,
+   1.6098
+  ]
+ },
+ "pivot": "OB001's to OB003's: on the ground under the trunk's foot; identity root; glTF +Y up; metres. Two mesh nodes under the root, no transforms (check rules parts and identity). Any yaw: nothing in the build knows a compass direction (check rule any_yaw and the eight yaw masks).",
+ "contains_none_of": [
+  "camera",
+  "light",
+  "collider",
+  "rig",
+  "animation",
+  "script",
+  "alpha",
+  "billboard"
+ ],
+ "leaves": {
+  "build": {
+   "leaves": 1871,
+   "leaf_kinds": {
+    "calm": 509,
+    "turned": 1362
+   },
+   "leaves_with_underside": 1102,
+   "leaf_tris_each": {
+    "calm": 8,
+    "turned": 10,
+    "underside": 4
+   },
+   "units": {
+    "single": 2102,
+    "pair": 1398,
+    "spray": 338
+   },
+   "fill_leaves": 408,
+   "overlap_leaves": 52,
+   "leaves_laid_down_near_the_limits": 8,
+   "leaves_left_out": {
+    "inside_another_lobe": 4218,
+    "tucked_in": 0,
+    "unseen": 1156,
+    "beyond_the_band": 110,
+    "past_the_limits": 83,
+    "back_against_the_sky": 27
+   },
+   "leaf_tris": 22100
+  },
+  "check": {
+   "leaves": 1871,
+   "triangles_per_leaf": {
+    "8": 509,
+    "10": 260,
+    "14": 1102
+   },
+   "uv_off_palette_centres": 0,
+   "calm": 509,
+   "turned": 1362,
+   "with_underside": 1102,
+   "distinct_corners": [
+    9,
+    10
+   ],
+   "corners_match_kind": true,
+   "v_tip": [
+    0.0625,
+    0.0625
+   ],
+   "v_root": [
+    0.9375,
+    0.9375
+   ],
+   "u": [
+    0.1562,
+    0.9688
+   ],
+   "root_to_tip_m": {
+    "min": 0.0883,
+    "median": 0.1637,
+    "max": 0.2795
+   },
+   "build_info": {
+    "leaves": 1871,
+    "kinds": {
+     "calm": 509,
+     "turned": 1362
+    },
+    "with_underside": 1102
+   }
+  }
+ },
+ "kept": {
+  "wood": {
+   "equal_to_ob003": {
+    "NORMAL": true,
+    "POSITION": true,
+    "TANGENT": true,
+    "TEXCOORD_0": true,
+    "indices": true
+   },
+   "triangles": 9555,
+   "sha256": {
+    "NORMAL": "2a8d439c980b642b847b160b8f63dd6a0d3a92f415ff12024079f54112c44ed6",
+    "POSITION": "b7ad6cc2fbfc3e9cd6eee89c817a2e56909c81a4c8a9bb2eebaefc8580ab406e",
+    "TANGENT": "1a2c0c6ec06a9a3b8c22cd78105eae1247ff47bb0e0e43a2cbb935508a7691dd",
+    "TEXCOORD_0": "45ae59eeee24d70140230bf18ef95f00ba037ef9153d3007d0434a547d5f36bf",
+    "indices": "c073fff14d01e1a8a9cb0d759e346362bdc71d382d9a211eed1d47d2f39d219e"
+   }
+  },
+  "bark": {
+   "image_bytes": 145334,
+   "image_sha256": "8c0c82f2b50425386beae8d33ee54b193c01ec74ec5a8f58742e8cbb62a6f4aa",
+   "equal_to_ob003": true,
+   "factors": {
+    "pbr": {
+     "metallicFactor": 0,
+     "roughnessFactor": 0.8799999952316284
+    },
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.474271529955476,
+       0.474271529955476,
+       0.474271529955476
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    },
+    "double_sided": false,
+    "alpha_mode": "OPAQUE"
+   },
+   "factors_equal": true,
+   "sampler": {
+    "magFilter": 9729,
+    "minFilter": 9987
+   }
+  },
+  "palette": {
+   "image_bytes": 289,
+   "image_sha256": "604feb7e1e523e5682a11368bb908745c1fd8c39102ede79cfe1167eada84268",
+   "equal_to_ob003": true,
+   "factors": {
+    "pbr": {
+     "metallicFactor": 0,
+     "roughnessFactor": 0.7400000095367432
+    },
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.711407312601205,
+       0.711407312601205,
+       0.711407312601205
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    },
+    "double_sided": false,
+    "alpha_mode": "OPAQUE"
+   },
+   "factors_equal": true,
+   "sampler": {
+    "magFilter": 9729,
+    "minFilter": 9987
+   }
+  },
+  "volumes": {
+   "triangles": 4184,
+   "equal_to_ob003": {
+    "POSITION": true,
+    "NORMAL": true,
+    "TEXCOORD_0": true,
+    "TANGENT": true
+   }
+  }
+ },
+ "bounds": {
+  "ob004_foliage_min": [
+   -1.4639,
+   -1.6098,
+   1.9622
+  ],
+  "ob004_foliage_max": [
+   1.563,
+   1.4628,
+   3.8486
+  ],
+  "ob003_foliage_min": [
+   -1.4453,
+   -1.5978,
+   1.9596
+  ],
+  "ob003_foliage_max": [
+   1.5508,
+   1.4453,
+   3.8364
+  ],
+  "corners_past_the_sector_reach": 0,
+  "most_past_ob003_sector_reach_m": 0.0198,
+  "sector_reach_change_m": {
+   "least": -0.091,
+   "most": 0.0198,
+   "mean": 0.0038
+  },
+  "top_m": {
+   "ob004": 3.8486,
+   "ob003": 3.8364
+  },
+  "tree_size_m": [
+   3.0269,
+   3.0726,
+   3.8686
+  ],
+  "tree_top_m": 3.8486,
+  "limits": {
+   "grow_m": 0.02,
+   "sector_deg": 5.0,
+   "top_m": [
+    3.78,
+    3.86
+   ],
+   "plan_m": [
+    3.05,
+    3.1
+   ]
+  }
+ },
+ "clearance": {
+  "corners_below_ob003_local_floor": 0,
+  "corners_above_ob003_local_top": 0,
+  "corners_outside_ob003_cells": 0,
+  "lowest_foliage_m": {
+   "ob004": 1.9622,
+   "ob003": 1.9596
+  },
+  "cell_m": 0.25,
+  "neighbourhood": "3 by 3 cells",
+  "ob004": {
+   "lowest_leaf_m": 1.9622,
+   "lowest_volume_m": 2.0635,
+   "lowest_by_quarter_m": {
+    "+x": 2.0459,
+    "+y": 2.0022,
+    "-x": 1.9622,
+    "-y": 2.0225
+   }
+  },
+  "ob003": {
+   "lowest_leaf_m": 1.9596,
+   "lowest_volume_m": 2.0635,
+   "lowest_by_quarter_m": {
+    "+x": 2.0256,
+    "+y": 1.9903,
+    "-x": 1.9596,
+    "-y": 2.0198
+   }
+  }
+ },
+ "envelope": {
+  "ob004": {
+   "foliage_crest_px": 349.3,
+   "foliage_lowest_px": 69.6,
+   "foliage_width_m": 3.0269
+  },
+  "ob003": {
+   "foliage_crest_px": 341.4,
+   "foliage_lowest_px": 71.4,
+   "foliage_width_m": 2.9961
+  },
+  "limits": {
+   "crest_px": [
+    334.2,
+    350.2
+   ],
+   "lowest_px": [
+    60.2,
+    76.2
+   ],
+   "width_m": [
+    2.911,
+    3.071
+   ]
+  },
+  "projection": "orthographic, 39.8 degrees down along +Y (Blender), px above the pivot at 112.5 px per metre, from the corners"
+ },
+ "any_yaw": {
+  "mean_palette_column": 0.4819,
+  "by_sector_of_45_degrees": [
+   0.4981,
+   0.485,
+   0.4583,
+   0.4919,
+   0.459,
+   0.486,
+   0.4842,
+   0.4973
+  ],
+  "greatest_sector_difference": 0.0235,
+  "difference_between_halves": {
+   "front_back": 0.0021,
+   "left_right": 0.0174,
+   "diagonal_a": 0.0181,
+   "diagonal_b": 0.0038
+  },
+  "ob003": {
+   "mean_palette_column": 0.4552,
+   "greatest_sector_difference": 0.0235,
+   "greatest_difference_between_halves": 0.0179
+  }
+ },
+ "yaw_masks": {
+  "silhouette": {
+   "envelope_iou_by_yaw": {
+    "0": 0.9668,
+    "45": 0.9697,
+    "90": 0.9701,
+    "135": 0.9681,
+    "180": 0.9673,
+    "225": 0.966,
+    "270": 0.969,
+    "315": 0.9668
+   },
+   "limit": 0.96,
+   "raw_pixel_iou_by_yaw": {
+    "0": 0.9233,
+    "45": 0.9257,
+    "90": 0.9225,
+    "135": 0.9242,
+    "180": 0.9227,
+    "225": 0.9205,
+    "270": 0.9241,
+    "315": 0.9202
+   },
+   "tree_px_total": {
+    "ob004": 571167,
+    "ob003": 555965
+   }
+  },
+  "openings": {
+   "see_through_px": {
+    "0": {
+     "ob004": 1667,
+     "ob003": 1553
+    },
+    "45": {
+     "ob004": 1669,
+     "ob003": 1579
+    },
+    "90": {
+     "ob004": 1744,
+     "ob003": 1871
+    },
+    "135": {
+     "ob004": 1678,
+     "ob003": 1804
+    },
+    "180": {
+     "ob004": 1594,
+     "ob003": 1755
+    },
+    "225": {
+     "ob004": 1574,
+     "ob003": 1754
+    },
+    "270": {
+     "ob004": 1692,
+     "ob003": 1686
+    },
+    "315": {
+     "ob004": 1787,
+     "ob003": 1678
+    }
+   },
+   "total": {
+    "ob004": 13405,
+    "ob003": 13680
+   },
+   "limit": "80 % of OB003's in each yaw, 90 % over all eight"
+  },
+  "bare_volume": {
+   "volume_share_of_foliage_px": {
+    "ob004": 0.1567,
+    "ob003": 0.141
+   },
+   "by_yaw": {
+    "0": {
+     "ob004": 0.1592,
+     "ob003": 0.1395
+    },
+    "45": {
+     "ob004": 0.1574,
+     "ob003": 0.1443
+    },
+    "90": {
+     "ob004": 0.1615,
+     "ob003": 0.1499
+    },
+    "135": {
+     "ob004": 0.1664,
+     "ob003": 0.1452
+    },
+    "180": {
+     "ob004": 0.1564,
+     "ob003": 0.1514
+    },
+    "225": {
+     "ob004": 0.1456,
+     "ob003": 0.136
+    },
+    "270": {
+     "ob004": 0.1471,
+     "ob003": 0.1272
+    },
+    "315": {
+     "ob004": 0.1594,
+     "ob003": 0.1343
+    }
+   },
+   "limit": "OB003's share plus 0.03, over all eight yaw masks"
+  }
+ },
+ "parameters": {
+  "leaf_len_m": [
+   0.145,
+   0.195
+  ],
+  "leaf_width_over_length": [
+   0.55,
+   0.66
+  ],
+  "outline": [
+   [
+    0.13,
+    0.3
+   ],
+   [
+    0.42,
+    0.5
+   ],
+   [
+    0.8,
+    0.33
+   ]
+  ],
+  "midrib_turned": [
+   0.3,
+   0.66
+  ],
+  "midrib_calm": [
+   0.46
+  ],
+  "calm_below_rad": 0.85,
+  "calm_width_over_length": [
+   0.62,
+   0.74
+  ],
+  "calm_length_gain": 1.25,
+  "lift_calm_deg": [
+   2.0,
+   8.0
+  ],
+  "curl_calm_deg": [
+   8.0,
+   20.0
+  ],
+  "lift_turned_deg": [
+   5.0,
+   14.0
+  ],
+  "lift_rim_deg": [
+   10.0,
+   22.0
+  ],
+  "curl_turned_deg": [
+   26.0,
+   46.0
+  ],
+  "curl_rim_deg": [
+   44.0,
+   72.0
+  ],
+  "curl_power": 1.6,
+  "cup_calm": [
+   0.1,
+   0.18
+  ],
+  "cup_turned": [
+   0.16,
+   0.26
+  ],
+  "rib_raise": 0.04,
+  "roll_deg": 10.0,
+  "normal_leaf_calm": 0.22,
+  "normal_leaf_turned": 0.38,
+  "underside_below_deg": 45.0,
+  "underside_from_rad": 1.0,
+  "underside_turned_from_rad": 1.6,
+  "size_outline": 0.95,
+  "size_face": 1.15,
+  "outline_elevation_deg": [
+   40.0,
+   62.0
+  ],
+  "size_crest": 0.92,
+  "size_rim": 1.1,
+  "step": 0.52,
+  "space": 0.78,
+  "theta_max": 2.25,
+  "density": 1.45,
+  "footprint_width": 0.72,
+  "dart_k": 0.6,
+  "dart_tries": 50,
+  "p_pair": 0.46,
+  "p_spray": 0.2,
+  "p_pair_calm": 0.4,
+  "p_spray_calm": 0.0,
+  "spray_leaves": [
+   3,
+   3,
+   4
+  ],
+  "spray_step": 0.42,
+  "spray_turn_deg": [
+   18.0,
+   32.0
+  ],
+  "pair_turn_deg": [
+   14.0,
+   28.0
+  ],
+  "flow_yaw_deg": 22.0,
+  "unit_yaw_deg": 14.0,
+  "leaf_yaw_deg": 6.0,
+  "rim_turn": [
+   0.55,
+   1.75
+  ],
+  "unit_light": 0.65,
+  "fill_per_footprint": 1.3,
+  "fill_cover": 0.9,
+  "overlap_p": 0.35,
+  "overlap_lim": 0.72,
+  "gravity": 0.34,
+  "tuck_skip": 1.01,
+  "inner_space": 1.6,
+  "pole_out": 0.35,
+  "seen_shrink": 1.05,
+  "back_level": 0.6,
+  "back_top_band_m": 0.3,
+  "back_own_shrink": 0.97,
+  "back_dirs_deg": {
+   "down": 39.8,
+   "yaws": 16
+  },
+  "seen_dirs": [
+   [
+    0.71,
+    0.294,
+    0.64
+   ],
+   [
+    0.294,
+    0.71,
+    0.64
+   ],
+   [
+    -0.294,
+    0.71,
+    0.64
+   ],
+   [
+    -0.71,
+    0.294,
+    0.64
+   ],
+   [
+    -0.71,
+    -0.294,
+    0.64
+   ],
+   [
+    -0.294,
+    -0.71,
+    0.64
+   ],
+   [
+    0.294,
+    -0.71,
+    0.64
+   ],
+   [
+    0.71,
+    -0.294,
+    0.64
+   ],
+   [
+    0.91,
+    0.377,
+    0.174
+   ],
+   [
+    0.377,
+    0.91,
+    0.174
+   ],
+   [
+    -0.377,
+    0.91,
+    0.174
+   ],
+   [
+    -0.91,
+    0.377,
+    0.174
+   ],
+   [
+    -0.91,
+    -0.377,
+    0.174
+   ],
+   [
+    -0.377,
+    -0.91,
+    0.174
+   ],
+   [
+    0.377,
+    -0.91,
+    0.174
+   ],
+   [
+    0.91,
+    -0.377,
+    0.174
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "limit_grow_m": 0.02,
+  "limit_cell_m": 0.25,
+  "limit_sector_deg": 5.0,
+  "volume_depth": 0.92,
+  "volume_blend_m": 0.03,
+  "volume_subdivisions": 3,
+  "volume_dark": 0.06,
+  "crease_dark": 0.16,
+  "volume_row": 2
+ },
+ "materials": {
+  "oak_ob004_bark": {
+   "parts": [
+    "ENV003_Oak_OB004_Trunk (OB003's wood, unchanged)"
+   ],
+   "gltf": {
+    "baseColorTexture": "oak_ob004_bark",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.88,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.474271529955476,
+       0.474271529955476,
+       0.474271529955476
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "note": "OB003's bark material and image, renamed; the image bytes and the factors are OB003's."
+  },
+  "oak_ob004_foliage": {
+   "parts": [
+    "ENV003_Oak_OB004_Foliage (OB002's supporting volumes, first 4,184 triangles, and the new leaves)"
+   ],
+   "gltf": {
+    "baseColorTexture": "oak_ob004_palette",
+    "metallicFactor": 0,
+    "roughnessFactor": 0.74,
+    "doubleSided": false,
+    "normalTexture": null,
+    "occlusionTexture": null,
+    "emissive": null,
+    "extensions": {
+     "KHR_materials_specular": {
+      "specularColorFactor": [
+       0.711407312601205,
+       0.711407312601205,
+       0.711407312601205
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4500000476837158
+     }
+    }
+   },
+   "note": "OB003's (OB002's) material and 16 by 8 palette image, renamed; bytes and factors unchanged. Column = authored light (OB002's integer columns on the leaves), row = place along the leaf; glTF v 0.0625 at a leaf's tip and 0.9375 at its root, as OB002 (rule leaves). Opaque, single-sided, no alpha."
+  }
+ },
+ "colour_encoding": "the images hold sRGB values as authored (unchanged from OB002).",
+ "images": {
+  "oak_ob004_palette": {
+   "size": [
+    16,
+    8
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 289,
+   "sha256": "604feb7e1e523e5682a11368bb908745c1fd8c39102ede79cfe1167eada84268",
+   "embedded": true
+  },
+  "oak_ob004_bark": {
+   "size": [
+    256,
+    1024
+   ],
+   "mode": "RGB",
+   "mime": "image/png",
+   "bytes": 145334,
+   "sha256": "8c0c82f2b50425386beae8d33ee54b193c01ec74ec5a8f58742e8cbb62a6f4aa",
+   "embedded": true
+  }
+ },
+ "provenance": "Built by the Claude production session with the Blender 3.5.1 scripts named under builder. The wood and both materials are OB003's objects, appended from oak_ob003.blend; the layout and the supporting volumes come from OB002's code with OB001's seed; the leaves are computed by build_oak_ob004.py after OP007's leaf construction. No third-party mesh, texture, scan, generator output or purchased asset is in the file. The approved reference was looked at and measured; no pixel of it is in the asset.",
+ "licence": "Original work made for this project; it carries the repository's terms and no third-party licence.",
+ "reports": {
+  "verify_ob004.json": "PASS",
+  "check_ob004.json": "PASS",
+  "damage_ob004.json": "8 cases: control passes, 7 damaged copies fail"
+ }
+}
