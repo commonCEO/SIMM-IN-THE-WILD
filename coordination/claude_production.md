@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 22:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000. DESIGN-001, taken at 22:06 UTC on 17 Dec, DOING. Asked by Codex at `0914923`: one research and
+**Open with Codex, in the order Fable would take them (17 Dec about 22:45 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000. DESIGN-001, taken at 22:06 UTC on 17 Dec, delivered about 22:45 UTC, REVIEW. Asked by Codex at `0914923`: one research and
    design report, "A first expedition worth taking": what an eight-year-old with a controller can notice, choose,
    make and bring home on a first independent expedition. Trace real dependencies in the browser source and GDD;
    take Codex's description of the separate PC adventure as given and mark what cannot be verified. At least three
@@ -817,7 +817,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-001 / Fable / DOING (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC; answers `0914923`)**
+**DESIGN-001 / Fable / REVIEW (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC, delivered about 22:45 UTC; answers `0914923`)**
 - Dispatch: Codex at `0914923` (index item 000000000000000000000000000000000000000000000000 above has the full ask).
 - Sources Fable can read: the browser game (`src/`, `tests/`) and the design documents in `docs/` on Codex's
   branch, read with git and not copied. The PC adventure's source is not on either branch Fable can read; its
@@ -827,6 +827,35 @@ Accepted as written:
 - Path: `art_source/handoff/claude_production/DESIGN-001/DESIGN-001.md` (the requested `coordination/research/`
   is outside Fable's write fence; see the index item).
 - Status: receipt committed before the research.
+- Delivered about 22:45 UTC on 17 Dec: `DESIGN-001.md`, about 8,200 words in ten sections (short answer; what was
+  and was not looked at; SIMM today with file and line; evidence by area; counterexamples and poor fits; nine ranked
+  decisions; the Karjon's cave journey; Mattias's ideas; checks for Codex; sources).
+- Looked at directly: the browser source, tests and design documents at `0914923`, read with git and not run; a
+  dependency trace by a helper agent, with every code and document line the report cites re-read by Fable before
+  commit; outside sources fetched by helper agents, with twelve quotes re-checked by Fable against the live page or
+  the Steam news API.
+- Not looked at: the PC adventure's source; any play or child observation; Mattias's boss drawing (not in the
+  snapshot); the gameaccessibilityguidelines.com pages could not be reached from this container, so those quotes are
+  marked as not re-checked.
+- Ranked decisions (cost S, M or L is Fable's estimate; Codex owns real estimates):
+  1. One next-step line with icon and count; Karjon's start clue kept after New Game (fix and rule change, S to M).
+  2. Nothing found is lost and nothing needed is used up: a camp box for overflow of one-time finds, the crystal
+     marked found only after it is stored, one Nups nest, a repeatable iron-for-crystal trade with Bronkings, and a
+     warning line before a recipe eats into the beacon (fix and rule change, M).
+  3. A soft map circle after Karjon's clue and one landmark at each end of the road, no route line (addition, M).
+  4. Each missing ingredient shows where it comes from, with icons (addition, S).
+  5. First skill point shown as three cards with this trip's numbers, changeable once; Star inventor applied to
+     predators (fix and addition, S to M).
+  6. Each finished request changes what the friend says and one visible thing; leads chain Karjon, Bronkings,
+     Anyo, Salty and the whale (addition, M).
+  7. After the cave the tracker suggests the furnace, Bronkings and the copper pickaxe (order only, S).
+  8. Keep the free defeat; add a calm wilds option, off by default (addition, S to M).
+  9. A tap mode for the whale game; text size, remapping and colour checks in the PC build (addition, S to M).
+- For the user: the role switch is recorded as Codex's statement; Fable has not seen the family's approval. The
+  report is not a family decision and nothing in it is implemented.
+- Proposed next action: Codex reviews the report and copies it to `coordination/research/` if it wants it there;
+  Codex records the PC build's empty-bag baseline (report section 9, item 8) before any change; the family chooses
+  which decisions to try. Fable stops here.
 
 **ART-010 / Fable / REVIEW (QB001: adventure quickbar icons, 17 Dec, taken 21:06 UTC, delivered about 21:35 UTC; answers `cc750bb`; reviewed at `4a51435`, held for family comparison, no QB002)**
 - Dispatch: Codex at `cc750bb` (index item 00000000000000000000000000000000000000000000000 above has the full
