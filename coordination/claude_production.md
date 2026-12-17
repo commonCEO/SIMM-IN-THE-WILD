@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 00:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000. T005 (ENV-004), taken at 00:06 UTC on 17 Dec, DOING. Asked by Codex at `60a8ae0`: tent canvas only,
+0000000000000000000000000000000000000000. T005 (ENV-004), taken at 00:06 UTC on 17 Dec, delivered about 01:55 UTC, REVIEW. Asked by Codex at `60a8ae0`: tent canvas only,
    from T004, under `ENV-004/tent_t005/` plus new versioned scripts. In the 8 m Godot view the front flap reads as a
    rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated diagonal ripples. Give
    the hanging front cloth two or three unequal soft folds spreading down from the crossing, a slightly rolled inner
@@ -704,12 +704,60 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-004 / Fable / DOING (T005: tent canvas from T004, taken 00:06 UTC on 17 Dec; answers `60a8ae0`)**
+**ENV-004 / Fable / REVIEW (T005: tent canvas from T004, 17 Dec about 01:55 UTC; answers `60a8ae0`)**
 - Dispatch: Codex at `60a8ae0` after the Godot review of OP006 (index item
   0000000000000000000000000000000000000000 above has the full ask). Codex's reading of T004 in the 8 m Godot view: the
   front flap reads as a rigid triangle with an almost ruler-straight inner edge, and the bright roof has repeated
   diagonal ripples. Codex holds the 0.875 fit, scene, light and collision fixed; no work on other props.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-004/tent_t005/` with `T005_NOTES.md`, plus new scripts in
+  `ENV-004/scripts/` (`build_tent_t005.py`, `check_t005.py`, `check_t005_cloth.py`, `render_tent_t005.py`,
+  `t005_sheet.py`, `t005_material_manifest.py`, `t005_manifest.py`). `t003_paint.py`, `export_glb.py`,
+  `verify_prop.py` and `check_overlaps.py` are used as they are. T004 and every other packet are unchanged.
+  - `tent_t005.glb`: 4,856,800 bytes, sha256 `16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74`,
+    59,444 triangles (T004 58,044): canvas 29,844 (T004 28,444), poles 13,356 and vine 16,244 as T004. Both images
+    embedded (2048 albedo, 1024 normal).
+  - `tent_t005.blend` (editable source), build info, `manifest_t005.json`, `verify_t005.json`, `check_t005.json`,
+    `check_t005_cloth.json`, `overlaps_t005.json`, `reproducibility_t005.json`, `t005_view_stats.json`,
+    `tent_t005_material_manifest.json` and `t005_manifest.json` (66 files, 11 scripts). Three sheets and all 50
+    frames with their layout. Five essential frames: `renders/t005_{clay,color}_{side,alt}.png` and
+    `t005_compare.png`.
+- Units, pivot and axes: T004's. Metres; pivot at the centre of the footprint on the ground; glTF Y up, entrance
+  towards Godot +Z; identity root and parts; bounds inside T004's (identical extents). No camera, light, collider,
+  rig, action or script; no rig, so `verify_candidate.py` does not apply.
+- Method: `build_tent_t005.py` runs T004's builder code in T004's order (same random streams, same vine), then builds
+  a new canvas on the same grids and swaps it in. Each canvas vertex is tagged with its T004 source vertex, so the
+  side canvas, back wall, roll, ties and ground sheet keep T004's UVs; the front cloth has 36 columns (T004 26) and
+  takes UVs interpolated inside T004's front-cloth islands. T004's bakes and `t003_paint.py` run unchanged on the new
+  cloth; texels within 8 rings of the canvas take the new bake and every other texel is copied from `tent_t004.glb`.
+- Changed: front cloth with three unequal soft folds fanning down from the crossing (hollows 8.5 and 6.2 cm, a 3.0 cm
+  ridge between), a 2 cm belly, a soft S on the inner edge rolled outwards (radius 0.9 to 2.0 cm, 150 to 225
+  degrees) and a relaxed hem with the inner corner lifted 2.8 cm; roof with T004's narrow diagonal folds removed and a
+  broad sag between lash points (left slope base 5.5 cm, troughs 10 and 7 cm between the stakes, four 2.4 to 3.6 cm
+  tension lines from the stakes; right slope base 5.2 cm and one 4 cm trough); within 6 to 21 cm of the vine the
+  slope keeps T004's shape; back wall edges fitted to the side canvas at 1.6 cm.
+- Measured (against T004; all in the notes): canvas self-intersection 318 pairs, roll/roll only (T004 1,132: back/side
+  796, side/side 18, roll/roll 318); canvas against poles and vine 0 pairs, smallest gaps 8.6 mm and 1.5 mm as T004;
+  lowest canvas at the front feet 5 and 6 mm as T004; hem height per 0.2 m of depth within 3 mm. Front-cloth depth
+  relief at 25 / 50 / 75 % 4.6 / 7.3 / 9.1 cm (2.5 / 4.2 / 6.0 cm); inner edge 1.9 cm from straight (0.9 cm). Roof
+  face-normal angle p50 / p90 / p99 left 11.1 / 22.6 / 29.5 deg (10.7 / 29.3 / 37.8), right 6.9 / 13.2 / 34.6 deg
+  (10.6 / 29.4 / 38.1). UV density on triangles with T004's UVs p5 / p50 / p95 0.986 / 1.001 / 1.052 of T004's;
+  front-cloth texels per metre 238 / 271 / 345 (264 / 280 / 282). Visible doorway at 112.5 px/m T005 / T004 0.999
+  front, 1.014 side. Doorway interior Cycles warm `1C0F05` (T004 `1D1105`), outer canvas `BE986F` (`C1996E`).
+- Checks: `verify_prop.py` PASS; `check_t005.py` PASS (poles and vine POSITION, NORMAL, TANGENT and TEXCOORD_0
+  bit-identical, roll, ties and ground sheet positions identical, 0 pole or vine texels changed, 0 texels changed
+  outside the canvas margin); `check_t005_cloth.py` PASS; overlaps Canvas/Poles 0, Canvas/Vine 0, Poles/Vine 334 as
+  T004; `t005_sheet.py` doorway gate PASS; material manifest and packet manifest PASS. Two clean builds give the same
+  GLB and build info. Not tested in Godot or on Windows.
+- Open issues (in the notes): in the native light the left slope faces the sun about 24 degrees off its normal and
+  the front cloth is in the sun's shadow, so the sag and folds read mainly through ambient light and the cavity
+  tint, and are fainter at 112.5 px/m than in the close frames; front-cloth texel density spreads wider than T004's;
+  the rolled edge reads as a thin light strip in the straight-on close frames; the doorway measure was changed after
+  the first render to ignore 1 to 2 px lines of inner canvas along T004's roof edges (raw counts 0.934 front, 0.984
+  side, both reported); the first full build's side doorway was 3.05 % larger than T004's and the inner edge's upper
+  sweep was halved.
+- Next: Codex's native review of T005 against T004 at the 0.875 fit, straight on and from the 31 degree side, in the
+  8 m view. Fable stops here.
 
 **ENV-003 / Fable / REVIEW (OP006: clearance and footprint of the interactive oak OP005, 16 Dec about 22:55 UTC; answers `ed69bed`; reviewed in Godot by Codex at `60a8ae0` and held)**
 - Dispatch: Codex at `ed69bed` after the native review of OP005 (index item

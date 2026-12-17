@@ -1,0 +1,16 @@
+{
+ "method": "two clean builds of build_tent_t005.py (seed 5) in separate output folders, each .blend re-exported with export_glb.py on one thread (blender -t 1); the builder's own multi-threaded GLB is not the delivery GLB and is listed for reference",
+ "build_a": {
+  "glb_one_thread_sha256": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74",
+  "builder_glb_sha256": "0ca717c1bb2608cd9587819217da3109407766069cb4f4b9d9bb27ae648b9e10",
+  "build_info_sha256": "3cf2723197014551593386b979ded42e876433f4ffcf9a7a2dbf0ce00ed95ba2"
+ },
+ "build_b": {
+  "glb_one_thread_sha256": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74",
+  "builder_glb_sha256": "8d932367b14fe4b69b718a9cebb839e7cfcaa4f5ce4e49f63efad97dc232bf16",
+  "build_info_sha256": "3cf2723197014551593386b979ded42e876433f4ffcf9a7a2dbf0ce00ed95ba2"
+ },
+ "delivery_glb_identical": true,
+ "build_info_identical": true,
+ "result": "PASS"
+}

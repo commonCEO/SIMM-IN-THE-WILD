@@ -1,0 +1,162 @@
+{
+ "glb_sha256": {
+  "t004": "de891578fe90a50dc231199bae8d1a21597044eea2270f0e9699adb304798ff1",
+  "t005": "16d1aad30e132b0943ec943416a5033f936cb4ade699b99213014fdf78ba1b74"
+ },
+ "preserved": {
+  "Poles/0/tent_wood": {
+   "material_same": true,
+   "triangles": [
+    7884,
+    7884
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": true,
+   "TEXCOORD_0_per_corner_bit_identical": true,
+   "TEXCOORD_0_accessor_bytes_identical": true,
+   "TANGENT_per_corner_bit_identical": true,
+   "TANGENT_accessor_bytes_identical": true,
+   "indices_bytes_identical": true
+  },
+  "Poles/1/tent_canvas": {
+   "material_same": true,
+   "triangles": [
+    5472,
+    5472
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": true,
+   "TEXCOORD_0_per_corner_bit_identical": true,
+   "TEXCOORD_0_accessor_bytes_identical": true,
+   "TANGENT_per_corner_bit_identical": true,
+   "TANGENT_accessor_bytes_identical": true,
+   "indices_bytes_identical": true
+  },
+  "Vine/0/tent_leaf": {
+   "material_same": true,
+   "triangles": [
+    16244,
+    16244
+   ],
+   "POSITION_per_corner_bit_identical": true,
+   "POSITION_accessor_bytes_identical": true,
+   "NORMAL_per_corner_bit_identical": true,
+   "NORMAL_accessor_bytes_identical": true,
+   "TEXCOORD_0_per_corner_bit_identical": true,
+   "TEXCOORD_0_accessor_bytes_identical": true,
+   "TANGENT_per_corner_bit_identical": true,
+   "TANGENT_accessor_bytes_identical": true,
+   "indices_bytes_identical": true
+  }
+ },
+ "canvas": {
+  "triangles": [
+   28444,
+   29844
+  ],
+  "door_flap_triangles": [
+   3640,
+   5040
+  ],
+  "triangles_with_t004_uvs": 24804,
+  "triangles_without_outside_flap_zone": 0,
+  "roll_ties_ground_triangles": 3772,
+  "roll_ties_ground_pieces_triangles": {
+   "roll_or_tie": [
+    1316,
+    264,
+    264
+   ],
+   "ground": [
+    1928
+   ]
+  },
+  "roll_ties_ground_positions_identical": 3772,
+  "matched_triangles_moved": 20329,
+  "uv_stretch_matched_density_ratio_p5_p50_p95": [
+   0.986,
+   1.001,
+   1.052
+  ],
+  "uv_stretch_matched_density_ratio_min_max": [
+   0.921,
+   1.147
+  ],
+  "door_flap_texels_per_m_2048_p5_p50_p95": {
+   "t004": [
+    264.1,
+    279.5,
+    282.3
+   ],
+   "t005": [
+    238.0,
+    271.1,
+    345.3
+   ]
+  }
+ },
+ "texels": {
+  "albedo": {
+   "size": 2048,
+   "differing_texels": 1254140,
+   "differing_on_poles_or_vine_texels": 0,
+   "differing_outside_canvas_margin": 0,
+   "canvas_texels": 1515406,
+   "max_channel_difference_on_canvas_texels": 157
+  },
+  "normal": {
+   "size": 1024,
+   "differing_texels": 57799,
+   "differing_on_poles_or_vine_texels": 0,
+   "differing_outside_canvas_margin": 0,
+   "canvas_texels": 378113,
+   "max_channel_difference_on_canvas_texels": 15
+  }
+ },
+ "material_images": {
+  "tent_canvas": {
+   "base": "albedo",
+   "normal": "normal"
+  },
+  "tent_wood": {
+   "base": "albedo",
+   "normal": "normal"
+  },
+  "tent_leaf": {
+   "base": "albedo",
+   "normal": "normal"
+  }
+ },
+ "bounds_godot_yup_m": {
+  "t004": [
+   [
+    -1.073099970817566,
+    0.0,
+    -1.1121000051498413
+   ],
+   [
+    1.1452000141143799,
+    1.5571000576019287,
+    1.1134999990463257
+   ]
+  ],
+  "t005": [
+   [
+    -1.073099970817566,
+    0.0,
+    -1.1121000051498413
+   ],
+   [
+    1.1452000141143799,
+    1.5571000576019287,
+    1.1134999990463257
+   ]
+  ]
+ },
+ "fails": [],
+ "result": "PASS"
+}

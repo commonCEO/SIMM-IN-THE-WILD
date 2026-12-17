@@ -1,0 +1,556 @@
+{
+ "note": "sRGB 0-255 medians; luma Rec.709 on sRGB values; Cycles frames at 112.5 px/m, tent at 0.875, not Godot",
+ "blob_min_px": 12,
+ "door_tolerance": 0.03,
+ "views": {
+  "t004_front": {
+   "vine_px": 1657,
+   "doorway_px": 2476,
+   "inner_canvas_px": 2708,
+   "vine_groups": 8,
+   "vine_groups_px_cx_cy": [
+    [
+     642,
+     233.6,
+     244.3
+    ],
+    [
+     442,
+     214.2,
+     192.1
+    ],
+    [
+     217,
+     256.6,
+     125.3
+    ],
+    [
+     176,
+     163.8,
+     120.3
+    ],
+    [
+     69,
+     180.3,
+     169.9
+    ],
+    [
+     62,
+     192.8,
+     201.6
+    ],
+    [
+     32,
+     241.3,
+     115.8
+    ],
+    [
+     16,
+     229.4,
+     122.2
+    ]
+   ]
+  },
+  "t005_front": {
+   "vine_px": 1653,
+   "doorway_px": 2474,
+   "inner_canvas_px": 2530,
+   "vine_groups": 8,
+   "vine_groups_px_cx_cy": [
+    [
+     642,
+     233.6,
+     244.3
+    ],
+    [
+     442,
+     214.2,
+     192.1
+    ],
+    [
+     217,
+     256.6,
+     125.3
+    ],
+    [
+     176,
+     163.8,
+     120.3
+    ],
+    [
+     69,
+     180.3,
+     169.9
+    ],
+    [
+     62,
+     192.8,
+     201.6
+    ],
+    [
+     32,
+     241.3,
+     115.8
+    ],
+    [
+     12,
+     229.7,
+     122.0
+    ]
+   ]
+  },
+  "t004_side": {
+   "vine_px": 2279,
+   "doorway_px": 1801,
+   "inner_canvas_px": 1893,
+   "vine_groups": 9,
+   "vine_groups_px_cx_cy": [
+    [
+     777,
+     201.2,
+     221.2
+    ],
+    [
+     639,
+     201.0,
+     277.0
+    ],
+    [
+     350,
+     317.8,
+     194.2
+    ],
+    [
+     147,
+     158.6,
+     136.1
+    ],
+    [
+     106,
+     172.4,
+     130.6
+    ],
+    [
+     91,
+     162.0,
+     184.9
+    ],
+    [
+     67,
+     168.2,
+     220.1
+    ],
+    [
+     64,
+     310.0,
+     181.5
+    ],
+    [
+     33,
+     177.5,
+     121.9
+    ]
+   ]
+  },
+  "t005_side": {
+   "vine_px": 2279,
+   "doorway_px": 1826,
+   "inner_canvas_px": 1862,
+   "vine_groups": 9,
+   "vine_groups_px_cx_cy": [
+    [
+     777,
+     201.2,
+     221.2
+    ],
+    [
+     639,
+     201.0,
+     277.0
+    ],
+    [
+     350,
+     317.8,
+     194.2
+    ],
+    [
+     147,
+     158.6,
+     136.1
+    ],
+    [
+     106,
+     172.4,
+     130.6
+    ],
+    [
+     91,
+     162.0,
+     184.9
+    ],
+    [
+     67,
+     168.2,
+     220.1
+    ],
+    [
+     64,
+     310.0,
+     181.5
+    ],
+    [
+     33,
+     177.5,
+     121.9
+    ]
+   ]
+  }
+ },
+ "colour": {
+  "t004_neutral_front": {
+   "doorway_interior": {
+    "px": 2708,
+    "srgb": "150C05",
+    "luma": 13.4
+   },
+   "outer_canvas": {
+    "px": 22092,
+    "srgb": "C4AE8E",
+    "luma": 176.2
+   },
+   "vine_green": {
+    "px": 1501,
+    "srgb": "727C2A",
+    "luma": 116.4
+   },
+   "sand": {
+    "srgb": "EECDA2",
+    "luma_p75": 209.9
+   }
+  },
+  "t004_warm_front": {
+   "doorway_interior": {
+    "px": 2708,
+    "srgb": "1D1105",
+    "luma": 18.7
+   },
+   "outer_canvas": {
+    "px": 22092,
+    "srgb": "C1996E",
+    "luma": 158.3
+   },
+   "vine_green": {
+    "px": 1429,
+    "srgb": "676E21",
+    "luma": 102.9
+   },
+   "sand": {
+    "srgb": "F0BE81",
+    "luma_p75": 197.5
+   }
+  },
+  "t004_native_neutral_front": {
+   "doorway_interior": {
+    "px": 2708,
+    "srgb": "422E16",
+    "luma": 48.6
+   },
+   "outer_canvas": {
+    "px": 22092,
+    "srgb": "B9A88D",
+    "luma": 169.2
+   },
+   "vine_green": {
+    "px": 1529,
+    "srgb": "748425",
+    "luma": 121.7
+   },
+   "sand": {
+    "srgb": "EDCCA0",
+    "luma_p75": 208.8
+   }
+  },
+  "t004_native_warm_front": {
+   "doorway_interior": {
+    "px": 2708,
+    "srgb": "322410",
+    "luma": 37.5
+   },
+   "outer_canvas": {
+    "px": 22092,
+    "srgb": "A19473",
+    "luma": 148.4
+   },
+   "vine_green": {
+    "px": 1543,
+    "srgb": "62711D",
+    "luma": 103.6
+   },
+   "sand": {
+    "srgb": "F6C382",
+    "luma_p75": 202.1
+   }
+  },
+  "t005_neutral_front": {
+   "doorway_interior": {
+    "px": 2530,
+    "srgb": "120A04",
+    "luma": 11.1
+   },
+   "outer_canvas": {
+    "px": 22775,
+    "srgb": "C6B08F",
+    "luma": 178.3
+   },
+   "vine_green": {
+    "px": 1497,
+    "srgb": "727C2A",
+    "luma": 116.2
+   },
+   "sand": {
+    "srgb": "EECDA2",
+    "luma_p75": 209.9
+   }
+  },
+  "t005_warm_front": {
+   "doorway_interior": {
+    "px": 2530,
+    "srgb": "1C0F05",
+    "luma": 17.0
+   },
+   "outer_canvas": {
+    "px": 22775,
+    "srgb": "BE986F",
+    "luma": 156.5
+   },
+   "vine_green": {
+    "px": 1425,
+    "srgb": "676D21",
+    "luma": 102.5
+   },
+   "sand": {
+    "srgb": "F0BE81",
+    "luma_p75": 197.5
+   }
+  },
+  "t005_native_neutral_front": {
+   "doorway_interior": {
+    "px": 2530,
+    "srgb": "3F2C15",
+    "luma": 46.6
+   },
+   "outer_canvas": {
+    "px": 22775,
+    "srgb": "B9A88D",
+    "luma": 169.5
+   },
+   "vine_green": {
+    "px": 1525,
+    "srgb": "748425",
+    "luma": 121.5
+   },
+   "sand": {
+    "srgb": "EDCCA0",
+    "luma_p75": 208.8
+   }
+  },
+  "t005_native_warm_front": {
+   "doorway_interior": {
+    "px": 2530,
+    "srgb": "30230F",
+    "luma": 36.0
+   },
+   "outer_canvas": {
+    "px": 22775,
+    "srgb": "A19473",
+    "luma": 148.4
+   },
+   "vine_green": {
+    "px": 1540,
+    "srgb": "62711D",
+    "luma": 103.4
+   },
+   "sand": {
+    "srgb": "F6C382",
+    "luma_p75": 202.1
+   }
+  },
+  "t004_neutral_side": {
+   "doorway_interior": {
+    "px": 1893,
+    "srgb": "130A04",
+    "luma": 11.4
+   },
+   "outer_canvas": {
+    "px": 21544,
+    "srgb": "B6A082",
+    "luma": 162.7
+   },
+   "vine_green": {
+    "px": 2113,
+    "srgb": "737E29",
+    "luma": 117.7
+   },
+   "sand": {
+    "srgb": "F0CFA4",
+    "luma_p75": 211.8
+   }
+  },
+  "t004_warm_side": {
+   "doorway_interior": {
+    "px": 1893,
+    "srgb": "1E1105",
+    "luma": 18.7
+   },
+   "outer_canvas": {
+    "px": 21544,
+    "srgb": "A08966",
+    "luma": 139.3
+   },
+   "vine_green": {
+    "px": 1997,
+    "srgb": "666D1F",
+    "luma": 101.9
+   },
+   "sand": {
+    "srgb": "F1C082",
+    "luma_p75": 199.2
+   }
+  },
+  "t004_native_neutral_side": {
+   "doorway_interior": {
+    "px": 1893,
+    "srgb": "453017",
+    "luma": 50.7
+   },
+   "outer_canvas": {
+    "px": 21544,
+    "srgb": "B3A389",
+    "luma": 164.7
+   },
+   "vine_green": {
+    "px": 2140,
+    "srgb": "748524",
+    "luma": 121.9
+   },
+   "sand": {
+    "srgb": "EECDA1",
+    "luma_p75": 209.8
+   }
+  },
+  "t004_native_warm_side": {
+   "doorway_interior": {
+    "px": 1893,
+    "srgb": "332510",
+    "luma": 38.5
+   },
+   "outer_canvas": {
+    "px": 21544,
+    "srgb": "8D876C",
+    "luma": 134.3
+   },
+   "vine_green": {
+    "px": 2148,
+    "srgb": "5F6F1C",
+    "luma": 101.9
+   },
+   "sand": {
+    "srgb": "F7C483",
+    "luma_p75": 203.1
+   }
+  },
+  "t005_neutral_side": {
+   "doorway_interior": {
+    "px": 1862,
+    "srgb": "110903",
+    "luma": 10.1
+   },
+   "outer_canvas": {
+    "px": 21928,
+    "srgb": "B7A385",
+    "luma": 164.9
+   },
+   "vine_green": {
+    "px": 2111,
+    "srgb": "737E29",
+    "luma": 117.8
+   },
+   "sand": {
+    "srgb": "F0CFA4",
+    "luma_p75": 211.8
+   }
+  },
+  "t005_warm_side": {
+   "doorway_interior": {
+    "px": 1862,
+    "srgb": "1D1005",
+    "luma": 18.0
+   },
+   "outer_canvas": {
+    "px": 21928,
+    "srgb": "A08966",
+    "luma": 139.3
+   },
+   "vine_green": {
+    "px": 2001,
+    "srgb": "666D1F",
+    "luma": 101.7
+   },
+   "sand": {
+    "srgb": "F1C082",
+    "luma_p75": 199.2
+   }
+  },
+  "t005_native_neutral_side": {
+   "doorway_interior": {
+    "px": 1862,
+    "srgb": "452F17",
+    "luma": 49.9
+   },
+   "outer_canvas": {
+    "px": 21928,
+    "srgb": "B2A38A",
+    "luma": 164.7
+   },
+   "vine_green": {
+    "px": 2139,
+    "srgb": "738424",
+    "luma": 121.8
+   },
+   "sand": {
+    "srgb": "EECDA1",
+    "luma_p75": 209.8
+   }
+  },
+  "t005_native_warm_side": {
+   "doorway_interior": {
+    "px": 1862,
+    "srgb": "332510",
+    "luma": 38.2
+   },
+   "outer_canvas": {
+    "px": 21928,
+    "srgb": "8C866B",
+    "luma": 133.4
+   },
+   "vine_green": {
+    "px": 2148,
+    "srgb": "5F6F1C",
+    "luma": 101.9
+   },
+   "sand": {
+    "srgb": "F7C483",
+    "luma_p75": 203.1
+   }
+  }
+ },
+ "doorway_t005_over_t004": {
+  "front": 0.9992,
+  "side": 1.0139
+ },
+ "inner_canvas_t005_over_t004": {
+  "front": 0.9343,
+  "side": 0.9836
+ },
+ "result": "PASS"
+}
