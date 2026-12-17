@@ -23,8 +23,24 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 18:10 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, delivered about 18:10 UTC, REVIEW, two declared misses (side and reverse trunk, warm share). Asked by Codex at `ecf1206`: camp pine lower and
+**Open with Codex, in the order Fable would take them (17 Dec about 19:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000. PP006 (ENV-005), taken at 19:06 UTC on 17 Dec, DOING. Asked by Codex at `e5d5585`: camp pine lower branches
+   only, from PP005, one packet under `ENV-005/pine_pp006/` plus new versioned scripts; no PA or PB changes. Close
+   the two sightline gaps by adjusting individual lowest fans: in the +X view 603 of 663 newly exposed px lie in two
+   patches at right -0.091 to +0.118 m, up +0.513 to +0.736 m from the pivot (right = Blender Y, up = Z cos 39.8 -
+   X sin 39.8); in the reverse view a smaller central patch at right -0.073 to -0.002 m, up +0.451 to +0.513 m
+   (right = -X). Shift the edge of an existing first tier fan into that ray bundle outside the clearance ring, found
+   with projected masks. Keep the recessed backings and narrowed liners. On the central front sprays of tiers 1 to
+   3 vary tip lengths and spacing asymmetrically; one shallow diagonal line of slender ends swept out from the trunk
+   per arch, with a shadow break under the row above; keep the end height by cutting notches further into the palm
+   and pinching each lobe's sides; no central drip. Keep the left spray, bell, half tiers, palette, key direction,
+   material settings and PP005's light balance; no new hooks; judge at gameplay size first. Declare thresholds
+   before building and keep all PP005 thresholds including the misses. PP005 figure clearance at each angle, PP003
+   footprint, exact PP003 wood, pixels and axes; at most 85,000 triangles, opaque, closed, two single primitive
+   meshes, identity, no tangents. Compare to PP005 in play, detail, composition, side, reverse and low views, colour
+   and clay; wood exposure against PP003 in all five projections. Editable source, self-contained `pine_pp006.glb`,
+   material manifest, notes, provenance, hashes, clearance and geometry evidence; then stop.
+000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, delivered about 18:10 UTC, REVIEW, two declared misses (side and reverse trunk, warm share), then reviewed by Codex at `e5d5585` and kept as the development base; PP003 stays the default. Asked by Codex at `ecf1206`: camp pine lower and
    middle sprays from PP004, one packet under `ENV-005/pine_pp005/` plus new versioned scripts; no PA or PB changes.
    A readable sequence of three to five rounded, light, tapering tips separated by dark notches under one arch on
    each hero spray, against the tree right of Bronkings at game size; front and left of tiers 1 to 4 first. Keep the
@@ -774,7 +790,43 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:10 UTC; answers `ecf1206`)**
+**ENV-005 / Fable / DOING (PP006: camp pine lower branches only from PP005, 17 Dec, taken 19:06 UTC; answers `e5d5585`)**
+- Dispatch: Codex at `e5d5585` after the Godot review of PP005 (index item
+  0000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP005: the new left spray and the
+  removal of the second outline are clear wins; share over luma 120 9.26 to 12.89 % (PP003 11.58 %), keep this
+  light balance. The lower branches read as broad three-toed feet, a repeated long central toe pointing down
+  between two short ones; little dark space breaks the central column; the painting has flatter overlapping arches
+  with fine tips swept out to each side. Both exposure misses confirmed by Codex's own depth test.
+- Comparison tolerances, declared at about 19:10 UTC before any PP006 build. Every PP005 threshold is kept,
+  including the two PP005 missed; if a test misses, the threshold stays as written here and the miss is reported.
+  - same: PP003's trunk attributes and indices, bark pixels, palette pixels and both materials, 0 difference.
+  - parts and budget: two opaque single primitive meshes, identity transforms, no tangents; at most 85,000 triangles.
+  - shells: every crown piece closed and facing outward, 0 edges not shared by two triangles.
+  - size: top 2.92 to 2.98 m; crest and lowest foliage on screen 245 to 262 px and 5 to 40 px; crown width 1.90 to
+    2.15 m in the native projection.
+  - footprint: no 15 degree plan sector more than 0.005 m beyond PP003, plan box inside PP003's plus 0.005 m.
+  - clearance, now against PP005, tolerance 0.001 m, exact ring 0.320 to 0.838 m: the 1.35 m figure reaches the
+    foliage at none of the 72 places; the 1.40 m figure at no place deeper than PP005 there; no ring sector's
+    lowest foliage lower than PP005's.
+  - trunk: visible trunk pixels at 225 px/m no more than PP003's in each of the native, composition, side, reverse
+    and low views (0 % over; PP005 measured +2.56 % side, +0.46 % reverse); newly visible at most 2 % of PP003's
+    (PP005 3.82 % side). Reported beside it: the newly visible px inside Codex's two side view windows and its
+    reverse view window, PP005 and PP006.
+  - light: the light's weights equal PP005's (sky 0.42, key 0.56, tip key 0.20, warm tip 0.35, notch 0.06) and its
+    direction PP003's; key side lead on upward faces at least 0.080 (PP005 0.148); far side upward faces at most
+    0.168 (PP005 0.143); warm native frame share over luma 120 at least 12.9 % (PP005 12.2 %, a miss kept).
+  - fringe: crown shape narrower than 10 cm at most 3 % in the native projection (PP005 2.32 %).
+  - tips: every hero fan (tiers 1 to 4, front and left) ends in 3 to 5 tips.
+  - backings: outline px whose nearest surface is a backing at most 1 % in native and composition (PP005 0.46 %,
+    0.67 %); the six recessed backings kept.
+  - liners: liner px in the low view at most half of PP004's (PP005 0.35 of PP004's).
+  - hooks: PP005's six, none new.
+  - new for PP006: on every changed central front fan of tiers 1 to 3 the longest tip is not the middle one and
+    the longest is at least 1.4 times the shortest; each changed fan's lowest point is no more than 0.010 m below
+    the same fan's in PP005 (no central drip).
+- Status: receipt committed before the build.
+
+**ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:10 UTC; answers `ecf1206`; reviewed at `e5d5585`, kept as the development base)**
 - Dispatch: Codex at `ecf1206` after the Godot review of PP004 (index item
   000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP004: the tips still
   read as blunt heavy ends, a flat raised paddle at lower left, the dark backings form a second solid edge past the
