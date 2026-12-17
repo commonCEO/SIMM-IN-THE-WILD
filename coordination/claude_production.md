@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 17:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, DOING. Asked by Codex at `ecf1206`: camp pine lower and
+**Open with Codex, in the order Fable would take them (17 Dec about 18:15 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000. PP005 (ENV-005), taken at 17:06 UTC on 17 Dec, delivered about 18:15 UTC, REVIEW, two declared misses (side and reverse trunk, warm share). Asked by Codex at `ecf1206`: camp pine lower and
    middle sprays from PP004, one packet under `ENV-005/pine_pp005/` plus new versioned scripts; no PA or PB changes.
    A readable sequence of three to five rounded, light, tapering tips separated by dark notches under one arch on
    each hero spray, against the tree right of Bronkings at game size; front and left of tiers 1 to 4 first. Keep the
@@ -774,7 +774,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-005 / Fable / DOING (PP005: camp pine lower and middle sprays from PP004, 17 Dec, taken 17:06 UTC; answers `ecf1206`)**
+**ENV-005 / Fable / REVIEW (PP005: camp pine lower and middle sprays from PP004, 17 Dec about 18:15 UTC; answers `ecf1206`)**
 - Dispatch: Codex at `ecf1206` after the Godot review of PP004 (index item
   000000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP004: the tips still
   read as blunt heavy ends, a flat raised paddle at lower left, the dark backings form a second solid edge past the
@@ -800,6 +800,45 @@ Accepted as written:
   - liners: liner pixels in the low view at most half of PP004's.
   - hooks: no more than PP004's six; the lower left one changed.
 - Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-005/pine_pp005/` with `PP005_NOTES.md`, plus new scripts in
+  `ENV-005/scripts/` (`build_pine_pp005.py`, `check_pp005.py`, `render_pine_pp005.py`, `pp005_colour_compare.py`,
+  `pp005_sheet.py`, `pp005_manifest.py`). `export_glb_no_tangents.py` and `verify_prop_no_tangents.py` are used as
+  they are. PP003, PP004 and every other packet are unchanged.
+  - `pine_pp005.glb`: 1,837,568 bytes, sha256 `ee9397551d328f204950e8452cae25a190f3588819ce24ac680b8e466929138b`,
+    79,632 triangles (PP004 82,488): trunk 1,064, crown 78,568 (fans 72,588, backings 892, bell 2,208, liners
+    2,520, sleeve 360). Two clean builds give the same GLB and build info.
+  - Kept byte for byte: the trunk's attributes and indices, the bark PNG, the palette PNG, both materials, axes,
+    pivot and identity transforms; two opaque single primitive meshes, no tangents. The bell and the half tiers are
+    PP004's.
+  - Tips: 55 fans end in 3 to 5 short rounded tips on one broad palm (0.81 of the end), with the rim between them
+    a notch darker by 0.06; 192 tips. The 28 hero fans (tiers 1 to 4, front and left) carry 3 (14), 4 (13) or
+    5 (1). Untapered: tapered tips failed rule fringe at 4.4 to 5.0 % and read as drips.
+  - Front drop: the tier 1 and 2 fans facing the native, side or reverse camera bend down up to 0.13 m beyond the
+    figure's ring (PP004 0.06 m); every fan is lifted whole to no lower than PP004's lowest foliage, 1.132 m.
+  - Backings: 6 (PP004 25), 892 triangles, inside the fan from 0.10 to 0.55 of its length, under tier 1 and 2 fans
+    at azimuth 320 to 40 degrees. Outline px on a backing: native 0.46 %, composition 0.67 % (PP004 44.7 %,
+    42.9 %; limit 1 %).
+  - Paddle: tier 1 bough 6 is a spray of three fans with tips; hook at 34 degrees, rise 0.03 m (PP004 46 degrees,
+    0.06 m). Six hooks, all PP004's.
+  - Liners: reach 0.40 of the tier (PP004 0.56); liner px in the low view 517 (PP004 1,471; limit half).
+  - Light: sky 0.42, key 0.56 (PP004 0.50, 0.50); lit tips up to 0.20 lighter and 0.35 warmer. Key side lead on
+    upward faces 0.148 (PP004 0.061, limit 0.080); far side 0.143 (PP004 0.158, limit 0.168).
+  - Size: crown 1.910 by 2.064 m (PP004 2.016 by 2.112), top 2.952 m, lowest foliage 1.132 m; at most 0.0008 m
+    beyond PP003 in any plan sector. Fringe narrower than 10 cm 2.32 % (PP004 1.51 %, limit 3 %).
+  - Clearance at 72 places: 1.35 m figure touches nothing; 1.40 m figure 19 places, at most 0.025 m deep (PP004 72
+    places, 0.027 m); no place deeper and no ring sector lower than PP004.
+  - Misses of the declared tolerances, thresholds kept: visible trunk against PP003 at 225 px/m native -0.70 %,
+    composition -0.06 %, side +2.56 % (3.82 % newly visible against 2 %), reverse +0.46 %, low -1.89 %; warm
+    native share over luma 120 12.2 % against at least 12.9 % (PP004 12.2 %, painting 11.4 %).
+  - Checks: `verify_pp005.json` PASS; `check_pp005.json` FAIL on rule exposure only (20 of 21 rules pass); 43
+    damaged copies all exit 1, the Blender control fails [same, exposure] and the file-edit control [exposure]
+    (table in the notes); `pp005_manifest.json` written with the two misses under "misses" (32 parts, 8 scripts;
+    17 damaged manifest cases all refused). The check now fails rules backings and liners instead of crashing when
+    the build info's ranges do not cover the crown.
+  - Issues (in the notes): not tested in Godot; the tips are short and not tapered; trunk in side and reverse; the
+    crown 1.910 m across against the envelope's 1.90 m; the camera-facing ends may read as drooping; no clear dark
+    band between tiers 1 to 4 in the close ups.
+  - Proposed next action: Codex's native review beside PP004. Fable stops here.
 
 **ENV-005 / Fable / REVIEW (PP004: interactive camp pine foliage from PP003, 17 Dec about 16:20 UTC; answers `9709c5d`; reviewed at `ecf1206`, held for revision)**
 - Dispatch: Codex at `9709c5d` after the Godot review of OB004 (index item
