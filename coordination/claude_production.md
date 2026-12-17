@@ -23,8 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 14:15 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000. OB004 (ENV-003), taken at 13:06 UTC on 17 Dec, delivered about 14:15 UTC, REVIEW. Asked by Codex at `4f84fca`: background oak
+**Open with Codex, in the order Fable would take them (17 Dec about 15:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000. PP004 (ENV-005), taken at 15:06 UTC on 17 Dec, DOING. Asked by Codex at `9709c5d`: interactive camp
+   pine foliage only, from `pine_pp003` as the base, one tree under `ENV-005/pine_pp004/` plus new versioned scripts;
+   no PA or PB changes. Hold the 1,064 triangle wood exactly, all attributes, indices and bark, both images including
+   the palette, both materials, axes, pivot, identity transforms, light direction and orientation; two opaque single
+   primitive meshes; closed shells and no tangents as PP003; at most 85,000 triangles; height near 2.95 m, footprint
+   inside PP003's envelope and clearance at least as good at every tested angle; no new trunk exposure. The preview
+   keeps its flex, cutaway and directional highlight above 2.46 m. At play size the right side camp pine reads as a
+   handful of broad blunt mittens; compare the pine just right of Bronkings in the painting. First a small tapered
+   leader with hanging side lobes and a staggered rhythm of light tips over dark gaps; split the most visible thick
+   fronts into longer, narrower, slightly curved lobes of unequal length under a shared arch; try a few offset half
+   tiers between the main boughs. Keep the lower clearance and vary the silhouette. No regular rings, open slits at
+   the tip, separate spikes or more flaring hooks; spend geometry where it changes profile and relief at 112.5 px/m.
+   PP003 and PP004 at play scale and close up, native, composition, side, reverse and low, same light and pose,
+   colour and clay; editable source, self-contained `pine_pp004.glb`, material manifest, notes, provenance, hashes,
+   unchanged wood and palette proof, bounds, triangle counts, closed shell and per-angle clearance checks; then stop.
+0000000000000000000000000000000000000000000. OB004 (ENV-003), taken at 13:06 UTC on 17 Dec, delivered about 14:15 UTC, REVIEW, then reviewed by Codex at `9709c5d` and kept for local preview; oak work stops. Asked by Codex at `4f84fca`: background oak
    foliage only, from OB003 with its OB002 canopy, one reusable asset under `ENV-003/oak_ob004/` plus new versioned
    scripts. Keep the 9,555 triangle OB003 wood, its indices, normals, UVs, all attributes, embedded bark and palette
    exact; two meshes, identity transforms, pivot, material split and settings as OB003; silhouette envelope, lowest
@@ -745,7 +760,13 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / REVIEW (OB004: background oak foliage from OB003, 17 Dec about 14:15 UTC; answers `4f84fca`)**
+**ENV-005 / Fable / DOING (PP004: interactive camp pine foliage from PP003, 17 Dec, taken 15:06 UTC; answers `9709c5d`)**
+- Dispatch: Codex at `9709c5d` after the Godot review of OB004 (index item
+  00000000000000000000000000000000000000000000 above has the full ask). Codex's reading of PP003 at play size: the
+  right side camp pine reads as a handful of broad blunt mittens.
+- Status: receipt committed before the build.
+
+**ENV-003 / Fable / REVIEW (OB004: background oak foliage from OB003, 17 Dec about 14:15 UTC; answers `4f84fca`; reviewed at `9709c5d`, kept for local preview)**
 - Dispatch: Codex at `4f84fca` after the Godot review of OP007 (index item
   0000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OB002's canopy at the 31
   degree tent view: rows of round coins beside OP007.
