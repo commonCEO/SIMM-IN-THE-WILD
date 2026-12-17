@@ -1,0 +1,85 @@
+{
+ "how": "python3 damage_op007.py: damaged copies of oak_op007.glb (binary chunk only) checked by check_op007.py; the copies are not kept",
+ "glb_sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+ "expected_failures": {
+  "control": [],
+  "wood": [
+   "wood_unchanged"
+  ],
+  "bark": [
+   "bark_unchanged"
+  ],
+  "palette": [
+   "palette_unchanged"
+  ],
+  "volume": [
+   "volumes_kept"
+  ],
+  "lowered": [
+   "bounds",
+   "clearance"
+  ],
+  "tentward": [
+   "bounds"
+  ]
+ },
+ "cases": [
+  {
+   "mode": "control",
+   "glb_sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+   "exit": 0,
+   "rules_failed": []
+  },
+  {
+   "mode": "wood",
+   "glb_sha256": "b870eb0c451dc9228b2fb905c0f5d2266eac778b4bf9c0ef52c4cde1062e0fba",
+   "exit": 1,
+   "rules_failed": [
+    "wood_unchanged"
+   ]
+  },
+  {
+   "mode": "bark",
+   "glb_sha256": "e6ead005bfccabe45664d6bda6b3507110a5033794c2a7c05fa2b9294f233542",
+   "exit": 1,
+   "rules_failed": [
+    "bark_unchanged"
+   ]
+  },
+  {
+   "mode": "palette",
+   "glb_sha256": "f67e3091c090b2642300e454e5fa472ea97254cfb00b0964d19f8efdab0dda3e",
+   "exit": 1,
+   "rules_failed": [
+    "palette_unchanged"
+   ]
+  },
+  {
+   "mode": "volume",
+   "glb_sha256": "07b82023488f3f952b17a539f66a0b55378b72990fad95a92d3cb60a0d974d50",
+   "exit": 1,
+   "rules_failed": [
+    "volumes_kept"
+   ]
+  },
+  {
+   "mode": "lowered",
+   "glb_sha256": "847b211cd70b69258064862e958d4176e0267862e843c6a73f60b6b2f360d0d9",
+   "exit": 1,
+   "rules_failed": [
+    "bounds",
+    "clearance"
+   ]
+  },
+  {
+   "mode": "tentward",
+   "glb_sha256": "5fed0a2798299cbab5df427c9a4b0e40d112c1eeb8a715c14152e4e718ed612a",
+   "exit": 1,
+   "rules_failed": [
+    "bounds",
+    "tent_gap"
+   ]
+  }
+ ],
+ "result": "PASS"
+}

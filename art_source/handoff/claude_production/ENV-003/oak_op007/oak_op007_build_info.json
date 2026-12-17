@@ -1,0 +1,660 @@
+{
+ "version": "OP007",
+ "seed": 1,
+ "from": {
+  "file": "oak_op006.blend",
+  "sha256": "cc6e4e327a5537ead910fa2ef494d6d64015a0238055d638489789fbdd8e5b91",
+  "trunk_object": "ENV003_Oak_OP006_Trunk",
+  "trunk_triangles": 11094,
+  "foliage_triangles": 58199,
+  "total_triangles": 69293,
+  "foliage_bounds_min_m": [
+   -1.7361,
+   -1.159,
+   1.8628
+  ],
+  "foliage_bounds_max_m": [
+   1.1926,
+   1.4306,
+   3.4459
+  ]
+ },
+ "native_px_above_pivot": [
+  103.8,
+  335.8
+ ],
+ "foliage_bounds_min_m": [
+  -1.7506,
+  -1.1867,
+  1.864
+ ],
+ "foliage_bounds_max_m": [
+  1.1714,
+  1.4429,
+  3.46
+ ],
+ "foliage_lowest_m": 1.864,
+ "leaves": 2180,
+ "units": {
+  "single": 695,
+  "pair": 601,
+  "spray": 588,
+  "edge_pair": 32
+ },
+ "fill_leaves": 745,
+ "overlap_leaves": 45,
+ "edge_leaves": 18,
+ "leaves_laid_down_near_the_limits": 18,
+ "leaf_tris": 20,
+ "leaves_left_out": {
+  "inside_another_lobe": 2303,
+  "tucked_in": 261,
+  "unseen": 636,
+  "beyond_the_band": 188,
+  "past_the_limits": 145
+ },
+ "volume_tris": 14063,
+ "volume_tris_dropped_inside_other_clusters": 1297,
+ "volumes": [
+  {
+   "mass": "front_left",
+   "points": 641,
+   "reach_m": 0.663
+  },
+  {
+   "mass": "left_low",
+   "points": 634,
+   "reach_m": 0.629
+  },
+  {
+   "mass": "left_back",
+   "points": 582,
+   "reach_m": 0.679
+  },
+  {
+   "mass": "back",
+   "points": 641,
+   "reach_m": 0.728
+  },
+  {
+   "mass": "right_back",
+   "points": 609,
+   "reach_m": 0.649
+  },
+  {
+   "mass": "right_low",
+   "points": 597,
+   "reach_m": 0.585
+  },
+  {
+   "mass": "right_mid",
+   "points": 532,
+   "reach_m": 0.691
+  },
+  {
+   "mass": "front_mid",
+   "points": 595,
+   "reach_m": 0.635
+  },
+  {
+   "mass": "upper_left",
+   "points": 620,
+   "reach_m": 0.818
+  },
+  {
+   "mass": "top",
+   "points": 621,
+   "reach_m": 0.845
+  },
+  {
+   "mass": "heart",
+   "points": 624,
+   "reach_m": 0.557
+  },
+  {
+   "mass": "heart_right",
+   "points": 564,
+   "reach_m": 0.563
+  }
+ ],
+ "masses": [
+  {
+   "mass": "front_left",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 237,
+   "bough_direction_xy": [
+    0.038,
+    -0.999
+   ],
+   "top_m": 2.671,
+   "bottom_m": 2.105
+  },
+  {
+   "mass": "left_low",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 182,
+   "bough_direction_xy": [
+    -0.997,
+    -0.074
+   ],
+   "top_m": 2.497,
+   "bottom_m": 1.935
+  },
+  {
+   "mass": "left_back",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 187,
+   "bough_direction_xy": [
+    -0.603,
+    0.798
+   ],
+   "top_m": 2.591,
+   "bottom_m": 1.985
+  },
+  {
+   "mass": "back",
+   "radius_m": 0.48,
+   "lobes": 7,
+   "leaves": 275,
+   "bough_direction_xy": [
+    -0.202,
+    0.979
+   ],
+   "top_m": 2.667,
+   "bottom_m": 2.007
+  },
+  {
+   "mass": "right_back",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 182,
+   "bough_direction_xy": [
+    0.283,
+    0.959
+   ],
+   "top_m": 2.715,
+   "bottom_m": 2.138
+  },
+  {
+   "mass": "right_low",
+   "radius_m": 0.38,
+   "lobes": 6,
+   "leaves": 110,
+   "bough_direction_xy": [
+    0.447,
+    0.894
+   ],
+   "top_m": 2.775,
+   "bottom_m": 2.265
+  },
+  {
+   "mass": "right_mid",
+   "radius_m": 0.46,
+   "lobes": 7,
+   "leaves": 156,
+   "bough_direction_xy": [
+    -0.819,
+    -0.573
+   ],
+   "top_m": 3.268,
+   "bottom_m": 2.617
+  },
+  {
+   "mass": "front_mid",
+   "radius_m": 0.44,
+   "lobes": 7,
+   "leaves": 180,
+   "bough_direction_xy": [
+    -0.229,
+    -0.973
+   ],
+   "top_m": 3.186,
+   "bottom_m": 2.603
+  },
+  {
+   "mass": "upper_left",
+   "radius_m": 0.54,
+   "lobes": 8,
+   "leaves": 267,
+   "bough_direction_xy": [
+    -0.758,
+    0.652
+   ],
+   "top_m": 3.118,
+   "bottom_m": 2.315
+  },
+  {
+   "mass": "top",
+   "radius_m": 0.56,
+   "lobes": 8,
+   "leaves": 332,
+   "bough_direction_xy": [
+    0.8,
+    0.6
+   ],
+   "top_m": 3.42,
+   "bottom_m": 2.659
+  },
+  {
+   "mass": "heart",
+   "radius_m": 0.4,
+   "lobes": 5,
+   "leaves": 50,
+   "bough_direction_xy": [
+    -0.998,
+    0.06
+   ],
+   "top_m": 2.611,
+   "bottom_m": 2.082
+  },
+  {
+   "mass": "heart_right",
+   "radius_m": 0.36,
+   "lobes": 5,
+   "leaves": 22,
+   "bough_direction_xy": [
+    0.888,
+    0.46
+   ],
+   "top_m": 2.665,
+   "bottom_m": 2.134
+  }
+ ],
+ "lobes": 81,
+ "twigs": 17,
+ "trunk_tris": 11094,
+ "foliage_tris": 57663,
+ "triangles": 68757,
+ "bounds_min_m": [
+  -1.7506,
+  -1.1867,
+  -0.02
+ ],
+ "bounds_max_m": [
+  1.1714,
+  1.4429,
+  3.46
+ ],
+ "size_m": [
+  2.9219,
+  2.6296,
+  3.48
+ ],
+ "params": {
+  "leaf_len_m": [
+   0.13,
+   0.2
+  ],
+  "leaf_width_over_length": [
+   0.5,
+   0.62
+  ],
+  "outline": [
+   [
+    0.12,
+    0.3
+   ],
+   [
+    0.38,
+    0.5
+   ],
+   [
+    0.68,
+    0.42
+   ],
+   [
+    0.89,
+    0.21
+   ]
+  ],
+  "midrib": [
+   0.32,
+   0.68
+  ],
+  "size_crest": 0.9,
+  "size_rim": 1.1,
+  "theta_max": 2.25,
+  "lift_crest_deg": [
+   6.0,
+   16.0
+  ],
+  "lift_rim_deg": [
+   14.0,
+   28.0
+  ],
+  "curl_crest_deg": [
+   28.0,
+   55.0
+  ],
+  "curl_rim_deg": [
+   50.0,
+   85.0
+  ],
+  "curl_power": 1.6,
+  "cup": [
+   0.16,
+   0.28
+  ],
+  "rib_raise": 0.04,
+  "roll_deg": 12.0,
+  "normal_leaf": 0.5,
+  "gravity": 0.32,
+  "density": 1.45,
+  "footprint_width": 0.72,
+  "dart_k": 0.6,
+  "dart_tries": 50,
+  "p_pair": 0.3,
+  "p_spray": 0.5,
+  "spray_leaves": [
+   3,
+   3,
+   4,
+   4,
+   5
+  ],
+  "spray_step": 0.4,
+  "spray_turn_deg": [
+   20.0,
+   36.0
+  ],
+  "pair_turn_deg": [
+   16.0,
+   30.0
+  ],
+  "flow_yaw_deg": 22.0,
+  "unit_yaw_deg": 14.0,
+  "leaf_yaw_deg": 6.0,
+  "rim_turn": [
+   0.55,
+   1.75
+  ],
+  "unit_light": 0.7,
+  "fill_per_footprint": 1.8,
+  "fill_cover": 0.9,
+  "overlap_p": 0.35,
+  "overlap_lim": 0.72,
+  "fork_window_blender": [
+   -0.32,
+   0.48,
+   0.05,
+   2.62
+  ],
+  "edge_per_lobe": [
+   0,
+   0,
+   1,
+   1,
+   2
+  ],
+  "edge_theta": [
+   1.45,
+   1.95
+  ],
+  "edge_lift_deg": [
+   34.0,
+   48.0
+  ],
+  "edge_curl_deg": [
+   70.0,
+   95.0
+  ],
+  "edge_grow_m": 0.03,
+  "clearance_floor_cell_m": 0.25,
+  "fork_box_blender": [
+   [
+    -0.4,
+    1.0
+   ],
+   [
+    -0.5,
+    0.5
+   ],
+   [
+    1.5,
+    2.6
+   ]
+  ],
+  "screen_bin_m": 0.02,
+  "tuck_skip": 0.75,
+  "inner_space": 1.45,
+  "pole_out": 0.35,
+  "seen_shrink": 1.05,
+  "seen_dirs": [
+   [
+    0.0,
+    -0.768,
+    0.64
+   ],
+   [
+    0.17,
+    -0.794,
+    0.584
+   ],
+   [
+    0.0,
+    0.768,
+    0.64
+   ],
+   [
+    0.443,
+    -0.885,
+    0.142
+   ],
+   [
+    -0.866,
+    0.0,
+    0.5
+   ],
+   [
+    0.866,
+    0.0,
+    0.5
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "volume_depth": 0.92,
+  "volume_blend_m": 0.03,
+  "volume_subdivisions": 4,
+  "volume_dark": 0.07,
+  "crease_dark": 0.16,
+  "volume_row": 2
+ },
+ "palette_stops": [
+  [
+   0.0,
+   "1A3A1F"
+  ],
+  [
+   0.27,
+   "254F27"
+  ],
+  [
+   0.54,
+   "386924"
+  ],
+  [
+   0.76,
+   "588622"
+  ],
+  [
+   0.88,
+   "8FB02A"
+  ],
+  [
+   0.95,
+   "BCD03A"
+  ],
+  [
+   1.0,
+   "D6E450"
+  ]
+ ],
+ "palette_rows_hex": [
+  [
+   "153019",
+   "18341B",
+   "1A381D",
+   "1C3C1E",
+   "1E4120",
+   "22461F",
+   "264B1F",
+   "2A501E",
+   "2E561E",
+   "355D1D",
+   "3D641D",
+   "456B1C",
+   "57791E",
+   "708C22",
+   "91A42C",
+   "AFBB42"
+  ],
+  [
+   "17321A",
+   "19361C",
+   "1C3A1E",
+   "1E3F1F",
+   "204321",
+   "244920",
+   "284E20",
+   "2C541F",
+   "30591F",
+   "38601E",
+   "40681E",
+   "496F1D",
+   "5C7E1F",
+   "769223",
+   "98AB2E",
+   "B8C344"
+  ],
+  [
+   "19341B",
+   "1B381D",
+   "1D3D1F",
+   "204120",
+   "224622",
+   "264C22",
+   "2A5121",
+   "2F5720",
+   "335D20",
+   "3B641F",
+   "446C1F",
+   "4C741E",
+   "608420",
+   "7B9824",
+   "9FB230",
+   "C0CB46"
+  ],
+  [
+   "1A361C",
+   "1D3A1E",
+   "1F3F20",
+   "224421",
+   "244923",
+   "284F23",
+   "2D5422",
+   "315A21",
+   "356021",
+   "3E6820",
+   "477020",
+   "50781F",
+   "648921",
+   "819E25",
+   "A6B931",
+   "C8D248"
+  ],
+  [
+   "1C381D",
+   "1E3C1F",
+   "214121",
+   "244622",
+   "264B24",
+   "2B5124",
+   "2F5823",
+   "345E22",
+   "386422",
+   "416C21",
+   "4A7421",
+   "537D20",
+   "698E22",
+   "86A426",
+   "ADC033",
+   "D0DA4B"
+  ],
+  [
+   "1D3A1E",
+   "203F20",
+   "234422",
+   "254924",
+   "284E25",
+   "2D5425",
+   "315B24",
+   "366123",
+   "3B6723",
+   "447022",
+   "4D7922",
+   "578121",
+   "6D9323",
+   "8BAA28",
+   "B3C734",
+   "D8E24D"
+  ],
+  [
+   "1F3B1F",
+   "224121",
+   "254623",
+   "274B25",
+   "2A5127",
+   "2F5726",
+   "345E25",
+   "396424",
+   "3D6B24",
+   "477423",
+   "517D23",
+   "5B8622",
+   "719824",
+   "91B029",
+   "BACE36",
+   "E0EA4F"
+  ],
+  [
+   "213D20",
+   "244322",
+   "264824",
+   "294E26",
+   "2C5328",
+   "315A27",
+   "366126",
+   "3B6826",
+   "406F25",
+   "4A7824",
+   "548124",
+   "5E8A23",
+   "769D25",
+   "96B62A",
+   "C1D437",
+   "E8F252"
+  ]
+ ],
+ "look": {
+  "mid": 0.45,
+  "up": 0.55,
+  "down": 0.42,
+  "cluster": 0.36,
+  "puff": 0.48,
+  "face": 0.04,
+  "crest_pow": 1.05,
+  "side_gain": 0.14,
+  "tuck": 0.34,
+  "crown_rise": 0.12,
+  "jitter": 0.03,
+  "normal_form": 0.82,
+  "normal_mass": 0.3
+ }
+}

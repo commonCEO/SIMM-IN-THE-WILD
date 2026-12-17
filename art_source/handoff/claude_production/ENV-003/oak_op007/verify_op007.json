@@ -1,0 +1,99 @@
+{
+ "glb": "oak_op007.glb",
+ "sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+ "bytes": 3630752,
+ "generator": "Khronos glTF Blender I/O v3.5.30",
+ "nodes": [
+  "ENV003_Oak_OP007_Foliage",
+  "ENV003_Oak_OP007_Trunk",
+  "ENV003_Oak_OP007"
+ ],
+ "materials": [
+  "oak_op007_foliage",
+  "oak_op007_bark"
+ ],
+ "textures_embedded": [
+  {
+   "name": "oak_op007_bark",
+   "size": [
+    256,
+    1024
+   ]
+  },
+  {
+   "name": "oak_op007_palette",
+   "size": [
+    16,
+    8
+   ]
+  }
+ ],
+ "parts": {
+  "ENV003_Oak_OP007_Foliage": {
+   "triangles": 57663,
+   "vertices": 55220,
+   "materials": [
+    "oak_op007_foliage"
+   ],
+   "uv_layers": 1
+  },
+  "ENV003_Oak_OP007_Trunk": {
+   "triangles": 11094,
+   "vertices": 7901,
+   "materials": [
+    "oak_op007_bark"
+   ],
+   "uv_layers": 1
+  }
+ },
+ "triangles_total": 68757,
+ "bounds_blender_zup_m": {
+  "min": [
+   -1.7506,
+   -1.1867,
+   -0.02
+  ],
+  "max": [
+   1.1714,
+   1.4429,
+   3.46
+  ],
+  "size": [
+   2.9219,
+   2.6296,
+   3.48
+  ]
+ },
+ "target_bounds_m": [
+  2.922,
+  3.48,
+  2.63
+ ],
+ "bounds_godot_yup_m": {
+  "x": [
+   -1.7506,
+   1.1714
+  ],
+  "y": [
+   -0.02,
+   3.46
+  ],
+  "z": [
+   -1.4429,
+   1.1867
+  ]
+ },
+ "material_pbr": {
+  "oak_op007_foliage": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.7200000286102295
+  },
+  "oak_op007_bark": {
+   "metallicFactor": 0,
+   "roughnessFactor": 0.8600000143051147
+  }
+ },
+ "pivot": "centre of the footprint on the ground at origin (glTF +Y up, Blender +Z up); front = Godot +Z",
+ "result": "PASS",
+ "fails": []
+}

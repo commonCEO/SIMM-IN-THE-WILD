@@ -1,0 +1,366 @@
+{
+ "glb": "oak_op007.glb",
+ "sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+ "op006_glb": "oak_op006.glb",
+ "op006_sha256": "19138d20a14da02328ed07eed0c890936f0de4c8b577fee231e89889cbd3c812",
+ "build_info_sha256": "3f89de1b3ba3339fe890a359d739f921218665e5c6a4ec4eac26f68d41fcba62",
+ "rules": {
+  "parts": {
+   "pass": true,
+   "detail": {
+    "nodes": [
+     "ENV003_Oak_OP007",
+     "ENV003_Oak_OP007_Foliage",
+     "ENV003_Oak_OP007_Trunk"
+    ],
+    "scene_roots": [
+     "ENV003_Oak_OP007"
+    ],
+    "root_children": [
+     "ENV003_Oak_OP007_Foliage",
+     "ENV003_Oak_OP007_Trunk"
+    ],
+    "materials": {
+     "Trunk": "oak_op007_bark",
+     "Foliage": "oak_op007_foliage"
+    },
+    "primitives": {
+     "Trunk": 1,
+     "Foliage": 1
+    }
+   }
+  },
+  "identity": {
+   "pass": true,
+   "detail": {
+    "nodes_with_a_transform": []
+   }
+  },
+  "wood_unchanged": {
+   "pass": true,
+   "detail": {
+    "equal_to_op006": {
+     "NORMAL": true,
+     "POSITION": true,
+     "TANGENT": true,
+     "TEXCOORD_0": true,
+     "indices": true
+    },
+    "triangles": 11094,
+    "sha256": {
+     "NORMAL": "897b2297f99a7b7a22be834533cf1d33c7be721b2b24818f58509794ab360613",
+     "POSITION": "c643b4d709638139d5f620fedfc545b692218f94b226a47ca406c4d9febb6d8a",
+     "TANGENT": "6767cec4d38796b5b690dc6ec8495442845eef7c206274e60e2a3ac02aa0a482",
+     "TEXCOORD_0": "7a5f4cb11dfc4fc8e411284f43ae5efc3e831268774f45c85d563d0fc30b4693",
+     "indices": "7851979e69be2ce5c8361a057c8d8ca3d7c1084b5fdf304bd2664cc2eb7f934c"
+    }
+   }
+  },
+  "bark_unchanged": {
+   "pass": true,
+   "detail": {
+    "image_bytes": 184789,
+    "image_sha256": "681438bb16dc24666561165e9ff36c988e5984d3cfb01d7f75c7dc35c36ddcca",
+    "equal_to_op006": true,
+    "factors": {
+     "pbr": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.8600000143051147
+     },
+     "extensions": {
+      "KHR_materials_specular": {
+       "specularColorFactor": [
+        0.5216986723502289,
+        0.5216986723502289,
+        0.5216986723502289
+       ]
+      },
+      "KHR_materials_ior": {
+       "ior": 1.4500000476837158
+      }
+     },
+     "double_sided": false,
+     "alpha_mode": "OPAQUE"
+    },
+    "factors_equal": true,
+    "sampler": {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   }
+  },
+  "palette_unchanged": {
+   "pass": true,
+   "detail": {
+    "image_bytes": 289,
+    "image_sha256": "dfa26a7b2024bcd52e6958b958422bfc8ec1e09c9270b858e4e6e49a93a3bda5",
+    "equal_to_op006": true,
+    "factors": {
+     "pbr": {
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7200000286102295
+     },
+     "extensions": {
+      "KHR_materials_specular": {
+       "specularColorFactor": [
+        0.758834419659976,
+        0.758834419659976,
+        0.758834419659976
+       ]
+      },
+      "KHR_materials_ior": {
+       "ior": 1.4500000476837158
+      }
+     },
+     "double_sided": false,
+     "alpha_mode": "OPAQUE"
+    },
+    "factors_equal": true
+   }
+  },
+  "volumes_kept": {
+   "pass": true,
+   "detail": {
+    "triangles": 14063,
+    "equal_to_op006": {
+     "POSITION": true,
+     "NORMAL": true,
+     "TEXCOORD_0": true,
+     "TANGENT": true
+    }
+   }
+  },
+  "leaves": {
+   "pass": true,
+   "detail": {
+    "op007": {
+     "leaves": 2180,
+     "remainder_triangles": 0,
+     "distinct_corners": [
+      12
+     ],
+     "v_tip": [
+      0.0625,
+      0.0625
+     ],
+     "v_root": [
+      0.9375,
+      0.9375
+     ],
+     "u": [
+      0.0938,
+      0.9688
+     ],
+     "root_to_tip_m": {
+      "min": 0.0849,
+      "median": 0.1515,
+      "max": 0.2318
+     }
+    },
+    "op006_18_triangle_leaves": {
+     "leaves": 2452,
+     "remainder_triangles": 0,
+     "distinct_corners": [
+      11
+     ],
+     "v_tip": [
+      0.0625,
+      0.0625
+     ],
+     "v_root": [
+      0.9375,
+      0.9375
+     ],
+     "u": [
+      0.0312,
+      0.9688
+     ],
+     "root_to_tip_m": {
+      "min": 0.0803,
+      "median": 0.1443,
+      "max": 0.2315
+     }
+    },
+    "build_info_leaves": 2180
+   }
+  },
+  "budget": {
+   "pass": true,
+   "detail": {
+    "triangles": {
+     "trunk": 11094,
+     "foliage": 57663,
+     "total": 68757
+    },
+    "op006": {
+     "trunk": 11094,
+     "foliage": 58199,
+     "total": 69293
+    },
+    "limit": 69293,
+    "foliage_split": {
+     "volumes": 14063,
+     "leaves": 43600
+    }
+   }
+  },
+  "bounds": {
+   "pass": true,
+   "detail": {
+    "op007_min": [
+     -1.7506,
+     -1.1867,
+     1.864
+    ],
+    "op007_max": [
+     1.1714,
+     1.4429,
+     3.46
+    ],
+    "op006_min": [
+     -1.7361,
+     -1.159,
+     1.8628
+    ],
+    "op006_max": [
+     1.1926,
+     1.4306,
+     3.4459
+    ],
+    "plus_x_m": {
+     "op007": 1.1714,
+     "op006": 1.1926
+    },
+    "lowest_m": {
+     "op007": 1.864,
+     "op006": 1.8628
+    },
+    "growth_m": {
+     "-x": 0.0144,
+     "-y": 0.0277,
+     "+y": 0.0123,
+     "+z": 0.0141
+    },
+    "growth_limit_m": 0.03
+   }
+  },
+  "clearance": {
+   "pass": true,
+   "detail": {
+    "corners_below_op006_local_floor": 0,
+    "largest_drop_below_it_m": 0.0,
+    "cell_m": 0.25,
+    "neighbourhood": "3 by 3 cells",
+    "op007": {
+     "lowest_leaf_m": 1.864,
+     "lowest_volume_m": 1.9348,
+     "lowest_by_quarter_m": {
+      "right_+x": 2.0653,
+      "back_+y": 1.9328,
+      "left_-x": 1.864,
+      "front_-y": 2.0292
+     },
+     "lowest_within_0_8_m_of_axis": 1.9756,
+     "lowest_within_1_2_m_of_axis": 1.8911
+    },
+    "op006": {
+     "lowest_leaf_m": 1.8628,
+     "lowest_volume_m": 1.9348,
+     "lowest_by_quarter_m": {
+      "right_+x": 2.0954,
+      "back_+y": 1.9293,
+      "left_-x": 1.8628,
+      "front_-y": 2.0226
+     },
+     "lowest_within_0_8_m_of_axis": 2.0122,
+     "lowest_within_1_2_m_of_axis": 1.9185
+    },
+    "check_figure_height_m": 1.4
+   }
+  },
+  "tent_gap": {
+   "pass": true,
+   "detail": {
+    "least_screen_distance_m": {
+     "front": {
+      "op007": 0.1341,
+      "op006": 0.1081
+     },
+     "side31": {
+      "op007": 1.5125,
+      "op006": 1.5273
+     }
+    },
+    "limit_m": 0.107,
+    "measured": "from every foliage corner to the stand-in's outline"
+   }
+  },
+  "fork_seen": {
+   "pass": true,
+   "detail": {
+    "masks": {
+     "front": {
+      "op007": {
+       "wood_px": 13975,
+       "crown_wood_px": 996,
+       "leaf_px": 37496,
+       "volume_px": 7495,
+       "volume_share_of_foliage_px": 0.1666,
+       "see_through_px": 2233,
+       "mask_sha256": "144ff80eb0fda6dfdd3e489c2873f54d842468ae6121e9bfa8e5c20af9f783ba"
+      },
+      "op006": {
+       "wood_px": 13700,
+       "crown_wood_px": 766,
+       "leaf_px": 40245,
+       "volume_px": 4570,
+       "volume_share_of_foliage_px": 0.102,
+       "see_through_px": 1817,
+       "mask_sha256": "f46c838d754f713e4fbff461c9c5f0543c4704b352ff5c3d1b3a7d4b2970d66d"
+      },
+      "row_of_1_80_m_above_the_pivot": 282.7
+     },
+     "side31": {
+      "op007": {
+       "wood_px": 15386,
+       "crown_wood_px": 1611,
+       "leaf_px": 33654,
+       "volume_px": 6767,
+       "volume_share_of_foliage_px": 0.1674,
+       "see_through_px": 2265,
+       "mask_sha256": "b46d7e4e1965bf759cd30dd97314c564cd19a4b8934aa2203e3b5851fb8a6b1d"
+      },
+      "op006": {
+       "wood_px": 15028,
+       "crown_wood_px": 1282,
+       "leaf_px": 36556,
+       "volume_px": 3986,
+       "volume_share_of_foliage_px": 0.0983,
+       "see_through_px": 1701,
+       "mask_sha256": "bdbcf9f0971e8304b1a80014b55d3c534d1e00757d94e758d491b59a4ba044a6"
+      },
+      "row_of_1_80_m_above_the_pivot": 281.6
+     }
+    },
+    "limit": "OP007's crown wood pixels at least 90 % of OP006's in each view"
+   }
+  },
+  "openings": {
+   "pass": true,
+   "detail": {
+    "see_through_px": {
+     "front": {
+      "op007": 2233,
+      "op006": 1817
+     },
+     "side31": {
+      "op007": 2265,
+      "op006": 1701
+     }
+    },
+    "limit": "OP007's enclosed background pixels at least 80 % of OP006's in each view"
+   }
+  }
+ },
+ "result": "PASS"
+}

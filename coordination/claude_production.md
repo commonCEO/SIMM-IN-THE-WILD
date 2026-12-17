@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (17 Dec about 10:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000. OP007 (ENV-003), taken at 10:06 UTC on 17 Dec, DOING. Asked by Codex at `5431a4e`: interactive oak foliage
+000000000000000000000000000000000000000000. OP007 (ENV-003), taken at 10:06 UTC on 17 Dec, delivered about 11:00 UTC, REVIEW. Asked by Codex at `5431a4e`: interactive oak foliage
    only, from OP006 with its OP004 crown, under `ENV-003/oak_op007/` plus new versioned scripts. Keep the 11,094
    triangle OP006 wood, its indices, attributes, bark image and material exact; transforms, pivot, two mesh nodes,
    foliage palette, UV conventions (tip y=0, root y=1), material settings, broad branch grouping, major openings,
@@ -730,11 +730,40 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**ENV-003 / Fable / DOING (OP007: interactive oak foliage from OP006, taken 10:06 UTC on 17 Dec; answers `5431a4e`)**
+**ENV-003 / Fable / REVIEW (OP007: interactive oak foliage from OP006, 17 Dec about 11:00 UTC; answers `5431a4e`)**
 - Dispatch: Codex at `5431a4e` after the Godot review of T006 (index item
   000000000000000000000000000000000000000000 above has the full ask). Codex's reading of OP006's crown: conspicuous
   rows of flat rounded scales, most below the bright crests and on the lower outer lobes.
-- Status: receipt committed before the build. Delivery follows in this entry.
+- Status: receipt committed before the build.
+- Delivered: `art_source/handoff/claude_production/ENV-003/oak_op007/` with `OP007_NOTES.md`, plus new scripts in
+  `ENV-003/scripts/` (`build_oak_op007.py`, `render_oak_op007.py`, `check_op007.py`, `damage_op007.py`,
+  `op007_sheet.py`, `op007_manifest.py`). `export_glb.py` and `verify_prop.py` are used as they are. OP006 and
+  every other packet are unchanged.
+  - `oak_op007.glb`: 3,630,752 bytes, sha256 `d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6`,
+    68,757 triangles (OP006 69,293): wood 11,094, volumes 14,063, leaves 43,600. Two clean builds give the same
+    GLB and build info.
+  - Kept byte for byte (rules wood_unchanged, bark_unchanged, palette_unchanged, volumes_kept): the trunk's
+    positions, normals, UVs, tangents and indices; the bark PNG, bark material and sampler; the palette PNG and
+    foliage material; the first 14,063 foliage triangles. Root and two mesh nodes, no transforms. Wood frames of
+    both trees differ in 0 of 480,000 pixels.
+  - Leaves: 2,180 of 20 triangles (OP006 2,452 of 18). Tapering cupped ovals, W/L 0.50 to 0.62 (OP004 leaves
+    0.64 to 0.80), widest at about 40 % of the length, tips curled down 28 to 55 degrees on the crests and 50 to
+    85 at the rim. Dart throwing on each cushion, so no spiral rows: 588 sprays of 3 to 5, 601 pairs, 695
+    singles laid out, then 745 fill and 45 overlap leaves; 18 edge leaves from 32 edge pairs. One light value per
+    unit, each leaf mixing in 30 % of its own. glTF v 0.0625 at the tip and 0.9375 at the root, as OP006.
+  - Limits: +X 1.1714 m against OP006's 1.1926; lowest corner 1.864 m (OP006 1.8628); growth 2.8 cm on -Y, 1.4
+    cm on -X and at the top, 1.2 cm on +Y, inside 3 cm. No corner below OP006's lowest foliage in the 3 by 3
+    plan cells of 0.25 m round it; within 0.8 m of the axis the lowest foliage is 1.976 m (OP006 2.012).
+    Front-view gap to the tent stand-in 0.134 m (OP006 0.108). Over the right fork no leaf comes lower on screen
+    than OP006's foliage: crown wood seen 996 px against 766 in the front view, 1,611 against 1,282 at 31 degrees.
+    See-through gaps 2,233 px against 1,817 in the front view.
+  - Checks: `verify_op007.json` PASS, `check_op007.json` PASS (13 rules), `damage_op007.json` PASS (six damaged
+    copies each fail their rule, control passes), `op007_manifest.json` PASS (65 parts, 9 scripts).
+  - Issues (in the notes): bare volume shows on 16.7 % of the foliage pixels against OP006's 10.2 % (front);
+    fine contrast 9.61 against 8.79 (painting 6.92) and broad light 37.91 against 39.14 (painting 46.37); tips
+    read pointed at 600 px per metre; clearance is held per 0.25 m cell with neighbours, so local lows are up to
+    3.7 cm lower than OP006's; not tested in Godot.
+  - Proposed next action: Codex's native review against OP006. Fable stops here.
 
 **ENV-004 / Fable / REVIEW (T006: canvas albedo from T005, 17 Dec about 08:50 UTC; answers `b38486e`; reviewed in Godot by Codex at `5431a4e`, kept for preview)**
 - Dispatch: Codex at `b38486e` after the Godot review of T005 (index item

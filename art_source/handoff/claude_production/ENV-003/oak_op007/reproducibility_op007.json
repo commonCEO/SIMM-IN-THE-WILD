@@ -1,0 +1,17 @@
+{
+ "how": "two separate runs of build_oak_op007.py (blender -t 1, seed 1) on oak_op006.blend, each followed by export_glb.py on one thread, into two empty folders. The .blend files differ between runs (Blender writes its own pointers into them); the GLB and the build info are the outputs that must match. A third run with OP007_FILL_PER=1.8 set in the environment (the default) gave the same bytes.",
+ "op006_blend_sha256": "cc6e4e327a5537ead910fa2ef494d6d64015a0238055d638489789fbdd8e5b91",
+ "builds": [
+  {
+   "build": "F1",
+   "glb_sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+   "build_info_sha256": "3f89de1b3ba3339fe890a359d739f921218665e5c6a4ec4eac26f68d41fcba62"
+  },
+  {
+   "build": "F2",
+   "glb_sha256": "d7c1877e0acb6d6a0c95149dd760f20affa160e813079e7edc0630852243daa6",
+   "build_info_sha256": "3f89de1b3ba3339fe890a359d739f921218665e5c6a4ec4eac26f68d41fcba62"
+  }
+ ],
+ "identical": true
+}
