@@ -24,6 +24,22 @@ Not looked at:
 
 Tags: **[Measured]** a browser run or screenshot; **[Code]** read from source; **[Inference]** reasoned from the two; **[PC unknown]** not known for the PC build.
 
+## Corrections after Codex's review at `0fb8bad`
+
+Fixed in place below:
+
+- **A stack does not say which end is home.** A visible cairn marks the route, but it can be read in either direction. Section 5 claimed direction for treatment A; it now adds a home cue: the stacks grow from one stone at the mouth to three at the camp edge. Whether a child reads the growth is untested.
+- **One first attempt per child.** A no-hint test can score only each child's first attempt. Section 6 now gives each child one trial in one arm, and a retry is not scored.
+- **Five children per arm.** The four-of-five threshold needs five children per arm and trial. Section 6 now says so, and gives the smallest run as 10 children.
+- **Night spawn skips water.** `spawnZombies` tries four positions and skips any that falls on water (`game.js:473`). Section 3.2 now says "tries".
+
+Codex's PC facts, recorded as unverified by Fable:
+
+- The PC return starts at (−7.5, −6.5), then goes south, east and south on a tested route. Holding left as in the browser would lead the wrong way.
+- Codex prefers testing the low cairns at the first PC choice point, subject to a dusk check and an occlusion check.
+- The meteor rock and the lake are visible in the report's mouth shots. The missing cue is one that identifies home.
+- No map or combat change.
+
 ## 1. The route after the exit
 
 - **[Code]** Leaving the mine puts Simm at `cave.x, cave.y+48` (`game.js:390`), which is tile (65, 30.5). **[Measured]** The save read back x 65.0, y 30.5.
@@ -84,7 +100,7 @@ The screenshots were taken from column 53 (returning, east of the mouth), from t
 
 ### 3.2 Night spawn on the route
 
-- **[Code]** `spawnZombies` places four zombies 260 px from Simm, to the east, south, west and north (`game.js:473`). The 720p view is 376 px from the centre to each side and 212 px to the top or bottom. The east and west zombies are therefore on screen, and the west one stands on the route home.
+- **[Code]** `spawnZombies` tries four positions 260 px from Simm, to the east, south, west and north, and skips any that falls on water (`game.js:473`). The 720p view is 376 px from the centre to each side and 212 px to the top or bottom. The east and west zombies, when spawned, are therefore on screen, and the west one stands on the route home.
 - **[Code]** Zombies move at 23 px/s, only while Simm is outside (`game.js:514` to `517`).
 - **[Measured]** From the mouth and from column 53 at night, zombies were in view to the west and east.
 - **[Measured]** The west zombie stood on grass about eight tiles west of Simm, and the wolf was in the same view. An olive zombie on dark grass is harder to see than the east zombie on snow. That is an opinion from the screenshots; it was not measured.
@@ -118,7 +134,7 @@ The screenshots were taken from column 53 (returning, east of the mouth), from t
 | East past the mine | Snow at height 1 from column 67, rising toward the peak near (94, 10) | **[Code]** Jumps needed; nothing leads home. |
 | Any turn at night | Extra time in a 60 s night with four zombies | **[Code]** Defeat sends Simm to morning at camp (DESIGN-007). |
 
-**[PC unknown]** The PC route, obstacles, enemy positions and camera are not known to this report.
+**[PC unknown]** The PC obstacles, enemy positions and camera are not known to this report. Codex reports that the PC return starts at (−7.5, −6.5) and goes south, east and south, so the browser's "hold left" does not transfer.
 
 ## 5. Two landmark treatments
 
@@ -129,7 +145,7 @@ Both use things the scene already draws, are visual only, and need no save field
 This treatment works without text, compass, minimap, arrows or colour alone.
 
 - **What:** three low cairns of stacked stones, drawn from the existing stone and boulder vocabulary, on the north edge of the route at (48, 27), (42, 27) and (37, 27). With the meteor rock at (45, 27), there is a stone landmark every 3 to 5 tiles from the mouth to the sand clearing.
-- **How it reads:** a stack is a silhouette the scene has nowhere else; the scene's loose stones are single round boulders. At the mouth, the cairns lead one way and the snow channel leads the other, back to the mine. Shape, spacing and light grey against green carry the meaning, not hue.
+- **How it reads:** a stack is a silhouette the scene has nowhere else; the scene's loose stones are single round boulders. A stack marks the route but not which end is home, so the stacks grow toward camp: one stone at (48, 27), two at (42, 27), three at (37, 27) beside the sand clearing. The cue is "bigger stacks, closer to home". Shape, count and light grey against green carry the meaning, not hue. **[Inference]** Whether an eight-year-old reads the growth without being told is untested; the A/B test measures it.
 - **Camera turns:** with 5 tiles or less between landmarks, at least one is on screen in all four views at 720p. **[Inference]** This follows from the viewport arithmetic in section 2; check V1 below must confirm it.
 - **Night:** the target is at least 2:1 luminance against night grass, the same order as the measured snow against grass (2.20:1). **[Inference]** A light grey stone under the 0.35 overlay should give about 2:1; check V2 must confirm it.
 - **Risks to combat readability:**
@@ -159,14 +175,14 @@ The camp's sand clearing is existing vocabulary, but measured sand against grass
 
 | | A · cairns | B · lantern and label |
 |---|---|---|
-| Works for a non-reader | Yes | Partly: light and side |
+| Works for a non-reader | Yes, if the growing stacks are read (untested) | Partly: light and side |
 | Works after a camera turn | Yes, if the spacing holds | Only at the mouth |
 | Works at night | Needs check V2 | Yes: the glow is drawn after the overlay |
 | Points the way past the wolf zone | Yes, to column 37 | No, the mouth only |
 | New objects | 3 | 1 plus a label |
 | Combat risk | Silhouette confusion | Washed-out hit flashes |
 
-**Opinion:** A addresses the measured problems better: no landmark visible from the mouth at 720p, the view turned by the d-pad, and children leaving the route at the wolf. B is the stronger night signal. A goes first. B is the second arm only if A fails V2 or the dusk trial.
+**Opinion:** A addresses the measured problems better: no landmark visible from the mouth at 720p, the view turned by the d-pad, and children leaving the route at the wolf. B is the stronger night signal. A goes first. B is the second arm only if A fails V2 or the dusk trial. Codex prefers testing the low cairns at the first PC choice point, after a dusk check and an occlusion check.
 
 ## 6. A short reversible A/B test
 
@@ -180,12 +196,13 @@ The camp's sand clearing is existing vocabulary, but measured sand against grass
   - S1: the exit (65, 30.5) at time 150.
   - S1d: the exit at time 290, so night falls about 10 s into the walk.
   - S2: off route on the south snow plateau at (60, 33.5), time 150. A child can reach this spot by jumping onto the south bank a few steps west of the exit. At the exit itself A enters the mine again, because the mine target reaches 58 px and the exit is 48 px from it (`game.js:373`, `:390`).
-- Arms, run in order with three to five children aged 7 to 9 per arm: control (0.6), then A, then B if needed. Each child plays one arm only.
+- Arms, run in order: control (0.6), then A, then B if needed. Five children aged 7 to 9 per arm and trial. Each child plays one trial in one arm and gets one first attempt; a retry is not scored.
+- The smallest run is trial 1 for control and A: 10 children. Trial 2 is a second run with five more children per arm.
 
 ### Controller steps
 
 1. The observer loads the save, hands over the pad and says once: "Simm ja Nups peavad laagrisse tagasi minema." After that the observer does not speak or point.
-2. **Trial 1, exit at dusk:** load S1d. The child walks; night falls with the toast and four zombies.
+2. **Trial 1, exit at dusk:** load S1d. The child walks; night falls with the toast and up to four zombies.
 3. **Trial 2, off-route start after a turned view:** load S2. Before handing over, the observer presses d-pad right once, so the view turns to IDA, as a stray press would. Then the child plays.
 4. Allowed inputs are the normal play inputs: stick, A, B, LB, RB, RT, View and d-pad. The map may be opened; it is recorded, not forbidden.
 
@@ -201,7 +218,7 @@ The camp's sand clearing is existing vocabulary, but measured sand against grass
   - reversals of more than 3 tiles;
   - camera presses and map openings.
 - A treatment passes if:
-  - at least 4 of 5 children reach camp unaided in both trials;
+  - at least 4 of 5 children reach camp unaided in each trial that was run;
   - at least 4 of 5 take W first at the mouth;
   - hits taken between columns 36 and 44 do not rise against control.
 
