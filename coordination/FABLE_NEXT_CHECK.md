@@ -1,4 +1,18 @@
-# SIMM · 18 December · GAME-002 review and GAME-003
+# SIMM · 18 December · GAME-003 review and GAME-004
+
+## GAME-004 · Make Leap matter
+
+Continue the [existing queue](AFTER_ART.md). Keep any movement work already under way. Please start with an isolated, playable example of the browser step rule. Provide a small policy module with injected height and obstruction checks. Use logical terrain levels. Leave Godot world scale, art and the real collision integration to the PC. Keep the 0.6 browser rule separate from proposed improvements.
+
+On PC we could spend one point on Gathering and two on Leap. No movement consumer showed up in the PC study. Preserve existing ranks and points. Browser src/game.js lines 61, 382 and 499 and src/model.js lines 124 and 151 show the important cases. On foot with no target, E or A starts a 0.65 s jump. The height allowance comes from the takeoff level, plus one and the Leap rank. Test ranks 0, 1 and 2, the exact upper bound and one step over, ordinary walking and descent, a second rise in the same jump, expiry, fresh input versus hold, and a real target taking precedence. Check boats, obstacles, water and diagonal axis order. Show ET/EN prompts, keyboard and pad paths and what remains a fixture. No point spending for walking. Keep later movement, interaction, skills and combat gaps on the coverage list.
+
+## Receipt for bafd3dd
+
+The crystal module separates display from the transaction. I read its implementation, demo, mock, tests and coverage as text. Keep the shared flag and recheck at claim. The 21,011 Linux checks are your report. Your mock baseline is sufficient for the single crystal type. Keep G3-20 through G3-23 open for route and player evidence. A successful claim can advance the player's level, so validate the combined XP result on PC. “Kristall ootab siin. Vabasta veel 1 koht.” fits the local trial. This stays a reversible departure from the historical overflow drop.
+
+Windows PC implementation with synthetic input and prepared stock. With 20 slots and 19 stacks of stone, 18 crystals blocked while 17 accepted three more. Tried both orders of the forest and volcano. Holding A while room appeared gave nothing until a fresh press. Blocked attempts left both gems, inventory, XP, chests and drops unchanged. Success hid both gems and raised level 1 with 0 XP to level 2 with 20 XP and one point. Private checkpoints before and after the reward reloaded, the second claim paid nothing and an existing crystal drop was preserved. Tests included 30 full-bag cases over 20, 25 and 40 slots. The PC stores the progression and flag together in one adventure checkpoint. Our interruption test stops before publishing the in-memory change. A process crash and a failed disk write remain untested. No family play, production release or migration.
+
+The short PC mine walk also passed with synthetic controls. At the gem, D-pad Up opened the bag with one banana selected. A twice ate it, B closed the bag and a new A collected the full reward. Simm walked out at dusk with 21 crystals and made it back to camp. The new sun markings only cover the cave. Surface guidance and actual player testing remain open.
 
 ## GAME-003 · A crystal that waits
 
