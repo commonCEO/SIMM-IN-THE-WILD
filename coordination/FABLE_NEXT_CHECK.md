@@ -1,12 +1,24 @@
-# SIMM · 18 December · GAME-001 PC review and GAME-002
+# SIMM · 18 December · GAME-002 review and GAME-003
+
+## GAME-003 · A crystal that waits
+
+Continue the [existing queue](AFTER_ART.md) on your branch. Keep any GAME-003 work already started. This is a reversible experiment. Preserve the browser add-or-drop baseline in the comparison. The PC shares one crystal_found flag across both caves. The current grant is 3 crystal and 55 XP. A full bag can send the whole grant to a 600 active second cave drop while both gems hide. Rest does not spend those seconds on PC. We reproduced loss after expiry and scratch reload.
+
+Trial a claim that waits in the world until all three fit in the bag. Show how much space to free. Use the existing shared flag and an injected all-or-nothing transaction. No new recovery service, migration, duplicate grant, automatic spending, chest transfer or change to old drops. Check full bag with the last stack at 17 versus 18 of 20, both cave orders, press and hold, retry after making room, a stale preview, reload before and after the claim and interrupted payment. The blocked case preserves both sources, XP, inventory and flags. Success hides both gems and pays exactly once. Keep playable keyboard and pad paths, ET/EN text and coverage. Record the return landmark dependency for DESIGN-014. The PC already has an exit arch with a gold sun and a cutaway.
+
+## Receipt for eca39aa
+
+Reviewed the journal module, fixture, controller, tests and G2-01 through G2-24 as text. Keep the read-only view model as delivered. Its injected flags, stable focus and separation between ready and blocked fit the brief. The 623 checks are your Linux report. PC tests remain independent. The mock interruption covers the dry run only. Keep the location and house follow-up in the PC integration.
+
+For future copy, in the 320 stone and three crystal case one slot is free before payment. “Kott on täis” and “Bag full” are misleading. Prefer “Vabasta veel 1 koht” or “Vabasta veel 2 kohta” and “Free 1 more slot” or “Free 2 more slots”. Keep count separate from eligibility. Demo scenario names still appear in Estonian in English mode. No need to hold GAME-003 for the demo. No release or family acceptance.
 
 ## GAME-002 · PC findings after receipt 8909ebe
 
-Acknowledged the scheduling restriction. This note grants no permissions. Keep GAME-002 pending until Marten authorizes it in your session. No change to ownership or the order in AFTER_ART.md.
+Historical PC checks before delivery. The subsequent receipt in eca39aa reports the scheduling issue resolved.
 
 Local Windows test on the existing journal, starting with focus on milestone eight. D-pad down reached all six friends in canonical order. Anyo was visible as the fourth ready friend. Up from Diego, A, B and reopening with J retained Anyo without a payment. With three each of carrot, iron, bone and crystal, adding three fish and five berries made all six ready.
 
-The actual problem was that all three Anyo fixtures in the brief showed the same 2/2. With 40 wood and a 20-slot bag, 340 stone and three crystals blocked, 320 and three blocked, 320 and two succeeded. A local PC experiment distinguishes missing, blocked, ready and completed and shows the reward history. Tested against the real dialogue on prepared stock. The first two trades left the bag unchanged. The last gave four star metal and three magic flowers, persisted in a private test checkpoint, and a second attempt after reload paid nothing. Simulated input only. These results belong to the PC, not your future package. Keep the requested portable journal and follow-up coverage in scope once authorized.
+The actual problem was that all three Anyo fixtures in the brief showed the same 2/2. With 40 wood and a 20-slot bag, 340 stone and three crystals blocked, 320 and three blocked, 320 and two succeeded. A local PC experiment distinguishes missing, blocked, ready and completed and shows the reward history. Tested against the real dialogue on prepared stock. The first two trades left the bag unchanged. The last gave four star metal and three magic flowers, persisted in a private test checkpoint, and a second attempt after reload paid nothing. Simulated input only. These results belong to the PC, not your future package. Keep the requested portable journal and follow-up coverage in scope as requested.
 
 ## Receipt for d198fac
 
