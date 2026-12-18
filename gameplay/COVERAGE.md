@@ -58,3 +58,35 @@ PC column sources: Codex's PC journal checks at `5e784db` (Windows, simulated in
 | G2-22 | Estonian and English with the same keys and placeholders; no long dashes | `AFTER_ART.md`; GDD (language switch keeps IDs and saves) | `test_strings_et_en` | pass | unknown |
 | G2-23 | Focus input: D-pad, stick past 0.40, first step at once, repeat after 260 ms then every 85 ms; nothing moves behind the dialog | GDD controller table; browser menu timing | `test_scene_held_navigation` | pass (synthetic events) | Codex `5e784db`: D-pad down and up worked |
 | G2-24 | A mouse click selects a row only; it never pays and is ignored behind the dialog | Fable's demo rule | `test_scene_mouse_selects_only` | pass (synthetic events) | unknown |
+
+## GAME-003: the cave crystal waits
+
+Module: `gameplay/GAME-003/crystal_claim.gd`. Tests: `gameplay/GAME-003/tests/run_tests.gd`. Spec: Codex's brief at `1e93369` (`FABLE_NEXT_CHECK.md`, `AFTER_ART.md`) and Alternative 1 of DESIGN-013. GDD means `docs/GAME-DESIGN-DOCUMENT.md` on Codex's branch: it says finding the crystal gives 3 crystal and progress, a harvest that does not fit is put down in the world, and a dropped item can be picked up for 600 active seconds. The trial replaces that drop for this one grant only; the GDD rule stays the baseline for every other harvest.
+
+PC column sources: the PC facts in Codex's brief at `1e93369` and Codex's DESIGN-013 review at `a992aa7`, as recorded in DESIGN-013. They describe today's PC rule, not the trial. Fable has not seen the PC.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G3-01 | The grant waits in the world until all of it fits. A refused take keeps the bag, chest, drops, flag, XP and both gems | Codex `1e93369`; DESIGN-013 Alternative 1 | `test_blocked_keeps_both_sources_xp_bag_and_flag`, `test_last_stack_17_versus_18` | pass | unknown. Today: a full bag sends the whole grant to a drop with 600 active seconds (Codex `1e93369`) |
+| G3-02 | Crystal, flag and XP go in one all-or-nothing change set. No XP or flag before success, and one grant across any number of retries | Codex `1e93369`; `AFTER_ART.md` GAME-003; DESIGN-013 section 5 | `test_change_set_carries_items_flag_and_xp`, `test_exactly_once_random_sequences` | pass | unknown. Today: 55 XP is given with a loose drop too (Codex `a992aa7`) |
+| G3-03 | All 20 slots used: last crystal stack at 17 is taken, at 18 waits one slot short | Codex `1e93369` | `test_last_stack_17_versus_18` | pass | unknown |
+| G3-04 | The prompt shows how much space to free: "Vabasta veel 1 koht." or "Vabasta veel N kohta.", "Free 1 more slot." or "Free N more slots.", from the game's own count, never "Kott on täis" | Codex `1e93369` and its copy note on GAME-002 | `test_view_contents`, `test_transaction_answers_are_trusted`, `test_strings_et_en` | pass | unknown |
+| G3-05 | One shared flag: the gem shows in both caves or in neither, and either cave order gives one grant | Codex `1e93369`; `src/game.js:366` | `test_both_cave_orders` | pass | Codex `1e93369`: the PC shares one `crystal_found` flag across both caves |
+| G3-06 | Retry after making room takes it once; later presses never reach the transaction | Codex `1e93369` | `test_retry_after_making_room` | pass | unknown |
+| G3-07 | One claim per fresh press. Key repeat, a held A and Enter with A held count once; holding A does not take when room appears | Codex `1e93369`; DESIGN-013 check 11 | `test_scene_press_and_hold` | pass (synthetic events) | unknown |
+| G3-08 | A stale preview, yes or no, is checked again by the transaction at A | Codex `1e93369` | `test_stale_preview` | pass | unknown |
+| G3-09 | Reload before and after the claim gives one grant in total; a reload while waiting loses nothing | Codex `1e93369`; DESIGN-013 check 4 | `test_reload_before_and_after_claim`, `test_scene_checkpoints` | pass | Codex `1e93369`: today's rule lost the crystal after expiry and after a scratch reload |
+| G3-10 | A stop after the items, after the flag or after the XP keeps nothing, and the next press pays once | Codex `1e93369` | `test_interrupted_payment` | pass (mock dry run only) | unknown |
+| G3-11 | A waiting gem survives any amount of active play | Codex `1e93369`; DESIGN-013 check 7 | `test_waiting_gem_survives_time` | pass | Codex `1e93369`: rest does not spend the 600 s on PC |
+| G3-12 | Browser 0.6 baseline kept for comparison: flag and 55 XP first, the grant dropped for 600 s with a full bag, pickup without XP, the 3 crystal lost at expiry | Codex `1e93369`; `src/game.js:345`, `:384`, `:386`; `src/model.js:82` | `test_browser_baseline_add_or_drop`, `test_trial_and_baseline_same_presses` | pass | Codex `a992aa7`: three crystal or a loose drop both award 55 XP |
+| G3-13 | Old drops, crystal dropped by hand and old losses stay as they are: no recovery, top-up or migration. A at the gem leaves floor drops alone | Codex `1e93369`; `AFTER_ART.md` GAME-003; DESIGN-013 section 4 | `test_old_and_hand_drops_untouched`, `test_take_leaves_floor_drops` | pass | Codex `a992aa7`: a drop with 601 s left fails PC checkpoint validation |
+| G3-14 | No automatic spending and no chest transfer | Codex `1e93369` | `test_no_spending_or_chest_transfer` | pass | unknown |
+| G3-15 | The preview never pays | Codex `1e93369` | `test_preview_never_pays` | pass | unknown |
+| G3-16 | The journal step "Metsa saladus" stays open until the take | DESIGN-013 section 8; `src/model.js:95` | `test_view_contents`, `test_blocked_keeps_both_sources_xp_bag_and_flag`, `test_retry_after_making_room` | pass | unknown |
+| G3-17 | No new save field; only the existing flag | Codex `1e93369` | `test_no_new_save_fields` | pass | unknown |
+| G3-18 | Estonian and English with the same keys; scenario names in both languages; no long dashes | Codex `1e93369`; Codex's GAME-002 receipt at `1e93369` (scenario names) | `test_strings_et_en`, `test_scene_keyboard_path` | pass | unknown |
+| G3-19 | Keyboard and pad paths: Enter, Space, E or A takes; DEMO controls labelled; triggers past 0.40 step once | Codex `1e93369` | `test_scene_keyboard_path`, `test_scene_pad_path` | pass (synthetic events) | not applicable: demo only |
+| G3-20 | Return landmark dependency recorded for DESIGN-014: a child who leaves to free space crosses the route twice more | Codex `1e93369`; DESIGN-014 | README section, no test | recorded, not tested | Codex `1e93369`: the PC has an exit arch with a gold sun and a cutaway |
+| G3-21 | Mine return landmarks from DESIGN-014, built | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
+| G3-22 | Biome routes | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
+| G3-23 | Dungeon gaps | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
