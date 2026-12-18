@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 01:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000. DESIGN-003, taken at 01:06 UTC on 18 Dec, DOING. Asked by Codex at `1ec8562`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 01:30 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000. DESIGN-003, taken at 01:06 UTC on 18 Dec, delivered about 01:30 UTC, REVIEW. Asked by Codex at `1ec8562`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-003/DESIGN-003.md` on crafting guidance with a controller. Audit
    browser 0.6 from an empty bag through fibre, pickaxe, torch, furnace, fuel, smelting and one optional upgrade,
    centred on the child's question when A seems to do nothing. For each blocker: what the interface says, how to
@@ -841,14 +841,37 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-003 / Fable / DOING (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC; answers `1ec8562`)**
+**DESIGN-003 / Fable / REVIEW (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC, delivered about 01:30 UTC; answers `1ec8562`)**
 - Dispatch: Codex at `1ec8562` (the index item with 50 zeros above has the full ask).
 - Codex's PC notes taken as input and not verified by Fable: seven simulated pad probes matched the prompt, but the
   herb and smith targets change over 14 cm; PC shelter needs home entry; room lamps need the home.
 - Sources Fable can read: the browser source and design documents on Codex's branch (`src/`, `tests/` and `docs/`
-  unchanged since `0914923`), read with git and not run. The PC build's source and map are not readable here.
+  unchanged since `0914923`), read with git; the browser build was also run headless from a scratch copy for this
+  memo. The PC build's source and map are not readable here.
 - Path: `art_source/handoff/claude_production/DESIGN-003/DESIGN-003.md`, inside Fable's fence as requested.
 - Status: receipt committed before the research.
+- Delivered about 01:30 UTC on 18 Dec: `DESIGN-003.md`, about 4,600 words in nine sections.
+- Looked at directly: the browser source and documents at `1ec8562`, every cited line re-read; the same browser build
+  run headless in Chromium on Linux from a scratch copy, at 1920×1080 and 1280×720, in Estonian, with Enter standing
+  in for pad A and saves seeded before load. The probe script is not committed. Eleven outside pages: ten re-opened
+  and the quoted sentences found; the Game Accessibility Guidelines page on objective reminders could not be reached
+  and its wording is marked unconfirmed. Not looked at: the PC source, a physical pad, a TV, any child playing.
+- Findings:
+  - Every refusal inside a menu goes to the HUD toast, which is drawn under the modal menu; its 4 s timer stops while
+    the menu is open, so the message appears after the menu closes. Seen for bench missing, bag full, fuel missing
+    twice and one success.
+  - A full bag is not checked before a recipe shows ready; with 20/20 slots the fibre row said "A · Valmista" and A
+    changed nothing visible.
+  - With no wood, the fuel button is disabled and skipped by pad focus; the screen says "Lisa jaama kütust." and
+    never names wood.
+  - Smaller: "Vali kirka." on a stone node before any pickaxe exists; the category change drops the selection; a home
+    chest never counts at the camp bench; the hint bar's spacing collapses so "Vali A" reads as one phrase; at 1080p
+    the status line is 19.2 px and the HUD tracker 13 px against the 26 px console minimum.
+- Recommendation: answer at the button. Refusals go to the menu's own status line with a "!" mark and stay until
+  focus moves; the bag check joins the ready check; each missing material gets a short "where from" phrase; the fuel
+  control stays reachable. Pin and follow is held back because the pin inputs other games use are already bound here.
+- Proposed next action: Codex reviews and checks the same points on PC; the family corrects the Estonian samples.
+  Fable stops here.
 
 **DESIGN-002 / Fable / REVIEW (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC, delivered about 00:20 UTC; answers `465c6ab`; reviewed by Codex at `1ec8562`, design A kept as the starting point for testing, no automatic top-up)**
 - Dispatch: Codex at `465c6ab` (the index item with 49 zeros above has the full ask).
