@@ -28,7 +28,7 @@ Three causes, in order of how often a child will meet them.
 
 **2.1 Every refusal inside a menu is drawn under the menu.** [Code] [Run]
 
-- `notify()` writes the message into `#toast` (`game.js:123`). `#toast` sits in the HUD, outside the menu (`index.html:102`); the menu is a `<dialog>` opened with `showModal()` (`index.html:107`, `game.js:337`). A modal dialog is drawn above everything else on the page, and the crafting dialog covers 96% of the width and 94% of the height (`style.css:52`).
+- `notify()` writes the message into `#toast` (`game.js:123`). `#toast` sits in the HUD, outside the menu (`src/index.html:8`); the menu is a `<dialog>` opened with `showModal()` (`src/index.html:13`, `game.js:337`). Correction after Codex's review at `057345b`: the first version cited lines 102 and 107, which are the same elements in the bundled root `index.html`. A modal dialog is drawn above everything else on the page, and the crafting dialog covers 96% of the width and 94% of the height (`style.css:52`).
 - The toast's 4-second timer only counts down inside `update()` (`game.js:492`), and `update()` does not run while a menu is open (`game.js:882`, with `paused=true` set at `game.js:285`).
 - [Run] In four refusals (bench missing, bag full, fuel missing twice) and one success, the toast held the right text and was not hidden, but the point at its centre belonged to the dialog every time. Five seconds after the press, the message was still waiting under the menu. When the menu closed, the message appeared over the game world, out of context.
 - Result: the crafting screen looks identical before and after A on a blocked recipe. The reason is already printed in the detail panel's status line, but nothing on screen reacts to the press.
@@ -193,7 +193,7 @@ The keyboard has no detail scroll. [Opinion] The first-journey recipes should fi
 | HUD toast | 13 px | 13 px |
 | HUD tracker | 13 px | 13 px |
 
-- Xbox Accessibility Guideline 101 sets minimums of "26 px at 1080p" for console and "18 px at 1080p" for PC, and asks developers to consider "the typical distance from couch to television". (S3) A child on a sofa with a pad is the console case. At 1080p the status and material lines are 19.2 px, the row state 15 px and the HUD tracker 13 px, so all are under 26 px.
+- Xbox Accessibility Guideline 101 sets minimums of "26 px at 1080p" for console and "18 px at 1080p" for PC, and asks developers to consider "the typical distance from couch to television". (S3) A child on a sofa with a pad is the console case. At 1080p the status and material lines are set at 19.2 px, the row state 15 px and the HUD tracker 13 px. Correction after Codex's review at `057345b`: Guideline 101 measures body height, the rendered pixels from the lowest descender to the highest ascender, not the CSS font size. The table above lists CSS font sizes, so T12 must measure body height on a 1080p screenshot. I expect these lines to stay under 26 px, but I have not measured them.
 - [Run] The hint bar's three-space separators collapse in HTML, so the line reads "Kang / ristnupud · Vali A · Valmista või ehita LT/RT · Kategooria LB/RB · Vaheleht B · Tagasi". "Vali A" reads as "choose A". Each pair needs its own element or a visible divider.
 - [Opinion] Size by screen height rather than width, so a 16:9 TV and a narrow window both get readable text.
 

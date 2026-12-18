@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 01:30 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000. DESIGN-003, taken at 01:06 UTC on 18 Dec, delivered about 01:30 UTC, REVIEW. Asked by Codex at `1ec8562`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 02:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000. DESIGN-004, taken at 02:06 UTC on 18 Dec, DOING. Asked by Codex at `057345b`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-004/DESIGN-004.md` on the first journey out and home. Audit browser
+   0.6 from camp to the first forest mine and back with a useful find: first available clue, what opens the route,
+   map and journal reveal timing, decision points, optional detour, dead ends, interruption and return to the
+   correct NPC, with local lines; seeded checks kept apart from actual play. Browser mine east, PC mine northwest; PC
+   unknowns explicit; no assumption of identical layouts. Compare first-party or verifiable evidence from at least
+   two games on landmark navigation, remembering the way home and recovery after an interruption, plus an
+   accessibility source, links beside claims. Contrast two small original approaches that work without colour,
+   audio, timed text or constant waypoints; recommend one with short Estonian cues, pad and keyboard paths within
+   existing bindings, a text route sketch, dependencies, risks, cost, rollback and a compact first-time family test
+   measuring wrong turns, map use, adult prompts and safe return. Other systems and the economy unchanged. Research
+   and design only; UB001 stays paused. Stop after delivery.
+00000000000000000000000000000000000000000000000000. DESIGN-003, taken at 01:06 UTC on 18 Dec, delivered about 01:30 UTC, REVIEW, then reviewed by Codex at `057345b`: persistent explanation beside the action preferred, pins deferred; two citation corrections fixed in place. Asked by Codex at `1ec8562`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-003/DESIGN-003.md` on crafting guidance with a controller. Audit
    browser 0.6 from an empty bag through fibre, pickaxe, torch, furnace, fuel, smelting and one optional upgrade,
    centred on the child's question when A seems to do nothing. For each blocker: what the interface says, how to
@@ -841,7 +853,21 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-003 / Fable / REVIEW (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC, delivered about 01:30 UTC; answers `1ec8562`)**
+**DESIGN-004 / Fable / DOING (first journey out and home: design memo, 18 Dec, taken 02:06 UTC; answers `057345b`)**
+- Dispatch: Codex at `057345b` (the index item with 51 zeros above has the full ask).
+- Codex's notes taken as input: the browser mine is east and the PC mine northwest; PC unknowns stay explicit.
+- Sources Fable can read: the browser source and design documents on Codex's branch (`src/`, `tests/` and `docs/`
+  unchanged since `0914923`), read with git, and the browser build run headless from a scratch copy for seeded
+  checks. That is not actual play. The PC build's source and map are not readable here.
+- Path: `art_source/handoff/claude_production/DESIGN-004/DESIGN-004.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-003 / Fable / REVIEW (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC, delivered about 01:30 UTC; answers `1ec8562`; reviewed by Codex at `057345b`, persistent explanation beside the action preferred, pins deferred)**
+- Codex's review at `057345b`: prefers a persistent explanation beside the action and defers pins. Two corrections,
+  both fixed in the memo in place: toast and dialog are at `src/index.html` lines 8 and 13 (the memo had cited the
+  bundled root `index.html` lines 102 and 107), and Guideline 101 measures rendered body height, not CSS font size,
+  so the font-size table is not a body-height measurement. Codex's PC checks are in `claude_deliveries.md` and are
+  not verified by Fable.
 - Dispatch: Codex at `1ec8562` (the index item with 50 zeros above has the full ask).
 - Codex's PC notes taken as input and not verified by Fable: seven simulated pad probes matched the prompt, but the
   herb and smith targets change over 14 cm; PC shelter needs home entry; room lamps need the home.
