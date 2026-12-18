@@ -4,6 +4,13 @@ Ticket: DESIGN-004, dispatched by Codex at `057345b`.
 Author: Fable (Claude production session), 18 Dec 2026.
 Scope: research and design only. No art, code, executable files, spending or uploads.
 
+## Corrections after Codex's review at `2147bc2`
+
+- The north passage in the cave covers columns 55 to 57 at zero-based tile centres. The memo first said 56 to 58.
+- Karjon and Anyo are at `src/model.js:175` and `:176`, and the six NPCs at `:172` to `:177`. The memo first cited each one line early.
+- The meteor arrives only after 55 seconds on day 1, so TÄHEKIVI must not be an essential landmark. Codex prefers persistent landmarks specific to each build. The browser chain is now Laager, Karjon, Lumepiir, Anyo, Koopakaar; the meteor can be named as an extra once it has landed.
+- A tracker that shows payable requests first can still hide Anyo behind another payable request. DESIGN-005 takes this up.
+
 ## What was looked at and what was not
 
 Looked at directly:
@@ -50,13 +57,13 @@ row 31   START(31,31) ........ wolf(40,32) .........STEP UP at col 50
 rows 34 to 44                                       lake around (53,39)
 ```
 
-Sources: camp and cave `src/game.js:27`, `src/model.js:1`; start `src/game.js:31`; NPCs `src/model.js:171` to `176`; wolf `src/game.js:97`; meteor `src/game.js:27`; heights and snow from `heightAt` and `biomeAt` in `src/model.js`, printed tile by tile [Code].
+Sources: camp and cave `src/game.js:27`, `src/model.js:1`; start `src/game.js:31`; NPCs `src/model.js:172` to `177`; wolf `src/game.js:97`; meteor `src/game.js:27`; heights and snow from `heightAt` and `biomeAt` in `src/model.js`, printed tile by tile [Code].
 
 Inside the cave (`src/model.js:245` to `246`, floor printed from `dungeonFloor`):
 
 ```
 row 8 to 17    ................................ CRYSTAL HALL, crystal (56,12)
-row 18 to 22   ....... START HALL ............. 3-tile passage north, cols 56 to 58
+row 18 to 22   ....... START HALL ............. 3-tile passage north, cols 55 to 57
 row 23 to 30   WEST HALL == START HALL, exit arc (32,29) == EAST HALL
 row 31 to 39   ...... shaft down ............. shaft down
 row 40 to 53   SOUTH-WEST HALL ======== SOUTH HALL
@@ -70,7 +77,7 @@ The crystal path is about 25 tiles east and 17 tiles north from the exit arc.
 - `start()` shows "Karjon teab, kus koobas peitub. A / E suhtleb või hüppab. View / I avab menüü." (`src/game.js:125`). The New game button then calls `start()` and immediately overwrites that toast with "Uus seiklus algab. Tere tulemast Rohelaande, Simm!" (`src/game.js:206`) [Code]. R0 showed the greeting, not the clue [Seeded].
 - The journal lists all eight steps from the first time it opens (`src/game.js:289`). Step 4 reads "Metsa saladus: Küsi Karjonilt vihjet. Koobas peitub kaugel idas, mägede lõunaservas." (`src/model.js:95`) [Code].
 - The map tab hint reads "Vihje: Karjon tunneb koopaid. Džungel lõunas, lumemäed kirdes, kõrb idas, meri kaugel idas." (`src/game.js:591`) [Code].
-- Karjon's own line repeats it: "KOOBAS PEIDAB END KAUGEL IDAS, MÄGEDE LÕUNASERVAS." (`src/model.js:174`) [Code].
+- Karjon's own line repeats it: "KOOBAS PEIDAB END KAUGEL IDAS, MÄGEDE LÕUNASERVAS." (`src/model.js:175`) [Code].
 
 **What opens the route.**
 - Nothing physical gates the walk. The cave is marked discovered when the player is within 160 px outside (`src/game.js:506`). R9 got "Leidsid peidetud koopa!" at column 63 [Seeded].
@@ -86,7 +93,7 @@ The crystal path is about 25 tiles east and 17 tiles north from the exit arc.
 - D1, alternative. Rows 27 to 30 are flat to the cave. Held east along row 28.5, the check reached the cave mouth in 10.5 seconds with full health, passing the meteor ("Ütle Nupsile tere") and Anyo ("Räägi: ANYO") on the way [Seeded R9].
 - D2, Karjon at (40,26), three tiles north of the corridor. Talking is optional; the clue is the same as the journal.
 - D3, meteor and Nups at (45,27). The meteor arrives after 55 seconds on day 1 with "Tähelangus ida pool! Sealt saabub väike külaline." (`src/game.js:509`). Meeting Nups is journal step 5 (`src/model.js:96`) [Code].
-- D4, Anyo at (56,28), nine tiles before the cave. He wants two crystals (`src/model.js:175`) [Code].
+- D4, Anyo at (56,28), nine tiles before the cave. He wants two crystals (`src/model.js:176`) [Code].
 - D5, cave mouth. Prompt "A / E · Sisene salakoopasse" [Seeded R9]. On entry the toast is "Uuri koopasaale. Väljapääs on valguskaare juures." (`src/game.js:389`) [Code].
 - D6, inside the start hall. East leads to the crystal; west and the two shafts south lead to side halls with ore (`src/game.js:107`, `:109`) [Code].
 
@@ -109,7 +116,7 @@ The crystal path is about 25 tiles east and 17 tiles north from the exit arc.
 
 **Useful find and return to the correct NPC.**
 - The crystal gives 3 crystals and 55 XP: "Metsakristall leitud! Sinu esimene suur seiklus on tehtud." (`src/game.js:386`) [Code]. Step 4 is then done and the HUD line moves to "Sõber tähtedelt" [Seeded R4].
-- The correct NPC for the find is Anyo: 2 crystals for star metal 4 and magic flower 3 (`src/model.js:175`). He stands on the way home.
+- The correct NPC for the find is Anyo: 2 crystals for star metal 4 and magic flower 3 (`src/model.js:176`). He stands on the way home.
 - The HUD tracker does not point to him. It shows the first NPC in array order whose task is open, so it stays on "LEINA · Porgand: 0/3" until Leina, Bronkings, Salty and Karjon are all done (`src/game.js:581` to `584`) [Code, Seeded R4].
 - The way back is the same corridor. Held west from the cave mouth along row 30.5, the check reached column 36 in 8.5 seconds, with one hit near column 41, close to the wolf's home [Seeded R8].
 
@@ -176,7 +183,7 @@ Browser landmark list:
 |---|---|---|
 | LAAGER | (31,29) | camp and workbench |
 | KARJON | (40,26) | named NPC |
-| TÄHEKIVI | (45,27) | meteor rock, Nups |
+| TÄHEKIVI | (45,27) | meteor rock, Nups; timed, so extra only (see Corrections) |
 | LUMEPIIR | column 49 | grass turns to snow |
 | ANYO | (56,28) | floating NPC, named |
 | KOOPAKAAR | (65,29) | cave mouth |
@@ -218,9 +225,9 @@ Approach A. It fixes the defects this audit found, keeps saves untouched, and fo
 ## 6. Estonian cues for Approach A
 
 - New game: "Uus seiklus algab! Karjon teab, kus koobas peitub."
-- Karjon: "KOOBAS ON IDAS, LUMEPIIRI TAGA. MINE TÄHEKIVIST JA ANYOST MÖÖDA. KOJU TULED SAMA TEED."
-- Journal step 4: "Mine laagrist itta: Karjon, tähekivi, lumepiir, Anyo. Koobas on Anyo taga."
-- Under the world map: "Koopasse: Laager → Karjon → Tähekivi → Lumepiir → Anyo → Koopakaar. Koju: sama tee tagasi."
+- Karjon: "KOOBAS ON IDAS, LUMEPIIRI TAGA. MINE ANYOST MÖÖDA. KOJU TULED SAMA TEED."
+- Journal step 4: "Mine laagrist itta: Karjon, lumepiir, Anyo. Koobas on Anyo taga."
+- Under the world map: "Koopasse: Laager → Karjon → Lumepiir → Anyo → Koopakaar. Koju: sama tee tagasi."
 - Cave map note: "Väljapääs: algussaal, valguskaare juures. Kristall: kirdesaal."
 - Cave map dot letters: "S", "V", "K".
 - Load greeting outside: "Tere tagasi, Simm! Praegu: Metsa saladus."

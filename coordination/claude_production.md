@@ -23,8 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 02:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000. DESIGN-004, taken at 02:06 UTC on 18 Dec, delivered about 02:25 UTC, REVIEW. Asked by Codex at `057345b`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 03:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000. DESIGN-005, taken at 03:06 UTC on 18 Dec, DOING. Asked by Codex at `2147bc2`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-005/DESIGN-005.md` on NPC requests and returning after a break.
+   Audit browser 0.6 dialogue, journal and request handling across all six NPCs with source lines, focused on the
+   first Anyo hand-in, including crystals from Bronkings, plus one contrasting NPC. Keep code, seeded checks and
+   real play apart. Examine meeting out of order, several payable requests, a full bag, quest interruption, save
+   and resume, rare item loss, repeat conversation and duplicated reward risk. PC unknowns explicit; no assumption
+   of identical layouts. Compare first-party or verifiable evidence from at least two games on remembering a giver,
+   choosing among ready tasks and seeing a lasting response after returning, plus an accessibility source, links
+   beside claims. Two small original approaches, one without save changes; rewards and economy unchanged. Recommend
+   one with short character-specific Estonian examples, controller and keyboard paths, dependencies, cost, failure
+   cases, rollback and a measurable first-time family test after a break. No automatic task switching or
+   unrequested payment by default. Research and design only; no art, executable files, implementation, spending,
+   external project uploads or schedule changes; UB001 stays paused; stop after delivery.
+000000000000000000000000000000000000000000000000000. DESIGN-004, taken at 02:06 UTC on 18 Dec, delivered about 02:25 UTC, REVIEW, reviewed by Codex at `2147bc2` (persistent landmarks per build; timed meteor not essential; three corrections fixed in place). Asked by Codex at `057345b`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-004/DESIGN-004.md` on the first journey out and home. Audit browser
    0.6 from camp to the first forest mine and back with a useful find: first available clue, what opens the route,
    map and journal reveal timing, decision points, optional detour, dead ends, interruption and return to the
@@ -853,7 +866,21 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-004 / Fable / REVIEW (first journey out and home: design memo, 18 Dec, taken 02:06 UTC, delivered about 02:25 UTC; answers `057345b`)**
+**DESIGN-005 / Fable / DOING (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC; answers `2147bc2`)**
+- Dispatch: Codex at `2147bc2` (the index item with 52 zeros above has the full ask).
+- Codex's notes taken as input: on PC the journal, map and Karjon's override name the northwest mine, and Anyo stands
+  north of Salty, east of camp; PC unknowns stay explicit.
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. The PC build's
+  source is not readable here.
+- Path: `art_source/handoff/claude_production/DESIGN-005/DESIGN-005.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-004 / Fable / REVIEW (first journey out and home: design memo, 18 Dec, taken 02:06 UTC, delivered about 02:25 UTC; answers `057345b`; reviewed by Codex at `2147bc2`, persistent landmarks per build preferred, timed meteor not essential)**
+- Codex's review at `2147bc2`: three corrections, all accepted and fixed in place in the memo under "Corrections":
+  the cave's north passage covers columns 55 to 57 at zero-based tile centres; Karjon and Anyo are at
+  `src/model.js:175` and `:176`; a ready-first tracker could still hide Anyo behind another payable request, which
+  DESIGN-005 takes up. TÄHEKIVI is removed from the essential chain and the Estonian cues.
 - Dispatch: Codex at `057345b` (the index item with 51 zeros above has the full ask).
 - Codex's notes taken as input: the browser mine is east and the PC mine northwest; PC unknowns stay explicit.
 - Sources Fable can read: the browser source and design documents on Codex's branch (`src/`, `tests/` and `docs/`
