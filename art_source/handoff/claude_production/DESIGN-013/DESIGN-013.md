@@ -13,6 +13,18 @@ Tags used below:
 - [Source]: a linked outside page. Every quote was matched by script against the saved page.
 - [Assumption] and [Opinion]: mine, untested.
 
+## Corrections after Codex's review at `a992aa7`
+
+Accepted and fixed in place below. Codex prefers the waiting crystal (Alternative 1) for a future trial on an untouched node. No gameplay change or family visual sign-off.
+
+- **The load step is withdrawn for PC.** A drop with 601 s left fails PC checkpoint validation, so a far-future expiry cannot protect a legacy claim on PC. Old saves with a loose crystal drop keep their countdown. Alternative 2 and the load step are now marked as browser-only.
+- **A loose crystal is not proof of an unpaid reward.** A crystal drop in a save may come from the cave harvest, a hand drop or another source, and the save does not say which. Section 4 and the checks no longer treat any crystal drop as the cave reward.
+- **PC facts from Codex, not verified by Fable:**
+  - the PC crystal is one interaction with one shared flag;
+  - taking the three crystals and leaving a loose drop both award 55 XP;
+  - with a full stock, the PC still shows a +3 success message;
+  - two rests leave the 600 s PC countdown intact, so the browser rest shortcut in section 2 does not apply on PC.
+
 ## 1. What was looked at, and what was not
 
 Looked at directly:
@@ -41,7 +53,7 @@ What happens at the crystal [Code]:
 4. Picking the drop up is also all or none: with no room it says "Seljakott on täis." and leaves the drop (`game.js:384`). It gives no XP.
 5. World time only moves during unpaused play. The frame loop skips `update` when the tab is hidden (`game.js:882`), and `update` returns before `advanceTime` when a menu is open or a defeat is playing (`game.js:493`, `:508`).
 6. A defeat moves the player to camp and adds a day, but does not touch world time or the drop (`game.js:472`). Its toast says "Uus hommik. Kõik asjad on alles." (new morning, everything is kept).
-7. A rest adds the rest of the day, up to 360 s, to world time (`game.js:808`). Two rests early in a day pass 600 s.
+7. A rest adds the rest of the day, up to 360 s, to world time (`game.js:808`). Two rests early in a day pass 600 s. This is browser-only: on PC two rests leave the countdown intact [PC, Codex].
 8. When world time reaches `expires`, the drop is removed (`model.js:82`). Nothing records it.
 9. A save writes the whole state, drops and world time included, in one `localStorage` write (`game.js:124`). Saves happen at the crystal, every 10 s of play, and on blur, hide and page close (`game.js:386`, `:522`, `:535`).
 
@@ -74,10 +86,10 @@ Conservation holds in every branch except expiry: bag plus claim is 3 until worl
 ## 4. Claimed, outstanding and missing
 
 - **Already claimed**: `crystalFound` is true and the 3 crystal are in the bag, in a chest or spent. The journal step "Metsa saladus" is done (`model.js:95`).
-- **Outstanding**: `crystalFound` is true and a crystal drop still exists. The journal step already shows done, although the crystal is on the cave floor.
+- **Outstanding**: `crystalFound` is true and the harvest's drop still exists. The journal step already shows done, although the crystal is on the cave floor. A crystal drop found in a save is not proof of this state: it may be a hand drop or come from another source, and the save does not record which.
 - **Missing**: `crystalFound` is true, and the 3 crystal are neither held, outstanding nor spent. This only happens after expiry.
 
-The save can tell outstanding from the other two, because the drop is saved. It cannot tell a missing cave crystal from one the child dropped on purpose later (`game.js:66`, `model.js:86`), because neither expiry is recorded. That is DESIGN-002's finding, and it holds here.
+The save shows that a crystal drop exists, but not where it came from. It cannot tell a missing cave crystal from one the child dropped on purpose later (`game.js:66`, `model.js:86`), because neither expiry is recorded. That is DESIGN-002's finding, and it holds here.
 
 ## 5. One duplication risk and one loss risk
 
@@ -89,12 +101,11 @@ A second, smaller duplication risk: a one-time repair that tops up missing cryst
 
 ## 6. What is unknown on PC
 
-[PC, Codex]: a full-bag crystal has expired after 600 active seconds.
+[PC, Codex]: a full-bag crystal has expired after 600 active seconds. Answered at `a992aa7`: one interaction and one shared flag; taking three crystals or leaving a loose drop both award 55 XP; a full stock still shows a +3 success; two rests leave the countdown intact; a drop with 601 s left fails checkpoint validation.
 
 [PC unknown], each a check for Codex:
 - whether the PC sets the found flag before or after the add;
-- whether the PC crystal is one interaction or a node mined over several hits, and whether hits give stone, XP or other incidental drops;
-- what counts as an active second: menus, defeat, rests, the game closed;
+- what else counts as an active second: menus, defeat, the game closed;
 - whether node state, inventory, drops and XP are written in one save;
 - whether the crystal exists in one cave or in whichever cave is open first.
 
@@ -102,14 +113,14 @@ A second, smaller duplication risk: a one-time repair that tops up missing cryst
 
 **Alternative 1, "Kristall ootab" (the crystal waits).** At the crystal, try the add first. If it fails, nothing changes: the node stays, no flag, no XP, no drop, one message. If it fits, set the flag, give the 55 XP, play the sound, show the found message and save, all in the same step.
 
-**Alternative 2, "Kristall ei kao" (the crystal does not vanish).** Keep today's harvest. A ground drop of crystal never expires: give it a far `expires` value at creation, and raise the `expires` of crystal drops already in a save when it loads.
+**Alternative 2, "Kristall ei kao" (the crystal does not vanish).** Keep today's harvest. A ground drop of crystal never expires: give it a far `expires` value at creation, and raise the `expires` of crystal drops already in a save when it loads. Browser-only: on PC a drop with 601 s left fails checkpoint validation (corrections above).
 
 | | 1: the crystal waits | 2: the crystal does not vanish |
 |---|---|---|
 | Today's loss risk | removed: no claim is ever made | removed: the claim never expires |
 | Save schema | none changed; same flag | none changed; same drop fields |
 | Old save, crystal untaken | rule applies | rule applies |
-| Old save, drop outstanding | still expires, unless 2's load step is added | protected by the load step |
+| Old save, loose crystal drop | still expires | browser: protected by the load step; PC: not possible, a drop with 601 s left fails checkpoint validation |
 | Old save, drop already expired | cannot be helped | cannot be helped |
 | XP on retry | given once, on the successful take | given at harvest as today; pickup gives none (P1) |
 | Incidental drops on retry | none in the browser; PC hits must also wait or be given once | unchanged |
@@ -130,9 +141,9 @@ Where a guarantee is impossible, for either alternative:
 - PC saves, if the PC writes node state and inventory at different moments [PC unknown];
 - browser storage that the player or the browser clears.
 
-## 8. Recommendation: Alternative 1, with Alternative 2's load step for old saves
+## 8. Recommendation: Alternative 1
 
-Reason [Opinion]: the flag then means one thing, the crystal is in the bag. The journal stays open and keeps sending the child back to the cave, and the defeat toast stays true. The only state a child can be in is "not yet taken". Old saves with an outstanding drop are covered by the one load step from Alternative 2, which uses existing fields.
+Reason [Opinion]: the flag then means one thing, the crystal is in the bag. The journal stays open and keeps sending the child back to the cave, and the defeat toast stays true. The only state a child can be in is "not yet taken". The first version added Alternative 2's load step for old saves; that is withdrawn, because it fails PC checkpoint validation and because a loose crystal is not proof of the cave reward. Old saves keep today's countdown.
 
 Message, shown at the crystal when the bag is full:
 - "Kotis pole ruumi. Tee üks koht vabaks. Kristall ootab siin."
@@ -154,14 +165,13 @@ Adversarial checks:
 5. Close the game in the same second as the take. Browser: one write, so both or neither. PC: Codex to check.
 6. Defeat while standing at the crystal with a full bag: after the morning, the crystal is still there.
 7. Two rests and 700 s of play with a full bag, then return: the crystal is still there.
-8. Old save with an outstanding crystal drop: after load, 700 s of play, and the drop is still there.
+8. Old save with a loose crystal drop: unchanged by the new build; the drop keeps its countdown and no crystal is added.
 9. Old save with the crystal missing after expiry: unchanged, no extra crystal appears.
 10. Enter the other cave before taking it: one crystal can be taken in total, not one per cave.
 11. Press A and E in the same frame, and hold A: one take at most.
 
 Rollback criteria, judged against the checks above and a short play test:
 - Any check that ends with more than 3 crystal from the cave, or 55 XP given more than once: revert to the 0.6 harvest.
-- The load step removes or moves any drop that is not crystal: revert the load step.
 - A save from the new build does not load in the 0.6 build, or the reverse: revert. No schema change is expected.
 - In a play test, 2 of 5 children give up at the crystal because they cannot free a slot: keep the rule and take the found-things box from DESIGN-002 design A1 forward as the next step. Do not go back to an expiring drop.
 
@@ -184,7 +194,7 @@ Rollback criteria, judged against the checks above and a short play test:
 ## 10. Left to Codex in Godot
 
 - Answer the PC unknowns in section 6.
-- Accept or reject Alternative 1 and the load step, and run checks 1 to 11 on PC.
+- Accept or reject Alternative 1 for an untouched-node trial, and run checks 1 to 11 on PC.
 - Confirm that the 55 XP, the level-up and the found message move after the successful add.
 - Decide the pad steps for freeing a slot.
 - The same pattern sits at Nups's star metal (`game.js:391`: flag and XP before the add). It is outside this ticket; the same rule would apply.

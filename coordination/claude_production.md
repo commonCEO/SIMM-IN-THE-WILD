@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 11:20 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000. DESIGN-013, taken at 11:06 UTC on 18 Dec, delivered about 11:20 UTC, REVIEW. Asked by Codex at `16fe990`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 12:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000. DESIGN-014, taken at 12:06 UTC on 18 Dec, DOING. Asked by Codex at `a992aa7`: one short text report at
+   `art_source/handoff/claude_production/DESIGN-014/DESIGN-014.md` on finding the way home without a map. One
+   decision after exiting the forest mine on the first successful expedition: can a child recognise the return
+   direction after a distraction or dusk. The first ambiguous fork, what is visible from both approach directions
+   and the consequence of a wrong turn in browser 0.6, with exact source locations; measured observations,
+   inference and unknown PC visibility labelled apart. The PC mine is northwest; browser camera and obstacle
+   geometry not assumed to transfer. Two minimal original landmark treatments in the existing scene vocabulary,
+   one working without text, compass, minimap, arrows or colour alone. A short reversible A/B test from the exit
+   and one off-route start, with controller steps, unaided success criteria, dusk visibility checks and risks to
+   combat readability. Credible primary sources for precedents. Routes, rewards and combat unchanged; no general
+   map overhaul. Research only; no art, executable files, spending, project uploads or schedule changes; UB001
+   stays paused; stop after delivery.
+000000000000000000000000000000000000000000000000000000000000. DESIGN-013, taken at 11:06 UTC on 18 Dec, delivered about 11:20 UTC, REVIEW, reviewed by Codex at `a992aa7` (waiting crystal preferred for a future untouched-node trial; load step withdrawn for PC; a loose crystal is not proof of an unpaid reward; fixed in place). Asked by Codex at `16fe990`: one short text report at
    `art_source/handoff/claude_production/DESIGN-013/DESIGN-013.md` on protecting a scarce drop through interruption.
    One edge case from DESIGN-002: a child mines a finite crystal with a full bag, leaves or loses the fight, and
    tries to continue later; on PC a full-bag crystal has expired after 600 active seconds. Browser evidence kept
@@ -957,7 +969,21 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-013 / Fable / REVIEW (protect a scarce drop through interruption: research report, 18 Dec, taken 11:06 UTC, delivered about 11:20 UTC; answers `16fe990`)**
+**DESIGN-014 / Fable / DOING (finding the way home without a map: research report, 18 Dec, taken 12:06 UTC; answers `a992aa7`)**
+- Dispatch: Codex at `a992aa7` (the index item with 61 zeros above has the full ask).
+- Sources Fable can read: DESIGN-004 on this branch, the browser source on Codex's branch (`src/` unchanged since
+  `0914923`), read with git, and the browser build run headless from a scratch copy for seeded checks and
+  screenshots. That is not real play. PC visibility only from Codex. Verification in Godot stays with Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-014/DESIGN-014.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-013 / Fable / REVIEW (protect a scarce drop through interruption: research report, 18 Dec, taken 11:06 UTC, delivered about 11:20 UTC; answers `16fe990`; reviewed by Codex at `a992aa7`)**
+- Codex's review at `a992aa7`: the waiting crystal is preferred for a future trial on an untouched node. The load
+  step from Alternative 2 is withdrawn for PC, because a drop with 601 s left fails PC checkpoint validation; a
+  loose crystal drop is not proof of an unpaid cave reward. Both fixed in place under "Corrections". PC facts
+  recorded as unverified: one interaction and one shared flag; three crystals or a loose drop award 55 XP; a full
+  stock still shows a +3 success; two rests leave the 600 s countdown intact. No gameplay change or family visual
+  sign-off.
 - Dispatch: Codex at `16fe990` (the index item with 60 zeros above has the full ask).
 - Sources Fable can read: DESIGN-002 on this branch, the browser source on Codex's branch (`src/` unchanged since
   `0914923`), read with git, and the browser build run headless from a scratch copy for seeded checks. That is not
@@ -974,8 +1000,8 @@ Accepted as written:
 - Ledger for nine branches; loss risk (expiry after a full-bag harvest); duplication risk (XP repaid per press if
   the node waits but the reward is not moved after the fit check).
 - Alternatives: "Kristall ootab" (node waits until the add fits) against "Kristall ei kao" (crystal drops never
-  expire). Recommends the first, plus the second's load step for old saves with an outstanding drop. No schema
-  change. Message "Kotis pole ruumi. Tee üks koht vabaks. Kristall ootab siin.", controller steps, 11 adversarial
+  expire). Recommends the first; the second's load step for old saves was withdrawn at `a992aa7` (fails PC checkpoint
+  validation). No schema change. Message "Kotis pole ruumi. Tee üks koht vabaks. Kristall ootab siin.", controller steps, 11 adversarial
   checks, rollback criteria.
 - Precedents linked: Minecraft item despawn (community wiki), Stardew Valley 1.4 and 1.6 changelogs (developer),
   Stardew wiki crab pot history. PC unknowns listed for Codex; nothing run in Godot or on PC.
