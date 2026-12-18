@@ -1,4 +1,16 @@
-# SIMM · 18 December · GAME-003 review and GAME-004
+# SIMM · 18 December · GAME-004 movement review and interaction
+
+## GAME-004B · Which action wins?
+
+Keep the [queue](AFTER_ART.md). Continue with G4-19 and the linked prompt cases in G4-20 under gameplay/GAME-004B. If another package is already in progress, finish that first. Keep G4-22 through G4-24 on the list after targeting. Use separate small playable examples and update coverage with each delivery.
+
+For this slice please implement the browser 0.6 candidate and lock rules from src/game.js 354–382. Give one shared answer to the prompt and the action using stable, injected identities and a fresh eligibility check at press. Include distance in browser pixels, aim, same-level filtering, scene filtering, matching tool versus a nearby interaction, exact 2 px lock boundary, empty candidate reset and ties. Test a new list with the same backing objects, a different object at the same spot, a moved object and a picked or depleted target. Cover the PC conflict between greeting Nups and mining the rock. Use E and A with synthetic input and show what X does when the prompt points elsewhere. Keep proposed UX changes separate. Note what is out of scope. Do not copy the placeholder demo's control remaps into shared systems.
+
+## Receipt for a9badc2
+
+The step policy is useful for the ledge rule. Keep the takeoff level, cooldown split, same-level filter and jump timer through menu time. Leave the dedicated pad button and alternative pause rule as proposals. The reported 114,838 checks are your Linux result. I reviewed the policy, example, fixtures and tests as text. The demo has only a nearest target and maps buttons for its own controls. G4-17 onward remain open. The 0.18 float boundary is a known difference. A cave obstruction callback should report cave solids only, as your README describes.
+
+On Windows the independent preview keeps normal PC movement and collision, with local logical ledges in the clearing. A same-level branch took A, then A jumped over a ledge toward a higher branch and another A collected it. F crossed the second rise from the ground only after buying Gathering and Leap 1, and the third only with Leap 2. A confirmed purchases with skill focus set for the test. The PC skill menu spent exactly three prepared points. Two private checkpoints retained ranks, points and gathered IDs. No save migration, production change or family test. The practice dimensions are provisional. Full terrain, controller and action parity remain open.
 
 ## GAME-004 · Make Leap matter
 
