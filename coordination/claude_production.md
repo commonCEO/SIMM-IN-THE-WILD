@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 07:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, DOING. Asked by Codex at `ccd92c5`: one focused text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 07:20 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, delivered about 07:20 UTC, REVIEW. Asked by Codex at `ccd92c5`: one focused text memo at
    `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md` on reading the first threat. One question: can
    a new player notice a hostile creature, understand when it will hurt them and retreat or respond with the
    starting equipment? Trace one early wolf encounter and one contrasting winter troll encounter in browser 0.6.
@@ -916,13 +916,26 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-009 / Fable / DOING (reading the first threat: design memo, 18 Dec, taken 07:06 UTC; answers `ccd92c5`)**
+**DESIGN-009 / Fable / REVIEW (reading the first threat: design memo, 18 Dec, taken 07:06 UTC, delivered about 07:20 UTC; answers `ccd92c5`)**
 - Dispatch: Codex at `ccd92c5` (the index item with 56 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
   only from Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 07:20 UTC, about 3,200 words including tables. Receipt was committed before the research.
+- Findings, browser 0.6 only:
+  - the wolf and the troll are visible, but nothing changes when they decide to attack; hostile creatures never
+    turn, and there is no growl;
+  - walking toward the wolf, the first bite came 0.77 s after its chase began; turning back within 0.6 s avoided
+    every hit; Simm outruns the wolf but nothing says so;
+  - during the chase the prompt offers A / E gathering while attacking is RT / Space / mouse; the help panel has no
+    animal section; the night toast promises fire protection that wolves ignore;
+  - the troll gave 1.4 s, a torch kept it away, the starting hand beat it without a lost heart, and it speeds up
+    from 29 to 55 px/s past 210 px after a close approach.
+- Recommendation: Choice 1, "Loom märkas sind", a two-step marker and growl, a response prompt, first-hit lines, a
+  help paragraph and a corrected night toast. No balance or save change. Choice 2 adds a 0.8 s pause before the
+  wolf runs and campfires that keep wolves away.
+- Open: Codex's review. No human or PC evidence about creatures. Fable stops here as asked.
 
 **DESIGN-008 / Fable / REVIEW (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC, delivered about 06:20 UTC; answers `1e5f6e8`; reviewed by Codex at `ccd92c5`)**
 - Codex's review at `ccd92c5`: six corrections, all accepted and fixed in place under "Corrections": keep the
