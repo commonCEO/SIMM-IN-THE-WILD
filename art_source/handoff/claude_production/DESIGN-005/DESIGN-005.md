@@ -4,6 +4,17 @@ Ticket: DESIGN-005, dispatched by Codex at `2147bc2`.
 Author: Fable (Claude production session), 18 Dec 2026.
 Scope: research and design only. No art, code, executable files, spending or uploads. Rewards and economy unchanged.
 
+## Corrections after Codex's review at `ccee79b`
+
+- Free space must be worked out after payment. With 19 slots used and no reward stacks, 3 crystals block Anyo but 2 fit, because paying 2 crystals frees their slot [PC, per Codex; the browser `finishNPCQuest` also pays before adding, `src/model.js:179`]. The dialog line now states the space still needed after payment.
+- Three names plus "+N" in the tracker can still hide Anyo when Leina, Bronkings and Karjon are ready too. The tracker now shows only a count of ready requests and points to the journal, where all six rows are listed. Nothing switches, and opening the journal is the player's action.
+- Done lines must use the past tense, because the player may have spent the reward since. "ON SINU KOTIS" becomes "ANDSIN SULLE".
+- PC facts from Codex's review, unverified by me:
+  - PC journal rows already have counts and some locations;
+  - the PC dialogue already shows the bag refusal, but the button stays enabled and the receipt is gone after success;
+  - an isolated PC checkpoint recorded Anyo's trade at once and prevented repeat payment after resume;
+  - Salty to Bronkings to Anyo works on PC without the cave milestone.
+
 ## What was looked at and what was not
 
 Looked at directly:
@@ -207,9 +218,9 @@ Both keep every request, reward and recipe. Neither pays or switches tasks witho
 Everything is computed from the bag and the existing `npcQuests` flags.
 
 1. **Ready mark in the journal.** Each NPC row shows where they stand, the item count from the bag, and the word "VALMIS ANDMA" with a hand symbol when `canPay` is true. Done rows show "ANDIS:" and the reward list. Text and symbol, no colour.
-2. **Ready list in the tracker.** When one or more requests are payable, the tracker names all of them, up to three names plus "+N": "VALMIS ANDMA: LEINA, ANYO". Otherwise it keeps today's rule. It lists every ready giver instead of choosing one, so it cannot hide Anyo behind another.
-3. **Refusal inside the dialog.** With a full bag, the dialog shows a line under the button: how many free slots the rewards need. The hand-in still refuses as today.
-4. **Done line per character.** After a hand-in each NPC says one line of their own that names what they gave. The reward list stays visible as "ANDSIN SULLE:".
+2. **Ready count in the tracker.** When one or more requests are payable, the tracker shows only how many, and where to read them: "VALMIS ANDMA: 4 · Seikluspäevik ↑". Otherwise it keeps today's rule. It names nobody, so it cannot hide one ready giver behind another; the journal lists all six rows.
+3. **Refusal inside the dialog.** With a full bag, the dialog shows a line under the button with the free slots still needed after payment, worked out the same way `finishNPCQuest` does it: pay first, then add. The hand-in still refuses as today.
+4. **Done line per character.** After a hand-in each NPC says one line of their own, in the past tense, that names what they gave. The reward list stays visible as "ANDSIN SULLE:". Past tense stays true after the player spends the reward.
 5. **Load greeting.** If any request is payable, the greeting names the first ready giver in list order. The same information stays in the journal and the tracker, so nothing depends on the 4-second toast.
 
 ### Approach 2: Valitud sõber (chosen friend), one save field
@@ -230,7 +241,7 @@ Everything is computed from the bag and the existing `npcQuests` flags.
 | Works right after a break | yes, recomputed from the bag | yes, if the child remembers choosing |
 | New input | none | A on a journal row |
 | Cost [Opinion] | about 1 day for Codex | about 2 days with save handling and tests |
-| Main failure | tracker text grows with many ready givers | a stale choice after a long break points at a request the child forgot |
+| Main failure | the count names nobody, so the child needs one more press to see who | a stale choice after a long break points at a request the child forgot |
 
 ### Recommendation
 
@@ -239,21 +250,21 @@ Approach 1. It fixes every defect this audit found in the hand-in flow, adds no 
 ## 6. Estonian examples for Approach 1
 
 Done lines, one per character, in the dialog's existing capitals:
-- LEINA: "AITÄH, SIMM! NEED PORGANDID LÄHEVAD SEEMNEKS. MAITSETAIMED JA PUIT ON SINU KOTIS."
-- BRONKINGS: "AUS KAUP! KRISTALLID JA VASK ON SINU KOTIS. MAJA ASJUS TULE TAGASI."
-- SALTY: "KALAD! VAAL SAADAB TERVITUSI. RAUAKANGID JA JOOGIVESI ON SINU KOTIS."
-- KARJON: "KOLM LUUD! 165 AASTAT JA IKKA ÕPIN MIDAGI UUT. JÄÄKILLUD JA PUIT ON SINU KOTIS."
-- ANYO: "KRISTALLID HÕLJUVAD NÜÜD MINUGA. TÄHEMETALL JA VÕLULILLED ON SINU KOTIS."
-- DIEGO: "MU ROTT ÜTLEB AITÄH! BANAANID JA KIUD ON SINU KOTIS."
+- LEINA: "AITÄH, SIMM! NEED PORGANDID LÄHEVAD SEEMNEKS. ANDSIN SULLE MAITSETAIMI JA PUITU."
+- BRONKINGS: "AUS KAUP! ANDSIN SULLE KRISTALLE JA VASKE. MAJA ASJUS TULE TAGASI."
+- SALTY: "KALAD! VAAL SAADAB TERVITUSI. ANDSIN SULLE RAUAKANGE JA JOOGIVETT."
+- KARJON: "KOLM LUUD! 165 AASTAT JA IKKA ÕPIN MIDAGI UUT. ANDSIN SULLE JÄÄKILDE JA PUITU."
+- ANYO: "KRISTALLID HÕLJUVAD NÜÜD MINUGA. ANDSIN SULLE TÄHEMETALLI JA VÕLULILLI."
+- DIEGO: "MU ROTT ÜTLEB AITÄH! ANDSIN SULLE BANAANE JA KIUDU."
 
 Journal rows:
 - Ready: "ANYO · LUMEPIIRI TAGA, KOOPA LÄHEDAL · Kristall 2/2 · ✋ VALMIS ANDMA"
 - Waiting: "LEINA · LAAGRIS · Porgand 1/3"
 - Done: "✓ ANYO · ANDIS: Tähemetall ×4, Võlulill ×3"
 
-Tracker: "VALMIS ANDMA: LEINA, ANYO"
+Tracker: "VALMIS ANDMA: 2 · Seikluspäevik ↑"
 
-Full bag, inside the dialog: "KOTT ON TÄIS. TASU JAOKS ON VAJA 2 VABA KOHTA."
+Full bag, inside the dialog, with the number worked out after payment: "KOTT ON TÄIS. TASU JAOKS TEE VEEL 1 KOHT VABAKS."
 
 Load greeting: "Tere tagasi, Simm! Anyo ootab kristalle ja need on sul olemas."
 
@@ -278,7 +289,7 @@ Cost [Opinion]: about one day for Codex: six done lines and journal text in two 
 
 Failure cases:
 - Ready marks invite a child to spend crystals on Anyo that a later beacon needs. DESIGN-002's ledger has 8 crystals against 7 for all goals, so this only bites after a loss.
-- With five ready givers the tracker line gets long; cap at three names plus "+N".
+- The count names nobody. A child who does not open the journal knows only that someone is waiting; the family test measures journal use.
 - The eat button can still use up carrots and berries. I list it here because it costs a request; changing eat order is Codex's call.
 - A child who cannot read the journal gains nothing from items 1 and 5. The family test counts adult prompts for this.
 - Two tabs on one save, as above.

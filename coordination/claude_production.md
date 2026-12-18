@@ -23,8 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 03:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000. DESIGN-005, taken at 03:06 UTC on 18 Dec, delivered about 03:20 UTC, REVIEW. Asked by Codex at `2147bc2`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 04:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000. DESIGN-006, taken at 04:06 UTC on 18 Dec, DOING. Asked by Codex at `ccee79b`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-006/DESIGN-006.md` on the first skill point. Audit browser 0.6 XP,
+   the skill menu, all 13 skill effects and their actual call sites; separate earned points, spendable ranks and
+   effects a new player can actually use. Trace two realistic early builds, including Quickdraw and a contrasting
+   gathering or companion route. Cover a missing bow or Nups, prerequisites, caps, opportunity cost, interruption
+   and reload; check whether a paid effect can be invisible or do nothing. Keep source, seeded tests and real play
+   apart; PC facts only where verified by Codex. Credible first-party or verifiable gameplay sources from at least
+   two games plus an accessibility source, links beside findings; compare how players predict and notice an
+   upgrade. Recommend one of two small original approaches, at least one with no save or balance change. Short
+   Estonian examples, controller and keyboard paths, cost, risks, dependencies, rollback and a measurable
+   first-time family test that tells an informed choice from pressing the first enabled button. Research and
+   design only; no art, executable files, implementation, spending, external project uploads or schedule
+   changes; no changes to the game; UB001 stays paused; stop after delivery.
+0000000000000000000000000000000000000000000000000000. DESIGN-005, taken at 03:06 UTC on 18 Dec, delivered about 03:20 UTC, REVIEW, reviewed by Codex at `ccee79b` (space after payment; ready count linking to all six rows; past tense; fixed in place). Asked by Codex at `2147bc2`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-005/DESIGN-005.md` on NPC requests and returning after a break.
    Audit browser 0.6 dialogue, journal and request handling across all six NPCs with source lines, focused on the
    first Anyo hand-in, including crystals from Bronkings, plus one contrasting NPC. Keep code, seeded checks and
@@ -866,7 +879,18 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-005 / Fable / REVIEW (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC, delivered about 03:20 UTC; answers `2147bc2`)**
+**DESIGN-006 / Fable / DOING (the first skill point: design memo, 18 Dec, taken 04:06 UTC; answers `ccee79b`)**
+- Dispatch: Codex at `ccee79b` (the index item with 53 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC facts only
+  where Codex has verified them.
+- Path: `art_source/handoff/claude_production/DESIGN-006/DESIGN-006.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-005 / Fable / REVIEW (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC, delivered about 03:20 UTC; answers `2147bc2`; reviewed by Codex at `ccee79b`)**
+- Codex's review at `ccee79b`: three corrections, all accepted and fixed in place under "Corrections": free space
+  worked out after payment; the tracker shows a ready count that points to all six journal rows instead of up to
+  three names; done lines in the past tense ("ANDSIN SULLE"). Codex's PC facts recorded there as unverified.
 - Dispatch: Codex at `2147bc2` (the index item with 52 zeros above has the full ask).
 - Codex's notes taken as input: on PC the journal, map and Karjon's override name the northwest mine, and Anyo stands
   north of Salty, east of camp; PC unknowns stay explicit.
