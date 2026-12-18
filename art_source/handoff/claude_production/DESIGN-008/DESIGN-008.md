@@ -6,6 +6,21 @@ Scope: research and design only. No art, code, executable files, spending or upl
 
 The question: can a child discover Nups, deliberately choose following or nest work, and find Nups again after a trip?
 
+## Corrections after Codex's review at `ccd92c5`
+
+- Codex keeps the contextual feedback and the nest placement explanation.
+- Discovery by a child is untested. The summary now says the cues exist, not that discovery works.
+- The far-press warning used 300 px, which misses N4 at 266 px, already beyond the 95 px call distance. It now applies to any following Nups farther than 95 px.
+- Nups's berry drop takes Simm's scene, not Nups's: `addOrDrop` records `inCave` and `caveKind` from Simm, with Nups's outdoor coordinates (`game.js:345`, `:476`). With Simm in a cave and a full bag, the berries land in the cave at the nest's coordinates [Code]. N5d had Simm outside, so they fell by the nest. The delivery line no longer promises "by the nest"; it says the berries were left behind, and DESIGN-007's per-stack marker shows where.
+- No marker on a cave entrance while the cave is unknown. A Nups waiting in a cave gets no map marker; the HUD line says "Nups: ootab koopas". The cave map dot is left out until Nups's cave kind is saved.
+- Teleporting a follower does not help retrieve a waiting Nups. Choice 2 is no longer named as the next step if Save C fails.
+- PC facts from Codex's review, unverified by me:
+  - on the empty-bag walk, two A prompts appeared together beside the meteor, and the rock won at 1.053 m from Nups; a closer greeting gave six star metal and level two;
+  - PC already captions wait and follow;
+  - in a full-bag fixture the greeting survived but the star metal dropped;
+  - loose berries and bag deliveries printed the same message.
+  So the lost B / T explanation in N2 is a browser finding; on PC the risk at the meteor is the competing rock prompt.
+
 ## What was looked at and what was not
 
 Looked at directly:
@@ -26,7 +41,7 @@ Tags: [Code] source line read; [Seeded] seeded browser check; [Calc] my calculat
 
 Answer, browser 0.6: a child can find Nups and say hello, but the choice between following and nest work is not deliberate, and finding a waiting Nups again depends on the child's memory.
 
-- **Discovery works.** At 55 s on day 1 the toast says "Tähelangus ida pool! Sealt saabub väike külaline." and a streak falls for 1.5 s. In N1, Nups was on screen from camp, at the right edge beside the HUD buttons, with no name label [Code, Seeded N1].
+- **Discovery is cued; no child has tried it.** At 55 s on day 1 the toast says "Tähelangus ida pool! Sealt saabub väike külaline." and a streak falls for 1.5 s. In N1, Nups was on screen from camp, at the right edge beside the HUD buttons, with no name label [Code, Seeded N1].
 - **The journal does not point to Nups yet.** "Sõber tähtedelt" is step 5, after "Metsa saladus", so the HUD line keeps showing the crystal until the crystal is found [Code, Seeded N1].
 - **Meeting is one press.** It gives 35 XP and 6 Tähemetall, and the toast explains B / T. That toast is the only explanation: the help panel has no Nups section. With a full bag, the toast is replaced by the drop message, the 6 Tähemetall lie on the ground, and the B / T explanation is never shown [Code, Seeded N2].
 - **The state is hidden.** Following, waiting and working look the same. The only signal is the toast at the moment of the press [Code].
@@ -86,7 +101,8 @@ B on the pad and T on the keyboard toggle Nups (`game.js:394` to `:398`, `:532`,
 - It can be placed only outside. Blocking messages include "Koopas ei saa ehitada.", "See osa sobib ainult õue.", "Jäta käigutee vabaks.", "Siin on vesi." and "Puudu:" with the missing items (`game.js:433` to `:448`) [Code].
 - The rule: Nups must be waiting, outside, within 120 px of a nest's centre. Every 35 s, or 35 / (1 + 0.5 × Täheleiutaja rank) s, Nups adds 2 berries, or 4 with Usin abiline (`game.js:476`) [Code].
 - The berries go into Simm's bag, not into the nest or a chest. N5c: Simm stood 31 tiles away at (60, 28.5). After about 40 s, Simm's bag held 2 berries and the toast said "Nups tõi baasi marju!" [Seeded].
-- N5d, full bag: the 2 berries fell at tile (29, 32) beside the nest, with the toast "Marjad jäi maha" and "seljakott on täis." [Seeded]. They expire after 600 s like any drop (DESIGN-007).
+- N5d, full bag, Simm outside: the 2 berries fell at tile (29, 32) beside the nest, with the toast "Marjad jäi maha" and "seljakott on täis." [Seeded]. They expire after 600 s like any drop (DESIGN-007).
+- The drop takes Simm's scene with Nups's coordinates (`game.js:345`). With Simm in a cave, the berries are recorded in the cave at the nest's coordinates [Code, not run].
 - Work pauses while Simm is inside a house, because the update stops there (`game.js:476`) [Code].
 - No in-game text says that Nups works at the nest. The nest has a name and a cost, with no description. The two skill lines that mention work are "Nups aeglustab lähedasi vastaseid tugevamalt ja töötab kiiremini." and "Baasi jäetud Nups toob kaks korda rohkem marju." (`src/model.js:71`, `:74`). The second says "left at the base", while the rule is "waiting near a nest". DESIGN-006 already notes that the work skills need the nest.
 - The first delivery is the first time the child hears of nest work. It arrives 35 s after Nups is left near the nest, often after Simm has walked away [Calc].
@@ -174,11 +190,11 @@ Not looked at: the Palworld community wiki refused my fetch, and minecraft.net a
 ### Choice 1: Kus Nups on? (where is Nups?). No save or balance change.
 
 1. A Nups line on the HUD, under the hearts, from the moment Nups is a friend. It shows one of five states, worked out from data the save already holds: following, waiting, waiting in a cave, working at a nest, or waiting outside while Simm is in a house.
-2. A NUPS marker on the world map at Nups's position. If Nups waits in a cave, the marker sits on the cave mouth with the word "koopas", and the cave map shows Nups's dot. Because the save does not hold which cave, the cave map shows the dot in either cave, the same limit N6 shows.
+2. A NUPS marker on the world map at Nups's position while Nups is outside. A Nups waiting in a cave gets no map marker, because the save does not hold which cave; the HUD line says "Nups: ootab koopas". The cave map dot waits until Nups's cave kind is saved.
 3. Five messages change:
    - with a full bag at the meeting, the friendship toast follows the drop toast instead of being lost;
-   - B / T on a following Nups more than 300 px away says that Nups is far and where to look;
-   - a delivery says the berries went into the bag, or that they lie by the nest;
+   - B / T on a following Nups farther than the 95 px call distance says that Nups is far and where to look;
+   - a delivery says the berries went into the bag, or that they were left behind because the bag is full;
    - the build menu describes the nest;
    - the help panel gets a Nups section.
 4. The journal order stays as it is. DESIGN-005 owns the tracker and the journal.
@@ -198,7 +214,7 @@ What it does not do: it does not show Nups's state or place. A waiting Nups is s
 | Question | Today | Choice 1 | Choice 2 |
 |---|---|---|---|
 | Child sees whether Nups follows, waits or works | no | yes, on the HUD | no |
-| Child can find a waiting Nups | memory only | map marker | memory only |
+| Child can find a waiting Nups | memory only | map marker outside; HUD line in a cave | memory only |
 | Child learns what the nest is for | after the first delivery | from the build menu and the HUD line | after the first delivery |
 | B / T explanation survives a full bag | no (N2) | yes, and the help panel has it | no |
 | A far press says "Nups ootab siin." | yes (N4) | no | no |
@@ -211,7 +227,7 @@ What it does not do: it does not show Nups's state or place. A waiting Nups is s
 Choice 1 [Opinion]:
 - The main failure is that state and place are hidden, and Choice 1 shows both from data the save already has.
 - It changes no save field, rule or cost, so DESIGN-002's counts and DESIGN-006's skill numbers stay true.
-- N3 showed Nups keeping up on land, so the catch-up in Choice 2 would solve a rarer problem.
+- N3 showed Nups keeping up on land, so the catch-up in Choice 2 would solve a rarer problem, and it does not help retrieve a waiting Nups.
 
 The cave-kind bug in N6 is worth fixing separately. That fix needs the save field from Choice 2 point 2, without the catch-up rule.
 
@@ -231,22 +247,22 @@ Help panel, a new section after "Koopad":
 
 Map:
 - world map label: "NUPS"
-- on the cave mouth when Nups waits in a cave: "NUPS · koopas"
+- no marker while Nups waits in a cave; the HUD line carries that state
 
 Meeting with a full bag, after the drop toast:
 - "Nups on sinu sõber! B / T käsib tal oodata või kaasa tulla." This is the existing text, shown second instead of not at all.
 
-B / T on a following Nups more than 300 px away:
+B / T on a following Nups farther than 95 px:
 - "Nups on kaugel ja jääb sinna ootama. Vaata kaardilt, kus ta on."
 
 Delivery:
 - into the bag: "Nups tõi marjad sinu seljakotti!"
-- with a full bag: "Nups korjas marju, aga seljakott on täis. Marjad on pesa juures."
+- with a full bag: "Nups korjas marju, aga seljakott on täis. Marjad jäid maha; kaardil on täpp." The dot is DESIGN-007's per-stack marker, drawn in the scene the drop actually has. Without that marker the line ends at "Marjad jäid maha."
 
 Nest in the build menu:
 - "Jäta Nups pesa juurde ootama. Siis ta korjab sulle marju."
 
-New strings: the HUD lines, "NUPS · koopas", the help section, the far-press line, the two delivery lines and the nest line. "NUPS" follows the map's capital labels LAAGER and KOOBAS (`game.js:594`).
+New strings: the HUD lines, the help section, the far-press line, the two delivery lines and the nest line. "NUPS" follows the map's capital labels LAAGER and KOOBAS (`game.js:594`).
 
 ## 6. Controller and keyboard flow
 
@@ -270,7 +286,7 @@ Dependencies:
 - DESIGN-002: the Tähemetall counts and the full-bag loss stay as they are.
 - DESIGN-005: the journal order and the tracker are unchanged; any Nups step in the tracker is DESIGN-005's decision.
 - DESIGN-006: "Baasi jäetud Nups toob kaks korda rohkem marju." should say "pesa juurde jäetud" to match the rule; that line belongs to the skill text.
-- DESIGN-007: the morning card can reuse the HUD line to say where a waiting Nups is.
+- DESIGN-007: the morning card can reuse the HUD line to say where a waiting Nups is, and the full-bag delivery line points to DESIGN-007's per-stack map marker.
 
 Risks:
 - The HUD gains one line. It must not cover the tracker or the skill-point panel.
@@ -299,7 +315,7 @@ Pass for Choice 1:
 - Save B: at least 4 of 5 get the first delivery within 2 minutes and score 1 on the question.
 - Save C: at least 4 of 5 bring Nups out of the cave within 5 minutes.
 
-The 0.6 group gives the baseline for the same counts. If Save C fails on Choice 1 although children open the map, the marker is not enough, and the catch-up in Choice 2 is the next thing to test.
+The 0.6 group gives the baseline for the same counts. Save C puts Nups in a cave, where Choice 1 gives only the HUD line. If Save C fails on Choice 1, the next thing to test is saving Nups's cave kind and adding the cave map dot. The catch-up in Choice 2 would not help, because it moves only a following Nups.
 
 ## 9. Kept unchanged
 

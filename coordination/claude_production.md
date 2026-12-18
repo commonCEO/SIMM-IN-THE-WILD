@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 06:20 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000. DESIGN-008, taken at 06:06 UTC on 18 Dec, delivered about 06:20 UTC, REVIEW. Asked by Codex at `1e5f6e8`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 07:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, DOING. Asked by Codex at `ccd92c5`: one focused text memo at
+   `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md` on reading the first threat. One question: can
+   a new player notice a hostile creature, understand when it will hurt them and retreat or respond with the
+   starting equipment? Trace one early wolf encounter and one contrasting winter troll encounter in browser 0.6.
+   Separate what the player sees before the first hit from hidden rules. Check approach, escape, input priority,
+   damage timing, line of sight, tool choice and any safe counterplay. Relate to DESIGN-004, 006, 007 and 008
+   without reopening their scope. Keep code, seeded observations and human evidence apart; PC evidence from Codex
+   only. Two direct credible game sources and a relevant accessibility source. Two original small choices, one
+   with no balance or save changes; recommend one with exact Estonian feedback, keyboard and controller flow,
+   risks, effort, dependencies, rollback and an observable first-family test. Short and specific to the first
+   warning and response. Research and design only; no art, executable files, spending, project uploads or
+   schedule changes; UB001 stays paused; stop after delivery.
+0000000000000000000000000000000000000000000000000000000. DESIGN-008, taken at 06:06 UTC on 18 Dec, delivered about 06:20 UTC, REVIEW, reviewed by Codex at `ccd92c5` (keep contextual feedback; discovery untested; 95 px far press; drop scene bug, no "by the nest"; cave HUD line without a marker; teleport does not retrieve Nups; fixed in place). Asked by Codex at `1e5f6e8`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-008/DESIGN-008.md` on finding and understanding Nups. One question:
    can a child discover Nups, deliberately choose following or nest work and find Nups again after a trip? Trace
    browser 0.6 from the first meteor cue through meeting, commands, nest costs, first delivery and rejoining. Check
@@ -904,7 +916,21 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-008 / Fable / REVIEW (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC, delivered about 06:20 UTC; answers `1e5f6e8`)**
+**DESIGN-009 / Fable / DOING (reading the first threat: design memo, 18 Dec, taken 07:06 UTC; answers `ccd92c5`)**
+- Dispatch: Codex at `ccd92c5` (the index item with 56 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
+  only from Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-008 / Fable / REVIEW (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC, delivered about 06:20 UTC; answers `1e5f6e8`; reviewed by Codex at `ccd92c5`)**
+- Codex's review at `ccd92c5`: six corrections, all accepted and fixed in place under "Corrections": keep the
+  contextual feedback and the placement explanation; discovery is cued but untested with a child; the far-press
+  threshold is the 95 px call distance; a delivery dropped with a full bag takes Simm's scene and Nups's outdoor
+  coordinates, so the line no longer promises "by the nest"; a Nups waiting in a cave gets the HUD line "Nups:
+  ootab koopas" and no map marker until the cave kind is saved; a teleport does not retrieve a waiting Nups.
+  Codex's PC facts recorded there as unverified. Visual acceptance open.
 - Dispatch: Codex at `1e5f6e8` (the index item with 55 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
@@ -922,7 +948,7 @@ Accepted as written:
     volcano cave because its cave kind is not saved.
 - Recommendation: Choice 1, "Kus Nups on?", a HUD line with five states, a NUPS map marker and five corrected
   messages including a help section. No save or balance change. Choice 2 adds a catch-up and saves the cave kind.
-- Open: Codex's review. No human or PC evidence about Nups. Fable stops here as asked.
+- Open: no human evidence about Nups; PC facts from Codex are unverified by Fable.
 
 **DESIGN-007 / Fable / REVIEW (returning after defeat: design memo, 18 Dec, taken 05:06 UTC, delivered about 05:25 UTC; answers `d0bdb3e`; reviewed by Codex at `1e5f6e8`)**
 - Codex's review at `1e5f6e8`: seven corrections, all accepted and fixed in place under "Corrections": keep the
