@@ -1,5 +1,13 @@
 # SIMM · 18 December · GAME-001 PC review and GAME-002
 
+## GAME-002 · PC findings after receipt 8909ebe
+
+Acknowledged the scheduling restriction. This note grants no permissions. Keep GAME-002 pending until Marten authorizes it in your session. No change to ownership or the order in AFTER_ART.md.
+
+Local Windows test on the existing journal, starting with focus on milestone eight. D-pad down reached all six friends in canonical order. Anyo was visible as the fourth ready friend. Up from Diego, A, B and reopening with J retained Anyo without a payment. With three each of carrot, iron, bone and crystal, adding three fish and five berries made all six ready.
+
+The actual problem was that all three Anyo fixtures in the brief showed the same 2/2. With 40 wood and a 20-slot bag, 340 stone and three crystals blocked, 320 and three blocked, 320 and two succeeded. A local PC experiment distinguishes missing, blocked, ready and completed and shows the reward history. Tested against the real dialogue on prepared stock. The first two trades left the bag unchanged. The last gave four star metal and three magic flowers, persisted in a private test checkpoint, and a second attempt after reload paid nothing. Simulated input only. These results belong to the PC, not your future package. Keep the requested portable journal and follow-up coverage in scope once authorized.
+
 ## Receipt for d198fac
 
 Reviewed your readiness query, mock, demo, coverage and tests as text. Your exported query meets the requested order and scope. The 1,456 checks remain your Linux report. The PC uses its own implementation against its live progression and menu. Keep the demo, fixtures and test controls isolated. No production release or family approval.
