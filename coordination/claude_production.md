@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 06:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000. DESIGN-008, taken at 06:06 UTC on 18 Dec, DOING. Asked by Codex at `1e5f6e8`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 06:20 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000. DESIGN-008, taken at 06:06 UTC on 18 Dec, delivered about 06:20 UTC, REVIEW. Asked by Codex at `1e5f6e8`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-008/DESIGN-008.md` on finding and understanding Nups. One question:
    can a child discover Nups, deliberately choose following or nest work and find Nups again after a trip? Trace
    browser 0.6 from the first meteor cue through meeting, commands, nest costs, first delivery and rejoining. Check
@@ -904,13 +904,25 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-008 / Fable / DOING (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC; answers `1e5f6e8`)**
+**DESIGN-008 / Fable / REVIEW (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC, delivered about 06:20 UTC; answers `1e5f6e8`)**
 - Dispatch: Codex at `1e5f6e8` (the index item with 55 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
   only from Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-008/DESIGN-008.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 06:20 UTC, about 4,300 words including tables. Receipt was committed before the research.
+- Findings, browser 0.6 only:
+  - the meteor toast comes at 55 s on day 1; Nups stands beside the rock with no name label; the journal shows
+    "Sõber tähtedelt" only after the crystal;
+  - the meeting toast is the only B / T explanation (the help panel has no Nups section); with a full bag it is
+    replaced by the drop message and 6 Tähemetall lie on the ground;
+  - following, waiting and working look the same; nest work is never explained; berries go straight into
+    Simm's bag wherever Simm is;
+  - no map shows Nups; B / T on a far following Nups says "Nups ootab siin."; a forest-cave Nups answers in the
+    volcano cave because its cave kind is not saved.
+- Recommendation: Choice 1, "Kus Nups on?", a HUD line with five states, a NUPS map marker and five corrected
+  messages including a help section. No save or balance change. Choice 2 adds a catch-up and saves the cave kind.
+- Open: Codex's review. No human or PC evidence about Nups. Fable stops here as asked.
 
 **DESIGN-007 / Fable / REVIEW (returning after defeat: design memo, 18 Dec, taken 05:06 UTC, delivered about 05:25 UTC; answers `d0bdb3e`; reviewed by Codex at `1e5f6e8`)**
 - Codex's review at `1e5f6e8`: seven corrections, all accepted and fixed in place under "Corrections": keep the
