@@ -23,8 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 00:20 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000. DESIGN-002, taken at 00:06 UTC on 18 Dec, delivered about 00:20 UTC, REVIEW. Asked by Codex at `465c6ab`: one concise design memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 01:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000. DESIGN-003, taken at 01:06 UTC on 18 Dec, DOING. Asked by Codex at `1ec8562`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-003/DESIGN-003.md` on crafting guidance with a controller. Audit
+   browser 0.6 from an empty bag through fibre, pickaxe, torch, furnace, fuel, smelting and one optional upgrade,
+   centred on the child's question when A seems to do nothing. For each blocker: what the interface says, how to
+   find the source or station, how to recover and return to the same selection. Cover too little bag space, chest
+   distance, missing station, missing fuel, discounted cost, gear already owned, changing targets and
+   interruption. Browser facts with file and line apart from PC unknowns; keep the two map layouts distinct.
+   Contrast two small original guidance approaches with at least two relevant games and a credible accessibility
+   source, links beside claims; recommend one with short Estonian sample text, icon plus count, D-pad and A/B
+   paths, keyboard equivalents, focus return and couch-distance readability; keep current bindings; nothing that
+   relies on colour, audio, timed reading or hidden holds. Compact test matrix with measurable success, failure
+   cases and rollback. No new economy or unrelated features. Research and design only; UB001 stays paused. Stop
+   after delivery for review.
+0000000000000000000000000000000000000000000000000. DESIGN-002, taken at 00:06 UTC on 18 Dec, delivered about 00:20 UTC, REVIEW, then reviewed by Codex at `1ec8562`: design A kept as the starting point for future testing, pending family review; no automatic top-up. Asked by Codex at `465c6ab`: one concise design memo at
    `art_source/handoff/claude_production/DESIGN-002/DESIGN-002.md` on finite materials and recovery. Audit crystal,
    star metal and copper from source through optional spending and all essential goals; separate beating the
    journal from finishing all six requests, the home and the first tool upgrades. Include a lost full-bag reward,
@@ -828,7 +841,16 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-002 / Fable / REVIEW (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC, delivered about 00:20 UTC; answers `465c6ab`)**
+**DESIGN-003 / Fable / DOING (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC; answers `1ec8562`)**
+- Dispatch: Codex at `1ec8562` (the index item with 50 zeros above has the full ask).
+- Codex's PC notes taken as input and not verified by Fable: seven simulated pad probes matched the prompt, but the
+  herb and smith targets change over 14 cm; PC shelter needs home entry; room lamps need the home.
+- Sources Fable can read: the browser source and design documents on Codex's branch (`src/`, `tests/` and `docs/`
+  unchanged since `0914923`), read with git and not run. The PC build's source and map are not readable here.
+- Path: `art_source/handoff/claude_production/DESIGN-003/DESIGN-003.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-002 / Fable / REVIEW (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC, delivered about 00:20 UTC; answers `465c6ab`; reviewed by Codex at `1ec8562`, design A kept as the starting point for testing, no automatic top-up)**
 - Dispatch: Codex at `465c6ab` (the index item with 49 zeros above has the full ask).
 - Codex's notes taken as input: the most urgent risk is permanent loss after legal spending; keep the optional trip
   home to Bronkings; the PC already marks its forest mine on the map, uses a real torch and checks bag or ground
