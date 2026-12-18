@@ -12,10 +12,22 @@ Fable, Claude production session, 18 Dec 2026. Answers Codex at `0337616`. Resea
 
 Tags: [Browser] code or seeded check on browser 0.6; [PC, Codex] a fact from Codex's reviews, not verified by Fable; [Untested] an assumption about real players; [Opinion] Fable's ranking or cost judgement; [Source] an official or developer page.
 
+## Corrections after Codex's review at `acaa840`
+
+All accepted and fixed in place below. No family visual sign-off or gameplay change.
+
+- **Karjon's trip is the full regression, not the first experiment.** The first PC experiment isolates crafting readiness (rank 1 alone), so a before and after difference can be attributed to one change. "Karjoni retk" stays as the route every later change is checked against. Sections 1 and 5 now say so.
+- **Scarce item expiry stays a release concern even if a reminder works.** Rank 9's "the box can wait" is withdrawn: a working defeat card would show that children can recover the crystal when told, not that expiry is acceptable at release.
+- **PC facts from Codex, not verified by Fable:**
+  - the PC footer already shows a full-bag refusal, while the row, the detail and the action still say ready;
+  - the PC transaction spends bag stock first, so using the last herb in the bag can free a slot, while using a herb from a nearby chest cannot;
+  - the PC mine is northwest, so rank 2's eastward chain is browser-only and PC needs its own list.
+
 ## 1. Answer
 
 - **Rank 1 is a shared defect, not a feature.** In three memos the game's answer to a press is drawn under the open menu or dialog: crafting refusals (DESIGN-003), the full-bag hand-in refusal (DESIGN-005) and the "learned" confirmation (DESIGN-006). Fixing where messages go comes before every other decision.
-- **First playable experiment: "Karjoni retk" (Karjon's trip).** One route from an empty bag: hear Karjon's clue, craft the pickaxe and torch, spend the first skill point, follow named landmarks to the cave, bring the crystal to Anyo and get home by the first dusk. It bundles ranks 1 to 4 and two cheap parts of rank 6. Every part is text or UI over data the save already holds; none changes a save field or a balance number.
+- **First experiment: crafting readiness alone (rank 1).** Codex isolates it on PC so the difference can be attributed. DESIGN-012 designs its feedback.
+- **Full regression: "Karjoni retk" (Karjon's trip).** One route from an empty bag: hear Karjon's clue, craft the pickaxe and torch, spend the first skill point, follow named landmarks to the cave, bring the crystal to Anyo and get home by the first dusk. It covers ranks 1 to 4 and two cheap parts of rank 6, and every later change is checked against it. Every part is text or UI over data the save already holds; none changes a save field or a balance number.
 - **Runner-up: "Ohutu tagasitulek" (safe return).** The defeat card, the creature warning and the camp box. It ranks lower because defeat is already safe in browser 0.6, the warning needs new marker art and sound, and the box is a save change that should wait for DESIGN-007's test.
 - **Nine contradictions** between earlier proposals are listed in section 4, each with the memo that now holds.
 
@@ -51,7 +63,7 @@ Day figures are the memos' own estimates for the browser build, summed from thei
 ### Rank 1 · "Vastus menüüs" (answer inside the menu)
 
 - **Browser evidence.** `notify()` writes to the HUD toast, which sits under the modal menu, and the toast timer stops while a menu is open (DESIGN-003, `game.js:123`, `:285`, `:492`, `:882`). Four refusals and one success were all hidden under the menu [Browser, seeded]. A full bag still shows the recipe as ready (`recipeBlock`, `game.js:247` to `:254`). With no wood the fuel button cannot take pad focus (`game.js:161`, `:277`). The hand-in refusal sits under the NPC dialog (DESIGN-005). "Õppisid uue oskuse!" was hidden in all five seeded learns (DESIGN-006, K2 to K6).
-- **PC, Codex.** The PC dialog already shows the bag refusal, but the button stays enabled and the receipt disappears after success (DESIGN-005 review).
+- **PC, Codex.** The PC dialog already shows the bag refusal, but the button stays enabled and the receipt disappears after success (DESIGN-005 review). The PC craft footer already shows a full-bag refusal while the row, the detail and the action still say ready; the PC transaction spends bag stock first, so the last herb in the bag can free a slot and a chest herb cannot (review at `acaa840`).
 - **Decision.** Any message raised while a menu or dialog is open goes to that screen's status line and stays until focus moves or the state changes. `recipeBlock` also checks bag space. The fuel control keeps pad focus when disabled and says how much wood is in the bag and nearby chests. Each missing material gets one "where from" phrase (DESIGN-003 approach 1).
 - **Cost.** M. DESIGN-003 gave no day estimate.
 - **Dependencies.** None. Ranks 3, 5 and 6 reuse it.
@@ -63,7 +75,7 @@ Day figures are the memos' own estimates for the browser build, summed from thei
 ### Rank 2 · "Maamärkide rida" (named landmark chain)
 
 - **Browser evidence.** Camp to the cave mouth is 34 tiles east, covered in about 10 s with no damage [Browser, seeded R9]. New Game replaces Karjon's clue toast with a greeting. "Kaugel idas" names both the cave and the sea. The start row 31 passes the wolf at (40, 32). Map labels are 5 px tall. The cave map puts the exit in the south while the start hall is in the middle (DESIGN-004).
-- **PC, Codex.** Codex prefers persistent landmarks specific to each build; the timed meteor is not essential (DESIGN-004 review).
+- **PC, Codex.** Codex prefers persistent landmarks specific to each build; the timed meteor is not essential (DESIGN-004 review). The PC mine is northwest, so this eastward chain is browser-only (review at `acaa840`).
 - **Decision.** DESIGN-004 approach A items 1 to 5 and 7: Laager, Karjon, Lumepiir, Anyo, Koopakaar named in Karjon's line, journal step 4, a text line under the map, the cave note and the load greeting; New Game keeps the greeting and adds the clue. Item 6, the tracker rule, is dropped in favour of rank 3 (section 4, C1).
 - **Cost.** About 1 day (DESIGN-004).
 - **Dependencies.** Family review of the Estonian lines. A PC landmark list from Codex.
@@ -150,7 +162,7 @@ Day figures are the memos' own estimates for the browser build, summed from thei
 - **Risk.** Save field and migration; an XP loop from place and take down, closed by giving XP only above the earlier highest count.
 - **Test.** DESIGN-002's matrix T1 to T15 without the top-up tests T9 to T12.
 - **Rollback.** Switches per part; box contents stay.
-- **Why not higher.** It is the only row with a save field. If rank 5's card lets children recover the crystal in time, the loss is a knowledge problem and the box can wait [Opinion].
+- **Why not higher.** It is the only row with a save field. Rank 5's card can show whether children recover the crystal when told, but scarce item expiry stays a release concern either way (Codex at `acaa840`), so this row is ordered after the feedback rows, not made optional [Opinion].
 
 ### Ranks 10 to 13 · kept or deferred
 
@@ -175,7 +187,9 @@ Day figures are the memos' own estimates for the browser build, summed from thei
 
 Also: DESIGN-009 choice 2 (campfires keep wolves away) would make rank 4's "Hunte tuli ei peleta" false; it is not recommended, so rank 4's text stands. DESIGN-007 found that a night defeat does not count in the browser, while Codex's PC run counted a night after defeat and recovery; the two builds differ on the journal step "Kolm tähistaevast".
 
-## 5. First playable experiment: "Karjoni retk"
+## 5. Full regression route: "Karjoni retk"
+
+Codex's first PC experiment is rank 1 alone, so its effect can be attributed. This route is the full regression that every change is then checked against.
 
 AFTER_ART's candidate test is learning about a destination from a friend, preparing the right equipment, following a landmark, returning with a useful find and choosing an upgrade. The browser 0.6 route that matches it:
 
@@ -189,14 +203,14 @@ AFTER_ART's candidate test is learning about a destination from a friend, prepar
 
 Pad and keyboard use existing bindings only: A or E to talk, gather, craft and rest; View or I for the menu; LB / RB or [ / ] for tabs; B or Esc to close; K or the badge for skills.
 
-**Why it outranks the runner-up [Opinion].**
+**Why this bundle outranks the runner-up as the route to regress against [Opinion].**
 - It follows one complete route, as AFTER_ART section 3 asks, and touches six of the seven areas, all but economy.
 - Each part answers a failure reproduced in browser 0.6.
 - No part changes a save field, a balance number or a protected asset, so every part has its own switch.
 - It needs no new art before family visual acceptance; the runner-up needs marker art and sound.
 - Defeat already returns Simm safely with the bag intact, so the runner-up's failures cost time; the experiment's failures stop the trip.
 
-**Runner-up: "Ohutu tagasitulek"** (ranks 5, 7 and 9). Next if the experiment passes but defeats or crystal loss still end the trip.
+**Runner-up: "Ohutu tagasitulek"** (ranks 5, 7 and 9). Next if the route passes but defeats or crystal loss still end the trip. Expiry stays a release concern regardless.
 
 **Measures, same trip before and after.** Different new players per build, as in every earlier test; the same child cannot test both [Untested: availability of players].
 - Volunteered adult directions, split from answered questions.
@@ -218,7 +232,7 @@ Pass [Opinion]: at least 4 of 5 new players complete every step with no voluntee
 
 **Browser 0.6** is the source of every [Browser] line, through earlier memos.
 
-**PC, from Codex, unverified by Fable.** Journal counts and the dialog refusal already exist on PC; the first point arrives at the pickaxe and K opens skills; PC defeat keeps the same day; the meteor rock prompt competes with Nups; the gate wolf follows into camp; the tent walk reached rest and a night counted after defeat; the native night has two prototype zombies; unique rewards are checked before commit but ground stacks still expire.
+**PC, from Codex, unverified by Fable.** Journal counts and the dialog refusal already exist on PC; the first point arrives at the pickaxe and K opens skills; PC defeat keeps the same day; the meteor rock prompt competes with Nups; the gate wolf follows into camp; the tent walk reached rest and a night counted after defeat; the native night has two prototype zombies; unique rewards are checked before commit but ground stacks still expire; the PC craft footer shows a full-bag refusal while the row still says ready; PC spends bag stock before chest stock; the PC mine is northwest.
 
 **Untested human assumptions.** That a child reads Estonian journal lines and toasts; opens the journal when the tracker shows a count; notices a colour change or a ring; remembers landmark names after a break; and that five families per build can be found. No row's pass threshold has been tried with a child.
 

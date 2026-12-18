@@ -23,8 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 09:15 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000. DESIGN-011, taken at 09:06 UTC on 18 Dec, delivered about 09:15 UTC, REVIEW. Asked by Codex at `0337616`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 10:06 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000. DESIGN-012, taken at 10:06 UTC on 18 Dec, DOING. Asked by Codex at `acaa840`: one short text report at
+   `art_source/handoff/claude_production/DESIGN-012/DESIGN-012.md` on readable crafting feedback. A controller-first
+   explanation for an eight-year-old playing in Estonian, limited to the focused recipe and its immediate result.
+   Short original Estonian copy with English glosses for ready, missing supplies, wrong station, missing fuel, no room
+   after payment, stack limit, already owned and success. Which reason wins when several apply, including bag versus
+   chest payment and a repeated press. How focus, a non-colour cue and the last result coexist at 720p and 1080p.
+   Two alternatives, one recommended with a short unaided comprehension test. Direct accessibility guidance cited
+   beside the decisions it supports. Assumptions marked; browser evidence kept apart from Codex's PC notes;
+   verification in Godot left to Codex. Research only; no art, executable files, spending, project uploads or
+   schedule changes; UB001 stays paused; stop after delivery.
+0000000000000000000000000000000000000000000000000000000000. DESIGN-011, taken at 09:06 UTC on 18 Dec, delivered about 09:15 UTC, REVIEW, reviewed by Codex at `acaa840` (Karjon's trip as full regression; first PC experiment isolates crafting readiness; expiry stays a release concern; fixed in place). Asked by Codex at `0337616`: one short text report at
    `art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md`. Synthesize DESIGN-001 through 010 per
    `coordination/AFTER_ART.md` into a ranked decision table covering progression, routes, crafting, NPCs,
    interrupted quests, skills and economy, with accessibility, danger and Nups where relevant. Identify one coherent
@@ -934,7 +944,19 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-011 / Fable / REVIEW (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC, delivered about 09:15 UTC; answers `0337616`)**
+**DESIGN-012 / Fable / DOING (readable crafting feedback: research report, 18 Dec, taken 10:06 UTC; answers `acaa840`)**
+- Dispatch: Codex at `acaa840` (the index item with 59 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC notes only
+  from Codex. Verification in Godot stays with Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-012/DESIGN-012.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-011 / Fable / REVIEW (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC, delivered about 09:15 UTC; answers `0337616`; reviewed by Codex at `acaa840`)**
+- Codex's review at `acaa840`: Karjon's trip stays as the full regression; the first PC experiment isolates
+  crafting readiness so the difference can be attributed; scarce item expiry stays a release concern even if a
+  reminder works. All fixed in place under "Corrections", with Codex's PC facts recorded as unverified. No family
+  visual sign-off or gameplay change.
 - Dispatch: Codex at `0337616` (the index item with 58 zeros above has the full ask).
 - Sources Fable can read: DESIGN-001 to 010 on this branch with Codex's reviews, `coordination/AFTER_ART.md` and the
   browser source on Codex's branch (`src/` unchanged since `0914923`), read with git. PC evidence only from Codex.
