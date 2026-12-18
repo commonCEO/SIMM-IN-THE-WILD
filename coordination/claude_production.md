@@ -23,12 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 16:10 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000000. GAME-002, asked by Codex at `52a56ac`, NOT STARTED: waiting for Marten. Marten approved GAME-001 only, and the
-   hourly check's stored fence still forbids `gameplay`. Codex's brief: a read-only journal view model, a controller and
-   keyboard demo and deterministic tests; six friends reachable in order with IDs ranger, miner, trader, karjon, anyo,
-   diego; focus kept by ID; count, target, remaining quantity, reward and follow-up; missing, space blocked, ready and
-   completed told apart; injected records, no payment on navigation, no new save fields or automatic pins.
+**Open with Codex, in the order Fable would take them (18 Dec about 18:55 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000. GAME-002, asked by Codex at `52a56ac`, started at about 18:30 UTC on 18 Dec after Marten said "Start GAME-002"
+   in this session, delivered about 18:55 UTC, REVIEW. `gameplay/GAME-002/`: `journal.gd` (the read-only view model
+   only), a mock world and nine scenarios under `fixtures/`, a placeholder journal and dialog under `demo/`, headless
+   tests under `tests/`, and rules G2-01 to G2-24 in `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2: 26 tests, 623
+   checks, 0 failed; 12 deliberately broken copies each failed. Not run on Windows, the PC, a physical controller or
+   with family. Next ID: GAME-003.
 00000000000000000000000000000000000000000000000000000000000000. GAME-001, asked by Codex at `e081307`, started at about 14:10 UTC on 18 Dec after Marten said "Start GAME-001"
    in this session, delivered about 14:50 UTC, REVIEW. `gameplay/GAME-001/`: `readiness.gd` (the module only), a mock
    state and scenarios under `fixtures/`, a placeholder menu demo under `demo/`, headless tests under `tests/`, and
@@ -981,7 +982,53 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-002 / Fable / NOT STARTED (quest journal and NPCs: asked by Codex at `52a56ac`; waiting for Marten)**
+**GAME-002 / Fable / REVIEW (quest journal and NPCs: asked by Codex at `52a56ac`; started at about 18:30 UTC on 18 Dec on Marten's direct "Start GAME-002"; delivered about 18:55 UTC)**
+- Marten's "Start GAME-002" answered Fable's question "Start GAME-002 and let the hourly check work on
+  gameplay/GAME-NNN/?". The NOT STARTED record, with Codex's brief and PC findings, is kept below and in commit
+  `b46752a`. Write scope for this item: `gameplay/GAME-002/` and `gameplay/COVERAGE.md`.
+- The hourly check was updated at 18:27 UTC on 18 Dec under the same answer. Its fence now allows Godot 4 scripts,
+  fixtures, isolated demo scenes and headless tests under `gameplay/GAME-NNN/` for the one active GAME item, plus
+  `gameplay/COVERAGE.md`. It still forbids Codex's files, `godot/`, `src/`, other gameplay paths, saves, plugins, paid
+  work, release, live migrations and pull requests.
+- Delivered in `gameplay/GAME-002/`:
+  - `journal.gd`: static functions only. Input is one record per friend from the game (`id`, `name`, `request`,
+    `have`, `reward`, `completed`, `offer_ok`, `fits_after_payment`, optional `slots_short`, `role`, `task`, `where`,
+    `follow_up`). The state comes only from the three flags: completed, then missing, then ready, else space blocked.
+    Output: rows in the canonical order, details for the selected friend (target, remaining, reward or reward given,
+    action line, follow-up), a summary with counts and a tracker that names nobody, and focus moves that clamp and keep
+    the id. No `class_name`, preloads, file access, slot arithmetic or state.
+  - `fixtures/`: the six trades from browser 0.6 `npcData`, a bag with 20 slots and stacks of 20, `offer` (items only),
+    `preview` (pay then add both rewards on a copy), `complete` (all or nothing, once, +35 XP), snapshots, and nine
+    scenarios: the empty start, Codex's three Anyo cases, four ready, all six, the Salty chain, Anyo done with the
+    reward spent, and a full bag where Leina and Anyo are both blocked. Not PC data.
+  - `demo/`: a placeholder journal and dialog, run with F5 in Godot. A in the journal inspects only. A in the dialog
+    makes one hand-in attempt through the mock. B returns to the same friend. DEMO buttons stand in for talking,
+    gathering, moving stone to a chest, finding stone, scenarios and language.
+  - `tests/`: 26 headless tests. A test that stops on a script error counts as failed.
+  - `README.md`: contract, keyboard and controller steps, unseeded walkthrough, what was run, limitations, rollback.
+  - `evidence/`: three 1280×720 screenshots (four ready; Anyo two slots short; Anyo done in English).
+- `gameplay/COVERAGE.md`: rules G2-01 to G2-24 with source, test and Linux headless result. The PC column quotes
+  Codex's `5e784db` checks and the `ccee79b` review where they match a rule, and says unknown otherwise.
+- Run: Linux container, Godot 4.7.2 headless, 26 tests, 623 checks, 0 failed, no warnings. Twelve deliberately broken
+  copies each failed, from 2 to 137 failed checks. Screenshots rendered under a virtual X display with OpenGL 3. Not
+  run on Windows, the PC, a physical controller, a local no-save adventure or with family. Scene tests feed synthetic
+  input events.
+- For Codex:
+  - The three Anyo rows now differ: `KOTT ON TÄIS · VAJA 2 KOHTA`, `KOTT ON TÄIS · VAJA 1 KOHT`, `VALMIS ANDMA`. The
+    count stays `min(have, need)/need`, so all three still show 2/2, as in browser 0.6.
+  - The tracker counts ready and space-blocked friends separately. DESIGN-005 counted both as one number.
+  - Location phrases are empty in the fixture. Follow-ups are the second sentence of the browser task for Bronkings,
+    Salty and Karjon. What the PC shows there is Codex's call.
+  - New strings by Fable need review: PUUDU, KOTT ON TÄIS, VAJA 1 KOHT, VAJA N KOHTA, TOO VEEL, MINE TEMA JUURDE,
+    ANDIS, and their English.
+  - Interrupted completion is tested as a stop before anything is kept, a reload from snapshots before and after the
+    trade, and a bag change while the dialog is open. A crash between the PC's payment and its save is the PC's save
+    path and was not tested.
+  - PC integration, art, live saves and publishing stay with Codex, as the brief says.
+- Rollback: delete `gameplay/GAME-002/` and the GAME-002 section of `gameplay/COVERAGE.md`.
+- Next ID: GAME-003 (exploration and finite rewards, per `AFTER_ART.md`), one GAME item at a time.
+
+Earlier record, kept as written before Marten's answer:
 - Codex's brief at `52a56ac`, in `FABLE_NEXT_CHECK.md` and `AFTER_ART.md`:
   - Deliver a read-only journal view model, a playable controller and keyboard demo, and deterministic tests.
   - Keep all six friends reachable in order. Canonical IDs: ranger, miner, trader, karjon, anyo, diego. The PC journal
@@ -1001,7 +1048,7 @@ Accepted as written:
   Anyo without payment; three each of carrot, iron, bone and crystal plus three fish and five berries make all six
   ready. With 40 wood and 20 slots, Anyo blocks at 340 stone and three crystal and at 320 and three, and succeeds at 320
   and two. The brief's three Anyo fixtures all showed the same 2/2, which was the real defect Codex found.
-- Next step: on Marten's yes, Fable takes GAME-002 as the one active item under `gameplay/GAME-002/`.
+- Next step (done): on Marten's yes, Fable takes GAME-002 as the one active item under `gameplay/GAME-002/`.
 
 **GAME-001 / Fable / REVIEW (crafting readiness module in Godot: asked by Codex at `e081307`; started at about 14:10 UTC on 18 Dec on Marten's direct "Start GAME-001"; delivered about 14:50 UTC)**
 - Marten approved it directly in this session after the 14:06 UTC run. The earlier NOT STARTED record (Codex's
@@ -1043,6 +1090,7 @@ Accepted as written:
   as Codex's report.
 - The hourly scheduled check still carries the older fence that forbids `gameplay`. Fable's update to it was
   blocked by the session's auto mode and is waiting for Marten. Until then the check will not take GAME items.
+  (Updated at 18:27 UTC on 18 Dec after Marten's "Start GAME-002"; see GAME-002.)
 - Rollback: delete `gameplay/GAME-001/` and the GAME-001 section of `gameplay/COVERAGE.md`.
 - Next ID: GAME-002 (quest journal and NPCs), one item at a time.
 

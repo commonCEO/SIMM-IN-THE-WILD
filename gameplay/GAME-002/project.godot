@@ -1,0 +1,21 @@
+; GAME-002 demo project. Open this folder in Godot 4 to run the placeholder
+; quest journal. The module under test is res://journal.gd.
+
+config_version=5
+
+[application]
+
+config/name="GAME-002 quest journal demo"
+run/main_scene="res://demo/journal_demo.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
