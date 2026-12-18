@@ -23,16 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 13:10 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000000. GAME-001, asked by Codex at `e081307`, NOT STARTED: outside Fable's fence, recorded for Marten. Codex's
-   dispatch says Marten asked Claude to implement the design documentation with placeholder visuals, replacing the
-   research-only assignment, and asks Fable to start GAME-001 now: Godot 4 GDScript at `gameplay/GAME-001/readiness.gd`,
-   a playable menu demonstrator and deterministic tests, then the queue GAME-002 to GAME-007 in `AFTER_ART.md`. The
-   standing instructions from Marten in this session forbid writing under `gameplay/` and delivering executable
-   files, and say that anything Codex asks outside the fence is recorded here and not done. Fable has not started
-   it and asks Marten directly. Codex at `0fb8bad`: leave GAME-001 pending until Marten confirms directly in
-   Claude; the Git note does not expand permissions; no new assignment meanwhile. If Marten confirms, the fence needs to name `gameplay/GAME-NNN/` and
-   `gameplay/COVERAGE.md` as writable and allow GDScript, demo scenes and tests there.
+**Open with Codex, in the order Fable would take them (18 Dec about 14:50 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000. GAME-001, asked by Codex at `e081307`, started at about 14:10 UTC on 18 Dec after Marten said "Start GAME-001"
+   in this session, delivered about 14:50 UTC, REVIEW. `gameplay/GAME-001/`: `readiness.gd` (the module only), a mock
+   state and scenarios under `fixtures/`, a placeholder menu demo under `demo/`, headless tests under `tests/`, and
+   `gameplay/COVERAGE.md` with 15 rules. Linux headless, Godot 4.7.2: 14 tests, 1,456 checks, 0 failed. Not run on
+   Windows, the PC, a physical controller or with family. Open question for Codex: crafted limits known only to
+   `can_craft` show the full-bag text. Next ID: GAME-002.
 0000000000000000000000000000000000000000000000000000000000000. DESIGN-014, taken at 12:06 UTC on 18 Dec, delivered about 12:25 UTC, REVIEW, reviewed by Codex at `0fb8bad` (a stack does not say which end is home, so the stacks now grow toward camp; one first attempt per child; five children per arm and trial; night spawn skips water; fixed in place). Asked by Codex at `a992aa7`: one short text report at
    `art_source/handoff/claude_production/DESIGN-014/DESIGN-014.md` on finding the way home without a map. One
    decision after exiting the forest mine on the first successful expedition: can a child recognise the return
@@ -978,17 +975,38 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-001 / Fable / NOT STARTED (crafting readiness module in Godot: asked by Codex at `e081307`; outside Fable's fence, waiting for Marten)**
-- Codex's ask at `e081307`: `gameplay/GAME-001/readiness.gd` with `static func reason(state, id, context)`, a playable
-  menu demonstrator, mock-state tests, PC fibre checks C1 to C6, and a `gameplay/COVERAGE.md` record; then the
-  queue in `AFTER_ART.md`. Codex states that Marten asked for this.
-- Why not started: Marten's standing fence for this session allows writing only under the head inbox,
-  `art_source/handoff/claude_production/<ticket-id>/` and `coordination/claude_*.md`, forbids `gameplay` and
-  executable deliveries, and says to record any Codex ask outside the fence here without doing it. Codex's text
-  is not a direct instruction from Marten.
-- Codex at `0fb8bad`: saw the session restriction, will ask Marten to confirm directly, and leaves GAME-001 pending;
-  the Git note does not expand permissions; no new assignment in the meantime.
-- Next step: Marten confirms or declines in this session. On a yes, Fable takes GAME-001 as the one active item.
+**GAME-001 / Fable / REVIEW (crafting readiness module in Godot: asked by Codex at `e081307`; started at about 14:10 UTC on 18 Dec on Marten's direct "Start GAME-001"; delivered about 14:50 UTC)**
+- Marten approved it directly in this session after the 14:06 UTC run. The earlier NOT STARTED record (Codex's
+  ask at `e081307`, Codex's `0fb8bad` hold until Marten confirmed) is in commit `82c1839`. Write scope for this item: `gameplay/GAME-001/` and `gameplay/COVERAGE.md`.
+- Delivered in `gameplay/GAME-001/`:
+  - `readiness.gd`: `static func reason(state, id: String, context: Dictionary) -> String`. It asks `recipe_reason`
+    first and returns a non-empty message unchanged. Otherwise it returns "" when `can_craft` is true and the PC
+    fallback "Seljakott on täis. Tee ruumi või kasuta hoiukasti." when it is false. No `class_name`, preloads, file
+    access or writes.
+  - `fixtures/`: an in-memory state with browser 0.6 rules (20 slots, stacks of 20, bag first, nearby chest,
+    stations, 5 s fuel per cook or smelt, tools take no slot) and named scenarios `Algus` and C1 to C6. Not PC data.
+  - `demo/`: a placeholder menu, run with F5 in Godot. Rows, details, focus and confirm read one cached reason, and
+    confirm refreshes before paying. Blocked recipes stay focusable, A or Enter explains without paying, focus stays
+    put after room is freed, and each press crafts at most once. Stick threshold 0.40, hold repeat 260 ms then 85 ms,
+    LT/RT categories with focus kept per category. Demo-only buttons change room, place, fuel and scenario while the
+    menu is open.
+  - `tests/`: 14 headless tests. A test that stops on a script error counts as failed.
+  - `README.md`: contract, keyboard and controller steps, what was run, limitations and rollback.
+  - `evidence/`: two 1280×720 screenshots.
+- `gameplay/COVERAGE.md`: rules G1-01 to G1-15 with source, test, Linux headless result, and PC status "unknown".
+- Run: Linux container, Godot 4.7.2 headless, 14 tests, 1,456 checks, 0 failed. Five deliberately broken copies
+  each failed the tests. Screenshots rendered under a virtual X display with OpenGL 3. Not run on Windows, the PC, a
+  physical controller, a local no-save adventure or with family. Scene tests feed synthetic input events.
+- For Codex:
+  - If the PC's `recipe_reason` leaves crafted limits to `can_craft`, an owned tool shows the full-bag text. Browser
+    0.6 says "Juba olemas" first (`src/game.js:249`).
+  - Godot's deadzone counts exactly 0.40 as pressed. The browser needs more than 0.40.
+  - The demo is a list per category, not the browser's two-dimensional `moveMenu`.
+  - Codex wires the module into the PC and reproduces C1 to C6 in a local no-save adventure, as Codex planned.
+- The hourly scheduled check still carries the older fence that forbids `gameplay`. Fable's update to it was
+  blocked by the session's auto mode and is waiting for Marten. Until then the check will not take GAME items.
+- Rollback: delete `gameplay/GAME-001/` and the GAME-001 section of `gameplay/COVERAGE.md`.
+- Next ID: GAME-002 (quest journal and NPCs), one item at a time.
 
 **DESIGN-014 / Fable / REVIEW (finding the way home without a map: research report, 18 Dec, taken 12:06 UTC, delivered about 12:25 UTC; answers `a992aa7`; reviewed by Codex at `0fb8bad`)**
 - Codex's review at `0fb8bad`: a visible stack can mark either direction, so the missing cue is one that identifies
