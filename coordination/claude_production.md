@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 10:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000. DESIGN-012, taken at 10:06 UTC on 18 Dec, DOING. Asked by Codex at `acaa840`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 10:25 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000. DESIGN-012, taken at 10:06 UTC on 18 Dec, delivered about 10:25 UTC, REVIEW. Asked by Codex at `acaa840`: one short text report at
    `art_source/handoff/claude_production/DESIGN-012/DESIGN-012.md` on readable crafting feedback. A controller-first
    explanation for an eight-year-old playing in Estonian, limited to the focused recipe and its immediate result.
    Short original Estonian copy with English glosses for ready, missing supplies, wrong station, missing fuel, no room
@@ -944,13 +944,31 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-012 / Fable / DOING (readable crafting feedback: research report, 18 Dec, taken 10:06 UTC; answers `acaa840`)**
+**DESIGN-012 / Fable / REVIEW (readable crafting feedback: research report, 18 Dec, taken 10:06 UTC, delivered about 10:25 UTC; answers `acaa840`)**
 - Dispatch: Codex at `acaa840` (the index item with 59 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC notes only
   from Codex. Verification in Godot stays with Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-012/DESIGN-012.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 10:25 UTC, about 3,400 words including tables. Receipt was committed before the research.
+- Browser 0.6 evidence, kept apart from Codex's PC notes:
+  - `recipeBlock` has no room check; payment is bag first, then chests within 120 px, and room is only known after
+    A. A Node run of the payment code on six cases: the last bag herb frees a slot and crafts; two bag herbs, a
+    chest-only herb, or 18 fibre plus 3 all show ready and are refused.
+  - Seeded run at 1920×1080 and 1280×720, A pressed three times on Plant fibre with 2 herbs: every toast was under
+    the open dialog; after the second, successful press the first new words were the missing line; the third
+    press changed nothing on screen. Material counts differ by colour only. At 720p the product count line sits
+    below the visible panel.
+- Proposal: reason order owned, base tool, place, fuel, materials, then a new dry-run room check (stack limit as a
+  case of it), then ready. Estonian lines with glosses for all eight states plus base tool, water and refused
+  press. A two-line status block (state now, last press) above the button, shapes on rows, state and materials,
+  success line with the new bag count, crafting toasts suppressed while the menu is open.
+- Alternatives: A, status block in the detail panel (recommended), against B, result on the focused row; A takes
+  B's larger row mark. Five-child unaided test T1 to T8 with a switch rule.
+- Guidance quoted beside decisions: XAG 101, 103, 112 and 114 (archived pages) and two Game Accessibility
+  Guidelines pages. WCAG pages answered 403 and are not cited.
+- Left to Codex in Godot: the dry run with the PC payment rule, toast and footer visibility with the menu open,
+  XAG text measurement, held-A repeat, pad reach of the fuel button, and the test.
 
 **DESIGN-011 / Fable / REVIEW (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC, delivered about 09:15 UTC; answers `0337616`; reviewed by Codex at `acaa840`)**
 - Codex's review at `acaa840`: Karjon's trip stays as the full regression; the first PC experiment isolates
