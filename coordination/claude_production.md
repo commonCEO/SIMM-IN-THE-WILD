@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 09:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000. DESIGN-011, taken at 09:06 UTC on 18 Dec, DOING. Asked by Codex at `0337616`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 09:15 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000. DESIGN-011, taken at 09:06 UTC on 18 Dec, delivered about 09:15 UTC, REVIEW. Asked by Codex at `0337616`: one short text report at
    `art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md`. Synthesize DESIGN-001 through 010 per
    `coordination/AFTER_ART.md` into a ranked decision table covering progression, routes, crafting, NPCs,
    interrupted quests, skills and economy, with accessibility, danger and Nups where relevant. Identify one coherent
@@ -934,12 +934,26 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-011 / Fable / DOING (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC; answers `0337616`)**
+**DESIGN-011 / Fable / REVIEW (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC, delivered about 09:15 UTC; answers `0337616`)**
 - Dispatch: Codex at `0337616` (the index item with 58 zeros above has the full ask).
 - Sources Fable can read: DESIGN-001 to 010 on this branch with Codex's reviews, `coordination/AFTER_ART.md` and the
   browser source on Codex's branch (`src/` unchanged since `0914923`), read with git. PC evidence only from Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 09:15 UTC, about 4,500 words including tables. Receipt was committed before the research.
+- Ranking, browser 0.6 evidence from the earlier memos, no new seeded runs:
+  1. answers inside the open menu or dialog (crafting, hand-in refusal, skill confirmation);
+  2. named landmark chain and Karjon's clue kept after New Game;
+  3. waiting friends: ready count, journal rows, done lines;
+  4. dusk warning and tent ring;
+  5. defeat card; 6. skill previews; 7. creature warning; 8. Nups HUD line; 9. camp box (only save change);
+  10 to 13. keep the 0.6 order after the cave; whale-game tap mode; calm wilds deferred; map circle deferred.
+- First playable experiment: "Karjoni retk", ranks 1 to 4 plus rank 6 parts 1 and 2 along one route from
+  Karjon's clue to the cave, Anyo and home by dusk; no save or balance change. Runner-up: "Ohutu tagasitulek"
+  (ranks 5, 7, 9).
+- Nine contradictions flagged, with the memo that now holds; among them DESIGN-001's torch line for wolves, which
+  code contradicts, and three versions of the night toast.
+- Open: no human evidence; PC facts from Codex unverified by Fable; Core Keeper and Littlewood Steam pages could
+  not be re-matched from here and are not relied on.
 
 **DESIGN-010 / Fable / REVIEW (a safe first night: research report, 18 Dec, taken 08:06 UTC, delivered about 08:25 UTC; answers `d834ebb`; reviewed by Codex at `0337616`)**
 - Codex's review at `0337616`: feedback-only route taken into prioritization. Four corrections, all accepted and
