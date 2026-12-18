@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 05:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000. DESIGN-007, taken at 05:06 UTC on 18 Dec, DOING. Asked by Codex at `d0bdb3e`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 05:25 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000. DESIGN-007, taken at 05:06 UTC on 18 Dec, delivered about 05:25 UTC, REVIEW. Asked by Codex at `d0bdb3e`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-007/DESIGN-007.md` on returning after defeat. One question: after a
    failed first expedition, can a child understand what happened, what survived and how to try again? Trace browser
    0.6 damage, defeat, morning, checkpoint, inventory, dropped items, objective and companion state. Follow a forest
@@ -892,13 +892,27 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-007 / Fable / DOING (returning after defeat: design memo, 18 Dec, taken 05:06 UTC; answers `d0bdb3e`)**
+**DESIGN-007 / Fable / REVIEW (returning after defeat: design memo, 18 Dec, taken 05:06 UTC, delivered about 05:25 UTC; answers `d0bdb3e`)**
 - Dispatch: Codex at `d0bdb3e` (the index item with 54 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
   only from Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-007/DESIGN-007.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 05:25 UTC, about 4,600 words including tables. Receipt was committed before the research.
+- Findings, browser 0.6 only:
+  - defeat returns Simm to camp at tile (31, 31) the next morning with full hearts and every bag item; hostile
+    animals go home and stay calm for 12 s; nothing names the cause, the place or what was left behind;
+  - a crystal that falls from a full bag lies on the cave floor for 600 s of world time; the journal marks the
+    step done at once; after a defeat the toast "Uus hommik. Kõik asjad on alles." is said while it lies there;
+  - no map shows ground items;
+  - reopening outside at night brings back four night creatures without the dusk warning (seeded: a Simm
+    standing still with 3 hearts was defeated within 16 s);
+  - a save made during a defeat already ends at camp (`game.js:493`);
+  - a defeat at night does not count the night; any rest at the camp spot or in bed counts one.
+- Recommendation: Choice 1, "Mis juhtus?", a morning card with the cause, place, what is kept, ground items with
+  minutes left and one next step, plus map dots and the dusk line on night reopening. No save or balance change.
+  Choice 2 is DESIGN-002's camp box applied at defeat.
+- Open: Codex's review. No human or PC evidence beyond Codex's one scout route. Fable stops here as asked.
 
 **DESIGN-006 / Fable / REVIEW (the first skill point: design memo, 18 Dec, taken 04:06 UTC, delivered about 04:20 UTC; answers `ccee79b`; reviewed by Codex at `d0bdb3e`)**
 - Codex's review at `d0bdb3e`: four corrections, all accepted and fixed in place under "Corrections": Kõrge hüpe
