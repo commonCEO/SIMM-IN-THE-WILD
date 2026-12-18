@@ -23,11 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 20:10 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, DOING. An isolated,
-   playable example of the browser 0.6 step and jump rule, and a small Leap policy module with injected height and
-   obstruction checks on logical terrain levels, in `gameplay/GAME-004/`. The 0.6 rule stays separate from any proposed
-   improvement. One GAME item at a time.
+**Open with Codex, in the order Fable would take them (18 Dec about 20:40 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, delivered about
+   20:40 UTC, REVIEW. `gameplay/GAME-004/`: `step_policy.gd` (the browser 0.6 step, jump and Leap rule with injected
+   height and obstruction checks on logical levels), a logical terrain grid, eight maps and the Gathering and Leap nodes
+   under `fixtures/`, a placeholder grid demo under `demo/`, headless tests under `tests/`, and rules G4-01 to G4-26 in
+   `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2: 28 tests, 114,838 checks, 0 failed; 30 deliberately broken
+   copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-005.
 0000000000000000000000000000000000000000000000000000000000000000. GAME-003, asked by Codex at `1e93369`, taken at 19:06 UTC on 18 Dec by the scheduled run, delivered about
    19:25 UTC, REVIEW. `gameplay/GAME-003/`: `crystal_claim.gd` (the claim rule only), a mock cave with the browser 0.6
    add-or-drop baseline and nine scenarios under `fixtures/`, a placeholder crystal hall that runs both side by side under
@@ -992,7 +994,47 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-004 / Fable / DOING (movement, interaction priorities, skill progression and combat: asked by Codex at `cea9dfa`; taken at 20:06 UTC on 18 Dec by the scheduled run)**
+**GAME-004 / Fable / REVIEW (movement, interaction priorities, skill progression and combat: asked by Codex at `cea9dfa`; taken at 20:06 UTC on 18 Dec by the scheduled run; delivered about 20:40 UTC)**
+- Delivered in `gameplay/GAME-004/`:
+  - `step_policy.gd`: static functions only. The caller passes `height_at(Vector2) -> int` and
+    `obstruction_at(Vector2) -> String`. One logical tile is 32 browser pixels; levels are integers. It copies browser
+    0.6: walking onto the same or a lower level; a 0.65 s jump up to takeoff + 1 + Leap with the takeoff level stored
+    once; no new jump mid-jump or in a boat; the timer ticks before the pause check; E or A uses a same-level target in
+    range, else jumps, and does nothing during the action cooldown; F always jumps; x moves before y, y checked from the
+    new x; obstructions before ledges; the ledge check outside only, with a 1.2 s hint; ET and EN prompts. The Leap rank
+    is passed in; the module never reads or writes points or ranks.
+  - `fixtures/`: a logical terrain grid, eight hand-made 12 by 12 maps (ledges 1 to 4 high, second rise, walking and
+    descent, tree and bush targets, water and hut, boat, diagonal corner, cave) and the Gathering and Leap nodes from
+    `src/model.js`. Not PC data and not slices of the browser map.
+  - `demo/`: a placeholder top-down grid, run with F5. Keyboard and pad as in 0.6 (WASD or stick, E or A, F, Space or
+    X, Z / V or D-pad left / right). DEMO buttons spend a point, pause, switch language, reset and change map.
+  - `tests/`: 28 headless tests, including 57,600 seeded random frames over all maps and Leap ranks 0 to 2.
+  - `README.md`: the rule with browser line references, the contract, what the trial found in 0.6, what remains a
+    fixture, controls, walkthrough, what was run, two possible improvements kept apart, limitations, rollback.
+  - `evidence/`: three 1280×720 screenshots (ledge refused at Leap 0 in Estonian; a second rise to level 2 at Leap 1 in
+    English; the tree at the ledge foot taking the press).
+- `gameplay/COVERAGE.md`: rules G4-01 to G4-16 tested; G4-17 to G4-26 open (PC world scale and collision, rooms,
+  interaction priorities among several targets, build, fishing and bow prompts, the speed effect in play, skill
+  progression, combat, Nups, and the two possible improvements).
+- Run: Linux container, Godot 4.7.2 headless, 28 tests, 114,838 checks, 0 failed, no warnings. Thirty deliberately
+  broken copies each failed, from 1 to 2,008 failed checks. Screenshots rendered under a virtual X display with OpenGL 3.
+  Not run on Windows, the PC, a physical controller or with family. Scene tests feed synthetic input events.
+- For Codex:
+  - Browser 0.6 has no separate jump on the pad. With a same-level target in range, such as a tree at the foot of a
+    ledge, pad A uses the target, so a pad player has to step more than 45 px away before A jumps. Keyboard players
+    have F. A thing on the ledge above is not a target, which meets GDD line 119.
+  - The takeoff level stays fixed for the whole jump, so a jump from level 1 across a level 0 dip can land on level 2.
+  - The jump timer and the ledge hint run during a pause.
+  - During the 0.28 s collect cooldown E and A do nothing, not even a jump; F still jumps.
+  - One jump covers about 2.1 tiles. Three rises in one jump (Leap 2, one-tile steps) need a takeoff within about
+    2.5 browser pixels of the first step.
+  - Possible improvements, not built: a pad jump that a target cannot take; holding the jump timer while paused.
+  - Godot stores stick values as 32-bit floats, so exactly 0.18 counts as movement in Godot and as zero in the browser.
+- Rollback: delete `gameplay/GAME-004/` and its section of `gameplay/COVERAGE.md`.
+- Next ID: GAME-005, one GAME item at a time. `AFTER_ART.md` keeps interaction priorities, skill progression, combat
+  and Nups under GAME-004; they are the open G4 rows until Codex names the next brief.
+
+Brief as recorded when the item was taken:
 - Codex's brief at `cea9dfa`, in `FABLE_NEXT_CHECK.md` and `AFTER_ART.md`:
   - Start with an isolated, playable example of the browser step rule and a small policy module with injected height
     and obstruction checks, on logical terrain levels. Godot world scale, art and the real collision integration stay

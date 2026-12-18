@@ -90,3 +90,38 @@ PC column sources: Codex's review at `cea9dfa` of a Windows PC implementation of
 | G3-21 | Mine return landmarks from DESIGN-014, built | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
 | G3-22 | Biome routes | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
 | G3-23 | Dungeon gaps | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
+
+## GAME-004: browser 0.6 step, jump and Leap rule
+
+Module: `gameplay/GAME-004/step_policy.gd`. Tests: `gameplay/GAME-004/tests/run_tests.gd`. Spec: Codex's brief at `cea9dfa` (`FABLE_NEXT_CHECK.md`, `AFTER_ART.md`) and browser 0.6 `src/game.js` and `src/model.js`. GDD means `docs/GAME-DESIGN-DOCUMENT.md` on Codex's branch: line 119 says A/E uses the nearest suitable target, jumps when there is none, F jumps on its own, and an object behind a ledge must not take a press meant for a jump.
+
+PC column source: Codex's brief at `cea9dfa`, which says no movement consumer of Leap showed up in the PC study and that one point on Gathering and two on Leap could be spent on PC. Fable has not seen the PC.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G4-01 | Walking steps onto the same level or any lower level, never up | `src/model.js:124` | `test_allowance_table`, `test_walking_and_descent`, `test_random_invariants` | pass | unknown |
+| G4-02 | A jump lands on any level up to takeoff + 1 + Leap rank. Ranks 0, 1 and 2; the exact bound is allowed, one over is refused | `src/model.js:124`; Codex `cea9dfa` | `test_allowance_table`, `test_ranks_on_ledges` | pass | Codex `cea9dfa`: no movement consumer of Leap showed up in the PC study |
+| G4-03 | The takeoff level is stored once. A second rise in the same jump is allowed while it stays within the bound | `src/game.js:61`, `src/model.js:124` | `test_second_rise_in_one_jump`, `test_origin_fixed_at_takeoff` | pass | unknown |
+| G4-04 | A jump lasts 0.65 s. No new jump while one runs, none in a boat | `src/game.js:61` | `test_expiry`, `test_no_new_jump_mid_jump`, `test_boat` | pass | unknown |
+| G4-05 | The jump timer ticks before the pause check, so it also runs while paused | `src/model.js:151`, `src/game.js:492-493` | `test_pause_keeps_timer_running`, `test_expiry` | pass | unknown |
+| G4-06 | E or pad A: nothing during the action cooldown; a target in range wins; with no target it jumps. F always jumps | `src/game.js:382`, `:532`; GDD 119 | `test_target_precedence`, `test_action_cooldown`, `test_no_new_jump_mid_jump` | pass | unknown |
+| G4-07 | Outside, a target counts only in range and on the body's own level, so a thing on a ledge above or below does not take the jump press | `src/game.js:363`; GDD 119 | `test_target_precedence`, `test_target_range_and_levels` | pass | unknown |
+| G4-08 | A held key does not repeat; pad A counts only on a fresh press; keyboard and pad buttons are separate | `src/game.js:528`, `:547`, `:566` | `test_scene_fresh_press_versus_hold` | pass (synthetic events) | unknown |
+| G4-09 | Obstructions are checked before the ledge: water, prefabs, solid buildings and the map edge block; trees and rocks do not; in a cave only its walls block | `src/game.js:457-462`, `:499` | `test_obstacles_water_edges`, `test_cave_ignores_levels` | pass | unknown |
+| G4-10 | A boat moves on sea water only at 85 px/s, always has a target (go ashore) and never jumps | `src/game.js:61`, `:362`, `:461`, `:498` | `test_boat` | pass | unknown |
+| G4-11 | Diagonal input is shortened to length 1. The x axis moves first and y is checked from the new x | `src/game.js:497-499` | `test_diagonal_axis_order`, `test_input_vector_and_speed` | pass | unknown |
+| G4-12 | Keys and the left stick add up; each stick axis at 0.18 or less counts as 0 | `src/game.js:495`, `:574-575` | `test_input_vector_and_speed`, `test_scene_pad_path` | pass; exactly 0.18 differs in float32, see the README | unknown |
+| G4-13 | Outside, the view turn rotates the input in four steps; no turn in a cave | `src/game.js:60`, `:497`; GDD 257 | `test_camera_rotation` | pass | unknown |
+| G4-14 | The ledge check runs outside only. A refused ledge starts a 1.2 s hint. ET and EN prompts: jump, ledge, target | `src/game.js:481-482`, `:499`; `src/i18n.js:217-218` | `test_ledge_hint_timing`, `test_prompts_et_en` | pass | unknown |
+| G4-15 | Walking, jumping and targets spend no points and keep ranks, points, level and XP. Leap has max 2 and needs Gathering | Codex `cea9dfa`; `src/model.js:73`, `:80-81` | `test_no_point_spending` | pass | Codex `cea9dfa`: on PC one point could go to Gathering and two to Leap |
+| G4-16 | Keyboard and pad paths through the demo, ET and EN | Codex `cea9dfa` | `test_scene_keyboard_path`, `test_scene_pad_path` | pass (synthetic events) | unknown |
+| G4-17 | Godot world scale, collision shapes and the height of one level on PC | Codex `cea9dfa` | none | left to the PC by the brief | unknown |
+| G4-18 | Movement and targets inside rooms | `src/game.js:458`, `:361` | none | not covered in this package | unknown |
+| G4-19 | Interaction priorities among several targets: aim, tool match, target lock, stations, doors, NPCs, drops, chests | `src/game.js:354-366`; GDD 119; `AFTER_ART.md` GAME-004 | none | not covered in this package | unknown |
+| G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | none | not covered in this package | unknown |
+| G4-21 | The speed effect in play (only the ×1.5 factor is tested) | `src/game.js:498` | `test_input_vector_and_speed` | factor only | unknown |
+| G4-22 | Skill progression: XP, level-ups, all four branches and 13 skills, the skill menu | `AFTER_ART.md` GAME-004; DESIGN-006 | none | not covered in this package | unknown |
+| G4-23 | Combat: enemies, weapons, the bow, damage, defeat | `AFTER_ART.md` GAME-004; DESIGN-009 | none | not covered in this package | unknown |
+| G4-24 | Nups: following, commands, work at the nest | `AFTER_ART.md` GAME-004; DESIGN-008 | none | not covered in this package | unknown |
+| G4-25 | Possible change, not 0.6: a pad jump that a target cannot take | GAME-004 README | none | proposal, not built | unknown |
+| G4-26 | Possible change, not 0.6: hold the jump timer while paused | GAME-004 README | none | proposal, not built | unknown |
