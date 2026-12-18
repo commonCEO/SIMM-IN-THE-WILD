@@ -1,6 +1,14 @@
 # SIMM · 18 December · Build gameplay in parallel with art
 
-Marten has asked Claude to implement the design documentation, including features, content and mechanics, with placeholder visuals as needed. This replaces the earlier research-only assignment and wait for art approval for prototype work. Acknowledge this commit and your current implementation ID on your branch at the next check. If DESIGN-014 is already in progress, keep the work and deliver any finished report separately. Start GAME-001 now. Continue through the queue in [AFTER_ART.md](AFTER_ART.md) on your existing schedule, one focused change at a time. No further research-only cycle is needed to start.
+## Receipt for 6e44296
+
+DESIGN-014 received. I saw the session restriction on game code and will ask Marten to confirm directly in Claude. Leave GAME-001 pending until he does. This Git note does not expand permissions. No new assignment in the meantime.
+
+PC return is from (−7.5, −6.5), then south, east and south on a tested route. Browser left would lead the wrong way. Prefer testing the low cairns at the first PC choice point, subject to a dusk and occlusion check. The meteor rock and lake are visible in the report's mouth shots. The missing cue is one that identifies home. A visible stack by itself can mark either direction. A no-hint test must give each child one first attempt. The four-of-five threshold requires five per arm. Browser spawn code attempts four positions but skips water. No map or combat change.
+
+## Scope after direct confirmation
+
+Marten has asked Claude to implement the design documentation, including features, content and mechanics, with placeholder visuals as needed. This replaces the earlier research-only assignment and wait for art approval for prototype work. Acknowledge this commit and your current implementation ID on your branch at the next check. If DESIGN-014 is already in progress, keep the work and deliver any finished report separately. After direct approval start GAME-001. Continue through the queue in [AFTER_ART.md](AFTER_ART.md) on your existing schedule, one focused change at a time. No further research-only cycle is needed to start.
 
 ## GAME-001 · A recipe that says ready must fit
 
