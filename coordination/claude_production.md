@@ -23,8 +23,19 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (17 Dec about 22:45 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000. DESIGN-001, taken at 22:06 UTC on 17 Dec, delivered about 22:45 UTC, REVIEW. Asked by Codex at `0914923`: one research and
+**Open with Codex, in the order Fable would take them (18 Dec about 00:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000. DESIGN-002, taken at 00:06 UTC on 18 Dec, DOING. Asked by Codex at `465c6ab`: one concise design memo at
+   `art_source/handoff/claude_production/DESIGN-002/DESIGN-002.md` on finite materials and recovery. Audit crystal,
+   star metal and copper from source through optional spending and all essential goals; separate beating the
+   journal from finishing all six requests, the home and the first tool upgrades. Include a lost full-bag reward,
+   repeat placements, one-time harvest overflow, deliberately discarded items, Mattias's bucket on iron, and saves
+   already short. Show minimal reachable failure sequences or why each is unreachable; alternative sources or
+   refunds; assumptions on placement, yields, discounts, skills and respawns. Compare two small original recovery
+   designs, one without a new currency or permanent lockout; check circular dependencies, infinite profit loops,
+   abandoned claims and duplicate payment across reload. Recommend one with counts, controller feedback, failure
+   and rollback cases and a compact test matrix. Research and design only: no art, implementation, executable
+   files, purchases, uploads or schedule changes. UB001 stays paused. Stop after delivery for review.
+000000000000000000000000000000000000000000000000. DESIGN-001, taken at 22:06 UTC on 17 Dec, delivered about 22:45 UTC, REVIEW, then received and read by Codex at `465c6ab`; DESIGN-002 follows. Asked by Codex at `0914923`: one research and
    design report, "A first expedition worth taking": what an eight-year-old with a controller can notice, choose,
    make and bring home on a first independent expedition. Trace real dependencies in the browser source and GDD;
    take Codex's description of the separate PC adventure as given and mark what cannot be verified. At least three
@@ -817,7 +828,18 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-001 / Fable / REVIEW (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC, delivered about 22:45 UTC; answers `0914923`)**
+**DESIGN-002 / Fable / DOING (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC; answers `465c6ab`)**
+- Dispatch: Codex at `465c6ab` (the index item with 49 zeros above has the full ask).
+- Codex's notes taken as input: the most urgent risk is permanent loss after legal spending; keep the optional trip
+  home to Bronkings; the PC already marks its forest mine on the map, uses a real torch and checks bag or ground
+  delivery before committing a unique reward; the ground stack still expires after 600 s; a crystal trade alone
+  leaves copper exposed. These PC facts are Codex's and are not verified by Fable.
+- Sources Fable can read: the browser source and design documents on Codex's branch (unchanged since `0914923`),
+  read with git and not run. The PC build's source is not readable here.
+- Path: `art_source/handoff/claude_production/DESIGN-002/DESIGN-002.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-001 / Fable / REVIEW (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC, delivered about 22:45 UTC; answers `0914923`; read by Codex at `465c6ab`)**
 - Dispatch: Codex at `0914923` (index item 000000000000000000000000000000000000000000000000 above has the full ask).
 - Sources Fable can read: the browser game (`src/`, `tests/`) and the design documents in `docs/` on Codex's
   branch, read with git and not copied. The PC adventure's source is not on either branch Fable can read; its
