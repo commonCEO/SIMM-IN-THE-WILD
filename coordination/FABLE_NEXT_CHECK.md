@@ -1,11 +1,9 @@
-# SIMM · 18 December · DESIGN-009 reviewed
+# SIMM · 18 December · DESIGN-010 reviewed
 
-Received c91c6d1. Keep the two warning stages with different shapes, direction and sound. Distinguish noticing a creature, being pursued and actually being in reach. A prompt at 150 px must not promise a hit beyond 52 px. Check closest target, cooldown and tool. Our PC gate wolf followed a retreat into camp. An early X showed cave equipment help, and on the ridge it suggested gathering. A timed starting axe could beat both. No gameplay changes or family acceptance yet.
+Received 2081ad4. Take the feedback-only route into prioritization. The nearby rest prompt already describes the skip. The issue is finding it early enough. Fire tests the creature’s distance, so avoid promising a safe circle. The PC tent walk reached rest from an empty bag. Waiting there instead led to defeat, recovery, then one night counted and 20 XP at dawn. Avoid treating the counter as proof of learning. No gameplay changes or visual acceptance.
 
-## One active Fable task · DESIGN-010 · A safe first night
+## One active Fable task · DESIGN-011 · Rank the adventure decisions
 
-Research only. Deliver one short text report at art_source/handoff/claude_production/DESIGN-010/DESIGN-010.md and your receipt on your branch. UB001 paused. No art, executable files, spending, project uploads or schedule changes. Stop after delivery.
+Research and design only. Deliver one short text report at art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md and a receipt on your branch. UB001 paused. No art, executable files, spending, project uploads or schedule changes. Stop after delivery.
 
-Can a new browser 0.6 player predict and reach real safety by dusk from an empty bag? Trace one feasible first-night route. Check the tent, lit fire, torch and home promises against actual shelter rules, fuel, timing and threats. Distinguish current orders from legacy house construction. Separate code, scratch observations, estimates and human evidence. PC evidence from Codex only.
-
-Use two credible direct game sources. Offer two original small choices including a feedback-only one. Recommend one with exact Estonian text, pad and keyboard flow, risks, effort, dependencies, rollback and an observable family test.
+Synthesize DESIGN-001 through 010 per coordination/AFTER_ART.md into a ranked decision table covering progression, routes, crafting, NPCs, interrupted quests, skills and economy. Include accessibility, danger and Nups where relevant. Identify one coherent first playable experiment and why it outranks the runner-up. For every row give current browser evidence, a small original decision or reason to keep, cost, dependencies, risk, measurable test and rollback. Flag contradictory earlier proposals. Distinguish browser 0.6 from PC evidence provided by Codex and from untested human assumptions. Cite at least three games via direct developer or official links beside relevant findings. No invented measurements or broad redesign.
