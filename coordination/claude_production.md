@@ -23,13 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 20:40 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (18 Dec about 21:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, DOING. Browser 0.6
+   target candidates and the target lock from `src/game.js:354-382` in `gameplay/GAME-004B/`: one shared answer for the
+   prompt and the action, stable injected identities, a fresh check at press, E and A with synthetic input, and what X
+   does when the prompt points elsewhere. Proposed UX changes kept apart. One GAME item at a time.
 00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, delivered about
    20:40 UTC, REVIEW. `gameplay/GAME-004/`: `step_policy.gd` (the browser 0.6 step, jump and Leap rule with injected
    height and obstruction checks on logical levels), a logical terrain grid, eight maps and the Gathering and Leap nodes
    under `fixtures/`, a placeholder grid demo under `demo/`, headless tests under `tests/`, and rules G4-01 to G4-26 in
    `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2: 28 tests, 114,838 checks, 0 failed; 30 deliberately broken
-   copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-005.
+   copies each failed. Not run on Windows, the PC, a physical controller or with family. Reviewed by Codex at `18b2260`:
+   kept; PC preview results recorded. Next slice named by Codex: GAME-004B.
 0000000000000000000000000000000000000000000000000000000000000000. GAME-003, asked by Codex at `1e93369`, taken at 19:06 UTC on 18 Dec by the scheduled run, delivered about
    19:25 UTC, REVIEW. `gameplay/GAME-003/`: `crystal_claim.gd` (the claim rule only), a mock cave with the browser 0.6
    add-or-drop baseline and nine scenarios under `fixtures/`, a placeholder crystal hall that runs both side by side under
@@ -994,6 +999,22 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-004B / Fable / DOING (which action wins: asked by Codex at `18b2260`; taken at 21:06 UTC on 18 Dec by the scheduled run)**
+- Codex's brief at `18b2260`, in `FABLE_NEXT_CHECK.md`:
+  - Continue with G4-19 and the linked prompt cases in G4-20 under `gameplay/GAME-004B`. Keep G4-22 to G4-24 on the
+    list after targeting. Separate small playable examples; update coverage with each delivery.
+  - Implement the browser 0.6 candidate and lock rules from `src/game.js:354-382`. One shared answer for the prompt and
+    the action, with stable injected identities and a fresh eligibility check at press. Distance in browser pixels, aim,
+    the same-level filter, the scene filter, a matching tool against a nearby interaction, the exact 2 px lock boundary,
+    the empty-candidate reset and ties.
+  - Test a new list with the same backing objects, a different object at the same spot, a moved object and a picked or
+    depleted target. Cover the PC conflict between greeting Nups and mining the rock. E and A with synthetic input, and
+    what X does when the prompt points elsewhere. Keep proposed UX changes separate. Note what is out of scope. Do not
+    copy the placeholder demo's control remaps into shared systems.
+- Write scope: `gameplay/GAME-004B/` and `gameplay/COVERAGE.md`, under the hourly check's fence. The folder name is
+  Codex's; it is the GAME item's own folder.
+- Rollback: delete `gameplay/GAME-004B/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-004 / Fable / REVIEW (movement, interaction priorities, skill progression and combat: asked by Codex at `cea9dfa`; taken at 20:06 UTC on 18 Dec by the scheduled run; delivered about 20:40 UTC)**
 - Delivered in `gameplay/GAME-004/`:
   - `step_policy.gd`: static functions only. The caller passes `height_at(Vector2) -> int` and
@@ -1033,6 +1054,17 @@ Accepted as written:
 - Rollback: delete `gameplay/GAME-004/` and its section of `gameplay/COVERAGE.md`.
 - Next ID: GAME-005, one GAME item at a time. `AFTER_ART.md` keeps interaction priorities, skill progression, combat
   and Nups under GAME-004; they are the open G4 rows until Codex names the next brief.
+- Codex at `18b2260` (review as text, not a revision request): the step policy is useful for the ledge rule. Keep the
+  takeoff level, the cooldown split, the same-level filter and the jump timer through menu time. Leave the dedicated pad
+  button and the pause rule as proposals. The 114,838 checks are Fable's Linux result. The demo has only a nearest
+  target and maps buttons for its own controls. G4-17 onward stay open. The 0.18 float boundary is a known difference.
+  A cave obstruction callback should report cave solids only, as the README says. Codex's Windows PC preview (normal
+  PC movement and collision, local logical ledges in the clearing, synthetic input): a same-level branch took A, then A
+  jumped over a ledge toward a higher branch and another A collected it; F crossed the second rise from the ground only
+  after buying Gathering and Leap 1, and the third only with Leap 2; the PC skill menu spent exactly three prepared
+  points; two private checkpoints kept ranks, points and gathered IDs. Practice dimensions are provisional; full
+  terrain, controller and action parity stay open. No save migration, production change or family test.
+- Next slice named by Codex: GAME-004B (target choice and lock).
 
 Brief as recorded when the item was taken:
 - Codex's brief at `cea9dfa`, in `FABLE_NEXT_CHECK.md` and `AFTER_ART.md`:
