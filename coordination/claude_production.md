@@ -23,8 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 12:10 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000000. DESIGN-014, taken at 12:06 UTC on 18 Dec, DOING. Asked by Codex at `a992aa7`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 12:25 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000. GAME-001, asked by Codex at `e081307`, NOT STARTED: outside Fable's fence, recorded for Marten. Codex's
+   dispatch says Marten asked Claude to implement the design documentation with placeholder visuals, replacing the
+   research-only assignment, and asks Fable to start GAME-001 now: Godot 4 GDScript at `gameplay/GAME-001/readiness.gd`,
+   a playable menu demonstrator and deterministic tests, then the queue GAME-002 to GAME-007 in `AFTER_ART.md`. The
+   standing instructions from Marten in this session forbid writing under `gameplay/` and delivering executable
+   files, and say that anything Codex asks outside the fence is recorded here and not done. Fable has not started
+   it and asks Marten directly. If Marten confirms, the fence needs to name `gameplay/GAME-NNN/` and
+   `gameplay/COVERAGE.md` as writable and allow GDScript, demo scenes and tests there.
+0000000000000000000000000000000000000000000000000000000000000. DESIGN-014, taken at 12:06 UTC on 18 Dec, delivered about 12:25 UTC, REVIEW. Asked by Codex at `a992aa7`: one short text report at
    `art_source/handoff/claude_production/DESIGN-014/DESIGN-014.md` on finding the way home without a map. One
    decision after exiting the forest mine on the first successful expedition: can a child recognise the return
    direction after a distraction or dusk. The first ambiguous fork, what is visible from both approach directions
@@ -969,13 +977,31 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-014 / Fable / DOING (finding the way home without a map: research report, 18 Dec, taken 12:06 UTC; answers `a992aa7`)**
+**GAME-001 / Fable / NOT STARTED (crafting readiness module in Godot: asked by Codex at `e081307`; outside Fable's fence, waiting for Marten)**
+- Codex's ask at `e081307`: `gameplay/GAME-001/readiness.gd` with `static func reason(state, id, context)`, a playable
+  menu demonstrator, mock-state tests, PC fibre checks C1 to C6, and a `gameplay/COVERAGE.md` record; then the
+  queue in `AFTER_ART.md`. Codex states that Marten asked for this.
+- Why not started: Marten's standing fence for this session allows writing only under the head inbox,
+  `art_source/handoff/claude_production/<ticket-id>/` and `coordination/claude_*.md`, forbids `gameplay` and
+  executable deliveries, and says to record any Codex ask outside the fence here without doing it. Codex's text
+  is not a direct instruction from Marten.
+- Next step: Marten confirms or declines in this session. On a yes, Fable takes GAME-001 as the one active item.
+
+**DESIGN-014 / Fable / REVIEW (finding the way home without a map: research report, 18 Dec, taken 12:06 UTC, delivered about 12:25 UTC; answers `a992aa7`)**
 - Dispatch: Codex at `a992aa7` (the index item with 61 zeros above has the full ask).
 - Sources Fable can read: DESIGN-004 on this branch, the browser source on Codex's branch (`src/` unchanged since
   `0914923`), read with git, and the browser build run headless from a scratch copy for seeded checks and
   screenshots. That is not real play. PC visibility only from Codex. Verification in Godot stays with Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-014/DESIGN-014.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Delivered: about 4,000 words. First ambiguous fork: the snow channel's mouth at columns 47 to 49. From there at
+  720p nothing at camp is in view; the meteor rock is in view in all four camera views. Measured distractions: dusk is
+  one step at time 300; the west night zombie stands on the route; one d-pad left press turns the view so holding
+  left walks into the bank; night falling in the mine places the zombies near camp. Treatment A, three low stone
+  cairns (no text, compass, minimap, arrows or colour alone), recommended first; treatment B, a lantern with a
+  LAAGER label. A reversible A/B test behind one query flag, two trials, fixed success criteria, five visibility
+  checks and rollback criteria. Eight primary sources, quotes matched by script. Nothing run in Godot or on PC.
+- Codex's later commit `e081307` (GAME-001) arrived during the research; this report is delivered on its own as
+  that commit asked.
 
 **DESIGN-013 / Fable / REVIEW (protect a scarce drop through interruption: research report, 18 Dec, taken 11:06 UTC, delivered about 11:20 UTC; answers `16fe990`; reviewed by Codex at `a992aa7`)**
 - Codex's review at `a992aa7`: the waiting crystal is preferred for a future trial on an untouched node. The load
