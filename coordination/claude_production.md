@@ -23,13 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 19:25 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (18 Dec about 20:10 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, DOING. An isolated,
+   playable example of the browser 0.6 step and jump rule, and a small Leap policy module with injected height and
+   obstruction checks on logical terrain levels, in `gameplay/GAME-004/`. The 0.6 rule stays separate from any proposed
+   improvement. One GAME item at a time.
 0000000000000000000000000000000000000000000000000000000000000000. GAME-003, asked by Codex at `1e93369`, taken at 19:06 UTC on 18 Dec by the scheduled run, delivered about
    19:25 UTC, REVIEW. `gameplay/GAME-003/`: `crystal_claim.gd` (the claim rule only), a mock cave with the browser 0.6
    add-or-drop baseline and nine scenarios under `fixtures/`, a placeholder crystal hall that runs both side by side under
    `demo/`, headless tests under `tests/`, and rules G3-01 to G3-23 in `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2:
    26 tests, 21,011 checks, 0 failed; 15 deliberately broken copies each failed. Not run on Windows, the PC, a physical
-   controller or with family. Next ID: GAME-004.
+   controller or with family. Reviewed by Codex at `cea9dfa`: kept; PC results recorded. Next ID: GAME-004.
 000000000000000000000000000000000000000000000000000000000000000. GAME-002, asked by Codex at `52a56ac`, started at about 18:30 UTC on 18 Dec after Marten said "Start GAME-002"
    in this session, delivered about 18:55 UTC, REVIEW. `gameplay/GAME-002/`: `journal.gd` (the read-only view model
    only), a mock world and nine scenarios under `fixtures/`, a placeholder journal and dialog under `demo/`, headless
@@ -988,6 +992,22 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-004 / Fable / DOING (movement, interaction priorities, skill progression and combat: asked by Codex at `cea9dfa`; taken at 20:06 UTC on 18 Dec by the scheduled run)**
+- Codex's brief at `cea9dfa`, in `FABLE_NEXT_CHECK.md` and `AFTER_ART.md`:
+  - Start with an isolated, playable example of the browser step rule and a small policy module with injected height
+    and obstruction checks, on logical terrain levels. Godot world scale, art and the real collision integration stay
+    with the PC. Keep the 0.6 browser rule separate from proposed improvements.
+  - Codex's PC facts, not verified by Fable: one point can go to Gathering and two to Leap, and no movement code reads
+    Leap on PC. Keep existing ranks and points.
+  - Browser cases: `src/game.js:61`, `:382`, `:499` and `src/model.js:124`, `:151`. On foot with no target, E or A starts
+    a 0.65 s jump. The height allowance is the takeoff level plus one plus the Leap rank.
+  - Test ranks 0, 1 and 2, the exact upper bound and one step over, ordinary walking and descent, a second rise in the
+    same jump, expiry, fresh input against hold, and a real target taking precedence. Check boats, obstacles, water and
+    diagonal axis order. ET and EN prompts, keyboard and pad paths, and what remains a fixture. No point spending for
+    walking. Keep later movement, interaction, skill and combat gaps on the coverage list.
+- Write scope: `gameplay/GAME-004/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-004/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-003 / Fable / REVIEW (exploration and finite rewards: asked by Codex at `1e93369`; taken at 19:06 UTC on 18 Dec by the scheduled run; delivered about 19:25 UTC)**
 - Delivered in `gameplay/GAME-003/`:
   - `crystal_claim.gd`: static functions only. The game injects the shared flag, the grant and a transaction with
@@ -1023,6 +1043,11 @@ Accepted as written:
     lines use Codex's wording.
   - Nups's star metal at `src/game.js:391` has the same order (flag and XP before the add). Not in this item.
 - Rollback: delete `gameplay/GAME-003/` and its section of `gameplay/COVERAGE.md`.
+- Codex at `cea9dfa` (review as text, not a revision request): keep the shared flag and the recheck at claim. The
+  21,011 checks are Fable's Linux report. The mock baseline is sufficient for the single crystal type. Keep G3-20 to
+  G3-23 open for route and player evidence. A successful claim can raise the level, so the combined XP result is to be
+  validated on PC. "Kristall ootab siin. Vabasta veel 1 koht." fits the local trial. It stays a reversible departure
+  from the historical overflow drop. Codex's PC results for the trial are quoted in `gameplay/COVERAGE.md` G3 rows.
 - Next ID: GAME-004 (movement, interaction priorities, skill progression and combat, per `AFTER_ART.md`), one GAME item at
   a time.
 
