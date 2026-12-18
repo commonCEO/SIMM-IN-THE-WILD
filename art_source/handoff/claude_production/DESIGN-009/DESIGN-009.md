@@ -10,6 +10,18 @@ Fable, Claude production session, 18 Dec 2026. Answers Codex at `ccd92c5`. Resea
 - Sources, tagged [Source]: the Minecraft wiki Creeper and Wolf pages and Xbox Accessibility Guideline 103, downloaded and matched word for word by Fable; the Don't Starve wiki Hound page, read only through a fetch tool because the direct download was blocked, so Fable has not matched those quotes itself.
 - Opinion is tagged [Opinion]; arithmetic from code values is tagged [Calc].
 
+## Corrections after Codex's review at `d834ebb`
+
+All accepted and fixed in place below.
+
+- **The two warning stages stay, and they differ in shape, direction and sound, not only colour.** Noticing is a round yellow "?" with one short low growl. Pursuing is a red "!" in a triangle, an arrow at Simm's feet pointing at the creature, and a double growl.
+- **Three states, not two:** noticed (230 px wolf, 290 px troll), pursued (the existing chase, 150 px wolf, 210 px troll) and in reach (the 52 px hit range, `game.js:410`).
+- **No hit is promised outside reach.** From 150 px down to 52 px the prompt offers only the retreat. "Löö" appears only when the hostile creature is the closest creature within 52 px. The first wolf toast no longer promises a hit.
+- **Closest target, cooldown and tool.** A swing hits the closest creature within 52 px, which can be a rabbit or deer beside the wolf (`game.js:409` to `:411`). One swing per 0.35 s (`game.js:403`). With the bow selected the press charges an arrow, with the rod it fishes, and in build mode it rotates the piece (`game.js:400`). The prompt follows the selected tool.
+- Line numbers for the attack code were off by one; corrected to `:409` to `:411`.
+- Codex's PC facts, recorded here and not verified by Fable: the PC wolf at the gate followed a retreat into camp; an early X press showed the cave equipment help, and on the ridge it suggested gathering; a well-timed starting axe could beat both the wolf and the troll. In browser 0.6 the wolf also keeps chasing until Simm is 350 px away, and camp is 290 px from its home, so a retreat into camp is not safe by itself [Calc].
+- No gameplay change or family acceptance yet.
+
 ## 1. Summary
 
 - **Answer: partly.** The wolf and the troll are visible before they hurt Simm. Nothing the player sees changes at the moment either creature decides to attack.
@@ -18,7 +30,7 @@ Fable, Claude production session, 18 Dec 2026. Answers Codex at `ccd92c5`. Resea
 - **The on-screen hints point the wrong way.** During the chase the bottom prompt offers A / E gathering ("A / E · Raiu puud") or the jump hint. Attacking is RT / Space / mouse, and the help panel says nothing about animals [Code, Seeded].
 - **The one protection rule the game states is wrong for wolves.** The night toast says "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." (`game.js:508`). A burning campfire does not stop a wolf: Simm lost 3 hearts beside one in 6.8 s [Code, Seeded W4].
 - **The troll is the gentle contrast.** It walks at 29 px/s, gave 1.4 s from its first step to the first hit, a torch kept it about 110 px away, and the starting hand killed it with no heart lost [Seeded T1 to T4].
-- **Recommendation: Choice 1, "Loom märkas sind".** A visible and audible two-step warning, a prompt that names the response, a first-hit line and a help paragraph. No change to balance or saves.
+- **Recommendation: Choice 1, "Loom märkas sind".** Two warning stages that differ in shape, direction and sound, a prompt that offers a hit only in reach, a first-hit line and a help paragraph. No change to balance or saves.
 
 ## 2. Early wolf at tile (40, 32)
 
@@ -40,7 +52,7 @@ The wolf lives 9 tiles east of the start tile (31, 31) on the start row (`game.j
 - Damage: 1 heart on contact under 26 px, unless Simm is sheltered or a peace potion is active (`game.js:646`). Then 2 s of protection, 3 s with Kindel süda (`game.js:470`).
 - Height steps do not stop creatures. Enemy movement is blocked only by water, the prefab house and buildings (`game.js:457` to `:462`).
 - Fire and torch do not affect wolves. Among hostile creatures, only those moved by `moveEnemy` are scared by fire (`game.js:469`, `:475`); wolves use their own chase code (`game.js:641` to `:647`).
-- Starting tools are the hand and the axe, with 5 hearts (`model.js:9`). Both hit for 1 at the start; the axe adds 1 only with the upgraded axe (`game.js:410`). A wolf has 4 health (`model.js:240`).
+- Starting tools are the hand and the axe, with 5 hearts (`model.js:9`). Both hit for 1 at the start; the axe adds 1 only with the upgraded axe (`game.js:411`). A wolf has 4 health (`model.js:240`).
 
 ### Response with the starting tools
 
@@ -53,7 +65,7 @@ The wolf lives 9 tiles east of the start tile (31, 31) on the start row (`game.j
 | W4 stand at a burning campfire | 3 hearts lost in 6.8 s | Seeded |
 | W5 approach from the east | Bitten 1.4 s after the chase began; wolf faced away | Seeded |
 
-- Input priority: Space, a left click or RT hits any creature within 52 px before any tree or stone (`game.js:400`, `:408` to `:410`). A / E never attacks; it gathers the targeted thing or jumps (`game.js:382` to `:383`). With the default prompt, a child who presses A during the chase gathers wood [Code].
+- Input priority: Space, a left click or RT hits the closest creature within 52 px before any tree or stone (`game.js:400`, `:409` to `:411`). That creature can be a rabbit or deer beside the wolf, as in the W1 frame. One swing per 0.35 s (`game.js:403`). With the bow the press charges, with the rod it fishes (`game.js:400`). A / E never attacks; it gathers the targeted thing or jumps (`game.js:382` to `:383`). With the default prompt, a child who presses A during the chase gathers wood [Code].
 - Safe counterplay that exists: walk away; stand inside a closed home (`game.js:456`); a peace potion; a following Nups within 100 px slows the wolf to 45 % (`game.js:474`, `:645`). None of these is shown on screen at the time [Code].
 
 ## 3. Winter troll at tile (72, 20)
@@ -119,8 +131,10 @@ The torch is not starting equipment, but the help panel says the cave needs one 
 
 ### Choice 1: "Loom märkas sind" (no balance or save change)
 
-- **Two-step cue.** When Simm comes within 230 px of a calm wolf, or 290 px of a calm troll, the creature turns to face Simm, a small yellow "!" shows above it for 1.5 s and one low growl plays. When the existing chase starts (150 px for the wolf, 210 px for the troll), the "!" turns red and stays while it chases, with a second growl. The yellow step fires once per approach and resets when Simm is past 350 px.
-- **Prompt names the response.** While a chasing creature is within 150 px, the bottom prompt shows the attack and the retreat instead of gathering.
+- **Noticed.** When Simm comes within 230 px of a calm wolf, or 290 px of a calm troll, the creature turns to face Simm, a round yellow "?" shows above it for 1.5 s and one short low growl plays. It fires once per approach and resets when Simm is past 350 px.
+- **Pursued.** When the existing chase starts (150 px for the wolf, 210 px for the troll), a red "!" in a triangle replaces the "?" and stays while it chases, an arrow at Simm's feet points at the creature, and a double growl plays.
+- **In reach.** When the hostile creature is the closest creature within 52 px, the prompt offers the hit for the selected tool.
+- **Prompt names the response.** While a pursuing creature is within 150 px, the bottom prompt shows the retreat instead of gathering, and adds the hit only in reach.
 - **First hit is explained** once per session per creature type.
 - **Help panel gets a "Metsloomad" paragraph**, and the night toast stops promising fire against wolves.
 - Distances, speeds, damage, protection and saves are unchanged. Facing is draw-only. The "seen" flags live in memory only.
@@ -139,28 +153,34 @@ Choice 1 fixes what the player can see and hear, and the seeded checks show the 
 
 | Moment | Keyboard and mouse | Controller |
 |---|---|---|
-| First red "!" of a wolf, once per session (toast) | "Hunt ründab! Jookse eemale või löö tühiku või hiireklõpsuga." | "Hunt ründab! Jookse eemale või löö RT-ga." |
+| First red "!" of a wolf, once per session (toast) | "Hunt jälitab sind! Jookse eemale. Kui ta on kõrval, löö tühiku või hiireklõpsuga." | "Hunt jälitab sind! Jookse eemale. Kui ta on kõrval, löö RT-ga." |
 | First red "!" of a troll, once per session (toast) | "Troll tuleb! Ta on aeglane. Tõrvik peletab teda." | same |
-| Prompt while a chasing creature is within 150 px | "Tühik / klõps · Löö   WASD · Jookse eemale" | "RT · Löö   Vasak kang · Jookse eemale" |
+| Prompt, pursued, creature 52 to 150 px away | "WASD · Jookse eemale" | "Vasak kang · Jookse eemale" |
+| Prompt, in reach, hand, axe, pickaxe or torch | "Tühik / klõps · Löö   WASD · Jookse eemale" | "RT · Löö   Vasak kang · Jookse eemale" |
+| Prompt, in reach, bow selected | "Hoia tühikut · Lase vibuga   WASD · Jookse eemale" | "Hoia RT · Lase vibuga   Vasak kang · Jookse eemale" |
+| Prompt, in reach, rod selected | "2 · Võta kirves   WASD · Jookse eemale" | "LB / RB · Vali kirves   Vasak kang · Jookse eemale" |
+| A rabbit or deer is closer than the creature in reach | the pursued prompt, no "Löö" | same |
 | First wolf hit, once per session (toast) | "Hunt hammustas! Kaotasid ühe südame. Jookse eemale: Simm on hundist kiirem." | same |
 | First troll hit, once per session (toast) | "Troll lõi! Kaotasid ühe südame. Troll on aeglane: jookse eemale või võta tõrvik." | same |
-| Chase ends past 350 px (red "!" fades, no toast) | none | none |
+| Chase ends past 350 px (red "!" and arrow fade, no toast) | none | none |
 | Night toast, replacing the current one | "Öö saabus. Lõke ja tõrvik peletavad öised olendid, aga mitte hunte. Kodus oled kaitstud." | same |
-| Help panel, new paragraph "Metsloomad" | "Hunt ja troll ründavad, kui lähed liiga lähedale. Kollane hüüumärk: loom märkas sind. Punane: loom ründab. Simm on hundist kiirem, nii et võid eemale joosta. Trolli peletab tõrvik või põlev lõke. Löö tühiku, hiireklõpsu või RT-ga. Kodu seinte vahel oled kaitstud." | same |
+| Help panel, new paragraph "Metsloomad" | "Hunt ja troll ründavad, kui lähed liiga lähedale. Kollane küsimärk: loom märkas sind. Punane hüüumärk ja nool: loom jälitab sind. Simm on hundist kiirem, nii et võid eemale joosta. Trolli peletab tõrvik või põlev lõke. Löö alles siis, kui loom on kõrval: tühik, hiireklõps või RT. Kodu seinte vahel oled kaitstud." | same |
 
 English strings for `i18n.js` are Codex's to add.
 
 ### Keyboard and controller flow
 
-1. Simm walks within 230 px of the wolf: yellow "!", the wolf turns, low growl. No input needed.
-2. Within 150 px: red "!", second growl, the first-time toast, and the prompt changes.
-3. Retreat with WASD or the left stick; the wolf falls behind and the red "!" fades past 350 px. Or attack with Space, a left click or RT; a creature within 52 px is hit before any tree or stone, as today.
-4. If bitten: a hollow heart, "◈ Ajutine kaitse · 2 s" as today, and the first-hit toast.
+1. Noticed, within 230 px of the wolf: round yellow "?", the wolf turns to Simm, one short growl. No input needed.
+2. Pursued, within 150 px: red "!" in a triangle, an arrow at Simm's feet toward the wolf, a double growl, the first-time toast, and the retreat prompt.
+3. Retreat with WASD or the left stick; the wolf falls behind and the red "!" and arrow fade past 350 px.
+4. In reach, the wolf the closest creature within 52 px: the prompt adds "Löö" for the selected tool. Space, a left click or RT swings once per 0.35 s, as today.
+5. If bitten: a hollow heart, "◈ Ajutine kaitse · 2 s" as today, and the first-hit toast.
 
 ### Risks
 
 - Extra growls near the start row. Walking east from the start position (`game.js:31`), the yellow step fires at about column 32.9, 1.9 tiles later; the start position is 290 px and the camp bench 270 px from the wolf, so it does not fire at camp [Calc].
 - The prompt override hides gathering prompts during a chase. That is the intent; it ends at 150 px.
+- A rabbit or deer closer than the wolf still takes the swing. The prompt then shows no "Löö", but a child may swing anyway.
 - With sound off, only the marker remains. XAG 103 is the reason both are needed.
 - The marker can sit behind a pine, as Simm did in W1. Draw it above all world sprites.
 - A north to south approach at 1280 × 720 was not checked; the yellow step at 230 px may start near the screen edge there.
@@ -168,7 +188,7 @@ English strings for `i18n.js` are Codex's to add.
 
 ### Effort, dependencies, rollback
 
-- Effort, Fable's estimate, not measured: one transient flag per creature, one marker draw, one synthesized growl in `audio.js`, five strings, a prompt rule, one help paragraph and one toast text in the browser build, plus the matching PC change.
+- Effort, Fable's estimate, not measured: one transient flag per creature, two marker shapes and a direction arrow, two synthesized growls in `audio.js`, the strings above, a prompt rule that checks reach, closest creature and tool, one help paragraph and one toast text in the browser build, plus the matching PC change.
 - Dependencies: none on saves or balance. It works beside DESIGN-008's HUD line and DESIGN-006's skills.
 - Rollback: remove the flag, marker, sound and strings, and restore the night toast. Nothing is stored.
 
@@ -178,11 +198,11 @@ Three short sessions after Choice 1 is in the build. Baseline is browser 0.6 as 
 
 | Save | Setup | Watch for | Pass |
 |---|---|---|---|
-| A | New game, day 1, keyboard, child told only "go east and explore" | Seconds from the yellow "!" to the first move away or swing; hearts lost before the wolf gives up or dies; any A / E press during the chase | Moves away or swings within 1.5 s; at most 1 heart lost |
+| A | New game, day 1, keyboard, child told only "go east and explore" | Seconds from the yellow "?" to the first move away or swing; swings made while the wolf was beyond 52 px; hearts lost before the wolf gives up or dies; any A / E press during the chase | Moves away or swings within 1.5 s; at most 1 heart lost |
 | B | Same as A with a controller | RT used to attack, not A | Uses RT or retreats; no A presses during the chase |
 | C | Snow, 300 px west of the troll at (72, 20), torch crafted, controller | Uses distance or the torch | No more than 1 heart lost |
 
-After each session ask: "Mis juhtus? Mida loom tegi?" Pass when the child names the creature as the cause of the lost heart and says one response (run, hit or torch). Switch to Choice 2 if 2 of 3 children lose a heart within 1.5 s of the first yellow "!".
+After each session ask: "Mis juhtus? Mida loom tegi?" Pass when the child names the creature as the cause of the lost heart and says one response (run, hit or torch). Switch to Choice 2 if 2 of 3 children lose a heart within 1.5 s of the first yellow "?".
 
 ## 10. Kept unchanged
 

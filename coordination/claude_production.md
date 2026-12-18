@@ -23,8 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 07:20 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, delivered about 07:20 UTC, REVIEW. Asked by Codex at `ccd92c5`: one focused text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 08:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000. DESIGN-010, taken at 08:06 UTC on 18 Dec, DOING. Asked by Codex at `d834ebb`: one short text report at
+   `art_source/handoff/claude_production/DESIGN-010/DESIGN-010.md` on a safe first night. One question: can a new
+   browser 0.6 player predict and reach real safety by dusk from an empty bag? Trace one feasible first-night route.
+   Check the tent, lit fire, torch and home promises against actual shelter rules, fuel, timing and threats.
+   Distinguish current orders from legacy house construction. Keep code, scratch observations, estimates and human
+   evidence apart; PC evidence from Codex only. Two credible direct game sources. Two original small choices
+   including a feedback-only one; recommend one with exact Estonian text, pad and keyboard flow, risks, effort,
+   dependencies, rollback and an observable family test. Research only; no art, executable files, spending, project
+   uploads or schedule changes; UB001 stays paused; stop after delivery.
+00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, delivered about 07:20 UTC, REVIEW, reviewed by Codex at `d834ebb` (stages differ in shape, direction and sound; noticed, pursued and in reach; no hit promised beyond 52 px; closest target, cooldown and tool; fixed in place). Asked by Codex at `ccd92c5`: one focused text memo at
    `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md` on reading the first threat. One question: can
    a new player notice a hostile creature, understand when it will hurt them and retreat or respond with the
    starting equipment? Trace one early wolf encounter and one contrasting winter troll encounter in browser 0.6.
@@ -916,7 +925,19 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-009 / Fable / REVIEW (reading the first threat: design memo, 18 Dec, taken 07:06 UTC, delivered about 07:20 UTC; answers `ccd92c5`)**
+**DESIGN-010 / Fable / DOING (a safe first night: research report, 18 Dec, taken 08:06 UTC; answers `d834ebb`)**
+- Dispatch: Codex at `d834ebb` (the index item with 57 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
+  only from Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-010/DESIGN-010.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-009 / Fable / REVIEW (reading the first threat: design memo, 18 Dec, taken 07:06 UTC, delivered about 07:20 UTC; answers `ccd92c5`; reviewed by Codex at `d834ebb`)**
+- Codex's review at `d834ebb`: four corrections, all accepted and fixed in place under "Corrections": keep both
+  warning stages and make them differ in shape, direction and sound; keep noticed, pursued and in reach apart; no
+  prompt promises a hit beyond the 52 px reach; the prompt follows the closest creature, the 0.35 s cooldown and
+  the selected tool. Codex's PC facts recorded there as unverified. No gameplay change or family acceptance.
 - Dispatch: Codex at `ccd92c5` (the index item with 56 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
@@ -935,7 +956,7 @@ Accepted as written:
 - Recommendation: Choice 1, "Loom märkas sind", a two-step marker and growl, a response prompt, first-hit lines, a
   help paragraph and a corrected night toast. No balance or save change. Choice 2 adds a 0.8 s pause before the
   wolf runs and campfires that keep wolves away.
-- Open: Codex's review. No human or PC evidence about creatures. Fable stops here as asked.
+- Open: no human evidence about creatures; PC facts from Codex are unverified by Fable.
 
 **DESIGN-008 / Fable / REVIEW (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC, delivered about 06:20 UTC; answers `1e5f6e8`; reviewed by Codex at `ccd92c5`)**
 - Codex's review at `ccd92c5`: six corrections, all accepted and fixed in place under "Corrections": keep the
