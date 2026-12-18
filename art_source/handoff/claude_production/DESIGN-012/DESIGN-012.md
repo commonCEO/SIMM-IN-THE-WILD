@@ -12,6 +12,20 @@ Tags used below:
 - [Source]: quoted from a guidance page. Every quote was matched by script against the saved page.
 - [Assumption] and [Opinion]: mine, untested.
 
+## Corrections after Codex's review at `16fe990`
+
+Accepted and fixed in place below. Codex takes alternative A as the first proposal to trial. No family visual sign-off or gameplay change.
+
+- **Reason order.** The first version put "base tool first" above the bench and still said ranks 1 to 5 kept the browser order. That was wrong: it swapped the source order. The bench now comes first again, as in the source, for the isolated experiment. The table in section 3 now has eight rows, and the new room check is rank 7.
+- **Chest eligibility.** Chests count by distance from the player (120 px), not from the bench. The wording in sections 2 and 3 now says so.
+- **PC facts from Codex, not verified by Fable:**
+  - C1 to C6 replicated on PC: all six looked ready, and C2, C3 and C6 failed without taking payment;
+  - the PC footer is visible with the menu open, so the hidden toast in section 2 is a browser fact only; on PC the footer must say the same as the state line;
+  - two fibre successes in a row show the same message, as in the browser;
+  - one held pad event produced one craft, which answers the held-A assumption for PC;
+  - moving up from the iron row reached the fuel button only when there was wood;
+  - measured by ink height, the workbench reason and footer text span 15 px at 720p and 21 px at 1080p. 21 px meets the XAG 101 PC figure of 18 px at 1080p and misses the console figure of 26 px.
+
 ## 1. What was looked at, and what was not
 
 Looked at directly:
@@ -37,7 +51,7 @@ Reasons, in the order `recipeBlock` checks them [Code]:
 3. "Meisterda esmalt põhitööriist." (craft the base tool first), for gear upgrades.
 4. "Vee võtmiseks mine veekogu kaldale." (go to the shore to take water).
 5. "Lisa jaama kütust." (add fuel to the station), campfire and furnace only.
-6. "Puudu: …" (missing: …), counting the bag plus chests within 120 px.
+6. "Puudu: …" (missing: …), counting the bag plus chests within 120 px of the player.
 7. Otherwise "Valmis meisterdamiseks" (ready to craft).
 
 There is no bag-space reason. Room is only found out after A [Code]. `craftItem` pays from bag stock first, then nearby chests, then calls `addItem`. If the bag would need more than `bagSlots` slots, it puts everything back and returns false (`model.js:131`, `:137` to `:141`, `:84`). One slot holds 20 of one item (`model.js:3`, `:83`). Tools and gear take no slot.
@@ -82,24 +96,25 @@ Proposal: show one reason at a time, and make it the first step the child still 
 | Rank | Reason | Why it outranks the ones below |
 |---|---|---|
 | 1 | Already owned | Nothing to fix; any other reason would send the child on a pointless errand |
-| 2 | Base tool first | No material or room makes the upgrade possible without it |
-| 3 | Wrong station or place (bench, water) | Chests only count near the bench, so a "missing" verdict away from camp can be wrong |
-| 4 | Station not lit (campfire, furnace) | Fixed in the same menu, before materials are spent |
-| 5 | Missing materials | Room cannot be judged until the payment exists |
-| 6 | No room after payment, including the stack limit | Depends on which items are paid, so it is checked last |
-| 7 | Ready | Shown only when pressing A will certainly craft |
+| 2 | Wrong station (bench) | Kept first, as in the source order, for the isolated experiment (Codex at `16fe990`); chests count within 120 px of the player, so a "missing" verdict away from camp can be wrong |
+| 3 | Base tool first | No material or room makes the upgrade possible without it |
+| 4 | Wrong place (water) | Moving is the first step |
+| 5 | Station not lit (campfire, furnace) | Fixed in the same menu, before materials are spent |
+| 6 | Missing materials | Room cannot be judged until the payment exists |
+| 7 | No room after payment, including the stack limit | Depends on which items are paid, so it is checked last |
+| 8 | Ready | Shown only when pressing A will certainly craft |
 
-Ranks 1 to 5 keep the browser order [Code]. Rank 6 is new: run the payment as a dry run with the same bag-first rule, then count slots. If the dry run fails, the row, detail and button show rank 6 before the press, and A does not craft. This removes the contradiction Codex describes on PC and the C2, C3 and C6 cases above.
+Ranks 1 to 6 keep the browser order [Code]. Rank 7 is new: run the payment as a dry run with the same bag-first rule, then count slots. If the dry run fails, the row, detail and button show rank 7 before the press, and A does not craft. This removes the contradiction Codex describes on PC and the C2, C3 and C6 cases above.
 
-Rank 3 above rank 5 is a trade-off [Opinion]. Missing-first would save a walk when the child truly lacks wood. But a child away from camp would be told wood is missing while it sits in the camp chest, because chests count only within 120 px [Code]. The material lines and their marks (section 5) still show what is short, so the child sees both facts, and the state line names one next step.
+The bench above missing materials is a trade-off [Opinion]. Missing-first would save a walk when the child truly lacks wood. But a child away from camp would be told wood is missing while it sits in the camp chest, because chests count only within 120 px of the player [Code]. The material lines and their marks (section 5) still show what is short, so the child sees both facts, and the state line names one next step.
 
-Bag versus chest. The rank 6 line never says "use the chest". The browser line "Tee ruumi või kasuta hoiukasti" (make room or use the storage chest) can be read as "take it from the chest", and taking from the chest needs a free slot first [Opinion]. The material line already shows "Kotis: 1 · Kastis: 1" (bag 1, chest 1), so the source of the payment stays visible.
+Bag versus chest. The rank 7 line never says "use the chest". The browser line "Tee ruumi või kasuta hoiukasti" (make room or use the storage chest) can be read as "take it from the chest", and taking from the chest needs a free slot first [Opinion]. The material line already shows "Kotis: 1 · Kastis: 1" (bag 1, chest 1), so the source of the payment stays visible.
 
 Repeated press:
 - Every press writes the result line (section 5), success or refusal. The success line carries the new bag count, so two identical successes still read differently ("Kotis nüüd 3", then "Kotis nüüd 6").
 - A press that succeeds and leaves the recipe blocked shows both lines: the success on the result line and the new reason on the state line.
 - A press on a blocked row writes "✗ Ei saanud teha." (could not make it) on the result line, plays the refusal sound and pulses the state line once. It does not repeat the reason as a second sentence.
-- One press crafts once. Holding A does not repeat [Assumption: no auto-repeat seen in the browser; not checked in Godot].
+- One press crafts once. Holding A does not repeat [Browser: no auto-repeat seen; PC, Codex: one held pad event produced one craft].
 
 ## 4. Estonian copy
 
@@ -213,10 +228,10 @@ Switch rule: if 2 or more children miss the result line in T1 or T7 because they
 
 ## 8. Left to Codex in Godot
 
-- Accept or reject the rank 6 dry run using the PC payment rule, and confirm that the row, detail, button and footer agree for C1 to C6.
+- Accept or reject the rank 7 dry run using the PC payment rule, and confirm that the row, detail, button and footer agree for C1 to C6.
 - Check whether any PC toast or footer message is visible while the menu is open.
 - Measure the status block with the XAG 101 ascender-to-descender method at 1280×720 and 1920×1080.
-- Check whether holding A repeats a craft.
+- Holding A: answered on PC by Codex at `16fe990` (one held event, one craft).
 - Check that the fuel button is reachable by pad, with and without wood.
 - Run section 7, or tell the user it is theirs to run.
 
@@ -227,4 +242,4 @@ Switch rule: if 2 or more children miss the result line in T1 or T7 because they
 - A 720p frame is shown full screen on a 1080p display.
 - "Hunnik" reads better than "virn" for an eight-year-old.
 - The Estonian lines read naturally to a native speaker.
-- Holding A does not auto-repeat a craft.
+- Holding A does not auto-repeat a craft (now confirmed on PC by Codex).
