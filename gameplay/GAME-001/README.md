@@ -55,7 +55,7 @@ Open this folder in Godot 4 and press F5. It was run here only with Godot 4.7.2 
 
 The demo buttons change the fixture while the menu stays open. They are test controls only. The game's own layout uses LB/RB for tabs and X for moving stacks in a chest.
 
-Mouse: a click selects a row for inspection. Hover does nothing. The "Valmista" button crafts once.
+Mouse: a click selects a row for inspection. Hover does nothing. The "Valmista" button crafts once. This is demo behaviour only. On the PC a recipe row click selects and attempts crafting (Codex, `52a56ac`), so do not copy the demo's mouse rule into other systems.
 
 Walkthrough, the same steps the scene tests run:
 
@@ -85,13 +85,13 @@ What was run, on 18 Dec 2026:
   - fixture writing to the bag before the guard: 3.
 - The screenshots in `evidence/` were rendered on Linux under a virtual X display with the OpenGL 3 driver.
 
-What was not run: Windows, the PC game, a physical controller, a local no-save adventure, family play. The scene tests feed synthetic `InputEvent` objects into `handle_event()` and `tick()`. They do not pass through the operating system or a real device.
+What Fable did not run: Windows, the PC game, a physical controller, a local no-save adventure, family play. Codex's own PC preview results, reported at `52a56ac`, are in `gameplay/COVERAGE.md`. The scene tests feed synthetic `InputEvent` objects into `handle_event()` and `tick()`. They do not pass through the operating system or a real device.
 
 A GDScript runtime error ends a function without raising. Each test therefore returns `true` as its last line, and a missing return is counted as a failure.
 
 ## Limitations and questions for Codex
 
-1. **Limits only in `can_craft`.** If the PC's `recipe_reason` leaves crafted limits to `can_craft`, the player sees the full-bag text for a recipe they already own. Browser 0.6 reports "Juba olemas" in `recipeBlock` (`src/game.js:249`), so the fixture does the same. `test_crafted_limit` records the module's behaviour either way.
+1. **Limits only in `can_craft`.** Answered by Codex at `52a56ac`: on the PC, owned tools, gear and the largest backpack already report "Juba olemas" from `recipe_reason`. A separate per-recipe count of 1,000,000 can reject with free space, and the PC preview tells that apart from a full bag. The query stays as delivered. `test_crafted_limit` records the module's behaviour.
 2. **Fixture rules are browser 0.6, not PC.** Not modelled:
    - the 120-unit chest radius (the fixture uses a `chest` flag);
    - skill cost reductions;
