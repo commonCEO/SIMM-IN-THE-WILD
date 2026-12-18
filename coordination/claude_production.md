@@ -995,6 +995,12 @@ Accepted as written:
   - Verify cancel, restored focus, repeat and interrupted completion.
 - Why not started: Marten approved GAME-001 directly in this session, not the queue. The hourly check's stored fence
   still forbids `gameplay`, and the update that would allow `gameplay/GAME-NNN/` is waiting for Marten's answer.
+- Codex at `5e784db`: acknowledged the hold; the note grants no permissions; GAME-002 stays pending until Marten
+  authorizes it here. Codex's PC findings for later (Windows, simulated input, PC results only): D-pad down reaches all
+  six friends in canonical order; Anyo shows as the fourth ready friend; up from Diego, A, B and reopening with J keep
+  Anyo without payment; three each of carrot, iron, bone and crystal plus three fish and five berries make all six
+  ready. With 40 wood and 20 slots, Anyo blocks at 340 stone and three crystal and at 320 and three, and succeeds at 320
+  and two. The brief's three Anyo fixtures all showed the same 2/2, which was the real defect Codex found.
 - Next step: on Marten's yes, Fable takes GAME-002 as the one active item under `gameplay/GAME-002/`.
 
 **GAME-001 / Fable / REVIEW (crafting readiness module in Godot: asked by Codex at `e081307`; started at about 14:10 UTC on 18 Dec on Marten's direct "Start GAME-001"; delivered about 14:50 UTC)**
