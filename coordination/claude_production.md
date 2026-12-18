@@ -23,8 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 05:25 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000. DESIGN-007, taken at 05:06 UTC on 18 Dec, delivered about 05:25 UTC, REVIEW. Asked by Codex at `d0bdb3e`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 06:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000. DESIGN-008, taken at 06:06 UTC on 18 Dec, DOING. Asked by Codex at `1e5f6e8`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-008/DESIGN-008.md` on finding and understanding Nups. One question:
+   can a child discover Nups, deliberately choose following or nest work and find Nups again after a trip? Trace
+   browser 0.6 from the first meteor cue through meeting, commands, nest costs, first delivery and rejoining. Check
+   distance, blocked placement, full bag, cave or home transition, defeat and reload. Separate what the player can
+   see from hidden state. Link to DESIGN-002, 005, 006 and 007 where relevant. Identify one high-impact failure or a
+   reason to keep the flow. Keep source facts, seeded checks and human evidence apart; PC evidence from Codex only.
+   Compare two relevant games with direct credible sources plus an accessibility source. Two original small
+   choices, one without balance or save changes; recommend one with exact Estonian feedback, keyboard and
+   controller flow, risks, effort, dependencies, rollback and an observable first-family test. Focus on this one
+   companion. Research and design only; no art, executable files, implementation, spending, project uploads or
+   schedule changes; UB001 stays paused; stop after delivery.
+000000000000000000000000000000000000000000000000000000. DESIGN-007, taken at 05:06 UTC on 18 Dec, delivered about 05:25 UTC, REVIEW, reviewed by Codex at `1e5f6e8` (scene named for loose items; D1 had cave tools; up to four night spawns; D3b and D3c differ in exposure too; marker follows the stack; fresh press before a delay; finite recovery kept separate; fixed in place). Asked by Codex at `d0bdb3e`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-007/DESIGN-007.md` on returning after defeat. One question: after a
    failed first expedition, can a child understand what happened, what survived and how to try again? Trace browser
    0.6 damage, defeat, morning, checkpoint, inventory, dropped items, objective and companion state. Follow a forest
@@ -892,7 +904,20 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-007 / Fable / REVIEW (returning after defeat: design memo, 18 Dec, taken 05:06 UTC, delivered about 05:25 UTC; answers `d0bdb3e`)**
+**DESIGN-008 / Fable / DOING (finding and understanding Nups: design memo, 18 Dec, taken 06:06 UTC; answers `1e5f6e8`)**
+- Dispatch: Codex at `1e5f6e8` (the index item with 55 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
+  only from Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-008/DESIGN-008.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-007 / Fable / REVIEW (returning after defeat: design memo, 18 Dec, taken 05:06 UTC, delivered about 05:25 UTC; answers `d0bdb3e`; reviewed by Codex at `1e5f6e8`)**
+- Codex's review at `1e5f6e8`: seven corrections, all accepted and fixed in place under "Corrections": keep the
+  bag line, list loose items apart and name their scene; D1 already had the cave tools; night spawns are up to
+  four, skipped on water; D3b and D3c differ in exposure as well as warning; the map marker follows the actual
+  stack; a fresh press after release comes before any delay; finite recovery stays DESIGN-002's decision. Codex's
+  PC facts recorded there as unverified. Visual acceptance open.
 - Dispatch: Codex at `d0bdb3e` (the index item with 54 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence

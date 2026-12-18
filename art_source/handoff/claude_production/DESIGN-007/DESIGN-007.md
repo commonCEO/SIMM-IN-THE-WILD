@@ -6,6 +6,23 @@ Scope: research and design only. No art, code, executable files, spending or upl
 
 The question: after a failed first expedition, can a child understand what happened, what survived and how to try again?
 
+## Corrections after Codex's review at `1e5f6e8`
+
+- The card keeps the bag line, lists loose ground items apart from it and names the scene where they lie, using the game's own words: "salakoobas" for the forest cave, "vulkaan" for the volcano cave, "kodu" for the house. The scene comes from the drop's saved fields (`inCave`, `caveKind`, `room`; `game.js:345`). Section 5 now has one line per scene.
+- D1 already had the cave tools, the pickaxe and the torch. The cave cannot be entered without them (`game.js:388`), so D1 is the smallest kit that reaches the cave, not a trip before gear. The heading and summary now say so.
+- Night spawns are up to four, not four. One is placed 260 px out in each of four directions and skipped where that point is water (`game.js:473`). The summary, D3b and the table now say so.
+- D3b and D3c differ in exposure time as well as in the warning, so they do not show what the warning alone changes. D3c now says so.
+- A map marker must follow the actual stack: one dot per ground stack at that stack's own position and scene, removed when it is picked up or expires. The fixed crystal marker on the cave map is not that dot. Choice 1 now says so.
+- The card first tries a fresh press: it accepts the first press that starts after every key and button has been released since the defeat. A 1.5 s delay is held back as a fallback if the family test shows children still skip the card. Choice 1, the flow table, the risks and the test now say so.
+- Finite recovery stays separate. Choice 1 does not change what is lost or kept; the camp box stays DESIGN-002's decision. The recommendation and the test now say so.
+- PC facts from Codex's review, unverified by me:
+  - an empty-bag PC test waited at the locked gate and was defeated after about 8.5 s, then stayed safe at camp for 15.5 s;
+  - a separate scout crafted the tools and died after leaving with three crystals; all three were still in the bag;
+  - PC defeat restored health on the same day, while browser 0.6 starts the next day (`game.js:472`);
+  - the last PC checkpoint still had one heart until a later write;
+  - lethal hunger can overwrite the return message on PC.
+  Two follow for Choice 1: the day line is browser-only unless PC also changes the day, and the card must sit above every toast, with toasts waiting until it closes.
+
 ## What was looked at and what was not
 
 Looked at directly:
@@ -29,7 +46,7 @@ Answer, browser 0.6: a child gets back safely, but the game does not tell them w
 - Defeat is safe. Simm wakes at camp the next morning with full hearts, a full stomach and every item in the bag. Hostile animals go home and stay calm for 12 s [Code, Seeded D1, D4].
 - The game never says what caused the defeat, where Simm woke or what to do next. The only text is "Simm puhkab…" and "Uus hommik. Kõik su asjad on alles." [Code, Seeded D1].
 - That promise is not true for items already on the ground. In D2, the crystal fell on the cave floor because the bag was full. After defeat it was still there with 595 of 600 s left, and the morning message said everything was kept. The journal had marked the crystal step done the moment it fell [Seeded D2].
-- Closing the game mid-trip is different: reopening puts Simm back on the same spot with the same hearts. Reopening at night brings back four night creatures around Simm, without the dusk warning [Code, Seeded D3, D3b].
+- Closing the game mid-trip is different: reopening puts Simm back on the same spot with the same hearts. Reopening outside at night brings back up to four night creatures around Simm, without the dusk warning [Code, Seeded D3, D3b].
 - A defeat at night does not count as a survived night, so "Kolm tähistaevast" does not advance [Code].
 - Recommendation: Choice 1, "Mis juhtus?" (what happened?), a morning card that names the cause, the place, what is kept and what was left behind. No save or balance change.
 
@@ -81,9 +98,9 @@ The overlay and toast never name the cause, the place where Simm woke, or anythi
 | Bronkings's house order | one day closer | defeat adds a day, and the order checks the day number (`src/model.js:261`) |
 | Ground item timers and crops | unchanged | they use world time, which defeat does not advance (`game.js:472`, `src/model.js:82`, `:145`) |
 
-### D1: defeat in the forest cave before gear
+### D1: defeat in the forest cave with only the cave tools
 
-- Seed: forest cave next to a bat, 1 heart, pickaxe and torch, no weapon skills, crystal 3 and copper ore 2 in the bag, Nups following.
+- Seed: forest cave next to a bat, 1 heart, pickaxe and torch, no weapon skills, crystal 3 and copper ore 2 in the bag, Nups following. The pickaxe and torch are the least that gets Simm into the cave (`game.js:388`).
 - The bat hit within 0.3 s. The overlay showed "Simm puhkab… / Uus hommik. Kõik su asjad on alles."
 - After: camp (31, 31), day 2, morning, 5 hearts, the same bag, Nups beside Simm. The toast said "Uus hommik. Kõik asjad on alles." The journal still showed "Oma paik maailmas". The tracker still showed "LEINA · Porgand: 0/3".
 - What the child is not told: that a bat did it, that Simm is now at camp, 34 tiles west of the cave mouth (DESIGN-004), and that the cave can be entered again with the same tools [Seeded].
@@ -112,8 +129,8 @@ The overlay and toast never name the cause, the place where Simm woke, or anythi
 
 - The game saves every 10 s and when the window loses focus or is hidden (`game.js:522`, `:535`) [Code].
 - D3: closed in the cave at night with 2 hearts, then reopened. Simm was on the same tile, still in the cave, with 2 hearts, at the same time of night. The toast said "Tere tagasi, Simm!" [Seeded].
-- D3b: reopening outside at night spawns the four night creatures 260 px around Simm (`game.js:125`, `:473`). The dusk warning "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." is not shown, only "Tere tagasi, Simm!". Standing still at the cave mouth with 3 hearts, Simm was defeated within 16 s [Code, Seeded].
-- D3c, for contrast: the same spot loaded 3 s before dusk. The creatures came with the warning, and Simm lost 1 heart in the same 16 s, because there were 3 s fewer of contact [Seeded].
+- D3b: reopening outside at night spawns up to four night creatures, one 260 px out in each of four directions and skipped where that point is water (`game.js:125`, `:473`). The dusk warning "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." is not shown, only "Tere tagasi, Simm!". Standing still at the cave mouth with 3 hearts, Simm was defeated within 16 s [Code, Seeded].
+- D3c, for contrast: the same spot loaded 3 s before dusk. The creatures came with the warning, and Simm lost 1 heart in the same 16 s [Seeded]. D3b and D3c differ in exposure time, about 3 s, as well as in the warning, so they do not show what the warning alone changes.
 - D5: a save written in the first second of defeat holds 0 hearts at the spot of defeat. On reopening, the toast said "Tere tagasi, Simm!" and the overlay was showing at 0.8 s. At 6.8 s Simm was at camp with 5 hearts [Seeded]. The game starts a defeat on any frame where hearts are 0 (`game.js:493`), so this case already ends at camp [Code].
 
 | | Defeat | Closing and reopening |
@@ -121,7 +138,7 @@ The overlay and toast never name the cause, the place where Simm woke, or anythi
 | Where Simm is | camp, (31, 31) | the same spot, in or out of the cave |
 | Hearts, hunger, thirst | full | as saved |
 | Time | next morning | as saved |
-| Night creatures | removed | spawned again around Simm if it is night, with no warning |
+| Night creatures | removed | up to four spawned around Simm if it is night and Simm is outside, with no warning |
 | Items on the ground | stay, timer runs | stay, timer runs |
 | Message | "Uus hommik. Kõik asjad on alles." | "Tere tagasi, Simm!" |
 
@@ -129,7 +146,7 @@ The overlay and toast never name the cause, the place where Simm woke, or anythi
 
 - Repeated defeat right after waking is unlikely on the start route: morning, full hearts, and the hostile animals calm for 12 s (D4).
 - The risk returns when the child waits longer than 12 s and then takes the same row past the wolf, as R7 showed.
-- Reopening at night is the sharpest repeat risk: night creatures around Simm, the hearts as they were saved, and no warning (D3b).
+- Reopening outside at night is the sharpest repeat risk: up to four night creatures around Simm, the hearts as they were saved, and no warning (D3b).
 - Going back for a dropped crystal means passing the same bats. DESIGN-004's R4 lost 1 heart next to the crystal.
 - Defeat itself never loses an item [Code; DESIGN-002, section 5]. The loss that cannot be undone is an item already on the ground when its 600 s run out. The defeat makes that loss more likely, because Simm is far away and the message says everything is kept.
 - A defeat at night does not count the night. Resting at the camp spot or in bed counts one at any hour, so the step can still be finished [Code].
@@ -184,7 +201,7 @@ Game Accessibility Guidelines: "Include contextual in-game help / guidance / tip
 What I take from this [Opinion]:
 - Simm's defeat already costs less than both games. What Simm lacks is the telling: both games name the event, and Minecraft added an item whose only job is to show where things were left.
 - Minecraft's item timer pauses once the player is far enough away for the area to unload. Simm's does not, which makes the time left more important to show.
-- Minecraft's button delay is the precedent for the 1.5 s delay in Choice 1.
+- Minecraft's button delay is a precedent for a delay. Choice 1 tries a fresh press after release first and keeps the delay as a fallback.
 
 Not looked at: the Terraria, Don't Starve and Valheim wiki pages on death refused automated fetches. Valheim's official pages only show that its death penalty is a world setting, so it is left out.
 
@@ -192,18 +209,18 @@ Not looked at: the Terraria, Don't Starve and Valheim wiki pages on death refuse
 
 ### Choice 1: Mis juhtus? (what happened?). No save or balance change.
 
-1. A morning card replaces the overlay text. It stays until the player presses A, Enter, E or clicks, with at least 1.5 s before the press counts, so a held button cannot skip it. It names:
+1. A morning card replaces the overlay text. It stays until the player presses A, Enter, E or clicks. Only a fresh press counts: one that starts after every key and button has been released since the defeat, so a held button cannot skip it. A 1.5 s delay is the fallback if the family test shows children still skip the card. It names:
    - the cause, from the last thing that took a heart;
    - the place: "Ärkasid laagris.", the same word as the map label LAAGER (`game.js:594`);
    - what is kept: "Seljakotis on kõik alles.";
-   - what lies on the ground, with the place and the time left, read from the saved drops;
+   - loose items on the ground, apart from the bag line, with the scene and the time left, read from each saved drop;
    - one next step tied to the cause.
 2. The last cause is kept in memory only. After a reload it falls back to a line without the cause.
-3. Dropped items show as a dot on the map, drawn from the drops the save already holds.
+3. Each ground stack shows as its own dot on the map of its scene, at that stack's position, drawn from the drops the save already holds. The dot goes when the stack is picked up or expires. The fixed crystal marker on the cave map is not this dot.
 4. Reopening at night shows the existing dusk text "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." before play resumes.
 5. A save made during a defeat already ends at camp (D5). It shows the same card, without the cause line.
 
-What it does not do: it does not stop the 600 s timer, so the crystal can still be lost. That stays DESIGN-002's question.
+What it does not do: it does not change what is lost or kept, and it does not stop the 600 s timer, so the crystal can still be lost. Finite recovery stays DESIGN-002's question, decided separately.
 
 ### Choice 2: Leiukast laagris (found box at camp). Save and rule change.
 
@@ -232,7 +249,7 @@ Choice 1 [Opinion]:
 - It changes no save field or rule.
 - It keeps DESIGN-002's box as a separate decision.
 
-If the family test shows that told children still lose the crystal, Choice 2 is the next step, and DESIGN-002 already specifies the box.
+If the family test shows that told children still lose the crystal, that is evidence for DESIGN-002's box, which is decided there and not bundled with this card.
 
 ## 5. Exact Estonian text for Choice 1
 
@@ -253,13 +270,19 @@ Cause line, one of:
 
 Place and day:
 - "Ärkasid laagris. Algab päev 2."
+- The day sentence is for browser 0.6, where defeat starts the next day. Codex reports that PC keeps the same day; there the line is "Ärkasid laagris." alone.
 
 Kept:
 - "Seljakotis on kõik alles."
 
-Left on the ground, only when there is something:
-- "Koopasse jäi maha: Kristall ×3."
-- "Korja see umbes 9 minuti jooksul. Kaardil on kollane täpp."
+Left on the ground, only when there is something, one line per scene, after the bag line:
+- forest cave: "Salakoopasse jäi maha: Kristall ×3."
+- volcano cave: "Vulkaani jäi maha: Kristall ×3."
+- inside the house: "Koju jäi maha: Kristall ×3."
+- outside: "Õue jäi maha: Kristall ×3."
+- then: "Korja see umbes 9 minuti jooksul. Kaardil on kollane täpp."
+
+The scene words follow the game's own prompts "Sisene salakoopasse", "Sisene vulkaani" and "Sisene koju" (`game.js:373`). "Õue" is new.
 
 Next step, by cause:
 - bat: "Nahkhiired on aeglased. Kõnni neist mööda."
@@ -282,7 +305,7 @@ The game has no Estonian names for its creatures today, so "nahkhiir", "öised o
 | Step | Today | Choice 1 |
 |---|---|---|
 | Defeat | overlay for 2.7 s, input blocked | the same overlay, then the card |
-| Read and continue | nothing to press | after 1.5 s, A, Enter, E or a click |
+| Read and continue | nothing to press | a fresh A, Enter, E or click after all keys and buttons are released; a 1.5 s delay only as the fallback |
 | See where things lie | not possible | I, K or C opens the bag tab and [ moves to the map; on the pad, View then LB; a yellow dot marks ground items |
 | Reopen at night | "Tere tagasi, Simm!" | "Tere tagasi, Simm!" followed by the dusk line |
 
@@ -292,8 +315,8 @@ The map is the sixth main tab and the tabs wrap, so one step back from the bag r
 
 Effort estimate [Opinion]:
 - Recording the last cause at the six `damagePlayer` call sites: half a day.
-- The card, with its delay and focus: half a day. It must sit above every other layer, because DESIGN-003 found toasts hidden under menus.
-- Ground items in the card and as map dots, with the time left worked out from `expires − worldAge` when shown: half a day.
+- The card, with the fresh-press rule and focus: half a day. It must sit above every other layer, because DESIGN-003 found toasts hidden under menus, and toasts wait until it closes, because Codex saw lethal hunger overwrite the return message on PC.
+- Ground items in the card by scene and as one map dot per stack, with the time left worked out from `expires − worldAge` when shown: half a day.
 - Dusk line on reopening at night: one hour.
 - About 20 Estonian and English strings: two hours.
 
@@ -307,7 +330,7 @@ Dependencies:
 Risks:
 - When two sources hurt Simm close together, the card names the last one.
 - The time left goes stale if the card stays open. It is shown in whole minutes and worked out when the card opens.
-- A child may press through the card at once. The 1.5 s delay and the family test measure this.
+- A child may press through the card at once. The fresh-press rule comes first; the family test counts skips, and the 1.5 s delay is added only if skips stay high.
 - Naming the creature may frighten a young child. The lines name the animal without describing harm.
 
 Rollback:
@@ -330,7 +353,8 @@ Recorded by the observer, or by a test-only log that is not shipped:
 2. Save A, the next 10 minutes of free play:
    - whether the child goes back for the crystal;
    - whether it is picked up before the 600 s run out;
-   - every further defeat, with the time since waking.
+   - every further defeat, with the time since waking;
+   - whether the card was closed by a fresh press within 1 s of appearing, counted as a skip.
 3. Save B: hearts lost in the first 20 s after reopening, and whether the child says it is night.
 
 Pass for Choice 1:
@@ -339,7 +363,7 @@ Pass for Choice 1:
 - 0 of 5 are defeated again within 2 minutes of waking;
 - in Save B, at least 4 of 5 say it is night within 20 s.
 
-The 0.6 group gives the baseline for the same counts. If Choice 1 passes the questions but fewer than 3 of 5 recover the crystal, the loss is not a knowledge problem, and DESIGN-002's box is the next step.
+The 0.6 group gives the baseline for the same counts. If more than 1 of 5 children skip the card, the 1.5 s delay is added and the test repeated. If Choice 1 passes the questions but fewer than 3 of 5 recover the crystal, the loss is not a knowledge problem, and that result goes to DESIGN-002's separate decision on the box.
 
 ## 9. Kept unchanged
 
