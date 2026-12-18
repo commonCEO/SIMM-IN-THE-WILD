@@ -4,6 +4,25 @@ Ticket: DESIGN-006, dispatched by Codex at `ccee79b`.
 Author: Fable (Claude production session), 18 Dec 2026.
 Scope: research and design only. No art, code, executable files, spending or uploads. UB001 stays paused. No game changes.
 
+## Corrections after Codex's review at `d0bdb3e`
+
+- Height-only reachability says nothing about routes blocked by water, trees, rocks or buildings. Kõrge hüpe is now described as opening no new tile on terrain height alone, with obstacles not checked. The memo no longer says it opens nothing.
+- Nups following and Nups working are separate states:
+  - the slowing part of Täheleiutaja and all of Täheudu work only while Nups follows Simm (`game.js:474`);
+  - the nest part of Täheleiutaja and all of Usin abiline work only while Nups waits within 120 px of a nest (`game.js:476`).
+  The skill table and the companion variant now say so.
+- A child who picks the first card on purpose can still make an informed choice. The family test now scores an informed choice on the two answers alone. The second press is a switch that the test turns on only if it is needed.
+- Täpsuslask adds 1 to every arrow, a tap included (`src/model.js:87`). Build A now says so.
+- PC facts from Codex's review, unverified by me:
+  - the empty-bag controller route earned its first point at the pickaxe;
+  - View then LB twice reaches the skills tab;
+  - K already opens the skills tab on PC;
+  - one A buys Vapper seikleja;
+  - a seeded second point bought Täpsuslask without a bow;
+  - Nutikas meister rank 1 changes the same four recipes and the PC bucket;
+  - an isolated PC check spent two points on Kõrge hüpe, and Codex found no PC movement code that reads it.
+- Visual acceptance is open.
+
 ## What was looked at and what was not
 
 Looked at directly:
@@ -28,7 +47,7 @@ Tags: [Code] source line read; [Seeded] seeded browser check; [Calc] my calculat
 - The HUD badge "✦ 1 OSKUSPUNKTI" and the K key open the bag tab, not the skills tab. The canvas label says "K oskused" [Seeded K2, Code].
 - In the skills tab, focus starts on Vapper seikleja. One Enter or A spends the point there [Seeded K2].
 - 4 of 13 skills work the moment they are learned. 7 need something first: a bow, a rod, Nups, a nest, a fire or a furnace. The menu lets the player learn them anyway and does not mention the missing thing [Code, Seeded K3, K4].
-- Two skills change almost nothing. Nutikas meister rank 1 makes 4 of 48 recipes cheaper by 1 or 2 units. Kõrge hüpe reaches no tile that a normal jump cannot reach [Calc].
+- Two skills change little. Nutikas meister rank 1 makes 4 of 48 recipes cheaper by 1 or 2 units. On terrain height alone, Kõrge hüpe reaches no tile that a normal jump cannot reach. Obstacles were not included, so this does not settle whether it opens a route [Calc].
 - After learning, the "Õppisid uue oskuse!" toast sits under the open menu [Seeded K2 to K6].
 - Recommendation: Approach 1, "Vaata enne, siis õpi". It changes no save field and no balance number.
 
@@ -84,15 +103,15 @@ Nups arrives early. The meteor lands after 55 game seconds on day 1 (`game.js:50
 | Metsa sõber | 3 | none | +1 hit damage on resources and +1 item per felled resource, per rank (`game.js:351` to `:352`) | at once | "Korjad rohkem materjale ning tööriistad töötavad kiiremini." |
 | Puuraidur | 1 | Metsa sõber | +2 wood per tree; stump 3 wood instead of 2 (`game.js:350`, `:352`) | at once, the axe is a starting tool | "Igast puust saad veel kaks puitu. Kännud annavad kolm puitu." |
 | Kalameister | 1 | Metsa sõber | 2 fish per catch (`game.js:511`) | after the rod (4 wood, 2 fibre, at the table) and at a shore | "Iga õnnestunud püügiga saad kaks kala." |
-| Kõrge hüpe | 2 | Metsa sõber | jump climbs 1 more height step per rank (`model.js:124`) | at once, but opens no new tile | "Iga aste lubab hüpata ühe maapinna astme võrra kõrgemale." |
-| Täheleiutaja | 3 | none | enemies near Nups slow to 0.60 − 0.08 × rank of speed, at least 0.25; nest work every 35 / (1 + 0.5 × rank) s (`game.js:475` to `:476`) | after Nups follows; the work part also needs the nest | "Nups aeglustab lähedasi vastaseid tugevamalt ja töötab kiiremini." |
-| Täheudu | 1 | Täheleiutaja | slowing radius 100 to 160 px (`game.js:474`) | after Nups follows | "Nupsi aeglustav aura ulatub kaugemale." |
-| Usin abiline | 1 | Täheleiutaja | nest delivery 2 to 4 berries (`game.js:476`) | after Nups and the nest (8 wood, 2 star, 3 fibre) | "Baasi jäetud Nups toob kaks korda rohkem marju." |
+| Kõrge hüpe | 2 | Metsa sõber | jump climbs 1 more height step per rank (`model.js:124`) | at once; no new tile on terrain height alone, obstacles not checked | "Iga aste lubab hüpata ühe maapinna astme võrra kõrgemale." |
+| Täheleiutaja | 3 | none | enemies near Nups slow to 0.60 − 0.08 × rank of speed, at least 0.25; nest work every 35 / (1 + 0.5 × rank) s (`game.js:475` to `:476`) | slowing only while Nups follows; nest work only while Nups waits within 120 px of a nest; the two never act at the same time | "Nups aeglustab lähedasi vastaseid tugevamalt ja töötab kiiremini." |
+| Täheudu | 1 | Täheleiutaja | slowing radius 100 to 160 px (`game.js:474`) | only while Nups follows | "Nupsi aeglustav aura ulatub kaugemale." |
+| Usin abiline | 1 | Täheleiutaja | nest delivery 2 to 4 berries (`game.js:476`) | after the nest (8 wood, 2 star, 3 fibre), and only while Nups waits beside it | "Baasi jäetud Nups toob kaks korda rohkem marju." |
 
 Counts [Code, Calc]:
 - Work at once with a visible change: Vapper seikleja, Kindel süda, Metsa sõber, Puuraidur. That is 4 of 13.
 - Need a craft, a building or a friend first: Täpsuslask, Kalameister, Kivimeister, Ahjumeister, Täheleiutaja, Täheudu, Usin abiline. That is 7 of 13.
-- Change almost nothing: Nutikas meister rank 1 and Kõrge hüpe. That is 2 of 13.
+- Change little, or nothing shown so far: Nutikas meister rank 1, and Kõrge hüpe on terrain height alone. That is 2 of 13.
 
 ### Paid effects that do nothing or cannot be seen
 
@@ -103,7 +122,7 @@ Counts [Code, Calc]:
   - rank 2: 10 recipes, 18 units;
   - rank 3: 14 recipes, 33 units.
   Axe, pickaxe, torch, bow and rod cost the same at rank 1. In K5 the craft tab text was identical before and after learning: 85 lines, no difference. Rows show no cost until a recipe is focused [Seeded].
-- Kõrge hüpe. From camp (24, 33), every tile of the 192 × 144 map is reachable with a normal jump. 106 tile edges have a height difference of 2 and 8 have a difference of 3, so the skill gives shortcuts, not new places. This calculation uses terrain height only. Water, trees, rocks and buildings were not included [Calc].
+- Kõrge hüpe. From camp (24, 33), every tile of the 192 × 144 map is reachable with a normal jump. 106 tile edges have a height difference of 2 and 8 have a difference of 3, so the skill gives shortcuts, not new places. This calculation uses terrain height only. Water, trees, rocks and buildings were not included, so it does not show whether Kõrge hüpe opens a route that obstacles block for a normal jump [Calc].
 - Täpsuslask against zombies. Zombies have 2 hp (`game.js:473`). With Vapper seikleja 1, an uncharged arrow already does 2, so Täpsuslask adds nothing at night. It matters against 4 to 5 hp animals (`model.js:240`). Figures are for the plain bow, without the reinforced bow's +2 [Calc]:
   - wolf, skeleton or troll: a one-arrow kill needs 0.26 s of charge instead of 0.8 s;
   - jaguar: 0.52 s instead of 1.2 s;
@@ -147,7 +166,7 @@ The XP totals come from the table above. I did not time either build in play.
    - The change is visible once the menu is closed.
 2. Point 2 at 105 XP, for example Nups (35), the first night (20) and two more trees (20) on top of point 1. The player buys Täpsuslask.
    - Without a bow, nothing changes. The bow needs 6 wood and 3 fibre at the table. The panel does not say this.
-   - With a bow, the charge bar "Vibu laeb · N%" fills in 0.78 s instead of 1.2 s. A full arrow does 6 instead of 5.
+   - With a bow, the charge bar "Vibu laeb · N%" fills in 0.78 s instead of 1.2 s. Every arrow, a tap included, does 1 more: a full arrow does 6 instead of 5.
 3. Opportunity cost: the same point on Kindel süda gives +3 hearts that work at once.
 
 ### Build B: Metsa sõber, then Puuraidur
@@ -163,18 +182,19 @@ The XP totals come from the table above. I did not time either build in play.
 
 ### Companion variant
 
-- Täheleiutaja 1, then Usin abiline. Both need Nups.
-- With a nest, berries come every 23.3 s instead of 35 s, and 4 instead of 2 per delivery.
+- Täheleiutaja 1, then Usin abiline. Both need Nups, and they work in different places.
+- The slowing part works only while Nups follows Simm. The nest part works only while Nups waits within 120 px of the nest, after B / T tells it to wait (`game.js:396`, `:476`).
+- At the nest, berries come every 23.3 s instead of 35 s, and 4 instead of 2 per delivery.
 - The nest costs 8 wood, 2 star and 3 fibre. Nups gives 6 star when befriended.
-- Without a nest, the two points do nothing visible, apart from slowing zombies near Nups.
+- Without a nest, the two points add only the stronger slowing, and only while Nups follows.
 
 ## 4. PC
 
-Codex reported no PC skill facts at `ccee79b`, and I make none. Four questions for Codex, if PC has the same menu:
-- Which input opens the skills tab, and does the K hint match it?
-- Does every XP source announce the new point?
-- Does the first A in the skills tab spend at once?
-- Are the 13 effects and the rounding the same?
+Codex reported no PC skill facts at `ccee79b`. Its review at `d0bdb3e` added PC facts, listed under Corrections and unverified by me. Two follow for Approach 1:
+- K already opens the skills tab on PC, so part 2 applies to the browser only.
+- Codex found no PC movement code that reads Kõrge hüpe, so on PC the skill may do nothing at all.
+
+Still open: whether every XP source announces the new point on PC.
 
 ## 5. Evidence from other games and accessibility
 
@@ -231,7 +251,7 @@ Opinion, separate from the evidence: these games show the effect as a number at 
    - Enter or A on a node moves focus to the panel button;
    - a second Enter or A spends the point;
    - B or Esc returns to the node without spending.
-   The mouse already works this way. After learning, the panel shows "ÕPITUD!" with the new number, so the confirmation is not hidden under the menu.
+   The mouse already works this way. Codex prefers to test this step, so section 10 starts without it. After learning, the panel shows "ÕPITUD!" with the new number, so the confirmation is not hidden under the menu.
 
 What it does not do: it does not stop a player from buying Täpsuslask without a bow, and it does not change Nutikas meister or Kõrge hüpe. Those are balance questions for Codex.
 
@@ -248,7 +268,7 @@ What it does not do: it does not explain an effect before purchase, and it does 
 
 | Question | Today | Approach 1 | Approach 2 |
 |---|---|---|---|
-| One Enter right after opening the tab spends a point | yes (K2) | no, a second press is needed | yes, but it can be taken back |
+| One Enter right after opening the tab spends a point | yes (K2) | not when the second press is on; section 10 tests whether it is needed | yes, but it can be taken back |
 | The player sees whether the effect works now | no (K3, K4) | yes, readiness line | no |
 | The player sees the current and the new value before paying | 0 of 13 | 13 of 13 | 0 of 13 |
 | The player sees the confirmation | no, toast hidden (K2 to K6) | yes, in the panel | no |
@@ -341,8 +361,12 @@ Recorded by the observer, or by a test-only log that is not shipped:
 4. Five minutes of free play. Score 1 if the child shows or names the change without being asked.
 
 Definitions:
-- First button: the point went to the first focused node, no other node was viewed, and both question scores are 0.
-- Informed choice: at least 2 nodes viewed, and both question scores are 1.
+- First button: the point went to the first focused node, and both question scores are 0.
+- Informed choice: both question scores are 1. A child who picks the first card on purpose and answers both questions counts as informed. The number of nodes viewed is recorded but not required.
+
+The second press is a switch:
+- the first 5 Approach 1 families play with previews and the in-panel confirmation, and with the second press off;
+- the second press is switched on for the next 5 families only if 1 or more of the first 5 spends is a first-button spend.
 
 Pass for Approach 1:
 - 0 of 5 first-button spends;

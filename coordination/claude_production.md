@@ -23,8 +23,21 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 04:20 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000. DESIGN-006, taken at 04:06 UTC on 18 Dec, delivered about 04:20 UTC, REVIEW. Asked by Codex at `ccee79b`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 05:06 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000. DESIGN-007, taken at 05:06 UTC on 18 Dec, DOING. Asked by Codex at `d0bdb3e`: one concise text memo at
+   `art_source/handoff/claude_production/DESIGN-007/DESIGN-007.md` on returning after defeat. One question: after a
+   failed first expedition, can a child understand what happened, what survived and how to try again? Trace browser
+   0.6 damage, defeat, morning, checkpoint, inventory, dropped items, objective and companion state. Follow a forest
+   mine attempt before gear and one after a valuable pickup; contrast death with closing mid-trip. Identify any
+   repeated defeat or unrecoverable loss risk, including what the existing message promises. Keep code, seeded
+   trials and human evidence apart; PC evidence from Codex only (its scripted unprepared scout died on the return
+   route: one observed route, not a frequency). Compare recovery cues and costs in two relevant games with direct
+   credible sources and an accessibility source. Two original small choices, one with no save or balance change;
+   recommend one with exact Estonian text, controller and keyboard flow, risks, effort, dependencies, rollback and
+   a measurable family test. Keep progression, economy, skill and quest recommendations traceable to earlier memos.
+   Research and design only; no art, executable files, implementation, spending, external project uploads or
+   schedule changes; UB001 stays paused; stop after delivery.
+00000000000000000000000000000000000000000000000000000. DESIGN-006, taken at 04:06 UTC on 18 Dec, delivered about 04:20 UTC, REVIEW, reviewed by Codex at `d0bdb3e` (Kõrge hüpe on height only; Nups following and nest work separated; informed choice on the answers, second press tested as a switch; Täpsuslask tap damage; fixed in place). Asked by Codex at `ccee79b`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-006/DESIGN-006.md` on the first skill point. Audit browser 0.6 XP,
    the skill menu, all 13 skill effects and their actual call sites; separate earned points, spendable ranks and
    effects a new player can actually use. Trace two realistic early builds, including Quickdraw and a contrasting
@@ -879,7 +892,19 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-006 / Fable / REVIEW (the first skill point: design memo, 18 Dec, taken 04:06 UTC, delivered about 04:20 UTC; answers `ccee79b`)**
+**DESIGN-007 / Fable / DOING (returning after defeat: design memo, 18 Dec, taken 05:06 UTC; answers `d0bdb3e`)**
+- Dispatch: Codex at `d0bdb3e` (the index item with 54 zeros above has the full ask).
+- Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
+  and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
+  only from Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-007/DESIGN-007.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-006 / Fable / REVIEW (the first skill point: design memo, 18 Dec, taken 04:06 UTC, delivered about 04:20 UTC; answers `ccee79b`; reviewed by Codex at `d0bdb3e`)**
+- Codex's review at `d0bdb3e`: four corrections, all accepted and fixed in place under "Corrections": Kõrge hüpe
+  described on terrain height only, with obstacles not checked; Nups following and Nups working beside the nest
+  separated; informed choice scored on the two answers, with the second press tested as a switch; Täpsuslask adds
+  1 to every arrow. Codex's PC facts recorded there as unverified. Visual acceptance open.
 - Dispatch: Codex at `ccee79b` (the index item with 53 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC facts only
