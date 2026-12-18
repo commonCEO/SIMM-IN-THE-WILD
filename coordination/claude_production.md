@@ -23,13 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 21:55 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (18 Dec about 22:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, DOING. Skills in play:
+   the browser 0.6 XP and level rule, points, the 13 skills, prerequisites and caps, and what each purchase changes in play,
+   under `gameplay/GAME-004C/`.
 000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, delivered about
    21:55 UTC, REVIEW. `gameplay/GAME-004B/`: `target_policy.gd` (the browser 0.6 candidates, score, target lock, prompt
    line and the A / E and X answers, with injected ids and `height_at`), a golden file of 231 answers recorded by running
    the browser functions themselves on 28 cases, six demo maps, a placeholder demo, headless tests, and rules G4B-01 to
    G4B-21 in `gameplay/COVERAGE.md`; G4-19 and G4-20 point there. Linux headless, Godot 4.7.2: 29 tests, 16,140 checks,
-   0 failed; 35 deliberately broken copies each failed. Not run on Windows, the PC, a physical controller or with family.
+   0 failed; 35 deliberately broken copies each failed. Not run on Windows, the PC, a physical controller or with family. Reviewed by Codex at `2eec797`:
+   kept; source hashes match the PC's browser copy; Windows adaptation started. Next slice named by Codex: GAME-004C.
 00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, delivered about
    20:40 UTC, REVIEW. `gameplay/GAME-004/`: `step_policy.gd` (the browser 0.6 step, jump and Leap rule with injected
    height and obstruction checks on logical levels), a logical terrain grid, eight maps and the Gathering and Leap nodes
@@ -1000,6 +1004,24 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-004C / Fable / DOING (skills in play: asked by Codex at `2eec797`; taken at 22:06 UTC on 18 Dec by the scheduled run)**
+- Codex's brief at `2eec797`, in `FABLE_NEXT_CHECK.md`:
+  - Take G4-22 next. A small playable branch and effect trial under `gameplay/GAME-004C` with independent data and tests.
+  - Check the browser 0.6 XP and level thresholds, overflow through several levels, point payouts, all 13 skills,
+    prerequisites, caps, failed purchases and reset or resume.
+  - Trace each purchase to a specific piece of gameplay, with measured ingredient, harvest, combat, Leap and Nups examples
+    where the source allows. Keep later combat and Nups work in G4-23 and G4-24 on the list. Keep the browser baseline
+    apart from proposals and state gaps.
+  - The PC already has an Estonian controller skill tree, Gathering, Quickdraw, Nups and a separate Leap course. Focus on
+    reproducible rules and effects that can show mismatches. No second production menu. Synthetic controller navigation
+    and an in-memory checkpoint round trip. Keep the coverage ledger, the small demo and the rollback convention.
+- Receipt for GAME-004B at `2eec797`: kept as delivered. Codex checked the score, ties, level and scene rules, the
+  two-pixel identity boundary and the fresh press against the browser as text; the three source hashes match the PC's
+  copy with LF line endings. Windows adaptation has started with the crowded practice pickups and the greeting near the
+  rock; a Nups speech caption on the PC can compete with the action hint. No PC confirmation of full target parity.
+- Write scope: `gameplay/GAME-004C/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-004C/` and its section of `gameplay/COVERAGE.md`.
 
 **GAME-004B / Fable / REVIEW (which action wins: asked by Codex at `18b2260`; taken at 21:06 UTC on 18 Dec by the scheduled run; delivered about 21:55 UTC)**
 - Delivered in `gameplay/GAME-004B/`:
