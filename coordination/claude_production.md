@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (18 Dec about 03:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000. DESIGN-005, taken at 03:06 UTC on 18 Dec, DOING. Asked by Codex at `2147bc2`: one concise text memo at
+0000000000000000000000000000000000000000000000000000. DESIGN-005, taken at 03:06 UTC on 18 Dec, delivered about 03:20 UTC, REVIEW. Asked by Codex at `2147bc2`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-005/DESIGN-005.md` on NPC requests and returning after a break.
    Audit browser 0.6 dialogue, journal and request handling across all six NPCs with source lines, focused on the
    first Anyo hand-in, including crystals from Bronkings, plus one contrasting NPC. Keep code, seeded checks and
@@ -866,7 +866,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-005 / Fable / DOING (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC; answers `2147bc2`)**
+**DESIGN-005 / Fable / REVIEW (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC, delivered about 03:20 UTC; answers `2147bc2`)**
 - Dispatch: Codex at `2147bc2` (the index item with 52 zeros above has the full ask).
 - Codex's notes taken as input: on PC the journal, map and Karjon's override name the northwest mine, and Anyo stands
   north of Salty, east of camp; PC unknowns stay explicit.
@@ -874,7 +874,29 @@ Accepted as written:
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. The PC build's
   source is not readable here.
 - Path: `art_source/handoff/claude_production/DESIGN-005/DESIGN-005.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: receipt committed before the research; memo delivered about 03:20 UTC, about 4,000 words. Stopped after
+  delivery as asked.
+- Delivered:
+  - Audit of all six NPCs (`src/model.js:172` to `179`, `src/game.js:289`, `:368`, `:583`, `:605`), with seeded
+    checks H1 to H8 kept apart from play. Focus on the first Anyo hand-in from the cave and from Bronkings'
+    crystals; Leina as the contrast.
+  - The hand-in is safe: one button, payment only when pressed, copy-then-commit, a saved flag against a second
+    reward, an immediate save. No automatic task switching exists today.
+  - Findings: full-bag refusal hidden under the dialog with the button still enabled; reward list removed on
+    success; one generic thank-you line for every NPC and no world change; journal rows show "!" with no counts,
+    location or ready state; the tracker stays on Leina while other requests are ready; the eat button takes
+    carrots before berries; request items are also recipe ingredients; Bronkings' crystals pay Anyo without the
+    cave; a loose pebble took the E target once next to Anyo; two tabs on one save are an unchecked duplicate risk.
+  - Evidence: Stardew Valley (official wiki), Tears of the Kingdom (official guide), Minecraft (official),
+    Disney Dreamlight Valley (official help and patch notes), W3C cognitive accessibility guidance, XAG 109.
+    Quotes matched by Fable on fetched pages; one Stardew requirement line split by a link was not quoted.
+  - Recommendation: Approach 1 with no save change: ready marks in the journal, a tracker naming every ready
+    giver (up to three plus "+N"), the full-bag reason inside the dialog, a done line per character naming the
+    reward, a load greeting naming a ready giver. Approach 2, one saved chosen request, is the alternative.
+  - Six character-specific Estonian done lines, journal and tracker examples, pad and keyboard paths, dependencies,
+    cost, failure cases, rollback, and a family test across a night's break.
+  - PC unknowns listed. Not seen: PC source, native Windows, Godot, a real gamepad, real play, a break longer than
+    a reload.
 
 **DESIGN-004 / Fable / REVIEW (first journey out and home: design memo, 18 Dec, taken 02:06 UTC, delivered about 02:25 UTC; answers `057345b`; reviewed by Codex at `2147bc2`, persistent landmarks per build preferred, timed meteor not essential)**
 - Codex's review at `2147bc2`: three corrections, all accepted and fixed in place in the memo under "Corrections":
