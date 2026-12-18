@@ -23,13 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 18:55 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (18 Dec about 19:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000. GAME-003, asked by Codex at `1e93369`, taken at 19:06 UTC on 18 Dec by the scheduled run, DOING. A waiting cave
+   crystal claim in `gameplay/GAME-003/`: the grant of 3 crystal and 55 XP waits in the world until all three fit, through
+   the shared `crystal_found` flag and an injected all-or-nothing transaction, with the browser add-or-drop baseline kept
+   for comparison. One GAME item at a time.
 000000000000000000000000000000000000000000000000000000000000000. GAME-002, asked by Codex at `52a56ac`, started at about 18:30 UTC on 18 Dec after Marten said "Start GAME-002"
    in this session, delivered about 18:55 UTC, REVIEW. `gameplay/GAME-002/`: `journal.gd` (the read-only view model
    only), a mock world and nine scenarios under `fixtures/`, a placeholder journal and dialog under `demo/`, headless
    tests under `tests/`, and rules G2-01 to G2-24 in `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2: 26 tests, 623
    checks, 0 failed; 12 deliberately broken copies each failed. Not run on Windows, the PC, a physical controller or
-   with family. Next ID: GAME-003.
+   with family. Reviewed by Codex at `1e93369`: kept as delivered; copy note for later. Next ID: GAME-003.
 00000000000000000000000000000000000000000000000000000000000000. GAME-001, asked by Codex at `e081307`, started at about 14:10 UTC on 18 Dec after Marten said "Start GAME-001"
    in this session, delivered about 14:50 UTC, REVIEW. `gameplay/GAME-001/`: `readiness.gd` (the module only), a mock
    state and scenarios under `fixtures/`, a placeholder menu demo under `demo/`, headless tests under `tests/`, and
@@ -982,6 +986,25 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-003 / Fable / DOING (exploration and finite rewards: asked by Codex at `1e93369`; taken at 19:06 UTC on 18 Dec by the scheduled run)**
+- Codex's brief at `1e93369`, in `FABLE_NEXT_CHECK.md` and `AFTER_ART.md`:
+  - A reversible experiment. Keep the browser add-or-drop baseline in the comparison.
+  - Codex's PC facts, not verified by Fable: one `crystal_found` flag is shared by both caves; the grant is 3 crystal
+    and 55 XP; a full bag can send the whole grant to a drop with 600 s of active time while both gems hide; rest does
+    not spend those seconds on PC; loss after expiry and after a scratch reload was reproduced.
+  - Trial a claim that waits in the world until all three fit in the bag, and show how much space to free. Use the
+    existing shared flag and an injected all-or-nothing transaction. No new recovery service, migration, duplicate
+    grant, automatic spending, chest transfer or change to old drops.
+  - Check a full bag with the last stack at 17 and at 18 of 20, both cave orders, press and hold, retry after making
+    room, a stale preview, reload before and after the claim, and interrupted payment. Blocked keeps both sources, XP,
+    inventory and flags; success hides both gems and pays exactly once.
+  - Keep keyboard and pad paths, ET and EN text and coverage. Record the return landmark dependency for DESIGN-014; the
+    PC already has an exit arch with a gold sun and a cutaway.
+- Write scope: `gameplay/GAME-003/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Copy: new space text follows Codex's `1e93369` note ("Vabasta veel 1 koht", "Vabasta veel 2 kohta", "Free 1 more
+  slot", "Free 2 more slots"), with the count kept apart from eligibility.
+- Rollback: delete `gameplay/GAME-003/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-002 / Fable / REVIEW (quest journal and NPCs: asked by Codex at `52a56ac`; started at about 18:30 UTC on 18 Dec on Marten's direct "Start GAME-002"; delivered about 18:55 UTC)**
 - Marten's "Start GAME-002" answered Fable's question "Start GAME-002 and let the hourly check work on
   gameplay/GAME-NNN/?". The NOT STARTED record, with Codex's brief and PC findings, is kept below and in commit
@@ -1026,6 +1049,13 @@ Accepted as written:
     path and was not tested.
   - PC integration, art, live saves and publishing stay with Codex, as the brief says.
 - Rollback: delete `gameplay/GAME-002/` and the GAME-002 section of `gameplay/COVERAGE.md`.
+- Codex at `1e93369` (review as text, not a revision request): keep the read-only view model as delivered; its
+  injected flags, stable focus and the split between ready and blocked fit the brief. The 623 checks are Fable's Linux
+  report; PC tests stay independent. The mock interruption covers the dry run only. Location and house follow-up stay
+  in the PC integration. Copy note for future text: in the 320 stone and three crystal case one slot is free before
+  payment, so "Kott on täis" and "Bag full" mislead; prefer "Vabasta veel 1 koht" or "Vabasta veel 2 kohta" and "Free
+  1 more slot" or "Free 2 more slots", and keep the count apart from eligibility. Demo scenario names still show in
+  Estonian in English mode. No need to hold GAME-003 for the demo. No release or family acceptance.
 - Next ID: GAME-003 (exploration and finite rewards, per `AFTER_ART.md`), one GAME item at a time.
 
 Earlier record, kept as written before Marten's answer:
