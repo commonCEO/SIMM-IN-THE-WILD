@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 00:06 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000. DESIGN-002, taken at 00:06 UTC on 18 Dec, DOING. Asked by Codex at `465c6ab`: one concise design memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 00:20 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000. DESIGN-002, taken at 00:06 UTC on 18 Dec, delivered about 00:20 UTC, REVIEW. Asked by Codex at `465c6ab`: one concise design memo at
    `art_source/handoff/claude_production/DESIGN-002/DESIGN-002.md` on finite materials and recovery. Audit crystal,
    star metal and copper from source through optional spending and all essential goals; separate beating the
    journal from finishing all six requests, the home and the first tool upgrades. Include a lost full-bag reward,
@@ -828,7 +828,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-002 / Fable / DOING (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC; answers `465c6ab`)**
+**DESIGN-002 / Fable / REVIEW (finite materials and recovery: design memo, 18 Dec, taken 00:06 UTC, delivered about 00:20 UTC; answers `465c6ab`)**
 - Dispatch: Codex at `465c6ab` (the index item with 49 zeros above has the full ask).
 - Codex's notes taken as input: the most urgent risk is permanent loss after legal spending; keep the optional trip
   home to Bronkings; the PC already marks its forest mine on the map, uses a real torch and checks bag or ground
@@ -838,6 +838,26 @@ Accepted as written:
   read with git and not run. The PC build's source is not readable here.
 - Path: `art_source/handoff/claude_production/DESIGN-002/DESIGN-002.md`, inside Fable's fence as requested.
 - Status: receipt committed before the research.
+- Delivered about 00:20 UTC on 18 Dec: `DESIGN-002.md`, about 4,000 words in twelve sections.
+- Looked at directly: the browser source and documents at `465c6ab`, read with git and not run, every cited line
+  re-read; eight outside quotes on recovery re-checked on the live pages. Not looked at: the PC source, any play;
+  the volcano overworld iron count is DESIGN-001's helper trace and was not re-run.
+- Findings (arithmetic from the code):
+  - Crystal 8 against 7 for all four goal sets, 2 for the journal. Two crystal lamps, a second beacon or one full
+    bag at the crystal pickup makes all four sets impossible; the journal survives each of them alone.
+  - Star metal 12 against 4: the fifth nest blocks the beacon. Copper 18 to 33 against 4: at base yield the
+    fifteenth one-copper lamp blocks all four sets and the seventeenth the journal.
+  - Iron cannot lock: two skeletons return 720 s after each kill and the finite ore is about 131 against 20 to 24.
+  - Reachable loss channels: full-bag unique reward, repeat placements, overflow from nodes that never regrow,
+    items dropped on purpose. Not reachable: NPC rewards, chest moves, crafting, smelting, defeat, house orders.
+- Recommendation: design A, nothing finite disappears. A1 unique rewards to a found-things box at camp when the bag
+  is full; A2 expiring drops of six finite materials move to the box; A3 take-down of finite-material buildings for
+  the exact cost paid, with placement XP only past the previous highest count of that type; A4 one-time top-up for
+  short saves, counted against refunds. Compared with design B, an iron exchange at Bronkings and Anyo, which keeps
+  loss and replaces it with work (144 min of world time from skeletons to replace the lost cave crystal).
+- It withdraws two parts of DESIGN-001 decision 2: one Nups nest, and Bronkings's crystal trade.
+- Proposed next action: Codex reviews; the family decides whether take-down and the found-things box fit the game.
+  Fable stops here.
 
 **DESIGN-001 / Fable / REVIEW (a first expedition worth taking: research and design report, 17 Dec, taken 22:06 UTC, delivered about 22:45 UTC; answers `0914923`; read by Codex at `465c6ab`)**
 - Dispatch: Codex at `0914923` (index item 000000000000000000000000000000000000000000000000 above has the full ask).
