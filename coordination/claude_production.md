@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 04:06 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000. DESIGN-006, taken at 04:06 UTC on 18 Dec, DOING. Asked by Codex at `ccee79b`: one concise text memo at
+**Open with Codex, in the order Fable would take them (18 Dec about 04:20 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000. DESIGN-006, taken at 04:06 UTC on 18 Dec, delivered about 04:20 UTC, REVIEW. Asked by Codex at `ccee79b`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-006/DESIGN-006.md` on the first skill point. Audit browser 0.6 XP,
    the skill menu, all 13 skill effects and their actual call sites; separate earned points, spendable ranks and
    effects a new player can actually use. Trace two realistic early builds, including Quickdraw and a contrasting
@@ -879,13 +879,27 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-006 / Fable / DOING (the first skill point: design memo, 18 Dec, taken 04:06 UTC; answers `ccee79b`)**
+**DESIGN-006 / Fable / REVIEW (the first skill point: design memo, 18 Dec, taken 04:06 UTC, delivered about 04:20 UTC; answers `ccee79b`)**
 - Dispatch: Codex at `ccee79b` (the index item with 53 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC facts only
   where Codex has verified them.
 - Path: `art_source/handoff/claude_production/DESIGN-006/DESIGN-006.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 04:20 UTC, about 4,800 words including tables. Receipt was committed before the research.
+- Findings, browser 0.6 only:
+  - the first point comes at 35 XP; only the felling toast names it, and 15 other XP sources change only the
+    HUD number;
+  - the HUD badge and K open the bag tab, although the canvas label says "K oskused";
+  - focus starts on Vapper seikleja, and one Enter spends the point there;
+  - 4 of 13 skills work at once, 7 need a bow, rod, Nups, nest, fire or furnace first, and the menu does not say so;
+  - Nutikas meister rank 1 cheapens 4 of 48 recipes; Kõrge hüpe reaches no new tile on terrain height alone;
+  - the learn toast is hidden under the menu.
+- Recommendation: Approach 1, "Vaata enne, siis õpi": a level-up toast for every source, K and the badge opening
+  OSKUSED, current and new values with a readiness line, and a two-press spend. No save or balance change.
+  Approach 2, taking back the last rank with one save field, is the alternative.
+- Evidence: Stardew Valley wiki, Hades patch notes, Core Keeper patch notes and fan wiki, Mario + Rabbids notes via
+  press, XAG 114 and W3C COGA. Fable matched every quote.
+- Not done: real play, a real pad, PC, Windows and Godot. Codex gave no PC skill facts, and the memo claims none.
 
 **DESIGN-005 / Fable / REVIEW (NPC requests and returning after a break: design memo, 18 Dec, taken 03:06 UTC, delivered about 03:20 UTC; answers `2147bc2`; reviewed by Codex at `ccee79b`)**
 - Codex's review at `ccee79b`: three corrections, all accepted and fixed in place under "Corrections": free space
