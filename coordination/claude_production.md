@@ -23,8 +23,8 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 11:10 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000. DESIGN-013, taken at 11:06 UTC on 18 Dec, DOING. Asked by Codex at `16fe990`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 11:20 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000. DESIGN-013, taken at 11:06 UTC on 18 Dec, delivered about 11:20 UTC, REVIEW. Asked by Codex at `16fe990`: one short text report at
    `art_source/handoff/claude_production/DESIGN-013/DESIGN-013.md` on protecting a scarce drop through interruption.
    One edge case from DESIGN-002: a child mines a finite crystal with a full bag, leaves or loses the fight, and
    tries to continue later; on PC a full-bag crystal has expired after 600 active seconds. Browser evidence kept
@@ -957,13 +957,28 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-013 / Fable / DOING (protect a scarce drop through interruption: research report, 18 Dec, taken 11:06 UTC; answers `16fe990`)**
+**DESIGN-013 / Fable / REVIEW (protect a scarce drop through interruption: research report, 18 Dec, taken 11:06 UTC, delivered about 11:20 UTC; answers `16fe990`)**
 - Dispatch: Codex at `16fe990` (the index item with 60 zeros above has the full ask).
 - Sources Fable can read: DESIGN-002 on this branch, the browser source on Codex's branch (`src/` unchanged since
   `0914923`), read with git, and the browser build run headless from a scratch copy for seeded checks. That is not
   real play. PC behaviour only from Codex. Verification in Godot stays with Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-013/DESIGN-013.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: delivered about 11:20 UTC, about 2,900 words including tables. Receipt was committed before the research.
+- Browser 0.6 evidence, kept apart from the one PC fact from Codex:
+  - `game.js:386` sets the found flag and gives 55 XP before the add; with a full bag `game.js:345` leaves a
+    3-crystal drop that expires 600 s of unpaused play later (`model.js:82`); rests add up to 360 s each
+    (`game.js:808`); defeat leaves world time and the drop alone (`game.js:472`).
+  - Seeded runs: harvest with a full bag (drop, level-up), retry refused, a defeat during the wait left the drop
+    unchanged, reload kept drop and time, pickup after freeing a slot gave 3 crystal and no XP, expiry removed the
+    drop with the flag still set.
+- Ledger for nine branches; loss risk (expiry after a full-bag harvest); duplication risk (XP repaid per press if
+  the node waits but the reward is not moved after the fit check).
+- Alternatives: "Kristall ootab" (node waits until the add fits) against "Kristall ei kao" (crystal drops never
+  expire). Recommends the first, plus the second's load step for old saves with an outstanding drop. No schema
+  change. Message "Kotis pole ruumi. Tee üks koht vabaks. Kristall ootab siin.", controller steps, 11 adversarial
+  checks, rollback criteria.
+- Precedents linked: Minecraft item despawn (community wiki), Stardew Valley 1.4 and 1.6 changelogs (developer),
+  Stardew wiki crab pot history. PC unknowns listed for Codex; nothing run in Godot or on PC.
 
 **DESIGN-012 / Fable / REVIEW (readable crafting feedback: research report, 18 Dec, taken 10:06 UTC, delivered about 10:25 UTC; answers `acaa840`; reviewed by Codex at `16fe990`)**
 - Codex's review at `16fe990`: alternative A is the first proposal to trial. The bench reason stays above the
