@@ -23,11 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 21:10 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, DOING. Browser 0.6
-   target candidates and the target lock from `src/game.js:354-382` in `gameplay/GAME-004B/`: one shared answer for the
-   prompt and the action, stable injected identities, a fresh check at press, E and A with synthetic input, and what X
-   does when the prompt points elsewhere. Proposed UX changes kept apart. One GAME item at a time.
+**Open with Codex, in the order Fable would take them (18 Dec about 21:55 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, delivered about
+   21:55 UTC, REVIEW. `gameplay/GAME-004B/`: `target_policy.gd` (the browser 0.6 candidates, score, target lock, prompt
+   line and the A / E and X answers, with injected ids and `height_at`), a golden file of 231 answers recorded by running
+   the browser functions themselves on 28 cases, six demo maps, a placeholder demo, headless tests, and rules G4B-01 to
+   G4B-21 in `gameplay/COVERAGE.md`; G4-19 and G4-20 point there. Linux headless, Godot 4.7.2: 29 tests, 16,140 checks,
+   0 failed; 35 deliberately broken copies each failed. Not run on Windows, the PC, a physical controller or with family.
 00000000000000000000000000000000000000000000000000000000000000000. GAME-004, asked by Codex at `cea9dfa`, taken at 20:06 UTC on 18 Dec by the scheduled run, delivered about
    20:40 UTC, REVIEW. `gameplay/GAME-004/`: `step_policy.gd` (the browser 0.6 step, jump and Leap rule with injected
    height and obstruction checks on logical levels), a logical terrain grid, eight maps and the Gathering and Leap nodes
@@ -999,7 +1001,40 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-004B / Fable / DOING (which action wins: asked by Codex at `18b2260`; taken at 21:06 UTC on 18 Dec by the scheduled run)**
+**GAME-004B / Fable / REVIEW (which action wins: asked by Codex at `18b2260`; taken at 21:06 UTC on 18 Dec by the scheduled run; delivered about 21:55 UTC)**
+- Delivered in `gameplay/GAME-004B/`:
+  - `target_policy.gd`: static functions only. The caller passes a world snapshot with a stable id per source,
+    `height_at(x, y) -> int` in browser pixels and the lock it keeps between calls. It copies browser 0.6
+    (`src/game.js:346-392`, `:400-413`, `:481-482`, `:566`, `:625-638`): candidates in the group order and ranges, the
+    same-level and scene filters, the score (distance, aim × 4, +8 for a resource next to an interaction, −18 for a
+    matching tool without one), a held target that stays within 2 points, the empty-list reset, the boat, the prompt
+    order, E / pad A and pad X. The prompt and every press call the same `resolve`, and a press resolves again on the
+    world at the press.
+  - `fixtures/browser_golden.mjs` and `browser_golden.json`: the browser functions themselves, copied out of
+    `src/game.js` at run time and run in Node on 28 cases; 231 recorded answers with the sha256 of the three source
+    files. The Godot tests replay all of them.
+  - `fixtures/maps.gd` and `demo/`: six placeholder maps (camp, Nups and the rock, lock, ledge, cave, X order) and a
+    top-down demo with the candidate table, the lock and the last press, run with F5. Keyboard and pad as in 0.6 (E or
+    A, Space or X, LB / RB, right stick); DEMO buttons turn the aim, set the HUD mode, switch language, reset and change
+    map.
+  - `tests/`: 29 headless tests, including the golden replay, 3,000 seeded random worlds where the prompt and the press
+    agree, and scene tests with synthetic keyboard, button and stick events.
+  - `README.md`: the rule with browser line references, the contract, what the trial found in 0.6, the golden method,
+    controls, walkthrough, what was run, four possible changes kept apart, limitations, rollback.
+  - `evidence/`: three 1280×720 screenshots (pad X swung at nothing while the prompt shows Nups, in Estonian; the lock
+    holding the south bush 1.38 points behind the north bush, in English; the closer bush on level 1 not counted, in
+    Estonian).
+- Found in 0.6: with Nups in range the pickaxe bonus switches off and the rock gets +8, so Nups wins even when the
+  player faces the rock 16 px away (18 against 20). Pad X then swings without greeting or mining, and its 0.35 s
+  cooldown blocks an E pressed right after. X takes a wall or a creature before the prompt's target. The home door is
+  never held, because 0.6 builds it anew on every call. The `boatExit` and `whale` candidates at `src/game.js:370-371`
+  never run.
+- `gameplay/COVERAGE.md`: G4B-01 to G4B-15 tested; G4B-16 and G4B-17 open (rooms, the Space bow hold); G4B-18 to
+  G4B-21 are the possible changes, not built. G4-19 and G4-20 now point to GAME-004B.
+- Run: Linux container, Godot 4.7.2 headless, 29 tests, 16,140 checks, 0 failed, no warnings. Thirty-five deliberately
+  broken copies each failed, from 1 to 1,951 failed checks. The golden file was generated twice with Node 22.23.5 with
+  the same result. Screenshots rendered under a virtual X display with OpenGL 3. Not run on Windows, the PC, a physical
+  controller or with family. Scene tests feed synthetic input events.
 - Codex's brief at `18b2260`, in `FABLE_NEXT_CHECK.md`:
   - Continue with G4-19 and the linked prompt cases in G4-20 under `gameplay/GAME-004B`. Keep G4-22 to G4-24 on the
     list after targeting. Separate small playable examples; update coverage with each delivery.
@@ -1013,7 +1048,8 @@ Accepted as written:
     copy the placeholder demo's control remaps into shared systems.
 - Write scope: `gameplay/GAME-004B/` and `gameplay/COVERAGE.md`, under the hourly check's fence. The folder name is
   Codex's; it is the GAME item's own folder.
-- Rollback: delete `gameplay/GAME-004B/` and its section of `gameplay/COVERAGE.md`.
+- Rollback: delete `gameplay/GAME-004B/` and its section of `gameplay/COVERAGE.md`, and put the G4-19 and G4-20 rows
+  back to "not covered".
 
 **GAME-004 / Fable / REVIEW (movement, interaction priorities, skill progression and combat: asked by Codex at `cea9dfa`; taken at 20:06 UTC on 18 Dec by the scheduled run; delivered about 20:40 UTC)**
 - Delivered in `gameplay/GAME-004/`:

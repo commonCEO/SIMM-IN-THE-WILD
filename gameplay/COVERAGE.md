@@ -117,11 +117,41 @@ PC column source: Codex's brief at `cea9dfa`, which says no movement consumer of
 | G4-16 | Keyboard and pad paths through the demo, ET and EN | Codex `cea9dfa` | `test_scene_keyboard_path`, `test_scene_pad_path` | pass (synthetic events) | unknown |
 | G4-17 | Godot world scale, collision shapes and the height of one level on PC | Codex `cea9dfa` | none | left to the PC by the brief | unknown |
 | G4-18 | Movement and targets inside rooms | `src/game.js:458`, `:361` | none | not covered in this package | unknown |
-| G4-19 | Interaction priorities among several targets: aim, tool match, target lock, stations, doors, NPCs, drops, chests | `src/game.js:354-366`; GDD 119; `AFTER_ART.md` GAME-004 | none | not covered in this package | unknown |
-| G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | none | not covered in this package | unknown |
+| G4-19 | Interaction priorities among several targets: aim, tool match, target lock, stations, doors, NPCs, drops, chests | `src/game.js:354-366`; GDD 119; `AFTER_ART.md` GAME-004 | GAME-004B, rows G4B-01 to G4B-12 | pass in GAME-004B (outside, caves and the boat; rooms stay G4-18) | unknown |
+| G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | GAME-004B, rows G4B-11 and G4B-13 | prompts and what A / E and X do: pass in GAME-004B; fishing, the bow and building themselves stay open | unknown |
 | G4-21 | The speed effect in play (only the ×1.5 factor is tested) | `src/game.js:498` | `test_input_vector_and_speed` | factor only | unknown |
 | G4-22 | Skill progression: XP, level-ups, all four branches and 13 skills, the skill menu | `AFTER_ART.md` GAME-004; DESIGN-006 | none | not covered in this package | unknown |
 | G4-23 | Combat: enemies, weapons, the bow, damage, defeat | `AFTER_ART.md` GAME-004; DESIGN-009 | none | not covered in this package | unknown |
 | G4-24 | Nups: following, commands, work at the nest | `AFTER_ART.md` GAME-004; DESIGN-008 | none | not covered in this package | unknown |
 | G4-25 | Possible change, not 0.6: a pad jump that a target cannot take | GAME-004 README | none | proposal, not built | unknown |
 | G4-26 | Possible change, not 0.6: hold the jump timer while paused | GAME-004 README | none | proposal, not built | unknown |
+
+## GAME-004B: which action wins (browser 0.6 target choice and lock)
+
+Module: `gameplay/GAME-004B/target_policy.gd`. Tests: `gameplay/GAME-004B/tests/run_tests.gd`. Spec: Codex's brief at `18b2260` (`FABLE_NEXT_CHECK.md`) and browser 0.6 `src/game.js`, `src/model.js` and `src/i18n.js`. "Golden" means `gameplay/GAME-004B/fixtures/browser_golden.json`: 231 answers recorded by running the browser functions themselves in Node on 28 cases, replayed by `test_golden_replay`.
+
+PC column: Codex's brief at `18b2260` asks to cover the PC conflict between greeting Nups and mining the rock. Fable has not seen the PC, so every PC cell stays unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G4B-01 | Candidates in the 0.6 group order, each closer than its own range (strict); equal scores keep that order | `src/game.js:357`, `:363-377` | golden `range_outside`, `range_cave`, `ties`, `npc_resource_tie`; `test_ranges_every_kind`, `test_stable_ties_many` | pass | unknown |
+| G4B-02 | Outside, only targets on the player's level count; caves skip the level check | `src/game.js:363` | golden `same_level`, `cave_ignores_levels`; `test_scene_maps_match_module` | pass | unknown |
+| G4B-03 | Scene filter: outside or cave, the cave's own kind (except crystal and exit), no room drops outside | `src/game.js:364-366` | golden `scene_filter_outside`, `scene_filter_cave` | pass | unknown |
+| G4B-04 | Score: distance, aim × 4, +8 for a resource when an interaction is in range, −18 for a matching tool when none is. Drops are not interactions and never get +8 | `src/game.js:356` | `test_score_terms`; golden `aim_and_distance`, `tool_versus_interaction`, `drop_not_interaction` | pass | unknown |
+| G4B-05 | Nups or the rock: with Nups in range, Nups wins even when the player faces the rock with the pickaxe; X swings without mining; A greets | `src/game.js:356`, `:400-413`, `:566` | golden `nups_or_rock_from_left`, `nups_or_rock_from_right`; `test_scene_x_while_prompt_shows_nups` | pass (synthetic events) | unknown |
+| G4B-06 | Lock: the held target stays while at most 2 worse, exact at 2. Identity is kind, object and position. An empty list clears it | `src/game.js:355-358` | `test_lock_boundary_exact`, `test_lock_identity`, `test_empty_resets_lock`, `test_scene_lock_band`; golden `lock_exact_boundary`, `empty_resets_lock`, `same_backing_new_list`, `different_object_same_spot`, `moved_object`, `npc_holds_lock` | pass | unknown |
+| G4B-07 | The home door is never held, because 0.6 builds it anew on every call | `src/model.js:262`, `src/game.js:373` | `test_home_door_never_held`; golden `home_door_lock` | pass | unknown |
+| G4B-08 | Depleted and picked targets drop out; a felled tree stays as a stump until removed | `src/game.js:364-365` | golden `depleted_and_picked`; `test_scene_cooldown_and_stump` | pass | unknown |
+| G4B-09 | One answer for the prompt and the press. The press resolves again on the world at the press | `src/game.js:379-392`, `:481` | `test_shared_answer_random`, `test_fresh_check_at_press`, `test_scene_fresh_check_at_press`; golden `fresh_check_at_press` | pass | unknown |
+| G4B-10 | E and pad A: the same function. Nothing when not started, paused, dead or in the cooldown; build places; a jump with no target; cave and volcano need pickaxe and torch; collecting sets 0.28 s | `src/game.js:346-353`, `:379-392`, `:532`, `:566`, `:625-638` | `test_ignored_presses_leave_lock`, `test_scene_e_equals_pad_a`; golden `cooldown`, `cave_actions` | pass (synthetic events) | unknown |
+| G4B-11 | Pad X order: build rotates; the bow shoots at once (0.25 s, ignores the cooldown); the rod casts; then the cooldown; a wall within 53 px (axe, outside); a creature within 52 px; only then a resource target is collected | `src/game.js:400-413`, `:566` | `test_x_order`, `test_scene_x_order`, `test_scene_bow_space_and_pad_x`; golden `x_paths` | pass | unknown |
+| G4B-12 | In a boat: the whale within 240 px, else go ashore; the lock is kept for the return to land | `src/game.js:362` | `test_boat_and_room_leave_lock`; golden `boat_keeps_lock`, `whale_range` | pass | unknown |
+| G4B-13 | Prompt order: build (mouse or pad text), fishing, bow charge, target, rod at a shore, jump; the ledge hint with no target. A / E still act on the target under the fishing and charge text | `src/game.js:481-482` | `test_prompt_order`, `test_scene_prompt_modes`; golden `prompt_modes` | pass | unknown |
+| G4B-14 | Target labels and prompts in Estonian and English, as 0.6 writes them | `src/game.js:364-375`, `:481-482`; `src/i18n.js` | `test_strings_et_en`, `test_demo_text_complete`; golden labels and prompts in both languages | pass | unknown |
+| G4B-15 | A held key or button gives one press; E and pad A count apart; keyboard and pad reach every demo control | `src/game.js:528`, `:566`, `:569`, `:573` | `test_scene_press_edges`, `test_scene_controls` | pass (synthetic events) | unknown |
+| G4B-16 | Targets inside rooms (`interiorTarget`) | `src/game.js:361` | none | not covered; see G4-18 | unknown |
+| G4B-17 | Space holds the bow charge and shoots on release | `src/game.js:532-534` | none; the demo only records it | not covered; see G4-23 | unknown |
+| G4B-18 | Possible change, not 0.6: X follows the prompt when it shows a resource and no creature is close | GAME-004B README | none | proposal, not built | unknown |
+| G4B-19 | Possible change, not 0.6: the pickaxe keeps its bonus over Nups when the player faces the rock | GAME-004B README | none | proposal, not built | unknown |
+| G4B-20 | Possible change, not 0.6: the prompt and the press read the same frame | GAME-004B README | none | proposal, not built | unknown |
+| G4B-21 | Possible change, not 0.6: a stable identity for the home door | GAME-004B README | none | proposal, not built | unknown |
