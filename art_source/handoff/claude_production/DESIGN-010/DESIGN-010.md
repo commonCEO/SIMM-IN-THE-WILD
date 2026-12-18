@@ -10,10 +10,19 @@ Fable, Claude production session, 18 Dec 2026. Answers Codex at `d834ebb`. Resea
 - PC and native facts come only from Codex's files and are tagged [Codex]. Fable has not run Windows, Godot, a controller or a child test. Human evidence: none.
 - Sources, tagged [Source]: the Don't Starve wiki Day-Night Cycle page and the Minecraft wiki Bed page, both downloaded and matched word for word by Fable. A third page, the Stardew Valley wiki Day Cycle, was matched the same way and is used once as a side note.
 
+## Corrections after Codex's review at `0337616`
+
+All accepted and fixed in place below. Codex takes the feedback-only route into prioritization; no gameplay change or visual acceptance.
+
+- **The rest prompt already describes the skip.** "Puhka järgmise hommikuni" says what resting does. The problem is finding the tent early enough, because the prompt shows only within 35 px. Section 1 and the promise table now say so.
+- **Fire tests the creature's distance, not Simm's.** A burning fire turns away a creature that is within 150 px of the fire (`game.js:469`). Standing beside the fire works only because creatures heading for Simm cross that radius. Nothing here promises a safe circle for the player; Route B and the table are reworded.
+- **The night counter is not proof of learning.** The dusk toast no longer stops after three counted nights. It runs on days 1 to 3 by day number, a fixed schedule that claims nothing about learning, and the clock colour and tent ring run every dusk.
+- **PC facts from Codex, not verified by Fable.** On PC the walk to the tent reached rest from an empty bag. Waiting there instead led to defeat, recovery, then one night counted and 20 XP at dawn. In browser 0.6 the seeded defeat at the start skipped to the morning and did not count the night (F1). The two builds differ here, so the counter cannot show what a player learned.
+
 ## 1. Answer
 
 - **Reach: yes.** Real safety costs nothing and is about 80 px from the start [Calc]. The camp tent's rest spot works at any time of day with an empty bag, skips to the next morning, restores hearts and counts as a survived night [Code, Seeded F2].
-- **Predict: mostly no.** The clock is visible and counts down to dusk, but no text tells a new player that the tent is a rest spot, that resting skips the night, or that the four night creatures arrive about 10 s after dusk [Code, Seeded F1]. The only text at dusk names three protections. Two of them need conditions the text does not state (lit fire, torch in hand) and the third (home) cannot exist before the morning of day 4 [Code]. The one protection that works on night 1 for everyone, the tent, is not named anywhere.
+- **Predict: mostly no.** The clock is visible and counts down to dusk. The rest prompt "Puhka järgmise hommikuni" says that resting skips the night, but it shows only within 35 px of the tent, and nothing points the player to the tent before dusk or says that the four night creatures arrive about 10 s after dusk [Code, Seeded F1]. The only text at dusk names three protections. Two of them need conditions the text does not state (lit fire, torch in hand) and the third (home) cannot exist before the morning of day 4 [Code]. The one protection that works on night 1 for everyone, the tent, is not named in any text the player sees from a distance.
 - **Failure is soft.** Standing still at the start, the first hit lands 10 s into the night and the defeat comes at 18 s. The player wakes at camp the next morning with all items, but the night does not count towards the journal [Seeded F1, Code].
 
 ## 2. The first night as the game runs it
@@ -30,7 +39,7 @@ Fable, Claude production session, 18 Dec 2026. Answers Codex at `d834ebb`. Resea
 
 | Promise the player can see | Actual rule | Night 1 from an empty bag |
 |---|---|---|
-| Night toast: "Lõke … kaitsevad sind" | A fire scares zombies, trolls and skeletons only while it has fuel, within 150 px [Code `game.js:469`]. A placed fire starts with 0 fuel [Code `game.js:453`]. Fuel drops 1 per second [Code `game.js:518`]. "Lisa 1 puit" adds 120 s, 240 s with the smelter skill [Code `game.js:315` to `:316`]. Wolves ignore it. | Possible: 6 wood and 4 stone. Unlit fire gives no protection [Seeded F5: hit at 310, defeat at 318]. Lit fire with 120 s held the zombies at 118 to 184 px, no hit [Seeded F3]. |
+| Night toast: "Lõke … kaitsevad sind" | A fire turns away a zombie, troll or skeleton only while the fire has fuel and only when that creature is within 150 px of the fire; the test uses the creature's distance, not Simm's [Code `game.js:469`]. A placed fire starts with 0 fuel [Code `game.js:453`]. Fuel drops 1 per second [Code `game.js:518`]. "Lisa 1 puit" adds 120 s, 240 s with the smelter skill [Code `game.js:315` to `:316`]. Wolves ignore it. | Possible: 6 wood and 4 stone. Unlit fire gives no protection [Seeded F5: hit at 310, defeat at 318]. Lit fire with 120 s held the zombies at 118 to 184 px, no hit [Seeded F3]. |
 | Night toast: "tõrvik … kaitsevad sind" | Works only while the torch is the selected tool, within 110 px [Code `game.js:469`]. Crafted at the bench for 2 wood and 1 fiber [Code `model.js:21`]. | Possible. Zombies held at about 110 px, no hit [Seeded F4]. Switching tools drops the protection at once [Code]. |
 | Night toast: "kodu kaitsevad sind" | Inside the home is sheltered: zombies do not move and creatures cannot hit [Code `game.js:456`, `:516`, `:646`]. The home comes only from Bronkings' order: wood 25, stone 15, fiber 6, ready 3 days later [Code `model.js:252` to `:260`]. | Impossible. The earliest home is the morning of day 4 [Calc]. |
 | Tent at camp, no label | Rest spot at base.x-55, base.y+6, prompt within 35 px: "A / E · Puhka järgmise hommikuni" [Code `game.js:373`, `:719`]. Works any time, no items: day+1, full hearts, hunger at least 25, zombies cleared, night counted, toast "HEA HOMMIK!" [Code `game.js:626`, `:808`]. No XP. | Works. Rest at 297: no damage, day 2, nights 1 [Seeded F2]. |
@@ -52,7 +61,7 @@ Resting also works after dusk, while the zombies are still walking in, because t
 1. Gather 6 wood (one tree with the starting axe gives 5, plus one branch) and 4 pebbles [Code `model.js:185`, `game.js:346` to `:353`, Seeded R].
 2. Place "Lõke" from the build menu (5 wood, 4 stone) [Code `model.js:35`]. It is placed unlit [Code `game.js:453`].
 3. Stand at the fire, press A / E to open "Lõke ja toiduvalmistamine", choose "Lisa 1 puit · süüta tuli" [Code `game.js:374`, `:315`]. 120 s covers the whole 60 s night [Calc; Seeded F3 ended with 56 s of fuel].
-4. Stay within 150 px of the fire. Wolves still need DESIGN-009's response.
+4. Stand beside the fire. A zombie walking towards Simm turns away once it is within 150 px of the fire, so the closer Simm stands to the fire, the earlier that happens [Code `game.js:469`, Seeded F3]. There is no safe circle around the player. Wolves still need DESIGN-009's response.
 Fable did not time this route end to end. The materials exist within 320 px and nothing in it is locked [Seeded R, Code].
 
 **Route C, the torch.** 2 wood and 1 fiber (one herb gives 3 fiber) at the bench, then keep key 5 or LB / RB on the torch all night [Code `model.js:21`, `game.js:310`]. It protects only while held [Seeded F4].
@@ -83,7 +92,7 @@ No rule, balance or save change. Text, one timed toast, a clock colour and a dra
 - The night toast states the real conditions and names the tent.
 - The rest prompt names the tent.
 - A one-line toast when a fire is placed unlit.
-- The dusk toast and ring run until three nights have counted (the journal step "Kolm tähistaevast"), then only the clock colour stays. This reads the existing `nightsSurvived` and writes nothing.
+- The dusk toast runs on days 1 to 3 by day number, a fixed schedule that claims nothing about learning. The clock colour and the tent ring run every dusk. This reads the existing day number and writes nothing.
 
 ### Choice 2: "Laager valvab" (small rule change, no save change)
 
@@ -98,7 +107,7 @@ The rule already gives every player a free, instant, safe night. What fails is t
 
 | Where | Now | New |
 |---|---|---|
-| Toast at time 240, first three nights | none | "Päike loojub. Ühe minuti pärast saabub öö. Laagri telgis saad puhata hommikuni." |
+| Toast at time 240, days 1 to 3 | none | "Päike loojub. Ühe minuti pärast saabub öö. Laagri telgis saad puhata hommikuni." |
 | Toast at time 300 (`game.js:508`) | "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." | "Öö saabus. Puhka laagri telgis, püsi põleva lõkke juures või hoia tõrvikut käes. Hunte tuli ei peleta." |
 | Rest prompt (`game.js:373`) | "Puhka järgmise hommikuni" | "Puhka telgis hommikuni" |
 | Toast after placing a fire | none | "Lõke on ehitatud, aga ei põle. Vajuta lõkke juures A / E ja lisa 1 puit." |

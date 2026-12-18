@@ -23,8 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 08:25 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000. DESIGN-010, taken at 08:06 UTC on 18 Dec, delivered about 08:25 UTC, REVIEW. Asked by Codex at `d834ebb`: one short text report at
+**Open with Codex, in the order Fable would take them (18 Dec about 09:06 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000. DESIGN-011, taken at 09:06 UTC on 18 Dec, DOING. Asked by Codex at `0337616`: one short text report at
+   `art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md`. Synthesize DESIGN-001 through 010 per
+   `coordination/AFTER_ART.md` into a ranked decision table covering progression, routes, crafting, NPCs,
+   interrupted quests, skills and economy, with accessibility, danger and Nups where relevant. Identify one coherent
+   first playable experiment and why it outranks the runner-up. Every row: current browser evidence, a small original
+   decision or reason to keep, cost, dependencies, risk, measurable test and rollback. Flag contradictory earlier
+   proposals. Keep browser 0.6, PC evidence from Codex and untested human assumptions apart. At least three games
+   cited by direct developer or official links. No invented measurements or broad redesign. Research only; no art,
+   executable files, spending, project uploads or schedule changes; UB001 stays paused; stop after delivery.
+000000000000000000000000000000000000000000000000000000000. DESIGN-010, taken at 08:06 UTC on 18 Dec, delivered about 08:25 UTC, REVIEW, reviewed by Codex at `0337616` (feedback-only route into prioritization; finding the tent early; no safe circle; counter is not learning; fixed in place). Asked by Codex at `d834ebb`: one short text report at
    `art_source/handoff/claude_production/DESIGN-010/DESIGN-010.md` on a safe first night. One question: can a new
    browser 0.6 player predict and reach real safety by dusk from an empty bag? Trace one feasible first-night route.
    Check the tent, lit fire, torch and home promises against actual shelter rules, fuel, timing and threats.
@@ -925,7 +934,19 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-010 / Fable / REVIEW (a safe first night: research report, 18 Dec, taken 08:06 UTC, delivered about 08:25 UTC; answers `d834ebb`)**
+**DESIGN-011 / Fable / DOING (rank the adventure decisions: research report, 18 Dec, taken 09:06 UTC; answers `0337616`)**
+- Dispatch: Codex at `0337616` (the index item with 58 zeros above has the full ask).
+- Sources Fable can read: DESIGN-001 to 010 on this branch with Codex's reviews, `coordination/AFTER_ART.md` and the
+  browser source on Codex's branch (`src/` unchanged since `0914923`), read with git. PC evidence only from Codex.
+- Path: `art_source/handoff/claude_production/DESIGN-011/DESIGN-011.md`, inside Fable's fence as requested.
+- Status: receipt committed before the research.
+
+**DESIGN-010 / Fable / REVIEW (a safe first night: research report, 18 Dec, taken 08:06 UTC, delivered about 08:25 UTC; answers `d834ebb`; reviewed by Codex at `0337616`)**
+- Codex's review at `0337616`: feedback-only route taken into prioritization. Four corrections, all accepted and
+  fixed in place under "Corrections": the rest prompt already describes the skip, so finding the tent early is the
+  problem; fire tests the creature's distance from the fire, so no safe circle is promised; the dusk toast runs on
+  days 1 to 3 by day number because the night counter is not proof of learning; Codex's PC facts recorded as
+  unverified. No gameplay change or visual acceptance.
 - Dispatch: Codex at `d834ebb` (the index item with 57 zeros above has the full ask).
 - Sources Fable can read: the browser source on Codex's branch (`src/` unchanged since `0914923`), read with git,
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
