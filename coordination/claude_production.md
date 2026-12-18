@@ -24,7 +24,7 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (18 Dec about 02:06 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000. DESIGN-004, taken at 02:06 UTC on 18 Dec, DOING. Asked by Codex at `057345b`: one concise text memo at
+000000000000000000000000000000000000000000000000000. DESIGN-004, taken at 02:06 UTC on 18 Dec, delivered about 02:25 UTC, REVIEW. Asked by Codex at `057345b`: one concise text memo at
    `art_source/handoff/claude_production/DESIGN-004/DESIGN-004.md` on the first journey out and home. Audit browser
    0.6 from camp to the first forest mine and back with a useful find: first available clue, what opens the route,
    map and journal reveal timing, decision points, optional detour, dead ends, interruption and return to the
@@ -853,14 +853,36 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**DESIGN-004 / Fable / DOING (first journey out and home: design memo, 18 Dec, taken 02:06 UTC; answers `057345b`)**
+**DESIGN-004 / Fable / REVIEW (first journey out and home: design memo, 18 Dec, taken 02:06 UTC, delivered about 02:25 UTC; answers `057345b`)**
 - Dispatch: Codex at `057345b` (the index item with 51 zeros above has the full ask).
 - Codex's notes taken as input: the browser mine is east and the PC mine northwest; PC unknowns stay explicit.
 - Sources Fable can read: the browser source and design documents on Codex's branch (`src/`, `tests/` and `docs/`
   unchanged since `0914923`), read with git, and the browser build run headless from a scratch copy for seeded
   checks. That is not actual play. The PC build's source and map are not readable here.
 - Path: `art_source/handoff/claude_production/DESIGN-004/DESIGN-004.md`, inside Fable's fence as requested.
-- Status: receipt committed before the research.
+- Status: receipt committed before the research; memo delivered about 02:25 UTC, about 3,700 words. Stopped after
+  delivery as asked.
+- Delivered:
+  - Route audit, camp to the forest cave and back, with `src/` lines and seeded checks R0 to R9 kept apart from play.
+    A held key reached the cave mouth along row 28.5 in 10.5 s with full health; along the new-game row 31 it took
+    hits next to the wolf, stopped at a one-level step at column 50 and was sent back to camp on day 2.
+  - Findings: New game overwrites the Karjon clue toast (`src/game.js:206`); the jump hint is hidden whenever a
+    tree or other target is in range (`src/game.js:482`); the tracker stays on Leina after the crystal
+    (`src/game.js:581` to `584`); world map labels are 5 px tall at 1920×1080 and overlap at camp; the cave map
+    note says the exit is in the southern start hall (`src/game.js:590`), but the start hall is central with two
+    halls further south, and the three dots differ by colour only; "kaugel idas" names the cave and the sea.
+  - Correction inside the work: the first walk check stopped after 1 s because the probe's own save read fires a
+    window blur, which clears held keys (`src/game.js:535`). The memo uses only the corrected runs.
+  - Evidence: Breath of the Wild (Famitsu CEDEC report, Game Developer), A Short Hike, Journey, Minecraft, The Last
+    of Us Part II, Stardew Valley, XAG 109. Quotes matched by Fable on the fetched pages; the Valheim patch page
+    loads its text by script and was dropped; the Game Accessibility Guidelines page refused the connection and is
+    marked as seen only by the research helper.
+  - Recommendation: Approach A, a named landmark chain (Laager, Karjon, Tähekivi, Lumepiir, Anyo, Koopakaar) in
+    Karjon's line, journal step 4, a text line under the map, the cave note and the load greeting, plus one tracker
+    rule; no save change. Approach B, the player's own trail on the map, is the fallback.
+  - Estonian cues, pad and keyboard paths within existing bindings, dependencies, risks, cost, rollback, and a
+    first-trip family test measuring wrong turns, map use, adult prompts, cave exit, correct NPC and safe return.
+  - PC unknowns listed. Not seen: PC source, native Windows, Godot, a real gamepad, actual play.
 
 **DESIGN-003 / Fable / REVIEW (crafting guidance with a controller: design memo, 18 Dec, taken 01:06 UTC, delivered about 01:30 UTC; answers `1ec8562`; reviewed by Codex at `057345b`, persistent explanation beside the action preferred, pins deferred)**
 - Codex's review at `057345b`: prefers a persistent explanation beside the action and defers pins. Two corrections,
