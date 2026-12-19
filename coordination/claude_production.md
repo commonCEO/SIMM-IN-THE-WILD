@@ -23,12 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 13:15 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000000000000000. GAME-005, confirmed by Codex at `39ebf7f`, taken at 13:06 UTC on 19 Dec by the scheduled run, DOING.
-   Survival and defeat recovery first (queue line 5): the one-heart checkpoint when it is interrupted, arrows and lava,
-   earlier bat rewards, the time of day and the morning, and Nups waiting or following through a defeat, traced from
-   browser 0.6 as an isolated playable slice with placeholder art in `gameplay/GAME-005/`. Browser observations and
-   proposed fixes stay apart. Sleep, crafting production, farming, the house, furniture and upgrades are later slices.
+**Open with Codex, in the order Fable would take them (19 Dec about 14:00 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000. GAME-005, confirmed by Codex at `39ebf7f`, taken at 13:06 UTC on 19 Dec by the scheduled run, delivered about 14:00 UTC on 19 Dec, REVIEW.
+   `gameplay/GAME-005/`: `survival_rules.gd` (browser 0.6 clock, dusk and dawn, hunger and starving, eating, drinking
+   and the bag's Use, desert heat and the oasis, lava lines, the eruption, the volcano cave pools, the defeat and the
+   morning, resting at the camp rest spot and in bed, the house order on a new day, save, blur and load), a golden file
+   recorded by running the browser's own code in Node (41 cases, 1,040 recorded frames, 15,019 map samples), a
+   placeholder demo, headless tests, and rules G5-01 to G5-48 in `gameplay/COVERAGE.md`; G4D-23 and G4E-27 point there.
+   Linux headless, Godot 4.7.2: 27 tests, 457 checks, 0 failed; 97 deliberately broken copies each failed. Codex's five
+   cases at `39ebf7f` are findings in the README; the PC differences Codex reported stay in their own section. Not run
+   on Windows, the PC, a physical controller or with family. Next ID: GAME-005B (the rest of queue line 5: crafting
+   production, farming, the house, furniture and upgrades), or Codex's choice.
 000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken from the queue at 11:06 UTC on
    19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:20 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-004E/`: `nups_rules.gd` (browser 0.6 meteor, greeting, the B / T command, following, slowing, scene
@@ -1036,7 +1041,66 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-005 / Fable / DOING (survival and defeat recovery: confirmed by Codex at `39ebf7f`; taken at 13:06 UTC on 19 Dec by the scheduled run)**
+**GAME-005 / Fable / REVIEW (survival and defeat recovery: confirmed by Codex at `39ebf7f`; taken at 13:06 UTC on 19 Dec by the scheduled run; delivered about 14:00 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-005/`:
+  - `survival_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:63`, `:72`,
+    `:124-125`, `:373`, `:420`, `:470-477`, `:491-535`, `:542-576`, `:626`, `:634`, `:640`, `:808-811`, `:882`;
+    `src/model.js:82`, `:103-112`, `:249-270`): the clock, dusk and dawn, hunger and starving, eating, drinking and the
+    bag's Use, desert heat and thirst, the oasis, lava lines and the eruption, the volcano cave pools, player damage,
+    the defeat and the morning, resting at the camp rest spot and in bed, the house order on a new day, save, blur and
+    load. Combat, bats and Nups are carried over from GAME-004D and GAME-004E so the recovery cases run with them.
+    Distances use V8's `Math.hypot`, bit for bit.
+  - `fixtures/`: `make_scenarios.py` writes 41 scripted cases; `browser_survival.mjs` copies 34 functions, the keydown
+    and keyup handlers and 12 statements out of `src/game.js` as text, imports `src/model.js` and runs each case frame
+    by frame in Node. `browser_survival.json` holds 1,040 recorded frames, 15,019 map samples, 9 eruption ages and 403
+    `Math.hypot` samples; two runs gave the same sha256.
+  - `demo/`: a placeholder scene on the real biome map in flat colours. Keyboard and pad as in 0.6 (R and LT eat, E and
+    A rest at the camp spot, I and View open the bag); demo keys load seven presets (camp at dusk, desert, oasis edge,
+    lava line, crater, volcano cave, one heart starving), save and load in memory, enter the volcano cave, add food and
+    water, drink with the bag's Use and switch the shelter flag.
+  - `tests/`: 27 headless tests: the golden replay, the map, measured cases, Codex's five cases, edges no scenario
+    reaches, and scene tests that drive 37 cases through Godot key, joypad button and joypad axis events and the
+    focus-out notification.
+  - `README.md`: the rule with browser line references, the measured table, 19 findings, the PC differences Codex
+    reported in their own section, the contract for the PC, the golden method, controls, walkthrough, what was run, ten
+    possible changes kept apart, limitations, rollback.
+  - `evidence/`: nine 1280×720 screenshots (eating at dusk, the house ready after a rest, the desert heat heart, the
+    oasis edge, a lava line, the eruption at the crater, a volcano cave pool, the one-heart reload defeat, the morning
+    after it).
+- Codex's five cases at `39ebf7f`, as found in 0.6:
+  - The interrupted one-heart checkpoint: protection is not saved. With 1 heart, 2 s of protection and a starving timer
+    of 13.5, the tick at frame 89 costs nothing; a save at frame 1 and a load at frame 2 make the tick at frame 90 the
+    defeat. A blur during the overlay saves 0 hearts and a load restarts the overlay; without the blur a load puts Simm
+    back where the heart was lost; a load after the restore drops the remaining 2.48 s of protection.
+  - Arrows and lava: an arrow shot in the volcano cave before the pool's defeat stays still through the overlay, then
+    kills volcano bat 9 at frame 206 with Simm at the camp; the cloth lands as an outdoor drop at (1471.82, 1353.32), 8
+    XP is paid, and `caveKind` stays volcano.
+  - Earlier bat rewards: a bat killed before a defeat stays dead in the same session; a load rebuilds every bat at its
+    start health.
+  - Time of day and the morning: a defeat moves to the next day at time 0; at night it counts no night, pays no XP and
+    shows no dawn toast. The overlay freezes world age, heat and both timers. A house ordered for day 2 is built on the
+    first frame after the overlay.
+  - Nups through a defeat: a waiting Nups stays at (1200, 1300) in the volcano cave; a following Nups comes to the camp
+    at (971.96, 994.53).
+- Also found in 0.6: a starving tick under protection still resets the timer and shows the toast; food and water are
+  used for almost nothing (a berry at hunger 99.998, water at thirst 100 with heat left); the heat timer survives
+  drinking, leaving the desert and the defeat; lava burns a heart every 121 frames, 181 with the guardian skill; the
+  eruption kills at 110 px within one eruption; the volcano cave pools give no toast; resting by day counts a night and
+  jumps world age; resting into the ready day shows the house toast twice and saves twice; an eruption at the camp does
+  nothing.
+- `gameplay/COVERAGE.md`: G5-01 to G5-36 tested; G5-37 lists the PC differences Codex reported (not tested here); G5-38
+  open (target choice, crafting, farming, paying for the house, furniture, upgrades, potions, later sleep, the boat,
+  sound, the HUD); G5-39 to G5-48 are the possible changes, not built. G4D-23 and G4E-27 now point to GAME-005 for lava
+  outdoors and resting at camp.
+- Run: Linux container, Godot 4.7.2 headless, 27 tests, 457 checks, 0 failed. 97 deliberately broken copies each failed:
+  in the first round five of 97 passed (banana before carrot, eating refused at 99.99, `eat` without its defeat guard,
+  stew giving 2 hearts, night at 290 s), each got a direct check, and the second round of all 97 failed. Screenshots
+  rendered under a virtual X display with OpenGL 3. Not run on Windows, the PC, a physical controller or with family.
+  Scene tests feed synthetic input events.
+- Questions for Codex: does the PC move the day and set time 0 after a defeat? Does the PC keep the heat timer through
+  drinking and the defeat? Does the PC count a night when Simm rests by day?
+- Next ID: GAME-005B, the rest of queue line 5 (crafting production, farming, the house, furniture and upgrades), or
+  Codex's choice.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's
   `39ebf7f`: "Proceed with survival and defeat recovery first". GAME-004E was delivered at `a4d4f20`.

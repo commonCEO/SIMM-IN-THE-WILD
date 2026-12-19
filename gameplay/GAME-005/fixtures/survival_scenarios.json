@@ -1,0 +1,1099 @@
+{
+ "about": "GAME-005 survival and recovery scenarios. Written by fixtures/make_scenarios.py; replayed by fixtures/browser_survival.mjs and tests/run_tests.gd.",
+ "scenarios": [
+  {
+   "id": "hunger_drains",
+   "about": "Hunger falls 0.045 a second (model.js:82): 50 to 49.55 in 10 s.",
+   "fps": 60,
+   "frames": 600,
+   "every": 60,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 50
+   },
+   "events": []
+  },
+  {
+   "id": "starve_damage_60fps",
+   "about": "Hunger 0.2 runs out after 4.4 s; 15 s later the first heart goes and the starving timer starts again.",
+   "fps": 60,
+   "frames": 1320,
+   "every": 30,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 0.2
+   },
+   "events": []
+  },
+  {
+   "id": "starve_damage_30fps",
+   "about": "Hunger 0.2 runs out after 4.4 s; 15 s later the first heart goes and the starving timer starts again.",
+   "fps": 30,
+   "frames": 660,
+   "every": 15,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 0.2
+   },
+   "events": []
+  },
+  {
+   "id": "starve_damage_144fps",
+   "about": "Hunger 0.2 runs out after 4.4 s; 15 s later the first heart goes and the starving timer starts again.",
+   "fps": 144,
+   "frames": 3168,
+   "every": 72,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 0.2
+   },
+   "events": []
+  },
+  {
+   "id": "starve_tick_lost_under_protection",
+   "about": "Starving timer 14.9 with 1 s of protection left: the tick at 15 s hits protection, so no heart is lost, but the timer resets and the hungry toast still shows.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 0,
+    "starve": 14.9,
+    "invulnerable": 1.0
+   },
+   "events": []
+  },
+  {
+   "id": "eat_keyboard_order",
+   "about": "R eats the first food in 0.6 order: stew before berries. Hunger 40 and 3 of 5 hearts become 100 and 5. The second R 0.25 s later still eats a berry: hunger has fallen to 99.99, so the berry adds 0.01.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 40,
+    "health": 3,
+    "inventory": {
+     "berries": 2,
+     "stew": 1
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyR"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyR"
+    }
+   ]
+  },
+  {
+   "id": "eat_pad_lt",
+   "about": "Pad LT (button 6) eats: berries at hunger 90 cap hunger at 100.",
+   "fps": 60,
+   "frames": 30,
+   "every": 6,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 90,
+    "inventory": {
+     "berries": 1
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      6
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "eat_without_food",
+   "about": "R with no food in the bag: the toast asks for berries or cooking.",
+   "fps": 60,
+   "frames": 20,
+   "every": 6,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 30
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyR"
+    }
+   ]
+  },
+  {
+   "id": "eat_in_menu_and_defeat",
+   "about": "R in a menu does nothing and the starving timer waits; R during the defeat overlay does nothing; 0.5 s after the morning R eats a berry at hunger 99.99.",
+   "fps": 60,
+   "frames": 260,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1,
+    "inventory": {
+     "berries": 3
+    }
+   },
+   "events": [
+    {
+     "f": 1,
+     "do": "menu",
+     "kind": "bag"
+    },
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "KeyR"
+    },
+    {
+     "f": 6,
+     "do": "close"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "KeyR"
+    },
+    {
+     "f": 200,
+     "do": "keydown",
+     "code": "KeyR"
+    },
+    {
+     "f": 202,
+     "do": "keyup",
+     "code": "KeyR"
+    }
+   ]
+  },
+  {
+   "id": "bag_use_water_and_food",
+   "about": "Use in the bag: water at thirst 47.3 and heat 14.9 gives +52.7 and heat 0 shown as 15 before the drink cools it; water again at thirst 100 is used up for +0 because heat is above 0; a third water at 100 and 0 is refused; berries at hunger 99.998 are eaten.",
+   "fps": 60,
+   "frames": 40,
+   "every": 2,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "thirst": 47.3,
+    "heat": 50,
+    "inventory": {
+     "water": 3,
+     "berries": 1
+    }
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "use",
+     "id": "water"
+    },
+    {
+     "f": 8,
+     "do": "use",
+     "id": "water"
+    },
+    {
+     "f": 14,
+     "do": "use",
+     "id": "water"
+    },
+    {
+     "f": 20,
+     "do": "use",
+     "id": "berries"
+    },
+    {
+     "f": 30,
+     "do": "close"
+    }
+   ]
+  },
+  {
+   "id": "desert_heat_and_thirst",
+   "about": "In the desert heat rises 2 a second and thirst falls 0.8 a second. Thirst 10 is gone at 12.5 s; 8 s later the first heart goes.",
+   "fps": 60,
+   "frames": 1320,
+   "every": 30,
+   "setup": {
+    "player": [
+     3520,
+     1600
+    ],
+    "time": 10,
+    "thirst": 10
+   },
+   "events": []
+  },
+  {
+   "id": "desert_oasis",
+   "about": "64 px from the oasis thirst rises 7.2 a second net while heat still rises.",
+   "fps": 60,
+   "frames": 480,
+   "every": 30,
+   "setup": {
+    "player": [
+     3584,
+     2080
+    ],
+    "time": 10,
+    "thirst": 50
+   },
+   "events": []
+  },
+  {
+   "id": "desert_heat_timer_kept_after_drinking",
+   "about": "Thirst 0 and a heat timer of 6: water at 1 s stops the timer at 7.0; thirst runs out again 75 s later and the heart goes 1 s after that instead of 8.",
+   "fps": 60,
+   "frames": 4800,
+   "every": 120,
+   "setup": {
+    "player": [
+     3520,
+     1600
+    ],
+    "time": 10,
+    "thirst": 0,
+    "heatDamage": 6,
+    "inventory": {
+     "water": 1
+    }
+   },
+   "events": [
+    {
+     "f": 60,
+     "do": "use",
+     "id": "water"
+    },
+    {
+     "f": 62,
+     "do": "close"
+    }
+   ]
+  },
+  {
+   "id": "heat_cools_outside_desert",
+   "about": "Outside the desert heat falls 3 a second; the heat timer stays at 5.",
+   "fps": 60,
+   "frames": 1800,
+   "every": 120,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "heat": 80,
+    "heatDamage": 5
+   },
+   "events": []
+  },
+  {
+   "id": "lava_line_outdoors",
+   "about": "Standing on a lava line: a heart and the lava toast at once, then every 2 s of protection, five hearts to the defeat at 8 s, then home.",
+   "fps": 60,
+   "frames": 720,
+   "every": 30,
+   "setup": {
+    "player": [
+     4424,
+     3469
+    ],
+    "time": 10
+   },
+   "events": []
+  },
+  {
+   "id": "lava_line_guardian",
+   "about": "With Kindel suda (guardian) protection is 3 s and there are 8 hearts.",
+   "fps": 60,
+   "frames": 600,
+   "every": 30,
+   "setup": {
+    "player": [
+     4424,
+     3469
+    ],
+    "time": 10,
+    "skills": {
+     "guardian": 1
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "lava_walk_in",
+   "about": "Walking north from dark stone: the line is reached after about half a second.",
+   "fps": 60,
+   "frames": 90,
+   "every": 3,
+   "setup": {
+    "player": [
+     4424,
+     3524
+    ],
+    "time": 10
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 60,
+     "do": "keyup",
+     "code": "KeyW"
+    }
+   ]
+  },
+  {
+   "id": "eruption_near_crater",
+   "about": "Dark stone 110 px from the crater from world age 214: the warning (215 s) does no harm; the eruption (225 to 240 s) takes a heart every 2 s; then quiet.",
+   "fps": 60,
+   "frames": 1680,
+   "every": 60,
+   "setup": {
+    "player": [
+     4334,
+     3584
+    ],
+    "time": 10,
+    "worldAge": 214
+   },
+   "events": []
+  },
+  {
+   "id": "volcano_cave_pool",
+   "about": "A volcano cave pool within 24 px: a heart every 2 s, no toast.",
+   "fps": 60,
+   "frames": 300,
+   "every": 30,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "scene": "volcano"
+   },
+   "events": []
+  },
+  {
+   "id": "arrow_through_lava_defeat",
+   "about": "Volcano cave, 1 heart, 0.6 s of protection: a 20-frame bow shot flies east, Simm is defeated in the pool, the arrow waits through the overlay, then hits a volcano bat after Simm is home. The cloth is filed outdoors under the volcano.",
+   "fps": 60,
+   "frames": 360,
+   "every": 6,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "scene": "volcano",
+    "health": 1,
+    "invulnerable": 0.6,
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "aim": [
+     1,
+     0
+    ],
+    "batPos": [
+     [
+      9,
+      1482,
+      1354
+     ]
+    ]
+   },
+   "events": [
+    {
+     "f": 1,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 21,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "defeat_at_night",
+   "about": "Starving at 1 heart at night (day 2, time 330) with zombies: the defeat moves to day 3 time 0, clears zombies, counts no night and gives no XP; world age does not jump.",
+   "fps": 60,
+   "frames": 240,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "day": 2,
+    "time": 330,
+    "worldAge": 690,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1,
+    "nightsSurvived": 1,
+    "zombies": [
+     {
+      "x": 1250,
+      "y": 960
+     },
+     {
+      "x": 732,
+      "y": 960
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "defeat_by_day",
+   "about": "The same defeat in the day (day 1, time 100): day 2, time 0. The rest of day 1 and its night are skipped.",
+   "fps": 60,
+   "frames": 240,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "day": 1,
+    "time": 100,
+    "worldAge": 100,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1
+   },
+   "events": []
+  },
+  {
+   "id": "dawn_natural",
+   "about": "Dawn at 360 s: day 2, a night counted and 20 XP.",
+   "fps": 60,
+   "frames": 20,
+   "every": 1,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 359.95,
+    "nightsSurvived": 0
+   },
+   "events": []
+  },
+  {
+   "id": "rest_at_camp_by_day",
+   "about": "E at the camp rest spot at time 50: world age jumps 310 s to the next morning, day 2, a night counted with no XP, hearts full, hunger 10 to 25, thirst 20 to 50, the good morning toast and a save.",
+   "fps": 60,
+   "frames": 30,
+   "every": 5,
+   "setup": {
+    "player": [
+     937,
+     934
+    ],
+    "time": 50,
+    "worldAge": 50,
+    "hunger": 10,
+    "thirst": 20,
+    "health": 2
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "rest_at_camp_at_night",
+   "about": "E at the rest spot at time 320 with zombies near: they vanish, world age jumps 40 s, a night counted, no 20 XP.",
+   "fps": 60,
+   "frames": 30,
+   "every": 5,
+   "setup": {
+    "player": [
+     937,
+     934
+    ],
+    "time": 320,
+    "worldAge": 320,
+    "zombies": [
+     {
+      "x": 1197,
+      "y": 934
+     },
+     {
+      "x": 677,
+      "y": 934
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "rest_pad_a",
+   "about": "Pad A at the rest spot does the same.",
+   "fps": 60,
+   "frames": 20,
+   "every": 5,
+   "setup": {
+    "player": [
+     937,
+     934
+    ],
+    "time": 200,
+    "worldAge": 200
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "rest_out_of_reach",
+   "about": "36 px from the rest spot E does not rest.",
+   "fps": 60,
+   "frames": 20,
+   "every": 5,
+   "setup": {
+    "player": [
+     973,
+     934
+    ],
+    "time": 200,
+    "worldAge": 200
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "rest_in_bed",
+   "about": "In the house the bed calls the same rest.",
+   "fps": 60,
+   "frames": 30,
+   "every": 5,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 120,
+    "worldAge": 120,
+    "hunger": 60,
+    "thirst": 70,
+    "health": 4
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "enter_house"
+    },
+    {
+     "f": 10,
+     "do": "rest"
+    }
+   ]
+  },
+  {
+   "id": "house_ready_after_defeat",
+   "about": "A house ordered on day 1 for day 2: the defeat moves to day 2 and the house is finished on the first frame after the overlay.",
+   "fps": 60,
+   "frames": 240,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 100,
+    "worldAge": 100,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1,
+    "order": {
+     "level": 1,
+     "readyDay": 2
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "house_ready_after_rest",
+   "about": "Resting into the ready day: the house toast replaces the good morning toast.",
+   "fps": 60,
+   "frames": 20,
+   "every": 5,
+   "setup": {
+    "player": [
+     937,
+     934
+    ],
+    "time": 100,
+    "worldAge": 100,
+    "order": {
+     "level": 1,
+     "readyDay": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "house_three_rests",
+   "about": "A three-day order made on day 1: three rests in a row on day 1 finish it within a second and count three nights.",
+   "fps": 60,
+   "frames": 60,
+   "every": 5,
+   "setup": {
+    "player": [
+     937,
+     934
+    ],
+    "time": 30,
+    "worldAge": 30,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "eruption_through_defeat",
+   "about": "Starving defeat at world age 220: the overlay stops the clock, so the eruption starts 5 s of play after control returns, as if nothing happened.",
+   "fps": 60,
+   "frames": 720,
+   "every": 30,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 220,
+    "worldAge": 220,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1
+   },
+   "events": []
+  },
+  {
+   "id": "one_heart_starving_no_reload",
+   "about": "1 heart, just bitten (2 s protection), starving timer 13.5: the next tick at 1.5 s hits protection and does nothing.",
+   "fps": 60,
+   "frames": 180,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "health": 1,
+    "invulnerable": 2.0,
+    "hunger": 0,
+    "starve": 13.5
+   },
+   "events": []
+  },
+  {
+   "id": "one_heart_starving_reload",
+   "about": "The same, saved and reloaded at once: protection is not saved, the starving timer is, so the tick at 1.5 s ends in a defeat.",
+   "fps": 60,
+   "frames": 300,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "health": 1,
+    "invulnerable": 2.0,
+    "hunger": 0,
+    "starve": 13.5
+   },
+   "events": [
+    {
+     "f": 1,
+     "do": "save"
+    },
+    {
+     "f": 2,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "reload_during_overlay_after_blur",
+   "about": "Defeat in a volcano pool; focus is lost 0.5 s into the overlay (the blur saves 0 hearts in the cave), then the page is reloaded. The load starts the defeat again on the first frame and Simm wakes at the camp one day later, not two.",
+   "fps": 60,
+   "frames": 400,
+   "every": 10,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "worldAge": 10,
+    "scene": "volcano",
+    "health": 1
+   },
+   "events": [
+    {
+     "f": 31,
+     "do": "blur"
+    },
+    {
+     "f": 40,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "reload_during_overlay_without_blur",
+   "about": "The same without the blur: the last save is the cave entry state written by the test at frame 0 (1 heart at the pool), so the load puts Simm back in the pool with no protection and the defeat comes on the first frame.",
+   "fps": 60,
+   "frames": 400,
+   "every": 10,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "worldAge": 10,
+    "scene": "volcano",
+    "health": 1
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "save"
+    },
+    {
+     "f": 40,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "reload_after_restore",
+   "about": "Reload 1.5 s into the overlay, after the restore saved: Simm is at the camp with full hearts and the 3 s of protection are gone.",
+   "fps": 60,
+   "frames": 200,
+   "every": 10,
+   "setup": {
+    "player": [
+     992,
+     960
+    ],
+    "time": 10,
+    "worldAge": 10,
+    "hunger": 0,
+    "starve": 14.97,
+    "health": 1
+   },
+   "events": [
+    {
+     "f": 92,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "bat_kill_defeat_return_reload",
+   "about": "Forest cave, 1 heart: a swing kills the near bat 0 (8 XP, cloth on the cave floor); bat 1 bites and Simm is defeated; back in the cave bat 0 is still dead; after a reload every bat is back.",
+   "fps": 60,
+   "frames": 420,
+   "every": 10,
+   "setup": {
+    "player": [
+     740,
+     900
+    ],
+    "time": 10,
+    "scene": "cave",
+    "health": 1,
+    "aim": [
+     -1,
+     0
+    ],
+    "batPos": [
+     [
+      0,
+      700,
+      900
+     ],
+     [
+      1,
+      800,
+      900
+     ]
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 300,
+     "do": "enter_cave"
+    },
+    {
+     "f": 330,
+     "do": "save"
+    },
+    {
+     "f": 340,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "nups_waiting_in_volcano_lava_defeat",
+   "about": "Nups waits in the volcano cave; Simm is defeated in a pool. Nups stays in the cave where it was.",
+   "fps": 60,
+   "frames": 240,
+   "every": 10,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "scene": "volcano",
+    "health": 1,
+    "alien": {
+     "x": 1200,
+     "y": 1300,
+     "following": false
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "nups_following_in_volcano_lava_defeat",
+   "about": "Nups follows in the volcano cave; after the defeat it is outdoors 35 px right and 20 px below Simm at the camp.",
+   "fps": 60,
+   "frames": 240,
+   "every": 10,
+   "setup": {
+    "player": [
+     1332,
+     1344
+    ],
+    "time": 10,
+    "scene": "volcano",
+    "health": 1,
+    "alien": {
+     "x": 1290,
+     "y": 1344,
+     "following": true
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "defeat_keeps_heat_timers",
+   "about": "In the desert at 1 heart with heat 60, thirst 0, heat timer 5 and starving timer 14.97: the starving tick ends it. After the morning hunger and thirst are 100, heat is kept and cools 3 a second at the camp, and the heat timer stays.",
+   "fps": 60,
+   "frames": 360,
+   "every": 30,
+   "setup": {
+    "player": [
+     3520,
+     1600
+    ],
+    "time": 10,
+    "health": 1,
+    "hunger": 0,
+    "starve": 14.97,
+    "heat": 60,
+    "thirst": 0,
+    "heatDamage": 5
+   },
+   "events": []
+  }
+ ]
+}
