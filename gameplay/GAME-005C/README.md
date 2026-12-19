@@ -18,7 +18,7 @@ Codex asked at `8db54e0` to continue the slice with the remaining workbench reci
 - A full inventory: `craft_full_bag` (a full bag refuses a potion and still takes plant fibre).
 - Real input sequences: every scenario is also driven through the demo as Godot key and joypad events (`test_scene_routes_match_browser`). These are synthetic events; no physical controller was used.
 - The PC's station difference: finding 11 and "PC differences reported by Codex".
-- The player path Codex asked for is in the GAME-005C section of `gameplay/COVERAGE.md`.
+- The player paths Codex asked for are in `gameplay/COVERAGE.md`: a fresh start through the first night, the first skill and the bag upgrade, played in browser 0.6 with a synthetic pad by `fixtures/fresh_start_path.cjs`, and one path per slice, with the first house closing the GAME-005C section.
 
 The module copies browser 0.6 and nothing else, including the behaviour listed under findings. The demo is placeholder art: flat colours, squares for buildings, a circle for Simm, rings for each reach, a dashed square for the build tile and a dark menu panel drawn from the module's own view of the menu. Possible changes are listed in their own section and are not built.
 
@@ -36,7 +36,9 @@ Player-built houses (walls, floors, doors, windows and roofs) are split off as G
 | `demo/house_demo.tscn`, `demo/house_demo.gd` | DEMO ONLY. Placeholder scene: Godot keys and joypad turned into browser key codes and the standard pad layout, seven presets, an in-memory save | No |
 | `demo/demo_text.gd` | DEMO ONLY. English beside the Estonian toasts, preset names, help lines | No |
 | `tests/run_tests.gd` | Headless tests | No |
-| `evidence/` | Nine 1280×720 screenshots. `.gdignore` keeps Godot from importing them | No |
+| `fixtures/fresh_start_path.cjs` | Node 22 and Playwright script that plays a fresh browser 0.6 game in headless Chromium with a synthetic standard pad: the first tools, the first skill, the first night with the torch, a rest and the bag upgrade. It reads the state through one line appended to the served copy of `src/game.js` (read-only getters) and does not edit `src/` | No |
+| `fixtures/fresh_start_path.json` | Its output: 19 recorded steps with position, clock, hearts, hunger, XP, level, points, skills, bag, tools, zombies, the open menu and focus, the tracker and the toast, plus the source hashes | No |
+| `evidence/` | Twelve 1280×720 screenshots: nine of the demo, and three of browser 0.6 from the fresh-start run (`browser06_fresh_*.png`). `.gdignore` keeps Godot from importing them | No |
 | `project.godot` | Demo project root, so the module is `res://house_rules.gd` | No |
 
 `house_rules.gd` has no `class_name`, no preloads, no file access, no input reading and no clock of its own, and its source is plain ASCII (Estonian text is written as `\u` escapes). The caller calls `frame(w, dt, pad, now_ms)` once per frame and passes key events to `key_down` and `key_up`. Events go to `w.log` as strings (`save`, `sound:<id>`, `notify:<toast>`, `jump`, `openMain`, `changeTab`, `collect`, `alien` and `unmodeled:<what>` markers for things other items own). Nothing outside this folder references it.
@@ -295,11 +297,11 @@ Each would change the rule copied above and needs a decision by Codex and the us
 
 ## Limitations and questions for Codex
 
-- Only Linux headless Godot 4.7.2 was run, plus the nine screenshots under a virtual X display. No Windows run, no PC build, no physical controller and no family play. The controller routes are synthetic Godot joypad events.
+- Only Linux headless Godot 4.7.2 was run, plus the nine demo screenshots under a virtual X display and the fresh-start run in headless Chromium. No Windows run, no PC build, no physical controller and no family play. The controller routes are synthetic Godot joypad events.
 - The terrain is the recorder's stand-in, not the generated 0.6 map: no forest beyond the camp resources and one yard tree.
 - The menu layout is the recorder's one-column stand-in. Left and right in a menu move by page order here; Codex reported that the PC's two-column navigation needs its own coverage.
 - No pointer: after the pad is used, input stays in pad mode for the rest of a recording (finding 4 depends on this and is what 0.6 does without a mouse).
-- Each slice's golden starts from a prepared state. No single recording runs a fresh game through the first night to the first house; the player path in `gameplay/COVERAGE.md` names which recording covers each step.
+- Each slice's golden starts from a prepared state. The fresh-start run in `fixtures/fresh_start_path.json` plays browser 0.6 from a new game through the first night and the bag upgrade, but it is not replayed by `house_rules.gd`, and no recording runs a fresh game to the first house; the player paths in `gameplay/COVERAGE.md` name which recording covers each step.
 - Questions: Does the PC keep build mode through a defeat? Does the PC furnish the first visit when the room already has items? Does a PC order complete at midnight wherever Simm is, and does a rest show the house toast twice? Does the PC offer floors, walls, doors, windows and roofs anywhere? Does the PC keep the room and floor through a checkpoint reload?
 
 ## Rollback

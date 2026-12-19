@@ -2,6 +2,31 @@
 
 One row per rule. "Linux headless" is the result of the item's own tests in a Linux container with Godot 4.7.2. It is not a PC, Windows, controller-hardware or family-play result. "PC" stays unknown until Codex confirms it on the PC, and then quotes Codex's report. Fable has not run the PC.
 
+## Player paths
+
+Asked by Codex at `8db54e0`: for each slice, a short path with normal starting conditions, controller steps, what the player sees, demo-only shortcuts and gaps, with a reproducible fresh start through the first night and the first upgrade first. The fresh start is below; each slice's own path closes its section. Buttons are the browser 0.6 standard pad: A, B, X, Y, LB, RB, LT, RT, View, Menu, the D-pad and the left stick.
+
+### Fresh start through the first night and the first upgrade (browser 0.6, recorded)
+
+What was run: `gameplay/GAME-005C/fixtures/fresh_start_path.cjs` played this route in browser 0.6 in headless Chromium on Linux with a synthetic standard pad and no save, and wrote `fresh_start_path.json` (19 recorded steps, no page errors). Three screenshots from that run are in `gameplay/GAME-005C/evidence/` (`browser06_fresh_*.png`). Nothing was run on Windows, the PC, a physical controller or with family. A new 0.6 game builds the same map every time (`src/game.js:28` seeds its generator with 1742), so the positions below hold for any fresh game. Times are seconds of real play in that run; the game clock stops while a menu is open.
+
+"First upgrade" can mean two things in 0.6, and the route covers both: the first skill learned (the browser's `upgrade`, `src/model.js:80`) and the bag upgrade, the only recipe marked as an upgrade. The first house upgrade needs six game days and is on the GAME-005C path.
+
+- Normal start: no save. A on the title screen starts a new game. Simm stands south of the tent at (992, 992) on day 1 at 0 s with 5 hearts, hunger and thirst at 100, a 20-slot bag, the hand and the axe. The toast says "Karjon teab, kus koobas peitub. A / E suhtleb või hüppab. View / I avab menüü." The tracker says "Sinu esimene kivikirka" with wood 0/3, stone 0/3, herbs 0/1 and fibre 0/1.
+- Controller steps and what the player sees:
+  1. RB once selects the axe. Walk west to the tree at (897, 988). A three times: "+5 puit" and 10 XP, at 4 s.
+  2. Walk to the small stones round the camp and press A at each: "+1 kivi" and 2 XP each, three by 9.5 s. Stand south of the herbs at (1057, 1078) and press A: "+3 maitsetaim" and 10 XP. From the north side A picked up a branch 22 px away instead; this was seen in a trial run of the script, and the recorded route stands south.
+  3. Walk to the workbench at (1027, 928) and press A: the craft menu opens with Taimekiud focused. A makes 3 fibre (8 XP). The D-pad moves to Kivikirka; A: "Kivikirka valmis!", and Simm reaches level 2 with one skill point (42 XP; level 2 needs 35). The D-pad moves to Tõrvik; A: "Tõrvik valmis!". The tracker changes to "LEINA · Porgand: 0/3".
+  4. B closes the menu. View opens the bag, and RB four times reaches OSKUSED. Vapper seikleja has the focus; A: "Õppisid uue oskuse!" and a sixth heart, at 19 s. B closes.
+  5. Walk to the camp rest spot west of the tent at (937, 934); the prompt says "A / E · Puhka järgmise hommikuni". RB to the torch and wait. The clock reached 300 s after 306 s of play: "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." Four zombies appeared on four sides about 245 px away. Hunger was 86.
+  6. With the torch in hand, the four zombies stopped at 110 px and no heart was lost in 10 s.
+  7. A at the rest spot: "HEA HOMMIK!", day 2 at 0 s, one night counted, no XP.
+  8. The camp herbs have not grown back yet (they return 360 s of world age after picking). Pick the two herb plants north-west of the camp at (884, 818) and (888, 772) for 8 herbs. At the workbench, make Taimekiud four times (13 fibre), then Suurem seljakott (+5 pesa): "Suurem seljakott (+5 pesa) valmis!", and the bag shows 2/25, at 329 s. Simm is level 3 with a new point.
+- Where each step is covered: the target for A is GAME-004B; XP, levels and the skill menu are GAME-004C; the torch and the zombies are GAME-004D; night, the rest spot and hunger are GAME-005; the craft menu, the bag upgrade and the 8 XP per craft are GAME-005C; the readiness texts in the craft rows are GAME-001.
+- Other endings for the night: staying awake to 360 s gives "Algab uus päev! Elasid öö üle." and 20 XP instead of the rest (recorded in GAME-005, not on this run).
+- Demo-only shortcuts: none. This is the browser game itself. The script reads the state through one line appended to the served copy of `src/game.js` (read-only getters); the pad is the only input.
+- Gaps: one fixed route that met no animals; a script steered the stick, so a person will take longer; the meteor toast (GAME-004E), zombies without a torch, sound and the pointer were not checked on this run.
+
 ## GAME-001: crafting readiness
 
 Module: `gameplay/GAME-001/readiness.gd`. Tests: `gameplay/GAME-001/tests/run_tests.gd`. Spec: Codex coordination notes `e081307` and `0fb8bad`. GDD means `docs/GAME-DESIGN-DOCUMENT.md` on Codex's branch.
@@ -25,6 +50,17 @@ PC column source: Codex's review at `52a56ac`. Codex ran Windows Godot 4.7.2 in 
 | G1-13 | One press of A, Enter or Space makes one decision. Release and key repeat do nothing | GDD "Kinnitamine käivitab ühe tehingu" | `test_scene_confirm_once_per_press` | pass (synthetic events) | pass per Codex: Enter and holding A |
 | G1-14 | Focus: D-pad, stick past 0.40, first step at once, repeat after 260 ms then every 85 ms. LT/RT switch category and keep each category's focus. Focus never crafts | GDD controller table and timing paragraph; `src/game.js:556`, `:558`, `:559` | `test_scene_controller_focus` | pass (synthetic events) | focus passed per Codex; timing not claimed |
 | G1-15 | Mouse hover does nothing. A click selects for inspection and does not craft | GDD "Fookus ega hiirega üleliikumine ei valmista eset" | `test_scene_mouse_inspects_only` | pass (synthetic events) | differs: a PC recipe row click selects and attempts crafting. Codex: the demo's click is not a parity rule for other systems |
+
+### Player path: crafting readiness (GAME-001)
+
+- Normal start: any 0.6 game at the camp workbench with a full bag (20 of 20 slots, or 25 after the bag upgrade), at least one herb, and a chest built next to the bench (Y, Hoiukast: 6 wood and 2 fibre).
+- Controller steps and what the player sees:
+  1. A at the workbench opens the craft menu with Taimekiud focused. The row, the detail panel and A give the same reason: the bag is full. A pays nothing (G1-01, G1-03).
+  2. B closes. A at the chest, X moves the focused stack into it, B closes.
+  3. A at the workbench: Taimekiud is ready. One A makes 3 fibre once; holding A makes no more (G1-13).
+  4. At the fire or furnace with no fuel, every cook or smelt row names the fuel first (G1-08).
+- Demo-only shortcuts: scenarios C1 to C6 (Tab, 0 to 6, View); F or X moves the largest stack to the chest; G or Y adds 20 stone; T or LB changes where Simm stands; R or RB turns fuel on and off.
+- Gaps: the demo is one column; the 0.6 craft list is two columns (GAME-005C), and Codex reported that two-column navigation needs its own coverage. Build and house recipes are outside this module.
 
 ## GAME-002: quest journal and friends
 
@@ -59,6 +95,16 @@ PC column sources: Codex's PC journal checks at `5e784db` (Windows, simulated in
 | G2-23 | Focus input: D-pad, stick past 0.40, first step at once, repeat after 260 ms then every 85 ms; nothing moves behind the dialog | GDD controller table; browser menu timing | `test_scene_held_navigation` | pass (synthetic events) | Codex `5e784db`: D-pad down and up worked |
 | G2-24 | A mouse click selects a row only; it never pays and is ignored behind the dialog | Fable's demo rule | `test_scene_mouse_selects_only` | pass (synthetic events) | unknown |
 
+### Player path: the journal and the first trade (GAME-002)
+
+- Normal start: the fresh start above. After the torch the tracker shows "LEINA · Porgand: 0/3".
+- Controller steps and what the player sees:
+  1. View opens the bag; RB once reaches ÜLESANDED. Each of the six friends shows what is missing, and Leina's row asks for three carrots.
+  2. Build a garden bed at the camp (Y, Kastpeenar: 4 wood and 1 stone), plant a carrot with A (free), and harvest 3 carrots with A after 180 s of world age (GAME-005B).
+  3. Walk to Leina at tile (29, 27), north of the tent, and press A to talk, then A on the hand-in. The row says TEHTUD; the carrots are gone, Leina gives 4 herbs and 8 wood, and XP rises by 35.
+- Demo-only shortcuts: T or X talks to the focused friend; G or Y gathers one missing item; F or RB and R or LB fill and empty the bag; LT and RT or 0 to 8 change the scenario; L or Start switches language.
+- Gaps: the demo has no walking or real friend positions; the garden step belongs to GAME-005B and was not played as one path with the trade.
+
 ## GAME-003: the cave crystal waits
 
 Module: `gameplay/GAME-003/crystal_claim.gd`. Tests: `gameplay/GAME-003/tests/run_tests.gd`. Spec: Codex's brief at `1e93369` (`FABLE_NEXT_CHECK.md`, `AFTER_ART.md`) and Alternative 1 of DESIGN-013. GDD means `docs/GAME-DESIGN-DOCUMENT.md` on Codex's branch: it says finding the crystal gives 3 crystal and progress, a harvest that does not fit is put down in the world, and a dropped item can be picked up for 600 active seconds. The trial replaces that drop for this one grant only; the GDD rule stays the baseline for every other harvest.
@@ -90,6 +136,16 @@ PC column sources: Codex's review at `cea9dfa` of a Windows PC implementation of
 | G3-21 | Mine return landmarks from DESIGN-014, built | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
 | G3-22 | Biome routes | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
 | G3-23 | Dungeon gaps | `AFTER_ART.md` GAME-003 | none | not covered in this package | unknown |
+
+### Player path: the cave crystal (GAME-003, a trial, not 0.6)
+
+- Normal start: a game with the stone pickaxe and the torch (the cave refuses Simm without both, `src/game.js:388`), at the forest cave in the east (tile 65, 29), with the bag full.
+- Controller steps and what the player sees:
+  1. A at the cave mouth enters. Walk to the gem; the prompt offers the forest crystal.
+  2. In 0.6, A gives 55 XP, sets the crystal as found and puts the 3 crystal on the floor for 600 s when they do not fit. In the trial, A says the crystal waits and how many slots to free; nothing is paid or marked.
+  3. Free a slot (LT eats the last of a stack, or store items in a chest at the camp) and press A again: "Metsakristall leitud!" and all 3 crystal in the bag.
+- Demo-only shortcuts: LT and RT or 0 to 8 change the scenario; X eats; Y picks up a stone; LB walks to the other cave; RB plays 300 s; D-pad up and down save and load a checkpoint; L or Start switches language.
+- Gaps: the trial changes 0.6 and is waiting for a decision by Codex and the user; walking to the cave is not in the demo.
 
 ## GAME-004: browser 0.6 step, jump and Leap rule
 
@@ -126,6 +182,16 @@ PC column source: Codex's brief at `cea9dfa`, which says no movement consumer of
 | G4-25 | Possible change, not 0.6: a pad jump that a target cannot take | GAME-004 README | none | proposal, not built | unknown |
 | G4-26 | Possible change, not 0.6: hold the jump timer while paused | GAME-004 README | none | proposal, not built | unknown |
 
+### Player path: steps, jumps and Leap (GAME-004)
+
+- Normal start: any game, walking into a slope one terrain level higher than Simm.
+- Controller steps and what the player sees:
+  1. Walk into the ledge: Simm stops, and the prompt says "Kõrgusaste · A / E või F · Hüppa üles". A jumps, and Simm stands one level up.
+  2. A ledge two levels up refuses the jump. View, RB to OSKUSED, learn Metsa sõber and then Kõrge hüpe: the jump now reaches two levels; Kõrge hüpe 2 reaches three.
+  3. Next to a tree at the foot of a ledge, A chops ("Raiu puud") instead of jumping. In a boat, A says "Astu kaldale".
+- Demo-only shortcuts: map keys load the six test maps; Y adds skill ranks in the demo's own order.
+- Gaps: the demo uses logical levels on a grid, not the 0.6 height map; the camera turn is not covered.
+
 ## GAME-004B: which action wins (browser 0.6 target choice and lock)
 
 Module: `gameplay/GAME-004B/target_policy.gd`. Tests: `gameplay/GAME-004B/tests/run_tests.gd`. Spec: Codex's brief at `18b2260` (`FABLE_NEXT_CHECK.md`) and browser 0.6 `src/game.js`, `src/model.js` and `src/i18n.js`. "Golden" means `gameplay/GAME-004B/fixtures/browser_golden.json`: 231 answers recorded by running the browser functions themselves in Node on 28 cases, replayed by `test_golden_replay`.
@@ -155,6 +221,16 @@ PC column: Codex's brief at `18b2260` asks to cover the PC conflict between gree
 | G4B-19 | Possible change, not 0.6: the pickaxe keeps its bonus over Nups when the player faces the rock | GAME-004B README | none | proposal, not built | unknown |
 | G4B-20 | Possible change, not 0.6: the prompt and the press read the same frame | GAME-004B README | none | proposal, not built | unknown |
 | G4B-21 | Possible change, not 0.6: a stable identity for the home door | GAME-004B README | none | proposal, not built | unknown |
+
+### Player path: which thing A acts on (GAME-004B)
+
+- Normal start: the fresh start above, at the camp.
+- Controller steps and what the player sees:
+  1. Walk between Leina and the berry bush: the prompt names one target, and A acts on that one. Leina wins near the bush (the score is in the GAME-004B README).
+  2. With the axe at the camp tree, the prompt says "Raiu puud" and A chops. Near the herbs with a branch closer, A picks up the branch (seen on the fresh-start route).
+  3. At the meteor with the pickaxe out, the prompt says "A / E · Ütle Nupsile tere". X swings at nothing; A greets Nups, and only then does X mine the rock.
+- Demo-only shortcuts: map keys load the six test maps; J steps the aim; the score panel and range circles are demo-only.
+- Gaps: the demo has no real map, and its movement stops at level changes (GAME-004 has the step rule).
 
 ## GAME-004C: skills in play (browser 0.6 XP, levels, points and the 13 skills)
 
@@ -191,6 +267,16 @@ PC column: Codex's brief at `2eec797` says the PC already has an Estonian contro
 | G4C-25 | Possible change, not 0.6: singular at 1 point ("1 oskuspunkt", "1 skill point") | GAME-004C README | none | proposal, not built | unknown |
 | G4C-26 | Possible change, not 0.6: HUD hearts update while the menu is open | GAME-004C README | none | proposal, not built | unknown |
 | G4C-27 | Possible change, not 0.6: the panel says what a skill waits for | GAME-004C README | none | proposal, not built | unknown |
+
+### Player path: the first skill (GAME-004C)
+
+- Normal start: the fresh start above. Level 2 came with the stone pickaxe at 15 s (42 XP; 35 needed).
+- Controller steps and what the player sees:
+  1. View opens the bag; RB four times reaches OSKUSED (LB twice goes the other way round). The HUD badge shows one point.
+  2. Vapper seikleja has the focus; A learns it: "Õppisid uue oskuse!", and the hearts go from 5 to 6.
+  3. The next levels need 70 and then 105 XP; dawn gives 20 and each craft 8.
+- Demo-only shortcuts: number keys set a level with points; X plays the focused skill's effect trace; C changes what Nups is doing; F5 and F9 save and load.
+- Gaps: the demo traces effects; it does not play them in a full world.
 
 ## GAME-004D: combat encounter (browser 0.6 melee, bow, enemies, damage and defeat)
 
@@ -231,6 +317,17 @@ PC column: Codex's brief at `58aa194` says the PC already has bow shots, wildlif
 | G4D-29 | Possible change, not 0.6: arrow knockback along the arrow's flight | GAME-004D README | none | proposal, not built | unknown |
 | G4D-30 | Possible change, not 0.6: a short gap between bow presses | GAME-004D README | none | proposal, not built | unknown |
 | G4D-31 | Possible change, not 0.6: end or cancel the charge when the pad goes away | GAME-004D README | none | proposal, not built | unknown |
+
+### Player path: the first fight and the first night (GAME-004D)
+
+- Normal start: the fresh start above, after the torch.
+- Controller steps and what the player sees:
+  1. At night four zombies come from four sides. With the torch in hand (RB) they stop 110 px away; this held for 10 s on the fresh-start route.
+  2. For the bow, make Vibu at the workbench (6 wood and 3 fibre). LB and RB select it; hold RT and release to shoot, a longer hold shoots further; X shoots at once.
+  3. X with the axe next to an animal swings; a beaten animal drops loot on the ground and gives 8 XP.
+  4. At 0 hearts the defeat overlay runs, and Simm wakes at the camp with full hearts the next morning.
+- Demo-only shortcuts: F1 to F4 load the meadow wolf, the cave bats, the night zombies and one heart; F5 and F9 save and load; Tab turns the shelter on and off.
+- Gaps: where animals roam on the real map, and fights in the real terrain, are not covered.
 
 ## GAME-004E: Nups (browser 0.6 meteor, greeting, commands, following and nest work)
 
@@ -277,6 +374,16 @@ PC column: Codex wrote at `90eeba8` that the PC already has a working companion 
 | G4E-35 | Possible change, not 0.6: let Nups route round water or join Simm when far behind | GAME-004E README | none | proposal, not built | unknown |
 | G4E-36 | Possible change, not 0.6: show the friend toast after a greeting with a full bag | GAME-004E README | none | proposal, not built | unknown |
 | G4E-37 | Possible change, not 0.6: keep the remainder when the nest counter resets | GAME-004E README | none | proposal, not built | unknown |
+
+### Player path: meeting Nups (GAME-004E)
+
+- Normal start: a fresh game after 55 s of day 1, or any later day. The toast says "Tähelangus ida pool! Sealt saabub väike külaline."
+- Controller steps and what the player sees:
+  1. Walk east from the camp to the meteor at tile (45, 27), about 470 px from the start. Within 55 px the prompt says "A / E · Ütle Nupsile tere".
+  2. A: 6 star metal and 35 XP; Nups follows behind Simm.
+  3. B makes Nups wait, or calls it back from up to 95 px away. With a nest built, Nups brings berries on its own.
+- Demo-only shortcuts: F1 to F4, F11 and F12 load presets; F5 and F9 save and load; F6 and F7 enter and leave the caves without the tool check; F8 enters or leaves the house; F10 takes all hearts; Tab toggles build mode; Delete removes a stack.
+- Gaps: the meteor toast was not checked on the fresh-start route; the real terrain between the camp and the meteor is not in the demo.
 
 ## GAME-005: survival and defeat recovery (browser 0.6 hunger, thirst, heat, lava, the defeat, the morning and resting)
 
@@ -335,6 +442,17 @@ PC column: Codex reported PC differences at `90eeba8` and `39ebf7f` (row G5-37) 
 | G5-47 | Possible change, not 0.6: no save during the overlay, or save the restored state at its start | GAME-005 README | none | proposal, not built | unknown |
 | G5-48 | Possible change, not 0.6: clear arrows at the defeat without paying the late reward | GAME-005 README | none | proposal, not built | unknown |
 
+### Player path: the first day and night (GAME-005)
+
+- Normal start: the fresh start above.
+- Controller steps and what the player sees:
+  1. Hunger falls 0.045 a second: 86 at nightfall on the fresh-start route. LT eats from the bag.
+  2. At 300 s: "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." and four zombies.
+  3. A within 35 px of the camp rest spot (937, 934), at any time of day: "HEA HOMMIK!", the next day at 0 s, one night counted, no XP. Staying awake to 360 s instead gives "Algab uus päev! Elasid öö üle." and 20 XP.
+  4. At 0 hearts: the overlay, then the next morning at the camp (992, 992) with full hearts and everything still in the bag.
+- Demo-only shortcuts: F1 to F4 and F6 to F8 load presets (camp at dusk, desert, oasis edge, lava line, crater, volcano cave, one heart); F5 and F9 save and load; F10 enters the volcano cave; F11 adds food and water; F12 drinks; Tab turns the shelter on and off.
+- Gaps: walking to the desert and the volcano on the real map is not covered; the demo map is a stand-in.
+
 ## GAME-005B: production and farming (browser 0.6 fire, furnace, fuel, garden beds and the clocks)
 
 Module: `gameplay/GAME-005B/production_rules.gd`. Tests: `gameplay/GAME-005B/tests/run_tests.gd`. Spec: the `AFTER_ART.md` queue (line 5, the rest of GAME-005), confirmed by Codex at `b37fc89` ("Start with production and farming. Cover elapsed versus active time at rest, dawn, defeat and reload, interrupted harvest and full inventory, including an actual controller route."), and browser 0.6 `src/game.js` and `src/model.js`. "Golden" means `gameplay/GAME-005B/fixtures/browser_production.json`: 25 scripted cases and 1,046 recorded frames, recorded by running 67 browser functions, the keydown and keyup handlers and 15 statements copied out of `src/game.js` with the real `src/model.js` in Node. "Replay" means `test_replay_all_scenarios`, which compares every recorded field of every recorded frame within 1e-6. "Through the demo" means `test_scene_routes_match_browser`, which drives all 25 scenarios with synthetic Godot key and joypad events and the focus-out notification and compares 1,046 recorded frames.
@@ -381,17 +499,27 @@ PC column: quotes Codex's GAME-005B review at `8db54e0`, made on the PC with syn
 | G5B-36 | Possible change, not 0.6: name the station in the recipe description and give the furnace its own location line | GAME-005B README | none | proposal, not built | unknown |
 | G5B-37 | Possible change, not 0.6: save when a menu closes | GAME-005B README | none | proposal, not built | unknown |
 
+### Player path: the first garden and the first roast (GAME-005B)
+
+- Normal start: after the fresh start, with 9 wood and 5 stone (the pickaxe opens the camp rocks): Y builds a Kastpeenar (4 wood, 1 stone) and a Lõke (5 wood, 4 stone) at the camp. Raw meat comes from an animal (GAME-004D).
+- Controller steps and what the player sees:
+  1. A at the bed opens the crop list; the D-pad picks Porgand; A plants it (free). After 180 s of world age it is ripe; A harvests 3 carrots at once.
+  2. A at the fire: the fuel button has the focus. A adds 1 wood for 120 s. The D-pad moves to Küpsetatud liha; A cooks it for 5 s of fuel and 8 XP.
+  3. An open menu stops the crops and the fuel. A rest at the camp rest spot grows the crops to the morning and burns no fuel.
+- Demo-only shortcuts: F1 to F4 and F6 to F8 load presets; F5 and F9 save and load; F10 sets the hearts to 0; F11 adds wood and meat; F12 plays 60 s at once.
+- Gaps: building the bed and the fire belongs to GAME-005C; hunting the meat belongs to GAME-004D; the route was not played as one recording.
+
 ## GAME-005C: house, building and workbench crafting (browser 0.6 house service, prefab home, build mode, placement and the craft menu)
 
 Module: `gameplay/GAME-005C/house_rules.gd`. Tests: `gameplay/GAME-005C/tests/run_tests.gd`. Spec: the `AFTER_ART.md` queue (line 5, the rest of GAME-005), named by Codex at `b37fc89` ("Then house, furniture and upgrades. Split if useful.") and widened at `8db54e0` ("including the remaining workbench recipes. Check room identity, stairs and order arrival across sleep and reload, interrupted placement, full inventory and a real input sequence."), and browser 0.6 `src/game.js` and `src/model.js`. "Golden" means `gameplay/GAME-005C/fixtures/browser_house.json`: 38 scripted cases with 1,538 recorded frames and 11 placement probes with 6,325 answers, recorded by running 77 browser functions, the keydown and keyup handlers and 17 statements copied out of `src/game.js` with the real `src/model.js` in Node. "Replay" means `test_replay_all_scenarios` and `test_probes_match_browser`, which compare every recorded field within 1e-6 and every probe answer exactly. "Through the demo" means `test_scene_routes_match_browser`, which drives all 38 scenarios with synthetic Godot key and joypad events, the focus-out notification and the demo keys F9, F10 and F11, and compares 1,538 recorded frames.
 
-PC column: Codex has not reported PC results for this item. One PC fact from the GAME-005B review at `8db54e0` applies here (G5C-43). Fable has not seen the PC; the other PC cells stay unknown.
+PC column: quotes Codex's GAME-005C review at `11c545c`, made on Windows with synthetic pad events, prepared materials and positions and private scratch state, plus one fact from the GAME-005B review at `8db54e0` (G5C-43). Fable has not seen the PC. Rows Codex did not report stay unknown.
 
 | ID | Rule | Source | Test | Linux headless | PC |
 |---|---|---|---|---|---|
 | G5C-01 | Targets: the workbench under 46 px from (1027, 928), the prefab door under 55 px, room items under 45 px, the way out at (192, 256) under 50 px | `src/game.js:354-378`, `:619-622` | replay (`craft_bench_menu`, `prefab_enter_leave`); `test_scene_presets_and_demo_keys` | pass | unknown |
-| G5C-02 | The house service is a row of the outdoor build menu; it needs Simm outdoors and at most 65 px from Bronkings at (1120, 960) | `src/game.js:248`, `:272-281` | replay (`house_order_at_bronkings`); preset F2 | pass | unknown |
-| G5C-03 | Build lists: outdoors every building but the eight house parts, plus the service; indoors only the 13 indoor ids; sorted by `basicRecipeOrder`, unknown ids last, ties in recipe order | `src/game.js:223`, `:271-281` | `test_finding_build_menus_list_no_house_parts`; replay | pass | unknown |
+| G5C-02 | The house service is a row of the outdoor build menu; it needs Simm outdoors and at most 65 px from Bronkings at (1120, 960) | `src/game.js:248`, `:272-281` | replay (`house_order_at_bronkings`); preset F2 | pass | pass per Codex: Y near Bronkings selected the first house row (`11c545c`) |
+| G5C-03 | Build lists: outdoors every building but the eight house parts, plus the service; indoors only the 13 indoor ids; sorted by `basicRecipeOrder`, unknown ids last, ties in recipe order | `src/game.js:223`, `:271-281` | `test_finding_build_menus_list_no_house_parts`; replay | pass | differs: the PC indoor menu has nine entries, with no ceiling, manual stairs, fire or furnace; outdoors omits several browser furnishings; neither list has floor, wall, window, door or roof (Codex, `11c545c`) |
 | G5C-04 | Categories: craft all, tools, supplies; build outdoors all, house, furniture, lighting; indoors all, furniture, lighting, structure; a recipe's group by service, gear or tool, Lamp suffix and house part | `src/game.js:226-227` | replay (`craft_bench_menu`, `build_menu_outdoors`, `stairs_need_ceilings`) | pass | unknown |
 | G5C-05 | Location lines: at the bench, by hand away from it, and the build menu's own line | `src/game.js:275` | replay (the menu rows) | pass | unknown |
 | G5C-06 | Craft block order, first reason wins: owned, needs the bench, needs the base tool, needs a shore, station fuel, missing materials | `src/game.js:247-255` | replay (`craft_*`); `test_workbench_crafting` | pass | unknown |
@@ -401,37 +529,37 @@ PC column: Codex has not reported PC results for this item. One PC fact from the
 | G5C-10 | Gear sets its flag and the hearts follow max hearts (the charm: 5 to 6); the bag upgrade adds 5 slots; a tool joins the tools; each craft 8 XP, craft sound, save, the menu reopens, "<name> valmis!" | `src/game.js:265-270`, `src/model.js:79` | replay (`craft_gear_pad`, `craft_bag_upgrades`, `craft_tools_keyboard`) | pass | unknown |
 | G5C-11 | Materials come from the bag, then chests within 120 px | `src/model.js:129-131` | replay (`craft_chest_materials`); `materials` probe | pass | unknown |
 | G5C-12 | Water needs a water point on rings of 20 to 70 px round Simm, outdoors; it costs nothing | `src/game.js:252`, `:421` | replay (`craft_away_from_bench`, `craft_water_shore`) | pass | unknown |
-| G5C-13 | House plans: 25 wood, 15 stone, 6 fibre; 45 wood, 12 slabs, 4 iron; 60 wood, 20 slabs, 8 glass, 3 crystal; three days each; the row offers the next plan | `src/model.js:252`, `src/game.js:809` | `test_tables_match_browser`; replay (`house_upgrade_order`, `house_fully_upgraded`) | pass | unknown |
+| G5C-13 | House plans: 25 wood, 15 stone, 6 fibre; 45 wood, 12 slabs, 4 iron; 60 wood, 20 slabs, 8 glass, 3 crystal; three days each; the row offers the next plan | `src/model.js:252`, `src/game.js:809` | `test_tables_match_browser`; replay (`house_upgrade_order`, `house_fully_upgraded`) | pass | pass per Codex for the first plan: A paid 25 wood, 15 stone and 6 fibre (`11c545c`); the other plans not reported |
 | G5C-14 | The plot: five tiles wide round tile (24, 33), from three rows above the door to one below; any outdoor building there blocks an order | `src/model.js:257-259` | replay (`house_order_plot_occupied`); plot probes; `test_direct_edges` | pass | unknown |
-| G5C-15 | Ordering pays from the bag and chests, sets the ready day to day + 3, clears the camp resources round the plot for good, build sound, save, reopen, "Bronkings alustas tööd. Valmis kolme päeva pärast." | `src/model.js:260`, `src/game.js:265`, `:810` | replay (`house_order_at_bronkings`) | pass | unknown |
+| G5C-15 | Ordering pays from the bag and chests, sets the ready day to day + 3, clears the camp resources round the plot for good, build sound, save, reopen, "Bronkings alustas tööd. Valmis kolme päeva pärast." | `src/model.js:260`, `src/game.js:265`, `:810` | replay (`house_order_at_bronkings`) | pass | pass per Codex for payment; a day 1 order survived a checkpoint (`11c545c`) |
 | G5C-16 | Order refusals in order: the ready day, fully upgraded, the plot, the distance to Bronkings, missing materials | `src/game.js:248` | replay (`house_order_*`, `house_fully_upgraded`) | pass | unknown |
-| G5C-17 | Completion once the day reaches the ready day: on every frame of play, on entering the house and on resting; level up, order cleared, build sound, house toast, save | `src/model.js:261`, `src/game.js:72`, `:508`, `:808`, `:811` | replay (`house_completes_at_midnight`, `house_completes_on_rest`, `order_arrives_after_reload`) | pass | unknown |
+| G5C-17 | Completion once the day reaches the ready day: on every frame of play, on entering the house and on resting; level up, order cleared, build sound, house toast, save | `src/model.js:261`, `src/game.js:72`, `:508`, `:808`, `:811` | replay (`house_completes_at_midnight`, `house_completes_on_rest`, `order_arrives_after_reload`) | pass | pass per Codex: two rests and crossing into day 4 completed the house; resting indoors with an upgrade due also completed it (`11c545c`) |
 | G5C-18 | The house box blocks walking: x strictly between 704 and 864, y strictly between 960 and 1068.8 | `src/model.js:263` | `test_direct_edges` | pass (direct module test) | unknown |
-| G5C-19 | Entering: a bed at (3, 3) and a chest at (8, 3) only when the room is empty, stairs at (9, 6) on each floor below the top, Simm at (192, 240), the way out to (784, 1114), the home toast, save | `src/game.js:72`, `src/model.js:182` | replay (`prefab_enter_leave`, `prefab_upper_floors`) | pass | unknown |
-| G5C-20 | Floors: up when ceilings cover tiles 2 to 9 by 2 to 7 and stairs stand, or in the prefab home below its top floor; Simm at (192, 224), "KORRUS N"; otherwise the ceiling text; the way out goes down one floor, and on floor 1 leaves | `src/game.js:73`, `:632-633`, `src/model.js:170` | replay (`prefab_upper_floors`, `stairs_need_ceilings`, `stairs_with_ceilings`) | pass | unknown |
-| G5C-21 | Room identity: room items carry the room and the floor; only Simm's room and floor count; a save and reload keep the room, the floor and the items | `src/model.js:127-128`, `src/game.js:124` | `test_across_rest_and_reload` (`room_floors_reload`) | pass | unknown |
+| G5C-19 | Entering: a bed at (3, 3) and a chest at (8, 3) only when the room is empty, stairs at (9, 6) on each floor below the top, Simm at (192, 240), the way out to (784, 1114), the home toast, save | `src/game.js:72`, `src/model.js:182` | replay (`prefab_enter_leave`, `prefab_upper_floors`) | pass | pass per Codex: the empty prefab gave a bed and a chest; the upgrade added stairs (`11c545c`) |
+| G5C-20 | Floors: up when ceilings cover tiles 2 to 9 by 2 to 7 and stairs stand, or in the prefab home below its top floor; Simm at (192, 224), "KORRUS N"; otherwise the ceiling text; the way out goes down one floor, and on floor 1 leaves | `src/game.js:73`, `:632-633`, `src/model.js:170` | replay (`prefab_upper_floors`, `stairs_need_ceilings`, `stairs_with_ceilings`) | pass | pass per Codex: A went up and down and left after a short pause (`11c545c`) |
+| G5C-21 | Room identity: room items carry the room and the floor; only Simm's room and floor count; a save and reload keep the room, the floor and the items | `src/model.js:127-128`, `src/game.js:124` | `test_across_rest_and_reload` (`room_floors_reload`) | pass | differs: a PC checkpoint kept the home level and four furniture records but has no current room or floor identity (Codex, `11c545c`) |
 | G5C-22 | Choosing a building starts build mode: the menu closes, rotation "auto", no cursor, the help toast; in pad mode the cursor appears at once | `src/game.js:265` | replay (`build_fire_keyboard`, `build_chest_pad`) | pass | unknown |
 | G5C-23 | The build point: the cursor tile's centre in pad mode, otherwise 48 px along the aim; the cursor starts at the tile 48 px along the aim | `src/game.js:424`, `:426` | replay (`build_fire_keyboard`, `pad_mode_keyboard_place`) | pass | unknown |
-| G5C-24 | The cursor: D-pad up, down, left, right in that order, then the right stick past 0.5; a new direction at once, the same after 280 ms, then every 140 ms; tiles 2 to 9 by 2 to 7 in a room, 2 to 189 by 2 to 141 outdoors | `src/game.js:425`, `:566` | replay (`build_chest_pad`, `build_interior_pad_clamp`, `build_too_far_pad`) | pass | unknown |
+| G5C-24 | The cursor: D-pad up, down, left, right in that order, then the right stick past 0.5; a new direction at once, the same after 280 ms, then every 140 ms; tiles 2 to 9 by 2 to 7 in a room, 2 to 189 by 2 to 141 outdoors | `src/game.js:425`, `:566` | replay (`build_chest_pad`, `build_interior_pad_clamp`, `build_too_far_pad`) | pass | pass per Codex for one step: Right, then A placed a table (`11c545c`) |
 | G5C-25 | Inputs in build mode: E, A or RT place; Q, Space or X rotate a wall or a door only; Escape or B end; B or Y reopen the build menu without ending | `src/game.js:423`, `:525-533`, `:542-576` | replay; `test_scene_keyboard_route`, `test_scene_pad_route` | pass | unknown |
-| G5C-26 | Placement, first reason wins: no type, a cave, 145 px or more, outside the room area, outdoor-only type indoors, the world edge, the plot, a built house, water or no sea for the boat, a path (cave 75 px, bench 32 px inclusive, people under 30 px), a tree, stone or stump under 25 px, the layer taken, no floor, Simm in the way, missing materials | `src/game.js:428-449` | `test_probes_match_browser` (6,325 answers); `test_placement_rules` | pass | unknown |
+| G5C-26 | Placement, first reason wins: no type, a cave, 145 px or more, outside the room area, outdoor-only type indoors, the world edge, the plot, a built house, water or no sea for the boat, a path (cave 75 px, bench 32 px inclusive, people under 30 px), a tree, stone or stump under 25 px, the layer taken, no floor, Simm in the way, missing materials | `src/game.js:428-449` | `test_probes_match_browser` (6,325 answers); `test_placement_rules` | pass | PC refused a table in the exit lane (Codex, `11c545c`); the other reasons not reported |
 | G5C-27 | Layers: floors, roofs, ceilings, the desk and wall lamps, everything else; a roof, wall, door or window needs a floor | `src/game.js:445-446` | `open_ground` probe | pass | unknown |
 | G5C-28 | Bodies on Simm's tile: a wall, window, door, chest, table or bed is refused; lamps, fire, furnace, garden, beacon and nest are allowed | `src/game.js:447`, `src/model.js:200-209` | `open_ground` probe; replay (`build_on_simm_pad`) | pass | unknown |
 | G5C-29 | Placing pays, adds the building (with room and floor indoors), stores a set rotation, gives a fire or furnace 0 fuel and a chest an empty store, removes forage under 25 px for 360 s, the beacon flag and toast, 5 XP, build sound, save, the placed toast; build mode stays on | `src/game.js:451-454` | replay (`build_*`) | pass | unknown |
-| G5C-30 | Interrupted placement: build mode survives a menu, a defeat and running out of materials; a reload ends it | `src/game.js:472`, `:28-43` | replay (`menu_during_build_mode`, `defeat_in_build_mode`, `build_runs_out`, `reload_in_build_mode`) | pass | unknown |
+| G5C-30 | Interrupted placement: build mode survives a menu, a defeat and running out of materials; a reload ends it | `src/game.js:472`, `:28-43` | replay (`menu_during_build_mode`, `defeat_in_build_mode`, `build_runs_out`, `reload_in_build_mode`) | pass | differs on the defeat: a pending fire survived the start of the defeat and was cleared by the end of the recovery (Codex, `11c545c`) |
 | G5C-31 | A reload loads the last save with the order, the room and the floor, rebuilds the camp resources, calls `spawnZombies` at night, shows "Tere tagasi, Simm!"; build mode, cursor, input mode, categories and remembered rows start over | `src/game.js:28-43`, `:91`, `:121`, `:125` | `test_across_rest_and_reload`; replay (`reload_in_build_mode`) | pass | unknown |
 | G5C-32 | The controller and keyboard routes through the demo: Godot key, joypad button and joypad axis events give the recorded frames | `demo/house_demo.gd` | `test_scene_routes_match_browser` (38 scenarios, 1,538 frames) | pass | unknown |
-| G5C-33 | 0.6 finding: the build menus never offer floor, stone floor, wall, window, door or roof, so a new game cannot build its own house | `src/game.js:271`, `:274` | `test_finding_build_menus_list_no_house_parts` | pass (0.6 behaviour reproduced) | unknown |
+| G5C-33 | 0.6 finding: the build menus never offer floor, stone floor, wall, window, door or roof, so a new game cannot build its own house | `src/game.js:271`, `:274` | `test_finding_build_menus_list_no_house_parts` | pass (0.6 behaviour reproduced) | same: no floor, wall, window, door or roof in either PC list (Codex, `11c545c`) |
 | G5C-34 | 0.6 finding: rotation does nothing for any part the menus offer | `src/game.js:423` | `test_finding_rotation_does_nothing` | pass (0.6 behaviour reproduced) | unknown |
-| G5C-35 | 0.6 finding: a defeat does not end build mode | `src/game.js:472` | `test_finding_defeat_keeps_build_mode` | pass (0.6 behaviour reproduced) | unknown |
+| G5C-35 | 0.6 finding: a defeat does not end build mode | `src/game.js:472` | `test_finding_defeat_keeps_build_mode` | pass (0.6 behaviour reproduced) | differs: build mode ends by the end of the recovery on the PC (Codex, `11c545c`) |
 | G5C-36 | 0.6 finding: after the pad has been used, keyboard E places at the pad cursor | `src/game.js:426` | `test_finding_keyboard_e_uses_pad_cursor` | pass (0.6 behaviour reproduced) | unknown |
 | G5C-37 | 0.6 finding: with D-pad right and down held, only down moves | `src/game.js:566` | `test_finding_dpad_reads_down_before_right` | pass (0.6 behaviour reproduced) | unknown |
-| G5C-38 | 0.6 finding: a rest that completes the order shows the house toast twice, saves twice and shows no morning toast | `src/game.js:808` | `test_finding_rest_shows_house_toast_twice` | pass (0.6 behaviour reproduced) | unknown |
-| G5C-39 | 0.6 finding: an order completes on the first frame of the ready day wherever Simm is, before the dawn toast | `src/game.js:508` | `test_finding_order_completes_on_first_frame_of_day` | pass (0.6 behaviour reproduced) | unknown |
-| G5C-40 | 0.6 finding: anything in the room at the first entry stops the free bed and chest | `src/game.js:72` | `test_finding_room_items_stop_bed_and_chest` | pass (0.6 behaviour reproduced) | unknown |
+| G5C-38 | 0.6 finding: a rest that completes the order shows the house toast twice, saves twice and shows no morning toast | `src/game.js:808` | `test_finding_rest_shows_house_toast_twice` | pass (0.6 behaviour reproduced) | differs: the PC morning routine writes one combined day and house message (Codex, `11c545c`) |
+| G5C-39 | 0.6 finding: an order completes on the first frame of the ready day wherever Simm is, before the dawn toast | `src/game.js:508` | `test_finding_order_completes_on_first_frame_of_day` | pass (0.6 behaviour reproduced) | same location rule: the PC checks orders at dawn without a location gate (Codex, `11c545c`); the order against the dawn toast not reported |
+| G5C-40 | 0.6 finding: anything in the room at the first entry stops the free bed and chest | `src/game.js:72` | `test_finding_room_items_stop_bed_and_chest` | pass (0.6 behaviour reproduced) | same: an existing table stopped both gifts in a PC rules check (Codex, `11c545c`) |
 | G5C-41 | 0.6 finding: the fire, furnace, craft and build branches of `openModal` at `:311-335` are never reached | `src/game.js:289`, `:311-335` | none (source reading) | not tested | unknown |
 | G5C-42 | 0.6 finding: the house service ignores the craft skill | `src/game.js:217` | `test_direct_edges` | pass (direct module test) | unknown |
-| G5C-43 | 0.6 finding: a fire and a furnace can be built indoors | `src/game.js:271` | `room` probe; replay (`build_interior_table` menu rows) | pass (0.6 behaviour reproduced) | differs: PC room furniture excludes both the fire and the furnace (Codex, `8db54e0`) |
+| G5C-43 | 0.6 finding: a fire and a furnace can be built indoors | `src/game.js:271` | `room` probe; replay (`build_interior_table` menu rows) | pass (0.6 behaviour reproduced) | differs: no fire or furnace in the PC room menu (Codex, `8db54e0` and `11c545c`) |
 | G5C-44 | Player-built houses (GAME-005D, proposed), the chest and garden menus, talking to Bronkings, gathering and regrowth timing, zombies, eating, the pointer, the camera turn, height, the HUD, sound and the menus' real layout | `src/game.js` | none | not covered in this item | unknown |
 | G5C-45 | Possible change, not 0.6: offer the house parts in the outdoor build menu again, or drop player-built houses | GAME-005C README | none | proposal, not built | unknown |
 | G5C-46 | Possible change, not 0.6: hide the rotate input when the chosen part cannot turn | GAME-005C README | none | proposal, not built | unknown |

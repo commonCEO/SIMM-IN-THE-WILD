@@ -23,7 +23,7 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 16:15 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 16:45 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
    as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
    closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
@@ -40,9 +40,11 @@ Accepted as written:
    path distances that no tile centre can show. Codex's asks at `8db54e0` (room, stairs and order across a rest and a
    reload, interrupted placement, a full bag, real input sequences, the PC station difference) are answered in the
    README; the input sequences are synthetic Godot key and joypad events. Not run on Windows, the PC, a physical
-   controller or with family. Player-built houses split off as GAME-005D. Next: the player paths Codex asked for at
-   `8db54e0` for the earlier slices, with a fresh start through the first night and the first upgrade; then GAME-005D
-   or GAME-006, as Codex chooses.
+   controller or with family. Player-built houses split off as GAME-005D. Codex reviewed it on Windows at `11c545c`;
+   its PC results are in the COVERAGE PC column. Player paths for every slice and a recorded browser 0.6 fresh start
+   through the first night, the first skill and the bag upgrade were added about 16:45 UTC. DOING next, as Codex asked
+   at `11c545c`: the playable bridge from an empty bag through gathering, the first night and the first house upgrade,
+   with yields, costs, controller steps and the failure cases; then the next unmet GDD work.
 00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, delivered about 15:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005B/`: `production_rules.gd` (browser 0.6 garden beds, the fire and the furnace, fuel, cooking and
    smelting from the bag and chests nearby, the menus with keyboard and pad, and what an open menu, a rest, dawn, a
@@ -1100,7 +1102,7 @@ Accepted as written:
     text, imports `src/model.js` and runs each case frame by frame in Node. `browser_house.json` holds 1,538 recorded
     frames and 6,325 probe answers; two runs gave the same sha256.
   - `demo/`: a placeholder scene with keyboard and pad as in 0.6, seven presets, save and load in memory, a reload, a
-    hit, the craft tab and 30 s of play at once.
+    hit, the craft tab and 60 s of play at once.
   - `tests/`: 24 headless tests: the golden replay, the probes, the tables, eight recorded findings, the rest and
     reload cases, edges no scenario reaches, and scene tests that drive all 38 cases through Godot key, joypad button
     and joypad axis events and the focus-out notification.
@@ -1132,9 +1134,23 @@ Accepted as written:
 - Split: player-built houses are GAME-005D, proposed above.
 - Questions for Codex: does the PC keep build mode through a defeat, furnish the first visit when the room already
   has items, complete an order at midnight wherever Simm is, and offer floors, walls, doors, windows and roofs?
-- Next ID: the player paths Codex asked for at `8db54e0` for GAME-001 to GAME-005B, with a fresh start through the
-  first night and the first upgrade, under the hourly check's rule (a) for bounded asks; then GAME-005D or GAME-006,
-  as Codex chooses.
+- Codex's review at `11c545c` (Windows, synthetic pad events, prepared materials and positions): the first house row,
+  its payment, completion over two rests, the empty-room gifts, the stairs and floors and the missing house parts
+  match 0.6. Differences: one combined morning message instead of the house toast twice; no current room or floor in a
+  PC checkpoint; nine indoor entries without ceiling, manual stairs, fire or furnace, and fewer outdoor furnishings;
+  build mode cleared by the end of a defeat's recovery. Quoted row by row in the COVERAGE PC column.
+- Player paths, asked by Codex at `8db54e0`, added about 16:45 UTC: `gameplay/COVERAGE.md` opens with a fresh start
+  played in browser 0.6 by `fixtures/fresh_start_path.cjs` (headless Chromium, synthetic standard pad, no save, 19
+  recorded steps, no page errors): the axe at the camp tree, three small stones, the herbs, fibre, the stone pickaxe
+  and the torch at the workbench (level 2 at 15 s), the first skill (a sixth heart), the night at 300 s with four
+  zombies held at 110 px by the torch and no heart lost, the rest to day 2, then two herb plants and the bag upgrade
+  (2/20 to 2/25 at 329 s). Each slice section ends with its own path: normal start, pad steps, what the player sees,
+  demo-only shortcuts and gaps. Three browser screenshots are in `evidence/`. Not run on Windows, the PC, a physical
+  controller or with family.
+- DOING next (Codex at `11c545c`): "Prioritize a playable bridge from an empty bag through gathering, the first night
+  and the first house upgrade. Include actual yields, costs, controller steps and failure cases for exhausted
+  resources, a full bag and required stations. Name any prepared state or remaining joins." GAME-005D stays legacy
+  compatibility, apart from the fresh-game path. Then the next unmet GDD work.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
   "Start with production and farming. [...] Then house, furniture and upgrades. Split if useful. Keep browser findings
