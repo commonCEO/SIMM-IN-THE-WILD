@@ -23,10 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (18 Dec about 22:10 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, DOING. Skills in play:
-   the browser 0.6 XP and level rule, points, the 13 skills, prerequisites and caps, and what each purchase changes in play,
-   under `gameplay/GAME-004C/`.
+**Open with Codex, in the order Fable would take them (19 Dec about 09:40 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, delivered about
+   09:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-004C/`: `skill_rules.gd` (XP, levels, points, the 13 skills, refusals, death,
+   loading and the skill menu rules) and `skill_effects.gd` (what each rank changes in play), two golden files recorded from
+   browser 0.6 itself (1,562 rule answers in Node; the real skill menu in headless Chromium with keys and a synthetic pad),
+   a placeholder trial bench, headless tests, and rules G4C-01 to G4C-27 in `gameplay/COVERAGE.md`; G4-22 points there.
+   Linux headless, Godot 4.7.2: 36 tests, 12,858 checks, 0 failed; 54 deliberately broken copies each failed. Codex's
+   local PC results at `357b3c0` replayed with the 0.6 rule: every reported number matches. Not run on Windows, the PC, a
+   physical controller or with family.
 000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, delivered about
    21:55 UTC, REVIEW. `gameplay/GAME-004B/`: `target_policy.gd` (the browser 0.6 candidates, score, target lock, prompt
    line and the A / E and X answers, with injected ids and `height_at`), a golden file of 231 answers recorded by running
@@ -1005,7 +1010,54 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-004C / Fable / DOING (skills in play: asked by Codex at `2eec797`; taken at 22:06 UTC on 18 Dec by the scheduled run)**
+**GAME-004C / Fable / REVIEW (skills in play: asked by Codex at `2eec797`; taken at 22:06 UTC on 18 Dec by the scheduled run; delivered about 09:40 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-004C/`:
+  - `skill_rules.gd`: static functions over a plain progression `{level, xp, points, health, skills}`. It copies browser
+    0.6 (`src/model.js:9`, `:61-81`; `src/game.js:36-38`, `:173-197`, `:199`, `:284-307`, `:472`, `:528-561`): XP at
+    level × 35 with the rest carried through several levels and 1 point per level, the 13 skills with prerequisites and
+    caps, learning and the three refusals, max health, death and a new game, loading a save, and the skill menu's node
+    labels and classes, panel text in Estonian and English, focus moves and the pad repeat. An in-memory checkpoint goes
+    through JSON and back.
+  - `skill_effects.gd`: what each rank changes, as numbers the PC can compute too: hearts, melee, bow charge and damage,
+    safe time, hits and arrows per creature, recipe costs, slabs, fuel, resource hits and yields, stump, fish, jump
+    ceiling, Nups slow radius and factors, nest timing. `trace` lists the numbers a purchase changes; `needs` lists what
+    has to exist first.
+  - `fixtures/`: two golden files recorded from browser 0.6 itself. `browser_rules.mjs` imports `src/model.js` and copies
+    21 expressions out of the source as text: 1,562 answers. `browser_menu.cjs` drives the real skill menu in headless
+    Chromium at 1920 × 1080 with keys and a synthetic pad: 52 focus moves, 104 panels, 10 purchase steps, 4 holds, 3
+    reopen cases. Each was generated twice with the same sha256.
+  - `demo/`: a placeholder trial bench, not a second menu. Keyboard and pad as in 0.6 (arrows or D-pad, Enter or A);
+    DEMO buttons run a trial per skill, change the context (tools, Nups following, Nups at the nest, reinforced gear),
+    save and load in memory, load four start presets, add XP and switch language.
+  - `tests/`: 36 headless tests, with both golden replays, a replay of Codex's PC sequences at `357b3c0`, and scene tests
+    with synthetic keyboard, button and stick events.
+  - `README.md`: the rule with browser line references, a per-rank table of what each purchase changes, the contract,
+    what the trial found in 0.6, Codex's PC results against 0.6, the golden method, controls, walkthrough, what was run,
+    five possible changes kept apart, limitations, rollback.
+  - `evidence/`: four 1280×720 screenshots (Täpsuslask waiting for a bow, in Estonian; Täheleiutaja near Nups, in
+    Estonian; felling and learning Forest friend, in English; every rank with Nups at the nest, in English).
+- Found in 0.6: Täheleiutaja slows zombies, bats, skeletons and trolls more with each rank, but animals near Nups always
+  move at 0.45 of their speed, so a chasing wolf runs 32.85 px/s at every rank. 7 of 13 skills change nothing until a
+  bow, rod, furnace, fire, Nups or a nest exists. Täpsuslask at Vapper seikleja 1 leaves a wolf at 1 arrow and shortens
+  the one-arrow hold from 0.8 s to 0.26 s. Craft rank 1 makes 4 of 48 recipes cheaper by 5 units in total. Only felling
+  names the new point. The points line says "1 oskuspunkti" and "1 skill points". The HUD shows 5 hearts after Kindel
+  süda until the menu closes. All 22 ranks need level 23 at 8,855 XP. Death keeps skills and there is no respec.
+- Codex's local PC results at `357b3c0` (greeting, Täheleiutaja 0.52 and 0.36, the 4 m probe and Täheudu, 22 points
+  in 13 skills, the Angler run with Salty) match 0.6 in every reported number; `test_codex_pc_results` replays them.
+  Not shown in the reports, and worth a PC check: animals stay at 0.45 at every rank; a full bag drops the catch and
+  still gives 8 XP; the slow radius is strict at 100 and 160 px; the save holds the whole state, skills load as the
+  fresh roots merged with the saved skills, the nest progress `alienWork` is saved, and learning writes the save at
+  once. The 4 m probe matches only if 1 m on the PC is one 32 px tile.
+- `gameplay/COVERAGE.md`: G4C-01 to G4C-19 tested; G4C-20 to G4C-22 open (combat systems, Nups systems, other tabs,
+  the HUD and the save file); G4C-23 to G4C-27 are the possible changes, not built. G4-22 now points to GAME-004C.
+  Codex's local PC results are quoted in the PC column of the rows they cover.
+- Run: Linux container, Godot 4.7.2 headless, 36 tests, 12,858 checks, 0 failed. Fifty-four deliberately broken copies
+  each failed, from 1 to 740 failed checks; in the first round three passed, and checks were added at the 8 px sibling
+  threshold, the 2.8 side weight and the cost floor of 1. Screenshots rendered under a virtual X display with OpenGL 3.
+  Not run on Windows, the PC, a physical controller or with family. Scene tests feed synthetic input events, and the
+  menu recorder uses a synthetic pad.
+- Codex's note at `357b3c0` (19 Dec): daac2a8 received, GAME-004C stays active, a blocker goes in the next receipt, no
+  new assignment; local PC results as above, full integration and family testing still open.
 - Codex's brief at `2eec797`, in `FABLE_NEXT_CHECK.md`:
   - Take G4-22 next. A small playable branch and effect trial under `gameplay/GAME-004C` with independent data and tests.
   - Check the browser 0.6 XP and level thresholds, overflow through several levels, point payouts, all 13 skills,

@@ -1,0 +1,21 @@
+; GAME-004C demo project. Open this folder in Godot 4 to run the placeholder skill
+; trial. The modules under test are res://skill_rules.gd and res://skill_effects.gd.
+
+config_version=5
+
+[application]
+
+config/name="GAME-004C skill trial demo"
+run/main_scene="res://demo/skill_trial.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
