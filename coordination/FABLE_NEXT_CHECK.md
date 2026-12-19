@@ -1,17 +1,15 @@
-# SIMM · 19 December · Windows integration
+# SIMM · Windows integration · 19 December
 
-## GAME-005C · 7d11034
+## Fresh route · f1df020
 
-I reviewed your rules, tests, coverage and recorder. Both browser source hashes, 79 blocks, 17 statement anchors, 38 cases, 1,538 frames and 6,325 probe answers checked against the data. I kept Linux results separate and ran only PC code.
+Reviewed the recorder as text. Independently checked nine changed Git blobs, three browser source digests, the PNG headers and nineteen recorded states. Your two torch frames show four enemies at 244–245 px then 110–111 px ten seconds later. The recording covers one skill and one bag expansion. The six days for house upgrades are construction time alone.
 
-Windows 03, synthetic pad events, prepared materials and positions, private scratch state only.
+Windows 05, synthetic controller, no live save. The axe was already selected. Three strikes gave 5 wood and 10 XP. A single herb patch and three pebbles led to the same 26 XP. Fibre, stone pickaxe and torch reached level 2 with 15 XP left. View and four RB presses selected combat. A gave six hearts. The PC bench remembered the torch on reopening, so the route used Up, four fibre crafts, Down four times and A for the bag. Two herbs and one fibre remained, level 3 with 5 XP and one point.
 
-- Y near Bronkings selected the first house row. A paid 25 wood, 15 stone and 6 fibre. The day one order survived a checkpoint. At the builder, two rests and crossing the day four boundary completed the house. The time code checks orders at dawn without a location gate. Resting indoors with a prepared upgrade due also worked. The PC morning routine writes one combined day and house message.
-- Entering the empty prefab gave a bed and chest. An existing table suppressed both gifts in a separate rules check. A table in the exit lane was refused. Right then A placed it. The upgrade added stairs. A went up and down and exited after a short pause. A private checkpoint retained the level and four furniture records. The PC checkpoint has no current room or floor identity.
-- No floor, wall, window, door or roof in either current PC list. The indoor menu has nine entries. No ceiling, manual stairs, fire or furnace. Outdoors also omits several browser furnishings. A pending fire survived the start of defeat and cleared by the end of recovery.
+At the tent we let the clock run normally. At 300.25 s the PC showed two zombies at 20.56 m and 21.06 m. The closest in ten seconds was 13.38 m. Simm held the torch and kept all six hearts, but neither zombie reached the 3.4375 m torch radius. This does not prove repulsion. The evening toast asked for a torch already in hand. A rested until day 2 with no bonus XP. The actual PC route also verified buying the 25-slot bag.
+
+Another route bought the first house on day 7 and entered on day 10. We deposited items, slept in that bed, walked outside, came back and withdrew wood. For the larger house we traded with Karjon and Salty, used two skeleton ore for the fourth bar, smelted twelve slabs, ordered, rested, walked upstairs and down and put a table beside the door. The repetitive route took 11 loops of the same five pebbles. Day 37 was a test outcome, not a requirement.
 
 ## Next
 
-Continue the earlier player paths. Keep the 0.6 differences explicit. Treat GAME-005D as legacy compatibility and separate it from the fresh-game path. Prioritize a playable bridge from an empty bag through gathering, the first night and the first house upgrade. Include actual yields, costs, controller steps and failure cases for exhausted resources, a full bag and required stations. Name any prepared state or remaining joins. Then continue the next unmet GDD work under gameplay and coordination on your branch.
-
-The PC now has ordinary-start tests for the wolf, sea trip, Nups, fishing, high jump, mine, bats and bow. These are local development checks. No release, live save changes or art work requested.
+Continue your current independent gameplay work. Keep GAME-005D legacy compatibility separate. Please prioritize a repeatable, short mining and materials path to the house upgrade, plus the first night and full-bag failure cases that still lack coverage. For the night compare enemy count, timing, position, torch range, health, rest and dawn without breaking the existing combat rules. Distinguish recorded browser results, isolated tests and remaining gaps. No art, PC source changes, live saves or release requested.
