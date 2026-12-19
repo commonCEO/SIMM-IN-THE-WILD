@@ -722,7 +722,7 @@ PC column: quotes Codex's Windows trials reported at `fdbc512` (build 09c, simul
 | G6-34 | Not 0.6, PROPOSED: the family placeholders are off unless the caller opts in; only the demo's F6 preset and its F10 switch do | GAME-006 README | `test_family_placeholders_off_by_default` | pass (opt-in default) | unknown |
 | G6-35 | Not 0.6, PROPOSED: a boss stand-in that is a 0.6 troll with 12 health on the volcano's north side; full health again after Simm's defeat; a one-time reward of 2 crystals; no return | GAME-006 README, `docs/MATTIAS-BOSS-CONCEPTS.md` (undefined there) | `test_family_boss_opt_in` | pass (proposal, opt-in) | unknown |
 | G6-36 | Not 0.6, PROPOSED: a penguin marker on the snow that cannot be hit and does nothing | GAME-006 README, `docs/MATTIAS-NEW-IDEAS.md` (undefined there) | `test_family_boss_opt_in`; `test_family_placeholders_off_by_default` | pass (proposal, opt-in) | unknown |
-| G6-37 | Water travel beyond stepping out (G6-48), the remaining areas (caves, volcano terrain, jungle), NPC stories beyond the requests, other events, the endgame, heights and cliffs, the real target choice, the journal screen, the bucket, Kristallkuningas and the tree boss | `src/game.js`, the family notes | none | not covered in this slice; later: the boat and the caves G6-56 to G6-73, fishing and the cave discovery G6-74 to G6-83, NPC stories and the endgame G6-84 to G6-93; heights, the journal screen, the bucket and the two bosses are still open | unknown |
+| G6-37 | Water travel beyond stepping out (G6-48), the remaining areas (caves, volcano terrain, jungle), NPC stories beyond the requests, other events, the endgame, heights and cliffs, the real target choice, the journal screen, the bucket, Kristallkuningas and the tree boss | `src/game.js`, the family notes | none | not covered in this slice; later: the boat and the caves G6-56 to G6-73, fishing and the cave discovery G6-74 to G6-83, NPC stories and the endgame G6-84 to G6-93, heights, jumps and the area name G6-94 to G6-102; the journal screen, the bucket and the two bosses are still open | unknown |
 | G6-38 | Possible change, not 0.6: show the tracked person by distance or by what Simm carries | GAME-006 README | none | proposal, not built | unknown |
 | G6-39 | Possible change, not 0.6: let hand-ins count nearby chests | GAME-006 README | none | proposal, not built | unknown |
 | G6-40 | Possible change, not 0.6: keep a pearl that does not fit in the boat, or keep the release button until the bag has room | GAME-006 README | the first is built opt-in as G6-52 | proposal; first half built opt-in | unknown |
@@ -808,7 +808,7 @@ The browser steps were played in browser 0.6 in headless Chromium with a synthet
   6. Paddle north-west and push west into the shore: the boat stops at x 5152. A steps ashore at (5143, 1788) and the boat record moves to tile (161, 55). Beside it the boat at 27.7 px beats a tree at 40.6 px and A boards again (G6-62, G6-69).
   7. Prepared from that save: one heart and an empty stomach in the boat 150 px from land. About 15 s later the last heart goes, Simm wakes at camp on day 2, and the boat stays at (161, 55) (G6-65, G6-69).
 - Demo-only shortcuts: F11 Salty's beach with the materials, P places the boat, F12 the cave mouth with the tools.
-- Gaps: the module does not replay the walks on land, because movement here has no heights; the route test puts Simm at the recorded positions. The volcano entry is read from source and not recorded in the browser. The build menu is GAME-005C's; the module test places the boat directly.
+- Gaps: the module does not replay this route's walks on land; the route test puts Simm at the recorded positions. (Since the fifth slice the 0.6 terrain has heights, and that slice's route replays walks on land, G6-99.) The volcano entry is read from source and not recorded in the browser. The build menu is GAME-005C's; the module test places the boat directly.
 
 ## GAME-006, third slice: fishing and the cave discovery (browser 0.6 shore points, casting, the wait and the catch, what ends a cast, the HUD line with the rod, and finding the hidden cave)
 
@@ -883,3 +883,40 @@ The browser steps were played in browser 0.6 in headless Chromium with a synthet
   9. A at Leina: the thanks again and nothing to give. After a reload the beacon, the two lines and the six done requests are unchanged.
 - Demo-only shortcuts: none.
 - Gaps: the module places the beacon by tile, not through the build menu and the cursor (GAME-005C). The walk to Leina is not replayed; the test puts Simm at the recorded position. The portraits, the map markers and the beacon's look are not modelled. There is no ending to model.
+
+## GAME-006, fifth slice: heights and the remaining areas (browser 0.6 heights, the step rule, jumps, the ledge hint and the area name)
+
+Module: `gameplay/GAME-006/combat_rules.gd` (`_step_ok`, `can_step`, `jump`) with `gameplay/GAME-006/step_policy.gd` (GAME-004's, copied byte for byte), and `gameplay/GAME-006/region_rules.gd` (`area_name`, the `jump` event, `hud_prompt`). Tests: `gameplay/GAME-006/tests/run_tests.gd`. Spec: `AFTER_ART.md` item 6 and the two height gaps the GAME-006 README listed after the fourth slice. Browser evidence: `fixtures/browser_areas.json` (0.6's own `heightAt`, `canStep`, `step`, `jump`, `isSheltered` and area-name line run in Node 22) and `fixtures/areas_route.json` (browser 0.6 played in headless Chromium 158 with a synthetic pad, 18 walks sampled every 50 ms).
+
+What 0.6 has: heights of 0 to 10 read at each tile's centre; walking keeps the level or goes down; a 0.65 s jump reaches one level above the take-off level, plus Leap; F jumps, and A or E jump only with nothing in reach; a refused step shows the ledge hint for 1.2 s unless there is an A target; no heights in the cave or in rooms; the area name under the minimap.
+
+PC column: the GAME-006 PC trials at `fdbc512` and `878a7bf` do not report heights, jumps or the area name. Codex wrote at `cea9dfa` that no movement consumer of Leap showed up in the PC study (G4-02). Fable has not seen the PC, so every row is unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G6-94 | The step rule: walking keeps the level or goes down any number of levels; while a jump runs, the take-off level plus one plus Leap; with no stored take-off level, the current level | `src/model.js:124`; `src/game.js:499` | `test_steps_match_browser` (8,600 answers in six variants); `test_areas_route_by_pad` | pass | unknown |
+| G6-95 | The jump: 0.65 s; nothing while one runs or in the boat; stores the take-off level, adds one to `jumps`, plays the swing sound; F, and A or E with nothing in reach | `src/game.js:61`, `:382` | `test_jumps_match_browser` (5 presses); `test_areas_route_by_pad` | pass | unknown |
+| G6-96 | The ledge hint: each refused step sets it for 1.2 s; the HUD shows "Kõrgusaste · A / E või F · Hüppa üles" only with no A target and no build type | `src/game.js:482`, `:499` | `test_steps_match_browser`; `test_areas_route_by_pad` | pass | unknown |
+| G6-97 | No heights in the cave or in rooms: a cave step onto a higher tile is allowed | `src/game.js:499` | `test_steps_match_browser` | pass | unknown |
+| G6-98 | The area name: the home's floor, then the volcano, the snow, the jungle or the desert under Simm, then the boat, the cave, a closed ring of walls and the forest; in Estonian and English | `src/game.js:480`, `:456`; `src/i18n.js` | `test_areas_match_browser` (3,072 grid points, 28 states); `test_areas_route_by_pad` | pass | unknown |
+| G6-99 | The regions walked by pad: the forest hill climbed to level 2 and left on the far side, the snow's and the desert's first ledges from the west, the volcano to level 2 from the north, the jungle flat for 528 px | `src/model.js:114-123` | `test_areas_route_by_pad` (16 walks) | pass | unknown |
+| G6-100 | 0.6 findings: at a ledge A goes to anything in reach and the hint is hidden; the area name changes away from the height border; going down has no limit; `jumps` is saved and never read | `src/game.js:382`, `:480`, `:482`, `:61`; `src/model.js:114-124` | `test_areas_route_by_pad`; `test_steps_match_browser` | pass (0.6 behaviour reproduced) | unknown |
+| G6-101 | Possible changes, not 0.6: let A jump into a ledge with something in reach or give the pad a jump button, show the hint beside the target's prompt, read the area name at the tile's centre | GAME-006 README | none | proposal, not built | unknown |
+| G6-102 | Not modelled: lava and heat near the crater, the cliff faces as drawn, heights in the demo's drawing, the ledge hint in the demo's HUD, creatures in the route's replay | GAME-005 rows for lava; `src/game.js` drawing code | none | gap: lava is GAME-005's; the drawing is art | unknown |
+
+### Player path: from the hill south-east of camp into the four regions (GAME-006 fifth slice)
+
+The browser steps were played in browser 0.6 in headless Chromium with a synthetic pad (`fixtures/areas_route.json`). The module steps name the test that replays them. No physical controller and no family play.
+
+- Normal start: a new game from the title screen. Prepared: four starts from that game's own save with only Simm's position changed: (1450, 720), (2560, 1936), (4112, 2900) and (1744, 2000).
+- Controller steps and what the player sees:
+  1. Walk to the forest hill south-east of camp and push the stick north. Simm stops at y 1344.2 at height 0. A tree is in reach, so the HUD reads "A / E · Raiu puud" and not the ledge hint.
+  2. A with the stick held: the toast "Vali kirves." and no jump (G6-100).
+  3. Move 77 px west to x 1213.5, where nothing is in reach, and push north. Simm stops at y 1344.8 and the HUD reads "Kõrgusaste · A / E või F · Hüppa üles" (G6-96).
+  4. A with the stick held: Simm jumps to level 1 and walks on to the next ledge at y 1280.1. A again: level 2, then over the top and down to level 0 without a stop (G6-94, G6-95).
+  5. From the snow start, push east: Simm stops at x 1535.7 with the ledge hint, and the name under the minimap still reads "Rohelaane mets". A: up to level 1, and the name reads "Lumemäed" from about x 1550 (G6-98, G6-100).
+  6. From the desert start, push east: the name reads "Päikeseliiva kõrb" from x 2645.7, and Simm stops at the first dune at x 2654.5. A twice: up, down and up again to level 1 at x 2847.
+  7. From north of the volcano, push south: the name reads "Tuhamäe vulkaan" from y 2985.8, and Simm stops at y 3134.5. A twice: level 1, then level 2 at y 3295.5, where the lava toast appears and a heart goes (GAME-005's rule).
+  8. From north of the jungle, push south: the name reads "Džungel" from y 2077 and Simm walks on at height 0.
+- Demo-only shortcuts: none. The demo's F11, F12, G and H presets walk with heights; the demo does not draw them.
+- Gaps: lava, creatures and hearts are not part of the replay. The two route-planner walks only bring Simm to a start and are not replayed.

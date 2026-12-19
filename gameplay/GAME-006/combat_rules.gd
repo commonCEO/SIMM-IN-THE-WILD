@@ -16,11 +16,18 @@
 ##   w.terrain  an Object with blocked(w, x, y, enemy, in_cave) -> bool,
 ##              water(x, y) -> bool, biome_at(x, y) -> String and
 ##              is_sheltered(w) -> bool. fixtures/arena.gd is the test terrain.
+##              Optional, added in GAME-006's fifth slice: height_at(x, y) -> int
+##              and a property heights == true. Only then does walking outside
+##              follow the 0.6 step rule (can_step); the flat arena and the
+##              recorded terrain leave it out and walk as before.
 ##   w.names    item id -> display name, for the full-bag toast.
 ##   w.item_ids every inventory id, so a fresh state has the same bag keys.
 ## Events go to w.log as strings: "sound:<id>", "notify:<text>", "save",
 ## "menu:<kind>", "interact", "eat", "alien", "jump", "fishing".
 extends RefCounted
+
+## GAME-006 fifth slice: GAME-004's step and jump numbers, byte for byte.
+const StepPolicy := preload("res://step_policy.gd")
 
 const TILE := 32
 const WORLD_W := 192          # src/model.js:1 WORLD.width
@@ -1068,9 +1075,43 @@ static func update(w: Dictionary, dt: float, pad: Dictionary) -> void:
 		w.autosave = 0.0
 
 
+## game.js:499 step(). GAME-006 fifth slice: the only change from GAME-004D's
+## copy. Outside, on a terrain with heights, canStep decides too, and a refusal
+## starts the 1.2 s ledge hint. Without heights it is the GAME-004D test.
 static func _step_ok(w: Dictionary, x: float, y: float) -> bool:
-	# canStep (cliffs) is not part of this package: the arena is flat.
-	return not blocked(w, x, y)
+	if blocked(w, x, y):
+		return false
+	if is_outside(w) and w.terrain.get("heights") == true and not can_step(w, x, y):
+		w.cliff_hint_until = float(w.elapsed) + StepPolicy.LEDGE_HINT_SECONDS
+		return false
+	return true
+
+
+## model.js:124 canStep: walking keeps the level or goes down; a running jump
+## reaches the take-off level plus one plus Leap. Without a stored take-off
+## level the current one counts (the ?? in 0.6).
+static func can_step(w: Dictionary, x: float, y: float) -> bool:
+	var st: Dictionary = w.state
+	var t: Object = w.terrain
+	var to := int(t.height_at(x, y))
+	if float(st.get("jump", 0)) > 0:
+		var o = st.get("jumpOrigin", null)
+		var origin := int(t.height_at(st.player.x, st.player.y)) if o == null else int(o)
+		return to <= StepPolicy.allowance(origin, int(st.get("skills", {}).get("leap", 0)))
+	return to <= int(t.height_at(st.player.x, st.player.y))
+
+
+## game.js:61 jump(): not while a jump runs and not in the boat. Stores the
+## take-off level, counts the jump and plays the swing sound. Runs for F and
+## for A / E with no target (region_rules.interact) on any terrain.
+static func jump(w: Dictionary) -> void:
+	var st: Dictionary = w.state
+	if float(st.get("jump", 0)) > 0 or st.get("boatId", null) != null:
+		return
+	st.jumpOrigin = int(w.terrain.height_at(st.player.x, st.player.y))
+	st.jump = StepPolicy.JUMP_SECONDS
+	st.jumps = int(st.get("jumps", 0)) + 1
+	_sound(w, "swing")
 
 
 ## game.js:515, a peaceful animal.

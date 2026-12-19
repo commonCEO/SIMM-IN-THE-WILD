@@ -992,6 +992,39 @@ static func _run_fishing(w: Dictionary, menu_before: bool, menu_after: bool, fis
 	begin_fishing(w)
 
 
+## game.js:480, the area name under the minimap (fifth slice). The home's
+## floor first, then the biome under Simm when outside, then the boat, the
+## cave, a closed ring of walls (the terrain's is_sheltered) and the forest.
+## The sea has no name of its own: in the boat it reads as the boat.
+const AREA := {
+	"et": {"home": "Sinu kodu \u00b7 %d. korrus", "volcano": "Tuham\u00e4e vulkaan", "snow": "Lumem\u00e4ed",
+		"jungle": "D\u017eungel", "desert": "P\u00e4ikeseliiva k\u00f5rb", "boat": "S\u00f5udepaat \u00b7 Idameri",
+		"cave": "Metsakristalli salakoobas", "safe": "Sinu turvaline kodu", "forest": "Rohelaane mets"},
+	"en": {"home": "Your home \u00b7 %d. floor", "volcano": "Ashpeak volcano", "snow": "Snowy mountains",
+		"jungle": "Jungle", "desert": "Sunsand desert", "boat": "Rowboat \u00b7 Eastern sea",
+		"cave": "Forest crystal cave", "safe": "Your safe home", "forest": "Greenwood forest"},
+}
+
+
+static func area_name(w: Dictionary, lang := "et") -> String:
+	var t: Dictionary = AREA["et" if lang == "et" else "en"]
+	var st: Dictionary = w.state
+	var inter = st.get("interior", null)
+	if inter != null:
+		return t.home % (int(inter.get("level", 0)) + 1)
+	if Combat.is_outside(w):
+		var b: String = w.terrain.biome_at(st.player.x, st.player.y)
+		if ["volcano", "snow", "jungle", "desert"].has(b):
+			return t[b]
+	if st.get("boatId", null) != null:
+		return t.boat
+	if st.get("inCave", false):
+		return t.cave
+	if w.terrain.is_sheltered(w):
+		return t.safe
+	return t.forest
+
+
 ## The HUD line (updateHUD, game.js:481-482) through target_policy.gd's prompt,
 ## with the cast and the rod's shore test from this file. It asks get_target,
 ## which holds the A target's lock, as updateHUD does each frame. Empty while
@@ -1072,6 +1105,10 @@ static func _run_interacts(w: Dictionary, from: int, fishing_before = null) -> v
 		if w.log[i] == "interact":
 			w.log[i] = "interact:run"
 			interact(w)
+		elif w.log[i] == "jump":
+			# Fifth slice: game.js:61 jump(), for F and for A with no target.
+			w.log[i] = "jump:run"
+			Combat.jump(w)
 		elif w.log[i] == "fishing":
 			w.log[i] = "fishing:run"
 			_run_fishing(w, _has_menu(w, read_end, w.log.size()), _has_menu(w, i + 1, read_end), fishing_before)

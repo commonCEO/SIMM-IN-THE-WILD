@@ -22,6 +22,8 @@ const HILLS := [[23, 28, 5, 2], [39, 36, 6, 3], [21, 9, 5, 2], [43, 9, 4, 2]]
 const WALL_TYPES := ["wall", "door", "window"]
 
 var sheltered := false
+## Fifth slice: walking outside follows the 0.6 heights (combat_rules can_step).
+var heights := true
 
 
 static func _hypot(a: float, b: float) -> float:

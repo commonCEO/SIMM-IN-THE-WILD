@@ -59,6 +59,10 @@ const TESTS := [
 	"test_cave_discovery_by_play",
 	"test_events_route_by_pad",
 	"test_endgame_route_by_pad",
+	"test_areas_match_browser",
+	"test_steps_match_browser",
+	"test_jumps_match_browser",
+	"test_areas_route_by_pad",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
 	"test_scene_presets_and_checkpoint",
@@ -75,6 +79,8 @@ var route: Dictionary
 var events: Dictionary
 var eroute: Dictionary
 var groute: Dictionary
+var areas: Dictionary
+var aroute: Dictionary
 
 
 func _initialize() -> void:
@@ -88,6 +94,8 @@ func _run() -> void:
 	events = _load("res://fixtures/browser_events.json")
 	eroute = _load("res://fixtures/events_route.json")
 	groute = _load("res://fixtures/endgame_route.json")
+	areas = _load("res://fixtures/browser_areas.json")
+	aroute = _load("res://fixtures/areas_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2185,6 +2193,250 @@ func test_events_route_by_pad() -> bool:
 	step(w, 60, pad())
 	check(c.inventory.fish == 3 and c.xp == int(cases[21].xp) and last_toast(w) == cases[21].toast and Region.hud_prompt(w) == cases[21].prompt,
 		"the third fish at one heart, and the tree's line again")
+	return true
+
+
+# ------------------------------------------- fifth slice: heights and areas
+
+## A world on the 0.6 terrain with Simm at (x, y), outside, no jump.
+func area_world(x: float, y: float) -> Dictionary:
+	var w := real_world({"player": [x, y]})
+	w.state.inCave = false
+	w.state.interior = null
+	w.state.boatId = null
+	w.state.jump = 0.0
+	w.state.erase("jumpOrigin")
+	return w
+
+
+## browser_areas.json part 1 and 2: the area name over the map (every third
+## tile) and in the boat, the cave, the home floors and a ring of walls, in
+## Estonian and English (game.js:480).
+func test_areas_match_browser() -> bool:
+	var grid: Array = areas.area_grid
+	check(grid.size() == 3072, "the golden grid has 3,072 points")
+	var w := area_world(992, 928)
+	var bad := 0
+	var first := ""
+	for r in grid:
+		w.state.player.x = float(r[0])
+		w.state.player.y = float(r[1])
+		var got := Region.area_name(w)
+		var ok: bool = got == r[4] and w.terrain.biome_at(r[0], r[1]) == r[2] and w.terrain.height_at(r[0], r[1]) == int(r[3])
+		if not ok:
+			bad += 1
+			if first == "":
+				first = "%s: %s against %s" % [str(r), got, r[4]]
+		w.terrain.sheltered = false
+	check(bad == 0, "area name, biome and height at all 3,072 grid points as 0.6 (first difference: %s)" % first)
+	var states: Array = areas.area_states
+	check(states.size() == 28, "28 recorded states")
+	for c in states:
+		var v := area_world(float(c.x), float(c.y))
+		if c.boat:
+			v.state.boatId = "b1"
+		v.state.inCave = bool(c.in_cave)
+		v.state.interior = null if c.interior == null else c.interior.duplicate(true)
+		v.terrain.sheltered = bool(c.sheltered) and c.interior == null and not c.in_cave
+		check(Region.area_name(v, c.lang) == c.area, "%s, %s: %s" % [c.lang, c.label, c.area])
+	return true
+
+
+## browser_areas.json part 3: step() from 1,076 recorded start points on the
+## edges where the height changes, in the snow, the desert, the volcano and
+## the forest hills, each to eight neighbours 6 px away: walking, jumping from
+## here, a jump that took off one level lower, no stored take-off level, and
+## Leap 1 and 2. In the cave and in a room no height is asked; the cave
+## start steps north onto a higher tile.
+func test_steps_match_browser() -> bool:
+	var steps: Array = areas.steps
+	check(steps.size() == 1076, "1,076 recorded starts")
+	var answers := 0
+	var bad := 0
+	var hint_bad := 0
+	var first := ""
+	for c in steps:
+		var w := area_world(float(c.x), float(c.y))
+		w.elapsed = 10.0
+		w.cliff_hint_until = 0.0
+		w.state.jump = float(c.jump)
+		if c.jump_origin != null:
+			w.state.jumpOrigin = int(c.jump_origin)
+		w.state.skills.leap = int(c.leap)
+		if c.variant == "in the cave":
+			w.state.inCave = true
+		elif c.variant == "in a room":
+			w.state.interior = {"id": "h", "level": 0}
+		if not Combat.is_outside(w):
+			var all_ok := true
+			var same := true
+			var higher := false
+			for a in c.answers:
+				var nx: float = float(c.x) + float(a[0])
+				var ny: float = float(c.y) + float(a[1])
+				all_ok = all_ok and int(a[3]) == 1
+				same = same and Combat._step_ok(w, nx, ny) == (int(a[3]) == 1) and w.terrain.height_at(nx, ny) == int(a[2])
+				higher = higher or int(a[2]) > int(c.h)
+			check(all_ok and c.hint_until == 0, "%s: 0.6 asks no height, every step is allowed" % c.variant)
+			if c.variant == "in the cave":
+				check(higher and same and float(w.cliff_hint_until) == 0.0,
+					"in the cave: the module allows the same steps, one onto a higher tile, with no ledge hint")
+			else:
+				check(not higher and same and float(w.cliff_hint_until) == 0.0,
+					"in a room: the module allows the same steps; every room point is height 0 in 0.6")
+			continue
+		var any_refused := false
+		var any_blocked := false
+		for a in c.answers:
+			var nx: float = float(c.x) + float(a[0])
+			var ny: float = float(c.y) + float(a[1])
+			answers += 1
+			var cs := Combat.can_step(w, nx, ny)
+			if cs != (int(a[3]) == 1) or w.terrain.height_at(nx, ny) != int(a[2]):
+				bad += 1
+				if first == "":
+					first = "%s %s (%d, %d)" % [c.variant, str([c.x, c.y]), int(a[0]), int(a[1])]
+			if int(a[3]) == 0:
+				any_refused = true
+			if Combat.blocked(w, nx, ny):
+				any_blocked = true
+			Combat._step_ok(w, nx, ny)
+		if not any_blocked:
+			var want := 11.2 if any_refused else 0.0
+			if absf(float(w.cliff_hint_until) - want) > 1e-9 or absf(float(c.hint_until) - want) > 1e-9:
+				hint_bad += 1
+	check(bad == 0, "can_step equals 0.6 step() at all %d answers (first difference: %s)" % [answers, first])
+	check(hint_bad == 0, "a refused step starts the 1.2 s ledge hint as 0.6 does, and an allowed one does not")
+	return true
+
+
+## areas_route.json: each walk of the browser route replayed by pad on the
+## 0.6 terrain from the recorded start, with the stick held the same way and A
+## pressed on the first frame where the browser pressed it. The resources the
+## browser had within 70 px are placed; creatures are not. A walk that stopped
+## in 0.6 must stop here within 2.5 px on the same axis, at the same height,
+## with the same HUD line and area name and the same jump count. A walk that
+## ran out of time runs here until it passes the browser's end point, and must
+## see the same heights and area names in the same order, each name change
+## between the two 50 ms samples where 0.6 saw it.
+func test_areas_route_by_pad() -> bool:
+	check(aroute.page_errors.is_empty(), "the route file: no page errors")
+	var n := 0
+	for wk in aroute.walks:
+		if not wk.has("stick"):
+			continue
+		n += 1
+		var s0: Dictionary = wk.start
+		var e: Dictionary = wk.end
+		var w := area_world(float(s0.x), float(s0.y))
+		w.state.jump = float(s0.jump)
+		if s0.jump_origin != null:
+			w.state.jumpOrigin = int(s0.jump_origin)
+		w.state.jumps = int(s0.jumps)
+		w.resources = []
+		var ids := {}
+		for r in s0.resources_near + e.resources_near:
+			if not ids.has(str(r.id)):
+				ids[str(r.id)] = true
+				w.resources.append({"id": r.id, "type": r.type, "x": float(r.x), "y": float(r.y), "hp": r.hp, "alive": true, "removed": false})
+		var axis := 0 if absf(float(wk.stick[0])) > 0.0 else 1
+		var sign := signf(float(wk.stick[axis]))
+		var axes := [float(wk.stick[0]), float(wk.stick[1]), 0.0, 0.0]
+		var p: Dictionary = w.state.player
+		var areas_seen := [{"at": float(s0.x if axis == 0 else s0.y), "area": Region.area_name(w)}]
+		var heights := [w.terrain.height_at(p.x, p.y)]
+		var still := 0
+		var stopped := false
+		var last := Vector2(p.x, p.y)
+		var target_end: float = float(e.x if axis == 0 else e.y)
+		w.log.clear()
+		for i in 1200:
+			step(w, 1, pad([0] if (wk.a_pressed and i == 0) else [], axes))
+			var at: float = float(p.x if axis == 0 else p.y)
+			var a := Region.area_name(w)
+			if a != areas_seen[areas_seen.size() - 1].area:
+				areas_seen.append({"at": at, "area": a})
+			var h: int = w.terrain.height_at(p.x, p.y)
+			if h != heights[heights.size() - 1]:
+				heights.append(h)
+			still = still + 1 if Vector2(p.x, p.y).distance_to(last) < 0.01 else 0
+			last = Vector2(p.x, p.y)
+			if still >= 18:
+				stopped = true
+				break
+			if not wk.stopped and (at - target_end) * sign >= 0.0:
+				break
+		var at_end: float = float(p.x if axis == 0 else p.y)
+		var label := "%s %s" % [wk.part, wk.label]
+		var want_h: Array = []
+		for h in wk.heights_seen:
+			want_h.append(int(h))
+		var want_areas: Array = []
+		for c in wk.area_changes:
+			want_areas.append(c.area)
+		var got_areas: Array = []
+		var change_ok := true
+		for j in areas_seen.size():
+			got_areas.append(areas_seen[j].area)
+			if j > 0 and j < wk.area_changes.size():
+				# 0.6 was sampled every 50 ms: the change lies between the sample
+				# before it and the sample that saw it.
+				var c: Dictionary = wk.area_changes[j]
+				var seen_at: float = float(c.x if axis == 0 else c.y)
+				var before: float = float(s0.x if axis == 0 else s0.y)
+				for tp in wk.trail_every_50ms:
+					var v: float = float(tp[axis])
+					if (v - seen_at) * sign >= -0.05:
+						break
+					before = v
+				var got: float = areas_seen[j].at
+				change_ok = change_ok and (got - before) * sign >= -0.05 and (seen_at - got) * sign >= -0.05
+		if wk.stopped:
+			var pr := " ".join(Region.hud_prompt(w).split(" ", false))
+			var want_pr := " ".join(str(e.prompt).split(" ", false))
+			check(stopped and absf(at_end - target_end) <= 2.5 and heights[heights.size() - 1] == int(e.h) and pr == want_pr
+				and Region.area_name(w) == e.area and int(w.state.get("jumps", 0)) == int(e.jumps),
+				"%s: stops at %.1f (0.6: %.1f), height %d, \"%s\", %s, %d jumps" % [label, at_end, target_end, int(e.h), want_pr, e.area, int(e.jumps)])
+		else:
+			check(not stopped and heights == want_h and got_areas == want_areas and change_ok and int(w.state.get("jumps", 0)) == int(e.jumps),
+				"%s: heights %s, areas %s, each change where 0.6 saw it, %d jumps" % [label, str(want_h), str(want_areas), int(e.jumps)])
+		if wk.stopped:
+			check(heights == want_h and got_areas == want_areas and change_ok, "%s: heights %s and areas %s on the way" % [label, str(want_h), str(want_areas)])
+		if wk.a_pressed and e.toast != null and e.toast != s0.toast and e.toast == "Vali kirves.":
+			# The toast comes from gathering (GAME-005B); here A reaches the resource and does not jump.
+			check(w.log.has("other_module:resource") and not w.log.has("jump:run") and int(w.state.get("jumps", 0)) == int(s0.jumps),
+				"%s: A went to the tree (0.6 toast \"Vali kirves.\"), no jump" % label)
+	check(n == 16, "16 walks replayed")
+	return true
+
+
+## browser_areas.json part 4: jump() at height 0, on a snow slope, while a
+## jump runs, in the boat and right after one ended.
+func test_jumps_match_browser() -> bool:
+	var jumps: Array = areas.jumps
+	check(jumps.size() == 5, "five recorded presses")
+	for c in jumps:
+		var w := area_world(float(c.x), float(c.y))
+		if c.boat:
+			w.state.boatId = "b1"
+		w.state.jump = float(c.before.jump)
+		if c.before.jump_origin != null:
+			w.state.jumpOrigin = int(c.before.jump_origin)
+		w.state.jumps = int(c.before.jumps)
+		w.log.clear()
+		Combat.jump(w)
+		var origin = w.state.get("jumpOrigin", null)
+		var sounds: Array = []
+		for e in w.log:
+			if str(e).begins_with("sound:"):
+				sounds.append(str(e).substr(6))
+		var want_sounds: Array = []
+		for e in c.log:
+			want_sounds.append(e[1])
+		check(absf(float(w.state.jump) - float(c.after.jump)) < 1e-9 and (origin == null) == (c.after.jump_origin == null)
+			and (origin == null or int(origin) == int(c.after.jump_origin)) and int(w.state.jumps) == int(c.after.jumps)
+			and sounds == want_sounds, "%s: jump %s, take-off %s, jumps %d, sounds %s" % [c.label, str(c.after.jump),
+			str(c.after.jump_origin), int(c.after.jumps), str(want_sounds)])
 	return true
 
 

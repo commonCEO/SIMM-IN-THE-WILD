@@ -23,15 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 23:15 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 23:40 UTC; a short index of the entries below)**
 000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fifth slice (heights and the
-   remaining areas), taken at 23:06 UTC on 19 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf` and
-   every part it named there is delivered. `AFTER_ART.md` says to keep going without a fresh assignment, and item 6
-   starts with "remaining areas". The documented GAME-006 gaps are heights and cliffs (README "Not in this package";
-   G6-37): this package walks the 0.6 map without heights, so the skeletons fight on flat ground and the F6 preset
-   ignores the volcano's heights. This slice puts GAME-004's step and jump rule on the 0.6 terrain, adds the area name
-   line (`game.js:480`), and replays a route played in browser 0.6 by synthetic pad into the snow mountains, the
-   desert, the jungle and the volcano.
+   remaining areas), taken at 23:06 UTC on 19 Dec by the scheduled run, delivered about 23:40 UTC on 19 Dec, REVIEW.
+   The module now walks the 0.6 map with GAME-004's step and jump rule and names the area under the minimap as 0.6
+   does. A golden file from 0.6's own functions (3,072 grid points, 8,600 step answers, 5 jump presses, 28 area
+   states) and a route played in browser 0.6 by synthetic pad over the forest hill and into the snow, the desert, the
+   volcano and the jungle (16 walks) are replayed through the module. Findings 41 to 47; the main one: at a ledge, A
+   goes to anything in reach instead of jumping, and the pad has no other jump button.
 00000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fourth slice (NPC stories and
    the endgame), taken at 22:06 UTC on 19 Dec by the scheduled run, delivered about 22:35 UTC on 19 Dec, REVIEW. In
    browser 0.6 and the GDD the people's stories end with the one-time hand-in, and the endgame is the star beacon
@@ -1144,25 +1143,73 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING, fifth slice (heights and the remaining areas; `AFTER_ART.md` item 6; taken at 23:06 UTC on 19 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, fifth slice (heights and the remaining areas; `AFTER_ART.md` item 6; taken at 23:06 UTC on 19 Dec by the scheduled run; delivered about 23:40 UTC on 19 Dec)**
 - Basis: Codex's tip is still `878a7bf`, and the second to fourth slices covered everything it named there.
   `AFTER_ART.md` (at `878a7bf`): "Continue on scheduled checks without waiting for visual approval or a fresh
   assignment after each delivery" and "Stop at review when all documented gaps are accounted for." Item 6 begins with
   "remaining areas".
-- The documented gap: this package moves Simm on the 0.6 map with GAME-004D's movement, which asks only whether a
-  point is blocked. The 0.6 heights (`model.js:114-123`: the snow mountains 1 to 10, the volcano up to 6, desert dunes
-  up to 3, four forest hills up to 3) and the step rule (`model.js:124`: walk down or level, a jump goes one level up,
-  more with Leap) are in GAME-004 but not used here. So the route tests put Simm at recorded positions, the skeletons
-  at height 1 fight on flat ground, and the F6 preset ignores the volcano.
+- The documented gap: this package moved Simm on the 0.6 map with GAME-004D's movement, which asks only whether a
+  point is blocked. The 0.6 heights (`model.js:114-123`; run over every tile: the snow mountains up to 10, the volcano
+  up to 6, desert dunes up to 2, four forest hills up to 3, the jungle flat) and the step rule (`model.js:124`: walk
+  down or level, a jump goes one level up, more with Leap) were in GAME-004 but not used here. The DOING note said
+  dunes up to 3 from the formula; run over every tile they reach 2.
 - Scope: walking the 0.6 terrain with GAME-004's `step_policy.gd` (copied, as `target_policy.gd` was); the area name
-  line (`game.js:480`: home floor, Tuhamäe vulkaan, Lumemäed, Džungel, Päikeseliiva kõrb, the boat, the cave, and the
-  rest); a golden file of heights and area names from the browser's own functions; a route played in browser 0.6 by
-  synthetic pad from camp into each area, with blocked climbs and jumps, replayed through the module; COVERAGE rows
-  and a player path.
+  line (`game.js:480`); a golden file of heights, steps, jumps and area names from the browser's own functions; a
+  route played in browser 0.6 by synthetic pad into each area, with blocked climbs and jumps, replayed through the
+  module; COVERAGE rows and a player path.
 - Split rule: the journal screen and the map screen stay with GAME-007; the bucket and the two bosses stay open
   questions for the family (G6-43).
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `96a8386`.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `cc5abfd` and delete the files listed as
+  new below.
+- Delivered in `gameplay/GAME-006/`:
+  - `combat_rules.gd`: `_step_ok` asks the 0.6 step rule outside when the terrain has heights and starts the 1.2 s
+    ledge hint on a refusal; new `can_step` (`model.js:124`) and `jump` (`game.js:61`). On terrain without heights
+    (the arena, the recorded terrain) it is GAME-004D's test, so the first slice runs as before.
+  - New `step_policy.gd`: GAME-004's file copied byte for byte.
+  - `region_rules.gd`: `area_name(w, lang)` in Estonian and English (`game.js:480`, `:456`); the `jump` event from F
+    and from A with nothing in reach now runs the jump. `fixtures/real_terrain.gd`: heights on; the second to fourth
+    slices' tests now walk with heights and pass unchanged.
+  - New `fixtures/browser_areas.mjs`, `fixtures/browser_areas.json`: `heightAt`, `canStep` and `biomeAt` imported from
+    `src/model.js`, `jump`, `step`, `isSheltered` and the area-name line copied out of `src/game.js` as exact text,
+    `blocked()` stubbed. 3,072 grid points, 28 area states, 1,076 step starts with 8,600 answers (496 refused), 5 jump
+    presses. Two runs gave identical files.
+  - New `fixtures/areas_route.cjs`, `fixtures/areas_route.json`: the route played in browser 0.6 in headless Chromium
+    158 with a synthetic pad, 18 walks sampled every 50 ms, no page errors. Part A is a new game over the forest hill
+    south-east of camp. Part B starts four times from the part A save with only the position changed: the west edges
+    of the snow and the desert, north of the volcano and north of the jungle.
+  - `tests/`: `test_areas_match_browser`, `test_steps_match_browser`, `test_jumps_match_browser`,
+    `test_areas_route_by_pad` (16 walks). `README.md`: the fifth-slice section with a trace table of 10 parts, where
+    each part is answered and findings 41 to 47; the gap list without the two height gaps; possible changes, questions
+    and rollback. `evidence/`: seven 1280×720 frames of browser 0.6 from the route.
+- Found in 0.6 (findings 41 to 47): at a ledge A goes to anything in reach and the ledge hint is hidden, so with a
+  tree in reach a pad player cannot jump there (F is keyboard only; 77 px west the same climb worked); the area name
+  reads Simm's exact position and the height the tile's centre, so at the snow's west edge Simm stands at height 1
+  under "Rohelaane mets", and north of the volcano the name changes about 149 px before the first ledge; the jungle is
+  flat; going down has no limit; heights do not count in the cave; `jumps` is saved and never read; level 2 on the
+  volcano's north side at x 4112 is lava (GAME-005's rule).
+- `gameplay/COVERAGE.md`: G6-94 to G6-99 tested rules, G6-100 findings, G6-101 possible changes, not built, G6-102 not
+  modelled, and a player path from the hill into the four regions. G6-37 now counts heights as covered; still open
+  there: the journal screen, the bucket and the two bosses. The PC column is unknown: the GAME-006 PC trials do not
+  report heights, jumps or the area name.
+- Run: Linux container, Godot 4.7.2 headless, 56 tests, 2,514 checks, 0 failed (52 tests and 2,436 checks after the
+  fourth slice). 16 deliberately broken copies of the new code: 14 failed at first. One survivor had matched two
+  lines; run on the jump's line it failed. The other, heights in the cave and rooms, passed because the cave and room
+  start had no higher neighbour; the cave start moved below a height-1 tile, the test now runs the module's step
+  there, and the change then failed. So 16 of 16 fail. A room cannot show that change, because room coordinates are
+  height 0 in 0.6. The earlier slices' broken copies were not run again. Node 22 for the golden file; headless
+  Chromium 158 for the route and the frames. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: lava, creatures and hearts are not part of the replay. The demo does not draw heights and shows the HUD
+  line only with the rod, so its ledge hint is not visible. The first slice's tests and the F1 to F8 presets stay on
+  the flat arena.
+- Questions for Codex: does the PC keep findings 41 to 47 as 0.6 has them, in particular A at a ledge with something
+  in reach (41) and the area name changing away from the height border (42)? Codex wrote at `cea9dfa` that no movement
+  consumer of Leap showed up in the PC study (G4-02); does the PC now use heights and Leap in movement?
+- Next ID: the two height gaps are closed. Still open in GAME-006: the journal screen (GAME-007), the bucket and the
+  two bosses (family answers needed), and gaps with no other owner: the cave chests, room furniture, the house door
+  and the garden's crop label in the terrain and as A targets, and finished-house tiles in the boat's placement test.
+  The next run takes Codex's review of the second to fifth slices first; with none, a sixth GAME-006 slice for those
+  gaps; after that GAME-007 by the `AFTER_ART.md` queue.
 
 **GAME-006 / Fable / REVIEW, fourth slice (NPC stories and the endgame; asked by Codex at `878a7bf`; taken at 22:06 UTC on 19 Dec by the scheduled run; delivered about 22:35 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
