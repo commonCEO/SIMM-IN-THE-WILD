@@ -7,6 +7,7 @@ const Combat := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
 const Worlds := preload("res://fixtures/worlds.gd")
 const DemoScene := preload("res://demo/region_demo.tscn")
+const RecordedTerrain := preload("res://fixtures/recorded_terrain.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -16,6 +17,9 @@ const TESTS := [
 	"test_hand_ins_match_browser",
 	"test_whale_matches_browser",
 	"test_rainbow_matches_browser",
+	"test_rainbow_placement_matches_browser",
+	"test_rainbow_route_by_pad",
+	"test_rainbow_expires_and_day_gates",
 	"test_karjon_loop_by_pad",
 	"test_dialog_close_focus_and_bronkings",
 	"test_failed_attempt_keeps_damage",
@@ -27,8 +31,11 @@ const TESTS := [
 	"test_whale_escape_close_and_repeat",
 	"test_whale_keyboard_without_pad",
 	"test_whale_full_bag_pearl_at_sea",
+	"test_leave_boat",
+	"test_pearl_kept_in_boat_opt_in",
 	"test_family_placeholders_off_by_default",
 	"test_family_boss_opt_in",
+	"test_family_switch_twice_off_reload_and_win",
 	"test_direct_edges",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
@@ -187,6 +194,27 @@ func drops_of(w: Dictionary, id: String) -> Array:
 		if d.id == id:
 			out.append(d)
 	return out
+
+
+func xp_total(st: Dictionary) -> float:
+	return st.xp + (st.level - 1) * 35
+
+
+## A opens the whale game, A starts it, RT follows the gold band until caught.
+func catch_whale(w: Dictionary) -> bool:
+	press(w, 0)
+	press(w, 0)
+	var n := 0
+	while w.whale_game != null and w.whale_game.status == "playing" and n < 3000:
+		var g: Dictionary = w.whale_game
+		step(w, 1, pad([7]) if g.marker < g.target else pad())
+		n += 1
+	return w.whale_game != null and w.whale_game.status == "caught"
+
+
+func saved_state(w: Dictionary) -> Dictionary:
+	var d = JSON.parse_string(str(w.stored))
+	return d.state if d is Dictionary else {}
 
 
 func toasts(w: Dictionary) -> Array:
@@ -377,6 +405,126 @@ func test_rainbow_matches_browser() -> bool:
 
 
 # ---------------------------------------------------------------- the encounter (isolated)
+
+## model.js:224-229 replayed on the browser's own terrain answers.
+func test_rainbow_placement_matches_browser() -> bool:
+	var g := _load("res://fixtures/browser_rainbow.json")
+	var cases: Array = g.get("cases", [])
+	check(cases.size() == 27, "27 recorded cases")
+	check(int(g.get("world", {}).get("seaX", 0)) == Region.SEA_X_TILES and int(g.world.height) == Region.WORLD_H_TILES, "WORLD.seaX and WORLD.height")
+	check(str(g.get("source_sha256", {}).get("src/model.js", "")).begins_with("65bcd567") and str(g.source_sha256["src/game.js"]).begins_with("99a1b7ae"), "recorded from the 0.6 sources")
+	var placed := 0
+	for c in cases:
+		var w := Worlds.make_world({"player": [c.player.x, c.player.y], "animals": "none", "day": int(c.day), "time": float(c.time)})
+		var terrain := RecordedTerrain.new(c)
+		w.terrain = terrain
+		var st: Dictionary = w.state
+		st.worldAge = float(c.worldAge)
+		st.rainbowCheckedDay = int(c.checkedDay)
+		st.inCave = c.get("inCave", false)
+		st.interior = c.get("interior", null)
+		st.rainbow = c.rainbow.duplicate(true) if c.get("rainbow", null) != null else null
+		check(Region.rainbow_eligible(int(c.day)) == c.eligible, "%s: eligible" % c.name)
+		if c.candidates.size() > 0:
+			var mine := Region.rainbow_candidates(st)
+			var same := true
+			for k in 24:
+				same = same and mine[k].x == float(c.candidates[k].x) and mine[k].y == float(c.candidates[k].y)
+			check(same, "%s: the 24 candidate points" % c.name)
+		var ret := Region.tick_rainbow(w)
+		check(ret == c.returned, "%s: returned %s" % [c.name, c.returned])
+		check(int(st.rainbowCheckedDay) == int(c.after.checkedDay), "%s: checked day %d" % [c.name, int(c.after.checkedDay)])
+		var want = c.after.rainbow
+		var got = st.get("rainbow", null)
+		if want == null:
+			check(got == null, "%s: no rainbow" % c.name)
+		else:
+			check(got != null and got.x == float(want.x) and got.y == float(want.y) and near(got.until, want.until) and got.claimed == want.claimed and int(got.day) == int(want.day),
+				"%s: rainbow at (%s, %s)" % [c.name, want.x, want.y])
+			if ret:
+				placed += 1
+		check(terrain.misses.is_empty(), "%s: every point asked was a recorded point %s" % [c.name, str(terrain.misses)])
+	check(placed == 17, "17 cases place a rainbow (%d)" % placed)
+	return true
+
+
+## The route on the arena by pad: the check at 90 s, the rainbow about 320 px
+## away, the walk, the target and A. Camp day 10 gives the browser's own point
+## because the first candidate is open ground in both.
+func test_rainbow_route_by_pad() -> bool:
+	var g := _load("res://fixtures/browser_rainbow.json")
+	var w := world(5)
+	var st: Dictionary = w.state
+	var frames := 0
+	while st.get("rainbow", null) == null and frames < 60 * 4:
+		step(w, 1, pad())
+		frames += 1
+	var r = st.get("rainbow", null)
+	check(r != null and st.time >= 90 and st.rainbowCheckedDay == 10, "it appears at the first world second after 90 s (%d frames)" % frames)
+	check(toasts(w).has(Region.MSG_RAINBOW_APPEARS) and saved_state(w).get("rainbow", null) != null, "announced and saved")
+	var browser: Dictionary = g.cases[0].after.rainbow
+	check(r != null and r.x == float(browser.x) and r.y == float(browser.y), "at the browser's camp day 10 point (%s, %s)" % [browser.x, browser.y])
+	var d0 := dist(w, r.x, r.y)
+	check(d0 > 300 and d0 < 340 and Region.get_target(w).get("kind", "") != "rainbow", "about 320 px away (%.1f) and not yet a target" % d0)
+	var t0: float = st.worldAge
+	check(walk_to(w, r.x, r.y, 40.0, 60 * 20), "walked to it by stick")
+	var walked: float = st.worldAge - t0
+	check(walked < Region.RAINBOW_LIFE, "in %.1f s of its 120 s" % walked)
+	var t := Region.get_target(w)
+	check(t.get("kind", "") == "rainbow" and t.get("label", "") == Region.MSG_RAINBOW_LABEL, "A now points at the rainbow with the 0.6 label")
+	settle(w)
+	w.log.clear()
+	var xp0 := xp_total(st)
+	var gold0: int = st.inventory.gold
+	press(w, 0)
+	check(st.inventory.gold == gold0 + 3 and near(xp_total(st) - xp0, 25) and st.rainbow.claimed, "A: 3 gold and 25 XP")
+	check(toasts(w).has(Region.MSG_RAINBOW) and saved_state(w).rainbow.claimed, "toast and save")
+	settle(w)
+	press(w, 0)
+	check(st.inventory.gold == gold0 + 3, "A again pays nothing")
+	step(w, 60 * 3, pad())
+	check(st.rainbow != null and st.rainbow.claimed and int(st.rainbowCheckedDay) == 10, "no second rainbow that day")
+	return true
+
+
+func test_rainbow_expires_and_day_gates() -> bool:
+	var w := world(5)
+	var st: Dictionary = w.state
+	step(w, 60 * 2, pad())
+	var r = st.get("rainbow", null)
+	check(r != null, "the rainbow appeared")
+	var until: float = r.until
+	while st.worldAge < until - 0.5:
+		step(w, 30, pad())
+	check(st.rainbow != null and Region.claim_rainbow(st) == false, "still there just before it ends, out of reach from camp")
+	step(w, 60 * 2, pad())
+	check(st.get("rainbow", null) == null, "cleared at the first world second after 120 s")
+	# A cave or a house at the check spends the day (model.js:226 sets the day before the indoor test).
+	var w2 := world(5)
+	var st2: Dictionary = w2.state
+	st2.inCave = true
+	st2.time = 90.0
+	check(Region.tick_rainbow(w2) == false and int(st2.rainbowCheckedDay) == 10, "in a cave at 90 s: no rainbow, day 10 checked")
+	st2.inCave = false
+	check(Region.tick_rainbow(w2) == false and st2.get("rainbow", null) == null, "back outside the same day: still none")
+	st2.day = 11
+	check(Region.tick_rainbow(w2) == false and int(st2.rainbowCheckedDay) == 11, "day 11 is checked and not eligible")
+	st2.day = 23
+	check(Region.tick_rainbow(w2) == true and st2.rainbow.day == 23, "day 23 at 90 s: a rainbow")
+	# The check runs on world seconds (game.js:506), not every frame.
+	var w3 := Worlds.make_world({"player": [992, 992], "tool": "axe", "day": 10, "time": 89.5})
+	w3.test_now = 0.0
+	step(w3, 45, pad())
+	check(w3.state.time >= 90 and w3.state.get("rainbow", null) == null, "at 90.25 s, before the next world second: none yet")
+	step(w3, 16, pad())
+	check(w3.state.get("rainbow", null) != null, "at the world second: there")
+	# Finding 14: from the boat A never reaches a rainbow (game.js:362 returns first).
+	var w4 := Worlds.make_world({"player": [5260, 2600], "tool": "hand", "boat": true, "animals": "none"})
+	var st4: Dictionary = w4.state
+	st4.rainbow = {"day": 10, "x": 5230.0, "y": 2600.0, "until": st4.worldAge + 100, "claimed": false}
+	check(Region.get_target(w4).kind == "boatExit" and Region.claim_rainbow(st4) == true, "a rainbow on land 30 px from the boat: the target is the way out, though claimRainbow itself would pay")
+	return true
+
 
 func test_karjon_loop_by_pad() -> bool:
 	var w := world(0)
@@ -681,16 +829,114 @@ func test_whale_full_bag_pearl_at_sea() -> bool:
 	check(pearls.size() == 1 and pearls[0].x >= 164 * 32, "the pearl lies on the sea where the boat is")
 	check(not toasts(w).has(Region.MSG_WHALE_THANKS) and toasts(w).size() == 1, "only the full-bag toast")
 	check(Region.get_target(w).kind == "whale", "in the boat the drop is never a target (game.js:362 returns first)")
+	check(int(st.get("pearlsInBoat", 0)) == 0, "with the opt-in switch off nothing waits in the boat")
+	check(walk_to(w, 5262, 2048, 4, 3000) and Region.get_target(w).kind == "boatExit", "paddled to the coast")
+	settle(w)
+	press(w, 0)
+	check(st.boatId == null and st.player.x < 164 * 32, "A steps ashore")
+	pearls = drops_of(w, "pearl")
+	check(pearls.size() == 1 and pearls[0].x >= 164 * 32 and st.inventory.pearl == 0, "0.6 baseline kept: the pearl stays on the sea, none comes ashore")
+	return true
+
+
+## game.js:636. Rings of 24 to 90 px, 16 directions each; the first dry point
+## open on foot at height 0. Expected points worked out by hand from that rule.
+func test_leave_boat() -> bool:
+	var w := Worlds.make_world({"player": [5600, 2400], "tool": "hand", "boat": true, "animals": "none"})
+	w.test_now = 0.0
+	var st: Dictionary = w.state
+	check(Region.get_target(w).kind == "boatExit", "435 px from the whale the target is the way out")
+	w.log.clear()
+	press(w, 0)
+	check(st.boatId != null and st.player.x == 5600 and toasts(w).has(Region.MSG_SHORE_TOO_FAR), "352 px from the coast: the shore message and Simm stays in the boat")
+	st.player.x = 5260.0
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	var ex := 5260.0 + cos(6 * PI / 8) * 24
+	var ey := 2400.0 + sin(6 * PI / 8) * 24
+	check(st.boatId == null, "12 px from the coast A steps out")
+	check(near(st.player.x, ex, 1e-6) and near(st.player.y, ey, 1e-6), "onto the first dry point: ring 24 px, direction 6 of 16 (%s, %s)" % [st.player.x, st.player.y])
+	var boat: Dictionary = st.buildings[0]
+	check(boat.x == 164 and boat.y == 75, "the boat stays on the tile Simm paddled to (164, 75)")
+	check(saved_state(w).get("boatId", "x") == null, "the game saved with Simm ashore")
+	check(Region.get_target(w).get("kind", "") != "boatExit", "on land the way out is no longer a target")
+	# 2 px from the coast the 24 px ring finds land one direction earlier.
+	var w2 := Worlds.make_world({"player": [5250, 2400], "tool": "hand", "boat": true, "animals": "none"})
+	w2.test_now = 0.0
+	press(w2, 0)
+	check(w2.state.boatId == null and near(w2.state.player.x, 5250.0 + cos(5 * PI / 8) * 24, 1e-6) and near(w2.state.player.y, 2400.0 + sin(5 * PI / 8) * 24, 1e-6),
+		"2 px from the coast: ring 24 px, direction 5 of 16")
+	return true
+
+
+## PROPOSED, opt-in (Codex fdbc512): a full bag at the release keeps the pearl
+## in the boat; ashore it goes to the bag or to Simm's feet. One pearl and one
+## set of 20 XP per release, through a reload.
+func test_pearl_kept_in_boat_opt_in() -> bool:
+	var w := world(6)
+	var st: Dictionary = w.state
+	check(w.region.pearl_recovery and Combat.used_slots(st) == 20, "F8 preset: switch on, all 20 slots used")
+	check(catch_whale(w), "the whale is caught")
+	w.log.clear()
+	var xp0 := xp_total(st)
+	press(w, 0)
+	check(st.whalesReleased == 1 and near(xp_total(st) - xp0, 20), "released once: 20 XP, as in 0.6")
+	check(st.inventory.pearl == 0 and drops_of(w, "pearl").is_empty(), "no pearl in the bag and none on the sea")
+	check(int(st.pearlsInBoat) == 1 and toasts(w).has(Region.MSG_PEARL_IN_BOAT) and not toasts(w).has(Region.MSG_WHALE_THANKS), "it waits in the boat")
+	check(int(saved_state(w).get("pearlsInBoat", 0)) == 1, "the release saved it")
+	Region.reload_world(w)
+	st = w.state
+	check(int(st.pearlsInBoat) == 1 and near(xp_total(st) - xp0, 20) and st.boatId != null and w.region.pearl_recovery, "after a reload: still one pearl waiting, XP unchanged, switch still on")
+	check(walk_to(w, 5262, 2048, 4, 3000) and Region.get_target(w).kind == "boatExit", "paddled west to the coast")
+	settle(w)
+	w.log.clear()
+	press(w, 0)
+	var pearls := drops_of(w, "pearl")
+	check(st.boatId == null and st.player.x < 164 * 32, "ashore")
+	check(int(st.pearlsInBoat) == 0 and pearls.size() == 1 and pearls[0].amount == 1 and pearls[0].x < 164 * 32, "the pearl lies at Simm's feet on land (the bag is still full)")
+	check(near(xp_total(st) - xp0, 20), "no XP for coming ashore")
+	var ashore := saved_state(w)
+	check(int(ashore.get("pearlsInBoat", -1)) == 0 and ashore.drops.any(func(d): return d.id == "pearl"), "the save written ashore has the pearl on the ground and none in the boat")
+	settle(w)
+	w.log.clear()
+	press(w, 0)
+	check(drops_of(w, "pearl").size() == 1 and toasts(w).has(Region.MSG_BAG_IS_FULL), "A with a full bag: the 0.6 full-bag message, the pearl stays")
+	st.inventory.stone = 0   # test shortcut for making room: one stack gone
+	settle(w)
+	press(w, 0)
+	check(st.inventory.pearl == 1 and drops_of(w, "pearl").is_empty(), "with a free slot A picks it up")
+	check(st.whalesReleased == 1 and near(xp_total(st) - xp0, 20) and int(st.pearlsInBoat) == 0, "one release, one pearl, 20 XP in total")
+	Region.reload_world(w)
+	st = w.state
+	check(st.inventory.pearl == 1 and drops_of(w, "pearl").is_empty() and int(st.get("pearlsInBoat", 0)) == 0, "a reload brings back no second pearl")
+	# With room in the bag the switch changes nothing.
+	var w2 := Worlds.make_world({"player": [5648, 2048], "tool": "hand", "boat": true, "pearl_recovery": true, "animals": "none"})
+	w2.test_now = 0.0
+	check(catch_whale(w2), "a second world with room in the bag")
+	w2.log.clear()
+	press(w2, 0)
+	check(w2.state.inventory.pearl == 1 and int(w2.state.get("pearlsInBoat", 0)) == 0 and toasts(w2).has(Region.MSG_WHALE_THANKS), "with room the pearl goes to the bag with the thanks toast, as in 0.6")
+	# A pearl waiting while the switch is turned off stays in the boat.
+	var w3 := world(6)
+	check(catch_whale(w3), "a third world, full bag")
+	press(w3, 0)
+	Region.set_pearl_recovery(w3, false)
+	check(walk_to(w3, 5262, 2048, 4, 3000), "paddled to the coast with the switch off")
+	settle(w3)
+	press(w3, 0)
+	check(w3.state.boatId == null and int(w3.state.pearlsInBoat) == 1 and drops_of(w3, "pearl").is_empty(), "switch off: the pearl keeps waiting in the boat and nothing comes ashore")
 	return true
 
 
 # ---------------------------------------------------------------- family placeholders
 
 func test_family_placeholders_off_by_default() -> bool:
-	for i in 4:
+	for i in [0, 1, 2, 3, 5, 6]:
 		var w := world(i)
 		check(not w.region.family_opt_in and w.region.penguin == null, "preset %d: opt-in off, no penguin" % (i + 1))
 		check(Region.boss_entity(w) == null, "preset %d: no boss stand-in" % (i + 1))
+		check(w.region.pearl_recovery == (i == 6), "preset %d: pearl switch only on the F8 preset" % (i + 1))
 	var w2 := Worlds.make_world({"player": [992, 992]})
 	check(not w2.region.family_opt_in and Region.boss_entity(w2) == null, "a setup without opt_in has none")
 	return true
@@ -729,6 +975,79 @@ func test_family_boss_opt_in() -> bool:
 	Combat.save(w)
 	Region.reload_world(w)
 	check(Region.boss_entity(w) == null and w.state.familyBossDefeated and w.state.inventory.crystal == 2, "after a reload it stays beaten and paid once")
+	return true
+
+
+## Codex fdbc512: enable twice, disable, reload and a prior victory.
+func test_family_switch_twice_off_reload_and_win() -> bool:
+	var w := Worlds.make_world({"player": [4240, 3480], "tool": "axe", "animals": "none"})
+	w.test_now = 0.0
+	var st: Dictionary = w.state
+	Region.apply_family_placeholders(w, true)
+	Region.apply_family_placeholders(w, true)
+	check(Region.boss_count(w) == 1 and w.region.penguin != null, "on twice: one stand-in, one penguin")
+	var b = Region.boss_entity(w)
+	b.hp = 5
+	b.x += 40.0
+	Region.apply_family_placeholders(w, true)
+	check(Region.boss_entity(w) == b and b.hp == 5 and Region.boss_count(w) == 1, "on again mid-fight: the same stand-in keeps its health and place")
+	Region.apply_family_placeholders(w, false)
+	check(Region.boss_count(w) == 0 and w.region.penguin == null and not w.region.family_opt_in, "off: no stand-in and no penguin")
+	Region.apply_family_placeholders(w, false)
+	check(Region.boss_count(w) == 0, "off twice: still none")
+	Region.apply_family_placeholders(w, true)
+	var waiting: Dictionary = Region.boss_entity(w)
+	w.animals.erase(waiting)
+	st.wildlifeReturns.append({"at": st.worldAge + 720, "animal": waiting})
+	Region.apply_family_placeholders(w, true)
+	check(Region.boss_count(w) == 0, "on while a stand-in waits to return: no second one")
+	Region.apply_family_placeholders(w, false)
+	check(not st.wildlifeReturns.any(func(r): return r.animal.get("placeholder", "") == "boss"), "off also clears a stand-in waiting to return")
+	# Saves and reloads.
+	Region.apply_family_placeholders(w, true)
+	Combat.save(w)
+	Region.apply_family_placeholders(w, false)
+	Region.reload_world(w)
+	check(Region.boss_count(w) == 0 and w.region.penguin == null, "a save made with the switch on, loaded with it off: none")
+	Combat.save(w)
+	Region.apply_family_placeholders(w, true)
+	Region.reload_world(w)
+	check(Region.boss_count(w) == 1 and Region.boss_entity(w).hp == 12, "a save made with it off, loaded with it on: one at full health")
+	Region.boss_entity(w).hp = 7
+	Combat.save(w)
+	Region.reload_world(w)
+	check(Region.boss_count(w) == 1 and Region.boss_entity(w).hp == 7, "saved and loaded with it on: one, its damage kept as 0.6 keeps a hostile's")
+	var extra: Dictionary = Region.boss_entity(w).duplicate(true)
+	w.animals.append(extra)
+	Combat.save(w)
+	Region.reload_world(w)
+	check(Region.boss_count(w) == 1, "a save holding two stand-ins loads as one")
+	# A win, then the switch and reloads.
+	st = w.state
+	var crystals0: int = st.inventory.crystal
+	Region.boss_entity(w).hp = 12
+	Combat.save(w)
+	var before_win: String = w.stored
+	b = Region.boss_entity(w)
+	b.hp = 1
+	st.player.x = b.x - 30
+	st.player.y = b.y
+	check(fight(w, b, 6000), "the stand-in is beaten")
+	check(st.familyBossDefeated and st.inventory.crystal == crystals0 + 2, "PROPOSED reward paid: two crystals")
+	for state in [true, false, true]:
+		Region.apply_family_placeholders(w, state)
+	Region.reload_world(w)
+	st = w.state
+	check(Region.boss_count(w) == 0 and st.inventory.crystal == crystals0 + 2 and st.familyBossDefeated, "after the win: on, off, on and a reload bring no stand-in and no second reward")
+	w.stored = before_win
+	Region.reload_world(w)
+	st = w.state
+	check(Region.boss_count(w) == 1 and not st.get("familyBossDefeated", false) and st.inventory.crystal == crystals0, "loading a save from before the win: the stand-in is back and the reward is gone with that save")
+	b = Region.boss_entity(w)
+	b.hp = 1
+	st.player.x = b.x - 30
+	st.player.y = b.y
+	check(fight(w, b, 6000) and st.inventory.crystal == crystals0 + 2, "winning again pays once in that timeline: two crystals, never four")
 	return true
 
 
@@ -929,5 +1248,14 @@ func test_scene_presets_and_checkpoint() -> bool:
 	tap_key(s, KEY_F9)
 	check(s.w.state.npcQuests.get("karjon", false) and s.w.state.inventory.bone == 1 and s.w.state.inventory.frostShard == 2, "F9 reloads the save the hand-in wrote itself (game.js:605 calls save()): still done, paid once")
 	check(s.toast_english(Region.MSG_WHALE_ESCAPED) != "" and s.toast_english(Combat.MSG_BAG_FULL % "Merep\u00e4rl") != "", "English lines for the toasts")
+	check(s.toast_english(Region.MSG_RAINBOW_APPEARS) != "" and s.toast_english(Region.MSG_PEARL_IN_BOAT) != "" and s.toast_english(Region.MSG_SHORE_TOO_FAR) != "", "English lines for the new toasts")
+	tap_key(s, KEY_F7)
+	check(s.preset == 5 and s.w.state.day == 10 and not s.status().opt_in and not s.w.region.pearl_recovery, "F7 loads the rainbow day, no opt-in")
+	tap_key(s, KEY_F8)
+	check(s.preset == 6 and s.w.region.pearl_recovery and s.w.state.boatId != null and not s.status().opt_in, "F8 loads the opt-in pearl preset")
+	tap_key(s, KEY_F10)
+	check(s.status().opt_in and Region.boss_count(s.w) == 1, "F10 switches the family placeholders on in the running world")
+	tap_key(s, KEY_F10)
+	check(not s.status().opt_in and Region.boss_count(s.w) == 0 and s.w.region.penguin == null, "F10 again switches them off")
 	s.queue_free()
 	return true

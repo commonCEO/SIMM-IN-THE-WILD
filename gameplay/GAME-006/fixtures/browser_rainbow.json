@@ -1,0 +1,5316 @@
+{
+	"recorder": "gameplay/GAME-006/fixtures/browser_rainbow.mjs",
+	"source_sha256": {
+		"src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+		"src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad"
+	},
+	"anchors": {
+		"tick_rainbow": 224,
+		"candidate_formula": 227,
+		"candidate_tests": 228,
+		"rainbow_record": 229,
+		"world_tick": 506,
+		"target": 372,
+		"draw": 793
+	},
+	"world": {
+		"seaX": 164,
+		"height": 144,
+		"width": 192
+	},
+	"cases": [
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 10",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1104,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1168,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 720,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1296,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 880,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 912,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1296,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 688,
+					"y": 1072,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1200,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1040,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 752,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1328,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 784,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1008,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 688,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 944,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 848,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 1328,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1104,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 720,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 10,
+					"x": 1104,
+					"y": 688,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 23",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 23,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 720,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1104,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1136,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 720,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1328,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 848,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 944,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1264,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 688,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1200,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1040,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 784,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1328,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1040,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 688,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1296,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 912,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 880,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1296,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 720,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1168,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1104,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 23,
+					"x": 720,
+					"y": 1168,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 23
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 34",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 34,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 688,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1232,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1008,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 816,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1328,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1072,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1168,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 688,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1296,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 880,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 912,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1296,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 688,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1168,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1072,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 752,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1328,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 784,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 1008,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1232,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 688,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 944,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 34,
+					"x": 688,
+					"y": 1008,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 34
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 36",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 36,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1296,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1104,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 720,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 1328,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 816,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 944,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1264,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 688,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1232,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1008,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 784,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1328,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1072,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1168,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 688,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 1296,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 880,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 880,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1296,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 688,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1168,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 36,
+					"x": 1296,
+					"y": 1104,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 36
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 60",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 60,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1008,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1232,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 688,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 944,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 848,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1328,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1136,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 10,
+					"x": 720,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1328,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 848,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 944,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1264,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 688,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1232,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1008,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 784,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 1328,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1072,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 23,
+					"x": 688,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 60,
+					"x": 1008,
+					"y": 688,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 60
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 73",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 73,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 784,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1040,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 688,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1264,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 912,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 848,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1296,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1104,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 720,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1328,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 816,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 976,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1264,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 688,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1232,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 976,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 816,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1328,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1072,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1168,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 73,
+					"x": 784,
+					"y": 1232,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 73
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 86",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 86,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1328,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1072,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1168,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 688,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 1296,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 912,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 880,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1296,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 688,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1168,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1072,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 752,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1328,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 816,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1008,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1232,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 688,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 976,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 816,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1328,
+					"y": 1072,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 720,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1104,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 86,
+					"x": 1328,
+					"y": 1040,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 86
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 97",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 97,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1296,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 688,
+					"y": 1072,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1200,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1040,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 752,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 1328,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 784,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1040,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 688,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 944,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 848,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1328,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1104,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 720,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 1328,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 848,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 944,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1264,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 688,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1232,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 97,
+					"x": 688,
+					"y": 1072,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 97
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "snow near the skeletons, day 10",
+			"player": {
+				"x": 1584,
+				"y": 432
+			},
+			"day": 10,
+			"buildings": [],
+			"player_height": 1,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1680,
+					"y": 144,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1744,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1296,
+					"y": 336,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1904,
+					"y": 336,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1456,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 5,
+					"x": 1520,
+					"y": 144,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1872,
+					"y": 624,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1296,
+					"y": 528,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 1776,
+					"y": 176,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1648,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1360,
+					"y": 240,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1904,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1360,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 1616,
+					"y": 144,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1808,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1296,
+					"y": 400,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 1872,
+					"y": 272,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1520,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 18,
+					"x": 1456,
+					"y": 176,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 1904,
+					"y": 560,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1296,
+					"y": 592,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 1712,
+					"y": 144,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1712,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1328,
+					"y": 304,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 10,
+					"x": 1680,
+					"y": 144,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "near the coast, day 23",
+			"player": {
+				"x": 5008,
+				"y": 2064
+			},
+			"day": 23,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 4752,
+					"y": 2224,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 5136,
+					"y": 1776,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 5136,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 4720,
+					"y": 1936,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 5328,
+					"y": 1968,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 5,
+					"x": 4880,
+					"y": 2352,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 4944,
+					"y": 1776,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 5296,
+					"y": 2256,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 4720,
+					"y": 2128,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 5232,
+					"y": 1840,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 10,
+					"x": 5040,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 4784,
+					"y": 1840,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 5328,
+					"y": 2096,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 4784,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 5072,
+					"y": 1776,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 5200,
+					"y": 2352,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 4720,
+					"y": 2000,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 5296,
+					"y": 1904,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 18,
+					"x": 4944,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 4880,
+					"y": 1776,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 5328,
+					"y": 2192,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 4720,
+					"y": 2192,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 5168,
+					"y": 1808,
+					"bounds": true,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 23,
+					"x": 5104,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 23,
+					"x": 4752,
+					"y": 2224,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 23
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "by the lake, day 34",
+			"player": {
+				"x": 3536,
+				"y": 2192
+			},
+			"day": 34,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 3248,
+					"y": 2224,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 3792,
+					"y": 1968,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 3536,
+					"y": 2512,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 3344,
+					"y": 1968,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 3856,
+					"y": 2256,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 3280,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 3632,
+					"y": 1904,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 3696,
+					"y": 2480,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 3248,
+					"y": 2096,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 3856,
+					"y": 2064,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 10,
+					"x": 3440,
+					"y": 2512,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 3440,
+					"y": 1904,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 12,
+					"x": 3824,
+					"y": 2352,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 3248,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 3728,
+					"y": 1936,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 3600,
+					"y": 2512,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 3312,
+					"y": 2000,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 3856,
+					"y": 2192,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 18,
+					"x": 3344,
+					"y": 2448,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 3568,
+					"y": 1904,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 20,
+					"x": 3760,
+					"y": 2448,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 3248,
+					"y": 2192,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 3792,
+					"y": 2000,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 23,
+					"x": 3504,
+					"y": 2512,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 34,
+					"x": 3344,
+					"y": 1968,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 34
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "volcano slope, day 36",
+			"player": {
+				"x": 4240,
+				"y": 3480
+			},
+			"day": 36,
+			"buildings": [],
+			"player_height": 6,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 4560,
+					"y": 3600,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 3952,
+					"y": 3632,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 4400,
+					"y": 3216,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 4368,
+					"y": 3792,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 4,
+					"x": 3984,
+					"y": 3344,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 5,
+					"x": 4560,
+					"y": 3408,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 4080,
+					"y": 3760,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 4208,
+					"y": 3184,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 4496,
+					"y": 3696,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 3952,
+					"y": 3504,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 10,
+					"x": 4464,
+					"y": 3280,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 4240,
+					"y": 3824,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 12,
+					"x": 4048,
+					"y": 3248,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 4560,
+					"y": 3536,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 14,
+					"x": 3984,
+					"y": 3696,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 4304,
+					"y": 3184,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 4432,
+					"y": 3760,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 3952,
+					"y": 3408,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 18,
+					"x": 4528,
+					"y": 3344,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 4144,
+					"y": 3792,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 20,
+					"x": 4144,
+					"y": 3184,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 4528,
+					"y": 3632,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 3952,
+					"y": 3600,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 23,
+					"x": 4432,
+					"y": 3216,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 36
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "world corner, day 60",
+			"player": {
+				"x": 96,
+				"y": 112
+			},
+			"day": 60,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 112,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 336,
+					"y": 368,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": -208,
+					"y": 80,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 368,
+					"y": -48,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 4,
+					"x": 48,
+					"y": 432,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 5,
+					"x": -48,
+					"y": -144,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 432,
+					"y": 208,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": -176,
+					"y": 272,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 240,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 240,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": -176,
+					"y": -16,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 432,
+					"y": 48,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 12,
+					"x": -48,
+					"y": 400,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 48,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 14,
+					"x": 368,
+					"y": 304,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": -208,
+					"y": 176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 336,
+					"y": -112,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 112,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": -112,
+					"y": -112,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 432,
+					"y": 144,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": -144,
+					"y": 336,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 176,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 304,
+					"y": 400,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": -208,
+					"y": 48,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 60,
+					"x": 336,
+					"y": 368,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 60
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "jungle, day 73",
+			"player": {
+				"x": 1392,
+				"y": 2576
+			},
+			"day": 73,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1168,
+					"y": 2800,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1424,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1616,
+					"y": 2832,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1104,
+					"y": 2544,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1680,
+					"y": 2416,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 1328,
+					"y": 2896,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1264,
+					"y": 2320,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1712,
+					"y": 2704,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1104,
+					"y": 2704,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1552,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1488,
+					"y": 2896,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1136,
+					"y": 2416,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1712,
+					"y": 2512,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1232,
+					"y": 2864,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1360,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1648,
+					"y": 2800,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1104,
+					"y": 2608,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1648,
+					"y": 2384,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 1392,
+					"y": 2896,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 1200,
+					"y": 2352,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1712,
+					"y": 2640,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1136,
+					"y": 2768,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1488,
+					"y": 2288,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1552,
+					"y": 2864,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 73,
+					"x": 1168,
+					"y": 2800,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 73
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "at sea in a boat, day 86",
+			"player": {
+				"x": 5776,
+				"y": 2064
+			},
+			"day": 86,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": true,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 6096,
+					"y": 2096,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 5552,
+					"y": 2288,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 5840,
+					"y": 1776,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 5968,
+					"y": 2352,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 4,
+					"x": 5488,
+					"y": 2000,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 5,
+					"x": 6064,
+					"y": 1936,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 5680,
+					"y": 2384,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 5680,
+					"y": 1776,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 6096,
+					"y": 2224,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 5488,
+					"y": 2192,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 10,
+					"x": 5936,
+					"y": 1808,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 5872,
+					"y": 2384,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 12,
+					"x": 5520,
+					"y": 1904,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 13,
+					"x": 6096,
+					"y": 2032,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 14,
+					"x": 5584,
+					"y": 2320,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 5776,
+					"y": 1776,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 6032,
+					"y": 2320,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 5488,
+					"y": 2064,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 18,
+					"x": 6032,
+					"y": 1872,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 5744,
+					"y": 2384,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 20,
+					"x": 5616,
+					"y": 1808,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 21,
+					"x": 6096,
+					"y": 2160,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 5520,
+					"y": 2256,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 23,
+					"x": 5872,
+					"y": 1776,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 86
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "east bound refuses a dry point, day 10",
+			"player": {
+				"x": 5040,
+				"y": 112
+			},
+			"day": 10,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 5136,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 5200,
+					"y": 400,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 4752,
+					"y": 16,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 5360,
+					"y": 16,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 4,
+					"x": 4912,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 4976,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 5328,
+					"y": 304,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 4752,
+					"y": 208,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 5232,
+					"y": -144,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 5104,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 4816,
+					"y": -80,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 5360,
+					"y": 112,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 12,
+					"x": 4816,
+					"y": 368,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 5072,
+					"y": -176,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 14,
+					"x": 5264,
+					"y": 368,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 4752,
+					"y": 80,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 5328,
+					"y": -48,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 4976,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 4912,
+					"y": -144,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 5360,
+					"y": 240,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 20,
+					"x": 4752,
+					"y": 272,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 5168,
+					"y": -176,
+					"bounds": false,
+					"water": true,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 5168,
+					"y": 432,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 4784,
+					"y": -16,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 10,
+					"x": 4912,
+					"y": 432,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "south bound refuses a dry point, day 23",
+			"player": {
+				"x": 336,
+				"y": 4368
+			},
+			"day": 23,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 80,
+					"y": 4528,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 464,
+					"y": 4080,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 464,
+					"y": 4688,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 48,
+					"y": 4240,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 4,
+					"x": 656,
+					"y": 4272,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 208,
+					"y": 4656,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 6,
+					"x": 272,
+					"y": 4080,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 624,
+					"y": 4560,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 48,
+					"y": 4432,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 9,
+					"x": 560,
+					"y": 4144,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 368,
+					"y": 4688,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 11,
+					"x": 112,
+					"y": 4144,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 656,
+					"y": 4400,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 112,
+					"y": 4592,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 14,
+					"x": 400,
+					"y": 4080,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 528,
+					"y": 4656,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 48,
+					"y": 4304,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 17,
+					"x": 624,
+					"y": 4208,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 272,
+					"y": 4688,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 19,
+					"x": 208,
+					"y": 4080,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 656,
+					"y": 4496,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 48,
+					"y": 4496,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 22,
+					"x": 496,
+					"y": 4112,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 432,
+					"y": 4688,
+					"bounds": false,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": false
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 23,
+					"x": 464,
+					"y": 4080,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 23
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "camp day 10 with a table on the first point",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"extraBuildings": [
+				{
+					"type": "table",
+					"x": 34,
+					"y": 21
+				}
+			],
+			"buildings": [
+				{
+					"type": "table",
+					"x": 34,
+					"y": 21
+				}
+			],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 1104,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": true,
+					"ok": false
+				},
+				{
+					"i": 1,
+					"x": 1168,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 2,
+					"x": 720,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 3,
+					"x": 1296,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 880,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 912,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 1296,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 7,
+					"x": 688,
+					"y": 1072,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 8,
+					"x": 1200,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1040,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 752,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 1328,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 784,
+					"y": 1232,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 1008,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 15,
+					"x": 688,
+					"y": 976,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 16,
+					"x": 1264,
+					"y": 816,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 944,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 848,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 1328,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 720,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 1136,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1104,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 720,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 10,
+					"x": 720,
+					"y": 912,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 89.9,
+			"name": "time 89.9",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 0
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 10,
+			"time": 90,
+			"name": "day already checked",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "in a cave at the check",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"inCave": true,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "inside a house at the check",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 10,
+			"interior": {
+				"id": "home",
+				"level": 0
+			},
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 10
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "day 11 is not eligible",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 11,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": false,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 11
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "day 1",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 1,
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": false,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 1
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 12,
+			"time": 50,
+			"name": "expired rainbow is cleared before the gates",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 12,
+			"rainbow": {
+				"day": 10,
+				"x": 1200,
+				"y": 1000,
+				"until": 500,
+				"claimed": false
+			},
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": false,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": null,
+				"checkedDay": 12
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 12,
+			"time": 50,
+			"name": "rainbow one second from expiry stays",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 12,
+			"rainbow": {
+				"day": 10,
+				"x": 1200,
+				"y": 1000,
+				"until": 501,
+				"claimed": false
+			},
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": false,
+			"candidates": [],
+			"returned": false,
+			"after": {
+				"rainbow": {
+					"day": 10,
+					"x": 1200,
+					"y": 1000,
+					"until": 501,
+					"claimed": false
+				},
+				"checkedDay": 12
+			}
+		},
+		{
+			"worldAge": 500,
+			"checkedDay": 0,
+			"time": 90,
+			"name": "a claimed rainbow is replaced on the next eligible day",
+			"player": {
+				"x": 992,
+				"y": 992
+			},
+			"day": 23,
+			"rainbow": {
+				"day": 10,
+				"x": 1200,
+				"y": 1000,
+				"until": 9999,
+				"claimed": true
+			},
+			"buildings": [],
+			"player_height": 0,
+			"player_water": false,
+			"eligible": true,
+			"candidates": [
+				{
+					"i": 0,
+					"x": 720,
+					"y": 1168,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 1,
+					"x": 1104,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 2,
+					"x": 1136,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 1,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 3,
+					"x": 720,
+					"y": 880,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 4,
+					"x": 1328,
+					"y": 912,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 5,
+					"x": 848,
+					"y": 1296,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 6,
+					"x": 944,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 7,
+					"x": 1264,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 3,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 8,
+					"x": 688,
+					"y": 1040,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 9,
+					"x": 1200,
+					"y": 752,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 10,
+					"x": 1040,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 11,
+					"x": 784,
+					"y": 784,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 12,
+					"x": 1328,
+					"y": 1008,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 13,
+					"x": 752,
+					"y": 1200,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 14,
+					"x": 1040,
+					"y": 688,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 15,
+					"x": 1200,
+					"y": 1264,
+					"bounds": true,
+					"water": false,
+					"height": 2,
+					"solid": false,
+					"ok": false
+				},
+				{
+					"i": 16,
+					"x": 688,
+					"y": 944,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 17,
+					"x": 1296,
+					"y": 848,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 18,
+					"x": 912,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 19,
+					"x": 880,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 20,
+					"x": 1296,
+					"y": 1136,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 21,
+					"x": 720,
+					"y": 1104,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 22,
+					"x": 1168,
+					"y": 720,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				},
+				{
+					"i": 23,
+					"x": 1104,
+					"y": 1328,
+					"bounds": true,
+					"water": false,
+					"height": 0,
+					"solid": false,
+					"ok": true
+				}
+			],
+			"returned": true,
+			"after": {
+				"rainbow": {
+					"day": 23,
+					"x": 720,
+					"y": 1168,
+					"until": 620,
+					"claimed": false
+				},
+				"checkedDay": 23
+			}
+		}
+	]
+}

@@ -5,15 +5,17 @@
 ## adds what 0.6 does around a fight in the regions: where the region creatures
 ## live, the eight journal objectives and the HUD lines, the NPC dialog and its
 ## one-time hand-in, picking up dropped loot, the whale game at sea and the
-## rainbow's gold. Each function copies one browser function; the line it copies
-## is named above it. Numbers and the order of checks follow 0.6.
+## rainbow (when and where it appears, and its gold), and stepping out of the
+## boat. Each function copies one browser function; the line it copies is named
+## above it. Numbers and the order of checks follow 0.6.
 ##
-## Family additions are not 0.6. The penguin and the boss stand-in below exist
-## only when the caller passes opt_in = true to apply_family_placeholders(); the
-## default is off. Every number they use is a Fable proposal, marked PROPOSED.
+## Two opt-in switches are not 0.6, and both are off by default: the family
+## placeholders (apply_family_placeholders) and a full-bag whale pearl kept in
+## the boat (set_pearl_recovery). Every number they use is a Fable proposal,
+## marked PROPOSED.
 ##
 ## Events go to w.log as strings, as in combat_rules.gd ("notify:<text>",
-## "menu:<kind>", "save", "sound:<id>", "jump", "boat_exit").
+## "menu:<kind>", "save", "sound:<id>", "jump").
 extends RefCounted
 
 const Combat := preload("res://combat_rules.gd")
@@ -103,6 +105,14 @@ const MSG_WHALE_RELEASE_HINT := "Vajuta A / Enter, et s\u00f5ber vabastada."  # 
 const MSG_WHALE_THANKS := "VAAL LEHVITAB! LEIDSID MEREP\u00c4RLI."    # game.js:611
 const MSG_WHALE_ESCAPED := "VAAL UJUS EDASI. PROOVI J\u00c4LLE!"      # game.js:617
 const WHALE_ESCAPE_TIME := 35.0                                     # model.js:180
+const MSG_RAINBOW_APPEARS := "Haruldane vikerkaar! Selle l\u00f5pus peitub kuld."   # game.js:506
+const MSG_RAINBOW_LABEL := "Otsi vikerkaare l\u00f5pust kulda"      # game.js:372
+const MSG_SHORE_TOO_FAR := "V\u00e4ljumiseks aeruta ranna l\u00e4hedale."   # game.js:636
+const RAINBOW_CHECK_TIME := 90.0   # model.js:226, seconds into the 360 s day
+const RAINBOW_DISTANCE := 320.0    # model.js:227
+const RAINBOW_LIFE := 120.0        # model.js:229, seconds of worldAge
+const SEA_X_TILES := 164           # model.js:1 WORLD.seaX
+const WORLD_H_TILES := 144         # model.js:1 WORLD.height
 
 ## Not 0.6. Opt-in placeholders for the family notes on Codex's branch
 ## (docs/MATTIAS-NEW-IDEAS.md and docs/MATTIAS-BOSS-CONCEPTS.md). Positions,
@@ -112,6 +122,11 @@ const FAMILY_PENGUIN := {"placeholder": "penguin", "x": 70 * 32 + 16, "y": 15 * 
 const FAMILY_BOSS := {"placeholder": "boss", "type": "troll", "x": 132 * 32 + 16, "y": 100 * 32 + 16,
 	"hp": 12, "reward": {"crystal": 2}}   # PROPOSED: a 0.6 troll with 12 health on the volcano's north side (0.6 biomeAt: volcano, height 2)
 const MSG_BOSS_REWARD := "PROPOSED: one-time reward for the boss stand-in."
+
+## Not 0.6. Opt-in, PROPOSED by Fable for finding 4: with the switch on, a
+## pearl that does not fit waits in the boat (state.pearlsInBoat, saved) and
+## comes ashore with Simm. The 20 XP are paid once, at the release, as in 0.6.
+const MSG_PEARL_IN_BOAT := "PROPOSED: the pearl waits in the boat until Simm steps ashore."
 
 
 # ---------------------------------------------------------------- the region
@@ -307,7 +322,7 @@ static func get_target(w: Dictionary) -> Dictionary:
 		if r != null and not r.claimed and r.until > st.worldAge:
 			var dr := Combat.hypot(p.x - r.x, p.y - r.y)
 			if dr < RAINBOW_RANGE and dr < best_d:
-				best = {"kind": "rainbow", "x": r.x, "y": r.y}
+				best = {"kind": "rainbow", "x": r.x, "y": r.y, "label": MSG_RAINBOW_LABEL}
 				best_d = dr
 	return best
 
@@ -340,7 +355,7 @@ static func interact(w: Dictionary) -> void:
 			w.whale_game = null
 			open_menu(w, "whale")
 		"boatExit":
-			Combat._log(w, "boat_exit")
+			leave_boat(w)
 
 
 ## game.js:384
@@ -456,11 +471,21 @@ static func tick_whale(w: Dictionary, dt: float) -> void:
 		Combat._notify(w, MSG_WHALE_ESCAPED)
 
 
-## game.js:611. A full bag drops the pearl where Simm sits in the boat.
+## game.js:611. A full bag drops the pearl where Simm sits in the boat. With
+## the opt-in pearl switch on, the pearl that does not fit waits in the boat.
 static func whale_release(w: Dictionary) -> void:
 	var st: Dictionary = w.state
 	st.whalesReleased = int(st.get("whalesReleased", 0)) + 1
-	var added := Combat.add_or_drop(w, "pearl", 1)
+	var added: bool
+	if w.region.get("pearl_recovery", false):
+		added = Combat.add_item(st, "pearl", 1)
+		if added:
+			w.pickups.append({"id": "pearl", "n": 1, "x": st.player.x, "y": st.player.y, "life": 1.5})
+		else:
+			st.pearlsInBoat = int(st.get("pearlsInBoat", 0)) + 1
+			Combat._notify(w, MSG_PEARL_IN_BOAT)
+	else:
+		added = Combat.add_or_drop(w, "pearl", 1)
 	Combat.gain_xp(st, WHALE_XP)
 	w.whale_game = null
 	Combat.close_modal(w)
@@ -469,7 +494,99 @@ static func whale_release(w: Dictionary) -> void:
 		Combat._notify(w, MSG_WHALE_THANKS)
 
 
+## game.js:636, the boatExit branch of extraInteract: the first point on rings
+## of 24 to 90 px (16 directions each) that is dry, open on foot and at height
+## 0. The boat stays on the tile Simm paddled to; the game saves.
+static func leave_boat(w: Dictionary) -> bool:
+	var st: Dictionary = w.state
+	var p: Dictionary = st.player
+	var shore = null
+	var r := 24
+	while r <= 90 and shore == null:
+		for i in 16:
+			var x: float = p.x + cos(i * PI / 8) * r
+			var y: float = p.y + sin(i * PI / 8) * r
+			if not w.terrain.water(x, y) and not w.terrain.blocked(w, x, y, true, st.get("inCave", false)) and w.terrain.height_at(x, y) == 0:
+				shore = {"x": x, "y": y}
+				break
+		r += 12
+	if shore == null:
+		Combat._notify(w, MSG_SHORE_TOO_FAR)
+		return false
+	for b in st.get("buildings", []):
+		if str(b.get("id", "boat:%d:%d" % [int(b.x), int(b.y)])) == str(st.boatId):
+			b.x = floori(p.x / 32)
+			b.y = floori(p.y / 32)
+			break
+	st.boatId = null
+	p.x = shore.x
+	p.y = shore.y
+	_pearls_ashore(w)
+	Combat.save(w)
+	return true
+
+
+## PROPOSED, opt-in: pearls kept in the boat go to the bag, or onto the ground
+## at Simm's feet when the bag is still full (an ordinary drop, picked up with A).
+static func _pearls_ashore(w: Dictionary) -> void:
+	var st: Dictionary = w.state
+	var n := int(st.get("pearlsInBoat", 0))
+	if not w.region.get("pearl_recovery", false) or n <= 0:
+		return
+	st.pearlsInBoat = 0
+	Combat.add_or_drop(w, "pearl", n)
+
+
+static func set_pearl_recovery(w: Dictionary, on: bool) -> void:
+	w.region.pearl_recovery = on
+
+
 # ------------------------------------------------------------------ rainbow
+
+## model.js:224-229, run once a second of play (game.js:506). An expired
+## rainbow is cleared first. From 90 s into the day the day is checked once:
+## an eligible day outdoors tries 24 points 320 px from Simm, rounded to tile
+## centres, and keeps the first one inside the bounds, dry, at Simm's height
+## and clear of solid buildings. The rainbow lasts 120 s.
+static func tick_rainbow(w: Dictionary) -> bool:
+	var st: Dictionary = w.state
+	var old = st.get("rainbow", null)
+	if old != null and old.until <= st.worldAge:
+		st.rainbow = null
+	if st.time < RAINBOW_CHECK_TIME or int(st.get("rainbowCheckedDay", 0)) == int(st.day):
+		return false
+	st.rainbowCheckedDay = st.day
+	if not rainbow_eligible(int(st.day)) or st.get("inCave", false) or st.get("interior", null) != null:
+		return false
+	var p: Dictionary = st.player
+	var here = w.terrain.height_at(p.x, p.y)
+	for c in rainbow_candidates(st):
+		if c.x < 80 or c.y < 80 or c.x > (SEA_X_TILES - 2) * TILE or c.y > (WORLD_H_TILES - 3) * TILE:
+			continue
+		if w.terrain.water(c.x, c.y) or w.terrain.height_at(c.x, c.y) != here or w.terrain.solid_building_at(w, c.x, c.y):
+			continue
+		st.rainbow = {"day": st.day, "x": c.x, "y": c.y, "until": st.worldAge + RAINBOW_LIFE, "claimed": false}
+		return true
+	return false
+
+
+## model.js:227. Math.round as floor(v + 0.5).
+static func rainbow_candidates(st: Dictionary) -> Array:
+	var out := []
+	for i in 24:
+		var angle: float = (float(st.day) * 0.731 + i) * 2.4
+		var x: float = floorf((st.player.x + cos(angle) * RAINBOW_DISTANCE) / 32 + 0.5) * 32 + 16
+		var y: float = floorf((st.player.y + sin(angle) * RAINBOW_DISTANCE) / 32 + 0.5) * 32 + 16
+		out.append({"i": i, "x": x, "y": y})
+	return out
+
+
+## game.js:506: a new rainbow is announced and saved.
+static func _world_second(w: Dictionary) -> void:
+	if tick_rainbow(w):
+		Combat._notify(w, MSG_RAINBOW_APPEARS)
+		Combat.save(w)
+
 
 ## model.js:221. Math.imul and >>> 0 as 32-bit integer steps.
 static func rainbow_eligible(day: int) -> bool:
@@ -510,9 +627,12 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> void:
 	tick_whale(w, dt)
 	var dying_before: bool = w.death != null
 	var restored_before: bool = w.death != null and w.death.restored
+	var tick_before: float = w.world_tick
 	if not w.paused and w.started and w.assets_ready:
 		Combat.update(w, dt, stick)
 	_after_update(w, dying_before, restored_before)
+	if tick_before + dt >= 1.0 and w.world_tick == 0.0:
+		_world_second(w)
 
 
 ## The keyboard: menu keys first, then combat_rules.key_down, then any interact it asked for.
@@ -551,16 +671,61 @@ static func _after_update(w: Dictionary, dying_before: bool, restored_before: bo
 
 # ------------------------------------------- family placeholders (opt-in)
 
-## Adds the penguin and the boss stand-in when opt_in is true. Off by default.
+## The switch for the penguin and the boss stand-in. Off by default; safe to
+## call on any world, any number of times:
+## - on: the penguin marker, and exactly one stand-in unless the save records a
+##   win (familyBossDefeated). A stand-in already there keeps its health and
+##   place; extra copies (from an older save) are removed.
+## - off: no penguin and no stand-in, in the world or waiting to return. A
+##   recorded win stays in the save, so switching on again pays nothing.
+## The switch itself is a setting outside the save; reload_world() keeps it.
 static func apply_family_placeholders(w: Dictionary, opt_in: bool) -> void:
 	w.region.family_opt_in = opt_in
-	if not opt_in:
+	if not opt_in or w.state.get("familyBossDefeated", false):
+		_remove_boss_records(w, 0)
+		w.region.penguin = FAMILY_PENGUIN.duplicate(true) if opt_in else null
 		return
 	w.region.penguin = FAMILY_PENGUIN.duplicate(true)
-	if w.state.get("familyBossDefeated", false):
+	_remove_boss_records(w, 1)
+	if boss_entity(w) != null or _boss_waiting(w):
 		return
 	w.animals.append({"type": FAMILY_BOSS.type, "placeholder": "boss", "x": float(FAMILY_BOSS.x), "y": float(FAMILY_BOSS.y),
 		"homeX": float(FAMILY_BOSS.x), "homeY": float(FAMILY_BOSS.y), "hp": FAMILY_BOSS.hp, "dir": 0, "timer": 1, "step": 0})
+
+
+## Keeps the first `keep` stand-ins in the world and removes the rest, and
+## every stand-in waiting in wildlifeReturns when keep is 0.
+static func _remove_boss_records(w: Dictionary, keep: int) -> void:
+	var seen := 0
+	var kept := []
+	for a in w.animals:
+		if a.get("placeholder", "") == "boss":
+			seen += 1
+			if seen > keep:
+				continue
+		kept.append(a)
+	w.animals.clear()
+	w.animals.append_array(kept)
+	if keep == 0:
+		var returns: Array = w.state.wildlifeReturns
+		for i in range(returns.size() - 1, -1, -1):
+			if returns[i].animal.get("placeholder", "") == "boss":
+				returns.remove_at(i)
+
+
+static func _boss_waiting(w: Dictionary) -> bool:
+	for r in w.state.wildlifeReturns:
+		if r.animal.get("placeholder", "") == "boss":
+			return true
+	return false
+
+
+static func boss_count(w: Dictionary) -> int:
+	var n := 0
+	for a in w.animals:
+		if a.get("placeholder", "") == "boss":
+			n += 1
+	return n
 
 
 static func boss_entity(w: Dictionary):
@@ -612,15 +777,19 @@ static func add_region_fields(w: Dictionary) -> void:
 	w.menu_buttons = []
 	w.menu_index = 0
 	w.close_focused = false
-	w.region = {"defeats": 0, "family_opt_in": false, "penguin": null}
+	w.region = {"defeats": 0, "family_opt_in": false, "penguin": null, "pearl_recovery": false}
 
 
+## A page load. The two opt-in switches are settings, not save data, so they
+## carry over; the placeholders are then made to match the switch, whatever the
+## loaded save holds (a stand-in saved while the switch was on is removed when
+## it is off, and one is added when it is on and the save has none).
 static func reload_world(w: Dictionary) -> void:
 	var opt_in: bool = w.region.get("family_opt_in", false)
+	var pearls: bool = w.region.get("pearl_recovery", false)
 	var defeats: int = w.region.get("defeats", 0)
 	Combat.reload_page(w)
 	add_region_fields(w)
 	w.region.defeats = defeats
-	if opt_in:
-		w.region.family_opt_in = true
-		w.region.penguin = FAMILY_PENGUIN.duplicate(true)
+	w.region.pearl_recovery = pearls
+	apply_family_placeholders(w, opt_in)

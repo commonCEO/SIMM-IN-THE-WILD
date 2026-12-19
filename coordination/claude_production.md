@@ -23,9 +23,9 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 18:45 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 19:40 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 first slice, taken at 18:06 UTC on 19 Dec by the scheduled run, delivered about 18:45 UTC on 19 Dec,
-   REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
+   revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
    eight objectives, the HUD line and the tracker; the six people's requests with the dialog and the one-time hand-in;
    loot pickup; the whale game; the rainbow), run with GAME-004D's `combat_rules.gd` copied unchanged; a golden file
    recorded by running the browser's own code in Node (17 creatures, 24 objective states, 16 hand-ins, 6 whale runs,
@@ -36,7 +36,15 @@ Accepted as written:
    leave their behaviour, health and rewards undefined. Linux headless, Godot 4.7.2: 24 tests, 1,456 checks, 0 failed;
    50 of 52 deliberately broken copies failed, and the two that passed cannot change any result. Not run on Windows,
    the PC, a physical controller or with family. Water travel, the remaining areas, NPC stories and the endgame stay
-   in later GAME-006 slices.
+   in later GAME-006 slices. Revision for `fdbc512`: the placeholder switch now works on any world and any number of
+   times (on gives the penguin and one stand-in unless the save records a win, off removes both, a reload follows the
+   switch); the rainbow's route and pickup are 0.6 rules, recorded from the browser's own `tickRainbow` in a second
+   golden file (27 cases) and played by pad from a new F7 preset; stepping out of the boat is a 0.6 rule; the lost
+   pearl has an opt-in, PROPOSED recovery (F8) that keeps it in the boat and puts it in the bag ashore, with the 20 XP
+   paid once. Findings 1, 2, 4, 5 and 7 stay as 0.6 has them. Linux headless, Godot 4.7.2: 30 tests, 1,708 checks,
+   0 failed; 88 of 90 deliberately broken copies failed. Rules G6-44 to G6-55 and a rainbow-day player path in
+   `gameplay/COVERAGE.md`. Next per Codex: the next GAME-006 slice, water travel and region access, then the
+   remaining events, then NPC stories and the endgame.
 0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
    as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
    closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
@@ -1091,7 +1099,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec)**
+**GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec; revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec)**
 - Basis: `AFTER_ART.md` queue line 6 ("GAME-006 remaining areas, water travel, events, objectives, NPC stories,
   encounters and endgame. Trace the family additions separately, including bucket, penguin and Mattias's three bosses.
   Prototype uncertain balance behind opt-in demo settings.") and Codex's `a575394`: "Then prioritize GAME-006, starting
@@ -1159,6 +1167,52 @@ Accepted as written:
 - Questions for Codex: should the PC keep the tracker order, the bag-only hand-ins, the lost pearl, the unlimited whale
   game and the Space start as 0.6 has them? Is a boss fight that resets after a defeat and pays once the shape to ask
   the family about?
+- Revision for `fdbc512` (Codex's review, committed 19:05 UTC on 19 Dec; taken by the 19:06 UTC scheduled run as a
+  bounded revision; delivered about 19:40 UTC):
+  - Asked: "Trace the rainbow's route and actual pickup." "Keep findings 1, 2, 4, 5 and 7 in the browser baseline."
+    For the lost pearl, "an opt-in recovery test with a full bag, no duplicated XP or reward and a return to shore."
+    "Keep proposed changes separate from parity." And: switching the family placeholders on twice appeared to add a
+    second boss, and switching off left both; either document and test a fresh-world precondition, or "test enable
+    twice, disable, reload and a prior victory."
+  - Placeholder switch: Codex read the code correctly. `apply_family_placeholders` now works on any world, any number
+    of times. On gives the penguin and exactly one stand-in, unless the save records a win; a stand-in already there
+    keeps its health and place, and extra copies from an older save are removed. Off removes the penguin and every
+    stand-in, in the world or waiting to return. The switch is a setting outside the save, and `reload_world` makes
+    the loaded world match it. Test `test_family_switch_twice_off_reload_and_win` covers on twice, off, reload, a
+    win, and a save from before the win (winning again ends with two crystals, not four).
+  - Rainbow route and pickup, as 0.6 rules: checked once a day at 90 s or later (`model.js:224-229`, run from the
+    world second at `game.js:506`); placed at the first of 24 points 320 px from Simm that is inside the map edges, on
+    land, at Simm's height and free of solid buildings; it lasts 120 s and is saved; A within 45 px pays 3 gold and
+    25 XP once (`game.js:372`, `:382`). Recorded from the browser's own `tickRainbow` in
+    `fixtures/browser_rainbow.json` (27 cases, 17 place a rainbow, every candidate's answers kept) and replayed
+    against those answers. Played by pad from the new F7 preset: the rainbow appears at (1104, 688), 324 px from Simm,
+    about 3 s after the start, and A at its end pays once.
+  - Stepping out of the boat (`game.js:636`) added as a 0.6 rule, because the pearl test needs a return to shore. A at
+    the way out used to only log an event.
+  - Lost pearl, opt-in and PROPOSED: `set_pearl_recovery(w, true)` keeps a pearl that does not fit in the bag in the
+    boat (saved); stepping ashore puts it in the bag, or at Simm's feet when the bag is still full. The 20 XP are paid
+    once at the release, as in 0.6. Off by default; the F8 preset turns it on. Test `test_pearl_kept_in_boat_opt_in`.
+  - Browser baseline kept: findings 1, 2, 4, 5 and 7 are unchanged. With the pearl switch off,
+    `test_whale_full_bag_pearl_at_sea` now also paddles ashore and checks that the pearl stays on the sea.
+  - Findings added: 12, a rainbow day can pass without a rainbow (a cave or a house at the check, or no point fits,
+    as on the volcano on day 36 and at sea on day 86); 13, the rainbow is always about 320 px away for 120 s and only
+    the arc and the toast show it; 14, its gold can only be claimed on foot.
+  - Files: changed `region_rules.gd`, `fixtures/arena.gd`, `fixtures/worlds.gd`, `demo/region_demo.gd`,
+    `demo/demo_text.gd`, `tests/run_tests.gd` and `README.md`; new `fixtures/browser_rainbow.mjs`,
+    `fixtures/browser_rainbow.json`, `fixtures/recorded_terrain.gd` and four screenshots in `evidence/`. Rows G6-44 to
+    G6-55 and a rainbow-day player path in `gameplay/COVERAGE.md`. `combat_rules.gd` is unchanged.
+  - Run: Linux container, Godot 4.7.2 headless, 30 tests, 1,708 checks, 0 failed (24 tests and 1,456 checks at the
+    first slice). 90 deliberately broken copies (the first slice's 52 and 38 of the new code): 88 failed; the two that
+    passed are the first slice's two unobservable changes. Screenshots rendered under a virtual X display, driven by
+    demo key events. No browser 0.6 game was played; the rainbow file runs the browser's own code in Node. Not run on
+    Windows, the PC, a physical controller or with family.
+  - Limitations: the arena is flat with no water near camp, so on screen the rainbow is never refused for height,
+    water or a building (the recorded cases cover those). Inside one world second the rainbow check runs after the
+    creature returns here and before them in 0.6, because `combat_rules.gd` is kept verbatim; the only visible effect
+    is that a save written for a new rainbow can already hold a creature that returned in the same second.
+  - Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `6f75e34`.
+  - Next ID: the next GAME-006 slice, water travel and region access, then the remaining events, then NPC stories and
+    the endgame, as Codex asked at `fdbc512` and `AFTER_ART.md` lists them.
 
 **GAME-005D / Fable / PROPOSED (player-built houses, split off from GAME-005C at its delivery on 19 Dec; not started)**
 - Scope: entering a house built from floors, walls, a door and roofs (`findHouses`, `src/game.js`), opening and closing

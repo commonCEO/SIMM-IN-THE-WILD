@@ -8,8 +8,9 @@ extends Node2D
 ## copied unchanged). Browser 0.6 input: WASD or arrows move, Space swings, E talks or picks
 ## up, Enter or Space press the focused menu button, Esc closes. Pad: left stick moves, X or
 ## RT swings, A talks, picks up and presses the menu button, RT held moves the whale marker,
-## B closes. Demo only: F1 to F4 presets, F6 the opt-in family placeholders, F5 save to
-## memory, F9 load from memory.
+## B closes. Demo only: F1 to F4 and F7 presets, F6 and F8 the opt-in presets, F10
+## switches the family placeholders on the running world, F5 save to memory, F9
+## load from memory.
 
 const Rules := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
@@ -33,7 +34,9 @@ const PAD_BUTTONS := {
 const TRIGGER_BUTTONS := {JOY_AXIS_TRIGGER_LEFT: 6, JOY_AXIS_TRIGGER_RIGHT: 7}
 const STICK_AXES := {JOY_AXIS_LEFT_X: 0, JOY_AXIS_LEFT_Y: 1, JOY_AXIS_RIGHT_X: 2, JOY_AXIS_RIGHT_Y: 3}
 const TRIGGER_DOWN := 0.25
-const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F9]
+const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10]
+const PRESET_KEYS := ["F1", "F2", "F3", "F4", "F6", "F7", "F8"]
+const OPT_IN_PRESETS := [4, 6]
 
 const COLOR_GRASS := Color("4f7a3a")
 const COLOR_SNOW := Color("d9e2e6")
@@ -105,7 +108,7 @@ func load_preset(i: int) -> void:
 	log_lines.clear()
 	toast = ""
 	toast_left = 0.0
-	_note("demo: preset %s %s" % ["F6" if i == 4 else "F%d" % (i + 1), Worlds.PRESETS[i].name])
+	_note("demo: preset %s %s" % [PRESET_KEYS[i], Worlds.PRESETS[i].name])
 	queue_redraw()
 
 
@@ -170,6 +173,13 @@ func _demo_key(code: int) -> void:
 		load_preset(code - KEY_F1)
 	elif code == KEY_F6:
 		load_preset(4)
+	elif code == KEY_F7:
+		load_preset(5)
+	elif code == KEY_F8:
+		load_preset(6)
+	elif code == KEY_F10:
+		Region.apply_family_placeholders(w, not w.region.family_opt_in)
+		_note("demo: family placeholders %s" % ("ON (opt-in)" if w.region.family_opt_in else "OFF"))
 	elif code == KEY_F5:
 		Rules.save(w)
 		_drain_log()
@@ -269,8 +279,31 @@ func _draw() -> void:
 		draw_circle(pc + Vector2(0, 2), 5, Color("f5f5f5"))
 		draw_string_outline(font, pc + Vector2(-60, -14), "PENGUIN (family idea, behaviour undefined)", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.8))
 		draw_string(font, pc + Vector2(-60, -14), "PENGUIN (family idea, behaviour undefined)", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_PROPOSED)
+	_draw_rainbow(off, font)
 	_draw_simm(off)
 	_draw_hud(size_px, font)
+
+
+## game.js:793 in plan view: seven half-ellipse bands whose right foot is the
+## gold, from 360 px to its left, and a gold mark while it is unclaimed.
+func _draw_rainbow(off: Vector2, font: Font) -> void:
+	var st: Dictionary = w.state
+	var r = st.get("rainbow", null)
+	if r == null or r.until <= st.worldAge or st.get("inCave", false) or st.get("interior", null) != null:
+		return
+	var end := Vector2(r.x, r.y) + off
+	var colors := ["ef7772", "efad66", "eed777", "9cce8b", "80bbdb", "9e9bd5", "c49bce"]
+	for i in colors.size():
+		var pts := PackedVector2Array()
+		for k in 33:
+			var a := PI + PI * k / 32.0
+			pts.append(Vector2(end.x - 180 + cos(a) * 180, end.y + sin(a) * (100 - i * 3)))
+		draw_polyline(pts, Color(colors[i], 0.55), 3.0)
+	if not r.claimed:
+		draw_circle(end, 7, Color("ffe39a"))
+		var label := "rainbow end \u00b7 %d s left" % int(ceilf(r.until - st.worldAge))
+		draw_string_outline(font, end + Vector2(10, -8), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color(0, 0, 0, 0.8))
+		draw_string(font, end + Vector2(10, -8), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_TEXT)
 
 
 func _sea_x() -> float:
@@ -289,14 +322,14 @@ func _draw_simm(off: Vector2) -> void:
 	draw_line(c, c + Vector2(w.aim.x, w.aim.y) * 30, Color("ffffff"), 2.0)
 	var t := Region.get_target(w) if not w.paused else {}
 	if not t.is_empty():
-		draw_string(ThemeDB.fallback_font, c + Vector2(-40, 30), "A: %s" % t.kind, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
+		draw_string(ThemeDB.fallback_font, c + Vector2(-40, 30), "A: %s" % t.get("label", t.kind), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
 
 
 func _draw_hud(size_px: Vector2, font: Font) -> void:
 	var st: Dictionary = w.state
 	var s := status()
 	draw_rect(Rect2(0, 0, size_px.x, 96), Color(0, 0, 0, 0.55))
-	draw_string(font, Vector2(12, 20), "GAME-006 REGION ENCOUNTER (BROWSER 0.6 RULES) \u00b7 DEMO \u00b7 %s %s" % ["F6" if preset == 4 else "F%d" % (preset + 1), Worlds.PRESETS[preset].name], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, COLOR_TEXT)
+	draw_string(font, Vector2(12, 20), "GAME-006 REGION ENCOUNTER (BROWSER 0.6 RULES) \u00b7 DEMO \u00b7 %s %s" % [PRESET_KEYS[preset], Worlds.PRESETS[preset].name], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, COLOR_TEXT)
 	var hearts := ""
 	for i in Rules.max_health(st):
 		hearts += "#" if i < st.health else "-"
@@ -314,10 +347,11 @@ func _draw_hud(size_px: Vector2, font: Font) -> void:
 	draw_rect(Rect2(0, size_px.y - 128, size_px.x, 128), Color(0, 0, 0, 0.55))
 	if log_lines.size() > 0:
 		draw_rect(Rect2(size_px.x - 340, 100, 336, 10 + log_lines.size() * 17), Color(0, 0, 0, 0.45))
-	draw_string(font, Vector2(12, size_px.y - 112), "Bag: %s \u00b7 bones on the ground %d \u00b7 whales released %d \u00b7 family placeholders %s \u00b7 %s" % [
-		", ".join(bag) if bag.size() > 0 else "empty", s.ground_bones, st.get("whalesReleased", 0),
-		"ON (opt-in, not 0.6)" if s.opt_in else "OFF (default)", pad_text], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_TEXT)
-	draw_string(font, Vector2(12, size_px.y - 92), DemoText.PRESET_NOTES[preset], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_PROPOSED if preset == 4 else COLOR_DIM)
+	draw_string(font, Vector2(12, size_px.y - 112), "Bag: %s (%d of 20 slots) \u00b7 bones on the ground %d \u00b7 whales released %d \u00b7 family placeholders %s \u00b7 pearl kept in the boat %s, %d waiting \u00b7 %s" % [
+		", ".join(bag) if bag.size() > 0 else "empty", Rules.used_slots(st), s.ground_bones, st.get("whalesReleased", 0),
+		"ON (opt-in, not 0.6)" if s.opt_in else "OFF (default)", "ON (opt-in, not 0.6)" if w.region.get("pearl_recovery", false) else "OFF (default)",
+		int(st.get("pearlsInBoat", 0)), pad_text], HORIZONTAL_ALIGNMENT_LEFT, size_px.x - 24, 13, COLOR_TEXT)
+	draw_string(font, Vector2(12, size_px.y - 92), DemoText.PRESET_NOTES[preset], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_PROPOSED if OPT_IN_PRESETS.has(preset) else COLOR_DIM)
 	for i in DemoText.HELP.size():
 		draw_string(font, Vector2(12, size_px.y - 66 + i * 20), DemoText.HELP[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_DIM)
 	for i in log_lines.size():
