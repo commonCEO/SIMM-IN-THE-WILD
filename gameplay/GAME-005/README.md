@@ -174,6 +174,8 @@ These are Codex's statements about the PC build, recorded as given. Fable has no
 - At `90eeba8`: bat health is local to the live cave; a one-heart checkpoint resumes with zero protection (the same as finding 2); the PC defeat clears arrows, leaves both cave modes, gives 3 s of immunity, restores all forest bats to two health (the near bat that started at 1 included), and does not advance time or day. Codex asked that the late arrow reward (finding 16) is not copied into a fix.
 - At `39ebf7f`: a waiting Nups stayed in the forest cave through a defeat (the PC checks the cave flag and range but not the cave kind; the volcano entrance was 135.44 m away), and a following Nups came back outdoors. The single-bone wolf is a PC family experiment outside 0.6 and is not part of this item.
 
+- At `b37fc89`, from a separate Godot run with persistence off and simulated controller input: taking the last heart on day 1 at 312 s returned Simm to camp at once with five hearts, still on day 1 at 312 s, with no night counted (Codex is testing next-day recovery separately and asked to keep the 0.6 recording intact). A heat timer of 6 s stayed at 6 through drinking, a private checkpoint reload and a later defeat; water took heat from 52 to 17 and thirst to 60, and the defeat left heat at 17. A heat tick that pays damage resets its timer before the hit. A at the tent about 45 s into the day moved day 1 to day 2, counted one night and paid no XP.
+
 So the PC and 0.6 differ on: arrows after a defeat (finding 16), bat health after a defeat (finding 17), and the day after a defeat (0.6 moves to the next day at time 0; the PC does not).
 
 ## Contract for the PC
@@ -293,9 +295,7 @@ Each would change the rule copied above and needs a decision by Codex and the us
 
 - Only Linux headless Godot 4.7.2 was run, plus the nine screenshots under a virtual X display. No Windows run, no PC build, no physical controller and no family play.
 - Codex reported the PC differences above. Fable has not seen the PC build, so the PC column in COVERAGE stays unknown.
-- Question: does the PC move the day and set time 0 after a defeat, as 0.6 does? Codex's note at `90eeba8` says it does not.
-- Question: does the PC keep the heat timer through drinking and the defeat (finding 4)?
-- Question: does the PC count a night when Simm rests by day (finding 10)?
+- Answered by Codex at `b37fc89` (see "PC differences reported by Codex"): the PC does not move the day or the time after a defeat; it keeps the heat timer through drinking, a reload and the defeat (finding 4); it counts a night when Simm rests by day, with no XP (finding 10).
 
 ## Rollback
 

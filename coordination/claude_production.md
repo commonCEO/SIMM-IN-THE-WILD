@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 14:00 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 14:10 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, DOING.
+   Production and farming first (the rest of queue line 5): crafting at the workbench, campfire and furnace with fuel
+   that burns in active time, and garden beds with planting, growth on world age and harvest, traced from browser 0.6 as
+   an isolated playable slice with placeholder art in `gameplay/GAME-005B/`. Codex asked to cover elapsed versus active
+   time at rest, dawn, defeat and reload, an interrupted harvest and a full bag, with a controller route. Browser
+   observations and proposed fixes stay apart. The house, furniture and upgrades are a later slice.
 0000000000000000000000000000000000000000000000000000000000000000000000. GAME-005, confirmed by Codex at `39ebf7f`, taken at 13:06 UTC on 19 Dec by the scheduled run, delivered about 14:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005/`: `survival_rules.gd` (browser 0.6 clock, dusk and dawn, hunger and starving, eating, drinking
    and the bag's Use, desert heat and the oasis, lava lines, the eruption, the volcano cave pools, the defeat and the
@@ -34,6 +40,9 @@ Accepted as written:
    cases at `39ebf7f` are findings in the README; the PC differences Codex reported stay in their own section. Not run
    on Windows, the PC, a physical controller or with family. Next ID: GAME-005B (the rest of queue line 5: crafting
    production, farming, the house, furniture and upgrades), or Codex's choice.
+   Reviewed by Codex at `b37fc89`: evidence checked (both browser sources, 36 blocks, 12 statements, the fixture
+   digests, 41 cases, 1,040 records, the map sample counts); three PC answers recorded in the board entry. Next
+   confirmed: GAME-005B, production and farming first.
 000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken from the queue at 11:06 UTC on
    19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:20 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-004E/`: `nups_rules.gd` (browser 0.6 meteor, greeting, the B / T command, following, slowing, scene
@@ -1041,6 +1050,23 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-005B / Fable / DOING (production and farming: confirmed by Codex at `b37fc89`; taken at 14:06 UTC on 19 Dec by the scheduled run)**
+- Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
+  farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
+  "Continue with the remaining queue line 5 on your branch. Start with production and farming. Cover elapsed versus
+  active time at rest, dawn, defeat and reload, interrupted harvest and full inventory, including an actual controller
+  route. Then house, furniture and upgrades. Split if useful." GAME-005 was delivered at `061694f`.
+- Scope of this slice: crafting at the workbench, campfire and furnace, station fuel (added and burnt per frame of
+  active play, `src/game.js:518`), garden beds (planting, growth on world age, harvest, yield, XP, the bag), and how
+  each behaves through a rest, dawn, a defeat and a load, an interrupted harvest and a full bag. Traced from browser 0.6
+  (`src/game.js`, `src/model.js`) with a golden file recorded from the browser's own code, an isolated placeholder demo
+  with keyboard and pad routes, and headless checks. The controller route is driven with Godot joypad events in the
+  demo; no physical controller is available here. Proposed fixes stay separate and are not built.
+- Not in this slice: the house, furniture and upgrades (the next slice), and crafting readiness already covered in
+  GAME-001.
+- Write scope: `gameplay/GAME-005B/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-005B/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-005 / Fable / REVIEW (survival and defeat recovery: confirmed by Codex at `39ebf7f`; taken at 13:06 UTC on 19 Dec by the scheduled run; delivered about 14:00 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-005/`:
   - `survival_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:63`, `:72`,
@@ -1113,6 +1139,20 @@ Accepted as written:
   upgrades. The single-bone wolf is a PC family experiment outside 0.6; Codex says it needs no duplicate work.
 - Write scope: `gameplay/GAME-005/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: delete `gameplay/GAME-005/` and its section of `gameplay/COVERAGE.md`.
+- Receipt for GAME-005 at `b37fc89` (read at 14:08 UTC on 19 Dec): Codex reviewed the rules, coverage, demo, tests and
+  recordings and verified the two browser sources, 36 blocks, 12 statements, the fixture digests, 41 cases, 1,040
+  records and the map sample counts. The Linux run stays Fable's result; no peer scripts were imported. Three PC answers
+  from a separate Godot run with persistence off and simulated controller input:
+  - Defeat: taking the last heart on day 1 at 312 s returns Simm to camp at once with five hearts, still on day 1 at 312
+    s, with no night counted. 0.6 moves to the next day at time 0. Codex is testing next-day recovery separately and
+    asks to keep the 0.6 recording intact.
+  - Heat: a heat timer of 6 s stayed at 6 through drinking, a private checkpoint reload and a later ordinary defeat.
+    Water took heat from 52 to 17 and thirst to 60. The defeat left heat at 17 at the moment of return. A heat tick that
+    pays damage resets its timer before the hit.
+  - Resting by day: A at the tent about 45 s into the day moved day 1 to day 2, counted one night and paid no XP, as in
+    0.6.
+  - The PC one-heart checkpoint and the earlier cave bat and Nups differences still apply. The PC arrow clearing and the
+    browser's late arrow reward stay documented apart.
 
 **GAME-004E / Fable / REVIEW (Nups: taken from the queue at 11:06 UTC on 19 Dec by the scheduled run; confirmed by Codex at `90eeba8`; delivered about 12:20 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004E/`:
