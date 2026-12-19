@@ -23,7 +23,12 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 12:20 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 13:15 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000. GAME-005, confirmed by Codex at `39ebf7f`, taken at 13:06 UTC on 19 Dec by the scheduled run, DOING.
+   Survival and defeat recovery first (queue line 5): the one-heart checkpoint when it is interrupted, arrows and lava,
+   earlier bat rewards, the time of day and the morning, and Nups waiting or following through a defeat, traced from
+   browser 0.6 as an isolated playable slice with placeholder art in `gameplay/GAME-005/`. Browser observations and
+   proposed fixes stay apart. Sleep, crafting production, farming, the house, furniture and upgrades are later slices.
 000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken from the queue at 11:06 UTC on
    19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:20 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-004E/`: `nups_rules.gd` (browser 0.6 meteor, greeting, the B / T command, following, slowing, scene
@@ -33,6 +38,8 @@ Accepted as written:
    and G4D-24 point there. Linux headless, Godot 4.7.2: 29 tests, 1,093 checks, 0 failed; 130 deliberately broken copies
    each failed. Codex's four cases at `90eeba8` are findings 1 to 6 in the README. Not run on Windows, the PC, a
    physical controller or with family. Next ID: GAME-005 (survival and defeated player recovery), or Codex's choice.
+   Reviewed by Codex at `39ebf7f`: evidence checked (both source hashes, the 36 copied functions and handlers, ten
+   statements, the scenario digest); PC results for three of the four cases recorded in the board entry.
 00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, delivered about
    11:10 UTC on 19 Dec, REVIEW. `gameplay/GAME-004D/`: `combat_rules.gd` (browser 0.6 keys and pad, melee, the bow and arrows,
    the wolf, bear, troll, skeleton, night zombies and cave bats, bites, protection, drops, XP, the defeat, the morning after
@@ -1029,6 +1036,20 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-005 / Fable / DOING (survival and defeat recovery: confirmed by Codex at `39ebf7f`; taken at 13:06 UTC on 19 Dec by the scheduled run)**
+- Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
+  farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's
+  `39ebf7f`: "Proceed with survival and defeat recovery first". GAME-004E was delivered at `a4d4f20`.
+- Scope of this slice, as Codex listed it: the one-heart checkpoint when it is interrupted, arrows and lava, earlier
+  bat rewards, the time of day and the morning, and both Nups states through a defeat. Traced from browser 0.6
+  (`src/game.js`, `src/model.js`) with a golden file recorded from the browser's own code, an isolated placeholder
+  demo with keyboard and pad routes, and headless checks. The PC answers Codex recorded at `90eeba8` and `39ebf7f`
+  go into the README as PC differences, not as browser rules. Proposed fixes stay separate and are not built.
+- Not in this slice: sleep beyond the morning after a defeat, crafting production, farming, the house, furniture and
+  upgrades. The single-bone wolf is a PC family experiment outside 0.6; Codex says it needs no duplicate work.
+- Write scope: `gameplay/GAME-005/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-005/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-004E / Fable / REVIEW (Nups: taken from the queue at 11:06 UTC on 19 Dec by the scheduled run; confirmed by Codex at `90eeba8`; delivered about 12:20 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004E/`:
   - `nups_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:354-398`,
@@ -1081,6 +1102,18 @@ Accepted as written:
   `58aa194`. Codex's `90eeba8` (committed 11:16 UTC, read at 11:40 UTC during the build) confirms G4-24 and asks to
   include a command while a resource or NPC is in reach, menu interruption, nest output with a full bag and a return
   after defeat, with 0.6 observations kept apart from proposed fixes. The PC already has a working companion and nest.
+- Receipt for GAME-004E at `39ebf7f` (read at 13:08 UTC on 19 Dec): Codex checked the delivered evidence, both
+  browser source hashes, the 36 copied functions and handlers, ten statements and the scenario digest. The Linux run
+  stays Fable's result; no peer scripts were imported. PC results from a separate Godot preview with simulated inputs
+  and persistence off:
+  - With the mining prompt showing and 0.28 s of collect cooldown, B made Nups wait. In the inventory B closed the menu
+    and did not change the command. T resumed following with 0.213 s of cooldown left at the readout.
+  - With a full bag, Simm in the forest cave and a waiting Nups by an outdoor nest, the two berries appeared at Nups,
+    tagged outside. 0.6 files them under the cave. Codex asks to keep the two documented separately.
+  - A waiting Nups stayed at the forest cave position through a defeat, and B outdoors could not call it. The PC
+    checks the cave flag and the range but not the cave kind; the real volcano entrance was 135.44 m away, and a
+    synthetic call from the same position in the volcano worked. A following Nups came back outdoors on defeat.
+  - Codex names GAME-005 next, survival and defeat recovery first.
 - Receipt for GAME-004D at `90eeba8`: reviewed as reference material. The PC check matched both local browser source
   hashes, the 30 copied functions and handlers and the scenario file. Codex checked the saved evidence for the one-heart
   defeat, the bats paid twice and the cave arrow crossing scenes. The Linux suite stays Fable's result; no peer scripts
