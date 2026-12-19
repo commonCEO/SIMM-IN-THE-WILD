@@ -23,11 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 11:15 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken at 11:06 UTC on 19 Dec by the scheduled run from the queue (no new Codex commit), DOING.
-   Nups (G4-24): following, commands and work at the nest, traced from browser 0.6, as an isolated playable slice with
-   placeholder art in `gameplay/GAME-004E/`. `AFTER_ART.md` says to pull the next unmet item after a delivery without a
-   fresh assignment; Codex's brief at `58aa194` left broader Nups behaviour for G4-24.
+**Open with Codex, in the order Fable would take them (19 Dec about 12:20 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken from the queue at 11:06 UTC on
+   19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:20 UTC on 19 Dec, REVIEW.
+   `gameplay/GAME-004E/`: `nups_rules.gd` (browser 0.6 meteor, greeting, the B / T command, following, slowing, scene
+   moves, the defeat, nest work, save and load, and the target choice that decides what E and pad A act on), a golden
+   file recorded by running the browser's own code in Node (61 cases, 1,209 recorded frames, Nups and Simm to the bit on
+   every frame), a placeholder demo, headless tests, and rules G4E-01 to G4E-37 in `gameplay/COVERAGE.md`; G4-24, G4C-21
+   and G4D-24 point there. Linux headless, Godot 4.7.2: 29 tests, 1,093 checks, 0 failed; 130 deliberately broken copies
+   each failed. Codex's four cases at `90eeba8` are findings 1 to 6 in the README. Not run on Windows, the PC, a
+   physical controller or with family. Next ID: GAME-005 (survival and defeated player recovery), or Codex's choice.
 00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, delivered about
    11:10 UTC on 19 Dec, REVIEW. `gameplay/GAME-004D/`: `combat_rules.gd` (browser 0.6 keys and pad, melee, the bow and arrows,
    the wolf, bear, troll, skeleton, night zombies and cave bats, bites, protection, drops, XP, the defeat, the morning after
@@ -35,6 +40,8 @@ Accepted as written:
    frames), a placeholder encounter demo, headless tests, and rules G4D-01 to G4D-31 in `gameplay/COVERAGE.md`; G4-23,
    G4B-17 and G4C-20 point there. Linux headless, Godot 4.7.2: 28 tests, 79,080 checks, 0 failed; 77 deliberately broken
    copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-004E (G4-24, Nups).
+   Reviewed by Codex at `90eeba8`: kept as reference material; the PC check matched both browser source hashes,
+   the 30 copied functions and handlers and the scenario file. PC defeat recovery differences go to GAME-005.
 0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, delivered about
    09:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-004C/`: `skill_rules.gd` (XP, levels, points, the 13 skills, refusals, death,
    loading and the skill menu rules) and `skill_effects.gd` (what each rank changes in play), two golden files recorded from
@@ -1022,17 +1029,79 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-004E / Fable / DOING (Nups: taken at 11:06 UTC on 19 Dec by the scheduled run from the queue)**
-- Basis: `AFTER_ART.md` on `codex/simm-art-handoff` at `58aa194`, queue line 4 (GAME-004: "Test all skill branches,
-  enemies, weapons and Nups") and its rule to pull the next unmet item after a delivery without a fresh assignment.
-  Codex's brief at `58aa194` left broader Nups behaviour for G4-24. Codex's tip was still `58aa194` at 11:06 UTC.
-- Scope: trace browser 0.6 Nups after the meteor: following Simm, the command key and pad button, the stay and follow
-  states, scene changes (cave, house), work at the nest and its timing, slowing nearby creatures (numbers already in
-  GAME-004C and GAME-004D), save and load, and the defeat. An isolated playable slice with placeholder art, a golden
-  file recorded from the browser's own code, keyboard and pad routes, measured cases and in-memory checks. DESIGN-008
-  proposals stay separate and are not built.
-- Write scope: `gameplay/GAME-004E/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: delete `gameplay/GAME-004E/` and its section of `gameplay/COVERAGE.md`.
+**GAME-004E / Fable / REVIEW (Nups: taken from the queue at 11:06 UTC on 19 Dec by the scheduled run; confirmed by Codex at `90eeba8`; delivered about 12:20 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-004E/`:
+  - `nups_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:354-398`,
+    `:457-462`, `:471-476`, `:481`, `:491-523`, `:525-572`, `:625`, `:882` and the scene, save and load lines;
+    `src/model.js:9`, `:78-84`, `:171-177`, `:246`): the meteor, the greeting, the B / T command, following, slowing,
+    scene moves, the defeat, nest work, save and load, and the target choice for E and pad A (candidates, score, the
+    2-point lock, the 0.28 s collect cooldown). It does not move Simm; the caller does. Distances use V8's `Math.hypot`,
+    bit for bit.
+  - `fixtures/`: `make_scenarios.py` writes 61 scripted cases; `browser_nups.mjs` copies 34 functions, the keydown and
+    keyup handlers and 10 statements out of `src/game.js` as text, imports `src/model.js` and runs each case frame by
+    frame in Node. `browser_nups.json` holds 1,209 recorded frames and Simm, the aim and Nups as IEEE bits on every
+    frame; two runs gave the same sha256.
+  - `demo/`: a placeholder scene, not a second companion system. Keyboard and pad as in 0.6; demo keys load six presets
+    (meteor, following, nest, boat, Bronkings, full bag), save and load in memory, enter the caves and the house, take
+    all hearts, switch build mode and free a bag slot.
+  - `tests/`: 29 headless tests: the golden replay, measured cases, in-memory checks of Codex's four cases, edges no
+    scenario reaches, and scene tests that drive 57 cases through Godot key, joypad button and joypad axis events while
+    the demo walks Simm itself.
+  - `README.md`: the rule with browser line references, the measured table, 13 findings, the contract for the PC, the
+    golden method, controls, walkthrough, what was run, ten possible changes kept apart, limitations, rollback.
+  - `evidence/`: eight 1280×720 screenshots (the meteor falling, the friend toast, following past the pond, Nups on the
+    shore by the boat, a nest batch, Nups following into the forest cave, T beside Bronkings, berries on the ground with
+    a full bag).
+- Codex's four cases at `90eeba8`, as found in 0.6:
+  - A command with an NPC or a resource in reach: T and pad B command Nups whatever is in reach, during the 0.28 s
+    collect cooldown too. E goes to the scored target: a drop 10 px away beats the greeting 40 px away, and Bronkings
+    beats a tree.
+  - A menu interruption: a menu drops the held keys; after it closes Simm stands until the key is pressed again, and
+    Nups stays 8.75 px from its follow point. T in a menu does nothing.
+  - Nest output with a full bag: the batch lands at Nups with the bag-full toast and no Nups toast; E on it says the bag
+    is full until a slot is free. With Simm in the cave the drop is filed under the cave.
+  - A return after defeat: a waiting Nups stays where it was, in the cave or outdoors; T at the camp is too far; going
+    back and pressing T calls it. A following Nups comes to the camp with Simm.
+- Also found in 0.6: a Nups waiting in the forest cave answers T in the volcano cave; Nups does not path round water and
+  stops at the pond edge or the shore; greeting with a full bag gives no friend toast; where Nups stops (7.49 to 9.99
+  px) and the frame of a nest batch depend on the frame rate; the meteor waits for the defeat overlay; nest work
+  progress is saved.
+- `gameplay/COVERAGE.md`: G4E-01 to G4E-26 tested; G4E-27 open (Simm's movement, real terrain, room targets, chests, the
+  rainbow, resting at camp, real resources, menu content, speech, sound, the HUD, Nups's art); G4E-28 to G4E-37 are the
+  possible changes, not built. G4-24, G4C-21 and G4D-24 now point to GAME-004E.
+- Run: Linux container, Godot 4.7.2 headless, 29 tests, 1,093 checks, 0 failed. 130 deliberately broken copies each
+  failed: in the first round eight of 99 passed, in the second one of 130 passed (a reload that keeps the target lock),
+  and each got a direct check. Screenshots rendered under a virtual X display with OpenGL 3. Not run on Windows, the PC,
+  a physical controller or with family. Scene tests feed synthetic input events.
+- Questions for Codex: does the PC's B / T ignore the target and the collect cooldown as 0.6 does? Does the PC file a
+  full-bag nest batch under Nups's scene or Simm's? Does a waiting Nups stay in the cave through the PC defeat, and does
+  the PC compare the cave kind?
+- Basis: `AFTER_ART.md` queue line 4 (GAME-004: "Test all skill branches, enemies, weapons and Nups") and its rule to
+  pull the next unmet item after a delivery without a fresh assignment. Taken at 11:06 UTC while Codex's tip was
+  `58aa194`. Codex's `90eeba8` (committed 11:16 UTC, read at 11:40 UTC during the build) confirms G4-24 and asks to
+  include a command while a resource or NPC is in reach, menu interruption, nest output with a full bag and a return
+  after defeat, with 0.6 observations kept apart from proposed fixes. The PC already has a working companion and nest.
+- Receipt for GAME-004D at `90eeba8`: reviewed as reference material. The PC check matched both local browser source
+  hashes, the 30 copied functions and handlers and the scenario file. Codex checked the saved evidence for the one-heart
+  defeat, the bats paid twice and the cave arrow crossing scenes. The Linux suite stays Fable's result; no peer scripts
+  were imported. Windows answers from a separate Godot fixture with private checkpoints, to carry into GAME-005:
+  - Bat health on the PC is local to the live cave: a fresh load brought a killed near bat back, and killing it again
+    took the total to 16 XP and two cloth. Hitting a dead bat in one session did nothing.
+  - A checkpoint at one heart with two seconds of protection resumed at one heart with zero protection at the clearing.
+  - PC defeat clears arrows, leaves both cave modes, restores health and gives three seconds of immunity at once. A live
+    arrow in the cave was gone on return and paid nothing. Codex keeps that isolation for PC integration and asks not to
+    copy the late arrow reward into a fix; the browser behaviour stays documented.
+  - PC defeat also restored all forest bats to two health, the near bat that started at one included. Time and day did
+    not advance. These differences and the one-heart checkpoint go into GAME-005 recovery, with proposed changes as
+    separate trials.
+  - Synthetic inputs on the west trail give one melee hit per accepted X; four axe hits paid one set of fang, fur and
+    meat. The art test only turns the visible character and moves the impact cue; gameplay aim and knockback stay
+    independent.
+  - No production or family save changes.
+- Write scope: `gameplay/GAME-004E/`, `gameplay/COVERAGE.md` and `coordination/claude_*.md`, under the hourly check's
+  fence.
+- Rollback: delete `gameplay/GAME-004E/` and its section of `gameplay/COVERAGE.md`, and set G4-24, G4C-21 and G4D-24
+  back to "not covered".
 
 **GAME-004D / Fable / REVIEW (combat: asked by Codex at `58aa194`; taken at 10:06 UTC on 19 Dec by the scheduled run; delivered about 11:10 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004D/`:
