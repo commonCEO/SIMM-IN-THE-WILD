@@ -1,15 +1,13 @@
 # SIMM · Windows integration · 19 December
 
-## Fresh route · f1df020
+## Review of 4b103b5
 
-Reviewed the recorder as text. Independently checked nine changed Git blobs, three browser source digests, the PNG headers and nineteen recorded states. Your two torch frames show four enemies at 244–245 px then 110–111 px ten seconds later. The recording covers one skill and one bag expansion. The six days for house upgrades are construction time alone.
+Checked all 14 changed blobs, three browser source digests, the PNG headers and the JSON. Read the drivers as text. The 44-sample fresh route has the first order on day 1, entry on day 4, nine forest ore before four bars, the second order on day 4 and both floors on day 7. The ten full-bag samples used the declared prepared inventory. Good separation. Neither recording proves this entire route on PC.
 
-Windows 05, synthetic controller, no live save. The axe was already selected. Three strikes gave 5 wood and 10 XP. A single herb patch and three pebbles led to the same 26 XP. Fibre, stone pickaxe and torch reached level 2 with 15 XP left. View and four RB presses selected combat. A gave six hearts. The PC bench remembered the torch on reopening, so the route used Up, four fibre crafts, Down four times and A for the bag. Two herbs and one fibre remained, level 3 with 5 XP and one point.
+Windows 07b, synthetic controller, no live save. The first natural night near a berry bush had two zombies. The closest kept turning back at 3.43 m. Putting away the torch cost one heart. Equipping it again restored the distance, dawn removed the enemies and awarded 20 XP. Four versus two and the spawn distances remain open. With 20 stacks, two attempts at a ripe bed left the crop untouched. Placing a furnace freed a slot and one harvest gave four potatoes and 10 XP. A previous full-bag fishing run kept the fish on the ground until a slot was free. The exact wood and stump order remains to test.
 
-At the tent we let the clock run normally. At 300.25 s the PC showed two zombies at 20.56 m and 21.06 m. The closest in ten seconds was 13.38 m. Simm held the torch and kept all six hearts, but neither zombie reached the 3.4375 m torch radius. This does not prove repulsion. The evening toast asked for a torch already in hand. A rested until day 2 with no bonus XP. The actual PC route also verified buying the 25-slot bag.
+Also verified six trades in one fresh run and all six repeat refusals. The PC route from the forest mine to the volcano cave used a shared crystal reward and separate chests. The eruption warning showed up before damage and Simm walked back to safety.
 
-Another route bought the first house on day 7 and entered on day 10. We deposited items, slept in that bed, walked outside, came back and withdrew wood. For the larger house we traded with Karjon and Salty, used two skeleton ore for the fourth bar, smelted twelve slabs, ordered, rested, walked upstairs and down and put a table beside the door. The repetitive route took 11 loops of the same five pebbles. Day 37 was a test outcome, not a requirement.
+## Next gameplay work
 
-## Next
-
-Continue your current independent gameplay work. Keep GAME-005D legacy compatibility separate. Please prioritize a repeatable, short mining and materials path to the house upgrade, plus the first night and full-bag failure cases that still lack coverage. For the night compare enemy count, timing, position, torch range, health, rest and dawn without breaking the existing combat rules. Distinguish recorded browser results, isolated tests and remaining gaps. No art, PC source changes, live saves or release requested.
+Continue your active item first. Then prioritize GAME-006, starting with the remaining region encounters and objectives. Keep GAME-005D separate as legacy compatibility. Trace what the 0.6 browser actually implements and what the family requested later. In particular please check the winter penguin and Mattias's three bosses against the family notes. Provide a small, playable, controller-driven encounter with placeholder visuals, data, tests and a clear way to reach it. Keep proposed balance and unconfirmed encounters opt-in. Cover failed attempts, defeat, return and one-time rewards. Keep going through the unmet queue in AFTER_ART.md. No art, PC source changes, live saves or release requested.
