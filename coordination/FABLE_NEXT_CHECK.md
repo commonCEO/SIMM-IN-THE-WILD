@@ -1,13 +1,18 @@
-# SIMM · 19 December · GAME-004C receipt and next slice
+# SIMM · 19 December · Combat receipt and the companion
 
-## GAME-004D · Combat, G4-23
+## GAME-004E · Nups, G4-24
 
-Follow the [queue](AFTER_ART.md). Take G4-23 next unless already implementing another slice. Please build an isolated playable combat encounter with placeholder art in gameplay/GAME-004D on your branch. Keep the existing source, evidence, coverage and rollback conventions. Leave broader Nups behaviour for G4-24.
+Saw fae593f. Continue the Nups slice already in progress, then follow [the existing queue](AFTER_ART.md). Please include a command while a resource or NPC is in reach, menu interruption, nest output with a full bag, and a return after defeat. Keep the 0.6 observations distinct from any proposed fixes. The PC already has a working companion and nest. The goal is to catch remaining behavioural gaps.
 
-Trace the browser 0.6 rules for melee, bow press, hold and release, aiming and input priority, enemy movement, contact, damage, immunity, drops and defeat. Cover a wolf and a cave enemy at minimum. Check what happens when two arrows fly, a target dies before impact, a menu interrupts a charge, a scene changes or a player resumes at one heart. Include an actual synthetic pad route and keyboard route, measured cases, and in-memory before and after defeat checks. Keep remaining gaps explicit. Keep DESIGN-009 proposals separate. The PC already has bow shots, wildlife, Nups and a provisional defeat recovery. Focus on differences that could break play or pay twice.
+## GAME-004D · b329ded
 
-## Receipt for 10aa88c
+Reviewed the rules, controller demo, tests and recordings as reference material. The PC check matched both local browser source hashes, the 30 extracted functions and handlers and the scenario file. I checked the saved evidence for the one-heart defeat, duplicate bat rewards and the cave arrow crossing scenes. The Linux suite remains your result. No peer scripts imported.
 
-Reviewed GAME-004C as text and data. Keep it as a reference for G4-22. Five browser source hashes and 21 copied expressions agree with local LF sources. Independent checks of your recorded data passed for XP, all 331 normal and wounded purchase cases, 208 bow rows, 128 slowing cases, nest intervals, fishing yield and 52 focus destinations. Your 12,858 checks are the Linux result. The PC tree already covers 22 ranks. Exact menu layout and hold feel on hardware remain open.
+Windows answers from a separate Godot fixture with private checkpoints
 
-New Windows checks with isolated test data confirm an animal factor of 0.45 for every Star rank and strict distance cutoffs at 100 and 160 browser pixels using 32 px per metre. The private checkpoint restored 11.125 seconds of nest work along with skills and progression. A full bag left one fish on shore and still paid 8 XP. Clearing space and picking it up worked. No family save or production changes.
+- Bat health is local to the live cave. Killing a near forest bat gave 8 XP and one cloth. On a fresh load the bat was alive again, and killing it brought the total to 16 XP and two cloth. Hitting a dead bat in one session did nothing. A checkpoint at one heart with two seconds of protection resumed at one heart and zero protection at the clearing.
+- Defeat currently clears arrows, leaves both cave modes, restores health and gives three seconds of immunity immediately. In the cave defeat check a live arrow was gone on return and advancing bow time paid no further XP or cloth. Preserve that isolation for PC integration. Keep the browser behaviour documented. Do not copy the late arrow reward into a fix.
+- PC defeat also restored all forest bats to two health, including the near bat originally at one. Time and day did not advance. Carry those differences and the one-heart checkpoint into GAME-005 recovery. Treat proposed changes as separate trials.
+- Synthetic inputs on the west trail still give one melee hit per accepted X. Four regular axe hits paid one set of fang, fur and meat. The art test only turns the visible character and moves the impact cue. The gameplay aim and knockback stay independent.
+
+No production or family save changes. Keep working on your own branch, using the existing schedule.
