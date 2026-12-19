@@ -15,6 +15,7 @@ extends Node2D
 const Rules := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
 const Worlds := preload("res://fixtures/worlds.gd")
+const RealTerrain := preload("res://fixtures/real_terrain.gd")
 const DemoText := preload("res://demo/demo_text.gd")
 
 const KEY_CODES := {
@@ -34,8 +35,8 @@ const PAD_BUTTONS := {
 const TRIGGER_BUTTONS := {JOY_AXIS_TRIGGER_LEFT: 6, JOY_AXIS_TRIGGER_RIGHT: 7}
 const STICK_AXES := {JOY_AXIS_LEFT_X: 0, JOY_AXIS_LEFT_Y: 1, JOY_AXIS_RIGHT_X: 2, JOY_AXIS_RIGHT_Y: 3}
 const TRIGGER_DOWN := 0.25
-const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10]
-const PRESET_KEYS := ["F1", "F2", "F3", "F4", "F6", "F7", "F8"]
+const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_P]
+const PRESET_KEYS := ["F1", "F2", "F3", "F4", "F6", "F7", "F8", "F11", "F12"]
 const OPT_IN_PRESETS := [4, 6]
 
 const COLOR_GRASS := Color("4f7a3a")
@@ -177,6 +178,15 @@ func _demo_key(code: int) -> void:
 		load_preset(5)
 	elif code == KEY_F8:
 		load_preset(6)
+	elif code == KEY_F11:
+		load_preset(7)
+	elif code == KEY_F12:
+		load_preset(8)
+	elif code == KEY_P:
+		var p: Dictionary = w.state.player
+		_note("demo: P places a boat on tile (%d, %d)" % [floori(p.x / 32) + 1, floori(p.y / 32)])
+		Region.place_boat(w, floori(p.x / 32) + 1, floori(p.y / 32))
+		_drain_log()
 	elif code == KEY_F10:
 		Region.apply_family_placeholders(w, not w.region.family_opt_in)
 		_note("demo: family placeholders %s" % ("ON (opt-in)" if w.region.family_opt_in else "OFF"))
@@ -238,9 +248,33 @@ func _draw() -> void:
 	var size_px := get_viewport_rect().size
 	var off: Vector2 = size_px / 2.0 - Vector2(st.player.x, st.player.y)
 	var font := ThemeDB.fallback_font
+	if st.get("inCave", false):
+		_draw_cave(off, font)
+		_draw_simm(off)
+		_draw_hud(size_px, font)
+		return
 	draw_rect(Rect2(Vector2.ZERO, size_px), COLOR_GRASS)
 	draw_rect(Rect2(Vector2(45 * 32, 0) + off, Vector2(119 * 32, 25 * 32)), COLOR_SNOW)
-	draw_rect(Rect2(Vector2(_sea_x(), 0) + off, Vector2(28 * 32, 144 * 32)), COLOR_SEA)
+	var rows := _sea_rows()
+	for ty in rows.size():
+		draw_rect(Rect2(Vector2(rows[ty] * 32, ty * 32) + off, Vector2((192 - rows[ty]) * 32, 32)), COLOR_SEA)
+	for spot in [[Region.CAVE, "KOOBAS (cave mouth)", 58.0], [Region.VOLCANO, "VULKAAN (volcano)", 60.0]]:
+		var mc: Vector2 = Vector2(spot[0].x, spot[0].y) + off
+		draw_circle(mc, 14, Color("3a2f2a"))
+		draw_arc(mc, spot[2], 0, TAU, 40, Color(1, 1, 1, 0.15), 1.0)
+		draw_string(font, mc + Vector2(-40, -20), spot[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
+	for r in w.get("resources", []):
+		if r.get("inCave", false):
+			continue
+		var rc := Vector2(r.x, r.y) + off
+		draw_circle(rc, 9, Color("2e5a2a") if r.type == "wood" else Color("8a8a80"))
+		draw_string(font, rc + Vector2(10, 4), r.type, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_DIM)
+	for b in st.buildings:
+		if b.type == "boat" and str(b.get("id", "boat:%d:%d" % [int(b.x), int(b.y)])) != str(st.get("boatId", "")):
+			var bc := Vector2((b.x + 0.5) * 32, (b.y + 0.5) * 32) + off
+			draw_rect(Rect2(bc - Vector2(20, 6), Vector2(40, 14)), Color("8a5a32"))
+			draw_arc(bc, 42, 0, TAU, 32, Color(1, 1, 1, 0.15), 1.0)
+			draw_string(font, bc + Vector2(-20, -12), "boat", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_TEXT)
 	draw_circle(Vector2(992, 928) + off, 26, Color("b88a4a"))
 	draw_string(font, Vector2(992, 928) + off + Vector2(-20, -32), "LAAGER", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
 	for n in Region.NPCS:
@@ -248,10 +282,10 @@ func _draw() -> void:
 		draw_rect(Rect2(c - Vector2(9, 14), Vector2(18, 28)), Color("c9a46a"))
 		var done: bool = st.npcQuests.get(n.id, false)
 		draw_string(font, c + Vector2(-24, -22), n.name + (" (done)" if done else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
-		draw_arc(c, Region.NPC_RANGE, 0, TAU, 32, Color(1, 1, 1, 0.15), 1.0)
+		draw_arc(c, Region.Policy.RANGE.npc, 0, TAU, 32, Color(1, 1, 1, 0.15), 1.0)
 	var whale := Vector2(Region.WHALE.x, Region.WHALE.y) + off
 	draw_circle(whale, 30, Color("8cb8cb"))
-	draw_arc(whale, Region.WHALE_RANGE, 0, TAU, 64, Color(1, 1, 1, 0.12), 1.0)
+	draw_arc(whale, Region.Policy.WHALE_RANGE, 0, TAU, 64, Color(1, 1, 1, 0.12), 1.0)
 	for a in w.animals:
 		if Rules.HOSTILE_TYPES.has(a.type):
 			draw_arc(Vector2(a.homeX, a.homeY) + off, 210 if a.type in ["skeleton", "troll"] else 150, 0, TAU, 48, Color(1, 1, 1, 0.10), 1.0)
@@ -306,8 +340,35 @@ func _draw_rainbow(off: Vector2, font: Font) -> void:
 		draw_string(font, end + Vector2(10, -8), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_TEXT)
 
 
-func _sea_x() -> float:
-	return 164.0 * 32.0
+var _rows_for = null
+var _rows: Array = []
+
+
+## The first sea tile on each row: 164 on the flat arena, the 0.6 coast on the
+## 0.6 terrain.
+func _sea_rows() -> Array:
+	if _rows_for == w.terrain:
+		return _rows
+	_rows_for = w.terrain
+	_rows = []
+	for ty in 144:
+		var tx := 0
+		while tx < 192 and not (w.terrain.water((tx + 0.5) * 32, (ty + 0.5) * 32) and w.terrain.biome_at((tx + 0.5) * 32, (ty + 0.5) * 32) == "sea"):
+			tx += 1
+		_rows.append(tx)
+	return _rows
+
+
+## The cave hall (model.js:243-244) with the arch of light at the exit.
+func _draw_cave(off: Vector2, font: Font) -> void:
+	draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color("15110f"))
+	for r in RealTerrain.DUNGEON_ROOMS + RealTerrain.DUNGEON_CORRIDORS:
+		draw_rect(Rect2(Vector2(r[0] * 32, r[1] * 32) + off, Vector2(r[2] * 32, r[3] * 32)), Color("4a3f36"))
+	var ex := Vector2(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y) + off
+	draw_arc(ex, 18, PI, TAU, 24, Color("ffe39a"), 4.0)
+	draw_arc(ex, 48, 0, TAU, 48, Color(1, 1, 1, 0.15), 1.0)
+	draw_string(font, ex + Vector2(-50, 30), "exit (arch of light)", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
+	draw_string(font, Vector2(12, 120), "IN THE %s CAVE HALL" % ("VOLCANO" if w.state.get("caveKind", "") == "volcano" else "FOREST"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, COLOR_TEXT)
 
 
 func _draw_simm(off: Vector2) -> void:

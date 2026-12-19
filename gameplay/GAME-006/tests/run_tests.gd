@@ -8,6 +8,8 @@ const Region := preload("res://region_rules.gd")
 const Worlds := preload("res://fixtures/worlds.gd")
 const DemoScene := preload("res://demo/region_demo.tscn")
 const RecordedTerrain := preload("res://fixtures/recorded_terrain.gd")
+const RealTerrain := preload("res://fixtures/real_terrain.gd")
+const Policy := preload("res://target_policy.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -37,15 +39,29 @@ const TESTS := [
 	"test_family_boss_opt_in",
 	"test_family_switch_twice_off_reload_and_win",
 	"test_direct_edges",
+	"test_real_terrain_matches_model",
+	"test_rims_match_browser",
+	"test_aim_and_level_reach_the_policy",
+	"test_coast_landings_match_browser",
+	"test_blocked_landings_match_browser",
+	"test_recorded_targets_match_browser",
+	"test_boat_route_by_pad",
+	"test_boat_defeat_at_sea",
+	"test_boat_placement_reasons",
+	"test_volcano_entry_and_exit",
+	"test_shore_recovery_on_reload",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
 	"test_scene_presets_and_checkpoint",
+	"test_scene_travel_presets",
 ]
 
 var _checks := 0
 var _failures := 0
 var _current := ""
 var golden: Dictionary
+var travel: Dictionary
+var route: Dictionary
 
 
 func _initialize() -> void:
@@ -54,6 +70,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	golden = _load("res://fixtures/browser_region.json")
+	travel = _load("res://fixtures/browser_travel.json")
+	route = _load("res://fixtures/boat_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -1257,5 +1275,468 @@ func test_scene_presets_and_checkpoint() -> bool:
 	check(s.status().opt_in and Region.boss_count(s.w) == 1, "F10 switches the family placeholders on in the running world")
 	tap_key(s, KEY_F10)
 	check(not s.status().opt_in and Region.boss_count(s.w) == 0 and s.w.region.penguin == null, "F10 again switches them off")
+	s.queue_free()
+	return true
+
+
+# ---------------------------------------------------------------- travel (second slice)
+
+## A started world on the 0.6 terrain (fixtures/real_terrain.gd), no creatures.
+func real_world(s: Dictionary) -> Dictionary:
+	var setup := s.duplicate(true)
+	setup.terrain = "real"
+	if not setup.has("animals"):
+		setup.animals = "none"
+	if not setup.has("tool"):
+		setup.tool = "hand"
+	var w := Worlds.make_world(setup)
+	w.test_now = 0.0
+	return w
+
+
+## The HUD line for this frame (game.js:481-482 through the policy copy).
+func prompt_of(w: Dictionary, build := false) -> String:
+	var t := Region.get_target(w)
+	var ui := {"build": build, "pad": true}
+	var line := Policy.prompt("et", ui, Combat.tool_id(w), null if t.is_empty() else {"label_et": t.label})
+	return " ".join(line.split(" ", false))
+
+
+func lock_text(lock) -> String:
+	if lock == null:
+		return "null"
+	return "%s@%d,%d" % [lock.kind, int(round(float(lock.x))), int(round(float(lock.y)))]
+
+
+## A recorded lock {kind, x, y} as the policy's lock, with the id of the source
+## at that place in this world's snapshot.
+func lock_from(w: Dictionary, rec) -> Variant:
+	if rec == null:
+		return null
+	var snap := Region.target_snapshot(w, {})
+	for src in snap.sources:
+		if src.kind == rec.kind and near(src.x, rec.x, 0.01) and near(src.y, rec.y, 0.01):
+			return {"kind": src.kind, "id": src.id, "x": float(src.x), "y": float(src.y)}
+	return {"kind": rec.kind, "id": "missing", "x": float(rec.x), "y": float(rec.y)}
+
+
+## The resources a recorded case saw within 100 px, as world records.
+func recorded_resources(c: Dictionary) -> Array:
+	var out := []
+	for src in c.near.get("sources", []):
+		if src.kind == "resource":
+			out.append({"id": int(src.id), "type": src.type, "x": float(src.x), "y": float(src.y),
+				"alive": src.alive, "removed": src.removed, "inCave": c.in_cave})
+	return out
+
+
+func boat_records(c: Dictionary) -> Array:
+	var out := []
+	for b in c.boats:
+		out.append({"id": b.id, "type": "boat", "x": int(b.x), "y": int(b.y)})
+	return out
+
+
+func boat_of(w: Dictionary) -> Dictionary:
+	for b in w.state.buildings:
+		if b.type == "boat":
+			return b
+	return {}
+
+
+func test_real_terrain_matches_model() -> bool:
+	check(not travel.is_empty() and travel.source_sha256["src/model.js"] == "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+		"browser_travel.json is present and was recorded from model.js 65bcd567")
+	var t := RealTerrain.new()
+	var bad := 0
+	var first := ""
+	for s in travel.terrain_samples:
+		if t.water(s[0], s[1]) != s[2] or t.biome_at(s[0], s[1]) != s[3] or t.height_at(s[0], s[1]) != int(s[4]):
+			bad += 1
+			if first == "":
+				first = "%s -> %s %s %d" % [str(s), t.water(s[0], s[1]), t.biome_at(s[0], s[1]), t.height_at(s[0], s[1])]
+	check(bad == 0, "%d points: water, biome and height as model.js answers them (%d differ %s)" % [travel.terrain_samples.size(), bad, first])
+	var edge_bad := 0
+	for ty in 144:
+		var tx := 0
+		while tx < 192 and not (t.water((tx + 0.5) * 32, (ty + 0.5) * 32) and t.biome_at((tx + 0.5) * 32, (ty + 0.5) * 32) == "sea"):
+			tx += 1
+		if tx != int(travel.sea_edge_tile_per_row[ty]):
+			edge_bad += 1
+	check(edge_bad == 0, "the first sea tile on each of the 144 rows (164 at row 0, %d at row 65) as model.js (%d differ)" % [int(travel.sea_edge_tile_per_row[65]), edge_bad])
+	check(t.water(15 * 32, 19 * 32) and t.biome_at(15 * 32, 19 * 32) != "sea", "the camp lake is water but not sea")
+	check(t.water(110 * 32, 65 * 32) and t.biome_at(110 * 32, 65 * 32) == "desert", "the desert pond is water in the desert")
+	check(not RealTerrain.dungeon_blocked(1024, 880) and not RealTerrain.dungeon_blocked(1024, 928), "the cave hall is open where 0.6 puts Simm and at the exit")
+	check(RealTerrain.dungeon_blocked(1024, 560), "and closed above the hall (tile row 17)")
+	return true
+
+
+## The rims the random points rarely hit, as model.js and game.js:457 answer
+## them (browser_travel.mjs section 4b).
+func test_rims_match_browser() -> bool:
+	var t := RealTerrain.new()
+	var bad := []
+	for s in travel.rim_samples:
+		if t.water(s[0], s[1]) != s[2] or t.biome_at(s[0], s[1]) != s[3] or t.height_at(s[0], s[1]) != int(s[4]):
+			bad.append(s)
+	check(travel.rim_samples.size() == 1999 and bad.is_empty(), "%d tile centres on the beach strip and around both lakes and the pond (%d differ %s)" % [travel.rim_samples.size(), bad.size(), str(bad.slice(0, 2))])
+	bad = []
+	for s in travel.cave_wall_samples:
+		if RealTerrain.dungeon_blocked(s[0], s[1]) != s[2]:
+			bad.append(s)
+	check(travel.cave_wall_samples.size() == 3000 and bad.is_empty(), "%d points within 10 px of the cave walls (%d differ %s)" % [travel.cave_wall_samples.size(), bad.size(), str(bad.slice(0, 2))])
+	var layout := []
+	for b in travel.solid_layout:
+		var c: Dictionary = b.duplicate()
+		c.x = int(c.x)
+		c.y = int(c.y)
+		layout.append(c)
+	bad = []
+	for s in travel.solid_samples:
+		if RealTerrain.solid_building(layout, s[0], s[1]) != s[2]:
+			bad.append(s)
+	check(travel.solid_samples.size() == 3400 and bad.is_empty(), "%d points around walls, doors, a window, a chest, a table and beds, 400 of them at the bed ends (%d differ %s)" % [travel.solid_samples.size(), bad.size(), str(bad.slice(0, 2))])
+	var w := {"state": {"boatId": "b1", "interior": null, "buildings": [], "home": {"level": 0, "x": 24, "y": 33}}}
+	bad = []
+	for s in travel.boat_blocked_samples:
+		if t.blocked(w, s[0], s[1], false, false) != s[2]:
+			bad.append(s)
+	check(travel.boat_blocked_samples.size() == 4208 and bad.is_empty(), "%d answers for Simm in a boat on lakes, the pond, the coast and the top edge (%d differ %s)" % [travel.boat_blocked_samples.size(), bad.size(), str(bad.slice(0, 2))])
+	return true
+
+
+## The aim and the level reach the policy copy (target_policy.gd, recorded
+## against the browser in GAME-004B): two stones 30 px either side of Simm, the
+## aim picks one; a stone on another level is no target (game.js:476).
+func test_aim_and_level_reach_the_policy() -> bool:
+	for side in [1.0, -1.0]:
+		var w := real_world({"player": [4000, 2096]})
+		w.resources = [{"id": 1, "type": "stone", "x": 3970.0, "y": 2096.0}, {"id": 2, "type": "stone", "x": 4030.0, "y": 2096.0}]
+		w.aim = {"x": side, "y": 0.0}
+		check(Region.get_target(w).get("x", 0.0) == 4000.0 + 30.0 * side, "aim %s: the stone on that side" % ("east" if side > 0 else "west"))
+	var t := RealTerrain.new()
+	var simm := Vector2.ZERO
+	var stone := Vector2.ZERO
+	for ty in range(4, 15):
+		for tx in range(15, 28):
+			var p := Vector2((tx + 0.5) * 32, (ty + 0.5) * 32)
+			for a in 32:
+				var q := p + Vector2(cos(a * TAU / 32), sin(a * TAU / 32)) * 30
+				if stone == Vector2.ZERO and not t.water(q.x, q.y) and t.height_at(q.x, q.y) != t.height_at(p.x, p.y):
+					simm = p
+					stone = q
+	check(stone != Vector2.ZERO, "on the hill at tile (21, 9): Simm on level %d, a point 30 px away on level %d" % [t.height_at(simm.x, simm.y), t.height_at(stone.x, stone.y)])
+	var w2 := real_world({"player": [simm.x, simm.y]})
+	w2.resources = [{"id": 3, "type": "stone", "x": stone.x, "y": stone.y}]
+	w2.aim = {"x": (stone.x - simm.x) / 30.0, "y": (stone.y - simm.y) / 30.0}
+	check(Region.get_target(w2).is_empty(), "a stone 30 px away on another level is no target")
+	return true
+
+
+## 355 landings from browser_travel.json, each from a boat at one point of the
+## whole coast, replayed through leave_boat on the 0.6 terrain.
+func test_coast_landings_match_browser() -> bool:
+	var bad := 0
+	var landed := 0
+	var first := ""
+	for c in travel.coast_landings:
+		var r := _landing(c)
+		if not r.ok:
+			bad += 1
+			if first == "":
+				first = r.why
+		if c.boat_id == null:
+			landed += 1
+	check(travel.coast_landings.size() == 355 and landed == 285, "355 recorded cases, 285 landed in 0.6 and 70 refused")
+	check(bad == 0, "every case lands on the same point to 0.001 px, or is refused, as in 0.6 (%d differ %s)" % [bad, first])
+	return true
+
+
+func _landing(c: Dictionary) -> Dictionary:
+	var bx := floori(c.x / 32)
+	var by := floori(c.y / 32)
+	var w := real_world({"player": [c.x, c.y], "boat": true, "boat_at": [bx, by], "buildings": c.buildings})
+	var st: Dictionary = w.state
+	w.log.clear()
+	Region.leave_boat(w)
+	var b := boat_of(w)
+	var ok: bool
+	if c.boat_id == null:
+		ok = st.boatId == null and near(st.player.x, c.player.x, 6e-4) and near(st.player.y, c.player.y, 6e-4) \
+			and b.x == int(c.boat.x) and b.y == int(c.boat.y) and w.log.has("save") and toasts(w).is_empty()
+	else:
+		ok = st.boatId != null and st.player.x == c.x and st.player.y == c.y and toasts(w) == [Region.MSG_SHORE_TOO_FAR] \
+			and not w.log.has("save")
+	return {"ok": ok, "why": "(%s, %s): %s at (%.3f, %.3f), boat (%d, %d)" % [c.x, c.y, "ashore" if st.boatId == null else "in the boat", st.player.x, st.player.y, b.x, b.y]}
+
+
+## Furniture on Salty's beach and the map edges: the 96 points of each search
+## answered as game.js:457 blocked() and model.js answer them, then the landing.
+func test_blocked_landings_match_browser() -> bool:
+	for c in travel.building_cases + travel.edge_cases:
+		var w := real_world({"player": [c.x, c.y], "boat": true, "boat_at": [floori(c.x / 32), floori(c.y / 32)], "buildings": c.buildings})
+		var t = w.terrain
+		var bad := 0
+		for a in c.answers:
+			var x: float = c.x + cos(a[1] * PI / 8) * a[0]
+			var y: float = c.y + sin(a[1] * PI / 8) * a[0]
+			if t.water(x, y) != a[2] or t.blocked(w, x, y, true, false) != a[3] or t.height_at(x, y) != int(a[4]):
+				bad += 1
+		check(bad == 0, "%s: all 96 searched points answer as in 0.6 (%d differ)" % [c.name, bad])
+		var r := _landing(c)
+		check(r.ok, "%s: %s" % [c.name, "refused, as in 0.6" if c.boat_id != null else "lands at (%.3f, %.3f), as in 0.6" % [c.player.x, c.player.y]] + ("" if r.ok else " but " + r.why))
+	return true
+
+
+## The 32 recorded moments of boat_route.json (headless Chromium, synthetic pad):
+## the same prompt and the same target lock from the same position, aim, tool,
+## resources, boats and scene.
+func test_recorded_targets_match_browser() -> bool:
+	check(route.get("page_errors", ["x"]).is_empty() and route.cases.size() == 32, "boat_route.json: 32 cases, no page errors")
+	var i := 0
+	for c in route.cases:
+		var step: Dictionary = route.steps[i]
+		var w := real_world({"player": [c.x, c.y], "tools": step.tools, "buildings": boat_records(c), "resources": recorded_resources(c)})
+		var st: Dictionary = w.state
+		st.inCave = c.in_cave
+		st.caveKind = "forest" if c.in_cave else null
+		st.boatId = c.boat_id
+		w.aim = {"x": float(c.near.aim.x), "y": float(c.near.aim.y)}
+		w.target_lock = lock_from(w, c.near.lock)
+		var build: bool = str(c.prompt).begins_with("Parem kang")
+		var line := prompt_of(w, build)
+		check(line == c.prompt, "case %d (%s): prompt '%s' (0.6 '%s')" % [i, c.label.left(48), line, c.prompt])
+		var want = c.near.lock
+		var got = w.target_lock
+		check(lock_text(got) == lock_text(want), "case %d: the lock afterwards %s (0.6 %s)" % [i, lock_text(got), lock_text(want)])
+		i += 1
+	return true
+
+
+## The route of boat_route.json by pad on the 0.6 terrain: the cave without and
+## with tools, the boat refused on land and placed on the sea, boarding, a trip
+## to the whale and back, a refused landing, the pause menu, a reload in the
+## boat, a landing and boarding again. Positions where Simm walked between the
+## recorded moments are set from the recording; walking routes are not replayed.
+func test_boat_route_by_pad() -> bool:
+	var cases: Array = route.cases
+	var w := real_world({"player": [2068, 962], "tools": ["hand", "axe"]})
+	var st: Dictionary = w.state
+	w.aim = {"x": float(cases[1].near.aim.x), "y": float(cases[1].near.aim.y)}
+	check(prompt_of(w) == cases[1].prompt, "at the cave mouth: %s" % cases[1].prompt)
+	w.log.clear()
+	press(w, 0)
+	check(toasts(w) == [cases[2].toast] and not st.inCave and st.player.x == 2068.0, "A without pickaxe and torch: only the hint, as in 0.6")
+	# Part B: the tools and the boat materials added to the save, as prepared in 0.6.
+	st.tools.append_array(["pickaxe", "torch"])
+	st.inventory.wood = 25
+	st.inventory.iron = 2
+	st.inventory.fiber = 4
+	w.log.clear()
+	press(w, 0)
+	check(st.inCave and st.caveKind == "forest" and st.player.x == 1024.0 and st.player.y == 880.0 and toasts(w) == [cases[4].toast],
+		"A enters: Simm at (1024, 880) and the toast, as in 0.6")
+	check(saved_state(w).get("inCave", false) == true, "the game saved inside the cave")
+	check(prompt_of(w) == "A / E \u00b7 H\u00fcppa", "the exit is exactly 48 px away and its range is under 48: A jumps (0.6 the same)")
+	step(w, 1, pad([], [0.0, 1.0, 0.0, 0.0]))
+	check(st.player.y > 880.0 and prompt_of(w) == cases[5].prompt, "one frame of stick down and the exit is the target")
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(not st.inCave and st.caveKind == null and st.player.x == 2080.0 and st.player.y == 976.0 and toasts(w).is_empty(),
+		"A at the exit: back at (2080, 976), no toast, as in 0.6")
+	w.aim = {"x": 0.0, "y": 1.0}
+	check(prompt_of(w) == cases[6].prompt, "48 px below the mouth the cave is the target again (range 58): A would go straight back in")
+	# Salty's beach, where 0.6 stopped on the last land tile.
+	var c8: Dictionary = cases[8]
+	st.player.x = float(c8.x)
+	st.player.y = float(c8.y)
+	w.resources = recorded_resources(c8)
+	w.aim = {"x": 1.0, "y": 0.0}
+	w.target_lock = null
+	check(prompt_of(w) == c8.prompt, "on the beach with the hand: the tree 34 px away is the target (%s)" % c8.prompt)
+	w.log.clear()
+	check(not Region.place_boat(w, 157, 65) and toasts(w) == [cases[11].toast] and st.inventory.wood == 25,
+		"the boat on the beach tile (157, 65): '%s', nothing paid" % cases[11].toast)
+	st.worldAge = 82.34660000000129
+	w.log.clear()
+	check(Region.place_boat(w, 158, 65) and toasts(w) == [cases[13].toast], "on the first sea tile (158, 65): '%s'" % cases[13].toast)
+	var boat := boat_of(w)
+	check(boat.get("id", "") == cases[13].boats[0].id, "the boat's id is 0.6's own: %s" % boat.get("id", ""))
+	check(nonzero({"wood": st.inventory.wood, "iron": st.inventory.iron, "fiber": st.inventory.fiber}).is_empty() and st.xp == 5,
+		"25 wood, 2 iron and 4 fibre paid and 5 XP, as in 0.6")
+	check(prompt_of(w) == cases[14].prompt and lock_text(w.target_lock) == lock_text(cases[14].near.lock),
+		"the boat 17.5 px away beats the tree 34 px away: %s" % cases[14].prompt)
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(st.boatId == boat.id and st.player.x == 5072.0 and st.player.y == 2096.0 and toasts(w) == [cases[15].toast],
+		"A boards: Simm at (5072, 2096) with the paddling hint, as in 0.6")
+	check(prompt_of(w) == cases[15].prompt, "in the boat the only target is going ashore (the tree 45 px away is not a candidate)")
+	step(w, 120, pad([], [1.0, 0.0, 0.0, 0.0]))
+	check(near(st.player.x, cases[16].x, 1.0) and st.player.y == 2096.0, "2 s east at 85 px/s: x %.1f (0.6 %d)" % [st.player.x, int(cases[16].x)])
+	check(walk_to(w, 5650, 2096, 1.5, 600) and prompt_of(w) == cases[17].prompt, "211 px from the whale the whale is the target")
+	check(walk_to(w, 5340, 2096, 1.5, 600), "paddled back towards land")
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(st.boatId != null and toasts(w) == [cases[18].toast], "about 270 px from land: '%s'" % cases[18].toast)
+	var x0: float = st.player.x
+	var time0: float = st.time
+	press(w, 9)
+	check(w.paused and w.menu_kind == "pause", "Menu opens the pause menu")
+	step(w, 60, pad([], [1.0, 0.0, 0.0, 0.0]))
+	check(st.player.x == x0 and st.time == time0, "1 s of stick with the menu open: the boat and the clock stand still, as in 0.6")
+	press(w, 1)
+	check(not w.paused, "B closes it")
+	Combat.save(w)
+	Region.reload_world(w)
+	st = w.state
+	check(st.boatId == boat.id and st.player.x == x0 and st.player.y == 2096.0 and w.target_lock == null, "after a reload Simm is still in the boat at the same spot, as in 0.6")
+	check(boat_of(w).x == 158 and boat_of(w).y == 65, "the boat record still says (158, 65): it moves only when Simm steps ashore")
+	# Paddle to the shore north-west and push west into it.
+	check(walk_to(w, 5200, 1765, 1.5, 1200), "paddled north-west")
+	step(w, 90, pad([], [-1.0, 0.0, 0.0, 0.0]))
+	check(st.player.x >= 5152.0 and st.player.x < 5153.5 and st.boatId != null, "west into the shore the boat stops at x %.2f, the edge of tile 161 (0.6 %d)" % [st.player.x, int(cases[24].x)])
+	st.player.y = 1765.0
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(st.boatId == null and Combat.hypot(st.player.x - cases[25].x, st.player.y - cases[25].y) < 2.0 and toasts(w).is_empty(),
+		"A beside the shore: ashore at (%.1f, %.1f), 0.6 (%d, %d), no toast" % [st.player.x, st.player.y, int(cases[25].x), int(cases[25].y)])
+	check(boat_of(w).x == 161 and boat_of(w).y == 55, "the boat record moves to the tile Simm left it on, (161, 55), as in 0.6")
+	w.resources = recorded_resources(cases[25])
+	w.aim = {"x": -1.0, "y": 0.0}
+	check(prompt_of(w) == cases[25].prompt, "beside it the boat (28 px) beats the tree (41 px): %s" % cases[25].prompt)
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(st.boatId == boat.id and st.player.x == 5168.0 and st.player.y == 1776.0, "A boards again at (5168, 1776), as in 0.6")
+	return true
+
+
+## Part C of boat_route.json: one heart and an empty stomach in the boat. After
+## 15 s of hunger Simm loses the heart, wakes at camp on day 2 out of the boat,
+## and the boat stays at sea where Simm last boarded it.
+func test_boat_defeat_at_sea() -> bool:
+	var cases: Array = route.cases
+	var w := real_world({"player": [5322, 1776], "boat": true, "boat_at": [161, 55], "health": 1, "time": 127})
+	var st: Dictionary = w.state
+	st.hunger = 0.0
+	step(w, 990)
+	check(st.player.x == 992.0 and st.player.y == 992.0 and st.day == 2 and st.boatId == null and st.health == 5,
+		"16.5 s later: at camp (992, 992), day 2, out of the boat, five hearts, as in 0.6 (time %.1f, 0.6 %.1f)" % [st.time, cases[30].time])
+	check(boat_of(w).x == 161 and boat_of(w).y == 55, "the boat is still at sea on (161, 55), as in 0.6")
+	check(saved_state(w).get("boatId", "x") == null, "the game saved the morning")
+	w.resources = recorded_resources(cases[30])
+	check(prompt_of(w) == cases[30].prompt, "at camp A jumps, as in 0.6")
+	return true
+
+
+func test_boat_placement_reasons() -> bool:
+	var w := real_world({"player": [5055, 2097], "inventory": {"wood": 25, "iron": 2, "fiber": 4}})
+	var st: Dictionary = w.state
+	check(Region.boat_placement(w, 158, 65).valid, "the first sea tile at Salty's beach is valid")
+	check(Region.boat_placement(w, 157, 65).reason == Region.MSG_BOAT_SEA, "a beach tile: the boat needs sea water")
+	check(Region.boat_placement(w, 163, 65).reason == Region.MSG_BUILD_FAR, "a tile 145 px or more away: too far (game.js:434)")
+	check(Region.boat_placement(w, 162, 65).reason == Region.MSG_BUILD_FAR and Region.boat_placement(w, 161, 65).valid, "145.003 px to the centre of (162, 65) is too far, 113 px to (161, 65) is not")
+	st.player = {"x": 6050.0, "y": 2097.0, "face": 1, "walk": 0}
+	check(Region.boat_placement(w, 190, 65).reason == Region.MSG_BUILD_EDGE and Region.boat_placement(w, 189, 65).valid, "column 190 (width 192 minus 2) is outside the build area, 189 is not")
+	st.player = {"x": 15 * 32.0, "y": 17 * 32.0, "face": 1, "walk": 0}
+	check(Region.boat_placement(w, 15, 19).reason == Region.MSG_BOAT_SEA, "the camp lake is water but not sea: refused")
+	st.player = {"x": 24 * 32.0, "y": 33 * 32.0, "face": 1, "walk": 0}
+	check(Region.boat_placement(w, 24, 33).reason == Region.MSG_BUILD_PLOT, "the home plot is checked before the water")
+	st.player = {"x": 5300.0, "y": 100.0, "face": 1, "walk": 0}
+	check(Region.boat_placement(w, 166, 1).reason == Region.MSG_BUILD_EDGE, "the top sea row is outside the build area")
+	st.player = {"x": 5055.0, "y": 2097.0, "face": 1, "walk": 0}
+	w.resources = [{"id": 1, "type": "stone", "x": 5072.0, "y": 2090.0, "alive": true, "removed": false}]
+	check(Region.boat_placement(w, 158, 65).reason == Region.MSG_BUILD_TREE, "a stone 6 px from the tile centre blocks it")
+	w.resources = [{"id": 2, "type": "branch", "x": 5072.0, "y": 2090.0, "alive": true, "removed": false}]
+	check(Region.boat_placement(w, 158, 65).valid, "a loose branch does not")
+	w.resources = []
+	st.inCave = true
+	check(Region.boat_placement(w, 158, 65).reason == Region.MSG_BUILD_CAVE, "in a cave nothing is built")
+	st.inCave = false
+	st.inventory.wood = 20
+	st.inventory.fiber = 0
+	check(Region.boat_placement(w, 158, 65).reason == Region.MSG_BUILD_MISSING + "5 Puit, 4 Taimekiud", "missing materials in 0.6 words: %s" % Region.boat_placement(w, 158, 65).reason)
+	st.skills.craft = 1
+	check(Region.boat_cost(st) == {"wood": 23, "iron": 2, "fiber": 4}, "one craft rank: 23 wood, 2 iron, 4 fibre (game.js:217)")
+	st.skills.craft = 0
+	st.inventory.wood = 10
+	st.inventory.fiber = 4
+	st.buildings.append({"id": "c1", "type": "chest", "x": 156, "y": 66, "items": {"wood": 15}})
+	check(Region.place_boat(w, 158, 65) and st.inventory.wood == 0 and st.buildings[0].items.wood == 0, "10 wood from the bag and 15 from a chest 80 px away")
+	check(Region.boat_placement(w, 158, 65).reason == Region.MSG_BUILD_TAKEN, "a second boat on the same tile: taken")
+	Region.board_boat(w, boat_of(w))
+	var saved: Dictionary = saved_state(w)
+	check(saved.boatId == boat_of(w).id and saved.player.x == 158 * 32 + 16, "boarding saves the game with Simm in the boat")
+	return true
+
+
+## Not recorded in the browser: the volcano entrance works like the cave
+## (game.js:388-390) and leads to the same hall, as a volcano cave.
+func test_volcano_entry_and_exit() -> bool:
+	var w := real_world({"player": [4224, 3632]})
+	var st: Dictionary = w.state
+	w.aim = {"x": 0.0, "y": -1.0}
+	st.tools.erase("torch")
+	press(w, 0)
+	check(not st.inCave and toasts(w).has(Region.MSG_CAVE_TOOLS), "with the pickaxe but no torch: only the hint")
+	st.tools.append("torch")
+	settle(w)
+	check(prompt_of(w) == "A / E \u00b7 Sisene vulkaani", "48 px below the volcano it is the target (range 60)")
+	press(w, 0)
+	check(st.inCave and st.caveKind == "volcano" and st.player.x == 1024.0 and st.player.y == 880.0, "A enters the volcano hall")
+	st.player.y = 900.0
+	settle(w)
+	press(w, 0)
+	check(not st.inCave and st.caveKind == null and st.player.x == 4224.0 and st.player.y == 3632.0, "the exit leads back to the volcano")
+	return true
+
+
+func test_shore_recovery_on_reload() -> bool:
+	var w := real_world({"player": [5200, 2096]})
+	var st: Dictionary = w.state
+	check(w.terrain.water(5200, 2096), "Simm stands in the sea without a boat (a prepared state)")
+	Combat.save(w)
+	Region.reload_world(w)
+	st = w.state
+	check(not w.terrain.water(st.player.x, st.player.y) and not Combat.blocked(w, st.player.x, st.player.y), "after a reload Simm stands on land (%.0f, %.0f)" % [st.player.x, st.player.y])
+	check(st.player.x == 157 * 32 + 16 and st.player.y == 65 * 32 + 16, "on the nearest open tile centre (157, 65), as game.js:464 picks it")
+	var w2 := real_world({"player": [5340, 2096], "boat": true, "boat_at": [166, 65]})
+	Combat.save(w2)
+	Region.reload_world(w2)
+	check(w2.state.player.x == 5340.0 and w2.state.boatId != null, "in the boat nothing moves")
+	return true
+
+
+## The demo's travel presets by pad: F11 at Salty's beach, P places the boat
+## (a demo stand-in for Y, the boat row and A), A boards, the stick paddles, A
+## steps ashore; F12 at the cave mouth, A enters, the stick steps down, A leaves.
+func test_scene_travel_presets() -> bool:
+	var s := _scene()
+	tap_key(s, KEY_F11)
+	check(s.preset == 7 and s.w.terrain is RealTerrain and s.w.state.player.x == 5055.0, "F11 loads Salty's beach on the 0.6 terrain")
+	tap_key(s, KEY_P)
+	var boat := boat_of(s.w)
+	check(boat.get("x", 0) == 158 and boat.get("y", 0) == 65 and s.w.state.xp == 5, "P places the boat on (158, 65), east of Simm, and pays")
+	tap_button(s, JOY_BUTTON_A)
+	check(s.w.state.boatId == boat.id and s.w.state.player.x == 5072.0, "pad A boards it (the boat beats the tree 34 px away)")
+	check(scene_walk(s, 5300, 2096, 4.0), "the left stick paddles east")
+	check(scene_walk(s, 5090, 2096, 4.0), "and back towards the beach")
+	tap_button(s, JOY_BUTTON_A)
+	check(s.w.state.boatId == null and not s.w.terrain.water(s.w.state.player.x, s.w.state.player.y), "pad A steps ashore")
+	tap_key(s, KEY_F12)
+	check(s.preset == 8 and s.w.state.player.x == 2068.0, "F12 loads the cave mouth")
+	tap_button(s, JOY_BUTTON_A)
+	check(s.w.state.inCave and s.w.state.player.y == 880.0, "pad A enters the hall")
+	s.handle_event(motion_event(JOY_AXIS_LEFT_Y, 1.0))
+	for i in 6:
+		s.tick(1.0 / 60.0)
+	s.handle_event(motion_event(JOY_AXIS_LEFT_Y, 0.0))
+	s.tick(1.0 / 60.0)
+	tap_button(s, JOY_BUTTON_A)
+	check(not s.w.state.inCave and s.w.state.player.y == 976.0, "a step down and pad A leaves by the arch")
 	s.queue_free()
 	return true

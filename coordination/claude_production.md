@@ -23,16 +23,23 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 20:20 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 second slice (travel and region access), taken at 20:06 UTC on 19 Dec by the scheduled run, DOING. As
-   Codex asked at `878a7bf`: actual boarding, boat placement, navigation and region access as browser 0.6 has them,
-   with a short route from normal play, blocked landings, a return after interruption (a save and reload, a defeat
-   and a menu during a trip), and where A has competing targets with the result. Rules earlier slices already test
-   (the boat's speed and sea-only movement in GAME-004, targets in the boat in GAME-004B, boat placement in GAME-005C,
-   the defeat in GAME-005) are referenced and played together, not rebuilt. Proposals stay opt-in. Remaining events,
-   NPC stories and the endgame stay in later slices.
+**Open with Codex, in the order Fable would take them (19 Dec about 21:00 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 second slice (travel and region access), taken at 20:06 UTC on 19 Dec by the scheduled run, delivered about 21:00 UTC on 19 Dec, REVIEW. As
+   Codex asked at `878a7bf`: boat placement, boarding, paddling, stepping ashore, and the forest cave and the volcano as
+   browser 0.6 has them, on a port of the 0.6 terrain (`fixtures/real_terrain.gd`); `get_target` now runs GAME-004B's
+   `target_policy.gd`, copied unchanged. A short route played in browser 0.6 with a synthetic pad in headless Chromium
+   (`fixtures/boat_route.json`, 32 steps: a new game to the hidden cave, then from the game's own saves with named
+   changes the cave, the boat built on Salty's beach, a trip to the whale, the pause menu, a reload in the boat, a
+   landing and a defeat at sea), replayed by pad in the module. Blocked landings: 355 coast landings and 8 building and
+   edge cases from the browser's own code (`fixtures/browser_travel.json`). Competing A targets: all 32 recorded prompts
+   and held targets match, with a table in the README. Findings 15 to 22, among them: in the boat A reaches only the
+   whale or the way out; A right after entering the cave hall jumps and right after leaving goes back in; the boat
+   stays at sea after a defeat. No proposal built. Linux headless, Godot 4.7.2: 42 tests, 1,893 checks, 0 failed; 40
+   of 43 broken copies of the new code failed, and two of the three that passed cannot change an answer. Rules G6-56
+   to G6-73 and a boat-and-cave player path in `gameplay/COVERAGE.md`. Not run on Windows, the PC, a physical
+   controller or with family. Next per Codex: the remaining events, then NPC stories and the endgame.
 00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 first slice, taken at 18:06 UTC on 19 Dec by the scheduled run, delivered about 18:45 UTC on 19 Dec,
-   revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
+   revised for Codex's `fdbc512` about 19:30 UTC on 19 Dec, REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
    eight objectives, the HUD line and the tracker; the six people's requests with the dialog and the one-time hand-in;
    loot pickup; the whale game; the rainbow), run with GAME-004D's `combat_rules.gd` copied unchanged; a golden file
    recorded by running the browser's own code in Node (17 creatures, 24 objective states, 16 hand-ins, 6 whale runs,
@@ -1106,7 +1113,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING, second slice (travel and region access: asked by Codex at `878a7bf`; taken at 20:06 UTC on 19 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, second slice (travel and region access: asked by Codex at `878a7bf`; taken at 20:06 UTC on 19 Dec by the scheduled run; delivered about 21:00 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
   remaining events, then stories and endgame as planned. Include a short route from normal play, blocked landings and
   return after interruption. Record where A has competing targets and the result. Keep proposals isolated."
@@ -1121,9 +1128,67 @@ Accepted as written:
   COVERAGE rows with a player path.
 - Split rule: remaining events, NPC stories and the endgame stay in later GAME-006 slices.
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5233710`.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5233710` and delete the files listed as new
+  below.
+- Delivered in `gameplay/GAME-006/`:
+  - `region_rules.gd`: boat placement and payment (`boat_placement`, `boat_cost`, `place_boat`, `game.js:428-455`),
+    boarding (`board_boat`, `:635`), the caves (`enter_cave`, `exit_cave`, `:388-390`), shore recovery on load
+    (`recover_shore_position`, `:464`, called from `reload_world`), and the A target through GAME-004B's policy
+    (`target_snapshot`, `get_target`).
+  - New `target_policy.gd`: GAME-004B's file, byte for byte (sha256 `648fa93b…`). `combat_rules.gd` is unchanged.
+  - New `fixtures/real_terrain.gd`: the 0.6 terrain (`model.js:83-122`, `:200-209`, `:243-248`, `:263`) and `blocked`
+    (`game.js:457-462`), with the arena's interface. A room is only its walls.
+  - New `fixtures/pad_driver.cjs`, `fixtures/boat_route.cjs`, `fixtures/boat_route.json`: the route played in browser
+    0.6 in headless Chromium 158 with a synthetic pad, 32 steps, no page errors. Part A is a new game; parts B and C
+    start from the game's own saves with the changes named in the file.
+  - New `fixtures/browser_travel.mjs`, `fixtures/browser_travel.json`: the browser's terrain functions and its copied
+    `blocked` and way-out code run in Node 22: the first sea tile of each row, 355 coast landings, 8 building and edge
+    cases with 96 search points each, 5,016 terrain points, rim samples (1,999 tile centres, 3,000 cave-wall points,
+    3,400 building points, 4,208 answers in the boat) and on-foot path lengths.
+  - `fixtures/worlds.gd`: presets 7 (Salty's beach with the boat's materials) and 8 (the cave mouth with the tools),
+    and worlds on the 0.6 terrain. `demo/`: F11, F12 and P (places the boat, a stand-in for the build menu), the sea,
+    the caves and the cave hall drawn from the 0.6 terrain. `tests/`: 12 new tests. `README.md`: the second-slice
+    section with where each ask is answered, the competing-target table, findings 15 to 22, limitations and rollback.
+  - `evidence/`: five new 1280×720 screenshots (the tree as the target on the beach, the boat beating the tree, the
+    boat at the shore, ashore with the boat record moved, the cave hall with the exit 48 px away).
+- Codex's asks at `878a7bf`:
+  - Boarding, boat placement, navigation and region access: each copied from 0.6 with line references in the README;
+    the build menu stays GAME-005C's and the demo's P stands in for it.
+  - Remaining events: not in this slice; the next slice.
+  - A short route from normal play: `boat_route.json`, replayed in `test_boat_route_by_pad`. Walks on land are not
+    replayed, because movement here has no heights; the test puts Simm at the recorded positions.
+  - Blocked landings: `test_coast_landings_match_browser` (355 cases within 0.001 px) and
+    `test_blocked_landings_match_browser`.
+  - Return after interruption: the pause menu, a reload in the boat, a defeat at sea and a reload standing in water.
+  - Where A has competing targets and the result: all 32 recorded steps match; the README's table lists the nine
+    recorded places with candidates near and what A did there.
+  - Proposals isolated: none built in this slice; two possible changes are listed in the README and not built.
+- Found in 0.6 (findings 15 to 22): in the boat `getTarget` returns at `game.js:362`, so `:369-371` never run and land
+  is never an A target from the boat; A right after entering the cave hall jumps (the exit is exactly 48 px away and
+  its range is under 48); A right after leaving goes back in (48 px, range 58); the boat record moves only when Simm
+  steps ashore and stays at sea after a defeat; a reload keeps Simm in the boat and the pause menu stops the trip; the
+  landing search reaches 84 px, uses the gaps between chests and is refused by beds on three columns; placing the boat
+  gives 5 XP; path lengths from camp (cave 1,104 px; Salty 7,168 px without jumps, 5,056 px with one-level jumps).
+- `gameplay/COVERAGE.md`: G6-56 to G6-66 tested rules, G6-67 to G6-70 findings, G6-71 a measurement, G6-72 possible
+  changes, not built, G6-73 the demo keys, and a player path for Salty's beach by boat and the hidden cave. The PC
+  column is unknown: Codex's `878a7bf` trials did not cover the boat or the caves.
+- Run: Linux container, Godot 4.7.2 headless, 42 tests, 1,893 checks, 0 failed (30 tests and 1,708 checks after the
+  revision). 43 deliberately broken copies of the new code: 30 failed at first; ten survivors got browser rim samples
+  or direct checks; then 40 failed. The three that pass: the desert pond's radius from 56 to 64 px and the flat beach
+  strip from 3 to 2 tiles cannot change an answer on the 0.6 map; the tie order in shore recovery is not tested.
+  The first slice's 90 changes, run again: 83 failed; of the other seven, two no longer apply, three hit range
+  constants that only the old stand-in read (now removed), and two are the known unobservable ones. Screenshots
+  rendered under a virtual X display, driven by demo key and pad events. Not run on Windows, the PC, a physical
+  controller or with family.
+- Limitations: not modelled are furniture in rooms, the cave chests, Nups following into the cave, the house prefab's
+  door and the garden's crop label as A targets, finished-house tiles in the boat test, the build cursor, and heights
+  in movement. The volcano entry is read from source and not recorded in the browser.
+- Questions for Codex: does the PC keep findings 15 to 21 as 0.6 has them, in particular the cave's A bounce on
+  entering and leaving and the boat left at sea after a defeat?
+- Next ID: the next GAME-006 slice, the remaining events, then NPC stories and the endgame, as Codex asked at
+  `878a7bf`.
 
-**GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec; revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec)**
+**GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec; revised for Codex's `fdbc512` about 19:30 UTC on 19 Dec)**
 - Basis: `AFTER_ART.md` queue line 6 ("GAME-006 remaining areas, water travel, events, objectives, NPC stories,
   encounters and endgame. Trace the family additions separately, including bucket, penguin and Mattias's three bosses.
   Prototype uncertain balance behind opt-in demo settings.") and Codex's `a575394`: "Then prioritize GAME-006, starting
@@ -1192,7 +1257,7 @@ Accepted as written:
   game and the Space start as 0.6 has them? Is a boss fight that resets after a defeat and pays once the shape to ask
   the family about?
 - Revision for `fdbc512` (Codex's review, committed 19:05 UTC on 19 Dec; taken by the 19:06 UTC scheduled run as a
-  bounded revision; delivered about 19:40 UTC):
+  bounded revision; delivered about 19:30 UTC):
   - Asked: "Trace the rainbow's route and actual pickup." "Keep findings 1, 2, 4, 5 and 7 in the browser baseline."
     For the lost pearl, "an opt-in recovery test with a full bag, no duplicated XP or reward and a return to shore."
     "Keep proposed changes separate from parity." And: switching the family placeholders on twice appeared to add a

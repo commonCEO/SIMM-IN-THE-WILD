@@ -6,8 +6,11 @@
 ## live, the eight journal objectives and the HUD lines, the NPC dialog and its
 ## one-time hand-in, picking up dropped loot, the whale game at sea and the
 ## rainbow (when and where it appears, and its gold), and stepping out of the
-## boat. Each function copies one browser function; the line it copies is named
-## above it. Numbers and the order of checks follow 0.6.
+## boat. The second slice adds travel: placing the rowing boat, boarding it,
+## going ashore, entering and leaving the cave and the volcano, and the choice
+## of what A does, through GAME-004B's target_policy.gd (a verbatim copy next
+## to this file). Each function copies one browser function; the line it copies
+## is named above it. Numbers and the order of checks follow 0.6.
 ##
 ## Two opt-in switches are not 0.6, and both are off by default: the family
 ## placeholders (apply_family_placeholders) and a full-bag whale pearl kept in
@@ -19,12 +22,10 @@
 extends RefCounted
 
 const Combat := preload("res://combat_rules.gd")
+const Policy := preload("res://target_policy.gd")
 
 const TILE := 32
-const NPC_RANGE := 44.0       # game.js:368
-const DROP_RANGE := 40.0      # game.js:365
-const RAINBOW_RANGE := 45.0   # game.js:372, model.js:232
-const WHALE_RANGE := 240.0    # game.js:362
+const RAINBOW_RANGE := 45.0   # game.js:372, model.js:232 (the claim; the A ranges are Policy.RANGE)
 const WHALE := {"x": 183 * 32, "y": 64 * 32}   # model.js:1 WORLD.whale
 const QUEST_XP := 35          # model.js:179
 const WHALE_XP := 20          # game.js:611
@@ -113,6 +114,34 @@ const RAINBOW_DISTANCE := 320.0    # model.js:227
 const RAINBOW_LIFE := 120.0        # model.js:229, seconds of worldAge
 const SEA_X_TILES := 164           # model.js:1 WORLD.seaX
 const WORLD_H_TILES := 144         # model.js:1 WORLD.height
+const WORLD_W_TILES := 192         # model.js:1 WORLD.width
+
+## Travel (second slice).
+const BASE := {"x": 31 * 32, "y": 29 * 32}            # game.js:27
+const CAVE := {"x": 65 * 32, "y": 29 * 32}            # model.js:1 WORLD.cave
+const VOLCANO := {"x": 132 * 32, "y": 112 * 32}       # model.js:1 WORLD.volcano
+const METEOR := {"x": 45 * 32, "y": 27 * 32}          # game.js:27
+const DUNGEON_SPAWN := {"x": 32 * 32, "y": 29 * 32}   # model.js:245
+const DUNGEON_CRYSTAL := {"x": 56 * 32, "y": 12 * 32} # model.js:246
+const BOAT_RECIPE := {"id": "boat", "name": "S\u00f5udepaat", "cost": {"wood": 25, "iron": 2, "fiber": 4}}   # model.js:50
+const BUILD_REACH := 145.0                            # game.js:434
+const PLACE_XP := 5                                   # game.js:454
+const NOT_TREE := ["berries", "herbs", "branch", "pebble", "sand"]   # game.js:443 and model.js:185 forageDefs
+const MSG_BOARD := "Aeruta vasaku kangi v\u00f5i WASD-ga. A kaldal v\u00e4ljub."           # game.js:635
+const MSG_CAVE_TOOLS := "Koopasse minekuks vajad kirkat ja t\u00f5rvikut."                  # game.js:389
+const MSG_CAVE_ENTER := "Uuri koopasaale. V\u00e4ljap\u00e4\u00e4s on valguskaare juures."  # game.js:389
+const MSG_ROOM_AREA := "V\u00e4ljaspool toa ehitusala."                                     # game.js:435
+const MSG_OUTDOOR_ONLY := "See osa sobib ainult \u00f5ue."                                  # game.js:436
+const MSG_BUILD_CAVE := "Koopas ei saa ehitada."                                            # game.js:433
+const MSG_BUILD_FAR := "Liiga kaugel \u2014 liigu l\u00e4hemale."                          # game.js:434
+const MSG_BUILD_EDGE := "V\u00e4ljaspool ehitusala."                                        # game.js:438
+const MSG_BUILD_PLOT := "J\u00e4ta maja ehitusplats ja ukseesine vabaks."                   # game.js:439
+const MSG_BOAT_SEA := "Paat vajab merevett."                                                # game.js:441
+const MSG_BUILD_PATH := "J\u00e4ta k\u00e4igutee vabaks."                                   # game.js:442
+const MSG_BUILD_TREE := "Eemalda esmalt puu, k\u00e4nd v\u00f5i kivi."                      # game.js:443
+const MSG_BUILD_TAKEN := "See ruut on juba h\u00f5ivatud."                                  # game.js:445
+const MSG_BUILD_MISSING := "Puudu: "                                                        # game.js:448
+const MSG_PLACED := " paigaldatud. Vali j\u00e4rgmine ruut."                               # game.js:454
 
 ## Not 0.6. Opt-in placeholders for the family notes on Codex's branch
 ## (docs/MATTIAS-NEW-IDEAS.md and docs/MATTIAS-BOSS-CONCEPTS.md). Positions,
@@ -287,44 +316,82 @@ static func npc_dialog(st: Dictionary, n: Dictionary, names: Dictionary) -> Dict
 
 # ------------------------------------------------------------------ targets
 
-## Stand-in for game.js:361-378 and chooseTarget: the candidate kinds this slice
-## uses, each with its 0.6 range, and the nearest one wins. GAME-004B holds the
-## real choice (aim, lock, group order); the arena is flat, so the height test
-## always passes.
+## game.js:360-378 getTarget and :354-358 chooseTarget, through GAME-004B's
+## target_policy.gd: every candidate kind this package has data for, with its
+## 0.6 range, the height test, the aim, the tool bonus and the lock. The lock
+## (w.target_lock, the browser's targetLock) changes on every call, as in 0.6
+## where the prompt asks getTarget each frame. In the boat 0.6 returns before
+## chooseTarget: the whale below 240 px, else going ashore, and land things are
+## never candidates. Not modelled here: a room (empty answer), the home door
+## (prefab), the cave chests and a garden's crop label; each has its own module.
 static func get_target(w: Dictionary) -> Dictionary:
 	var st: Dictionary = w.state
 	if st.get("interior", null) != null:
 		return {}
+	var refs := {}
+	var snap := target_snapshot(w, refs)
+	var r := Policy.resolve(snap, w.get("target_lock", null), Callable(w.terrain, "height_at"))
+	w.target_lock = r.lock
+	var t = r.target
+	if t == null:
+		return {}
+	var out := {"kind": t.kind, "id": t.id, "x": t.x, "y": t.y, "label": t.label_et, "label_en": t.label_en}
+	if refs.has(t.id):
+		out.ref = refs[t.id]
+	return out
+
+
+## The policy's snapshot of this world. `refs` receives id -> the record behind
+## it (drop, NPC, building, resource), so A can act on the same object.
+static func target_snapshot(w: Dictionary, refs: Dictionary) -> Dictionary:
+	var st: Dictionary = w.state
 	var p: Dictionary = st.player
-	if st.get("boatId", null) != null:
-		if Combat.hypot(p.x - WHALE.x, p.y - WHALE.y) < WHALE_RANGE:
-			return {"kind": "whale", "x": WHALE.x, "y": WHALE.y}
-		return {"kind": "boatExit", "x": p.x, "y": p.y}
-	var best := {}
-	var best_d := INF
 	var in_cave: bool = st.get("inCave", false)
+	var snap := {"place": Policy.CAVE if in_cave else Policy.OUTSIDE,
+		"cave_kind": str(st.caveKind) if st.get("caveKind", null) != null else "forest",
+		"in_boat": st.get("boatId", null) != null, "whale_x": WHALE.x, "whale_y": WHALE.y,
+		"player_x": float(p.x), "player_y": float(p.y), "aim_x": float(w.aim.x), "aim_y": float(w.aim.y),
+		"tool": Combat.tool_id(w), "owned_tools": st.tools, "world_age": float(st.worldAge)}
+	var src := []
 	for d in st.drops:
-		if bool(d.get("inCave", false)) != in_cave or d.get("room", null) != null:
-			continue
-		if in_cave and str(d.get("caveKind", "forest")) != str(st.get("caveKind", "forest") if st.get("caveKind", null) != null else "forest"):
-			continue
-		var dd := Combat.hypot(p.x - d.x, p.y - d.y)
-		if dd < DROP_RANGE and dd < best_d:
-			best = {"kind": "drop", "x": d.x, "y": d.y, "ref": d}
-			best_d = dd
-	if not in_cave:
+		var id := "drop:%s:%d:%s:%s" % [str(d.id), int(d.amount), str(d.x), str(d.y)]
+		var s := {"kind": "drop", "id": id, "x": d.x, "y": d.y, "item": str(d.id), "amount": int(d.amount),
+			"in_cave": bool(d.get("inCave", false)), "cave_kind": str(d.get("caveKind", "forest"))}
+		if d.get("room", null) != null:
+			s.room = str(d.room)
+		src.append(s)
+		refs[id] = d
+	for res in w.get("resources", []):
+		var id := "resource:" + str(res.get("id", "%s:%s:%s" % [res.type, str(res.x), str(res.y)]))
+		src.append({"kind": "resource", "id": id, "x": res.x, "y": res.y, "type": res.type,
+			"alive": res.get("alive", true), "removed": res.get("removed", false),
+			"in_cave": bool(res.get("inCave", false)), "cave_kind": str(res.get("caveKind", "forest"))})
+		refs[id] = res
+	if in_cave:
+		if not st.get("crystalFound", false):
+			src.append({"kind": "crystal", "id": "crystal", "x": DUNGEON_CRYSTAL.x, "y": DUNGEON_CRYSTAL.y, "in_cave": true})
+		src.append({"kind": "exit", "id": "exit", "x": DUNGEON_SPAWN.x, "y": DUNGEON_SPAWN.y, "in_cave": true})
+	else:
 		for n in NPCS:
-			var dn := Combat.hypot(p.x - n.x, p.y - n.y)
-			if dn < NPC_RANGE and dn < best_d:
-				best = {"kind": "npc", "x": n.x, "y": n.y, "ref": n}
-				best_d = dn
-		var r = st.get("rainbow", null)
-		if r != null and not r.claimed and r.until > st.worldAge:
-			var dr := Combat.hypot(p.x - r.x, p.y - r.y)
-			if dr < RAINBOW_RANGE and dr < best_d:
-				best = {"kind": "rainbow", "x": r.x, "y": r.y, "label": MSG_RAINBOW_LABEL}
-				best_d = dr
-	return best
+			src.append({"kind": "npc", "id": n.id, "x": n.x, "y": n.y, "name": n.name})
+			refs[n.id] = n
+		for b in st.get("buildings", []):
+			if ["chest", "garden", "boat", "door", "fire", "furnace"].has(b.type):
+				var id := str(b.get("id", "%s:%d:%d" % [b.type, int(b.x), int(b.y)]))
+				src.append({"kind": b.type, "id": id, "x": (b.x + 0.5) * 32, "y": (b.y + 0.5) * 32})
+				refs[id] = b
+		var rb = st.get("rainbow", null)
+		if rb != null:
+			src.append({"kind": "rainbow", "id": "rainbow:%d" % int(rb.day), "x": rb.x, "y": rb.y,
+				"claimed": rb.claimed, "until": rb.until})
+		src.append({"kind": "volcano", "id": "volcano", "x": VOLCANO.x, "y": VOLCANO.y})
+		src.append({"kind": "campRest", "id": "campRest", "x": BASE.x - 55, "y": BASE.y + 6})
+		src.append({"kind": "bench", "id": "bench", "x": BASE.x + 35, "y": BASE.y})
+		src.append({"kind": "cave", "id": "cave", "x": CAVE.x, "y": CAVE.y})
+		src.append({"kind": "alien", "id": "alien", "x": METEOR.x + 30, "y": METEOR.y + 30,
+			"arrived": st.get("meteorArrived", false), "friend": st.get("alienFriend", false)})
+	snap.sources = src
+	return snap
 
 
 ## game.js:379-384 and the NPC, whale and boat branches of extraInteract (:630-637).
@@ -356,6 +423,16 @@ static func interact(w: Dictionary) -> void:
 			open_menu(w, "whale")
 		"boatExit":
 			leave_boat(w)
+		"boat":
+			board_boat(w, t.ref)
+		"cave", "volcano":
+			enter_cave(w, t.kind)
+		"exit":
+			exit_cave(w)
+		_:
+			# Gathering, the bench, chests, gardens, doors, rest, the crystal and
+			# Nups belong to other GAME modules; the log names the winner.
+			Combat._log(w, "other_module:" + str(t.kind))
 
 
 ## game.js:384
@@ -492,6 +569,190 @@ static func whale_release(w: Dictionary) -> void:
 	Combat.save(w)
 	if added:
 		Combat._notify(w, MSG_WHALE_THANKS)
+
+
+# ------------------------------------------------------------------- travel
+
+## game.js:464-467, run by start() on a page load: Simm outdoors, not in the
+## boat and standing in water moves to the nearest open tile centre within 5
+## tiles (ties keep row-by-row order). Here it runs right after the reload's
+## start(), so it comes after the welcome toast instead of before it.
+static func recover_shore_position(w: Dictionary) -> void:
+	var st: Dictionary = w.state
+	var p: Dictionary = st.player
+	if not Combat.is_outside(w) or st.get("boatId", null) != null or not w.terrain.water(p.x, p.y):
+		return
+	var best = null
+	var best_d := INF
+	for dy in range(-5, 6):
+		for dx in range(-5, 6):
+			var x := (floorf(p.x / 32) + dx + 0.5) * 32
+			var y := (floorf(p.y / 32) + dy + 0.5) * 32
+			if Combat.blocked(w, x, y):
+				continue
+			var d := Combat.hypot(x - p.x, y - p.y)
+			if d < best_d:
+				best = {"x": x, "y": y}
+				best_d = d
+	if best != null:
+		p.x = best.x
+		p.y = best.y
+
+
+## game.js:635, the boat branch of extraInteract: Simm sits in the middle of the
+## boat's tile and the game saves. The boat record does not move.
+static func board_boat(w: Dictionary, b: Dictionary) -> void:
+	var st: Dictionary = w.state
+	st.boatId = str(b.get("id", "boat:%d:%d" % [int(b.x), int(b.y)]))
+	st.player.x = (b.x + 0.5) * 32
+	st.player.y = (b.y + 0.5) * 32
+	Combat._notify(w, MSG_BOARD)
+	Combat.save(w)
+
+
+## game.js:388-389. Without both the pickaxe and the torch only the hint. Else
+## Simm stands 48 px above the hall's exit, the bow charge and arrows clear and
+## the game saves. Not modelled: the cave chests (ensureDungeonChests) and Nups
+## following into the cave (moveAlienScene, GAME-004E).
+static func enter_cave(w: Dictionary, kind: String) -> bool:
+	var st: Dictionary = w.state
+	if not st.tools.has("pickaxe") or not st.tools.has("torch"):
+		Combat._notify(w, MSG_CAVE_TOOLS)
+		return false
+	st.caveDiscovered = true
+	st.inCave = true
+	st.caveKind = "volcano" if kind == "volcano" else "forest"
+	st.player.x = float(DUNGEON_SPAWN.x)
+	st.player.y = float(DUNGEON_SPAWN.y - 48)
+	w.charge = null
+	w.arrows.clear()
+	Combat._notify(w, MSG_CAVE_ENTER)
+	Combat.save(w)
+	return true
+
+
+## game.js:390: back outside 48 px below the cave or the volcano that was used.
+static func exit_cave(w: Dictionary) -> void:
+	var st: Dictionary = w.state
+	st.inCave = false
+	var out: Dictionary = VOLCANO if st.get("caveKind", null) == "volcano" else CAVE
+	st.caveKind = null
+	st.player.x = float(out.x)
+	st.player.y = float(out.y + 48)
+	w.charge = null
+	w.arrows.clear()
+	Combat.save(w)
+
+
+## game.js:217 costFor: 10% less per craft rank, at least 1 of each.
+static func boat_cost(st: Dictionary) -> Dictionary:
+	var out := {}
+	var craft := int(st.get("skills", {}).get("craft", 0))
+	for k in BOAT_RECIPE.cost:
+		out[k] = maxi(1, ceili(float(BOAT_RECIPE.cost[k]) * (1.0 - 0.1 * craft)))
+	return out
+
+
+## game.js:428-449 placement, the checks a boat outdoors meets, in 0.6 order.
+## GAME-005C has placement for every build type; this is its boat subset. Not
+## checked here: the tiles of a finished house (findHouses), which GAME-005C has.
+static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
+	var st: Dictionary = w.state
+	var cx := (gx + 0.5) * 32
+	var cy := (gy + 0.5) * 32
+	var p: Dictionary = st.player
+	var reason := ""
+	var home: Dictionary = st.get("home", {"x": 24, "y": 33})
+	if st.get("inCave", false):
+		reason = MSG_BUILD_CAVE
+	elif Combat.hypot(cx - p.x, cy - p.y) >= BUILD_REACH:
+		reason = MSG_BUILD_FAR
+	elif st.get("interior", null) != null:
+		reason = MSG_ROOM_AREA if gx < 2 or gx > 9 or gy < 2 or gy > 7 else MSG_OUTDOOR_ONLY
+	elif gx < 2 or gy < 2 or gx >= WORLD_W_TILES - 2 or gy >= WORLD_H_TILES - 2:
+		reason = MSG_BUILD_EDGE
+	elif gx >= home.x - 2 and gx <= home.x + 2 and gy >= home.y - 3 and gy <= home.y + 1:
+		reason = MSG_BUILD_PLOT
+	elif not (w.terrain.water(cx, cy) and w.terrain.biome_at(cx, cy) == "sea"):
+		reason = MSG_BOAT_SEA
+	else:
+		var path: bool = Combat.hypot(cx - CAVE.x, cy - CAVE.y) <= 75 or Combat.hypot(cx - (BASE.x + 35), cy - BASE.y) <= 32
+		for n in NPCS:
+			if Combat.hypot(cx - n.x, cy - n.y) < 30:
+				path = true
+		if path:
+			reason = MSG_BUILD_PATH
+		else:
+			for res in w.get("resources", []):
+				if not res.get("inCave", false) and (res.get("alive", true) or (res.type == "wood" and not res.get("removed", false))) \
+						and not NOT_TREE.has(res.type) and Combat.hypot(res.x - cx, res.y - cy) < 25:
+					reason = MSG_BUILD_TREE
+					break
+	if reason == "":
+		for b in st.get("buildings", []):
+			if int(b.x) == gx and int(b.y) == gy and not ["floor", "stoneFloor", "roof", "ceiling", "deskLamp", "wallLamp"].has(b.type):
+				reason = MSG_BUILD_TAKEN
+				break
+	if reason == "":
+		var inv := available_inventory(st)
+		var parts := []
+		var cost := boat_cost(st)
+		for k in cost:
+			if int(inv.get(k, 0)) < int(cost[k]):
+				parts.append("%d %s" % [int(cost[k]) - int(inv.get(k, 0)), w.names.get(k, k)])
+		if not parts.is_empty():
+			reason = MSG_BUILD_MISSING + ", ".join(parts)
+	return {"gx": gx, "gy": gy, "cx": cx, "cy": cy, "valid": reason == "", "reason": reason}
+
+
+## game.js:451 place, for the boat: pays from the bag, then from chests within
+## 120 px (model.js:131), adds the boat with its 0.6 id, 5 XP, saves and names it.
+static func place_boat(w: Dictionary, gx: int, gy: int) -> bool:
+	var st: Dictionary = w.state
+	var loc := boat_placement(w, gx, gy)
+	if not loc.valid:
+		Combat._notify(w, loc.reason)
+		return false
+	var cost := boat_cost(st)
+	for k in cost:
+		var left: int = int(cost[k])
+		var own: int = mini(left, int(st.inventory.get(k, 0)))
+		st.inventory[k] = int(st.inventory.get(k, 0)) - own
+		left -= own
+		for b in _nearby_chests(st):
+			var have: int = int(b.get("items", {}).get(k, 0))
+			var n := mini(left, have)
+			if n != 0:
+				b.items[k] = have - n
+				left -= n
+	st.buildings.append({"id": "b%s:%d:%d" % [_js_number(st.worldAge), gx, gy], "x": gx, "y": gy, "type": "boat",
+		"paidWood": int(cost.get("wood", 0))})
+	Combat.gain_xp(st, PLACE_XP)
+	Combat._sound(w, "build")
+	Combat.save(w)
+	Combat._notify(w, BOAT_RECIPE.name + MSG_PLACED)
+	return true
+
+
+## model.js:129 nearbyChests, outdoors.
+static func _nearby_chests(st: Dictionary) -> Array:
+	var out := []
+	for b in st.get("buildings", []):
+		if b.get("type", "") == "chest" and Combat.hypot((b.x + 0.5) * 32 - st.player.x, (b.y + 0.5) * 32 - st.player.y) <= CHEST_RADIUS:
+			out.append(b)
+	return out
+
+
+## A number as JavaScript's String() writes it, for whole numbers and for
+## fractions up to 17 significant digits (the 0.6 building id holds worldAge).
+static func _js_number(v: float) -> String:
+	if v == floorf(v) and absf(v) < 1e15:
+		return str(int(v))
+	for digits in range(1, 18):
+		var s := String.num(v, digits)
+		if float(s) == v:
+			return s
+	return String.num(v, 17)
 
 
 ## game.js:636, the boatExit branch of extraInteract: the first point on rings
@@ -777,6 +1038,7 @@ static func add_region_fields(w: Dictionary) -> void:
 	w.menu_buttons = []
 	w.menu_index = 0
 	w.close_focused = false
+	w.target_lock = null
 	w.region = {"defeats": 0, "family_opt_in": false, "penguin": null, "pearl_recovery": false}
 
 
@@ -789,6 +1051,7 @@ static func reload_world(w: Dictionary) -> void:
 	var pearls: bool = w.region.get("pearl_recovery", false)
 	var defeats: int = w.region.get("defeats", 0)
 	Combat.reload_page(w)
+	recover_shore_position(w)
 	add_region_fields(w)
 	w.region.defeats = defeats
 	w.region.pearl_recovery = pearls

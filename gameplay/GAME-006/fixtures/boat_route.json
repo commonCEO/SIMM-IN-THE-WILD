@@ -1,0 +1,5273 @@
+{
+ "generator": "gameplay/GAME-006/fixtures/boat_route.cjs (driver: gameplay/GAME-006/fixtures/pad_driver.cjs)",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  1280,
+  720
+ ],
+ "prepared_state": {
+  "A": "none: a new game from the title screen",
+  "B": "the game's own save from the end of part A with state.tools + [pickaxe, torch] and the bag + {\"wood\":25,\"iron\":2,\"fiber\":4}; nothing else changed",
+  "C": "the game's own save from the end of part B with state.health = 1 and state.hunger = 0; nothing else changed"
+ },
+ "cases": [
+  {
+   "part": "A",
+   "label": "title screen, A: a new game at camp",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 1.3,
+   "inventory": {},
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   }
+  },
+  {
+   "part": "A",
+   "label": "walked from camp to the hidden cave mouth",
+   "x": 2068,
+   "y": 962,
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 14.8,
+   "inventory": {},
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.9062612710071326,
+     "y": 0.42271800135851423
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   },
+   "walk": {
+    "ok": true,
+    "waypoints": 4,
+    "route_px": 1161,
+    "plans": 1,
+    "left_px": 13
+   }
+  },
+  {
+   "part": "A",
+   "label": "A at the cave mouth with the axe and hands only",
+   "x": 2068,
+   "y": 962,
+   "toast": "Koopasse minekuks vajad kirkat ja t\u00f5rvikut.",
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 15.5,
+   "inventory": {},
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.9062612710071326,
+     "y": 0.42271800135851423
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "PREPARED: the part A save with pickaxe, torch and the boat materials; A continues",
+   "x": 2068,
+   "y": 962,
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 16.8,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A at the cave mouth with pickaxe and torch",
+   "x": 1024,
+   "y": 880,
+   "toast": "Uuri koopasaale. V\u00e4ljap\u00e4\u00e4s on valguskaare juures.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "in_cave": true,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 17.5,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "exit",
+      "x": 1024,
+      "y": 928,
+      "d": 48
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "stick down for a moment: the exit comes within reach",
+   "x": 1024,
+   "y": 890,
+   "toast": null,
+   "prompt": "A / E \u00b7 Mine metsa",
+   "in_cave": true,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 18.3,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0,
+     "y": 1
+    },
+    "lock": {
+     "kind": "exit",
+     "x": 1024,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "exit",
+      "x": 1024,
+      "y": 928,
+      "d": 37.5
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A at the exit",
+   "x": 2080,
+   "y": 976,
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 1,
+   "time": 19.1,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0,
+     "y": 1
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 66,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 48
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "walked from the cave to Salty's beach",
+   "x": 5000,
+   "y": 2106,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 77.4,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.7090426106549587,
+     "y": -0.7051656374750549
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 4912,
+      "y": 2096,
+      "d": 88.9,
+      "id": 52633,
+      "type": "herbs",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 4912,
+      "y": 2128,
+      "d": 91.2,
+      "id": 52825,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 45.5,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 67.3,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.1,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "walk": {
+    "ok": true,
+    "waypoints": 9,
+    "route_px": 5478,
+    "plans": 1,
+    "left_px": 14
+   }
+  },
+  {
+   "part": "B",
+   "label": "stick east into the water edge: Simm stops on the last land tile, facing the sea",
+   "x": 5055,
+   "y": 2097,
+   "toast": null,
+   "prompt": "A / E \u00b7 Raiu puud",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 79.4,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "Y opens the build menu, the boat row, A: build mode",
+   "x": 5055,
+   "y": 2097,
+   "toast": "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 80.3,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "D-pad left twice: the cursor on the beach tile",
+   "x": 5055,
+   "y": 2097,
+   "toast": null,
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 81.1,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A: the boat on a land tile",
+   "x": 5055,
+   "y": 2097,
+   "toast": "Paat vajab merevett.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 81.8,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "D-pad right once: the cursor on the first sea tile",
+   "x": 5055,
+   "y": 2097,
+   "toast": null,
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 82.3,
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "xp": 0,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A: the boat on the first sea tile",
+   "x": 5055,
+   "y": 2097,
+   "toast": "S\u00f5udepaat paigaldatud. Vali j\u00e4rgmine ruut.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 83,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 17.5,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "B leaves build mode",
+   "x": 5055,
+   "y": 2097,
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 83.7,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 17.5,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A at the boat",
+   "x": 5072,
+   "y": 2096,
+   "toast": "Aeruta vasaku kangi v\u00f5i WASD-ga. A kaldal v\u00e4ljub.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 84.5,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 45.3,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 71.6,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 0,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "stick east for 2 s in the boat",
+   "x": 5242,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 87,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "moved_px": 170
+  },
+  {
+   "part": "B",
+   "label": "paddled to 196 px from the whale: the prompt",
+   "x": 5650,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 S\u00f5bralik vaalap\u00fc\u00fck",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 92.3,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   }
+  },
+  {
+   "part": "B",
+   "label": "paddled back to about 270 px from land: A",
+   "x": 5340,
+   "y": 2096,
+   "toast": "V\u00e4ljumiseks aeruta ranna l\u00e4hedale.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 96.8,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   }
+  },
+  {
+   "part": "B",
+   "label": "Menu opens the pause menu",
+   "x": 5340,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": "pause",
+   "health": 4,
+   "day": 1,
+   "time": 96.8,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   }
+  },
+  {
+   "part": "B",
+   "label": "stick east for 1 s with the pause menu open",
+   "x": 5340,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": "pause",
+   "health": 4,
+   "day": 1,
+   "time": 96.8,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "moved_px": 0
+  },
+  {
+   "part": "B",
+   "label": "B closes the menu",
+   "x": 5340,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 97.5,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   }
+  },
+  {
+   "part": "B",
+   "label": "the tab was hidden (the game saved) and the page opened again from that save; A continues",
+   "x": 5340,
+   "y": 2096,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 98.8,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": []
+   }
+  },
+  {
+   "part": "B",
+   "label": "paddled north-west towards land",
+   "x": 5152,
+   "y": 1765,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 120,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 55.9,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.7,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 80.8,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 49.2,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 88.7,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "stick west into the shore: the boat stops at the water edge",
+   "x": 5152,
+   "y": 1765,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 121.1,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 55.9,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.7,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 80.8,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 49.2,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 88.7,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A next to the shore",
+   "x": 5143,
+   "y": 1788,
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 121.9,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 76,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 58.5,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 71.9,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 40.6,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 65.2,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1872,
+      "d": 92.9,
+      "id": 51295,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1840,
+      "d": 88.1,
+      "id": 111102,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 27.7,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "walked back next to the boat where it now lies",
+   "x": 5141,
+   "y": 1781,
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 122.7,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -0.46055807826533823,
+     "y": -0.8876295716933605
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 69.4,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.3,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 68.9,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 37.1,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 69.3,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1872,
+      "d": 97.9,
+      "id": 51295,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1840,
+      "d": 90.4,
+      "id": 111102,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 27.8,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "A at the boat again",
+   "x": 5168,
+   "y": 1776,
+   "toast": "Aeruta vasaku kangi v\u00f5i WASD-ga. A kaldal v\u00e4ljub.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 123.4,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -0.46055807826533823,
+     "y": -0.8876295716933605
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 71.6,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 71.6,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 96,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 64,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 90.5,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 0,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   }
+  },
+  {
+   "part": "B",
+   "label": "paddled east about 150 px",
+   "x": 5322,
+   "y": 1776,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 4,
+   "day": 1,
+   "time": 125.7,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": []
+   }
+  },
+  {
+   "part": "C",
+   "label": "PREPARED: the part B save with health 1 and hunger 0, Simm in the boat; A continues",
+   "x": 5322,
+   "y": 1776,
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "in_cave": false,
+   "menu": null,
+   "health": 1,
+   "day": 1,
+   "time": 127,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": []
+   }
+  },
+  {
+   "part": "C",
+   "label": "16.5 s later",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 2,
+   "time": 0.4,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   }
+  },
+  {
+   "part": "C",
+   "label": "3 s after that",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "in_cave": false,
+   "menu": null,
+   "health": 5,
+   "day": 2,
+   "time": 3.8,
+   "inventory": {},
+   "xp": 5,
+   "tool": "hand",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   }
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},get aim(){return {x:aim.x,y:aim.y}},get targetLock(){return targetLock?{kind:targetLock.kind,x:targetLock.x,y:targetLock.y}:null},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: a new game at camp",
+   "at_s": 1.3,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 1.3,
+   "world_age": 1.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   },
+   "step": "A"
+  },
+  {
+   "label": "walked from camp to the hidden cave mouth",
+   "at_s": 14.9,
+   "x": 2068,
+   "y": 962,
+   "day": 1,
+   "time": 14.8,
+   "world_age": 14.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     397
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.9062612710071326,
+     "y": 0.42271800135851423
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   },
+   "walk": {
+    "ok": true,
+    "waypoints": 4,
+    "route_px": 1161,
+    "plans": 1,
+    "left_px": 13
+   },
+   "step": "A"
+  },
+  {
+   "label": "A at the cave mouth with the axe and hands only",
+   "at_s": 15.5,
+   "x": 2068,
+   "y": 962,
+   "day": 1,
+   "time": 15.5,
+   "world_age": 15.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     397
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Koopasse minekuks vajad kirkat ja t\u00f5rvikut.",
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.9062612710071326,
+     "y": 0.42271800135851423
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   },
+   "step": "A"
+  },
+  {
+   "label": "PREPARED: the part A save with pickaxe, torch and the boat materials; A continues",
+   "at_s": 1.3,
+   "x": 2068,
+   "y": 962,
+   "day": 1,
+   "time": 16.8,
+   "world_age": 16.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     397
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 77.7,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 36.4
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A at the cave mouth with pickaxe and torch",
+   "at_s": 2.1,
+   "x": 1024,
+   "y": 880,
+   "day": 1,
+   "time": 17.5,
+   "world_age": 17.5,
+   "in_cave": true,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [
+    216,
+    166,
+    135
+   ],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Uuri koopasaale. V\u00e4ljap\u00e4\u00e4s on valguskaare juures.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Metsakristalli salakoobas",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "exit",
+      "x": 1024,
+      "y": 928,
+      "d": 48
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "stick down for a moment: the exit comes within reach",
+   "at_s": 2.8,
+   "x": 1024,
+   "y": 890,
+   "day": 1,
+   "time": 18.3,
+   "world_age": 18.3,
+   "in_cave": true,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [
+    213,
+    163,
+    132
+   ],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Mine metsa",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Metsakristalli salakoobas",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0,
+     "y": 1
+    },
+    "lock": {
+     "kind": "exit",
+     "x": 1024,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "exit",
+      "x": 1024,
+      "y": 928,
+      "d": 37.5
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A at the exit",
+   "at_s": 3.6,
+   "x": 2080,
+   "y": 976,
+   "day": 1,
+   "time": 19.1,
+   "world_age": 19.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0,
+     "y": 1
+    },
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 2064,
+      "y": 1040,
+      "d": 66,
+      "id": 106208,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "cave",
+      "x": 2080,
+      "y": 928,
+      "d": 48
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "walked from the cave to Salty's beach",
+   "at_s": 62.2,
+   "x": 5000,
+   "y": 2106,
+   "day": 1,
+   "time": 77.4,
+   "world_age": 77.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 0.7090426106549587,
+     "y": -0.7051656374750549
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 4912,
+      "y": 2096,
+      "d": 88.9,
+      "id": 52633,
+      "type": "herbs",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 4912,
+      "y": 2128,
+      "d": 91.2,
+      "id": 52825,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 45.5,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 67.3,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.1,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "walk": {
+    "ok": true,
+    "waypoints": 9,
+    "route_px": 5478,
+    "plans": 1,
+    "left_px": 14
+   },
+   "step": "B"
+  },
+  {
+   "label": "stick east into the water edge: Simm stops on the last land tile, facing the sea",
+   "at_s": 64.2,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 79.4,
+   "world_age": 79.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Raiu puud",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "Y opens the build menu, the boat row, A: build mode",
+   "at_s": 66.8,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 80.3,
+   "world_age": 80.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaat Puit: 25 (25) \u00b7 Rauakang: 2 (2) \u00b7 Taimekiud: 4 (4) Saad ehitada: 1 Ruut: 159, 65 Valmis ehitamiseks",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "D-pad left twice: the cursor on the beach tile",
+   "at_s": 67.6,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 81.1,
+   "world_age": 81.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaat Puit: 25 (25) \u00b7 Rauakang: 2 (2) \u00b7 Taimekiud: 4 (4) Saad ehitada: 1 Ruut: 157, 65 Paat vajab merevett.",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A: the boat on a land tile",
+   "at_s": 68.3,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 81.8,
+   "world_age": 81.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Paat vajab merevett.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaat Puit: 25 (25) \u00b7 Rauakang: 2 (2) \u00b7 Taimekiud: 4 (4) Saad ehitada: 1 Ruut: 157, 65 Paat vajab merevett.",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "D-pad right once: the cursor on the first sea tile",
+   "at_s": 68.8,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 82.3,
+   "world_age": 82.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaat Puit: 25 (25) \u00b7 Rauakang: 2 (2) \u00b7 Taimekiud: 4 (4) Saad ehitada: 1 Ruut: 158, 65 Valmis ehitamiseks",
+   "boat_id": null,
+   "boats": [],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "resource",
+     "x": 5040,
+     "y": 2128
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A: the boat on the first sea tile",
+   "at_s": 69.5,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 83,
+   "world_age": 83,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "S\u00f5udepaat paigaldatud. Vali j\u00e4rgmine ruut.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaat Puit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0) Saad ehitada: 0 Ruut: 158, 65 See ruut on juba h\u00f5ivatud.",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 17.5,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "B leaves build mode",
+   "at_s": 70.2,
+   "x": 5055,
+   "y": 2097,
+   "day": 1,
+   "time": 83.7,
+   "world_age": 83.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 34,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 64.4,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2192,
+      "d": 95.9,
+      "id": 53213,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 17.5,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A at the boat",
+   "at_s": 71.1,
+   "x": 5072,
+   "y": 2096,
+   "day": 1,
+   "time": 84.5,
+   "world_age": 84.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Aeruta vasaku kangi v\u00f5i WASD-ga. A kaldal v\u00e4ljub.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2128,
+      "d": 45.3,
+      "id": 52829,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5040,
+      "y": 2160,
+      "d": 71.6,
+      "id": 53021,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5072,
+      "y": 2096,
+      "d": 0,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "stick east for 2 s in the boat",
+   "at_s": 73.6,
+   "x": 5242,
+   "y": 2096,
+   "day": 1,
+   "time": 87,
+   "world_age": 87,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "moved_px": 170,
+   "step": "B"
+  },
+  {
+   "label": "paddled to 196 px from the whale: the prompt",
+   "at_s": 78.8,
+   "x": 5650,
+   "y": 2096,
+   "day": 1,
+   "time": 92.3,
+   "world_age": 92.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 S\u00f5bralik vaalap\u00fc\u00fck",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "paddled back to about 270 px from land: A",
+   "at_s": 83.3,
+   "x": 5340,
+   "y": 2096,
+   "day": 1,
+   "time": 96.8,
+   "world_age": 96.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "boat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "V\u00e4ljumiseks aeruta ranna l\u00e4hedale.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "Menu opens the pause menu",
+   "at_s": 84.1,
+   "x": 5340,
+   "y": 2096,
+   "day": 1,
+   "time": 96.8,
+   "world_age": 96.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": "pause",
+   "focused": "J\u00e4tka seiklust",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "stick east for 1 s with the pause menu open",
+   "at_s": 85.5,
+   "x": 5340,
+   "y": 2096,
+   "day": 1,
+   "time": 96.8,
+   "world_age": 96.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": "pause",
+   "focused": "\u2726 Minu oskused",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "moved_px": 0,
+   "step": "B"
+  },
+  {
+   "label": "B closes the menu",
+   "at_s": 86.3,
+   "x": 5340,
+   "y": 2096,
+   "day": 1,
+   "time": 97.5,
+   "world_age": 97.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "\u2726 Minu oskused",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "S\u00f5udepaatPuit: 25 (0) \u00b7 Rauakang: 2 (0) \u00b7 Taimekiud: 4 (0)Saad ehitada: 0Ruut: 158, 65See ruut on juba h\u00f5ivatud.",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5072,
+     "y": 2096
+    },
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "the tab was hidden (the game saved) and the page opened again from that save; A continues",
+   "at_s": 1.3,
+   "x": 5340,
+   "y": 2096,
+   "day": 1,
+   "time": 98.8,
+   "world_age": 98.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 96,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "paddled north-west towards land",
+   "at_s": 22.5,
+   "x": 5152,
+   "y": 1765,
+   "day": 1,
+   "time": 120,
+   "world_age": 120,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 95,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 55.9,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.7,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 80.8,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 49.2,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 88.7,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "stick west into the shore: the boat stops at the water edge",
+   "at_s": 23.6,
+   "x": 5152,
+   "y": 1765,
+   "day": 1,
+   "time": 121.1,
+   "world_age": 121.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 95,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 158,
+     "y": 65
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 55.9,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.7,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 80.8,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 49.2,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 88.7,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A next to the shore",
+   "at_s": 24.3,
+   "x": 5143,
+   "y": 1788,
+   "day": 1,
+   "time": 121.9,
+   "world_age": 121.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 95,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 76,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 58.5,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 71.9,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 40.6,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 65.2,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1872,
+      "d": 92.9,
+      "id": 51295,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1840,
+      "d": 88.1,
+      "id": 111102,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 27.7,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "walked back next to the boat where it now lies",
+   "at_s": 25.1,
+   "x": 5141,
+   "y": 1781,
+   "day": 1,
+   "time": 122.7,
+   "world_age": 122.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 94,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Istu paati",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -0.46055807826533823,
+     "y": -0.8876295716933605
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 69.4,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 52.3,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 68.9,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 37.1,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 69.3,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1872,
+      "d": 97.9,
+      "id": 51295,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1840,
+      "d": 90.4,
+      "id": 111102,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 27.8,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "A at the boat again",
+   "at_s": 25.9,
+   "x": 5168,
+   "y": 1776,
+   "day": 1,
+   "time": 123.4,
+   "world_age": 123.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 94,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Aeruta vasaku kangi v\u00f5i WASD-ga. A kaldal v\u00e4ljub.",
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": -0.46055807826533823,
+     "y": -0.8876295716933605
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 5136,
+      "y": 1712,
+      "d": 71.6,
+      "id": 50336,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1744,
+      "d": 71.6,
+      "id": 50527,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5072,
+      "y": 1776,
+      "d": 96,
+      "id": 50718,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1776,
+      "d": 64,
+      "id": 50719,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 5104,
+      "y": 1840,
+      "d": 90.5,
+      "id": 51103,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "boat",
+      "x": 5168,
+      "y": 1776,
+      "d": 0,
+      "id": "b82.34660000000129:158:65"
+     }
+    ]
+   },
+   "step": "B"
+  },
+  {
+   "label": "paddled east about 150 px",
+   "at_s": 28.2,
+   "x": 5322,
+   "y": 1776,
+   "day": 1,
+   "time": 125.7,
+   "world_age": 125.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 4,
+   "hunger": 94,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": {
+     "kind": "boat",
+     "x": 5168,
+     "y": 1776
+    },
+    "sources": []
+   },
+   "step": "B"
+  },
+  {
+   "label": "PREPARED: the part B save with health 1 and hunger 0, Simm in the boat; A continues",
+   "at_s": 1.3,
+   "x": 5322,
+   "y": 1776,
+   "day": 1,
+   "time": 127,
+   "world_age": 127,
+   "in_cave": false,
+   "interior": null,
+   "health": 1,
+   "hunger": 0,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Astu kaldale",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2661 \u2661 \u2661 \u2661",
+   "area": "S\u00f5udepaat \u00b7 Idameri",
+   "build_info": "",
+   "boat_id": "b82.34660000000129:158:65",
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": []
+   },
+   "step": "C"
+  },
+  {
+   "label": "16.5 s later",
+   "at_s": 18.1,
+   "x": 992,
+   "y": 992,
+   "day": 2,
+   "time": 0.4,
+   "world_age": 141.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   },
+   "step": "C"
+  },
+  {
+   "label": "3 s after that",
+   "at_s": 21.5,
+   "x": 992,
+   "y": 992,
+   "day": 2,
+   "time": 3.8,
+   "world_age": 144.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "boat_id": null,
+   "boats": [
+    {
+     "id": "b82.34660000000129:158:65",
+     "x": 161,
+     "y": 55
+    }
+   ],
+   "near": {
+    "height": 0,
+    "aim": {
+     "x": 1,
+     "y": 0
+    },
+    "lock": null,
+    "sources": [
+     {
+      "kind": "resource",
+      "x": 897,
+      "y": 988,
+      "d": 95.1,
+      "id": 500,
+      "type": "wood",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1090,
+      "y": 973,
+      "d": 99.8,
+      "id": 501,
+      "type": "stone",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 927,
+      "y": 1038,
+      "d": 79.6,
+      "id": 502,
+      "type": "berries",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 936,
+      "y": 1016,
+      "d": 60.9,
+      "id": 8000,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 1028,
+      "d": 80.5,
+      "id": 8001,
+      "type": "branch",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 912,
+      "y": 960,
+      "d": 86.2,
+      "id": 8003,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 1064,
+      "y": 984,
+      "d": 72.4,
+      "id": 8004,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "resource",
+      "x": 968,
+      "y": 1064,
+      "d": 75.9,
+      "id": 8005,
+      "type": "pebble",
+      "alive": true,
+      "removed": false
+     },
+     {
+      "kind": "bench",
+      "x": 1027,
+      "y": 928,
+      "d": 72.9
+     },
+     {
+      "kind": "campRest",
+      "x": 937,
+      "y": 934,
+      "d": 79.9
+     }
+    ]
+   },
+   "step": "C"
+  }
+ ]
+}

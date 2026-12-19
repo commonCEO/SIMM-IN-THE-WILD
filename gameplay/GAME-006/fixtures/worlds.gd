@@ -5,12 +5,15 @@ extends RefCounted
 const Combat := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
 const Arena := preload("res://fixtures/arena.gd")
+const RealTerrain := preload("res://fixtures/real_terrain.gd")
 
 const CAMP := {"x": 992.0, "y": 992.0}   # where 0.6 puts Simm after a defeat (BASE + 64 px down)
 const TOOLS_SET := ["hand", "axe", "pickaxe", "torch"]
 
-## The seven demo starts (keys F1 to F4, F6, F7, F8). Only F6 and F8 turn an
-## opt-in switch on: F6 the family placeholders, F8 the pearl kept in the boat.
+## The nine demo starts (keys F1 to F4, F6, F7, F8, F11, F12). Only F6 and F8
+## turn an opt-in switch on: F6 the family placeholders, F8 the pearl kept in
+## the boat. F11 and F12 (second slice) use the 0.6 terrain; the resources at
+## the beach are the three trees the browser route recorded there.
 const PRESETS := [
 	{"name": "Karjon's bones from camp", "player": [992, 992], "tool": "axe", "time": 60},
 	{"name": "At the first skeleton with one heart", "player": [1440, 430], "tool": "axe", "time": 60, "health": 1},
@@ -22,6 +25,13 @@ const PRESETS := [
 	{"name": "A rainbow day at camp (day 10, 89 s)", "player": [992, 992], "tool": "axe", "time": 89, "day": 10},
 	{"name": "OPT-IN pearl kept in the boat, full bag beside the whale", "player": [5648, 2048], "tool": "hand",
 		"time": 60, "boat": true, "fill": 20, "pearl_recovery": true},
+	{"name": "Salty's beach with the boat materials (0.6 terrain)", "player": [5055, 2097], "tool": "hand", "time": 80,
+		"terrain": "real", "animals": "none", "inventory": {"wood": 25, "iron": 2, "fiber": 4},
+		"resources": [{"id": 52829, "type": "wood", "x": 5040, "y": 2128, "alive": true, "removed": false},
+			{"id": 53021, "type": "wood", "x": 5040, "y": 2160, "alive": true, "removed": false},
+			{"id": 53213, "type": "wood", "x": 5040, "y": 2192, "alive": true, "removed": false}]},
+	{"name": "The hidden cave mouth with pickaxe and torch (0.6 terrain)", "player": [2068, 962], "tool": "hand", "time": 60,
+		"terrain": "real", "animals": "none"},
 ]
 
 
@@ -36,11 +46,14 @@ static func item_data() -> Dictionary:
 ## A started world from a setup like the presets above. Keys: player, tool,
 ## tools, time, day, health, inventory, npcQuests, fill (filler stacks of 20),
 ## boat (Simm in the boat at tile (175, 64), with its building record), opt_in,
-## pearl_recovery, animals ("placed", "none" or an Array of records).
+## pearl_recovery, animals ("placed", "none" or an Array of records), terrain
+## ("arena", the default, or "real" for fixtures/real_terrain.gd), boat_at (the
+## boat tile, default [175, 64]), buildings and resources (Arrays of records).
 static func make_world(s: Dictionary) -> Dictionary:
 	var items := item_data()
 	var st := Combat.fresh_state(items.ids)
-	var w := Combat.new_world(st, Arena.new(), items.names, items.ids)
+	var terrain = RealTerrain.new() if s.get("terrain", "arena") == "real" else Arena.new()
+	var w := Combat.new_world(st, terrain, items.names, items.ids)
 	Region.add_region_fields(w)
 	st.player = {"x": float(s.player[0]), "y": float(s.player[1]), "face": 1, "walk": 0}
 	st.meteorArrived = true
@@ -59,9 +72,16 @@ static func make_world(s: Dictionary) -> Dictionary:
 		st.inventory[fillers[i]] = 20
 	for id in s.get("npcQuests", []):
 		st.npcQuests[id] = true
+	for b in s.get("buildings", []):
+		st.buildings.append(b.duplicate(true))
+	if s.has("resources"):
+		w.resources = []
+		for r in s.resources:
+			w.resources.append(r.duplicate(true))
 	if s.get("boat", false):
-		st.boatId = "boat:175:64"
-		st.buildings.append({"type": "boat", "x": 175, "y": 64})
+		var bt: Array = s.get("boat_at", [175, 64])
+		st.boatId = "boat:%d:%d" % [bt[0], bt[1]]
+		st.buildings.append({"type": "boat", "x": bt[0], "y": bt[1]})
 	var animals = s.get("animals", "placed")
 	if animals is String and animals == "placed":
 		for a in Region.placed_creatures().slice(0, 5):
