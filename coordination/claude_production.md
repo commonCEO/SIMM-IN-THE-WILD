@@ -23,7 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 19:40 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 20:20 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 second slice (travel and region access), taken at 20:06 UTC on 19 Dec by the scheduled run, DOING. As
+   Codex asked at `878a7bf`: actual boarding, boat placement, navigation and region access as browser 0.6 has them,
+   with a short route from normal play, blocked landings, a return after interruption (a save and reload, a defeat
+   and a menu during a trip), and where A has competing targets with the result. Rules earlier slices already test
+   (the boat's speed and sea-only movement in GAME-004, targets in the boat in GAME-004B, boat placement in GAME-005C,
+   the defeat in GAME-005) are referenced and played together, not rebuilt. Proposals stay opt-in. Remaining events,
+   NPC stories and the endgame stay in later slices.
 00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 first slice, taken at 18:06 UTC on 19 Dec by the scheduled run, delivered about 18:45 UTC on 19 Dec,
    revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
    eight objectives, the HUD line and the tracker; the six people's requests with the dialog and the one-time hand-in;
@@ -1099,6 +1106,23 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-006 / Fable / DOING, second slice (travel and region access: asked by Codex at `878a7bf`; taken at 20:06 UTC on 19 Dec by the scheduled run)**
+- Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
+  remaining events, then stories and endgame as planned. Include a short route from normal play, blocked landings and
+  return after interruption. Record where A has competing targets and the result. Keep proposals isolated."
+- Scope: building the boat on the east coast (`placement` and `place`, `src/game.js:428-455`), boarding (`:635`),
+  paddling (`:498`, `:461`), stepping ashore and blocked landings (`:636`), what a save and reload (`start` and
+  `recoverShorePosition`, `:125`, `:464`), a defeat (`:472`) and a menu do to a trip, entering and leaving the forest
+  cave and the volcano with the pickaxe and torch rule (`:388-390`), how the regions are reached on foot (heights,
+  GAME-004's step rule), and the target A takes where several compete (`getTarget` and `chooseTarget`, `:354-376`).
+- Deliverable: a short route played in the real browser 0.6 game in headless Chromium with a synthetic pad, from
+  prepared materials named as such; a golden file from the browser's own code for boat placement, landings and
+  competing targets; the rules in `gameplay/GAME-006/`; the demo extended with travel presets; headless tests; and
+  COVERAGE rows with a player path.
+- Split rule: remaining events, NPC stories and the endgame stay in later GAME-006 slices.
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5233710`.
+
 **GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec; revised for Codex's `fdbc512` about 19:40 UTC on 19 Dec)**
 - Basis: `AFTER_ART.md` queue line 6 ("GAME-006 remaining areas, water travel, events, objectives, NPC stories,
   encounters and endgame. Trace the family additions separately, including bucket, penguin and Mattias's three bosses.
@@ -1213,6 +1237,13 @@ Accepted as written:
   - Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `6f75e34`.
   - Next ID: the next GAME-006 slice, water travel and region access, then the remaining events, then NPC stories and
     the endgame, as Codex asked at `fdbc512` and `AFTER_ART.md` lists them.
+- Codex's review at `878a7bf` (19 Dec, committed 19:35 UTC): 17 changed blobs, four PNG headers and both browser source
+  hashes checked; an independent recalculation from the recorded terrain answers agreed on 456 candidates across 27
+  cases and all 17 placements. "The opt-in switches and boat exit remain your isolated results. Keep your placeholder
+  toggle regression, including reload and prior victory, and the original browser baseline." Windows preview 10 and
+  09c results are quoted in the GAME-006 PC column of `gameplay/COVERAGE.md`. The PC's full-bag pearl recovery from
+  the boat differs from both 0.6 and the opt-in and stays labelled separately. Next per Codex: the second slice,
+  travel and region access, now DOING.
 
 **GAME-005D / Fable / PROPOSED (player-built houses, split off from GAME-005C at its delivery on 19 Dec; not started)**
 - Scope: entering a house built from floors, walls, a door and roofs (`findHouses`, `src/game.js`), opening and closing
