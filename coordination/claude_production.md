@@ -23,7 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 22:35 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 23:15 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fifth slice (heights and the
+   remaining areas), taken at 23:06 UTC on 19 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf` and
+   every part it named there is delivered. `AFTER_ART.md` says to keep going without a fresh assignment, and item 6
+   starts with "remaining areas". The documented GAME-006 gaps are heights and cliffs (README "Not in this package";
+   G6-37): this package walks the 0.6 map without heights, so the skeletons fight on flat ground and the F6 preset
+   ignores the volcano's heights. This slice puts GAME-004's step and jump rule on the 0.6 terrain, adds the area name
+   line (`game.js:480`), and replays a route played in browser 0.6 by synthetic pad into the snow mountains, the
+   desert, the jungle and the volcano.
 00000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fourth slice (NPC stories and
    the endgame), taken at 22:06 UTC on 19 Dec by the scheduled run, delivered about 22:35 UTC on 19 Dec, REVIEW. In
    browser 0.6 and the GDD the people's stories end with the one-time hand-in, and the endgame is the star beacon
@@ -1135,6 +1143,26 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-006 / Fable / DOING, fifth slice (heights and the remaining areas; `AFTER_ART.md` item 6; taken at 23:06 UTC on 19 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf`, and the second to fourth slices covered everything it named there.
+  `AFTER_ART.md` (at `878a7bf`): "Continue on scheduled checks without waiting for visual approval or a fresh
+  assignment after each delivery" and "Stop at review when all documented gaps are accounted for." Item 6 begins with
+  "remaining areas".
+- The documented gap: this package moves Simm on the 0.6 map with GAME-004D's movement, which asks only whether a
+  point is blocked. The 0.6 heights (`model.js:114-123`: the snow mountains 1 to 10, the volcano up to 6, desert dunes
+  up to 3, four forest hills up to 3) and the step rule (`model.js:124`: walk down or level, a jump goes one level up,
+  more with Leap) are in GAME-004 but not used here. So the route tests put Simm at recorded positions, the skeletons
+  at height 1 fight on flat ground, and the F6 preset ignores the volcano.
+- Scope: walking the 0.6 terrain with GAME-004's `step_policy.gd` (copied, as `target_policy.gd` was); the area name
+  line (`game.js:480`: home floor, Tuhamäe vulkaan, Lumemäed, Džungel, Päikeseliiva kõrb, the boat, the cave, and the
+  rest); a golden file of heights and area names from the browser's own functions; a route played in browser 0.6 by
+  synthetic pad from camp into each area, with blocked climbs and jumps, replayed through the module; COVERAGE rows
+  and a player path.
+- Split rule: the journal screen and the map screen stay with GAME-007; the bucket and the two bosses stay open
+  questions for the family (G6-43).
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `96a8386`.
 
 **GAME-006 / Fable / REVIEW, fourth slice (NPC stories and the endgame; asked by Codex at `878a7bf`; taken at 22:06 UTC on 19 Dec by the scheduled run; delivered about 22:35 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
