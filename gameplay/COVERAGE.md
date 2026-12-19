@@ -722,7 +722,7 @@ PC column: quotes Codex's Windows trials reported at `fdbc512` (build 09c, simul
 | G6-34 | Not 0.6, PROPOSED: the family placeholders are off unless the caller opts in; only the demo's F6 preset and its F10 switch do | GAME-006 README | `test_family_placeholders_off_by_default` | pass (opt-in default) | unknown |
 | G6-35 | Not 0.6, PROPOSED: a boss stand-in that is a 0.6 troll with 12 health on the volcano's north side; full health again after Simm's defeat; a one-time reward of 2 crystals; no return | GAME-006 README, `docs/MATTIAS-BOSS-CONCEPTS.md` (undefined there) | `test_family_boss_opt_in` | pass (proposal, opt-in) | unknown |
 | G6-36 | Not 0.6, PROPOSED: a penguin marker on the snow that cannot be hit and does nothing | GAME-006 README, `docs/MATTIAS-NEW-IDEAS.md` (undefined there) | `test_family_boss_opt_in`; `test_family_placeholders_off_by_default` | pass (proposal, opt-in) | unknown |
-| G6-37 | Water travel beyond stepping out (G6-48), the remaining areas (caves, volcano terrain, jungle), NPC stories beyond the requests, other events, the endgame, heights and cliffs, the real target choice, the journal screen, the bucket, Kristallkuningas and the tree boss | `src/game.js`, the family notes | none | not covered in this slice | unknown |
+| G6-37 | Water travel beyond stepping out (G6-48), the remaining areas (caves, volcano terrain, jungle), NPC stories beyond the requests, other events, the endgame, heights and cliffs, the real target choice, the journal screen, the bucket, Kristallkuningas and the tree boss | `src/game.js`, the family notes | none | not covered in this slice; later: the boat and the caves G6-56 to G6-73, fishing and the cave discovery G6-74 to G6-83, NPC stories and the endgame G6-84 to G6-93; heights, the journal screen, the bucket and the two bosses are still open | unknown |
 | G6-38 | Possible change, not 0.6: show the tracked person by distance or by what Simm carries | GAME-006 README | none | proposal, not built | unknown |
 | G6-39 | Possible change, not 0.6: let hand-ins count nearby chests | GAME-006 README | none | proposal, not built | unknown |
 | G6-40 | Possible change, not 0.6: keep a pearl that does not fit in the boat, or keep the release button until the bag has room | GAME-006 README | the first is built opt-in as G6-52 | proposal; first half built opt-in | unknown |
@@ -844,3 +844,42 @@ The browser steps were played in browser 0.6 in headless Chromium with a synthet
   7. Loading that save: the hand is in use, and RB or key 6 picks the rod. At the east shore at (720, 608) a tree 6 px away gives "A / E · Raiu puud"; X still casts. A wolf from the den at (768, 704) bites Simm down to one heart and the third fish still comes (G6-81).
 - Demo-only shortcuts: G the east shore with the rod, H south of the cave with the cave not yet found.
 - Gaps: the module does not replay the walks; the route test puts Simm at the recorded positions. Making the rod is GAME-005C's workbench crafting and cooking the fish is GAME-005B's fire; neither is replayed here. The map screen's cave marker is not modelled.
+
+## GAME-006, fourth slice: NPC stories and the endgame (browser 0.6 people after their requests, the tracker, the HUD line and the journal at the end, and the star beacon)
+
+Module: `gameplay/GAME-006/region_rules.gd` (the objectives, the dialog and the hand-in from the first slice; `build_placement` and `place_build` for the boat and the beacon; `reload_world`). Tests: `gameplay/GAME-006/tests/run_tests.gd`. Spec: Codex's `878a7bf` ("Continue GAME-006 with actual boarding, boat placement, navigation, region access and remaining events, then stories and endgame as planned.") and `AFTER_ART.md` item 6. Browser evidence: `fixtures/endgame_route.json` (browser 0.6 played in headless Chromium 158 with a synthetic pad, 15 steps). GDD means `docs/GAME-DESIGN-DOCUMENT.md` at `878a7bf`.
+
+What 0.6 has: each person's one request and the done dialog after it; no story after the hand-in. The endgame is journal step 8, the star beacon; after it the HUD and the tracker read "Sinu seiklus jätkub", and there is no ending screen. GDD lines 46 and 189 say the same.
+
+PC column: Codex's `878a7bf` trials did not cover the people after their requests or the beacon, so every row is unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G6-84 | A person after the hand-in: the thanks, "HEAD SEIKLEMIST!", the disabled "ÜLESANNE TEHTUD" button, Close in focus; no second line, request or story | `src/game.js:605`, `:189`; `src/model.js:179`; GDD line 189 | `test_endgame_route_by_pad` | pass | unknown |
+| G6-85 | The last hand-in by pad: the carrots paid, 4 herbs and 8 wood added, 35 XP (level 1 to 2 in the route), no toast | `src/model.js:179`, `:78`; `src/game.js:605` | `test_endgame_route_by_pad` | pass | unknown |
+| G6-86 | The tracker after the last request moves from the person to the first open journal step | `src/game.js:581-587` | `test_endgame_route_by_pad` | pass | unknown |
+| G6-87 | Placing the beacon: no tile within 30 px of a person, no water; paid from the bag and chests; forage under it taken for 360 s; `beaconBuilt`, the crystal sound and its toast, 5 XP, the build sound, the save, the placed toast; the building id as 0.6 writes it | `src/game.js:428-455`; `src/model.js:41` | `test_endgame_route_by_pad` (three tiles from the browser's cursor, a lake tile, forage); `test_boat_placement_reasons` | pass | unknown |
+| G6-88 | After the beacon: "Sinu seiklus jätkub · Seikluspäevik ↑" on the HUD, "Sinu seiklus jätkub · Avasta ja ehita oma maailma." on the tracker; kept after a reload | `src/game.js:215`, `:584` | `test_endgame_route_by_pad` | pass | unknown |
+| G6-89 | The journal's 14 rows: eight steps with their number or ✓ and the active step, six people with ✓ or !; a person's row never gets the `complete` class | `src/game.js:289` | `test_endgame_route_by_pad` (at the start and the end); GAME-002's journal tests | pass | unknown |
+| G6-90 | A save with Nups as a friend and no position puts Nups 35 px right and 25 px below Simm on load | `src/game.js:122` | `test_endgame_route_by_pad` | pass | unknown |
+| G6-91 | 0.6 findings: the beacon's toast is replaced by the placed toast in the same call and never shows; the hand-in gives no toast; nothing follows the beacon; at 1280×720 the dialog scrolls 133 of the portrait's 180 px out of view | `src/game.js:454`, `:123`, `:605` | `test_endgame_route_by_pad`; browser screenshots | pass for the first three (0.6 behaviour reproduced); the layout is UI and not modelled | unknown |
+| G6-92 | Possible changes, not 0.6: show the beacon's toast, style finished people's rows, a toast for a hand-in and a level-up, a closing moment after the beacon (needs the family's and Codex's decision) | GAME-006 README | none | proposal, not built | unknown |
+| G6-93 | Not modelled: the portraits, the people's world sprites, the map markers, the beacon's look, the build menu and its cursor | `src/game.js:594`, `:605`, `:772` | none | gap: UI and art (GAME-007), the build menu (GAME-005C) | unknown |
+
+### Player path: the last request and the star beacon (GAME-006 fourth slice)
+
+The browser steps were played in browser 0.6 in headless Chromium with a synthetic pad (`fixtures/endgame_route.json`). The module steps name the test that replays them. No physical controller and no family play.
+
+- Normal start: a new game from the title screen. Prepared from the game's own save at camp: the pickaxe and the torch, 5 wood gathered, the crystal found, Nups met, the home found, 3 nights survived, the five requests other than Leina's done, and 3 carrots plus 10 wood, 4 star metal, 2 crystals, 2 iron and 2 copper in the bag. Then the save from the end of that part, unchanged.
+- Controller steps and what the player sees:
+  1. A continues. The HUD reads "Tähemajakas · Seikluspäevik ↑" and the tracker "LEINA · Porgand: 3/3".
+  2. Walk north-west to Leina. Within 44 px the HUD line reads "A / E · Räägi: LEINA".
+  3. A: Leina's dialog with "AEDNIK · 13", her line, her task, "Porgand 3/3" and the reward of 4 herbs and 8 wood. The give button has focus.
+  4. A: the carrots go and the reward comes, Simm reaches level 2, and the dialog shows the thanks and "HEAD SEIKLEMIST!" with Close in focus. No toast (G6-84, G6-85).
+  5. B: the tracker now names step 8, Tähemajakas (G6-86).
+  6. Y, the beacon row, A: build mode. A on the tile in front: "Jäta käigutee vabaks.", because the tile is 22.6 px from Leina. D-pad down and A: the same. D-pad down and A: the beacon stands, and the toast left on screen is "Tähemajakas paigaldatud. Vali järgmine ruut." (G6-87, G6-91).
+  7. B: the HUD reads "Sinu seiklus jätkub · Seikluspäevik ↑" and the tracker "Sinu seiklus jätkub · Avasta ja ehita oma maailma." (G6-88).
+  8. D-pad up, then RB to the journal: eight ticked steps, none active, and six ticked people (G6-89).
+  9. A at Leina: the thanks again and nothing to give. After a reload the beacon, the two lines and the six done requests are unchanged.
+- Demo-only shortcuts: none.
+- Gaps: the module places the beacon by tile, not through the build menu and the cursor (GAME-005C). The walk to Leina is not replayed; the test puts Simm at the recorded position. The portraits, the map markers and the beacon's look are not modelled. There is no ending to model.

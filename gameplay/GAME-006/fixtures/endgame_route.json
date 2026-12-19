@@ -1,0 +1,2517 @@
+{
+ "about": "GAME-006 fourth slice: the last NPC request, the star beacon, the HUD line, the tracker and the journal in browser 0.6, by synthetic pad.",
+ "prepared_state": "Part B starts from the part A save with these changes: tools + pickaxe; tools + torch; gathered.wood = 5; crystalFound = true; meteorArrived = true; alienFriend = true; shelterFound = true; nightsSurvived = 3; npcQuests miner, trader, karjon, anyo, diego = true (ranger, Leina, left open); inventory.carrot + 3; inventory.wood + 10; inventory.star + 4; inventory.crystal + 2; inventory.iron + 2; inventory.copper + 2. Parts A and C are not prepared.",
+ "cases": [
+  {
+   "part": "A",
+   "label": "title screen, A: a new game at camp; the HUD line and the tracker",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "focused": null,
+   "xp": 0,
+   "level": 1,
+   "inventory": {},
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "build_info": "",
+   "hud": "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {}
+   },
+   "beacons": [],
+   "world_age_exact": 1.2332999999999998,
+   "build_type": null
+  },
+  {
+   "part": "A",
+   "label": "D-pad up opens the bag, RB to the journal tab",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": "journal",
+   "focused": null,
+   "xp": 0,
+   "level": 1,
+   "inventory": {},
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "build_info": "",
+   "hud": "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "journal": [
+    {
+     "mark": "01",
+     "title": "Esimesed varud",
+     "complete": false,
+     "active": true,
+     "next_step_label": "SINU J\u00c4RGMINE SAMM"
+    },
+    {
+     "mark": "02",
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "03",
+     "title": "Valgus pimeduses",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "04",
+     "title": "Metsa saladus",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "05",
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "06",
+     "title": "Oma paik maailmas",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "07",
+     "title": "Kolm t\u00e4histaevast",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "08",
+     "title": "T\u00e4hemajakas",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "LEINA",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "BRONKINGS",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "SALTY",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "KARJON",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "ANYO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "DIEGO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    }
+   ],
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {}
+   },
+   "beacons": [],
+   "world_age_exact": 1.2498999999999998,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "PREPARED: the part A save with the listed changes; A continues",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "focused": null,
+   "xp": 0,
+   "level": 1,
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 2.8665000000000025,
+   "build_type": null,
+   "prepared": [
+    "tools + pickaxe",
+    "tools + torch",
+    "gathered.wood = 5",
+    "crystalFound = true",
+    "meteorArrived = true",
+    "alienFriend = true",
+    "shelterFound = true",
+    "nightsSurvived = 3",
+    "npcQuests miner, trader, karjon, anyo, diego = true (ranger, Leina, left open)",
+    "inventory.carrot + 3",
+    "inventory.wood + 10",
+    "inventory.star + 4",
+    "inventory.crystal + 2",
+    "inventory.iron + 2",
+    "inventory.copper + 2"
+   ]
+  },
+  {
+   "part": "B",
+   "label": "walked from camp to Leina: the prompt",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": null,
+   "focused": null,
+   "xp": 0,
+   "level": 1,
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.033099999999995,
+   "build_type": null,
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 102,
+    "plans": 1,
+    "left_px": 8
+   }
+  },
+  {
+   "part": "B",
+   "label": "A opens Leina's dialog",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": "npc",
+   "focused": "ANNA ASJAD JA V\u00d5TA TASU",
+   "xp": 0,
+   "level": 1,
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "TERE! SEEMNEST V\u00d5IB KASVADA SUUR IDEE.",
+    "text": "KASVATA JA TOO KOLM PORGANDIT.",
+    "goods": [
+     "Porgand 3/3",
+     "TASU: Maitsetaim \u00d74 Puit \u00d78"
+    ],
+    "button": "ANNA ASJAD JA V\u00d5TA TASU",
+    "button_disabled": false,
+    "focused_id": "npcQuestButton",
+    "active_element": "npcQuestButton",
+    "scroll": {
+     "top": 141,
+     "height": 613,
+     "client": 457,
+     "portrait_px_above_view": 133,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.0663999999999945,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "A on the focused button: the carrots handed in",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": "npc",
+   "focused": null,
+   "xp": 0,
+   "level": 2,
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "AIT\u00c4H, SIMM! SA OLED TORE S\u00d5BER.",
+    "text": "HEAD SEIKLEMIST!",
+    "goods": [
+     "",
+     ""
+    ],
+    "button": "\u00dcLESANNE TEHTUD",
+    "button_disabled": true,
+    "focused_id": null,
+    "active_element": "closeModal",
+    "scroll": {
+     "top": 84,
+     "height": 541,
+     "client": 457,
+     "portrait_px_above_view": 76,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.0663999999999945,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "B closes the dialog: the tracker moves to the journal",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": null,
+   "focused": null,
+   "xp": 0,
+   "level": 2,
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.699700000000003,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "Y opens the build menu, the beacon row, A: build mode",
+   "x": 930,
+   "y": 901,
+   "toast": "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab.",
+   "toasts_written": [
+    "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab."
+   ],
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "menu": null,
+   "focused": "beacon",
+   "xp": 0,
+   "level": 2,
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 6.382900000000013,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks."
+  },
+  {
+   "part": "B",
+   "label": "A: the beacon where the cursor starts",
+   "x": 930,
+   "y": 901,
+   "toast": "J\u00e4ta k\u00e4igutee vabaks.",
+   "toasts_written": [
+    "J\u00e4ta k\u00e4igutee vabaks."
+   ],
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "menu": null,
+   "focused": "beacon",
+   "xp": 0,
+   "level": 2,
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 7.082900000000023,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks."
+  },
+  {
+   "part": "B",
+   "label": "D-pad down, then A",
+   "x": 930,
+   "y": 901,
+   "toast": "J\u00e4ta k\u00e4igutee vabaks.",
+   "toasts_written": [
+    "J\u00e4ta k\u00e4igutee vabaks."
+   ],
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "menu": null,
+   "focused": "beacon",
+   "xp": 0,
+   "level": 2,
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 27 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 8.049500000000034,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 27 J\u00e4ta k\u00e4igutee vabaks."
+  },
+  {
+   "part": "B",
+   "label": "D-pad down, then A",
+   "x": 930,
+   "y": 901,
+   "toast": "T\u00e4hemajakas paigaldatud. Vali j\u00e4rgmine ruut.",
+   "toasts_written": [
+    "T\u00e4hemajakas s\u00e4rab!",
+    "T\u00e4hemajakas paigaldatud. Vali j\u00e4rgmine ruut."
+   ],
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "menu": null,
+   "focused": "beacon",
+   "xp": 5,
+   "level": 2,
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakas Puit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0) Saad ehitada: 0 Ruut: 28, 28 See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.016200000000019,
+   "build_type": "T\u00e4hemajakas Puit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0) Saad ehitada: 0 Ruut: 28, 28 See ruut on juba h\u00f5ivatud."
+  },
+  {
+   "part": "B",
+   "label": "B leaves build mode: the HUD line and the tracker",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": null,
+   "focused": "beacon",
+   "xp": 5,
+   "level": 2,
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.766200000000007,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "D-pad up, RB to the journal tab: every row",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": "journal",
+   "focused": null,
+   "xp": 5,
+   "level": 2,
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": [
+    {
+     "mark": "\u2713",
+     "title": "Esimesed varud",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Valgus pimeduses",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Metsa saladus",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Oma paik maailmas",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Kolm t\u00e4histaevast",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "T\u00e4hemajakas",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "LEINA",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "BRONKINGS",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "SALTY",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "KARJON",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "ANYO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "DIEGO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    }
+   ],
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.866200000000005,
+   "build_type": null
+  },
+  {
+   "part": "B",
+   "label": "A at Leina again",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "menu": "npc",
+   "focused": null,
+   "xp": 5,
+   "level": 2,
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "AIT\u00c4H, SIMM! SA OLED TORE S\u00d5BER.",
+    "text": "HEAD SEIKLEMIST!",
+    "goods": [
+     "",
+     ""
+    ],
+    "button": "\u00dcLESANNE TEHTUD",
+    "button_disabled": true,
+    "focused_id": null,
+    "active_element": "closeModal",
+    "scroll": {
+     "top": 84,
+     "height": 541,
+     "client": 457,
+     "portrait_px_above_view": 76,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 10.232899999999997,
+   "build_type": null
+  },
+  {
+   "part": "C",
+   "label": "reload of the part B save, nothing changed; A continues",
+   "x": 930,
+   "y": 901,
+   "toast": null,
+   "toasts_written": [],
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "menu": null,
+   "focused": null,
+   "xp": 5,
+   "level": 2,
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "build_info": "",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 11.84950000000001,
+   "build_type": null
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},get aim(){return {x:aim.x,y:aim.y}},get targetLock(){return targetLock?{kind:targetLock.kind,x:targetLock.x,y:targetLock.y}:null},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: a new game at camp; the HUD line and the tracker",
+   "at_s": 1.2,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 1.2,
+   "world_age": 1.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {}
+   },
+   "beacons": [],
+   "world_age_exact": 1.2332999999999998,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "A"
+  },
+  {
+   "label": "D-pad up opens the bag, RB to the journal tab",
+   "at_s": 2.4,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 1.2,
+   "world_age": 1.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": "journal",
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "journal": [
+    {
+     "mark": "01",
+     "title": "Esimesed varud",
+     "complete": false,
+     "active": true,
+     "next_step_label": "SINU J\u00c4RGMINE SAMM"
+    },
+    {
+     "mark": "02",
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "03",
+     "title": "Valgus pimeduses",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "04",
+     "title": "Metsa saladus",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "05",
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "06",
+     "title": "Oma paik maailmas",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "07",
+     "title": "Kolm t\u00e4histaevast",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "08",
+     "title": "T\u00e4hemajakas",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "LEINA",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "BRONKINGS",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "SALTY",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "KARJON",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "ANYO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "!",
+     "title": "DIEGO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    }
+   ],
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {}
+   },
+   "beacons": [],
+   "world_age_exact": 1.2498999999999998,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "A"
+  },
+  {
+   "label": "PREPARED: the part A save with the listed changes; A continues",
+   "at_s": 1.2,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 2.9,
+   "world_age": 2.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 3/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 2.8665000000000025,
+   "build_type": null,
+   "toasts_written": [],
+   "prepared": [
+    "tools + pickaxe",
+    "tools + torch",
+    "gathered.wood = 5",
+    "crystalFound = true",
+    "meteorArrived = true",
+    "alienFriend = true",
+    "shelterFound = true",
+    "nightsSurvived = 3",
+    "npcQuests miner, trader, karjon, anyo, diego = true (ranger, Leina, left open)",
+    "inventory.carrot + 3",
+    "inventory.wood + 10",
+    "inventory.star + 4",
+    "inventory.crystal + 2",
+    "inventory.iron + 2",
+    "inventory.copper + 2"
+   ],
+   "step": "B"
+  },
+  {
+   "label": "walked from camp to Leina: the prompt",
+   "at_s": 3.4,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 5,
+   "world_age": 5,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 3/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.033099999999995,
+   "build_type": null,
+   "toasts_written": [],
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 102,
+    "plans": 1,
+    "left_px": 8
+   },
+   "step": "B"
+  },
+  {
+   "label": "A opens Leina's dialog",
+   "at_s": 4.2,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 5.1,
+   "world_age": 5.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 10,
+    "crystal": 2,
+    "star": 4,
+    "iron": 2,
+    "copper": 2,
+    "carrot": 3
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": "npc",
+   "focused": "ANNA ASJAD JA V\u00d5TA TASU",
+   "quest": "LEINA \u00b7 Porgand: 3/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "TERE! SEEMNEST V\u00d5IB KASVADA SUUR IDEE.",
+    "text": "KASVATA JA TOO KOLM PORGANDIT.",
+    "goods": [
+     "Porgand 3/3",
+     "TASU: Maitsetaim \u00d74 Puit \u00d78"
+    ],
+    "button": "ANNA ASJAD JA V\u00d5TA TASU",
+    "button_disabled": false,
+    "focused_id": "npcQuestButton",
+    "active_element": "npcQuestButton",
+    "scroll": {
+     "top": 141,
+     "height": 613,
+     "client": 457,
+     "portrait_px_above_view": 133,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.0663999999999945,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "A on the focused button: the carrots handed in",
+   "at_s": 5.1,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 5.1,
+   "world_age": 5.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": "npc",
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 3/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "LEINA \u00b7 Porgand: 3/3",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "AIT\u00c4H, SIMM! SA OLED TORE S\u00d5BER.",
+    "text": "HEAD SEIKLEMIST!",
+    "goods": [
+     "",
+     ""
+    ],
+    "button": "\u00dcLESANNE TEHTUD",
+    "button_disabled": true,
+    "focused_id": null,
+    "active_element": "closeModal",
+    "scroll": {
+     "top": 84,
+     "height": 541,
+     "client": 457,
+     "portrait_px_above_view": 76,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.0663999999999945,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "B closes the dialog: the tracker moves to the journal",
+   "at_s": 5.9,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 5.7,
+   "world_age": 5.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 5.699700000000003,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "Y opens the build menu, the beacon row, A: build mode",
+   "at_s": 8,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 6.4,
+   "world_age": 6.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": "beacon",
+   "quest": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "toast": "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 6.382900000000013,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "toasts_written": [
+    "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab."
+   ],
+   "step": "B"
+  },
+  {
+   "label": "A: the beacon where the cursor starts",
+   "at_s": 8.7,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 7.1,
+   "world_age": 7.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": "beacon",
+   "quest": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "toast": "J\u00e4ta k\u00e4igutee vabaks.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 7.082900000000023,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 26 J\u00e4ta k\u00e4igutee vabaks.",
+   "toasts_written": [
+    "J\u00e4ta k\u00e4igutee vabaks."
+   ],
+   "step": "B"
+  },
+  {
+   "label": "D-pad down, then A",
+   "at_s": 9.7,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 8.1,
+   "world_age": 8.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 18,
+    "crystal": 2,
+    "star": 4,
+    "herbs": 4,
+    "iron": 2,
+    "copper": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": "beacon",
+   "quest": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "toast": "J\u00e4ta k\u00e4igutee vabaks.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 27 J\u00e4ta k\u00e4igutee vabaks.",
+   "hud": "T\u00e4hemajakas \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "T\u00e4hemajakas \u00b7 Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": false,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [],
+   "world_age_exact": 8.049500000000034,
+   "build_type": "T\u00e4hemajakas Puit: 10 (18) \u00b7 T\u00e4hemetall: 4 (4) \u00b7 Kristall: 2 (2) \u00b7 Rauakang: 2 (2) \u00b7 Vasekang: 2 (2) Saad ehitada: 1 Ruut: 28, 27 J\u00e4ta k\u00e4igutee vabaks.",
+   "toasts_written": [
+    "J\u00e4ta k\u00e4igutee vabaks."
+   ],
+   "step": "B"
+  },
+  {
+   "label": "D-pad down, then A",
+   "at_s": 10.7,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 9,
+   "world_age": 9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": "beacon",
+   "quest": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "toast": "T\u00e4hemajakas paigaldatud. Vali j\u00e4rgmine ruut.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakas Puit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0) Saad ehitada: 0 Ruut: 28, 28 See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.016200000000019,
+   "build_type": "T\u00e4hemajakas Puit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0) Saad ehitada: 0 Ruut: 28, 28 See ruut on juba h\u00f5ivatud.",
+   "toasts_written": [
+    "T\u00e4hemajakas s\u00e4rab!",
+    "T\u00e4hemajakas paigaldatud. Vali j\u00e4rgmine ruut."
+   ],
+   "step": "B"
+  },
+  {
+   "label": "B leaves build mode: the HUD line and the tracker",
+   "at_s": 11.4,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 9.8,
+   "world_age": 9.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": "beacon",
+   "quest": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.766200000000007,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "D-pad up, RB to the journal tab: every row",
+   "at_s": 12.7,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 9.9,
+   "world_age": 9.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": "journal",
+   "focused": null,
+   "quest": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": [
+    {
+     "mark": "\u2713",
+     "title": "Esimesed varud",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Valgus pimeduses",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Metsa saladus",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Oma paik maailmas",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "Kolm t\u00e4histaevast",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "T\u00e4hemajakas",
+     "complete": true,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "LEINA",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "BRONKINGS",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "SALTY",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "KARJON",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "ANYO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    },
+    {
+     "mark": "\u2713",
+     "title": "DIEGO",
+     "complete": false,
+     "active": false,
+     "next_step_label": null
+    }
+   ],
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 9.866200000000005,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "A at Leina again",
+   "at_s": 13.9,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 10.2,
+   "world_age": 10.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 5,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": "npc",
+   "focused": null,
+   "quest": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "toast": null,
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: LEINA",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "T\u00e4hemajakasPuit: 10 (8) \u00b7 T\u00e4hemetall: 4 (0) \u00b7 Kristall: 2 (0) \u00b7 Rauakang: 2 (0) \u00b7 Vasekang: 2 (0)Saad ehitada: 0Ruut: 28, 28See ruut on juba h\u00f5ivatud.",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": {
+    "role": "AEDNIK \u00b7 13",
+    "headline": "AIT\u00c4H, SIMM! SA OLED TORE S\u00d5BER.",
+    "text": "HEAD SEIKLEMIST!",
+    "goods": [
+     "",
+     ""
+    ],
+    "button": "\u00dcLESANNE TEHTUD",
+    "button_disabled": true,
+    "focused_id": null,
+    "active_element": "closeModal",
+    "scroll": {
+     "top": 84,
+     "height": 541,
+     "client": 457,
+     "portrait_px_above_view": 76,
+     "portrait_height": 180
+    }
+   },
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 10.232899999999997,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "B"
+  },
+  {
+   "label": "reload of the part B save, nothing changed; A continues",
+   "at_s": 1.2,
+   "x": 930,
+   "y": 901,
+   "day": 1,
+   "time": 11.8,
+   "world_age": 11.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 5,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 8,
+    "herbs": 4
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     255
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     371
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hud": "Sinu seiklus j\u00e4tkub \u00b7 Seiklusp\u00e4evik \u2191",
+   "tracker": "Sinu seiklus j\u00e4tkub \u00b7 Avasta ja ehita oma maailma.",
+   "journal": null,
+   "npc": null,
+   "flags": {
+    "beaconBuilt": true,
+    "npcQuests": {
+     "miner": true,
+     "trader": true,
+     "karjon": true,
+     "anyo": true,
+     "diego": true,
+     "ranger": true
+    }
+   },
+   "beacons": [
+    {
+     "id": "b8.332800000000027:28:28",
+     "x": 28,
+     "y": 28,
+     "paidWood": 10
+    }
+   ],
+   "world_age_exact": 11.84950000000001,
+   "build_type": null,
+   "toasts_written": [],
+   "step": "C"
+  }
+ ]
+}

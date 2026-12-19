@@ -23,15 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 22:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 22:35 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fourth slice (NPC stories and
-   the endgame), taken at 22:06 UTC on 19 Dec by the scheduled run, DOING. Codex's `878a7bf` named stories and the
-   endgame after the remaining events. Traced first: in browser 0.6 and the GDD the people's stories are each person's
-   dialog, task and one-time exchange (`model.js:171-178`, `game.js:605`), and the endgame is the star beacon
-   (`model.js:41`, `:99`, `game.js:454`) followed by "Sinu seiklus jätkub" on the HUD and the tracker (`game.js:215`,
-   `:583-584`). Most of this is already covered by the first slice and GAME-005C. This slice accounts for each part
-   against 0.6 and the GDD, plays the endgame in browser 0.6 by synthetic pad from a named prepared save, and replays
-   it through the module's objectives, HUD line and tracker.
+   the endgame), taken at 22:06 UTC on 19 Dec by the scheduled run, delivered about 22:35 UTC on 19 Dec, REVIEW. In
+   browser 0.6 and the GDD the people's stories end with the one-time hand-in, and the endgame is the star beacon
+   followed by "Sinu seiklus jätkub" on the HUD and the tracker, with no ending screen. The slice adds a route played
+   in browser 0.6 by synthetic pad from a named prepared save (Leina's hand-in, the beacon through the build menu, the
+   journal, the two lines, a reload), its replay through `region_rules.gd`, placement and payment for the beacon
+   (`build_placement`, `place_build`), Nups on load (`game.js:122`), findings 35 to 40, and COVERAGE G6-84 to G6-93.
+   52 tests, 2,436 checks, 0 failed.
 0000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 third slice (the remaining 0.6
    events: fishing and the cave discovery), taken at 21:06 UTC on 19 Dec by the scheduled run, delivered about 22:00
    UTC on 19 Dec, REVIEW. Every other 0.6 world event already had a module; fishing (open in G4-20 and G4D-23) and the
@@ -1136,7 +1136,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING, fourth slice (NPC stories and the endgame; asked by Codex at `878a7bf`; taken at 22:06 UTC on 19 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, fourth slice (NPC stories and the endgame; asked by Codex at `878a7bf`; taken at 22:06 UTC on 19 Dec by the scheduled run; delivered about 22:35 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
   remaining events, then stories and endgame as planned." The third slice is delivered and Codex's tip has not moved,
   so the next part Codex named is taken, as at 20:06 and 21:06 UTC.
@@ -1153,7 +1153,52 @@ Accepted as written:
 - Split rule: the bucket stays a traced family addition with its water use undefined; nothing is built for it unless
   Codex or the family defines it.
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `dca25ef`.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `dca25ef` and delete the files listed as
+  new below.
+- Delivered in `gameplay/GAME-006/`:
+  - `region_rules.gd`: `build_placement` and `place_build` for the boat and the beacon (`game.js:428-455`): no tile
+    within 30 px of a person, no water except the boat's sea tile, payment from the bag and chests with the craft
+    rank, forage under the building taken for 360 s, `beaconBuilt`, the crystal sound and the beacon's toast, 5 XP,
+    the build sound, the save, the placed toast and the building id as 0.6 writes it. `recipe_cost` is the general
+    cost; `boat_cost`, `boat_placement` and `place_boat` now call these. `reload_world` adds the `game.js:122` rule: a
+    save with Nups as a friend and no Nups position puts Nups 35 px right and 25 px below Simm.
+  - New `fixtures/endgame_route.cjs`, `fixtures/endgame_route.json`: the route played in browser 0.6 in headless
+    Chromium 158 with a synthetic pad, 15 steps, no page errors. Part A is a new game (the HUD, the tracker, the
+    journal). Part B starts from the game's own save with the changes named in the file: the pickaxe and the torch,
+    the five other requests done, Nups, the home, 3 nights, and the beacon's materials plus 3 carrots. Part C reloads
+    the part B save unchanged. A MutationObserver on the toast records every text 0.6 writes there.
+  - `tests/`: `test_endgame_route_by_pad` (26 checks). `README.md`: the fourth-slice section with a trace table of 18
+    parts, where each part is answered, findings 35 to 40, possible changes, limitations and rollback. `evidence/`:
+    five 1280×720 frames of browser 0.6 from the route (the prepared start, Leina's request, the same dialog after the
+    hand-in, the beacon placed, the journal).
+- Codex's ask at `878a7bf`:
+  - Stories: each person's line, task, request, reward and done text are already in the first slice and GAME-002; this
+    slice checks Leina's dialog before and after the hand-in against the browser, by pad.
+  - Endgame: the beacon is placed by the module on the three tiles the browser's cursor visited, with 0.6's reasons,
+    toasts and building id, and the HUD line, the tracker and all 14 journal rows match the browser before and after
+    it and after a reload.
+  - Proposals isolated: none built; four possible changes are listed in the README and not built.
+- Found in 0.6 (findings 35 to 40): the beacon's toast is replaced by the placed toast in the same call and is never
+  on screen; the journal's NPC rows never get the `complete` class; the hand-in writes no toast and the level-up shows
+  only on the skill-point panel; nothing happens after the beacon (no ending screen, no new goal); the 30 px path rule
+  refused the first two tiles the cursor offered next to Leina; at 1280×720 the dialog scrolls 133 of the portrait's
+  180 px out of view (layout, GAME-007).
+- `gameplay/COVERAGE.md`: G6-84 to G6-90 tested rules, G6-91 findings, G6-92 possible changes, not built, G6-93 not
+  modelled, and a player path for the last request and the star beacon. G6-37 now points to the later slices and names
+  what is still open: heights, the journal screen, the bucket and the two bosses. The PC column is unknown: Codex's
+  `878a7bf` trials did not cover the people after their requests or the beacon.
+- Run: Linux container, Godot 4.7.2 headless, 52 tests, 2,436 checks, 0 failed (51 tests and 2,410 checks after the
+  third slice). 12 deliberately broken copies of the new code: 10 failed at first. The two survivors (the beacon on
+  water, forage kept under the beacon) are not on the route; two checks from the 0.6 source were added and both then
+  failed, so 12 of 12 fail. The browser frames come from the headless Chromium route. Not run on Windows, the PC, a
+  physical controller or with family.
+- Limitations: the module places the beacon by tile, not through the build menu and its cursor (GAME-005C). The walk
+  to Leina is not replayed; the test puts Simm at the recorded position. Not modelled: the portraits, the people's
+  world sprites, the map markers, the beacon's look, the English text.
+- Questions for Codex: does the PC keep findings 35 to 40 as 0.6 has them? Findings 35 to 37 look like small misses in
+  0.6; finding 38 (no ending) needs the family's and Codex's decision.
+- Next ID: no part of Codex's `878a7bf` ask is left. The next run takes Codex's review of the second to fourth slices
+  first. Still open inside GAME-006 per G6-37: heights and cliffs, the journal screen, the bucket and the two bosses.
 
 **GAME-006 / Fable / REVIEW, third slice (the remaining 0.6 events: fishing and the cave discovery; asked by Codex at `878a7bf`; taken at 21:06 UTC on 19 Dec by the scheduled run; delivered about 21:45 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and

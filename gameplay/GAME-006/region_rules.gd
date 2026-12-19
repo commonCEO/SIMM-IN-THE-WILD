@@ -127,6 +127,7 @@ const METEOR := {"x": 45 * 32, "y": 27 * 32}          # game.js:27
 const DUNGEON_SPAWN := {"x": 32 * 32, "y": 29 * 32}   # model.js:245
 const DUNGEON_CRYSTAL := {"x": 56 * 32, "y": 12 * 32} # model.js:246
 const BOAT_RECIPE := {"id": "boat", "name": "S\u00f5udepaat", "cost": {"wood": 25, "iron": 2, "fiber": 4}}   # model.js:50
+const BEACON_RECIPE := {"id": "beacon", "name": "T\u00e4hemajakas", "cost": {"wood": 10, "star": 4, "crystal": 2, "iron": 2, "copper": 2}}   # model.js:41
 const BUILD_REACH := 145.0                            # game.js:434
 const PLACE_XP := 5                                   # game.js:454
 const NOT_TREE := ["berries", "herbs", "branch", "pebble", "sand"]   # game.js:443 and model.js:185 forageDefs
@@ -140,6 +141,8 @@ const MSG_BUILD_FAR := "Liiga kaugel \u2014 liigu l\u00e4hemale."               
 const MSG_BUILD_EDGE := "V\u00e4ljaspool ehitusala."                                        # game.js:438
 const MSG_BUILD_PLOT := "J\u00e4ta maja ehitusplats ja ukseesine vabaks."                   # game.js:439
 const MSG_BOAT_SEA := "Paat vajab merevett."                                                # game.js:441
+const MSG_WATER := "Siin on vesi."                                                          # game.js:441
+const MSG_BEACON := "T\u00e4hemajakas s\u00e4rab!"                                          # game.js:454
 const MSG_BUILD_PATH := "J\u00e4ta k\u00e4igutee vabaks."                                   # game.js:442
 const MSG_BUILD_TREE := "Eemalda esmalt puu, k\u00e4nd v\u00f5i kivi."                      # game.js:443
 const MSG_BUILD_TAKEN := "See ruut on juba h\u00f5ivatud."                                  # game.js:445
@@ -659,18 +662,27 @@ static func exit_cave(w: Dictionary) -> void:
 
 
 ## game.js:217 costFor: 10% less per craft rank, at least 1 of each.
-static func boat_cost(st: Dictionary) -> Dictionary:
+static func recipe_cost(st: Dictionary, recipe: Dictionary) -> Dictionary:
 	var out := {}
 	var craft := int(st.get("skills", {}).get("craft", 0))
-	for k in BOAT_RECIPE.cost:
-		out[k] = maxi(1, ceili(float(BOAT_RECIPE.cost[k]) * (1.0 - 0.1 * craft)))
+	for k in recipe.cost:
+		out[k] = maxi(1, ceili(float(recipe.cost[k]) * (1.0 - 0.1 * craft)))
 	return out
 
 
-## game.js:428-449 placement, the checks a boat outdoors meets, in 0.6 order.
-## GAME-005C has placement for every build type; this is its boat subset. Not
-## checked here: the tiles of a finished house (findHouses), which GAME-005C has.
+static func boat_cost(st: Dictionary) -> Dictionary:
+	return recipe_cost(st, BOAT_RECIPE)
+
+
 static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
+	return build_placement(w, BOAT_RECIPE, gx, gy)
+
+
+## game.js:428-449 placement, the checks the boat and the star beacon meet
+## outdoors, in 0.6 order. GAME-005C has placement for every build type; this is
+## its subset for the two this package places. Not checked here: the tiles of a
+## finished house (findHouses), which GAME-005C has.
+static func build_placement(w: Dictionary, recipe: Dictionary, gx: int, gy: int) -> Dictionary:
 	var st: Dictionary = w.state
 	var cx := (gx + 0.5) * 32
 	var cy := (gy + 0.5) * 32
@@ -687,8 +699,10 @@ static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
 		reason = MSG_BUILD_EDGE
 	elif gx >= home.x - 2 and gx <= home.x + 2 and gy >= home.y - 3 and gy <= home.y + 1:
 		reason = MSG_BUILD_PLOT
-	elif not (w.terrain.water(cx, cy) and w.terrain.biome_at(cx, cy) == "sea"):
+	elif recipe.id == "boat" and not (w.terrain.water(cx, cy) and w.terrain.biome_at(cx, cy) == "sea"):
 		reason = MSG_BOAT_SEA
+	elif recipe.id != "boat" and w.terrain.water(cx, cy):
+		reason = MSG_WATER
 	else:
 		var path: bool = Combat.hypot(cx - CAVE.x, cy - CAVE.y) <= 75 or Combat.hypot(cx - (BASE.x + 35), cy - BASE.y) <= 32
 		for n in NPCS:
@@ -710,7 +724,7 @@ static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
 	if reason == "":
 		var inv := available_inventory(st)
 		var parts := []
-		var cost := boat_cost(st)
+		var cost := recipe_cost(st, recipe)
 		for k in cost:
 			if int(inv.get(k, 0)) < int(cost[k]):
 				parts.append("%d %s" % [int(cost[k]) - int(inv.get(k, 0)), w.names.get(k, k)])
@@ -719,15 +733,24 @@ static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
 	return {"gx": gx, "gy": gy, "cx": cx, "cy": cy, "valid": reason == "", "reason": reason}
 
 
-## game.js:451 place, for the boat: pays from the bag, then from chests within
-## 120 px (model.js:131), adds the boat with its 0.6 id, 5 XP, saves and names it.
 static func place_boat(w: Dictionary, gx: int, gy: int) -> bool:
+	return place_build(w, BOAT_RECIPE, gx, gy)
+
+
+## game.js:451-455 place, for the boat and the star beacon: pays from the bag,
+## then from chests within 120 px (model.js:131), adds the building with its 0.6
+## id, takes berries, herbs and loose forage within 25 px of the tile (they
+## regrow 360 s later), sets beaconBuilt for the beacon with the crystal sound
+## and its toast, 5 XP, saves and names it. The second toast is written in the
+## same call as the beacon's, so in 0.6 only the second is ever on screen
+## (README finding 35); the log keeps both, in order.
+static func place_build(w: Dictionary, recipe: Dictionary, gx: int, gy: int) -> bool:
 	var st: Dictionary = w.state
-	var loc := boat_placement(w, gx, gy)
+	var loc := build_placement(w, recipe, gx, gy)
 	if not loc.valid:
 		Combat._notify(w, loc.reason)
 		return false
-	var cost := boat_cost(st)
+	var cost := recipe_cost(st, recipe)
 	for k in cost:
 		var left: int = int(cost[k])
 		var own: int = mini(left, int(st.inventory.get(k, 0)))
@@ -739,12 +762,20 @@ static func place_boat(w: Dictionary, gx: int, gy: int) -> bool:
 			if n != 0:
 				b.items[k] = have - n
 				left -= n
-	st.buildings.append({"id": "b%s:%d:%d" % [_js_number(st.worldAge), gx, gy], "x": gx, "y": gy, "type": "boat",
+	st.buildings.append({"id": "b%s:%d:%d" % [_js_number(st.worldAge), gx, gy], "x": gx, "y": gy, "type": recipe.id,
 		"paidWood": int(cost.get("wood", 0))})
+	for res in w.get("resources", []):
+		if not res.get("inCave", false) and NOT_TREE.has(res.type) and Combat.hypot(res.x - loc.cx, res.y - loc.cy) < 25:
+			res.alive = false
+			st.regrowth[_js_number(float(res.id)) if (res.id is int or res.id is float) else str(res.id)] = st.worldAge + 360
+	if recipe.id == "beacon":
+		st.beaconBuilt = true
+		Combat._sound(w, "crystal")
+		Combat._notify(w, MSG_BEACON)
 	Combat.gain_xp(st, PLACE_XP)
 	Combat._sound(w, "build")
 	Combat.save(w)
-	Combat._notify(w, BOAT_RECIPE.name + MSG_PLACED)
+	Combat._notify(w, recipe.name + MSG_PLACED)
 	return true
 
 
@@ -1178,6 +1209,12 @@ static func reload_world(w: Dictionary) -> void:
 	var pearls: bool = w.region.get("pearl_recovery", false)
 	var defeats: int = w.region.get("defeats", 0)
 	Combat.reload_page(w)
+	# game.js:122: a save with Nups as a friend but no position for it (a save
+	# from before the meeting was written, or one edited by hand) puts Nups
+	# next to Simm.
+	var st: Dictionary = w.state
+	if st.get("alienFriend", false) and st.get("alien", null) == null:
+		st.alien = {"x": st.player.x + 35, "y": st.player.y + 25, "inCave": st.get("inCave", false)}
 	recover_shore_position(w)
 	add_region_fields(w)
 	w.region.defeats = defeats

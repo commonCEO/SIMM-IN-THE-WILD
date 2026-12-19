@@ -58,6 +58,7 @@ const TESTS := [
 	"test_fishing_same_read_and_interruptions",
 	"test_cave_discovery_by_play",
 	"test_events_route_by_pad",
+	"test_endgame_route_by_pad",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
 	"test_scene_presets_and_checkpoint",
@@ -73,6 +74,7 @@ var travel: Dictionary
 var route: Dictionary
 var events: Dictionary
 var eroute: Dictionary
+var groute: Dictionary
 
 
 func _initialize() -> void:
@@ -85,6 +87,7 @@ func _run() -> void:
 	route = _load("res://fixtures/boat_route.json")
 	events = _load("res://fixtures/browser_events.json")
 	eroute = _load("res://fixtures/events_route.json")
+	groute = _load("res://fixtures/endgame_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2186,6 +2189,150 @@ func test_events_route_by_pad() -> bool:
 
 
 ## Walking from the H preset's start towards the hidden cave.
+## The HUD line and the tracker as 0.6 writes them (game.js:215, :587).
+func hud_lines(w: Dictionary) -> Array:
+	var q := Region.tracked_quest(w.state, w.names)
+	return [Region.hud_objective(w.state), q.title + " \u00b7 " + q.text]
+
+
+## The journal rows as 0.6 draws them (game.js:289): the eight steps, then the six NPCs.
+## An NPC row never gets the "complete" class, even with its tick (finding 36).
+func journal_rows(st: Dictionary) -> Array:
+	var rows := []
+	var steps := Region.quest_steps(st)
+	var active := -1
+	for i in steps.size():
+		if not steps[i].done:
+			active = i
+			break
+	for i in steps.size():
+		rows.append({"mark": "\u2713" if steps[i].done else "%02d" % (i + 1), "title": steps[i].title, "complete": steps[i].done, "active": i == active})
+	for n in Region.NPCS:
+		rows.append({"mark": "\u2713" if st.npcQuests.get(n.id, false) else "!", "title": n.name, "complete": false, "active": false})
+	return rows
+
+
+func same_rows(rows: Array, recorded: Array) -> bool:
+	if rows.size() != recorded.size():
+		return false
+	for i in rows.size():
+		for k in ["mark", "title", "complete", "active"]:
+			if not same_value(rows[i][k], recorded[i][k]):
+				return false
+	return true
+
+
+## What 0.6 shows in the NPC dialog (game.js:605), as the route read it.
+func dialog_matches(w: Dictionary, rec: Dictionary) -> bool:
+	var d := Region.npc_dialog(w.state, w.npc_open, w.names)
+	var goods := []
+	for g in d.goods:
+		goods.append("%s %d/%d" % [g.name, g.have, g.need])
+	var reward := []
+	for r in d.reward:
+		reward.append("%s \u00d7%d" % [r.name, r.amount])
+	var lines := [" ".join(goods), ("TASU: " + " ".join(reward)) if not reward.is_empty() else ""]
+	return d.headline == rec.headline and d.text == rec.text and d.button_label == rec.button and d.button_enabled == not rec.button_disabled \
+		and lines == rec.goods and w.close_focused == (rec.active_element == "closeModal")
+
+
+func tile_of(build_info: String) -> Vector2i:
+	var i := build_info.find("Ruut: ")
+	var parts := build_info.substr(i + 6).split(" ", false)
+	return Vector2i(int(parts[0].trim_suffix(",")), int(parts[1]))
+
+
+func test_endgame_route_by_pad() -> bool:
+	var cases: Array = groute.cases
+	check(cases.size() == 15 and groute.page_errors.is_empty(), "the route file: 15 steps, no page errors")
+	# Part A: a new game at camp.
+	var a := real_world({"player": [cases[0].x, cases[0].y], "tools": ["hand", "axe"]})
+	a.state.gathered.wood = 0
+	a.state.meteorArrived = false
+	check(hud_lines(a) == [cases[0].hud, cases[0].tracker], "a new game: the HUD line and the tracker are 0.6's ('%s')" % cases[0].hud)
+	check(same_rows(journal_rows(a.state), cases[1].journal), "the journal at the start: steps 01 to 08, step 1 active, six NPC rows marked !")
+	# Part B: the prepared late game, as listed in the route file.
+	var w := real_world({"player": [cases[3].x, cases[3].y], "tools": ["hand", "axe", "pickaxe", "torch"],
+		"npcQuests": ["miner", "trader", "karjon", "anyo", "diego"],
+		"inventory": {"carrot": 3, "wood": 10, "star": 4, "crystal": 2, "iron": 2, "copper": 2}})
+	var st: Dictionary = w.state
+	st.crystalFound = true
+	st.alienFriend = true
+	st.shelterFound = true
+	st.nightsSurvived = 3
+	check(st.alien == null, "the prepared save has Nups as a friend without a position, as the browser's did")
+	Combat.save(w)
+	Region.reload_world(w)
+	st = w.state
+	check(st.alien is Dictionary and st.alien.x == st.player.x + 35 and st.alien.y == st.player.y + 25, "loading it puts Nups next to Simm, as game.js:122 does")
+	check(hud_lines(w) == [cases[2].hud, cases[2].tracker], "prepared: the HUD names step 8, the tracker names Leina with 3 of 3 carrots")
+	w.aim = {"x": 0.0, "y": -1.0}
+	check(Region.hud_prompt(w) == cases[3].prompt, "36 px south of Leina: '%s'" % cases[3].prompt)
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(w.menu_kind == "npc" and w.npc_open.id == "ranger" and dialog_matches(w, cases[4].npc) and w.menu_buttons == ["quest"],
+		"A opens Leina's dialog: her line, the task, 'Porgand 3/3', the reward, the give button in focus")
+	press(w, 0)
+	check(st.npcQuests.get("ranger", false) and st.level == int(cases[5].level) and st.xp == int(cases[5].xp) and toasts(w).is_empty() and cases[5].toasts_written.is_empty(),
+		"A hands in: 35 XP takes Simm to level 2 with 0 XP left, and neither 0.6 nor the module writes a toast")
+	check(same_value(nonzero(st.inventory), cases[5].inventory), "the bag after the hand-in is 0.6's: %s" % str(nonzero(st.inventory)))
+	check(w.menu_kind == "npc" and dialog_matches(w, cases[5].npc), "the dialog redraws as done, the disabled button, Close in focus")
+	press(w, 1)
+	check(not w.paused and hud_lines(w) == [cases[6].hud, cases[6].tracker], "B: the tracker moves from Leina to step 8, the HUD line stays")
+	# The beacon through the placement rules, on the three tiles the pad cursor visited in 0.6.
+	var placed_id: String = cases[10].beacons[0].id
+	st.worldAge = float(placed_id.substr(1).split(":")[0])
+	for i in [8, 9, 10]:
+		var t := tile_of(str(cases[i].build_info))
+		w.log.clear()
+		var ok := Region.place_build(w, Region.BEACON_RECIPE, t.x, t.y)
+		check(ok == (i == 10) and toasts(w) == cases[i].toasts_written, "tile (%d, %d): %s" % [t.x, t.y, "placed, both toasts" if i == 10 else "'%s'" % cases[i].toast])
+	var beacon := {}
+	for b in st.buildings:
+		if b.type == "beacon":
+			beacon = b
+	check(beacon.get("id", "") == placed_id and int(beacon.get("paidWood", -1)) == int(cases[10].beacons[0].paidWood), "the beacon's id is 0.6's own: %s" % placed_id)
+	check(st.beaconBuilt and st.xp == int(cases[10].xp) and same_value(nonzero(st.inventory), cases[10].inventory), "beaconBuilt, 5 XP, the cost paid")
+	check(w.log.find("sound:crystal") >= 0 and w.log.find("sound:crystal") < w.log.find("sound:build"), "the crystal sound comes before the build sound")
+	check(last_toast(w) == cases[10].toast and cases[10].toast == str(cases[10].toasts_written[1]), "the toast left on screen is the second one, as in 0.6")
+	check(hud_lines(w) == [cases[11].hud, cases[11].tracker], "after the beacon: '%s' on the HUD and the tracker's last line" % cases[11].hud)
+	check(same_rows(journal_rows(st), cases[12].journal), "the journal: eight ticked steps, none active; six ticked NPC rows without the complete class")
+	w.log.clear()
+	settle(w)
+	press(w, 0)
+	check(w.menu_kind == "npc" and dialog_matches(w, cases[13].npc) and toasts(w).is_empty(), "A at Leina again: the thanks, 'HEAD SEIKLEMIST!', nothing to give")
+	press(w, 1)
+	# Part C: the reload.
+	Combat.save(w)
+	Region.reload_world(w)
+	st = w.state
+	var back := 0
+	for b in st.buildings:
+		if b.type == "beacon" and b.id == placed_id:
+			back += 1
+	check(back == 1 and st.beaconBuilt and st.npcQuests.size() == 6 and hud_lines(w) == [cases[14].hud, cases[14].tracker],
+		"after a reload: the beacon, the flag, six done requests and the same two lines")
+	# Not on the route, from the 0.6 source: a lake tile refuses the beacon (game.js:441),
+	# and a berry bush on the beacon's tile is taken and regrows 360 s later (game.js:453).
+	var lake := real_world({"player": [720, 608], "inventory": Region.BEACON_RECIPE.cost})
+	lake.resources = []
+	var wet := Vector2i(-1, -1)
+	for gx in range(16, 23):
+		for gy in range(16, 22):
+			var cx := (gx + 0.5) * 32
+			var cy := (gy + 0.5) * 32
+			if wet.x < 0 and lake.terrain.water(cx, cy) and Combat.hypot(cx - 720, cy - 608) < Region.BUILD_REACH:
+				wet = Vector2i(gx, gy)
+	check(wet.x >= 0 and Region.build_placement(lake, Region.BEACON_RECIPE, wet.x, wet.y).reason == Region.MSG_WATER,
+		"the beacon on lake tile (%d, %d): '%s'" % [wet.x, wet.y, Region.MSG_WATER])
+	lake.resources = [{"id": 99001, "type": "berries", "x": 730.0, "y": 624.0, "alive": true}]
+	lake.state.worldAge = 40.5
+	check(Region.place_build(lake, Region.BEACON_RECIPE, 22, 19) and not lake.resources[0].alive and lake.state.regrowth.get("99001", 0.0) == 400.5,
+		"the beacon on Simm's own tile takes the berry bush 10 px away; it regrows at world second 400.5")
+	return true
+
+
 func test_cave_discovery_by_play() -> bool:
 	var w := real_world({"player": [2080, 1200], "tool": "hand"})
 	w.state.caveDiscovered = false
