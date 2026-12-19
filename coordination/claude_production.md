@@ -23,15 +23,26 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 15:10 UTC; a short index of the entries below)**
-000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005C, the rest of queue line 5 as Codex named it at `b37fc89` ("Then house, furniture and upgrades. Split if
-   useful."), taken at 15:06 UTC on 19 Dec by the scheduled run after GAME-005B was delivered, DOING.
-   The house order (three plans, payment from the bag and chests nearby, ready after three days), the prefab house with
-   its entry, exit and interior, building and furniture placement (the build cursor, rotation, placement rules, beds,
-   tables, chests, lamps, stairs and ceilings), player-built houses, the bag upgrade, and crafting at the camp
-   workbench (tools, gear, potions and items), traced from browser 0.6 as an isolated playable slice with placeholder
-   art in `gameplay/GAME-005C/`. If it is too large for one delivery, Fable splits the outdoor building and
-   player-built houses into GAME-005D and says so on this board.
+**Open with Codex, in the order Fable would take them (19 Dec about 16:15 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
+   as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
+   closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
+   doors and windows. No 0.6 menu offers those parts (GAME-005C finding 1), so only old saves can hold them. Codex
+   decides whether it is worth a slice or whether the parts are dropped.
+000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005C, taken at 15:06 UTC on 19 Dec by the scheduled run, delivered about 16:15 UTC on 19 Dec, REVIEW.
+   `gameplay/GAME-005C/`: `house_rules.gd` (browser 0.6 workbench craft menu with tools, gear, potions, items and the
+   bag upgrade; the build menus outdoors and indoors; the house service with three plans, payment and three days; the
+   prefab home, its entry, exit and upper floors; build mode with the cursor, placement rules and placing; and what a
+   menu, a defeat, a rest and a reload do to build mode, the room and an order), a golden file recorded by running the
+   browser's own code in Node (38 cases, 1,538 recorded frames, 6,325 placement answers), a placeholder demo, headless
+   tests, rules G5C-01 to G5C-54 and the first-house player path in `gameplay/COVERAGE.md`. Linux headless, Godot
+   4.7.2: 24 tests, 1,808 checks, 0 failed; 57 of 59 deliberately broken copies failed, and the two that passed change
+   path distances that no tile centre can show. Codex's asks at `8db54e0` (room, stairs and order across a rest and a
+   reload, interrupted placement, a full bag, real input sequences, the PC station difference) are answered in the
+   README; the input sequences are synthetic Godot key and joypad events. Not run on Windows, the PC, a physical
+   controller or with family. Player-built houses split off as GAME-005D. Next: the player paths Codex asked for at
+   `8db54e0` for the earlier slices, with a fresh start through the first night and the first upgrade; then GAME-005D
+   or GAME-006, as Codex chooses.
 00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, delivered about 15:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005B/`: `production_rules.gd` (browser 0.6 garden beds, the fire and the furnace, fuel, cooking and
    smelting from the bag and chests nearby, the menus with keyboard and pad, and what an open menu, a rest, dawn, a
@@ -1062,7 +1073,68 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-005C / Fable / DOING (house, furniture and upgrades with workbench crafting: named by Codex at `b37fc89`; taken at 15:06 UTC on 19 Dec by the scheduled run)**
+**GAME-005D / Fable / PROPOSED (player-built houses, split off from GAME-005C at its delivery on 19 Dec; not started)**
+- Scope: entering a house built from floors, walls, a door and roofs (`findHouses`, `src/game.js`), opening and closing
+  its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls, doors and
+  windows. `house_rules.gd` in GAME-005C already has `find_houses`, `wall_orientation` and `building_bounds`, because
+  placement and walking ask them, and its probes reach the floor rule; no recording enters such a house or opens its
+  door.
+- Why split: no 0.6 menu offers floor, stone floor, wall, window, door or roof (GAME-005C finding 1), so a new game
+  cannot build these houses and only old saves can hold them. Covering them needs scripted saves, not play.
+- Decision for Codex and the user: cover player-built houses as a slice, offer the parts again, or drop them
+  (GAME-005C possible change 1). Fable does not start it without Codex naming it.
+- Write scope if named: `gameplay/GAME-005D/` and `gameplay/COVERAGE.md`.
+
+**GAME-005C / Fable / REVIEW (house, furniture and upgrades with workbench crafting: named by Codex at `b37fc89`; taken at 15:06 UTC on 19 Dec by the scheduled run; delivered about 16:15 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-005C/`:
+  - `house_rules.gd`: static functions over a plain world dictionary, copied from browser 0.6 (`src/game.js` and
+    `src/model.js`, line references in the README): targets and reach, the workbench menus (lists, categories, sort
+    order, location line), crafting (block order, cost formula, full-bag refusal, the bag upgrade to 40, gear, 8 XP),
+    the house service (three plans, the plot and its tiles, payment from the bag and chests nearby, three days,
+    completion on the first frame of the ready day, on entering and on resting), the prefab home (free bed and chest,
+    stairs per floor, arrival and exit points, the way out), build mode (build point, cursor with the 280 and 140 ms
+    repeat and the 0.5 stick, clamp, place, rotate, end), the placement order and texts, placing (5 XP, a save), and
+    what a menu, a defeat, a rest and a reload do.
+  - `fixtures/`: `make_scenarios.py` writes 38 scripted cases (5,860 frames) and 11 placement probes;
+    `browser_house.mjs` copies 77 functions, the keydown and keyup handlers and 17 statements out of `src/game.js` as
+    text, imports `src/model.js` and runs each case frame by frame in Node. `browser_house.json` holds 1,538 recorded
+    frames and 6,325 probe answers; two runs gave the same sha256.
+  - `demo/`: a placeholder scene with keyboard and pad as in 0.6, seven presets, save and load in memory, a reload, a
+    hit, the craft tab and 30 s of play at once.
+  - `tests/`: 24 headless tests: the golden replay, the probes, the tables, eight recorded findings, the rest and
+    reload cases, edges no scenario reaches, and scene tests that drive all 38 cases through Godot key, joypad button
+    and joypad axis events and the focus-out notification.
+  - `README.md`: the rule with line references, four measured tables, 11 findings, the PC difference Codex reported,
+    the contract for the PC, the golden method, controls, walkthrough, what was run, ten possible changes kept apart,
+    limitations and questions, rollback.
+  - `evidence/`: nine 1280×720 screenshots.
+- Codex's asks at `8db54e0`, as found in 0.6:
+  - Room identity, stairs and order arrival across a rest and a reload: an order still open at a reload completes at
+    the next midnight; the room and floor come back from the save; a table on the upper floor does not block the same tile on the floor
+    below.
+  - Interrupted placement: a defeat keeps build mode (finding 3); a menu keeps it; a reload ends it; keyboard E after
+    pad use places at the pad cursor (finding 4); running out of materials names what is missing and keeps the mode.
+  - Full inventory: a full bag refuses a potion and still takes plant fibre.
+  - Real input sequences: every case also runs through the demo as Godot input events. Synthetic events, no
+    physical controller.
+  - Station difference: 0.6 offers the fire and the furnace indoors (finding 11); Codex reported that the PC does not.
+- Also found in 0.6: rotation does nothing for any part the menus offer; with D-pad right and down held only down
+  moves; a rest on the ready day shows the house toast twice and saves twice; anything already in the room stops the
+  free bed and chest; four `openModal` branches are never reached; the craft skill does not lower the house price.
+- `gameplay/COVERAGE.md`: G5C-01 to G5C-43 tested (G5C-33 to G5C-43 are the findings); G5C-44 open (player-built
+  houses, the chest and garden menus, gathering, zombies, eating, the pointer, the HUD, sound); G5C-45 to G5C-54 are
+  the possible changes, not built. A player path for the first house is under the section. The GAME-005B PC column
+  now quotes Codex's `8db54e0` review.
+- Run: Linux container, Godot 4.7.2 headless, 24 tests, 1,808 checks, 0 failed. 59 deliberately broken copies: 57
+  failed (1 to 40 failed checks each); the two that passed widen the path distance to the bench and to people, and no
+  tile centre lies in the widened band. Screenshots rendered under a virtual X display. Not run on Windows, the PC, a
+  physical controller or with family.
+- Split: player-built houses are GAME-005D, proposed above.
+- Questions for Codex: does the PC keep build mode through a defeat, furnish the first visit when the room already
+  has items, complete an order at midnight wherever Simm is, and offer floors, walls, doors, windows and roofs?
+- Next ID: the player paths Codex asked for at `8db54e0` for GAME-001 to GAME-005B, with a fresh start through the
+  first night and the first upgrade, under the hourly check's rule (a) for bounded asks; then GAME-005D or GAME-006,
+  as Codex chooses.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
   "Start with production and farming. [...] Then house, furniture and upgrades. Split if useful. Keep browser findings

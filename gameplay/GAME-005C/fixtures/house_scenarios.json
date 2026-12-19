@@ -1,0 +1,6965 @@
+{
+ "about": "GAME-005C scenarios; see make_scenarios.py.",
+ "scenarios": [
+  {
+   "id": "craft_bench_menu",
+   "about": "E at the bench opens the craft menu. Arrow keys move the focus, PageDown steps the filter all, tools, supplies and back to all, Escape closes.",
+   "frames": 150,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "inventory": {
+     "wood": 10,
+     "stone": 10,
+     "fiber": 6,
+     "herbs": 3,
+     "berries": 2,
+     "water": 1
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 24,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 26,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 28,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 30,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_tools_keyboard",
+   "about": "Crafting the pickaxe, then Enter on the owned pickaxe (refused: already owned), then the torch and the bow. Each craft pays the cost, adds the tool, gives 8 XP and opens the menu again.",
+   "frames": 200,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "inventory": {
+     "wood": 12,
+     "stone": 10,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 42,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 130,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 132,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_away_from_bench",
+   "about": "The craft menu away from the bench (opened as the tab bar would): hand recipes only. Fiber from herbs (x3), the water row's shore reason, the salve and fiber from cloth (x4).",
+   "frames": 260,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "herbs": 3,
+     "cloth": 1,
+     "trollMoss": 1
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "open",
+     "kind": "craft"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 34,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 36,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 38,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 40,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 42,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 44,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 46,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 48,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 54,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 56,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 94,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 96,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 98,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 100,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 102,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 104,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 106,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 108,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 140,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 142,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 150,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 152,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 200,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 202,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_water_shore",
+   "about": "By the pond the water recipe fills a bottle for no cost; the second fill too.",
+   "frames": 120,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1470,
+     1150
+    ],
+    "inventory": {}
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "open",
+     "kind": "craft"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_gear_pad",
+   "about": "With the pad: A at the bench, then the iron axe (needs the stone axe, owned), the copper pickaxe and the bone bow (refused: base tool missing), and the hunter charm, which raises max hearts from 5 to 6 and the hearts with it. LT/RT change the filter.",
+   "frames": 400,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "inventory": {
+     "wood": 10,
+     "iron": 2,
+     "copper": 2,
+     "fiber": 6,
+     "bone": 3,
+     "fang": 2,
+     "fur": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 62,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 80,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 82,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 102,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [
+      12
+     ]
+    },
+    {
+     "f": 142,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 160,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 162,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 180,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 182,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 200,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 202,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 220,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 222,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 240,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 242,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 260,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 262,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 280,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 282,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 300,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 302,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 320,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 322,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 340,
+     "do": "pad",
+     "buttons": [
+      6
+     ]
+    },
+    {
+     "f": 342,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 370,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 372,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "craft_bag_upgrades",
+   "about": "Four bag upgrades take the bag from 20 to 40 slots; at 40 it shows as owned and Enter is refused.",
+   "frames": 160,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "inventory": {
+     "fiber": 60,
+     "herbs": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 19,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 21,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 23,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 25,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 27,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 29,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 31,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 33,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 39,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 41,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 43,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 45,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 75,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 77,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 105,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 107,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 145,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 147,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_skill_discount",
+   "about": "Craft skill 2 takes 20% off each cost, rounded up, at least 1 (game.js:217): the bag upgrade costs 10 fiber and 2 herbs.",
+   "frames": 80,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "skills": {
+     "craft": 2
+    },
+    "inventory": {
+     "fiber": 10,
+     "herbs": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 19,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 21,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 23,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 25,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 27,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 29,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 31,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 33,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 39,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 41,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 43,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 45,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_full_bag",
+   "about": "A full bag: the healing potion needs a new slot and its materials keep their slots, so craftItem puts everything back and the menu says the bag is full. Fiber from herbs fits into the fiber stack.",
+   "frames": 120,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "bagSlots": 20,
+    "inventory": {
+     "herbs": 3,
+     "berries": 3,
+     "water": 2,
+     "fiber": 1,
+     "wood": 20,
+     "stone": 20,
+     "iron": 20,
+     "copper": 20,
+     "glass": 20,
+     "slab": 20,
+     "bone": 20,
+     "fang": 20,
+     "fur": 20,
+     "cloth": 20,
+     "gold": 20,
+     "crystal": 20,
+     "star": 20,
+     "frostShard": 20,
+     "carrot": 20,
+     "magicFlower": 20
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 19,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 21,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 23,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 25,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 27,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 29,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 31,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 33,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 68,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 70,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 71,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 73,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 74,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 76,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 77,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 79,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 110,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 112,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "craft_chest_materials",
+   "about": "A chest 52 px from Simm lends materials: the torch takes 1 wood from the bag and 1 from the chest, the fiber from the chest. The detail shows bag and chest counts.",
+   "frames": 90,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1027,
+     960
+    ],
+    "inventory": {
+     "wood": 1
+    },
+    "buildings": [
+     {
+      "type": "chest",
+      "x": 31,
+      "y": 31,
+      "items": {
+       "wood": 5,
+       "fiber": 2
+      }
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 42,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "build_menu_outdoors",
+   "about": "B away from Bronkings: the house service first (refused here: take the materials to Bronkings), then outdoor furniture and lamps. No floor, wall, door, window or roof is listed. PageDown steps the filters all, house, furniture, lighting.",
+   "frames": 150,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 25,
+     "stone": 15,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 75,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 77,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 104,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 106,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 130,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 132,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "house_order_at_bronkings",
+   "about": "At Bronkings with the materials, the house order pays 25 wood, 15 stone and 6 fiber, sets the ready day to day + 3 and clears the yard tree. A second Enter is refused with the ready day.",
+   "frames": 110,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "inventory": {
+     "wood": 30,
+     "stone": 15,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "house_order_plot_occupied",
+   "about": "A chest on the house plot blocks the order before anything else is checked.",
+   "frames": 60,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "inventory": {
+     "wood": 25,
+     "stone": 15,
+     "fiber": 6
+    },
+    "buildings": [
+     {
+      "type": "chest",
+      "x": 24,
+      "y": 32,
+      "items": {}
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "house_order_missing",
+   "about": "Too little for the house: the reason lists what is missing.",
+   "frames": 60,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "inventory": {
+     "wood": 10,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 12,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 14,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 18,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 20,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "house_completes_at_midnight",
+   "about": "An order ready on day 4 completes on the first frame of day 4 (finishHouseOrder runs every frame, game.js:508): level 1, the order cleared, a toast and a save.",
+   "frames": 60,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "day": 3,
+    "time": 359.5,
+    "home": {
+     "level": 0,
+     "order": {
+      "level": 1,
+      "readyDay": 4
+     }
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "house_completes_on_rest",
+   "about": "Resting at camp on day 3 moves to day 4 and completes the order; the morning toast is replaced by the house toast, which is shown twice.",
+   "frames": 40,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     940,
+     950
+    ],
+    "day": 3,
+    "time": 100,
+    "home": {
+     "level": 0,
+     "order": {
+      "level": 1,
+      "readyDay": 4
+     }
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "house_upgrade_order",
+   "about": "With a level 1 house the service offers the large forest house for 45 wood, 12 slabs and 4 iron.",
+   "frames": 80,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "home": {
+     "level": 1
+    },
+    "inventory": {
+     "wood": 45,
+     "slab": 12,
+     "iron": 4
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "house_fully_upgraded",
+   "about": "At level 3 the service row shows as owned and its reason says the home is fully upgraded.",
+   "frames": 50,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "home": {
+     "level": 3
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 42,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "prefab_enter_leave",
+   "about": "E at the door enters the level 1 house: a bed and a chest appear once, Simm stands at (192, 240). E at the way out leaves to the exit point, E enters again without a second bed.",
+   "frames": 100,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 1
+    },
+    "aim": [
+     0,
+     -1
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "prefab_upper_floors",
+   "about": "A level 3 house has stairs on floors 1 and 2. Walking to the stairs and E goes up (KORRUS 2, KORRUS 3); E at the way out on an upper floor goes down one floor; on floor 1 it leaves the house.",
+   "frames": 320,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 3
+    },
+    "aim": [
+     0,
+     -1
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 84,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 184,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 200,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 202,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 220,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 222,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 250,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 252,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 280,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 282,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "stairs_need_ceilings",
+   "about": "Built stairs in a level 1 house: without ceilings over the whole 8 by 6 area E on them is refused.",
+   "frames": 200,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 1
+    },
+    "aim": [
+     0,
+     -1
+    ],
+    "inventory": {
+     "wood": 20
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 115,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 117,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 125,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 137,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 150,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 152,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "stairs_with_ceilings",
+   "about": "The same with ceilings already on all 48 tiles of floor 1: the stairs lead up. The ceilings count as room items, so entering adds no bed or chest.",
+   "frames": 200,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 1
+    },
+    "aim": [
+     0,
+     -1
+    ],
+    "inventory": {
+     "wood": 20
+    },
+    "buildings": [
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 2,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 3,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 4,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 6,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 7,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 8,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 2,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 4,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 9,
+      "y": 7,
+      "room": "prefab-home",
+      "level": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 115,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 117,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 125,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 137,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 150,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 152,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "build_fire_keyboard",
+   "about": "B, Enter on the fire, E places it 48 px ahead (game.js:426): 5 wood and 4 stone, 5 XP. E again on the same tile is refused. Walking down and E places a second fire. Q and Space do nothing for a fire. Escape ends build mode.",
+   "frames": 200,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 20,
+     "stone": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 95,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 105,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 107,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "KeyQ"
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "KeyQ"
+    },
+    {
+     "f": 130,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 132,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 150,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 152,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 170,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 172,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "build_refused_tree",
+   "about": "A chest aimed at the tree at (1122, 893) is refused until the tree is gone; Escape ends.",
+   "frames": 80,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1088,
+     880
+    ],
+    "inventory": {
+     "wood": 20,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 27,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 42,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "build_chest_pad",
+   "about": "Pad: Y opens the build menu, the D-pad goes to the chest, A starts build mode with the cursor at once. The D-pad held right for 333 ms moves the cursor at 0 and 280 ms. A places, X does nothing for a chest, RT on the same tile is refused, the right stick moves the cursor, RT places, B ends.",
+   "frames": 260,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 30,
+     "fiber": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 37,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "pad",
+     "buttons": [
+      15
+     ]
+    },
+    {
+     "f": 70,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 90,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 92,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 105,
+     "do": "pad",
+     "buttons": [
+      2
+     ]
+    },
+    {
+     "f": 107,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      0,
+      0,
+      0.9
+     ]
+    },
+    {
+     "f": 150,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 160,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 162,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 180,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 182,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 200,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 202,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "build_on_simm_pad",
+   "about": "The pad cursor moved onto Simm's own tile: a chest there is refused (Simm is in the way), a lamp is not (it has no body).",
+   "frames": 190,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 30,
+     "fiber": 10,
+     "iron": 2,
+     "glass": 2,
+     "copper": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 37,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "pad",
+     "buttons": [
+      14
+     ]
+    },
+    {
+     "f": 52,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      14
+     ]
+    },
+    {
+     "f": 62,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 70,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 72,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 85,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 87,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 102,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 108,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 110,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 116,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 118,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 124,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 126,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 132,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 134,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 142,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 150,
+     "do": "pad",
+     "buttons": [
+      14
+     ]
+    },
+    {
+     "f": 152,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 160,
+     "do": "pad",
+     "buttons": [
+      14
+     ]
+    },
+    {
+     "f": 162,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 170,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 172,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "build_too_far_pad",
+   "about": "The cursor moved 5 tiles right of the first tile is 145 px or more from Simm: too far.",
+   "frames": 160,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 30,
+     "stone": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      15
+     ]
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 110,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 112,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 142,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "build_garden_berries",
+   "about": "A garden bed placed over the berry bush at (927, 1038): berries do not block, the bush is removed and regrows 360 s later.",
+   "frames": 80,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1090
+    ],
+    "aim": [
+     0,
+     -1
+    ],
+    "inventory": {
+     "wood": 8,
+     "stone": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "build_beacon",
+   "about": "The star beacon: placing it sets beaconBuilt with its own toast and sound before the placed toast.",
+   "frames": 110,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 10,
+     "star": 4,
+     "crystal": 2,
+     "iron": 2,
+     "copper": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 15,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 17,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 19,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 21,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 23,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 25,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 27,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 29,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 31,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 33,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 39,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 41,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 43,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 45,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "build_interior_table",
+   "about": "In the house: the indoor list, a table placed at tile (7, 7), Simm cannot walk through it, and a placement past the room's build area is refused.",
+   "frames": 260,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 1
+    },
+    "aim": [
+     0,
+     -1
+    ],
+    "inventory": {
+     "wood": 20
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 49,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 51,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 53,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 55,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 57,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 59,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 61,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 63,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 95,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 155,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 170,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 182,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 190,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 250,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 255,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 257,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "build_interior_pad_clamp",
+   "about": "In the house the pad cursor stops at tile 9 right and 7 down; RT places a desk lamp there. With right and down held together only down moves (the D-pad is read up, down, left, right).",
+   "frames": 290,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     784,
+     1114
+    ],
+    "home": {
+     "level": 1
+    },
+    "aim": [
+     0,
+     -1
+    ],
+    "inventory": {
+     "wood": 10,
+     "copper": 2,
+     "glass": 2
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 37,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 45,
+     "do": "pad",
+     "buttons": [
+      6
+     ]
+    },
+    {
+     "f": 47,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 55,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 57,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 63,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 65,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 71,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 73,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 79,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 81,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 87,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 89,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 95,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 97,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 103,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 105,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 115,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 117,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 130,
+     "do": "pad",
+     "buttons": [
+      15,
+      13
+     ]
+    },
+    {
+     "f": 150,
+     "do": "pad",
+     "buttons": [
+      15
+     ]
+    },
+    {
+     "f": 210,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 250,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 260,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 262,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "defeat_in_build_mode",
+   "about": "A defeat while choosing a tile: build mode is still on after the morning, and E places a fire next to the camp return point.",
+   "frames": 260,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 20,
+     "stone": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 40,
+     "do": "hurt"
+    },
+    {
+     "f": 240,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 242,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "reload_in_build_mode",
+   "about": "A reload ends build mode (a fresh page) but keeps the house order and the placed fire.",
+   "frames": 120,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1070,
+     960
+    ],
+    "aim": [
+     -1,
+     0
+    ],
+    "inventory": {
+     "wood": 40,
+     "stone": 20,
+     "fiber": 6
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 67,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 80,
+     "do": "reload"
+    },
+    {
+     "f": 95,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 97,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 110,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 112,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "menu_during_build_mode",
+   "about": "B in build mode opens the build menu again; Escape closes it and build mode is still on; C goes to the bag tab (logged only); E then places.",
+   "frames": 120,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 20,
+     "stone": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "KeyC"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "KeyC"
+    },
+    {
+     "f": 95,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 97,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "pad_mode_keyboard_place",
+   "about": "After the pad has been used, keyboard E places at the pad cursor, not 48 px ahead of Simm: inputMode stays 'pad' until the mouse moves.",
+   "frames": 140,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 20,
+     "stone": 10
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      3
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": [
+      15
+     ]
+    },
+    {
+     "f": 37,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 45,
+     "do": "pad",
+     "buttons": [
+      15
+     ]
+    },
+    {
+     "f": 47,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "nopad"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 110,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "order_arrives_after_reload",
+   "about": "An order due on day 4, saved by a window blur on day 3 at about 358 s. The reload goes back to that save with the order still open; the house then arrives in play on the first frame of day 4 and is saved at once, so a second reload keeps it.",
+   "frames": 200,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "day": 3,
+    "time": 358,
+    "home": {
+     "level": 0,
+     "order": {
+      "level": 1,
+      "readyDay": 4
+     }
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "blur"
+    },
+    {
+     "f": 20,
+     "do": "reload"
+    },
+    {
+     "f": 170,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "house_rest_then_reload",
+   "about": "Resting at camp on day 3 completes the order and saves; a reload right after keeps day 4 and the house.",
+   "frames": 40,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     940,
+     950
+    ],
+    "day": 3,
+    "time": 100,
+    "home": {
+     "level": 0,
+     "order": {
+      "level": 1,
+      "readyDay": 4
+     }
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "room_floors_reload",
+   "about": "Inside the level 3 home on floor 2 with a table at tile (6, 5) on that floor. A blur saves, a reload keeps Simm on floor 2 with the table. E at the way out goes down to floor 1, where tile (6, 5) is free: a table placed there is the second table, on its own floor. A last reload keeps both.",
+   "frames": 150,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     192,
+     240
+    ],
+    "home": {
+     "level": 3
+    },
+    "interior": {
+     "id": "prefab-home",
+     "level": 1
+    },
+    "inventory": {
+     "wood": 20
+    },
+    "buildings": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0,
+      "items": {}
+     },
+     {
+      "type": "stairs",
+      "x": 9,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "stairs",
+      "x": 9,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 1
+     },
+     {
+      "type": "table",
+      "x": 6,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 1
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "blur"
+    },
+    {
+     "f": 15,
+     "do": "reload"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 47,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 59,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 61,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 63,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 65,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 67,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 69,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 71,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 73,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 115,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 117,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 130,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "build_runs_out",
+   "about": "Materials for exactly two fires: the third E is refused with the missing list and build mode stays on; B shows the fire row as not ready, Escape closes the menu and the fire is still chosen.",
+   "frames": 190,
+   "fps": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 10,
+     "stone": 8
+    }
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 37,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 80,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 105,
+     "do": "keydown",
+     "code": "KeyS"
+    },
+    {
+     "f": 135,
+     "do": "keyup",
+     "code": "KeyS"
+    },
+    {
+     "f": 145,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 147,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 160,
+     "do": "keydown",
+     "code": "KeyB"
+    },
+    {
+     "f": 162,
+     "do": "keyup",
+     "code": "KeyB"
+    },
+    {
+     "f": 175,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 177,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "id": "open_ground",
+   "about": "Open ground east of the camp with a chest, a fire, a desk lamp, a floor and a roof placed around Simm: layers, bodies on Simm, floors under walls, the 145 px reach.",
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    },
+    "buildings": [
+     {
+      "type": "chest",
+      "x": 38,
+      "y": 33,
+      "items": {}
+     },
+     {
+      "type": "fire",
+      "x": 39,
+      "y": 32,
+      "fuel": 0
+     },
+     {
+      "type": "deskLamp",
+      "x": 36,
+      "y": 33
+     },
+     {
+      "type": "floor",
+      "x": 36,
+      "y": 34
+     },
+     {
+      "type": "floor",
+      "x": 37,
+      "y": 34
+     },
+     {
+      "type": "roof",
+      "x": 37,
+      "y": 34
+     }
+    ]
+   },
+   "types": [
+    "fire",
+    "furnace",
+    "chest",
+    "garden",
+    "bed",
+    "table",
+    "boat",
+    "beacon",
+    "nest",
+    "deskLamp",
+    "wallLamp",
+    "yardLamp",
+    "crystalLamp",
+    "frostLamp",
+    "goldLamp",
+    "stairs",
+    "ceiling",
+    "floor",
+    "stoneFloor",
+    "wall",
+    "door",
+    "window",
+    "roof"
+   ],
+   "tiles": [
+    [
+     32,
+     28
+    ],
+    [
+     33,
+     28
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     35,
+     28
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     37,
+     28
+    ],
+    [
+     38,
+     28
+    ],
+    [
+     39,
+     28
+    ],
+    [
+     40,
+     28
+    ],
+    [
+     41,
+     28
+    ],
+    [
+     42,
+     28
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     33,
+     29
+    ],
+    [
+     34,
+     29
+    ],
+    [
+     35,
+     29
+    ],
+    [
+     36,
+     29
+    ],
+    [
+     37,
+     29
+    ],
+    [
+     38,
+     29
+    ],
+    [
+     39,
+     29
+    ],
+    [
+     40,
+     29
+    ],
+    [
+     41,
+     29
+    ],
+    [
+     42,
+     29
+    ],
+    [
+     32,
+     30
+    ],
+    [
+     33,
+     30
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     35,
+     30
+    ],
+    [
+     36,
+     30
+    ],
+    [
+     37,
+     30
+    ],
+    [
+     38,
+     30
+    ],
+    [
+     39,
+     30
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     41,
+     30
+    ],
+    [
+     42,
+     30
+    ],
+    [
+     32,
+     31
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     34,
+     31
+    ],
+    [
+     35,
+     31
+    ],
+    [
+     36,
+     31
+    ],
+    [
+     37,
+     31
+    ],
+    [
+     38,
+     31
+    ],
+    [
+     39,
+     31
+    ],
+    [
+     40,
+     31
+    ],
+    [
+     41,
+     31
+    ],
+    [
+     42,
+     31
+    ],
+    [
+     32,
+     32
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     34,
+     32
+    ],
+    [
+     35,
+     32
+    ],
+    [
+     36,
+     32
+    ],
+    [
+     37,
+     32
+    ],
+    [
+     38,
+     32
+    ],
+    [
+     39,
+     32
+    ],
+    [
+     40,
+     32
+    ],
+    [
+     41,
+     32
+    ],
+    [
+     42,
+     32
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     33,
+     33
+    ],
+    [
+     34,
+     33
+    ],
+    [
+     35,
+     33
+    ],
+    [
+     36,
+     33
+    ],
+    [
+     37,
+     33
+    ],
+    [
+     38,
+     33
+    ],
+    [
+     39,
+     33
+    ],
+    [
+     40,
+     33
+    ],
+    [
+     41,
+     33
+    ],
+    [
+     42,
+     33
+    ],
+    [
+     32,
+     34
+    ],
+    [
+     33,
+     34
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     35,
+     34
+    ],
+    [
+     36,
+     34
+    ],
+    [
+     37,
+     34
+    ],
+    [
+     38,
+     34
+    ],
+    [
+     39,
+     34
+    ],
+    [
+     40,
+     34
+    ],
+    [
+     41,
+     34
+    ],
+    [
+     42,
+     34
+    ],
+    [
+     32,
+     35
+    ],
+    [
+     33,
+     35
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     35,
+     35
+    ],
+    [
+     36,
+     35
+    ],
+    [
+     37,
+     35
+    ],
+    [
+     38,
+     35
+    ],
+    [
+     39,
+     35
+    ],
+    [
+     40,
+     35
+    ],
+    [
+     41,
+     35
+    ],
+    [
+     42,
+     35
+    ],
+    [
+     32,
+     36
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     34,
+     36
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     37,
+     36
+    ],
+    [
+     38,
+     36
+    ],
+    [
+     39,
+     36
+    ],
+    [
+     40,
+     36
+    ],
+    [
+     41,
+     36
+    ],
+    [
+     42,
+     36
+    ],
+    [
+     32,
+     37
+    ],
+    [
+     33,
+     37
+    ],
+    [
+     34,
+     37
+    ],
+    [
+     35,
+     37
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     37,
+     37
+    ],
+    [
+     38,
+     37
+    ],
+    [
+     39,
+     37
+    ],
+    [
+     40,
+     37
+    ],
+    [
+     41,
+     37
+    ],
+    [
+     42,
+     37
+    ],
+    [
+     32,
+     38
+    ],
+    [
+     33,
+     38
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     35,
+     38
+    ],
+    [
+     36,
+     38
+    ],
+    [
+     37,
+     38
+    ],
+    [
+     38,
+     38
+    ],
+    [
+     39,
+     38
+    ],
+    [
+     40,
+     38
+    ],
+    [
+     41,
+     38
+    ],
+    [
+     42,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "camp_paths",
+   "about": "Around the bench, Bronkings, the ranger and the camp trees and stones.",
+   "setup": {
+    "player": [
+     1040,
+     940
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    }
+   },
+   "types": [
+    "fire",
+    "chest",
+    "yardLamp",
+    "garden"
+   ],
+   "tiles": [
+    [
+     28,
+     25
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     31,
+     25
+    ],
+    [
+     32,
+     25
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     34,
+     25
+    ],
+    [
+     35,
+     25
+    ],
+    [
+     36,
+     25
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     31,
+     26
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     33,
+     26
+    ],
+    [
+     34,
+     26
+    ],
+    [
+     35,
+     26
+    ],
+    [
+     36,
+     26
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     29,
+     27
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     35,
+     27
+    ],
+    [
+     36,
+     27
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     31,
+     28
+    ],
+    [
+     32,
+     28
+    ],
+    [
+     33,
+     28
+    ],
+    [
+     34,
+     28
+    ],
+    [
+     35,
+     28
+    ],
+    [
+     36,
+     28
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     30,
+     29
+    ],
+    [
+     31,
+     29
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     33,
+     29
+    ],
+    [
+     34,
+     29
+    ],
+    [
+     35,
+     29
+    ],
+    [
+     36,
+     29
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     31,
+     30
+    ],
+    [
+     32,
+     30
+    ],
+    [
+     33,
+     30
+    ],
+    [
+     34,
+     30
+    ],
+    [
+     35,
+     30
+    ],
+    [
+     36,
+     30
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     31,
+     31
+    ],
+    [
+     32,
+     31
+    ],
+    [
+     33,
+     31
+    ],
+    [
+     34,
+     31
+    ],
+    [
+     35,
+     31
+    ],
+    [
+     36,
+     31
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     32,
+     32
+    ],
+    [
+     33,
+     32
+    ],
+    [
+     34,
+     32
+    ],
+    [
+     35,
+     32
+    ],
+    [
+     36,
+     32
+    ],
+    [
+     28,
+     33
+    ],
+    [
+     29,
+     33
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     33,
+     33
+    ],
+    [
+     34,
+     33
+    ],
+    [
+     35,
+     33
+    ],
+    [
+     36,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "pond_and_plot",
+   "about": "The pond's edge, and the house plot with no house yet.",
+   "setup": {
+    "player": [
+     1480,
+     1150
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    }
+   },
+   "types": [
+    "fire",
+    "boat",
+    "deskLamp"
+   ],
+   "tiles": [
+    [
+     44,
+     32
+    ],
+    [
+     45,
+     32
+    ],
+    [
+     46,
+     32
+    ],
+    [
+     47,
+     32
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     49,
+     32
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     44,
+     33
+    ],
+    [
+     45,
+     33
+    ],
+    [
+     46,
+     33
+    ],
+    [
+     47,
+     33
+    ],
+    [
+     48,
+     33
+    ],
+    [
+     49,
+     33
+    ],
+    [
+     50,
+     33
+    ],
+    [
+     44,
+     34
+    ],
+    [
+     45,
+     34
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     47,
+     34
+    ],
+    [
+     48,
+     34
+    ],
+    [
+     49,
+     34
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     44,
+     35
+    ],
+    [
+     45,
+     35
+    ],
+    [
+     46,
+     35
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     48,
+     35
+    ],
+    [
+     49,
+     35
+    ],
+    [
+     50,
+     35
+    ],
+    [
+     44,
+     36
+    ],
+    [
+     45,
+     36
+    ],
+    [
+     46,
+     36
+    ],
+    [
+     47,
+     36
+    ],
+    [
+     48,
+     36
+    ],
+    [
+     49,
+     36
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     44,
+     37
+    ],
+    [
+     45,
+     37
+    ],
+    [
+     46,
+     37
+    ],
+    [
+     47,
+     37
+    ],
+    [
+     48,
+     37
+    ],
+    [
+     49,
+     37
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     44,
+     38
+    ],
+    [
+     45,
+     38
+    ],
+    [
+     46,
+     38
+    ],
+    [
+     47,
+     38
+    ],
+    [
+     48,
+     38
+    ],
+    [
+     49,
+     38
+    ],
+    [
+     50,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "plot_no_house",
+   "about": "The house plot and its doorstep before any house.",
+   "setup": {
+    "player": [
+     784,
+     1150
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    }
+   },
+   "types": [
+    "fire",
+    "chest"
+   ],
+   "tiles": [
+    [
+     21,
+     30
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     21,
+     32
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     27,
+     32
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     22,
+     33
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     26,
+     33
+    ],
+    [
+     27,
+     33
+    ],
+    [
+     21,
+     34
+    ],
+    [
+     22,
+     34
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     24,
+     34
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     22,
+     35
+    ],
+    [
+     23,
+     35
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     27,
+     35
+    ],
+    [
+     21,
+     36
+    ],
+    [
+     22,
+     36
+    ],
+    [
+     23,
+     36
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     26,
+     36
+    ],
+    [
+     27,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "plot_prefab",
+   "about": "The same tiles with a level 1 house.",
+   "setup": {
+    "player": [
+     784,
+     1150
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    },
+    "home": {
+     "level": 1
+    }
+   },
+   "types": [
+    "fire",
+    "chest"
+   ],
+   "tiles": [
+    [
+     21,
+     30
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     25,
+     31
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     21,
+     32
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     26,
+     32
+    ],
+    [
+     27,
+     32
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     22,
+     33
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     26,
+     33
+    ],
+    [
+     27,
+     33
+    ],
+    [
+     21,
+     34
+    ],
+    [
+     22,
+     34
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     24,
+     34
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     22,
+     35
+    ],
+    [
+     23,
+     35
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     27,
+     35
+    ],
+    [
+     21,
+     36
+    ],
+    [
+     22,
+     36
+    ],
+    [
+     23,
+     36
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     26,
+     36
+    ],
+    [
+     27,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "world_edge",
+   "about": "Near the west edge of the world.",
+   "setup": {
+    "player": [
+     64,
+     1000
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    }
+   },
+   "types": [
+    "fire"
+   ],
+   "tiles": [
+    [
+     0,
+     29
+    ],
+    [
+     1,
+     29
+    ],
+    [
+     2,
+     29
+    ],
+    [
+     3,
+     29
+    ],
+    [
+     4,
+     29
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     3,
+     30
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     1,
+     31
+    ],
+    [
+     2,
+     31
+    ],
+    [
+     3,
+     31
+    ],
+    [
+     4,
+     31
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     0,
+     33
+    ],
+    [
+     1,
+     33
+    ],
+    [
+     2,
+     33
+    ],
+    [
+     3,
+     33
+    ],
+    [
+     4,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "sea",
+   "about": "The sea east of WORLD.seaX: only the boat fits on sea water.",
+   "setup": {
+    "player": [
+     5230,
+     1616
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    }
+   },
+   "types": [
+    "boat",
+    "fire"
+   ],
+   "tiles": [
+    [
+     161,
+     48
+    ],
+    [
+     162,
+     48
+    ],
+    [
+     163,
+     48
+    ],
+    [
+     164,
+     48
+    ],
+    [
+     165,
+     48
+    ],
+    [
+     161,
+     49
+    ],
+    [
+     162,
+     49
+    ],
+    [
+     163,
+     49
+    ],
+    [
+     164,
+     49
+    ],
+    [
+     165,
+     49
+    ],
+    [
+     161,
+     50
+    ],
+    [
+     162,
+     50
+    ],
+    [
+     163,
+     50
+    ],
+    [
+     164,
+     50
+    ],
+    [
+     165,
+     50
+    ],
+    [
+     161,
+     51
+    ],
+    [
+     162,
+     51
+    ],
+    [
+     163,
+     51
+    ],
+    [
+     164,
+     51
+    ],
+    [
+     165,
+     51
+    ],
+    [
+     161,
+     52
+    ],
+    [
+     162,
+     52
+    ],
+    [
+     163,
+     52
+    ],
+    [
+     164,
+     52
+    ],
+    [
+     165,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "in_cave",
+   "about": "In a cave nothing can be built.",
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    },
+    "inCave": true
+   },
+   "types": [
+    "fire"
+   ],
+   "tiles": [
+    [
+     37,
+     33
+    ],
+    [
+     38,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "room",
+   "about": "In the prefab house: the 8 by 6 build area, indoor-only ids, the bed and chest bodies.",
+   "setup": {
+    "player": [
+     192,
+     240
+    ],
+    "bagSlots": 40,
+    "inventory": {
+     "wood": 99,
+     "stone": 99,
+     "fiber": 99,
+     "iron": 99,
+     "copper": 99,
+     "glass": 99,
+     "crystal": 99,
+     "star": 99,
+     "slab": 99,
+     "bone": 99,
+     "frostShard": 99,
+     "gold": 99
+    },
+    "home": {
+     "level": 1
+    },
+    "interior": {
+     "id": "prefab-home",
+     "level": 0
+    },
+    "buildings": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "ceiling",
+      "x": 5,
+      "y": 5,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "wallLamp",
+      "x": 6,
+      "y": 6,
+      "room": "prefab-home",
+      "level": 0
+     }
+    ]
+   },
+   "types": [
+    "fire",
+    "furnace",
+    "chest",
+    "garden",
+    "bed",
+    "table",
+    "boat",
+    "beacon",
+    "nest",
+    "deskLamp",
+    "wallLamp",
+    "yardLamp",
+    "crystalLamp",
+    "frostLamp",
+    "goldLamp",
+    "stairs",
+    "ceiling",
+    "floor",
+    "stoneFloor",
+    "wall",
+    "door",
+    "window",
+    "roof"
+   ],
+   "tiles": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     11,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "materials",
+   "about": "Materials: an empty bag, then a chest in reach with part of the cost.",
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {
+     "wood": 2
+    },
+    "buildings": [
+     {
+      "type": "chest",
+      "x": 36,
+      "y": 35,
+      "items": {
+       "wood": 3,
+       "stone": 1
+      }
+     }
+    ]
+   },
+   "types": [
+    "fire",
+    "furnace",
+    "chest",
+    "table",
+    "beacon"
+   ],
+   "tiles": [
+    [
+     39,
+     33
+    ],
+    [
+     37,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "materials_skill",
+   "about": "Craft skill 3 lowers the build costs the reason lists.",
+   "setup": {
+    "player": [
+     1200,
+     1060
+    ],
+    "inventory": {},
+    "skills": {
+     "craft": 3
+    }
+   },
+   "types": [
+    "fire",
+    "furnace",
+    "boat",
+    "beacon",
+    "ceiling"
+   ],
+   "tiles": [
+    [
+     39,
+     33
+    ]
+   ]
+  }
+ ]
+}
