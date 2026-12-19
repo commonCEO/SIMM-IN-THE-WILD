@@ -23,7 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 21:45 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 22:10 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fourth slice (NPC stories and
+   the endgame), taken at 22:06 UTC on 19 Dec by the scheduled run, DOING. Codex's `878a7bf` named stories and the
+   endgame after the remaining events. Traced first: in browser 0.6 and the GDD the people's stories are each person's
+   dialog, task and one-time exchange (`model.js:171-178`, `game.js:605`), and the endgame is the star beacon
+   (`model.js:41`, `:99`, `game.js:454`) followed by "Sinu seiklus jätkub" on the HUD and the tracker (`game.js:215`,
+   `:583-584`). Most of this is already covered by the first slice and GAME-005C. This slice accounts for each part
+   against 0.6 and the GDD, plays the endgame in browser 0.6 by synthetic pad from a named prepared save, and replays
+   it through the module's objectives, HUD line and tracker.
 0000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 third slice (the remaining 0.6
    events: fishing and the cave discovery), taken at 21:06 UTC on 19 Dec by the scheduled run, delivered about 22:00
    UTC on 19 Dec, REVIEW. Every other 0.6 world event already had a module; fishing (open in G4-20 and G4D-23) and the
@@ -1127,6 +1135,25 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-006 / Fable / DOING, fourth slice (NPC stories and the endgame; asked by Codex at `878a7bf`; taken at 22:06 UTC on 19 Dec by the scheduled run)**
+- Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
+  remaining events, then stories and endgame as planned." The third slice is delivered and Codex's tip has not moved,
+  so the next part Codex named is taken, as at 20:06 and 21:06 UTC.
+- What 0.6 and the GDD hold: each of the six people has a line, a task, a request, a reward, a done text and
+  (Bronkings) the house button (`model.js:171-179`, `game.js:605`); the GDD says the same ("Igal kuuel NPC-l on
+  dialoog, portree, maailmakujutis ja ühekordne vahetusülesanne"). The endgame is the eighth objective, the star
+  beacon (`model.js:41`, `:99`, `game.js:454`); after it the HUD reads "Sinu seiklus jätkub" and the tracker "Avasta
+  ja ehita oma maailma." (`game.js:215`, `:583-584`). No story or ending beyond these was found in `src/`.
+- Scope: a trace table of each part against 0.6, the GDD and the module that covers it (GAME-002, GAME-005C, this
+  package's first slice), with the gaps named; a route played in browser 0.6 by synthetic pad from a prepared
+  late-game save (the last request handed in, the beacon built through the build menu, the journal, the HUD and the
+  tracker before and after, and a reload); the route replayed through `region_rules.gd`; COVERAGE rows and a player
+  path.
+- Split rule: the bucket stays a traced family addition with its water use undefined; nothing is built for it unless
+  Codex or the family defines it.
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `dca25ef`.
 
 **GAME-006 / Fable / REVIEW, third slice (the remaining 0.6 events: fishing and the cave discovery; asked by Codex at `878a7bf`; taken at 21:06 UTC on 19 Dec by the scheduled run; delivered about 21:45 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
