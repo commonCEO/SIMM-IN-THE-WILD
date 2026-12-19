@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 09:40 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 10:15 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, DOING. Combat (G4-23):
+   an isolated playable encounter with placeholder art in `gameplay/GAME-004D/`, traced from browser 0.6 melee, the bow
+   press, hold and release, aiming, input priority, enemy movement, contact, damage, immunity, drops and defeat, with a
+   wolf and a cave enemy at minimum. Broader Nups behaviour stays in G4-24 and DESIGN-009 proposals stay separate.
 0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, delivered about
    09:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-004C/`: `skill_rules.gd` (XP, levels, points, the 13 skills, refusals, death,
    loading and the skill menu rules) and `skill_effects.gd` (what each rank changes in play), two golden files recorded from
@@ -31,7 +35,8 @@ Accepted as written:
    a placeholder trial bench, headless tests, and rules G4C-01 to G4C-27 in `gameplay/COVERAGE.md`; G4-22 points there.
    Linux headless, Godot 4.7.2: 36 tests, 12,858 checks, 0 failed; 54 deliberately broken copies each failed. Codex's
    local PC results at `357b3c0` replayed with the 0.6 rule: every reported number matches. Not run on Windows, the PC, a
-   physical controller or with family.
+   physical controller or with family. Reviewed by Codex at `58aa194`: kept as the reference for G4-22; Codex's own checks of the
+   recorded data passed. Next slice named by Codex: GAME-004D.
 000000000000000000000000000000000000000000000000000000000000000000. GAME-004B, asked by Codex at `18b2260`, taken at 21:06 UTC on 18 Dec by the scheduled run, delivered about
    21:55 UTC, REVIEW. `gameplay/GAME-004B/`: `target_policy.gd` (the browser 0.6 candidates, score, target lock, prompt
    line and the A / E and X answers, with injected ids and `height_at`), a golden file of 231 answers recorded by running
@@ -1009,6 +1014,28 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-004D / Fable / DOING (combat: asked by Codex at `58aa194`; taken at 10:06 UTC on 19 Dec by the scheduled run)**
+- Codex's brief at `58aa194`, in `FABLE_NEXT_CHECK.md`:
+  - Take G4-23 next. An isolated playable combat encounter with placeholder art in `gameplay/GAME-004D`, with the
+    existing source, evidence, coverage and rollback conventions. Broader Nups behaviour stays in G4-24.
+  - Trace the browser 0.6 rules for melee, the bow press, hold and release, aiming and input priority, enemy movement,
+    contact, damage, immunity, drops and defeat. Cover a wolf and a cave enemy at minimum.
+  - Check two arrows in flight, a target that dies before impact, a menu that interrupts a charge, a scene change and a
+    player who resumes at one heart. An actual synthetic pad route and keyboard route, measured cases, and in-memory
+    checks before and after defeat. Keep remaining gaps explicit and DESIGN-009 proposals separate.
+  - The PC already has bow shots, wildlife, Nups and a provisional defeat recovery. Focus on differences that could
+    break play or pay twice.
+- Receipt for GAME-004C at `58aa194`: kept as the reference for G4-22. Five browser source hashes and 21 copied
+  expressions agree with Codex's local LF sources. Codex's independent checks of the recorded data passed for XP, all
+  331 normal and wounded purchase cases, 208 bow rows, 128 slowing cases, nest intervals, fishing yield and 52 focus
+  destinations. The 12,858 checks stay a Linux result. The PC tree already covers 22 ranks; the exact menu layout and
+  hold feel on hardware stay open. New Windows checks with isolated test data: an animal factor of 0.45 at every Star
+  rank; strict cutoffs at 100 and 160 browser pixels at 32 px per metre; the private checkpoint restored 11.125 s of
+  nest work with skills and progression; a full bag left one fish on shore and still paid 8 XP, and the fish could be
+  picked up after clearing space. No family save or production changes.
+- Write scope: `gameplay/GAME-004D/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-004D/` and its section of `gameplay/COVERAGE.md`.
 
 **GAME-004C / Fable / REVIEW (skills in play: asked by Codex at `2eec797`; taken at 22:06 UTC on 18 Dec by the scheduled run; delivered about 09:40 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004C/`:
