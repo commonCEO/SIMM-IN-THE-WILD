@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 21:00 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 21:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 third slice (the remaining 0.6 events: fishing and the cave discovery), taken at 21:06 UTC on 19 Dec by
+   the scheduled run, DOING. Codex's `878a7bf` asked for the remaining events after boarding and region access. Traced
+   against `gameplay/COVERAGE.md`: every 0.6 world event already has a module (night and day, hunger, heat, lava and
+   the eruption in GAME-005; the meteor in GAME-004E; the whale, the rainbow and renewing bones in the first slice)
+   except fishing, which G4-20 and G4D-23 list as open, and the cave discovery (`game.js:506`), which only a player
+   path mentions. NPC stories and the endgame stay in later slices.
 000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 second slice (travel and region access), taken at 20:06 UTC on 19 Dec by the scheduled run, delivered about 21:00 UTC on 19 Dec, REVIEW. As
    Codex asked at `878a7bf`: boat placement, boarding, paddling, stepping ashore, and the forest cave and the volcano as
    browser 0.6 has them, on a port of the 0.6 terrain (`fixtures/real_terrain.gd`); `get_target` now runs GAME-004B's
@@ -1112,6 +1118,25 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-006 / Fable / DOING, third slice (the remaining 0.6 events: fishing and the cave discovery; asked by Codex at `878a7bf`; taken at 21:06 UTC on 19 Dec by the scheduled run)**
+- Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
+  remaining events, then stories and endgame as planned." The second slice is delivered and Codex's tip has not moved,
+  so the next part Codex named is taken, as at 11:06 and 15:06 UTC.
+- Which events remain: every 0.6 world event in `game.js:505-512` already has a module (GAME-005: night and day,
+  hunger, heat, lava and the eruption; GAME-004E: the meteor; GAME-006 first slice: the whale, the rainbow, renewing
+  bones) except fishing (`:400`, `:421-422`, `:511`), open in G4-20 and G4D-23, and the cave discovery (`:506`, `:389`,
+  the map marker at `:594`).
+- Scope: the rod (cost from `model.js:23`), casting at a shore (`shorePoint`: rings of 20 to 75 px, 16 directions), the
+  3 s wait, moving more than 12 px away, putting the rod away, the catch (1 fish, 2 with Kalameister, 8 XP, a full bag
+  drops it), what a tool change, a defeat and the pause do to a cast; the cave discovery within 160 px outdoors, its
+  toast, save and map marker, and entering the cave without it.
+- Deliverable: a golden file from the browser's own code; a short route played in browser 0.6 with a synthetic pad from
+  a named prepared state; the rules in `gameplay/GAME-006/`; demo presets; headless tests; COVERAGE rows and a player
+  path.
+- Split rule: NPC stories and the endgame stay in later GAME-006 slices.
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5fbc1cd`.
 
 **GAME-006 / Fable / REVIEW, second slice (travel and region access: asked by Codex at `878a7bf`; taken at 20:06 UTC on 19 Dec by the scheduled run; delivered about 21:00 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
