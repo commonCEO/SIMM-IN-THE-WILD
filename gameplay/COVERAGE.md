@@ -121,7 +121,7 @@ PC column source: Codex's brief at `cea9dfa`, which says no movement consumer of
 | G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | GAME-004B, rows G4B-11 and G4B-13 | prompts and what A / E and X do: pass in GAME-004B; fishing, the bow and building themselves stay open | unknown |
 | G4-21 | The speed effect in play (only the ×1.5 factor is tested) | `src/game.js:498` | `test_input_vector_and_speed` | factor only | unknown |
 | G4-22 | Skill progression: XP, level-ups, all four branches and 13 skills, the skill menu | `AFTER_ART.md` GAME-004; DESIGN-006 | GAME-004C, rows G4C-01 to G4C-19 | pass in GAME-004C (the skill tab and the skill numbers; other tabs, the HUD and the save file stay open) | unknown |
-| G4-23 | Combat: enemies, weapons, the bow, damage, defeat | `AFTER_ART.md` GAME-004; DESIGN-009 | none | not covered in this package | unknown |
+| G4-23 | Combat: enemies, weapons, the bow, damage, defeat | `AFTER_ART.md` GAME-004; DESIGN-009 | GAME-004D, rows G4D-01 to G4D-22 | pass in GAME-004D (wolf, cave bats, bear, troll, skeleton and zombies on a stand-in arena; terrain, resources and menus stay open) | unknown |
 | G4-24 | Nups: following, commands, work at the nest | `AFTER_ART.md` GAME-004; DESIGN-008 | none | not covered in this package | unknown |
 | G4-25 | Possible change, not 0.6: a pad jump that a target cannot take | GAME-004 README | none | proposal, not built | unknown |
 | G4-26 | Possible change, not 0.6: hold the jump timer while paused | GAME-004 README | none | proposal, not built | unknown |
@@ -150,7 +150,7 @@ PC column: Codex's brief at `18b2260` asks to cover the PC conflict between gree
 | G4B-14 | Target labels and prompts in Estonian and English, as 0.6 writes them | `src/game.js:364-375`, `:481-482`; `src/i18n.js` | `test_strings_et_en`, `test_demo_text_complete`; golden labels and prompts in both languages | pass | unknown |
 | G4B-15 | A held key or button gives one press; E and pad A count apart; keyboard and pad reach every demo control | `src/game.js:528`, `:566`, `:569`, `:573` | `test_scene_press_edges`, `test_scene_controls` | pass (synthetic events) | unknown |
 | G4B-16 | Targets inside rooms (`interiorTarget`) | `src/game.js:361` | none | not covered; see G4-18 | unknown |
-| G4B-17 | Space holds the bow charge and shoots on release | `src/game.js:532-534` | none; the demo only records it | not covered; see G4-23 | unknown |
+| G4B-17 | Space holds the bow charge and shoots on release | `src/game.js:532-534` | none here; GAME-004D `test_bow_numbers`, `test_bow_taps_and_key_repeat`, `test_scene_keyboard_route` | covered in GAME-004D, rows G4D-01 and G4D-05 | unknown |
 | G4B-18 | Possible change, not 0.6: X follows the prompt when it shows a resource and no creature is close | GAME-004B README | none | proposal, not built | unknown |
 | G4B-19 | Possible change, not 0.6: the pickaxe keeps its bonus over Nups when the player faces the rock | GAME-004B README | none | proposal, not built | unknown |
 | G4B-20 | Possible change, not 0.6: the prompt and the press read the same frame | GAME-004B README | none | proposal, not built | unknown |
@@ -183,7 +183,7 @@ PC column: Codex's brief at `2eec797` says the PC already has an Estonian contro
 | G4C-17 | Nups numbers: slow radius 100 or 160 px; enemies at 0.60 − 0.08 × Täheleiutaja rank; animals at a fixed 0.45; nest every 35 / (1 + 0.5 × rank) s, 2 or 4 berries, only outside within 120 px | `src/game.js:474-476`, `:645` | `test_effect_nups`, `test_star_rank_and_animals`, `test_codex_pc_results` | pass | Codex `357b3c0`, local: enemy factor 0.52 at Täheleiutaja 1 and 0.36 at 3; a 4 m probe outside before Täheudu and inside after. Animals not reported |
 | G4C-18 | Each purchase traced to the numbers it changes; 7 skills wait for a bow, rod, furnace, fire, Nups or a nest before anything changes | DESIGN-006; sources above | `test_trace_each_skill`, `test_needs_before_effect`, `test_scene_trials` | pass | unknown |
 | G4C-19 | Keyboard and pad reach every bench control; all bench text in Estonian and English | Codex `2eec797` | `test_scene_controls`, `test_demo_text_complete` | pass (synthetic events) | unknown |
-| G4C-20 | Combat systems beyond these numbers: enemy AI, arrows in flight, the Space hold | `AFTER_ART.md` GAME-004 | none | not covered; see G4-23 | unknown |
+| G4C-20 | Combat systems beyond these numbers: enemy AI, arrows in flight, the Space hold | `AFTER_ART.md` GAME-004 | none here; GAME-004D | covered in GAME-004D, rows G4D-01 to G4D-22 | unknown |
 | G4C-21 | Nups beyond slowing and the nest: befriending, following, commands, speech | `AFTER_ART.md` GAME-004 | none | not covered; see G4-24 | unknown |
 | G4C-22 | The other menu tabs, the HUD, sounds and the save file | `src/game.js` | none | not covered in this package | unknown |
 | G4C-23 | Possible change, not 0.6: Täheleiutaja slows animals too, or its description names the enemies it slows | GAME-004C README | none | proposal, not built | unknown |
@@ -191,3 +191,43 @@ PC column: Codex's brief at `2eec797` says the PC already has an Estonian contro
 | G4C-25 | Possible change, not 0.6: singular at 1 point ("1 oskuspunkt", "1 skill point") | GAME-004C README | none | proposal, not built | unknown |
 | G4C-26 | Possible change, not 0.6: HUD hearts update while the menu is open | GAME-004C README | none | proposal, not built | unknown |
 | G4C-27 | Possible change, not 0.6: the panel says what a skill waits for | GAME-004C README | none | proposal, not built | unknown |
+
+## GAME-004D: combat encounter (browser 0.6 melee, bow, enemies, damage and defeat)
+
+Module: `gameplay/GAME-004D/combat_rules.gd`. Tests: `gameplay/GAME-004D/tests/run_tests.gd`. Spec: Codex's brief at `58aa194` (`FABLE_NEXT_CHECK.md`, G4-23) and browser 0.6 `src/game.js` and `src/model.js`. "Golden" means `gameplay/GAME-004D/fixtures/browser_combat.json`: 39 scripted encounters, 2,062 frames recorded by running 30 browser functions and 12 statements copied out of `src/game.js` with the real `src/model.js` in Node. "Replay" means `test_replay_all_scenarios`, which compares every recorded field of every frame within 1e-6. "Through the demo" means `test_scene_routes_match_browser`, which drives 25 of the scenarios with synthetic Godot key and joypad events and compares 1,075 frames.
+
+PC column: Codex's brief at `58aa194` says the PC already has bow shots, wildlife, Nups and a provisional defeat recovery. Fable has not seen the PC; every PC cell stays unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G4D-01 | Keyboard: Space down starts and Space up ends the action; key repeat ignored; 1 to 6 tools; Escape pauses; keys ignored during the defeat overlay | `src/game.js:525-534`, `:341` | replay; `test_bow_taps_and_key_repeat`, `test_input_ignored_during_defeat`, `test_scene_keyboard_route` | pass | unknown |
+| G4D-02 | Pad: RT down and up past 0.25; X swings or shoots a zero-charge arrow at once; LB and RB tools; View, Menu, B; left stick past 0.18, right stick aim past 0.2 that holds during a charge; walking does not turn the aim during a charge | `src/game.js:542-576`, `:502` | replay; `test_pad_route_bow`, `test_pad_route_melee`, `test_knockback_follows_current_aim`, `test_scene_pad_route` | pass | unknown |
+| G4D-03 | Godot keys and joypad events reach the rule as browser key codes and the standard pad layout | `demo/encounter.gd` (demo only) | through the demo; `test_scene_focus_and_pad_loss` | pass | unknown |
+| G4D-04 | Melee: cooldown 0.35 s; nearest creature under 52 px in any direction; damage 1 + Vapper seikleja + 1 reinforced axe in hand; 12 px knockback along the aim | `src/game.js:402-411`, `:415-417` | replay; `test_melee_reach_cooldown_damage_knockback` | pass | unknown |
+| G4D-05 | Bow: power, range, speed and damage by charge time; charge capped at 1.5 s; no cooldown on a press; 0.25 s after a shot | `src/model.js:87`, `src/game.js:400-401` | replay; `test_bow_numbers`, `test_bow_taps_and_key_repeat` | pass | unknown |
+| G4D-06 | Arrows: substeps of at most 7 px; hit under 20 px from 10 px above the creature, first in list order; water and walls stop them; range runs out; an arrow keeps its scene | `src/game.js:477` | replay (`arrow_grazes_rabbit_20fps`: a pass 19.5 px from a rabbit at 20 fps hits); `test_arrow_flight_hit_and_water`, `test_two_arrows_target_dies_first` | pass | unknown |
+| G4D-07 | Wolf: chase inside 150 px, stop past 350 px, 73 px/s, home at 22 px/s, bite under 26 px unless sheltered or at peace; calm after a defeat | `src/model.js:157-159`, `src/game.js:641-646` | replay; `test_wolf_and_cave_enemy_rules`, `test_chase_and_leash_edges` | pass | unknown |
+| G4D-08 | Bear range 125 px from home; skeleton and troll within 210 px at 29 px/s, not stopped by peace, still when sheltered; zombies at dusk 260 px out at 23 px/s, gone at dawn with 20 XP | `src/model.js:157-158`, `src/game.js:473`, `:475`, `:508`, `:644` | replay; `test_wolf_and_cave_enemy_rules`, `test_chase_and_leash_edges`, `test_resume_at_one_heart` | pass | unknown |
+| G4D-09 | Cave bats: 3 near with 1 health, 6 deep with 2, per cave; 17 px/s; bite under 25 px; torch within 110 px and campfire within 150 px push enemies at 55 px/s | `src/game.js:106-110`, `:469`, `:475` | replay; `test_wolf_and_cave_enemy_rules` | pass | unknown |
+| G4D-10 | Nups slows enemies and animals near it (full numbers in GAME-004C) | `src/game.js:474-475`, `:645` | replay (`nups_slows_wolf`) | pass | unknown |
+| G4D-11 | A bite takes 1 heart; 2 s of protection (3 s with Kindel süda); bites 2 s plus at most one frame apart at 30, 60 and 144 fps | `src/game.js:470`, `:491` | replay; `test_bite_interval_per_fps` | pass | unknown |
+| G4D-12 | Kills pay 8 XP; hostile, zombie and bat loot on the ground 9 px apart for 600 s; peaceful loot to the bag or the ground when full; animals back after 720 s | `src/game.js:344-345`, `:414-417`, `:74-81` | replay; `test_melee_reach_cooldown_damage_knockback` | pass | unknown |
+| G4D-13 | Defeat: restore at 1 s (home, full health, hunger and thirst, next day, zombies gone, hostiles calm 12 s, 3 s protection, save); control at 2.7 s with 1.283 s of protection left; bag, skills, XP, tools and drops kept | `src/game.js:471-472`, `src/model.js:213` | replay; `test_defeat_before_and_after_in_memory`, `test_defeat_restores_one_heart_protection` | pass | unknown |
+| G4D-14 | A menu, a tool change, focus loss and defeat clear the charge; RT held through a menu does not shoot or charge until pressed again | `src/game.js:283-284`, `:341-342`, `:471`, `:535` | replay; `test_menu_tool_and_blur_cancel_charge` | pass | unknown |
+| G4D-15 | Cave entry and exit and house entry clear the charge and arrows; leaving the house keeps arrows | `src/game.js:72-73`, `:389-390` | replay; `test_scene_changes` | pass | unknown |
+| G4D-16 | Save and load: what is kept; protection, charge, arrows, daytime zombies and bat health are not; a night load spawns four zombies | `src/game.js:124`, `:31-43`, `:103-110`, `:125` | replay; `test_checkpoint_round_trip`, `test_resume_at_one_heart` | pass | unknown |
+| G4D-17 | 0.6 finding: a load rebuilds every bat, so killing them again pays cloth and XP twice | `src/game.js:106-110` | `test_bats_back_after_load_pay_twice` | pass (0.6 behaviour reproduced) | unknown |
+| G4D-18 | 0.6 finding: a load drops protection to 0; at 1 heart the defeat comes at frame 5 instead of 120 | `src/game.js:31-43` | `test_resume_at_one_heart` | pass (0.6 behaviour reproduced) | unknown |
+| G4D-19 | 0.6 finding: an arrow outlives the defeat and kills a cave bat after Simm is home; outdoor drop and 8 XP; `caveKind` kept | `src/game.js:472`, `:477` | `test_arrow_through_defeat_pays_outdoors` | pass (0.6 behaviour reproduced) | unknown |
+| G4D-20 | 0.6 finding: arrow knockback follows the current aim | `src/game.js:417` | `test_knockback_follows_current_aim` | pass (0.6 behaviour reproduced) | unknown |
+| G4D-21 | 0.6 finding: a pad going away leaves the charge running | `src/game.js:545` | `test_scene_focus_and_pad_loss` | pass; the later shot is traced from code only | unknown |
+| G4D-22 | Distances use V8's `Math.hypot`, bit for bit | V8 | `test_hypot_matches_v8` (403 samples) | pass | unknown |
+| G4D-23 | Real terrain (cliffs, dungeon map, volcano lava outdoors), resources, menus, build mode, fishing, the tab hiding, sound and the HUD | `src/game.js` | none | not covered in this package | unknown |
+| G4D-24 | Nups beyond following and slowing | `AFTER_ART.md` GAME-004 | none | not covered; see G4-24 | unknown |
+| G4D-25 | Possible change, not 0.6: save bat health | GAME-004D README | none | proposal, not built | unknown |
+| G4D-26 | Possible change, not 0.6: keep protection through a save and load | GAME-004D README | none | proposal, not built | unknown |
+| G4D-27 | Possible change, not 0.6: clear arrows at the defeat | GAME-004D README | none | proposal, not built | unknown |
+| G4D-28 | Possible change, not 0.6: reset `caveKind` at the defeat | GAME-004D README | none | proposal, not built | unknown |
+| G4D-29 | Possible change, not 0.6: arrow knockback along the arrow's flight | GAME-004D README | none | proposal, not built | unknown |
+| G4D-30 | Possible change, not 0.6: a short gap between bow presses | GAME-004D README | none | proposal, not built | unknown |
+| G4D-31 | Possible change, not 0.6: end or cancel the charge when the pad goes away | GAME-004D README | none | proposal, not built | unknown |

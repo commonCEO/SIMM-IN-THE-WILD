@@ -1,0 +1,2218 @@
+{
+ "about": "GAME-004D combat scenarios. Written by fixtures/make_scenarios.py; replayed by fixtures/browser_combat.mjs and tests/run_tests.gd.",
+ "scenarios": [
+  {
+   "id": "wolf_bites_until_defeat_60fps",
+   "about": "Simm stands 100 px west of the early wolf with the hand and 5 hearts and never moves.",
+   "fps": 60,
+   "frames": 960,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "wolf_bites_until_defeat_30fps",
+   "about": "Simm stands 100 px west of the early wolf with the hand and 5 hearts and never moves.",
+   "fps": 30,
+   "frames": 480,
+   "every": 3,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "wolf_bites_until_defeat_144fps",
+   "about": "Simm stands 100 px west of the early wolf with the hand and 5 hearts and never moves.",
+   "fps": 144,
+   "frames": 2304,
+   "every": 12,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "wolf_melee_hand",
+   "about": "Hand swings every 0.4 s at a chasing wolf: 4 hits of 1, knockback 12 px along the aim, loot on the ground, 8 XP.",
+   "fps": 60,
+   "frames": 360,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 54,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 56,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 78,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 80,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 102,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 104,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 126,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 128,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 150,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 152,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 174,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 176,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 198,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 200,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "wolf_bow_full_charge_keyboard",
+   "about": "Space held 1.2 s (72 frames) and released at a wolf 280 px away: power 1, range 420, one arrow of 4 kills it.",
+   "fps": 60,
+   "frames": 150,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "wolf_bow_taps_four_arrows",
+   "about": "Four Space taps 4 frames apart with the bow at a chasing wolf: four short arrows, up to three in the air at once, all four hit.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 11,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 14,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 15,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 18,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 19,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 22,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 23,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "wolf_bow_held_key_repeat",
+   "about": "Space held with key repeat events: repeats are ignored, so one charge and one arrow.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 25,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 65,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 70,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "arrow_target_dies_before_impact",
+   "about": "Two arrows 4 frames apart at a wolf with 1 health and a rabbit 60 px behind it: the first kills the wolf, the second flies on.",
+   "fps": 60,
+   "frames": 90,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1250,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024,
+      "hp": 1
+     },
+     {
+      "type": "rabbit",
+      "x": 1310,
+      "y": 1024,
+      "dir": 0,
+      "timer": 5
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 40,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 44,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 45,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "arrow_knockback_follows_current_aim",
+   "about": "A short arrow is in flight east; Simm turns south with the arrow keys before it lands, and the wolf is pushed south.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1240,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 3,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 30,
+     "do": "keyup",
+     "code": "ArrowDown"
+    }
+   ]
+  },
+  {
+   "id": "wolf_melee_held_key_repeat",
+   "about": "Hand, Space held 1 s at a wolf in reach with key repeat events every 2 frames: repeats are ignored, so one swing.",
+   "fps": 60,
+   "frames": 180,
+   "every": 6,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 62,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 64,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 66,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 68,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 72,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 74,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 76,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 78,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 82,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 84,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 86,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 88,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 92,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 94,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 96,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 98,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 102,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 104,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 106,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 108,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 110,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 112,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 114,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 116,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 118,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 120,
+     "do": "keydown",
+     "code": "Space",
+     "repeat": true
+    },
+    {
+     "f": 122,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "bow_aim_holds_while_charging",
+   "about": "Simm walks north and back south while charging the bow: walking does not turn the aim during a charge, so the arrow flies east.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1100,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "ArrowUp"
+    },
+    {
+     "f": 30,
+     "do": "keyup",
+     "code": "ArrowUp"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 40,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 50,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "arrow_grazes_rabbit_20fps",
+   "about": "At 20 fps a full-charge arrow passes 19.5 px from a rabbit. Each 22 px frame of flight is tested in 4 steps of 5.5 px, so it hits.",
+   "fps": 20,
+   "frames": 50,
+   "every": 2,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "rabbit",
+      "x": 1136.25,
+      "y": 1043.5,
+      "dir": 0,
+      "timer": 5
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "pad_route_bow",
+   "about": "Pad: left stick toward the wolf, right stick aims east, RT held 1 s and released, then two X taps with the bow.",
+   "fps": 60,
+   "frames": 240,
+   "every": 6,
+   "setup": {
+    "player": [
+     960,
+     1024
+    ],
+    "aim": [
+     0,
+     1
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "pad",
+     "axes": [
+      0.625,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      7
+     ],
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 110,
+     "do": "pad",
+     "buttons": [
+      2
+     ],
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 112,
+     "do": "pad",
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      2
+     ],
+     "axes": [
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad",
+     "axes": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pad_route_melee",
+   "about": "Pad with the axe: RT held for 1 s swings once, X swings, LB and RB change tools, the left stick walks away.",
+   "fps": 60,
+   "frames": 240,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "pickaxe"
+    ],
+    "tool": "axe",
+    "gear": {
+     "axe": true
+    },
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 70,
+     "do": "pad"
+    },
+    {
+     "f": 80,
+     "do": "pad",
+     "buttons": [
+      2
+     ]
+    },
+    {
+     "f": 82,
+     "do": "pad"
+    },
+    {
+     "f": 104,
+     "do": "pad",
+     "buttons": [
+      2
+     ]
+    },
+    {
+     "f": 106,
+     "do": "pad"
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      5
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad"
+    },
+    {
+     "f": 130,
+     "do": "pad",
+     "buttons": [
+      4
+     ]
+    },
+    {
+     "f": 132,
+     "do": "pad",
+     "axes": [
+      -1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 200,
+     "do": "nopad"
+    }
+   ]
+  },
+  {
+   "id": "menu_interrupts_charge_keyboard",
+   "about": "Space held, Escape opens the pause menu, Space released while paused, menu closed: no arrow; a new press then shoots.",
+   "fps": 60,
+   "frames": 150,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 50,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 50,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 70,
+     "do": "close"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 110,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "menu_interrupts_charge_pad",
+   "about": "RT held, View opens the bag, B closes it while RT is still held, RT released: no arrow; a new RT press shoots.",
+   "fps": 60,
+   "frames": 160,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      7,
+      8
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      7,
+      1
+     ]
+    },
+    {
+     "f": 62,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 90,
+     "do": "pad"
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 130,
+     "do": "pad"
+    }
+   ]
+  },
+  {
+   "id": "tool_change_and_blur_clear_charge",
+   "about": "Charge cancelled by Digit1 (hand) and, on a second try, by the window losing focus: no arrow either time.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Digit1"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Digit1"
+    },
+    {
+     "f": 40,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Digit4"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Digit4"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 80,
+     "do": "blur"
+    },
+    {
+     "f": 90,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "scene_change_cave_clears",
+   "about": "An arrow in flight and a second charge in progress when Simm enters the cave: both are gone.",
+   "fps": 60,
+   "frames": 100,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow",
+     "pickaxe",
+     "torch"
+    ],
+    "tool": "bow"
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 40,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 45,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 60,
+     "do": "enter_cave"
+    },
+    {
+     "f": 70,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "scene_change_house",
+   "about": "Charge, enter the house (cleared); shoot inside; leave the house while that arrow flies.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1000,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow"
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 20,
+     "do": "enter_house"
+    },
+    {
+     "f": 25,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 41,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 44,
+     "do": "leave_house"
+    }
+   ]
+  },
+  {
+   "id": "defeat_in_cave_with_arrow_in_flight",
+   "about": "In the cave at 1 heart, a short arrow flies west, a bat bites, Simm is defeated; the arrow waits through the overlay and then flies on.",
+   "fps": 60,
+   "frames": 300,
+   "every": 3,
+   "setup": {
+    "scene": "cave",
+    "player": [
+     1024,
+     880
+    ],
+    "health": 1,
+    "invulnerable": 0.5,
+    "aim": [
+     -1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "batPos": [
+     [
+      1,
+      1024,
+      898
+     ],
+     [
+      0,
+      860,
+      880
+     ]
+    ],
+    "batHp": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 6,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "resume_at_one_heart",
+   "about": "One heart, just bitten (2 s of protection), wolf chasing 30 px away; the game is saved and loaded at once.",
+   "fps": 60,
+   "frames": 240,
+   "every": 3,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "health": 1,
+    "invulnerable": 2,
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1210,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024,
+      "chasing": true
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "save"
+    },
+    {
+     "f": 1,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "resume_at_one_heart_without_reload",
+   "about": "The same moment without saving and loading: the 2 s of protection runs out first.",
+   "fps": 60,
+   "frames": 240,
+   "every": 3,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "health": 1,
+    "invulnerable": 2,
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1210,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024,
+      "chasing": true
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "resume_at_night",
+   "about": "Saved and loaded at night with 1 heart: start() puts four zombies 260 px away.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1600,
+     700
+    ],
+    "health": 1,
+    "time": 320
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "save"
+    },
+    {
+     "f": 1,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "bat_melee_and_reload",
+   "about": "Cave, hand: swings kill the nearest bats (1 cloth on the ground, 8 XP each); after a save and load every bat is back at full health.",
+   "fps": 60,
+   "frames": 300,
+   "every": 6,
+   "setup": {
+    "scene": "cave",
+    "player": [
+     960,
+     700
+    ],
+    "aim": [
+     -1,
+     0
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 7,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 55,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 57,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 120,
+     "do": "save"
+    },
+    {
+     "f": 121,
+     "do": "reload"
+    },
+    {
+     "f": 130,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 132,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 155,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 157,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 180,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 182,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "bat_bites_and_torch",
+   "about": "Cave: bats close in at 17 px/s and bite under 25 px; with the torch in hand they back away at 55 px/s.",
+   "fps": 60,
+   "frames": 480,
+   "every": 6,
+   "setup": {
+    "scene": "cave",
+    "player": [
+     960,
+     760
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "pickaxe",
+     "torch"
+    ],
+    "tool": "hand"
+   },
+   "events": [
+    {
+     "f": 240,
+     "do": "keydown",
+     "code": "Digit5"
+    },
+    {
+     "f": 242,
+     "do": "keyup",
+     "code": "Digit5"
+    }
+   ]
+  },
+  {
+   "id": "bat_bow_two_hits",
+   "about": "Cave, bow: a deep bat with 2 health takes a short arrow, then a second.",
+   "fps": 60,
+   "frames": 150,
+   "every": 6,
+   "setup": {
+    "scene": "cave",
+    "player": [
+     1024,
+     880
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "tools": [
+     "hand",
+     "axe",
+     "bow"
+    ],
+    "tool": "bow",
+    "batPos": [
+     [
+      3,
+      1110,
+      890
+     ]
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 6,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 41,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "guardian_combat_axe",
+   "about": "Vapper seikleja 1 and Kindel s\u00fcda: 9 hearts and 3 s of protection; the reinforced axe hits for 3 only while it is in hand.",
+   "fps": 60,
+   "frames": 420,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "skills": {
+     "combat": 1,
+     "guardian": 1
+    },
+    "gear": {
+     "axe": true
+    },
+    "tools": [
+     "hand",
+     "axe"
+    ],
+    "tool": "hand",
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 90,
+     "do": "keydown",
+     "code": "Digit2"
+    },
+    {
+     "f": 92,
+     "do": "keyup",
+     "code": "Digit2"
+    },
+    {
+     "f": 100,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 102,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 130,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 132,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "campfire_wolf_and_zombie",
+   "about": "A burning campfire: the zombie stays away, the wolf still bites.",
+   "fps": 60,
+   "frames": 420,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "time": 310,
+    "fires": [
+     {
+      "x": 37,
+      "y": 31,
+      "fuel": 100
+     }
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ],
+    "zombies": [
+     {
+      "x": 1100,
+      "y": 1024
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "nups_slows_wolf",
+   "about": "Nups follows Simm; the chasing wolf runs at 0.45 of 73 px/s inside 100 px of Nups at T\u00e4heleiutaja 2.",
+   "fps": 60,
+   "frames": 300,
+   "every": 6,
+   "setup": {
+    "player": [
+     1150,
+     1024
+    ],
+    "skills": {
+     "star": 2
+    },
+    "alien": {
+     "x": 1120,
+     "y": 1040,
+     "following": true
+    },
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "KeyA"
+    },
+    {
+     "f": 200,
+     "do": "keyup",
+     "code": "KeyA"
+    }
+   ]
+  },
+  {
+   "id": "wolf_notices_at_150",
+   "about": "Simm stands 155 px from the wolf at home for 1 s, then steps 7 px closer: the wolf starts the chase only under 150 px.",
+   "fps": 60,
+   "frames": 150,
+   "every": 6,
+   "setup": {
+    "player": [
+     1125,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "ArrowRight"
+    },
+    {
+     "f": 64,
+     "do": "keyup",
+     "code": "ArrowRight"
+    }
+   ]
+  },
+  {
+   "id": "bear_home_range_125",
+   "about": "Simm stands 127 px from a bear's home for 1 s, then steps 7 px closer: the bear chases only while Simm is under 125 px from its home.",
+   "fps": 60,
+   "frames": 240,
+   "every": 6,
+   "setup": {
+    "player": [
+     1153,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "bear",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "ArrowRight"
+    },
+    {
+     "f": 64,
+     "do": "keyup",
+     "code": "ArrowRight"
+    }
+   ]
+  },
+  {
+   "id": "outrun_wolf",
+   "about": "Simm walks west at 105 px/s from a chasing wolf at 73 px/s; the chase stops past 350 px and the wolf walks home at 22 px/s.",
+   "fps": 60,
+   "frames": 900,
+   "every": 10,
+   "setup": {
+    "player": [
+     1180,
+     1024
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 0,
+     "do": "keydown",
+     "code": "KeyA"
+    },
+    {
+     "f": 520,
+     "do": "keyup",
+     "code": "KeyA"
+    }
+   ]
+  },
+  {
+   "id": "peace_wolf_and_troll",
+   "about": "A peace potion running: the wolf turns home, the troll within 210 px still walks in and bites.",
+   "fps": 60,
+   "frames": 300,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "effects": {
+     "peace": 30
+    },
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     },
+     {
+      "type": "troll",
+      "x": 1200,
+      "y": 900
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "sheltered_skeleton_and_wolf",
+   "about": "Sheltered: the skeleton stands still and nobody bites; the wolf still walks up to Simm.",
+   "fps": 60,
+   "frames": 240,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "sheltered": true,
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1280,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     },
+     {
+      "type": "skeleton",
+      "x": 1200,
+      "y": 900
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "rabbit_beside_wolf",
+   "about": "A rabbit closer than the wolf takes the swing; its meat goes straight to the bag.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "animals": [
+     {
+      "type": "wolf",
+      "x": 1260,
+      "y": 1024,
+      "homeX": 1280,
+      "homeY": 1024
+     },
+     {
+      "type": "rabbit",
+      "x": 1220,
+      "y": 1040,
+      "dir": 0,
+      "timer": 5
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "rabbit_full_bag",
+   "about": "Full bag (2 slots used of 2): the rabbit's meat lands on the ground with the full-bag toast.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1200,
+     1024
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "bagSlots": 2,
+    "inventory": {
+     "wood": 20,
+     "stone": 20
+    },
+    "animals": [
+     {
+      "type": "rabbit",
+      "x": 1220,
+      "y": 1024,
+      "dir": 0,
+      "timer": 5
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  },
+  {
+   "id": "dusk_zombies",
+   "about": "Dusk: four zombies appear 260 px around Simm, walk in at 23 px/s and bite.",
+   "fps": 60,
+   "frames": 780,
+   "every": 12,
+   "setup": {
+    "player": [
+     1600,
+     700
+    ],
+    "time": 299.9
+   },
+   "events": []
+  },
+  {
+   "id": "dawn_clears_zombies",
+   "about": "Dawn: zombies vanish, 20 XP for the night.",
+   "fps": 60,
+   "frames": 30,
+   "every": 1,
+   "setup": {
+    "player": [
+     1600,
+     700
+    ],
+    "time": 359.95,
+    "zombies": [
+     {
+      "x": 1700,
+      "y": 700
+     },
+     {
+      "x": 1600,
+      "y": 800
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "zombie_hits",
+   "about": "A zombie with 2 health: two hand swings kill it, 2 cloth and 1 bone on the ground.",
+   "fps": 60,
+   "frames": 120,
+   "every": 6,
+   "setup": {
+    "player": [
+     1600,
+     700
+    ],
+    "time": 310,
+    "aim": [
+     1,
+     0
+    ],
+    "zombies": [
+     {
+      "x": 1640,
+      "y": 700
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Space"
+    }
+   ]
+  }
+ ]
+}

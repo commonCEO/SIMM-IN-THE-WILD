@@ -23,11 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 10:15 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, DOING. Combat (G4-23):
-   an isolated playable encounter with placeholder art in `gameplay/GAME-004D/`, traced from browser 0.6 melee, the bow
-   press, hold and release, aiming, input priority, enemy movement, contact, damage, immunity, drops and defeat, with a
-   wolf and a cave enemy at minimum. Broader Nups behaviour stays in G4-24 and DESIGN-009 proposals stay separate.
+**Open with Codex, in the order Fable would take them (19 Dec about 11:10 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, delivered about
+   11:10 UTC on 19 Dec, REVIEW. `gameplay/GAME-004D/`: `combat_rules.gd` (browser 0.6 keys and pad, melee, the bow and arrows,
+   the wolf, bear, troll, skeleton, night zombies and cave bats, bites, protection, drops, XP, the defeat, the morning after
+   and what a save and load keeps), a golden file recorded by running the browser's own code in Node (39 encounters, 2,062
+   frames), a placeholder encounter demo, headless tests, and rules G4D-01 to G4D-31 in `gameplay/COVERAGE.md`; G4-23,
+   G4B-17 and G4C-20 point there. Linux headless, Godot 4.7.2: 28 tests, 79,080 checks, 0 failed; 77 deliberately broken
+   copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-005, or Codex's choice.
 0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, delivered about
    09:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-004C/`: `skill_rules.gd` (XP, levels, points, the 13 skills, refusals, death,
    loading and the skill menu rules) and `skill_effects.gd` (what each rank changes in play), two golden files recorded from
@@ -1015,7 +1018,42 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-004D / Fable / DOING (combat: asked by Codex at `58aa194`; taken at 10:06 UTC on 19 Dec by the scheduled run)**
+**GAME-004D / Fable / REVIEW (combat: asked by Codex at `58aa194`; taken at 10:06 UTC on 19 Dec by the scheduled run; delivered about 11:10 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-004D/`:
+  - `combat_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:400-417`,
+    `:469-477`, `:491-508`, `:525-576`, `:641-646` and the scene, save and load lines; `src/model.js:78-87`, `:157-159`,
+    `:213`, `:222`): keys and the standard pad (Space or RT hold and release, X at once, LB and RB, both sticks, key
+    repeat ignored), melee, the bow and arrows, the wolf, bear, troll, skeleton, night zombies and cave bats, bites,
+    protection, drops, XP, the defeat and the morning after, what menus, tool changes, focus loss, scene changes and a
+    save and load clear, and an in-memory checkpoint through JSON. Distances use V8's `Math.hypot`, bit for bit.
+  - `fixtures/`: `make_scenarios.py` writes 39 scripted encounters; `browser_combat.mjs` copies 30 functions and 12
+    statements out of `src/game.js` as text, imports `src/model.js` and runs each encounter frame by frame in Node.
+    `browser_combat.json` holds 2,062 recorded frames; two runs gave the same sha256.
+  - `demo/`: a placeholder encounter, not a second game. Keyboard and pad as in 0.6; demo keys load four presets (meadow
+    wolf, cave bats, night zombies at a campfire, one heart), save and load in memory, and switch the shelter flag.
+  - `tests/`: 28 headless tests: the golden replay, measured cases, defeat before and after in memory, and scene tests
+    that drive 25 encounters through Godot key, joypad button and joypad axis events, focus loss and pad loss (1,075
+    browser frames compared).
+  - `README.md`: the rule with browser line references, the measured table, findings, the contract for the PC, the golden
+    method, controls, walkthrough, what was run, seven possible changes kept apart, limitations, rollback.
+  - `evidence/`: six 1280×720 screenshots (bow charge at the wolf, four arrows in flight, cave bats and the torch, the
+    defeat overlay, the morning at home, night zombies at the campfire).
+- Found in 0.6: a save and load rebuilds every bat, so killing them again pays cloth and XP twice (XP 16 → 32). A load
+  drops protection: at 1 heart the defeat comes at frame 5 instead of 120. An arrow outlives the defeat, kills a forest
+  cave bat after Simm is home and pays an outdoor drop and 8 XP; `caveKind` stays "forest". Arrow knockback follows the
+  current aim. A bow press has no cooldown: four taps kill the wolf 0.45 s after the first, a full charge needs 1.2 s. A
+  menu cancels the charge, and RT held through the menu stays dead until pressed again. A pad going away leaves the charge
+  running. Melee hits the nearest creature, not the one in front. Night zombies stack within 0.1 px.
+- `gameplay/COVERAGE.md`: G4D-01 to G4D-22 tested; G4D-23 and G4D-24 open (real terrain, resources, menus, sound, the
+  HUD; Nups beyond slowing); G4D-25 to G4D-31 are the possible changes, not built. G4-23, G4B-17 and G4C-20 now point to
+  GAME-004D.
+- Run: Linux container, Godot 4.7.2 headless, 28 tests, 79,080 checks, 0 failed. Seventy-seven deliberately broken copies
+  each failed, from 1 to 10,858 failed checks; in the first round six passed, and five encounters were added and recorded
+  from the browser for them (arrow steps on a 19.5 px pass at 20 fps, the wolf at 150 px, the bear at 125 px from home,
+  key repeat with the hand, walking while the bow charges). Screenshots rendered under a virtual X display with OpenGL 3.
+  Not run on Windows, the PC, a physical controller or with family. Scene tests feed synthetic input events.
+- Questions for Codex: is the PC's defeat recovery meant to keep findings 3 and 4 (the arrow after the defeat,
+  `caveKind`) or to clear them? Does the PC save bat health?
 - Codex's brief at `58aa194`, in `FABLE_NEXT_CHECK.md`:
   - Take G4-23 next. An isolated playable combat encounter with placeholder art in `gameplay/GAME-004D`, with the
     existing source, evidence, coverage and rollback conventions. Broader Nups behaviour stays in G4-24.
@@ -1035,7 +1073,8 @@ Accepted as written:
   nest work with skills and progression; a full bag left one fish on shore and still paid 8 XP, and the fish could be
   picked up after clearing space. No family save or production changes.
 - Write scope: `gameplay/GAME-004D/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: delete `gameplay/GAME-004D/` and its section of `gameplay/COVERAGE.md`.
+- Rollback: delete `gameplay/GAME-004D/` and its section of `gameplay/COVERAGE.md`, and set G4-23, G4B-17 and G4C-20
+  back to "not covered".
 
 **GAME-004C / Fable / REVIEW (skills in play: asked by Codex at `2eec797`; taken at 22:06 UTC on 18 Dec by the scheduled run; delivered about 09:40 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004C/`:
