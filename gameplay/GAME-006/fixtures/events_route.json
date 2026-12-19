@@ -1,0 +1,2659 @@
+{
+ "generator": "gameplay/GAME-006/fixtures/events_route.cjs (driver: gameplay/GAME-006/fixtures/pad_driver.cjs)",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  1280,
+  720
+ ],
+ "prepared_state": {
+  "A": "none: a new game from the title screen",
+  "B": "the game's own save from the end of part A with the bag + {\"wood\":4,\"fiber\":2}; nothing else changed",
+  "C": "the game's own save from the end of part B; nothing changed"
+ },
+ "discovery_samples": [
+  {
+   "x": 992,
+   "y": 992,
+   "d": 1089.9,
+   "found": false,
+   "t": 1.2
+  },
+  {
+   "x": 992,
+   "y": 992,
+   "d": 1089.9,
+   "found": false,
+   "t": 1.3
+  },
+  {
+   "x": 1002,
+   "y": 984.9,
+   "d": 1079.5,
+   "found": false,
+   "t": 1.5
+  },
+  {
+   "x": 1010.5,
+   "y": 978.8,
+   "d": 1070.7,
+   "found": false,
+   "t": 1.6
+  },
+  {
+   "x": 1019.1,
+   "y": 972.7,
+   "d": 1061.9,
+   "found": false,
+   "t": 1.7
+  },
+  {
+   "x": 1027.6,
+   "y": 966.6,
+   "d": 1053.1,
+   "found": false,
+   "t": 1.8
+  },
+  {
+   "x": 1037.6,
+   "y": 959.4,
+   "d": 1042.9,
+   "found": false,
+   "t": 1.9
+  },
+  {
+   "x": 1046.1,
+   "y": 953.3,
+   "d": 1034.2,
+   "found": false,
+   "t": 2
+  },
+  {
+   "x": 1054.7,
+   "y": 947.2,
+   "d": 1025.5,
+   "found": false,
+   "t": 2.1
+  },
+  {
+   "x": 1064.6,
+   "y": 940.1,
+   "d": 1015.4,
+   "found": false,
+   "t": 2.2
+  },
+  {
+   "x": 1073.2,
+   "y": 934,
+   "d": 1006.8,
+   "found": false,
+   "t": 2.3
+  },
+  {
+   "x": 1081.7,
+   "y": 927.9,
+   "d": 998.3,
+   "found": false,
+   "t": 2.4
+  },
+  {
+   "x": 1091.7,
+   "y": 920.8,
+   "d": 988.3,
+   "found": false,
+   "t": 2.5
+  },
+  {
+   "x": 1100.2,
+   "y": 914.7,
+   "d": 979.9,
+   "found": false,
+   "t": 2.6
+  },
+  {
+   "x": 1108.8,
+   "y": 908.6,
+   "d": 971.4,
+   "found": false,
+   "t": 2.7
+  },
+  {
+   "x": 1117.3,
+   "y": 902.5,
+   "d": 963,
+   "found": false,
+   "t": 2.8
+  },
+  {
+   "x": 1127.3,
+   "y": 895.4,
+   "d": 953.3,
+   "found": false,
+   "t": 2.9
+  },
+  {
+   "x": 1135.8,
+   "y": 889.3,
+   "d": 945,
+   "found": false,
+   "t": 3
+  },
+  {
+   "x": 1144.4,
+   "y": 883.2,
+   "d": 936.7,
+   "found": false,
+   "t": 3.1
+  },
+  {
+   "x": 1154.3,
+   "y": 876,
+   "d": 927.1,
+   "found": false,
+   "t": 3.2
+  },
+  {
+   "x": 1162.9,
+   "y": 869.9,
+   "d": 919,
+   "found": false,
+   "t": 3.3
+  },
+  {
+   "x": 1171.4,
+   "y": 863.8,
+   "d": 910.8,
+   "found": false,
+   "t": 3.4
+  },
+  {
+   "x": 1180,
+   "y": 857.7,
+   "d": 902.8,
+   "found": false,
+   "t": 3.5
+  },
+  {
+   "x": 1186.2,
+   "y": 853.3,
+   "d": 897,
+   "found": false,
+   "t": 3.6
+  },
+  {
+   "x": 1190.7,
+   "y": 850.1,
+   "d": 892.8,
+   "found": false,
+   "t": 3.8
+  },
+  {
+   "x": 1194.5,
+   "y": 847.4,
+   "d": 889.2,
+   "found": false,
+   "t": 3.9
+  },
+  {
+   "x": 1198.3,
+   "y": 844.6,
+   "d": 885.6,
+   "found": false,
+   "t": 4
+  },
+  {
+   "x": 1202.2,
+   "y": 841.9,
+   "d": 882,
+   "found": false,
+   "t": 4.1
+  },
+  {
+   "x": 1206.7,
+   "y": 838.7,
+   "d": 877.9,
+   "found": false,
+   "t": 4.2
+  },
+  {
+   "x": 1209.2,
+   "y": 836.8,
+   "d": 875.5,
+   "found": false,
+   "t": 4.3
+  },
+  {
+   "x": 1209.2,
+   "y": 836.8,
+   "d": 875.5,
+   "found": false,
+   "t": 4.4
+  },
+  {
+   "x": 1216.2,
+   "y": 836.8,
+   "d": 868.6,
+   "found": false,
+   "t": 4.5
+  },
+  {
+   "x": 1228.5,
+   "y": 836.8,
+   "d": 856.4,
+   "found": false,
+   "t": 4.6
+  },
+  {
+   "x": 1239,
+   "y": 836.8,
+   "d": 845.9,
+   "found": false,
+   "t": 4.7
+  },
+  {
+   "x": 1249.5,
+   "y": 836.8,
+   "d": 835.5,
+   "found": false,
+   "t": 4.8
+  },
+  {
+   "x": 1260,
+   "y": 836.8,
+   "d": 825.1,
+   "found": false,
+   "t": 4.9
+  },
+  {
+   "x": 1270.5,
+   "y": 836.8,
+   "d": 814.6,
+   "found": false,
+   "t": 5
+  },
+  {
+   "x": 1282.7,
+   "y": 836.8,
+   "d": 802.5,
+   "found": false,
+   "t": 5.1
+  },
+  {
+   "x": 1293.2,
+   "y": 836.8,
+   "d": 792,
+   "found": false,
+   "t": 5.2
+  },
+  {
+   "x": 1303.7,
+   "y": 836.8,
+   "d": 781.6,
+   "found": false,
+   "t": 5.3
+  },
+  {
+   "x": 1314.2,
+   "y": 836.8,
+   "d": 771.2,
+   "found": false,
+   "t": 5.4
+  },
+  {
+   "x": 1324.7,
+   "y": 836.8,
+   "d": 760.8,
+   "found": false,
+   "t": 5.5
+  },
+  {
+   "x": 1337,
+   "y": 836.8,
+   "d": 748.6,
+   "found": false,
+   "t": 5.6
+  },
+  {
+   "x": 1347.5,
+   "y": 836.8,
+   "d": 738.2,
+   "found": false,
+   "t": 5.7
+  },
+  {
+   "x": 1358,
+   "y": 836.8,
+   "d": 727.8,
+   "found": false,
+   "t": 5.8
+  },
+  {
+   "x": 1370.2,
+   "y": 836.8,
+   "d": 715.6,
+   "found": false,
+   "t": 5.9
+  },
+  {
+   "x": 1380.7,
+   "y": 836.8,
+   "d": 705.2,
+   "found": false,
+   "t": 6
+  },
+  {
+   "x": 1391.2,
+   "y": 836.8,
+   "d": 694.8,
+   "found": false,
+   "t": 6.1
+  },
+  {
+   "x": 1403.4,
+   "y": 836.8,
+   "d": 682.7,
+   "found": false,
+   "t": 6.3
+  },
+  {
+   "x": 1413.9,
+   "y": 836.8,
+   "d": 672.3,
+   "found": false,
+   "t": 6.4
+  },
+  {
+   "x": 1424.4,
+   "y": 836.8,
+   "d": 661.9,
+   "found": false,
+   "t": 6.5
+  },
+  {
+   "x": 1436.7,
+   "y": 836.8,
+   "d": 649.8,
+   "found": false,
+   "t": 6.6
+  },
+  {
+   "x": 1447.1,
+   "y": 836.8,
+   "d": 639.4,
+   "found": false,
+   "t": 6.7
+  },
+  {
+   "x": 1457.6,
+   "y": 836.8,
+   "d": 629,
+   "found": false,
+   "t": 6.8
+  },
+  {
+   "x": 1468.1,
+   "y": 836.8,
+   "d": 618.7,
+   "found": false,
+   "t": 6.9
+  },
+  {
+   "x": 1478.6,
+   "y": 836.8,
+   "d": 608.3,
+   "found": false,
+   "t": 7
+  },
+  {
+   "x": 1490.8,
+   "y": 836.8,
+   "d": 596.2,
+   "found": false,
+   "t": 7.1
+  },
+  {
+   "x": 1499.3,
+   "y": 836.8,
+   "d": 587.8,
+   "found": false,
+   "t": 7.2
+  },
+  {
+   "x": 1504,
+   "y": 836.8,
+   "d": 583.2,
+   "found": false,
+   "t": 7.3
+  },
+  {
+   "x": 1508.6,
+   "y": 836.8,
+   "d": 578.6,
+   "found": false,
+   "t": 7.4
+  },
+  {
+   "x": 1514.1,
+   "y": 836.8,
+   "d": 573.2,
+   "found": false,
+   "t": 7.5
+  },
+  {
+   "x": 1518.7,
+   "y": 836.8,
+   "d": 568.7,
+   "found": false,
+   "t": 7.6
+  },
+  {
+   "x": 1523.2,
+   "y": 836.8,
+   "d": 564.2,
+   "found": false,
+   "t": 7.7
+  },
+  {
+   "x": 1527.5,
+   "y": 835.9,
+   "d": 560.1,
+   "found": false,
+   "t": 7.8
+  },
+  {
+   "x": 1527.5,
+   "y": 835.9,
+   "d": 560.1,
+   "found": false,
+   "t": 7.9
+  },
+  {
+   "x": 1533.3,
+   "y": 839.8,
+   "d": 553.8,
+   "found": false,
+   "t": 8
+  },
+  {
+   "x": 1538.7,
+   "y": 843.6,
+   "d": 547.8,
+   "found": false,
+   "t": 8.1
+  },
+  {
+   "x": 1542.6,
+   "y": 846.3,
+   "d": 543.5,
+   "found": false,
+   "t": 8.2
+  },
+  {
+   "x": 1546.5,
+   "y": 849,
+   "d": 539.3,
+   "found": false,
+   "t": 8.3
+  },
+  {
+   "x": 1550.4,
+   "y": 851.7,
+   "d": 535.1,
+   "found": false,
+   "t": 8.4
+  },
+  {
+   "x": 1554.9,
+   "y": 854.9,
+   "d": 530.2,
+   "found": false,
+   "t": 8.5
+  },
+  {
+   "x": 1558.8,
+   "y": 857.6,
+   "d": 526,
+   "found": false,
+   "t": 8.6
+  },
+  {
+   "x": 1561.4,
+   "y": 859.4,
+   "d": 523.2,
+   "found": false,
+   "t": 8.7
+  },
+  {
+   "x": 1561.4,
+   "y": 859.4,
+   "d": 523.2,
+   "found": false,
+   "t": 8.9
+  },
+  {
+   "x": 1566.5,
+   "y": 861.2,
+   "d": 517.8,
+   "found": false,
+   "t": 9
+  },
+  {
+   "x": 1566.5,
+   "y": 863.3,
+   "d": 517.6,
+   "found": false,
+   "t": 9.1
+  },
+  {
+   "x": 1575.1,
+   "y": 865.7,
+   "d": 508.8,
+   "found": false,
+   "t": 9.2
+  },
+  {
+   "x": 1585.4,
+   "y": 867.8,
+   "d": 498.3,
+   "found": false,
+   "t": 9.3
+  },
+  {
+   "x": 1597.4,
+   "y": 870.3,
+   "d": 486.1,
+   "found": false,
+   "t": 9.4
+  },
+  {
+   "x": 1607.7,
+   "y": 872.3,
+   "d": 475.6,
+   "found": false,
+   "t": 9.5
+  },
+  {
+   "x": 1618,
+   "y": 874.4,
+   "d": 465.1,
+   "found": false,
+   "t": 9.6
+  },
+  {
+   "x": 1630,
+   "y": 876.9,
+   "d": 452.9,
+   "found": false,
+   "t": 9.7
+  },
+  {
+   "x": 1640.2,
+   "y": 878.9,
+   "d": 442.5,
+   "found": false,
+   "t": 9.8
+  },
+  {
+   "x": 1652.3,
+   "y": 881.4,
+   "d": 430.3,
+   "found": false,
+   "t": 9.9
+  },
+  {
+   "x": 1662.5,
+   "y": 883.5,
+   "d": 419.8,
+   "found": false,
+   "t": 10
+  },
+  {
+   "x": 1672.8,
+   "y": 885.5,
+   "d": 409.4,
+   "found": false,
+   "t": 10.1
+  },
+  {
+   "x": 1684.8,
+   "y": 888,
+   "d": 397.2,
+   "found": false,
+   "t": 10.2
+  },
+  {
+   "x": 1695.1,
+   "y": 890.1,
+   "d": 386.7,
+   "found": false,
+   "t": 10.3
+  },
+  {
+   "x": 1705.4,
+   "y": 892.1,
+   "d": 376.3,
+   "found": false,
+   "t": 10.4
+  },
+  {
+   "x": 1715.7,
+   "y": 894.2,
+   "d": 365.8,
+   "found": false,
+   "t": 10.5
+  },
+  {
+   "x": 1727.7,
+   "y": 896.7,
+   "d": 353.7,
+   "found": false,
+   "t": 10.7
+  },
+  {
+   "x": 1738,
+   "y": 898.7,
+   "d": 343.2,
+   "found": false,
+   "t": 10.8
+  },
+  {
+   "x": 1748.3,
+   "y": 900.8,
+   "d": 332.8,
+   "found": false,
+   "t": 10.9
+  },
+  {
+   "x": 1758.6,
+   "y": 902.9,
+   "d": 322.4,
+   "found": false,
+   "t": 11
+  },
+  {
+   "x": 1770.6,
+   "y": 905.3,
+   "d": 310.2,
+   "found": false,
+   "t": 11.1
+  },
+  {
+   "x": 1780.9,
+   "y": 907.4,
+   "d": 299.8,
+   "found": false,
+   "t": 11.2
+  },
+  {
+   "x": 1792.9,
+   "y": 909.9,
+   "d": 287.7,
+   "found": false,
+   "t": 11.3
+  },
+  {
+   "x": 1803.2,
+   "y": 911.9,
+   "d": 277.3,
+   "found": false,
+   "t": 11.4
+  },
+  {
+   "x": 1813.5,
+   "y": 914,
+   "d": 266.9,
+   "found": false,
+   "t": 11.5
+  },
+  {
+   "x": 1823.8,
+   "y": 916.1,
+   "d": 256.5,
+   "found": false,
+   "t": 11.6
+  },
+  {
+   "x": 1834.1,
+   "y": 918.2,
+   "d": 246.1,
+   "found": false,
+   "t": 11.7
+  },
+  {
+   "x": 1846.1,
+   "y": 920.6,
+   "d": 234.1,
+   "found": false,
+   "t": 11.8
+  },
+  {
+   "x": 1856.4,
+   "y": 922.7,
+   "d": 223.7,
+   "found": false,
+   "t": 11.9
+  },
+  {
+   "x": 1866.6,
+   "y": 924.8,
+   "d": 213.4,
+   "found": false,
+   "t": 12
+  },
+  {
+   "x": 1878.7,
+   "y": 927.2,
+   "d": 201.3,
+   "found": false,
+   "t": 12.1
+  },
+  {
+   "x": 1888.9,
+   "y": 929.3,
+   "d": 191.1,
+   "found": false,
+   "t": 12.2
+  },
+  {
+   "x": 1899.2,
+   "y": 931.4,
+   "d": 180.8,
+   "found": false,
+   "t": 12.3
+  },
+  {
+   "x": 1909.5,
+   "y": 933.5,
+   "d": 170.6,
+   "found": false,
+   "t": 12.4
+  },
+  {
+   "x": 1921.5,
+   "y": 935.9,
+   "d": 158.7,
+   "found": false,
+   "t": 12.5
+  },
+  {
+   "x": 1931.8,
+   "y": 938,
+   "d": 148.5,
+   "found": false,
+   "t": 12.6
+  },
+  {
+   "x": 1942.1,
+   "y": 940.1,
+   "d": 138.4,
+   "found": false,
+   "t": 12.7
+  },
+  {
+   "x": 1954.1,
+   "y": 942.5,
+   "d": 126.7,
+   "found": false,
+   "t": 12.9
+  },
+  {
+   "x": 1964.4,
+   "y": 944.6,
+   "d": 116.8,
+   "found": false,
+   "t": 13
+  },
+  {
+   "x": 1974.7,
+   "y": 946.7,
+   "d": 106.9,
+   "found": false,
+   "t": 13.1
+  },
+  {
+   "x": 1986.7,
+   "y": 949.1,
+   "d": 95.7,
+   "found": true,
+   "t": 13.2
+  },
+  {
+   "x": 1997,
+   "y": 951.2,
+   "d": 86.2,
+   "found": true,
+   "t": 13.3
+  },
+  {
+   "x": 2007.3,
+   "y": 953.3,
+   "d": 77,
+   "found": true,
+   "t": 13.4
+  },
+  {
+   "x": 2017.6,
+   "y": 955.4,
+   "d": 68.2,
+   "found": true,
+   "t": 13.5
+  },
+  {
+   "x": 2029.6,
+   "y": 957.8,
+   "d": 58.6,
+   "found": true,
+   "t": 13.6
+  },
+  {
+   "x": 2039.9,
+   "y": 959.9,
+   "d": 51.2,
+   "found": true,
+   "t": 13.7
+  },
+  {
+   "x": 2047.3,
+   "y": 960.9,
+   "d": 46.4,
+   "found": true,
+   "t": 13.8
+  },
+  {
+   "x": 2051.9,
+   "y": 960.9,
+   "d": 43.3,
+   "found": true,
+   "t": 13.9
+  },
+  {
+   "x": 2057.3,
+   "y": 960.9,
+   "d": 40,
+   "found": true,
+   "t": 14
+  },
+  {
+   "x": 2061.7,
+   "y": 960.9,
+   "d": 37.6,
+   "found": true,
+   "t": 14.1
+  },
+  {
+   "x": 2066.1,
+   "y": 961.3,
+   "d": 36,
+   "found": true,
+   "t": 14.2
+  },
+  {
+   "x": 2067.5,
+   "y": 961.9,
+   "d": 36.2,
+   "found": true,
+   "t": 14.3
+  }
+ ],
+ "cases": [
+  {
+   "part": "A",
+   "label": "title screen, A: a new game at camp",
+   "x": 992,
+   "y": 992,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {},
+   "xp": 0,
+   "world_age": 1.3
+  },
+  {
+   "part": "A",
+   "label": "walked from camp to the hidden cave mouth; caveDiscovered sampled every 100 ms",
+   "x": 2068,
+   "y": 962,
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {},
+   "xp": 0,
+   "world_age": 14.7,
+   "walk": {
+    "ok": true,
+    "waypoints": 4,
+    "route_px": 1161,
+    "plans": 1,
+    "left_px": 14
+   },
+   "discovery": {
+    "last_not_found": {
+     "x": 1974.7,
+     "y": 946.7,
+     "d": 106.9,
+     "found": false,
+     "t": 13.1
+    },
+    "first_found": {
+     "x": 1986.7,
+     "y": 949.1,
+     "d": 95.7,
+     "found": true,
+     "t": 13.2
+    },
+    "toast": "Leidsid peidetud koopa!",
+    "min_distance_before": 106.9
+   }
+  },
+  {
+   "part": "B",
+   "label": "PREPARED: the part A save with 4 wood and 2 fibre added; A continues",
+   "x": 2068,
+   "y": 962,
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {
+    "wood": 4,
+    "fiber": 2
+   },
+   "xp": 0,
+   "world_age": 15.9
+  },
+  {
+   "part": "B",
+   "label": "walked to the workbench",
+   "x": 1034,
+   "y": 956,
+   "toast": null,
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {
+    "wood": 4,
+    "fiber": 2
+   },
+   "xp": 0,
+   "world_age": 28.2,
+   "walk": {
+    "ok": true,
+    "waypoints": 3,
+    "route_px": 1091,
+    "plans": 1,
+    "left_px": 9
+   }
+  },
+  {
+   "part": "B",
+   "label": "A opens the workbench, the rod row, A crafts it",
+   "x": 1034,
+   "y": 956,
+   "toast": "\u00d5ng valmis!",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "menu": "craft",
+   "tool": "hand",
+   "inventory": {},
+   "xp": 8,
+   "world_age": 28.2
+  },
+  {
+   "part": "B",
+   "label": "B closes the menu, RB until the rod is in hand",
+   "x": 1034,
+   "y": 956,
+   "toast": null,
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {},
+   "xp": 8,
+   "world_age": 29.5
+  },
+  {
+   "part": "B",
+   "label": "walked to a quiet spot on the camp lake's shore: the prompt",
+   "x": 465,
+   "y": 880,
+   "toast": null,
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {},
+   "xp": 8,
+   "world_age": 36.1,
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 559,
+    "plans": 1,
+    "left_px": 6
+   },
+   "spot": {
+    "x": 464,
+    "y": 880,
+    "ring": 20,
+    "height": 0
+   },
+   "hostiles": []
+  },
+  {
+   "part": "B",
+   "label": "X: the cast",
+   "x": 465,
+   "y": 880,
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {},
+   "xp": 8,
+   "world_age": 36.7
+  },
+  {
+   "part": "B",
+   "label": "3.5 s keeping still",
+   "x": 465,
+   "y": 880,
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "xp": 16,
+   "world_age": 40.6
+  },
+  {
+   "part": "B",
+   "label": "X: a new cast",
+   "x": 465,
+   "y": 880,
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "xp": 16,
+   "world_age": 41.1
+  },
+  {
+   "part": "B",
+   "label": "X again",
+   "x": 465,
+   "y": 880,
+   "toast": "\u00d5ng on kokku pandud.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "xp": 16,
+   "world_age": 41.6
+  },
+  {
+   "part": "B",
+   "label": "X: a cast, then the stick south for 0.4 s",
+   "x": 465,
+   "y": 924,
+   "toast": "Liikusid eemale \u2014 p\u00fc\u00fck katkes.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "xp": 16,
+   "world_age": 42.6
+  },
+  {
+   "part": "B",
+   "label": "back on the shore, X, then RB to the next tool",
+   "x": 465,
+   "y": 881,
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {
+    "fish": 1
+   },
+   "xp": 16,
+   "world_age": 44.4
+  },
+  {
+   "part": "B",
+   "label": "3.5 s keeping still with the hand in use",
+   "x": 465,
+   "y": 881,
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 48.1
+  },
+  {
+   "part": "B",
+   "label": "RB back to the rod; X, then Menu",
+   "x": 465,
+   "y": 881,
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": "pause",
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 49
+  },
+  {
+   "part": "B",
+   "label": "B closes the menu, then 3.5 s keeping still",
+   "x": 465,
+   "y": 881,
+   "toast": null,
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 53.2
+  },
+  {
+   "part": "B",
+   "label": "walked back to camp, away from water: X",
+   "x": 979,
+   "y": 986,
+   "toast": "Kalap\u00fc\u00fcgiks mine veekogu kaldale.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 59.9,
+   "walk": {
+    "ok": true,
+    "waypoints": 2,
+    "route_px": 536,
+    "plans": 1,
+    "left_px": 14
+   }
+  },
+  {
+   "part": "C",
+   "label": "the part B save, nothing changed; A continues (the tool is the hand again: it is not saved)",
+   "x": 979,
+   "y": 986,
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "menu": null,
+   "tool": "hand",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 61.1
+  },
+  {
+   "part": "C",
+   "label": "walked to the east shore at (720, 608): the prompt",
+   "x": 722,
+   "y": 610,
+   "toast": null,
+   "prompt": "A / E \u00b7 Raiu puud",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 67.1,
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 445,
+    "plans": 1,
+    "left_px": 7
+   },
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ],
+   "resources_within_45": [
+    {
+     "type": "wood",
+     "x": 727.265955939889,
+     "y": 608.2935526371002,
+     "d": 6
+    }
+   ]
+  },
+  {
+   "part": "C",
+   "label": "X: the cast",
+   "x": 722,
+   "y": 610,
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 67.7,
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ]
+  },
+  {
+   "part": "C",
+   "label": "1.5 s keeping still",
+   "x": 722,
+   "y": 610,
+   "toast": null,
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "xp": 24,
+   "world_age": 69.5,
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ]
+  },
+  {
+   "part": "C",
+   "label": "1.5 s more",
+   "x": 722,
+   "y": 610,
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "A / E \u00b7 Raiu puud",
+   "menu": null,
+   "tool": "rod",
+   "inventory": {
+    "fish": 3
+   },
+   "xp": 32,
+   "world_age": 71.3,
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ]
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},get aim(){return {x:aim.x,y:aim.y}},get targetLock(){return targetLock?{kind:targetLock.kind,x:targetLock.x,y:targetLock.y}:null},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: a new game at camp",
+   "at_s": 1.2,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 1.3,
+   "world_age": 1.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "walked from camp to the hidden cave mouth; caveDiscovered sampled every 100 ms",
+   "at_s": 14.7,
+   "x": 2068,
+   "y": 962,
+   "day": 1,
+   "time": 14.7,
+   "world_age": 14.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     397
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "walk": {
+    "ok": true,
+    "waypoints": 4,
+    "route_px": 1161,
+    "plans": 1,
+    "left_px": 14
+   },
+   "discovery": {
+    "last_not_found": {
+     "x": 1974.7,
+     "y": 946.7,
+     "d": 106.9,
+     "found": false,
+     "t": 13.1
+    },
+    "first_found": {
+     "x": 1986.7,
+     "y": 949.1,
+     "d": 95.7,
+     "found": true,
+     "t": 13.2
+    },
+    "toast": "Leidsid peidetud koopa!",
+    "min_distance_before": 106.9
+   },
+   "step": "A"
+  },
+  {
+   "label": "PREPARED: the part A save with 4 wood and 2 fibre added; A continues",
+   "at_s": 1.2,
+   "x": 2068,
+   "y": 962,
+   "day": 1,
+   "time": 15.9,
+   "world_age": 15.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 4,
+    "fiber": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     397
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "walked to the workbench",
+   "at_s": 13.5,
+   "x": 1034,
+   "y": 956,
+   "day": 1,
+   "time": 28.2,
+   "world_age": 28.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "wood": 4,
+    "fiber": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     366
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     255
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "walk": {
+    "ok": true,
+    "waypoints": 3,
+    "route_px": 1091,
+    "plans": 1,
+    "left_px": 9
+   },
+   "step": "B"
+  },
+  {
+   "label": "A opens the workbench, the rod row, A crafts it",
+   "at_s": 15.1,
+   "x": 1034,
+   "y": 956,
+   "day": 1,
+   "time": 28.2,
+   "world_age": 28.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 8,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     366
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     255
+    ]
+   ],
+   "menu": "craft",
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng valmis!",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "B closes the menu, RB until the rod is in hand",
+   "at_s": 16.4,
+   "x": 1034,
+   "y": 956,
+   "day": 1,
+   "time": 29.5,
+   "world_age": 29.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 8,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     366
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     255
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "walked to a quiet spot on the camp lake's shore: the prompt",
+   "at_s": 23,
+   "x": 465,
+   "y": 880,
+   "day": 1,
+   "time": 36.1,
+   "world_age": 36.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 8,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 559,
+    "plans": 1,
+    "left_px": 6
+   },
+   "spot": {
+    "x": 464,
+    "y": 880,
+    "ring": 20,
+    "height": 0
+   },
+   "hostiles": [],
+   "step": "B"
+  },
+  {
+   "label": "X: the cast",
+   "at_s": 23.6,
+   "x": 465,
+   "y": 880,
+   "day": 1,
+   "time": 36.7,
+   "world_age": 36.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 8,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "3.5 s keeping still",
+   "at_s": 27.5,
+   "x": 465,
+   "y": 880,
+   "day": 1,
+   "time": 40.6,
+   "world_age": 40.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 16,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "X: a new cast",
+   "at_s": 28,
+   "x": 465,
+   "y": 880,
+   "day": 1,
+   "time": 41.1,
+   "world_age": 41.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 16,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "X again",
+   "at_s": 28.5,
+   "x": 465,
+   "y": 880,
+   "day": 1,
+   "time": 41.6,
+   "world_age": 41.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 16,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng on kokku pandud.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "X: a cast, then the stick south for 0.4 s",
+   "at_s": 29.5,
+   "x": 465,
+   "y": 924,
+   "day": 1,
+   "time": 42.6,
+   "world_age": 42.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 16,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 1
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     375
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Liikusid eemale \u2014 p\u00fc\u00fck katkes.",
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "back on the shore, X, then RB to the next tool",
+   "at_s": 31.3,
+   "x": 465,
+   "y": 881,
+   "day": 1,
+   "time": 44.4,
+   "world_age": 44.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 16,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "fish": 1
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "3.5 s keeping still with the hand in use",
+   "at_s": 35,
+   "x": 465,
+   "y": 881,
+   "day": 1,
+   "time": 48.1,
+   "world_age": 48.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "rod",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "RB back to the rod; X, then Menu",
+   "at_s": 36.6,
+   "x": 465,
+   "y": 881,
+   "day": 1,
+   "time": 49,
+   "world_age": 49,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": "pause",
+   "focused": "J\u00e4tka seiklust",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "B closes the menu, then 3.5 s keeping still",
+   "at_s": 40.8,
+   "x": 465,
+   "y": 881,
+   "day": 1,
+   "time": 53.2,
+   "world_age": 53.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     351
+    ]
+   ],
+   "menu": null,
+   "focused": "J\u00e4tka seiklust",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "RT / t\u00fchik \u00b7 P\u00fc\u00fca kala",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "walked back to camp, away from water: X",
+   "at_s": 47.4,
+   "x": 979,
+   "y": 986,
+   "day": 1,
+   "time": 59.9,
+   "world_age": 59.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     352
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     303
+    ]
+   ],
+   "menu": null,
+   "focused": "J\u00e4tka seiklust",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Kalap\u00fc\u00fcgiks mine veekogu kaldale.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "walk": {
+    "ok": true,
+    "waypoints": 2,
+    "route_px": 536,
+    "plans": 1,
+    "left_px": 14
+   },
+   "step": "B"
+  },
+  {
+   "label": "the part B save, nothing changed; A continues (the tool is the hand again: it is not saved)",
+   "at_s": 1.2,
+   "x": 979,
+   "y": 986,
+   "day": 1,
+   "time": 61.1,
+   "world_age": 61.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     352
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     303
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "C"
+  },
+  {
+   "label": "walked to the east shore at (720, 608): the prompt",
+   "at_s": 7.3,
+   "x": 722,
+   "y": 610,
+   "day": 1,
+   "time": 67.1,
+   "world_age": 67.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 3,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     727,
+     618,
+     9
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Raiu puud",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2661 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "walk": {
+    "ok": true,
+    "waypoints": 1,
+    "route_px": 445,
+    "plans": 1,
+    "left_px": 7
+   },
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ],
+   "resources_within_45": [
+    {
+     "type": "wood",
+     "x": 727.265955939889,
+     "y": 608.2935526371002,
+     "d": 6
+    }
+   ],
+   "step": "C"
+  },
+  {
+   "label": "X: the cast",
+   "at_s": 7.8,
+   "x": 722,
+   "y": 610,
+   "day": 1,
+   "time": 67.7,
+   "world_age": 67.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 3,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     727,
+     618,
+     9
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "\u00d5ng vees\u2026 oota natuke ja hoia paigal.",
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2661 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "hostiles": [
+    {
+     "type": "wolf",
+     "home": [
+      768,
+      704
+     ],
+     "at": [
+      727,
+      618
+     ],
+     "d": 9
+    }
+   ],
+   "step": "C"
+  },
+  {
+   "label": "1.5 s keeping still",
+   "at_s": 9.6,
+   "x": 722,
+   "y": 610,
+   "day": 1,
+   "time": 69.5,
+   "world_age": 69.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 2,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 2
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     727,
+     618,
+     9
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "\u00d5ng vees\u2026 kala n\u00e4kkab varsti",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2661 \u2661 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "C"
+  },
+  {
+   "label": "1.5 s more",
+   "at_s": 11.4,
+   "x": 722,
+   "y": 610,
+   "day": 1,
+   "time": 71.3,
+   "world_age": 71.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 1,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 32,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe",
+    "rod"
+   ],
+   "tool": "rod",
+   "inventory": {
+    "fish": 3
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     727,
+     618,
+     9
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada.",
+   "prompt": "A / E \u00b7 Raiu puud",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2661 \u2661 \u2661 \u2661",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "C"
+  }
+ ]
+}

@@ -8,9 +8,10 @@ extends Node2D
 ## copied unchanged). Browser 0.6 input: WASD or arrows move, Space swings, E talks or picks
 ## up, Enter or Space press the focused menu button, Esc closes. Pad: left stick moves, X or
 ## RT swings, A talks, picks up and presses the menu button, RT held moves the whale marker,
-## B closes. Demo only: F1 to F4 and F7 presets, F6 and F8 the opt-in presets, F10
-## switches the family placeholders on the running world, F5 save to memory, F9
-## load from memory.
+## B closes. With the rod (key 6, or LB / RB): Space, X or RT casts, the same again
+## puts it away. Demo only: F1 to F4, F7, F11, F12, G and H presets, F6 and F8 the
+## opt-in presets, F10 switches the family placeholders on the running world, P
+## places a boat, F5 save to memory, F9 load from memory.
 
 const Rules := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
@@ -35,8 +36,8 @@ const PAD_BUTTONS := {
 const TRIGGER_BUTTONS := {JOY_AXIS_TRIGGER_LEFT: 6, JOY_AXIS_TRIGGER_RIGHT: 7}
 const STICK_AXES := {JOY_AXIS_LEFT_X: 0, JOY_AXIS_LEFT_Y: 1, JOY_AXIS_RIGHT_X: 2, JOY_AXIS_RIGHT_Y: 3}
 const TRIGGER_DOWN := 0.25
-const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_P]
-const PRESET_KEYS := ["F1", "F2", "F3", "F4", "F6", "F7", "F8", "F11", "F12"]
+const DEMO_KEYS := [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_P, KEY_G, KEY_H]
+const PRESET_KEYS := ["F1", "F2", "F3", "F4", "F6", "F7", "F8", "F11", "F12", "G", "H"]
 const OPT_IN_PRESETS := [4, 6]
 
 const COLOR_GRASS := Color("4f7a3a")
@@ -182,6 +183,10 @@ func _demo_key(code: int) -> void:
 		load_preset(7)
 	elif code == KEY_F12:
 		load_preset(8)
+	elif code == KEY_G:
+		load_preset(9)
+	elif code == KEY_H:
+		load_preset(10)
 	elif code == KEY_P:
 		var p: Dictionary = w.state.player
 		_note("demo: P places a boat on tile (%d, %d)" % [floori(p.x / 32) + 1, floori(p.y / 32)])
@@ -258,11 +263,18 @@ func _draw() -> void:
 	var rows := _sea_rows()
 	for ty in rows.size():
 		draw_rect(Rect2(Vector2(rows[ty] * 32, ty * 32) + off, Vector2((192 - rows[ty]) * 32, 32)), COLOR_SEA)
-	for spot in [[Region.CAVE, "KOOBAS (cave mouth)", 58.0], [Region.VOLCANO, "VULKAAN (volcano)", 60.0]]:
+	_draw_inland_water(off, size_px, rows)
+	# game.js:720 draws the cave mouth always and its KOOBAS label (and the map
+	# marker, :594) only once caveDiscovered is set.
+	var found: bool = st.get("caveDiscovered", false)
+	for spot in [[Region.CAVE, "KOOBAS (cave mouth)" if found else "cave mouth, not found: no label", 58.0], [Region.VOLCANO, "VULKAAN (volcano)", 60.0]]:
 		var mc: Vector2 = Vector2(spot[0].x, spot[0].y) + off
 		draw_circle(mc, 14, Color("3a2f2a"))
 		draw_arc(mc, spot[2], 0, TAU, 40, Color(1, 1, 1, 0.15), 1.0)
-		draw_string(font, mc + Vector2(-40, -20), spot[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
+		draw_string(font, mc + Vector2(-40, -20), spot[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT if spot[0] != Region.CAVE or found else COLOR_DIM)
+	if not found:
+		draw_arc(Vector2(Region.CAVE.x, Region.CAVE.y) + off, 160, 0, TAU, 64, Color("8fd0ff", 0.35), 1.0)
+		draw_string(font, Vector2(Region.CAVE.x - 60, Region.CAVE.y + 176) + off, "found within 160 px (game.js:506)", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_DIM)
 	for r in w.get("resources", []):
 		if r.get("inCave", false):
 			continue
@@ -359,6 +371,19 @@ func _sea_rows() -> Array:
 	return _rows
 
 
+## The camp lake, the second lake and the desert pond: inWater tiles west of
+## the sea edge, only on the 0.6 terrain and only those in view.
+func _draw_inland_water(off: Vector2, size_px: Vector2, rows: Array) -> void:
+	if not (w.terrain is RealTerrain):
+		return
+	var x0 := maxi(0, floori(-off.x / 32))
+	var y0 := maxi(0, floori(-off.y / 32))
+	for ty in range(y0, mini(144, y0 + int(size_px.y / 32) + 2)):
+		for tx in range(x0, mini(rows[ty], x0 + int(size_px.x / 32) + 2)):
+			if w.terrain.water((tx + 0.5) * 32, (ty + 0.5) * 32):
+				draw_rect(Rect2(Vector2(tx * 32, ty * 32) + off, Vector2(32, 32)), COLOR_SEA)
+
+
 ## The cave hall (model.js:243-244) with the arch of light at the exit.
 func _draw_cave(off: Vector2, font: Font) -> void:
 	draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color("15110f"))
@@ -381,6 +406,13 @@ func _draw_simm(off: Vector2) -> void:
 		body = Color("fff3dd")
 	draw_circle(c, 11, body)
 	draw_line(c, c + Vector2(w.aim.x, w.aim.y) * 30, Color("ffffff"), 2.0)
+	if w.fishing != null:
+		# game.js:862: a line from above Simm to the float, and the float.
+		var f := Vector2(w.fishing.x, w.fishing.y) + off
+		draw_line(c + Vector2(0, -17), f, Color("f4dfa0"), 1.0)
+		draw_circle(f, 3, Color("f7bb77"))
+		draw_arc(Vector2(w.fishing.origin.x, w.fishing.origin.y) + off, Region.FISH_MOVE, 0, TAU, 24, Color(1, 1, 1, 0.25), 1.0)
+		draw_string(ThemeDB.fallback_font, f + Vector2(-24, 22), "%.1f s of 3" % w.fishing.time, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR_TEXT)
 	var t := Region.get_target(w) if not w.paused else {}
 	if not t.is_empty():
 		draw_string(ThemeDB.fallback_font, c + Vector2(-40, 30), "A: %s" % t.get("label", t.kind), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_TEXT)
@@ -400,7 +432,7 @@ func _draw_hud(size_px: Vector2, font: Font) -> void:
 	draw_string(font, Vector2(12, 60), "Objective: %s" % s.objective, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_TEXT)
 	draw_string(font, Vector2(12, 80), "Tracker: %s \u00b7 %s" % [s.tracked.title, s.tracked.text], HORIZONTAL_ALIGNMENT_LEFT, size_px.x - 24, 13, COLOR_TEXT)
 	var bag := []
-	for k in ["bone", "ironOre", "frostShard", "wood", "pearl", "crystal", "trollMoss"]:
+	for k in ["bone", "ironOre", "frostShard", "wood", "pearl", "crystal", "trollMoss", "fish"]:
 		if st.inventory.get(k, 0) > 0:
 			bag.append("%s %d" % [k, st.inventory[k]])
 	var pad = pad_state()
@@ -417,6 +449,13 @@ func _draw_hud(size_px: Vector2, font: Font) -> void:
 		draw_string(font, Vector2(12, size_px.y - 66 + i * 20), DemoText.HELP[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, COLOR_DIM)
 	for i in log_lines.size():
 		draw_string(font, Vector2(size_px.x - 330, 116 + i * 17), str(log_lines[i]).left(48), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, COLOR_DIM)
+	if Rules.tool_id(w) == "rod" or w.fishing != null:
+		# DEMO: the HUD line (Region.hud_prompt) only while the rod is in hand, so
+		# the earlier presets look as before.
+		var line := Region.hud_prompt(w)
+		if line != "":
+			draw_rect(Rect2(size_px.x / 2 - 220, size_px.y - 160, 440, 26), Color(0, 0, 0, 0.6))
+			draw_string(font, Vector2(size_px.x / 2 - 210, size_px.y - 142), line, HORIZONTAL_ALIGNMENT_LEFT, 420, 14, COLOR_TEXT)
 	if toast_left > 0 and toast != "":
 		draw_rect(Rect2(size_px.x / 2 - 330, 104, 660, 46), Color(0, 0, 0, 0.6))
 		draw_string(font, Vector2(size_px.x / 2 - 318, 124), toast, HORIZONTAL_ALIGNMENT_LEFT, 640, 15, COLOR_TEXT)

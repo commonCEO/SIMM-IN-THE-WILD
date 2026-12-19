@@ -9,8 +9,11 @@
 ## boat. The second slice adds travel: placing the rowing boat, boarding it,
 ## going ashore, entering and leaving the cave and the volcano, and the choice
 ## of what A does, through GAME-004B's target_policy.gd (a verbatim copy next
-## to this file). Each function copies one browser function; the line it copies
-## is named above it. Numbers and the order of checks follow 0.6.
+## to this file). The third slice adds fishing (casting at a shore, the wait,
+## moving away, putting the rod away, the catch) and the HUD line that goes
+## with it; the cave discovery itself is in combat_rules.gd. Each function
+## copies one browser function; the line it copies is named above it. Numbers
+## and the order of checks follow 0.6.
 ##
 ## Two opt-in switches are not 0.6, and both are off by default: the family
 ## placeholders (apply_family_placeholders) and a full-bag whale pearl kept in
@@ -142,6 +145,17 @@ const MSG_BUILD_TREE := "Eemalda esmalt puu, k\u00e4nd v\u00f5i kivi."          
 const MSG_BUILD_TAKEN := "See ruut on juba h\u00f5ivatud."                                  # game.js:445
 const MSG_BUILD_MISSING := "Puudu: "                                                        # game.js:448
 const MSG_PLACED := " paigaldatud. Vali j\u00e4rgmine ruut."                               # game.js:454
+
+## Fishing (third slice).
+const SHORE_RADII := [20, 30, 40, 50, 60, 70]   # game.js:421: radius 20 to 75 in steps of 10
+const FISH_WAIT := 3.0                          # game.js:511
+const FISH_MOVE := 12.0                         # game.js:511, strictly more ends the cast
+const FISH_XP := 8                              # game.js:511
+const MSG_ROD_AWAY := "\u00d5ng on kokku pandud."                              # game.js:422
+const MSG_NO_SHORE := "Kalap\u00fc\u00fcgiks mine veekogu kaldale."            # game.js:422
+const MSG_CAST := "\u00d5ng vees\u2026 oota natuke ja hoia paigal."            # game.js:422
+const MSG_MOVED := "Liikusid eemale \u2014 p\u00fc\u00fck katkes."              # game.js:511
+const MSG_CATCH := "Kala k\u00e4es! L\u00f5kkel saad selle k\u00fcpsetada."    # game.js:511
 
 ## Not 0.6. Opt-in placeholders for the family notes on Codex's branch
 ## (docs/MATTIAS-NEW-IDEAS.md and docs/MATTIAS-BOSS-CONCEPTS.md). Positions,
@@ -869,6 +883,102 @@ static func claim_rainbow(st: Dictionary) -> bool:
 	return true
 
 
+# ------------------------------------------------------------------ fishing
+
+## game.js:421. The first water point on rings of 20 to 70 px around Simm,
+## 16 directions each, east first and then clockwise on screen. None in a cave
+## or a room. Water is inWater (game.js:50), so the sea, both lakes and the
+## desert pond count, and so does the sea under the boat.
+static func shore_point(w: Dictionary):
+	var st: Dictionary = w.state
+	if st.get("inCave", false) or st.get("interior", null) != null:
+		return null
+	var p: Dictionary = st.player
+	for radius in SHORE_RADII:
+		for a in 16:
+			var angle: float = a * PI / 8
+			var x: float = p.x + cos(angle) * radius
+			var y: float = p.y + sin(angle) * radius
+			if w.terrain.water(x, y):
+				return {"x": x, "y": y}
+	return null
+
+
+## game.js:422. A second press puts the rod away.
+static func begin_fishing(w: Dictionary) -> void:
+	if w.fishing != null:
+		w.fishing = null
+		Combat._notify(w, MSG_ROD_AWAY)
+		return
+	var shore = shore_point(w)
+	if shore == null:
+		Combat._notify(w, MSG_NO_SHORE)
+		return
+	w.fishing = {"x": shore.x, "y": shore.y, "time": 0.0, "origin": {"x": w.state.player.x, "y": w.state.player.y}}
+	Combat._notify(w, MSG_CAST)
+
+
+## game.js:511, once per frame of play. Simm more than 12 px from where the cast
+## began ends it; otherwise after 3 s the catch: 1 fish (2 with Kalameister)
+## through addOrDrop, so a full bag drops it at Simm's feet; 8 XP and the fish
+## sound either way; the catch toast only when the fish went into the bag.
+static func tick_fishing(w: Dictionary, dt: float) -> void:
+	if w.fishing == null:
+		return
+	var st: Dictionary = w.state
+	var p: Dictionary = st.player
+	w.fishing.time += dt
+	if Combat.hypot(p.x - w.fishing.origin.x, p.y - w.fishing.origin.y) > FISH_MOVE:
+		w.fishing = null
+		Combat._notify(w, MSG_MOVED)
+	elif w.fishing.time >= FISH_WAIT:
+		var added := Combat.add_or_drop(w, "fish", 2 if st.skills.get("angler", 0) else 1)
+		Combat.gain_xp(st, FISH_XP)
+		Combat._sound(w, "fish")
+		if added:
+			Combat._notify(w, MSG_CATCH)
+		w.fishing = null
+		Combat.save(w)
+
+
+## The rod's part of beginAction (game.js:400). combat_rules.gd logs "fishing"
+## where 0.6 calls beginFishing; this runs it. `menu_after` is true when the
+## same pad read opened a menu after the press (Y, View, Menu or up, which
+## game.js:566-567 read after X): 0.6 casts first and openModal then clears the
+## cast, so the press runs on the cast as it was before the read. `menu_before`
+## is true when an earlier A in the same read (run here first) opened a menu:
+## paused stops beginAction, so nothing happens.
+static func _run_fishing(w: Dictionary, menu_before: bool, menu_after: bool, fishing_before) -> void:
+	if menu_before:
+		return
+	if menu_after:
+		w.fishing = fishing_before
+		begin_fishing(w)
+		w.fishing = null
+		return
+	if not w.started or w.paused or w.death != null:
+		return
+	begin_fishing(w)
+
+
+## The HUD line (updateHUD, game.js:481-482) through target_policy.gd's prompt,
+## with the cast and the rod's shore test from this file. It asks get_target,
+## which holds the A target's lock, as updateHUD does each frame. Empty while
+## paused or defeated (game.js:483 hides it).
+static func hud_prompt(w: Dictionary, lang := "et") -> String:
+	if w.paused or w.death != null:
+		return ""
+	var tool := Combat.tool_id(w)
+	var ui := {"build": w.build_type != null, "pad": w.get("input_mode", "") == "pad",
+		"fishing": w.fishing != null,
+		"charge_power": Combat.bow_stats(w.state, w.charge.time).power if w.charge != null else -1.0,
+		"rod_shore": tool == "rod" and shore_point(w) != null,
+		"cliff_hint": float(w.get("cliff_hint_until", 0.0)) > float(w.get("elapsed", 0.0))}
+	var t := get_target(w)
+	var target = null if t.is_empty() else {"label_et": t.label, "label_en": t.label_en}
+	return Policy.prompt(lang, ui, tool, target)
+
+
 # --------------------------------------------------------------- the frame
 
 ## game.js:882 frame() with this slice's parts in browser order: read the pad
@@ -879,8 +989,9 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> void:
 		a_pressed = pad.get("buttons", []).has(0) and not w.pad_previous.get(0, false)
 	var was_paused: bool = w.paused
 	var n0: int = w.log.size()
+	var fishing_before = w.fishing
 	var stick := Combat.read_pad(w, pad, now_ms)
-	_run_interacts(w, n0)
+	_run_interacts(w, n0, fishing_before)
 	if was_paused and w.paused and a_pressed:
 		var playing: bool = w.get("menu_kind", null) == "whale" and w.get("whale_game", null) != null and w.whale_game.status == "playing"
 		if not playing:
@@ -891,6 +1002,10 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> void:
 	var tick_before: float = w.world_tick
 	if not w.paused and w.started and w.assets_ready:
 		Combat.update(w, dt, stick)
+		# game.js:511 runs inside update() after hunger and before the meteor,
+		# Nups and the creatures; here after all of update (README, finding 27).
+		if w.death == null:
+			tick_fishing(w, dt)
 	_after_update(w, dying_before, restored_before)
 	if tick_before + dt >= 1.0 and w.world_tick == 0.0:
 		_world_second(w)
@@ -903,20 +1018,32 @@ static func key_down(w: Dictionary, code: String, repeat := false) -> void:
 	if menu_key_down(w, code):
 		return
 	var n0: int = w.log.size()
+	var fishing_before = w.fishing
 	Combat.key_down(w, code, repeat)
-	_run_interacts(w, n0)
+	_run_interacts(w, n0, fishing_before)
 
 
 static func key_up(w: Dictionary, code: String) -> void:
 	Combat.key_up(w, code)
 
 
-static func _run_interacts(w: Dictionary, from: int) -> void:
+static func _has_menu(w: Dictionary, from: int, to: int) -> bool:
+	for j in range(from, to):
+		if str(w.log[j]).begins_with("menu:"):
+			return true
+	return false
+
+
+static func _run_interacts(w: Dictionary, from: int, fishing_before = null) -> void:
+	var read_end: int = w.log.size()
 	var i := from
 	while i < w.log.size():
 		if w.log[i] == "interact":
 			w.log[i] = "interact:run"
 			interact(w)
+		elif w.log[i] == "fishing":
+			w.log[i] = "fishing:run"
+			_run_fishing(w, _has_menu(w, read_end, w.log.size()), _has_menu(w, i + 1, read_end), fishing_before)
 		i += 1
 
 

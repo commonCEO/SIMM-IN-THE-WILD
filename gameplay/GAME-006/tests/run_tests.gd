@@ -50,10 +50,19 @@ const TESTS := [
 	"test_boat_placement_reasons",
 	"test_volcano_entry_and_exit",
 	"test_shore_recovery_on_reload",
+	"test_events_golden_present",
+	"test_shore_points_match_browser",
+	"test_fishing_timelines_match_browser",
+	"test_cave_discovery_matches_browser",
+	"test_fishing_by_pad",
+	"test_fishing_same_read_and_interruptions",
+	"test_cave_discovery_by_play",
+	"test_events_route_by_pad",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
 	"test_scene_presets_and_checkpoint",
 	"test_scene_travel_presets",
+	"test_scene_event_presets",
 ]
 
 var _checks := 0
@@ -62,6 +71,8 @@ var _current := ""
 var golden: Dictionary
 var travel: Dictionary
 var route: Dictionary
+var events: Dictionary
+var eroute: Dictionary
 
 
 func _initialize() -> void:
@@ -72,6 +83,8 @@ func _run() -> void:
 	golden = _load("res://fixtures/browser_region.json")
 	travel = _load("res://fixtures/browser_travel.json")
 	route = _load("res://fixtures/boat_route.json")
+	events = _load("res://fixtures/browser_events.json")
+	eroute = _load("res://fixtures/events_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -1738,5 +1751,493 @@ func test_scene_travel_presets() -> bool:
 	s.tick(1.0 / 60.0)
 	tap_button(s, JOY_BUTTON_A)
 	check(not s.w.state.inCave and s.w.state.player.y == 976.0, "a step down and pad A leaves by the arch")
+	s.queue_free()
+	return true
+
+
+# ------------------------------------------------- fishing and the cave (third slice)
+
+const ALL_TOOLS := ["hand", "axe", "pickaxe", "bow", "torch", "rod"]
+const LAKE_SHORE := [720, 608]
+
+
+## A world like the one browser_events.mjs builds: the 0.6 terrain, Simm on the
+## camp lake's east shore with all six tools, world age 1000, an empty bag, plus
+## the case's own fields.
+func event_world(over: Dictionary) -> Dictionary:
+	var w := real_world({"player": LAKE_SHORE, "tool": over.get("startTool", "rod"), "tools": ALL_TOOLS})
+	var st: Dictionary = w.state
+	for k in st.inventory:
+		st.inventory[k] = 0
+	st.worldAge = 1000.0
+	st.inCave = false
+	st.interior = null
+	for k in over:
+		if k == "inventory":
+			for id in over.inventory:
+				st.inventory[id] = int(over.inventory[id])
+		elif k == "skills":
+			for id in over.skills:
+				st.skills[id] = over.skills[id]
+		elif k != "startTool" and k != "set":
+			st[k] = over[k].duplicate(true) if (over[k] is Dictionary or over[k] is Array) else over[k]
+	w.log.clear()
+	return w
+
+
+## The log lines a recorded step can show: toasts, saves and the fish sound.
+func event_log(lines: Array) -> Array:
+	var out := []
+	for l in lines:
+		var t := str(l)
+		if t.begins_with("notify:") or t == "save" or t == "sound:fish":
+			out.append(t)
+	return out
+
+
+func browser_log(entries: Array) -> Array:
+	var out := []
+	for e in entries:
+		if e[0] == "notify":
+			out.append("notify:" + e[1])
+		elif e[0] == "save":
+			out.append("save")
+		elif e[0] == "sound":
+			out.append("sound:" + e[1])
+	return out
+
+
+## One recorded step through the module. Returns the frames run.
+func event_step(w: Dictionary, op: Array) -> int:
+	var frames := 0
+	match op[0]:
+		"cast":
+			Region.begin_fishing(w)
+		"action":
+			Region.key_down(w, "Space")
+			Region.key_up(w, "Space")
+		"select":
+			Region.key_down(w, "Digit%d" % (int(op[1]) + 1))
+		"cycle":
+			Combat.cycle_tool(w, int(op[1]))
+		"move":
+			w.state.player.x += float(op[1])
+			w.state.player.y += float(op[2])
+		"set":
+			for k in op[1]:
+				w.state[k] = op[1][k].duplicate(true) if op[1][k] is Dictionary else op[1][k]
+		"tick":
+			Region.tick_fishing(w, float(op[1]))
+			frames = 1
+		"ticks":
+			while frames < int(op[1]) and w.fishing != null:
+				Region.tick_fishing(w, float(op[2]))
+				frames += 1
+	return frames
+
+
+func test_events_golden_present() -> bool:
+	check(events.get("source_sha256", {}).get("src/game.js", "") == "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+		"browser_events.json was recorded from game.js 99a1b7ae (Codex tip 878a7bf)")
+	check(events.get("source_sha256", {}).get("src/model.js", "").begins_with("65bcd567"), "and model.js 65bcd567")
+	var lines := {}
+	for k in events.get("copied", {}):
+		lines[k] = int(events.copied[k].line)
+	check(same_value(lines, {"selectTool": 341, "cycleTool": 342, "showPickup": 344, "addOrDrop": 345, "beginAction": 400,
+		"shorePoint": 421, "beginFishing": 422, "caveDiscovery": 506, "fishingTick": 511}), "the nine copied pieces sit on the expected lines")
+	check(events.get("shore_points", []).size() == 4702 and events.get("timelines", []).size() == 23 and events.get("cave_discovery", []).size() == 655,
+		"4,702 shore points, 23 fishing timelines and 655 discovery cases recorded")
+	check(same_value(events.get("tools", []), Combat.TOOLS), "the tool order is the combat module's")
+	return true
+
+
+## shorePoint (game.js:421) at 4,700 places: rings around both lakes and the
+## desert pond, the coast, a spread over the map, a cave and a room.
+func test_shore_points_match_browser() -> bool:
+	var w := event_world({})
+	var st: Dictionary = w.state
+	var bad := 0
+	var found := 0
+	var exact := 0
+	var worst := 0.0
+	var radii := {}
+	for s in events.shore_points:
+		if s[0] is String:
+			st.inCave = s[0] == "inCave"
+			st.interior = {"id": "room", "level": 0} if s[0] == "interior" else null
+			st.player.x = float(s[1])
+			st.player.y = float(s[2])
+			check(Region.shore_point(w) == null and s[3] == null, "no shore point %s, as in 0.6" % ("in the cave" if st.inCave else "in a room"))
+			continue
+		st.inCave = false
+		st.interior = null
+		st.player.x = float(s[0])
+		st.player.y = float(s[1])
+		var a = Region.shore_point(w)
+		var ok: bool = (a == null and s[2] == null) or (a != null and s[2] != null and near(a.x, s[2]) and near(a.y, s[3]))
+		if not ok:
+			bad += 1
+			if bad < 6:
+				check(false, "shore point from (%s, %s): %s against %s" % [s[0], s[1], str(a), str([s[2], s[3]])])
+		if a != null:
+			found += 1
+			if a.x == float(s[2]) and a.y == float(s[3]):
+				exact += 1
+			worst = maxf(worst, maxf(absf(a.x - float(s[2])), absf(a.y - float(s[3]))))
+			var r := int(round(Combat.hypot(a.x - st.player.x, a.y - st.player.y)))
+			radii[r] = radii.get(r, 0) + 1
+	check(bad == 0, "all 4,700 shore answers match the browser (%d differ)" % bad)
+	check(found == 3473, "3,473 have water within reach (%d)" % found)
+	print("    shore points equal to the last bit: %d of %d; largest difference %s px (cos and sin of V8 against the C library)" % [exact, found, str(worst)])
+	check(worst < 1e-11, "the float positions differ by less than 1e-11 px (%s)" % str(worst))
+	check(radii.keys().max() == 70, "the farthest water the rod finds is 70 px away: the 20 to 75 loop stops at 70")
+	return true
+
+
+## 23 fishing timelines played from the browser's own beginAction, beginFishing,
+## shorePoint, addOrDrop and the :511 statement, step by step.
+func test_fishing_timelines_match_browser() -> bool:
+	for t in events.timelines:
+		var w := event_world(t.over)
+		for i in t.steps.size():
+			var rec: Dictionary = t.steps[i]
+			var n0: int = w.log.size()
+			var frames := event_step(w, rec.step)
+			var what := "%s, step %d (%s)" % [t.name, i + 1, rec.step[0]]
+			var a: Dictionary = rec.after
+			check(frames == int(rec.frames), what + ": %d frames against %d" % [frames, rec.frames])
+			check(same_value(event_log(w.log.slice(n0)), browser_log(rec.log)), what + ": toasts, sound and saves %s against %s" % [str(event_log(w.log.slice(n0))), str(browser_log(rec.log))])
+			check(same_value(w.fishing, a.fishing), what + ": the cast %s against %s" % [str(w.fishing), str(a.fishing)])
+			check(Combat.tool_id(w) == a.tool, what + ": tool")
+			check(near(w.state.inventory.fish, a.fish) and near(w.state.xp, a.xp) and near(w.state.level, a.level) and near(w.state.points, a.points),
+				what + ": fish %s, XP %s, level %s" % [w.state.inventory.fish, w.state.xp, w.state.level])
+			check(same_value(w.state.drops, a.drops), what + ": drops %s against %s" % [str(w.state.drops), str(a.drops)])
+			check(same_value(w.pickups, a.pickups), what + ": pickups")
+	return true
+
+
+## The world-second statement of game.js:506 in combat_rules.gd's update, at
+## 655 places: 16 directions at 159.99, 160 and 160.01 px, a spread within
+## 220 px, a cave, a room and a cave already found.
+func test_cave_discovery_matches_browser() -> bool:
+	var w := event_world({})
+	var st: Dictionary = w.state
+	var bad := 0
+	var toasts := 0
+	var still := {"x": 0.0, "y": 0.0, "aimed": false}
+	for d in events.cave_discovery:
+		st.caveDiscovered = d[2] == "found"
+		st.inCave = d[2] == "inCave"
+		st.interior = {"id": "room", "level": 0, "outside": {"x": 992, "y": 992}} if d[2] == "interior" else null
+		st.player.x = float(d[0])
+		st.player.y = float(d[1])
+		w.world_tick = 0.99
+		w.log.clear()
+		Combat.update(w, 0.02, still)
+		var at: int = w.log.find("notify:" + Combat.MSG_CAVE_FOUND)
+		var want: bool = d[4].size() > 0
+		var ok: bool = st.caveDiscovered == d[3] and (at >= 0) == want and (not want or (at + 1 < w.log.size() and w.log[at + 1] == "save"))
+		if want:
+			toasts += 1
+		if not ok:
+			bad += 1
+			if bad < 6:
+				check(false, "discovery at (%s, %s) %s: found %s, log %s, against %s" % [d[0], d[1], d[2], st.caveDiscovered, str(w.log), str(d)])
+	check(bad == 0, "all 655 discovery answers match the browser (%d differ)" % bad)
+	check(toasts == 272, "272 of them find the cave, each with the toast and a save (%d)" % toasts)
+	return true
+
+
+func last_toast(w: Dictionary) -> String:
+	for i in range(w.log.size() - 1, -1, -1):
+		if str(w.log[i]).begins_with("notify:"):
+			return str(w.log[i]).substr(7)
+	return ""
+
+
+func toasts_of(w: Dictionary) -> Array:
+	var out := []
+	for l in w.log:
+		if str(l).begins_with("notify:"):
+			out.append(str(l).substr(7))
+	return out
+
+
+## Fishing by pad through region_rules.frame, at 60 frames a second.
+func test_fishing_by_pad() -> bool:
+	var w := event_world({})
+	var jump: String = Policy.PROMPT.et.jump
+	check(Region.get_target(w).is_empty(), "nothing to press A on at the lake shore")
+	check(Region.hud_prompt(w) == Policy.PROMPT.et.rod, "with the rod at the shore the HUD line reads RT / t\u00fchik \u00b7 P\u00fc\u00fca kala")
+	step(w, 1, pad([2]))
+	check(w.fishing != null and w.fishing.x == 670.0 and w.fishing.y == 608.0 and last_toast(w) == Region.MSG_CAST,
+		"X casts: the float 50 px west, the first ring with water (20 to 40 px find none)")
+	check(Region.hud_prompt(w) == Policy.PROMPT.et.fishing, "and the HUD line becomes \u00d5ng vees\u2026 kala n\u00e4kkab varsti")
+	var frames := 1
+	while w.fishing != null and frames < 400:
+		step(w, 1, pad())
+		frames += 1
+	check(frames == 181, "the catch comes on frame 181 at 60 frames a second, as recorded (%d)" % frames)
+	check(w.state.inventory.fish == 1 and w.state.xp == 8 and last_toast(w) == Region.MSG_CATCH and w.log.has("sound:fish"),
+		"one fish, 8 XP, the fish sound and Kala k\u00e4es!")
+	check(w.log[-1] == "save", "and a save")
+	w.log.clear()
+	step(w, 1, pad([7]))
+	check(w.fishing != null and last_toast(w) == Region.MSG_CAST, "RT casts too")
+	step(w, 1, pad())
+	check(w.fishing != null, "releasing RT keeps the cast (endAction only shoots the bow)")
+	step(w, 1, pad([2]))
+	check(w.fishing == null and last_toast(w) == Region.MSG_ROD_AWAY, "X again puts the rod away")
+	step(w, 1, pad())
+	step(w, 1, pad([2]))
+	var moved := 0
+	while w.fishing != null and moved < 60:
+		step(w, 1, pad([], [0.0, 1.0, 0.0, 0.0]))
+		moved += 1
+	check(w.fishing == null and last_toast(w) == Region.MSG_MOVED and w.state.inventory.fish == 1,
+		"walking south ends the cast once Simm is more than 12 px away (%d frames), no fish" % moved)
+	check(Combat.hypot(w.state.player.x - 720, w.state.player.y - 608) > 12.0, "Simm is past 12 px when it ends")
+	var tree := event_world({})
+	tree.resources = [{"id": 1, "type": "wood", "x": 727.265955939889, "y": 608.2935526371002, "alive": true, "removed": false, "inCave": false}]
+	check(Region.hud_prompt(tree) == Policy.PROMPT.et.target % "Raiu puud", "with the tree the browser route found 6 px away, its A line wins over the rod line")
+	step(tree, 1, pad([2]))
+	check(tree.fishing != null and Region.hud_prompt(tree) == Policy.PROMPT.et.fishing, "X still casts, and the cast line wins over the tree")
+	Combat.damage_player(tree)
+	check(tree.fishing != null and tree.state.health == 4, "a hit does not end the cast (the route: a wolf took three hearts during one)")
+	var w2 := event_world({"startTool": "axe"})
+	check(Region.hud_prompt(w2) == jump, "with the axe at the shore the HUD line is the jump line")
+	w2.state.player.x = 992.0
+	w2.state.player.y = 992.0
+	Combat.select_tool(w2, 5)
+	check(Region.hud_prompt(w2) == jump, "with the rod at camp, no water within 70 px: the jump line")
+	step(w2, 1, pad([2]))
+	check(w2.fishing == null and last_toast(w2) == Region.MSG_NO_SHORE, "and X says Kalap\u00fc\u00fcgiks mine veekogu kaldale.")
+	var full := event_world({"inventory": events.full_bag})
+	step(full, 1, pad([2]))
+	while full.fishing != null:
+		step(full, 1, pad())
+	check(full.state.inventory.fish == 0 and full.state.drops.size() == 1 and full.state.drops[0].id == "fish"
+		and full.state.drops[0].x == 720.0 and near(full.state.drops[0].expires, full.state.worldAge + 600.0),
+		"a full bag: the fish drops at Simm's feet for 600 s of world time")
+	check(not toasts_of(full).has(Region.MSG_CATCH) and toasts_of(full).has(Combat.MSG_BAG_FULL % "Kala") and full.state.xp == 8,
+		"with the bag-full toast, no catch toast, and the 8 XP anyway")
+	var boat := event_world({})
+	boat.state.player = {"x": 5300.0, "y": 2096.0, "face": 1, "walk": 0}
+	boat.state.boatId = "boat:165:65"
+	boat.state.buildings.append({"type": "boat", "x": 165, "y": 65})
+	step(boat, 1, pad([2]))
+	check(boat.fishing != null and boat.fishing.x == 5320.0, "from the boat at sea the float lands 20 px east, on the sea")
+	step(boat, 185, pad())
+	check(boat.state.inventory.fish == 1, "and the catch comes as on land")
+	return true
+
+
+## Inputs in one pad read, tool changes, menus and a defeat.
+func test_fishing_same_read_and_interruptions() -> bool:
+	var w := event_world({})
+	step(w, 1, pad([2, 3]))
+	check(w.paused and w.menu_kind == "build" and w.fishing == null and last_toast(w) == Region.MSG_CAST,
+		"X and Y in one read: 0.6 casts (the toast shows), then the build menu clears the cast")
+	w.log.clear()
+	step(w, 1, pad([1]))
+	step(w, 200, pad())
+	check(w.state.inventory.fish == 0, "after closing the menu no fish comes")
+	step(w, 1, pad([2]))
+	check(w.fishing != null, "cast again")
+	step(w, 1, pad())
+	w.log.clear()
+	step(w, 1, pad([2, 9]))
+	check(w.paused and w.menu_kind == "pause" and w.fishing == null and last_toast(w) == Region.MSG_ROD_AWAY,
+		"X and Menu in one read while fishing: the rod goes away first, as in 0.6")
+	step(w, 1, pad([1]))
+	step(w, 1, pad())
+	var c := event_world({})
+	c.state.player.x = 948.0
+	c.state.player.y = 864.0
+	check(Region.get_target(c).get("kind", "") == "npc", "Leina 20 px west is the A target")
+	step(c, 1, pad([0, 2]))
+	check(c.paused and c.menu_kind == "npc" and c.fishing == null and not toasts_of(c).has(Region.MSG_CAST) and not toasts_of(c).has(Region.MSG_NO_SHORE),
+		"A on Leina and X in one read: the dialog opens first and paused stops the rod, as in 0.6")
+	var k := event_world({})
+	step(k, 1, pad([2]))
+	step(k, 1, pad([5]))
+	check(k.fishing != null and Combat.tool_id(k) == "hand", "RB changes the tool to the hand and keeps the cast (cycleTool, game.js:342)")
+	step(k, 30, pad())
+	step(k, 1, pad([2]))
+	check(k.fishing != null, "X with the hand swings and the cast stays")
+	var more := 0
+	while k.fishing != null and more < 400:
+		step(k, 1, pad())
+		more += 1
+	check(k.state.inventory.fish == 1 and toasts_of(k).has(Region.MSG_CATCH), "the fish comes with the hand in use")
+	var d := event_world({})
+	step(d, 1, pad([2]))
+	Region.key_down(d, "Digit2")
+	check(d.fishing == null and Combat.tool_id(d) == "axe" and last_toast(d) == Region.MSG_CAST, "key 2 ends the cast without a toast (selectTool, game.js:341)")
+	var e := event_world({})
+	Region.key_down(e, "Space")
+	check(e.fishing != null, "Space casts")
+	Region.key_down(e, "Space", true)
+	check(e.fishing != null, "a held Space repeating does not put it away")
+	Region.key_up(e, "Space")
+	Region.key_down(e, "Escape")
+	check(e.paused and e.fishing == null, "Esc opens the pause menu and ends the cast")
+	check(Region.hud_prompt(e) == "", "the prompt line is hidden while paused (game.js:483)")
+	var f := event_world({})
+	step(f, 1, pad([2]))
+	Combat.begin_death(f)
+	check(f.fishing == null, "a defeat ends the cast (beginDeath, game.js:471)")
+	check(Region.hud_prompt(f) == "", "and the prompt line is hidden while defeated (game.js:483)")
+	step(f, 400, pad())
+	check(f.state.inventory.fish == 0, "and no fish comes")
+	var g := event_world({})
+	step(g, 1, pad([2]))
+	Combat.save(g)
+	Region.reload_world(g)
+	check(g.fishing == null, "a reload ends the cast: fishing is a page variable (game.js:48), not saved")
+	return true
+
+
+## The fishing route played in browser 0.6 by synthetic pad (fixtures/events_route.json),
+## replayed by pad from the recorded positions: the toasts, the HUD line, the bag and the
+## XP after each step. Walks are not replayed; Simm is put where 0.6 stopped.
+func test_events_route_by_pad() -> bool:
+	var cases: Array = eroute.cases
+	check(cases.size() == 22 and eroute.page_errors.is_empty(), "the route file: 22 steps, no page errors")
+	# Part A: the module finds the cave from the last spot 0.6 had not yet found it at.
+	var last_out := {}
+	for smp in eroute.discovery_samples:
+		if smp.found:
+			break
+		last_out = smp
+	check(not last_out.is_empty() and float(last_out.d) < 160.0, "0.6 walked to %.1f px before its next world second found the cave" % float(last_out.d))
+	var a := real_world({"player": [last_out.x, last_out.y]})
+	a.state.caveDiscovered = false
+	a.log.clear()
+	step(a, 61, pad())
+	check(a.state.caveDiscovered and toasts(a) == [Combat.MSG_CAVE_FOUND], "the module finds it there within one world second, with the 0.6 toast")
+	# Part B: the quiet shore at (465, 880) with the rod just made.
+	var w := real_world({"player": [cases[6].x, cases[6].y], "tool": "rod", "tools": ["hand", "axe", "rod"]})
+	var st: Dictionary = w.state
+	for k in st.inventory:
+		st.inventory[k] = 0
+	st.xp = int(cases[6].xp)
+	w.resources = []
+	check(Region.hud_prompt(w) == cases[6].prompt, "on the quiet shore with the rod: '%s'" % cases[6].prompt)
+	w.log.clear()
+	press(w, 2)
+	check(toasts(w) == [cases[7].toast] and Region.hud_prompt(w) == cases[7].prompt, "X casts: the 0.6 toast and the waiting line")
+	step(w, 210, pad())
+	check(st.inventory.fish == 1 and st.xp == int(cases[8].xp) and last_toast(w) == cases[8].toast and Region.hud_prompt(w) == cases[8].prompt,
+		"3.5 s keeping still: one fish, %d XP, the catch toast, the rod line again" % int(cases[8].xp))
+	press(w, 2)
+	check(w.fishing != null and last_toast(w) == cases[9].toast, "X: a new cast")
+	press(w, 2)
+	check(w.fishing == null and last_toast(w) == cases[10].toast and Region.hud_prompt(w) == cases[10].prompt, "X again puts the rod away")
+	press(w, 2)
+	step(w, 24, pad([], [0.0, 1.0, 0.0, 0.0]))
+	check(w.fishing == null and last_toast(w) == cases[11].toast and near(st.player.y, float(cases[11].y), 4.0),
+		"a cast, then 0.4 s of stick south: the cast ends, Simm at y %.1f (0.6 %d)" % [st.player.y, int(cases[11].y)])
+	step(w, 1, pad())
+	st.player.x = float(cases[12].x)
+	st.player.y = float(cases[12].y)
+	press(w, 2)
+	press(w, 5)
+	check(w.fishing != null and Combat.tool_id(w) == cases[12].tool and Region.hud_prompt(w) == cases[12].prompt,
+		"back on the shore, X, then RB to the hand: the cast stays")
+	step(w, 210, pad())
+	check(st.inventory.fish == 2 and st.xp == int(cases[13].xp) and last_toast(w) == cases[13].toast and Region.hud_prompt(w) == cases[13].prompt,
+		"3.5 s with the hand in use: the second fish, and the jump line")
+	press(w, 5)
+	press(w, 5)
+	press(w, 2)
+	press(w, 9)
+	check(Combat.tool_id(w) == cases[14].tool and w.paused and w.menu_kind == "pause" and w.fishing == null and last_toast(w) == cases[14].toast,
+		"RB back to the rod, X, then Menu: the pause menu ends the cast")
+	press(w, 1)
+	step(w, 210, pad())
+	check(not w.paused and st.inventory.fish == 2 and Region.hud_prompt(w) == cases[15].prompt, "B closes the menu; 3.5 s later still two fish")
+	st.player.x = float(cases[16].x)
+	st.player.y = float(cases[16].y)
+	w.log.clear()
+	press(w, 2)
+	check(toasts(w) == [cases[16].toast] and Region.hud_prompt(w) == cases[16].prompt, "at camp, away from water, X: '%s'" % cases[16].toast)
+	# Part C: the part B save loaded; the east shore with its tree and a wolf's bites.
+	Combat.save(w)
+	Region.reload_world(w)
+	var c: Dictionary = w.state
+	check(c.tools.has("rod") and c.inventory.fish == 2 and Combat.tool_id(w) == cases[17].tool, "after loading: the rod and two fish kept, the hand in use")
+	Combat.select_tool(w, 5)
+	c.player.x = float(cases[18].x)
+	c.player.y = float(cases[18].y)
+	w.resources = [{"id": 1, "type": "wood", "x": 727.265955939889, "y": 608.2935526371002, "alive": true, "removed": false, "inCave": false}]
+	c.health = 3
+	check(Region.hud_prompt(w) == cases[18].prompt, "at the east shore the tree's line: '%s'" % cases[18].prompt)
+	press(w, 2)
+	check(w.fishing != null and last_toast(w) == cases[19].toast and Region.hud_prompt(w) == cases[19].prompt, "X casts beside the tree")
+	Combat.damage_player(w)
+	step(w, 125, pad())
+	Combat.damage_player(w)
+	check(w.fishing != null and c.health == 1, "two bites while waiting: health 3 to 1, the cast stays")
+	step(w, 60, pad())
+	check(c.inventory.fish == 3 and c.xp == int(cases[21].xp) and last_toast(w) == cases[21].toast and Region.hud_prompt(w) == cases[21].prompt,
+		"the third fish at one heart, and the tree's line again")
+	return true
+
+
+## Walking from the H preset's start towards the hidden cave.
+func test_cave_discovery_by_play() -> bool:
+	var w := real_world({"player": [2080, 1200], "tool": "hand"})
+	w.state.caveDiscovered = false
+	w.log.clear()
+	var found_at := -1
+	var dist_at := 0.0
+	var last_second := 0
+	for i in 600:
+		var p: Dictionary = w.state.player
+		var dd := Combat.hypot(Region.CAVE.x - p.x, Region.CAVE.y - p.y)
+		var axes := [0.0, 0.0, 0.0, 0.0] if dd < 60 else [(Region.CAVE.x - p.x) / dd, (Region.CAVE.y - p.y) / dd, 0.0, 0.0]
+		var before: bool = w.state.caveDiscovered
+		step(w, 1, pad([], axes))
+		if not before and w.state.caveDiscovered:
+			found_at = i
+			dist_at = Combat.hypot(Region.CAVE.x - w.state.player.x, Region.CAVE.y - w.state.player.y)
+	var found := toasts_of(w).filter(func(x): return x == Combat.MSG_CAVE_FOUND)
+	check(found.size() == 1, "one Leidsid peidetud koopa! on the way, not one per second")
+	check(found_at >= 0 and dist_at < 160.0, "found within 160 px (%.2f px, frame %d)" % [dist_at, found_at])
+	check(dist_at < 100.0, "the check runs once a second, so Simm walked to %.1f px before it found the cave" % dist_at)
+	var at: int = w.log.find("notify:" + Combat.MSG_CAVE_FOUND)
+	check(at >= 0 and w.log[at + 1] == "save", "and saved")
+	var s := real_world({"player": [2080 + 160.5, 928], "tool": "hand"})
+	s.state.caveDiscovered = false
+	step(s, 180, pad())
+	check(not s.state.caveDiscovered, "standing 160.5 px east for 3 s does not find it")
+	var m := Worlds.preset(8)
+	m.state.caveDiscovered = false
+	m.test_now = 0.0
+	m.log.clear()
+	press(m, 0)
+	check(m.state.inCave and m.state.caveDiscovered, "A at the mouth before the first whole second: entering sets it (game.js:389)")
+	step(m, 180, pad())
+	check(not toasts_of(m).has(Combat.MSG_CAVE_FOUND), "with no toast, inside or after")
+	return true
+
+
+## The demo's G and H keys.
+func test_scene_event_presets() -> bool:
+	var s := _scene()
+	tap_key(s, KEY_G)
+	check(s.preset == 9 and s.w.terrain is RealTerrain and Combat.tool_id(s.w) == "rod", "G loads the camp lake shore with the rod in hand")
+	tap_button(s, JOY_BUTTON_X)
+	check(s.w.fishing != null and s.toast == Region.MSG_CAST, "pad X casts and the demo shows the toast")
+	for i in 185:
+		s.tick(1.0 / 60.0)
+	check(s.w.state.inventory.fish == 1 and s.toast == Region.MSG_CATCH, "3 s later the fish is in the bag")
+	tap_key(s, KEY_H)
+	check(s.preset == 10 and not s.w.state.caveDiscovered, "H loads the start south of the cave, not yet found")
+	check(scene_walk(s, 2080, 1000, 6.0), "the left stick walks north")
+	for i in 60:
+		s.tick(1.0 / 60.0)
+	check(s.w.state.caveDiscovered and s.toast == Combat.MSG_CAVE_FOUND, "and the cave is found with the toast")
 	s.queue_free()
 	return true

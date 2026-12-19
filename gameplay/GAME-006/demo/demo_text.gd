@@ -24,6 +24,12 @@ const TOAST_EN := {
 	Region.MSG_CAVE_ENTER: "Explore the cave hall. The way out is at the arch of light.",
 	Region.MSG_BOAT_SEA: "The boat needs sea water.",
 	Region.BOAT_RECIPE.name + Region.MSG_PLACED: "Rowing boat placed. Choose the next tile.",
+	Region.MSG_CAST: "Line in the water. Wait a moment and keep still.",
+	Region.MSG_ROD_AWAY: "The rod is put away.",
+	Region.MSG_NO_SHORE: "Go to the shore of a water body to fish.",
+	Region.MSG_MOVED: "You moved away: the catch is lost.",
+	Region.MSG_CATCH: "Got a fish! Cook it at a campfire.",
+	Rules.MSG_CAVE_FOUND: "You found a hidden cave!",
 }
 const BAG_FULL_EN := "%s dropped: the backpack is full."
 
@@ -37,10 +43,12 @@ const PRESET_NOTES := [
 	"OPT-IN, not 0.6: a full bag. Catch the whale, paddle west to the coast, A to step out, then pick the pearl up.",
 	"Prepared state: boat materials in the bag on Salty's beach. P places the boat east of Simm (stands in for Y, boat row, A). A boards, A ashore.",
 	"Prepared state: pickaxe and torch made, at the hidden cave mouth. A enters, step down, A at the arch leaves.",
+	"Prepared state: rod made and in hand, on the camp lake's east shore. X, RT or Space casts; keep still 3 s for a fish.",
+	"Prepared state: the cave not yet found, 272 px south of it. Walk north: within 160 px the next whole second finds it.",
 ]
 
 const HELP := [
 	"BROWSER 0.6 KEYS: WASD / arrows move \u00b7 Space hold and release: swing \u00b7 E talk, pick up \u00b7 Enter / Space press the menu button \u00b7 Esc close",
 	"BROWSER 0.6 PAD: left stick move \u00b7 right stick aim \u00b7 X or RT swing \u00b7 A talk, pick up, press the menu button \u00b7 RT hold in the whale game \u00b7 B close",
-	"DEMO ONLY: F1 to F4, F7, F11, F12 presets \u00b7 F6, F8 opt-in presets \u00b7 F10 family placeholders on/off \u00b7 P place the boat \u00b7 F5 save \u00b7 F9 load",
+	"DEMO ONLY: F1 to F4, F7, F11, F12, G, H presets \u00b7 F6, F8 opt-in presets \u00b7 F10 family placeholders on/off \u00b7 P place the boat \u00b7 F5 save \u00b7 F9 load",
 ]

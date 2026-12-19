@@ -10,10 +10,11 @@ const RealTerrain := preload("res://fixtures/real_terrain.gd")
 const CAMP := {"x": 992.0, "y": 992.0}   # where 0.6 puts Simm after a defeat (BASE + 64 px down)
 const TOOLS_SET := ["hand", "axe", "pickaxe", "torch"]
 
-## The nine demo starts (keys F1 to F4, F6, F7, F8, F11, F12). Only F6 and F8
-## turn an opt-in switch on: F6 the family placeholders, F8 the pearl kept in
-## the boat. F11 and F12 (second slice) use the 0.6 terrain; the resources at
-## the beach are the three trees the browser route recorded there.
+## The eleven demo starts (keys F1 to F4, F6, F7, F8, F11, F12, G, H). Only F6
+## and F8 turn an opt-in switch on: F6 the family placeholders, F8 the pearl
+## kept in the boat. F11 and F12 (second slice) and G and H (third slice) use
+## the 0.6 terrain; the resources at the beach are the three trees the browser
+## route recorded there. H is the only start with the cave not yet found.
 const PRESETS := [
 	{"name": "Karjon's bones from camp", "player": [992, 992], "tool": "axe", "time": 60},
 	{"name": "At the first skeleton with one heart", "player": [1440, 430], "tool": "axe", "time": 60, "health": 1},
@@ -32,6 +33,10 @@ const PRESETS := [
 			{"id": 53213, "type": "wood", "x": 5040, "y": 2192, "alive": true, "removed": false}]},
 	{"name": "The hidden cave mouth with pickaxe and torch (0.6 terrain)", "player": [2068, 962], "tool": "hand", "time": 60,
 		"terrain": "real", "animals": "none"},
+	{"name": "The camp lake's east shore with the rod (0.6 terrain)", "player": [720, 608], "tool": "rod", "time": 60,
+		"terrain": "real", "animals": "none", "tools": ["hand", "axe", "pickaxe", "torch", "rod"]},
+	{"name": "South of the hidden cave, not yet found (0.6 terrain)", "player": [2080, 1200], "tool": "hand", "time": 60,
+		"terrain": "real", "animals": "none", "cave_found": false},
 ]
 
 
@@ -48,7 +53,8 @@ static func item_data() -> Dictionary:
 ## boat (Simm in the boat at tile (175, 64), with its building record), opt_in,
 ## pearl_recovery, animals ("placed", "none" or an Array of records), terrain
 ## ("arena", the default, or "real" for fixtures/real_terrain.gd), boat_at (the
-## boat tile, default [175, 64]), buildings and resources (Arrays of records).
+## boat tile, default [175, 64]), buildings and resources (Arrays of records),
+## cave_found (default true; false leaves the hidden cave to be discovered).
 static func make_world(s: Dictionary) -> Dictionary:
 	var items := item_data()
 	var st := Combat.fresh_state(items.ids)
@@ -57,7 +63,7 @@ static func make_world(s: Dictionary) -> Dictionary:
 	Region.add_region_fields(w)
 	st.player = {"x": float(s.player[0]), "y": float(s.player[1]), "face": 1, "walk": 0}
 	st.meteorArrived = true
-	st.caveDiscovered = true
+	st.caveDiscovered = s.get("cave_found", true)
 	st.tools = s.get("tools", TOOLS_SET).duplicate()
 	st.gathered.wood = 5
 	st.time = s.get("time", 60)

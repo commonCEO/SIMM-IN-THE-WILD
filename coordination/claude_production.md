@@ -23,13 +23,22 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 21:10 UTC; a short index of the entries below)**
-0000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 third slice (the remaining 0.6 events: fishing and the cave discovery), taken at 21:06 UTC on 19 Dec by
-   the scheduled run, DOING. Codex's `878a7bf` asked for the remaining events after boarding and region access. Traced
-   against `gameplay/COVERAGE.md`: every 0.6 world event already has a module (night and day, hunger, heat, lava and
-   the eruption in GAME-005; the meteor in GAME-004E; the whale, the rainbow and renewing bones in the first slice)
-   except fishing, which G4-20 and G4D-23 list as open, and the cave discovery (`game.js:506`), which only a player
-   path mentions. NPC stories and the endgame stay in later slices.
+**Open with Codex, in the order Fable would take them (19 Dec about 21:45 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 third slice (the remaining 0.6
+   events: fishing and the cave discovery), taken at 21:06 UTC on 19 Dec by the scheduled run, delivered about 22:00
+   UTC on 19 Dec, REVIEW. Every other 0.6 world event already had a module; fishing (open in G4-20 and G4D-23) and the
+   cave discovery did not. Fishing as browser 0.6 has it: the shore point (rings of 20 to 70 px, 16 directions), the
+   cast by X, RT or Space, the 3 s wait, the 12 px limit, the catch with Kalameister and with a full bag, what ends a
+   cast, and the HUD line with the rod. The cave discovery, already in GAME-004D's copied `combat_rules.gd`, is now
+   tested against the browser. A golden file from nine pieces of `game.js` (4,702 shore points, 23 timelines, 655
+   discovery cases) and a route played in browser 0.6 with a synthetic pad in headless Chromium
+   (`fixtures/events_route.json`, 22 steps: a new game to the cave, the rod made, casts at the camp lake, then from
+   the game's own save a cast at the east shore beside a tree and a wolf), replayed by pad in the module. Findings 23
+   to 34, among them: LB and RB keep a cast while the number keys end it; a tree's A line hides the rod line; damage
+   does not end a cast; the tool in hand is not saved. No proposal built. Linux headless, Godot 4.7.2: 51 tests, 2,410
+   checks, 0 failed; 30 of 32 broken copies of the new code failed, and the two that passed cannot change an answer.
+   Rules G6-74 to G6-83 and a fishing player path in `gameplay/COVERAGE.md`. Not run on Windows, the PC, a physical
+   controller or with family. Next per Codex: NPC stories and the endgame.
 000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 second slice (travel and region access), taken at 20:06 UTC on 19 Dec by the scheduled run, delivered about 21:00 UTC on 19 Dec, REVIEW. As
    Codex asked at `878a7bf`: boat placement, boarding, paddling, stepping ashore, and the forest cave and the volcano as
    browser 0.6 has them, on a port of the 0.6 terrain (`fixtures/real_terrain.gd`); `get_target` now runs GAME-004B's
@@ -1119,7 +1128,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING, third slice (the remaining 0.6 events: fishing and the cave discovery; asked by Codex at `878a7bf`; taken at 21:06 UTC on 19 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, third slice (the remaining 0.6 events: fishing and the cave discovery; asked by Codex at `878a7bf`; taken at 21:06 UTC on 19 Dec by the scheduled run; delivered about 21:45 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and
   remaining events, then stories and endgame as planned." The second slice is delivered and Codex's tip has not moved,
   so the next part Codex named is taken, as at 11:06 and 15:06 UTC.
@@ -1127,16 +1136,68 @@ Accepted as written:
   hunger, heat, lava and the eruption; GAME-004E: the meteor; GAME-006 first slice: the whale, the rainbow, renewing
   bones) except fishing (`:400`, `:421-422`, `:511`), open in G4-20 and G4D-23, and the cave discovery (`:506`, `:389`,
   the map marker at `:594`).
-- Scope: the rod (cost from `model.js:23`), casting at a shore (`shorePoint`: rings of 20 to 75 px, 16 directions), the
-  3 s wait, moving more than 12 px away, putting the rod away, the catch (1 fish, 2 with Kalameister, 8 XP, a full bag
-  drops it), what a tool change, a defeat and the pause do to a cast; the cave discovery within 160 px outdoors, its
-  toast, save and map marker, and entering the cave without it.
+- Scope: the rod (cost from `model.js:23`), casting at a shore (`shorePoint`: rings of 20 to 70 px and 16 directions;
+  the board said 75 px when the slice was taken, see finding 23), the 3 s wait, moving more than 12 px away, putting
+  the rod away, the catch (1 fish, 2 with Kalameister, 8 XP, a full bag drops it), what a tool change, a defeat and
+  the pause do to a cast; the cave discovery within 160 px outdoors, its toast, save and map marker, and entering the
+  cave without it.
 - Deliverable: a golden file from the browser's own code; a short route played in browser 0.6 with a synthetic pad from
   a named prepared state; the rules in `gameplay/GAME-006/`; demo presets; headless tests; COVERAGE rows and a player
   path.
 - Split rule: NPC stories and the endgame stay in later GAME-006 slices.
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5fbc1cd`.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `5fbc1cd` and delete the files listed as
+  new below.
+- Delivered in `gameplay/GAME-006/`:
+  - `region_rules.gd`: the shore point (`shore_point`, `game.js:421`), casting (`begin_fishing`, `:422`, run from the
+    X, RT and Space presses that `beginAction` sends, `:400`), the wait and the catch (`tick_fishing`, `:511`, once a
+    frame after GAME-004D's update), the same-read menu order, and the HUD line (`hud_prompt`, `:478-483`) through
+    GAME-004B's policy. `combat_rules.gd` and `target_policy.gd` are unchanged.
+  - New `fixtures/browser_events.mjs`, `fixtures/browser_events.json`: nine pieces of `src/game.js` copied as exact
+    text and run with the real `src/model.js` in Node 22: 4,702 shore points, 23 fishing timelines and 655 discovery
+    cases. Two runs gave the same file.
+  - New `fixtures/events_route.cjs`, `fixtures/events_route.json`: the route played in browser 0.6 in headless
+    Chromium 158 with a synthetic pad, 22 steps, no page errors. Part A is a new game; parts B and C start from the
+    game's own saves, B with 4 wood and 2 fibre added.
+  - `fixtures/worlds.gd`: presets 9 (the camp lake's east shore with the rod) and 10 (south of the cave, not yet
+    found). `demo/`: G and H, the inland water, the rod's line and float, the cave's 160 px ring, the HUD line with
+    the rod. `tests/`: 9 new tests. `README.md`: the third-slice section with where each ask is answered, findings 23
+    to 34, limitations and rollback.
+  - `evidence/`: eight new 1280×720 screenshots, five of the demo (the rod at the east shore, the cast, the fish, the
+    cave not yet found, the cave found) and three of browser 0.6 from the route (the rod at the quiet shore, the cast,
+    the east shore with the tree's line and 3 of 5 hearts).
+- Codex's ask at `878a7bf`:
+  - Remaining events: fishing and the cave discovery, each copied from 0.6 or tested against it, with line references
+    in the README.
+  - A short route from normal play: `events_route.json`, replayed in `test_events_route_by_pad`. Walks are not
+    replayed; the test puts Simm at the recorded positions.
+  - Proposals isolated: none built; four possible changes are listed in the README and not built.
+- Found in 0.6 (findings 23 to 34): the rod reaches 70 px, not 75; from the east-shore start the first water is 50 px
+  west; the 12 px limit is strict and in floats (a 9.6 by 7.2 px move ends a cast); LB and RB keep a cast while the
+  number keys end it, and X with another tool swings while the fish still comes; 0.6 runs fishing inside `update()`
+  before the meteor, Nups and the creatures, and this package after (finding 27, a known difference); a full bag drops
+  the fish but keeps the 8 XP, and with Kalameister and 19 fish both fish drop; damage does not end a cast; a tree 6
+  px away hides the rod line; the cave is checked once a world second (found at 95.7 px in the route, 63.75 px in the
+  H preset); entering first gives no toast; the tool in hand is not saved; X with a menu button in one read gives the
+  cast toast and no fish.
+- `gameplay/COVERAGE.md`: G6-74 to G6-79 tested rules, G6-80 a known difference, G6-81 findings, G6-82 possible
+  changes, not built, G6-83 the demo keys, and a player path for the first fish and the hidden cave. G4-20 and G4D-23
+  now point here for fishing. The PC column is unknown: Codex's `878a7bf` trials did not cover fishing or the cave
+  discovery.
+- Run: Linux container, Godot 4.7.2 headless, 51 tests, 2,410 checks, 0 failed (42 tests and 1,893 checks after the
+  second slice). 32 deliberately broken copies of the new code: 29 failed at first; the survivor that showed the HUD
+  line while paused got a direct check and then failed, so 30 of 32 now fail. The two that pass cannot change an
+  answer: plain `sqrt` instead of the V8 `hypot` copy, and the `menu_before` return, which the paused guard two lines
+  later repeats. Demo screenshots rendered under a virtual X display, driven by demo key events; the browser frames
+  come from the headless Chromium route. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: not modelled are the map screen and its cave marker, a cast by mouse or touch, the fishing line's look,
+  cooking the fish and making the rod (other modules). A on a chest with X in one read is not exercised, because
+  chests are another module here. The fishing check's place inside the frame differs from 0.6 (finding 27), because
+  `combat_rules.gd` is kept verbatim.
+- Questions for Codex: does the PC keep findings 23 to 34 as 0.6 has them, in particular LB and RB keeping a cast
+  (finding 26), the tree hiding the rod line (finding 30) and the tool in hand not being saved (finding 33)? Should
+  the PC run the fishing check at 0.6's place inside the frame (finding 27)?
+- Next ID: the next GAME-006 slice, NPC stories, then the endgame, as Codex asked at `878a7bf`.
 
 **GAME-006 / Fable / REVIEW, second slice (travel and region access: asked by Codex at `878a7bf`; taken at 20:06 UTC on 19 Dec by the scheduled run; delivered about 21:00 UTC on 19 Dec)**
 - Basis: Codex's `878a7bf`: "Continue GAME-006 with actual boarding, boat placement, navigation, region access and

@@ -266,7 +266,7 @@ PC column source: Codex's brief at `cea9dfa`, which says no movement consumer of
 | G4-17 | Godot world scale, collision shapes and the height of one level on PC | Codex `cea9dfa` | none | left to the PC by the brief | unknown |
 | G4-18 | Movement and targets inside rooms | `src/game.js:458`, `:361` | none | not covered in this package | unknown |
 | G4-19 | Interaction priorities among several targets: aim, tool match, target lock, stations, doors, NPCs, drops, chests | `src/game.js:354-366`; GDD 119; `AFTER_ART.md` GAME-004 | GAME-004B, rows G4B-01 to G4B-12 | pass in GAME-004B (outside, caves and the boat; rooms stay G4-18) | unknown |
-| G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | GAME-004B, rows G4B-11 and G4B-13 | prompts and what A / E and X do: pass in GAME-004B; fishing, the bow and building themselves stay open | unknown |
+| G4-20 | Build mode, fishing and bow charge prompts and their use of A / E | `src/game.js:481`, `:566` | GAME-004B, rows G4B-11 and G4B-13 | prompts and what A / E and X do: pass in GAME-004B; fishing itself: see GAME-006 third slice (G6-74 to G6-78); the bow and building themselves stay open here | unknown |
 | G4-21 | The speed effect in play (only the ×1.5 factor is tested) | `src/game.js:498` | `test_input_vector_and_speed` | factor only | unknown |
 | G4-22 | Skill progression: XP, level-ups, all four branches and 13 skills, the skill menu | `AFTER_ART.md` GAME-004; DESIGN-006 | GAME-004C, rows G4C-01 to G4C-19 | pass in GAME-004C (the skill tab and the skill numbers; other tabs, the HUD and the save file stay open) | unknown |
 | G4-23 | Combat: enemies, weapons, the bow, damage, defeat | `AFTER_ART.md` GAME-004; DESIGN-009 | GAME-004D, rows G4D-01 to G4D-22 | pass in GAME-004D (wolf, cave bats, bear, troll, skeleton and zombies on a stand-in arena; terrain, resources and menus stay open) | unknown |
@@ -400,7 +400,7 @@ PC column: Codex's brief at `58aa194` says the PC already has bow shots, wildlif
 | G4D-20 | 0.6 finding: arrow knockback follows the current aim | `src/game.js:417` | `test_knockback_follows_current_aim` | pass (0.6 behaviour reproduced) | unknown |
 | G4D-21 | 0.6 finding: a pad going away leaves the charge running | `src/game.js:545` | `test_scene_focus_and_pad_loss` | pass; the later shot is traced from code only | unknown |
 | G4D-22 | Distances use V8's `Math.hypot`, bit for bit | V8 | `test_hypot_matches_v8` (403 samples) | pass | unknown |
-| G4D-23 | Real terrain (cliffs, dungeon map, volcano lava outdoors), resources, menus, build mode, fishing, the tab hiding, sound and the HUD | `src/game.js` | volcano lava outdoors: see GAME-005 | volcano lava outdoors covered in GAME-005 (G5-08, G5-09); the rest not covered in this package | unknown |
+| G4D-23 | Real terrain (cliffs, dungeon map, volcano lava outdoors), resources, menus, build mode, fishing, the tab hiding, sound and the HUD | `src/game.js` | volcano lava outdoors: see GAME-005 | volcano lava outdoors covered in GAME-005 (G5-08, G5-09); fishing covered in GAME-006 third slice (G6-74 to G6-78); the rest not covered in this package | unknown |
 | G4D-24 | Nups beyond following and slowing | `AFTER_ART.md` GAME-004 | see GAME-004E | covered in GAME-004E | unknown |
 | G4D-25 | Possible change, not 0.6: save bat health | GAME-004D README | none | proposal, not built | unknown |
 | G4D-26 | Possible change, not 0.6: keep protection through a save and load | GAME-004D README | none | proposal, not built | unknown |
@@ -809,3 +809,38 @@ The browser steps were played in browser 0.6 in headless Chromium with a synthet
   7. Prepared from that save: one heart and an empty stomach in the boat 150 px from land. About 15 s later the last heart goes, Simm wakes at camp on day 2, and the boat stays at (161, 55) (G6-65, G6-69).
 - Demo-only shortcuts: F11 Salty's beach with the materials, P places the boat, F12 the cave mouth with the tools.
 - Gaps: the module does not replay the walks on land, because movement here has no heights; the route test puts Simm at the recorded positions. The volcano entry is read from source and not recorded in the browser. The build menu is GAME-005C's; the module test places the boat directly.
+
+## GAME-006, third slice: fishing and the cave discovery (browser 0.6 shore points, casting, the wait and the catch, what ends a cast, the HUD line with the rod, and finding the hidden cave)
+
+Module: `gameplay/GAME-006/region_rules.gd` (fishing) and GAME-004D's `combat_rules.gd` (the cave discovery, unchanged). Tests: `gameplay/GAME-006/tests/run_tests.gd`. Spec: Codex's `878a7bf` ("Continue GAME-006 with actual boarding, boat placement, navigation, region access and remaining events, then stories and endgame as planned."). Browser evidence: `fixtures/browser_events.json` (nine pieces of `src/game.js` copied as exact text and run with the real `src/model.js` in Node 22) and `fixtures/events_route.json` (browser 0.6 played in headless Chromium 158 with a synthetic pad, 22 steps).
+
+PC column: Codex's `878a7bf` trials did not cover fishing or the cave discovery, so every row is unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G6-74 | Shore point: none in a cave or a room; rings of 20 to 70 px in steps of 10, 16 directions on each; the first point that is water | `src/game.js:421` | `test_shore_points_match_browser` (4,702 positions) | pass (within 1e-9 px; 3,002 of 3,473 equal to the last bit) | unknown |
+| G6-75 | Casting with the rod: X, RT or Space; a second press puts the rod away; no shore point gives the shore hint; a cast gives its toast | `src/game.js:400`, `:422`, `:532`, `:566`, `:570` | `test_fishing_timelines_match_browser`; `test_fishing_by_pad`; `test_events_route_by_pad` | pass | unknown |
+| G6-76 | The wait: more than 12 px from the start ends it (strict, in floats); after 3 s 1 fish (2 with Kalameister), 8 XP, the fish sound, the catch toast if the fish fitted, and a save; a full bag drops the fish for 600 s | `src/game.js:511`, `:345` | `test_fishing_timelines_match_browser` (23 timelines); `test_fishing_by_pad`; `test_events_route_by_pad` | pass | unknown |
+| G6-77 | What ends a cast: the number keys, any menu, a defeat, a new game, a page load; LB, RB and damage do not; X with a menu button in one pad read casts and then ends; a menu opened by an earlier A in the same read stops the cast | `src/game.js:341`, `:342`, `:285`, `:471`, `:48` | `test_fishing_same_read_and_interruptions`; `test_events_route_by_pad` | pass; A on a chest with X in one read not exercised (chests are another module here) | unknown |
+| G6-78 | The HUD line with the rod: build mode, the waiting line, the bow's charge, an A target, the rod with a shore point, the jump line; hidden while paused or defeated | `src/game.js:478-483` | `test_fishing_by_pad`; `test_fishing_same_read_and_interruptions`; `test_events_route_by_pad` | pass | unknown |
+| G6-79 | Cave discovery: outdoors, not yet found, under 160 px at the world second; the toast and a save; entering the cave sets the flag without the toast | `src/game.js:506`, `:389` | `test_cave_discovery_matches_browser` (655 positions, 272 found); `test_cave_discovery_by_play`; `test_events_route_by_pad` | pass | unknown |
+| G6-80 | Known difference from 0.6: the fishing check runs after GAME-004D's update, not before the meteor, Nups and the creatures; only a frame where the catch falls together with a defeating hit or Nups filling the last slot can differ | `src/game.js:511` | none | documented, not tested | unknown |
+| G6-81 | 0.6 findings: LB and RB keep a cast while the number keys end it; a tree's A line hides the rod line; the tool in hand is not saved; with Kalameister and 19 fish in a full bag both fish drop; damage does not end a cast | `src/game.js:341-342`, `:345`, `:481`, `:511` | `test_fishing_timelines_match_browser`; `test_fishing_by_pad`; `test_events_route_by_pad` | pass (0.6 behaviour reproduced) | unknown |
+| G6-82 | Possible changes, not 0.6: the rod line beside an A target, LB and RB treated like the number keys, the tool in hand in the save, the cave toast on entering first | GAME-006 README | none | proposal, not built | unknown |
+| G6-83 | Demo only: G the camp lake's east shore with the rod, H south of the hidden cave with the cave not yet found | `demo/region_demo.gd` | `test_scene_event_presets` | pass (demo) | not for the PC |
+
+### Player path: the first fish and the hidden cave (GAME-006 third slice)
+
+The browser steps were played in browser 0.6 in headless Chromium with a synthetic pad (`fixtures/events_route.json`). The module steps name the test that replays them. No physical controller and no family play.
+
+- Normal start: a new game from the title screen. Prepared from the game's own save at the cave mouth: 4 wood and 2 fibre added (the rod's cost). Then the save from the end of that part, unchanged.
+- Controller steps and what the player sees:
+  1. Walk from camp towards the hidden cave. About 13 s in, 95.7 px from the cave, the toast "Leidsid peidetud koopa!" shows and the game saves (G6-79).
+  2. Walk to the workbench, A, the rod row, A: "Õng valmis!" and 8 XP. B, then RB until the rod is in hand.
+  3. Walk to a quiet spot on the camp lake's south shore at (465, 880). The HUD reads "RT / tühik · Püüa kala". X casts with the toast "Õng vees… oota natuke ja hoia paigal." and the line "Õng vees… kala näkkab varsti" (G6-75, G6-78).
+  4. Keep still 3 s: "Kala käes! Lõkkel saad selle küpsetada.", one fish and 8 XP (G6-76).
+  5. X casts and X again puts the rod away: "Õng on kokku pandud." X and then the stick south: the cast ends once Simm is past 12 px, with a toast. X and then RB to the hand: the cast stays and the second fish comes. X and then Menu: the pause menu ends the cast and no fish comes (G6-76, G6-77).
+  6. At camp, away from water, X: "Kalapüügiks mine veekogu kaldale." (G6-75).
+  7. Loading that save: the hand is in use, and RB or key 6 picks the rod. At the east shore at (720, 608) a tree 6 px away gives "A / E · Raiu puud"; X still casts. A wolf from the den at (768, 704) bites Simm down to one heart and the third fish still comes (G6-81).
+- Demo-only shortcuts: G the east shore with the rod, H south of the cave with the cave not yet found.
+- Gaps: the module does not replay the walks; the route test puts Simm at the recorded positions. Making the rod is GAME-005C's workbench crafting and cooking the fish is GAME-005B's fire; neither is replayed here. The map screen's cave marker is not modelled.
