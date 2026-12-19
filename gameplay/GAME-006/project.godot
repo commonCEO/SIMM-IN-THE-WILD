@@ -1,0 +1,22 @@
+; GAME-006 demo project. Open this folder in Godot 4 to run the placeholder region
+; encounter. The modules under test are res://region_rules.gd and res://combat_rules.gd
+; (GAME-004D's module, copied unchanged).
+
+config_version=5
+
+[application]
+
+config/name="GAME-006 region encounter demo"
+run/main_scene="res://demo/region_demo.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

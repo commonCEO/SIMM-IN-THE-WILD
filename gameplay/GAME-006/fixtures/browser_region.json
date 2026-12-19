@@ -1,0 +1,6433 @@
+{
+ "recorder": "gameplay/GAME-006/fixtures/browser_region.mjs",
+ "source_sha256": {
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad"
+ },
+ "source_lines": {
+  "placed_hostiles": 97,
+  "region_wildlife": 100,
+  "tracked_quest": 581
+ },
+ "hostile_types": [
+  "wolf",
+  "bear",
+  "skeleton",
+  "polarBear",
+  "troll",
+  "jaguar"
+ ],
+ "world": {
+  "width": 192,
+  "height": 144,
+  "seaX": 164,
+  "cave": {
+   "x": 2080,
+   "y": 928
+  },
+  "volcano": {
+   "x": 4224,
+   "y": 3584
+  },
+  "whale": {
+   "x": 5856,
+   "y": 2048
+  }
+ },
+ "names": {
+  "bone": "Luu",
+  "cloth": "Kangas",
+  "fang": "Kihv",
+  "fur": "Karusnahk",
+  "frostShard": "J\u00e4\u00e4kild",
+  "trollMoss": "Trollisammal",
+  "gold": "Kuld",
+  "banana": "Banaan",
+  "salve": "Ravisalv",
+  "wood": "Puit",
+  "stone": "Kivi",
+  "berries": "Marjad",
+  "crystal": "Kristall",
+  "star": "T\u00e4hemetall",
+  "herbs": "Maitsetaim",
+  "meat": "Metsloomaliha",
+  "roast": "K\u00fcpseliha",
+  "stew": "Metsahautis",
+  "ironOre": "Rauamaak",
+  "copperOre": "Vasemaak",
+  "iron": "Rauakang",
+  "copper": "Vasekang",
+  "slab": "Kiviplaat",
+  "fish": "Kala",
+  "cookedFish": "K\u00fcpsetatud kala",
+  "carrot": "Porgand",
+  "potato": "Kartul",
+  "magicFlower": "V\u00f5lulill",
+  "healPotion": "Tervendav jook",
+  "speedPotion": "Kiirusejook",
+  "peacePotion": "Loomas\u00f5bra jook",
+  "water": "Joogivesi",
+  "pearl": "Merep\u00e4rl",
+  "fiber": "Taimekiud",
+  "sand": "Liiv",
+  "glass": "Klaas",
+  "bakedPotato": "K\u00fcpsekartul"
+ },
+ "item_ids": [
+  "bone",
+  "cloth",
+  "fang",
+  "fur",
+  "frostShard",
+  "trollMoss",
+  "gold",
+  "banana",
+  "salve",
+  "wood",
+  "stone",
+  "berries",
+  "crystal",
+  "star",
+  "herbs",
+  "meat",
+  "roast",
+  "stew",
+  "ironOre",
+  "copperOre",
+  "iron",
+  "copper",
+  "slab",
+  "fish",
+  "cookedFish",
+  "carrot",
+  "potato",
+  "magicFlower",
+  "healPotion",
+  "speedPotion",
+  "peacePotion",
+  "water",
+  "pearl",
+  "fiber",
+  "sand",
+  "glass",
+  "bakedPotato"
+ ],
+ "npcs": [
+  {
+   "id": "ranger",
+   "name": "LEINA",
+   "age": 13,
+   "role": "Aednik",
+   "sprite": 5,
+   "x": 928,
+   "y": 864,
+   "line": "TERE! SEEMNEST V\u00d5IB KASVADA SUUR IDEE.",
+   "request": {
+    "carrot": 3
+   },
+   "reward": {
+    "herbs": 4,
+    "wood": 8
+   },
+   "task": "KASVATA JA TOO KOLM PORGANDIT."
+  },
+  {
+   "id": "miner",
+   "name": "BRONKINGS",
+   "age": 22,
+   "role": "Sepp",
+   "sprite": 2,
+   "x": 1120,
+   "y": 960,
+   "line": "HEA T\u00d6\u00d6 ALGAB AUSAST KAUBAST.",
+   "request": {
+    "iron": 2
+   },
+   "reward": {
+    "crystal": 2,
+    "copper": 3
+   },
+   "task": "TOO KAKS RAUAKANGI. AITAN SUL SEPANA EDASI J\u00d5UDA."
+  },
+  {
+   "id": "trader",
+   "name": "SALTY",
+   "age": 27,
+   "role": "Kalamees",
+   "sprite": 4,
+   "x": 4992,
+   "y": 2048,
+   "line": "MERI JUTUSTAB LUGUSID. VAALAD ON MEIE S\u00d5BRAD!",
+   "request": {
+    "fish": 3
+   },
+   "reward": {
+    "iron": 3,
+    "water": 5
+   },
+   "task": "TOO KOLM KALA. IDAS OOTAB S\u00d5BRALIK VAAL."
+  },
+  {
+   "id": "karjon",
+   "name": "KARJON",
+   "age": 165,
+   "role": "R\u00e4ndur",
+   "sprite": 1,
+   "x": 1280,
+   "y": 832,
+   "line": "165 AASTAT JA IKKA UUDISHIMULIK! KOOBAS PEIDAB END KAUGEL IDAS, M\u00c4GEDE L\u00d5UNASERVAS.",
+   "request": {
+    "bone": 3
+   },
+   "reward": {
+    "frostShard": 2,
+    "wood": 10
+   },
+   "task": "TOO KOLM LUUD LUUKEREDELT. KOOPA JAOKS VAJAD KIRKAT JA T\u00d5RVIKUT."
+  },
+  {
+   "id": "anyo",
+   "name": "ANYO",
+   "age": 36,
+   "role": "V\u00f5lur",
+   "sprite": 3,
+   "x": 1792,
+   "y": 896,
+   "line": "MA H\u00d5LJUN, SEST \u00d5PPIMINE EI PEA MAA K\u00dcLJES KINNI OLEMA.",
+   "request": {
+    "crystal": 2
+   },
+   "reward": {
+    "star": 4,
+    "magicFlower": 3
+   },
+   "task": "TOO KAKS KRISTALLI. TASUKS T\u00c4HEMETALL JA V\u00d5LULILLED."
+  },
+  {
+   "id": "diego",
+   "name": "DIEGO",
+   "age": 7,
+   "role": "D\u017eunglipoiss",
+   "sprite": 0,
+   "x": 800,
+   "y": 2880,
+   "line": "PSST! MINU ROTT TUNNEB SIIN IGA PUUD. M\u00c4NGIME!",
+   "request": {
+    "berries": 5
+   },
+   "reward": {
+    "banana": 5,
+    "fiber": 6
+   },
+   "task": "TOO VIIS MARJA MULLE JA MU ROTILE."
+  }
+ ],
+ "region": [
+  {
+   "type": "wolf",
+   "tx": 24,
+   "ty": 22,
+   "x": 768,
+   "y": 704,
+   "source": "game.js:97",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "fang": 1,
+    "fur": 1,
+    "meat": 1
+   },
+   "hostile": true,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "wolf",
+   "tx": 40,
+   "ty": 32,
+   "x": 1280,
+   "y": 1024,
+   "source": "game.js:97",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "fang": 1,
+    "fur": 1,
+    "meat": 1
+   },
+   "hostile": true,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "bear",
+   "tx": 39,
+   "ty": 12,
+   "x": 1248,
+   "y": 384,
+   "source": "game.js:97",
+   "hp": 7,
+   "health_table": 7,
+   "loot": {
+    "fur": 3,
+    "meat": 2
+   },
+   "hostile": true,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "skeleton",
+   "tx": 49,
+   "ty": 12,
+   "x": 1568,
+   "y": 384,
+   "source": "game.js:97",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "bone": 2,
+    "ironOre": 1
+   },
+   "hostile": true,
+   "biome": "snow",
+   "height": 1,
+   "water": false
+  },
+  {
+   "type": "skeleton",
+   "tx": 52,
+   "ty": 8,
+   "x": 1664,
+   "y": 256,
+   "source": "game.js:97",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "bone": 2,
+    "ironOre": 1
+   },
+   "hostile": true,
+   "biome": "snow",
+   "height": 1,
+   "water": false
+  },
+  {
+   "type": "fox",
+   "tx": 42,
+   "ty": 45,
+   "x": 1360,
+   "y": 1456,
+   "source": "game.js:100",
+   "hp": 2,
+   "health_table": 2,
+   "loot": {
+    "fur": 1
+   },
+   "hostile": false,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "fox",
+   "tx": 58,
+   "ty": 48,
+   "x": 1872,
+   "y": 1552,
+   "source": "game.js:100",
+   "hp": 2,
+   "health_table": 2,
+   "loot": {
+    "fur": 1
+   },
+   "hostile": false,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "snowHare",
+   "tx": 66,
+   "ty": 18,
+   "x": 2128,
+   "y": 592,
+   "source": "game.js:100",
+   "hp": 1,
+   "health_table": 1,
+   "loot": {
+    "meat": 1
+   },
+   "hostile": false,
+   "biome": "snow",
+   "height": 1,
+   "water": false
+  },
+  {
+   "type": "snowHare",
+   "tx": 77,
+   "ty": 12,
+   "x": 2480,
+   "y": 400,
+   "source": "game.js:100",
+   "hp": 1,
+   "health_table": 1,
+   "loot": {
+    "meat": 1
+   },
+   "hostile": false,
+   "biome": "snow",
+   "height": 4,
+   "water": false
+  },
+  {
+   "type": "arcticFox",
+   "tx": 86,
+   "ty": 18,
+   "x": 2768,
+   "y": 592,
+   "source": "game.js:100",
+   "hp": 2,
+   "health_table": 2,
+   "loot": {
+    "fur": 1
+   },
+   "hostile": false,
+   "biome": "snow",
+   "height": 4,
+   "water": false
+  },
+  {
+   "type": "polarBear",
+   "tx": 84,
+   "ty": 10,
+   "x": 2704,
+   "y": 336,
+   "source": "game.js:100",
+   "hp": 8,
+   "health_table": 8,
+   "loot": {
+    "fur": 3,
+    "frostShard": 1
+   },
+   "hostile": true,
+   "biome": "snow",
+   "height": 6,
+   "water": false
+  },
+  {
+   "type": "ibex",
+   "tx": 62,
+   "ty": 12,
+   "x": 2000,
+   "y": 400,
+   "source": "game.js:100",
+   "hp": 3,
+   "health_table": 3,
+   "loot": {
+    "fur": 1,
+    "meat": 2
+   },
+   "hostile": false,
+   "biome": "snow",
+   "height": 1,
+   "water": false
+  },
+  {
+   "type": "ibex",
+   "tx": 93,
+   "ty": 13,
+   "x": 2992,
+   "y": 432,
+   "source": "game.js:100",
+   "hp": 3,
+   "health_table": 3,
+   "loot": {
+    "fur": 1,
+    "meat": 2
+   },
+   "hostile": false,
+   "biome": "snow",
+   "height": 8,
+   "water": false
+  },
+  {
+   "type": "troll",
+   "tx": 72,
+   "ty": 20,
+   "x": 2320,
+   "y": 656,
+   "source": "game.js:100",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "trollMoss": 2,
+    "stone": 2
+   },
+   "hostile": true,
+   "biome": "snow",
+   "height": 1,
+   "water": false
+  },
+  {
+   "type": "troll",
+   "tx": 90,
+   "ty": 9,
+   "x": 2896,
+   "y": 304,
+   "source": "game.js:100",
+   "hp": 4,
+   "health_table": 4,
+   "loot": {
+    "trollMoss": 2,
+    "stone": 2
+   },
+   "hostile": true,
+   "biome": "snow",
+   "height": 8,
+   "water": false
+  },
+  {
+   "type": "jaguar",
+   "tx": 43,
+   "ty": 77,
+   "x": 1392,
+   "y": 2480,
+   "source": "game.js:100",
+   "hp": 5,
+   "health_table": 5,
+   "loot": {
+    "fang": 2,
+    "fur": 1
+   },
+   "hostile": true,
+   "biome": "jungle",
+   "height": 0,
+   "water": false
+  },
+  {
+   "type": "fox",
+   "tx": 15,
+   "ty": 68,
+   "x": 496,
+   "y": 2192,
+   "source": "game.js:100",
+   "hp": 2,
+   "health_table": 2,
+   "loot": {
+    "fur": 1
+   },
+   "hostile": false,
+   "biome": "forest",
+   "height": 0,
+   "water": false
+  }
+ ],
+ "objectives": [
+  {
+   "label": "fresh",
+   "inventory": {
+    "wood": 0,
+    "herbs": 0,
+    "bone": 0
+   },
+   "gathered_wood": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": false
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "wood 4",
+   "inventory": {
+    "wood": 4,
+    "herbs": 0,
+    "bone": 0
+   },
+   "gathered_wood": 4,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": false
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "wood 5",
+   "inventory": {
+    "wood": 5,
+    "herbs": 0,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "herbs 1",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "chest with 3 stone 50 px away",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [
+    {
+     "x": 31,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 3/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "that chest 300 px away",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "npcQuests": {},
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  },
+  {
+   "label": "pickaxe",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe"
+   ],
+   "npcQuests": {},
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": false
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "LEINA",
+    "text": "Porgand: 0/3"
+   }
+  },
+  {
+   "label": "torch",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {},
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "LEINA",
+    "text": "Porgand: 0/3"
+   }
+  },
+  {
+   "label": "leina done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "BRONKINGS",
+    "text": "Rauakang: 0/2"
+   }
+  },
+  {
+   "label": "bronkings done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "SALTY",
+    "text": "Kala: 0/3"
+   }
+  },
+  {
+   "label": "salty done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 0
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "KARJON",
+    "text": "Luu: 0/3"
+   }
+  },
+  {
+   "label": "bone 1",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "KARJON",
+    "text": "Luu: 1/3"
+   }
+  },
+  {
+   "label": "bone 4",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 4
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "KARJON",
+    "text": "Luu: 3/3"
+   }
+  },
+  {
+   "label": "karjon done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": false,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": false
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "ANYO",
+    "text": "Kristall: 0/2"
+   }
+  },
+  {
+   "label": "crystal found",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 0,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 0/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "ANYO",
+    "text": "Kristall: 0/2"
+   }
+  },
+  {
+   "label": "night 1",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": false,
+    "shelterFound": false,
+    "nightsSurvived": 1,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": false
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "ANYO",
+    "text": "Kristall: 0/2"
+   }
+  },
+  {
+   "label": "nups friend",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": false,
+    "nightsSurvived": 1,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "ANYO",
+    "text": "Kristall: 0/2"
+   }
+  },
+  {
+   "label": "anyo done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": false,
+    "nightsSurvived": 1,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "DIEGO",
+    "text": "Marjad: 0/5"
+   }
+  },
+  {
+   "label": "diego done",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": false,
+    "nightsSurvived": 1,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": false
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Oma paik maailmas",
+    "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+    "done": false
+   }
+  },
+  {
+   "label": "shelter found",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": true,
+    "nightsSurvived": 1,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": true
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+     "done": false
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "Kolm t\u00e4histaevast",
+    "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 1/3.",
+    "done": false
+   }
+  },
+  {
+   "label": "night 3",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": true,
+    "nightsSurvived": 3,
+    "beaconBuilt": false
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": true
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 3/3.",
+     "done": true
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": false
+    }
+   ],
+   "tracked": {
+    "title": "T\u00e4hemajakas",
+    "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+    "done": false
+   }
+  },
+  {
+   "label": "beacon built",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 5,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": true,
+    "nightsSurvived": 3,
+    "beaconBuilt": true
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": true
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": true
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 3/3.",
+     "done": true
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": true
+    }
+   ],
+   "tracked": {
+    "title": "Sinu seiklus j\u00e4tkub",
+    "text": "Avasta ja ehita oma maailma."
+   }
+  },
+  {
+   "label": "gathered wood back to 0",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": true,
+    "nightsSurvived": 3,
+    "beaconBuilt": true
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": false
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": true
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": true
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 3/3.",
+     "done": true
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": true
+    }
+   ],
+   "tracked": {
+    "title": "Esimesed varud",
+    "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+    "done": false
+   }
+  },
+  {
+   "label": "pickaxe lost",
+   "inventory": {
+    "wood": 5,
+    "herbs": 1,
+    "bone": 1
+   },
+   "gathered_wood": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "torch"
+   ],
+   "npcQuests": {
+    "ranger": true,
+    "miner": true,
+    "trader": true,
+    "karjon": true,
+    "anyo": true,
+    "diego": true
+   },
+   "chests": [
+    {
+     "x": 40,
+     "y": 30,
+     "items": {
+      "stone": 3
+     }
+    }
+   ],
+   "flags": {
+    "crystalFound": true,
+    "alienFriend": true,
+    "shelterFound": true,
+    "nightsSurvived": 3,
+    "beaconBuilt": true
+   },
+   "steps": [
+    {
+     "title": "Esimesed varud",
+     "text": "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu.",
+     "done": false
+    },
+    {
+     "title": "T\u00f6\u00f6riistad seikluseks",
+     "text": "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual.",
+     "done": false
+    },
+    {
+     "title": "Valgus pimeduses",
+     "text": "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks.",
+     "done": true
+    },
+    {
+     "title": "Metsa saladus",
+     "text": "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas.",
+     "done": true
+    },
+    {
+     "title": "S\u00f5ber t\u00e4htedelt",
+     "text": "Leia ida poolt meteoriit ja \u00fctle Nupsile tere.",
+     "done": true
+    },
+    {
+     "title": "Oma paik maailmas",
+     "text": "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju.",
+     "done": true
+    },
+    {
+     "title": "Kolm t\u00e4histaevast",
+     "text": "Ela \u00fcle kolm \u00f6\u00f6d. Seni \u00fcle elatud: 3/3.",
+     "done": true
+    },
+    {
+     "title": "T\u00e4hemajakas",
+     "text": "Sulata metallid ja ehita kristallist t\u00e4hemajakas \u2014 sinu baasi s\u00e4rav s\u00fcda.",
+     "done": true
+    }
+   ],
+   "tracked": {
+    "title": "Sinu esimene kivikirka",
+    "text": "Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual."
+   }
+  }
+ ],
+ "hand_ins": [
+  {
+   "label": "karjon, no bones",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {},
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {},
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 0
+   },
+   "can_pay": false,
+   "result": false,
+   "after": {
+    "inventory": {},
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 0
+   }
+  },
+  {
+   "label": "karjon, two bones",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 2
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 2
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": false,
+   "result": false,
+   "after": {
+    "inventory": {
+     "bone": 2
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   }
+  },
+  {
+   "label": "karjon, three bones",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "frostShard": 2,
+     "wood": 10
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "karjon, four bones and iron ore",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 4,
+     "ironOre": 2
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 4,
+     "ironOre": 2
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 2
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "bone": 1,
+     "frostShard": 2,
+     "wood": 10,
+     "ironOre": 2
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 4
+   }
+  },
+  {
+   "label": "karjon, three bones, already done",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 0,
+    "done": [
+     "karjon"
+    ],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 1
+   },
+   "can_pay": true,
+   "result": false,
+   "after": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 1
+   }
+  },
+  {
+   "label": "karjon, bag full: paying frees no slot and two rewards need two",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 23,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 23,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   },
+   "can_pay": true,
+   "result": false,
+   "after": {
+    "inventory": {
+     "bone": 23,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   }
+  },
+  {
+   "label": "karjon, bag full: three bones free their slot, two rewards need two",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "water": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "water": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   },
+   "can_pay": true,
+   "result": false,
+   "after": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "water": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   }
+  },
+  {
+   "label": "karjon, one slot short after paying",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 15,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 15,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   },
+   "can_pay": true,
+   "result": false,
+   "after": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 15,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   }
+  },
+  {
+   "label": "karjon, wood stack has room for 10",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 5,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3,
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 5,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 20
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "cloth": 20,
+     "fang": 20,
+     "fur": 20,
+     "frostShard": 2,
+     "trollMoss": 20,
+     "gold": 20,
+     "banana": 20,
+     "salve": 20,
+     "wood": 15,
+     "stone": 20,
+     "herbs": 20,
+     "meat": 20,
+     "roast": 20,
+     "stew": 20,
+     "copperOre": 20,
+     "slab": 20,
+     "magicFlower": 20,
+     "fiber": 20,
+     "sand": 20,
+     "glass": 20
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 20
+   }
+  },
+  {
+   "label": "karjon, level up from the 35 XP",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 20,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "bone": 3
+    },
+    "xp": 20,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "frostShard": 2,
+     "wood": 10
+    },
+    "xp": 20,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "karjon": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "leina, three carrots",
+   "npc": "ranger",
+   "setup": {
+    "inventory": {
+     "carrot": 3
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "carrot": 3
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "wood": 8,
+     "herbs": 4
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "ranger": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "bronkings, two iron",
+   "npc": "miner",
+   "setup": {
+    "inventory": {
+     "iron": 2
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "iron": 2
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "crystal": 2,
+     "copper": 3
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "miner": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "salty, three fish",
+   "npc": "trader",
+   "setup": {
+    "inventory": {
+     "fish": 3
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "fish": 3
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "iron": 3,
+     "water": 5
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "trader": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "anyo, two crystals",
+   "npc": "anyo",
+   "setup": {
+    "inventory": {
+     "crystal": 2
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "crystal": 2
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "star": 4,
+     "magicFlower": 3
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "anyo": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "diego, five berries",
+   "npc": "diego",
+   "setup": {
+    "inventory": {
+     "berries": 5
+    },
+    "xp": 0,
+    "done": [],
+    "chest": null,
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {
+     "berries": 5
+    },
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 1
+   },
+   "can_pay": true,
+   "result": true,
+   "after": {
+    "inventory": {
+     "banana": 5,
+     "fiber": 6
+    },
+    "xp": 0,
+    "level": 2,
+    "points": 1,
+    "npcQuests": {
+     "diego": true
+    },
+    "used": 2
+   }
+  },
+  {
+   "label": "karjon, three bones in a nearby chest only",
+   "npc": "karjon",
+   "setup": {
+    "inventory": {},
+    "xp": 0,
+    "done": [],
+    "chest": {
+     "bone": 3
+    },
+    "bagSlots": 20
+   },
+   "before": {
+    "inventory": {},
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 0
+   },
+   "can_pay": false,
+   "result": false,
+   "after": {
+    "inventory": {},
+    "xp": 0,
+    "level": 1,
+    "points": 0,
+    "npcQuests": {},
+    "used": 0
+   }
+  }
+ ],
+ "whale": [
+  {
+   "policy": "never",
+   "dt": 0.016666666666666666,
+   "end_frame": 2101,
+   "result": "escaped",
+   "frames": [
+    {
+     "frame": 30,
+     "held": false,
+     "time": 0.49999999999999994,
+     "marker": 0.2599999999999998,
+     "target": 0.735611875746211,
+     "progress": 0.03333333333333337,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": false,
+     "time": 1.0000000000000013,
+     "marker": 0.019999999999999615,
+     "target": 0.7546032795111906,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": false,
+     "time": 1.4999999999999996,
+     "marker": 0,
+     "target": 0.539513602256763,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": false,
+     "time": 1.9999999999999978,
+     "marker": 0,
+     "target": 0.2880953013137809,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": false,
+     "time": 2.499999999999996,
+     "marker": 0,
+     "target": 0.23150120309432054,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": false,
+     "time": 2.9999999999999942,
+     "marker": 0,
+     "target": 0.42176366050429764,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 210,
+     "held": false,
+     "time": 3.4999999999999925,
+     "marker": 0,
+     "target": 0.6839562476412577,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 240,
+     "held": false,
+     "time": 3.9999999999999907,
+     "marker": 0,
+     "target": 0.7770203090545477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 270,
+     "held": false,
+     "time": 4.499999999999989,
+     "marker": 0,
+     "target": 0.6153931758676973,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 300,
+     "held": false,
+     "time": 4.999999999999988,
+     "marker": 0,
+     "target": 0.3476740889509823,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 330,
+     "held": false,
+     "time": 5.499999999999986,
+     "marker": 0,
+     "target": 0.22000274216580296,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 360,
+     "held": false,
+     "time": 5.999999999999984,
+     "marker": 0,
+     "target": 0.34975958295987064,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 390,
+     "held": false,
+     "time": 6.499999999999982,
+     "marker": 0,
+     "target": 0.6176467703114504,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 420,
+     "held": false,
+     "time": 6.9999999999999805,
+     "marker": 0,
+     "target": 0.7773700595945622,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 450,
+     "held": false,
+     "time": 7.499999999999979,
+     "marker": 0,
+     "target": 0.6820805952440018,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 480,
+     "held": false,
+     "time": 7.999999999999977,
+     "marker": 0,
+     "target": 0.4193870713337941,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 510,
+     "held": false,
+     "time": 8.500000000000002,
+     "marker": 0,
+     "target": 0.2308087022737238,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 540,
+     "held": false,
+     "time": 9.000000000000027,
+     "marker": 0,
+     "target": 0.2897235709039405,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 570,
+     "held": false,
+     "time": 9.500000000000052,
+     "marker": 0,
+     "target": 0.5419656187056552,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 600,
+     "held": false,
+     "time": 10.000000000000076,
+     "marker": 0,
+     "target": 0.7556246702037532,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 630,
+     "held": false,
+     "time": 10.500000000000101,
+     "marker": 0,
+     "target": 0.7342635787900647,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 660,
+     "held": false,
+     "time": 11.000000000000126,
+     "marker": 0,
+     "target": 0.49752163339861627,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 690,
+     "held": false,
+     "time": 11.500000000000151,
+     "marker": 0,
+     "target": 0.26305828683090715,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 720,
+     "held": false,
+     "time": 12.000000000000176,
+     "marker": 0,
+     "target": 0.24643805863818707,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 750,
+     "held": false,
+     "time": 12.5000000000002,
+     "marker": 0,
+     "target": 0.462941509972735,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 780,
+     "held": false,
+     "time": 13.000000000000226,
+     "marker": 0,
+     "target": 0.7135163661343705,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 810,
+     "held": false,
+     "time": 13.50000000000025,
+     "marker": 0,
+     "target": 0.7677852599532199,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 840,
+     "held": false,
+     "time": 14.000000000000275,
+     "marker": 0,
+     "target": 0.575853620726055,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 870,
+     "held": false,
+     "time": 14.5000000000003,
+     "marker": 0,
+     "target": 0.3141825124202433,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 900,
+     "held": false,
+     "time": 15.000000000000325,
+     "marker": 0,
+     "target": 0.22335114525402677,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 930,
+     "held": false,
+     "time": 15.50000000000035,
+     "marker": 0,
+     "target": 0.38686945930972105,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 960,
+     "held": false,
+     "time": 16.000000000000373,
+     "marker": 0,
+     "target": 0.6543994707478477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 990,
+     "held": false,
+     "time": 16.500000000000345,
+     "marker": 0,
+     "target": 0.7799753208300322,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1020,
+     "held": false,
+     "time": 17.000000000000316,
+     "marker": 0,
+     "target": 0.6481431521134564,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1050,
+     "held": false,
+     "time": 17.500000000000288,
+     "marker": 0,
+     "target": 0.3801088525409321,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1080,
+     "held": false,
+     "time": 18.00000000000026,
+     "marker": 0,
+     "target": 0.222301921035909,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1110,
+     "held": false,
+     "time": 18.50000000000023,
+     "marker": 0,
+     "target": 0.31980932266013906,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1140,
+     "held": false,
+     "time": 19.000000000000203,
+     "marker": 0,
+     "target": 0.5829832020387362,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1170,
+     "held": false,
+     "time": 19.500000000000174,
+     "marker": 0,
+     "target": 0.7698627081595706,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1200,
+     "held": false,
+     "time": 20.000000000000146,
+     "marker": 0,
+     "target": 0.7086316849341633,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1230,
+     "held": false,
+     "time": 20.500000000000117,
+     "marker": 0,
+     "target": 0.45558565273461665,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1260,
+     "held": false,
+     "time": 21.00000000000009,
+     "marker": 0,
+     "target": 0.2433739665836026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1290,
+     "held": false,
+     "time": 21.50000000000006,
+     "marker": 0,
+     "target": 0.26710307206401124,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1320,
+     "held": false,
+     "time": 22.000000000000032,
+     "marker": 0,
+     "target": 0.5049565390295337,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1350,
+     "held": false,
+     "time": 22.500000000000004,
+     "marker": 0,
+     "target": 0.7382529868695542,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1380,
+     "held": false,
+     "time": 22.999999999999975,
+     "marker": 0,
+     "target": 0.7525007373416726,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1410,
+     "held": false,
+     "time": 23.499999999999947,
+     "marker": 0,
+     "target": 0.5346004743686923,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1440,
+     "held": false,
+     "time": 23.99999999999992,
+     "marker": 0,
+     "target": 0.2848886948294026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1470,
+     "held": false,
+     "time": 24.49999999999989,
+     "marker": 0,
+     "target": 0.23294925722732934,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1500,
+     "held": false,
+     "time": 24.99999999999986,
+     "marker": 0,
+     "target": 0.4265350409628251,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1530,
+     "held": false,
+     "time": 25.499999999999833,
+     "marker": 0,
+     "target": 0.6876641692360755,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1560,
+     "held": false,
+     "time": 25.999999999999805,
+     "marker": 0,
+     "target": 0.7762557257713537,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1590,
+     "held": false,
+     "time": 26.499999999999776,
+     "marker": 0,
+     "target": 0.6108590420510287,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1620,
+     "held": false,
+     "time": 26.999999999999748,
+     "marker": 0,
+     "target": 0.3435390663216646,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1650,
+     "held": false,
+     "time": 27.49999999999972,
+     "marker": 0,
+     "target": 0.22006855145958293,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1680,
+     "held": false,
+     "time": 27.99999999999969,
+     "marker": 0,
+     "target": 0.35396571941551697,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1710,
+     "held": false,
+     "time": 28.499999999999662,
+     "marker": 0,
+     "target": 0.6221261314692209,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1740,
+     "held": false,
+     "time": 28.999999999999634,
+     "marker": 0,
+     "target": 0.7780043414636459,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1770,
+     "held": false,
+     "time": 29.499999999999606,
+     "marker": 0,
+     "target": 0.6782866419991289,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1800,
+     "held": false,
+     "time": 29.999999999999577,
+     "marker": 0,
+     "target": 0.4146530260916048,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1830,
+     "held": false,
+     "time": 30.49999999999955,
+     "marker": 0,
+     "target": 0.22948702439771518,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1860,
+     "held": false,
+     "time": 30.99999999999952,
+     "marker": 0,
+     "target": 0.2930294049380367,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1890,
+     "held": false,
+     "time": 31.499999999999492,
+     "marker": 0,
+     "target": 0.5468595960845054,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1920,
+     "held": false,
+     "time": 31.999999999999464,
+     "marker": 0,
+     "target": 0.7576072906949838,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1950,
+     "held": false,
+     "time": 32.49999999999944,
+     "marker": 0,
+     "target": 0.7315120302574059,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1980,
+     "held": false,
+     "time": 32.99999999999941,
+     "marker": 0,
+     "target": 0.49256567687361946,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2010,
+     "held": false,
+     "time": 33.49999999999938,
+     "marker": 0,
+     "target": 0.260454405887089,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2040,
+     "held": false,
+     "time": 33.99999999999935,
+     "marker": 0,
+     "target": 0.24858024940683904,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2070,
+     "held": false,
+     "time": 34.499999999999325,
+     "marker": 0,
+     "target": 0.46786025214033206,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2100,
+     "held": false,
+     "time": 34.9999999999993,
+     "marker": 0,
+     "target": 0.7166893908359595,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2101,
+     "held": false,
+     "time": 35.01666666666596,
+     "marker": 0,
+     "target": 0.7224789036510545,
+     "progress": 0,
+     "result": "escaped"
+    }
+   ]
+  },
+  {
+   "policy": "always",
+   "dt": 0.016666666666666666,
+   "end_frame": 2101,
+   "result": "escaped",
+   "frames": [
+    {
+     "frame": 30,
+     "held": true,
+     "time": 0.49999999999999994,
+     "marker": 0.8600000000000003,
+     "target": 0.735611875746211,
+     "progress": 0.15999999999999995,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": true,
+     "time": 1.0000000000000013,
+     "marker": 1,
+     "target": 0.7546032795111906,
+     "progress": 0.18000000000000008,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": true,
+     "time": 1.4999999999999996,
+     "marker": 1,
+     "target": 0.539513602256763,
+     "progress": 0.14000000000000032,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": true,
+     "time": 1.9999999999999978,
+     "marker": 1,
+     "target": 0.2880953013137809,
+     "progress": 0.1000000000000003,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": true,
+     "time": 2.499999999999996,
+     "marker": 1,
+     "target": 0.23150120309432054,
+     "progress": 0.06000000000000014,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": true,
+     "time": 2.9999999999999942,
+     "marker": 1,
+     "target": 0.42176366050429764,
+     "progress": 0.02000000000000017,
+     "result": "playing"
+    },
+    {
+     "frame": 210,
+     "held": true,
+     "time": 3.4999999999999925,
+     "marker": 1,
+     "target": 0.6839562476412577,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 240,
+     "held": true,
+     "time": 3.9999999999999907,
+     "marker": 1,
+     "target": 0.7770203090545477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 270,
+     "held": true,
+     "time": 4.499999999999989,
+     "marker": 1,
+     "target": 0.6153931758676973,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 300,
+     "held": true,
+     "time": 4.999999999999988,
+     "marker": 1,
+     "target": 0.3476740889509823,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 330,
+     "held": true,
+     "time": 5.499999999999986,
+     "marker": 1,
+     "target": 0.22000274216580296,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 360,
+     "held": true,
+     "time": 5.999999999999984,
+     "marker": 1,
+     "target": 0.34975958295987064,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 390,
+     "held": true,
+     "time": 6.499999999999982,
+     "marker": 1,
+     "target": 0.6176467703114504,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 420,
+     "held": true,
+     "time": 6.9999999999999805,
+     "marker": 1,
+     "target": 0.7773700595945622,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 450,
+     "held": true,
+     "time": 7.499999999999979,
+     "marker": 1,
+     "target": 0.6820805952440018,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 480,
+     "held": true,
+     "time": 7.999999999999977,
+     "marker": 1,
+     "target": 0.4193870713337941,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 510,
+     "held": true,
+     "time": 8.500000000000002,
+     "marker": 1,
+     "target": 0.2308087022737238,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 540,
+     "held": true,
+     "time": 9.000000000000027,
+     "marker": 1,
+     "target": 0.2897235709039405,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 570,
+     "held": true,
+     "time": 9.500000000000052,
+     "marker": 1,
+     "target": 0.5419656187056552,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 600,
+     "held": true,
+     "time": 10.000000000000076,
+     "marker": 1,
+     "target": 0.7556246702037532,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 630,
+     "held": true,
+     "time": 10.500000000000101,
+     "marker": 1,
+     "target": 0.7342635787900647,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 660,
+     "held": true,
+     "time": 11.000000000000126,
+     "marker": 1,
+     "target": 0.49752163339861627,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 690,
+     "held": true,
+     "time": 11.500000000000151,
+     "marker": 1,
+     "target": 0.26305828683090715,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 720,
+     "held": true,
+     "time": 12.000000000000176,
+     "marker": 1,
+     "target": 0.24643805863818707,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 750,
+     "held": true,
+     "time": 12.5000000000002,
+     "marker": 1,
+     "target": 0.462941509972735,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 780,
+     "held": true,
+     "time": 13.000000000000226,
+     "marker": 1,
+     "target": 0.7135163661343705,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 810,
+     "held": true,
+     "time": 13.50000000000025,
+     "marker": 1,
+     "target": 0.7677852599532199,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 840,
+     "held": true,
+     "time": 14.000000000000275,
+     "marker": 1,
+     "target": 0.575853620726055,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 870,
+     "held": true,
+     "time": 14.5000000000003,
+     "marker": 1,
+     "target": 0.3141825124202433,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 900,
+     "held": true,
+     "time": 15.000000000000325,
+     "marker": 1,
+     "target": 0.22335114525402677,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 930,
+     "held": true,
+     "time": 15.50000000000035,
+     "marker": 1,
+     "target": 0.38686945930972105,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 960,
+     "held": true,
+     "time": 16.000000000000373,
+     "marker": 1,
+     "target": 0.6543994707478477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 990,
+     "held": true,
+     "time": 16.500000000000345,
+     "marker": 1,
+     "target": 0.7799753208300322,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1020,
+     "held": true,
+     "time": 17.000000000000316,
+     "marker": 1,
+     "target": 0.6481431521134564,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1050,
+     "held": true,
+     "time": 17.500000000000288,
+     "marker": 1,
+     "target": 0.3801088525409321,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1080,
+     "held": true,
+     "time": 18.00000000000026,
+     "marker": 1,
+     "target": 0.222301921035909,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1110,
+     "held": true,
+     "time": 18.50000000000023,
+     "marker": 1,
+     "target": 0.31980932266013906,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1140,
+     "held": true,
+     "time": 19.000000000000203,
+     "marker": 1,
+     "target": 0.5829832020387362,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1170,
+     "held": true,
+     "time": 19.500000000000174,
+     "marker": 1,
+     "target": 0.7698627081595706,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1200,
+     "held": true,
+     "time": 20.000000000000146,
+     "marker": 1,
+     "target": 0.7086316849341633,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1230,
+     "held": true,
+     "time": 20.500000000000117,
+     "marker": 1,
+     "target": 0.45558565273461665,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1260,
+     "held": true,
+     "time": 21.00000000000009,
+     "marker": 1,
+     "target": 0.2433739665836026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1290,
+     "held": true,
+     "time": 21.50000000000006,
+     "marker": 1,
+     "target": 0.26710307206401124,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1320,
+     "held": true,
+     "time": 22.000000000000032,
+     "marker": 1,
+     "target": 0.5049565390295337,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1350,
+     "held": true,
+     "time": 22.500000000000004,
+     "marker": 1,
+     "target": 0.7382529868695542,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1380,
+     "held": true,
+     "time": 22.999999999999975,
+     "marker": 1,
+     "target": 0.7525007373416726,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1410,
+     "held": true,
+     "time": 23.499999999999947,
+     "marker": 1,
+     "target": 0.5346004743686923,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1440,
+     "held": true,
+     "time": 23.99999999999992,
+     "marker": 1,
+     "target": 0.2848886948294026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1470,
+     "held": true,
+     "time": 24.49999999999989,
+     "marker": 1,
+     "target": 0.23294925722732934,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1500,
+     "held": true,
+     "time": 24.99999999999986,
+     "marker": 1,
+     "target": 0.4265350409628251,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1530,
+     "held": true,
+     "time": 25.499999999999833,
+     "marker": 1,
+     "target": 0.6876641692360755,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1560,
+     "held": true,
+     "time": 25.999999999999805,
+     "marker": 1,
+     "target": 0.7762557257713537,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1590,
+     "held": true,
+     "time": 26.499999999999776,
+     "marker": 1,
+     "target": 0.6108590420510287,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1620,
+     "held": true,
+     "time": 26.999999999999748,
+     "marker": 1,
+     "target": 0.3435390663216646,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1650,
+     "held": true,
+     "time": 27.49999999999972,
+     "marker": 1,
+     "target": 0.22006855145958293,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1680,
+     "held": true,
+     "time": 27.99999999999969,
+     "marker": 1,
+     "target": 0.35396571941551697,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1710,
+     "held": true,
+     "time": 28.499999999999662,
+     "marker": 1,
+     "target": 0.6221261314692209,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1740,
+     "held": true,
+     "time": 28.999999999999634,
+     "marker": 1,
+     "target": 0.7780043414636459,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1770,
+     "held": true,
+     "time": 29.499999999999606,
+     "marker": 1,
+     "target": 0.6782866419991289,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1800,
+     "held": true,
+     "time": 29.999999999999577,
+     "marker": 1,
+     "target": 0.4146530260916048,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1830,
+     "held": true,
+     "time": 30.49999999999955,
+     "marker": 1,
+     "target": 0.22948702439771518,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1860,
+     "held": true,
+     "time": 30.99999999999952,
+     "marker": 1,
+     "target": 0.2930294049380367,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1890,
+     "held": true,
+     "time": 31.499999999999492,
+     "marker": 1,
+     "target": 0.5468595960845054,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1920,
+     "held": true,
+     "time": 31.999999999999464,
+     "marker": 1,
+     "target": 0.7576072906949838,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1950,
+     "held": true,
+     "time": 32.49999999999944,
+     "marker": 1,
+     "target": 0.7315120302574059,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1980,
+     "held": true,
+     "time": 32.99999999999941,
+     "marker": 1,
+     "target": 0.49256567687361946,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2010,
+     "held": true,
+     "time": 33.49999999999938,
+     "marker": 1,
+     "target": 0.260454405887089,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2040,
+     "held": true,
+     "time": 33.99999999999935,
+     "marker": 1,
+     "target": 0.24858024940683904,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2070,
+     "held": true,
+     "time": 34.499999999999325,
+     "marker": 1,
+     "target": 0.46786025214033206,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2100,
+     "held": true,
+     "time": 34.9999999999993,
+     "marker": 1,
+     "target": 0.7166893908359595,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2101,
+     "held": true,
+     "time": 35.01666666666596,
+     "marker": 1,
+     "target": 0.7224789036510545,
+     "progress": 0,
+     "result": "escaped"
+    }
+   ]
+  },
+  {
+   "policy": "follow",
+   "dt": 0.016666666666666666,
+   "end_frame": 188,
+   "result": "caught",
+   "frames": [
+    {
+     "frame": 30,
+     "held": true,
+     "time": 0.49999999999999994,
+     "marker": 0.7400000000000002,
+     "target": 0.735611875746211,
+     "progress": 0.15999999999999995,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": false,
+     "time": 1.0000000000000013,
+     "marker": 0.7600000000000002,
+     "target": 0.7546032795111906,
+     "progress": 0.3200000000000002,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": false,
+     "time": 1.4999999999999996,
+     "marker": 0.56,
+     "target": 0.539513602256763,
+     "progress": 0.48000000000000087,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": false,
+     "time": 1.9999999999999978,
+     "marker": 0.31999999999999984,
+     "target": 0.2880953013137809,
+     "progress": 0.6400000000000001,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": true,
+     "time": 2.499999999999996,
+     "marker": 0.23999999999999977,
+     "target": 0.23150120309432054,
+     "progress": 0.7999999999999992,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": true,
+     "time": 2.9999999999999942,
+     "marker": 0.41999999999999993,
+     "target": 0.42176366050429764,
+     "progress": 0.9599999999999982,
+     "result": "playing"
+    },
+    {
+     "frame": 188,
+     "held": true,
+     "time": 3.133333333333327,
+     "marker": 0.496,
+     "target": 0.4953749909972953,
+     "progress": 1,
+     "result": "caught"
+    }
+   ]
+  },
+  {
+   "policy": "follow_late",
+   "dt": 0.016666666666666666,
+   "end_frame": 827,
+   "result": "caught",
+   "frames": [
+    {
+     "frame": 30,
+     "held": false,
+     "time": 0.49999999999999994,
+     "marker": 0.2599999999999998,
+     "target": 0.735611875746211,
+     "progress": 0.03333333333333337,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": false,
+     "time": 1.0000000000000013,
+     "marker": 0.019999999999999615,
+     "target": 0.7546032795111906,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": false,
+     "time": 1.4999999999999996,
+     "marker": 0,
+     "target": 0.539513602256763,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": false,
+     "time": 1.9999999999999978,
+     "marker": 0,
+     "target": 0.2880953013137809,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": false,
+     "time": 2.499999999999996,
+     "marker": 0,
+     "target": 0.23150120309432054,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": false,
+     "time": 2.9999999999999942,
+     "marker": 0,
+     "target": 0.42176366050429764,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 210,
+     "held": false,
+     "time": 3.4999999999999925,
+     "marker": 0,
+     "target": 0.6839562476412577,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 240,
+     "held": false,
+     "time": 3.9999999999999907,
+     "marker": 0,
+     "target": 0.7770203090545477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 270,
+     "held": false,
+     "time": 4.499999999999989,
+     "marker": 0,
+     "target": 0.6153931758676973,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 300,
+     "held": false,
+     "time": 4.999999999999988,
+     "marker": 0,
+     "target": 0.3476740889509823,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 330,
+     "held": false,
+     "time": 5.499999999999986,
+     "marker": 0,
+     "target": 0.22000274216580296,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 360,
+     "held": false,
+     "time": 5.999999999999984,
+     "marker": 0,
+     "target": 0.34975958295987064,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 390,
+     "held": false,
+     "time": 6.499999999999982,
+     "marker": 0,
+     "target": 0.6176467703114504,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 420,
+     "held": false,
+     "time": 6.9999999999999805,
+     "marker": 0,
+     "target": 0.7773700595945622,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 450,
+     "held": false,
+     "time": 7.499999999999979,
+     "marker": 0,
+     "target": 0.6820805952440018,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 480,
+     "held": false,
+     "time": 7.999999999999977,
+     "marker": 0,
+     "target": 0.4193870713337941,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 510,
+     "held": false,
+     "time": 8.500000000000002,
+     "marker": 0,
+     "target": 0.2308087022737238,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 540,
+     "held": false,
+     "time": 9.000000000000027,
+     "marker": 0,
+     "target": 0.2897235709039405,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 570,
+     "held": false,
+     "time": 9.500000000000052,
+     "marker": 0,
+     "target": 0.5419656187056552,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 600,
+     "held": false,
+     "time": 10.000000000000076,
+     "marker": 0,
+     "target": 0.7556246702037532,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 630,
+     "held": true,
+     "time": 10.500000000000101,
+     "marker": 0.36000000000000015,
+     "target": 0.7342635787900647,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 660,
+     "held": false,
+     "time": 11.000000000000126,
+     "marker": 0.5200000000000002,
+     "target": 0.49752163339861627,
+     "progress": 0.11199999999999997,
+     "result": "playing"
+    },
+    {
+     "frame": 690,
+     "held": false,
+     "time": 11.500000000000151,
+     "marker": 0.28,
+     "target": 0.26305828683090715,
+     "progress": 0.27199999999999996,
+     "result": "playing"
+    },
+    {
+     "frame": 720,
+     "held": false,
+     "time": 12.000000000000176,
+     "marker": 0.24,
+     "target": 0.24643805863818707,
+     "progress": 0.43200000000000066,
+     "result": "playing"
+    },
+    {
+     "frame": 750,
+     "held": true,
+     "time": 12.5000000000002,
+     "marker": 0.4600000000000002,
+     "target": 0.462941509972735,
+     "progress": 0.5920000000000004,
+     "result": "playing"
+    },
+    {
+     "frame": 780,
+     "held": false,
+     "time": 13.000000000000226,
+     "marker": 0.7000000000000004,
+     "target": 0.7135163661343705,
+     "progress": 0.7519999999999994,
+     "result": "playing"
+    },
+    {
+     "frame": 810,
+     "held": true,
+     "time": 13.50000000000025,
+     "marker": 0.7800000000000005,
+     "target": 0.7677852599532199,
+     "progress": 0.9119999999999985,
+     "result": "playing"
+    },
+    {
+     "frame": 827,
+     "held": false,
+     "time": 13.783333333333598,
+     "marker": 0.6840000000000004,
+     "target": 0.6820176132047124,
+     "progress": 1,
+     "result": "caught"
+    }
+   ]
+  },
+  {
+   "policy": "pulse",
+   "dt": 0.016666666666666666,
+   "end_frame": 2101,
+   "result": "escaped",
+   "frames": [
+    {
+     "frame": 30,
+     "held": true,
+     "time": 0.49999999999999994,
+     "marker": 0.8600000000000003,
+     "target": 0.735611875746211,
+     "progress": 0.15999999999999995,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": false,
+     "time": 1.0000000000000013,
+     "marker": 0.6400000000000001,
+     "target": 0.7546032795111906,
+     "progress": 0.3200000000000002,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": true,
+     "time": 1.4999999999999996,
+     "marker": 1,
+     "target": 0.539513602256763,
+     "progress": 0.39333333333333365,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": false,
+     "time": 1.9999999999999978,
+     "marker": 0.7679999999999998,
+     "target": 0.2880953013137809,
+     "progress": 0.35333333333333306,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": true,
+     "time": 2.499999999999996,
+     "marker": 1,
+     "target": 0.23150120309432054,
+     "progress": 0.31333333333333246,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": false,
+     "time": 2.9999999999999942,
+     "marker": 0.7679999999999998,
+     "target": 0.42176366050429764,
+     "progress": 0.2733333333333319,
+     "result": "playing"
+    },
+    {
+     "frame": 210,
+     "held": true,
+     "time": 3.4999999999999925,
+     "marker": 1,
+     "target": 0.6839562476412577,
+     "progress": 0.23333333333333164,
+     "result": "playing"
+    },
+    {
+     "frame": 240,
+     "held": false,
+     "time": 3.9999999999999907,
+     "marker": 0.7679999999999998,
+     "target": 0.7770203090545477,
+     "progress": 0.33999999999999875,
+     "result": "playing"
+    },
+    {
+     "frame": 270,
+     "held": true,
+     "time": 4.499999999999989,
+     "marker": 1,
+     "target": 0.6153931758676973,
+     "progress": 0.3933333333333321,
+     "result": "playing"
+    },
+    {
+     "frame": 300,
+     "held": false,
+     "time": 4.999999999999988,
+     "marker": 0.7679999999999998,
+     "target": 0.3476740889509823,
+     "progress": 0.3533333333333315,
+     "result": "playing"
+    },
+    {
+     "frame": 330,
+     "held": true,
+     "time": 5.499999999999986,
+     "marker": 1,
+     "target": 0.22000274216580296,
+     "progress": 0.3133333333333309,
+     "result": "playing"
+    },
+    {
+     "frame": 360,
+     "held": false,
+     "time": 5.999999999999984,
+     "marker": 0.7679999999999998,
+     "target": 0.34975958295987064,
+     "progress": 0.2733333333333303,
+     "result": "playing"
+    },
+    {
+     "frame": 390,
+     "held": true,
+     "time": 6.499999999999982,
+     "marker": 1,
+     "target": 0.6176467703114504,
+     "progress": 0.2333333333333301,
+     "result": "playing"
+    },
+    {
+     "frame": 420,
+     "held": false,
+     "time": 6.9999999999999805,
+     "marker": 0.7679999999999998,
+     "target": 0.7773700595945622,
+     "progress": 0.3133333333333304,
+     "result": "playing"
+    },
+    {
+     "frame": 450,
+     "held": true,
+     "time": 7.499999999999979,
+     "marker": 1,
+     "target": 0.6820805952440018,
+     "progress": 0.3866666666666639,
+     "result": "playing"
+    },
+    {
+     "frame": 480,
+     "held": false,
+     "time": 7.999999999999977,
+     "marker": 0.7679999999999998,
+     "target": 0.4193870713337941,
+     "progress": 0.3466666666666633,
+     "result": "playing"
+    },
+    {
+     "frame": 510,
+     "held": true,
+     "time": 8.500000000000002,
+     "marker": 1,
+     "target": 0.2308087022737238,
+     "progress": 0.3066666666666627,
+     "result": "playing"
+    },
+    {
+     "frame": 540,
+     "held": false,
+     "time": 9.000000000000027,
+     "marker": 0.7599999999999998,
+     "target": 0.2897235709039405,
+     "progress": 0.2666666666666621,
+     "result": "playing"
+    },
+    {
+     "frame": 570,
+     "held": true,
+     "time": 9.500000000000052,
+     "marker": 1,
+     "target": 0.5419656187056552,
+     "progress": 0.22666666666666202,
+     "result": "playing"
+    },
+    {
+     "frame": 600,
+     "held": false,
+     "time": 10.000000000000076,
+     "marker": 0.7599999999999998,
+     "target": 0.7556246702037532,
+     "progress": 0.28666666666666224,
+     "result": "playing"
+    },
+    {
+     "frame": 630,
+     "held": true,
+     "time": 10.500000000000101,
+     "marker": 1,
+     "target": 0.7342635787900647,
+     "progress": 0.3599999999999957,
+     "result": "playing"
+    },
+    {
+     "frame": 660,
+     "held": false,
+     "time": 11.000000000000126,
+     "marker": 0.7599999999999998,
+     "target": 0.49752163339861627,
+     "progress": 0.3199999999999951,
+     "result": "playing"
+    },
+    {
+     "frame": 690,
+     "held": true,
+     "time": 11.500000000000151,
+     "marker": 1,
+     "target": 0.26305828683090715,
+     "progress": 0.27999999999999453,
+     "result": "playing"
+    },
+    {
+     "frame": 720,
+     "held": false,
+     "time": 12.000000000000176,
+     "marker": 0.7599999999999998,
+     "target": 0.24643805863818707,
+     "progress": 0.23999999999999416,
+     "result": "playing"
+    },
+    {
+     "frame": 750,
+     "held": true,
+     "time": 12.5000000000002,
+     "marker": 1,
+     "target": 0.462941509972735,
+     "progress": 0.1999999999999944,
+     "result": "playing"
+    },
+    {
+     "frame": 780,
+     "held": false,
+     "time": 13.000000000000226,
+     "marker": 0.7599999999999998,
+     "target": 0.7135163661343705,
+     "progress": 0.23333333333332784,
+     "result": "playing"
+    },
+    {
+     "frame": 810,
+     "held": true,
+     "time": 13.50000000000025,
+     "marker": 1,
+     "target": 0.7677852599532199,
+     "progress": 0.3133333333333279,
+     "result": "playing"
+    },
+    {
+     "frame": 840,
+     "held": false,
+     "time": 14.000000000000275,
+     "marker": 0.7599999999999998,
+     "target": 0.575853620726055,
+     "progress": 0.42666666666666164,
+     "result": "playing"
+    },
+    {
+     "frame": 870,
+     "held": true,
+     "time": 14.5000000000003,
+     "marker": 1,
+     "target": 0.3141825124202433,
+     "progress": 0.38666666666666105,
+     "result": "playing"
+    },
+    {
+     "frame": 900,
+     "held": false,
+     "time": 15.000000000000325,
+     "marker": 0.7599999999999998,
+     "target": 0.22335114525402677,
+     "progress": 0.34666666666666046,
+     "result": "playing"
+    },
+    {
+     "frame": 930,
+     "held": true,
+     "time": 15.50000000000035,
+     "marker": 1,
+     "target": 0.38686945930972105,
+     "progress": 0.30666666666665987,
+     "result": "playing"
+    },
+    {
+     "frame": 960,
+     "held": false,
+     "time": 16.000000000000373,
+     "marker": 0.7599999999999998,
+     "target": 0.6543994707478477,
+     "progress": 0.30666666666665954,
+     "result": "playing"
+    },
+    {
+     "frame": 990,
+     "held": true,
+     "time": 16.500000000000345,
+     "marker": 1,
+     "target": 0.7799753208300322,
+     "progress": 0.3666666666666596,
+     "result": "playing"
+    },
+    {
+     "frame": 1020,
+     "held": false,
+     "time": 17.000000000000316,
+     "marker": 0.7599999999999998,
+     "target": 0.6481431521134564,
+     "progress": 0.5133333333333268,
+     "result": "playing"
+    },
+    {
+     "frame": 1050,
+     "held": true,
+     "time": 17.500000000000288,
+     "marker": 1,
+     "target": 0.3801088525409321,
+     "progress": 0.49999999999999417,
+     "result": "playing"
+    },
+    {
+     "frame": 1080,
+     "held": false,
+     "time": 18.00000000000026,
+     "marker": 0.7599999999999998,
+     "target": 0.222301921035909,
+     "progress": 0.4599999999999936,
+     "result": "playing"
+    },
+    {
+     "frame": 1110,
+     "held": true,
+     "time": 18.50000000000023,
+     "marker": 1,
+     "target": 0.31980932266013906,
+     "progress": 0.419999999999993,
+     "result": "playing"
+    },
+    {
+     "frame": 1140,
+     "held": false,
+     "time": 19.000000000000203,
+     "marker": 0.7599999999999998,
+     "target": 0.5829832020387362,
+     "progress": 0.3933333333333258,
+     "result": "playing"
+    },
+    {
+     "frame": 1170,
+     "held": true,
+     "time": 19.500000000000174,
+     "marker": 1,
+     "target": 0.7698627081595706,
+     "progress": 0.3933333333333255,
+     "result": "playing"
+    },
+    {
+     "frame": 1200,
+     "held": false,
+     "time": 20.000000000000146,
+     "marker": 0.7599999999999998,
+     "target": 0.7086316849341633,
+     "progress": 0.5333333333333257,
+     "result": "playing"
+    },
+    {
+     "frame": 1230,
+     "held": true,
+     "time": 20.500000000000117,
+     "marker": 1,
+     "target": 0.45558565273461665,
+     "progress": 0.5399999999999929,
+     "result": "playing"
+    },
+    {
+     "frame": 1260,
+     "held": false,
+     "time": 21.00000000000009,
+     "marker": 0.7599999999999998,
+     "target": 0.2433739665836026,
+     "progress": 0.49999999999999395,
+     "result": "playing"
+    },
+    {
+     "frame": 1290,
+     "held": true,
+     "time": 21.50000000000006,
+     "marker": 1,
+     "target": 0.26710307206401124,
+     "progress": 0.45999999999999336,
+     "result": "playing"
+    },
+    {
+     "frame": 1320,
+     "held": false,
+     "time": 22.000000000000032,
+     "marker": 0.7599999999999998,
+     "target": 0.5049565390295337,
+     "progress": 0.41999999999999277,
+     "result": "playing"
+    },
+    {
+     "frame": 1350,
+     "held": true,
+     "time": 22.500000000000004,
+     "marker": 1,
+     "target": 0.7382529868695542,
+     "progress": 0.3799999999999922,
+     "result": "playing"
+    },
+    {
+     "frame": 1380,
+     "held": false,
+     "time": 22.999999999999975,
+     "marker": 0.7599999999999998,
+     "target": 0.7525007373416726,
+     "progress": 0.5066666666666593,
+     "result": "playing"
+    },
+    {
+     "frame": 1410,
+     "held": true,
+     "time": 23.499999999999947,
+     "marker": 1,
+     "target": 0.5346004743686923,
+     "progress": 0.5466666666666595,
+     "result": "playing"
+    },
+    {
+     "frame": 1440,
+     "held": false,
+     "time": 23.99999999999992,
+     "marker": 0.7679999999999998,
+     "target": 0.2848886948294026,
+     "progress": 0.5066666666666606,
+     "result": "playing"
+    },
+    {
+     "frame": 1470,
+     "held": true,
+     "time": 24.49999999999989,
+     "marker": 1,
+     "target": 0.23294925722732934,
+     "progress": 0.46666666666666023,
+     "result": "playing"
+    },
+    {
+     "frame": 1500,
+     "held": false,
+     "time": 24.99999999999986,
+     "marker": 0.7679999999999998,
+     "target": 0.4265350409628251,
+     "progress": 0.42666666666665964,
+     "result": "playing"
+    },
+    {
+     "frame": 1530,
+     "held": true,
+     "time": 25.499999999999833,
+     "marker": 1,
+     "target": 0.6876641692360755,
+     "progress": 0.38666666666665905,
+     "result": "playing"
+    },
+    {
+     "frame": 1560,
+     "held": false,
+     "time": 25.999999999999805,
+     "marker": 0.7679999999999998,
+     "target": 0.7762557257713537,
+     "progress": 0.4933333333333261,
+     "result": "playing"
+    },
+    {
+     "frame": 1590,
+     "held": true,
+     "time": 26.499999999999776,
+     "marker": 1,
+     "target": 0.6108590420510287,
+     "progress": 0.5466666666666596,
+     "result": "playing"
+    },
+    {
+     "frame": 1620,
+     "held": false,
+     "time": 26.999999999999748,
+     "marker": 0.7679999999999998,
+     "target": 0.3435390663216646,
+     "progress": 0.5066666666666607,
+     "result": "playing"
+    },
+    {
+     "frame": 1650,
+     "held": true,
+     "time": 27.49999999999972,
+     "marker": 1,
+     "target": 0.22006855145958293,
+     "progress": 0.46666666666666035,
+     "result": "playing"
+    },
+    {
+     "frame": 1680,
+     "held": false,
+     "time": 27.99999999999969,
+     "marker": 0.7679999999999998,
+     "target": 0.35396571941551697,
+     "progress": 0.42666666666665976,
+     "result": "playing"
+    },
+    {
+     "frame": 1710,
+     "held": true,
+     "time": 28.499999999999662,
+     "marker": 1,
+     "target": 0.6221261314692209,
+     "progress": 0.38666666666665916,
+     "result": "playing"
+    },
+    {
+     "frame": 1740,
+     "held": false,
+     "time": 28.999999999999634,
+     "marker": 0.7679999999999998,
+     "target": 0.7780043414636459,
+     "progress": 0.46666666666665935,
+     "result": "playing"
+    },
+    {
+     "frame": 1770,
+     "held": true,
+     "time": 29.499999999999606,
+     "marker": 1,
+     "target": 0.6782866419991289,
+     "progress": 0.5399999999999929,
+     "result": "playing"
+    },
+    {
+     "frame": 1800,
+     "held": false,
+     "time": 29.999999999999577,
+     "marker": 0.7679999999999998,
+     "target": 0.4146530260916048,
+     "progress": 0.49999999999999395,
+     "result": "playing"
+    },
+    {
+     "frame": 1830,
+     "held": true,
+     "time": 30.49999999999955,
+     "marker": 1,
+     "target": 0.22948702439771518,
+     "progress": 0.45999999999999336,
+     "result": "playing"
+    },
+    {
+     "frame": 1860,
+     "held": false,
+     "time": 30.99999999999952,
+     "marker": 0.7679999999999998,
+     "target": 0.2930294049380367,
+     "progress": 0.41999999999999277,
+     "result": "playing"
+    },
+    {
+     "frame": 1890,
+     "held": true,
+     "time": 31.499999999999492,
+     "marker": 1,
+     "target": 0.5468595960845054,
+     "progress": 0.3799999999999922,
+     "result": "playing"
+    },
+    {
+     "frame": 1920,
+     "held": false,
+     "time": 31.999999999999464,
+     "marker": 0.7679999999999998,
+     "target": 0.7576072906949838,
+     "progress": 0.43999999999999223,
+     "result": "playing"
+    },
+    {
+     "frame": 1950,
+     "held": true,
+     "time": 32.49999999999944,
+     "marker": 1,
+     "target": 0.7315120302574059,
+     "progress": 0.5199999999999927,
+     "result": "playing"
+    },
+    {
+     "frame": 1980,
+     "held": false,
+     "time": 32.99999999999941,
+     "marker": 0.7679999999999998,
+     "target": 0.49256567687361946,
+     "progress": 0.4799999999999929,
+     "result": "playing"
+    },
+    {
+     "frame": 2010,
+     "held": true,
+     "time": 33.49999999999938,
+     "marker": 1,
+     "target": 0.260454405887089,
+     "progress": 0.4399999999999923,
+     "result": "playing"
+    },
+    {
+     "frame": 2040,
+     "held": false,
+     "time": 33.99999999999935,
+     "marker": 0.7679999999999998,
+     "target": 0.24858024940683904,
+     "progress": 0.3999999999999917,
+     "result": "playing"
+    },
+    {
+     "frame": 2070,
+     "held": true,
+     "time": 34.499999999999325,
+     "marker": 1,
+     "target": 0.46786025214033206,
+     "progress": 0.3599999999999911,
+     "result": "playing"
+    },
+    {
+     "frame": 2100,
+     "held": false,
+     "time": 34.9999999999993,
+     "marker": 0.7679999999999998,
+     "target": 0.7166893908359595,
+     "progress": 0.3866666666666576,
+     "result": "playing"
+    },
+    {
+     "frame": 2101,
+     "held": false,
+     "time": 35.01666666666596,
+     "marker": 0.7599999999999998,
+     "target": 0.7224789036510545,
+     "progress": 0.39199999999999097,
+     "result": "escaped"
+    }
+   ]
+  },
+  {
+   "policy": "follow_then_drop",
+   "dt": 0.016666666666666666,
+   "end_frame": 2101,
+   "result": "escaped",
+   "frames": [
+    {
+     "frame": 30,
+     "held": true,
+     "time": 0.49999999999999994,
+     "marker": 0.7400000000000002,
+     "target": 0.735611875746211,
+     "progress": 0.15999999999999995,
+     "result": "playing"
+    },
+    {
+     "frame": 60,
+     "held": false,
+     "time": 1.0000000000000013,
+     "marker": 0.7600000000000002,
+     "target": 0.7546032795111906,
+     "progress": 0.3200000000000002,
+     "result": "playing"
+    },
+    {
+     "frame": 90,
+     "held": false,
+     "time": 1.4999999999999996,
+     "marker": 0.56,
+     "target": 0.539513602256763,
+     "progress": 0.48000000000000087,
+     "result": "playing"
+    },
+    {
+     "frame": 120,
+     "held": false,
+     "time": 1.9999999999999978,
+     "marker": 0.31999999999999984,
+     "target": 0.2880953013137809,
+     "progress": 0.6400000000000001,
+     "result": "playing"
+    },
+    {
+     "frame": 150,
+     "held": false,
+     "time": 2.499999999999996,
+     "marker": 0.07999999999999963,
+     "target": 0.23150120309432054,
+     "progress": 0.7999999999999992,
+     "result": "playing"
+    },
+    {
+     "frame": 180,
+     "held": false,
+     "time": 2.9999999999999942,
+     "marker": 0,
+     "target": 0.42176366050429764,
+     "progress": 0.7866666666666666,
+     "result": "playing"
+    },
+    {
+     "frame": 210,
+     "held": false,
+     "time": 3.4999999999999925,
+     "marker": 0,
+     "target": 0.6839562476412577,
+     "progress": 0.7466666666666677,
+     "result": "playing"
+    },
+    {
+     "frame": 240,
+     "held": false,
+     "time": 3.9999999999999907,
+     "marker": 0,
+     "target": 0.7770203090545477,
+     "progress": 0.7066666666666688,
+     "result": "playing"
+    },
+    {
+     "frame": 270,
+     "held": false,
+     "time": 4.499999999999989,
+     "marker": 0,
+     "target": 0.6153931758676973,
+     "progress": 0.6666666666666698,
+     "result": "playing"
+    },
+    {
+     "frame": 300,
+     "held": false,
+     "time": 4.999999999999988,
+     "marker": 0,
+     "target": 0.3476740889509823,
+     "progress": 0.6266666666666709,
+     "result": "playing"
+    },
+    {
+     "frame": 330,
+     "held": false,
+     "time": 5.499999999999986,
+     "marker": 0,
+     "target": 0.22000274216580296,
+     "progress": 0.586666666666672,
+     "result": "playing"
+    },
+    {
+     "frame": 360,
+     "held": false,
+     "time": 5.999999999999984,
+     "marker": 0,
+     "target": 0.34975958295987064,
+     "progress": 0.5466666666666731,
+     "result": "playing"
+    },
+    {
+     "frame": 390,
+     "held": false,
+     "time": 6.499999999999982,
+     "marker": 0,
+     "target": 0.6176467703114504,
+     "progress": 0.5066666666666741,
+     "result": "playing"
+    },
+    {
+     "frame": 420,
+     "held": false,
+     "time": 6.9999999999999805,
+     "marker": 0,
+     "target": 0.7773700595945622,
+     "progress": 0.46666666666667384,
+     "result": "playing"
+    },
+    {
+     "frame": 450,
+     "held": false,
+     "time": 7.499999999999979,
+     "marker": 0,
+     "target": 0.6820805952440018,
+     "progress": 0.42666666666667324,
+     "result": "playing"
+    },
+    {
+     "frame": 480,
+     "held": false,
+     "time": 7.999999999999977,
+     "marker": 0,
+     "target": 0.4193870713337941,
+     "progress": 0.38666666666667265,
+     "result": "playing"
+    },
+    {
+     "frame": 510,
+     "held": false,
+     "time": 8.500000000000002,
+     "marker": 0,
+     "target": 0.2308087022737238,
+     "progress": 0.34666666666667206,
+     "result": "playing"
+    },
+    {
+     "frame": 540,
+     "held": false,
+     "time": 9.000000000000027,
+     "marker": 0,
+     "target": 0.2897235709039405,
+     "progress": 0.3066666666666715,
+     "result": "playing"
+    },
+    {
+     "frame": 570,
+     "held": false,
+     "time": 9.500000000000052,
+     "marker": 0,
+     "target": 0.5419656187056552,
+     "progress": 0.2666666666666709,
+     "result": "playing"
+    },
+    {
+     "frame": 600,
+     "held": false,
+     "time": 10.000000000000076,
+     "marker": 0,
+     "target": 0.7556246702037532,
+     "progress": 0.2266666666666708,
+     "result": "playing"
+    },
+    {
+     "frame": 630,
+     "held": false,
+     "time": 10.500000000000101,
+     "marker": 0,
+     "target": 0.7342635787900647,
+     "progress": 0.18666666666667103,
+     "result": "playing"
+    },
+    {
+     "frame": 660,
+     "held": false,
+     "time": 11.000000000000126,
+     "marker": 0,
+     "target": 0.49752163339861627,
+     "progress": 0.14666666666667127,
+     "result": "playing"
+    },
+    {
+     "frame": 690,
+     "held": false,
+     "time": 11.500000000000151,
+     "marker": 0,
+     "target": 0.26305828683090715,
+     "progress": 0.10666666666667132,
+     "result": "playing"
+    },
+    {
+     "frame": 720,
+     "held": false,
+     "time": 12.000000000000176,
+     "marker": 0,
+     "target": 0.24643805863818707,
+     "progress": 0.06666666666667115,
+     "result": "playing"
+    },
+    {
+     "frame": 750,
+     "held": false,
+     "time": 12.5000000000002,
+     "marker": 0,
+     "target": 0.462941509972735,
+     "progress": 0.02666666666667116,
+     "result": "playing"
+    },
+    {
+     "frame": 780,
+     "held": false,
+     "time": 13.000000000000226,
+     "marker": 0,
+     "target": 0.7135163661343705,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 810,
+     "held": false,
+     "time": 13.50000000000025,
+     "marker": 0,
+     "target": 0.7677852599532199,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 840,
+     "held": false,
+     "time": 14.000000000000275,
+     "marker": 0,
+     "target": 0.575853620726055,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 870,
+     "held": false,
+     "time": 14.5000000000003,
+     "marker": 0,
+     "target": 0.3141825124202433,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 900,
+     "held": false,
+     "time": 15.000000000000325,
+     "marker": 0,
+     "target": 0.22335114525402677,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 930,
+     "held": false,
+     "time": 15.50000000000035,
+     "marker": 0,
+     "target": 0.38686945930972105,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 960,
+     "held": false,
+     "time": 16.000000000000373,
+     "marker": 0,
+     "target": 0.6543994707478477,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 990,
+     "held": false,
+     "time": 16.500000000000345,
+     "marker": 0,
+     "target": 0.7799753208300322,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1020,
+     "held": false,
+     "time": 17.000000000000316,
+     "marker": 0,
+     "target": 0.6481431521134564,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1050,
+     "held": false,
+     "time": 17.500000000000288,
+     "marker": 0,
+     "target": 0.3801088525409321,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1080,
+     "held": false,
+     "time": 18.00000000000026,
+     "marker": 0,
+     "target": 0.222301921035909,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1110,
+     "held": false,
+     "time": 18.50000000000023,
+     "marker": 0,
+     "target": 0.31980932266013906,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1140,
+     "held": false,
+     "time": 19.000000000000203,
+     "marker": 0,
+     "target": 0.5829832020387362,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1170,
+     "held": false,
+     "time": 19.500000000000174,
+     "marker": 0,
+     "target": 0.7698627081595706,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1200,
+     "held": false,
+     "time": 20.000000000000146,
+     "marker": 0,
+     "target": 0.7086316849341633,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1230,
+     "held": false,
+     "time": 20.500000000000117,
+     "marker": 0,
+     "target": 0.45558565273461665,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1260,
+     "held": false,
+     "time": 21.00000000000009,
+     "marker": 0,
+     "target": 0.2433739665836026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1290,
+     "held": false,
+     "time": 21.50000000000006,
+     "marker": 0,
+     "target": 0.26710307206401124,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1320,
+     "held": false,
+     "time": 22.000000000000032,
+     "marker": 0,
+     "target": 0.5049565390295337,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1350,
+     "held": false,
+     "time": 22.500000000000004,
+     "marker": 0,
+     "target": 0.7382529868695542,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1380,
+     "held": false,
+     "time": 22.999999999999975,
+     "marker": 0,
+     "target": 0.7525007373416726,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1410,
+     "held": false,
+     "time": 23.499999999999947,
+     "marker": 0,
+     "target": 0.5346004743686923,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1440,
+     "held": false,
+     "time": 23.99999999999992,
+     "marker": 0,
+     "target": 0.2848886948294026,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1470,
+     "held": false,
+     "time": 24.49999999999989,
+     "marker": 0,
+     "target": 0.23294925722732934,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1500,
+     "held": false,
+     "time": 24.99999999999986,
+     "marker": 0,
+     "target": 0.4265350409628251,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1530,
+     "held": false,
+     "time": 25.499999999999833,
+     "marker": 0,
+     "target": 0.6876641692360755,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1560,
+     "held": false,
+     "time": 25.999999999999805,
+     "marker": 0,
+     "target": 0.7762557257713537,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1590,
+     "held": false,
+     "time": 26.499999999999776,
+     "marker": 0,
+     "target": 0.6108590420510287,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1620,
+     "held": false,
+     "time": 26.999999999999748,
+     "marker": 0,
+     "target": 0.3435390663216646,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1650,
+     "held": false,
+     "time": 27.49999999999972,
+     "marker": 0,
+     "target": 0.22006855145958293,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1680,
+     "held": false,
+     "time": 27.99999999999969,
+     "marker": 0,
+     "target": 0.35396571941551697,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1710,
+     "held": false,
+     "time": 28.499999999999662,
+     "marker": 0,
+     "target": 0.6221261314692209,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1740,
+     "held": false,
+     "time": 28.999999999999634,
+     "marker": 0,
+     "target": 0.7780043414636459,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1770,
+     "held": false,
+     "time": 29.499999999999606,
+     "marker": 0,
+     "target": 0.6782866419991289,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1800,
+     "held": false,
+     "time": 29.999999999999577,
+     "marker": 0,
+     "target": 0.4146530260916048,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1830,
+     "held": false,
+     "time": 30.49999999999955,
+     "marker": 0,
+     "target": 0.22948702439771518,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1860,
+     "held": false,
+     "time": 30.99999999999952,
+     "marker": 0,
+     "target": 0.2930294049380367,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1890,
+     "held": false,
+     "time": 31.499999999999492,
+     "marker": 0,
+     "target": 0.5468595960845054,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1920,
+     "held": false,
+     "time": 31.999999999999464,
+     "marker": 0,
+     "target": 0.7576072906949838,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1950,
+     "held": false,
+     "time": 32.49999999999944,
+     "marker": 0,
+     "target": 0.7315120302574059,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 1980,
+     "held": false,
+     "time": 32.99999999999941,
+     "marker": 0,
+     "target": 0.49256567687361946,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2010,
+     "held": false,
+     "time": 33.49999999999938,
+     "marker": 0,
+     "target": 0.260454405887089,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2040,
+     "held": false,
+     "time": 33.99999999999935,
+     "marker": 0,
+     "target": 0.24858024940683904,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2070,
+     "held": false,
+     "time": 34.499999999999325,
+     "marker": 0,
+     "target": 0.46786025214033206,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2100,
+     "held": false,
+     "time": 34.9999999999993,
+     "marker": 0,
+     "target": 0.7166893908359595,
+     "progress": 0,
+     "result": "playing"
+    },
+    {
+     "frame": 2101,
+     "held": false,
+     "time": 35.01666666666596,
+     "marker": 0,
+     "target": 0.7224789036510545,
+     "progress": 0,
+     "result": "escaped"
+    }
+   ]
+  }
+ ],
+ "rainbow": {
+  "eligible_days_1_to_400": [
+   10,
+   23,
+   34,
+   36,
+   60,
+   73,
+   86,
+   97,
+   99,
+   110,
+   123,
+   136,
+   149,
+   173,
+   186,
+   199,
+   210,
+   212,
+   236,
+   249,
+   262,
+   275,
+   286,
+   299,
+   312,
+   325,
+   349,
+   351,
+   362,
+   375,
+   388
+  ],
+  "claims": [
+   {
+    "label": "in range",
+    "setup": {
+     "dist": 44.9,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": true,
+    "second": null,
+    "gold": 3,
+    "xp": 25,
+    "claimed": true
+   },
+   {
+    "label": "edge 45",
+    "setup": {
+     "dist": 45,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": true,
+    "second": null,
+    "gold": 3,
+    "xp": 25,
+    "claimed": true
+   },
+   {
+    "label": "just out",
+    "setup": {
+     "dist": 45.01,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "claimed",
+    "setup": {
+     "dist": 10,
+     "claimed": true,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": true
+   },
+   {
+    "label": "expired",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 0,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "in cave",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": true,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "in a room",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": true,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "bag full",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 20,
+     "gold": 0
+    },
+    "first": false,
+    "second": null,
+    "gold": 0,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "19 slots used with gold 18: 21 gold takes the 20th slot",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 19,
+     "gold": 18
+    },
+    "first": true,
+    "second": null,
+    "gold": 21,
+    "xp": 25,
+    "claimed": true
+   },
+   {
+    "label": "20 slots used with gold 18: 21 gold needs a 21st slot",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 20,
+     "gold": 18
+    },
+    "first": false,
+    "second": null,
+    "gold": 18,
+    "xp": 0,
+    "claimed": false
+   },
+   {
+    "label": "20 slots used with gold 17: 20 gold still fits one stack",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 20,
+     "gold": 17
+    },
+    "first": true,
+    "second": null,
+    "gold": 20,
+    "xp": 25,
+    "claimed": true
+   },
+   {
+    "label": "twice in a row",
+    "setup": {
+     "dist": 10,
+     "claimed": false,
+     "until": 170,
+     "worldAge": 50,
+     "inCave": false,
+     "interior": false,
+     "fill": 0,
+     "gold": 0
+    },
+    "first": true,
+    "second": false,
+    "gold": 3,
+    "xp": 25,
+    "claimed": true
+   }
+  ]
+ }
+}

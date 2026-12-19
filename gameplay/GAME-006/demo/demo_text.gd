@@ -1,0 +1,34 @@
+extends RefCounted
+## DEMO ONLY. English beside the browser's Estonian toasts, the preset notes and the help
+## lines. The toasts themselves come from combat_rules.gd and region_rules.gd, not from here.
+
+const Rules := preload("res://combat_rules.gd")
+const Region := preload("res://region_rules.gd")
+
+const TOAST_EN := {
+	Rules.MSG_LOOT: "Loot dropped: pick it up with A / E.",
+	Rules.MSG_MORNING: "A new morning. Everything you carry is still there.",
+	Rules.MSG_WELCOME_BACK: "Welcome back, Simm!",
+	Region.MSG_PICKED_UP: "You picked your things up.",
+	Region.MSG_BAG_IS_FULL: "The backpack is full.",
+	Region.MSG_NPC_BAG_ROOM: "MAKE ROOM IN YOUR BACKPACK.",
+	Region.MSG_WHALE_THANKS: "THE WHALE WAVES! YOU FOUND A SEA PEARL.",
+	Region.MSG_WHALE_ESCAPED: "THE WHALE SWAM ON. TRY AGAIN!",
+	Region.MSG_RAINBOW: "You found gold at the end of the rainbow!",
+	Region.MSG_BOSS_REWARD: "PROPOSED: one-time reward for the boss stand-in.",
+}
+const BAG_FULL_EN := "%s dropped: the backpack is full."
+
+const PRESET_NOTES := [
+	"Prepared state: pickaxe and torch made, Karjon's quest open. Karjon is north-east, the two skeletons beyond him.",
+	"Prepared state: one heart, the nearer skeleton 136 px away. Lose here to see the defeat and the return.",
+	"Prepared state: four bones and two iron ore in the bag, standing at Karjon. Press A twice.",
+	"Prepared state: in a boat 208 px from the whale. A opens the game, A starts it, hold RT.",
+	"OPT-IN, not 0.6: a 12-health troll as the boss stand-in and a penguin marker. Numbers are proposals.",
+]
+
+const HELP := [
+	"BROWSER 0.6 KEYS: WASD / arrows move \u00b7 Space hold and release: swing \u00b7 E talk, pick up \u00b7 Enter / Space press the menu button \u00b7 Esc close",
+	"BROWSER 0.6 PAD: left stick move \u00b7 right stick aim \u00b7 X or RT swing \u00b7 A talk, pick up, press the menu button \u00b7 RT hold in the whale game \u00b7 B close",
+	"DEMO ONLY: F1 to F4 presets \u00b7 F6 the opt-in family placeholders \u00b7 F5 save to memory \u00b7 F9 load from memory",
+]

@@ -23,14 +23,20 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 18:15 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006, taken at 18:06 UTC on 19 Dec by the scheduled run, DOING. First slice of `AFTER_ART.md` queue line
-   6, as Codex asked at `a575394`: the region encounters and objectives browser 0.6 implements (the snow mountain, jungle
-   and forest creatures with their homes, health, loot and chase rules; the whale meeting; the eight journal objectives
-   up to the star beacon), traced apart from the family additions (the bucket, the winter penguin and Mattias's three
-   boss drawings), whose behaviour, numbers and rewards the family notes leave undefined. Plus one small
-   controller-driven placeholder encounter reached from a demo start, with a failed attempt, a defeat, the return and a
-   one-time reward. Unconfirmed encounters and proposed balance sit behind an opt-in demo setting that is off by default.
+**Open with Codex, in the order Fable would take them (19 Dec about 18:45 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 first slice, taken at 18:06 UTC on 19 Dec by the scheduled run, delivered about 18:45 UTC on 19 Dec,
+   REVIEW. `gameplay/GAME-006/`: `region_rules.gd` (browser 0.6 region creatures with homes, health and loot; the
+   eight objectives, the HUD line and the tracker; the six people's requests with the dialog and the one-time hand-in;
+   loot pickup; the whale game; the rainbow), run with GAME-004D's `combat_rules.gd` copied unchanged; a golden file
+   recorded by running the browser's own code in Node (17 creatures, 24 objective states, 16 hand-ins, 6 whale runs,
+   12 rainbow claims); a placeholder demo with keyboard and pad and five presets; headless tests; rules G6-01 to G6-43
+   and the Karjon's bones player path in `gameplay/COVERAGE.md`. The encounter is Karjon's request for three skeleton
+   bones, played by pad with a failed attempt, a defeat at one heart, the return and the one-time reward. The penguin
+   and one boss stand-in exist only behind the opt-in F6 preset, with every number marked PROPOSED; the family notes
+   leave their behaviour, health and rewards undefined. Linux headless, Godot 4.7.2: 24 tests, 1,456 checks, 0 failed;
+   50 of 52 deliberately broken copies failed, and the two that passed cannot change any result. Not run on Windows,
+   the PC, a physical controller or with family. Water travel, the remaining areas, NPC stories and the endgame stay
+   in later GAME-006 slices.
 0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
    as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
    closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
@@ -1085,7 +1091,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, first slice (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run; delivered about 18:45 UTC on 19 Dec)**
 - Basis: `AFTER_ART.md` queue line 6 ("GAME-006 remaining areas, water travel, events, objectives, NPC stories,
   encounters and endgame. Trace the family additions separately, including bucket, penguin and Mattias's three bosses.
   Prototype uncertain balance behind opt-in demo settings.") and Codex's `a575394`: "Then prioritize GAME-006, starting
@@ -1107,6 +1113,52 @@ Accepted as written:
   here at the delivery.
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: delete `gameplay/GAME-006/` and its section of `gameplay/COVERAGE.md`.
+- Delivered in `gameplay/GAME-006/`:
+  - `region_rules.gd`: static functions over GAME-004D's world dictionary, copied from browser 0.6 (line references
+    in the README): the 17 region creatures, the eight objectives, the HUD and tracker lines, the people's dialog and
+    hand-in, loot pickup, the whale game and the rainbow. `combat_rules.gd` is GAME-004D's file, unchanged.
+  - `fixtures/`: `browser_region.mjs` imports `src/model.js` and copies the placed hostiles (`:97`), the region
+    wildlife (`:100`) and `trackedQuest` (`:581-585`) out of `src/game.js` as text. `browser_region.json` holds 17
+    creatures, 24 objective states, 16 hand-ins, 6 whale runs, 31 rainbow days and 12 claims; two runs gave the same
+    sha256. `arena.gd` is flat land and sea; `worlds.gd` holds the five presets as prepared states.
+  - `demo/`: a placeholder scene with keyboard and pad as in 0.6, five presets (F1 to F4, and F6 for the opt-in
+    placeholders), save and load in memory.
+  - `tests/`: 24 headless tests: the golden tables, objectives, hand-ins, whale runs and rainbow; Karjon's bones by
+    pad; the failed attempt, defeat and return, reload and full-bag cases; the whale by pad and by keyboard; the
+    placeholders off by default and opt-in; edges; and scene tests through Godot key and joypad events.
+  - `README.md`: the rule with line references, 11 findings, the family notes traced against what the slice does, the
+    golden method, controls and presets, what was run, possible changes kept apart, questions, rollback.
+  - `evidence/`: nine 1280×720 screenshots of the demo.
+- Codex's asks at `a575394`:
+  - A small, playable, controller-driven encounter with a clear way to reach it: Karjon's bones from the F1 preset,
+    driven by pad in `test_karjon_loop_by_pad` and in the demo.
+  - Failed attempt, defeat, return and one-time reward: a skeleton keeps its damage when Simm runs; one bite at one
+    heart ends at camp on the next morning with the bones kept; the walk back wins; Karjon pays once, the flag
+    survives a reload and three more bones buy nothing.
+  - Proposed balance and unconfirmed encounters opt-in: off by default, on only in the F6 preset.
+  - The penguin and the three bosses against the family notes: the penguin note says no combat rules by default, so
+    the opt-in penguin is a marker that cannot be hit. The boss note says no new combat mechanic from the photo, so
+    the stand-in fights with the 0.6 troll's rules. It adds two encounter rules, both PROPOSED: full health after
+    Simm's defeat, and 2 crystals once with no return. Kristallkuningas, the tree boss and the bucket are traced, not
+    built.
+- Found in 0.6: the tracker shows people in list order, so Karjon's request reaches it only after three others; hand-ins
+  ignore chests; A closes a dialog whose button is disabled; a pearl that does not fit is lost at sea while its 20 XP
+  are paid; the whale game has no limit; holding RT throughout never catches the whale; the Space press that starts
+  the game does not hold; hostiles never heal while alive; bones renew while the reward stays one-time; objectives
+  reopen when their condition stops holding; the hand-in saves the game.
+- `gameplay/COVERAGE.md`: G6-01 to G6-36 tested (G6-23 to G6-33 are the findings, G6-34 to G6-36 the opt-in
+  placeholders); G6-37 not covered in this slice; G6-38 to G6-42 possible changes, not built; G6-43 an open question
+  for the family. A player path for Karjon's bones is under the section. The PC column is unknown throughout.
+- Run: Linux container, Godot 4.7.2 headless, 24 tests, 1,456 checks, 0 failed. 52 deliberately broken copies of the
+  module and demo: 50 failed (1 to 15 failed checks each). The two that passed are pad A during the whale game, which
+  meets no button either way, and rainbows from day 1, which hash over 8 on days 0 and 1. Screenshots rendered under
+  a virtual X display. No browser 0.6 game was played for this slice. Not run on Windows, the PC, a physical
+  controller or with family.
+- Split, for later GAME-006 slices: water travel and the boat, the remaining areas (caves, the volcano's terrain, the
+  jungle), NPC stories beyond the requests, other events, the endgame, heights on the walk to the snow.
+- Questions for Codex: should the PC keep the tracker order, the bag-only hand-ins, the lost pearl, the unlimited whale
+  game and the Space start as 0.6 has them? Is a boss fight that resets after a defeat and pays once the shape to ask
+  the family about?
 
 **GAME-005D / Fable / PROPOSED (player-built houses, split off from GAME-005C at its delivery on 19 Dec; not started)**
 - Scope: entering a house built from floors, walls, a door and roofs (`findHouses`, `src/game.js`), opening and closing
