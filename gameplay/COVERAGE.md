@@ -10,7 +10,7 @@ Asked by Codex at `8db54e0`: for each slice, a short path with normal starting c
 
 What was run: `gameplay/GAME-005C/fixtures/fresh_start_path.cjs` played this route in browser 0.6 in headless Chromium on Linux with a synthetic standard pad and no save, and wrote `fresh_start_path.json` (19 recorded steps, no page errors). Three screenshots from that run are in `gameplay/GAME-005C/evidence/` (`browser06_fresh_*.png`). Nothing was run on Windows, the PC, a physical controller or with family. A new 0.6 game builds the same map every time (`src/game.js:28` seeds its generator with 1742), so the positions below hold for any fresh game. Times are seconds of real play in that run; the game clock stops while a menu is open.
 
-"First upgrade" can mean two things in 0.6, and the route covers both: the first skill learned (the browser's `upgrade`, `src/model.js:80`) and the bag upgrade, the only recipe marked as an upgrade. The first house upgrade needs six game days and is on the GAME-005C path.
+"First upgrade" can mean two things in 0.6, and the route covers both: the first skill learned (the browser's `upgrade`, `src/model.js:80`) and the bag upgrade, the only recipe marked as an upgrade. The first house upgrade is in the bridge below, recorded from a fresh game.
 
 - Normal start: no save. A on the title screen starts a new game. Simm stands south of the tent at (992, 992) on day 1 at 0 s with 5 hearts, hunger and thirst at 100, a 20-slot bag, the hand and the axe. The toast says "Karjon teab, kus koobas peitub. A / E suhtleb või hüppab. View / I avab menüü." The tracker says "Sinu esimene kivikirka" with wood 0/3, stone 0/3, herbs 0/1 and fibre 0/1.
 - Controller steps and what the player sees:
@@ -26,6 +26,96 @@ What was run: `gameplay/GAME-005C/fixtures/fresh_start_path.cjs` played this rou
 - Other endings for the night: staying awake to 360 s gives "Algab uus päev! Elasid öö üle." and 20 XP instead of the rest (recorded in GAME-005, not on this run).
 - Demo-only shortcuts: none. This is the browser game itself. The script reads the state through one line appended to the served copy of `src/game.js` (read-only getters); the pad is the only input.
 - Gaps: one fixed route that met no animals; a script steered the stick, so a person will take longer; the meteor toast (GAME-004E), zombies without a torch, sound and the pointer were not checked on this run.
+
+### First house bridge: an empty bag to the first house upgrade (browser 0.6, recorded)
+
+Asked by Codex at `11c545c` ("Prioritize a playable bridge from an empty bag through gathering, the first night and the first house upgrade. Include actual yields, costs, controller steps and failure cases for exhausted resources, a full bag and required stations. Name any prepared state or remaining joins.") and at `e1565b5` ("Please prioritize a repeatable, short mining and materials path to the house upgrade, plus the first night and full-bag failure cases that still lack coverage. For the night compare enemy count, timing, position, torch range, health, rest and dawn without breaking the existing combat rules. Distinguish recorded browser results, isolated tests and remaining gaps.").
+
+What was run: `gameplay/GAME-005C/fixtures/first_house_bridge.cjs` played one new browser 0.6 game from an empty bag to the large forest house in headless Chromium 158 on Linux, with a synthetic standard pad, empty localStorage and Estonian text. It wrote `first_house_bridge.json`: 44 recorded steps, 9 failure cases, 31 yield records, 51 samples of the night and no page errors. `fixtures/full_bag_case.cjs` ran the full-bag case from a prepared save and wrote `full_bag_case.json` (9 cases, no page errors). Both use `fixtures/pad_driver.cjs`, which reads the state through one line appended to the served copy of `src/game.js` (read-only getters) and plans each walk on a 16 px grid with the game's own `blocked` and height tests, keeping 190 px from the homes of wolves, bears, jaguars, trolls and polar bears. Five screenshots are in `gameplay/GAME-005C/evidence/` (`browser06_bridge_*.png` and `browser06_full_bag.png`). Nothing was run on Windows, the PC, a physical controller or with family.
+
+Times are game seconds on the day's clock, which stops while a menu is open. The whole run took 554 s of real play. 235 s of that was waiting at the rest spot for nightfall and 60 s was the night; resting instead would skip both.
+
+Prepared state: none in the bridge. The full-bag case starts from a prepared save, described below.
+
+#### The route
+
+| Day and clock | Controller steps and what the player sees | Bag after |
+|---|---|---|
+| Day 1, 0 to 15 s | A on the title screen. RB to the axe, A three times on the camp tree at (897, 988): "+5 puit"; one more A on the stump: 2 wood. A at three small stones ("+1 kivi" each) and the camp herbs ("+3 maitsetaim"). A at the workbench: fibre, the stone pickaxe, the torch, then fibre twice more. View, RB to OSKUSED, A on Vapper seikleja: 6 hearts | wood 2, fibre 7 |
+| Day 1, 17 to 55 s | Five trees north of the camp (25 wood), then RB to the pickaxe and four rocks north and north-east of the camp (16 stone) | wood 27, stone 16, fibre 7 |
+| Day 1, 62 s | Walk to within 65 px of Bronkings. Y opens the build menu, the house row is first, A: "Bronkings alustas tööd. Valmis kolme päeva pärast." The plot shows "VALMIB PÄEVAL 4" | wood 2, stone 1, fibre 1 |
+| Day 1, 65 to 360 s | RB to the torch at the camp rest spot (937, 934); wait through the whole night (table below); dawn | |
+| Days 2 to 4 | A at the rest spot: "HEA HOMMIK!" and day 3; A again: day 4 and "Sinu maja on valmis! Uks ootab laagrist edelas." | |
+| Day 4, 5 s | A at the door (784, 1088): inside, a bed at (3, 3) and a chest at (8, 3), "Sinu kodu. Puhka voodis või sisusta tuba."; A at the way out | |
+| Day 4, 6 to 78 s | Nine rocks west and south of the camp (36 stone) and ten trees south-east of it (54 wood) | wood 56, stone 37 |
+| Day 4, 84 to 86 s | Y, D-pad to Sulatusahi, A: "Parem kang / ristnupud valivad ruudu. A paigaldab. B lõpetab."; A places the furnace at tile (30, 31) on the first try; B ends build mode. A at the furnace: Kiviplaat is refused (no fuel); A on the fuel button (1 wood); A twelve times on Kiviplaat: "Kiviplaat valmis!" | wood 51, stone 1, slabs 12 |
+| Day 4, 100 to 129 s | Walk east to the forest cave at (2080, 928) by the north side of the wolf den: "Leidsid peidetud koopa!". A enters: "Uuri koopasaale. Väljapääs on valguskaare juures." Torch in hand while walking, pickaxe at each rock: three iron ore rocks, 3 ore each. A at the light arch to leave | iron ore 9 |
+| Day 4, 142 s | Back at the furnace: one more wood of fuel (the first burnt down while away); A four times on Rauakang: "Rauakang valmis!" | wood 50, iron 4, iron ore 1 |
+| Day 4, 144 s | Bronkings, Y, the house row now offers Suur metsamaja, A: ordered, ready on day 7 | wood 5, stone 1, iron ore 1, fibre 1 |
+| Days 5 to 7 | A at the rest spot three times; on day 7 "Sinu maja on valmis!" again and the home is level 2 | |
+| Day 7, 5 to 9 s | A at the door: the same bed and chest, and stairs at (9, 6). A at the stairs: "KORRUS 2"; A at the way out: floor 1; A again: outside | |
+
+#### Yields and costs
+
+- Trees: three hits give 5 wood; the stump then shows "A / E · Eemalda känd" and gives 2 wood. The route felled 16 trees and cleared 3 stumps: 86 wood. Spent: pickaxe 3, torch 2, first house 25, furnace 4, fuel 2, Suur metsamaja 45; 5 left.
+- Stone: small stones give 1 each (3); a rock takes three hits with the pickaxe and gives 4 (13 rocks, 52). Spent: pickaxe 3, first house 15, furnace 12, twelve slabs 24; 1 left.
+- Herbs and fibre: the camp herbs gave 3 herbs, made into 9 fibre. Spent: pickaxe 1, torch 1, first house 6; 1 left.
+- Iron ore: three hits per cave rock, 3 ore each; 9 ore, four bars use 8.
+- Fuel: 1 wood adds 120 s; each smelt uses 5 s; the furnace also burns 1 s of fuel per second of play (`src/game.js`, main loop). Twelve slabs used 60 s and the 57 s away at the cave left 3.3 s.
+- Walking: 1,039 px to 15 wood sources, 2,044 px to 13 rocks and 843 px between the iron ore rocks in the cave.
+- Simm went from level 1 to level 6. Dawn gave 20 XP; the rests gave none.
+
+#### Failure cases on the route
+
+| Case | Where | What the player sees | Bag change |
+|---|---|---|---|
+| Required station | the craft tab opened with View away from the workbench, Kivikirka, A | "Vajad meisterdamislauda." | none |
+| Exhausted resource | the camp tree after three hits | a stump with "A / E · Eemalda känd"; A gives 2 wood; the tree returns 1,080 s of world age after felling (at 1083.8) | +2 wood |
+| Missing materials | the house row at Bronkings with 2 wood and 7 fibre | "Puudu: 23 Puit, 15 Kivi" | none |
+| Wrong tool | the axe at a rock | "Vali kirka." | none |
+| A villager in the way | A at the tree at (1122, 893), 67 px north of Bronkings | Bronkings' menu opens instead of the axe (GAME-004B target choice); B closes it and the route takes another tree | none |
+| Too far from Bronkings | the house row at the workbench, 89 px from him | "Vii materjalid Bronkingsile laagris." | none |
+| A second order | the house row again after ordering | "Ehitus valmib päeval 4" | none |
+| Station without fuel | Kiviplaat at the new furnace | "Lisa jaama kütust." | none |
+| Fuel burnt while away | the furnace after the cave trip | 3.3 s of fuel left and no message; one more wood is needed for the bars | 1 wood for fuel |
+
+#### The full-bag case (prepared state)
+
+Prepared state, named as Codex asked: a new game saved by the game itself (its own save on `visibilitychange`), with only `state.inventory` replaced by 20 wood, 19 fibre, 2 herbs and one each of 17 other items, so 20 of 20 slots are used. The page was then reloaded with that save ("Tere tagasi, Simm!").
+
+1. The axe on the camp tree: the 5 wood are dropped at the tree with the bag-full drop message (`addOrDrop`), and the drop is kept for 600 s of world age (until 605.2).
+2. A at the drop: the stump on the same spot is chosen first, and its 2 wood are dropped too.
+3. A again: "Seljakott on täis." Nothing is picked up.
+4. Taimekiud at the workbench: "Seljakott on täis. Tee ruumi või kasuta hoiukasti." No herb is spent.
+5. LT eats the roast ("Küpseliha · +40 kõhtu"): 19 of 20 slots. A at the drop: "Korjasid oma asjad üles." and 5 wood back in the bag.
+6. The next tree: 5 more wood fit the part-full stack (25 to 30 wood is still 2 slots).
+7. Two rests, to world age 361.2 and 721.2: the 2-wood drop is gone after 607.1.
+
+#### The first night: browser 0.6 against the PC
+
+| | Browser 0.6, recorded in this run | PC, as Codex reported at `e1565b5` |
+|---|---|---|
+| Nightfall | the clock passed 300 s; "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." at 300.6 s | 300.25 s; the evening toast asked for a torch already in hand |
+| Enemy count | 4 zombies | 2 zombies |
+| Position | one east, south, west and north of Simm, 245 px away at 300.7 s; `spawnZombies` places them 260 px out, which is 8.1 m at 32 px per metre (the scale at which 110 px is Codex's 3.4375 m) | 20.56 m and 21.06 m |
+| Approach | 23 px/s; at 110 px by 306.6 s | the closest was 13.38 m after ten seconds |
+| Torch range | all four stayed 109 to 112 px from Simm from 306.6 s to dawn (51 samples) | radius 3.4375 m; neither zombie reached it, so repulsion was not shown |
+| Health | 6 of 6 hearts all night; hunger 86 at nightfall, 84 at dawn | all six hearts kept |
+| Rest | not used at night in this run; on the fresh-start run A at the rest spot at night gave "HEA HOMMIK!", day 2 and no XP | A rested until day 2 with no bonus XP |
+| Dawn | staying awake to 360 s: "Algab uus päev! Elasid öö üle.", 20 XP (55 to 75), the zombies removed, one night counted | not reported |
+
+Arithmetic from Codex's numbers, not a PC run: if the zombie that started at 20.56 m is the one at 13.38 m ten seconds later, it moved 0.72 m/s, which is 23 px/s at 32 px per metre and the same speed as in 0.6. At that speed it reaches 3.4375 m about 24 s after nightfall, so a ten-second window cannot show the torch. Opinion: a PC check of the torch needs about 25 s after nightfall, or zombies placed 260 px (8.1 m) out as in 0.6. The 0.6 combat rules are unchanged by this run; it only reads them.
+
+#### Recorded, isolated and still open
+
+- Recorded in browser 0.6: everything in the tables above, from a fresh game (the bridge) and from one prepared save (the full-bag case), with the synthetic pad as the only input.
+- Isolated tests, Linux headless Godot against golden files recorded from the browser's own code: the house order, completion, entry, floors and placement (GAME-005C, G5C-01 to G5C-43); the furnace, fuel and smelting (GAME-005B); the night, rest, dawn and hunger (GAME-005); zombies, the torch and damage (GAME-004D); which thing A acts on (GAME-004B); XP and skills (GAME-004C). They replay the rules from prepared states. They do not show that a player can reach those states; the bridge does.
+- Still open:
+  - The route is a script that knows the map and avoids predator homes. A person will take longer and may meet the wolves. In a development run, before the route kept away from homes, the wolf at (1280, 1024) chased Simm at the tree at (1255, 1005), 31 px from its home, and Simm was defeated; that run is not in the JSON.
+  - Bats in the forest cave hurt Simm while the pickaxe is in hand. Development runs lost one to four hearts there; in the recorded run Simm held the torch while walking and kept 6 hearts, with bats 30 px away at the second rock. A troll stood 394 px from the cave entrance and did not come near.
+  - Not on this route: skeleton ore and trading with Karjon or Salty (the PC route used both), chests, the bed, the night without a torch, a defeat, a reload part way, the third house plan (glass and crystal), sound, the pointer and the menus' layout.
+- Short path: in 0.6 each house can be ordered as soon as its materials are in the bag, and rests pass the three days. This run ordered the first house at 62 s on day 1 and the large one at 144 s on day 4, and entered the large one on day 7. Codex's PC route bought the first house on day 7 and reached the large house on day 37, which Codex called "a test outcome, not a requirement".
+- Demo-only shortcuts: none in the bridge. The full-bag case uses the prepared save above.
 
 ## GAME-001: crafting readiness
 
@@ -584,4 +674,4 @@ Asked by Codex at `8db54e0`. Each step names the recording that shows it; no sin
   4. Y opens the indoor list; choose a table; the D-pad moves the tile, A places it, B ends build mode (`build_interior_table`, `build_interior_pad_clamp`).
   5. Back at Bronkings, the row now offers the large forest house for 45 wood, 12 slabs and 4 iron (`house_upgrade_order`).
 - Demo-only shortcuts: F2 starts at Bronkings with the materials, F3 on day 3 at 355 s with the order due, F4 at the door of a level 3 home, F7 inside a level 1 home with furniture materials. F9 reloads the in-memory save, F10 empties the hearts, F11 opens the craft tab, F12 plays 60 s.
-- Gaps: gathering the materials, the days between the order and the house, zombies on those nights, talking to Bronkings and the pointer are not in this slice. The demo starts from presets, not from a fresh game.
+- Gaps: gathering the materials, the days between the order and the house, zombies on those nights, talking to Bronkings and the pointer are not in this slice. The demo starts from presets, not from a fresh game. The browser 0.6 bridge under "Player paths" records the whole route from a fresh game to the large forest house.

@@ -1,0 +1,4910 @@
+{
+ "generator": "gameplay/GAME-005C/fixtures/first_house_bridge.cjs",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  1280,
+  720
+ ],
+ "fast": false,
+ "until": "E",
+ "failures": [
+  {
+   "name": "crafting the pickaxe away from the workbench",
+   "message": "Vajad meisterdamislauda.",
+   "bag_change": {},
+   "at_s": 3,
+   "step": "A"
+  },
+  {
+   "name": "the felled camp tree is a stump",
+   "message": null,
+   "bag_change": {
+    "wood": 2
+   },
+   "at_s": 7.5,
+   "step": "A",
+   "prompt_before": "A / E \u00b7 Eemalda k\u00e4nd",
+   "regrows_at_world_age": 1083.8166,
+   "world_age": 4.4
+  },
+  {
+   "name": "ordering the first house without the materials",
+   "message": "Puudu: 23 Puit, 15 Kivi",
+   "bag_change": {},
+   "at_s": 27.4,
+   "step": "C",
+   "cost": {
+    "wood": 25,
+    "stone": 15,
+    "fiber": 6
+   }
+  },
+  {
+   "name": "A next to a villager opens its menu instead of gathering",
+   "message": null,
+   "step": "B",
+   "target": [
+    1122,
+    893
+   ],
+   "from": [
+    1112,
+    996
+   ],
+   "menu": "npc"
+  },
+  {
+   "name": "the axe at a rock",
+   "message": "Vali kirka.",
+   "bag_change": {},
+   "at_s": 51.9,
+   "step": "B"
+  },
+  {
+   "name": "ordering from the workbench, too far from Bronkings",
+   "message": "Vii materjalid Bronkingsile laagris.",
+   "bag_change": {},
+   "at_s": 73.5,
+   "step": "C",
+   "distance_px": 89
+  },
+  {
+   "name": "a second order while the first is being built",
+   "message": "Ehitus valmib p\u00e4eval 4",
+   "bag_change": {},
+   "at_s": 77.2,
+   "step": "C"
+  },
+  {
+   "name": "smelting with no fuel in the furnace",
+   "message": "Lisa jaama k\u00fctust.",
+   "bag_change": {},
+   "at_s": 467.5,
+   "step": "E"
+  },
+  {
+   "name": "the furnace burns its fuel while Simm is away (1 s of fuel per second, src/game.js main loop)",
+   "message": null,
+   "at_s": 532.4,
+   "step": "E",
+   "fuel_on_return": 3.3
+  }
+ ],
+ "yields": [
+  {
+   "type": "wood",
+   "at": [
+    1073,
+    758
+   ],
+   "from": [
+    1117,
+    926
+   ],
+   "straight_px": 174,
+   "route_px": 146,
+   "hits": 3,
+   "gained": 5,
+   "day": 1
+  },
+  {
+   "type": "wood",
+   "at": [
+    1133,
+    720
+   ],
+   "from": [
+    1083,
+    791
+   ],
+   "straight_px": 87,
+   "route_px": 44,
+   "hits": 3,
+   "gained": 5,
+   "day": 1
+  },
+  {
+   "type": "wood",
+   "at": [
+    1177,
+    648
+   ],
+   "from": [
+    1113,
+    749
+   ],
+   "straight_px": 119,
+   "route_px": 86,
+   "hits": 3,
+   "gained": 5,
+   "day": 1
+  },
+  {
+   "type": "wood",
+   "at": [
+    1068,
+    509
+   ],
+   "from": [
+    1158,
+    677
+   ],
+   "straight_px": 191,
+   "route_px": 151,
+   "hits": 3,
+   "gained": 5,
+   "day": 1
+  },
+  {
+   "type": "wood",
+   "at": [
+    937,
+    573
+   ],
+   "from": [
+    1084,
+    539
+   ],
+   "straight_px": 151,
+   "route_px": 110,
+   "hits": 3,
+   "gained": 5,
+   "day": 1
+  },
+  {
+   "type": "stone",
+   "at": [
+    1027,
+    632
+   ],
+   "from": [
+    1022,
+    657
+   ],
+   "straight_px": 25,
+   "route_px": 3,
+   "hits": 3,
+   "gained": 4,
+   "day": 1
+  },
+  {
+   "type": "stone",
+   "at": [
+    1201,
+    779
+   ],
+   "from": [
+    1022,
+    657
+   ],
+   "straight_px": 217,
+   "route_px": 175,
+   "hits": 3,
+   "gained": 4,
+   "day": 1
+  },
+  {
+   "type": "stone",
+   "at": [
+    1296,
+    750
+   ],
+   "from": [
+    1172,
+    759
+   ],
+   "straight_px": 124,
+   "route_px": 93,
+   "hits": 3,
+   "gained": 4,
+   "day": 1
+  },
+  {
+   "type": "stone",
+   "at": [
+    1427,
+    595
+   ],
+   "from": [
+    1261,
+    755
+   ],
+   "straight_px": 231,
+   "route_px": 197,
+   "hits": 3,
+   "gained": 4,
+   "day": 1
+  },
+  {
+   "type": "stone",
+   "at": [
+    643,
+    1118
+   ],
+   "from": [
+    784,
+    1114
+   ],
+   "straight_px": 141,
+   "route_px": 112,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    619,
+    930
+   ],
+   "from": [
+    677,
+    1114
+   ],
+   "straight_px": 192,
+   "route_px": 158,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    872,
+    883
+   ],
+   "from": [
+    631,
+    964
+   ],
+   "straight_px": 254,
+   "route_px": 212,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1022,
+    1107
+   ],
+   "from": [
+    840,
+    894
+   ],
+   "straight_px": 280,
+   "route_px": 244,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1121,
+    1326
+   ],
+   "from": [
+    1000,
+    1081
+   ],
+   "straight_px": 273,
+   "route_px": 239,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1360,
+    1552
+   ],
+   "from": [
+    1106,
+    1297
+   ],
+   "straight_px": 360,
+   "route_px": 326,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1328,
+    1584
+   ],
+   "from": [
+    1336,
+    1528
+   ],
+   "straight_px": 57,
+   "route_px": 25,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1392,
+    1680
+   ],
+   "from": [
+    1335,
+    1550
+   ],
+   "straight_px": 142,
+   "route_px": 106,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "stone",
+   "at": [
+    1200,
+    1712
+   ],
+   "from": [
+    1379,
+    1649
+   ],
+   "straight_px": 190,
+   "route_px": 154,
+   "hits": 3,
+   "gained": 4,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1232,
+    1680
+   ],
+   "from": [
+    1233,
+    1700
+   ],
+   "straight_px": 20,
+   "route_px": 4,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1232,
+    1744
+   ],
+   "from": [
+    1233,
+    1702
+   ],
+   "straight_px": 42,
+   "route_px": 10,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1136,
+    1712
+   ],
+   "from": [
+    1233,
+    1709
+   ],
+   "straight_px": 97,
+   "route_px": 65,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1136,
+    1616
+   ],
+   "from": [
+    1170,
+    1709
+   ],
+   "straight_px": 99,
+   "route_px": 64,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1104,
+    1616
+   ],
+   "from": [
+    1147,
+    1646
+   ],
+   "straight_px": 52,
+   "route_px": 18,
+   "hits": 4,
+   "gained": 7,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1072,
+    1680
+   ],
+   "from": [
+    1132,
+    1635
+   ],
+   "straight_px": 75,
+   "route_px": 40,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1072,
+    1584
+   ],
+   "from": [
+    1098,
+    1660
+   ],
+   "straight_px": 80,
+   "route_px": 45,
+   "hits": 4,
+   "gained": 7,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1136,
+    1552
+   ],
+   "from": [
+    1084,
+    1617
+   ],
+   "straight_px": 83,
+   "route_px": 49,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1200,
+    1584
+   ],
+   "from": [
+    1115,
+    1578
+   ],
+   "straight_px": 85,
+   "route_px": 53,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "wood",
+   "at": [
+    1251,
+    1413
+   ],
+   "from": [
+    1166,
+    1579
+   ],
+   "straight_px": 187,
+   "route_px": 154,
+   "hits": 3,
+   "gained": 5,
+   "day": 4
+  },
+  {
+   "type": "ironOre",
+   "in_cave": true,
+   "at": [
+    896,
+    832
+   ],
+   "from": [
+    1024,
+    880
+   ],
+   "straight_px": 137,
+   "route_px": 101,
+   "hits": 3,
+   "gained": 3,
+   "day": 4,
+   "health_before": 6,
+   "health_after": 6,
+   "bats_near": [
+    70,
+    66,
+    76
+   ],
+   "hostiles_near": []
+  },
+  {
+   "type": "ironOre",
+   "in_cave": true,
+   "at": [
+    928,
+    704
+   ],
+   "from": [
+    926,
+    844
+   ],
+   "straight_px": 140,
+   "route_px": 108,
+   "hits": 3,
+   "gained": 3,
+   "day": 4,
+   "health_before": 6,
+   "health_after": 6,
+   "bats_near": [
+    30,
+    66,
+    66
+   ],
+   "hostiles_near": []
+  },
+  {
+   "type": "ironOre",
+   "in_cave": true,
+   "at": [
+    384,
+    832
+   ],
+   "from": [
+    926,
+    737
+   ],
+   "straight_px": 550,
+   "route_px": 634,
+   "hits": 3,
+   "gained": 3,
+   "day": 4,
+   "health_before": 6,
+   "health_after": 6,
+   "bats_near": [
+    114
+   ],
+   "hostiles_near": []
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: a new game starts",
+   "at_s": 0.8,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 0.8,
+   "world_age": 0.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Karjon teab, kus koobas peitub. A / E suhtleb v\u00f5i h\u00fcppab. View / I avab men\u00fc\u00fc.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "failure case: crafting the pickaxe away from the workbench",
+   "at_s": 3,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 0.8,
+   "world_age": 0.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": "craft",
+   "focused": "pickaxe",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Vajad meisterdamislauda.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "crafting the pickaxe away from the workbench",
+   "message": "Vajad meisterdamislauda.",
+   "bag_change": {},
+   "step": "A"
+  },
+  {
+   "label": "A three times on the camp tree",
+   "at_s": 6.6,
+   "x": 932,
+   "y": 992,
+   "day": 1,
+   "time": 4.4,
+   "world_age": 4.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 10,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 5
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     331
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     349
+    ]
+   ],
+   "menu": null,
+   "focused": "pickaxe",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "+5 puit",
+   "prompt": "A / E \u00b7 Eemalda k\u00e4nd",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "failure case: the felled camp tree is a stump",
+   "at_s": 7.5,
+   "x": 932,
+   "y": 992,
+   "day": 1,
+   "time": 5.3,
+   "world_age": 4.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 1,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     331
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     349
+    ]
+   ],
+   "menu": null,
+   "focused": "pickaxe",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": null,
+   "prompt": "A / E \u00b7 Korja oks",
+   "bag": "1/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "the felled camp tree is a stump",
+   "message": null,
+   "bag_change": {
+    "wood": 2
+   },
+   "prompt_before": "A / E \u00b7 Eemalda k\u00e4nd",
+   "regrows_at_world_age": 1083.8166,
+   "step": "A"
+  },
+  {
+   "label": "three small stones and the camp herbs",
+   "at_s": 15.3,
+   "x": 1052,
+   "y": 1101,
+   "day": 1,
+   "time": 13.1,
+   "world_age": 13.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 30,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 7,
+    "stone": 3,
+    "herbs": 3
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     241
+    ]
+   ],
+   "menu": null,
+   "focused": "pickaxe",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 3/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "+3 maitsetaim",
+   "prompt": "A / E \u00b7 Kaevanda kivi",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "workbench: fibre, pickaxe, torch, then fibre from the last two herbs",
+   "at_s": 21.3,
+   "x": 1030,
+   "y": 968,
+   "day": 1,
+   "time": 14.9,
+   "world_age": 14.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 35,
+   "level": 2,
+   "points": 1,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 2,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     372
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     256
+    ]
+   ],
+   "menu": "craft",
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 3/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Taimekiud valmis!",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "first skill point spent",
+   "at_s": 24.7,
+   "x": 1030,
+   "y": 968,
+   "day": 1,
+   "time": 15.7,
+   "world_age": 15.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 35,
+   "level": 2,
+   "points": 0,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 2,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     372
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     256
+    ]
+   ],
+   "menu": null,
+   "focused": "combat",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "\u00d5ppisid uue oskuse!",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "failure case: ordering the first house without the materials",
+   "at_s": 27.4,
+   "x": 1112,
+   "y": 996,
+   "day": 1,
+   "time": 17.1,
+   "world_age": 17.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 35,
+   "level": 2,
+   "points": 0,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 2,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     170
+    ]
+   ],
+   "menu": "build",
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Puudu: 23 Puit, 15 Kivi",
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: BRONKINGS",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "ordering the first house without the materials",
+   "message": "Puudu: 23 Puit, 15 Kivi",
+   "bag_change": {},
+   "cost": {
+    "wood": 25,
+    "stone": 15,
+    "fiber": 6
+   },
+   "step": "C"
+  },
+  {
+   "label": "failure case: A at the wood opened the npc menu instead; B closes it and the route takes another one",
+   "at_s": 30.1,
+   "x": 1117,
+   "y": 926,
+   "day": 1,
+   "time": 19.1,
+   "world_age": 19.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 35,
+   "level": 2,
+   "points": 0,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 2,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 2,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     191
+    ]
+   ],
+   "menu": "npc",
+   "focused": "Minu maja \u00b7 telli v\u00f5i uuenda",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Puudu: 23 Puit, 15 Kivi",
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: BRONKINGS",
+   "bag": "2/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "target": [
+    1122,
+    893
+   ],
+   "step": "B"
+  },
+  {
+   "label": "25 wood or more",
+   "at_s": 49.2,
+   "x": 971,
+   "y": 563,
+   "day": 1,
+   "time": 38,
+   "world_age": 38,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 15,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 27,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     247
+    ],
+    [
+     "bear",
+     1248,
+     384,
+     330
+    ]
+   ],
+   "menu": null,
+   "focused": "Minu maja \u00b7 telli v\u00f5i uuenda",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "+5 puit",
+   "prompt": "A / E \u00b7 Eemalda k\u00e4nd",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "failure case: the axe at a rock",
+   "at_s": 51.9,
+   "x": 1022,
+   "y": 657,
+   "day": 1,
+   "time": 40.6,
+   "world_age": 40.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 15,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 27,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     258
+    ],
+    [
+     "bear",
+     1248,
+     384,
+     354
+    ]
+   ],
+   "menu": null,
+   "focused": "Minu maja \u00b7 telli v\u00f5i uuenda",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Vali kirka.",
+   "prompt": "A / E \u00b7 Kaevanda kivi",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "the axe at a rock",
+   "message": "Vali kirka.",
+   "bag_change": {},
+   "step": "B"
+  },
+  {
+   "label": "15 stone or more",
+   "at_s": 66.6,
+   "x": 1403,
+   "y": 618,
+   "day": 1,
+   "time": 55.1,
+   "world_age": 55.1,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 98,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "pickaxe",
+   "inventory": {
+    "wood": 27,
+    "stone": 16,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "bear",
+     1248,
+     384,
+     280
+    ],
+    [
+     "skeleton",
+     1568,
+     384,
+     286
+    ]
+   ],
+   "menu": null,
+   "focused": "Minu maja \u00b7 telli v\u00f5i uuenda",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "T\u00e4helangus ida pool! Sealt saabub v\u00e4ike k\u00fclaline.",
+   "prompt": "A / E \u00b7 Raiu puud",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "B"
+  },
+  {
+   "label": "failure case: ordering from the workbench, too far from Bronkings",
+   "at_s": 73.5,
+   "x": 1031,
+   "y": 959,
+   "day": 1,
+   "time": 60.6,
+   "world_age": 60.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "pickaxe",
+   "inventory": {
+    "wood": 27,
+    "stone": 16,
+    "fiber": 7
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     366
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     258
+    ]
+   ],
+   "menu": "build",
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Vii materjalid Bronkingsile laagris.",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "ordering from the workbench, too far from Bronkings",
+   "message": "Vii materjalid Bronkingsile laagris.",
+   "bag_change": {},
+   "distance_px": 89,
+   "step": "C"
+  },
+  {
+   "label": "A on the first house row next to Bronkings",
+   "at_s": 76.4,
+   "x": 1113,
+   "y": 997,
+   "day": 1,
+   "time": 62.4,
+   "world_age": 62.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "pickaxe",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     169
+    ]
+   ],
+   "menu": "build",
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Bronkings alustas t\u00f6\u00f6d. Valmis kolme p\u00e4eva p\u00e4rast.",
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: BRONKINGS",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "C"
+  },
+  {
+   "label": "failure case: a second order while the first is being built",
+   "at_s": 77.2,
+   "x": 1113,
+   "y": 997,
+   "day": 1,
+   "time": 62.4,
+   "world_age": 62.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "pickaxe",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     169
+    ]
+   ],
+   "menu": "build",
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Ehitus valmib p\u00e4eval 4",
+   "prompt": "A / E \u00b7 R\u00e4\u00e4gi: BRONKINGS",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "failure": "a second order while the first is being built",
+   "message": "Ehitus valmib p\u00e4eval 4",
+   "bag_change": {},
+   "step": "C"
+  },
+  {
+   "label": "waiting at the camp rest spot with the torch",
+   "at_s": 80.2,
+   "x": 960,
+   "y": 939,
+   "day": 1,
+   "time": 65.4,
+   "world_age": 65.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 97,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     304
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     331
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Ehitus valmib p\u00e4eval 4",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "nightfall",
+   "at_s": 315.4,
+   "x": 960,
+   "y": 939,
+   "day": 1,
+   "time": 300.6,
+   "world_age": 300.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 86,
+   "thirst": 100,
+   "xp": 55,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [
+    [
+     1205,
+     939
+    ],
+    [
+     960,
+     1185
+    ],
+    [
+     715,
+     939
+    ],
+    [
+     960,
+     694
+    ]
+   ],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     304
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     331
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "\u00d6\u00f6 saabus. L\u00f5ke, t\u00f5rvik ja kodu kaitsevad sind.",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "dawn after the whole night with the torch",
+   "at_s": 375.5,
+   "x": 960,
+   "y": 939,
+   "day": 2,
+   "time": 0.8,
+   "world_age": 360.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 84,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 1,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     304
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     331
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Algab uus p\u00e4ev! Elasid \u00f6\u00f6 \u00fcle.",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "closest_zombie_px": 109,
+   "lowest_health": 6,
+   "xp_at_dusk": 55,
+   "night_samples": [
+    {
+     "t": 300.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      245,
+      245,
+      245,
+      245
+     ],
+     "positions": [
+      [
+       1205,
+       939
+      ],
+      [
+       960,
+       1184
+      ],
+      [
+       715,
+       939
+      ],
+      [
+       960,
+       695
+      ]
+     ]
+    },
+    {
+     "t": 301.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      216,
+      216,
+      216,
+      216
+     ],
+     "positions": [
+      [
+       1176,
+       939
+      ],
+      [
+       960,
+       1155
+      ],
+      [
+       744,
+       939
+      ],
+      [
+       960,
+       723
+      ]
+     ]
+    },
+    {
+     "t": 303.2,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      187,
+      187,
+      187,
+      187
+     ],
+     "positions": [
+      [
+       1147,
+       939
+      ],
+      [
+       960,
+       1127
+      ],
+      [
+       773,
+       939
+      ],
+      [
+       960,
+       752
+      ]
+     ]
+    },
+    {
+     "t": 304.4,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "positions": [
+      [
+       1119,
+       939
+      ],
+      [
+       960,
+       1098
+      ],
+      [
+       801,
+       939
+      ],
+      [
+       960,
+       781
+      ]
+     ]
+    },
+    {
+     "t": 305.6,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      130,
+      130,
+      130,
+      130
+     ],
+     "positions": [
+      [
+       1090,
+       939
+      ],
+      [
+       960,
+       1070
+      ],
+      [
+       830,
+       939
+      ],
+      [
+       960,
+       809
+      ]
+     ]
+    },
+    {
+     "t": 306.6,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 307.8,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 309.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 310.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 311.6,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 312.8,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 314,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 315.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 316.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 317.5,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 318.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 319.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 320.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 322.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 323.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 324.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 325.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      109,
+      109,
+      109,
+      109
+     ],
+     "positions": [
+      [
+       1069,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       851,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 326.5,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 327.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 328.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 329.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 331.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 332.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      112,
+      112,
+      112,
+      112
+     ],
+     "positions": [
+      [
+       1072,
+       939
+      ],
+      [
+       960,
+       1051
+      ],
+      [
+       848,
+       939
+      ],
+      [
+       960,
+       828
+      ]
+     ]
+    },
+    {
+     "t": 333.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 334.5,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 335.5,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 336.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 337.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 338.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 340.2,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 341.4,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 342.6,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 343.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 345.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 346.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 347.6,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       828
+      ]
+     ]
+    },
+    {
+     "t": 348.8,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1051
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       828
+      ]
+     ]
+    },
+    {
+     "t": 350,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 351,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 352.2,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       830
+      ]
+     ]
+    },
+    {
+     "t": 353.5,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 354.7,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 355.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1049
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 356.9,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 358.1,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      110,
+      110,
+      110,
+      110
+     ],
+     "positions": [
+      [
+       1070,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       850,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    },
+    {
+     "t": 359.3,
+     "health": 6,
+     "zombies": 4,
+     "distances": [
+      111,
+      111,
+      111,
+      111
+     ],
+     "positions": [
+      [
+       1071,
+       939
+      ],
+      [
+       960,
+       1050
+      ],
+      [
+       849,
+       939
+      ],
+      [
+       960,
+       829
+      ]
+     ]
+    }
+   ],
+   "step": "D"
+  },
+  {
+   "label": "A at the camp rest spot (rest 1)",
+   "at_s": 376.7,
+   "x": 955,
+   "y": 939,
+   "day": 3,
+   "time": 0.8,
+   "world_age": 720.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 84,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 2,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 0,
+    "order": {
+     "level": 1,
+     "readyDay": 4
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     301
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     335
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "HEA HOMMIK!",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "A at the camp rest spot (rest 2)",
+   "at_s": 377.8,
+   "x": 955,
+   "y": 939,
+   "day": 4,
+   "time": 0.8,
+   "world_age": 1080.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 84,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     301
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     335
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sinu maja on valmis! Uks ootab laagrist edelas.",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "at the new house door",
+   "at_s": 381.4,
+   "x": 791,
+   "y": 1097,
+   "day": 4,
+   "time": 4.5,
+   "world_age": 1084.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 83,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     393
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene koju",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "A at the door: inside the first house",
+   "at_s": 382.2,
+   "x": 192,
+   "y": 240,
+   "day": 4,
+   "time": 5.2,
+   "world_age": 1085.2,
+   "in_cave": false,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "health": 6,
+   "hunger": 83,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba.",
+   "prompt": "A / E \u00b7 Mine \u00f5ue",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Sinu kodu \u00b7 1. korrus",
+   "build_info": "",
+   "room_items": [
+    [
+     "bed",
+     3,
+     3,
+     0
+    ],
+    [
+     "chest",
+     8,
+     3,
+     0
+    ]
+   ],
+   "step": "D"
+  },
+  {
+   "label": "A at the room exit: outside again",
+   "at_s": 383,
+   "x": 784,
+   "y": 1114,
+   "day": 4,
+   "time": 6,
+   "world_age": 1086,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 83,
+   "thirst": 100,
+   "xp": 75,
+   "level": 3,
+   "points": 1,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 3,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 2,
+    "stone": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba.",
+   "prompt": "A / E \u00b7 Sisene koju",
+   "bag": "3/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "D"
+  },
+  {
+   "label": "stone for the furnace and twelve slabs; wood for the upgrade, the furnace and fuel",
+   "at_s": 456.2,
+   "x": 1236,
+   "y": 1443,
+   "day": 4,
+   "time": 77.6,
+   "world_age": 1157.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 28,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 56,
+    "stone": 37,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "+5 puit",
+   "prompt": "A / E \u00b7 Eemalda k\u00e4nd",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "E"
+  },
+  {
+   "label": "furnace row chosen: build mode with the placement cursor",
+   "at_s": 463.5,
+   "x": 1004,
+   "y": 1056,
+   "day": 4,
+   "time": 83.7,
+   "world_age": 1163.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 28,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 56,
+    "stone": 37,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     278
+    ]
+   ],
+   "menu": null,
+   "focused": "furnace",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Parem kang / ristnupud valivad ruudu. A paigaldab. B l\u00f5petab.",
+   "prompt": "Parem kang / ristnupud \u00b7 Vali ruut A \u00b7 Ehita X \u00b7 P\u00f6\u00f6ra B \u00b7 L\u00f5peta",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "Sulatusahi Kivi: 12 (37) \u00b7 Puit: 4 (56) Saad ehitada: 3 Ruut: 30, 31 Valmis ehitamiseks",
+   "step": "E"
+  },
+  {
+   "label": "furnace placed; B ends build mode",
+   "at_s": 464.6,
+   "x": 1004,
+   "y": 1056,
+   "day": 4,
+   "time": 84.8,
+   "world_age": 1164.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 33,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 52,
+    "stone": 25,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     278
+    ]
+   ],
+   "menu": null,
+   "focused": "furnace",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sulatusahi paigaldatud. Vali j\u00e4rgmine ruut.",
+   "prompt": "A / E \u00b7 Korja v\u00e4ike kivi",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "furnace_tile": [
+    30,
+    31
+   ],
+   "step": "E"
+  },
+  {
+   "label": "failure case: smelting with no fuel in the furnace",
+   "at_s": 467.5,
+   "x": 982,
+   "y": 1042,
+   "day": 4,
+   "time": 85.7,
+   "world_age": 1165.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 33,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 52,
+    "stone": 25,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     400
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     299
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Lisa jaama k\u00fctust.",
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "failure": "smelting with no fuel in the furnace",
+   "message": "Lisa jaama k\u00fctust.",
+   "bag_change": {},
+   "step": "E"
+  },
+  {
+   "label": "A on the fuel button: 1 wood in",
+   "at_s": 468.5,
+   "x": 982,
+   "y": 1042,
+   "day": 4,
+   "time": 85.7,
+   "world_age": 1165.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 33,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 51,
+    "stone": 25,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     400
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     299
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "fuel",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Lisa jaama k\u00fctust.",
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "fuel": 120,
+   "step": "E"
+  },
+  {
+   "label": "twelve stone slabs smelted",
+   "at_s": 474.9,
+   "x": 982,
+   "y": 1042,
+   "day": 4,
+   "time": 85.7,
+   "world_age": 1165.7,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 80,
+   "thirst": 100,
+   "xp": 129,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     400
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     299
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Kiviplaat valmis!",
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "fuel": 60,
+   "step": "E"
+  },
+  {
+   "label": "at the forest cave entrance",
+   "at_s": 488.9,
+   "x": 2066,
+   "y": 958,
+   "day": 4,
+   "time": 99.6,
+   "world_age": 1179.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 79,
+   "thirst": 100,
+   "xp": 129,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "troll",
+     2320,
+     656,
+     394
+    ]
+   ],
+   "menu": null,
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Leidsid peidetud koopa!",
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "walk": {
+    "ok": true,
+    "waypoints": 4,
+    "route_px": 1205,
+    "plans": 1,
+    "left_px": 15
+   },
+   "step": "E"
+  },
+  {
+   "label": "A at the entrance: inside the forest cave",
+   "at_s": 489.9,
+   "x": 1024,
+   "y": 880,
+   "day": 4,
+   "time": 100.6,
+   "world_age": 1180.6,
+   "in_cave": true,
+   "interior": null,
+   "health": 6,
+   "hunger": 79,
+   "thirst": 100,
+   "xp": 129,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 6,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [
+    211,
+    161,
+    130
+   ],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Uuri koopasaale. V\u00e4ljap\u00e4\u00e4s on valguskaare juures.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "6/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Metsakristalli salakoobas",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "eight iron ore or more",
+   "at_s": 511.2,
+   "x": 414,
+   "y": 831,
+   "day": 4,
+   "time": 121.8,
+   "world_age": 1201.8,
+   "in_cave": true,
+   "interior": null,
+   "health": 6,
+   "hunger": 78,
+   "thirst": 100,
+   "xp": 159,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 7,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "ironOre": 9,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [
+    110
+   ],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "+3 rauamaak",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "7/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Metsakristalli salakoobas",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the light arch: back in the forest",
+   "at_s": 518.7,
+   "x": 2080,
+   "y": 976,
+   "day": 4,
+   "time": 129.3,
+   "world_age": 1209.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 78,
+   "thirst": 100,
+   "xp": 159,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 7,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "ironOre": 9,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "bag": "7/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "failure case: the furnace burnt its fuel while Simm was away",
+   "at_s": 532.4,
+   "x": 981,
+   "y": 1033,
+   "day": 4,
+   "time": 142.3,
+   "world_age": 1222.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 159,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 7,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 51,
+    "stone": 1,
+    "ironOre": 9,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     392
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     300
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "slab",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "7/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "failure": "fuel burns while away",
+   "fuel": 3.3,
+   "step": "E"
+  },
+  {
+   "label": "A on the fuel button: 1 wood in",
+   "at_s": 533.3,
+   "x": 981,
+   "y": 1033,
+   "day": 4,
+   "time": 142.3,
+   "world_age": 1222.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 159,
+   "level": 5,
+   "points": 3,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 7,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 50,
+    "stone": 1,
+    "ironOre": 9,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     392
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     300
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "fuel",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": null,
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "7/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "fuel": 123.31909999999988,
+   "step": "E"
+  },
+  {
+   "label": "four iron bars smelted",
+   "at_s": 535.7,
+   "x": 981,
+   "y": 1033,
+   "day": 4,
+   "time": 142.3,
+   "world_age": 1222.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 8,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 50,
+    "stone": 1,
+    "ironOre": 1,
+    "iron": 4,
+    "slab": 12,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     392
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     300
+    ]
+   ],
+   "menu": "furnace",
+   "focused": "iron",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Rauakang valmis!",
+   "prompt": "A / E \u00b7 Sulatusahi",
+   "bag": "8/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "fuel": 103.31909999999988,
+   "step": "E"
+  },
+  {
+   "label": "A on the Suur metsamaja row next to Bronkings",
+   "at_s": 539.7,
+   "x": 1113,
+   "y": 1004,
+   "day": 4,
+   "time": 144.5,
+   "world_age": 1224.5,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 3,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": {
+     "level": 2,
+     "readyDay": 7
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     1280,
+     1024,
+     168
+    ]
+   ],
+   "menu": "build",
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Bronkings alustas t\u00f6\u00f6d. Valmis kolme p\u00e4eva p\u00e4rast.",
+   "prompt": "A / E \u00b7 Kaevanda kivi",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the camp rest spot (rest 1)",
+   "at_s": 543,
+   "x": 954,
+   "y": 942,
+   "day": 5,
+   "time": 0.8,
+   "world_age": 1440.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 4,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": {
+     "level": 2,
+     "readyDay": 7
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     302
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     336
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "HEA HOMMIK!",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the camp rest spot (rest 2)",
+   "at_s": 544,
+   "x": 954,
+   "y": 942,
+   "day": 6,
+   "time": 0.8,
+   "world_age": 1800.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 5,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 1,
+    "order": {
+     "level": 2,
+     "readyDay": 7
+    }
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     302
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     336
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "HEA HOMMIK!",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the camp rest spot (rest 3)",
+   "at_s": 545,
+   "x": 954,
+   "y": 942,
+   "day": 7,
+   "time": 0.8,
+   "world_age": 2160.8,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 6,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 2,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     302
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     336
+    ]
+   ],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sinu maja on valmis! Uks ootab laagrist edelas.",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the door: inside the upgraded house",
+   "at_s": 549.1,
+   "x": 192,
+   "y": 240,
+   "day": 7,
+   "time": 4.9,
+   "world_age": 2164.9,
+   "in_cave": false,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 6,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 2,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba.",
+   "prompt": "A / E \u00b7 Mine \u00f5ue",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Sinu kodu \u00b7 1. korrus",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "room_items": [
+    [
+     "bed",
+     3,
+     3,
+     0
+    ],
+    [
+     "chest",
+     8,
+     3,
+     0
+    ],
+    [
+     "stairs",
+     9,
+     6,
+     0
+    ]
+   ],
+   "step": "E"
+  },
+  {
+   "label": "A at the stairs: the upper floor",
+   "at_s": 551.4,
+   "x": 192,
+   "y": 224,
+   "day": 7,
+   "time": 7.2,
+   "world_age": 2167.2,
+   "in_cave": false,
+   "interior": {
+    "id": "prefab-home",
+    "level": 1
+   },
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 6,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 2,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "KORRUS 2",
+   "prompt": "A / E \u00b7 Mine alumisele korrusele",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Sinu kodu \u00b7 2. korrus",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the stair exit: down again",
+   "at_s": 552.4,
+   "x": 192,
+   "y": 224,
+   "day": 7,
+   "time": 8.2,
+   "world_age": 2168.2,
+   "in_cave": false,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 6,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 2,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "KORRUS 2",
+   "prompt": "A / E \u00b7 Mine \u00f5ue",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Sinu kodu \u00b7 1. korrus",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  },
+  {
+   "label": "A at the room exit: outside",
+   "at_s": 553.5,
+   "x": 784,
+   "y": 1114,
+   "day": 7,
+   "time": 9.3,
+   "world_age": 2169.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 6,
+   "hunger": 77,
+   "thirst": 100,
+   "xp": 16,
+   "level": 6,
+   "points": 4,
+   "skills": {
+    "combat": 1
+   },
+   "nights": 6,
+   "bag_slots": 20,
+   "used_slots": 4,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "torch",
+   "inventory": {
+    "wood": 5,
+    "stone": 1,
+    "ironOre": 1,
+    "fiber": 1
+   },
+   "home": {
+    "level": 2,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": "house",
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "KORRUS 2",
+   "prompt": "A / E \u00b7 Sisene koju",
+   "bag": "4/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "SulatusahiKivi: 12 (25) \u00b7 Puit: 4 (52)Saad ehitada: 2Ruut: 30, 31See ruut on juba h\u00f5ivatud.",
+   "step": "E"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 16:45 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 17:45 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
    as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
    closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
@@ -42,9 +42,12 @@ Accepted as written:
    README; the input sequences are synthetic Godot key and joypad events. Not run on Windows, the PC, a physical
    controller or with family. Player-built houses split off as GAME-005D. Codex reviewed it on Windows at `11c545c`;
    its PC results are in the COVERAGE PC column. Player paths for every slice and a recorded browser 0.6 fresh start
-   through the first night, the first skill and the bag upgrade were added about 16:45 UTC. DOING next, as Codex asked
-   at `11c545c`: the playable bridge from an empty bag through gathering, the first night and the first house upgrade,
-   with yields, costs, controller steps and the failure cases; then the next unmet GDD work.
+   through the first night, the first skill and the bag upgrade were added about 16:45 UTC. Codex reported a Windows
+   fresh route, night and earned upgrade at `e1565b5`. The bridge Codex asked for at `11c545c` and `e1565b5` was added
+   about 17:45 UTC: one fresh browser 0.6 game from an empty bag to the large forest house (the first house ordered at
+   62 s on day 1, the upgrade on day 4, entered on day 7), the whole first night with the torch set against Codex's PC
+   numbers, nine failure cases on the route, and the full-bag case from a named prepared save. Next: Codex's choice, or
+   the next unmet GDD work.
 00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, delivered about 15:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005B/`: `production_rules.gd` (browser 0.6 garden beds, the fire and the furnace, fuel, cooking and
    smelting from the bag and chests nearby, the menus with keyboard and pad, and what an open menu, a rest, dawn, a
@@ -1147,10 +1150,30 @@ Accepted as written:
   (2/20 to 2/25 at 329 s). Each slice section ends with its own path: normal start, pad steps, what the player sees,
   demo-only shortcuts and gaps. Three browser screenshots are in `evidence/`. Not run on Windows, the PC, a physical
   controller or with family.
-- DOING next (Codex at `11c545c`): "Prioritize a playable bridge from an empty bag through gathering, the first night
-  and the first house upgrade. Include actual yields, costs, controller steps and failure cases for exhausted
-  resources, a full bag and required stations. Name any prepared state or remaining joins." GAME-005D stays legacy
-  compatibility, apart from the fresh-game path. Then the next unmet GDD work.
+- Codex's review at `e1565b5` (Windows 05, synthetic controller, no live save), as reported: the fresh route matched
+  the browser's XP and levels; at 300.25 s two zombies at 20.56 m and 21.06 m, the closest 13.38 m after ten seconds,
+  six hearts kept, the 3.4375 m torch radius not reached ("This does not prove repulsion"); the rest to day 2 gave no
+  bonus XP; the 25-slot bag was bought. Another route bought the first house on day 7, entered on day 10, traded with
+  Karjon and Salty, used two skeleton ore, smelted twelve slabs and used the stairs; day 37 was "a test outcome, not a
+  requirement". Ask: "Please prioritize a repeatable, short mining and materials path to the house upgrade, plus the
+  first night and full-bag failure cases that still lack coverage. For the night compare enemy count, timing,
+  position, torch range, health, rest and dawn without breaking the existing combat rules. Distinguish recorded
+  browser results, isolated tests and remaining gaps." GAME-005D stays separate.
+- Bridge, asked at `11c545c` and `e1565b5`, added about 17:45 UTC under "First house bridge" in `gameplay/COVERAGE.md`:
+  `fixtures/first_house_bridge.cjs` played one fresh browser 0.6 game in headless Chromium on Linux with a synthetic
+  standard pad, no save and no prepared state (44 recorded steps, no page errors, 554 s of real play). The first house
+  was ordered at 62 s on day 1 with 25 wood, 15 stone and 6 fibre from the camp's first trees, rocks and herbs. Simm
+  stayed awake through the whole first night with the torch: four zombies 245 px out at 300.7 s, held at 109 to 112 px
+  from 306.6 s to dawn, 6 of 6 hearts, dawn at 360 s with 20 XP. Rests reached day 4 and the house. On day 4 nine rocks
+  and ten trees, a furnace, twelve slabs, nine iron ore from three rocks in the forest cave and four bars; the large
+  forest house was ordered at 144 s and entered on day 7, with the stairs to floor 2. Nine failure cases are recorded
+  on the route (required station, a stump, missing materials, the wrong tool, a villager in the way, too far from
+  Bronkings, a second order, no fuel, fuel burnt while away). `fixtures/full_bag_case.cjs` covers the full bag from a
+  prepared save named as such: the drop, the refused pickup and craft, eating to free a slot, the pickup and the
+  drop's expiry. The night table sets these against Codex's `e1565b5` numbers; recorded results, isolated tests and
+  open gaps are listed separately. Five screenshots are in `evidence/`. Not run on Windows, the PC, a physical
+  controller or with family.
+- Next: Codex's choice, or the next unmet GDD work. GAME-005D stays legacy compatibility.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
   "Start with production and farming. [...] Then house, furniture and upgrades. Split if useful. Keep browser findings

@@ -1,0 +1,1104 @@
+{
+ "generator": "gameplay/GAME-005C/fixtures/full_bag_case.cjs",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  1280,
+  720
+ ],
+ "prepared_state": "a new game saved by the game itself, with state.inventory replaced by {\"wood\":20,\"fiber\":19,\"herbs\":2,\"stone\":1,\"berries\":1,\"banana\":1,\"roast\":1,\"bone\":1,\"cloth\":1,\"fang\":1,\"fur\":1,\"gold\":1,\"ironOre\":1,\"copperOre\":1,\"iron\":1,\"copper\":1,\"slab\":1,\"trollMoss\":1,\"crystal\":1,\"star\":1}; nothing else changed",
+ "cases": [
+  {
+   "step": 2,
+   "label": "axe on the nearest tree with a full bag",
+   "message": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    }
+   ],
+   "world_age": 5.9
+  },
+  {
+   "step": 3,
+   "label": "A at the drop: the stump on the same spot is chosen first",
+   "message": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 7.6
+  },
+  {
+   "step": 3,
+   "label": "A at the drop again while the bag is full",
+   "message": "Seljakott on t\u00e4is.",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 8.3
+  },
+  {
+   "step": 4,
+   "label": "fibre at the workbench with a full bag",
+   "message": "Seljakott on t\u00e4is. Tee ruumi v\u00f5i kasuta hoiukasti.",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 10.2
+  },
+  {
+   "step": 5,
+   "label": "LT eats one food item",
+   "message": "K\u00fcpseliha \u00b7 +40 k\u00f5htu",
+   "bag_change": {
+    "roast": -1
+   },
+   "used_slots": 19,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 11.3
+  },
+  {
+   "step": 5,
+   "label": "A on the dropped wood with one slot free",
+   "message": "Korjasid oma asjad \u00fcles.",
+   "bag_change": {
+    "wood": 5
+   },
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 13.9
+  },
+  {
+   "step": 6,
+   "label": "axe on the next tree: the wood fits the part-full stack",
+   "message": "+5 puit",
+   "bag_change": {
+    "wood": 5
+   },
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 18.2
+  },
+  {
+   "step": 6,
+   "label": "A at the camp rest spot (1 of 2)",
+   "message": "T\u00e4helangus ida pool! Sealt saabub v\u00e4ike k\u00fclaline.",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "world_age": 361.2
+  },
+  {
+   "step": 6,
+   "label": "A at the camp rest spot (2 of 2)",
+   "message": "HEA HOMMIK!",
+   "bag_change": {},
+   "used_slots": 20,
+   "bag_slots": 20,
+   "drops": [],
+   "world_age": 721.2
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: the prepared save continues",
+   "at_s": 1,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 2,
+   "world_age": 2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "roast": 1,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Tere tagasi, Simm!",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "drops": [],
+   "step": 1
+  },
+  {
+   "label": "axe on the nearest tree with a full bag",
+   "at_s": 5,
+   "x": 932,
+   "y": 992,
+   "day": 1,
+   "time": 5.9,
+   "world_age": 5.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 10,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "roast": 1,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     331
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     350
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "prompt": "A / E \u00b7 Eemalda k\u00e4nd",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "bag_change": {},
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    }
+   ],
+   "step": 2
+  },
+  {
+   "label": "A at the drop: the stump on the same spot is chosen first",
+   "at_s": 6.6,
+   "x": 902,
+   "y": 1006,
+   "day": 1,
+   "time": 7.6,
+   "world_age": 7.6,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "roast": 1,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     330
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     379
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "prompt": "A / E \u00b7 Korja puit (5)",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "Puit j\u00e4i maha \u2014 seljakott on t\u00e4is.",
+   "bag_change": {},
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 3
+  },
+  {
+   "label": "A at the drop again while the bag is full",
+   "at_s": 7.4,
+   "x": 902,
+   "y": 1006,
+   "day": 1,
+   "time": 8.4,
+   "world_age": 8.4,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "roast": 1,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     330
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     379
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Seljakott on t\u00e4is.",
+   "prompt": "A / E \u00b7 Korja puit (5)",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "Seljakott on t\u00e4is.",
+   "bag_change": {},
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 3
+  },
+  {
+   "label": "fibre at the workbench with a full bag",
+   "at_s": 10.6,
+   "x": 1023,
+   "y": 964,
+   "day": 1,
+   "time": 10.2,
+   "world_age": 10.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "roast": 1,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     364
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     264
+    ]
+   ],
+   "menu": "craft",
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Seljakott on t\u00e4is. Tee ruumi v\u00f5i kasuta hoiukasti.",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "Seljakott on t\u00e4is. Tee ruumi v\u00f5i kasuta hoiukasti.",
+   "bag_change": {},
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 4
+  },
+  {
+   "label": "LT eats one food item",
+   "at_s": 11.7,
+   "x": 1023,
+   "y": 964,
+   "day": 1,
+   "time": 11.3,
+   "world_age": 11.3,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 19,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 20,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     364
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     264
+    ]
+   ],
+   "menu": null,
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "K\u00fcpseliha \u00b7 +40 k\u00f5htu",
+   "prompt": "A / E \u00b7 Kasuta meisterdamislauda",
+   "bag": "19/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "K\u00fcpseliha \u00b7 +40 k\u00f5htu",
+   "bag_change": {
+    "roast": -1
+   },
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 5,
+     "x": 897,
+     "y": 988,
+     "expires": 605
+    },
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 5
+  },
+  {
+   "label": "A on the dropped wood with one slot free",
+   "at_s": 14.3,
+   "x": 904,
+   "y": 1005,
+   "day": 1,
+   "time": 13.9,
+   "world_age": 13.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 14,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 25,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     330
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     377
+    ]
+   ],
+   "menu": null,
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Korjasid oma asjad \u00fcles.",
+   "prompt": "A / E \u00b7 Korja puit (2)",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "Korjasid oma asjad \u00fcles.",
+   "bag_change": {
+    "wood": 5
+   },
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 5
+  },
+  {
+   "label": "axe on the next tree: the wood fits the part-full stack",
+   "at_s": 18.6,
+   "x": 788,
+   "y": 1005,
+   "day": 1,
+   "time": 18.2,
+   "world_age": 18.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 30,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     302
+    ]
+   ],
+   "menu": null,
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "+5 puit",
+   "prompt": "A / E \u00b7 Eemalda k\u00e4nd",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "+5 puit",
+   "bag_change": {
+    "wood": 5
+   },
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 6
+  },
+  {
+   "label": "A at the camp rest spot (1 of 2)",
+   "at_s": 21.6,
+   "x": 920,
+   "y": 942,
+   "day": 2,
+   "time": 1.2,
+   "world_age": 361.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 1,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 30,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     283
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     369
+    ]
+   ],
+   "menu": null,
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "T\u00e4helangus ida pool! Sealt saabub v\u00e4ike k\u00fclaline.",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "T\u00e4helangus ida pool! Sealt saabub v\u00e4ike k\u00fclaline.",
+   "bag_change": {},
+   "drops": [
+    {
+     "id": "wood",
+     "amount": 2,
+     "x": 897,
+     "y": 988,
+     "expires": 606.9
+    }
+   ],
+   "step": 6
+  },
+  {
+   "label": "A at the camp rest spot (2 of 2)",
+   "at_s": 22.8,
+   "x": 920,
+   "y": 942,
+   "day": 3,
+   "time": 1.2,
+   "world_age": 721.2,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 99,
+   "thirst": 100,
+   "xp": 24,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 2,
+   "bag_slots": 20,
+   "used_slots": 20,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "axe",
+   "inventory": {
+    "bone": 1,
+    "cloth": 1,
+    "fang": 1,
+    "fur": 1,
+    "trollMoss": 1,
+    "gold": 1,
+    "banana": 1,
+    "wood": 30,
+    "stone": 1,
+    "berries": 1,
+    "crystal": 1,
+    "star": 1,
+    "herbs": 2,
+    "ironOre": 1,
+    "copperOre": 1,
+    "iron": 1,
+    "copper": 1,
+    "slab": 1,
+    "fiber": 19
+   },
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     283
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     369
+    ]
+   ],
+   "menu": null,
+   "focused": "fiber",
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 1/3 \u00b7 Maitsetaim 1/1 \u2192 Taimekiud 1/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "HEA HOMMIK!",
+   "prompt": "A / E \u00b7 Puhka j\u00e4rgmise hommikuni",
+   "bag": "20/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "message": "HEA HOMMIK!",
+   "bag_change": {},
+   "drops": [],
+   "step": 6
+  }
+ ]
+}
