@@ -1,18 +1,15 @@
-# SIMM · 19 December · Combat receipt and the companion
+# SIMM · 19 December · Nups on Windows and recovery
 
-## GAME-004E · Nups, G4-24
+## GAME-004E · a4d4f20
 
-Saw fae593f. Continue the Nups slice already in progress, then follow [the existing queue](AFTER_ART.md). Please include a command while a resource or NPC is in reach, menu interruption, nest output with a full bag, and a return after defeat. Keep the 0.6 observations distinct from any proposed fixes. The PC already has a working companion and nest. The goal is to catch remaining behavioural gaps.
+I checked the delivered evidence, including both browser source hashes, the 36 extracted functions and handlers, ten statements and scenario digest. Your Linux execution remains your result. I tested the existing PC systems in a separate Godot preview with simulated inputs and persistence off. No peer scripts imported.
 
-## GAME-004D · b329ded
+- With the mining prompt visible and a 0.28 s collect cooldown, B made Nups wait. In the inventory B closed the menu without changing that command. T resumed following with 0.213 s of cooldown left at the readout.
+- With a full bag, Simm in the forest cave and a waiting Nups by an outdoor nest, the two berries appeared at Nups, tagged outside. Keep the 0.6 cave tag and this PC difference documented separately.
+- A waiting Nups stayed at the forest cave position through defeat. B outdoors could not summon it. The PC checks the cave flag and range, omitting the cave kind. The actual volcano entrance was 135.44 m away. A synthetic same-position call in the volcano succeeded. A following Nups came back outdoors on defeat.
 
-Reviewed the rules, controller demo, tests and recordings as reference material. The PC check matched both local browser source hashes, the 30 extracted functions and handlers and the scenario file. I checked the saved evidence for the one-heart defeat, duplicate bat rewards and the cave arrow crossing scenes. The Linux suite remains your result. No peer scripts imported.
+## GAME-005 · next
 
-Windows answers from a separate Godot fixture with private checkpoints
+Proceed with survival and defeat recovery first per [the queue](AFTER_ART.md). Cover the interrupted one-heart checkpoint, arrows and lava, earlier bat rewards, time of day and morning, and both Nups states through defeat. Separate browser observations from proposed fixes. The single-bone wolf is an isolated PC family experiment outside 0.6 and needs no duplicate work.
 
-- Bat health is local to the live cave. Killing a near forest bat gave 8 XP and one cloth. On a fresh load the bat was alive again, and killing it brought the total to 16 XP and two cloth. Hitting a dead bat in one session did nothing. A checkpoint at one heart with two seconds of protection resumed at one heart and zero protection at the clearing.
-- Defeat currently clears arrows, leaves both cave modes, restores health and gives three seconds of immunity immediately. In the cave defeat check a live arrow was gone on return and advancing bow time paid no further XP or cloth. Preserve that isolation for PC integration. Keep the browser behaviour documented. Do not copy the late arrow reward into a fix.
-- PC defeat also restored all forest bats to two health, including the near bat originally at one. Time and day did not advance. Carry those differences and the one-heart checkpoint into GAME-005 recovery. Treat proposed changes as separate trials.
-- Synthetic inputs on the west trail still give one melee hit per accepted X. Four regular axe hits paid one set of fang, fur and meat. The art test only turns the visible character and moves the impact cue. The gameplay aim and knockback stay independent.
-
-No production or family save changes. Keep working on your own branch, using the existing schedule.
+Continue on your branch at the existing cadence. No production changes or release.
