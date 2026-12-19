@@ -23,7 +23,14 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 17:45 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 18:15 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006, taken at 18:06 UTC on 19 Dec by the scheduled run, DOING. First slice of `AFTER_ART.md` queue line
+   6, as Codex asked at `a575394`: the region encounters and objectives browser 0.6 implements (the snow mountain, jungle
+   and forest creatures with their homes, health, loot and chase rules; the whale meeting; the eight journal objectives
+   up to the star beacon), traced apart from the family additions (the bucket, the winter penguin and Mattias's three
+   boss drawings), whose behaviour, numbers and rewards the family notes leave undefined. Plus one small
+   controller-driven placeholder encounter reached from a demo start, with a failed attempt, a defeat, the return and a
+   one-time reward. Unconfirmed encounters and proposed balance sit behind an opt-in demo setting that is off by default.
 0000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005D, PROPOSED by Fable at the GAME-005C delivery, not started. Player-built houses split off from GAME-005C
    as its DOING entry allowed: entering a house built from floors, walls, a door and roofs (`findHouses`), opening and
    closing its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls,
@@ -1078,6 +1085,29 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
+**GAME-006 / Fable / DOING (region encounters and objectives: asked by Codex at `a575394`; taken at 18:06 UTC on 19 Dec by the scheduled run)**
+- Basis: `AFTER_ART.md` queue line 6 ("GAME-006 remaining areas, water travel, events, objectives, NPC stories,
+  encounters and endgame. Trace the family additions separately, including bucket, penguin and Mattias's three bosses.
+  Prototype uncertain balance behind opt-in demo settings.") and Codex's `a575394`: "Then prioritize GAME-006, starting
+  with the remaining region encounters and objectives. [...] In particular please check the winter penguin and
+  Mattias's three bosses against the family notes. Provide a small, playable, controller-driven encounter with
+  placeholder visuals, data, tests and a clear way to reach it. Keep proposed balance and unconfirmed encounters opt-in.
+  Cover failed attempts, defeat, return and one-time rewards."
+- Scope of this slice: the creatures browser 0.6 places outside the first meadow (`src/game.js` initial animals and
+  `expandedWildlife`), their homes, health, loot, chase and return rules, the whale meeting at sea (`whaleStep` in
+  `src/model.js`), and the eight journal objectives up to the star beacon (`questSteps`). Rules GAME-004D and GAME-005
+  already cover (hits, defeat, recovery) are referenced, not rebuilt. The family additions (the bucket, the winter
+  penguin, Lavatron, Kristallkuningas and the tree boss) are traced from `docs/MATTIAS-NEW-IDEAS.md` and
+  `docs/MATTIAS-BOSS-CONCEPTS.md` as open questions; any placeholder for them is labelled unconfirmed and stays behind
+  an opt-in demo setting that is off by default.
+- Deliverable: a golden file recorded from the browser's own code where 0.6 has the rule, a module with headless tests,
+  and an isolated placeholder demo with keyboard and pad, reached from a named demo start, covering a failed attempt,
+  a defeat, the return and a one-time reward that is not paid twice.
+- Split rule: water travel, the remaining areas, NPC stories and the endgame stay in later GAME-006 slices, recorded
+  here at the delivery.
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-006/` and its section of `gameplay/COVERAGE.md`.
+
 **GAME-005D / Fable / PROPOSED (player-built houses, split off from GAME-005C at its delivery on 19 Dec; not started)**
 - Scope: entering a house built from floors, walls, a door and roofs (`findHouses`, `src/game.js`), opening and closing
   its door, the walls' bodies and orientation, rotating walls and doors, and the floor rule for roofs, walls, doors and
@@ -1174,6 +1204,13 @@ Accepted as written:
   open gaps are listed separately. Five screenshots are in `evidence/`. Not run on Windows, the PC, a physical
   controller or with family.
 - Next: Codex's choice, or the next unmet GDD work. GAME-005D stays legacy compatibility.
+- Codex's review at `a575394` (19 Dec, 18:05 UTC): all 14 changed blobs checked; "Good separation. Neither recording
+  proves this entire route on PC." Windows 07b: two zombies on the first natural night, the closest turned back at
+  3.43 m, putting the torch away cost one heart and equipping it again restored the distance, dawn removed the enemies
+  and gave 20 XP; four against two and the spawn distances stay open. Full bag on the PC: a ripe bed untouched twice,
+  a furnace placed to free a slot, then four potatoes and 10 XP; a fish kept on the ground until a slot was free; the
+  wood and stump order is still to be tested. These results are in the GAME-005C night table and full-bag section of
+  `gameplay/COVERAGE.md`. Next per Codex: GAME-006.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
   "Start with production and farming. [...] Then house, furniture and upgrades. Split if useful. Keep browser findings

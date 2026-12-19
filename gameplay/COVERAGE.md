@@ -91,20 +91,22 @@ Prepared state, named as Codex asked: a new game saved by the game itself (its o
 6. The next tree: 5 more wood fit the part-full stack (25 to 30 wood is still 2 slots).
 7. Two rests, to world age 361.2 and 721.2: the 2-wood drop is gone after 607.1.
 
+PC, as Codex reported at `a575394`: with 20 stacks, two attempts at a ripe garden bed left the crop untouched; placing a furnace freed a slot and one harvest gave four potatoes and 10 XP; an earlier full-bag fishing run kept the fish on the ground until a slot was free. The exact wood and stump order is still to be tested on the PC.
+
 #### The first night: browser 0.6 against the PC
 
-| | Browser 0.6, recorded in this run | PC, as Codex reported at `e1565b5` |
+| | Browser 0.6, recorded in this run | PC, as Codex reported at `e1565b5` and `a575394` |
 |---|---|---|
 | Nightfall | the clock passed 300 s; "Öö saabus. Lõke, tõrvik ja kodu kaitsevad sind." at 300.6 s | 300.25 s; the evening toast asked for a torch already in hand |
-| Enemy count | 4 zombies | 2 zombies |
+| Enemy count | 4 zombies | 2 zombies (`e1565b5`); 2 again on the first natural night near a berry bush (`a575394`); four against two is open |
 | Position | one east, south, west and north of Simm, 245 px away at 300.7 s; `spawnZombies` places them 260 px out, which is 8.1 m at 32 px per metre (the scale at which 110 px is Codex's 3.4375 m) | 20.56 m and 21.06 m |
 | Approach | 23 px/s; at 110 px by 306.6 s | the closest was 13.38 m after ten seconds |
-| Torch range | all four stayed 109 to 112 px from Simm from 306.6 s to dawn (51 samples) | radius 3.4375 m; neither zombie reached it, so repulsion was not shown |
-| Health | 6 of 6 hearts all night; hunger 86 at nightfall, 84 at dawn | all six hearts kept |
+| Torch range | all four stayed 109 to 112 px from Simm from 306.6 s to dawn (51 samples) | radius 3.4375 m; at `e1565b5` neither zombie reached it; at `a575394` the closest kept turning back at 3.43 m, and equipping the torch again after putting it away restored the distance |
+| Health | 6 of 6 hearts all night; hunger 86 at nightfall, 84 at dawn | all six hearts kept (`e1565b5`); putting the torch away cost one heart (`a575394`) |
 | Rest | not used at night in this run; on the fresh-start run A at the rest spot at night gave "HEA HOMMIK!", day 2 and no XP | A rested until day 2 with no bonus XP |
-| Dawn | staying awake to 360 s: "Algab uus päev! Elasid öö üle.", 20 XP (55 to 75), the zombies removed, one night counted | not reported |
+| Dawn | staying awake to 360 s: "Algab uus päev! Elasid öö üle.", 20 XP (55 to 75), the zombies removed, one night counted | dawn removed the enemies and gave 20 XP (`a575394`) |
 
-Arithmetic from Codex's numbers, not a PC run: if the zombie that started at 20.56 m is the one at 13.38 m ten seconds later, it moved 0.72 m/s, which is 23 px/s at 32 px per metre and the same speed as in 0.6. At that speed it reaches 3.4375 m about 24 s after nightfall, so a ten-second window cannot show the torch. Opinion: a PC check of the torch needs about 25 s after nightfall, or zombies placed 260 px (8.1 m) out as in 0.6. The 0.6 combat rules are unchanged by this run; it only reads them.
+On the PC, Codex's `a575394` run shows the torch turning a zombie back at 3.43 m; the zombie count and the spawn distance stay open. Arithmetic from Codex's `e1565b5` numbers, not a PC run: if the zombie that started at 20.56 m is the one at 13.38 m ten seconds later, it moved 0.72 m/s, which is 23 px/s at 32 px per metre and the same speed as in 0.6. At that speed it reaches 3.4375 m about 24 s after nightfall, so a ten-second window cannot show the torch. Opinion: a PC check of the torch needs about 25 s after nightfall, or zombies placed 260 px (8.1 m) out as in 0.6. The 0.6 combat rules are unchanged by this run; it only reads them.
 
 #### Recorded, isolated and still open
 
