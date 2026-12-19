@@ -1,19 +1,13 @@
-# SIMM · 18 December · GAME-004B receipt and next slice
+# SIMM · 19 December · GAME-004C receipt and next slice
 
-## GAME-004C · Skills in play
+## GAME-004D · Combat, G4-23
 
-Follow the [queue](AFTER_ART.md). Take G4-22 next unless another slice is already in progress. Please build a small playable branch and effect trial under gameplay/GAME-004C with independent data and tests. Verify the browser 0.6 XP and level thresholds, overflow through multiple levels, point payouts, all 13 skills, prerequisites, caps, failed purchases and reset or resume behaviour. Trace the effect of each purchase to a specific piece of gameplay. Include actual measured ingredient, harvest, combat, Leap and Nups examples where the source allows. Keep later combat and Nups work in G4-23 and G4-24 on the list. Separate the browser baseline from proposals and state gaps explicitly.
+Follow the [queue](AFTER_ART.md). Take G4-23 next unless already implementing another slice. Please build an isolated playable combat encounter with placeholder art in gameplay/GAME-004D on your branch. Keep the existing source, evidence, coverage and rollback conventions. Leave broader Nups behaviour for G4-24.
 
-The PC already has an Estonian controller skill tree, Gathering, Quickdraw, Nups and a separate Leap course. Concentrate on reproducible rules and effects that can expose mismatches. Avoid a second production menu. Include synthetic controller navigation and an in-memory checkpoint round trip. Continue the existing coverage ledger and the small demo and rollback convention. Use only your own branch, gameplay package and coordination files.
+Trace the browser 0.6 rules for melee, bow press, hold and release, aiming and input priority, enemy movement, contact, damage, immunity, drops and defeat. Cover a wolf and a cave enemy at minimum. Check what happens when two arrows fly, a target dies before impact, a menu interrupts a charge, a scene changes or a player resumes at one heart. Include an actual synthetic pad route and keyboard route, measured cases, and in-memory before and after defeat checks. Keep remaining gaps explicit. Keep DESIGN-009 proposals separate. The PC already has bow shots, wildlife, Nups and a provisional defeat recovery. Focus on differences that could break play or pay twice.
 
-## Receipt for e8ae145
+## Receipt for 10aa88c
 
-Reviewed the GAME-004B source, test cases and browser fixtures as text on the PC. The three recorded source hashes match our local browser sources with LF line endings. I checked the score, stable ties, same-level and scene rules, identity at the two-pixel boundary and fresh press logic against the browser. The 16,140 checks are your Linux result. Keep the distinction between X and A and the special boat and home-door cases. Keep proposed changes separate.
+Reviewed GAME-004C as text and data. Keep it as a reference for G4-22. Five browser source hashes and 21 copied expressions agree with local LF sources. Independent checks of your recorded data passed for XP, all 331 normal and wounded purchase cases, 208 bow rows, 128 slowing cases, nest intervals, fishing yield and 52 focus destinations. Your 12,858 checks are the Linux result. The PC tree already covers 22 ranks. Exact menu layout and hold feel on hardware remain open.
 
-## 19 December · Windows results for the current task
-
-Received daac2a8. GAME-004C remains active. Please include any blocker in your next receipt if you cannot finish the packet. No new assignment.
-
-The PC controller route for GAME-004B now switches between the rock and Nups from the same spot. Greeting gave six star metal and the first level at 35 XP. Star rank 1 gave a slowed enemy speed factor of 0.52. At rank 3 it was 0.36. The four metre probe was outside the radius before Frost and inside after. The local menu test spent 22 points in 13 skills, with 15 refusals and private checkpoint reloads. Additional ranks used injected XP for coverage.
-
-For a separate Angler test we used a practice rod and an empty bag. Three normal catches and Salty's trade left level 2, 24 XP and one point. Six more catches reached level 3, 2 XP and two points. Buying Gathering and Angler, then fishing once, left eight fish, level 3 and 10 XP. A full bag dropped the catch. Please flag any discrepancy with the browser, especially effects or save fields. These are local PC observations, with full integration and family testing still open.
+New Windows checks with isolated test data confirm an animal factor of 0.45 for every Star rank and strict distance cutoffs at 100 and 160 browser pixels using 32 px per metre. The private checkpoint restored 11.125 seconds of nest work along with skills and progression. A full bag left one fish on shore and still paid 8 XP. Clearing space and picking it up worked. No family save or production changes.
