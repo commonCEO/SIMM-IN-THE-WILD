@@ -1,0 +1,2129 @@
+{
+ "about": "GAME-005B scenarios; see make_scenarios.py.",
+ "scenarios": [
+  {
+   "id": "pad_garden_route",
+   "about": "Controller only: walk to an empty bed, A opens it, D-pad down to potato, A plants, A on the unripe bed closes the menu, play on until the potato is ripe, A opens, A harvests, B closes.",
+   "fps": 60,
+   "frames": 14560,
+   "every": 120,
+   "setup": {
+    "player": [
+     912,
+     1160
+    ],
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 52,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 62,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 70,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 72,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 14500,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 14502,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 14510,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 14512,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 14520,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 14522,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "keys_garden_route",
+   "about": "Keyboard only: W to the bed, E opens it, two arrow downs to berries, E does nothing inside the menu, Enter plants, Escape closes, play on until ripe, E opens, Enter harvests, Escape closes.",
+   "fps": 60,
+   "frames": 12760,
+   "every": 120,
+   "setup": {
+    "player": [
+     912,
+     1160
+    ],
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 35,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 40,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 42,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 56,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 58,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 62,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 64,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 68,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 70,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 74,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 76,
+     "do": "keyup",
+     "code": "Escape"
+    },
+    {
+     "f": 12700,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 12702,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 12710,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 12712,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 12720,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 12722,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "menu_open_freezes",
+   "about": "A growing carrot and a burning fire while the garden menu stays open for 30 s: both clocks stop until B.",
+   "fps": 60,
+   "frames": 2400,
+   "every": 30,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "worldAge": 0,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 0
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 100
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 1810,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 1812,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "rest_jumps_crops_not_fuel",
+   "about": "Rest at the camp spot at 100 s: the carrot's clock jumps to the morning, the fire keeps its fuel.",
+   "fps": 60,
+   "frames": 300,
+   "every": 30,
+   "setup": {
+    "player": [
+     940,
+     950
+    ],
+    "time": 100,
+    "worldAge": 100,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 50
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 200
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "dawn_in_play",
+   "about": "Play through the dawn at 360 s: the day turns, the night counts, the carrot and the fire carry on.",
+   "fps": 60,
+   "frames": 600,
+   "every": 30,
+   "setup": {
+    "player": [
+     940,
+     1100
+    ],
+    "time": 355,
+    "worldAge": 1795,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 1700
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 30
+     }
+    ]
+   },
+   "events": []
+  },
+  {
+   "id": "defeat_freezes",
+   "about": "A defeat at 200 s: the defeat screen stops both clocks, A and E do nothing during it, the morning after it turns the day without moving the crop clock.",
+   "fps": 60,
+   "frames": 400,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "time": 200,
+    "worldAge": 200,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 100
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 30,
+     "do": "hurt"
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "KeyE"
+    }
+   ]
+  },
+  {
+   "id": "reload_last_save",
+   "about": "Plant with the pad, play 14 s, reload: the bed and fire come back as the last save had them. Then a window blur saves, and a reload right after loses nothing.",
+   "fps": 60,
+   "frames": 1100,
+   "every": 30,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "worldAge": 0,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 100
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 900,
+     "do": "reload"
+    },
+    {
+     "f": 960,
+     "do": "blur"
+    },
+    {
+     "f": 1020,
+     "do": "reload"
+    }
+   ]
+  },
+  {
+   "id": "harvest_full_bag",
+   "about": "A ripe carrot with a full bag: 19 stacks of stone and 19 carrots. The 3 carrots would need a new stack, so the harvest is refused whole; the crop stays ripe and the menu stays open.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "worldAge": 1000,
+    "inventory": {
+     "stone": 380,
+     "carrot": 19
+    },
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "harvest_exact_fit",
+   "about": "A ripe carrot with 19 stacks of stone and 17 carrots: the 3 carrots fill the last stack to 20. The menu reopens on the crop list with carrot focused, so a second A plants carrot again.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "worldAge": 1000,
+    "inventory": {
+     "stone": 380,
+     "carrot": 17
+    },
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "carrot",
+      "planted": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "interrupted_harvest",
+   "about": "Ripe magic flowers: A opens, B closes without harvesting, walk away and back, A opens, Menu closes, A opens, A harvests, B closes.",
+   "fps": 60,
+   "frames": 200,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "worldAge": 1000,
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33,
+      "crop": "magicFlower",
+      "planted": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 70,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 80,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 130,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 132,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [
+      9
+     ]
+    },
+    {
+     "f": 142,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 150,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 152,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 160,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 162,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 170,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 172,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "cook_pad_route",
+   "about": "Controller only at an empty fire: walk up, A opens with the fuel button focused, A adds wood, down to roast, A twice cooks two roasts, a third A is refused for meat, down to baked potato, A cooks it, RT twice through the filters, B, A reopens, D-pad held down repeats, B.",
+   "fps": 60,
+   "frames": 240,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1160
+    ],
+    "inventory": {
+     "wood": 2,
+     "meat": 2,
+     "potato": 1
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 52,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 62,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 70,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 72,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 80,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 82,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 90,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 92,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 102,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 110,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 112,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 130,
+     "do": "pad",
+     "buttons": [
+      7
+     ]
+    },
+    {
+     "f": 132,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 140,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 142,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 150,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 152,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 160,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 200,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 210,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 212,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "cook_keys_route",
+   "about": "Keyboard at a fire with 30 s of fuel and no wood: E opens on roast, Space cooks it, three arrow downs to cooked fish, Enter cooks it, PageDown and PageUp change the filter, Escape closes.",
+   "fps": 60,
+   "frames": 100,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "meat": 1,
+     "fish": 1
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 30
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 12,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "Space"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "Space"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 36,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 38,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 42,
+     "do": "keydown",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 44,
+     "do": "keyup",
+     "code": "ArrowDown"
+    },
+    {
+     "f": 50,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 52,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 60,
+     "do": "keydown",
+     "code": "PageDown"
+    },
+    {
+     "f": 62,
+     "do": "keyup",
+     "code": "PageDown"
+    },
+    {
+     "f": 70,
+     "do": "keydown",
+     "code": "PageUp"
+    },
+    {
+     "f": 72,
+     "do": "keyup",
+     "code": "PageUp"
+    },
+    {
+     "f": 80,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 82,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "cook_full_bag",
+   "about": "A roast with a full bag: 19 stacks of stone and 20 meat. The meat is paid, the roast needs a new stack, so everything is put back: no roast, no fuel spent, no XP.",
+   "fps": 60,
+   "frames": 50,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "stone": 380,
+     "meat": 20
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "cook_from_chest",
+   "about": "19 stacks of stone and no meat in the bag, 3 meat in a chest 73 px away: two roasts are cooked from the chest's meat and fill the last bag stack.",
+   "fps": 60,
+   "frames": 60,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "stone": 380
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     },
+     {
+      "type": "chest",
+      "x": 32,
+      "y": 35,
+      "items": {
+       "meat": 3
+      }
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "furnace_skills",
+   "about": "Furnace with 3 s of fuel and the craft 3, smelter and mason skills: iron costs 2 ore, the smelt takes the fuel to 0, the next A is refused for fuel, up to the fuel button, A adds 240 s, D-pad held down repeats to glass, up to slab, A makes 2 slabs from 2 stone, B.",
+   "fps": 60,
+   "frames": 150,
+   "every": 6,
+   "setup": {
+    "player": [
+     1168,
+     1100
+    ],
+    "skills": {
+     "craft": 3,
+     "smelter": 1,
+     "mason": 1
+    },
+    "inventory": {
+     "ironOre": 4,
+     "stone": 4,
+     "wood": 1
+    },
+    "buildings": [
+     {
+      "type": "furnace",
+      "x": 36,
+      "y": 33,
+      "fuel": 3
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 10,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 30,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 40,
+     "do": "pad",
+     "buttons": [
+      12
+     ]
+    },
+    {
+     "f": 42,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 50,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 52,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 60,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 100,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 110,
+     "do": "pad",
+     "buttons": [
+      12
+     ]
+    },
+    {
+     "f": 112,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 120,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 122,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 130,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 132,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "interior_fire",
+   "about": "A fire inside a room and one outside, 50 s of fuel each: after 20 s the room fire still has 50 and the outdoor fire 30. E opens the room fire, Enter cooks a roast for 5 s of fuel, Escape closes.",
+   "fps": 60,
+   "frames": 1260,
+   "every": 30,
+   "setup": {
+    "player": [
+     144,
+     180
+    ],
+    "scene": "house",
+    "inventory": {
+     "meat": 1
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 4,
+      "y": 4,
+      "fuel": 50,
+      "room": "test-room"
+     },
+     {
+      "type": "fire",
+      "x": 20,
+      "y": 40,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 1210,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 1212,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 1220,
+     "do": "keydown",
+     "code": "Enter"
+    },
+    {
+     "f": 1222,
+     "do": "keyup",
+     "code": "Enter"
+    },
+    {
+     "f": 1230,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 1232,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "garden_reach_edge",
+   "about": "Simm 42 px below the bed centre: E finds nothing (reach is under 42 px). One frame of walking up (1.75 px) and E opens the garden.",
+   "fps": 60,
+   "frames": 40,
+   "every": 6,
+   "setup": {
+    "player": [
+     912,
+     1114
+    ],
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 11,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "fire_reach_edge",
+   "about": "Simm 48 px below the fire centre: E finds nothing (reach is under 48 px). One frame of walking up and E opens the fire.",
+   "fps": 60,
+   "frames": 40,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1120
+    ],
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 2,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 4,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 10,
+     "do": "keydown",
+     "code": "KeyW"
+    },
+    {
+     "f": 11,
+     "do": "keyup",
+     "code": "KeyW"
+    },
+    {
+     "f": 20,
+     "do": "keydown",
+     "code": "KeyE"
+    },
+    {
+     "f": 22,
+     "do": "keyup",
+     "code": "KeyE"
+    },
+    {
+     "f": 30,
+     "do": "keydown",
+     "code": "Escape"
+    },
+    {
+     "f": 32,
+     "do": "keyup",
+     "code": "Escape"
+    }
+   ]
+  },
+  {
+   "id": "chest_radius_edge",
+   "about": "A chest exactly 120 px away counts (model.js:129 uses <= 120): a roast is cooked from its meat. B, one frame of walking right puts it 121.75 px away, and the next roast is refused for missing meat.",
+   "fps": 60,
+   "frames": 80,
+   "every": 6,
+   "setup": {
+    "player": [
+     1096,
+     1104
+    ],
+    "inventory": {
+     "stone": 380
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     },
+     {
+      "type": "chest",
+      "x": 30,
+      "y": 34,
+      "items": {
+       "meat": 2
+      }
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 15,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 17,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 25,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 27,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "keydown",
+     "code": "KeyD"
+    },
+    {
+     "f": 36,
+     "do": "keyup",
+     "code": "KeyD"
+    },
+    {
+     "f": 45,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 47,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 55,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 57,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 65,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 67,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "cook_bag_before_chest",
+   "about": "1 meat in the bag and 2 in a nearby chest: the first roast takes the bag's meat, the second the chest's (model.js:131 pays from the bag first).",
+   "fps": 60,
+   "frames": 50,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "meat": 1
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     },
+     {
+      "type": "chest",
+      "x": 32,
+      "y": 35,
+      "items": {
+       "meat": 2
+      }
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 15,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 17,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 25,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 27,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 35,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 37,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "cook_full_bag_chest_refund",
+   "about": "A full bag (20 stacks of stone) and 3 meat in a nearby chest: the roast does not fit, so the meat taken from the chest is put back and no fuel or XP is spent.",
+   "fps": 60,
+   "frames": 40,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "stone": 400
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     },
+     {
+      "type": "chest",
+      "x": 32,
+      "y": 35,
+      "items": {
+       "meat": 3
+      }
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 15,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 17,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 25,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 27,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "stew_missing",
+   "about": "1 meat and 1 potato: the stew row says what is missing, in cost order, with the amount still needed.",
+   "fps": 60,
+   "frames": 40,
+   "every": 6,
+   "setup": {
+    "player": [
+     1104,
+     1100
+    ],
+    "inventory": {
+     "meat": 1,
+     "potato": 1
+    },
+    "buildings": [
+     {
+      "type": "fire",
+      "x": 34,
+      "y": 33,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 12,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 14,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 18,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 25,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 27,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 32,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 34,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "furnace_missing_ore",
+   "about": "1 iron ore and no wood: nothing is ready, the disabled fuel button is not focusable, the focus starts on iron, and A says 1 ore is missing (the cost is 2).",
+   "fps": 60,
+   "frames": 30,
+   "every": 6,
+   "setup": {
+    "player": [
+     1168,
+     1100
+    ],
+    "inventory": {
+     "ironOre": 1
+    },
+    "buildings": [
+     {
+      "type": "furnace",
+      "x": 36,
+      "y": 33,
+      "fuel": 50
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 15,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 17,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 22,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 24,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "menu_repeat_timing",
+   "about": "1000 frames a second, so the menu repeat is measured to the millisecond: D-pad down held from 20 ms moves at once, again after 260 ms and then every 85 ms until the last crop. Then the stick held at 0.399 up does not move (it must be over 0.40) and at 0.401 up it does. Both values keep their side of 0.40 as 32-bit floats, which is how Godot hands a stick value to the demo.",
+   "fps": 1000,
+   "frames": 800,
+   "every": 10,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     }
+    ]
+   },
+   "events": [
+    {
+     "f": 5,
+     "do": "pad",
+     "buttons": [
+      0
+     ]
+    },
+    {
+     "f": 7,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 20,
+     "do": "pad",
+     "buttons": [
+      13
+     ]
+    },
+    {
+     "f": 560,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 600,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      -0.399,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 650,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 700,
+     "do": "pad",
+     "buttons": [],
+     "axes": [
+      0,
+      -0.401,
+      0,
+      0
+     ]
+    },
+    {
+     "f": 750,
+     "do": "pad",
+     "buttons": []
+    },
+    {
+     "f": 780,
+     "do": "pad",
+     "buttons": [
+      1
+     ]
+    },
+    {
+     "f": 782,
+     "do": "pad",
+     "buttons": []
+    }
+   ]
+  },
+  {
+   "id": "autosave_edge",
+   "about": "64 frames a second, so dt is exact: the autosave runs on the frame its timer passes 10 s (game.js:522 uses > 10), which is the 641st frame, not the 640th.",
+   "fps": 64,
+   "frames": 700,
+   "every": 64,
+   "setup": {
+    "player": [
+     912,
+     1100
+    ],
+    "buildings": [
+     {
+      "type": "garden",
+      "x": 28,
+      "y": 33
+     }
+    ]
+   },
+   "events": []
+  }
+ ]
+}

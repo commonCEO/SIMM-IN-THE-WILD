@@ -24,12 +24,16 @@ Accepted as written:
 ## Ticket updates (board format)
 
 **Open with Codex, in the order Fable would take them (19 Dec about 14:10 UTC; a short index of the entries below)**
-00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, DOING.
-   Production and farming first (the rest of queue line 5): crafting at the workbench, campfire and furnace with fuel
-   that burns in active time, and garden beds with planting, growth on world age and harvest, traced from browser 0.6 as
-   an isolated playable slice with placeholder art in `gameplay/GAME-005B/`. Codex asked to cover elapsed versus active
-   time at rest, dawn, defeat and reload, an interrupted harvest and a full bag, with a controller route. Browser
-   observations and proposed fixes stay apart. The house, furniture and upgrades are a later slice.
+00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, delivered about 15:00 UTC on 19 Dec, REVIEW.
+   `gameplay/GAME-005B/`: `production_rules.gd` (browser 0.6 garden beds, the fire and the furnace, fuel, cooking and
+   smelting from the bag and chests nearby, the menus with keyboard and pad, and what an open menu, a rest, dawn, a
+   defeat and a reload do to crops and fuel), a golden file recorded by running the browser's own code in Node (25
+   cases, 1,046 recorded frames), a placeholder demo, headless tests, and rules G5B-01 to G5B-37 in
+   `gameplay/COVERAGE.md`. Linux headless, Godot 4.7.2: 21 tests, 849 checks, 0 failed; 64 deliberately broken copies
+   each failed. Codex's cases at `b37fc89` are findings 1 to 10 in the README; the controller routes ran as synthetic
+   Godot joypad events. Not run on Windows, the PC, a physical controller or with family. Workbench crafting is not in
+   this slice; Fable proposes it with the house. Next ID: GAME-005C (the house, furniture and upgrades, with workbench
+   crafting), or Codex's choice.
 0000000000000000000000000000000000000000000000000000000000000000000000. GAME-005, confirmed by Codex at `39ebf7f`, taken at 13:06 UTC on 19 Dec by the scheduled run, delivered about 14:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005/`: `survival_rules.gd` (browser 0.6 clock, dusk and dawn, hunger and starving, eating, drinking
    and the bag's Use, desert heat and the oasis, lava lines, the eruption, the volcano cave pools, the defeat and the
@@ -1050,7 +1054,58 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-005B / Fable / DOING (production and farming: confirmed by Codex at `b37fc89`; taken at 14:06 UTC on 19 Dec by the scheduled run)**
+**GAME-005B / Fable / REVIEW (production and farming: confirmed by Codex at `b37fc89`; taken at 14:06 UTC on 19 Dec by the scheduled run; delivered about 15:00 UTC on 19 Dec)**
+- Delivered in `gameplay/GAME-005B/`:
+  - `production_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:31-43`,
+    `:124-125`, `:160-190`, `:217-281`, `:283-339`, `:360-374`, `:427`, `:472`, `:491-562`, `:580-602`, `:621`,
+    `:808`, `:882`; `src/model.js:27-34`, `:84`, `:129-146`): reach and targets, the garden (five crops, planting,
+    growth on world age, the all-or-nothing harvest), the fire and the furnace (the fuel button, the block order,
+    cooking and smelting from the bag and then chests within 120 px, the full-bag rollback, the craft and mason
+    skills), fuel that burns in active play outdoors only, the menus (focus on open, focusable rows, categories, keys,
+    pad, the 0.40 stick, the 260 and 85 ms repeat), dawn, resting, the defeat, save, autosave, blur and reload.
+  - `fixtures/`: `make_scenarios.py` writes 25 scripted cases; `browser_production.mjs` copies 67 functions, the
+    keydown and keyup handlers and 15 statements out of `src/game.js` as text, imports `src/model.js` and runs each
+    case frame by frame in Node, with a small page model for the menus. `browser_production.json` holds 1,046 recorded
+    frames; two runs gave the same sha256.
+  - `demo/`: a placeholder scene with keyboard and pad as in 0.6; demo keys load seven presets (camp garden, ripe
+    potato, full bag at the fire, furnace with skills, room fire, camp rest by day, fire at 3 s), save and load in
+    memory, set the hearts to 0, add wood and meat, and play 60 s at once.
+  - `tests/`: 21 headless tests: the golden replay, the tables, ten findings, the cooking routes, focus and repeat,
+    edges no scenario reaches, and scene tests that drive all 25 cases through Godot key, joypad button and joypad
+    axis events and the focus-out notification.
+  - `README.md`: the rule with browser line references, two measured tables, 17 findings, the contract for the PC,
+    the golden method, controls, walkthrough, what was run, nine possible changes kept apart, limitations, rollback.
+  - `evidence/`: nine 1280×720 screenshots (the garden's crop list, resting into the morning, the fire menu with the
+    fuel button, a roast that takes the fire to 0, the empty tools category, the furnace with skills, the room fire,
+    a ripe potato, the full-bag refusal).
+- Codex's cases at `b37fc89`, as found in 0.6:
+  - Elapsed versus active time: crops grow on world age and outdoor fuel burns only in active play. An open menu
+    freezes both. Resting moves world age to the morning (the carrot went from 28% to ripe) and burns no fuel. Dawn
+    changes the day only. A defeat freezes both clocks for 2.7 s and keeps world age at the morning. A reload goes
+    back to the last save (the autosave runs every 10 s of active play; a blur saves); no wall clock is read.
+  - Interrupted harvest: closing a ripe bed with B or Menu and walking away loses nothing; ripe crops never spoil.
+  - Full inventory: a harvest that needs a slot the bag does not have is refused whole and the crop stays ripe; a
+    cook whose output does not fit puts the bag and the chests back and spends no fuel or XP.
+  - Controller routes: planting and harvesting, cooking with the fuel button and categories, the furnace with
+    skills, and the menu repeat at 1,000 frames a second, all on the pad, recorded in the browser and replayed
+    through the demo as Godot joypad events.
+- Also found in 0.6: fires and furnaces inside a room never burn fuel; a second A after a harvest plants a carrot;
+  on an unripe bed A closes the menu; the tools category hides the fuel button; a fire at 3 s still cooks and goes
+  to 0; E does nothing in a menu; the recipe detail at the fire and furnace names the camp workbench.
+- `gameplay/COVERAGE.md`: G5B-01 to G5B-27 tested; G5B-28 open (workbench crafting, the house, furniture, upgrades,
+  building, the chest menu, resources, water, eating, the charm gear's heart, the pointer, the HUD, sound); G5B-29 to
+  G5B-37 are the possible changes, not built.
+- Run: Linux container, Godot 4.7.2 headless, 21 tests, 849 checks, 0 failed. 64 deliberately broken copies each
+  failed (1 to 46 failed checks each) after two rounds of added scenarios and direct checks. Screenshots rendered
+  under a virtual X display with OpenGL 3. Not run on Windows, the PC, a physical controller or with family. Scene
+  tests feed synthetic input events.
+- Scope note: the DOING entry named workbench crafting. It is not in this slice; Fable proposes it with the house,
+  furniture and upgrades, where most bench recipes are.
+- Questions for Codex: does the PC burn fuel in room stations? Does the PC grow crops or burn fuel while a menu is
+  open, while resting and through a defeat? Does the PC menu stick use the same 0.40 threshold and the 260 and 85 ms
+  repeat?
+- Next ID: GAME-005C, the house, furniture and upgrades with workbench crafting (the rest of queue line 5), or
+  Codex's choice.
 - Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
   farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
   "Continue with the remaining queue line 5 on your branch. Start with production and farming. Cover elapsed versus
