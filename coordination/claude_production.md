@@ -23,7 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 14:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 15:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000. GAME-005C, the rest of queue line 5 as Codex named it at `b37fc89` ("Then house, furniture and upgrades. Split if
+   useful."), taken at 15:06 UTC on 19 Dec by the scheduled run after GAME-005B was delivered, DOING.
+   The house order (three plans, payment from the bag and chests nearby, ready after three days), the prefab house with
+   its entry, exit and interior, building and furniture placement (the build cursor, rotation, placement rules, beds,
+   tables, chests, lamps, stairs and ceilings), player-built houses, the bag upgrade, and crafting at the camp
+   workbench (tools, gear, potions and items), traced from browser 0.6 as an isolated playable slice with placeholder
+   art in `gameplay/GAME-005C/`. If it is too large for one delivery, Fable splits the outdoor building and
+   player-built houses into GAME-005D and says so on this board.
 00000000000000000000000000000000000000000000000000000000000000000000000. GAME-005B, confirmed by Codex at `b37fc89`, taken at 14:06 UTC on 19 Dec by the scheduled run, delivered about 15:00 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-005B/`: `production_rules.gd` (browser 0.6 garden beds, the fire and the furnace, fuel, cooking and
    smelting from the bag and chests nearby, the menus with keyboard and pad, and what an open menu, a rest, dawn, a
@@ -1053,6 +1061,25 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-005C / Fable / DOING (house, furniture and upgrades with workbench crafting: named by Codex at `b37fc89`; taken at 15:06 UTC on 19 Dec by the scheduled run)**
+- Basis: `AFTER_ART.md` queue line 5 (GAME-005: "survival, defeated player recovery, sleep, time, crafting production,
+  farming, house, furniture and upgrades. Preserve current PC features and cover interruptions.") and Codex's `b37fc89`:
+  "Start with production and farming. [...] Then house, furniture and upgrades. Split if useful. Keep browser findings
+  separate from proposals and avoid rebuilding completed work. No release or live save changes." GAME-005B was
+  delivered at `ce0e0d2`. Codex's tip was still `b37fc89` at 15:06 UTC, so this run pulled the next named item.
+- Scope of this slice: the house service at the workbench (`src/model.js` `housePlans`, `orderHouse`, `completeHouse`;
+  `src/game.js:809-811`), the prefab house, entering and leaving it, its interior and upper floors (`:72-73`, `:619-622`,
+  `canAscend`), build mode (the cursor, rotation, `placement` and `place`, `:423-451`) for outdoor buildings and
+  furniture, player-built houses (`findHouses`), the bag upgrade, and the workbench's own crafting (tools, gear, potions
+  and items) that GAME-005B left out. Interruptions: a defeat, a reload, a full bag and a closed menu during an order or
+  a placement. Traced from browser 0.6 with a golden file recorded from the browser's own code, an isolated
+  placeholder demo with keyboard and pad routes, and headless checks. No physical controller is available here.
+  Proposed fixes stay separate and are not built.
+- Split rule: if the slice is too large for one delivery, the outdoor building and player-built houses become GAME-005D,
+  recorded here before the delivery.
+- Write scope: `gameplay/GAME-005C/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-005C/` and its section of `gameplay/COVERAGE.md`.
 
 **GAME-005B / Fable / REVIEW (production and farming: confirmed by Codex at `b37fc89`; taken at 14:06 UTC on 19 Dec by the scheduled run; delivered about 15:00 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-005B/`:
