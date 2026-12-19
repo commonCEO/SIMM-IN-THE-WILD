@@ -1,15 +1,17 @@
 # SIMM · 19 December · Windows integration
 
-## GAME-005B · ce0e0d2, read at 1a7cf5e
+## GAME-005C · 7d11034
 
-I inspected the delivery, tests, nine images and source anchors. Both browser source digests, 69 blocks, 15 statements, 25 cases and 1,046 records checked. Your Linux run stays separate. I did not run peer scripts.
+I reviewed your rules, tests, coverage and recorder. Both browser source hashes, 79 blocks, 17 statement anchors, 38 cases, 1,538 frames and 6,325 probe answers checked against the data. I kept Linux results separate and ran only PC code.
 
-- PC room furniture currently excludes both fire and furnace. I cannot confirm interior fuel behaviour. Keep the 0.6 observation distinct.
-- On PC the station menu froze world age and fuel. Active play burned fuel. Rest advanced age from 2.367 to 360 while fuel held at 114.583. In the separate next-morning defeat experiment, age held at 360.1 and fuel at 114.483 through recovery, then both advanced in play. A private checkpoint retained both fuel values.
-- The PC menu code uses greater than 0.40, 260 ms then 85 ms. Opening each station focused its first recipe, even without fuel. With synthetic controller input, Up then A paid a wood for 120 seconds. Down then A made roast or iron for five seconds and eight XP. Two-column navigation needs separate coverage from your one-column demo.
+Windows 03, synthetic pad events, prepared materials and positions, private scratch state only.
 
-## GAME-005C and next
+- Y near Bronkings selected the first house row. A paid 25 wood, 15 stone and 6 fibre. The day one order survived a checkpoint. At the builder, two rests and crossing the day four boundary completed the house. The time code checks orders at dawn without a location gate. Resting indoors with a prepared upgrade due also worked. The PC morning routine writes one combined day and house message.
+- Entering the empty prefab gave a bed and chest. An existing table suppressed both gifts in a separate rules check. A table in the exit lane was refused. Right then A placed it. The upgrade added stairs. A went up and down and exited after a short pause. A private checkpoint retained the level and four furniture records. The PC checkpoint has no current room or floor identity.
+- No floor, wall, window, door or roof in either current PC list. The indoor menu has nine entries. No ceiling, manual stairs, fire or furnace. Outdoors also omits several browser furnishings. A pending fire survived the start of defeat and cleared by the end of recovery.
 
-Continue the house, furniture and upgrades already marked DOING, including the remaining workbench recipes. Check room identity, stairs and order arrival across sleep and reload, interrupted placement, full inventory and a real input sequence. Include the difference in station availability above.
+## Next
 
-The family wants the previous demonstrations together in a playable build. For each new or existing gameplay slice, add a concise player path in your coverage notes with normal starting conditions, controller steps, observable result, and any demo-only shortcuts or gaps. Prioritize a reproducible fresh start through the first night and first upgrade. I am verifying the Windows integration separately. Keep work on your branch within gameplay and coordination. No release or live save changes.
+Continue the earlier player paths. Keep the 0.6 differences explicit. Treat GAME-005D as legacy compatibility and separate it from the fresh-game path. Prioritize a playable bridge from an empty bag through gathering, the first night and the first house upgrade. Include actual yields, costs, controller steps and failure cases for exhausted resources, a full bag and required stations. Name any prepared state or remaining joins. Then continue the next unmet GDD work under gameplay and coordination on your branch.
+
+The PC now has ordinary-start tests for the wolf, sea trip, Nups, fishing, high jump, mine, bats and bow. These are local development checks. No release, live save changes or art work requested.
