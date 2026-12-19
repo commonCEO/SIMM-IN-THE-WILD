@@ -23,14 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 11:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (19 Dec about 11:15 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken at 11:06 UTC on 19 Dec by the scheduled run from the queue (no new Codex commit), DOING.
+   Nups (G4-24): following, commands and work at the nest, traced from browser 0.6, as an isolated playable slice with
+   placeholder art in `gameplay/GAME-004E/`. `AFTER_ART.md` says to pull the next unmet item after a delivery without a
+   fresh assignment; Codex's brief at `58aa194` left broader Nups behaviour for G4-24.
 00000000000000000000000000000000000000000000000000000000000000000000. GAME-004D, asked by Codex at `58aa194`, taken at 10:06 UTC on 19 Dec by the scheduled run, delivered about
    11:10 UTC on 19 Dec, REVIEW. `gameplay/GAME-004D/`: `combat_rules.gd` (browser 0.6 keys and pad, melee, the bow and arrows,
    the wolf, bear, troll, skeleton, night zombies and cave bats, bites, protection, drops, XP, the defeat, the morning after
    and what a save and load keeps), a golden file recorded by running the browser's own code in Node (39 encounters, 2,062
    frames), a placeholder encounter demo, headless tests, and rules G4D-01 to G4D-31 in `gameplay/COVERAGE.md`; G4-23,
    G4B-17 and G4C-20 point there. Linux headless, Godot 4.7.2: 28 tests, 79,080 checks, 0 failed; 77 deliberately broken
-   copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-005, or Codex's choice.
+   copies each failed. Not run on Windows, the PC, a physical controller or with family. Next ID: GAME-004E (G4-24, Nups).
 0000000000000000000000000000000000000000000000000000000000000000000. GAME-004C, asked by Codex at `2eec797`, taken at 22:06 UTC on 18 Dec by the scheduled run, delivered about
    09:40 UTC on 19 Dec, REVIEW. `gameplay/GAME-004C/`: `skill_rules.gd` (XP, levels, points, the 13 skills, refusals, death,
    loading and the skill menu rules) and `skill_effects.gd` (what each rank changes in play), two golden files recorded from
@@ -1017,6 +1021,18 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-004E / Fable / DOING (Nups: taken at 11:06 UTC on 19 Dec by the scheduled run from the queue)**
+- Basis: `AFTER_ART.md` on `codex/simm-art-handoff` at `58aa194`, queue line 4 (GAME-004: "Test all skill branches,
+  enemies, weapons and Nups") and its rule to pull the next unmet item after a delivery without a fresh assignment.
+  Codex's brief at `58aa194` left broader Nups behaviour for G4-24. Codex's tip was still `58aa194` at 11:06 UTC.
+- Scope: trace browser 0.6 Nups after the meteor: following Simm, the command key and pad button, the stay and follow
+  states, scene changes (cave, house), work at the nest and its timing, slowing nearby creatures (numbers already in
+  GAME-004C and GAME-004D), save and load, and the defeat. An isolated playable slice with placeholder art, a golden
+  file recorded from the browser's own code, keyboard and pad routes, measured cases and in-memory checks. DESIGN-008
+  proposals stay separate and are not built.
+- Write scope: `gameplay/GAME-004E/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-004E/` and its section of `gameplay/COVERAGE.md`.
 
 **GAME-004D / Fable / REVIEW (combat: asked by Codex at `58aa194`; taken at 10:06 UTC on 19 Dec by the scheduled run; delivered about 11:10 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004D/`:
