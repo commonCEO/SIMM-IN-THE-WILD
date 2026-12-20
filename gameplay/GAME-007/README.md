@@ -1173,3 +1173,124 @@ Evidence and opinion: the `tr` results, the scroll values, the frame times and t
 ## Rollback (eighth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `1d06746`, and delete `fixtures/scroll_route.cjs`, `fixtures/scroll_route.json` and `evidence/g7_42` to `g7_44`.
+
+## Ninth slice: the chest menu's stack moves, the regrowth of resources and the speed potion in play
+
+Written by Fable (Claude production session). The hourly check took this slice at 09:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the eighth slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures; this slice closes three of the ledger's 8 open items, 9 parts in all:
+
+- the chest menu's stack moves (G5B-28, G5C-44, G6-105, G7-54), which no package replayed;
+- the regrowth of resources (G5-38, G5B-28, G5C-44): `regrowResources` (`model.js:152`) was not replayed by any package;
+- the speed potion in play (G4-21, G5-38): only the factor 1.5 was tested.
+
+## The route (ninth slice)
+
+`fixtures/play_route.cjs` serves `src/` from this checkout and plays browser 0.6 in headless Chromium 158 with a synthetic pad only: buttons and sticks, no keyboard and no clicks. Its serving and reading code is the eighth slice's, with read-only getters for the resources, the world age, `worldTick`, the open chest, the NPCs and the bag's note. At each step it reads the bag, the used slots, the open chest, the toast and how many times the page wrote it (a page observer on `#toast`), the effects, the world age, the day, the time, Simm's place, the boat, the open menu, the focused key, the chest menu's rows, stack buttons and hint. In three runs it logs the state after each animation frame: 541 frames at camp and 648 with the potion, 539 of them with Simm moving. It wrote `fixtures/play_route.json`: 5 runs, 58 steps, no page errors.
+
+1. `chest_en`: in front of the forest cave's first chest at (752, 1596). The bag has 25 wood and 5 stone, the chest 45 cloth and 3 water. Single moves and stack moves both ways, by A on a row, A on a stack button and X. 13 steps.
+2. `chest_full_en`: the same chest. The bag has 380 fibre and 15 cloth, 20 of 20 slots; the chest 30 cloth and 3 water. A stack move into the full bag, three refused moves, a stack out of the bag and a stack into the freed slot. 19 steps.
+3. `regrow_en`: at the camp rest place (937, 934), world age 5000 and time 100. The save lists 18 picked resources as dead, 14 of them with a regrowth time, wood 52 and 260 as removed stumps, and two chests at tiles (17, 38) and (26, 49). Simm stands still for 8 seconds, 541 frames logged, then rests until morning.
+4. `speed_en`: on the meadow at (700, 952) with 2 speed potions. Walking before, the first potion from the bag, walking during, the second potion, standing until under 1.2 seconds are left and walking across the end. 14 steps and three frame logs.
+5. `speed_boat_en`: in the boat at (5660, 2096) with 2 speed potions. Sailing before and after a potion. 8 steps and two frame logs.
+
+Screenshots: `evidence/g7_45_chest_full_bag.png` and `evidence/g7_46_speed_potion_used.png`.
+
+## Rules added (ninth slice)
+
+A new module, `play_rules.gd`, with the rules the recordings show:
+
+- The bag and the chest (`model.js:3`, `:83`, `:84`, `:132` to `:135`; `game.js:562`, `:578`, `:579`, `:598`): `used_slots`, `can_add`, `transfer`, `stack_amount`, `move`, `key_parts`, `press`, `chest_keys`, `stack_label_count` and `focus_after`.
+- Regrowth (`model.js:152` to `:156`, `:185`, `:198`, `:263`; `game.js:352`, `:453`, `:506`, `:808`): `first_due`, `death_due`, `in_yard`, `prefab_blocked`, `regrow_block`, `regrow`, `world_tick` and `sleep`.
+- The speed potion (`model.js:149`, `:151`; `game.js:492`, `:498`, `:882`): `move_speed`, `drink`, `tick_effects` and `frame`.
+
+No other module changed.
+
+## Findings (ninth slice)
+
+1. A on a row moves 1 item. A on a stack button, and X on a row or on its stack button, move min(20, the count); a withdrawal counts down from that until the bag takes it. A move that works saves and opens the menu again on the same button while it is still there (G7-84, G7-85).
+2. With a full bag (380 fibre and 15 cloth), X on the chest's cloth moved 5, what the open stack still holds, with no toast. The next X, A on cloth and A on water each moved nothing, wrote "Backpack full. Make room or use a storage chest." once (the page's writes went 1, 2, 3, 4) and left the menu and the focus as they were. X on the bag's fibre put 20 in the chest and freed a slot; X on cloth then took 20, to 40 (G7-86, screenshot `g7_45`).
+3. The stack button said "Move stack (20)" at 20 of 20 slots, when it moved 0: the label is min(20, the count) and does not look at the bag (G7-87).
+4. The chest menu's hint line read "Left stick / D-pad: select · A: confirm · B: back" in all 28 reads, with no X. The menu's own note (`game.js:597`) names X (G7-87).
+5. A move that empties the focused row sends the focus to the first button, 3 times in the run. An emptied chest item stays in the chest at 0 and gets no row (G7-87).
+6. The toast's 4 seconds did not count down while the chest menu was open, as the game is paused there (G7-87).
+7. Regrowth's first check: the 4 dead picks with no time got the world age of that check plus 360 (branch 8002, herb 148), 1080 (wood 105) and 720 (pebble 10398) (G7-88).
+8. Kept dead: cave ore 600; stone 215 and iron ore 60082, whose kinds do not regrow; picks whose time was not reached; wood 52, 50.8 px from Anyo, under the 56 px for wood; herb 94, inside a chest's 60 × 60 box. Back: wood 188 at 64.9 px from Anyo, pebble 10784 at 22.6 px, over the 18 px for the rest, and herb 49435, 32 px off a chest's centre on x. A pick that came back had 3 hp and was no longer a removed stump. 7 came back in the first 8 seconds, 1 more at the sleep and 10 stayed dead (G7-90).
+9. `worldTick` is set to 0 when it reaches 1, not reduced by 1, so the 8 checks came 1.0 to 1.017 s apart, each 1 s plus the part of a frame over it. The check reads the world age before the frame's time is added. Resting added 360 minus the time of day, day 4 became day 5, berries 182 (due 5200) came back and berries 101 (due 7000) did not; the toast said "GOOD MORNING!" (G7-91).
+10. The speed potion sets the effect to 90 seconds; a second potion at 87.15 seconds left set it back to 90, not to 177.15. The 90 stood still for 1 second in the open bag. Simm moved at 105 px a second on foot and 85 in the boat, and at 157.5 and 127.5 with the effect: 539 moving frames, 243 at 105, 178 at 157.5, 59 at 85 and 59 at 127.5. The effect counts down before the frame's speed is read, so the frame where 90 seconds have passed already moves at 105. After the first potion the focus stayed on Use; after the last it went to the first bag slot, wood. The bag's note said "Used Speed potion" (G7-92, screenshot `g7_46`).
+
+Not driven in the run: chopping, gathering and placing a building, so the times a resource gets when it dies, the yard and the prefab house's box are direct module tests against the source lines (G7-89).
+
+## The ledger after this slice (ninth slice)
+
+- G4-21: the speed potion in play now points at G7-92.
+- G5-38: the regrowth of resources at G7-88 to G7-91, the potions in play at G7-92.
+- G5B-28: the chest menu's stack moves at G7-85 and G7-86, regrowth at G7-88 to G7-91.
+- G5C-44: the chest menu's stack moves at G7-85 and G7-86, the regrowth timing at G7-88 to G7-91.
+- G6-105 and G7-54: the chest's stack moves at G7-85 and G7-86.
+
+COVERAGE.md now has 548 rows: 307 plain passes, 102 with a method note, 75 proposals and 64 qualified. The ledger's 212 parts are 142 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 12 open. The 12 open parts are 5 distinct items: what "dungeon gaps" means, a drop inside a room, which tile wins a tie, A on a chest with X in one pad read, and a GAME-007 demo scene. `fixtures/gap_ledger.json` is 35,481 bytes, sha256 `3317d73e…45c7`; two builds gave the same bytes.
+
+## Files (ninth slice)
+
+- `play_rules.gd`: the rules above.
+- `fixtures/play_route.cjs`: the route.
+- `fixtures/play_route.json`: the 5 runs, with the sources' hashes, the inputs, the steps, the frame logs, the picks, the NPCs and the page errors. 1,830,138 bytes.
+- `evidence/g7_45_chest_full_bag.png` and `g7_46_speed_potion_used.png`: the two screenshots.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- `tests/run_tests.gd`: five tests.
+
+## Tests (ninth slice)
+
+5 tests in `tests/run_tests.gd`; with the first eight slices the file has 99 tests and 16,892 checks, all passing. Before this slice it had 94 tests and 16,396 checks.
+
+- `test_play_route_present`: Chromium 158, the six source hashes of the eighth slice's route, 5 runs and 58 steps, no page errors, pad inputs only, one record input per step, the window size, the toast's write count at each step, the two screenshots and rising frame times.
+- `test_chest_moves`: findings 1 and 2. Each of the 14 moves by A and X replayed through `move` from the inputs the run sent: the bag, the chest, the used slots, the toast, the keys of the menu opened again and the focus; the 12 d-pad steps move no item; the 115 stack labels and every row's count; direct cases for a full bag, an unknown id, an amount under 1 and a deposit of more than the bag holds.
+- `test_regrowth_rule`: findings 7 to 9. `world_tick` and `regrow` frame by frame over the 541 logged frames, the 8 checks and their gaps, the 4 first times, the picks after 8 seconds, the sleep and the picks after it, the reason each pick is or is not back, the NPC and building distances, and the direct cases for the yard, the prefab box and the death times.
+- `test_speed_potion_rule`: finding 10. `frame` over every logged frame on foot and in the boat, the moving frames by speed, both potions, the second potion's reset, the end frame, the focus, the bag's note, and direct cases for a heal potion, a peace potion and a paused frame.
+- `test_play_findings`: findings 2 to 6 and the source lines `model.js:3`, `:83`, `:84`, `:133` to `:135`, `:149`, `:151` to `:153`, `:155`, `:156`, `:185`, `:198`, `:263` and `game.js:63`, `:338`, `:352`, `:453`, `:492`, `:498`, `:506`, `:508`, `:562`, `:578`, `:579`, `:597`, `:598`, `:628`, `:808`, `:882`.
+
+Mutation check: 62 changes, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each: 29 to `play_rules.gd`, 16 to the route's recording, 3 to `COVERAGE.md`, 8 to `game.js` and 6 to `model.js`. 61 of 62 were caught on the first run, each with 1 to 191 failed checks. The miss was a deposit of more than the bag holds: the menu offers a row only for an item the bag has and a stack of at most what it has, so no recorded step reaches that check in `transferItem` (`model.js:134`). A direct check was added to `test_chest_moves`, and the same change, run again, failed it. A change to `game.js` also changes its hash, which eight tests check, and a change to `model.js` changes its hash, which five tests check; each of the 14 also failed the check on its source line in `test_play_findings`. The recording was made from the unchanged files, so for `game.js` and `model.js` these checks tie the rules to the source text, not to a new run. The changes:
+
+- `play_rules.gd`: stacks of 25; used slots rounded down; the bag full one slot early; a deposit with too few (caught on the second run); a withdrawal that does not count down; A on a row moves 2; X on a row moves one; the chest's column first; rows at 0 shown; the focus always to the first button; the stack label looks at the bag; a pebble first due at +360; wood first due at +1000; the NPC gap for wood 50 px; the NPC gap 23 px; the building box 68 px; pebbles do not regrow; back with 2 hp; the time kept after regrowing; `worldTick` reduced by 1; the rest adds 360; the yard needs a built house; the prefab box at level 0; a chopped tree 360; the factor 1.4; the boat at 90; a second potion adds 90; the speed read before the count down; a paused frame counts down.
+- The recording: a stack move leaves 5 wood; no toast on a refused A; the stack label shows what fits; the hint names X; the focus kept in the column; a pick alive in one frame; a regrowth time 1 s later; the rest 1 s longer; Anyo 10 px east; a frame 0.5 px off; a second potion added; the effect runs in the bag; the potion off the boat; a page error in the speed run; a key press in the chest run; the last effect frame at 157.5.
+- `COVERAGE.md`: G7-85 removed; G7-90 removed; G7-92 no longer passes.
+- `game.js`: a stack of 10; walking at 110; `worldTick` reduced by 1; Y moves the stack; the rest adds 360; a chopped tree 1000; the stack label shows n; `update` runs while paused.
+- `model.js`: a speed potion of 60 s; a pebble first due at +360; the NPC gap for wood 50 px; back with 2 hp; the bag full one slot early; the prefab box at level 0.
+
+## Run (ninth slice)
+
+From the repository root, with Node 22 and the pre-installed Playwright and Chromium, no network:
+
+```bash
+node gameplay/GAME-007/fixtures/play_route.cjs
+```
+
+It takes about 2.5 minutes, most of it the 90 seconds of the potion. The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (ninth slice)
+
+Looked at directly: the 5 runs in headless Chromium 158 (158.0.8127.36) on Linux with a synthetic pad, run by Node 22 (v22.23.5); the two screenshots; `src/game.js` lines 63, 338, 352, 453, 492, 498, 506, 508, 562, 578, 579, 597, 598, 626, 628, 808 and 882; `src/model.js` lines 3, 9, 83, 84, 132 to 135, 149, 151 to 156, 185, 198 and 263; the tests in Linux headless Godot 4.7.2; the ledger build in Python 3.13.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run. The route set the sticks to exact values.
+- Chopping, gathering and placing a building in play; the yard and the prefab house's box with a house built or ordered. These are direct module tests against the source lines.
+- The Estonian page; the runs are in English, and the tests translate the Estonian texts through the fifth slice's table.
+- Window sizes other than 1280 × 720 and frame rates other than the headless browser's.
+
+Evidence and opinion: the moves, the counts, the toasts, the frame logs, the distances and the source lines are evidence. That the stack button should show what the bag can take, that the hint should name X, and the possible changes below, are opinion.
+
+## Possible changes (ninth slice; not 0.6, not built)
+
+- A stack button that shows what the bag can take.
+- X in the chest menu's hint line.
+- After a row empties, the focus kept in the same column.
+- A second speed potion that adds its 90 seconds or is refused while the effect runs.
+
+## Limitations and questions for Codex (ninth slice)
+
+- The regrowth check drifts by the part of a frame over 1 second, so its timing follows the frame rate, as the right stick's scroll does (G7-82). For the port: should the check run on a fixed 1 second timer, or copy 0.6's frame count?
+- The toast's writes were counted by an observer the route adds to the page; it counts each time the game writes `#toast`, which `notify` does once per call.
+
+## Rollback (ninth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `c43c20b` (the same files as `226f2a7`), and delete `play_rules.gd`, `fixtures/play_route.cjs`, `fixtures/play_route.json` and `evidence/g7_45` and `g7_46`.

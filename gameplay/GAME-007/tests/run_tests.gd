@@ -3580,6 +3580,8 @@ func test_chest_moves() -> bool:
 	check(Play.stack_amount(bag, {"water": 3}, "water", false, 20) == 0 and not Play.can_add(bag, 20, "water", 1) and Play.can_add(bag, 25, "water", 1),
 		"no new item fits a full bag; 25 slots (one bag upgrade) take it")
 	check(not Play.transfer(bag, {}, "nothing", true, 1, 20, names).ok and not Play.transfer(bag, {"cloth": 3}, "cloth", false, 0, 20, names).ok, "an unknown id or an amount under 1 moves nothing")
+	check(not Play.transfer(bag, {}, "cloth", true, 16, 20, names).ok and Play.transfer(bag, {}, "cloth", true, 15, 20, names).ok,
+		"a deposit needs the count in the bag: 16 of 15 cloth moves nothing, 15 moves (model.js:134); the menu never asks for more")
 	same(Play.press("x", "out:cloth"), Play.press("x", "out:cloth:stack"), "X does the same on a row and on its stack button")
 	check(not Play.press("a", "out:cloth").stack and Play.press("a", "out:cloth:stack").stack, "A moves one on a row and a stack on the stack button")
 	return true

@@ -23,10 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 09:12 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 09:51 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 ninth slice (three
-   open play items), taken at 09:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. The
-   chest menu's stack moves, the regrowth of resources and the speed potion in play.
+   open play items), taken at 09:06 UTC on 20 Dec by the scheduled run, delivered about 09:51 UTC on 20 Dec, REVIEW. A
+   route in browser 0.6 by synthetic pad (5 runs, 58 steps, frame logs at camp and with the potion) moves single items
+   and stacks in and out of a cave chest, also into a full bag, watches 18 dead resources for 8 seconds and a rest
+   until morning, and drinks the speed potion on foot and in the boat. The new `play_rules.gd` replays all 14 moves,
+   all 541 camp frames and every potion frame. G7-84 to G7-93 are new and the ledger's 9 parts point at them. The
+   stack button says 20 when the bag takes 0, the hint does not name X, and a second potion resets the 90 seconds. 99
+   tests, 16,892 checks, 0 failed; 61 of 62 broken copies caught on the first run and the last after a direct check.
+   Next with no review: a tenth GAME-007 slice for a drop inside a room and a GAME-007 demo scene.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eighth slice (three
    open i18n and scroll items), taken at 08:06 UTC on 20 Dec by the scheduled run, delivered about 08:39 UTC on 20
    Dec, REVIEW. A route in browser 0.6 by synthetic pad (5 runs, 64 steps, two frame logs) runs the 12 `tr` calls with
@@ -1225,7 +1231,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, ninth slice (three open play items: the chest menu's stack moves, the regrowth of resources and the speed potion in play; `AFTER_ART.md` item 7; taken at 09:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, ninth slice (three open play items: the chest menu's stack moves, the regrowth of resources and the speed potion in play; `AFTER_ART.md` item 7; taken at 09:06 UTC on 20 Dec by the scheduled run; delivered about 09:51 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eighth slice is in REVIEW, and its entry names this
   as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
   when all documented gaps are accounted for". The ledger has 21 open parts in 8 items; this slice takes three of
@@ -1246,6 +1252,52 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `226f2a7` and delete the files the REVIEW
   entry lists as new.
+- Corrections to the DOING entry: the 1080, 720 and 360 seconds are the first check's times for a dead resource with
+  no time (`model.js:153`); a resource that dies in play gets 1080 for wood and 360 for the rest from a chop or a pick
+  (`game.js:352`), its kind's delay from `gatherLoose` (`model.js:198`) or 360 from a building put on it
+  (`game.js:453`). The route drove the NPC and building blocks; the yard, the prefab house's box and the times at
+  death were not driven and are direct module tests (G7-89).
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `fixtures/play_route.cjs`, `fixtures/play_route.json` (new): 5 runs and 58 steps in headless Chromium 158 by
+    synthetic pad only, with no page errors. Single and stack moves both ways at a cave chest; the same chest with a
+    full bag; 18 dead resources at camp for 8 seconds, with a log of 541 frames, then a rest until morning; the speed
+    potion on foot and in the boat, with frame logs before, during and across the end.
+  - `evidence/g7_45_chest_full_bag.png` and `g7_46_speed_potion_used.png` (new).
+  - `play_rules.gd` (new): the bag's slots, `transferItem`, `moveChestStack`, the menu's keys, labels and focus
+    (`model.js:83`, `:84`, `:132` to `:135`; `game.js:562`, `:578`, `:579`, `:598`); `regrowResources`, the world tick
+    and the rest (`model.js:152` to `:156`; `game.js:506`, `:808`); the speed potion and the speed per frame
+    (`model.js:149`, `:151`; `game.js:492`, `:498`, `:882`).
+  - `tests/run_tests.gd`: 5 new tests (99 in all); `README.md`: a ninth-slice section with the route, 10 findings,
+    questions and rollback; the ledger rebuilt (35,481 bytes, two builds gave the same bytes).
+- Found at the chest: A on a row moves 1; A on a stack button and X move min(20, the count), and a withdrawal counts
+  down until the bag takes it. With a full bag X moved the 5 cloth the open stack still held; the next X, A on cloth
+  and A on water each moved nothing and showed "Backpack full. Make room or use a storage chest." once. The stack
+  button still said "Move stack (20)" at 20 of 20 slots. The hint line names A and B but not X, in all 28 reads. A
+  move that empties the focused row sends the focus to the first button, and an emptied chest item stays at 0.
+- Found in regrowth: the check runs once `worldTick` reaches 1 and then sets it to 0, so the 8 checks came 1.0 to
+  1.017 s apart. Kept dead: a cave resource, stone and iron ore, a time not reached, wood under 56 px from an NPC
+  (wood 52 at 50.8 px from Anyo) and a herb in a chest's 60 × 60 box. 7 of 18 came back in 8 seconds, 1 more at the
+  rest and 10 stayed dead. The rest adds 360 minus the time of day.
+- Found with the speed potion: it sets 90 seconds, so a second potion at 87.15 goes back to 90. The effect stands
+  still in the open bag. 105 px a second on foot and 85 in the boat, 157.5 and 127.5 with the effect, over 539 moving
+  frames; the frame where 90 seconds have passed already moves at 105.
+- `gameplay/COVERAGE.md`: G7-84 to G7-92 pass (G7-87 with the 0.6 behaviour reproduced, G7-89 by direct module test)
+  and G7-93 holds the proposals; a ninth player path. The 9 open parts of G4-21, G5-38, G5B-28, G5C-44, G6-105 and
+  G7-54 now point at G7-85, G7-86, G7-88 to G7-91 and G7-92. The ledger has 548 rows and 212 parts; 12 parts are open
+  as 5 distinct items. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 99 tests, 16,892 checks, 0 failed. 61 of 62 deliberately broken copies
+  (29 of `play_rules.gd`, 16 of the recording, 3 of `COVERAGE.md`, 8 of `game.js`, 6 of `model.js`) failed on the
+  first run, each with 1 to 191 failed checks; the 62nd, a deposit of more than the bag holds, which the menu never
+  asks for, failed once a direct check was added; each `game.js` and `model.js` change also failed the check on its
+  source line in the ninth slice's tests. Headless Chromium 158 (158.0.8127.36) with a synthetic pad, Node 22, Python
+  3.13 for the ledger build. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: chopping, gathering and placing a building were not played. English only; one window, 1280 × 720, and
+  one frame rate, the headless browser's. The sticks were set to exact values.
+- Questions for Codex: should the stack button show what the bag can take, and the hint name X (G7-93 lists both as
+  proposals only)? For the port, should the regrowth check run on a fixed 1 second timer or copy 0.6's frame count?
+- Next: Codex's review of GAME-006's second to sixth slices and of the nine GAME-007 slices. With no review, a tenth
+  GAME-007 slice for a drop inside a room and a GAME-007 demo scene. Which tile wins a tie and A on a chest with X in
+  one pad read are GAME-006 revisions, and what "dungeon gaps" means needs Codex's definition.
 
 **GAME-007 / Fable / REVIEW, eighth slice (three open i18n and scroll items: the 12 `tr` calls with other arguments, the right stick's scroll and a menu that opens again at a remembered scroll; `AFTER_ART.md` item 7; taken at 08:06 UTC on 20 Dec by the scheduled run; delivered about 08:39 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The seventh slice is in REVIEW, and its entry names this
