@@ -6,9 +6,12 @@ extends RefCounted
 # model.js:198) and the speed potion in play (model.js:149, :151; game.js:492,
 # :498, :882).
 #
+# The tenth slice adds drops inside a room: the bag's Drop, the drop lifetime,
+# the targets inside a room and A on a drop (the section at the end).
+#
 # Every function is pure: dictionaries and arrays in, new ones out. The browser
-# recordings in fixtures/play_route.json are replayed against these functions in
-# tests/run_tests.gd.
+# recordings in fixtures/play_route.json and fixtures/room_route.json are
+# replayed against these functions in tests/run_tests.gd.
 
 const STACK_SIZE := 20
 const BAG_SLOTS := 20
@@ -248,3 +251,161 @@ static func frame(effects: Dictionary, dt: float, in_boat: bool, paused: bool) -
 		return {"effects": effects.duplicate(), "speed": 0.0}
 	var e := tick_effects(effects, dt)
 	return {"effects": e, "speed": move_speed(in_boat, float(e.get("speed", 0.0)))}
+
+# --- Drops inside a room (tenth slice) -------------------------------------
+# The bag's Drop (game.js:66, model.js:86), the drop lifetime (model.js:4,
+# :82), the targets inside a room (interiorTarget, game.js:619 to :623) and
+# the choice among them (chooseTarget, game.js:354 to :358), A on a drop
+# (game.js:384) and the drops outside (game.js:364) and as drawn (game.js:855).
+# Replayed against fixtures/room_route.json.
+
+const DROP_LIFETIME := 600.0
+const DROP_AHEAD := 20.0
+const DROP_RANGE := 40.0
+const ROOM_ITEM_RANGE := 45.0
+const ROOM_EXIT_RANGE := 50.0
+const TILE := 32.0
+const ROOM_EXIT := {"x": 192.0, "y": 256.0}
+const ROOM_LABELS := {"chest": "Ava hoiukast", "stairs": "Mine j\u00e4rgmisele korrusele", "bed": "Puhka voodis", "fire": "Valmista toitu", "furnace": "Sulata"}
+const EXIT_DOWN := "Mine alumisele korrusele"
+const EXIT_OUT := "Mine \u00f5ue"
+const ROOM_DROP_PREFIX := "Korja "
+const PICKED_UP := "Korjasid oma asjad \u00fcles."
+const BAG_FULL := "Seljakott on t\u00e4is."
+const DROPPED := "Panid \u00fche maha. A / E korjab selle tagasi."
+
+static func _cave_kind(kind) -> String:
+	return str(kind) if kind != null and str(kind) != "" else "forest"
+
+# model.js:86, from the bag's Drop 20 px ahead of Simm along the aim
+# (game.js:66). One of the item leaves the bag. The drop keeps the room and
+# floor (null and 0 outside a room), the cave flag and kind, and expires 600
+# world seconds after the world age it was made at. None in the bag: nothing.
+static func drop_item(inventory: Dictionary, id: String, player: Dictionary, aim: Dictionary, world_age: float, room, level: int, in_cave: bool, cave_kind) -> Dictionary:
+	if int(inventory.get(id, 0)) < 1:
+		return {"ok": false, "inventory": inventory.duplicate()}
+	var inv := inventory.duplicate()
+	inv[id] = int(inv[id]) - 1
+	return {"ok": true, "inventory": inv, "drop": {"id": id, "amount": 1, "x": float(player.x) + float(aim.x) * DROP_AHEAD, "y": float(player.y) + float(aim.y) * DROP_AHEAD,
+		"inCave": in_cave, "caveKind": _cave_kind(cave_kind), "room": room, "level": level, "expires": world_age + DROP_LIFETIME}}
+
+# model.js:82: after a running frame's time is added, a drop stays while its
+# expires is above the world age. Resting (game.js:808) moves the world age
+# without this; the next running frame's update removes what has passed.
+static func keep_drops(drops: Array, world_age: float) -> Array:
+	var out := []
+	for d in drops:
+		if float(d.expires) > world_age:
+			out.append(d)
+	return out
+
+# sameScene (model.js:127) for a room item: its room and floor are the room's.
+static func in_room(b: Dictionary, room_id: String, level: int) -> bool:
+	return b.get("room") == room_id and int(b.get("level", 0)) == level
+
+static func _dist(px: float, py: float, x: float, y: float) -> float:
+	return sqrt((px - x) * (px - x) + (py - y) * (py - y))
+
+# game.js:619 to :623 (interiorTarget), in its order: the drops of this room
+# and floor under 40 px; the chest, stairs, bed, fire and furnace of this floor
+# under 45 px from the middle of their tile; the way out at (192, 256) under
+# 50 px. A label is a list of tr sources joined after tr: a drop's is "Korja "
+# and the item's model.js name, two tr calls, so it has no amount and the name
+# as written. names maps an item id to its model.js name. ref is the drop's
+# index or the item's index; the way out has none.
+static func room_candidates(player: Dictionary, drops: Array, items: Array, room_id: String, level: int, names: Dictionary) -> Array:
+	var px := float(player.x)
+	var py := float(player.y)
+	var out := []
+	for i in drops.size():
+		var d: Dictionary = drops[i]
+		if d.get("room") != room_id or int(d.get("level", 0)) != level:
+			continue
+		var dd := _dist(px, py, float(d.x), float(d.y))
+		if dd < DROP_RANGE:
+			out.append({"kind": "drop", "x": float(d.x), "y": float(d.y), "d": dd, "ref": i, "label": [ROOM_DROP_PREFIX, str(names.get(d.id, ""))]})
+	for i in items.size():
+		var b: Dictionary = items[i]
+		if not in_room(b, room_id, level) or not ROOM_LABELS.has(b.type):
+			continue
+		var bx := (float(b.x) + 0.5) * TILE
+		var by := (float(b.y) + 0.5) * TILE
+		var bd := _dist(px, py, bx, by)
+		if bd < ROOM_ITEM_RANGE:
+			out.append({"kind": b.type, "x": bx, "y": by, "d": bd, "ref": i, "label": [ROOM_LABELS[b.type]]})
+	var ed := _dist(px, py, ROOM_EXIT.x, ROOM_EXIT.y)
+	if ed < ROOM_EXIT_RANGE:
+		out.append({"kind": "houseExit", "x": ROOM_EXIT.x, "y": ROOM_EXIT.y, "d": ed, "ref": null, "label": [EXIT_DOWN if level else EXIT_OUT]})
+	return out
+
+# chooseTarget's score (game.js:356) for a room candidate: the distance less 4
+# times how far the candidate lies along the aim. The resource terms never
+# apply in a room: interiorTarget makes no resource candidates.
+static func score(c: Dictionary, player: Dictionary, aim: Dictionary) -> float:
+	var n: float = float(c.d) if float(c.d) != 0.0 else 1.0
+	var dot := ((float(c.x) - float(player.x)) * float(aim.x) + (float(c.y) - float(player.y)) * float(aim.y)) / n
+	return float(c.d) - dot * 4.0
+
+# game.js:354 to :358: no candidate clears the lock. The lowest score is best;
+# on equal scores the earlier candidate stays first, as the browser's sort is
+# stable. The locked candidate (same kind, ref and place) is kept while its
+# score is at most 2 above the best. The choice becomes the lock.
+static func choose(candidates: Array, player: Dictionary, aim: Dictionary, lock) -> Dictionary:
+	if candidates.is_empty():
+		return {"target": null, "lock": null}
+	var best: Dictionary = candidates[0]
+	var best_s := score(best, player, aim)
+	for c in candidates:
+		var s := score(c, player, aim)
+		if s < best_s:
+			best = c
+			best_s = s
+	var chosen := best
+	if lock != null:
+		for c in candidates:
+			if c.kind == lock.kind and c.get("ref") == lock.get("ref") and float(c.x) == float(lock.x) and float(c.y) == float(lock.y):
+				if score(c, player, aim) <= best_s + 2.0:
+					chosen = c
+				break
+	return {"target": chosen, "lock": {"kind": chosen.kind, "ref": chosen.get("ref"), "x": chosen.x, "y": chosen.y}}
+
+# game.js:384: A on a drop puts its amount in the bag when the bag can take it
+# (model.js:84), takes the drop away and toasts PICKED_UP; otherwise nothing
+# changes and the toast is BAG_FULL. A full bag still takes an item whose last
+# stack has room.
+static func pick_up(inventory: Dictionary, bag_slots: int, drops: Array, index: int) -> Dictionary:
+	var d: Dictionary = drops[index]
+	if not can_add(inventory, bag_slots, d.id, int(d.amount)):
+		return {"ok": false, "inventory": inventory.duplicate(), "drops": drops.duplicate(), "toast": BAG_FULL}
+	var inv := inventory.duplicate()
+	inv[d.id] = int(inv[d.id]) + int(d.amount)
+	var rest := drops.duplicate()
+	rest.remove_at(index)
+	return {"ok": true, "inventory": inv, "drops": rest, "toast": PICKED_UP}
+
+# game.js:364: outside, a drop is a candidate only in the same place (the world,
+# or a cave of the same kind) and with no room. Its label is one tr template:
+# "Korja ", the name in lower case and the amount in brackets. game.js:5 reads
+# names through localizedData, so the name is already in the language before
+# toLowerCase: pass the names as read in that language ("Wood" in English), then
+# tr the whole label ("Korja wood (1)" gives "Pick up wood (1)").
+static func outdoor_drop(d: Dictionary, in_cave: bool, cave_kind) -> bool:
+	if bool(d.get("inCave", false)) != in_cave:
+		return false
+	if in_cave and _cave_kind(d.get("caveKind")) != _cave_kind(cave_kind):
+		return false
+	return not d.get("room")
+
+static func outdoor_label(d: Dictionary, names: Dictionary) -> String:
+	return "Korja %s (%d)" % [str(names.get(d.id, "")).to_lower(), int(d.amount)]
+
+# game.js:855: a drop is drawn in the same place and in the same room and floor
+# (no room and floor 0 outside).
+static func drawn(d: Dictionary, in_cave: bool, cave_kind, room_id, level: int) -> bool:
+	if bool(d.get("inCave", false)) != in_cave:
+		return false
+	if in_cave and _cave_kind(d.get("caveKind")) != _cave_kind(cave_kind):
+		return false
+	var dr = d.get("room") if d.get("room") else null
+	var r = room_id if room_id else null
+	return dr == r and int(d.get("level", 0)) == level

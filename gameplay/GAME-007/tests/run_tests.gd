@@ -119,6 +119,12 @@ const TESTS := [
 	"test_regrowth_rule",
 	"test_speed_potion_rule",
 	"test_play_findings",
+	"test_room_route_present",
+	"test_room_drop_rule",
+	"test_room_targets_rule",
+	"test_room_pickup_rule",
+	"test_room_lifetime_rule",
+	"test_room_findings",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -144,6 +150,7 @@ var ledger: Dictionary
 var route7: Dictionary
 var route8: Dictionary
 var route9: Dictionary
+var route10: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -170,6 +177,7 @@ func _run() -> void:
 	route7 = _load("res://fixtures/menus_route.json")
 	route8 = _load("res://fixtures/scroll_route.json")
 	route9 = _load("res://fixtures/play_route.json")
+	route10 = _load("res://fixtures/room_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -3791,4 +3799,383 @@ func test_play_findings() -> bool:
 	var after_fail: Array = full.slice(full.map(func(s): return s.label).find("X on out:cloth: nothing fits"))
 	check(after_fail.filter(func(s): return s.game.menu == "chest").all(func(s): return float(s.game.toast.time) == 4.0) and float(after_fail[-1].game.toast.time) < 4.0,
 		"the bag-full toast stays at 4 seconds while the menu is open")
+	return true
+
+
+# ======================================================================
+# Tenth slice: a drop inside a room (play_rules.gd, its last section).
+# fixtures/room_route.json comes from browser 0.6 played in headless Chromium
+# by a synthetic pad (fixtures/room_route.cjs).
+# ======================================================================
+
+const RUNS10 := ["room_en", "outdoor_en"]
+const SHOTS10 := ["g7_47_room_below_bed.png", "g7_48_room_left_of_chest.png", "g7_49_room_first_floor_after_down.png",
+	"g7_50_room_second_floor_drop.png", "g7_51_room_drop_outdoors.png"]
+const ROOM10 := "prefab-home"
+const W10 := 5000.0
+## The frames inside a room after the first of each log, where the lock comes from.
+const CHECKED10 := 2041
+
+
+func route10_run(id: String) -> Dictionary:
+	for r in route10.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+func route10_step(id: String, label: String) -> Dictionary:
+	for s in route10_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+## Numbers read from the recording are compared within 1e-9 of their size:
+## Godot can read a 17-digit number one bit off.
+static func near10(a, b) -> bool:
+	return absf(float(a) - float(b)) <= 1e-9 * maxf(1.0, absf(float(a)))
+
+
+## The model.js item names (model.js:5), read from the file.
+func names10() -> Dictionary:
+	var md := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/model.js")).split("\n")
+	var line: String = md[4]
+	var body := line.substr(line.find("{") + 1, line.find("}") - line.find("{") - 1)
+	var re := RegEx.new()
+	re.compile("(\\w+):'([^']*)'")
+	var out := {}
+	for m in re.search_all(body):
+		out[m.get_string(1)] = m.get_string(2)
+	return out
+
+
+## A label is a list of tr sources; each goes through tr and they are joined.
+func label10(parts: Array) -> String:
+	var s := ""
+	for p in parts:
+		s += table5().translate(p)
+	return s
+
+
+## The room's furniture on a floor, as every record on that floor read it.
+func items10(level: int) -> Array:
+	for s in route10_run("room_en").get("steps", []):
+		var g: Dictionary = s.game
+		if g.interior != null and int(g.interior.level) == level:
+			return g.scene.map(func(b): return {"type": b.type, "x": b.x, "y": b.y, "room": ROOM10, "level": level})
+	return []
+
+
+## The lock a frame log starts from: the recorded lock, with the ref of the
+## candidate in the same place, or a lock that matches none.
+static func lock_from10(cands: Array, f: Dictionary):
+	if f.lk == null:
+		return null
+	for c in cands:
+		if c.kind == f.lk and near10(c.x, f.lx) and near10(c.y, f.ly):
+			return {"kind": c.kind, "ref": c.ref, "x": c.x, "y": c.y}
+	return {"kind": f.lk, "ref": -1, "x": f.lx, "y": f.ly}
+
+
+func test_room_route_present() -> bool:
+	check(str(route10.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route10.get("chromium"))
+	same(route10.get("sources", {}), route9.get("sources", {}), "the tenth slice's runs read the six files the ninth slice's runs read")
+	same(route10.get("runs", []).map(func(r): return r.id), RUNS10, "2 browser runs")
+	var steps := 0
+	var frames := 0
+	var shots: Array = []
+	for r in route10.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+		check(r.inputs.all(func(x): return ["pad", "axes", "record"].has(x[0])), r.id + ": the synthetic pad only, no keyboard and no clicks")
+		same(r.viewport, [1280, 720], r.id + ": the window size")
+		check(r.lang == "en", r.id + ": English stored before the boot")
+		check(r.steps[0].label == "A: the save continues" and r.steps[0].game.menu == null and r.loaded.interior == null, r.id + ": A continues the save first, outside a room")
+		check(r.steps.all(func(s): return s.game.toast.writes != null), r.id + ": each record counts the toast's writes")
+		for k in r.frames:
+			var fr: Array = r.frames[k]
+			var ok := fr.size() >= 18
+			for i in fr.size():
+				ok = ok and int(fr[i].ds) >= 0 and int(fr[i].ds) < r.drop_sets.size() and (i == 0 or float(fr[i].t) > float(fr[i - 1].t))
+			check(ok, "%s %s: %d logged frames, their times rise, each names a drop set" % [r.id, k, fr.size()])
+			frames += fr.size()
+		shots.append_array(r.shots)
+	check(steps == 99, "99 recorded steps (%d)" % steps)
+	check(frames == 2166, "2166 logged frames (%d)" % frames)
+	same(shots, SHOTS10, "5 screenshots")
+	for f in shots:
+		check(FileAccess.file_exists("res://evidence/" + f), "evidence/%s is in the package" % f)
+	var cjs := FileAccess.get_file_as_string("res://fixtures/room_route.cjs")
+	check(cjs.contains("get currentTarget(){return currentTarget},get targetLock(){return targetLock}") and cjs.contains("if (window.__gen !== gen || !window.__logging) return;")
+		and cjs.contains("new MutationObserver("), "the route reads the target and the lock, logs frames and counts toast writes")
+	# The prepared state, as the runs' about says.
+	var a: Dictionary = route10_run("room_en").loaded
+	same([a.home, a.inventory, a.used_slots, a.bag_slots, a.world_age, a.time], [{"level": 2, "x": 24, "y": 33, "order": null}, {"fiber": 340, "wood": 3, "stone": 1}, 19, 20, W10, 10],
+		"room_en starts with a level 2 home, 340 fiber, 3 wood and 1 stone (19 of 20 slots), world age 5000 and time 10")
+	same(a.drops, [{"id": "berries", "amount": 1, "x": 96, "y": 176, "inCave": false, "caveKind": "forest", "room": ROOM10, "level": 0, "expires": W10 + 8}],
+		"room_en starts with one drop in the home, 1 berries that expires at 5008")
+	var b: Dictionary = route10_run("outdoor_en").loaded
+	same(b.drops.map(func(d): return [d.id, d.x, d.y, d.room, d.level, d.expires]), [["stone", 700, 930, ROOM10, 0, W10 + 600], ["wood", 720, 952, null, 0, W10 + 600]],
+		"outdoor_en starts with a stone that has a room and a wood that has none")
+	return true
+
+
+func test_room_drop_rule() -> bool:
+	var made := 0
+	for r in route10.get("runs", []):
+		var steps: Array = r.steps
+		for i in range(1, steps.size()):
+			var s: Dictionary = steps[i]
+			if not s.label.begins_with("A on drop:"):
+				continue
+			var id: String = s.label.trim_prefix("A on drop:").split(":")[0]
+			var g: Dictionary = steps[i - 1].game
+			var room = g.interior.id if g.interior != null else null
+			var level: int = int(g.interior.level) if g.interior != null else 0
+			var res := Play.drop_item(full_bag9(g.inventory), id, g.player, g.aim, float(g.world_age), room, level, false, "forest")
+			check(res.ok, s.label + ": the bag has one to drop")
+			same(nonzero9(res.inventory), s.game.inventory, s.label + ": one fewer in the bag")
+			var want: Array = g.drops.duplicate()
+			want.append(res.drop)
+			var got: Array = s.game.drops
+			var ok: bool = got.size() == want.size()
+			for j in mini(got.size(), want.size()):
+				for k in want[j]:
+					ok = ok and got[j].has(k) and (near10(got[j][k], want[j][k]) if _is_number(want[j][k]) else got[j][k] == want[j][k])
+				ok = ok and got[j].size() == want[j].size()
+			check(ok, "%s: the drop is 20 px ahead at (%.2f, %.2f) on floor %d, expires %.2f (%s)" % [s.label, res.drop.x, res.drop.y, level + 1, res.drop.expires, JSON.stringify(got[-1])])
+			check(s.game.bag_feedback == table5().translate(Play.DROPPED) and s.game.menu == "bag" and s.game.paused and float(s.game.world_age) == float(g.world_age),
+				s.label + ": the bag says " + s.game.bag_feedback + " and no world time passes while it is open")
+			made += 1
+	check(made == 6, "6 drops from the bag: fiber, wood, wood, stone, wood, and wood on the second floor (%d)" % made)
+	var bag := full_bag9({"wood": 1})
+	check(not Play.drop_item(bag, "stone", {"x": 0, "y": 0}, {"x": 1, "y": 0}, 0.0, null, 0, false, "").ok and not Play.drop_item(bag, "nothing", {"x": 0, "y": 0}, {"x": 1, "y": 0}, 0.0, null, 0, false, "").ok,
+		"none in the bag, or no such item: nothing is dropped")
+	var cave := Play.drop_item(bag, "wood", {"x": 10, "y": 20}, {"x": 0, "y": 1}, 7.5, null, 0, true, "")
+	same([cave.drop.x, cave.drop.y, cave.drop.inCave, cave.drop.caveKind, cave.drop.room, cave.drop.level, cave.drop.expires, cave.inventory.wood], [10, 40, true, "forest", null, 0, 607.5, 0],
+		"in a cave with no kind the drop says forest; it expires 600 world seconds on")
+	return true
+
+
+func test_room_targets_rule() -> bool:
+	var names := names10()
+	var r := route10_run("room_en")
+	same(items10(0).map(func(b): return [b.type, b.x, b.y]), [["bed", 3, 3], ["chest", 8, 3], ["stairs", 9, 6]], "the first floor has the bed, the chest and the stairs enterHouse adds for a level 2 home")
+	check(items10(1).is_empty(), "the second floor has no furniture and no stairs up")
+	var scenes_same := true
+	for s in r.steps:
+		if s.game.interior != null:
+			scenes_same = scenes_same and diff(s.game.scene.map(func(b): return [b.type, b.x, b.y]), items10(int(s.game.interior.level)).map(func(b): return [b.type, b.x, b.y])) == ""
+	check(scenes_same, "every record on a floor reads the same furniture")
+	var items: Array = items10(0) + items10(1)
+	# Every logged frame inside: the target and the lock from the frame before.
+	var checked := 0
+	var wrong := 0
+	var kinds := {}
+	for k in r.frames:
+		var lock = null
+		var seeded := false
+		for f in r.frames[k]:
+			if int(f.lv) < 0:
+				seeded = false
+				continue
+			var p := {"x": f.x, "y": f.y}
+			var cands := Play.room_candidates(p, r.drop_sets[int(f.ds)], items, ROOM10, int(f.lv), names)
+			if not seeded:
+				lock = lock_from10(cands, f)
+				seeded = true
+				continue
+			var out := Play.choose(cands, p, {"x": f.ax, "y": f.ay}, lock)
+			var t = out.target
+			var ok: bool = (t == null and f.tk == null and f.lk == null) or (t != null and t.kind == f.tk and near10(t.x, f.tx) and near10(t.y, f.ty) and f.lk == t.kind and near10(f.lx, t.x) and near10(f.ly, t.y))
+			if not ok:
+				wrong += 1
+				if wrong <= 4:
+					printerr("  %s frame %s: module %s, browser %s %s" % [k, f.t, JSON.stringify(t), f.tk, f.lk])
+			checked += 1
+			kinds[str(f.tk)] = kinds.get(str(f.tk), 0) + 1
+			lock = out.lock
+	check(wrong == 0 and checked == CHECKED10, "%d logged frames inside, after the first of each log (%d): the module picks the browser's target and lock (%d differ)" % [CHECKED10, checked, wrong])
+	same(kinds.keys().map(func(x): return x).filter(func(x): return true).size(), 6, "the frames see 6 kinds: a drop, the bed, the chest, the stairs, the way out and none (%s)" % JSON.stringify(kinds))
+	# Every record inside with a target: the candidate, its distance and label.
+	var labels := {}
+	var reads := 0
+	for s in r.steps:
+		var g: Dictionary = s.game
+		if g.interior == null or g.menu != null or g.target == null:
+			continue
+		var cands := Play.room_candidates(g.player, g.drops, items, ROOM10, int(g.interior.level), names)
+		var hit := cands.filter(func(c): return c.kind == g.target.kind and near10(c.x, g.target.x) and near10(c.y, g.target.y))
+		check(hit.size() == 1 and near10(hit[0].d, g.target.d) and label10(hit[0].label) == g.target.label and g.prompt.text == "A / E \u00b7 " + g.target.label and g.prompt.target == g.target.kind,
+			"%s: %s at %.1f px, %s" % [s.label, g.target.kind, float(g.target.d), g.target.label])
+		labels[g.target.label] = true
+		reads += 1
+	check(reads == 36, "36 records inside with a target (%d)" % reads)
+	same(labels.keys(), ["Go outside", "Pick up Plant fibre", "Pick up Wood", "Rest in bed", "Open storage chest", "Pick up Stone", "Go upstairs", "Go downstairs"], "the 8 labels seen inside")
+	same([label10(["Ava hoiukast"]), label10([Play.ROOM_LABELS.stairs]), label10([Play.ROOM_LABELS.bed]), label10([Play.EXIT_DOWN]), label10([Play.EXIT_OUT]), label10([Play.ROOM_DROP_PREFIX, names.fiber])],
+		["Open storage chest", "Go upstairs", "Rest in bed", "Go downstairs", "Go outside", "Pick up Plant fibre"], "the module's labels in English")
+	# Outside: the room filter and the drawing.
+	var st: Dictionary = route10_step("outdoor_en", "walked to (700, 936), 6 px from the stone").game
+	var stone: Dictionary = st.drops[0]
+	var wood: Dictionary = st.drops[1]
+	check(stone.id == "stone" and wood.id == "wood" and not Play.outdoor_drop(stone, false, "forest") and Play.outdoor_drop(wood, false, "forest"),
+		"outside, the stone with a room is no candidate and the wood with none is")
+	var ds: float = Play._dist(float(st.player.x), float(st.player.y), float(stone.x), float(stone.y))
+	var read_en := {}
+	for k in names:
+		read_en[k] = table5().translate(names[k])
+	var out_en: String = table5().translate(Play.outdoor_label(wood, read_en))
+	check(ds < Play.DROP_RANGE and st.target.kind == "drop" and near10(st.target.x, wood.x) and st.target.label == out_en and st.target.label == "Pick up wood (1)" and Play.outdoor_label(wood, names) == "Korja puit (1)",
+		"%.2f px from the stone the target is the wood: %s (module: %s; in Estonian %s)" % [ds, st.target.label, out_en, Play.outdoor_label(wood, names)])
+	var after: Dictionary = route10_step("outdoor_en", "A next to the stone").game
+	check(after.target == null and after.prompt.text == table5().translate("A / E \u00b7 H\u00fcppa") and after.drops.size() == 1 and after.drops[0].id == "stone",
+		"with the wood picked up there is no target, though the stone lies %.2f px away: %s" % [Play._dist(float(after.player.x), float(after.player.y), float(stone.x), float(stone.y)), after.prompt.text])
+	check(not Play.drawn(stone, false, "forest", null, 0) and Play.drawn(wood, false, "forest", null, 0) and Play.drawn(stone, false, "forest", ROOM10, 0) and not Play.drawn(stone, false, "forest", ROOM10, 1)
+		and not Play.drawn(wood, true, "forest", null, 0) and not Play.drawn(stone, false, "forest", "room-b", 0), "a drop is drawn only in its place, room and floor (game.js:855)")
+	check(Play.outdoor_drop({"inCave": true, "caveKind": null, "room": null}, true, "forest") and not Play.outdoor_drop({"inCave": true, "caveKind": "desert", "room": null}, true, "forest")
+		and not Play.outdoor_drop({"inCave": false, "room": null}, true, "forest"), "in a cave a drop needs the cave's kind, forest when unset")
+	return true
+
+
+func test_room_pickup_rule() -> bool:
+	var picks := 0
+	var refused := 0
+	for r in route10.get("runs", []):
+		var steps: Array = r.steps
+		for i in range(1, steps.size()):
+			var before: Dictionary = steps[i - 1].game
+			var s: Dictionary = steps[i]
+			if not s.label.begins_with("A") or before.menu != null or before.target == null or before.target.kind != "drop":
+				continue
+			var index := -1
+			for j in before.drops.size():
+				if near10(before.drops[j].x, before.target.x) and near10(before.drops[j].y, before.target.y):
+					index = j
+			var res := Play.pick_up(full_bag9(before.inventory), int(before.bag_slots), before.drops, index)
+			same([nonzero9(res.inventory), res.drops.size()], [s.game.inventory, s.game.drops.size()], s.label + ": the bag and the drops")
+			check(diff(res.drops, s.game.drops) == "" or res.drops.size() == s.game.drops.size() and range(res.drops.size()).all(func(j): return near10(res.drops[j].x, s.game.drops[j].x)),
+				s.label + ": the drops left")
+			check(table5().translate(res.toast) == s.game.toast.text and int(s.game.toast.writes) == int(before.toast.writes) + 1, s.label + ": one toast, " + s.game.toast.text)
+			picks += 1
+			if not res.ok:
+				refused += 1
+	check(picks == 7 and refused == 1, "7 presses of A on a drop, 1 refused (%d, %d)" % [picks, refused])
+	var full: Dictionary = route10_step("room_en", "A left of the chest: the stone with a full bag").game
+	var fit: Dictionary = route10_step("room_en", "A: the wood in the middle with a full bag").game
+	check(int(full.used_slots) == 20 and full.toast.text == "Backpack full." and full.drops.any(func(d): return d.id == "stone") and not full.inventory.has("stone"),
+		"with 20 of 20 slots the stone needs a new slot: Backpack full., the stone stays")
+	check(int(fit.used_slots) == 20 and int(fit.inventory.wood) == 3 and fit.toast.text == "You picked up your items.", "with 20 of 20 slots the wood fits its stack of 2: picked up")
+	check(table5().translate(Play.BAG_FULL) == "Backpack full." and table5().translate(Play.BAG_FULL_TOAST) == "Backpack full. Make room or use a storage chest.",
+		"A on a drop and a stack move into a full bag use two different texts")
+	var three := Play.pick_up(full_bag9({"fiber": 380, "wood": 19}), 20, [{"id": "wood", "amount": 3}], 0)
+	check(not three.ok and three.drops.size() == 1 and int(three.inventory.wood) == 19, "a drop of 3 (addOrDrop, game.js:345) is taken whole or not at all: 19 wood and 3 more need a slot")
+	return true
+
+
+func test_room_lifetime_rule() -> bool:
+	var r := route10_run("room_en")
+	var running := 0
+	var stale := 0
+	for k in r.frames:
+		for f in r.frames[k]:
+			running += 1
+			for d in r.drop_sets[int(f.ds)]:
+				if float(d.expires) <= float(f.age):
+					stale += 1
+	check(running == 2123 and stale == 0, "in all %d frames of room_en no drop is kept at or past its expires" % running)
+	var fr: Array = r.frames.expire
+	var last := -1
+	for i in fr.size():
+		if r.drop_sets[int(fr[i].ds)].size() == 1:
+			last = i
+	check(last > 0 and last + 1 < fr.size(), "the berries go during the log")
+	var a: Dictionary = fr[last]
+	var b: Dictionary = fr[last + 1]
+	check(float(a.age) < W10 + 8 and float(b.age) >= W10 + 8 and r.drop_sets[int(b.ds)].is_empty() and int(a.ds) == 0,
+		"the berries from the save are kept at world age %.4f and gone at %.4f (expires 5008)" % [float(a.age), float(b.age)])
+	same([Play.keep_drops(r.drop_sets[int(a.ds)], float(a.age)).size(), Play.keep_drops(r.drop_sets[int(a.ds)], float(b.age)).size(), Play.keep_drops(r.drop_sets[int(a.ds)], W10 + 8).size()], [1, 0, 0],
+		"keep_drops keeps a drop while expires is above the world age, and not at it")
+	for p in [["bed_a", 2, 2], ["sleep_1", 1, 0]]:
+		var fs: Array = r.frames[p[0]]
+		var j := -1
+		for i in range(1, fs.size()):
+			if float(fs[i].age) - float(fs[i - 1].age) > 100.0:
+				j = i
+		var x: Dictionary = fs[j - 1]
+		var y: Dictionary = fs[j]
+		var sl := Play.sleep(float(x.age), float(x.time), int(x.day))
+		check(j > 5 and absf(float(y.age) - (float(sl.world_age) + float(y.time))) < 1e-6 and int(y.day) == int(sl.day) and float(y.time) < 0.05,
+			"%s: the rest takes the world age from %.3f to %.3f, 360 less the time %.3f, plus the frame's %.4f s" % [p[0], float(x.age), float(y.age), float(x.time), float(y.time)])
+		var kept := Play.keep_drops(r.drop_sets[int(x.ds)], float(y.age))
+		check(r.drop_sets[int(x.ds)].size() == p[1] and kept.size() == p[2] and r.drop_sets[int(y.ds)].size() == p[2], "%s: %d drops before the rest, %d after it in the same frame" % [p[0], p[1], p[2]])
+	var fiber: Dictionary = r.drop_sets.filter(func(s): return s.size() == 1 and s[0].id == "fiber")[0][0]
+	check(absf(float(fiber.expires) - 600.0 - 5009.7) < 0.1 and float(r.frames.bed_a[-1].age) < float(fiber.expires) and float(r.frames.sleep_1[-1].age) >= float(fiber.expires),
+		"the fiber made at world age %.2f lasts the first night (%.2f) and not the second (%.2f)" % [float(fiber.expires) - 600.0, float(r.frames.bed_a[-1].age), float(r.frames.sleep_1[-1].age)])
+	return true
+
+
+func test_room_findings() -> bool:
+	var js := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/game.js")).split("\n")
+	var md := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/model.js")).split("\n")
+	var names := names10()
+	check(md[3] == "export const DROP_LIFETIME = 600;" and Play.DROP_LIFETIME == 600.0, "model.js:4: drops live 600 world seconds")
+	check(md[81].ends_with("s.drops=(s.drops||[]).filter(d=>d.expires>s.worldAge);}"), "model.js:82: advanceTime keeps drops whose expires is above the world age")
+	check(md[85] == "export function dropItem(s,id,x,y,inCave=false){if(!s.inventory[id])return false;s.inventory[id]--;s.drops.push({id,amount:1,x,y,inCave,caveKind:s.caveKind||'forest',room:s.interior?.id||null,level:s.interior?.level||0,expires:(s.worldAge||0)+DROP_LIFETIME});return true;}",
+		"model.js:86: dropItem")
+	check(md[126] == "export function sameScene(a,b){return (a.room||null)===(b.interior?.id||null)&&(a.level||0)===(b.interior?.level||0);}", "model.js:127: sameScene")
+	check(js[65].contains("$('bagDrop').onclick=()=>{if(dropItem(state,id,state.player.x+aim.x*20,state.player.y+aim.y*20,state.inCave)){bagFeedback=tr('Panid \u00fche maha. A / E korjab selle tagasi.');"), "game.js:66: the bag's Drop, 20 px ahead")
+	check(js[363].contains("for(const drop of state.drops.filter(d=>!!d.inCave===state.inCave&&(!d.inCave||(d.caveKind||'forest')===(state.caveKind||'forest'))&&!d.room))candidate('drop',drop.x,drop.y,40,tr`Korja ${names[drop.id].toLowerCase()} (${drop.amount})`,drop);"),
+		"game.js:364: outside, no drop with a room; one template with the amount")
+	check(js[383].contains("else if(t.kind==='drop'){if(addItem(state,t.ref.id,t.ref.amount)){state.drops.splice(state.drops.indexOf(t.ref),1);notify(tr('Korjasid oma asjad \u00fcles.'));refresh();save();}else notify(tr('Seljakott on t\u00e4is.'));}"),
+		"game.js:384: A on a drop")
+	check(js[619] == " for(const d of state.drops.filter(d=>d.room===state.interior.id&&(d.level||0)===state.interior.level)){const distance=Math.hypot(p.x-d.x,p.y-d.y);if(distance<40)targets.push({kind:'drop',x:d.x,y:d.y,d:distance,ref:d,label:tr('Korja ')+names[d.id]});}",
+		"game.js:620: drops of this room and floor under 40 px; two tr calls, no amount")
+	check(js[620].begins_with(" for(const b of worldItems()){const d=Math.hypot(p.x-(b.x+.5)*32,p.y-(b.y+.5)*32);if(d<45&&['chest','stairs','bed','fire','furnace'].includes(b.type))")
+		and js[620].contains("label:{chest:tr('Ava hoiukast'),stairs:tr('Mine j\u00e4rgmisele korrusele'),bed:tr('Puhka voodis'),fire:tr('Valmista toitu'),furnace:tr('Sulata')}[b.type]});}"), "game.js:621: the furniture under 45 px")
+	check(js[621] == " if(Math.hypot(p.x-6*32,p.y-8*32)<50)targets.push({kind:'houseExit',x:6*32,y:8*32,d:Math.hypot(p.x-6*32,p.y-8*32),label:state.interior.level?tr('Mine alumisele korrusele'):tr('Mine \u00f5ue')});" and js[622] == " return chooseTarget(targets);",
+		"game.js:622 and :623: the way out under 50 px, then chooseTarget")
+	check(js[355].contains("score=c=>{const n=c.d||1,dot=((c.x-p.x)*aim.x+(c.y-p.y)*aim.y)/n;") and js[355].ends_with("return c.d-dot*4-(toolMatch&&!hasInteraction?18:0)+(resource&&hasInteraction?8:0);};")
+		and js[356].contains("held=candidates.find(c=>c.kind===targetLock?.kind&&c.ref===targetLock?.ref&&c.x===targetLock?.x&&c.y===targetLock?.y);") and js[357] == " const chosen=held&&score(held)<=score(best)+2?held:best;targetLock=chosen;return chosen;",
+		"game.js:356 to :358: the score and the lock")
+	check(js[854].contains("&&(d.room||null)===(state.interior?.id||null)&&(d.level||0)===(state.interior?.level||0)))push(d.x,d.y,"), "game.js:855: drops drawn in their room and floor")
+	check(js[881].contains("const pad=readPad();") and js[881].contains("update(dt,pad);") and js[565].contains("else if(pressed(0))interact();"), "game.js:882 and :566: A is read before the frame's update")
+	# Finding: inside, the label has no amount and keeps the name as written.
+	check(route10_step("room_en", "walked to the middle (192, 176)").game.drops.size() == 1 and route10_step("room_en", "B").game.target.label == "Pick up Plant fibre"
+		and route10_step("outdoor_en", "A: the save continues").game.target.label == "Pick up wood (1)", "inside: Pick up Plant fibre; outside: Pick up wood (1)")
+	# Finding: a drop on the bed is shadowed by the lock below the bed.
+	var bed: Dictionary = route10_step("room_en", "the wood dropped on the bed").game
+	var items: Array = items10(0) + items10(1)
+	var cands := Play.room_candidates(bed.player, bed.drops, items, ROOM10, 0, names)
+	var on_bed: Dictionary = cands.filter(func(c): return c.kind == "drop")[0]
+	var bed_c: Dictionary = cands.filter(func(c): return c.kind == "bed")[0]
+	var s_drop := Play.score(on_bed, bed.player, bed.aim)
+	var s_bed := Play.score(bed_c, bed.player, bed.aim)
+	check(s_drop < s_bed and s_bed <= s_drop + 2.0 and bed.target.kind == "bed" and on_bed.x >= 96 and on_bed.x < 128 and on_bed.y >= 96 and on_bed.y < 128,
+		"the wood lands on the bed's tile at (%.1f, %.1f); it scores %.2f against the bed's %.2f, and the locked bed stays the target" % [on_bed.x, on_bed.y, s_drop, s_bed])
+	check(route10_step("room_en", "A below the bed").game.toast.text == "GOOD MORNING!" and route10_step("room_en", "right of the bed, facing left").game.target.kind == "drop",
+		"so A rests; from the bed's right side the wood is the target")
+	# Finding: a drop under the chest loses to the chest on the score.
+	var chest: Dictionary = route10_step("room_en", "the stone dropped under the chest").game
+	var cc := Play.room_candidates(chest.player, chest.drops, items, ROOM10, 0, names)
+	var under: Dictionary = cc.filter(func(c): return c.kind == "drop" and c.x > 200)[0]
+	var chest_c: Dictionary = cc.filter(func(c): return c.kind == "chest")[0]
+	check(Play.score(under, chest.player, chest.aim) > Play.score(chest_c, chest.player, chest.aim) + 2.0 and chest.target.kind == "chest" and under.x >= 256 and under.x < 288 and under.y >= 96 and under.y < 128,
+		"the stone lands in the chest's tile at (%.1f, %.1f) and scores %.2f against the chest's %.2f: A opens the chest" % [under.x, under.y, Play.score(under, chest.player, chest.aim), Play.score(chest_c, chest.player, chest.aim)])
+	# Finding: the floor filter is what sends Simm outside.
+	var down: Dictionary = route10_step("room_en", "A on the second floor: down").game
+	var up_drop: Dictionary = down.drops.filter(func(d): return int(d.level) == 1)[0]
+	var as_floor1 := up_drop.duplicate()
+	as_floor1.level = 0
+	var with_filter := Play.choose(Play.room_candidates(down.player, down.drops, items, ROOM10, 0, names), down.player, down.aim, null)
+	var without := Play.choose(Play.room_candidates(down.player, [as_floor1], items, ROOM10, 0, names), down.player, down.aim, null)
+	check(down.target.kind == "houseExit" and with_filter.target.kind == "houseExit" and without.target.kind == "drop" and route10_step("room_en", "A on the first floor: outside").game.interior == null,
+		"back on the first floor the second floor's wood lies %.1f px away; without the floor filter it would be the target, with it A goes outside" % Play._dist(float(down.player.x), float(down.player.y), float(up_drop.x), float(up_drop.y)))
+	# Finding: drops with a room stay while Simm is outside.
+	var out: Dictionary = route10_step("room_en", "outside for a second").game
+	var back: Dictionary = route10_run("room_en").steps.filter(func(s): return s.label == "A at the stairs")[1].game
+	check(out.interior == null and out.drops.size() == 2 and out.drops.all(func(d): return d.room == ROOM10) and out.target.kind == "prefab" and route10_run("room_en").frames.outside.all(func(f): return int(f.lv) == -1),
+		"outside, the fiber on the first floor and the wood on the second stay in the save's drops")
+	check(back.interior.level == 1 and back.target.kind == "drop" and back.target.label == "Pick up Wood", "back in and up the stairs, the second floor's wood is the target again")
 	return true
