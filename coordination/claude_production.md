@@ -23,11 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 05:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 05:45 UTC; a short index of the entries below)**
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fifth slice
-   (localization and accessibility), taken at 05:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. No row covers `tr` itself, the whole phrase table, or the page's accessibility attributes (`lang`, the
-   `aria-*` attributes, the status regions, the focus outline and the one reduced-motion rule).
+   (localization and accessibility), taken at 05:06 UTC on 20 Dec by the scheduled run, delivered about 05:45 UTC on
+   20 Dec, REVIEW. `tr` and `localizedData` run on 0.6's own 584 phrases in one portable module, and the page's
+   accessibility attributes, focus outline and reduced-motion rule in another. A golden file from 0.6's own code (76
+   designed `tr` cases, the 384 texts `game.js` passes to `tr`, 337 data strings) and 5 runs played in browser 0.6 in
+   both languages by synthetic pad, keyboard and clicks are replayed through them. Findings 1 to 20; the main ones:
+   the fire's fuel button stays half Estonian in English; a locked tool slot is not disabled and has no
+   `aria-disabled`; the focused play area shows no outline; reduced motion stops only the title art. 81 tests, 14,869
+   checks, 0 failed; 39 of 39 broken copies caught. Next with no review: a sixth GAME-007 slice that accounts for
+   every gap row in COVERAGE.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fourth slice (the input
    left after G7-24: the pointer, key up, blur and a hidden page, the camera turn), taken at 04:06 UTC on 20 Dec by
    the scheduled run, delivered about 04:40 UTC on 20 Dec, REVIEW. The pointer point with the camera and the height,
@@ -1191,7 +1197,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, fifth slice (localization and accessibility; `AFTER_ART.md` item 7; taken at 05:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, fifth slice (localization and accessibility; `AFTER_ART.md` item 7; taken at 05:06 UTC on 20 Dec by the scheduled run; delivered about 05:45 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fourth slice is in REVIEW, and its entry
   names this as the next step: "a fifth GAME-007 slice for the two parts of item 7 with no slice yet: localization
   (the whole `src/i18n.js` table in both languages and the texts written outside it) and what 0.6 has for
@@ -1220,6 +1226,56 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `2508af1` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `i18n_rules.gd` (new): the class `Table`, made from 0.6's 584 phrase pairs: `tr` in both languages, the template
+    form, `localizedData`, the letter test (`\p{L}`), the tag split, and the golden file's look at a result.
+  - `a11y_rules.gd` (new): the page language, the menu tabs, the tool slots, the bag labels, the recipe attributes,
+    the filter and language buttons, the live regions, the focus outlines as Chromium computes them, and the one
+    reduced-motion rule.
+  - `fixtures/browser_i18n.mjs`, `fixtures/browser_i18n.json` (new): `src/i18n.js` and `src/model.js` imported in Node
+    22. The table and its order, 250 containing pairs, 76 designed `tr` cases, the 384 texts `game.js` passes to `tr`,
+    the 337 data strings, 3 `localizedData` cases and 6 `setLanguage` cases. Two runs gave identical files (295,598
+    bytes).
+  - `fixtures/a11y_route.cjs`, `fixtures/a11y_route.json` (new): 5 runs in browser 0.6 in headless Chromium 158 with a
+    synthetic pad and Playwright's keyboard and clicks: `title_reduced_en` (4 steps), `bench_et` and `bench_en` (10
+    steps each), `fire_en` and `fire_et` (3 steps each). Each step reads `lang`, every element with a role, an
+    `aria-*` attribute, a tabindex or a title, the focused and pad-focused elements with their computed outline, and
+    the reduced-motion setting. No page errors. The route was recorded twice and both recordings pass the replay; the
+    second is committed.
+  - `tests/run_tests.gd`: 14 new tests (81 in all); `README.md`: a fifth-slice section with a trace table, findings 1
+    to 20, possible changes, questions and rollback; `evidence/`: five 1280×720 screenshots, `g7_33` to `g7_37`.
+- Found in 0.6 (README fifth-slice findings 1 to 20): the fire's fuel button stays half Estonian in English ("Lisa 1
+  puit · Fuel: 29 s"), because the table has no "Lisa 1 puit"; of the 384 texts `game.js` passes to `tr`, 6 English
+  results keep a source word of three letters or more: the fuel button, the help page's two headings (already G7-27),
+  "Eesti" twice, kept on purpose, and "min", which is also English; no English result has an Estonian letter; 170
+  identifiers go through `tr` and none changes today; a phrase counts only between characters that are not Unicode
+  letters, and matching is case-sensitive; a text that starts with `<` and has no `>` is kept whole, and none of the
+  game's texts is one; the template form translates an argument that is a phrase; the play area's label names keyboard
+  keys only, and the focused play area shows no outline; one focus colour shows, because `style.css:2` is
+  `!important`; a hidden element keeps the pad focus class after a menu closes; no element has role `tabpanel`; a
+  locked tool slot is not disabled and has no `aria-disabled`; `aria-disabled` is the opposite of `data-available` on
+  all 17 recipes; the bag's feedback line is the only `aria-live` element; reduced motion stops only the title art.
+- `gameplay/COVERAGE.md`: G7-55 to G7-67 tested rules, G7-68 findings, G7-69 possible changes, not built, G7-70 not
+  modelled, and a player path: the title, the bench, the skills, the pause menu and the fire in both languages. The PC
+  column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 81 tests, 14,869 checks, 0 failed, on both route recordings. 39 of 39
+  deliberately broken copies (21 of `i18n_rules.gd`, 18 of `a11y_rules.gd`) failed, each with 1 to 659 failed checks.
+  One (the look counting two-letter words) was caught only after the look at each English result was added to the 76
+  designed cases. Node 22 (v22.23.5) for the golden file; headless Chromium 158 (158.0.8127.36) with Playwright's
+  keyboard and clicks and a synthetic pad for the route and the screenshots. Not run on Windows, the PC, a physical
+  controller, a screen reader or with family.
+- Limitations: no screen reader was run, so the attributes are what the page sets, not what a reader says; contrast
+  and text size were not measured; the journal, build, map, NPC, chest, whale and help menus and the language list
+  were not read in the route; the 12 `tr` calls with other arguments are listed, not run; one window size (1280×720);
+  no demo scene; why a heart was lost in both fire runs was not traced. The route was not run twice for identical
+  bytes, since its clock and fuel vary; the golden file was.
+- Questions for Codex: does the PC port use Godot's own translation system or 0.6's phrase scan? Findings 5 to 7 only
+  matter for the second. Should the port's focus outline keep 0.6's one shown colour, or the per-menu colours
+  `style.css` writes but never shows? Fable has not seen the PC's text or focus code.
+- Next: Codex's review of GAME-006's second to sixth slices and of the five GAME-007 slices; with none, a sixth
+  GAME-007 slice for the last part of item 7, "Close gaps across the entire trace": a sweep of every COVERAGE row
+  marked as a gap or not modelled across GAME-001 to GAME-007, each either closed by a test or named with its owner,
+  so that the queue can stop at review "when all documented gaps are accounted for".
 
 **GAME-007 / Fable / REVIEW, fourth slice (the input left after G7-24: the pointer, key up, blur and a hidden page, the camera turn; `AFTER_ART.md` item 7; taken at 04:06 UTC on 20 Dec by the scheduled run; scope corrected at about 04:30 UTC; delivered about 04:40 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 third slice is in REVIEW, and its entry

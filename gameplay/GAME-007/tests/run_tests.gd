@@ -14,6 +14,8 @@ const RealTerrain := preload("res://fixtures/real_terrain.gd")
 const Options := preload("res://options_rules.gd")
 const Hud := preload("res://hud_rules.gd")
 const InputRules := preload("res://input_rules.gd")
+const I18n := preload("res://i18n_rules.gd")
+const A11y := preload("res://a11y_rules.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -83,6 +85,20 @@ const TESTS := [
 	"test_input_route_camera",
 	"test_input_route_keys_and_buttons",
 	"test_input_route_chest_and_whale",
+	"test_i18n_golden_present",
+	"test_i18n_sources_unchanged",
+	"test_table_and_order_match_browser",
+	"test_tr_cases_match_browser",
+	"test_game_texts_match_browser",
+	"test_data_texts_match_browser",
+	"test_localized_data_matches_browser",
+	"test_i18n_language_and_cache",
+	"test_i18n_findings",
+	"test_a11y_route_present",
+	"test_a11y_static_copy",
+	"test_a11y_menus",
+	"test_a11y_focus_and_motion",
+	"test_a11y_fuel_text",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -102,6 +118,8 @@ var golden3: Dictionary
 var route3: Dictionary
 var golden4: Dictionary
 var route4: Dictionary
+var golden5: Dictionary
+var route5: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -122,6 +140,8 @@ func _run() -> void:
 	route3 = _load_exact("res://fixtures/hud_route.json")
 	golden4 = _load_exact("res://fixtures/browser_input.json")
 	route4 = _load_exact("res://fixtures/input_route.json")
+	golden5 = _load("res://fixtures/browser_i18n.json")
+	route5 = _load("res://fixtures/a11y_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2088,4 +2108,446 @@ func test_input_route_chest_and_whale() -> bool:
 	check(up.whale_held == false and not space_go.whale_held and space_go.whale.marker < space.whale.marker, "Space up lets go of the whale")
 	var esc: Dictionary = w.call("Escape")
 	check(esc.menu == null and esc.whale.status == "playing", "Escape closes the menu and leaves the game object as it was (status still playing)")
+	return true
+
+
+# ---------- Fifth slice: localization and accessibility ----------
+
+var _table5 = null
+
+func table5():
+	if _table5 == null:
+		_table5 = I18n.Table.new(golden5.get("table", []))
+	return _table5
+
+
+func test_i18n_golden_present() -> bool:
+	var counts := {"table": 584, "order": 584, "table_cases": 584, "contains": 250, "tr_cases": 76, "game_texts": 384,
+		"other_calls": 12, "data_texts": 337, "nested_strings": 0, "localized_data": 3, "language": 6, "repeated_keys": 3}
+	for k in counts:
+		var n: int = golden5.get(k, []).size()
+		check(n == counts[k], "%d %s recorded (%d)" % [counts[k], k, n])
+	var c: Dictionary = golden5.get("counts", {})
+	same(c, {"table": 584, "literal_calls": 357, "template_calls": 27, "other_calls": 12, "game_same": 2, "game_et_letters": 0,
+		"game_left_words": 6, "data_texts": 337, "data_same": 109, "data_et_letters": 0, "data_left_words": 31, "table_self": 584, "contains": 250},
+		"the golden file's counts")
+	check(str(golden5.get("node", "")).begins_with("v22."), "the golden file names Node 22 (%s)" % golden5.get("node"))
+	return true
+
+
+func test_i18n_sources_unchanged() -> bool:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html"]:
+		check(FileAccess.get_sha256(root.path_join(f)) == golden5.sources.get(f), f + " is the 0.6 file the golden file read")
+		check(golden5.sources.get(f) == golden4.sources.get(f), f + ": the same file as the fourth slice's golden file")
+	var i18n := FileAccess.get_file_as_string(root.path_join("src/i18n.js"))
+	var lines := i18n.split("\n")
+	check(lines[525].begins_with("const phrasePattern=new RegExp('(?<![\\\\p{L}])(?:'+Object.keys(english).sort((a,b)=>b.length-a.length)"),
+		"i18n.js:526 builds the phrase pattern: no letter before, keys longest first, no letter after")
+	check(lines[525].ends_with("+')(?![\\\\p{L}])','gu');"), "i18n.js:526 ends with the no-letter-after test and the flags g and u")
+	check(lines[534].contains("source.split(/(<[^>]*>)/g).map(part=>part.startsWith('<')?part:part.replace(phrasePattern,key=>english[key]))"),
+		"i18n.js:535 cuts at tags and keeps every piece that starts with '<'")
+	check(lines[535].contains("translations.size>%d" % I18n.CACHE_LIMIT), "i18n.js:536 clears the cache past %d texts" % I18n.CACHE_LIMIT)
+	for rk in golden5.repeated_keys:
+		var n := i18n.count("\"%s\":" % rk[0])
+		check(n == int(rk[1]), "%s is written %d times in the table (%d)" % [rk[0], rk[1], n])
+	return true
+
+
+func test_table_and_order_match_browser() -> bool:
+	var t = table5()
+	check(t.keys.size() == 584 and t.english.size() == 584, "584 phrases")
+	same(t.order, golden5.order, "the keys longest first, the table's order kept between keys of the same length")
+	same(t.contained_pairs(), golden5.contains, "the 250 pairs where one key holds another")
+	var bad := 0
+	for c in golden5.table_cases:
+		if t.tr_text(c[0], "en") != c[1] or t.tr_text(c[0], "et") != c[0]:
+			bad += 1
+	check(bad == 0, "each of the 584 phrases alone gives its English text and stays as it is in Estonian (%d differ)" % bad)
+	var own := 0
+	for c in golden5.table_cases:
+		if c[2]:
+			own += 1
+	check(own == 584, "in 0.6 each phrase alone gives exactly its own table entry (%d)" % own)
+	check(t.by_first.size() > 0 and t.order[0].length() >= t.order[583].length(), "the first key is the longest")
+	return true
+
+
+func tr5(c: Dictionary, lang: String) -> String:
+	var t = table5()
+	var v = c.value
+	if v is Dictionary and v.get("undefined", false):
+		v = null
+	if v is Array:
+		return t.tr_parts(v, c.args, lang)
+	return t.tr_text(v, lang)
+
+
+func test_tr_cases_match_browser() -> bool:
+	var t = table5()
+	for c in golden5.tr_cases:
+		var en := tr5(c, "en")
+		check(en == c.en, "English: " + c.label)
+		check(tr5(c, "et") == c.et, "Estonian: " + c.label)
+		# The look at the English result, from the text tr joins first.
+		var source: String = tr5(c, "et")
+		same(t.judge(source, en), c.look, "the look at " + c.label)
+	return true
+
+
+func game_text5(g: Dictionary, lang: String) -> String:
+	var t = table5()
+	if g.kind == "literal":
+		return t.tr_text(g.source, lang)
+	var args: Array = []
+	for i in g.parts.size() - 1:
+		args.append(g.filled)
+	return t.tr_parts(g.parts, args, lang)
+
+
+func test_game_texts_match_browser() -> bool:
+	var t = table5()
+	var bad_en := 0
+	var bad_et := 0
+	var bad_judge := 0
+	var left := 0
+	for g in golden5.game_texts:
+		var en := game_text5(g, "en")
+		if en != g.en:
+			bad_en += 1
+			check(false, "game.js:%d in English: %s" % [g.line, JSON.stringify(en)])
+		if game_text5(g, "et") != g.et:
+			bad_et += 1
+		var source: String = g.source if g.kind == "literal" else ""
+		if g.kind == "template":
+			var args: Array = []
+			for i in g.parts.size() - 1:
+				args.append(g.filled)
+			source = t.tr_parts(g.parts, args, "et")
+		var j: Dictionary = t.judge(source, en)
+		if diff(j, {"same": g.same, "et_letters": g.et_letters, "left_words": g.left_words}) != "":
+			bad_judge += 1
+		if not j.left_words.is_empty():
+			left += 1
+	check(bad_en == 0, "all 384 texts game.js passes to tr come out in English as in 0.6 (%d differ)" % bad_en)
+	check(bad_et == 0, "all 384 stay as written in Estonian (%d differ)" % bad_et)
+	check(bad_judge == 0, "the module's look at each result is the golden file's (%d differ)" % bad_judge)
+	check(left == 6, "6 English results keep a source word of three letters or more that no English text uses (%d)" % left)
+	return true
+
+
+func test_data_texts_match_browser() -> bool:
+	var t = table5()
+	var bad := 0
+	var bad_judge := 0
+	var ids := 0
+	var ids_changed := 0
+	for d in golden5.data_texts:
+		if t.tr_text(d.source, "en") != d.en or t.tr_text(d.source, "et") != d.source:
+			bad += 1
+		if diff(t.judge(d.source, d.en), {"same": d.same, "et_letters": d.et_letters, "left_words": d.left_words}) != "":
+			bad_judge += 1
+		if ["id", "branch", "requires", "gear", "output", "item", "icon"].has(d.field):
+			ids += 1
+			if d.en != d.source:
+				ids_changed += 1
+	check(bad == 0, "the 337 strings of model.js that localizedData translates come out as in 0.6 (%d differ)" % bad)
+	check(bad_judge == 0, "the module's look at each is the golden file's (%d differ)" % bad_judge)
+	check(ids == 170 and ids_changed == 0, "170 of them are identifiers or icons, which go through tr too and none changes (%d, %d changed)" % [ids, ids_changed])
+	return true
+
+
+func test_localized_data_matches_browser() -> bool:
+	var t = table5()
+	var source := {"id": "x", "name": "IDA", "count": 3, "cost": {"wood": 2}, "list": ["IDA"], "inner": {"name": "IDA"}}
+	var c0: Dictionary = golden5.localized_data[0]
+	var reads: Array = []
+	for lang in ["et", "en", "et"]:
+		var rec: Dictionary = t.localized(source, lang)
+		reads.append([lang, rec.name, rec.id, rec.count])
+	same(reads, c0.reads, "a record read in Estonian, English and Estonian again")
+	var en: Dictionary = t.localized(source, "en")
+	same(en.keys(), c0["keys"], "the same fields in the same order")
+	check(is_same(en.cost, source.cost) == c0.cost_same_object and is_same(en.list, source.list) == c0.list_same_object,
+		"fields that are not strings are the same objects")
+	check(en.inner.name == c0.inner_name_en and en.list[0] == c0.list_en, "strings inside them are not translated (%s, %s)" % [en.inner.name, en.list[0]])
+	var arr: Array = t.localized([{"name": "IDA"}, {"name": "L\u00d5UNA"}], "en")
+	var arr_et: Array = t.localized([{"name": "IDA"}, {"name": "L\u00d5UNA"}], "et")
+	same([arr[0].name, arr[1].name], golden5.localized_data[1].en, "an array of records, in English")
+	same([arr_et[0].name, arr_et[1].name], golden5.localized_data[1].et, "an array of records, in Estonian")
+	var o: Dictionary = t.localized({"a": "IDA", "b": "Kirves"}, "en")
+	same([o.a, o.b], golden5.localized_data[2].en, "a record of strings")
+	check(str(c0.writable) == "throws", "in 0.6 writing a translated field throws (a getter with no setter, in a module); the module returns plain copies")
+	return true
+
+
+func test_i18n_language_and_cache() -> bool:
+	for c in golden5.language:
+		check(Options.set_language_value(c["set"]) == c.language and c.stored == [["simm-language", c.language]],
+			"setLanguage(%s) gives and stores %s" % [JSON.stringify(c["set"]), c.language])
+	var k: Dictionary = golden5.cache
+	check(k.same_with_cache and k.same_after_clear and k.limit_in_source, "in 0.6 the cache gives the same results warm and after it is cleared")
+	return true
+
+
+func game_text_at5(line: int) -> Array:
+	return golden5.game_texts.filter(func(g): return int(g.line) == line)
+
+
+func test_i18n_findings() -> bool:
+	var t = table5()
+	var fuel: Array = game_text_at5(277)
+	check(fuel.size() == 1 and fuel[0].kind == "template" and fuel[0].left_words == ["Lisa", "puit"],
+		"game.js:277: the fire's fuel button keeps 'Lisa 1 puit' in English")
+	check(t.english.has("Lisa 1 puit \u00b7 s\u00fc\u00fcta tuli") and not t.english.has("Lisa 1 puit"),
+		"the table has 'Lisa 1 puit \u00b7 s\u00fc\u00fcta tuli' but no 'Lisa 1 puit'")
+	check(t.tr_parts(["Lisa 1 puit \u00b7 K\u00fctust: ", " s"], [30], "en") == "Lisa 1 puit \u00b7 Fuel: 30 s", "so 30 s of fuel reads 'Lisa 1 puit \u00b7 Fuel: 30 s'")
+	var help: Array = game_text_at5(310)
+	check(help.size() >= 2 and help.filter(func(g): return g.same).size() == 2, "game.js:310: the help page's two headings stay Estonian (G7-27)")
+	var names: Array = (game_text_at5(289) + game_text_at5(290)).filter(func(g): return not g.left_words.is_empty())
+	check(names.size() == 2 and names.all(func(g): return g.left_words == ["Eesti"]), "game.js:289 and :290 keep 'Eesti', the language's own name")
+	var crop: Array = game_text_at5(580).filter(func(g): return not g.left_words.is_empty())
+	check(crop.size() == 1 and crop[0].left_words == ["min"] and crop[0].kind == "template", "game.js:580 keeps 'min', which is also English")
+	check(t.tr_text("<3 IDA", "en") == "<3 IDA" and t.tr_text("a < IDA", "en") == "a < EAST",
+		"a text that starts with '<' and has no '>' is kept whole; a '<' later in a text is not")
+	check(t.tr_text("IDAIDA", "en") == "IDAIDA" and t.tr_text("IDA1", "en") == "EAST1", "a letter next to a phrase stops it; a digit does not")
+	var same_data: Array = golden5.data_texts.filter(func(d): return d.same)
+	check(same_data.filter(func(d): return d.field == "name" and d["set"] == "npcData").size() == 6, "the six NPC names stay as they are")
+	check(same_data.size() == 109 and same_data.all(func(d): return d.field != "name" or d["set"] == "npcData"),
+		"the other 103 strings that stay are identifiers")
+	var other: Array = golden5.other_calls.map(func(o): return int(o.line))
+	same(other, [22, 22, 23, 59, 123, 228, 262, 480, 605, 809, 826, 828], "12 tr calls with a non-literal argument, at the lines listed")
+	return true
+
+
+# The browser route.
+
+func route5_run(id: String) -> Dictionary:
+	for r in route5.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+func route5_step(id: String, label: String) -> Dictionary:
+	for s in route5_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+func route5_save(change: String) -> Dictionary:
+	var raw := ""
+	for c in golden.title_cases:
+		if c.id == "save_pad_a":
+			raw = c.raw
+	var st: Dictionary = JSON.parse_string(raw).state
+	if change == "bench":
+		st.inventory["herbs"] = 2
+	return st
+
+
+func data5(set_name: String, field: String) -> Array:
+	return golden5.data_texts.filter(func(d): return d["set"] == set_name and d.field == field)
+
+
+func test_a11y_route_present() -> bool:
+	check(str(route5.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route5.get("chromium"))
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html"]:
+		check(route5.get("sources", {}).get(f) == golden5.sources.get(f), f + ": the browser runs read the file the golden file read")
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	check(FileAccess.get_sha256(root.path_join("src/style.css")) == route5.sources.get("src/style.css"), "src/style.css is the file the route read")
+	same(route5.get("runs", []).map(func(r): return r.id), ["title_reduced_en", "bench_et", "bench_en", "fire_en", "fire_et"], "5 browser runs")
+	var steps := 0
+	for r in route5.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+	check(steps == 30, "30 recorded steps (%d)" % steps)
+	return true
+
+
+## The static copy: each text node, label and title on the title, and the page
+## title, in English is tr() of the same node in Estonian.
+func test_a11y_static_copy() -> bool:
+	var t = table5()
+	var pairs := [[route5_step("title_reduced_en", "a click on Eesti"), route5_step("title_reduced_en", "the title in English, reduced motion on")],
+		[route5_step("title_reduced_en", "a click on Eesti"), route5_step("title_reduced_en", "a click on English")],
+		[route5_step("bench_et", "the title, reduced motion off"), route5_step("bench_en", "the title, reduced motion off")]]
+	var texts := 0
+	var attrs := 0
+	var days := 0
+	for p in pairs:
+		var et: Dictionary = p[0]
+		var en: Dictionary = p[1]
+		check(et.texts.size() == 59 and en.texts.size() == 59, "59 text nodes on the title in each language")
+		for i in mini(et.texts.size(), en.texts.size()):
+			texts += 1
+			var day_re := RegEx.create_from_string("^Day (\\d+)$")
+			var m := day_re.search(en.texts[i])
+			if m and et.texts[i] == Hud.clock(0.0, int(m.get_string(1)), "et").day and en.texts[i] == Hud.clock(0.0, int(m.get_string(1)), "en").day:
+				days += 1
+				continue
+			check(t.tr_text(et.texts[i], "en") == en.texts[i], "text node %d: %s" % [i, JSON.stringify(en.texts[i])])
+		check(et.elements.size() == en.elements.size(), "the same elements in both languages")
+		for i in mini(et.elements.size(), en.elements.size()):
+			var a: Dictionary = et.elements[i]
+			var b: Dictionary = en.elements[i]
+			for f in ["label", "title"]:
+				if a[f] != null:
+					attrs += 1
+					check(b[f] == t.tr_text(a[f], "en"), "%s %s: %s" % [a.tag, f, JSON.stringify(b[f])])
+		check(en.title == t.tr_text(et.title, "en") and en.title != et.title, "the page title in English is tr() of the Estonian one")
+		check(et.lang == "et" and en.lang == "en", "the page language follows the game's")
+	check(texts == 177, "177 text nodes compared (%d)" % texts)
+	check(days == 3, "3 of them are the day label, which updateHUD writes in each language without tr (hud_rules.gd clock) (%d)" % days)
+	check(attrs > 30, "%d labels and titles compared" % attrs)
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	check(FileAccess.get_file_as_string(root.path_join("src/index.html")).contains("<html lang=\"%s\">" % A11y.HTML_LANG), "index.html starts with lang=\"et\"")
+	check(A11y.page_lang("en", false) == "et" and A11y.page_lang("en", true) == "en", "the module's page language before and after")
+	var canvas: Dictionary = route5_step("title_reduced_en", "the title in English, reduced motion on").canvases[0]
+	check(canvas.id == "game" and canvas.tabindex == "0" and canvas.label == t.tr_text("WASD liigu, E tegutse, t\u00fchik t\u00f6\u00f6riist, I seljakott, B ehita, K oskused.", "en"),
+		"the play area is a focusable canvas whose label is the keys, translated (%s)" % canvas.label)
+	return true
+
+
+func shown5(st: Dictionary) -> Array:
+	return st.elements.filter(func(e): return e.shown)
+
+
+func test_a11y_menus() -> bool:
+	var t = table5()
+	var tool_rows: Array = data5("tools", "name")
+	var tool_ids: Array = tool_rows.map(func(d): return d.id)
+	var names := {"en": {}, "et": {}}
+	for d in golden5.data_texts:
+		if d["set"] == "names":
+			names.en[d.field] = d.en
+			names.et[d.field] = d.source
+	var skill_names := {"en": {}, "et": {}}
+	for d in data5("skills", "name"):
+		skill_names.en[d.id] = d.en
+		skill_names.et[d.id] = d.source
+	var tabs_seen := 0
+	var slots_seen := 0
+	var locked_seen := 0
+	for r in route5.runs:
+		var st0: Dictionary = route5_save("bench" if r.id.begins_with("bench") else "")
+		for s in r.steps:
+			var lang: String = s.language
+			var sh := shown5(s)
+			# Tabs.
+			var tabs: Array = sh.filter(func(e): return e.role == "tab").map(func(e): return {"role": e.role, "selected": e.selected, "tabindex": e.tabindex, "text": e.text})
+			same(tabs, A11y.tabs(s.menu, t, lang), "%s %s: the menu tabs" % [r.id, s.label])
+			tabs_seen += tabs.size()
+			# Tool slots, when the hotbar is shown.
+			var slots: Array = sh.filter(func(e): return e.cls != null and e.cls.begins_with("tool-slot")).map(func(e): return {"cls": e.cls, "label": e.label, "title": e.title, "pressed": e.pressed})
+			if not slots.is_empty():
+				var shown_names: Array = tool_rows.map(func(d): return d.en if lang == "en" else d.source)
+				same(slots, A11y.tool_slots(tool_ids, shown_names, st0.tools, int(s.tool)), "%s %s: the tool slots" % [r.id, s.label])
+				slots_seen += slots.size()
+				# A locked tool is still a button that can be pressed, with no aria-disabled.
+				for e in sh.filter(func(e): return e.cls != null and e.cls.begins_with("tool-slot") and e.cls.contains("locked")):
+					locked_seen += 1
+					check(e.disabled == false and e.aria_disabled == null, "%s %s: a locked tool slot not disabled" % [r.id, s.label])
+			# Language buttons on the title.
+			for e in s.elements.filter(func(e): return e.language != null):
+				check(e.pressed == A11y.language_pressed(s.language)[e.language], "%s %s: the %s button's aria-pressed" % [r.id, s.label, e.language])
+			# The hearts.
+			var hearts: Array = s.elements.filter(func(e): return e.id == "hearts")
+			var prot: Array = s.elements.filter(func(e): return e.id == "protectionStatus")
+			if s.started and hearts.size() == 1:
+				var h: int = hearts[0].text.count("\u2665")
+				var inv := 1.0 if (prot.size() == 1 and prot[0].text != "") else 0.0
+				check(hearts[0].label == Hud.hearts_label(float(h), 5, inv, lang) and hearts[0].text == Hud.hearts_text(float(h), 5),
+					"%s %s: the hearts' label (%s)" % [r.id, s.label, hearts[0].label])
+			# Live regions.
+			for e in s.elements.filter(func(e): return e.role == "status" or e.live != null):
+				check(A11y.STATUS_IDS.has(e.id) or A11y.STATUS_CLASSES.has(e.cls), "%s %s: role status on %s" % [r.id, s.label, e.id if e.id else e.cls])
+				check((e.live == "polite") == A11y.LIVE_POLITE.has(e.id) and (e.live == null or e.live == "polite"), "%s %s: aria-live on %s" % [r.id, s.label, e.id])
+			check(s.elements.filter(func(e): return e.role == "tabpanel").is_empty(), "%s %s: no tabpanel role" % [r.id, s.label])
+	check(tabs_seen == 48, "48 shown tabs compared: six for each of the four main menus opened in the two bench runs (%d)" % tabs_seen)
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	check(FileAccess.get_file_as_string(root.path_join("src/model.js")).split("\n")[2] == "export const STACK_SIZE = %d;" % A11y.STACK_SIZE
+		and FileAccess.get_file_as_string(root.path_join("src/game.js")).contains("for(let n=v;n>0;n-=STACK_SIZE)"),
+		"model.js:3 sets a stack at %d and game.js:69 makes one bag slot per stack" % A11y.STACK_SIZE)
+	check(slots_seen == 180, "180 shown tool slots compared: six in each of the 30 steps (%d)" % slots_seen)
+	check(locked_seen == 120, "120 shown locked tool slots: four in each of the 30 steps (%d)" % locked_seen)
+	for lang in ["et", "en"]:
+		var bench: Dictionary = route5_step("bench_" + lang, "A: the bench")
+		var recipes: Array = shown5(bench).filter(func(e): return e.recipe != null)
+		check(recipes.size() == 17, "%s: 17 recipes at the bench (%d)" % [lang, recipes.size()])
+		check(recipes.all(func(e): return e.aria_disabled == ("false" if e.available == "true" else "true")), "%s: aria-disabled is the opposite of data-available on each recipe" % lang)
+		var open_ones: Array = recipes.filter(func(e): return e.available == "true").map(func(e): return e.recipe)
+		check(open_ones == ["fiber"], "%s: with 2 herbs only plant fibre can be made (%s)" % [lang, open_ones])
+		same(A11y.recipe_attrs(""), {"aria_disabled": "false", "available": "true"}, "the module's attributes with no reason")
+		var owned: Array = recipes.filter(func(e): return e.recipe == "axe")
+		check(owned.size() == 1 and A11y.recipe_attrs("owned").aria_disabled == owned[0].aria_disabled, "%s: the owned stone axe is aria-disabled" % lang)
+		for e in shown5(bench).filter(func(e): return e.filter != null):
+			check(e.pressed == A11y.filter_pressed(e.filter, "all"), "%s: the %s filter's aria-pressed" % [lang, e.filter])
+		var state_line: Array = shown5(bench).filter(func(e): return e.cls == "recipe-state")
+		check(state_line.size() == 1 and state_line[0].role == "status" and state_line[0].text == t.tr_text("Valmis meisterdamiseks", lang),
+			"%s: the recipe's state line has role status: %s" % [lang, state_line[0].text if state_line.size() == 1 else ""])
+		var bag: Dictionary = route5_step("bench_" + lang, "View: the bag")
+		var labels: Array = shown5(bag).filter(func(e): return e.cls != null and e.cls.begins_with("inv-slot")).map(func(e): return e.label)
+		same(labels, A11y.bag_labels(route5_save("bench").inventory, names[lang]), "%s: the bag slots' labels" % lang)
+		var feedback: Array = shown5(bag).filter(func(e): return e.id == "bagFeedback")
+		check(feedback.size() == 1 and feedback[0].role == "status" and feedback[0].live == "polite", "%s: the bag's feedback line is a polite live region" % lang)
+		var skills: Array = shown5(route5_step("bench_" + lang, "RB four times: the skills")).filter(func(e): return e.skill != null)
+		check(skills.size() == 13, "%s: 13 skill buttons" % lang)
+		check(skills.all(func(e): return e.label == skill_names[lang][e.skill]), "%s: each skill's aria-label is its name" % lang)
+	return true
+
+
+func test_a11y_focus_and_motion() -> bool:
+	var focused := 0
+	var hidden := 0
+	for r in route5.runs:
+		for s in r.steps:
+			var f = s.focus
+			if f.tag == "canvas" or f.tag == "body":
+				check(f.outline[0] == A11y.CANVAS_OUTLINE_STYLE, "%s %s: no outline on the %s" % [r.id, s.label, f.tag])
+			elif f.cls != null and f.cls.contains("pad-focused"):
+				focused += 1
+				same(f.outline, A11y.outline(true, f.cls.contains("recipe-choice")), "%s %s: the focus outline" % [r.id, s.label])
+			else:
+				check(f.outline[0] == "none" and r.id == "title_reduced_en", "%s %s: a clicked button shows no outline" % [r.id, s.label])
+			for e in s.pad_focused:
+				if e.shown:
+					same(e.outline, A11y.outline(true, e.cls.contains("recipe-choice")), "%s %s: a shown pad-focused element has the focus outline" % [r.id, s.label])
+				else:
+					hidden += 1
+					same(e.outline, A11y.outline(false, e.cls.contains("recipe-choice")), "%s %s: a hidden element that keeps the pad focus" % [r.id, s.label])
+			var reduce: bool = r.reduced_motion == "reduce"
+			check(s.motion.reduce == reduce, "%s %s: matchMedia reads reduced motion %s" % [r.id, s.label, reduce])
+			same(s.motion.title_art, [A11y.title_art_animation(reduce)], "%s %s: the title art's animation" % [r.id, s.label])
+	check(focused == 12 and hidden == 8, "12 pad focus outlines and 8 hidden pad-focused elements compared (%d, %d)" % [focused, hidden])
+	check(route5_step("title_reduced_en", "Tab: the keyboard focus").focus.id == "game", "Tab on the title focuses the play area canvas")
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	var css := FileAccess.get_file_as_string(root.path_join("src/style.css"))
+	var css_lines := css.split("\n")
+	check(css_lines[1].contains("button:focus-visible,.pad-focused{outline:3px solid #f7d678!important;outline-offset:3px"), "style.css:2: the focus outline with !important")
+	check(css_lines[1].contains("canvas{display:block;width:100%;height:100%;image-rendering:pixelated;outline:none"), "style.css:2: canvas{outline:none}")
+	check(css_lines[6].contains(".pause-grid button:focus-visible{outline-color:#f6d58b}") and css_lines[6].contains(".pad-focused{outline:3px solid #f2d787!important;outline-offset:2px"),
+		"style.css:7: the pause menu's colour and the second pad-focused rule")
+	check(css_lines[60].contains("#modal.workbench[data-kind] .recipe .recipe-choice.pad-focused{outline:3px solid #ffe6a1;outline-offset:0"), "style.css:61: the recipe's own outline, no !important")
+	check(css.count("prefers-reduced-motion") == 1 and css.contains("@media(prefers-reduced-motion:reduce){.intro-art canvas{animation:none}"), "style.css has one reduced-motion rule, for the title art")
+	check(FileAccess.get_file_as_string(root.path_join("src/game.js")).count("matchMedia") == 0, "game.js does not read reduced motion")
+	return true
+
+
+func test_a11y_fuel_text() -> bool:
+	var t = table5()
+	var re := RegEx.create_from_string("(\\d+) s$")
+	for lang in ["en", "et"]:
+		for label in ["A: the fire", "B"]:
+			var text: String = route5_step("fire_" + lang, label).fuel
+			var m := re.search(text)
+			var n := int(m.get_string(1)) if m else -1
+			check(n == 29 or n == 30, "%s %s: the fire has 29 or 30 s of fuel (%d)" % [lang, label, n])
+			check(text == t.tr_parts(["Lisa 1 puit \u00b7 K\u00fctust: ", " s"], [n], lang), "%s %s: the fuel button: %s" % [lang, label, JSON.stringify(text)])
+	check(route5_step("fire_en", "A: the fire").focus.id == "fuelButton", "A at the fire opens its menu with the fuel button focused")
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	var line: String = FileAccess.get_file_as_string(root.path_join("src/game.js")).split("\n")[276]
+	check(line.contains("fuel.textContent=tr`Lisa 1 puit \u00b7 K\u00fctust: ${Math.ceil(station?.fuel||0)} s`"), "game.js:277 writes the fuel button")
 	return true

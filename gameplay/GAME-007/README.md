@@ -1,6 +1,6 @@
-# GAME-007: the title screen, loading a save, the pause menu, the options, the HUD and the input in browser 0.6 (four slices)
+# GAME-007: the title screen, loading a save, the pause menu, the options, the HUD, the input, localization and accessibility in browser 0.6 (five slices)
 
-The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in its own section, covers the HUD and its toasts. The fourth slice, in the last section, covers the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, and the pad and the keys in the chest menu and the whale game.
+The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in its own section, covers the HUD and its toasts. The fourth slice, in its own section, covers the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, and the pad and the keys in the chest menu and the whale game. The fifth slice, in the last section, covers localization and accessibility: the phrase table, `tr` and `localizedData`, the static copy, the accessibility attributes, the focus outline and reduced motion.
 
 Written by Fable (Claude production session). The hourly check took this slice at 01:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and nothing was DOING. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
 
@@ -647,3 +647,178 @@ Evidence and opinion: the findings are evidence from 0.6's code and the recorded
 ## Rollback (fourth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `c37697c`, and delete `input_rules.gd`, `fixtures/browser_input.mjs`, `fixtures/browser_input.json`, `fixtures/input_route.cjs`, `fixtures/input_route.json` and `evidence/g7_29` to `g7_32`.
+
+## Fifth slice: localization and accessibility
+
+Written by Fable (Claude production session). The hourly check took this slice at 05:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the fourth slice was in REVIEW. `AFTER_ART.md` item 7 names "accessibility, localization" among GAME-007's fixtures.
+
+The gap this slice closes: the second slice covered the language store and the picker (G7-17), and each slice compared its own texts (G7-26, G7-39). No package covered how `tr` turns a text into English, which texts it misses, or what the page gives a screen reader and shows a keyboard or pad user.
+
+This slice has two portable modules, a golden file from 0.6's own code, a route played in browser 0.6 by a synthetic pad, the keyboard and clicks, and headless tests that replay both. There is no demo scene: the route's 5 screenshots show the real screens.
+
+## What 0.6 has (fifth slice)
+
+- **The phrase table** (`src/i18n.js:1-522`): 584 Estonian phrases with their English text, counted in Node. Two `Object.assign` blocks add phrases after the main table. Three keys are written twice (`kasuta`, `Kasuta`, `Sisustus`).
+- **tr** (`i18n.js:530-537`). In Estonian it returns the text unchanged. In English it cuts the text at tags (`/(<[^>]*>)/g`), keeps every piece that starts with `<`, and replaces each phrase of the table in the other pieces:
+  - longer phrases first (the keys sorted by length, the table's order kept between keys of the same length);
+  - a phrase counts only when the characters before and after it are not letters (`\p{L}`);
+  - case-sensitive, left to right, and a replaced phrase is not read again.
+  The tagged template form joins its pieces and arguments first and then translates the whole text. A cache of up to 1,500 texts saves time and does not change results.
+- **localizedData** (`i18n.js:538-545`): every string field of a record gets a getter that runs `tr` at each read; other fields are the same objects as in the source. `game.js:5-6` uses it for the item names, tools, recipes, skills, crops, NPCs, forage, quest steps and the first pickaxe step.
+- **The static copy** (`game.js:17-22`): every text node of the body outside script, style and canvas, every `aria-label` and `title`, and the page title are kept as their Estonian source and run through `tr` at each language change. Then the page's `lang` is set to the game's language and the title's language buttons get `aria-pressed`. `index.html` itself says `lang="et"`.
+- **The accessibility attributes**:
+  - menu tabs (`game.js:59`): role `tab`, `aria-selected`, tabIndex 0 on the open tab and -1 on the others, drawn only for the six main menus, inside `nav` role `tablist`;
+  - tool slots (`:210`): `title` and `aria-label` are the tool's name, `aria-pressed` is the tool in hand;
+  - bag slots (`:69`): `aria-label` is the item's name and the stack's count, at most 20 (`model.js:3`);
+  - the bag's feedback line (`:65`): role `status`, `aria-live` polite; the recipe's state line (`:259`): role `status`; `#toast` and `#protectionStatus` (`index.html`): role `status`;
+  - recipes (`:278`): `aria-disabled` and `data-available` from the recipe's blocking reason; filters (`:275`) and language rows (`:289`): `aria-pressed`;
+  - skills (`:304`): `aria-label` is the skill's name; hearts (`:486`): the label of the third slice's `hearts_label`;
+  - icons: item icons are canvases or svgs with `aria-hidden` (`:231`), as are the title portrait (`index.html`), the NPC portraits (`:605`) and the dioramas (`:682`).
+- **The focus outline** (`src/style.css:2`, `:7`, `:61`): `button:focus-visible,.pad-focused{outline:3px solid #f7d678!important;outline-offset:3px}`, a later `.pad-focused` rule with `#f2d787` and offset 2 px, the pause grid's `#f6d58b`, the recipe's `#ffe6a1` with offset 0, and `canvas{outline:none}`.
+- **Reduced motion** (`style.css:16`): one rule, `.intro-art canvas{animation:none}`. `game.js` does not read the setting.
+
+## Trace table (fifth slice)
+
+| Part | 0.6 source | Module | Evidence |
+|---|---|---|---|
+| Phrase table and order | `i18n.js:1-522`, `:526` | `I18n.Table` (`keys`, `order`, `by_first`, `contained_pairs`) | 584 table cases, the order, 250 pairs where one key holds another |
+| tr | `i18n.js:530-537` | `tr_text`, `tr_parts`, `translate`, `split_tags`, `replace_phrases` | 76 designed cases (40 of them longest first); 384 texts of `game.js`; 337 strings of `model.js` |
+| localizedData | `i18n.js:538-545` | `localized` | 3 Node cases |
+| setLanguage | `i18n.js:529` | `Options.set_language_value` (second slice) | 6 Node cases |
+| Static copy and page language | `game.js:17-22`; `index.html` | `tr_text`, `A11y.page_lang` | 177 text nodes, every label and title, and the page title in 3 pairs of title steps |
+| Menu tabs | `game.js:59` | `A11y.tabs` | 48 shown tabs in 8 steps, none in 22 others |
+| Tool slots | `game.js:210` | `A11y.tool_slots` | 180 slots in 30 steps |
+| Bag slots and live regions | `game.js:65`, `:69`, `:259`; `model.js:3` | `bag_labels`, `STACK_SIZE`, `STATUS_IDS`, `STATUS_CLASSES`, `LIVE_POLITE` | the bag and bench steps in both languages; every role `status` in 30 steps |
+| Recipes and filters | `game.js:275`, `:278` | `recipe_attrs`, `filter_pressed` | 17 recipes and 3 filters in each language |
+| Skills, language buttons, hearts | `game.js:22`, `:304`, `:486` | skill names from the golden file, `language_pressed`, `Hud.hearts_label` | 13 skills in each language; the title steps; every started step |
+| Focus outline | `style.css:2`, `:7`, `:61` | `FOCUS_BUTTON`, `FOCUS_RECIPE`, `PAD_FOCUSED_UNFOCUSED`, `outline` | 12 focused and 8 hidden pad-focused elements; the canvas; 2 clicked buttons |
+| Reduced motion | `style.css:16` | `title_art_animation` | 30 steps, the setting on in 4 and off in 26 |
+| The fuel button | `game.js:277` | `tr_parts` | 4 fire steps |
+
+## Findings (fifth slice)
+
+"Browser" means browser 0.6 in headless Chromium 158; "Node" means 0.6's own code run in Node 22.
+
+1. The fire's fuel button stays half Estonian in English. `game.js:277` writes `tr` of "Lisa 1 puit · Kütust: N s". The table has "Lisa 1 puit · süüta tuli" but no "Lisa 1 puit", so English shows "Lisa 1 puit · Fuel: 29 s" (browser, screenshot `g7_37`; Node with 7 s).
+2. Of the 384 texts `game.js` passes to `tr` (357 literal and 27 tagged templates), 6 English results keep a source word of three letters or more that no English text of the table uses (Node):
+   - the fuel button (finding 1);
+   - the help page's two headings, "Liikumine" and "Seljakott" (`:310`, already G7-27);
+   - "Eesti", the language's own name, on the language list and in the pause grid (`:289`, `:290`);
+   - "min", which is also English (`:580`).
+   No English result has an Estonian letter (õ, ä, ö, ü, š, ž). Words of one or two letters are not looked at.
+3. Of the 337 strings `localizedData` translates, 109 stay exactly as written: 103 identifiers and the 6 NPC names. None has an Estonian letter in English (Node).
+4. 170 of the 337 are identifiers or icons (`id`, `branch`, `requires`, `gear`, `output`, `item`, `icon`). They go through `tr` too, because every string field gets a getter, and none changes today (Node).
+5. A phrase counts only between characters that are not letters in Unicode: "IDAS", "xIDA" and "ÕIDA" stay; "IDA1", "_IDA_", "-IDA-" and an emoji before it give "EAST". Matching is case-sensitive: "ida" stays (Node).
+6. A text that starts with `<` and has no `>` is kept whole: "<3 IDA" stays in English, while "a < IDA" gives "a < EAST" (Node). None of the 384 texts is such a text: 17 start with `<`, and all of them have tags.
+7. The template form translates after joining, so an argument that is a phrase is translated too: the pieces "", "" with the argument "IDA" give "EAST" (Node).
+8. The page's `lang` is "et" in `index.html`. After load it was "en" with nothing stored and "et" with "et" stored, and it followed each language click (browser).
+9. On the title, the English text of every one of 59 text nodes, every `aria-label` and `title`, and the page title is `tr` of the same node in Estonian, in 3 pairs of steps (177 nodes, browser). The one exception is the day label, which `updateHUD` writes in each language itself (third slice, 3 nodes). Names and key labels stay the same, for example "EN / ET", "Y" and "I / View".
+10. The play area canvas has the keyboard keys as its label. In English it is "WASD move, E interact, Space use tool, I backpack, B build, K skills." It names no pad button (browser).
+11. Tab on the title puts the keyboard focus on the play area canvas, which shows no outline, because of `canvas{outline:none}` (browser).
+12. Every focus outline shown was 3 px solid rgb(247, 214, 120) (`#f7d678`): offset 3 px, and 0 px on a recipe (12 focused elements, browser, screenshots `g7_34` and `g7_36`). The pause grid's own `#f6d58b` and the recipe's `#ffe6a1` never show, because the outline at `style.css:2` is `!important`.
+13. A title language button clicked with the mouse had the focus and showed no outline (browser). This is Chromium's focus-visible rule.
+14. After B or Escape closes a menu, the last pad-focused element keeps the class while hidden, so nothing shows (8 cases, browser). Its outline is then rgb(242, 215, 135), offset 2 px (0 px on a recipe).
+15. Menu tabs had role `tab`, `aria-selected` and tabIndex 0 or -1 in the bag, bench and skills steps (48 tabs). The pause and fire menus had no tabs. No element has role `tabpanel` (browser).
+16. A locked tool slot is a button with the class `locked` only: it is not disabled and has no `aria-disabled`, so its label and `aria-pressed` read like an owned tool's (browser: Pickaxe, Bow, Torch and Fishing rod).
+17. `aria-disabled` was the opposite of `data-available` on all 17 recipes in each language. With 2 herbs only plant fibre was open, and the owned stone axe was `aria-disabled`. The recipe's state line read "Ready to craft" with role `status` (browser).
+18. The bag slots read "Wood 9" and "Herb 2". The bag's feedback line is the only element with `aria-live`; the toast and the protection line have role `status` (browser).
+19. With Chromium's reduced-motion setting on, `matchMedia` read true and the title art's animation was `none`; with it off, `title-float` (browser). That is the only rule for the setting (source).
+20. In both fire runs the hearts read 4 / 5 with the protection label, which matches the third slice's `hearts_label`. Simm stood 16 px from the fire's centre; why a heart was lost was not traced.
+
+## Files (fifth slice)
+
+- `i18n_rules.gd`: the class `Table`, made from the table's pairs: `tr_text`, `tr_parts`, `translate`, `split_tags`, `replace_phrases`, `localized`, `judge` (the golden file's look at a result) and `contained_pairs`. The letter test is Godot's RegEx `\p{L}`, cached per character. The table is data: the pairs are in the golden file.
+- `a11y_rules.gd`: the attribute rules (`page_lang`, `tabs`, `tool_slots`, `bag_labels`, `recipe_attrs`, `filter_pressed`, `language_pressed`), the live regions, the focus outlines as Chromium computes them, and `title_art_animation`.
+- `fixtures/browser_i18n.mjs` and `fixtures/browser_i18n.json`: the golden file. Node 22, no packages, no network. `src/i18n.js` and `src/model.js` are imported; the table is read from `i18n.js`'s own text; `localStorage` is a stand-in that records writes. It holds the table and its order, the 3 repeated keys, 584 table cases, 250 containing pairs, 76 designed `tr` cases with the look at each English result, 384 texts of `game.js` (each `${}` filled with "7"), the 12 `tr` calls with other arguments (listed by line, not run), 337 data strings, 3 `localizedData` cases, the cache flags and 6 `setLanguage` cases. Two runs gave the same bytes (295,598 bytes, sha256 `f28da6cd…cbdd`).
+- `fixtures/a11y_route.cjs` and `fixtures/a11y_route.json`: the route in browser 0.6, in headless Chromium 158 (158.0.8127.36) on Linux, with one synthetic standard pad and Playwright's keyboard and clicks. Serving is as in the fourth slice: one read-only line appended to the served copy of `src/game.js`. Each step reads the page: `lang`, the title, every element with a role, an `aria-*` attribute, a tabindex or a title, the focused and pad-focused elements with their computed outline, `matchMedia` and the title art's animation, and on the title every text node. 5 runs, no page errors:
+  - `title_reduced_en`: nothing stored, reduced motion on; 4 steps (the title, Tab, a click on Eesti, a click on English);
+  - `bench_et`, `bench_en`: the `save_pad_a` save at the camp bench (1027, 952) with 2 herbs added; 10 steps each (the title, A, A at the bench, d-pad down, B, View, RB four times, B, Menu, Escape);
+  - `fire_en`, `fire_et`: the same save with a fire at tile (37, 30) with 30 s of fuel and Simm at (1200, 992); 3 steps each.
+  The route was recorded twice after its last change. The two differ only in the clock text (4:59 or 5:00) and the fuel (29 or 30 s); both pass the replay, and the second is committed (834,805 bytes, sha256 `776d998e…af27`).
+- `evidence/`: five 1280×720 screenshots from the route.
+  - `g7_33_title_english_reduced_motion.png`: the title in English with reduced motion on.
+  - `g7_34_bench_estonian_focus.png`: the bench in Estonian with plant fibre focused.
+  - `g7_35_skills_english.png`: the skill tree in English.
+  - `g7_36_pause_menu_focus_english.png`: the pause menu in English with "Continue adventure" focused.
+  - `g7_37_fire_menu_english.png`: the fire menu in English with the fuel button focused.
+
+## Tests (fifth slice)
+
+14 tests in `tests/run_tests.gd`; with the first four slices the file has 81 tests and 14,869 checks, all passing, on both route recordings.
+
+- `test_i18n_golden_present`, `test_i18n_sources_unchanged`: the counts, Node 22, the four 0.6 files at the recorded sha256 (the same as the fourth slice's), `i18n.js:526`, `:535` and `:536` as quoted above, and each repeated key written twice.
+- `test_table_and_order_match_browser`: the 584 keys, their order, the 250 containing pairs, and each phrase alone in both languages.
+- `test_tr_cases_match_browser`: the 76 designed cases in both languages, and the golden file's look at each English result (findings 5 to 7).
+- `test_game_texts_match_browser`, `test_data_texts_match_browser`: the 384 texts and the 337 strings in both languages, and the golden file's look at each (findings 2 to 4).
+- `test_localized_data_matches_browser`, `test_i18n_language_and_cache`: the 3 `localizedData` cases, the 6 `setLanguage` cases and the cache flags.
+- `test_i18n_findings`: findings 1, 2, 3, 5 and 6, and the 12 lines with other `tr` calls.
+- `test_a11y_route_present`: Chromium 158, the files the route read, 5 runs, 30 steps, no page errors.
+- `test_a11y_static_copy`: findings 8 to 10 on the 3 pairs of title steps.
+- `test_a11y_menus`: the tabs, tool slots, language buttons, hearts and live regions in each of the 30 steps, the 120 shown locked tool slots, none disabled and none with `aria-disabled`, and the recipes, filters, bag slots and skills in both bench runs (findings 15 to 18, 20).
+- `test_a11y_focus_and_motion`: the outline of every focused and pad-focused element, the canvas, the clicked buttons, reduced motion in every step, and the rules in `style.css` (findings 11 to 14, 19).
+- `test_a11y_fuel_text`: the fuel button in the 4 fire steps through `tr_parts` (finding 1).
+
+Mutation check: 39 changes, 21 to `i18n_rules.gd` and 18 to `a11y_rules.gd`, each in its own copy of the package, with the full test file run on each. 39 of 39 were caught, each with 1 to 659 failed checks. The first run of the check caught 38 of 39: "the look counts two-letter words" was missed, because no recorded text keeps a source word of one or two letters. The golden file's look at each English result was added to the 76 designed cases, where "an array with arguments" gives "You have 3 ja EAST", and the check was run again from the start; the change was then caught with 1 failed check. The changes:
+
+- The order: keys in the table's order, shortest first, or the same length in reverse.
+- The letter test: none before or after a phrase; a digit counting as a letter; only ASCII letters counting.
+- Tags: tags translated; a piece that starts with `<` and has no `>` translated; a `<` with no `>` after it cut as a tag.
+- The languages and arguments: Estonian translated; the template form not translated; arguments left out; a null argument giving nothing; a null value giving "null"; false giving nothing; the scan reading a replaced phrase again.
+- `localizedData`: nested records translated; other fields copied.
+- The golden file's look: two-letter words counted; the English words ignored.
+- The attributes: tabs for any open menu; every tab focusable; tab names not translated; locked tools or the tool in hand not marked; every tool slot pressed; stacks of 25; a slot for an empty item; `aria-disabled` the wrong way; every filter pressed; the language buttons swapped.
+- The outline and motion: a focused recipe at 3 px; the pause menu's colour shown; a hidden pad focus keeping the focus outline; reduced motion ignored; the page language staying Estonian; the bag's feedback not live; the recipe's state line not a status.
+
+## Run (fifth slice)
+
+From the repository root, the golden file with Node 22:
+
+```bash
+node gameplay/GAME-007/fixtures/browser_i18n.mjs
+```
+
+Then the route, with Playwright and its Chromium:
+
+```bash
+node gameplay/GAME-007/fixtures/a11y_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (fifth slice)
+
+Looked at directly: `src/game.js`, `src/model.js`, `src/i18n.js` and `src/index.html` at the hashes in the golden file, and `src/style.css` at the hash in the route; browser 0.6 in headless Chromium 158 on Linux in 5 runs, recorded twice after the last change to the route; the 5 screenshots.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run.
+- No screen reader was run. The attributes are what the page sets, not what a screen reader says.
+- Colour contrast and text size were not measured.
+- The journal, build, map, NPC, chest, whale and help menus and the language list were not read in this route; the language list's `aria-pressed` is in the source only.
+- The 12 `tr` calls with other arguments (`game.js:22`, `:23`, `:59`, `:123`, `:228`, `:262`, `:480`, `:605`, `:809`, `:826`, `:828`) are listed, not run in Node. Their texts come from the table or the data.
+- Which letters count as `\p{L}` depends on the Unicode version of V8 and of Godot's PCRE2; every recorded case agrees.
+- Other window sizes than 1280 × 720, and browser zoom.
+
+Evidence and opinion: the findings are evidence from 0.6's code and the recorded runs. "Possible changes" below is opinion.
+
+## Not in this package (fifth slice)
+
+- The language store, the picker and `changeLanguage`: second slice (G7-17).
+- The HUD's texts, including the day label and the hearts: third slice.
+- Each menu's own texts and actions: their packages.
+
+## Possible changes (fifth slice; not 0.6, not built)
+
+- Add "Lisa 1 puit" to the table, or write the fuel button from two texts (finding 1).
+- Mark a locked tool slot as disabled for a screen reader, or name the lock in its label (finding 16).
+- Show an outline on the play area canvas when it has the keyboard focus (finding 11).
+- In the port, translate only the fields that are shown, so a future phrase equal to an identifier cannot change it (finding 4).
+
+## Limitations and questions for Codex (fifth slice)
+
+- Does the PC port use Godot's own translation system or 0.6's phrase scan? Findings 5 to 7 only matter for the second. Fable has not seen the PC's text code.
+- Should the port's focus outline keep 0.6's one shown colour, or use the per-menu colours `style.css` writes but never shows (finding 12)?
+
+## Rollback (fifth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `7fede71`, and delete `i18n_rules.gd`, `a11y_rules.gd`, `fixtures/browser_i18n.mjs`, `fixtures/browser_i18n.json`, `fixtures/a11y_route.cjs`, `fixtures/a11y_route.json` and `evidence/g7_33` to `g7_37`.
