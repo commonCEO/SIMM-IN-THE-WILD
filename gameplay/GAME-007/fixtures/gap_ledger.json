@@ -1,0 +1,1857 @@
+{
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md.",
+ "kinds": {
+  "rows": "covered by the named rows, each of which passes",
+  "here": "closed in this slice by the named test in GAME-007",
+  "pc": "needs the PC build or Codex's port",
+  "art": "drawing, layout or look, not a rule",
+  "family": "a decision for the family",
+  "design": "design work or new content, not a 0.6 rule",
+  "measure": "a measurement kept for reference, not a rule",
+  "limit": "a limit of the evidence the row already names",
+  "open": "nothing covers it yet; the note says who or what could"
+ },
+ "method_notes": [
+  "0.6 behaviour reproduced",
+  "synthetic events",
+  "demo",
+  "direct module test",
+  "opt-in",
+  "opt-in default",
+  "proposal, opt-in"
+ ],
+ "counts": {
+  "rows_in_coverage": 526,
+  "by_status": {
+   "pass": 291,
+   "method": 98,
+   "proposal": 72,
+   "qualified": 65
+  },
+  "parts_by_kind": {
+   "rows": 128,
+   "here": 1,
+   "pc": 10,
+   "art": 14,
+   "family": 4,
+   "design": 6,
+   "measure": 1,
+   "limit": 22,
+   "open": 25
+  }
+ },
+ "rows": [
+  {
+   "id": "G3-10",
+   "status": "pass (mock dry run only)",
+   "parts": [
+    {
+     "part": "a stop inside a real save write",
+     "kind": "pc",
+     "note": "the stop is a mock dry run; an interrupted write to disk needs the PC save code"
+    }
+   ]
+  },
+  {
+   "id": "G3-20",
+   "status": "recorded, not tested",
+   "parts": [
+    {
+     "part": "the return landmark dependency for DESIGN-014",
+     "kind": "design",
+     "note": "a design input recorded for DESIGN-014, not a 0.6 rule"
+    }
+   ]
+  },
+  {
+   "id": "G3-21",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "mine return landmarks, built",
+     "kind": "design",
+     "note": "DESIGN-014 offers two landmark treatments and an A/B test; Codex and the family choose before anything is built"
+    }
+   ]
+  },
+  {
+   "id": "G3-22",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "0.6's routes into the regions",
+     "kind": "rows",
+     "rows": [
+      "G6-98",
+      "G6-99"
+     ]
+    },
+    {
+     "part": "new biome routes",
+     "kind": "design",
+     "note": "DESIGN-004 navigation research; no 0.6 rule to port"
+    }
+   ]
+  },
+  {
+   "id": "G3-23",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "the cave hall's walls, exit and chests in 0.6",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-63",
+      "G6-103",
+      "G6-104",
+      "G6-105"
+     ]
+    },
+    {
+     "part": "what \"dungeon gaps\" means",
+     "kind": "open",
+     "note": "not defined in AFTER_ART.md or a brief; Codex to define"
+    }
+   ]
+  },
+  {
+   "id": "G4-12",
+   "status": "pass; exactly 0.18 differs in float32, see the README",
+   "parts": [
+    {
+     "part": "an axis at exactly 0.18 in float32",
+     "kind": "limit",
+     "note": "the README explains the float32 difference; the rule itself passes"
+    }
+   ]
+  },
+  {
+   "id": "G4-17",
+   "status": "left to the PC by the brief",
+   "parts": [
+    {
+     "part": "world scale, collision shapes and the height of one level",
+     "kind": "pc",
+     "note": "left to the PC by the brief at cea9dfa"
+    }
+   ]
+  },
+  {
+   "id": "G4-18",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "walls and furniture blocking inside a room",
+     "kind": "rows",
+     "rows": [
+      "G6-60",
+      "G6-108"
+     ]
+    },
+    {
+     "part": "no heights inside a room",
+     "kind": "rows",
+     "rows": [
+      "G6-97"
+     ]
+    },
+    {
+     "part": "entering, floors and the room identity",
+     "kind": "rows",
+     "rows": [
+      "G5C-19",
+      "G5C-20",
+      "G5C-21"
+     ]
+    },
+    {
+     "part": "room items' and the way out's ranges",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5B-01"
+     ]
+    },
+    {
+     "part": "the choice among several targets (shared chooseTarget)",
+     "kind": "rows",
+     "rows": [
+      "G4B-01",
+      "G4B-04",
+      "G4B-06"
+     ]
+    },
+    {
+     "part": "a drop inside a room as a target (under 40 px)",
+     "kind": "open",
+     "note": "no package replays a drop in a room; a GAME-005C revision or a later GAME-007 slice"
+    }
+   ]
+  },
+  {
+   "id": "G4-19",
+   "status": "pass in GAME-004B (outside, caves and the boat; rooms stay G4-18)",
+   "parts": [
+    {
+     "part": "outside, caves and the boat",
+     "kind": "rows",
+     "rows": [
+      "G4B-01..G4B-12"
+     ]
+    },
+    {
+     "part": "rooms",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5B-01"
+     ]
+    },
+    {
+     "part": "a drop inside a room",
+     "kind": "open",
+     "note": "as G4-18"
+    }
+   ]
+  },
+  {
+   "id": "G4-20",
+   "status": "prompts and what A / E and X do: pass in GAME-004B; fishing itself: see GAME-006 third slice (G6-74 to G6-78); the bow and building themselves stay open here",
+   "parts": [
+    {
+     "part": "the prompts and what A, E and X do",
+     "kind": "rows",
+     "rows": [
+      "G4B-11",
+      "G4B-13"
+     ]
+    },
+    {
+     "part": "fishing",
+     "kind": "rows",
+     "rows": [
+      "G6-74..G6-79"
+     ]
+    },
+    {
+     "part": "the bow charge",
+     "kind": "rows",
+     "rows": [
+      "G4D-01",
+      "G4D-02",
+      "G4D-05",
+      "G4D-14"
+     ]
+    },
+    {
+     "part": "build mode",
+     "kind": "rows",
+     "rows": [
+      "G5C-22..G5C-30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4-21",
+   "status": "factor only",
+   "parts": [
+    {
+     "part": "the speed potion in play: walking 1.5 times as fast for its seconds",
+     "kind": "open",
+     "note": "only the factor is tested; the HUD line is G7-32; a later slice with the potion route"
+    },
+    {
+     "part": "the potion's HUD line",
+     "kind": "rows",
+     "rows": [
+      "G7-32"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4-22",
+   "status": "pass in GAME-004C (the skill tab and the skill numbers; other tabs, the HUD and the save file stay open)",
+   "parts": [
+    {
+     "part": "the skill tab and the skill numbers",
+     "kind": "rows",
+     "rows": [
+      "G4C-01..G4C-19"
+     ]
+    },
+    {
+     "part": "the other menu tabs",
+     "kind": "rows",
+     "rows": [
+      "G7-20",
+      "G7-23",
+      "G7-61"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "the save file",
+     "kind": "rows",
+     "rows": [
+      "G7-01",
+      "G7-02",
+      "G7-13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4-23",
+   "status": "pass in GAME-004D (wolf, cave bats, bear, troll, skeleton and zombies on a stand-in arena; terrain, resources and menus stay open)",
+   "parts": [
+    {
+     "part": "enemies, weapons, damage and defeat on a stand-in arena",
+     "kind": "rows",
+     "rows": [
+      "G4D-01..G4D-16"
+     ]
+    },
+    {
+     "part": "real terrain",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-94",
+      "G6-97"
+     ]
+    },
+    {
+     "part": "resources",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "menus",
+     "kind": "rows",
+     "rows": [
+      "G7-20",
+      "G7-23",
+      "G5B-20..G5B-23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4-24",
+   "status": "covered in GAME-004E",
+   "parts": [
+    {
+     "part": "Nups: meteor, greeting, commands, following, nest work and saves",
+     "kind": "rows",
+     "rows": [
+      "G4E-01..G4E-26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4B-16",
+   "status": "not covered; see G4-18",
+   "parts": [
+    {
+     "part": "room items' and the way out's ranges",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5B-01"
+     ]
+    },
+    {
+     "part": "the choice among several targets",
+     "kind": "rows",
+     "rows": [
+      "G4B-01",
+      "G4B-04",
+      "G4B-06"
+     ]
+    },
+    {
+     "part": "a drop inside a room",
+     "kind": "open",
+     "note": "as G4-18"
+    }
+   ]
+  },
+  {
+   "id": "G4B-17",
+   "status": "covered in GAME-004D, rows G4D-01 and G4D-05",
+   "parts": [
+    {
+     "part": "Space holds the bow charge and shoots on release",
+     "kind": "rows",
+     "rows": [
+      "G4D-01",
+      "G4D-05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4C-08",
+   "status": "pass (in memory, no save file)",
+   "parts": [
+    {
+     "part": "a real save file",
+     "kind": "rows",
+     "rows": [
+      "G7-01",
+      "G7-02",
+      "G7-13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4C-12",
+   "status": "pass (synthetic pad in Chromium, synthetic events in Godot)",
+   "parts": [
+    {
+     "part": "a physical pad",
+     "kind": "pc",
+     "note": "a synthetic pad in Chromium and synthetic events in Godot; a physical controller on the PC is Codex's or the family's"
+    }
+   ]
+  },
+  {
+   "id": "G4C-20",
+   "status": "covered in GAME-004D, rows G4D-01 to G4D-22",
+   "parts": [
+    {
+     "part": "enemy AI, arrows in flight and the Space hold",
+     "kind": "rows",
+     "rows": [
+      "G4D-01..G4D-16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4C-21",
+   "status": "befriending, following and commands covered in GAME-004E; speech not covered",
+   "parts": [
+    {
+     "part": "befriending, following and commands",
+     "kind": "rows",
+     "rows": [
+      "G4E-01..G4E-15"
+     ]
+    },
+    {
+     "part": "Nups's speech",
+     "kind": "design",
+     "note": "0.6 has no speech code for Nups; new content for the family and Codex"
+    }
+   ]
+  },
+  {
+   "id": "G4C-22",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "the other menu tabs",
+     "kind": "rows",
+     "rows": [
+      "G7-20",
+      "G7-23",
+      "G7-61"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "sounds",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the save file",
+     "kind": "rows",
+     "rows": [
+      "G7-01",
+      "G7-02",
+      "G7-13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4D-21",
+   "status": "pass; the later shot is traced from code only",
+   "parts": [
+    {
+     "part": "the shot after the pad comes back",
+     "kind": "limit",
+     "note": "traced from code only"
+    }
+   ]
+  },
+  {
+   "id": "G4D-23",
+   "status": "volcano lava outdoors covered in GAME-005 (G5-08, G5-09); fishing covered in GAME-006 third slice (G6-74 to G6-78); the rest not covered in this package",
+   "parts": [
+    {
+     "part": "real terrain, cliffs and heights",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-94",
+      "G6-95",
+      "G6-97"
+     ]
+    },
+    {
+     "part": "the cave map",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-63"
+     ]
+    },
+    {
+     "part": "volcano lava outdoors",
+     "kind": "rows",
+     "rows": [
+      "G5-08",
+      "G5-09"
+     ]
+    },
+    {
+     "part": "resources",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "menus",
+     "kind": "rows",
+     "rows": [
+      "G7-20",
+      "G7-23"
+     ]
+    },
+    {
+     "part": "build mode",
+     "kind": "rows",
+     "rows": [
+      "G5C-22..G5C-30"
+     ]
+    },
+    {
+     "part": "fishing",
+     "kind": "rows",
+     "rows": [
+      "G6-74..G6-79"
+     ]
+    },
+    {
+     "part": "the tab hiding",
+     "kind": "rows",
+     "rows": [
+      "G7-45"
+     ]
+    },
+    {
+     "part": "sound",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4D-24",
+   "status": "covered in GAME-004E",
+   "parts": [
+    {
+     "part": "Nups beyond following and slowing",
+     "kind": "rows",
+     "rows": [
+      "G4E-01..G4E-26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4E-27",
+   "status": "resting at camp covered in GAME-005 (G5-13); the rest not covered in this package",
+   "parts": [
+    {
+     "part": "Simm's movement",
+     "kind": "rows",
+     "rows": [
+      "G4-01..G4-11",
+      "G4-13",
+      "G4-14"
+     ]
+    },
+    {
+     "part": "real terrain and heights",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-94",
+      "G6-97"
+     ]
+    },
+    {
+     "part": "room targets",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5B-01"
+     ]
+    },
+    {
+     "part": "the cave chests",
+     "kind": "rows",
+     "rows": [
+      "G6-103",
+      "G6-104",
+      "G6-105"
+     ]
+    },
+    {
+     "part": "the rainbow",
+     "kind": "rows",
+     "rows": [
+      "G6-44..G6-47"
+     ]
+    },
+    {
+     "part": "the prefab home",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5C-19",
+      "G6-106"
+     ]
+    },
+    {
+     "part": "resting at camp",
+     "kind": "rows",
+     "rows": [
+      "G5-13"
+     ]
+    },
+    {
+     "part": "real resources",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "menu content",
+     "kind": "rows",
+     "rows": [
+      "G7-20",
+      "G5B-08",
+      "G5C-03",
+      "G4C-09",
+      "G6-89"
+     ]
+    },
+    {
+     "part": "Nups's speech",
+     "kind": "design",
+     "note": "as G4C-21"
+    },
+    {
+     "part": "sound",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "Nups's art",
+     "kind": "art",
+     "note": "art track"
+    }
+   ]
+  },
+  {
+   "id": "G5-37",
+   "status": "not tested here (Fable has not run the PC)",
+   "parts": [
+    {
+     "part": "the PC differences Codex reported",
+     "kind": "pc",
+     "note": "Fable has not run the PC; Codex owns the PC results"
+    }
+   ]
+  },
+  {
+   "id": "G5-38",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "the target choice for E and pad A",
+     "kind": "rows",
+     "rows": [
+      "G4B-01..G4B-15"
+     ]
+    },
+    {
+     "part": "crafting and cooking",
+     "kind": "rows",
+     "rows": [
+      "G5B-08..G5B-13",
+      "G5C-06..G5C-11"
+     ]
+    },
+    {
+     "part": "water from the lake",
+     "kind": "rows",
+     "rows": [
+      "G5C-12",
+      "G5-06"
+     ]
+    },
+    {
+     "part": "a well",
+     "kind": "design",
+     "note": "0.6 has no well: neither \"well\" nor \"kaev\" is in src/game.js or src/model.js"
+    },
+    {
+     "part": "farming",
+     "kind": "rows",
+     "rows": [
+      "G5B-03..G5B-07"
+     ]
+    },
+    {
+     "part": "resources",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "regrowth of resources",
+     "kind": "open",
+     "note": "regrowResources (model.js:152) is not replayed by any package; only the beacon sets a regrowth time (G6-87); a later slice"
+    },
+    {
+     "part": "paying for the house order",
+     "kind": "rows",
+     "rows": [
+      "G5C-15",
+      "G5C-16"
+     ]
+    },
+    {
+     "part": "furniture",
+     "kind": "rows",
+     "rows": [
+      "G5C-19",
+      "G5C-27",
+      "G5C-28",
+      "G6-108"
+     ]
+    },
+    {
+     "part": "upgrades",
+     "kind": "rows",
+     "rows": [
+      "G5C-10",
+      "G5C-13"
+     ]
+    },
+    {
+     "part": "potions",
+     "kind": "rows",
+     "rows": [
+      "G7-32"
+     ]
+    },
+    {
+     "part": "potions in play",
+     "kind": "open",
+     "note": "as G4-21"
+    },
+    {
+     "part": "sleep",
+     "kind": "rows",
+     "rows": [
+      "G5-13",
+      "G5B-17"
+     ]
+    },
+    {
+     "part": "the boat",
+     "kind": "rows",
+     "rows": [
+      "G6-56..G6-65"
+     ]
+    },
+    {
+     "part": "sound",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "the overlay's look",
+     "kind": "art",
+     "note": "art and UI"
+    }
+   ]
+  },
+  {
+   "id": "G5B-28",
+   "status": "not covered in this package",
+   "parts": [
+    {
+     "part": "workbench crafting",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5C-06..G5C-11"
+     ]
+    },
+    {
+     "part": "the house",
+     "kind": "rows",
+     "rows": [
+      "G5C-13..G5C-21"
+     ]
+    },
+    {
+     "part": "furniture",
+     "kind": "rows",
+     "rows": [
+      "G5C-19",
+      "G5C-27",
+      "G5C-28",
+      "G6-108"
+     ]
+    },
+    {
+     "part": "upgrades",
+     "kind": "rows",
+     "rows": [
+      "G5C-10",
+      "G5C-13"
+     ]
+    },
+    {
+     "part": "building placement",
+     "kind": "rows",
+     "rows": [
+      "G5C-22..G5C-30"
+     ]
+    },
+    {
+     "part": "the chest as a target",
+     "kind": "rows",
+     "rows": [
+      "G6-105"
+     ]
+    },
+    {
+     "part": "the chest menu's stack moves",
+     "kind": "open",
+     "note": "no row covers moving stacks in and out of a chest; a later slice"
+    },
+    {
+     "part": "resources",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "regrowth",
+     "kind": "open",
+     "note": "as G5-38"
+    },
+    {
+     "part": "water sources",
+     "kind": "rows",
+     "rows": [
+      "G5C-12",
+      "G5-07"
+     ]
+    },
+    {
+     "part": "eating",
+     "kind": "rows",
+     "rows": [
+      "G5-05",
+      "G5-06"
+     ]
+    },
+    {
+     "part": "the charm gear's heart",
+     "kind": "rows",
+     "rows": [
+      "G5C-10",
+      "G7-30",
+      "G4C-06"
+     ]
+    },
+    {
+     "part": "the pointer",
+     "kind": "rows",
+     "rows": [
+      "G7-46..G7-49"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "sound",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the menus' real layout",
+     "kind": "art",
+     "note": "UI layout and art"
+    }
+   ]
+  },
+  {
+   "id": "G5C-41",
+   "status": "pass (source check in GAME-007)",
+   "parts": [
+    {
+     "part": "the four unreachable branches of openModal",
+     "kind": "here",
+     "test": "test_gap_menu_branches_unreachable"
+    }
+   ]
+  },
+  {
+   "id": "G5C-44",
+   "status": "not covered in this item",
+   "parts": [
+    {
+     "part": "player-built houses",
+     "kind": "rows",
+     "rows": [
+      "G5C-33"
+     ]
+    },
+    {
+     "part": "the chest menu",
+     "kind": "rows",
+     "rows": [
+      "G6-105",
+      "G7-51"
+     ]
+    },
+    {
+     "part": "the chest menu's stack moves",
+     "kind": "open",
+     "note": "as G5B-28"
+    },
+    {
+     "part": "the garden menu",
+     "kind": "rows",
+     "rows": [
+      "G5B-03..G5B-07"
+     ]
+    },
+    {
+     "part": "talking to Bronkings",
+     "kind": "rows",
+     "rows": [
+      "G5C-02",
+      "G2-19",
+      "G6-06",
+      "G6-07"
+     ]
+    },
+    {
+     "part": "gathering",
+     "kind": "rows",
+     "rows": [
+      "G4C-15",
+      "G4B-08"
+     ]
+    },
+    {
+     "part": "regrowth timing",
+     "kind": "open",
+     "note": "as G5-38"
+    },
+    {
+     "part": "zombies",
+     "kind": "rows",
+     "rows": [
+      "G5-02",
+      "G4D-08",
+      "G4D-12",
+      "G4D-13"
+     ]
+    },
+    {
+     "part": "eating",
+     "kind": "rows",
+     "rows": [
+      "G5-05"
+     ]
+    },
+    {
+     "part": "the pointer",
+     "kind": "rows",
+     "rows": [
+      "G7-46..G7-49"
+     ]
+    },
+    {
+     "part": "the camera turn",
+     "kind": "rows",
+     "rows": [
+      "G7-50",
+      "G4-13"
+     ]
+    },
+    {
+     "part": "height",
+     "kind": "rows",
+     "rows": [
+      "G6-94",
+      "G6-95",
+      "G6-97"
+     ]
+    },
+    {
+     "part": "the HUD",
+     "kind": "rows",
+     "rows": [
+      "G7-30..G7-39"
+     ]
+    },
+    {
+     "part": "sound",
+     "kind": "rows",
+     "rows": [
+      "G7-25"
+     ]
+    },
+    {
+     "part": "the menus' real layout",
+     "kind": "art",
+     "note": "UI layout and art"
+    }
+   ]
+  },
+  {
+   "id": "G6-37",
+   "status": "not covered in this slice; later: the boat and the caves G6-56 to G6-73, fishing and the cave discovery G6-74 to G6-83, NPC stories and the endgame G6-84 to G6-93, heights, jumps and the area name G6-94 to G6-102, the cave chests, the home door, the crop label, room furniture and finished-house tiles G6-103 to G6-112; the journal screen, the bucket and the two bosses are still open",
+   "parts": [
+    {
+     "part": "water travel",
+     "kind": "rows",
+     "rows": [
+      "G6-56..G6-65"
+     ]
+    },
+    {
+     "part": "the caves and the volcano",
+     "kind": "rows",
+     "rows": [
+      "G6-59",
+      "G6-63",
+      "G5-08"
+     ]
+    },
+    {
+     "part": "the jungle",
+     "kind": "rows",
+     "rows": [
+      "G6-98",
+      "G6-99"
+     ]
+    },
+    {
+     "part": "NPC stories and the endgame",
+     "kind": "rows",
+     "rows": [
+      "G6-84..G6-90"
+     ]
+    },
+    {
+     "part": "other events",
+     "kind": "rows",
+     "rows": [
+      "G6-74..G6-79",
+      "G6-44..G6-47",
+      "G4E-01"
+     ]
+    },
+    {
+     "part": "heights and cliffs",
+     "kind": "rows",
+     "rows": [
+      "G6-94..G6-99"
+     ]
+    },
+    {
+     "part": "the real target choice",
+     "kind": "rows",
+     "rows": [
+      "G6-64",
+      "G4B-01..G4B-15"
+     ]
+    },
+    {
+     "part": "the journal screen",
+     "kind": "rows",
+     "rows": [
+      "G6-89",
+      "G2-01..G2-08"
+     ]
+    },
+    {
+     "part": "the bucket",
+     "kind": "family",
+     "note": "a family addition with no 0.6 code"
+    },
+    {
+     "part": "Kristallkuningas and the tree boss",
+     "kind": "family",
+     "note": "family additions; see G6-43 and the opt-in stand-in G6-35"
+    }
+   ]
+  },
+  {
+   "id": "G6-40",
+   "status": "proposal; first half built opt-in",
+   "parts": [
+    {
+     "part": "the second half: keep the release button until the bag has room",
+     "kind": "family",
+     "note": "a proposal for Codex and the family"
+    }
+   ]
+  },
+  {
+   "id": "G6-43",
+   "status": "open",
+   "parts": [
+    {
+     "part": "boss health, attacks, warnings, rewards and the reset on defeat",
+     "kind": "family",
+     "note": "an open question for the family"
+    }
+   ]
+  },
+  {
+   "id": "G6-50",
+   "status": "pass for distance and lifetime; drawing not tested",
+   "parts": [
+    {
+     "part": "the rainbow as drawn",
+     "kind": "art",
+     "note": "the drawing is read from source only"
+    }
+   ]
+  },
+  {
+   "id": "G6-54",
+   "status": "documented, not tested",
+   "parts": [
+    {
+     "part": "the rainbow check's order inside one world second",
+     "kind": "pc",
+     "note": "a documented difference; the PC port decides the order"
+    }
+   ]
+  },
+  {
+   "id": "G6-61",
+   "status": "pass (the stop within 1.5 px of the recorded x 5152)",
+   "parts": [
+    {
+     "part": "the stop at the water edge",
+     "kind": "limit",
+     "note": "within 1.5 px of the recorded x"
+    }
+   ]
+  },
+  {
+   "id": "G6-63",
+   "status": "pass; the volcano is read from source, not recorded in the browser",
+   "parts": [
+    {
+     "part": "the volcano cave in the browser",
+     "kind": "limit",
+     "note": "read from source and replayed in the module, not recorded in the browser"
+    }
+   ]
+  },
+  {
+   "id": "G6-66",
+   "status": "pass; which tile wins a tie is not tested",
+   "parts": [
+    {
+     "part": "which tile wins a tie",
+     "kind": "open",
+     "note": "no recorded load had two tiles at the same distance; a GAME-006 revision"
+    }
+   ]
+  },
+  {
+   "id": "G6-71",
+   "status": "recorded, not tested",
+   "parts": [
+    {
+     "part": "path lengths",
+     "kind": "measure",
+     "note": "a measurement, not a rule; kept for DESIGN-004"
+    }
+   ]
+  },
+  {
+   "id": "G6-74",
+   "status": "pass (within 1e-9 px; 3,002 of 3,473 equal to the last bit)",
+   "parts": [
+    {
+     "part": "the shore points to the last bit",
+     "kind": "limit",
+     "note": "within 1e-9 px; 3,002 of 3,473 equal to the last bit"
+    }
+   ]
+  },
+  {
+   "id": "G6-77",
+   "status": "pass; A on a chest with X in one read not exercised (chests are another module here)",
+   "parts": [
+    {
+     "part": "A on a chest with X in one pad read",
+     "kind": "open",
+     "note": "chests are another module in GAME-006; a GAME-006 revision"
+    }
+   ]
+  },
+  {
+   "id": "G6-80",
+   "status": "documented, not tested",
+   "parts": [
+    {
+     "part": "the fishing check's order",
+     "kind": "pc",
+     "note": "a documented difference; the PC port decides the order"
+    }
+   ]
+  },
+  {
+   "id": "G6-91",
+   "status": "pass for the first three (0.6 behaviour reproduced); the layout is UI and not modelled",
+   "parts": [
+    {
+     "part": "the dialog layout at 1280 x 720",
+     "kind": "art",
+     "note": "UI layout"
+    }
+   ]
+  },
+  {
+   "id": "G6-93",
+   "status": "gap: UI and art (GAME-007), the build menu (GAME-005C)",
+   "parts": [
+    {
+     "part": "the portraits, sprites, map markers and the beacon",
+     "kind": "art",
+     "note": "art track"
+    },
+    {
+     "part": "the build menu and its cursor",
+     "kind": "rows",
+     "rows": [
+      "G5C-22..G5C-25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6-102",
+   "status": "gap: lava is GAME-005's; the drawing is art",
+   "parts": [
+    {
+     "part": "lava and heat near the crater",
+     "kind": "rows",
+     "rows": [
+      "G5-08",
+      "G5-09"
+     ]
+    },
+    {
+     "part": "the cliff faces, heights and ledge hint as drawn",
+     "kind": "art",
+     "note": "drawing"
+    },
+    {
+     "part": "creatures in the route's replay",
+     "kind": "rows",
+     "rows": [
+      "G4D-07..G4D-09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6-105",
+   "status": "pass; the menu is GAME-005C's",
+   "parts": [
+    {
+     "part": "the chest menu",
+     "kind": "rows",
+     "rows": [
+      "G7-51"
+     ]
+    },
+    {
+     "part": "the chest menu's stack moves",
+     "kind": "open",
+     "note": "as G5B-28"
+    }
+   ]
+  },
+  {
+   "id": "G6-106",
+   "status": "pass; entering the home is GAME-005C's",
+   "parts": [
+    {
+     "part": "entering the home",
+     "kind": "rows",
+     "rows": [
+      "G5C-19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6-107",
+   "status": "pass; the garden menu is GAME-005B's",
+   "parts": [
+    {
+     "part": "the garden menu",
+     "kind": "rows",
+     "rows": [
+      "G5B-03..G5B-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6-112",
+   "status": "gap: the bats are GAME-004D's, menus and room targets GAME-005C's and GAME-005B's; the drawing is art",
+   "parts": [
+    {
+     "part": "the cave bats in the route's replay",
+     "kind": "rows",
+     "rows": [
+      "G4D-09"
+     ]
+    },
+    {
+     "part": "what A opens at a chest",
+     "kind": "rows",
+     "rows": [
+      "G6-105",
+      "G7-51"
+     ]
+    },
+    {
+     "part": "what A opens at the door",
+     "kind": "rows",
+     "rows": [
+      "G5C-19"
+     ]
+    },
+    {
+     "part": "what A opens at a bed",
+     "kind": "rows",
+     "rows": [
+      "G5-13",
+      "G5B-17"
+     ]
+    },
+    {
+     "part": "targets inside a room",
+     "kind": "rows",
+     "rows": [
+      "G5C-01",
+      "G5B-01"
+     ]
+    },
+    {
+     "part": "a drop inside a room",
+     "kind": "open",
+     "note": "as G4-18"
+    },
+    {
+     "part": "the chests and furniture as drawn",
+     "kind": "art",
+     "note": "drawing"
+    }
+   ]
+  },
+  {
+   "id": "G7-13",
+   "status": "pass (the same JSON value as 0.6, not the same text)",
+   "parts": [
+    {
+     "part": "the save text byte for byte",
+     "kind": "limit",
+     "note": "the same JSON value as 0.6, not the same text"
+    }
+   ]
+  },
+  {
+   "id": "G7-16",
+   "status": "gap: not planned in GAME-007",
+   "parts": [
+    {
+     "part": "the question's body text",
+     "kind": "art",
+     "note": "UI copy shown as written; G7-12 tests the texts that change"
+    },
+    {
+     "part": "the title drawing",
+     "kind": "art",
+     "note": "art track"
+    },
+    {
+     "part": "the 14 random rabbits and deer",
+     "kind": "limit",
+     "note": "random in 0.6; counted, not placed"
+    },
+    {
+     "part": "recoverShorePosition",
+     "kind": "rows",
+     "rows": [
+      "G6-66"
+     ]
+    },
+    {
+     "part": "spawnZombies",
+     "kind": "rows",
+     "rows": [
+      "G5-02",
+      "G5C-31"
+     ]
+    },
+    {
+     "part": "a GAME-007 demo scene",
+     "kind": "open",
+     "note": "GAME-007 has no demo scene; a later GAME-007 slice"
+    }
+   ]
+  },
+  {
+   "id": "G7-25",
+   "status": "pass (headless Chromium; no sound heard)",
+   "parts": [
+    {
+     "part": "sound heard",
+     "kind": "pc",
+     "note": "headless Chromium; nobody listened"
+    }
+   ]
+  },
+  {
+   "id": "G7-29",
+   "status": "gap: GAME-002, GAME-004C, GAME-005C and GAME-006 rows; the scroll and the demo scene are not planned",
+   "parts": [
+    {
+     "part": "the pause menu's own scroll",
+     "kind": "open",
+     "note": "needs a browser route with a short window; a later GAME-007 slice"
+    },
+    {
+     "part": "toasts",
+     "kind": "rows",
+     "rows": [
+      "G7-34",
+      "G7-40"
+     ]
+    },
+    {
+     "part": "the bag",
+     "kind": "rows",
+     "rows": [
+      "G7-36",
+      "G7-63",
+      "G5-06"
+     ]
+    },
+    {
+     "part": "the skills",
+     "kind": "rows",
+     "rows": [
+      "G4C-09..G4C-12"
+     ]
+    },
+    {
+     "part": "the journal",
+     "kind": "rows",
+     "rows": [
+      "G6-89",
+      "G2-01..G2-08"
+     ]
+    },
+    {
+     "part": "the benches",
+     "kind": "rows",
+     "rows": [
+      "G5B-08",
+      "G5C-03..G5C-05"
+     ]
+    },
+    {
+     "part": "the skill tree's up and down rule",
+     "kind": "rows",
+     "rows": [
+      "G4C-11"
+     ]
+    },
+    {
+     "part": "a GAME-007 demo scene",
+     "kind": "open",
+     "note": "as G7-16"
+    }
+   ]
+  },
+  {
+   "id": "G7-31",
+   "status": "pass (Chromium keeps 6 significant digits of the width)",
+   "parts": [
+    {
+     "part": "the bar width past 6 significant digits",
+     "kind": "limit",
+     "note": "Chromium keeps 6 significant digits"
+    }
+   ]
+  },
+  {
+   "id": "G7-35",
+   "status": "pass (browser for the menu; Node for Simm down)",
+   "parts": [
+    {
+     "part": "the HUD with Simm down in the browser",
+     "kind": "limit",
+     "note": "Node only for Simm down"
+    }
+   ]
+  },
+  {
+   "id": "G7-42",
+   "status": "gap: the other packages' rows; the browser HUD with Simm down, other window sizes and the demo scene are not planned",
+   "parts": [
+    {
+     "part": "the prompt's text and target",
+     "kind": "rows",
+     "rows": [
+      "G4B-13",
+      "G4B-14",
+      "G6-78"
+     ]
+    },
+    {
+     "part": "the build panel",
+     "kind": "rows",
+     "rows": [
+      "G5C-22",
+      "G5C-05"
+     ]
+    },
+    {
+     "part": "the area name",
+     "kind": "rows",
+     "rows": [
+      "G6-98"
+     ]
+    },
+    {
+     "part": "the tracker's text",
+     "kind": "rows",
+     "rows": [
+      "G6-05",
+      "G6-86",
+      "G6-88"
+     ]
+    },
+    {
+     "part": "the text of each toast",
+     "kind": "rows",
+     "rows": [
+      "G7-34",
+      "G7-39"
+     ]
+    },
+    {
+     "part": "the tool and item art",
+     "kind": "art",
+     "note": "art track"
+    },
+    {
+     "part": "the HUD with Simm down in the browser",
+     "kind": "limit",
+     "note": "as G7-35"
+    },
+    {
+     "part": "window sizes other than 1280 x 720",
+     "kind": "limit",
+     "note": "one window size"
+    },
+    {
+     "part": "a GAME-007 demo scene",
+     "kind": "open",
+     "note": "as G7-16"
+    }
+   ]
+  },
+  {
+   "id": "G7-45",
+   "status": "pass (the four events were dispatched by the script)",
+   "parts": [
+    {
+     "part": "a real loss of focus and a real hidden page",
+     "kind": "limit",
+     "note": "the four events were dispatched by the script"
+    }
+   ]
+  },
+  {
+   "id": "G7-46",
+   "status": "pass (the browser points were at height 0)",
+   "parts": [
+    {
+     "part": "heights above 0 under the pointer in the browser",
+     "kind": "limit",
+     "note": "the browser points were at height 0; Node covers the heights"
+    }
+   ]
+  },
+  {
+   "id": "G7-48",
+   "status": "pass (the place while building in Node only)",
+   "parts": [
+    {
+     "part": "a press while building in the browser",
+     "kind": "limit",
+     "note": "Node only"
+    }
+   ]
+  },
+  {
+   "id": "G7-49",
+   "status": "pass (Node only)",
+   "parts": [
+    {
+     "part": "a menu pointer move in the browser",
+     "kind": "limit",
+     "note": "Node only"
+    }
+   ]
+  },
+  {
+   "id": "G7-54",
+   "status": "gap: the other packages' rows; the real events, other inputs and sizes and the demo scene are not planned",
+   "parts": [
+    {
+     "part": "a real loss of focus, a real hidden page and a real pointer cancel",
+     "kind": "limit",
+     "note": "as G7-45"
+    },
+    {
+     "part": "a press while building in the browser",
+     "kind": "limit",
+     "note": "as G7-48"
+    },
+    {
+     "part": "heights above 0 under the pointer in the browser",
+     "kind": "limit",
+     "note": "as G7-46"
+    },
+    {
+     "part": "touch and pen",
+     "kind": "pc",
+     "note": "whether the PC port reads touch or pen is Codex's"
+    },
+    {
+     "part": "window sizes other than 1280 x 720",
+     "kind": "limit",
+     "note": "one window size"
+    },
+    {
+     "part": "the action",
+     "kind": "rows",
+     "rows": [
+      "G4D-01",
+      "G4D-04",
+      "G4D-05"
+     ]
+    },
+    {
+     "part": "placing",
+     "kind": "rows",
+     "rows": [
+      "G5C-25..G5C-29"
+     ]
+    },
+    {
+     "part": "the whale game's rules",
+     "kind": "rows",
+     "rows": [
+      "G6-16..G6-19"
+     ]
+    },
+    {
+     "part": "the chest's stack moves",
+     "kind": "open",
+     "note": "as G5B-28"
+    },
+    {
+     "part": "the draw after a camera turn and how cam follows Simm",
+     "kind": "art",
+     "note": "drawing and camera; Codex's PC camera"
+    },
+    {
+     "part": "a GAME-007 demo scene",
+     "kind": "open",
+     "note": "as G7-16"
+    }
+   ]
+  },
+  {
+   "id": "G7-58",
+   "status": "pass (Node only)",
+   "parts": [
+    {
+     "part": "the texts in the browser",
+     "kind": "limit",
+     "note": "Node only; G7-60 reads the page copy in the browser"
+    }
+   ]
+  },
+  {
+   "id": "G7-59",
+   "status": "pass (Node only)",
+   "parts": [
+    {
+     "part": "the data strings in the browser",
+     "kind": "limit",
+     "note": "Node only"
+    }
+   ]
+  },
+  {
+   "id": "G7-64",
+   "status": "pass (the language list by source only)",
+   "parts": [
+    {
+     "part": "the language list's aria-pressed in the browser",
+     "kind": "open",
+     "note": "read from source only; a later GAME-007 route"
+    }
+   ]
+  },
+  {
+   "id": "G7-70",
+   "status": "gap: not planned",
+   "parts": [
+    {
+     "part": "a screen reader",
+     "kind": "pc",
+     "note": "no screen reader was run; Codex or the family on the PC"
+    },
+    {
+     "part": "contrast and text size",
+     "kind": "art",
+     "note": "UI"
+    },
+    {
+     "part": "the attributes of the journal, build, map, NPC, chest, whale and help menus and the language list",
+     "kind": "open",
+     "note": "a later GAME-007 route"
+    },
+    {
+     "part": "the 12 tr calls with other arguments",
+     "kind": "open",
+     "note": "listed, not run; a GAME-007 i18n revision"
+    },
+    {
+     "part": "window sizes and browser zoom",
+     "kind": "limit",
+     "note": "one window size"
+    },
+    {
+     "part": "Godot's own translation system",
+     "kind": "pc",
+     "note": "Codex's port"
+    },
+    {
+     "part": "a GAME-007 demo scene",
+     "kind": "open",
+     "note": "as G7-16"
+    }
+   ]
+  }
+ ]
+}

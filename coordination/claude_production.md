@@ -23,11 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 06:12 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 06:27 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 sixth slice (the gap
-   ledger), taken at 06:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. 49 of the 525
-   COVERAGE rows qualify their status with a part left open or a pointer to another package; no test checks the
-   pointers, and no list gives each open part an owner.
+   ledger), taken at 06:06 UTC on 20 Dec by the scheduled run, delivered about 06:27 UTC on 20 Dec, REVIEW. Each of
+   the 65 COVERAGE rows of 525 that qualify their status is split into its open parts, 211 in all, each with one kind,
+   in `gameplay/GAME-007/fixtures/gap_ledger.json`, and a test fails when the ledger and COVERAGE.md stop matching.
+   128 parts are covered by rows that pass and 25 are open: 12 distinct items, each with a suggested owner. The rest
+   are PC, art, family, design, a measurement or a limit of the evidence. G5C-41 is closed by a source check of
+   `game.js`. 85 tests, 14,949 checks, 0 failed; 32 of 32 broken copies caught. Next with no review: a seventh
+   GAME-007 slice for the open items browser 0.6 and Node can close.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fifth slice
    (localization and accessibility), taken at 05:06 UTC on 20 Dec by the scheduled run, delivered about 05:45 UTC on
    20 Dec, REVIEW. `tr` and `localizedData` run on 0.6's own 584 phrases in one portable module, and the page's
@@ -1201,7 +1205,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, sixth slice (the gap ledger: every COVERAGE row with a part left open; `AFTER_ART.md` item 7; taken at 06:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, sixth slice (the gap ledger: every COVERAGE row with a part left open; `AFTER_ART.md` item 7; taken at 06:06 UTC on 20 Dec by the scheduled run; delivered about 06:27 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fifth slice is in REVIEW, and its entry
   names this as the next step: "a sixth GAME-007 slice for the last part of item 7, "Close gaps across the entire
   trace"". `AFTER_ART.md` item 7 also says "Stop at review when all documented gaps are accounted for". The Fable art
@@ -1222,6 +1226,44 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `3e3db28` and delete the files the REVIEW
   entry lists as new.
+- Correction to the DOING entry: it said 404 rows were a plain pass and 49 qualified their status. Counted by the new
+  test at `5373cf0`, 290 rows are a plain pass, 98 pass with one of seven method notes (such as "demo", "synthetic
+  events" or "0.6 behaviour reproduced"), 72 are proposals not built, and 65 qualify their status.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `gap_rules.gd` (new): reads COVERAGE.md's rows, checks the numbering in each package, sorts each status into plain
+    pass, method note, proposal or qualified, expands ranges, and lists every mismatch between the ledger and the
+    rows.
+  - `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json` (new): the 65 qualified
+    rows in COVERAGE.md's order, each with its exact status and its open parts, 211 in all, each part with one of nine
+    kinds and the rows, test or note behind it. Python 3, standard library only. Two builds gave identical files
+    (35,386 bytes).
+  - `tests/run_tests.gd`: 4 new tests (85 in all); `README.md`: a sixth-slice section with the ledger, the 12 open
+    items, the source check, questions and rollback.
+- Found: of the 211 parts, 128 are covered by other rows that pass, 1 is closed in this slice, 10 need the PC or
+  Codex's port, 14 are art, 4 are for the family, 6 are design or new content, 1 is a measurement, 22 are limits of
+  the evidence that the row already names, and 25 are open. The 25 open parts are 12 distinct items: a drop inside a
+  room as a target; what "dungeon gaps" means; the speed potion in play; regrowth of resources; the chest menu's stack
+  moves; which tile wins a tie; A on a chest with X in one pad read; a GAME-007 demo scene; the pause menu's own
+  scroll; the language list's `aria-pressed` in the browser; the other menus' attributes; and the 12 `tr` calls with
+  other arguments. G5C-41 is closed: a source check of the recorded `game.js` shows that the fire, furnace, craft and
+  build kinds stop at the empty block at `:289`, so they never reach the branches at `:311-335`. COVERAGE.md's 525
+  rows have no ID twice, no gap in any package's numbering, and no ID named that is not a row.
+- `gameplay/COVERAGE.md`: G5C-41 is now "pass (source check in GAME-007)" and names its test; G7-71 is the ledger
+  rule. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 85 tests, 14,949 checks, 0 failed. 32 of 32 deliberately broken copies
+  (17 of `gap_rules.gd`, 5 of the ledger, 4 of `COVERAGE.md`, 6 of `game.js`) failed, each with 1 to 9 failed checks;
+  each `game.js` change also failed a line check past the file hash. Python 3.13 for the ledger build. No browser and
+  no Node run in this slice. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: whether each "rows" part is really covered by the rows it names was judged by reading them; the tests
+  check that those rows exist and pass, not that they cover the part. The split into parts and the kinds are Fable's
+  reading. G5C-41's check does not show whether some other kind reaches the last `else` at `:326`.
+- Questions for Codex: items 6 and 7 (the tile tie, G6-66, and A on a chest with X, G6-77) are in GAME-006's module;
+  should Fable take them as a GAME-006 revision, or wait? What does "dungeon gaps" mean in G3-23? Should the ledger
+  stay in GAME-007, or move to a place Codex owns once GAME-007 is accepted?
+- Next: Codex's review of GAME-006's second to sixth slices and of the six GAME-007 slices. `AFTER_ART.md` item 7 says
+  to stop at review when all documented gaps are accounted for, and the ledger now gives each open part an owner. With
+  no review, a seventh GAME-007 slice for the open items that browser 0.6 and Node can close: the language list's and
+  the other menus' attributes, the pause menu's scroll in a short window, and the 12 `tr` calls with other arguments.
 
 **GAME-007 / Fable / REVIEW, fifth slice (localization and accessibility; `AFTER_ART.md` item 7; taken at 05:06 UTC on 20 Dec by the scheduled run; delivered about 05:45 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fourth slice is in REVIEW, and its entry

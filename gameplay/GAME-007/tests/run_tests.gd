@@ -16,6 +16,7 @@ const Hud := preload("res://hud_rules.gd")
 const InputRules := preload("res://input_rules.gd")
 const I18n := preload("res://i18n_rules.gd")
 const A11y := preload("res://a11y_rules.gd")
+const Gap := preload("res://gap_rules.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -99,6 +100,10 @@ const TESTS := [
 	"test_a11y_menus",
 	"test_a11y_focus_and_motion",
 	"test_a11y_fuel_text",
+	"test_gap_rules_made_up",
+	"test_gap_ledger_present",
+	"test_gap_ledger_matches_coverage",
+	"test_gap_menu_branches_unreachable",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -120,6 +125,7 @@ var golden4: Dictionary
 var route4: Dictionary
 var golden5: Dictionary
 var route5: Dictionary
+var ledger: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -142,6 +148,7 @@ func _run() -> void:
 	route4 = _load_exact("res://fixtures/input_route.json")
 	golden5 = _load("res://fixtures/browser_i18n.json")
 	route5 = _load("res://fixtures/a11y_route.json")
+	ledger = _load("res://fixtures/gap_ledger.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2550,4 +2557,207 @@ func test_a11y_fuel_text() -> bool:
 	var root := ProjectSettings.globalize_path("res://").path_join("../../")
 	var line: String = FileAccess.get_file_as_string(root.path_join("src/game.js")).split("\n")[276]
 	check(line.contains("fuel.textContent=tr`Lisa 1 puit \u00b7 K\u00fctust: ${Math.ceil(station?.fuel||0)} s`"), "game.js:277 writes the fuel button")
+	return true
+
+
+# ---------- Sixth slice: the gap ledger ----------
+
+func _coverage_text() -> String:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	return FileAccess.get_file_as_string(root.path_join("gameplay/COVERAGE.md"))
+
+
+func _has_problem(problems: Array, piece: String) -> bool:
+	for p in problems:
+		if str(p).contains(piece):
+			return true
+	return false
+
+
+## The ledger rules on a made-up table, so each kind of mismatch is seen to be found.
+func test_gap_rules_made_up() -> bool:
+	var text := "\n".join([
+		"| ID | Rule | Source | Test | Linux headless | PC |",
+		"|---|---|---|---|---|---|",
+		"| G9-01 | a | b | c | pass | unknown |",
+		"| G9-02 | a | b | c | pass (demo) | unknown |",
+		"| G9-03 | a | b | c | proposal, not built | unknown |",
+		"| G9-04 | a | b | c | pass (one part left open) | unknown |",
+		"| G9-05 | a | b | c | not tested | unknown |",
+	])
+	var cov := Gap.parse_coverage(text)
+	same(cov.order, ["G9-01", "G9-02", "G9-03", "G9-04", "G9-05"], "five rows read, the header and the rule line skipped")
+	check(cov.duplicates.is_empty() and cov.bad_width.is_empty(), "no duplicate and no short row")
+	var odd := Gap.parse_coverage(text + "\n| G9-05 | a | b | c | pass |\n| G9-07 | a | b | c | pass | unknown |")
+	same(odd.duplicates, ["G9-05"], "a row ID twice is found")
+	same(odd.bad_width, ["G9-05"], "a row with five cells is found")
+	same(Gap.numbering_breaks(odd.order), ["G9-05", "G9-07"], "a repeated and a skipped number are found")
+	same(Gap.numbering_breaks(["G9-01", "G9-02", "G8-01", "G9-03"]), [], "numbering runs per package")
+	var notes := ["demo"]
+	same([Gap.status_class("pass", notes), Gap.status_class("pass (demo)", notes), Gap.status_class("proposal, not built", notes),
+		Gap.status_class("pass (one part left open)", notes), Gap.status_class("pass (demo) (and more)", notes), Gap.status_class("not tested", notes)],
+		["pass", "method", "proposal", "qualified", "qualified", "qualified"], "the four status classes")
+	same(Gap.expand("G4B-01..G4B-03"), ["G4B-01", "G4B-02", "G4B-03"], "a range keeps its zero padding")
+	same(Gap.expand("G6-98..G6-101"), ["G6-98", "G6-99", "G6-100", "G6-101"], "a range across 100")
+	same(Gap.expand("G4-03..G4-01"), [], "a range that runs backwards is empty")
+	same(Gap.expand("G4-01..G5-02"), [], "a range across packages is empty")
+	same(Gap.mentioned_ids("see G4-01 to G4-03, G5C-41 and G4-01 to G5-02"), ["G4-01", "G4-02", "G4-03", "G5C-41", "G4-01 to G5-02"],
+		"IDs named in text, with ranges written in words expanded")
+	var good := {"method_notes": notes, "rows": [
+		{"id": "G9-04", "status": "pass (one part left open)", "parts": [{"part": "x", "kind": "rows", "rows": ["G9-01..G9-02"]}]},
+		{"id": "G9-05", "status": "not tested", "parts": [{"part": "y", "kind": "open", "note": "nobody yet"},
+			{"part": "z", "kind": "here", "test": "test_gap_rules_made_up"}]}]}
+	same(Gap.ledger_problems(good, cov, TESTS), [], "a ledger that matches gives no problems")
+	same(Gap.counts(good, cov), {"rows_in_coverage": 5, "by_status": {"pass": 1, "method": 1, "proposal": 1, "qualified": 2},
+		"parts_by_kind": {"rows": 1, "here": 1, "pc": 0, "art": 0, "family": 0, "design": 0, "measure": 0, "limit": 0, "open": 1}}, "the counts")
+	var cases := [
+		["a row left out", func(l): l.rows.remove_at(1), "G9-05 qualifies its status but is not in the ledger"],
+		["a status changed", func(l): l.rows[0].status = "pass (two parts left open)", "G9-04: the status changed"],
+		["a row that passes", func(l): l.rows.append({"id": "G9-01", "status": "pass", "parts": [{"part": "w", "kind": "open", "note": "n"}]}), "G9-01 no longer qualifies its status"],
+		["a row listed twice", func(l): l.rows.append(l.rows[0].duplicate(true)), "G9-04 listed twice"],
+		["a row not in the table", func(l): l.rows.append({"id": "G9-08", "status": "not tested", "parts": [{"part": "w", "kind": "open", "note": "n"}]}), "G9-08 is not in COVERAGE"],
+		["a row with no parts", func(l): l.rows[1].parts.clear(), "G9-05 has no parts"],
+		["a part pointing at a proposal", func(l): l.rows[0].parts[0].rows = ["G9-03"], "G9-03 does not pass"],
+		["a part pointing at a qualified row that does not pass", func(l): l.rows[0].parts[0].rows = ["G9-05"], "G9-05 does not pass"],
+		["a part pointing at a missing row", func(l): l.rows[0].parts[0].rows = ["G9-09"], "G9-09 does not exist"],
+		["a part pointing at its own row", func(l): l.rows[0].parts[0].rows = ["G9-04"], "points at itself"],
+		["a range across packages", func(l): l.rows[0].parts[0].rows = ["G9-01..G8-02"], "a bad range"],
+		["a part naming no rows", func(l): l.rows[0].parts[0].rows = [], "no rows named"],
+		["a closing test that does not run", func(l): l.rows[1].parts[1].test = "test_not_here", "no test test_not_here"],
+		["an open part with no note", func(l): l.rows[1].parts[0].note = " ", "no note"],
+		["a part with no text", func(l): l.rows[1].parts[0].part = "", "a part with no text"],
+		["an unknown kind", func(l): l.rows[1].parts[0].kind = "later", "unknown kind later"],
+	]
+	for c in cases:
+		var l: Dictionary = good.duplicate(true)
+		c[1].call(l)
+		var problems := Gap.ledger_problems(l, cov, TESTS)
+		check(_has_problem(problems, c[2]), "%s is found (%s)" % [c[0], JSON.stringify(problems)])
+	return true
+
+
+func test_gap_ledger_present() -> bool:
+	check(not ledger.is_empty(), "fixtures/gap_ledger.json is present")
+	check(str(ledger.get("about", "")).contains("COVERAGE.md"), "the ledger says what it covers")
+	var kinds: Array = ledger.get("kinds", {}).keys()
+	kinds.sort()
+	var want: Array = Gap.KINDS.duplicate()
+	want.sort()
+	same(kinds, want, "the ledger explains the nine kinds of part")
+	for k in ledger.get("kinds", {}):
+		check(str(ledger.kinds[k]).length() >= 20, "kind %s has an explanation" % k)
+	same(ledger.get("method_notes", []), ["0.6 behaviour reproduced", "synthetic events", "demo", "direct module test", "opt-in", "opt-in default", "proposal, opt-in"],
+		"the seven method notes a pass may carry and still count as a pass")
+	var rows: Array = ledger.get("rows", [])
+	var parts := 0
+	var here: Array = []
+	var open_rows := 0
+	for entry in rows:
+		parts += entry.parts.size()
+		var has_open := false
+		for part in entry.parts:
+			if part.kind == "here":
+				here.append(part.test)
+			if part.kind == "open":
+				has_open = true
+		open_rows += int(has_open)
+	var c: Dictionary = ledger.get("counts", {})
+	check(rows.size() == int(c.get("by_status", {}).get("qualified", -1)), "the counts name the %d listed rows" % rows.size())
+	var by_kind := 0
+	for k in c.get("parts_by_kind", {}):
+		by_kind += int(c.parts_by_kind[k])
+	check(by_kind == parts, "the part counts add up to the %d parts (%d)" % [parts, by_kind])
+	var by_status := 0
+	for k in c.get("by_status", {}):
+		by_status += int(c.by_status[k])
+	check(by_status == int(c.get("rows_in_coverage", -1)), "the status counts add up to the rows in COVERAGE.md (%d)" % by_status)
+	same(here, ["test_gap_menu_branches_unreachable"], "one part is closed in this slice, by test_gap_menu_branches_unreachable")
+	for name in here:
+		check(TESTS.has(name), "%s runs in this package" % name)
+	check(open_rows > 0 and open_rows < rows.size(), "some rows still have an open part (%d of %d)" % [open_rows, rows.size()])
+	return true
+
+
+func test_gap_ledger_matches_coverage() -> bool:
+	var text := _coverage_text()
+	var cov := Gap.parse_coverage(text)
+	check(cov.order.size() >= 500, "COVERAGE.md has its rows (%d)" % cov.order.size())
+	check(cov.duplicates.is_empty(), "no row ID twice %s" % [cov.duplicates])
+	check(cov.bad_width.is_empty(), "every row has six cells %s" % [cov.bad_width])
+	var breaks := Gap.numbering_breaks(cov.order)
+	check(breaks.is_empty(), "row numbers run 1, 2, 3 in each package %s" % [breaks])
+	var missing: Array = []
+	for id in Gap.mentioned_ids(text):
+		if not cov.rows.has(id) and not missing.has(id):
+			missing.append(id)
+	check(missing.is_empty(), "every row ID the file names is a row %s" % [missing])
+	var problems := Gap.ledger_problems(ledger, cov, TESTS)
+	check(problems.is_empty(), "the ledger accounts for every qualified row (%d problems: %s)" % [problems.size(), JSON.stringify(problems.slice(0, 8))])
+	same(Gap.counts(ledger, cov), ledger.get("counts", {}), "the ledger's counts match COVERAGE.md")
+	var order: Array = []
+	for entry in ledger.get("rows", []):
+		order.append(entry.id)
+	var want: Array = []
+	for id in cov.order:
+		if Gap.status_class(cov.rows[id][Gap.STATUS_COLUMN], ledger.get("method_notes", [])) == "qualified":
+			want.append(id)
+	same(order, want, "the ledger lists the qualified rows in COVERAGE.md's order")
+	check(cov.rows.get("G5C-41", [""])[Gap.STATUS_COLUMN] == "pass (source check in GAME-007)", "G5C-41 now passes by the source check")
+	check(cov.rows.get("G5C-41", ["", "", "", ""])[3].contains("test_gap_menu_branches_unreachable"), "G5C-41 names the test that closes it")
+	return true
+
+
+## G5C-41: the fire, furnace, craft and build branches of openModal are never
+## reached, read from game.js itself.
+func test_gap_menu_branches_unreachable() -> bool:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	var path := root.path_join("src/game.js")
+	check(FileAccess.get_sha256(path) == golden5.sources.get("src/game.js"), "game.js is the 0.6 file the fifth slice recorded")
+	var src := FileAccess.get_file_as_string(path)
+	var lines := src.split("\n")
+	check(lines.size() > 340, "game.js has its lines (%d)" % lines.size())
+	if lines.size() <= 340:
+		return true
+	check(lines[220] == "const workbenchKinds=['craft','build','fire','furnace'];", "game.js:221: the four workbench kinds")
+	var defs := 0
+	var reads := 0
+	var others: Array = []
+	for m in RegEx.create_from_string("workbenchKinds(.{0,10})").search_all(src):
+		var after := m.get_string(1)
+		if after.begins_with("=['craft'"):
+			defs += 1
+		elif after.begins_with(".includes("):
+			reads += 1
+		else:
+			others.append(m.get_string(0))
+	check(defs == 1 and others.is_empty(), "the list is set once and only read after that (%s)" % [others])
+	check(reads == 7, "seven reads of the list, all .includes (%d)" % reads)
+	check(lines[271].begins_with("function renderWorkbench(kind,content){if(!workbenchKinds.includes(kind))return false;"),
+		"game.js:272: renderWorkbench returns false only for a kind outside the list")
+	check(lines[280] == "}" and lines[282].begins_with("function openModal(kind){"), "renderWorkbench ends at :281 and openModal starts at :283")
+	var body := "\n".join(lines.slice(271, 281))
+	var said: Array = []
+	for m in RegEx.create_from_string("\\breturn\\b[^;]*;").search_all(body):
+		said.append(m.get_string(0))
+	same(said, ["return false;", "return i<0?100: i;", "return rank(a.id)-rank(b.id);", "return true;"],
+		"renderWorkbench's four returns: false for other kinds, two inside the recipe sort, true at the end")
+	check(body.contains("candidates.sort((a,b)=>{const rank=id=>{const i=basicRecipeOrder.indexOf(id);return i<0?100: i;};return rank(a.id)-rank(b.id);})"),
+		"the two middle returns belong to the recipe sort's comparator")
+	check(body.count("throw") == 0, "renderWorkbench throws nothing itself")
+	check(lines[279].ends_with("if(list[0])showRecipeDetail(list[0],kind);return true;"), "game.js:280: the last statement returns true")
+	var calls: Array = []
+	for m in RegEx.create_from_string("renderWorkbench\\(").search_all(src):
+		calls.append(src.substr(0, m.get_start()).count("\n") + 1)
+	same(calls, [272, 289], "renderWorkbench is defined at :272 and called only at :289")
+	check(lines[288].begins_with("  if(renderWorkbench(kind,content)){}else if(kind==='language'){"),
+		"game.js:289: a true result ends the branch chain with an empty block")
+	var assign := RegEx.create_from_string("(?<![.\\w])kind\\s*=(?!=)")
+	var changed := 0
+	for i in range(283, 288):
+		if assign.search(lines[i]) != null:
+			changed += 1
+	check(changed == 0, "openModal does not change kind before :289 (%d lines do)" % changed)
+	check(lines[310] == "  }else if(kind==='fire'||kind==='furnace'){", "game.js:311: the fire and furnace branch")
+	check(lines[321] == "  }else if(kind==='craft'&&!nearBench()){", "game.js:322: the craft branch away from a bench")
+	check(lines[325] == "  else{" and lines[326].begins_with("    if(kind==='build')"), "game.js:326-327: the last branch, with its build text")
 	return true

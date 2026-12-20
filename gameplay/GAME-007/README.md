@@ -822,3 +822,119 @@ Evidence and opinion: the findings are evidence from 0.6's code and the recorded
 ## Rollback (fifth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `7fede71`, and delete `i18n_rules.gd`, `a11y_rules.gd`, `fixtures/browser_i18n.mjs`, `fixtures/browser_i18n.json`, `fixtures/a11y_route.cjs`, `fixtures/a11y_route.json` and `evidence/g7_33` to `g7_37`.
+
+## Sixth slice: the gap ledger
+
+Written by Fable (Claude production session). The hourly check took this slice at 06:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the fifth slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures; this slice adds one that spans every package: what each row of `gameplay/COVERAGE.md` still leaves open.
+
+The gap this slice closes: before it, COVERAGE.md had 525 rows. 290 said a plain "pass", 98 a pass with a note on the method (such as "demo" or "synthetic events"), and 72 were proposals not built. The other 65 rows qualified their status, for example "pass (mock dry run only)", "not tested" or "gap: not planned", and nothing said which part of each row was open or who could close it.
+
+## The ledger (sixth slice)
+
+`fixtures/gap_ledger.json` lists the 65 rows in COVERAGE.md's order, each with its exact status and the parts it leaves open. Each of the 211 parts has one kind:
+
+- rows (128 parts): covered by other rows that pass, named by ID;
+- here (1): closed in this slice by a named test;
+- pc (10): needs the PC build or Codex's port;
+- art (14): drawing, layout or look, not a rule;
+- family (4): a decision for the family;
+- design (6): design work or new content with no 0.6 rule;
+- measure (1): a measurement kept for reference, not a rule;
+- limit (22): a limit of the evidence that the row already names;
+- open (25): nothing covers it yet; the note says who or what could.
+
+The ledger is written by hand in `fixtures/gap_ledger_src.py` and built by `fixtures/build_gap_ledger.py`. The tests compare it with COVERAGE.md on every run, so a row added, changed or removed later fails the tests until the ledger is updated.
+
+## What is still open (sixth slice)
+
+The 25 open parts are 12 distinct items:
+
+1. A drop inside a room as a target, under 40 px (G4-18, G4-19, G4B-16, G6-112). No package replays a drop in a room.
+2. What "dungeon gaps" means (G3-23). Neither `AFTER_ART.md` nor a brief defines it.
+3. The speed potion in play (G4-21, G5-38). Only the factor 1.5 is tested; the HUD line is G7-32.
+4. Regrowth of resources (G5-38, G5B-28, G5C-44). `regrowResources` (`model.js:152`) is not replayed by any package; only the beacon's regrowth time is (G6-87).
+5. The chest menu's stack moves (G5B-28, G5C-44, G6-105, G7-54).
+6. Which tile wins a tie (G6-66). No recorded load had two tiles at the same distance.
+7. A on a chest with X in the same pad read (G6-77).
+8. A GAME-007 demo scene (G7-16, G7-29, G7-42, G7-54, G7-70).
+9. The pause menu's own scroll (G7-29). It needs a browser route with a short window.
+10. The language list's `aria-pressed` in the browser (G7-64). It is read from the source only.
+11. The attributes of the journal, build, map, NPC, chest, whale and help menus and of the language list (G7-70).
+12. The 12 `tr` calls with other arguments (G7-70). They are listed, not run.
+
+Items 1, 3 to 5 and 8 to 12 fit later GAME-007 slices. Items 6 and 7 are in GAME-006's module and would be a GAME-006 revision. Item 2 needs Codex's definition.
+
+The other kinds, by row:
+
+- pc: G3-10 (a stop inside a real save write), G4-17 (world scale and collision), G4C-12 (a physical pad), G5-37 (Codex's PC results), G6-54 and G6-80 (the order of two checks inside one world second), G7-25 (sound heard), G7-54 (touch and pen), and in G7-70 a screen reader and Godot's own translation system.
+- family: G6-37 (the bucket, Kristallkuningas and the tree boss), G6-40 (keeping the release button until the bag has room) and G6-43 (the boss's health, attacks, warnings, rewards and reset).
+- design: G3-20, G3-21 and G3-22 (DESIGN-004 and DESIGN-014 inputs), G4C-21 and G4E-27 (Nups's speech: 0.6 has no speech code for Nups) and G5-38 (a well: neither "well" nor "kaev" is in `src/game.js` or `src/model.js`).
+- measure: G6-71 (path lengths, kept for DESIGN-004).
+
+## Closed in this slice (sixth slice)
+
+G5C-41 said that the fire, furnace, craft and build branches of `openModal` at `:311-335` are never reached, from source reading with no test. `test_gap_menu_branches_unreachable` now reads this from the recorded `game.js` (sha256 `99a1b7ae…46ad`, the fifth slice's file):
+
+- `:221` sets `workbenchKinds` to the four kinds. Its 7 other uses all call `.includes(`, so nothing adds a kind.
+- `renderWorkbench` (`:272-281`) has four `return` statements: `return false;` when the kind is not in the list, two inside the recipe sort's comparator, and `return true;` at the end. It has no `throw`.
+- It is called only at `:289`, as `if(renderWorkbench(kind,content)){}else if(kind==='language'){`, so for the four kinds the branch chain stops at the empty block.
+- `openModal` does not change `kind` between `:283` and `:289`.
+- The branches at `:311` (fire and furnace), `:322` (craft away from a bench) and `:326` (the last `else`, which holds the build text at `:327`) come later in the same chain.
+
+This shows that the four kinds never reach those branches. It does not show whether another kind reaches the last `else`. G5C-41's status is now "pass (source check in GAME-007)", and the row stays in the ledger with its one part of kind "here", because a source check is not a run.
+
+## Files (sixth slice)
+
+- `gap_rules.gd`: reads COVERAGE.md's rows (`parse_coverage`), checks the numbering in each package, sorts a status into pass, method note, proposal or qualified, expands ranges (`G4B-01..G4B-03` in the ledger, "G4-01 to G4-03" in the text), counts, and lists every mismatch between the ledger and the rows (`ledger_problems`). Pure functions on strings and dictionaries.
+- `fixtures/gap_ledger_src.py`: the ledger as written, one Python list of parts per row.
+- `fixtures/build_gap_ledger.py`: Python 3, standard library only. It checks the source against COVERAGE.md and writes the JSON only when every qualified row is listed and every row a part points at exists and passes.
+- `fixtures/gap_ledger.json`: the ledger, the nine kinds, the seven method notes and the counts (35,386 bytes, sha256 `9af467de…0a2c`). Two builds gave the same bytes.
+
+## Tests (sixth slice)
+
+4 tests in `tests/run_tests.gd`; with the first five slices the file has 85 tests and 14,949 checks, all passing. Before this slice it had 81 tests and 14,869 checks.
+
+- `test_gap_rules_made_up`: a made-up table of five rows with a matching ledger gives no problems, and 16 changed ledgers each give the expected problem: a row left out, a status changed, a row that passes, a row listed twice, a row not in the table, a row with no parts, a pointer at a proposal, at a qualified row, at a missing row or at its own row, a range across packages, a part naming no rows, a closing test that does not run, an open part with no note, a part with no text, and an unknown kind. It also checks ranges, the numbering, the four status classes and duplicate or short rows.
+- `test_gap_ledger_present`: the nine kinds explained, the seven method notes, the counts adding up, one part closed in this slice, and some rows still open.
+- `test_gap_ledger_matches_coverage`: COVERAGE.md has no ID twice, no row without six cells, numbering 1, 2, 3 in each package, and no ID named that is not a row; the ledger has no problems, its counts match, its rows are in COVERAGE.md's order, and G5C-41 names its test.
+- `test_gap_menu_branches_unreachable`: the source check above.
+
+Mutation check: 32 changes, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each: 17 to `gap_rules.gd`, 5 to the ledger, 4 to `COVERAGE.md` and 6 to `game.js`. 32 of 32 were caught on the first run, each with 1 to 9 failed checks. A change to `game.js` also changes its hash, which six tests check; each of the 6 also failed 1 or 2 line checks in `test_gap_menu_branches_unreachable` past the hash. The changes:
+
+- `gap_rules.gd`: method notes ignored; proposals not recognised; a pointer at a row that does not pass, or at its own row, allowed; a qualified row left out, a changed status, a row that no longer qualifies, or a row listed twice allowed; a range one short or without its zero padding; the numbering not checked; a closing test that does not run, or an empty note, allowed; ranges written in words not expanded; duplicate IDs not noted; the status read from the Test column; parts counted twice.
+- The ledger: a row dropped (G7-70); a status changed (G3-10); a pointer moved to a proposal (G5C-33 to G7-15); a count changed (open parts 25 to 24); the closing test renamed.
+- `COVERAGE.md`: a qualified status changed (G7-70); a row the ledger points at stops passing (G5C-33); a new qualified row; G5C-41 back to "not tested".
+- `game.js`: `renderWorkbench` returning false for the fire, or returning the list's length; `openModal` ignoring the result; a kind pushed onto the list; `openModal` changing `kind`; a second call to `renderWorkbench`.
+
+## Run (sixth slice)
+
+From the repository root, the ledger with Python 3:
+
+```bash
+python3 gameplay/GAME-007/fixtures/build_gap_ledger.py
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (sixth slice)
+
+Looked at directly: all 525 rows of `gameplay/COVERAGE.md` before this slice, with the 65 qualified rows read one by one; `src/game.js` lines 221 to 337 at the recorded hash; `src/model.js` for `regrowResources`, "well" and "kaev".
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run.
+- No browser was run in this slice. The open items need routes that are not recorded.
+- Each "rows" part says that other rows cover that part. That was judged by reading the rows. The tests check that the named rows exist and pass, not that they cover the part.
+- The split of a row into parts and the kind of each part are Fable's reading. Another reader may put a part under another kind.
+
+Evidence and opinion: the counts, the source check and the mismatch checks are evidence. The parts, their kinds and the suggested owners are opinion.
+
+## Limitations and questions for Codex (sixth slice)
+
+- Items 6 and 7 are in GAME-006's module, which Fable changes only as a bounded revision. Should they be a GAME-006 revision, or wait?
+- Item 2: what does "dungeon gaps" mean in G3-23?
+- Should the ledger stay in GAME-007, or move to a place Codex owns once GAME-007 is accepted?
+
+## Rollback (sixth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5373cf0`, and delete `gap_rules.gd`, `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py` and `fixtures/gap_ledger.json`.
