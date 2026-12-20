@@ -1,0 +1,15 @@
+; GAME-007 test project. There is no demo scene in the first slice: the modules
+; are res://save_rules.gd (loading a browser 0.6 save) and res://title_rules.gd
+; (the title screen). tests/run_tests.gd replays the browser's own results.
+
+config_version=5
+
+[application]
+
+config/name="GAME-007 save loading and title screen"
+config/features=PackedStringArray("4.6")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

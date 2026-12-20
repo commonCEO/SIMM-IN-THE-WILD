@@ -1,0 +1,2914 @@
+{
+ "about": "GAME-007 first slice: browser 0.6 title screen and save loading, played in headless Chromium on Linux with one synthetic standard pad (three runs also use the keyboard). Prepared saves are named in each run.",
+ "chromium": "158.0.8127.36",
+ "sources": {
+  "game_js_sha256": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "model_js_sha256": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "i18n_js_sha256": "8595a270b98251a1f38319768547a67f911ed0a40ceb408f34e7b7a284728ea2",
+  "index_html_sha256": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69",
+  "browser_saves_json_sha256": "2e22d3479594a4be729a908b85cb718037d4bc7d8db9665b943eb5e5a2b35e74"
+ },
+ "runs": [
+  {
+   "id": "no_save_art_held",
+   "prepared": "none",
+   "save_from": null,
+   "lang": "et",
+   "art": "hold",
+   "inputs": [
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open, art held"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "record",
+     "A held while the art loads"
+    ],
+    [
+     "key",
+     "Enter"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "record",
+     "Enter while the art loads"
+    ],
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "record",
+     "art loaded, A still held"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A released"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open, art held",
+     "at_s": 0.6,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": false,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    },
+    {
+     "label": "A held while the art loads",
+     "at_s": 1.1,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": false,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    },
+    {
+     "label": "Enter while the art loads",
+     "at_s": 1.4,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": false,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    },
+    {
+     "label": "art loaded, A still held",
+     "at_s": 2.1,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    },
+    {
+     "label": "A released",
+     "at_s": 2.4,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    },
+    {
+     "label": "A",
+     "at_s": 3,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": true,
+     "toast": "Karjon teab, kus koobas peitub. A / E suhtleb v\u00f5i h\u00fcppab. View / I avab men\u00fc\u00fc.",
+     "modal": null,
+     "day": 1,
+     "time": 0.5,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": null
+    }
+   ],
+   "shots": [
+    "g7_01_title_loading.png",
+    "g7_02_title_ready.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "no_save_y",
+   "prepared": "none",
+   "save_from": null,
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "Y",
+     "at_s": 0.7,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": null,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga.",
+     "overlay_hidden": true,
+     "toast": "Uus seiklus algab. Tere tulemast Rohelaande, Simm!",
+     "modal": null,
+     "day": 1,
+     "time": 0.7,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "v6_save_y_keep_then_replace",
+   "prepared": "browser_saves.json title case save_pad_a: the 0.6 new-game save with day 4, 9 wood, the meteor down and Simm at x 1200",
+   "save_from": [
+    "title",
+    "save_pad_a"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A on the first button"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y again"
+    ],
+    [
+     "pad",
+     [
+      15
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "right"
+    ],
+    [
+     "pad",
+     [
+      14
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "left"
+    ],
+    [
+     "pad",
+     [
+      13
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "down"
+    ],
+    [
+     "pad",
+     [
+      15
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "right again"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A on the second button"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Y",
+     "at_s": 0.6,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "cancelNewGame",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "A on the first button",
+     "at_s": 1.3,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Y again",
+     "at_s": 1.8,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "cancelNewGame",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "right",
+     "at_s": 2.3,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "confirmNewGame",
+     "pad_focused": "confirmNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "left",
+     "at_s": 2.8,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "cancelNewGame",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "down",
+     "at_s": 3.3,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "cancelNewGame",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "right again",
+     "at_s": 3.8,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "confirmNewGame",
+     "pad_focused": "confirmNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "UUS ALGUS",
+      "title": "Alustame uut seiklust?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "J\u00e4ta praegune seiklus alles"
+       ],
+       [
+        "confirmNewGame",
+        "Jah, alusta uut m\u00e4ngu"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "A on the second button",
+     "at_s": 4.5,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "confirmNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": true,
+     "toast": "Uus seiklus algab. Tere tulemast Rohelaande, Simm!",
+     "modal": null,
+     "day": 1,
+     "time": 0.7,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [
+    "g7_03_title_save_found.png",
+    "g7_04_new_game_question.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "v6_save_b_menu_continue",
+   "prepared": "browser_saves.json title case save_pad_a",
+   "save_from": [
+    "title",
+    "save_pad_a"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     [
+      1
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y then B"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     [
+      9
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y then Menu"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "Y then B",
+     "at_s": 1,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Y then Menu",
+     "at_s": 2,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "A",
+     "at_s": 2.7,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "cancelNewGame",
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": true,
+     "toast": "Tere tagasi, Simm!",
+     "modal": null,
+     "day": 4,
+     "time": 0.7,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    }
+   ],
+   "shots": [
+    "g7_05_continued.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "v5_boat_and_plot",
+   "prepared": "browser_saves.json title case v5_save_pad_a: the 0.5 new-game save with a fire at (24, 32) and Simm on board a boat at (104, 40)",
+   "save_from": [
+    "title",
+    "v5_save_pad_a"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 5,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 5296,
+     "y": 1616,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 26,
+      "y": 40
+     },
+     "boat_id": "boat:104:40",
+     "boats": [
+      [
+       165,
+       50
+      ]
+     ],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 21,
+     "animals_by_type": {
+      "rabbit": 2,
+      "deer": 2,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 5,
+      "day": 1,
+      "x": 3344,
+      "y": 1296,
+      "wood": 0
+     }
+    },
+    {
+     "label": "A",
+     "at_s": 0.9,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 5,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": true,
+     "toast": "Tere tagasi, Simm!",
+     "modal": null,
+     "day": 1,
+     "time": 0.9,
+     "x": 5296,
+     "y": 1616,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 26,
+      "y": 40
+     },
+     "boat_id": "boat:104:40",
+     "boats": [
+      [
+       165,
+       50
+      ]
+     ],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 21,
+     "animals_by_type": {
+      "rabbit": 2,
+      "deer": 2,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 5,
+      "day": 1,
+      "x": 3344,
+      "y": 1296,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [
+    "g7_06_v5_boat_at_sea.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "v5_moored_boats",
+   "prepared": "browser_saves.json load case boat_moored_v5: boats at x 57, 58, 163 and 164",
+   "save_from": [
+    "load",
+    "boat_moored_v5"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 5,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [
+      [
+       57,
+       39
+      ],
+      [
+       165,
+       50
+      ],
+      [
+       165,
+       50
+      ],
+      [
+       164,
+       61
+      ]
+     ],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 21,
+     "animals_by_type": {
+      "rabbit": 2,
+      "deer": 2,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 5,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "v1_animals",
+   "prepared": "browser_saves.json load case checkpoint_v1: the 0.1 new-game save (no animal list)",
+   "save_from": [
+    "load",
+    "checkpoint_v1"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 1,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 43,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 6,
+      "snowHare": 4,
+      "arcticFox": 2,
+      "polarBear": 2,
+      "ibex": 4,
+      "troll": 4,
+      "jaguar": 2
+     },
+     "stored": {
+      "version": 1,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "v3_animals",
+   "prepared": "browser_saves.json load case checkpoint_v3: the 0.3 new-game save with four prepared animals",
+   "save_from": [
+    "load",
+    "checkpoint_v3"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 3,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 25,
+     "animals_by_type": {
+      "rabbit": 2,
+      "deer": 2,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "polarBear": 2,
+      "troll": 4,
+      "jaguar": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "ibex": 2
+     },
+     "stored": {
+      "version": 3,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "v6_animals",
+   "prepared": "browser_saves.json load case checkpoint_v6: the 0.6 new-game save from Node (17 animals)",
+   "save_from": [
+    "load",
+    "checkpoint_v6"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 1,
+     "time": 0,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "art_fails",
+   "prepared": "browser_saves.json title case save_pad_a",
+   "save_from": [
+    "title",
+    "save_pad_a"
+   ],
+   "lang": "et",
+   "art": "fail",
+   "inputs": [
+    [
+     "art",
+     "fail"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open, ground art answered 404"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A and Y"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open, ground art answered 404",
+     "at_s": 1.5,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": false,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Uus kunst ei laadunud. V\u00e4rskenda lehte.",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "A and Y",
+     "at_s": 2.5,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": false,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Uus kunst ei laadunud. V\u00e4rskenda lehte.",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    }
+   ],
+   "shots": [
+    "g7_07_art_failed.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "en_save_continue",
+   "prepared": "browser_saves.json title case save_pad_a",
+   "save_from": [
+    "title",
+    "save_pad_a"
+   ],
+   "lang": "en",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y"
+    ],
+    [
+     "pad",
+     [
+      1
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "B, then A"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open",
+     "at_s": 0,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "Continue adventure \u2192",
+     "start_disabled": false,
+     "new_text": "New game Y",
+     "new_disabled": false,
+     "load_status": "WASD + mouse or Xbox controller \u00b7 A starts \u00b7 Y new game",
+     "intro": "Your world, supplies and buildings are saved. Version 0.6.0 awaits a new adventure.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Y",
+     "at_s": 0.6,
+     "game_script_ran": true,
+     "started": false,
+     "paused": true,
+     "menu": "newgame",
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "cancelNewGame",
+     "pad_focused": "cancelNewGame",
+     "start_text": "Continue adventure \u2192",
+     "start_disabled": false,
+     "new_text": "New game Y",
+     "new_disabled": false,
+     "load_status": "WASD + mouse or Xbox controller \u00b7 A starts \u00b7 Y new game",
+     "intro": "Your world, supplies and buildings are saved. Version 0.6.0 awaits a new adventure.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": {
+      "eyebrow": "A FRESH START",
+      "title": "Start a new adventure?",
+      "buttons": [
+       [
+        "cancelNewGame",
+        "Keep my current adventure"
+       ],
+       [
+        "confirmNewGame",
+        "Yes, start a new game"
+       ]
+      ]
+     },
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "B, then A",
+     "at_s": 1.9,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": "cancelNewGame",
+     "start_text": "Continue adventure \u2192",
+     "start_disabled": false,
+     "new_text": "New game Y",
+     "new_disabled": false,
+     "load_status": "WASD + mouse or Xbox controller \u00b7 A starts \u00b7 Y new game",
+     "intro": "Your world, supplies and buildings are saved. Version 0.6.0 awaits a new adventure.",
+     "overlay_hidden": true,
+     "toast": "Welcome back, Simm!",
+     "modal": null,
+     "day": 4,
+     "time": 0.7,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    }
+   ],
+   "shots": [
+    "g7_08_title_english.png"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "en_no_save_y",
+   "prepared": "none",
+   "save_from": null,
+   "lang": "en",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     [
+      3
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "Y",
+     "at_s": 0.7,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": false,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": null,
+     "start_text": "Start adventure \u2192",
+     "start_disabled": false,
+     "new_text": "New game Y",
+     "new_disabled": false,
+     "load_status": "WASD + mouse or Xbox controller \u00b7 A starts \u00b7 Y new game",
+     "intro": "One little explorer. A world of possibilities. Discover forest secrets, build a home and befriend Nups from the stars.",
+     "overlay_hidden": true,
+     "toast": "A new adventure begins. Welcome to Greenwood, Simm!",
+     "modal": null,
+     "day": 1,
+     "time": 0.7,
+     "x": 992,
+     "y": 992,
+     "wood": 0,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 31,
+     "animals_by_type": {
+      "deer": 5,
+      "rabbit": 9,
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 1,
+      "x": 992,
+      "y": 992,
+      "wood": 0
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "keyboard_enter",
+   "prepared": "browser_saves.json title case save_pad_a",
+   "save_from": [
+    "title",
+    "save_pad_a"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Escape"
+    ],
+    [
+     "key",
+     "KeyY"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Y key"
+    ],
+    [
+     "key",
+     "Enter"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Enter"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "Escape",
+     "at_s": 0.2,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Y key",
+     "at_s": 0.4,
+     "game_script_ran": true,
+     "started": false,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "BODY",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": false,
+     "toast": null,
+     "modal": null,
+     "day": 4,
+     "time": 0,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    },
+    {
+     "label": "Enter",
+     "at_s": 0.7,
+     "game_script_ran": true,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "save_found": true,
+     "save_version": 6,
+     "assets_ready": true,
+     "focus": "game",
+     "pad_focused": null,
+     "start_text": "J\u00e4tka seiklust \u2192",
+     "start_disabled": false,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": false,
+     "load_status": "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng",
+     "intro": "Sinu mets, varud ja ehitised on alles. Versioon 0.6.0 ootab uut seiklust.",
+     "overlay_hidden": true,
+     "toast": "Tere tagasi, Simm!",
+     "modal": null,
+     "day": 4,
+     "time": 0.3,
+     "x": 1200,
+     "y": 992,
+     "wood": 9,
+     "home": {
+      "level": 0,
+      "x": 24,
+      "y": 33
+     },
+     "boat_id": null,
+     "boats": [],
+     "in_cave": false,
+     "cave_kind": null,
+     "animals": 17,
+     "animals_by_type": {
+      "wolf": 2,
+      "bear": 1,
+      "skeleton": 2,
+      "fox": 3,
+      "snowHare": 2,
+      "arcticFox": 1,
+      "polarBear": 1,
+      "ibex": 2,
+      "troll": 2,
+      "jaguar": 1
+     },
+     "stored": {
+      "version": 6,
+      "day": 4,
+      "x": 1200,
+      "y": 992,
+      "wood": 9
+     }
+    }
+   ],
+   "shots": [],
+   "page_errors": []
+  },
+  {
+   "id": "corrupt_buildings_null",
+   "prepared": "browser_saves.json load case corrupt_buildings_null_v6: the 0.6 save with buildings null",
+   "save_from": [
+    "load",
+    "corrupt_buildings_null_v6"
+   ],
+   "lang": "et",
+   "art": "normal",
+   "inputs": [
+    [
+     "art",
+     "load"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "page open, 3 s"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A"
+    ],
+    [
+     "key",
+     "Enter"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "Enter"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "page open, 3 s",
+     "at_s": 3,
+     "game_script_ran": false,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "overlay_hidden": false,
+     "stored_length": 2877
+    },
+    {
+     "label": "A",
+     "at_s": 4.4,
+     "game_script_ran": false,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "overlay_hidden": false,
+     "stored_length": 2877
+    },
+    {
+     "label": "Enter",
+     "at_s": 4.9,
+     "game_script_ran": false,
+     "start_text": "Alusta seiklust \u2192",
+     "start_disabled": true,
+     "new_text": "Uus m\u00e4ng Y",
+     "new_disabled": true,
+     "load_status": "Mets \u00e4rkab\u2026 kohe algab seiklus.",
+     "overlay_hidden": false,
+     "stored_length": 2877
+    }
+   ],
+   "shots": [
+    "g7_09_buildings_null.png"
+   ],
+   "page_errors": [
+    "TypeError: Cannot read properties of null (reading 'some') | at /src/game.js:119:110"
+   ]
+  }
+ ]
+}

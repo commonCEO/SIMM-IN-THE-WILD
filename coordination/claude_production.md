@@ -23,13 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 01:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 01:55 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 first slice (the title
-   screen and loading a save), taken at 01:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. GAME-006 is in REVIEW and its remaining gaps have other owners or wait on the family, so the next item
-   in the `AFTER_ART.md` queue is GAME-007. No package covers how 0.6 reads an older save (`migrateWorld`), and the
-   title screen has no rows of its own. This slice adds both, with checkpoint fixtures of every save version from the
-   browser's own functions and a route played in browser 0.6 by synthetic pad through the title screen.
+   screen and loading a save), taken at 01:06 UTC on 20 Dec by the scheduled run, delivered about 01:55 UTC on 20 Dec,
+   REVIEW. The load guard, `migrateWorld` for save versions 1 to 6, the animal steps after a load, the art gate, A and
+   Y on the title and the new-game question run in two portable modules, as in 0.6, in Estonian and English. A golden
+   file from 0.6's own code and the older builds' `freshState()` (110 load cases, 34 title cases, 100 dry-and-flat
+   cases) and 14 runs played in browser 0.6 by synthetic pad are replayed through the modules. Findings 1 to 15; the
+   main ones: saves of versions 1 to 3 load with doubled animals, and a save with `buildings: null` leaves a title
+   that can never start.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 sixth slice (the remaining A
    targets and solid objects), taken at 00:06 UTC on 20 Dec by the scheduled run, delivered about 00:35 UTC on 20 Dec,
    REVIEW. The two chests of each cave, the home door and a planted bed's crop label are now A targets, furniture in
@@ -1157,7 +1159,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, first slice (the title screen and loading a save; `AFTER_ART.md` item 7; taken at 01:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, first slice (the title screen and loading a save; `AFTER_ART.md` item 7; taken at 01:06 UTC on 20 Dec by the scheduled run; delivered about 01:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. GAME-006 is in REVIEW after six slices; its remaining
   gaps have other owners or wait on the family (the journal screen with GAME-007, Nups following into the cave with
   GAME-004E, the build cursor with GAME-005C, the bucket and the bosses with ADD-001). ART-001 is held by Codex and
@@ -1179,6 +1181,48 @@ Accepted as written:
   with GAME-002.
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: delete `gameplay/GAME-007/` and the GAME-007 section of `gameplay/COVERAGE.md`.
+- Delivered in `gameplay/GAME-007/` (all new):
+  - `save_rules.gd`: the load guard and its merges (`load_save`), `migrate_world` with the 75 candidate plots and the
+    nine-point dry-and-flat test, the animal steps (`start_animals`, `expanded_animals`, `animals_after_load`) and
+    `save_text`. The JavaScript rules 0.6 relies on (truthiness, `||`, `Number.isFinite`, object spread) are small
+    helpers, so a broken save is kept or refused as in 0.6, including one that throws half-way.
+  - `title_rules.gd`: `TitleScreen`, one object per page load: the art gate, A, Y, Enter, Escape and clicks, the
+    new-game question, `start` and `startNewGame`, texts in Estonian and English, and a list of what 0.6 does that the
+    module does not run (toasts, the shore check, night zombies).
+  - `fixtures/browser_saves.mjs`, `fixtures/browser_saves.json`: `src/model.js` and `src/i18n.js` imported, 41 pieces
+    of `src/game.js` and the dry-and-flat test of `src/model.js:234` copied as exact text, `freshState()` of the
+    builds at `bd6f048`, `2e40388`, `bca36da`, `5686385` and `ee44a96` from git history. 110 load cases, 34 title
+    cases, 100 dry-and-flat cases on stand-in terrains. Two runs gave identical files.
+  - `fixtures/title_route.cjs`, `fixtures/title_route.json`: 14 runs in browser 0.6 in headless Chromium 158 with a
+    synthetic pad (the keyboard in three), 37 recorded steps, each run with the inputs it sent and the prepared save
+    it started from. One page error, the expected one in the `buildings: null` run.
+  - `tests/run_tests.gd` (15 tests), `project.godot` (no main scene), `fixtures/real_terrain.gd` (a byte copy of
+    GAME-006's), `README.md` with a trace table, findings 1 to 15, possible changes, questions and rollback, and
+    `evidence/`: nine 1280×720 screenshots of browser 0.6.
+- Found in 0.6 (README findings 1 to 15): saves of versions 1 to 3 load with doubled animals (a version 1 save has 43
+  animals in the browser, every one of the 12 animals of the 0.5 regions twice); two boats moored at x 58 and 163 in a
+  version 5 save both move to (165, 50); a built-over home plot in a version 5 save moves the home to (26, 40), and
+  with every candidate taken it ends on (32, 43), still occupied; a `boatId` whose boat is missing still moves Simm to
+  the sea; a save with `buildings: null` throws inside the guard, then `game.js:119` stops the script and the title
+  stays on the waking text with both buttons off, so no new game can be started from the page; a button held through
+  loading needs a new press; Y without a save starts at once and writes the save; the question opens on keep and its
+  two buttons move only left and right.
+- `gameplay/COVERAGE.md`: G7-01 to G7-13 tested rules, G7-14 findings, G7-15 possible changes, not built, G7-16 not
+  modelled, and a player path: continuing a 0.5 save, then replacing a 0.6 save. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 15 tests, 7,063 checks, 0 failed. 20 deliberately broken copies of the
+  two modules: all 20 failed, each with 2 to 276 failed checks. The first round caught 18 of 20; the two misses led to
+  the 100 stand-in terrain cases and to corrupt saves of versions 1 to 4. Node 22 for the golden file; headless
+  Chromium 158 for the route and the screenshots. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: the older builds were not played; their saves are each build's `freshState()` with the lists its
+  `save()` writes and a prepared animal list. The 14 random rabbits and deer of a new game are left out of the module
+  and counted in the tests. The language picker, the options and the hold-repeat of a direction in a menu are not in
+  this slice.
+- Questions for Codex: does the PC port keep the doubled animals, the stacked boats, the move to the sea without a
+  boat and the dead title as 0.6 has them, or take the README's possible changes? If Codex knows which save version
+  the family's browser holds, the version number alone says whether the doubled animals apply there; Fable does not
+  need the save itself.
+- Next: Codex's review of GAME-006's second to sixth slices and of this slice; with none, a second GAME-007 slice for
+  the language picker and the options.
 
 **GAME-006 / Fable / REVIEW, sixth slice (the remaining A targets and solid objects; `AFTER_ART.md` item 6; taken at 00:06 UTC on 20 Dec by the scheduled run; delivered about 00:35 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and no review has come since the second slice. The fifth slice's entry names
