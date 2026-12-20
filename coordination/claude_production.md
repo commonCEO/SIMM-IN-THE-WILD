@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 07:38 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 08:07 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eighth slice (three
+   open i18n and scroll items), taken at 08:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. G7-70's open parts: the 12 `tr` calls with other arguments, the right stick's scroll of the menus, and a
+   menu that opens again at a remembered scroll.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 seventh slice (three
    open accessibility items), taken at 07:06 UTC on 20 Dec by the scheduled run, delivered about 07:38 UTC on 20 Dec,
    REVIEW. A route in browser 0.6 by synthetic pad (8 runs, 69 steps) reads the attributes of the other menus and the
@@ -1212,6 +1216,28 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, eighth slice (three open i18n and scroll items: the 12 `tr` calls with other arguments, the right stick's scroll and a menu that opens again at a remembered scroll; `AFTER_ART.md` item 7; taken at 08:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The seventh slice is in REVIEW, and its entry names this
+  as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
+  when all documented gaps are accounted for". The ledger has 24 open parts in 11 items; this slice takes the three in
+  G7-70 that browser 0.6 and Node can close, and adds no new scope. It stops at REVIEW. The Fable art tickets are held
+  or gated as before.
+- The gap: G7-70's open parts. The 12 `tr` calls whose argument is not a fixed text (`game.js:22`, `:23`, `:59`,
+  `:123`, `:228`, `:262`, `:480`, `:605`, `:809`, `:826`, `:828`) are listed in the fifth slice's golden file but not
+  run. In a paused menu the right stick scrolls a panel by 12 px times the stick per pad read when it is past 0.25
+  (`:553`), and a d-pad or left stick move in a menu with no pad button scrolls the page by 110 px (`:558` and
+  `:559`); no route used either. A menu that opens again starts from the scroll and button it was closed at (`:132`,
+  `:284`, `:338`); the seventh slice's route never opened a menu again after leaving it at a scroll above 0.
+- Scope: in Node, each of the 12 calls' possible arguments taken from the source and the data and run through the real
+  `tr` in both languages; a route in browser 0.6 by synthetic pad that scrolls the journal, map, help, skills and a
+  workbench list with the right stick and the d-pad, and closes and opens menus at a scroll above 0. `a11y_rules.gd`
+  and `i18n_rules.gd` get the rules the recordings show; replay tests; COVERAGE rows; the ledger's G7-70 parts point
+  at the new rows.
+- Split rule: other packages' modules and tests are not changed.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `ff707f7` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, seventh slice (three open accessibility items: the other menus' attributes, the language list in the browser and the pause menu's scroll; `AFTER_ART.md` item 7; taken at 07:06 UTC on 20 Dec by the scheduled run; delivered about 07:38 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The sixth slice is in REVIEW, and its entry names this
