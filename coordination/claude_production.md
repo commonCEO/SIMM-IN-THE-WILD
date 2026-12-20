@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 01:55 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 02:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 second slice (the pause
+   menu, the language picker and the options), taken at 02:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip
+   is still `878a7bf`. The first slice is in REVIEW and names this as the next step. The pause menu, the language
+   picker, zoom, sound, fullscreen and the help page have no rows yet (G7-16 lists them as not modelled). This slice
+   adds them, with a golden file from the browser's own functions and a route played in browser 0.6 by synthetic pad
+   and keyboard.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 first slice (the title
    screen and loading a save), taken at 01:06 UTC on 20 Dec by the scheduled run, delivered about 01:55 UTC on 20 Dec,
    REVIEW. The load guard, `migrateWorld` for save versions 1 to 6, the animal steps after a load, the art gate, A and
@@ -1158,6 +1164,27 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, second slice (the pause menu, the language picker and the options; `AFTER_ART.md` item 7; taken at 02:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 first slice is in REVIEW, and its entry
+  names this as the next step: "with none, a second GAME-007 slice for the language picker and the options". The Fable
+  art tickets are held or gated as before.
+- The gap: the pause menu (`game.js:290`), the language picker (`:22-25`, `:289`; `i18n.js:523-529`), zoom (`:11-12`,
+  `:532`, `:537-538`, `:573`), sound (`:128-129`; `audio.js`), fullscreen (`:130`) and the help page (`:309`) have no
+  package and no COVERAGE row. G7-16 lists them as not modelled.
+- Scope: how each is reached by pad (Menu opens the pause menu, `:567`; R3 with the right stick zooms, `:573`), by
+  keyboard (Escape, the zoom keys) and by click (the HUD buttons, the title's English and Eesti buttons); what changes
+  on screen when the language changes, including an open menu and the title texts (`:23`); what is saved and read back
+  (`simm-language`, `simm-zoom`; zoom held to 55% to 150%, 85% by default); the volume slider and the sound button's
+  text; the fullscreen failure toast; the pause menu's six buttons and its three zoom buttons; Estonian and English. A
+  golden file from the browser's own functions; a route played in browser 0.6 by synthetic pad and keyboard; the
+  replay through a module; COVERAGE rows and a player path.
+- Split rule: what the pause menu's other buttons open stays with its owner: the skills with GAME-004C, the journal
+  with GAME-002, the new-game question with the first slice. Sound output itself is not checked (a headless browser
+  plays to no speaker); only the state and the texts.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `9c9356e` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, first slice (the title screen and loading a save; `AFTER_ART.md` item 7; taken at 01:06 UTC on 20 Dec by the scheduled run; delivered about 01:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. GAME-006 is in REVIEW after six slices; its remaining
