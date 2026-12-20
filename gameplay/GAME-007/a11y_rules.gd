@@ -40,6 +40,22 @@
 ## - the menus with no pad-focusable button, where the focus goes to Close
 ##   (game.js:165), and the menus whose buttons carry no aria attribute.
 ##
+## The eighth slice adds, from game.js and checked against
+## fixtures/scroll_route.json:
+## - the right stick in a paused menu (game.js:553): past 0.25 it moves one
+##   panel by 12 px times the stick at each pad read, and readPad runs once per
+##   frame (game.js:882). The panel is #modalDetail in skills, #recipeDetail in
+##   the four workbench kinds and #modalContent in every other menu. The
+##   browser keeps whole pixels: the nearest one, between 0 and the end;
+## - the d-pad or the left stick past 0.40 in a menu with no pad button
+##   (game.js:556 to 559): #modalContent moves 110 px per step, once on the
+##   press, again 260 ms later and then every 85 ms while it is held, each on
+##   the first frame at or after that time;
+## - a menu opened again (game.js:132, 284 and 338): it starts from the scroll
+##   it was left at, then focuses the button with the saved data-key, else the
+##   first ready recipe, else the first button, and the pad focus scroll above
+##   runs from there. The pause menu's buttons have no data-key (game.js:290).
+##
 ## Plain GDScript on RefCounted; no scene, no autoload.
 
 const I18n := preload("res://i18n_rules.gd")
@@ -99,6 +115,18 @@ const PLAIN_BAG_BUTTONS := ["bagDrop"]
 const SCROLL_INSIDE := 8.0
 const SCROLL_MARGIN := 12.0
 const NO_SCROLL_ON_OPEN := ["help", "journal"]
+
+## The pad's scroll in a paused menu (game.js:553 to 559).
+const STICK_DEAD := 0.25
+const STICK_STEP := 12.0
+const PAGE_STEP := 110.0
+const LEFT_STICK_MOVE := 0.40
+const REPEAT_FIRST_MS := 260.0
+const REPEAT_NEXT_MS := 85.0
+const WORKBENCH_KINDS := ["craft", "build", "fire", "furnace"]
+## Menus whose buttons the source gives no data-key, so opening one again
+## cannot find the button it was left on.
+const UNKEYED_MENUS := ["pause"]
 
 ## The one reduced-motion rule (style.css:16): the title art's float animation
 ## stops. game.js does not read the setting.
@@ -201,3 +229,75 @@ static func pad_move_scroll(scroll_top: float, found: bool, box: Array, bounds: 
 	if not found:
 		return roundi(scroll_top)
 	return menu_scroll(scroll_top, box, bounds, scroll_height, client_height)
+
+
+## The panel the right stick moves in a paused menu (game.js:553).
+static func stick_panel(kind: String) -> String:
+	if kind == "skills":
+		return "modalDetail"
+	if WORKBENCH_KINDS.has(kind):
+		return "recipeDetail"
+	return "modalContent"
+
+
+## The panel's scrollTop after one pad read with the right stick at ay.
+## The browser stores the nearest whole pixel, between 0 and max_scroll.
+static func stick_scroll(scroll_top: float, ay: float, max_scroll: float) -> int:
+	if absf(ay) <= STICK_DEAD:
+		return roundi(scroll_top)
+	return int(clampf(floorf(scroll_top + STICK_STEP * ay + 0.5), 0.0, maxf(0.0, max_scroll)))
+
+
+## The direction of a pad read in a paused menu: the d-pad first (up, down,
+## left, right), else the left stick past 0.40 along its larger axis, the
+## vertical one on a tie. Returns [] for none.
+static func pad_direction(up: bool, down: bool, left: bool, right: bool, lx: float, ly: float) -> Array:
+	if up:
+		return [0, -1]
+	if down:
+		return [0, 1]
+	if left:
+		return [-1, 0]
+	if right:
+		return [1, 0]
+	if maxf(absf(lx), absf(ly)) > LEFT_STICK_MOVE:
+		if absf(ly) >= absf(lx):
+			return [0, int(signf(ly))]
+		return [int(signf(lx)), 0]
+	return []
+
+
+## #modalContent after one page step in a menu with no pad button.
+static func page_scroll(scroll_top: float, dir_y: int, max_scroll: float) -> int:
+	return int(clampf(roundf(scroll_top + PAGE_STEP * dir_y), 0.0, maxf(0.0, max_scroll)))
+
+
+## The step timing of a held direction, one call per pad read. state holds
+## "key" (the last direction as text, "" for none) and "repeat_at" (ms).
+## Returns true when this read moves. openModal resets both (game.js:286).
+static func repeat_step(state: Dictionary, direction: Array, now_ms: float) -> bool:
+	var key := "" if direction.is_empty() else "%d,%d" % [direction[0], direction[1]]
+	var moved := false
+	if key != "" and key != str(state.get("key", "")):
+		moved = true
+		state["repeat_at"] = now_ms + REPEAT_FIRST_MS
+	elif key != "" and now_ms >= float(state.get("repeat_at", 0.0)):
+		moved = true
+		state["repeat_at"] = now_ms + REPEAT_NEXT_MS
+	state["key"] = key
+	if key == "":
+		state["repeat_at"] = 0.0
+	return moved
+
+
+## The button a menu opened again focuses (game.js:338): the saved key's
+## button, else the first ready one, else the first. keys holds each pad
+## button's data-key ("" for none), ready whether each is data-available true.
+static func reopen_index(saved_key: String, keys: Array, ready: Array) -> int:
+	if saved_key != "":
+		var keep := keys.find(saved_key)
+		if keep >= 0:
+			return keep
+	var first_ready := ready.find(true)
+	return first_ready if first_ready >= 0 else 0
+

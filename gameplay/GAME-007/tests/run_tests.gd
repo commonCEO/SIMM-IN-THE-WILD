@@ -108,6 +108,11 @@ const TESTS := [
 	"test_menus_attributes",
 	"test_menus_scroll_rule",
 	"test_menus_findings",
+	"test_scroll_route_present",
+	"test_tr_calls",
+	"test_stick_scroll_rule",
+	"test_page_scroll_rule",
+	"test_remembered_scroll",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -131,6 +136,7 @@ var golden5: Dictionary
 var route5: Dictionary
 var ledger: Dictionary
 var route7: Dictionary
+var route8: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -155,6 +161,7 @@ func _run() -> void:
 	route5 = _load("res://fixtures/a11y_route.json")
 	ledger = _load("res://fixtures/gap_ledger.json")
 	route7 = _load("res://fixtures/menus_route.json")
+	route8 = _load("res://fixtures/scroll_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -3058,4 +3065,322 @@ func test_menus_findings() -> bool:
 	check(after.menu == "map" and after.modal.open and after.paused, "after the error B no longer closes the map")
 	var good := route7_step("menus_en", "RB: map")
 	check(good.menu == "map" and good.menu_ids.is_empty() and route7_step("menus_en", "B").menu == null, "with interior null the map opens and B closes the bag after it")
+	return true
+
+
+# ---------- Eighth slice: the 12 tr calls and the pad's scroll ----------
+
+const RUNS8 := ["tr_calls_en", "tr_calls_et", "stick_en", "pages_en", "remember_en"]
+const PANELS8 := ["modalContent", "recipeList", "recipeDetail", "modalDetail"]
+const SHOTS8 := ["g7_42_journal_right_stick.png", "g7_43_crafting_opened_again.png", "g7_44_pause_opened_again.png"]
+## The static texts the game writes over once it runs, in the English boot.
+const REWRITTEN8 := ["#dayLabel", "#timeLabel", "#skillSubtitle", "#startOverlay > div:nth-child(1) > div:nth-child(1) > p:nth-child(5)",
+	"#startButton", "#loadStatus", "#controllerStatus", "#bagCount"]
+
+
+func route8_run(id: String) -> Dictionary:
+	for r in route8.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+func route8_step(id: String, label: String) -> Dictionary:
+	for s in route8_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+## Each panel's highest scrollTop (scrollHeight - clientHeight) in each menu of
+## a run, from the steps recorded in that menu; every step must agree.
+func max_scrolls8(id: String) -> Dictionary:
+	var out := {}
+	for s in route8_run(id).get("steps", []):
+		if s.menu == null:
+			continue
+		for p in PANELS8:
+			var v = s.panels.get(p)
+			if v == null:
+				continue
+			var m := maxf(0.0, float(v.scroll_height) - float(v.client_height))
+			var k := "%s %s" % [s.menu, p]
+			if out.has(k):
+				check(out[k] == m, "%s %s: the same highest scroll in every step" % [id, k])
+			out[k] = m
+	return out
+
+
+## The scrollTop a panel holds in a step.
+static func top8(s: Dictionary, panel := "modalContent") -> int:
+	return int(s.panels[panel].scroll_top)
+
+
+func test_scroll_route_present() -> bool:
+	check(str(route8.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route8.get("chromium"))
+	same(route8.get("sources", {}), route7.get("sources", {}), "the eighth slice's runs read the six files the seventh slice's runs read")
+	same(route8.get("runs", []).map(func(r): return r.id), RUNS8, "5 browser runs")
+	var steps := 0
+	var shots: Array = []
+	for r in route8.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+		var kinds: Array = ["pad", "axes", "record"] if r.has("frames") else ["pad", "record"]
+		check(r.inputs.all(func(x): return kinds.has(x[0])), r.id + ": the synthetic pad only, no keyboard and no clicks")
+		same(r.viewport, [1280, 720], r.id + ": the window size")
+		check(r.lang == r.id.right(2), r.id + ": the language stored before the boot")
+		check(r.steps[0].label == "A: the save continues" and r.steps[0].started and r.steps[0].menu == null, r.id + ": A continues the save first")
+		shots.append_array(r.shots)
+	check(steps == 64, "64 recorded steps (%d)" % steps)
+	same(shots, SHOTS8, "3 screenshots")
+	for f in shots:
+		check(FileAccess.file_exists("res://evidence/" + f), "evidence/%s is in the package" % f)
+	for id in ["stick_en", "pages_en"]:
+		var fr: Array = route8_run(id).frames
+		var rising := true
+		for i in range(1, fr.size()):
+			rising = rising and float(fr[i].t) > float(fr[i - 1].t)
+		check(rising, id + ": the logged frame times rise")
+	check(route8_run("stick_en").frames.size() == 1115 and route8_run("pages_en").frames.size() == 813, "1115 and 813 logged frames")
+	check(route8_run("tr_calls_en").has("boot") and route8_run("tr_calls_et").has("boot") and route8_run("tr_calls_et").has("after_switch"),
+		"the calls read at both boots, and the static copy again after the switch to English")
+	var cjs := FileAccess.get_file_as_string("res://fixtures/scroll_route.cjs")
+	check(cjs.contains("const y = m.tr(x);") and cjs.contains("if (window.__logging) requestAnimationFrame(f);"),
+		"the route runs the page's own tr and logs one entry per animation frame")
+	return true
+
+
+## The 12 tr calls the fifth slice listed with an argument that is not a fixed
+## text, each run in the page through the game's own tr.
+func test_tr_calls() -> bool:
+	var t = table5()
+	var en: Dictionary = route8_run("tr_calls_en").get("boot", {})
+	var et: Dictionary = route8_run("tr_calls_et").get("boot", {})
+	var after: Dictionary = route8_run("tr_calls_et").get("after_switch", {})
+	same([en.language, en.lang, et.language, et.lang, after.language, after.lang], ["en", "en", "et", "et", "en", "en"],
+		"the boots ran in English and in Estonian, and the pad switched the second to English")
+	for lang in ["en", "et"]:
+		var b: Dictionary = en if lang == "en" else et
+		var wrong: Array = b.pairs.filter(func(p): return t.tr_text(p[0], lang) != p[1]).map(func(p): return p[0])
+		check(wrong.is_empty(), "%s: the module's tr gives the page's result for each of the %d texts (%s)" % [lang, b.pairs.size(), wrong.slice(0, 3)])
+	check(en.pairs.size() == 820 and et.pairs.size() == 544, "820 texts through tr in English, 544 in Estonian")
+	check(et.pairs.all(func(p): return p[0] == p[1]), "Estonian: tr returns every text unchanged")
+	same(en.calls.map(func(c): return int(c.line)), golden5.other_calls.map(func(c): return int(c.line)), "the 12 calls sit on the lines the fifth slice listed")
+	same(en.calls.map(func(c): return c.sites.size() if c.has("sites") else c.items.size()), [9, 52, 2, 6, 74, 7, 49, 2, 6, 3, 2, 2],
+		"items per call (notify: call sites)")
+	var items: Array = []
+	for c in en.calls:
+		if c.has("sites"):
+			for s in c.sites:
+				items.append_array(s.items)
+		else:
+			items.append_array(c.items)
+	check(items.size() == 565, "565 arguments in all (%d)" % items.size())
+	var bad: Array = items.filter(func(i): return t.tr_text(i.arg, "en") != i.out)
+	check(bad.is_empty(), "the module's tr gives each call's English result (%s)" % [bad.slice(0, 2)])
+	var et_left: Array = items.filter(func(i): return t.judge(i.arg, i.out).et_letters)
+	check(et_left.is_empty(), "no English result keeps an Estonian letter (%s)" % [et_left.slice(0, 2)])
+	# notify (game.js:123): 74 call sites, every argument already through tr.
+	var sites: Array = en.calls[4].sites
+	var kinds := {}
+	for s in sites:
+		kinds[s.kind] = kinds.get(s.kind, 0) + 1
+	same(kinds, {"tr_text": 56, "tr_template": 6, "template": 1, "expression": 11}, "notify: the 74 call sites by the kind of argument")
+	same(sites.filter(func(s): return s.kind == "expression").map(func(s): return int(s.line)), [60, 125, 265, 265, 347, 349, 423, 451, 631, 633, 808],
+		"notify: the 11 sites whose argument is an expression")
+	var notified := 0
+	var changed := 0
+	for s in sites:
+		for i in s.items:
+			notified += 1
+			changed += 1 if i.out != i.arg else 0
+	check(notified == 425 and changed == 0, "notify: 425 arguments, and its own tr changes none, each is English already (%d, %d)" % [notified, changed])
+	var js := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/game.js"))
+	check(js.count("notify(") == 75 and js.contains("function notify(text){"), "game.js has the 74 notify calls and the function (%d)" % js.count("notify("))
+	# The NPC roles: npcData is localizedData, so game.js:605 runs tr a second time.
+	check(en.calls[8].items.all(func(i): return i.out == i.arg), "NPC roles: tr of an English role is the same role, for all 6")
+	check(en.calls[1].items.filter(func(i): return i.out == i.arg).size() == 23, "static text: 23 of 52 stay the same (symbols, numbers, SIMM, English, Eesti, key names)")
+	# The static copy (game.js:15 to 22) against the live page.
+	var reads := {"English boot": [en, "en"], "Estonian boot": [et, "et"], "after the switch": [after, "en"]}
+	for name in reads:
+		var b: Dictionary = reads[name][0]
+		var lang: String = reads[name][1]
+		check(b.static_texts.size() == 51 and b.static_attributes.size() == 9, name + ": 51 static texts and 9 attributes")
+		check(b.static_texts.all(func(x): return x.expected == t.tr_text(x.source, lang)), name + ": the module's tr of each static text is the page's")
+		check(b.static_attributes.all(func(x): return x.expected == t.tr_text(x.source, lang)), name + ": the module's tr of each attribute is the page's")
+		check(b.title.expected == t.tr_text(b.title.source, lang) and b.title.live == b.title.expected, name + ": the page title is tr of index.html's title")
+		var off: Array = b.static_attributes.filter(func(x): return x.live != x.expected)
+		check(off.size() == 1 and off[0].path == "#hearts" and off[0].live == "5 / 5 \u00b7 " + off[0].expected, name + ": 8 of 9 attributes; the HUD writes the hearts' label with the count")
+	same(en.static_texts.filter(func(x): return x.live != x.expected).map(func(x): return x.path), REWRITTEN8,
+		"English boot: 43 of 51 static texts show tr of the source; the game writes the other 8")
+	same(et.static_texts.filter(func(x): return x.live != x.expected).map(func(x): return x.path), REWRITTEN8.filter(func(p): return p != "#timeLabel"),
+		"Estonian boot: 44 of 51; the clock still read 5:00")
+	same(after.static_texts.filter(func(x): return x.live != x.expected).map(func(x): return x.path), REWRITTEN8 + ["#modal > div:nth-child(5)"],
+		"after the switch: 42 of 51; openModal also wrote the menu hint")
+	same([en.audio.live, et.audio.live, after.audio.live], [t.tr_text("\u266b Heli v\u00e4ljas", "en"), "\u266b Heli v\u00e4ljas", t.tr_text("\u266b Heli v\u00e4ljas", "en")],
+		"the sound button, off: tr of the text game.js:23 picks")
+	same(route8.spec.audio.texts, ["\u266b Heli sees", "\u266b Heli v\u00e4ljas"], "game.js:23 picks one of two texts")
+	return true
+
+
+## The right stick in a paused menu (game.js:553), frame by frame.
+func test_stick_scroll_rule() -> bool:
+	var mx := max_scrolls8("stick_en")
+	same({"journal": mx["journal modalContent"], "craft": mx["craft recipeDetail"], "build": mx["build recipeDetail"], "skills": mx["skills modalDetail"], "map": mx["map modalContent"]},
+		{"journal": 1338, "craft": 64, "build": 88, "skills": 24, "map": 3}, "the highest scroll of the panel the stick moves, per menu")
+	check(mx["craft recipeList"] == 681 and mx["build recipeList"] == 576, "the long recipe lists could scroll 681 and 576")
+	var fr: Array = route8_run("stick_en").frames
+	var pairs := 0
+	var moved := 0
+	var wrong: Array = []
+	var other_rules := {"truncate": 0, "ceil": 0, "raw": 0}
+	var deltas := {}
+	var list_moved := false
+	for i in range(1, fr.size()):
+		var a: Dictionary = fr[i - 1]
+		var b: Dictionary = fr[i]
+		if a.menu != b.menu or b.menu == null:
+			continue
+		pairs += 1
+		var p := A11y.stick_panel(b.menu)
+		var m: float = mx.get("%s %s" % [b.menu, p], 0.0)
+		var ay := float(b.ay)
+		for q in PANELS8:
+			if (a[q] == null) != (b[q] == null):
+				wrong.append("%s %s %s appears" % [b.t, b.menu, q])
+				continue
+			if a[q] == null:
+				continue
+			var want: int = A11y.stick_scroll(float(a[q]), ay, m) if q == p else int(a[q])
+			if int(b[q]) != want:
+				wrong.append("%s %s %s %s to %s, not %s" % [b.t, b.menu, q, a[q], b[q], want])
+		list_moved = list_moved or (a.recipeList != null and a.recipeList != b.recipeList)
+		if absf(ay) > A11y.STICK_DEAD:
+			moved += 1
+			var raw := float(a[p]) + 12.0 * ay
+			other_rules["truncate"] += 1 if int(clampf(float(int(raw)), 0.0, m)) != int(b[p]) else 0
+			other_rules["ceil"] += 1 if int(clampf(ceilf(raw), 0.0, m)) != int(b[p]) else 0
+			other_rules["raw"] += 1 if clampf(raw, 0.0, m) != float(b[p]) else 0
+		if b.menu == "journal" and float(a[p]) + 12.0 * ay >= 0.0 and float(a[p]) + 12.0 * ay <= m:
+			var k := "%.2f" % ay
+			if not deltas.has(k):
+				deltas[k] = []
+			var d := int(b[p]) - int(a[p])
+			if not deltas[k].has(d):
+				deltas[k].append(d)
+	check(wrong.is_empty(), "stick_scroll and stick_panel give every panel's scroll after each of the %d frame pairs (%s)" % [pairs, wrong.slice(0, 3)])
+	check(pairs == 1110 and moved == 627, "1110 frame pairs in a menu, 627 with the stick past 0.25 (%d)" % moved)
+	same(other_rules, {"truncate": 33, "ceil": 34, "raw": 67}, "cutting off, rounding up or keeping the fraction each miss frames that rounding to the nearest pixel fits")
+	same(deltas, {"1.00": [12], "0.50": [6], "0.35": [4], "0.30": [4], "0.26": [3], "0.25": [0], "0.20": [0], "-0.35": [-4], "0.00": [0], "-1.00": [-12]},
+		"journal: the scroll per frame for each stick value")
+	check(not list_moved, "in crafting and building the stick moves the recipe detail, never the recipe list")
+	var dts: Array = []
+	for i in range(1, fr.size()):
+		dts.append(float(fr[i].t) - float(fr[i - 1].t))
+	check(dts.min() >= 16.0 and dts.max() <= 50.5, "frames came every %.1f to %.1f ms, so 12 px a frame was not a fixed speed" % [dts.min(), dts.max()])
+	var shot := route8_step("stick_en", "journal: right stick 1 again")
+	check(shot.menu == "journal" and top8(shot) > 0, "the journal shot is taken in the journal, scrolled")
+	return true
+
+
+## The d-pad and the left stick in a menu with no pad button (game.js:556 to
+## 560): 110 px a step, again after 260 ms, then every 85 ms.
+func test_page_scroll_rule() -> bool:
+	var mx := max_scrolls8("pages_en")
+	same([mx["help modalContent"], mx["journal modalContent"], mx["map modalContent"]], [276.0, 1338.0, 3.0], "help, journal and map could scroll 276, 1338 and 3")
+	var fr: Array = route8_run("pages_en").frames
+	var state := {"key": "", "repeat_at": 0.0}
+	var pairs := 0
+	var moves := 0
+	var wrong: Array = []
+	var times := {}
+	for i in range(1, fr.size()):
+		var a: Dictionary = fr[i - 1]
+		var b: Dictionary = fr[i]
+		if a.menu != b.menu:
+			state = {"key": "", "repeat_at": 0.0}
+			continue
+		if b.menu == null:
+			continue
+		var dir := A11y.pad_direction(b.up, b.down, false, false, float(b.lx), float(b.ly))
+		var step := A11y.repeat_step(state, dir, float(b.t))
+		if not A11y.NO_BUTTON_MENUS.has(b.menu):
+			continue
+		pairs += 1
+		var want := int(a.modalContent)
+		if step and int(dir[1]) != 0:
+			moves += 1
+			want = A11y.page_scroll(float(a.modalContent), int(dir[1]), mx.get(b.menu + " modalContent", 0.0))
+			if not times.has(b.menu):
+				times[b.menu] = []
+			times[b.menu].append(float(b.t))
+		if int(b.modalContent) != want:
+			wrong.append("%s %s %s to %s, not %s" % [b.t, b.menu, a.modalContent, b.modalContent, want])
+	check(wrong.is_empty(), "pad_direction, repeat_step and page_scroll give the scroll after each of the %d frame pairs (%s)" % [pairs, wrong.slice(0, 3)])
+	check(moves == 54, "54 page steps in the frames (%d)" % moves)
+	var steps := {}
+	for s in route8_run("pages_en").steps:
+		if s.menu in ["help", "journal", "map"]:
+			steps[s.label] = top8(s)
+	same(steps, {"Menu, down, A: the help page": 0, "help: down": 110, "help: down again": 220, "help: down held 1000 ms": 276, "help: up": 166,
+		"help: left stick up 0.6 for 600 ms": 0, "help: left stick down 0.35 for 600 ms": 0, "help: up held 3000 ms": 0,
+		"View, RB: the journal": 0, "journal: down": 110, "journal: down held 600 ms": 660, "LB, LB: the map": 0, "map: down": 3, "map: up": 0},
+		"the scroll after each step in help, the journal and the map")
+	var hold: Array = times.get("journal", []).slice(1)
+	same(hold.map(func(x): return roundi(x - float(hold[0]))), [0, 267, 367, 467, 567], "journal, down held 600 ms: steps at 0, 267, then each 100 ms (85 ms and the next frame)")
+	same([A11y.pad_direction(false, false, false, false, 0.0, 0.35), A11y.pad_direction(false, false, false, false, 0.0, -0.6), A11y.pad_direction(true, false, false, false, 0.0, 0.9),
+		A11y.pad_direction(false, false, false, false, 0.5, 0.5), A11y.pad_direction(false, false, false, false, -0.6, 0.5)], [[], [0, -1], [0, -1], [0, 1], [-1, 0]],
+		"the left stick moves past 0.40, the d-pad first, the vertical axis on a tie")
+	return true
+
+
+## A menu opened again (game.js:132, :284 and :338): the saved data-key and scroll.
+func test_remembered_scroll() -> bool:
+	var rid := "remember_en"
+	var craft := route8_step(rid, "crafting: down 8 times")
+	var again := route8_step(rid, "RB, RB: crafting again")
+	check(craft.scroll.focus == "peacePotion" and int(craft.menu_index) == 16 and top8(craft, "recipeList") == 681, "crafting left at peacePotion with the list at 681")
+	var ready: Array = again.elements.filter(func(e): return e.get("recipe") != null).map(func(e): return e.available == "true")
+	check(ready.size() == again.menu_ids.size(), "one ready flag per recipe button")
+	check(A11y.reopen_index("peacePotion", again.menu_ids, ready) == 16 and int(again.menu_index) == 16 and again.scroll.focus == "peacePotion" and top8(again, "recipeList") == 681,
+		"crafting opened again from the bag focuses peacePotion at 681")
+	check(A11y.reopen_index("", again.menu_ids, ready) == 0 and again.menu_ids[0] == "fiber" and ready[0], "with no saved key it would be fiber, the first ready recipe")
+	var build := route8_step(rid, "RB: building")
+	var build_ready: Array = build.elements.filter(func(e): return e.get("recipe") != null).map(func(e): return e.available == "true")
+	check(A11y.reopen_index("", build.menu_ids, build_ready) == int(build.menu_index) and build.scroll.focus == "table", "building's first open focuses its first ready plan, table")
+	var left := route8_step(rid, "building: down 6 times")
+	check(left.scroll.focus == "goldLamp" and top8(left, "recipeList") == 576, "building left at goldLamp with the list at 576")
+	var lb := route8_step(rid, "LB: crafting from building")
+	var rb := route8_step(rid, "RB: building from crafting")
+	check(lb.scroll.focus == "peacePotion" and top8(lb, "recipeList") == 681 and rb.scroll.focus == "goldLamp" and top8(rb, "recipeList") == 576,
+		"LB and RB between the two keep both lists where they were left")
+	var first := route8_step(rid, "Menu: the pause menu")
+	var down := route8_step(rid, "pause: down 4 times")
+	var back := route8_step(rid, "Menu: the pause menu again")
+	check(top8(first) == 0 and first.scroll.focus == "resumeGame", "a fresh pause menu opens at 0 on resumeGame")
+	check(down.scroll.focus == "pauseZoomReset" and int(down.menu_index) == 8 and top8(down) == 192, "pause left at pauseZoomReset with the menu at 192")
+	var keys: Array = back.menu_ids.map(func(_x): return "")
+	check(A11y.UNKEYED_MENUS.has("pause") and A11y.reopen_index("", keys, keys.map(func(_x): return false)) == 0 and int(back.menu_index) == 0 and back.scroll.focus == "resumeGame",
+		"pause opened again focuses resumeGame, not pauseZoomReset: its buttons have no data-key")
+	var f0: Array = first.scroll.focus_box
+	var before := [float(f0[0]) - 192.0, float(f0[1]) - 192.0]
+	check(A11y.menu_scroll(192.0, before, back.scroll.bounds, float(back.scroll.scroll_height), float(back.scroll.client_height)) == 26 and top8(back) == 26,
+		"menu_scroll from the saved 192 brings resumeGame into view at 26")
+	same(back.scroll.focus_box, [float(f0[0]) - 26.0, float(f0[1]) - 26.0], "resumeGame's box is the first open's box moved up by 26")
+	var js := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/game.js")).split("\n")
+	var save := "menuSelections[menuKind]={key:menuCache[menuIndex]?.dataset.key,scroll:($('recipeList')||$('modalContent')).scrollTop}"
+	check(js[131].begins_with("function closeModal(){if(menuKind)" + save), "game.js:132: closeModal saves the key and the scroll")
+	check(js[283].contains("if(menuKind)" + save + ";const previousKey=menuSelections[kind]?.key;"), "game.js:284: openModal saves the menu it leaves")
+	check(js[285].contains("menuDirection=null;menuRepeatAt=0;"), "game.js:286: openModal resets the held direction")
+	check(js[289].contains("kind==='pause'") and js[289].contains("<button id=\"resumeGame\"") and not js[289].contains("data-key"), "game.js:290: the pause buttons have ids and no data-key")
+	check(js[337].contains("($('recipeList')||$('modalContent')).scrollTop=menuSelections[kind]?.scroll||0;const keep=previousKey?menuCache.findIndex(b=>b.dataset.key===previousKey):-1;const firstReady=menuCache.findIndex(b=>b.dataset.available==='true');focusMenu(keep>=0?keep:firstReady>=0?firstReady:0,!['help','journal'].includes(kind));"),
+		"game.js:338: the saved scroll, then the saved key, the first ready button or the first")
+	check(js[220] == "const workbenchKinds=['craft','build','fire','furnace'];" and A11y.WORKBENCH_KINDS == ["craft", "build", "fire", "furnace"], "game.js:221: the four workbench menus")
+	check(js[552].contains("if(Math.abs(ay)>.25){const panel=menuKind==='skills'?$('modalDetail'):workbenchKinds.includes(menuKind)?$('recipeDetail'):$('modalContent');panel.scrollTop+=ay*12;}"),
+		"game.js:553: the right stick moves one panel 12 px a pad read")
+	check(js[555].contains("else if(Math.max(Math.abs(lx),Math.abs(ly))>.40)direction=Math.abs(ly)>=Math.abs(lx)?{x:0,y:Math.sign(ly)}:{x:Math.sign(lx),y:0};"), "game.js:556: the left stick past 0.40")
+	check(js[557].contains("if(!menuCache.length&&direction.y)$('modalContent').scrollTop+=direction.y*110;else moveMenu(direction.x,direction.y);menuRepeatAt=now+260;}"), "game.js:558: a new direction, then 260 ms")
+	check(js[558].contains("if(!menuCache.length&&direction.y)$('modalContent').scrollTop+=direction.y*110;else moveMenu(direction.x,direction.y);menuRepeatAt=now+85;}"), "game.js:559: then every 85 ms")
+	check(js[881].begins_with("function frame(time){") and js[881].contains("const pad=readPad();") and js[881].count("readPad(") == 1, "game.js:882: one pad read per animation frame")
 	return true

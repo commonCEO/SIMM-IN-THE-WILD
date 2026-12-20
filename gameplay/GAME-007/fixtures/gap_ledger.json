@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, and in the eighth slice for G7-70.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,15 +21,15 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 531,
+  "rows_in_coverage": 538,
   "by_status": {
-   "pass": 295,
-   "method": 99,
-   "proposal": 73,
+   "pass": 300,
+   "method": 100,
+   "proposal": 74,
    "qualified": 64
   },
   "parts_by_kind": {
-   "rows": 130,
+   "rows": 133,
    "here": 1,
    "pc": 10,
    "art": 14,
@@ -37,7 +37,7 @@
    "design": 6,
    "measure": 1,
    "limit": 22,
-   "open": 24
+   "open": 21
   }
  },
  "rows": [
@@ -1827,8 +1827,11 @@
     },
     {
      "part": "the 12 tr calls with other arguments",
-     "kind": "open",
-     "note": "listed, not run; a GAME-007 i18n revision"
+     "kind": "rows",
+     "rows": [
+      "G7-77",
+      "G7-78"
+     ]
     },
     {
      "part": "window sizes and browser zoom",
@@ -1837,13 +1840,18 @@
     },
     {
      "part": "the right stick's scroll of the journal, map and help pages",
-     "kind": "open",
-     "note": "not used by the seventh slice route; a later GAME-007 route"
+     "kind": "rows",
+     "rows": [
+      "G7-79",
+      "G7-80"
+     ]
     },
     {
      "part": "a menu that opens again at a remembered scroll above 0",
-     "kind": "open",
-     "note": "not reached by the seventh slice route; a later GAME-007 route"
+     "kind": "rows",
+     "rows": [
+      "G7-81"
+     ]
     },
     {
      "part": "Godot's own translation system",

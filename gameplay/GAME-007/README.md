@@ -1055,3 +1055,121 @@ Evidence and opinion: the attributes, the scroll values, the page error and the 
 ## Rollback (seventh slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `107d5f1`, and delete `fixtures/menus_route.cjs`, `fixtures/menus_route.json` and `evidence/g7_38` to `g7_41`.
+
+## Eighth slice: the 12 tr calls, the right stick's scroll and menus opened again
+
+Written by Fable (Claude production session). The hourly check took this slice at 08:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the seventh slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures; this slice closes the three open parts of G7-70:
+
+- the sixth slice's item 12, the 12 `tr` calls with other arguments, which were listed and not run;
+- the right stick's scroll of the journal, map and help pages, which the seventh slice's route did not use;
+- a menu that opens again at a remembered scroll above 0, which the seventh slice's route did not reach.
+
+## The route (eighth slice)
+
+`fixtures/scroll_route.cjs` serves `src/` from this checkout and plays browser 0.6 in headless Chromium 158 with a synthetic pad only: buttons and sticks, no keyboard and no clicks. It reads the seventh slice's fields, the scroll of `#modalContent`, `#recipeList`, `#recipeDetail` and `#modalDetail` at each step, and in two runs a frame log: after each animation frame, the sticks, the d-pad, the open menu and the four scrolls. It wrote `fixtures/scroll_route.json`: 5 runs, 64 steps, no page errors.
+
+1. `tr_calls_en` and `tr_calls_et`: an English and an Estonian boot at the bench. The 12 calls run in the page through the game's own `tr`, imported from `src/i18n.js` by the URL `game.js` uses. In the Estonian run the pad then switches to English in the language list, and the static copy is read again.
+2. `stick_en`: View, then RB through the journal, crafting, building, skills and the map, with the right stick held at set values. 1115 frames.
+3. `pages_en`: the help page, the journal and the map with the d-pad and the left stick. 813 frames.
+4. `remember_en`: crafting and building left at a scroll and opened again, also by LB and RB; the pause menu left at 192 px and opened again.
+
+The arguments of the 12 calls come from the source text, read by the route, and from `model.js`'s data. Each `notify` site is filled with every value the source gives it: each recipe name, each item name, the 7 foods with their values, the 4 camera directions, floors 1 to 3 and the forage finds, and for `recipeBlock` and `placement` each fixed text, with numbers as 7, as `browser_i18n.mjs` does.
+
+Screenshots: `evidence/g7_42_journal_right_stick.png`, `g7_43_crafting_opened_again.png` and `g7_44_pause_opened_again.png`.
+
+## Rules added (eighth slice)
+
+`a11y_rules.gd` gains the paused pad's scroll (`game.js:553` to `:560`) and the reopen rule (`game.js:338`):
+
+- `stick_panel`: the panel the right stick moves: the skill detail in skills, the recipe detail in crafting, building, the fire and the furnace, else `#modalContent`.
+- `stick_scroll`: past 0.25, 12 × the stick's value per pad read, to the nearest whole pixel, between 0 and the panel's height less its box.
+- `pad_direction`: the d-pad first, else the left stick past 0.40 along its larger axis, the vertical one on a tie.
+- `page_scroll`: 110 px a step in a menu with no pad button.
+- `repeat_step`: a new direction moves at once, again 260 ms later, then every 85 ms; `openModal` resets it (`game.js:286`).
+- `reopen_index`: the button with the saved key, else the first ready one, else the first.
+- `UNKEYED_MENUS`: the pause menu, whose buttons have no `data-key`.
+
+`i18n_rules.gd` needed no change: its `tr_text` gives the page's result for every text. The DOING entry said both modules would get rules; only `a11y_rules.gd` did.
+
+## Findings (eighth slice)
+
+1. The module's `tr` gives the page's result for every argument of the 12 calls: 565 arguments, 820 distinct texts through `tr` in English and 544 in Estonian. In Estonian `tr` returns each text unchanged. No English result keeps an Estonian letter (G7-77).
+2. `notify` (`game.js:123`) runs `tr` on its text, and each of its 74 callers passes a text that went through `tr` already. The second `tr` changed none of the 425 arguments (G7-77, G7-82).
+3. `npcData` is `localizedData`, so `game.js:605` runs `tr` on a role that is English already. The result is the same role for all 6 (G7-77).
+4. The static copy after an English boot: 43 of the 51 texts show `tr` of index.html's text. The game writes the other 8: the day ("Day 4", where the static text gives "1. day"), the clock, the skill line, the intro line, the start button, the load line, the controller line and the bag count. After an Estonian boot 44 match, as the clock still read 5:00. After the pad switched Estonian to English 42 match, as `openModal` also wrote the menu hint. 8 of 9 attributes match; the HUD writes the hearts' label with the count, "5 / 5 · Health". The page title and the sound button, "♫ Sound off", are `tr` of their sources (G7-78).
+5. The right stick moves 12 × its value px per pad read, and the pad is read once per animation frame (`game.js:882`). The browser keeps the nearest whole pixel: rounding fits all 1110 frame pairs, cutting off misses 33, rounding up 34 and keeping the fraction 67. In the journal 1 gives 12 px a frame, 0.5 gives 6, 0.35 and 0.3 give 4, 0.26 gives 3, 0.25 and 0.2 give 0, -0.35 gives -4 and -1 gives -12 (G7-79, screenshot `g7_42`).
+6. The stick's speed follows the frame rate. Frames came every 16.5 to 50 ms in the headless run, 19.2 ms on average; at full tilt that is 240 to 727 px a second (G7-82).
+7. In crafting and building the right stick moves the recipe detail, which could scroll 64 and 88 px, not the recipe list, which could scroll 681 and 576 px. In skills it moves the skill detail, 24 px; in the map, 3 px (G7-79, G7-82).
+8. The d-pad and the left stick in help, the journal and the map: 110 px a step. Held, the second step comes 267 ms after the first and then one each 100 ms: 260 and 85 ms, plus the wait for the next frame. The left stick up at 0.6 moves the help page from 166 to 56 px, and to 0 267 ms later; down at 0.35 does not move it. The rules match all 54 page steps in the frame log (G7-80).
+9. Crafting opened again from the bag focuses peacePotion with the list at 681 px, building goldLamp at 576 px, and LB and RB between the two keep both (G7-81, screenshot `g7_43`).
+10. The pause menu's buttons have ids and no `data-` attribute (`game.js:290`), so `closeModal` saves no key, only the scroll, 192 px. Opened again, the scroll is set to 192, no button has the key or `data-available`, and the focus goes to the first, "Continue adventure". Its box is then above the top, so `focusMenu` scrolls to 26 px. A player who closed the menu on the default zoom button comes back to the top button with the menu scrolled 26 px (G7-81, G7-82, screenshot `g7_44`).
+
+## The ledger after this slice (eighth slice)
+
+- G7-70: its three open parts now point at G7-77 and G7-78 (the 12 `tr` calls), G7-79 and G7-80 (the scroll of the journal, map and help pages) and G7-81 (a menu opened again).
+
+COVERAGE.md now has 538 rows: 300 plain passes, 100 with a method note, 74 proposals and 64 qualified. The ledger's 212 parts are 133 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 21 open. The 21 open parts are 8 distinct items: the sixth slice's items 1 to 8. `fixtures/gap_ledger.json` is 35,471 bytes, sha256 `3e3b2b0e…f81c`; two builds gave the same bytes.
+
+## Files (eighth slice)
+
+- `a11y_rules.gd`: the rules above.
+- `fixtures/scroll_route.cjs`: the route. Its serving and reading code is the seventh slice's, with the four scrolls and the frame log.
+- `fixtures/scroll_route.json`: the 5 runs, with the sources' hashes, the arguments taken from the source, the inputs, the steps, the calls, the pairs, the frame logs and the page errors.
+- `evidence/g7_42` to `g7_44`: the three screenshots.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- `tests/run_tests.gd`: five tests.
+
+## Tests (eighth slice)
+
+5 tests in `tests/run_tests.gd`; with the first seven slices the file has 94 tests and 16,396 checks, all passing. Before this slice it had 89 tests and 16,208 checks.
+
+- `test_scroll_route_present`: Chromium 158, the six source hashes of the seventh slice's route, 5 runs and 64 steps, no page errors, pad inputs only and stick inputs only in the two runs with a frame log, the window size, the three screenshots, the frame counts and rising frame times.
+- `test_tr_calls`: findings 1 to 4. Every pair through `I18n.Table.tr_text` in both languages, the 12 call lines against the fifth slice's list, the arguments per call, the 74 `notify` sites by kind, the count of `notify(` in `game.js`, and the static copy in all three reads.
+- `test_stick_scroll_rule`: findings 5 to 7, frame pair by frame pair, for each of the four panels.
+- `test_page_scroll_rule`: finding 8. `pad_direction`, `repeat_step` and `page_scroll` over the frame log, the scroll after each of the 14 steps in those menus, and the held journal step's timing.
+- `test_remembered_scroll`: findings 9 and 10, and the source lines `game.js:132`, `:221`, `:284`, `:286`, `:290`, `:338`, `:553`, `:556`, `:558`, `:559` and `:882`.
+
+Mutation check: 42 changes, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each: 15 to `a11y_rules.gd`, 12 to the route's recording, 3 to `COVERAGE.md` and 12 to `game.js`. 42 of 42 were caught on the first run, each with 1 to 10 failed checks. Many were caught by a single check, as one check covers all frame pairs or all texts of a run. A change to `game.js` also changes its hash, which eight tests check; each of the 12 changes also failed the check on its source line in the eighth slice's tests. The recording was made from the unchanged file, so for `game.js` these checks tie the rules to the source text, not to a new run. The changes:
+
+- `a11y_rules.gd`: the dead zone 0.20; the stick step 11 px; the stick scroll cut off; the stick scroll not clamped; skills moves `#modalContent`; building not a workbench; the page step 100 px; the left stick moves past 0.30; the first repeat after 200 ms; the next repeats every 100 ms; a tie goes to the horizontal axis; a held direction never repeats; the saved key ignored; the first button, not the first ready one; the pause buttons keyed.
+- The recording: an English result changed; an Estonian result translated; `notify` changes an argument; the bag count shows the static text; the hearts' label without the count; a journal frame 1 px off; the first help step a frame late; crafting opens again at the first recipe; the pause menu opens again at the saved 192 px; a page error in the stick run; a stick input in a run with no frame log; the held journal step ends at 550 px.
+- `COVERAGE.md`: G7-81 removed; G7-79 no longer passes; G7-77 removed.
+- `game.js`: the dead zone 0.2; the stick moves 10 px; the first repeat after 250 ms; the next repeats every 90 ms; the left stick past 0.30; the saved key ignored; a pause button with a `data-key`; `closeModal` saves no scroll; one `notify` call fewer; two pad reads a frame; the chest a workbench; `openModal` keeps the held direction.
+
+## Run (eighth slice)
+
+From the repository root, with Node 22 and the pre-installed Playwright and Chromium, no network:
+
+```bash
+node gameplay/GAME-007/fixtures/scroll_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (eighth slice)
+
+Looked at directly: the 5 runs in headless Chromium 158 (158.0.8127.36) on Linux with a synthetic pad, run by Node 22 (v22.23.5); the three screenshots; `src/game.js` lines 15 to 24, 52, 59, 123, 132, 221, 228, 247, 262 to 265, 284 to 290, 338, 420, 427, 428, 480, 542 to 561, 605, 809, 826, 828 and 882; `src/i18n.js:530` and `:538`; `src/model.js:252`; the tests in Linux headless Godot 4.7.2; the ledger build in Python 3.13.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run. The route set the sticks to exact values; a physical stick drifts and does not hold a value.
+- Frame rates other than the headless browser's.
+- No screen reader was run.
+- The `notify` arguments built from the game's state in play, such as the counts in `recipeBlock`; they were filled with 7 and the source's fixed texts.
+
+Evidence and opinion: the `tr` results, the scroll values, the frame times and the source lines are evidence. That the pause menu should open again on the button it was left on, that the stick's speed should not follow the frame rate, and the possible changes below, are opinion.
+
+## Possible changes (eighth slice; not 0.6, not built)
+
+- A saved key for the pause menu's buttons, their id, so the menu opens again on the button it was left on.
+- A right-stick scroll in px a second, not px a frame.
+- The right stick moving the recipe list in the workbench menus.
+
+## Limitations and questions for Codex (eighth slice)
+
+- The repeat timing was checked against the frame times the browser gave the frame callback, not against `performance.now()`, which the game reads. All 54 page steps fit; a step that fell within a few ms of 260 or 85 could land one frame apart on the PC.
+- For the port: should the pad's scroll copy the 0.6 numbers in `a11y_rules.gd`, or use Godot's own focus and scroll containers, which follow their own rules?
+
+## Rollback (eighth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `1d06746`, and delete `fixtures/scroll_route.cjs`, `fixtures/scroll_route.json` and `evidence/g7_42` to `g7_44`.

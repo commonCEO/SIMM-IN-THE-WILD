@@ -23,11 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 08:07 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 08:39 UTC; a short index of the entries below)**
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eighth slice (three
-   open i18n and scroll items), taken at 08:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. G7-70's open parts: the 12 `tr` calls with other arguments, the right stick's scroll of the menus, and a
-   menu that opens again at a remembered scroll.
+   open i18n and scroll items), taken at 08:06 UTC on 20 Dec by the scheduled run, delivered about 08:39 UTC on 20
+   Dec, REVIEW. A route in browser 0.6 by synthetic pad (5 runs, 64 steps, two frame logs) runs the 12 `tr` calls with
+   other arguments through the game's own `tr`, scrolls the journal, map, help and skills with the right stick and the
+   d-pad, and opens menus again at a saved scroll. The module's `tr` matches all 820 texts; the stick rule matches all
+   1110 frame pairs and the page rule all 54 steps. G7-77 to G7-83 are new and G7-70 points at them. The pause menu
+   opens again on its first button, not the one it was left on, and the stick's speed follows the frame rate. 94
+   tests, 16,396 checks, 0 failed; 42 of 42 broken copies caught. Next with no review: a ninth GAME-007 slice for the
+   chest menu's stack moves, the regrowth of resources, the speed potion in play and a drop inside a room.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 seventh slice (three
    open accessibility items), taken at 07:06 UTC on 20 Dec by the scheduled run, delivered about 07:38 UTC on 20 Dec,
    REVIEW. A route in browser 0.6 by synthetic pad (8 runs, 69 steps) reads the attributes of the other menus and the
@@ -1217,7 +1222,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, eighth slice (three open i18n and scroll items: the 12 `tr` calls with other arguments, the right stick's scroll and a menu that opens again at a remembered scroll; `AFTER_ART.md` item 7; taken at 08:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, eighth slice (three open i18n and scroll items: the 12 `tr` calls with other arguments, the right stick's scroll and a menu that opens again at a remembered scroll; `AFTER_ART.md` item 7; taken at 08:06 UTC on 20 Dec by the scheduled run; delivered about 08:39 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The seventh slice is in REVIEW, and its entry names this
   as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
   when all documented gaps are accounted for". The ledger has 24 open parts in 11 items; this slice takes the three in
@@ -1238,6 +1243,49 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `ff707f7` and delete the files the REVIEW
   entry lists as new.
+- Corrections to the DOING entry: the 12 calls ran in the page, through the game's own `tr` imported from
+  `src/i18n.js`, not in Node; Node drove the browser. `i18n_rules.gd` needed no change, as its `tr_text` gives the
+  page's result for every text; only `a11y_rules.gd` got rules. The right stick does not scroll a workbench list: in
+  crafting and building it moves the recipe detail, so the route scrolled the lists with the d-pad.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `fixtures/scroll_route.cjs`, `fixtures/scroll_route.json` (new): 5 runs and 64 steps in headless Chromium 158 by
+    synthetic pad only, with no page errors. The 12 calls in an English and an Estonian boot, and the static copy
+    again after the pad switched Estonian to English; the right stick in the journal, crafting, building, skills and
+    the map, with a log of 1115 frames; the d-pad and the left stick in help, the journal and the map, with 813
+    frames; crafting, building and the pause menu closed at a scroll and opened again.
+  - `evidence/g7_42` to `g7_44` (new): the journal scrolled by the right stick, crafting opened again at peacePotion,
+    and the pause menu opened again at 26 px.
+  - `a11y_rules.gd`: `stick_panel`, `stick_scroll`, `pad_direction`, `page_scroll`, `repeat_step`, `reopen_index` and
+    `UNKEYED_MENUS` (`game.js:286`, `:338`, `:553` to `:560`).
+  - `tests/run_tests.gd`: 5 new tests (94 in all); `README.md`: an eighth-slice section with the route, 10 findings,
+    questions and rollback; the ledger rebuilt (35,471 bytes, two builds gave the same bytes).
+- Found: the module's `tr` gives the page's result for all 565 arguments of the 12 calls, 820 distinct texts in
+  English and 544 in Estonian, where each comes back unchanged. `notify`'s own `tr` changes none of its 425 arguments,
+  as each of the 74 callers ran `tr` already. After an English boot 43 of the 51 static texts show `tr` of the source;
+  the game writes the other 8. The right stick moves 12 × its value px per frame, rounded to the nearest pixel (all
+  1110 frame pairs fit; cutting off misses 33), and frames came every 16.5 to 50 ms, so its speed follows the frame
+  rate. In crafting and building it moves the recipe detail (64 and 88 px of scroll), not the recipe list (681 and 576
+  px). A page step is 110 px, repeated after 260 ms and then every 85 ms; the rules match all 54 steps in the frame
+  log. Crafting and building open again on the saved recipe at the saved scroll.
+- Found in the pause menu: its buttons have no `data-key` (`game.js:290`). Opened again, it keeps the scroll, 192 px,
+  but not the button: the focus goes to "Continue adventure" and the menu scrolls to 26 px to show it.
+- `gameplay/COVERAGE.md`: G7-70's three open parts now point at G7-77 to G7-81, which pass; G7-82 holds the findings
+  and G7-83 the proposals. The seventh slice's player path points at the new rows. The ledger has 538 rows and 212
+  parts; 21 parts are open as 8 distinct items, the sixth slice's items 1 to 8. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 94 tests, 16,396 checks, 0 failed. 42 of 42 deliberately broken copies
+  (15 of `a11y_rules.gd`, 12 of the recording, 3 of `COVERAGE.md`, 12 of `game.js`) failed, each with 1 to 10 failed
+  checks; each `game.js` change also failed the check on its source line in the eighth slice's tests. Headless
+  Chromium 158 (158.0.8127.36) with a synthetic pad, Node 22, Python 3.13 for the ledger build. Not run on Windows,
+  the PC, a physical controller or with family. No screen reader was run.
+- Limitations: one frame rate, the headless browser's. The sticks were set to exact values. The repeat timing was
+  checked against the frame callback's time, not against `performance.now()`, which the game reads. The `notify`
+  arguments that depend on play were filled with 7 and the source's fixed texts.
+- Questions for Codex: should the pause menu's buttons get a saved key, and should the stick scroll by time and not by
+  frame (G7-83 lists both as proposals only)? For the port, should the pad's scroll copy the 0.6 numbers or use
+  Godot's own focus and scroll containers?
+- Next: Codex's review of GAME-006's second to sixth slices and of the eight GAME-007 slices. With no review, a ninth
+  GAME-007 slice for the open items browser 0.6 can close: the chest menu's stack moves, the regrowth of resources,
+  the speed potion in play and a drop inside a room.
 
 **GAME-007 / Fable / REVIEW, seventh slice (three open accessibility items: the other menus' attributes, the language list in the browser and the pause menu's scroll; `AFTER_ART.md` item 7; taken at 07:06 UTC on 20 Dec by the scheduled run; delivered about 07:38 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The sixth slice is in REVIEW, and its entry names this

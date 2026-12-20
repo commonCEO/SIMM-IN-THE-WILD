@@ -209,9 +209,9 @@ E['G7-59']=[('the data strings in the browser', LIM, 'Node only')]
 E['G7-70']=[('a screen reader', PC, 'no screen reader was run; Codex or the family on the PC'),
             ('contrast and text size', ART, 'UI'),
             ("the other menus' attributes and the language list in the browser", R, ['G7-72','G7-73']),
-            ("the 12 tr calls with other arguments", OPEN, 'listed, not run; a GAME-007 i18n revision'),
+            ("the 12 tr calls with other arguments", R, ['G7-77','G7-78']),
             ('window sizes and browser zoom', LIM, 'two window sizes, the second for the pause menu only'),
-            ("the right stick's scroll of the journal, map and help pages", OPEN, 'not used by the seventh slice route; a later GAME-007 route'),
-            ('a menu that opens again at a remembered scroll above 0', OPEN, 'not reached by the seventh slice route; a later GAME-007 route'),
+            ("the right stick's scroll of the journal, map and help pages", R, ['G7-79','G7-80']),
+            ('a menu that opens again at a remembered scroll above 0', R, ['G7-81']),
             ("Godot's own translation system", PC, "Codex's port"),
             ('a GAME-007 demo scene', OPEN, 'as G7-16')]
