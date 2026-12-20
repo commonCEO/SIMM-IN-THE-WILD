@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, in the tenth slice for G4-18, G4-19, G4B-16 and G6-112, and in the eleventh slice for G7-16, G7-29, G7-42, G7-54 and G7-70.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, in the tenth slice for G4-18, G4-19, G4B-16 and G6-112, in the eleventh slice for G7-16, G7-29, G7-42, G7-54 and G7-70, and in the twelfth slice for G6-66 and G6-77.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,15 +21,15 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 564,
+  "rows_in_coverage": 569,
   "by_status": {
-   "pass": 314,
+   "pass": 318,
    "method": 110,
-   "proposal": 76,
+   "proposal": 77,
    "qualified": 64
   },
   "parts_by_kind": {
-   "rows": 151,
+   "rows": 153,
    "here": 1,
    "pc": 10,
    "art": 14,
@@ -37,7 +37,7 @@
    "design": 6,
    "measure": 1,
    "limit": 22,
-   "open": 3
+   "open": 1
   }
  },
  "rows": [
@@ -1275,8 +1275,11 @@
    "parts": [
     {
      "part": "which tile wins a tie",
-     "kind": "open",
-     "note": "no recorded load had two tiles at the same distance; a GAME-006 revision"
+     "kind": "rows",
+     "rows": [
+      "G7-110",
+      "G7-111"
+     ]
     }
    ]
   },
@@ -1308,8 +1311,11 @@
    "parts": [
     {
      "part": "A on a chest with X in one pad read",
-     "kind": "open",
-     "note": "chests are another module in GAME-006; a GAME-006 revision"
+     "kind": "rows",
+     "rows": [
+      "G7-112",
+      "G7-113"
+     ]
     }
    ]
   },

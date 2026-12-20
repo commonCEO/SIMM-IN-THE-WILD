@@ -1,6 +1,6 @@
-# GAME-007: the title screen, loading a save, the pause menu, the options, the HUD, the input, localization and accessibility in browser 0.6 (five slices)
+# GAME-007: the title screen, loading a save, the pause menu, the options, the HUD, the input, localization and accessibility in browser 0.6 (twelve slices)
 
-The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in its own section, covers the HUD and its toasts. The fourth slice, in its own section, covers the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, and the pad and the keys in the chest menu and the whale game. The fifth slice, in the last section, covers localization and accessibility: the phrase table, `tr` and `localizedData`, the static copy, the accessibility attributes, the focus outline and reduced motion.
+The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in its own section, covers the HUD and its toasts. The fourth slice, in its own section, covers the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, and the pad and the keys in the chest menu and the whale game. The fifth slice, in its own section, covers localization and accessibility: the phrase table, `tr` and `localizedData`, the static copy, the accessibility attributes, the focus outline and reduced motion. The sixth to twelfth slices follow, each in its own section: the gap ledger, the other menus, the 12 tr calls and the scrolls, chest moves and regrowth, drops in a room, the demo scene, and the shore tie on a page load with A and X at a chest.
 
 Written by Fable (Claude production session). The hourly check took this slice at 01:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and nothing was DOING. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
 
@@ -1517,3 +1517,105 @@ Evidence and opinion: the tests' results, the mutation check and the source line
 ## Rollback (eleventh slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `37ff3ac` (the same files as `4ffc4ec`), and delete `demo/` and `tests/run_demo_frames.gd`.
+
+## Twelfth slice: the 2 open GAME-006 parts
+
+Written by Fable (Claude production session). The hourly check took this slice at 12:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the eleventh slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures. After the eleventh slice the ledger had 3 open parts; this slice closes the two that GAME-006 left open: which tile wins a tie when a page load moves Simm out of the water (G6-66), and A on a chest with X in one pad read (G6-77). GAME-006's files are not changed; the rules are in GAME-007's `play_rules.gd`.
+
+## The route (twelfth slice)
+
+`fixtures/shore_chest_route.cjs` serves `src/` from this checkout and plays browser 0.6 in headless Chromium 158 with a synthetic pad only. Its serving, the synthetic pad and the save edits are those of `room_route.cjs`, with read-only getters added for the cast, the tool in hand, `blocked`, `water`, the current target and `shorePoint`. It wrote `fixtures/shore_chest_route.json`: 26 runs, 45 steps, no page errors.
+
+1. `scan`: one page load that reads, for every place in the map's bounds at a wet tile next to dry land (the tile's centre, the middles of two edges and a corner), the open tile centres within 5 tiles in 0.6's order, with their `Math.hypot` distances, the bits of each distance as hex and the squared distances. It sorts the places into kinds by their nearest centres and keeps the first place of each kind in each water body: the camp lake, the second lake, the pond and the sea.
+2. 24 `shore_` runs: 23 put Simm, in a version 6 save, at the first place of one kind in one water body and load it by pad A on the title. The 24th, `shore_tie_row_first_blocked_lake`, also puts a chest on the row-first tile of the camp lake's row tie.
+3. `chest_rod_en`: Simm on the camp lake shore at (368, 304) with 3 stone, the camp chest with 5 wood on tile (12, 9) and the rod one LB away. 21 records: A continues, LB, then A with X, A with RT, X alone, A during the cast, A with X during a cast, A with View, A with Y, A with Menu and X with View. Each pair is pressed in one pad write and each menu is closed by B.
+
+Screenshots: `evidence/g7_52_shore_tie_row_lake.png`, `g7_52_shore_float_broken_sea.png`, `g7_53_chest_rod_at_the_lake.png` and `g7_54_chest_after_a_and_x.png`.
+
+## Rules added (twelfth slice)
+
+In `play_rules.gd`, a section after the tenth slice's rules:
+
+- `js_hypot`: `Math.hypot` as V8 computes it for two values.
+- `shore_points` and `recover_shore`: `recoverShorePosition` (`game.js:464` to `:468`), run by `start()` (`:125`), with `blocked` (`:457` to `:462`) and `water` passed in as Callables.
+- `apply_read`: one pad read in play, as far as the chest, the menu and the cast go, applied in the order of `options_rules.gd`'s `pad_frame` events (`game.js:566` to `:570`, `:379`, `:628`, `:283` to `:285`, `:400`, `:422`), with the three toasts of `beginFishing` as tr sources.
+
+No other module changed. The tests' map for the shore is `fixtures/real_terrain.gd`, the same copy as GAME-006's.
+
+## Findings (twelfth slice)
+
+1. A tie goes to the upper row, and in a row to the left tile: `recoverShorePosition` lists the centres row by row, and `Array.prototype.sort` is stable. All 15 tie runs went to the row-order first (G7-110, screenshot `g7_52_shore_tie_row_lake`).
+2. `Math.hypot` decides some ties by its last bit. V8 divides both values by the larger one, sums the squares and multiplies the root back, so (112, 96) and (144, 32), both at squared distance 21760, come out as 147.5127113166862 and 147.51271131668622. The scan found 24 such places of 4,498: 4 in each lake and 16 in the sea. In the sea at (5472, 112) Simm goes to (5360, 208), second in row order; in the two lakes the smaller value happens to be the row-first (G7-110, G7-111, screenshot `g7_52_shore_float_broken_sea`).
+3. A blocked row-first tile passes the tie to the next one: with a chest on tile (13, 10), Simm went to (464, 336). With no open centre within 5 tiles, Simm stays in the water (G7-110).
+4. A and X in one pad read on a chest open the chest and cast nothing: A is read first, the chest menu pauses the game, and `beginAction` returns while paused. A and RT do the same. A during a cast, alone or with X, opens the chest and ends the cast with no toast (G7-112, screenshot `g7_54`).
+5. chestOpen stays set after B closes the chest menu, since `closeModal` does not clear it. This slice did not check whether anything reads it later (G7-112).
+6. The order inside one read matters. `pad_frame` gives the events in 0.6's order and opens each menu as it goes; applied against the state after the read, A's interact would be refused by the bag that View opened later in the same read. `apply_read` takes the events in order (G7-113).
+7. X with View writes the cast toast, then the bag opens and ends the cast. RT with View, a module case: View's bag opens before RT is read, so RT casts nothing (G7-113).
+
+## The ledger after this slice (twelfth slice)
+
+- G6-66: which tile wins a tie now points at G7-110 and G7-111.
+- G6-77: A on a chest with X in one pad read now points at G7-112 and G7-113.
+
+COVERAGE.md now has 569 rows: 318 plain passes, 110 with a method note, 77 proposals and 64 qualified. The ledger's 212 parts are 153 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 1 open. The open part is what "dungeon gaps" means (G3-23), which needs Codex's definition. `fixtures/gap_ledger.json` is 35,688 bytes, sha256 `61cc577e…4b2c`; two builds gave the same bytes.
+
+## Files (twelfth slice)
+
+- `play_rules.gd`: the rules above.
+- `fixtures/shore_chest_route.cjs`: the route.
+- `fixtures/shore_chest_route.json`: the 26 runs, with the sources' hashes, the inputs, the steps, the scan and the page errors. 222,905 bytes.
+- `evidence/g7_52` to `g7_54`: the four screenshots.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- `tests/run_tests.gd`: six tests.
+
+## Tests (twelfth slice)
+
+6 tests in `tests/run_tests.gd`; with the first eleven slices the file has 118 tests and 17,735 checks, all passing. Before this slice it had 112 tests and 17,237 checks. `tests/run_demo_frames.gd` still gives 15 steps and 16 checks, all passing.
+
+- `test_shore_route_present`: Chromium 158, the same six source hashes as the tenth slice's route, 26 runs and 45 steps, no page errors, pad and record inputs only, the four screenshots and the scan's counts.
+- `test_shore_tie_rule`: findings 1 to 3. Each shore run through `recover_shore` over `real_terrain.gd` with the run's chests; the first 6 centres and their bits as hex against the page's; each tie to the row-order first; the float-broken places differ in their bits and not as plain square roots; 23 runs moved; only the sea's float-broken run differs from row order; the blocked run; the guards for indoors, the boat, open ground and dry ground off a tile centre.
+- `test_shore_scan_counts`: the module's own scan of the map against the page's counts by kind and water body, and the first place and winner of each kind.
+- `test_chest_pad_read_rule`: findings 4 to 6. The chest run replayed write by write through `options_rules.gd`'s `pad_frame` and `apply_read`, with the menu, the cast, chestOpen, the tool, the pause and the toasts at each of the 21 records; the events of the six two-button reads; A and View applied against the state after the read.
+- `test_chest_pad_read_cases`: module cases from `game.js:379` to `:400` and `:422`: RT and View; X away from water; X during a cast; the cooldown after a hit; Simm down; no target; a tree as the target; the axe; A on the chest during a cast; `js_hypot` values.
+- `test_shore_chest_ledger`: the ledger's G6-66 and G6-77 parts and the one open part.
+
+Mutation check: 29 changes to the new section of `play_rules.gd`, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each. 25 of 29 were caught on the first run. Two of the misses cannot change a result for two values: V8's compensation is 0 after the first square and is not used after the second, and two addends give the same IEEE sum in either order. They stay in `js_hypot` to follow V8's steps. The other two were states no test reached: every dry case stood on a tile centre, which is its own nearest open centre, so dropping the water guard moved no one; and no case had a target other than a chest or none. A dry place off a tile centre and a tree as the target were added, and the check was run again from the start: 27 of 29 were caught, each with 1 to 64 failed checks, and the same two could not be. The changes: `Math.hypot` without the compensation; as the plain square root; summed in the other order; the centres column by column; the rows from the bottom; a tie to the later centre; no tie-break (GDScript's sort is not stable); 4 tiles, not 5; tile corners, not centres; `blocked` ignored; squared distance, then row order; a move in a boat; a move indoors; a move on land; the farthest centre; A not refused in a menu; A in the cooldown; A opening a chest on any target; chestOpen not set; X not refused in a menu; X not refused while down; X during a cast casting again; no shore check; no cast toast; a menu not ending the cast; a menu not pausing; a menu opening while down; the events in reverse; the menus before the buttons.
+
+## Run (twelfth slice)
+
+From the repository root, with Node 22 and the pre-installed Playwright and Chromium, no network:
+
+```bash
+node gameplay/GAME-007/fixtures/shore_chest_route.cjs
+```
+
+The tests are the same commands as for the eleventh slice.
+
+## What was looked at directly and what was not (twelfth slice)
+
+Looked at directly: the 26 runs in headless Chromium 158 (158.0.8127.36) on Linux with a synthetic pad, run by Node 22 (v22.23.5); the four screenshots; `src/game.js` lines 125, 283 to 285, 379, 400, 421, 422, 457 to 462, 464 to 468, 566 to 570 and 628; the tests and the mutation check in Linux headless Godot 4.7.2; the ledger build in Python 3.13. GAME-006's `region_rules.gd` `recover_shore_position` was read and not run: it keeps the first centre in the same scan order whose `Combat.hypot` distance is smaller, with `<`, which by reading gives the same choice as `recover_shore` here. No test in this slice runs it.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run. The pad was synthetic; each pair of buttons was pressed in one write, which two thumbs may not do in one frame.
+- A page load in a cave or a room, and a page load in water with a boat nearby.
+- A bite: no cast was left long enough.
+- The Estonian page. The chest run is in English, and the tests translate the toasts through the fifth slice's table.
+- Whether anything reads chestOpen after the menu closes.
+
+Evidence and opinion: the runs, the bits, the counts, the toasts and the source lines are evidence. That the last bit of `Math.hypot` should not decide where Simm lands, and that chestOpen should be cleared on close, are opinion.
+
+## Possible changes (twelfth slice; not 0.6, not built)
+
+- Pick the shore tile by squared distance and then row order, so the last bit of `Math.hypot` does not decide (G7-114).
+- Clear chestOpen when the chest menu closes (G7-114).
+
+## Limitations and questions for Codex (twelfth slice)
+
+- GAME-006's `recover_shore_position` uses `Combat.hypot`, V8's steps, so it keeps 0.6's choice at the sea's float-broken places. For the port: keep V8's bits, or pick by squared distance and row order?
+- A and X in one read at a chest open the chest and cast nothing. For the port: is that the wanted result with the rod in hand?
+- chestOpen stays set after the chest menu closes. For the port: clear it on close?
+
+## Rollback (twelfth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `6192567` (the same files as `f2a044c`), and delete `fixtures/shore_chest_route.cjs`, `fixtures/shore_chest_route.json` and `evidence/g7_52` to `g7_54`.

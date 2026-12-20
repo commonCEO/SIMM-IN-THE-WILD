@@ -7,11 +7,15 @@ extends RefCounted
 # :498, :882).
 #
 # The tenth slice adds drops inside a room: the bag's Drop, the drop lifetime,
-# the targets inside a room and A on a drop (the section at the end).
+# the targets inside a room and A on a drop (its section near the end).
+#
+# The twelfth slice adds the shore recovery on a page load and one pad read in
+# play at a chest with the rod (the section at the end).
 #
 # Every function is pure: dictionaries and arrays in, new ones out. The browser
-# recordings in fixtures/play_route.json and fixtures/room_route.json are
-# replayed against these functions in tests/run_tests.gd.
+# recordings in fixtures/play_route.json, fixtures/room_route.json and
+# fixtures/shore_chest_route.json are replayed against these functions in
+# tests/run_tests.gd.
 
 const STACK_SIZE := 20
 const BAG_SLOTS := 20
@@ -409,3 +413,124 @@ static func drawn(d: Dictionary, in_cave: bool, cave_kind, room_id, level: int) 
 	var dr = d.get("room") if d.get("room") else null
 	var r = room_id if room_id else null
 	return dr == r and int(d.get("level", 0)) == level
+
+# --- Twelfth slice: the shore on a load, one pad read at a chest -------------
+
+# Math.hypot as V8 computes it: the larger value first divides both, the
+# squares are summed with a compensation in argument order, and the root is
+# multiplied back. Two centres with the same squared distance can come out one
+# unit in the last place apart (fixtures/shore_chest_route.json), so the plain
+# sqrt(a * a + b * b) is not used here.
+static func js_hypot(a: float, b: float) -> float:
+	var m := maxf(absf(a), absf(b))
+	if m == 0.0:
+		return 0.0
+	var sum := 0.0
+	var compensation := 0.0
+	for v in [absf(a), absf(b)]:
+		var r: float = v / m
+		var summand := r * r - compensation
+		var preliminary := sum + summand
+		compensation = (preliminary - sum) - summand
+		sum = preliminary
+	return sqrt(sum) * m
+
+# game.js:466 to :467: the tile centres within 5 tiles of Simm that blocked
+# (a Callable of x, y, game.js:457 to :462 outdoors) lets through, in 0.6's
+# order: row by row from the top, left to right in a row, then sorted by
+# distance. Array.prototype.sort keeps equal distances in that order (it is
+# stable since ES2019), so a tie goes to the upper row and then the left tile;
+# distances that differ in the last place are not a tie.
+static func shore_points(px: float, py: float, blocked: Callable) -> Array:
+	var out := []
+	for dy in range(-5, 6):
+		for dx in range(-5, 6):
+			var x := (floorf(px / 32) + dx + 0.5) * 32
+			var y := (floorf(py / 32) + dy + 0.5) * 32
+			if not bool(blocked.call(x, y)):
+				out.append({"x": x, "y": y, "d": js_hypot(x - px, y - py), "i": out.size()})
+	# GDScript's sort is not stable, so the scan index breaks equal distances.
+	out.sort_custom(func(a, b): return a.d < b.d or (a.d == b.d and a.i < b.i))
+	for q in out:
+		q.erase("i")
+	return out
+
+# game.js:464 to :468, run by start() (:125) when a page load continues: Simm
+# outdoors, not in a boat and standing in water (a Callable of x, y) moves to
+# the first of shore_points; with none, Simm stays. Returns the place.
+static func recover_shore(player: Dictionary, outside: bool, in_boat: bool, water: Callable, blocked: Callable) -> Dictionary:
+	var px := float(player.x)
+	var py := float(player.y)
+	if not outside or in_boat or not bool(water.call(px, py)):
+		return {"x": px, "y": py}
+	var pts := shore_points(px, py, blocked)
+	if pts.is_empty():
+		return {"x": px, "y": py}
+	return {"x": pts[0].x, "y": pts[0].y}
+
+# The toasts of beginFishing (game.js:422), as tr sources.
+const CAST_TOAST := "\u00d5ng vees\u2026 oota natuke ja hoia paigal."
+const PACKED_TOAST := "\u00d5ng on kokku pandud."
+const NO_SHORE_TOAST := "Kalap\u00fc\u00fcgiks mine veekogu kaldale."
+
+# One pad read in play applied in order, as far as the chest, the menu and the
+# cast go. events: options_rules.gd's pad_frame events for the read, in its
+# order, which is 0.6's (game.js:566 to :570): A's interact, X's beginAction,
+# then Y's, View's, Menu's and up's menus as openModal events (pad_frame opens
+# them as it goes), then RT's beginAction. They must be applied in that order:
+# judged against the state after the read, A's interact would be refused by a
+# menu that opened later in the same read. st: started, paused, death, cooldown
+# (actionCooldown), menu (null or a menu kind), target (the kind of getTarget's
+# choice, or null), tool (the id in hand), shore (shorePoint finds water),
+# fishing and chest_open (chestOpen is set; closeModal does not clear it,
+# game.js:628). Returns a new st with toasts (tr sources) and notes (events
+# outside these rules, by name).
+#   interact (game.js:379 to :382, :628): refused when not started, paused,
+#     down or in its cooldown; on a chest it sets chest_open and opens the
+#     chest menu.
+#   beginAction (:400): refused when not started, paused or down; with the rod
+#     it is beginFishing (:422): a running cast ends with PACKED_TOAST, no water
+#     gives NO_SHORE_TOAST, else the cast starts with CAST_TOAST.
+#   openModal (:283 to :285): refused when down; ends the cast and pauses.
+#   openMain is pad_frame's marker before the openModal it makes; it is a note.
+static func apply_read(events: Array, st: Dictionary) -> Dictionary:
+	var s := st.duplicate(true)
+	s.toasts = []
+	s.notes = []
+	for step in events:
+		var name: String = step[0]
+		match name:
+			"interact":
+				if not s.started or s.paused or s.death or float(s.cooldown) > 0.0:
+					continue
+				if s.target == "chest":
+					s.chest_open = true
+					s = _open_modal(s, "chest")
+				else:
+					s.notes.append("interact:" + str(s.target))
+			"beginAction":
+				if not s.started or s.paused or s.death:
+					continue
+				if s.tool != "rod":
+					s.notes.append("beginAction:" + str(s.tool))
+				elif s.fishing:
+					s.fishing = false
+					s.toasts.append(PACKED_TOAST)
+				elif not s.shore:
+					s.toasts.append(NO_SHORE_TOAST)
+				else:
+					s.fishing = true
+					s.toasts.append(CAST_TOAST)
+			"openModal":
+				s = _open_modal(s, str(step[1]))
+			_:
+				s.notes.append(name)
+	return s
+
+static func _open_modal(s: Dictionary, kind: String) -> Dictionary:
+	if s.death:
+		return s
+	s.fishing = false
+	s.paused = true
+	s.menu = kind
+	return s

@@ -23,11 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 12:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 twelfth slice
-   (the 2 open GAME-006 parts), taken at 12:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. A browser 0.6 route by synthetic pad for which tile wins a tie when Simm loads in water and for A on a
-   chest with X in one pad read, with the rules in GAME-007's `play_rules.gd`.
+   (the 2 open GAME-006 parts), taken at 12:06 UTC on 20 Dec by the scheduled run, delivered about 12:33 UTC on 20
+   Dec, REVIEW. A browser 0.6 route by synthetic pad: 24 page loads with Simm in water and a chest run at the camp
+   lake with the rod. `play_rules.gd` gets the shore choice on a load and one pad read at a chest, replayed against
+   the route in headless tests. A tie goes to the upper row, then the left tile; V8's `Math.hypot` decides 24 of 4,498
+   places by its last bit; A with X at a chest opens the chest and casts nothing. G7-110 to G7-114 are new and G6-66
+   and G6-77 point at them; 1 part is left open (G3-23). GAME-006's files are not changed. 118 tests, 17,735 checks, 0
+   failed; 25 of 29 broken copies caught on the first run and 27 of 29 after two checks were added; the other 2 cannot
+   change a result. Next with no review: G3-23 waits for Codex's definition of "dungeon gaps", and no other GAME item
+   is open.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eleventh slice
    (the open demo scene item), taken at 11:06 UTC on 20 Dec by the scheduled run, delivered about 11:50 UTC on 20 Dec,
    REVIEW. A placeholder page of boxes and text, now the main scene of `gameplay/GAME-007/`, drives the eight modules
@@ -1254,7 +1260,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, twelfth slice (the 2 open GAME-006 parts: which tile wins a tie on load, A on a chest with X in one pad read; `AFTER_ART.md` item 7; taken at 12:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, twelfth slice (the 2 open GAME-006 parts: which tile wins a tie on load, A on a chest with X in one pad read; `AFTER_ART.md` item 7; taken at 12:06 UTC on 20 Dec by the scheduled run; delivered about 12:33 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eleventh slice is in REVIEW, and its entry names a
   GAME-006 revision slice for G6-66 and G6-77 as the next step with no review. This slice takes those 2 parts as a
   twelfth GAME-007 slice instead, as the tenth slice did for G6-112, so GAME-006's files stay as they were sent for
@@ -1274,6 +1280,49 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `6192567` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `fixtures/shore_chest_route.cjs`, `fixtures/shore_chest_route.json` (new): browser 0.6 in headless Chromium 158 by
+    a synthetic pad, 26 runs and 45 steps, no page errors. A scan of 4,498 places in water next to dry land; 24 page
+    loads with Simm in water (15 ties, 3 float-broken ties, 4 with no tie, 1 with no open centre in range, 1 with a
+    chest on the row-first tile); and a chest run at the camp lake with the rod: A with X, A with RT, X alone, A
+    during a cast, A with X during a cast, A with View, A with Y, A with Menu, X with View.
+  - `evidence/g7_52` to `g7_54` (new): four screenshots.
+  - `play_rules.gd`: `js_hypot` (V8's `Math.hypot` for two values), `shore_points` and `recover_shore` (`game.js:464`
+    to `:468`), and `apply_read`, one pad read at a chest applied in the order of `options_rules.gd`'s `pad_frame`
+    events (`game.js:566` to `:570`, `:379`, `:628`, `:283` to `:285`, `:400`, `:422`). No other module changed.
+  - `tests/run_tests.gd`: 6 new tests (118 in all) that replay the runs through the rules, scan the whole map in
+    GDScript against the page's counts and check the ledger.
+  - `README.md`: a twelfth-slice section with 7 findings, questions and rollback; the ledger rebuilt (35,688 bytes,
+    two builds gave the same bytes).
+- Findings: a tie goes to the upper row, and in a row to the left tile, since `Array.prototype.sort` is stable; all 15
+  tie runs went to the row-order first. V8's `Math.hypot` decides 24 of 4,498 places by its last bit: (112, 96) and
+  (144, 32), both at squared distance 21760, come out one unit in the last place apart, so in the sea at (5472, 112)
+  Simm goes to (5360, 208), second in row order. A and X in one read on a chest open the chest and cast nothing, since
+  A is read first and the chest menu pauses the game; A and RT do the same; A during a cast ends it with no toast.
+  chestOpen stays set after B. Within one read the events must be applied in order: against the state after the read,
+  A's interact in A and View would be refused.
+- Against GAME-006: its files are not changed. By reading, GAME-006's `recover_shore_position` keeps the first centre
+  in the same scan order with a smaller `Combat.hypot` distance, which gives the same choices; it was not run in this
+  slice. No disagreement with GAME-006 was found.
+- `gameplay/COVERAGE.md`: G7-110 to G7-113 pass, G7-114 lists two possible changes, and a twelfth player path. The
+  open parts of G6-66 and G6-77 now point at G7-110 to G7-113. The ledger has 569 rows and 212 parts; 1 part is open
+  (G3-23, what "dungeon gaps" means). The PC column of the new rows is "unknown".
+- Run: Linux container, Godot 4.7.2 headless, 118 tests, 17,735 checks, 0 failed; the frames runner 15 steps, 16
+  checks, 0 failed. 29 deliberate changes to the new section of `play_rules.gd`, each in its own copy of the package,
+  went through the test file: 25 failed on the first run. Of the 4 misses, 2 cannot change a result for two values
+  (V8's compensation, the order of two addends) and 2 (the water guard on dry ground off a tile centre, A on a target
+  that is not a chest) failed once two checks were added; the rerun from the start caught 27 of 29, each with 1 to 64
+  failed checks. Headless Chromium 158 (158.0.8127.36) with a synthetic pad, run by Node 22, for the route; Python
+  3.13 for the ledger build. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: each pair of buttons was pressed in one pad write, which two thumbs may not do in one frame. No page
+  load in a cave, a room or beside a boat; no bite; the chest run in English only, with the Estonian toasts through
+  the fifth slice's table. Whether anything reads chestOpen after the menu closes was not checked.
+- Questions for Codex: keep V8's bits for the shore choice in the port, or pick by squared distance and then row
+  order? Is A and X opening the chest with no cast the wanted result with the rod in hand? Should chestOpen be cleared
+  when the chest menu closes?
+- Next: Codex's review of GAME-006's second to sixth slices and of the twelve GAME-007 slices. With no review, the
+  ledger's one open part, what "dungeon gaps" means (G3-23), waits for Codex's definition, and no other GAME item is
+  open.
 
 **GAME-007 / Fable / REVIEW, eleventh slice (the open demo scene item: a GAME-007 demo scene; `AFTER_ART.md` item 7; taken at 11:06 UTC on 20 Dec by the scheduled run; delivered about 11:50 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The tenth slice is in REVIEW, and its entry names this

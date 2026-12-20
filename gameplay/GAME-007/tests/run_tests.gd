@@ -132,6 +132,12 @@ const TESTS := [
 	"test_demo_room_play",
 	"test_demo_pointer_and_reload",
 	"test_demo_ledger",
+	"test_shore_route_present",
+	"test_shore_tie_rule",
+	"test_shore_scan_counts",
+	"test_chest_pad_read_rule",
+	"test_chest_pad_read_cases",
+	"test_shore_chest_ledger",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -158,6 +164,7 @@ var route7: Dictionary
 var route8: Dictionary
 var route9: Dictionary
 var route10: Dictionary
+var route12: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -199,6 +206,7 @@ func _run() -> void:
 	route8 = _load("res://fixtures/scroll_route.json")
 	route9 = _load("res://fixtures/play_route.json")
 	route10 = _load("res://fixtures/room_route.json")
+	route12 = _load("res://fixtures/shore_chest_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -4863,5 +4871,354 @@ func test_demo_ledger() -> bool:
 				parts.append([entry.id, part.kind, part.get("rows", [])])
 	same(parts, [["G7-16", "rows", ["G7-103", "G7-104"]], ["G7-29", "rows", ["G7-105"]], ["G7-42", "rows", ["G7-106"]], ["G7-54", "rows", ["G7-104", "G7-108"]], ["G7-70", "rows", ["G7-105"]]],
 		"the ledger's five demo scene parts point at this slice's rows")
-	check(open_parts == 3 and int(ledger.counts.parts_by_kind.open) == 3, "3 open parts are left in the ledger (%d)" % open_parts)
+	check(open_parts == int(ledger.counts.parts_by_kind.open) and open_parts <= 3, "%d open parts are left in the ledger, as its counts say; the eleventh slice left 3" % open_parts)
+	return true
+
+
+# ---------- Twelfth slice: the 2 open GAME-006 parts ----------
+
+const RUNS12_SHORE := ["tie_row_lake", "tie_row_lake2", "tie_row_pond", "tie_column_lake", "tie_column_lake2", "tie_column_pond", "tie_column_sea",
+	"tie_diagonal_lake", "tie_diagonal_lake2", "tie_diagonal_pond", "tie_diagonal_sea", "tie_many_lake", "tie_many_lake2", "tie_many_pond", "tie_many_sea",
+	"float_broken_lake", "float_broken_lake2", "float_broken_sea", "no_tie_lake", "no_tie_lake2", "no_tie_pond", "no_tie_sea", "none_in_range_sea",
+	"tie_row_first_blocked_lake"]
+const SHOTS12 := ["g7_52_shore_tie_row_lake.png", "g7_52_shore_float_broken_sea.png", "g7_53_chest_rod_at_the_lake.png", "g7_54_chest_after_a_and_x.png"]
+const TOOLS12 := ["hand", "axe", "pickaxe", "bow", "torch", "rod"]
+
+
+func route12_run(id: String) -> Dictionary:
+	for r in route12.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+## A double's 64 bits as big-endian hex, as the route writes them.
+static func hex12(v: float) -> String:
+	var b := PackedByteArray()
+	b.resize(8)
+	b.encode_double(0, v)
+	var s := ""
+	for i in range(7, -1, -1):
+		s += "%02x" % b[i]
+	return s
+
+
+## The scan page's state: save_pad_a outdoors, not in a boat, with the run's
+## edits; a world for the terrain copy's blocked.
+func world12(px: float, py: float, chest = null) -> Dictionary:
+	var st := save9()
+	st.inCave = false
+	st.interior = null
+	st.boatId = null
+	st.effects = {}
+	st.player.x = px
+	st.player.y = py
+	if chest != null:
+		st.buildings.append({"type": "chest", "x": chest.x, "y": chest.y, "items": {}})
+	return {"state": st}
+
+
+func blocked12(w: Dictionary) -> Callable:
+	return func(x: float, y: float) -> bool: return terrain.blocked(w, x, y, false, false)
+
+
+func water12() -> Callable:
+	return func(x: float, y: float) -> bool: return terrain.water(x, y)
+
+
+func test_shore_route_present() -> bool:
+	check(str(route12.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route12.get("chromium"))
+	same(route12.get("sources", {}), route10.get("sources", {}), "the twelfth slice's runs read the six files the tenth slice's runs read")
+	var ids: Array = ["scan"]
+	for k in RUNS12_SHORE:
+		ids.append("shore_" + k)
+	ids.append("chest_rod_en")
+	same(route12.get("runs", []).map(func(r): return r.id), ids, "26 browser runs: the scan, 24 page loads in water and the chest run")
+	var steps := 0
+	var shots: Array = []
+	for r in route12.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.lang == "en", r.id + ": English stored before the boot")
+		check(r.inputs.all(func(x): return ["pad", "record"].has(x[0])), r.id + ": the synthetic pad only, no keyboard, no clicks and no stick")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+		if r.id != "scan":
+			check(r.steps[0].label == "A: the save continues" and r.steps[0].game.started and r.loaded.started == false, r.id + ": the page loads on the title and A continues the save")
+		shots.append_array(r.shots)
+	check(steps == 45, "45 recorded steps (%d)" % steps)
+	same(shots, SHOTS12, "4 screenshots")
+	for f in shots:
+		check(FileAccess.file_exists("res://evidence/" + f), "evidence/%s is in the package" % f)
+	var cjs := FileAccess.get_file_as_string("res://fixtures/shore_chest_route.cjs")
+	check(cjs.contains("blockedAt(x,y){return blocked(x,y)},waterAt(x,y){return water(x,y)}") and cjs.contains("get fishing(){return fishing}")
+		and cjs.contains("Math.hypot(x - px, y - py)") and cjs.contains("b.setFloat64(0, v)"), "the route calls 0.6's own blocked and water, reads fishing and keeps each hypot's bits")
+	var scan: Dictionary = route12_run("scan").get("found", {})
+	same([int(scan.counts.places), int(scan.counts.no_tie), int(scan.counts.tie_row), int(scan.counts.tie_column), int(scan.counts.tie_diagonal), int(scan.counts.tie_many), int(scan.counts.float_broken)],
+		[4498, 3247, 84, 788, 224, 131, 24], "the scan: 4498 places in water within the bounds and 5 tiles of open ground; 3247 with one nearest centre, 1227 with a tie, 24 broken by Math.hypot's rounding")
+	return true
+
+
+func test_shore_tie_rule() -> bool:
+	var moved := 0
+	var differs_from_rows := []
+	for k in RUNS12_SHORE:
+		var r := route12_run("shore_" + k)
+		var c: Dictionary = r.case
+		var w := world12(float(c.px), float(c.py), c.get("chest", null))
+		var p: Dictionary = r.loaded.player
+		check(float(p.x) == float(c.px) and float(p.y) == float(c.py) and r.loaded.in_water and r.loaded.boat == null, k + ": the page loads with Simm in water at the edited place, not in a boat")
+		var got := Play.recover_shore(w.state.player, true, false, water12(), blocked12(w))
+		var end: Dictionary = r.steps[0].game.player
+		check(got.x == float(end.x) and got.y == float(end.y), "%s: recover_shore gives (%s, %s), the browser (%s, %s)" % [k, got.x, got.y, end.x, end.y])
+		if got.x != float(c.px) or got.y != float(c.py):
+			moved += 1
+		check(r.steps[0].game.in_water == (k == "none_in_range_sea"), k + ": after A Simm is on open ground, except with no open centre in range")
+		if c.get("next", []).is_empty():
+			continue
+		var pts := Play.shore_points(float(c.px), float(c.py), blocked12(w))
+		check(pts.size() == int(c.open), "%s: %d open centres, as 0.6 found (%d)" % [k, pts.size(), int(c.open)])
+		var ok := true
+		for i in c.next.size():
+			var q: Dictionary = c.next[i]
+			ok = ok and i < pts.size() and pts[i].x == float(q.x) and pts[i].y == float(q.y) and hex12(pts[i].d) == q.h
+		check(ok, k + ": the first 6 centres in 0.6's order, each distance equal to Math.hypot's to the bit")
+		var rows: Array = c.nearest.duplicate()
+		rows.sort_custom(func(a, b): return float(a.y) < float(b.y) or (float(a.y) == float(b.y) and float(a.x) < float(b.x)))
+		var exact_e := true
+		for q in c.nearest:
+			exact_e = exact_e and int(q.e) == int(pow(float(q.x) - float(c.px), 2) + pow(float(q.y) - float(c.py), 2))
+		check(exact_e, k + ": the nearest centres' squared distances, in whole pixels")
+		if c.kind.begins_with("tie"):
+			check(float(end.x) == float(rows[0].x) and float(end.y) == float(rows[0].y), k + ": the tie goes to the upper row, then the left tile")
+			check(c.nearest.all(func(q): return q.h == c.nearest[0].h), k + ": the tied distances are the same double")
+		if c.kind == "float_broken":
+			check(c.nearest[0].h != c.nearest[1].h and Play.js_hypot(float(c.nearest[0].x) - float(c.px), float(c.nearest[0].y) - float(c.py)) < Play.js_hypot(float(c.nearest[1].x) - float(c.px), float(c.nearest[1].y) - float(c.py)),
+				k + ": the equal squared distances give doubles one unit apart in the last place, and the smaller wins")
+			var plain := func(q): return sqrt(pow(float(q.x) - float(c.px), 2) + pow(float(q.y) - float(c.py), 2))
+			check(plain.call(c.nearest[0]) == plain.call(c.nearest[1]), k + ": sqrt(dx * dx + dy * dy) gives the same double for both")
+			if float(end.x) != float(rows[0].x) or float(end.y) != float(rows[0].y):
+				differs_from_rows.append(k)
+	check(moved == 23, "23 of 24 loads move Simm (%d)" % moved)
+	same(differs_from_rows, ["float_broken_sea"], "in one of the three Math.hypot cases the winner is not the first in row order, so a plain square root with row order would pick the other centre")
+	# The chest on the first of a row tie: the other tied centre wins.
+	var blocked_run := route12_run("shore_tie_row_first_blocked_lake")
+	same(blocked_run.steps[0].game.player, {"x": 464, "y": 336}, "with a chest on (432, 336) the other tied centre (464, 336) wins in the browser")
+	# The guards of game.js:465, direct cases.
+	var w2 := world12(448.0, 368.0)
+	same(Play.recover_shore(w2.state.player, false, false, water12(), blocked12(w2)), {"x": 448.0, "y": 368.0}, "not outdoors: Simm stays")
+	same(Play.recover_shore(w2.state.player, true, true, water12(), blocked12(w2)), {"x": 448.0, "y": 368.0}, "in a boat: Simm stays")
+	same(Play.recover_shore({"x": 432.0, "y": 336.0}, true, false, water12(), blocked12(w2)), {"x": 432.0, "y": 336.0}, "on open ground: Simm stays")
+	check(not bool(water12().call(440.0, 330.0)), "(440, 330), off the centre of the same tile, is dry")
+	same(Play.recover_shore({"x": 440.0, "y": 330.0}, true, false, water12(), blocked12(w2)), {"x": 440.0, "y": 330.0}, "on dry ground off a tile centre: Simm stays, not drawn to (432, 336)")
+	return true
+
+
+## The scan of the route, run on the terrain copy: the same places, kinds and
+## first places as 0.6's own blocked, water and Math.hypot gave.
+func test_shore_scan_counts() -> bool:
+	var scan: Dictionary = route12_run("scan").found
+	var w := world12(0.0, 0.0)
+	var blocked := blocked12(w)
+	var WW := 192
+	var HH := 144
+	var wet := []
+	for ty in HH:
+		var row := []
+		for tx in WW:
+			row.append(terrain.water((tx + 0.5) * 32, (ty + 0.5) * 32))
+		wet.append(row)
+	var near_dry := func(tx: int, ty: int) -> bool:
+		for dy in range(-5, 6):
+			for dx in range(-5, 6):
+				var y := ty + dy
+				var x := tx + dx
+				if y >= 0 and y < HH and x >= 0 and x < WW and not wet[y][x]:
+					return true
+		return false
+	var region := func(tx: int, ty: int) -> String:
+		if Play.js_hypot((tx - 15) / 6.0, (ty - 19) / 8.0) < 2:
+			return "lake"
+		if Play.js_hypot((tx - 53) / 6.0, (ty - 39) / 6.0) < 2:
+			return "lake2"
+		if Play.js_hypot(tx - 110, ty - 65) < 6:
+			return "pond"
+		return "sea"
+	var counts := {"places": 0}
+	var kinds := {}
+	for ty in HH:
+		for tx in WW:
+			if not wet[ty][tx]:
+				continue
+			for o in [[16, 16], [0, 16], [16, 0], [0, 0]]:
+				var px: float = tx * 32 + o[0]
+				var py: float = ty * 32 + o[1]
+				if not terrain.water(px, py) or px < 60 or py < 70 or px > WW * 32 - 38 or py > HH * 32 - 60:
+					continue
+				if not near_dry.call(tx, ty):
+					continue
+				var pts := Play.shore_points(px, py, blocked)
+				if pts.is_empty():
+					continue
+				counts.places += 1
+				var emin := INF
+				for q in pts:
+					emin = minf(emin, pow(q.x - px, 2) + pow(q.y - py, 2))
+				var exact := pts.filter(func(q): return pow(q.x - px, 2) + pow(q.y - py, 2) == emin)
+				var flt := pts.filter(func(q): return q.d == pts[0].d)
+				var kind := ""
+				if exact.size() == 1:
+					kind = "no_tie"
+				elif flt.size() != exact.size():
+					kind = "float_broken"
+				elif exact.size() >= 3:
+					kind = "tie_many"
+				elif exact[0].y == exact[1].y:
+					kind = "tie_row"
+				elif exact[0].x == exact[1].x:
+					kind = "tie_column"
+				else:
+					kind = "tie_diagonal"
+				var key: String = kind + "_" + region.call(tx, ty)
+				counts[kind] = counts.get(kind, 0) + 1
+				counts[key] = counts.get(key, 0) + 1
+				if not kinds.has(key):
+					kinds[key] = {"px": px, "py": py, "first": [pts[0].x, pts[0].y]}
+	var want := {}
+	for k in scan.counts:
+		want[k] = int(scan.counts[k])
+	same(counts, want, "the counts of each kind in each water body equal the browser's (%d places)" % counts.places)
+	var firsts_ok := true
+	for k in kinds:
+		var b = scan.kinds.get(k, null)
+		firsts_ok = firsts_ok and b != null and float(b.px) == kinds[k].px and float(b.py) == kinds[k].py and float(b.first.x) == kinds[k].first[0] and float(b.first.y) == kinds[k].first[1]
+	check(firsts_ok and kinds.size() + 1 == scan.kinds.size(), "the first place of each of the %d kinds and its winner equal the browser's" % kinds.size())
+	return true
+
+
+## The chest run replayed: each pad write is one read through options_rules.gd's
+## pad_frame, its events applied in order by apply_read; the chest menu that A
+## opens is opened in Options as the page would. After each record the menu,
+## the cast, chestOpen, the tool and the toasts written are the browser's.
+func test_chest_pad_read_rule() -> bool:
+	var r := route12_run("chest_rod_en")
+	var a: Dictionary = r.loaded
+	same([a.tool_id, a.target, a.chests, a.inventory.get("stone", 0)], ["hand", {"kind": "chest", "x": 400, "y": 304, "label": "Open storage chest"}, [{"x": 12, "y": 9, "items": {"wood": 5}}], 3],
+		"the chest run loads with the hand, the chest on tile (12, 9) with 5 wood as the target, and 3 stone")
+	check(a.player.x == 368 and a.player.y == 304 and not a.in_water, "Simm on the camp lake shore at (368, 304)")
+	var opts := Options.new({"simm-language": "en"}, 1280.0, 720.0)
+	opts.save_found = true
+	var st := {"started": false, "paused": false, "death": false, "cooldown": 0.0, "menu": null, "target": "chest", "tool": "hand", "shore": true, "fishing": false, "chest_open": false}
+	var tool := 0
+	var now := 0.0
+	var toasts: Array = []
+	var seen := 0
+	var record := 0
+	var combos := {}
+	var held_before: Array = []
+	for x in r.inputs:
+		if x[0] == "pad":
+			now += 100.0
+			var was_paused := opts.paused
+			var was_started := opts.started
+			opts.events.clear()
+			opts.tool_is_bow = TOOLS12[tool] == "bow"
+			opts.pad_frame(x[1], [0, 0, 0, 0], now)
+			if was_started and not was_paused:
+				var pressed: Array = x[1].filter(func(i): return not held_before.has(i)).map(func(i): return int(i))
+				if pressed.size() >= 2:
+					combos[str(pressed)] = opts.events.duplicate(true)
+				st.started = true
+				st.paused = false
+				st.menu = null
+				var res := Play.apply_read(opts.events, st)
+				toasts.append_array(res.toasts)
+				# cycleTool (game.js:344) with all six tools: the next one along.
+				for e in opts.events:
+					if e[0] == "cycleTool":
+						tool = (tool + int(e[1]) + TOOLS12.size()) % TOOLS12.size()
+				res.tool = TOOLS12[tool]
+				st = res
+				if st.menu == "chest" and opts.menu_kind != "chest":
+					opts.open_modal("chest")
+				check(st.menu == (opts.menu_kind if opts.menu_kind != "" else null), "read %d: the menu apply_read gives (%s) is the one Options shows (%s)" % [record, st.menu, opts.menu_kind])
+			st.started = opts.started
+			st.paused = opts.paused
+			st.menu = opts.menu_kind if opts.menu_kind != "" else null
+			held_before = x[1]
+		elif x[0] == "record":
+			var g: Dictionary = r.steps[record].game
+			var label: String = r.steps[record].label
+			var writes: Array = g.toast.writes.slice(seen)
+			seen = g.toast.writes.size()
+			var want: Array = ["Welcome back, Simm!"] if record == 0 else toasts.map(func(s): return table5().translate(s))
+			same(writes, want, label + ": the toasts written")
+			check(g.menu == st.menu, "%s: the menu %s (the browser %s)" % [label, st.menu, g.menu])
+			check((g.fishing != null) == st.fishing, "%s: the cast is %s" % [label, "on" if st.fishing else "off"])
+			check((g.chest_open != null) == st.chest_open, "%s: chestOpen is %s" % [label, "set" if st.chest_open else "not set"])
+			check(g.tool_id == TOOLS12[tool] and g.paused == opts.paused, "%s: the %s in hand, paused %s" % [label, TOOLS12[tool], opts.paused])
+			same([g.inventory.get("stone", 0), g.chests], [3, [{"x": 12, "y": 9, "items": {"wood": 5}}]], label + ": nothing moved between the bag and the chest")
+			toasts = []
+			record += 1
+	check(record == r.steps.size(), "all %d records replayed" % record)
+	# pad_frame's events of the two-button reads, in 0.6's order (game.js:566 to :570).
+	same(combos, {
+		"[0, 2]": [["interact"], ["beginAction"]],
+		"[0, 7]": [["interact"], ["beginAction"]],
+		"[0, 8]": [["interact"], ["openMain"], ["openModal", "bag"]],
+		"[0, 3]": [["interact"], ["openModal", "build"]],
+		"[0, 9]": [["interact"], ["openModal", "pause"]],
+		"[2, 8]": [["beginAction"], ["openMain"], ["openModal", "bag"]],
+	}, "pad_frame lists A's interact and X's beginAction before the menus it opens, and RT's beginAction after them")
+	# Judged against the state after the read, A's interact in A and View would be
+	# refused: chestOpen would not be set, where 0.6 sets it.
+	var after := Play.apply_read(combos["[0, 8]"], {"started": true, "paused": true, "death": false, "cooldown": 0.0, "menu": "bag", "target": "chest", "tool": "rod", "shore": true, "fishing": false, "chest_open": false})
+	check(not after.chest_open, "applied against the paused state after the read, A and View would leave chestOpen unset")
+	return true
+
+
+## Direct cases of apply_read from game.js:379 to :400 and :422, not browser runs.
+func test_chest_pad_read_cases() -> bool:
+	var base := {"started": true, "paused": false, "death": false, "cooldown": 0.0, "menu": null, "target": "chest", "tool": "rod", "shore": true, "fishing": false, "chest_open": false}
+	var opts := Options.new({}, 1280.0, 720.0)
+	opts.start()
+	opts.events.clear()
+	opts.pad_frame([7, 8], [0, 0, 0, 0], 100.0)
+	same(opts.events, [["openMain"], ["openModal", "bag"], ["beginAction"]], "RT and View in one read: View's bag opens before RT's beginAction (game.js:567, :570)")
+	var s := Play.apply_read(opts.events, base)
+	check(s.menu == "bag" and not s.fishing and s.toasts.is_empty(), "so RT casts nothing and no toast is written")
+	s = Play.apply_read([["beginAction"]], base.merged({"shore": false}, true))
+	same(s.toasts, [Play.NO_SHORE_TOAST], "X away from water: \"Kalap\u00fc\u00fcgiks mine veekogu kaldale.\"")
+	s = Play.apply_read([["beginAction"]], base.merged({"fishing": true}, true))
+	check(not s.fishing and s.toasts == [Play.PACKED_TOAST], "X during a cast packs the rod")
+	s = Play.apply_read([["interact"], ["beginAction"]], base.merged({"cooldown": 0.2}, true))
+	check(s.menu == null and not s.chest_open and s.fishing and s.toasts == [Play.CAST_TOAST], "A and X in the cooldown after a hit: A does nothing, X casts")
+	s = Play.apply_read([["interact"], ["beginAction"], ["openModal", "pause"]], base.merged({"death": true}, true))
+	check(s.menu == null and not s.chest_open and not s.fishing and s.toasts.is_empty(), "while Simm is down: nothing opens and nothing casts")
+	s = Play.apply_read([["interact"], ["beginAction"]], base.merged({"target": null}, true))
+	check(s.notes == ["interact:<null>"] and s.fishing, "with no target A is outside these rules (0.6 jumps), and X casts")
+	s = Play.apply_read([["interact"]], base.merged({"target": "resource"}, true))
+	check(s.notes == ["interact:resource"] and s.menu == null and not s.chest_open, "A on a tree is outside these rules: no chest menu and chestOpen stays unset")
+	s = Play.apply_read([["beginAction"]], base.merged({"tool": "axe"}, true))
+	check(s.notes == ["beginAction:axe"] and not s.fishing, "with the axe X is an attack, outside these rules")
+	s = Play.apply_read([["interact"]], base.merged({"fishing": true}, true))
+	check(s.menu == "chest" and s.chest_open and not s.fishing and s.toasts.is_empty(), "A on the chest during a cast: the chest opens and the cast ends with no toast")
+	check(Play.js_hypot(112, 96) != Play.js_hypot(144, 32) and sqrt(112.0 * 112 + 96 * 96) == sqrt(144.0 * 144 + 32 * 32), "js_hypot(112, 96) and js_hypot(144, 32) differ; the plain square roots do not")
+	same([Play.js_hypot(3, 4), Play.js_hypot(0, 0), Play.js_hypot(-5, 0)], [5.0, 0.0, 5.0], "js_hypot of 3 and 4, of 0 and 0, of -5 and 0")
+	return true
+
+
+func test_shore_chest_ledger() -> bool:
+	var parts: Array = []
+	for entry in ledger.get("rows", []):
+		if entry.id == "G6-66" or entry.id == "G6-77":
+			for part in entry.parts:
+				parts.append([entry.id, part.part, part.kind, part.get("rows", [])])
+	same(parts, [["G6-66", "which tile wins a tie", "rows", ["G7-110", "G7-111"]], ["G6-77", "A on a chest with X in one pad read", "rows", ["G7-112", "G7-113"]]],
+		"the ledger's G6-66 and G6-77 parts point at this slice's rows")
+	var open_ids: Array = []
+	for entry in ledger.get("rows", []):
+		for part in entry.parts:
+			if part.kind == "open":
+				open_ids.append(entry.id)
+	same(open_ids, ["G3-23"], "one open part is left: what \"dungeon gaps\" means")
 	return true
