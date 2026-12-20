@@ -104,6 +104,10 @@ const TESTS := [
 	"test_gap_ledger_present",
 	"test_gap_ledger_matches_coverage",
 	"test_gap_menu_branches_unreachable",
+	"test_menus_route_present",
+	"test_menus_attributes",
+	"test_menus_scroll_rule",
+	"test_menus_findings",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -126,6 +130,7 @@ var route4: Dictionary
 var golden5: Dictionary
 var route5: Dictionary
 var ledger: Dictionary
+var route7: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -149,6 +154,7 @@ func _run() -> void:
 	golden5 = _load("res://fixtures/browser_i18n.json")
 	route5 = _load("res://fixtures/a11y_route.json")
 	ledger = _load("res://fixtures/gap_ledger.json")
+	route7 = _load("res://fixtures/menus_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2760,4 +2766,296 @@ func test_gap_menu_branches_unreachable() -> bool:
 	check(lines[310] == "  }else if(kind==='fire'||kind==='furnace'){", "game.js:311: the fire and furnace branch")
 	check(lines[321] == "  }else if(kind==='craft'&&!nearBench()){", "game.js:322: the craft branch away from a bench")
 	check(lines[325] == "  else{" and lines[326].begins_with("    if(kind==='build')"), "game.js:326-327: the last branch, with its build text")
+	return true
+
+
+# ---------- Seventh slice: the other menus and the pause menu's scroll ----------
+
+const RUNS7 := ["menus_en", "menus_et", "npc_en", "npc_et", "chest_en", "whale_et", "short_pause_en", "map_false_en"]
+const DPAD := [12, 13, 14, 15]
+
+
+func route7_run(id: String) -> Dictionary:
+	for r in route7.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+## The runs with 0.6's own state; map_false_en keeps the fifth slice's save edit.
+func runs7() -> Array:
+	return route7.get("runs", []).filter(func(r): return r.id != "map_false_en")
+
+
+func route7_step(id: String, label: String) -> Dictionary:
+	for s in route7_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+## The pad buttons pressed before each recorded step, one list per step.
+func presses7(r: Dictionary) -> Array:
+	var out: Array = []
+	var now: Array = []
+	for x in r.inputs:
+		if x[0] == "record":
+			out.append(now)
+			now = []
+		elif x[0] == "pad" and not x[1].is_empty():
+			now.append_array(x[1].map(func(b): return int(b)))
+	return out
+
+
+## A menu button's key as the route's menuIds writes it.
+func key7(e: Dictionary):
+	for f in ["id", "language", "key", "skill"]:
+		if e.get(f) != null:
+			return e[f]
+	return null
+
+
+func test_menus_route_present() -> bool:
+	check(str(route7.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route7.get("chromium"))
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html", "src/style.css"]:
+		check(route7.get("sources", {}).get(f) == route5.get("sources", {}).get(f), f + ": the seventh slice's runs read the file the fifth slice's runs read")
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	check(FileAccess.get_sha256(root.path_join("gameplay/GAME-007/fixtures/browser_saves.json")) == route7.get("sources", {}).get("gameplay/GAME-007/fixtures/browser_saves.json"),
+		"the prepared saves come from this package's browser_saves.json")
+	same(route7.get("runs", []).map(func(r): return r.id), RUNS7, "8 browser runs")
+	var steps := 0
+	var shots: Array = []
+	for r in route7.get("runs", []):
+		steps += r.steps.size()
+		if r.id != "map_false_en":
+			check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+		check(r.inputs.all(func(x): return x[0] == "pad" or x[0] == "record"), r.id + ": the synthetic pad only, no keyboard and no clicks")
+		var want: Array = [1280, 360] if r.id == "short_pause_en" else [1280, 720]
+		same(r.viewport, want, r.id + ": the window size")
+		for s in r.steps:
+			same(s.window, want, "%s %s: the page's window size" % [r.id, s.label])
+		check(r.steps[0].label == "A: the save continues" and r.steps[0].started and r.steps[0].menu == null, r.id + ": A continues the save first")
+		shots.append_array(r.shots)
+	check(steps == 69, "69 recorded steps (%d)" % steps)
+	same(shots, ["g7_38_map_english.png", "g7_39_language_list_english.png", "g7_40_npc_english.png", "g7_41_pause_short_window_scrolled.png"], "4 screenshots")
+	for f in shots:
+		check(FileAccess.file_exists("res://evidence/" + f), "evidence/%s is in the package" % f)
+	var cjs := FileAccess.get_file_as_string("res://fixtures/menus_route.cjs")
+	check(cjs.count("s.interior = null;") == 2 and cjs.count("s.interior = false;") == 1, "the route's save edits set interior to null, as 0.6 does, except in the last run")
+	return true
+
+
+## The tabs, the language rows, the map's label, the hidden canvases, the menus
+## with no pad button and the buttons with no attribute, step by step.
+func test_menus_attributes() -> bool:
+	var t = table5()
+	var tabs_seen := 0
+	var tab_steps := 0
+	var lang_seen := 0
+	var lang_rows := 0
+	var maps := 0
+	var portraits := 0
+	var icons := 0
+	var closes := 0
+	var plain := 0
+	var plain_bag := 0
+	var with_attrs := 0
+	var recipes := 0
+	for r in runs7():
+		for s in r.steps:
+			var lang: String = s.language
+			check(s.lang == lang, "%s %s: the page's lang is the game's language" % [r.id, s.label])
+			var sh := shown5(s)
+			# Tabs: the six main menus, in both languages.
+			var tabs: Array = sh.filter(func(e): return e.role == "tab").map(func(e): return {"role": e.role, "selected": e.selected, "tabindex": e.tabindex, "text": e.text})
+			same(tabs, A11y.tabs(s.menu, t, lang), "%s %s: the menu tabs" % [r.id, s.label])
+			tabs_seen += tabs.size()
+			tab_steps += int(not tabs.is_empty())
+			# The language buttons, the title's and the list's.
+			for e in s.elements.filter(func(e): return e.language != null):
+				lang_seen += 1
+				check(e.pressed == A11y.language_pressed(lang)[e.language], "%s %s: the %s button's aria-pressed" % [r.id, s.label, e.language])
+				if e.shown:
+					check(s.menu == "language" and e.cls.begins_with("storage-row"), "%s %s: a shown language button is a row of the language list" % [r.id, s.label])
+					lang_rows += 1
+			# Canvases.
+			for c in s.canvases:
+				if c.id == "worldMap":
+					maps += 1
+					check(s.menu == "map" and c.shown and c.label == A11y.MAP_LABEL and c.aria_hidden == null,
+						"%s %s: the map canvas, labelled %s in %s" % [r.id, s.label, c.label, lang])
+				elif A11y.HIDDEN_CANVAS_IDS.has(c.id):
+					check(c.aria_hidden == "true" and c.label == null, "%s %s: %s has aria-hidden" % [r.id, s.label, c.id])
+					if c.id == "npcPortrait" and c.shown:
+						portraits += 1
+						check(s.menu == "npc", "%s %s: the NPC portrait shows in the NPC menu" % [r.id, s.label])
+				elif c.cls != null and c.cls.contains("item-icon"):
+					icons += 1
+					check(c.aria_hidden == "true" and c.label == null, "%s %s: an item icon has aria-hidden" % [r.id, s.label])
+				else:
+					check(c.id == "game", "%s %s: no other canvas (%s)" % [r.id, s.label, c.id])
+			if s.menu == null:
+				continue
+			# Menus with no pad button: the focus is on Close.
+			if A11y.NO_BUTTON_MENUS.has(s.menu):
+				closes += 1
+				check(s.menu_ids.is_empty() and s.focus.id == "closeModal" and s.focus.label == t.tr_text("Sulge", lang),
+					"%s %s: no pad button in %s; the focus is on %s" % [r.id, s.label, s.menu, s.focus.label])
+				continue
+			check(not s.menu_ids.is_empty(), "%s %s: the %s menu has pad buttons" % [r.id, s.label, s.menu])
+			var keyed: Array = sh.map(func(e): return key7(e)).filter(func(k): return k != null)
+			var bare: Array = s.menu_ids.filter(func(id): return not keyed.has(id))
+			if A11y.PLAIN_BUTTON_MENUS.has(s.menu):
+				same(bare, s.menu_ids, "%s %s: no button of the %s menu carries an attribute" % [r.id, s.label, s.menu])
+				plain += bare.size()
+			elif s.menu == "bag":
+				same(bare, A11y.PLAIN_BAG_BUTTONS, "%s %s: in the bag only the drop button carries no attribute" % [r.id, s.label])
+				plain_bag += bare.size()
+				with_attrs += s.menu_ids.size() - bare.size()
+			else:
+				same(bare, [], "%s %s: every button of the %s menu carries an attribute" % [r.id, s.label, s.menu])
+				with_attrs += s.menu_ids.size()
+			# Recipes in the craft and build lists.
+			for e in sh.filter(func(e): return e.recipe != null):
+				recipes += 1
+				check(e.aria_disabled == ("false" if e.available == "true" else "true"), "%s %s: %s's aria-disabled is the opposite of data-available" % [r.id, s.label, e.recipe])
+	check(tabs_seen == 84 and tab_steps == 14, "84 shown tabs in 14 steps: the six main menus and the bag again, in each language (%d, %d)" % [tabs_seen, tab_steps])
+	check(lang_rows == 8, "8 shown language rows: 2 in each of 2 language list steps, in each language (%d)" % lang_rows)
+	check(lang_seen > lang_rows, "%d language buttons compared, the title's hidden ones included" % lang_seen)
+	check(maps == 2, "the map canvas in 2 steps, one in each language (%d)" % maps)
+	check(portraits == 2, "the NPC portrait in 2 steps, one in each language (%d)" % portraits)
+	check(icons > 300, "%d item icons compared, each aria-hidden" % icons)
+	check(closes == 6, "6 steps in the journal, the map and the help page, with the focus on Close (%d)" % closes)
+	check(plain == 186, "186 pause, new game, NPC, chest and whale buttons with no attribute (%d)" % plain)
+	check(plain_bag == 4 and with_attrs > 100, "4 bag drop buttons with no attribute; %d other menu buttons with one" % with_attrs)
+	check(recipes == 66, "66 recipe buttons: 17 in the craft list and 16 in the build list, in each language (%d)" % recipes)
+	return true
+
+
+## The pad focus scroll: every one-press menu open and d-pad move, from the box's
+## scrollTop before the press and the button's box before the scroll.
+func test_menus_scroll_rule() -> bool:
+	var opens := 0
+	var no_box := 0
+	var moves := 0
+	var stays := 0
+	var would := 0
+	var scrolled := 0
+	var worst := 0.0
+	for r in runs7():
+		var pressed := presses7(r)
+		var remembered := {}
+		var prev = null
+		for i in r.steps.size():
+			var s: Dictionary = r.steps[i]
+			var sc = s.scroll
+			if prev != null and prev.menu != null and prev.menu != s.menu:
+				remembered[prev.menu] = float(prev.scroll.scroll_top)
+			var one: bool = pressed[i].size() == 1
+			if s.menu != null and one and (prev == null or prev.menu != s.menu):
+				opens += 1
+				var st0: float = remembered.get(s.menu, 0.0)
+				if sc.focus_box == null:
+					no_box += 1
+					check(A11y.NO_BUTTON_MENUS.has(s.menu) and float(sc.scroll_top) == st0, "%s %s: no pad focus and no scroll" % [r.id, s.label])
+				else:
+					var shift: float = float(sc.scroll_top) - st0
+					var box := [float(sc.focus_box[0]) + shift, float(sc.focus_box[1]) + shift]
+					var raw := A11y.menu_scroll_raw(st0, box, sc.bounds, sc.scroll_height, sc.client_height)
+					check(A11y.scrolls_on_open(s.menu), "%s: openModal scrolls to the pad focus" % s.menu)
+					check(A11y.menu_scroll(st0, box, sc.bounds, sc.scroll_height, sc.client_height) == int(sc.scroll_top),
+						"%s %s: opening %s scrolls %s to %d (%.2f)" % [r.id, s.label, s.menu, sc.container, sc.scroll_top, raw])
+					worst = maxf(worst, absf(raw - float(sc.scroll_top)))
+					scrolled += int(float(sc.scroll_top) != st0)
+			elif s.menu != null and one and prev.menu == s.menu and DPAD.has(pressed[i][0]):
+				moves += 1
+				var st0: float = float(prev.scroll.scroll_top)
+				var found: bool = int(s.menu_index) != int(prev.menu_index)
+				var shift: float = float(sc.scroll_top) - st0
+				var box := [float(sc.focus_box[0]) + shift, float(sc.focus_box[1]) + shift]
+				var got := A11y.pad_move_scroll(st0, found, box, sc.bounds, sc.scroll_height, sc.client_height)
+				check(got == int(sc.scroll_top), "%s %s: the scroll goes to %d (module %d)" % [r.id, s.label, sc.scroll_top, got])
+				if found:
+					worst = maxf(worst, absf(A11y.menu_scroll_raw(st0, box, sc.bounds, sc.scroll_height, sc.client_height) - float(sc.scroll_top)))
+					scrolled += int(float(sc.scroll_top) != st0)
+				else:
+					stays += 1
+					would += int(A11y.menu_scroll(st0, box, sc.bounds, sc.scroll_height, sc.client_height) != int(sc.scroll_top))
+			prev = s
+	check(opens == 27 and no_box == 6, "27 menu opens by one press, 6 of them with no pad focus (%d, %d)" % [opens, no_box])
+	check(moves == 12 and stays == 2, "12 d-pad moves, 2 that found no button that way (%d, %d)" % [moves, stays])
+	check(would == 1, "one of those 2 would have scrolled had focusMenu run: up from the top row (%d)" % would)
+	check(scrolled == 13, "13 presses scrolled the box: 5 opens and 8 moves (%d)" % scrolled)
+	check(worst <= 0.5, "the rule before rounding is within 0.5 px of the browser's whole pixels (%.2f)" % worst)
+	var short := route7_run("short_pause_en")
+	var tail: Array = short.steps.slice(1, 12)
+	same(tail.map(func(s): return s.scroll.scroll_top), [42, 174, 306, 454, 530, 495, 495, 290, 158, 26, 26], "the short window's scrollTop after each press")
+	same(tail.map(func(s): return s.menu_index), [0, 2, 4, 6, 8, 7, 7, 5, 3, 1, 1], "the pad focus after each press")
+	same(tail.map(func(s): return s.scroll.focus), ["resumeGame", "pauseHelp", "pauseJournal", "pauseZoomOut", "pauseZoomReset", "pauseZoomIn", "pauseZoomIn",
+		"pauseLanguage", "pauseNew", "pauseSkills", "pauseSkills"], "the pad-focused button after each press")
+	check(tail.all(func(s): return int(s.scroll.client_height) == 118 and int(s.scroll.scroll_height) == 757), "the pause menu's box is 118 px tall and its content 757 px")
+	for lang in ["en", "et"]:
+		var big: Dictionary = route7_step("menus_" + lang, "Menu: the pause menu")
+		check(int(big.scroll.client_height) == 457 and int(big.scroll.scroll_top) == 0, "%s at 1280 x 720: the box is 457 px and opening does not scroll" % lang)
+	return true
+
+
+func test_menus_findings() -> bool:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	var js := FileAccess.get_file_as_string(root.path_join("src/game.js"))
+	var lines := js.split("\n")
+	check(FileAccess.get_sha256(root.path_join("src/game.js")) == route7.sources.get("src/game.js"), "game.js is the file the route ran")
+	if lines.size() < 600:
+		check(false, "game.js has its lines")
+		return true
+	check(lines[161].contains("focusMenu(i,false)") and lines[161].contains("pointermove"), "game.js:162: a pointer move focuses a button without the scroll")
+	check(lines[164] == "  if(!menuCache.length){$('closeModal').focus({preventScroll:true});return;}", "game.js:165: a menu with no button puts the focus on Close")
+	check(lines[169] == "  if(scroll){const box=button.getBoundingClientRect(),container=button.closest('[data-menu-scroll]')||$('modalContent'),bounds=container.getBoundingClientRect();if(box.top<bounds.top+8)container.scrollTop-=bounds.top-box.top+12;else if(box.bottom>bounds.bottom-8)container.scrollTop+=box.bottom-bounds.bottom+12;}",
+		"game.js:170: the scroll, 8 px inside and 12 px margin")
+	check(A11y.SCROLL_INSIDE == 8.0 and A11y.SCROLL_MARGIN == 12.0, "the module's 8 and 12 px")
+	check(lines[186] == "  if(best>=0)focusMenu(best);", "game.js:187: no button that way, no focusMenu")
+	check(lines[337].contains("focusMenu(keep>=0?keep:firstReady>=0?firstReady:0,!['help','journal'].includes(kind))"), "game.js:338: every menu but help and the journal scrolls on opening")
+	check(lines[337].contains("($('recipeList')||$('modalContent')).scrollTop=menuSelections[kind]?.scroll||0"), "game.js:338: a menu opens at the scroll it was left at")
+	# The map's label.
+	check(lines[590].contains("content.innerHTML=tr('") and lines[590].contains(A11y.MAP_SOURCE + "');"), "game.js:591: the map canvas and its label inside a tr() text")
+	var t = table5()
+	var map_text: String = lines[590].get_slice("tr('", 1).trim_suffix("');")
+	check(t.tr_text(map_text, "en").contains(A11y.MAP_SOURCE), "tr() in English keeps the canvas tag and its label")
+	check(t.tr_text("Maailmakaart", "en") == "Maailmakaart" and t.tr_text("Maailm", "en") == "World", "the bare label is not translated either: \"Maailm\" is, but not inside a longer word")
+	check(lines[604].contains("<canvas id=\"npcPortrait\" width=\"256\" height=\"256\" aria-hidden=\"true\"></canvas>"), "game.js:605: the NPC portrait has aria-hidden")
+	# The short window: a pause button is taller than the box less 16 px, so one
+	# edge stays outside the box after each move onto it.
+	var cut := 0
+	var whole := 0
+	for s in route7_run("short_pause_en").steps.slice(1, 12):
+		var sc: Dictionary = s.scroll
+		var h: float = float(sc.focus_box[1]) - float(sc.focus_box[0])
+		var out_top: float = float(sc.bounds[0]) - float(sc.focus_box[0])
+		var out_bottom: float = float(sc.focus_box[1]) - float(sc.bounds[1])
+		if h > float(sc.client_height) - 2.0 * A11y.SCROLL_INSIDE:
+			cut += 1
+			check(maxf(out_top, out_bottom) > 3.0 and maxf(out_top, out_bottom) < 5.0, "%s: the %d px button %s is %.1f px outside the box" % [s.label, h, sc.focus, maxf(out_top, out_bottom)])
+		else:
+			whole += 1
+			check(out_top < 0.0 and out_bottom < 0.0, "%s: the %d px button %s is inside the box" % [s.label, h, sc.focus])
+	check(cut == 7 and whole == 4, "7 steps with a 110 px button partly outside the 118 px box, 4 with a zoom button inside it (%d, %d)" % [cut, whole])
+	# The route's own save edit: 0.6 writes null for "not in a house".
+	check(FileAccess.get_file_as_string(root.path_join("src/model.js")).contains("interior:null,"), "model.js:9: a new state has interior null")
+	check(lines[72].begins_with("function leaveHouse(){const out=state.interior.outside;state.interior=null;"), "game.js:73: leaving a house sets it to null")
+	check(js.count("interior=false") == 0 and js.count("interior:false") == 0, "game.js never writes false")
+	check(lines[593].contains("state.interior?.outside.x??state.player.x"), "game.js:594: the map's marker reads interior?.outside.x, which throws on false and not on null")
+	check(FileAccess.get_file_as_string("res://fixtures/a11y_route.cjs").contains("s.interior = false;"), "the fifth slice's route sets false")
+	check(route5.runs.all(func(r): return r.steps.all(func(s): return s.menu != "map")), "the fifth slice's route never opened the map")
+	var bad := route7_run("map_false_en")
+	same(bad.get("page_errors", []), ["TypeError: Cannot read properties of undefined (reading 'x')"], "with interior false, one page error")
+	check(bad.get("error_stacks", []).size() == 1 and bad.error_stacks[0].contains("at extraMenu (src/game.js:594:341) | at openModal (src/game.js:289:522)"),
+		"it is thrown at game.js:594 while openModal draws the map")
+	var lb := route7_step("map_false_en", "LB: the map")
+	var after := route7_step("map_false_en", "B")
+	check(lb.menu == "map" and lb.modal.open, "LB from the bag opens the map")
+	same(lb.menu_ids, ["wood", "herbs", "bagDrop"], "the pad's button list still holds the bag's three buttons")
+	check(after.menu == "map" and after.modal.open and after.paused, "after the error B no longer closes the map")
+	var good := route7_step("menus_en", "RB: map")
+	check(good.menu == "map" and good.menu_ids.is_empty() and route7_step("menus_en", "B").menu == null, "with interior null the map opens and B closes the bag after it")
 	return true

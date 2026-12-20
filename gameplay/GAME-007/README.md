@@ -938,3 +938,120 @@ Evidence and opinion: the counts, the source check and the mismatch checks are e
 ## Rollback (sixth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5373cf0`, and delete `gap_rules.gd`, `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py` and `fixtures/gap_ledger.json`.
+
+## Seventh slice: the other menus, the language list and the pause menu's scroll
+
+Written by Fable (Claude production session). The hourly check took this slice at 07:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the sixth slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures; this slice closes items 9 to 11 of the sixth slice's open list:
+
+- item 9, the pause menu's own scroll (G7-29), which needed a browser route with a short window;
+- item 10, the language list's `aria-pressed` in the browser (G7-64), which was read from the source only;
+- item 11, the attributes of the journal, build, map, NPC, chest, whale and help menus and of the language list (G7-70).
+
+## The route (seventh slice)
+
+`fixtures/menus_route.cjs` serves `src/` from this checkout and plays browser 0.6 in headless Chromium 158 with a synthetic pad only: no keyboard and no clicks. It reads the same attributes as the fifth slice's route and, for each step, the open menu, the pad's button list (`menuCache`), the window size and the scroll of the box that holds the pad focus. It wrote `fixtures/menus_route.json`: 8 runs, 69 steps.
+
+1. `menus_en` and `menus_et`: at the camp bench, View and RB six times (the journal, crafting, building, skills, the map and the bag again), then the pause menu, the language list, the help page and the new game question.
+2. `npc_en` and `npc_et`: 35 px south of Bronkings, A.
+3. `chest_en`: in front of the forest cave's first chest, A.
+4. `whale_et`: in a boat 196 px from the whale, A.
+5. `short_pause_en`: a 1280 × 360 window. Menu, down four times, right twice, up four times, B.
+6. `map_false_en`: the bench save with `interior` set to false, as the fifth slice's route sets it. View, LB to the map, B.
+
+Screenshots: `evidence/g7_38_map_english.png`, `g7_39_language_list_english.png`, `g7_40_npc_english.png` and `g7_41_pause_short_window_scrolled.png`.
+
+## Rules added (seventh slice)
+
+`a11y_rules.gd` gains the scroll rule of `focusMenu` (`game.js:170`) and the menu facts the route confirmed:
+
+- `menu_scroll` and `menu_scroll_raw`: the box scrolls only when the pad-focused button is less than 8 px inside it, and then so that the button ends 12 px inside. The browser keeps the result between 0 and the content's height less the box's, in whole pixels.
+- `pad_move_scroll`: a d-pad move that finds no button in that direction does not call `focusMenu` (`game.js:187`), so nothing moves and nothing scrolls.
+- `scrolls_on_open`: every menu but help and the journal scrolls to the pad focus on opening (`game.js:338`), from the scroll it was left at.
+- `MAP_LABEL`, `HIDDEN_CANVAS_IDS`, `NO_BUTTON_MENUS`, `PLAIN_BUTTON_MENUS` and `PLAIN_BAG_BUTTONS`: see the findings.
+
+## Findings (seventh slice)
+
+1. The tabs are the same in all six main menus as in the four the fifth slice opened: role `tab`, `aria-selected` true and tabIndex 0 on the open tab, false and -1 on the other five. 84 tabs in 14 steps, both languages (G7-72).
+2. The language list's two rows have `aria-pressed` true on the language in use and false on the other, in both languages (G7-64, G7-73).
+3. The map canvas's `aria-label` is "Maailmakaart" in English too. `tr()` keeps every piece that is a tag, and the table has no entry for the word; its "Maailm" (`i18n.js:516`) does not match inside a longer word (`i18n.js:526`) (G7-73, G7-75).
+4. The NPC portrait has `aria-hidden`, as do the title portrait and every item icon (G7-73).
+5. The journal, the map and the help page have no pad-focusable button. `focusMenu` then puts the focus on Close (`game.js:165`) (G7-73).
+6. The buttons of the pause, new game, NPC, chest and whale menus and the bag's drop button carry no `role`, `aria-*`, `tabindex` or `title`: 186 of them in the recorded steps, plus 4 drop buttons. The route did not read their accessible names (G7-73, G7-75).
+7. The scroll rule matches all 27 menu opens by one press and all 12 d-pad moves; 13 of those presses scrolled. Before rounding, the rule is within 0.44 px of the browser's whole pixels (G7-74):
+   - building opens with its first ready recipe, the table, focused and the list scrolled 58 px;
+   - Bronkings's menu opens with the housing button focused and the box scrolled 244 px;
+   - crafting opens with plant fibre 5 px below the list's top. The rule asks for 7 px up and the clamp keeps it at 0, in both languages;
+   - the pause menu at 1280 × 360 opens scrolled 42 px, although its first button is focused.
+8. In the 1280 × 360 window the pause menu's box is 118 px tall and its six large buttons are 110 px, more than 118 less twice 8. After each move onto one of them, one edge is 3.8 to 4 px outside the box. The zoom buttons, 54 px, sit fully inside. The zoom row wraps: the default zoom button is below the other two (G7-75, screenshot `g7_41`).
+9. Up from the top row finds no button, so the scroll stays at 26 px. The rule alone would give 42 px (G7-74).
+10. The fifth slice's route sets `interior` to false in its prepared saves. No 0.6 code writes false: a new state has null (`model.js:9`) and leaving a house writes null (`game.js:73`). The map's marker reads `state.interior?.outside.x` (`game.js:594`), which throws on false and not on null. In `map_false_en` the map tab throws there (`extraMenu`, `game.js:594:341`), B no longer closes the map, and the pad's button list still holds the bag's three buttons (G7-75). The fifth slice's route never opened the map, and the other reads of `interior` in `game.js` and `model.js` use `?.id`, `?.level` or plain truthiness, where false and null act the same. This slice's route uses null.
+
+## The ledger after this slice (seventh slice)
+
+- G7-29: the part "the pause menu's own scroll" now points at G7-74.
+- G7-64: now a plain pass, so it left the ledger.
+- G7-70: the part on the other menus' attributes now points at G7-72 and G7-73. Two parts are new and open: the right stick's scroll of the journal, map and help pages, and a menu that opens again at a remembered scroll above 0. The route reached neither.
+
+COVERAGE.md now has 531 rows: 295 plain passes, 99 with a method note, 73 proposals and 64 qualified. The ledger's 212 parts are 130 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 24 open. The 24 open parts are 11 distinct items: the sixth slice's items 1 to 8 and 12, and the two new ones. `fixtures/gap_ledger.json` is 35,507 bytes, sha256 `17bf859b…26f1`; two builds gave the same bytes.
+
+## Files (seventh slice)
+
+- `a11y_rules.gd`: the scroll rule and the menu constants above.
+- `fixtures/menus_route.cjs`: the route. Its reading code is the fifth slice's with more fields.
+- `fixtures/menus_route.json`: the 8 runs, with the sources' hashes, the inputs, the steps and the page errors.
+- `evidence/g7_38` to `g7_41`: the four screenshots.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- `tests/run_tests.gd`: four tests.
+
+## Tests (seventh slice)
+
+4 tests in `tests/run_tests.gd`; with the first six slices the file has 89 tests and 16,208 checks, all passing. Before this slice it had 85 tests and 14,949 checks.
+
+- `test_menus_route_present`: Chromium 158, the same `src/` hashes as the fifth slice's route, this package's `browser_saves.json`, 8 runs and 69 steps, no page errors except in `map_false_en`, pad inputs only, the window size of each step, the four screenshots, and the route's save edits.
+- `test_menus_attributes`: the findings 1 to 6, step by step, and each recipe's `aria-disabled` against `data-available` in the craft and build lists (66 recipes).
+- `test_menus_scroll_rule`: finding 7 and 9, each press from the box's scrollTop before it and the button's box before the scroll, which is the box after the scroll moved back by the scroll's change; and the short window's scrollTop, pad focus and button after each press.
+- `test_menus_findings`: the source lines the rules come from, the map's label through the i18n module, finding 8, and finding 10 from the source and the `map_false_en` run.
+
+Mutation check: 36 changes, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each: 14 to `a11y_rules.gd`, 11 to the route's recording, 3 to `COVERAGE.md` and 8 to `game.js`. 36 of 36 were caught on the first run, each with 1 to 202 failed checks. The change of the 8 px threshold to 7 was caught only by the check on the constant, with 1 failed check: no recorded button ends between 7 and 8 px inside the box, so the data does not pin that number. A change to `game.js` also changes its hash, which eight tests check; each of the 8 changes also failed 1 or 2 checks in `test_menus_findings` past the hash. The changes:
+
+- `a11y_rules.gd`: the 8 px inside changed to 7; the 12 px margin changed to 13; no margin when scrolling up; no clamp; floor in place of round; a move that finds nothing still scrolls; the bag opens without the scroll; the map label translated; the NPC portrait not hidden; the map has pad buttons; the chest buttons have attributes; the bag drop button has attributes; every tab with tabIndex 0; the language buttons swapped.
+- The recording: up 4 scrolls to 42; the build list opens at 0; QUESTS not selected in the journal; the map labelled "World map" in English; the NPC portrait without `aria-hidden`; Eesti pressed in English; a chest button with a label; no page error in `map_false_en`; the box 1 px lower after down 1; the help page's focus on a pause button; a 720 px step read at 360 px.
+- `COVERAGE.md`: G7-64 back to the language list by source only; G7-74 no longer passes; G7-72 removed.
+- `game.js`: the scroll starts 9 px inside; a 10 px margin below; `moveMenu` focuses even with no button that way; the help page scrolls on opening; the map labelled "Kaart"; the NPC portrait not hidden; an empty menu focuses nothing; leaving a house writes false.
+
+## Run (seventh slice)
+
+From the repository root, with Node 22 and the pre-installed Playwright and Chromium, no network:
+
+```bash
+node gameplay/GAME-007/fixtures/menus_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (seventh slice)
+
+Looked at directly: the 8 runs in headless Chromium 158 (158.0.8127.36) on Linux with a synthetic pad; the four screenshots; `src/game.js` lines 73, 158 to 187, 289, 338, 591, 594 and 605; `src/model.js:9`; `src/i18n.js:516` and `:526`; the tests in Linux headless Godot 4.7.2; the ledger build in Python 3.13.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run.
+- No screen reader was run, and the accessible names were not read.
+- The right stick's scroll of the journal, map and help pages, and a menu that opens again at a scroll above 0.
+- Window sizes other than 1280 × 720 and, for the pause menu only, 1280 × 360; browser zoom.
+
+Evidence and opinion: the attributes, the scroll values, the page error and the source lines are evidence. That an edge cut by 4 px matters to a player, and the possible changes below, are opinion.
+
+## Possible changes (seventh slice; not 0.6, not built)
+
+- An English label for the map, for example "World map".
+- A pause menu that fits a 360 px window, or a scroll that shows a button taller than the box from its top.
+
+## Limitations and questions for Codex (seventh slice)
+
+- The recorded presses do not pin the 8 px threshold: no button landed between 7 and 8 px of an edge. Only the check of the constant against `game.js:170` catches a change from 8 to 7.
+- The fifth slice's `a11y_route.json` was recorded with `interior` false. Its readings do not depend on it (finding 10). Should Fable record it again with null as a GAME-007 revision?
+
+## Rollback (seventh slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `107d5f1`, and delete `fixtures/menus_route.cjs`, `fixtures/menus_route.json` and `evidence/g7_38` to `g7_41`.

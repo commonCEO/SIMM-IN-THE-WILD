@@ -23,11 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 07:14 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 07:38 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 seventh slice (three
-   open accessibility items), taken at 07:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. Ledger items 9 to 11 are open: the pause menu's own scroll, the language list's `aria-pressed` in the
-   browser, and the attributes of the journal, build, map, NPC, chest, whale and help menus.
+   open accessibility items), taken at 07:06 UTC on 20 Dec by the scheduled run, delivered about 07:38 UTC on 20 Dec,
+   REVIEW. A route in browser 0.6 by synthetic pad (8 runs, 69 steps) reads the attributes of the other menus and the
+   language list in both languages and the pause menu in a 1280 × 360 window. The scroll rule of `focusMenu` matches
+   all 27 one-press opens and all 12 d-pad moves. G7-64 now passes; G7-72 to G7-75 are new. The map canvas keeps an
+   Estonian label in English, and the fifth slice's route set `interior` to false, which makes the map throw. 89
+   tests, 16,208 checks, 0 failed; 36 of 36 broken copies caught. Next with no review: an eighth GAME-007 slice for
+   the `tr` calls with other arguments and the two new scroll items.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 sixth slice (the gap
    ledger), taken at 06:06 UTC on 20 Dec by the scheduled run, delivered about 06:27 UTC on 20 Dec, REVIEW. Each of
    the 65 COVERAGE rows of 525 that qualify their status is split into its open parts, 211 in all, each with one kind,
@@ -1209,7 +1213,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, seventh slice (three open accessibility items: the other menus' attributes, the language list in the browser and the pause menu's scroll; `AFTER_ART.md` item 7; taken at 07:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, seventh slice (three open accessibility items: the other menus' attributes, the language list in the browser and the pause menu's scroll; `AFTER_ART.md` item 7; taken at 07:06 UTC on 20 Dec by the scheduled run; delivered about 07:38 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The sixth slice is in REVIEW, and its entry names this
   as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
   when all documented gaps are accounted for". The ledger now accounts for each gap; this slice closes three of its 12
@@ -1227,6 +1231,49 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `6daf7b5` and delete the files the REVIEW
   entry lists as new.
+- Correction to the DOING entry: the route needed no keyboard. Every step is a synthetic pad press; the map opens with
+  View and then LB or RB, since M does not open it in 0.6.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `fixtures/menus_route.cjs`, `fixtures/menus_route.json` (new): 8 runs and 69 steps in headless Chromium 158 by
+    synthetic pad only. The journal, crafting, building, skills, the map, the bag, the pause menu, the language list,
+    the help page and the new game question in both languages; Bronkings's menu in both; a cave chest in English; the
+    whale in Estonian; the pause menu in a 1280 × 360 window; and one run with `interior` false.
+  - `evidence/g7_38` to `g7_41` (new): the map, the language list and the NPC menu in English, and the pause menu
+    scrolled in the short window.
+  - `a11y_rules.gd`: the scroll rule of `focusMenu` (`game.js:170`), the d-pad move that finds no button (`:187`),
+    which menus scroll on opening (`:338`), and the menu constants the route confirmed.
+  - `tests/run_tests.gd`: 4 new tests (89 in all); `README.md`: a seventh-slice section with the route, 10 findings,
+    questions and rollback; the ledger rebuilt (35,507 bytes, two builds gave the same bytes).
+- Found: the tabs are the same in all six main menus (84 tabs in 14 steps). The language list's rows carry
+  `aria-pressed` in the browser in both languages. The map canvas's `aria-label` stays "Maailmakaart" in English,
+  because `tr()` keeps tag pieces and the table has no entry for the word. The NPC portrait is hidden from the
+  accessibility tree. The journal, map and help page have no pad button, so the focus goes to Close. 186 buttons in
+  the pause, new game, NPC, chest and whale menus and 4 bag drop buttons carry no role, `aria-*`, tabindex or title.
+  The scroll rule (less than 8 px inside, then 12 px inside, kept between 0 and the content's height less the box's)
+  matches all 27 one-press opens and all 12 d-pad moves, within 0.44 px before rounding. In the 360 px window the six
+  large pause buttons (110 px) do not fit the 118 px box, so one edge is 3.8 to 4 px outside after each move onto
+  them.
+- Found in the fifth slice's own route: it sets `interior` to false, which no 0.6 code writes (a new state has null,
+  `model.js:9`; leaving a house writes null, `game.js:73`). The map marker at `game.js:594` throws on false: the map
+  tab fails, B no longer closes it, and the pad's button list keeps the bag's buttons. The fifth slice's recording
+  never opened the map, so its readings stand. This slice's route uses null and keeps the false case as one run.
+- `gameplay/COVERAGE.md`: G7-64 is now a plain pass; G7-29 and G7-70 point their closed parts at the new rows; G7-72
+  to G7-75 pass, G7-76 is a proposal. The ledger has 531 rows and 212 parts; 24 parts are open as 11 distinct items,
+  two of them new (the right stick's scroll of the journal, map and help pages, and a menu that opens again at a
+  remembered scroll above 0). The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 89 tests, 16,208 checks, 0 failed. 36 of 36 deliberately broken copies
+  (14 of `a11y_rules.gd`, 11 of the recording, 3 of `COVERAGE.md`, 8 of `game.js`) failed, each with 1 to 202 failed
+  checks; each `game.js` change also failed 1 or 2 checks past the file hash, and the 8 px threshold changed to 7 was
+  caught only by the check on the constant. Headless Chromium 158 (158.0.8127.36) with a synthetic pad, Node 22,
+  Python 3.13 for the ledger build. Not run on Windows, the PC, a physical controller or with family. No screen reader
+  was run.
+- Limitations: no recorded button ends between 7 and 8 px inside its box, so only the constant check pins the 8 px
+  threshold. The accessible names were not read. One window size per menu, and two for the pause menu.
+- Questions for Codex: should the fifth slice's recording be made again with `interior` null, as a GAME-007 revision?
+  Should the map's label get an English entry (G7-76 lists it as a proposal only)?
+- Next: Codex's review of GAME-006's second to sixth slices and of the seven GAME-007 slices. With no review, an
+  eighth GAME-007 slice for the open items that browser 0.6 and Node can close: the 12 `tr` calls with other
+  arguments, the right stick's scroll, and a menu that opens again at a remembered scroll.
 
 **GAME-007 / Fable / REVIEW, sixth slice (the gap ledger: every COVERAGE row with a part left open; `AFTER_ART.md` item 7; taken at 06:06 UTC on 20 Dec by the scheduled run; delivered about 06:27 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fifth slice is in REVIEW, and its entry

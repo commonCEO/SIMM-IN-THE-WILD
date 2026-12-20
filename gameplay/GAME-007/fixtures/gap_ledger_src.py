@@ -170,7 +170,7 @@ E['G7-16']=[("the question's body text", ART, 'UI copy shown as written; G7-12 t
             ('spawnZombies', R, ['G5-02','G5C-31']),
             ('a GAME-007 demo scene', OPEN, 'GAME-007 has no demo scene; a later GAME-007 slice')]
 E['G7-25']=[('sound heard', PC, 'headless Chromium; nobody listened')]
-E['G7-29']=[("the pause menu's own scroll", OPEN, 'needs a browser route with a short window; a later GAME-007 slice'),
+E['G7-29']=[("the pause menu's own scroll", R, ['G7-74']),
             ('toasts', R, ['G7-34','G7-40']),
             ('the bag', R, ['G7-36','G7-63','G5-06']),
             ('the skills', R, ['G4C-09..G4C-12']),
@@ -206,11 +206,12 @@ E['G7-54']=[('a real loss of focus, a real hidden page and a real pointer cancel
             ('a GAME-007 demo scene', OPEN, 'as G7-16')]
 E['G7-58']=[('the texts in the browser', LIM, 'Node only; G7-60 reads the page copy in the browser')]
 E['G7-59']=[('the data strings in the browser', LIM, 'Node only')]
-E['G7-64']=[("the language list's aria-pressed in the browser", OPEN, 'read from source only; a later GAME-007 route')]
 E['G7-70']=[('a screen reader', PC, 'no screen reader was run; Codex or the family on the PC'),
             ('contrast and text size', ART, 'UI'),
-            ('the attributes of the journal, build, map, NPC, chest, whale and help menus and the language list', OPEN, 'a later GAME-007 route'),
+            ("the other menus' attributes and the language list in the browser", R, ['G7-72','G7-73']),
             ("the 12 tr calls with other arguments", OPEN, 'listed, not run; a GAME-007 i18n revision'),
-            ('window sizes and browser zoom', LIM, 'one window size'),
+            ('window sizes and browser zoom', LIM, 'two window sizes, the second for the pause menu only'),
+            ("the right stick's scroll of the journal, map and help pages", OPEN, 'not used by the seventh slice route; a later GAME-007 route'),
+            ('a menu that opens again at a remembered scroll above 0', OPEN, 'not reached by the seventh slice route; a later GAME-007 route'),
             ("Godot's own translation system", PC, "Codex's port"),
             ('a GAME-007 demo scene', OPEN, 'as G7-16')]

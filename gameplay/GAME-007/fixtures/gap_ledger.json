@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,15 +21,15 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 526,
+  "rows_in_coverage": 531,
   "by_status": {
-   "pass": 291,
-   "method": 98,
-   "proposal": 72,
-   "qualified": 65
+   "pass": 295,
+   "method": 99,
+   "proposal": 73,
+   "qualified": 64
   },
   "parts_by_kind": {
-   "rows": 128,
+   "rows": 130,
    "here": 1,
    "pc": 10,
    "art": 14,
@@ -37,7 +37,7 @@
    "design": 6,
    "measure": 1,
    "limit": 22,
-   "open": 25
+   "open": 24
   }
  },
  "rows": [
@@ -1516,12 +1516,14 @@
   },
   {
    "id": "G7-29",
-   "status": "gap: GAME-002, GAME-004C, GAME-005C and GAME-006 rows; the scroll and the demo scene are not planned",
+   "status": "gap: GAME-002, GAME-004C, GAME-005C and GAME-006 rows; the demo scene is not planned",
    "parts": [
     {
      "part": "the pause menu's own scroll",
-     "kind": "open",
-     "note": "needs a browser route with a short window; a later GAME-007 slice"
+     "kind": "rows",
+     "rows": [
+      "G7-74"
+     ]
     },
     {
      "part": "toasts",
@@ -1802,17 +1804,6 @@
    ]
   },
   {
-   "id": "G7-64",
-   "status": "pass (the language list by source only)",
-   "parts": [
-    {
-     "part": "the language list's aria-pressed in the browser",
-     "kind": "open",
-     "note": "read from source only; a later GAME-007 route"
-    }
-   ]
-  },
-  {
    "id": "G7-70",
    "status": "gap: not planned",
    "parts": [
@@ -1827,9 +1818,12 @@
      "note": "UI"
     },
     {
-     "part": "the attributes of the journal, build, map, NPC, chest, whale and help menus and the language list",
-     "kind": "open",
-     "note": "a later GAME-007 route"
+     "part": "the other menus' attributes and the language list in the browser",
+     "kind": "rows",
+     "rows": [
+      "G7-72",
+      "G7-73"
+     ]
     },
     {
      "part": "the 12 tr calls with other arguments",
@@ -1839,7 +1833,17 @@
     {
      "part": "window sizes and browser zoom",
      "kind": "limit",
-     "note": "one window size"
+     "note": "two window sizes, the second for the pause menu only"
+    },
+    {
+     "part": "the right stick's scroll of the journal, map and help pages",
+     "kind": "open",
+     "note": "not used by the seventh slice route; a later GAME-007 route"
+    },
+    {
+     "part": "a menu that opens again at a remembered scroll above 0",
+     "kind": "open",
+     "note": "not reached by the seventh slice route; a later GAME-007 route"
     },
     {
      "part": "Godot's own translation system",

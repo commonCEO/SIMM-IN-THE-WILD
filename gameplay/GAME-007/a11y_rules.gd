@@ -29,6 +29,17 @@
 ## - icons: item icons are canvases or svgs with aria-hidden (game.js:231),
 ##   as are the title portrait and the menu dioramas.
 ##
+## The seventh slice adds, from game.js and checked against
+## fixtures/menus_route.json:
+## - the pad focus scroll (game.js:170): the box that holds the pad-focused
+##   button scrolls only when the button is less than 8 px inside it, and then
+##   so that it ends 12 px inside; moveMenu calls it only when it finds a
+##   button in that direction (game.js:187), and openModal calls it for every
+##   menu but help and the journal (game.js:338);
+## - the map's label (game.js:591), Estonian in both languages;
+## - the menus with no pad-focusable button, where the focus goes to Close
+##   (game.js:165), and the menus whose buttons carry no aria attribute.
+##
 ## Plain GDScript on RefCounted; no scene, no autoload.
 
 const I18n := preload("res://i18n_rules.gd")
@@ -61,6 +72,33 @@ const PAD_FOCUSED_UNFOCUSED := ["solid", "3px", "rgb(242, 215, 135)", "2px"]
 const PAD_FOCUSED_UNFOCUSED_RECIPE := ["solid", "3px", "rgb(242, 215, 135)", "0px"]
 const CANVAS_OUTLINE_STYLE := "none"
 const UNSHOWN_COLOURS := ["#ffe6a1", "#f6d58b"]
+
+## The map (game.js:591) is a canvas with aria-label "Maailmakaart" inside the
+## text extraMenu passes to tr(). The label stays Estonian in English for two
+## reasons: tr() keeps every piece that is a tag (i18n_rules.gd split_tags),
+## and the table has no entry for the word; its "Maailm" (i18n.js:516) does not
+## match inside a longer word (the no-letter-after test, i18n.js:526).
+const MAP_LABEL := "Maailmakaart"
+const MAP_SOURCE := "<canvas id=\"worldMap\" width=\"1536\" height=\"1152\" aria-label=\"Maailmakaart\"></canvas>"
+
+## Canvases with aria-hidden besides the item icons: the title portrait and the
+## NPC portrait (game.js:605).
+const HIDDEN_CANVAS_IDS := ["titlePortrait", "npcPortrait"]
+
+## Menus that open with no pad-focusable button: focusMenu puts the keyboard
+## focus on Close (game.js:165).
+const NO_BUTTON_MENUS := ["journal", "map", "help"]
+
+## Menus whose buttons carry none of role, aria-label, aria-pressed,
+## aria-selected, aria-disabled, aria-hidden, aria-live, tabindex or title.
+## In the bag only the drop button is like this.
+const PLAIN_BUTTON_MENUS := ["pause", "newgame", "npc", "chest", "whale"]
+const PLAIN_BAG_BUTTONS := ["bagDrop"]
+
+## The pad focus scroll (game.js:170).
+const SCROLL_INSIDE := 8.0
+const SCROLL_MARGIN := 12.0
+const NO_SCROLL_ON_OPEN := ["help", "journal"]
 
 ## The one reduced-motion rule (style.css:16): the title art's float animation
 ## stops. game.js does not read the setting.
@@ -132,3 +170,34 @@ static func outline(focused: bool, recipe: bool) -> Array:
 ## The title art's animation with reduced motion on or off.
 static func title_art_animation(reduce: bool) -> String:
 	return "none" if reduce else TITLE_ART_ANIMATION
+
+
+## Whether openModal scrolls to the pad-focused button (game.js:338).
+static func scrolls_on_open(kind: String) -> bool:
+	return not NO_SCROLL_ON_OPEN.has(kind)
+
+
+## The box's scrollTop after focusMenu with scroll on (game.js:170). `box` and
+## `bounds` are [top, bottom] of the button and of the box before the scroll.
+## The browser keeps scrollTop between 0 and scroll_height - client_height and,
+## at device scale 1, in whole pixels.
+static func menu_scroll(scroll_top: float, box: Array, bounds: Array, scroll_height: float, client_height: float) -> int:
+	return roundi(menu_scroll_raw(scroll_top, box, bounds, scroll_height, client_height))
+
+
+## The same before the browser rounds it to a whole pixel.
+static func menu_scroll_raw(scroll_top: float, box: Array, bounds: Array, scroll_height: float, client_height: float) -> float:
+	var st := scroll_top
+	if float(box[0]) < float(bounds[0]) + SCROLL_INSIDE:
+		st -= float(bounds[0]) - float(box[0]) + SCROLL_MARGIN
+	elif float(box[1]) > float(bounds[1]) - SCROLL_INSIDE:
+		st += float(box[1]) - float(bounds[1]) + SCROLL_MARGIN
+	return clampf(st, 0.0, maxf(0.0, scroll_height - client_height))
+
+
+## A d-pad move in a menu: moveMenu calls focusMenu only when it finds a button
+## that way (game.js:187); with none, the focus and the scroll stay.
+static func pad_move_scroll(scroll_top: float, found: bool, box: Array, bounds: Array, scroll_height: float, client_height: float) -> int:
+	if not found:
+		return roundi(scroll_top)
+	return menu_scroll(scroll_top, box, bounds, scroll_height, client_height)
