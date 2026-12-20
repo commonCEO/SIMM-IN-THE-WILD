@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 00:35 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 01:10 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 first slice (the title
+   screen and loading a save), taken at 01:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. GAME-006 is in REVIEW and its remaining gaps have other owners or wait on the family, so the next item
+   in the `AFTER_ART.md` queue is GAME-007. No package covers how 0.6 reads an older save (`migrateWorld`), and the
+   title screen has no rows of its own. This slice adds both, with checkpoint fixtures of every save version from the
+   browser's own functions and a route played in browser 0.6 by synthetic pad through the title screen.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 sixth slice (the remaining A
    targets and solid objects), taken at 00:06 UTC on 20 Dec by the scheduled run, delivered about 00:35 UTC on 20 Dec,
    REVIEW. The two chests of each cave, the home door and a planted bed's crop label are now A targets, furniture in
@@ -1150,6 +1156,29 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, first slice (the title screen and loading a save; `AFTER_ART.md` item 7; taken at 01:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. GAME-006 is in REVIEW after six slices; its remaining
+  gaps have other owners or wait on the family (the journal screen with GAME-007, Nups following into the cave with
+  GAME-004E, the build cursor with GAME-005C, the bucket and the bosses with ADD-001). ART-001 is held by Codex and
+  the other Fable tickets are TODO behind A1 and A2. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options,
+  UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input
+  coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
+- The gap: `migrateWorld` (`model.js:233-237`) has no package and no COVERAGE row. G4D-16 covers what a save keeps,
+  not how 0.6 reads a save written by an older version. The title screen (`game.js:125-127`, `:564`, `:878-881`)
+  starts every recorded route but has no rows of its own.
+- Scope: the title screen's two actions by keyboard and pad (A or the start button starts or continues; Y or the
+  new-game button asks before replacing a save; neither works before the art has loaded), the welcome toast for a new
+  game and for a found save, the load guard and its merges (`game.js:33-43`), and `migrateWorld` for saves of versions
+  1 to 6: the home moved off an occupied plot, a boat and Simm moved to the 0.6 sea, the cave kind, the discovery flag
+  and the rainbow fields. Checkpoint fixtures of each save version from the browser's own functions; a route played in
+  browser 0.6 by synthetic pad from prepared saves through the title screen; the replay through a module; COVERAGE
+  rows and a player path. Estonian and English.
+- Split rule: the language picker and the options (zoom, sound, fullscreen, help) are later GAME-007 slices. The menu
+  tabs stay with their owners: the bag, crafting and building with GAME-005C, the skills with GAME-004C, the journal
+  with GAME-002.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: delete `gameplay/GAME-007/` and the GAME-007 section of `gameplay/COVERAGE.md`.
 
 **GAME-006 / Fable / REVIEW, sixth slice (the remaining A targets and solid objects; `AFTER_ART.md` item 6; taken at 00:06 UTC on 20 Dec by the scheduled run; delivered about 00:35 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and no review has come since the second slice. The fifth slice's entry names
