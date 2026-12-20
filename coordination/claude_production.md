@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 03:55 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 04:12 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fourth slice (the input
+   map), taken at 04:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. The third slice is
+   in REVIEW and names this as the next step. Most inputs have a row in the package that owns what they do, but there
+   is no one table of every input in every state, and the view turn keys, the bag keys, the tab keys, the chest's X,
+   the pointer and the pad's wait for the art have no row. This slice adds them, with a golden file from the browser's
+   own handlers and a route played in browser 0.6 by keyboard, synthetic pad and pointer.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 third slice (the HUD and
    its toasts), taken at 03:06 UTC on 20 Dec by the scheduled run, delivered about 03:55 UTC on 20 Dec, REVIEW. The
    hearts, the food bar, the clock, the effect and protection lines, the damage overlay, the toast and its 4 s, the
@@ -1175,6 +1181,35 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, fourth slice (the input map; `AFTER_ART.md` item 7; taken at 04:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 third slice is in REVIEW, and its entry
+  names this as the next step: "with none, a fourth GAME-007 slice for the input map: each key and pad button in 0.6
+  and what it does on the title, in play, in a menu, while building and with Simm down". `AFTER_ART.md` item 7 asks to
+  "Include earlier menu and input coverage here". The Fable art tickets are held or gated as before.
+- The gap: 0.6 reads input in the `keydown` handler (`game.js:525-533`), `keyup`, `blur` and `visibilitychange`
+  (`:534-535`), the canvas wheel and pointer (`:537-540`) and `readPad` (`:542-576`). Most inputs have a row in the
+  package that owns what they do (G4-06, G4D-01, G4D-02, G4E-06 to G4E-08, G5-05, G5B-22, G5B-23, G5C-24, G5C-25,
+  G6-17, G6-18, G7-10, G7-11, G7-19 to G7-23, G7-37). There is no one table of every input in every state, and these
+  have no row: Z, V and the d-pad's left and right turning the view (G5C-44 lists the camera turn as not covered); C,
+  K, I, J, View and the d-pad's up opening the bag; `[`, `]` and Tab for the menu tabs; the chest's X; the pointer
+  down, which places while building and starts the action otherwise; the pad ignored until the art is loaded; Ctrl,
+  Alt or Meta stopping every key, not only T; the keys the page keeps from the browser (Space, the arrows, Escape).
+- Scope: one table, from 0.6's own handlers, of each key, pad button, stick and pointer input against each state: the
+  art not loaded, the title, in play, while building, Simm down, and a menu by the kinds 0.6 tells apart (the
+  workbench menus, the chest, the whale game, the main tabs, the rest). For each, the calls 0.6 makes in order, and
+  what it drops (a modifier, a key repeat, a button already down at the last read). Also the input mode between mouse
+  and pad, and the keys cleared on keyup, blur and a hidden page. A golden file from 0.6's own key handlers and
+  `readPad`, run in Node with stand-ins that log each call; a route played in browser 0.6 by keyboard, synthetic pad
+  and pointer that reads the state each call changes; the replay through a module; COVERAGE rows and a player path.
+- Split rule: what each call does stays with its owner: the jump with GAME-004, the E / A target with GAME-004B, the
+  action and the bow with GAME-004D, Nups's command with GAME-004E, eating with GAME-005, the menus' contents with
+  GAME-005B and GAME-005C, the build cursor and placing with GAME-005C, the whale game with GAME-006, the title, the
+  zoom, moving in menus and the tools with the first three slices. This slice checks which call each input makes in
+  each state, plus the camera turn's own step and toast, which no package has.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `4c265a0` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, third slice (the HUD and its toasts; `AFTER_ART.md` item 7; taken at 03:06 UTC on 20 Dec by the scheduled run; delivered about 03:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 second slice is in REVIEW, and its entry
