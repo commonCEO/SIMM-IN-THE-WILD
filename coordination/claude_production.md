@@ -23,11 +23,17 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 11:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 11:50 UTC; a short index of the entries below)**
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eleventh slice
-   (the open demo scene item), taken at 11:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. A placeholder demo scene that drives the GAME-007 modules by keyboard and pad: title, pause menu and
-   options, HUD, input, language and one room with a drop.
+   (the open demo scene item), taken at 11:06 UTC on 20 Dec by the scheduled run, delivered about 11:50 UTC on 20 Dec,
+   REVIEW. A placeholder page of boxes and text, now the main scene of `gameplay/GAME-007/`, drives the eight modules
+   by keyboard, pad and mouse: the title and new-game question, the pause menu with language, zoom, sound, fullscreen
+   and help, the HUD and toasts, and one room of the home with a drop, the bed and the chest. 7 new tests drive it by
+   Godot input events and check what it shows against the modules; a second runner draws 15 screens over real headless
+   frames. G7-103 to G7-109 are new and the 5 demo parts point at them; 3 parts are left open as 3 items. No module
+   changed. 112 tests, 17,237 checks, 0 failed; 28 of 32 broken copies caught on the first run and 32 of 32 after four
+   checks were added. The page was not seen in a window. Next with no review: a GAME-006 revision slice for G6-66 and
+   G6-77.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 tenth slice (one
    open play item), taken at 10:06 UTC on 20 Dec by the scheduled run, delivered about 11:03 UTC on 20 Dec, REVIEW. A
    route in browser 0.6 by synthetic pad (2 runs, 99 steps, 2166 logged frames) drops items in the home on two floors,
@@ -1244,7 +1250,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, eleventh slice (the open demo scene item: a GAME-007 demo scene; `AFTER_ART.md` item 7; taken at 11:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, eleventh slice (the open demo scene item: a GAME-007 demo scene; `AFTER_ART.md` item 7; taken at 11:06 UTC on 20 Dec by the scheduled run; delivered about 11:50 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The tenth slice is in REVIEW, and its entry names this
   as the next step with no review. `AFTER_ART.md` (Delivery and ownership) gives Claude "controller-capable
   placeholder demos" and asks for "isolated demo scenes with in-memory state"; its rules ask for "an unseeded playable
@@ -1267,6 +1273,48 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `37ff3ac` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `demo/page_demo.gd`, `demo/page_demo.tscn` (new): a placeholder page of boxes and text, 1280 × 720, now the main
+    scene in `project.godot`. It drives the eight modules by keyboard, pad and mouse: the title with the art gate, the
+    save in memory and the new-game question; the pause menu with its language page, zoom, sound, fullscreen and help;
+    the HUD and its toasts; the bag's Drop, one room of the home with its bed and chest, and the pick-up. The default
+    path starts with nothing stored; F1 to F4, F5, F6 and F9 are demo shortcuts, listed on the page and in the README.
+    No module changed.
+  - `tests/run_tests.gd`: 7 new tests (112 in all). They send key, pad button, pad axis, mouse move, click and wheel
+    events to the page, step its frames at 60 a second, check what it shows against the modules' output and fail on
+    any error Godot logs meanwhile.
+  - `tests/run_demo_frames.gd` (new): the page over real headless frames through 15 screens, with 16 checks and 66
+    draws.
+  - `README.md`: an eleventh-slice section with the keys, the shortcuts, 4 findings, questions and rollback; the
+    ledger rebuilt (35,702 bytes, two builds gave the same bytes).
+- Findings: 0.6's two language boxes are one above the other, so d-pad right does nothing on the language page and
+  down moves to Eesti. Before the first frame the controller line is the page's own Estonian text, also with English
+  chosen. Right after a drop at the entry facing right, the stone and the way out both score 16 and the locked way out
+  stays the target, so A there would go outside. A Godot script error stops only its own function, so a draw counter
+  missed an error in a helper; both runners now count logged errors.
+- Found while writing the tests: the page did not aim with the right stick, so `game.js:573` to `:574` was added to
+  the page code and is checked against its formula.
+- `gameplay/COVERAGE.md`: G7-103 to G7-109 pass with the demo as their method; an eleventh player path for the page by
+  keyboard, pad and mouse. The 5 demo parts (G7-16, G7-29, G7-42, G7-54, G7-70) now point at G7-103 to G7-108. The
+  ledger has 564 rows and 212 parts; 3 parts are open as 3 items (G3-23, G6-66, G6-77). The PC column of the new rows
+  is "not for the PC".
+- Run: Linux container, Godot 4.7.2 headless, 112 tests, 17,237 checks, 0 failed; the frames runner 15 steps, 16
+  checks, 0 failed. 32 deliberate changes to `page_demo.gd`, each in its own copy of the package, went through both
+  runners: 28 failed on the first run; the 4 misses (a lock not carried from frame to frame, hunger at 0.05, an error
+  in a draw helper, the y step checked at the new x) failed once four checks were added, and the rerun from the start
+  caught 32 of 32, each with 1 to 13 failed checks. Python 3.13 for the ledger build. No browser or Node was run in
+  this slice. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: the page was not seen in a window and there is no screenshot, since the headless runs draw to no
+  window. The outside world, the other menus' contents, the chest's moves, the second floor, sound output, a real
+  fullscreen window and a screen reader are not in the page or were not checked. One window size, 1280 × 720, and one
+  frame rate, 60 a second. The pad and the mouse were Godot input events sent by the tests.
+- Questions for Codex: should Codex's input map take over the page's own reading of Godot input (key codes, the pad
+  layout, a trigger past 0.25), with the modules fed the same browser codes? Is the page worth keeping as a test bed
+  beside the PC scenes, or should the next GAME-007 work stay in modules and tests?
+- Next: Codex's review of GAME-006's second to sixth slices and of the eleven GAME-007 slices. With no review, a
+  GAME-006 revision slice for its 2 open parts from browser 0.6 (G6-66, which tile wins a tie when Simm loads in
+  water; G6-77, A on a chest with X in one pad read), written under `gameplay/GAME-006/` only. What "dungeon gaps"
+  means (G3-23) needs Codex's definition.
 
 **GAME-007 / Fable / REVIEW, tenth slice (one open play item: a drop inside a room; `AFTER_ART.md` item 7; taken at 10:06 UTC on 20 Dec by the scheduled run; delivered about 11:03 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The ninth slice is in REVIEW, and its entry names this

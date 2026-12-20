@@ -1,13 +1,21 @@
-; GAME-007 test project. There is no demo scene in the first slice: the modules
-; are res://save_rules.gd (loading a browser 0.6 save) and res://title_rules.gd
-; (the title screen). tests/run_tests.gd replays the browser's own results.
+; GAME-007 project. Open this folder in Godot 4 to run the placeholder page demo
+; (res://demo/page_demo.tscn, eleventh slice). The modules are the nine scripts at
+; the top of this folder; tests/run_tests.gd replays browser 0.6's own results
+; through them and drives the demo with input events.
 
 config_version=5
 
 [application]
 
-config/name="GAME-007 save loading and title screen"
+config/name="GAME-007 title, options, HUD, input and language demo"
+run/main_scene="res://demo/page_demo.tscn"
 config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
 
 [rendering]
 

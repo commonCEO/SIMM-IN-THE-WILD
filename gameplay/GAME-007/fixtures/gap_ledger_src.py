@@ -168,7 +168,7 @@ E['G7-16']=[("the question's body text", ART, 'UI copy shown as written; G7-12 t
             ('the 14 random rabbits and deer', LIM, 'random in 0.6; counted, not placed'),
             ('recoverShorePosition', R, ['G6-66']),
             ('spawnZombies', R, ['G5-02','G5C-31']),
-            ('a GAME-007 demo scene', OPEN, 'GAME-007 has no demo scene; a later GAME-007 slice')]
+            ('a GAME-007 demo scene', R, ['G7-103','G7-104'])]
 E['G7-25']=[('sound heard', PC, 'headless Chromium; nobody listened')]
 E['G7-29']=[("the pause menu's own scroll", R, ['G7-74']),
             ('toasts', R, ['G7-34','G7-40']),
@@ -177,7 +177,7 @@ E['G7-29']=[("the pause menu's own scroll", R, ['G7-74']),
             ('the journal', R, ['G6-89','G2-01..G2-08']),
             ('the benches', R, ['G5B-08','G5C-03..G5C-05']),
             ("the skill tree's up and down rule", R, ['G4C-11']),
-            ('a GAME-007 demo scene', OPEN, 'as G7-16')]
+            ('a GAME-007 demo scene', R, ['G7-105'])]
 E['G7-31']=[('the bar width past 6 significant digits', LIM, 'Chromium keeps 6 significant digits')]
 E['G7-35']=[('the HUD with Simm down in the browser', LIM, 'Node only for Simm down')]
 E['G7-42']=[("the prompt's text and target", R, ['G4B-13','G4B-14','G6-78']),
@@ -188,7 +188,7 @@ E['G7-42']=[("the prompt's text and target", R, ['G4B-13','G4B-14','G6-78']),
             ('the tool and item art', ART, 'art track'),
             ('the HUD with Simm down in the browser', LIM, 'as G7-35'),
             ('window sizes other than 1280 x 720', LIM, 'one window size'),
-            ('a GAME-007 demo scene', OPEN, 'as G7-16')]
+            ('a GAME-007 demo scene', R, ['G7-106'])]
 E['G7-45']=[('a real loss of focus and a real hidden page', LIM, 'the four events were dispatched by the script')]
 E['G7-46']=[('heights above 0 under the pointer in the browser', LIM, 'the browser points were at height 0; Node covers the heights')]
 E['G7-48']=[('a press while building in the browser', LIM, 'Node only')]
@@ -203,7 +203,7 @@ E['G7-54']=[('a real loss of focus, a real hidden page and a real pointer cancel
             ("the whale game's rules", R, ['G6-16..G6-19']),
             ("the chest's stack moves", R, ['G7-85','G7-86']),
             ('the draw after a camera turn and how cam follows Simm', ART, 'drawing and camera; Codex\'s PC camera'),
-            ('a GAME-007 demo scene', OPEN, 'as G7-16')]
+            ('a GAME-007 demo scene', R, ['G7-104','G7-108'])]
 E['G7-58']=[('the texts in the browser', LIM, 'Node only; G7-60 reads the page copy in the browser')]
 E['G7-59']=[('the data strings in the browser', LIM, 'Node only')]
 E['G7-70']=[('a screen reader', PC, 'no screen reader was run; Codex or the family on the PC'),
@@ -214,4 +214,4 @@ E['G7-70']=[('a screen reader', PC, 'no screen reader was run; Codex or the fami
             ("the right stick's scroll of the journal, map and help pages", R, ['G7-79','G7-80']),
             ('a menu that opens again at a remembered scroll above 0', R, ['G7-81']),
             ("Godot's own translation system", PC, "Codex's port"),
-            ('a GAME-007 demo scene', OPEN, 'as G7-16')]
+            ('a GAME-007 demo scene', R, ['G7-105'])]

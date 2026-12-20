@@ -125,6 +125,13 @@ const TESTS := [
 	"test_room_pickup_rule",
 	"test_room_lifetime_rule",
 	"test_room_findings",
+	"test_demo_scene_present",
+	"test_demo_title_by_keys_and_pad",
+	"test_demo_pause_and_options",
+	"test_demo_hud_and_toasts",
+	"test_demo_room_play",
+	"test_demo_pointer_and_reload",
+	"test_demo_ledger",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -157,7 +164,21 @@ var f64_module_misreads := 0
 var f64_missing := 0
 
 
+## Counts the errors Godot logs (script errors and push_error), so that a demo
+## test fails when the scene logs one, even where the test goes on.
+class ErrorCount extends Logger:
+	var errors := 0
+	func _log_error(_function: String, _file: String, _line: int, _code: String, _rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type != ERROR_TYPE_WARNING:
+			errors += 1
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
+var _errors := ErrorCount.new()
+
+
 func _initialize() -> void:
+	OS.add_logger(_errors)
 	process_frame.connect(_run, CONNECT_ONE_SHOT)
 
 
@@ -181,8 +202,11 @@ func _run() -> void:
 	for t in TESTS:
 		_current = t
 		var before := _failures
+		var logged := _errors.errors
 		var finished = call(t)
 		check(finished == true, "ran to the end without a script error")
+		if t.begins_with("test_demo_"):
+			check(_errors.errors == logged, "no error was logged while the demo ran (%d)" % (_errors.errors - logged))
 		print("%s %s" % ["ok  " if _failures == before else "FAIL", t])
 	print("GAME-007: %d tests, %d checks, %d failed" % [TESTS.size(), _checks, _failures])
 	quit(1 if _failures > 0 else 0)
@@ -4206,5 +4230,638 @@ func test_room_findings() -> bool:
 				drop_parts.append([entry.id, part.kind, part.get("rows", [])])
 	same(drop_parts, [["G4-18", "rows", ["G7-94..G7-99"]], ["G4-19", "rows", ["G7-95", "G7-96", "G7-98"]], ["G4B-16", "rows", ["G7-95", "G7-96", "G7-98"]], ["G6-112", "rows", ["G7-94..G7-99"]]],
 		"the ledger's four drop parts point at G7-94 to G7-99")
-	check(open_parts == 8 and int(ledger.counts.parts_by_kind.open) == 8, "8 open parts are left in the ledger (%d)" % open_parts)
+	check(open_parts == int(ledger.counts.parts_by_kind.open) and open_parts <= 8, "%d open parts are left in the ledger, as its counts say; the tenth slice left 8" % open_parts)
+	return true
+
+
+# ---------- Eleventh slice: the demo scene ----------
+#
+# demo/page_demo.tscn is the project's main scene. These tests put it in the
+# tree with its own frames off, send it Godot input events (keys, pad buttons,
+# pad axes, mouse moves, clicks and the wheel) through its handle_event, step its
+# frames by hand at 60 a second, and check that what it shows is what the
+# GAME-007 modules give for the same state.
+
+const DemoScene := preload("res://demo/page_demo.tscn")
+const DemoScript := preload("res://demo/page_demo.gd")
+const DEMO_DT := 1.0 / 60.0
+const DEMO_ROOM := "prefab-home"
+
+
+func _d_new(p := 0):
+	var s = DemoScene.instantiate()
+	s.auto_frames = false
+	root.add_child(s)
+	s.setup()
+	if p != 0:
+		s.load_preset(p)
+	return s
+
+
+func _d_done(s) -> void:
+	root.remove_child(s)
+	s.free()
+
+
+func _d_key(s, k: int, down := true, echo := false) -> void:
+	var e := InputEventKey.new()
+	e.keycode = k
+	e.pressed = down
+	e.echo = echo
+	s.handle_event(e)
+
+
+## A key pressed and let go, then one frame.
+func _d_tap(s, k: int) -> void:
+	_d_key(s, k)
+	_d_key(s, k, false)
+	s.tick(DEMO_DT)
+
+
+func _d_pad(s, b: int, down := true) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = down
+	s.handle_event(e)
+
+
+## A pad button held for one frame and let go the next.
+func _d_press(s, b: int) -> void:
+	_d_pad(s, b)
+	s.tick(DEMO_DT)
+	_d_pad(s, b, false)
+	s.tick(DEMO_DT)
+
+
+func _d_axis(s, a: int, v: float) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.axis = a
+	e.axis_value = v
+	s.handle_event(e)
+
+
+func _d_frames(s, n: int) -> void:
+	for i in n:
+		s.tick(DEMO_DT)
+
+
+func _d_mouse(s, pos: Vector2, rel: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = pos
+	e.relative = rel
+	s.handle_event(e)
+
+
+func _d_click(s, pos: Vector2) -> void:
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.position = pos
+		e.pressed = down
+		s.handle_event(e)
+
+
+func _d_wheel(s, up: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN
+	e.position = Vector2(640, 360)
+	e.pressed = true
+	s.handle_event(e)
+
+
+func _d_box(s, id: String) -> Rect2:
+	for b in s.buttons():
+		if b[0] == id:
+			return b[1]
+	return Rect2()
+
+
+## A click in the middle of a button the page shows; false when it shows none.
+func _d_click_on(s, id: String) -> bool:
+	var r := _d_box(s, id)
+	if r.size == Vector2.ZERO:
+		return false
+	_d_click(s, r.get_center())
+	return true
+
+
+func _d_ids(s) -> Array:
+	return s.buttons().map(func(b): return b[0])
+
+
+func _d_labels(s) -> Array:
+	return s.buttons().map(func(b): return b[2])
+
+
+## Holds a key for n frames and checks each frame against the modules: the
+## target and lock are play_rules.gd's choose from the frame's candidates and the
+## lock before the frame, and Simm never stands in a wall or solid furniture.
+func _d_walk(s, k: int, n: int, wl: Dictionary) -> void:
+	_d_key(s, k)
+	for i in n:
+		var lock_before = s.lock
+		s.tick(DEMO_DT)
+		wl.frames += 1
+		var p: Dictionary = s.st.player
+		var inter: Dictionary = s.st.interior
+		var cands := Play.room_candidates(p, s.st.drops, s.st.roomItems, str(inter.id), int(inter.level), DemoScript.NAMES)
+		var want := Play.choose(cands, p, s.aim, lock_before)
+		if diff(s.target, want.target) != "" or diff(s.lock, want.lock) != "":
+			wl.target_misses += 1
+		if terrain.blocked({"state": s.st}, float(p.x), float(p.y), false, false):
+			wl.in_walls += 1
+		wl.xs.append(float(p.x))
+		wl.ys.append(float(p.y))
+		if s.target != null:
+			wl.kinds[str(s.target.kind)] = true
+	_d_key(s, k, false)
+
+
+## A stick value as Godot's pad event carries it (single precision).
+func _d_f32(v: float) -> float:
+	var e := InputEventJoypadMotion.new()
+	e.axis_value = v
+	return e.axis_value
+
+
+func _d_log() -> Dictionary:
+	return {"frames": 0, "target_misses": 0, "in_walls": 0, "xs": [], "ys": [], "kinds": {}}
+
+
+func _d_round(v) -> Variant:
+	return JSON.parse_string(JSON.stringify(v))
+
+
+func test_demo_scene_present() -> bool:
+	same(ProjectSettings.get_setting("application/run/main_scene"), "res://demo/page_demo.tscn", "the project's main scene is the demo page")
+	var src := FileAccess.get_file_as_string("res://demo/page_demo.gd")
+	var ascii := src.length() > 0
+	for i in src.length():
+		if src.unicode_at(i) > 127:
+			ascii = false
+	check(ascii, "the demo script is ASCII; its texts are \\u escapes")
+	var rx := RegEx.new()
+	rx.compile("res://[A-Za-z0-9_/.]+")
+	var paths := []
+	for m in rx.search_all(src):
+		if not (m.get_string() in paths):
+			paths.append(m.get_string())
+	paths.sort()
+	same(paths, ["res://a11y_rules.gd", "res://fixtures/browser_i18n.json", "res://fixtures/browser_options.json", "res://fixtures/browser_saves.json",
+		"res://fixtures/real_terrain.gd", "res://hud_rules.gd", "res://i18n_rules.gd", "res://input_rules.gd", "res://options_rules.gd",
+		"res://play_rules.gd", "res://save_rules.gd", "res://title_rules.gd"], "the demo loads the eight modules, the terrain copy and three fixtures, nothing else")
+	for word in ["randi", "randf", "RandomNumberGenerator", "seed(", "user://", "FileAccess.WRITE", "FileAccess.open", "Time.get_", "OS.get_"]:
+		check(not src.contains(word), "the demo script has no %s: no random, no clock and nothing written to disk" % word)
+	var T: Dictionary = TitleScreen.TEXT.en
+	var s = _d_new()
+	same([s.page_loads, s.preset, s.memory.is_empty(), s.view().lang, s.view().page_lang], [1, 0, true, "en", A11y.page_lang("en", true)],
+		"the default path is preset 1: one page load with nothing in memory, in English")
+	var want := [[T.start, T.intro, T.ready, false, []], [T["continue"], T.intro_found, T.ready, false, ["simm-save-v1"]],
+		[T.start, T.intro, T.art_failed, true, []], [T["continue"], T.intro_found, T.ready, false, ["simm-save-v1"]]]
+	for p in 4:
+		_d_tap(s, DemoScript.PRESETS[p])
+		var v: Dictionary = s.view()
+		var tv: Dictionary = s.title.view()
+		same([v.phase, v.preset, v.title.start, v.title.intro, v.title.load_status, v.title.disabled, v.memory_keys],
+			["title", p, tv.start_text, tv.intro, tv.load_status, tv.start_disabled, want[p][4]], "F%d: the title shows what title_rules.gd gives for the preset" % (p + 1))
+		same([v.title.start, v.title.intro, v.title.load_status, v.title.disabled], want[p].slice(0, 4), "F%d: the title texts are 0.6's" % (p + 1))
+		same(v.buttons, [["startButton", tv.start_text], ["newGameButton", T.new_game], ["lang_en", "English"], ["lang_et", "Eesti"]], "F%d: the title's four buttons" % (p + 1))
+		same([s.title.start_disabled, s.title.new_disabled], [p == 2, p == 2], "F%d: the start and new game buttons are off only when the art fails" % (p + 1))
+	# The prepared room of F4.
+	var room = SaveRules.load_save(s.memory["simm-save-v1"], fresh(), start_player(), terrain).state
+	same([room.inventory.fiber, room.inventory.wood, room.inventory.stone, room.worldAge, room.time, room.day, room.interior.id, room.drops.size(), room.drops[0].expires],
+		[340, 3, 1, 5000, 10, 4, DEMO_ROOM, 1, 5008], "F4's save loads in save_rules.gd as the tenth slice's room: 19 of 20 slots, world age 5000, one berries drop to 5008")
+	_d_done(s)
+	return true
+
+
+func test_demo_title_by_keys_and_pad() -> bool:
+	var T: Dictionary = TitleScreen.TEXT.en
+	var s = _d_new()
+	_d_tap(s, KEY_ENTER)
+	var v: Dictionary = s.view()
+	same([v.phase, v.toast.text, v.toast.hidden, v.player, v.target.kind, v.prompt], ["play", T.welcome_new, false, [192.0, 240.0], "houseExit", "A / E \u00b7 Go outside"],
+		"Enter starts the fresh page: 0.6's first toast, Simm at the home's entry, the way out is the target")
+	same([s.st.inventory, s.st.day, s.title.save_found], [fresh().inventory, 1, false], "the fresh page plays 0.6's fresh state")
+	check(not s.memory.has("simm-save-v1"), "a start without a save writes no save")
+	# Pad A starts on the frame it goes down; held on, it does not also use the target.
+	_d_tap(s, KEY_F1)
+	_d_pad(s, JOY_BUTTON_A)
+	s.tick(DEMO_DT)
+	check(s.phase() == "play", "pad A starts the game on the frame it goes down")
+	_d_frames(s, 20)
+	_d_pad(s, JOY_BUTTON_A, false)
+	s.tick(DEMO_DT)
+	check(s.demo_note == "" and s.target != null and s.target.kind == "houseExit", "A held on from the title does not use the way out (one pad history for the page)")
+	_d_press(s, JOY_BUTTON_A)
+	check(s.demo_note.contains("no outside"), "the next A press uses the way out; the demo says it does not lead outside")
+	# Pad Y with a save asks first.
+	_d_tap(s, KEY_F2)
+	_d_press(s, JOY_BUTTON_Y)
+	v = s.view()
+	same([v.phase, v.question, v.buttons, s.title.focus], ["title", true, [["cancelNewGame", T.cancelNewGame], ["confirmNewGame", T.confirmNewGame]], "cancelNewGame"],
+		"Y with a save opens 0.6's question on its first button")
+	_d_press(s, JOY_BUTTON_DPAD_RIGHT)
+	check(s.title.focus == "confirmNewGame", "d-pad right moves to the second button")
+	_d_press(s, JOY_BUTTON_DPAD_LEFT)
+	check(s.title.focus == "cancelNewGame", "d-pad left moves back")
+	_d_press(s, JOY_BUTTON_B)
+	check(s.view().question == false and s.phase() == "title", "B closes the question")
+	_d_press(s, JOY_BUTTON_Y)
+	_d_tap(s, KEY_ESCAPE)
+	check(s.view().question == false and s.phase() == "title", "Esc closes the question")
+	_d_press(s, JOY_BUTTON_Y)
+	_d_tap(s, KEY_RIGHT)
+	check(s.title.focus == "confirmNewGame", "the right arrow moves to the second button")
+	_d_press(s, JOY_BUTTON_A)
+	v = s.view()
+	same([v.phase, v.question, v.toast.text, v.player, s.st.inventory, s.st.day], ["play", false, T.new_adventure, [192.0, 240.0], fresh().inventory, 1],
+		"A on Yes starts a new game: 0.6's toast and fresh state, Simm in the home")
+	var saved = SaveRules.load_save(s.memory["simm-save-v1"], fresh(), start_player(), terrain)
+	same([s.memory["simm-save-v1"] == s.title.store, saved.save_found, saved.state.day, saved.state.inventory], [true, true, 1, fresh().inventory],
+		"the new game is saved at once (game.js:206), and save_rules.gd loads it")
+	# The mouse.
+	_d_tap(s, KEY_F1)
+	check(_d_click_on(s, "startButton") and s.phase() == "play", "a click on the start button starts")
+	_d_tap(s, KEY_F4)
+	check(_d_click_on(s, "newGameButton") and s.view().question and s.phase() == "title", "a click on New game with a save asks first")
+	check(_d_click_on(s, "confirmNewGame") and s.phase() == "play" and s.view().toast.text == T.new_adventure, "a click on Yes starts the new game")
+	# The art does not load: nothing starts.
+	_d_tap(s, KEY_F3)
+	_d_tap(s, KEY_ENTER)
+	_d_press(s, JOY_BUTTON_A)
+	_d_press(s, JOY_BUTTON_Y)
+	_d_click_on(s, "startButton")
+	_d_click_on(s, "newGameButton")
+	v = s.view()
+	same([v.phase, v.question, v.title.load_status, v.title.disabled], ["title", false, T.art_failed, true], "with the art failed, Enter, A, Y and both clicks start nothing")
+	# The language on the title.
+	_d_tap(s, KEY_F1)
+	_d_click_on(s, "lang_et")
+	v = s.view()
+	same([v.lang, v.page_lang, v.title.start, v.title.load_status, s.memory.get("simm-language")], ["et", A11y.page_lang("et", true), TitleScreen.TEXT.et.start, TitleScreen.TEXT.et.ready, "et"],
+		"Eesti on the title turns the page Estonian and stores the language")
+	_d_tap(s, KEY_F9)
+	same([s.view().lang, s.view().title.start], ["et", TitleScreen.TEXT.et.start], "a reload keeps the stored language")
+	_d_click_on(s, "lang_en")
+	same([s.view().lang, s.memory.get("simm-language")], ["en", "en"], "English turns it back")
+	_d_done(s)
+	return true
+
+
+func test_demo_pause_and_options() -> bool:
+	var s = _d_new(3)
+	_d_tap(s, KEY_ENTER)
+	var saves_before: int = s.saves_written
+	_d_press(s, JOY_BUTTON_START)
+	var v: Dictionary = s.view()
+	same([v.menu, v.focus, v.prompt_hidden, _d_ids(s)], ["pause", "resumeGame", true, ["closeModal"] + Options.PAUSE_BUTTONS], "pad Menu opens 0.6's pause menu on Resume")
+	same(_d_labels(s).slice(1), Options.PAUSE_BUTTONS.map(func(id): return s.opts.t("button_" + id)), "the pause buttons carry options_rules.gd's labels")
+	check(s.saves_written == saves_before + 1, "the pause menu saves (game.js:290)")
+	var loaded = SaveRules.load_save(s.memory["simm-save-v1"], fresh(), start_player(), terrain).state
+	same(_d_round([loaded.player, loaded.inventory, loaded.day, loaded.worldAge, loaded.drops]), _d_round([s.st.player, s.st.inventory, s.st.day, s.st.worldAge, s.st.drops]),
+		"save_rules.gd loads the pause save back as the state on screen")
+	same([s.outline_of("resumeGame"), s.outline_of("pauseHelp")], [A11y.outline(true, false), []], "the focused button has a11y_rules.gd's outline; the others none")
+	# The moves: options_rules.gd's move_menu on 0.6's own boxes.
+	var rects: Array = _load("res://fixtures/browser_options.json").moves.pause.rects
+	var dirs := [[JOY_BUTTON_DPAD_DOWN, 0, 1], [JOY_BUTTON_DPAD_DOWN, 0, 1], [JOY_BUTTON_DPAD_RIGHT, 1, 0], [JOY_BUTTON_DPAD_UP, 0, -1], [JOY_BUTTON_DPAD_LEFT, -1, 0],
+		[JOY_BUTTON_DPAD_DOWN, 0, 1], [JOY_BUTTON_DPAD_DOWN, 0, 1], [JOY_BUTTON_DPAD_DOWN, 0, 1], [JOY_BUTTON_DPAD_RIGHT, 1, 0], [JOY_BUTTON_DPAD_DOWN, 0, 1]]
+	var misses := 0
+	var seen := {}
+	for d in dirs:
+		var before: int = s.opts.menu_index
+		_d_press(s, d[0])
+		var want := Options.move_menu(rects, before, d[1], d[2])
+		if s.opts.menu_index != want or s.opts.focus != Options.PAUSE_BUTTONS[want]:
+			misses += 1
+		seen[s.opts.focus] = true
+	check(misses == 0 and seen.size() >= 5, "10 d-pad presses move as move_menu does on 0.6's boxes (%d misses, %d buttons reached)" % [misses, seen.size()])
+	misses = 0
+	for k in [[KEY_UP, 0, -1], [KEY_LEFT, -1, 0], [KEY_S, 0, 1], [KEY_D, 1, 0], [KEY_W, 0, -1]]:
+		var before: int = s.opts.menu_index
+		_d_tap(s, k[0])
+		if s.opts.menu_index != Options.move_menu(rects, before, k[1], k[2]):
+			misses += 1
+	check(misses == 0, "the arrows and WASD move the same way (%d misses)" % misses)
+	# The language page and Eesti.
+	check(_d_click_on(s, "pauseLanguage"), "the pause menu shows a Language button")
+	same([s.view().menu, _d_ids(s), s.opts.focus], ["language", ["closeModal", "en", "et"], "en"], "it opens the language page on English")
+	_d_press(s, JOY_BUTTON_DPAD_RIGHT)
+	check(s.opts.focus == "en", "0.6's two language boxes are one above the other: right finds nothing")
+	_d_press(s, JOY_BUTTON_DPAD_DOWN)
+	check(s.opts.focus == "et", "down moves to Eesti")
+	_d_press(s, JOY_BUTTON_A)
+	v = s.view()
+	same([v.lang, v.page_lang, s.memory.get("simm-language"), v.menu], ["et", A11y.page_lang("et", true), "et", "language"], "A on Eesti turns the page Estonian, stores it, and the page opens again")
+	same(_d_labels(s).slice(1), [s.opts.t("button_en"), s.opts.t("button_et")], "the language page's labels are options_rules.gd's in Estonian")
+	same(v.prompt, "A / E \u00b7 " + Play.EXIT_OUT, "the prompt is 0.6's own Estonian text")
+	same([v.hud, v.refresh], [Hud.hud(s.hud_state(), "et"), Hud.refresh(s.st.tools, 0, s.st.inventory, 20, 0, 1, null, "et")], "the HUD is hud_rules.gd's in Estonian")
+	_d_tap(s, KEY_ESCAPE)
+	same([s.view().menu, s.opts.focus, s.opts.paused], [null, "game", false], "Esc closes the menu")
+	same(_d_ids(s), ["zoomOut", "zoomIn", "audioButton", "fullscreenButton", "helpButton", "languageButton", "pauseButton"], "playing, the HUD buttons show")
+	_d_click_on(s, "languageButton")
+	_d_click_on(s, "en")
+	same([s.view().lang, s.memory.get("simm-language")], ["en", "en"], "the HUD's language button and a click on English turn it back")
+	_d_click_on(s, "closeModal")
+	check(s.view().menu == null, "a click on the close cross closes the menu")
+	# Zoom by keys, the wheel and the HUD buttons.
+	var zooms := []
+	for step in [["key", KEY_EQUAL, 1.0], ["wheel", true, 1.0], ["click", "zoomIn", 1.0], ["click", "zoomOut", -1.0], ["key", KEY_MINUS, -1.0], ["wheel", false, -1.0]]:
+		var z0: float = s.opts.zoom
+		if step[0] == "key":
+			_d_tap(s, step[1])
+		elif step[0] == "wheel":
+			_d_wheel(s, step[1])
+		else:
+			_d_click_on(s, step[1])
+		var size: float = Options.WHEEL_STEP if step[0] == "wheel" else Options.ZOOM_STEP
+		var want := Options.clamp_zoom(z0 + step[2] * size)
+		zooms.append(s.opts.zoom == want and s.memory.get("simm-zoom") == Options.js_number_text(want) and s.opts.view().hud.zoomValue == Options.zoom_text(want)
+			and diff(s.view_box(), Options.view_size(1280.0, 720.0, want)) == "")
+	same(zooms, [true, true, true, true, true, true], "+ and -, the wheel and the HUD buttons zoom as options_rules.gd does; the stored zoom and the view follow")
+	# Sound and fullscreen.
+	_d_click_on(s, "audioButton")
+	same([s.opts.audio_pressed, _d_labels(s)[2]], [true, s.opts.t("audio_on")], "the sound button turns sound on and says so")
+	_d_click_on(s, "audioButton")
+	same([s.opts.audio_pressed, _d_labels(s)[2]], [false, s.opts.t("audio_off")], "and off again")
+	_d_click_on(s, "fullscreenButton")
+	check(s.opts.fullscreen, "the fullscreen button asks for fullscreen (the window itself does not change; demo)")
+	_d_click_on(s, "fullscreenButton")
+	check(not s.opts.fullscreen, "and leaves it")
+	# Help, and A closes it.
+	_d_click_on(s, "helpButton")
+	v = s.view()
+	same([v.menu, _d_ids(s), v.modal.notes], ["help", ["closeModal"], Options.TEXT.en.help_notes], "the help page shows 0.6's notes and only the close cross")
+	_d_press(s, JOY_BUTTON_A)
+	check(s.view().menu == null, "A closes the help page")
+	# The pause menu's zoom reset.
+	_d_tap(s, KEY_ESCAPE)
+	_d_click_on(s, "pauseZoomReset")
+	same([s.opts.zoom, s.memory.get("simm-zoom")], [Options.ZOOM_DEFAULT, Options.js_number_text(Options.ZOOM_DEFAULT)], "Reset zoom in the pause menu")
+	_d_click_on(s, "pauseZoomIn")
+	_d_click_on(s, "resumeGame")
+	check(s.view().menu == null and absf(s.opts.zoom - (Options.ZOOM_DEFAULT + Options.ZOOM_STEP)) < 1e-12, "Zoom in, then Resume")
+	# A reload keeps the stored zoom and language and the save.
+	_d_click_on(s, "languageButton")
+	_d_click_on(s, "et")
+	_d_tap(s, KEY_ESCAPE)
+	var player: Array = [float(s.st.player.x), float(s.st.player.y)]
+	var zoom_before: float = s.opts.zoom
+	_d_tap(s, KEY_F9)
+	v = s.view()
+	same([v.phase, v.lang, v.title.start, s.opts.zoom], ["title", "et", TitleScreen.TEXT.et["continue"], zoom_before], "F9 reloads from memory: the title in Estonian, the zoom kept")
+	_d_tap(s, KEY_ENTER)
+	same([s.view().player, s.view().toast.text], [player, TitleScreen.TEXT.et.welcome_back], "Enter goes on where the save left off")
+	_d_done(s)
+	return true
+
+
+func test_demo_hud_and_toasts() -> bool:
+	var s = _d_new(3)
+	var plain := Hud.Hud.new()
+	same(s.view().controller, plain.controller_text, "before the first frame the controller line is the page's own text")
+	s.tick(DEMO_DT)
+	plain.controller(false, "en")
+	same(s.view().controller, plain.controller_text, "after a frame with no pad it is hud_rules.gd's keyboard line in English")
+	_d_key(s, KEY_ENTER)
+	_d_key(s, KEY_ENTER, false)
+	var v: Dictionary = s.view()
+	same([v.hud, v.refresh], [Hud.hud(s.hud_state(), "en"), Hud.refresh(s.st.tools, 0, s.st.inventory, 20, 0, 1, null, "en")], "the HUD and the bar are hud_rules.gd's for the state")
+	same([v.hud.hearts, v.hud.day, v.refresh.bag], [Hud.hearts_text(5, 5), Hud.clock(10, 4, "en").day, "19/20"], "5 hearts, day 4, 19 of 20 slots")
+	# The toast counts down only in running frames.
+	var ref := Hud.Hud.new()
+	ref.notify(TitleScreen.TEXT.en.welcome_back)
+	_d_frames(s, 30)
+	for i in 30:
+		ref.frame(DEMO_DT)
+	same([s.hud.toast_text, s.hud.toast_time, s.hud.toast_hidden], [ref.toast_text, ref.toast_time, ref.toast_hidden], "after 30 frames the toast is where hud_rules.gd's Hud is")
+	var t0: float = s.st.time
+	var age0: float = s.st.worldAge
+	var toast0: float = s.hud.toast_time
+	_d_tap(s, KEY_ESCAPE)
+	_d_frames(s, 120)
+	same([s.st.time, s.st.worldAge, s.hud.toast_time], [t0, age0, toast0], "2 s in the pause menu: the clock, the world age and the toast stand still")
+	_d_key(s, KEY_ESCAPE)
+	_d_key(s, KEY_ESCAPE, false)
+	var t := t0
+	var h: float = s.st.hunger
+	for i in 250:
+		s.tick(DEMO_DT)
+		ref.frame(DEMO_DT)
+		t += DEMO_DT
+		h = maxf(0.0, h - DEMO_DT * 0.045)
+	same([s.st.time, s.st.hunger, s.hud.toast_hidden, ref.toast_hidden], [t, h, true, true], "250 more running frames: the clock and hunger move as model.js:82 does, and the toast has gone after 4 s in all")
+	# Night and morning.
+	s.st["time"] = 299.95
+	_d_frames(s, 6)
+	same([s.hud.toast_text, s.view().hud.sun], ["Night has fallen. A fire, torch and home protect you.", Hud.clock(s.st.time, 4, "en").sun], "at 300 the night toast shows and the clock turns to night")
+	s.st["time"] = 359.95
+	_d_frames(s, 6)
+	same([s.hud.toast_text, s.st.day, s.st.time < 1.0], ["A new day! You survived the night.", 5, true], "at 360 the day turns and 0.6's new day toast shows")
+	# Tools.
+	_d_tap(s, KEY_3)
+	same([s.hud.toast_text, s.tool], [Hud.TEXT.en.craft_first, 0], "3 asks for a tool Simm does not have: refused with hud_rules.gd's toast")
+	_d_tap(s, KEY_2)
+	check(s.tool == 1 and s.view().refresh.hotbar[1].cls.contains("active"), "2 picks the axe")
+	_d_press(s, JOY_BUTTON_RIGHT_SHOULDER)
+	check(s.tool == Hud.cycle_tool(s.st.tools, 1, 1), "RB cycles as hud_rules.gd does (%d)" % s.tool)
+	_d_press(s, JOY_BUTTON_LEFT_SHOULDER)
+	check(s.tool == Hud.cycle_tool(s.st.tools, Hud.cycle_tool(s.st.tools, 1, 1), -1), "LB cycles back")
+	var pad := Hud.Hud.new()
+	pad.controller(true, "en")
+	same(s.view().controller, pad.controller_text, "after a pad event the controller line is hud_rules.gd's pad line")
+	# The camera does not turn in a room.
+	_d_tap(s, KEY_Z)
+	same([s.st.get("camera", 0), InputRules.rotate_camera(0, false, true, -1, "en").calls, str(s.log_lines[-1]).contains("refused")], [0, [], true], "Z in the room turns nothing, as input_rules.gd says")
+	_d_done(s)
+	return true
+
+
+func test_demo_room_play() -> bool:
+	var s = _d_new(3)
+	_d_press(s, JOY_BUTTON_A)
+	check(s.phase() == "play" and s.view().player == [192.0, 240.0], "pad A starts F4's room at the entry")
+	# The bag's Drop.
+	_d_tap(s, KEY_I)
+	var v: Dictionary = s.view()
+	var names := {}
+	for k in DemoScript.NAMES:
+		names[k] = s.tr_text(DemoScript.NAMES[k])
+	same([v.menu, s.opts.actions_run, v.bag], ["bag", false, A11y.bag_labels({"wood": 3, "stone": 1, "fiber": 340}, names)], "I opens the bag; its labels are a11y_rules.gd's")
+	var inv: Dictionary = s.st.inventory.duplicate()
+	var stone: int = s.bag_items().find("stone")
+	for i in stone:
+		_d_tap(s, KEY_DOWN)
+	var want := Play.drop_item(inv, "stone", s.st.player, s.aim, float(s.st.worldAge), DEMO_ROOM, 0, false, s.st.get("caveKind"))
+	_d_tap(s, KEY_ENTER)
+	same([s.st.drops[-1], s.st.inventory, s.bag_feedback], [want.drop, want.inventory, "Dropped one on the ground. Pick it up again with A / E."], "Enter on the stone drops it as play_rules.gd's drop_item does, with 0.6's note")
+	same([want.drop.x, want.drop.y], [212.0, 240.0], "the stone lies 20 px ahead of Simm, at (212, 240)")
+	_d_tap(s, KEY_ESCAPE)
+	check(s.view().menu == null and s.opts.actions_run, "Esc closes the bag")
+	var exit_c: Dictionary = Play.room_candidates(s.st.player, s.st.drops, s.st.roomItems, DEMO_ROOM, 0, DemoScript.NAMES).filter(func(c): return c.kind == "houseExit")[0]
+	var stone_c: Dictionary = Play.room_candidates(s.st.player, s.st.drops, s.st.roomItems, DEMO_ROOM, 0, DemoScript.NAMES).filter(func(c): return c.kind == "drop" and c.ref == s.st.drops.size() - 1)[0]
+	same([Play.score(stone_c, s.st.player, s.aim), Play.score(exit_c, s.st.player, s.aim), s.target.kind], [16.0, 16.0, "houseExit"],
+		"the stone and the way out both score 16; the locked way out stays the target, as 0.6 keeps a lock within 2")
+	# Walking: every frame's target is choose's, and Simm never stands in a wall.
+	var wl := _d_log()
+	_d_walk(s, KEY_D, 12, wl)
+	v = s.view()
+	same([v.target.kind, v.target.label, v.prompt], ["drop", "Pick up Stone", "A / E \u00b7 Pick up Stone"], "a step right and the stone is the target")
+	# A full bag refuses the pick-up.
+	while Play.used_slots(s.st.inventory) < 20:
+		s.st.inventory["fiber"] = int(s.st.inventory.fiber) + 20
+	_d_tap(s, KEY_E)
+	check(s.hud.toast_text == "Backpack full." and s.st.drops.any(func(d): return d.id == "stone"), "with 20 of 20 slots used, E leaves the stone and says Backpack full.")
+	s.st.inventory["fiber"] = 340
+	_d_tap(s, KEY_E)
+	check(s.hud.toast_text == "You picked up your items." and int(s.st.inventory.get("stone", 0)) == 1 and not s.st.drops.any(func(d): return d.id == "stone"), "with room, E picks the stone up")
+	# The berries go at world age 5008.
+	var keeps := 0
+	var wrong := 0
+	for i in 600:
+		s.tick(DEMO_DT)
+		var has: bool = s.st.drops.any(func(d): return d.id == "berries")
+		if has != (5008.0 > float(s.st.worldAge)):
+			wrong += 1
+		if has:
+			keeps += 1
+	check(wrong == 0 and keeps > 0 and keeps < 600, "the berries stay while the world age is under 5008 and go after it (%d frames kept, %d wrong)" % [keeps, wrong])
+	# Up to the bed, then right to the chest, down and back to the way out.
+	_d_walk(s, KEY_W, 72, wl)
+	_d_walk(s, KEY_A, 40, wl)
+	check(s.target != null and s.target.kind == "bed", "up and left, the bed is the target")
+	var before := {"age": float(s.st.worldAge), "time": float(s.st.time), "day": int(s.st.day), "saves": int(s.saves_written)}
+	_d_key(s, KEY_E)
+	_d_key(s, KEY_E, false)
+	var sleep := Play.sleep(before.age, before.time, before.day)
+	same([s.st.worldAge, s.st.time, s.st.day, s.hud.toast_text, s.saves_written], [sleep.world_age, sleep.time, sleep.day, "GOOD MORNING!", before.saves + 1],
+		"E at the bed sleeps to morning as play_rules.gd's sleep does, saves and says GOOD MORNING!")
+	same(SaveRules.load_save(s.memory["simm-save-v1"], fresh(), start_player(), terrain).state.day, sleep.day, "the morning save loads with the new day")
+	_d_walk(s, KEY_D, 150, wl)
+	check(s.target != null and s.target.kind == "chest", "right along the wall, the chest is the target")
+	_d_tap(s, KEY_E)
+	same([s.view().menu, _d_ids(s)], ["chest", ["closeModal"]], "E opens the chest (its moves are the ninth slice's; demo)")
+	_d_tap(s, KEY_ESCAPE)
+	_d_walk(s, KEY_S, 120, wl)
+	_d_walk(s, KEY_A, 34, wl)
+	check(s.target != null and s.target.kind == "houseExit", "down and left, the way out is the target")
+	_d_tap(s, KEY_E)
+	check(s.demo_note.contains("no outside"), "E on the way out gives the demo's note")
+	# Up and left at once: against the left wall Simm slides up it (x step, then y step at the new x, game.js:502).
+	var first: int = wl.xs.size()
+	_d_key(s, KEY_A)
+	_d_walk(s, KEY_W, 150, wl)
+	_d_key(s, KEY_A, false)
+	var slides := 0
+	for i in range(first + 1, wl.xs.size()):
+		if wl.xs[i] == wl.xs[i - 1] and wl.ys[i] < wl.ys[i - 1]:
+			slides += 1
+	check(slides >= 10, "up and left together, Simm slides up the wall for %d frames once the wall stops the left step" % slides)
+	var xs: Array = wl.xs.duplicate()
+	var ys: Array = wl.ys.duplicate()
+	xs.sort()
+	ys.sort()
+	check(wl.target_misses == 0 and wl.in_walls == 0 and wl.frames == 578, "in %d walking frames the target and lock were choose's every frame and Simm never stood in a wall or furniture (%d misses, %d in walls)" % [wl.frames, wl.target_misses, wl.in_walls])
+	check(xs[0] >= 64.0 and xs[-1] <= 320.0 and ys[0] >= 64.0 and ys[-1] <= 256.0 and wl.kinds.keys().size() == 4,
+		"Simm stayed between the walls (x %.2f to %.2f, y %.2f to %.2f) and met the drop, the bed, the chest and the way out" % [xs[0], xs[-1], ys[0], ys[-1]])
+	_d_done(s)
+	return true
+
+
+func test_demo_pointer_and_reload() -> bool:
+	var s = _d_new(3)
+	_d_tap(s, KEY_ENTER)
+	# The pointer aims.
+	var vs := Options.view_size(1280.0, 720.0, s.opts.zoom)
+	var corner := Vector2(192.0, 160.0) - Vector2(vs.width, vs.height) / 2.0
+	var pos := Vector2(400.0, 150.0)
+	var world := InputRules.pointer_world(pos.x, pos.y, {"left": 0.0, "top": 0.0, "width": 1280.0, "height": 720.0}, vs.width, vs.height, corner.x, corner.y, 0, false, func(_x, _y): return 0)
+	var want := InputRules.pointer_move(3.0, 0.0, world, 192.0, 240.0, 1)
+	_d_mouse(s, pos, Vector2(3, 0))
+	same([s.aim.x, s.aim.y, s.face, s.opts.input_mode], [want.aim[0], want.aim[1], want.face, want.input_mode], "a mouse move aims as input_rules.gd's pointer_move does")
+	var to := Vector2(world[0] - 192.0, world[1] - 240.0).normalized()
+	check(absf(to.x - s.aim.x) < 1e-6 and absf(to.y - s.aim.y) < 1e-6 and s.face == -1, "the aim points from Simm to the world point under the mouse, up and left")
+	_d_mouse(s, pos, Vector2.ZERO)
+	same([s.aim.x, s.aim.y], [want.aim[0], want.aim[1]], "a move of 0, 0 changes nothing")
+	var aim_before: Dictionary = s.aim.duplicate()
+	var wl := _d_log()
+	_d_walk(s, KEY_D, 10, wl)
+	same(s.aim, aim_before, "with the mouse aiming, walking does not move the aim")
+	# Key up and blur.
+	_d_key(s, KEY_D)
+	_d_frames(s, 5)
+	_d_key(s, KEY_D, false)
+	var x: float = s.st.player.x
+	_d_frames(s, 5)
+	same([s.opts.keys.KeyD, s.st.player.x], [false, x], "key up leaves the key false and Simm stops")
+	_d_key(s, KEY_S)
+	_d_frames(s, 3)
+	var saves: int = s.saves_written
+	s.blur()
+	var y: float = s.st.player.y
+	_d_frames(s, 5)
+	same([s.opts.keys, s.saves_written, s.st.player.y], [{}, saves + 1, y], "blur empties the keys and saves; Simm stops")
+	_d_key(s, KEY_S, false)
+	# Menu hover and click.
+	_d_tap(s, KEY_ESCAPE)
+	var help := _d_box(s, "pauseHelp")
+	_d_mouse(s, help.get_center(), Vector2(1, 1))
+	same([s.opts.focus, s.opts.menu_index], ["pauseHelp", Options.PAUSE_BUTTONS.find("pauseHelp")], "the mouse moving onto a pause button focuses it")
+	_d_mouse(s, _d_box(s, "pauseNew").get_center(), Vector2.ZERO)
+	same(s.opts.focus, "pauseHelp", "a pointer event with no movement does not")
+	_d_wheel(s, true)
+	check(absf(s.opts.zoom - Options.ZOOM_DEFAULT) < 1e-12, "the wheel does not zoom in a menu")
+	_d_click_on(s, "pauseZoomIn")
+	check(absf(s.opts.zoom - (Options.ZOOM_DEFAULT + Options.ZOOM_STEP)) < 1e-12, "a click on Zoom in zooms")
+	_d_click_on(s, "resumeGame")
+	_d_wheel(s, false)
+	check(absf(s.opts.zoom - Options.clamp_zoom(Options.ZOOM_DEFAULT + Options.ZOOM_STEP - Options.WHEEL_STEP)) < 1e-12, "playing, the wheel down zooms out")
+	# The pad's right stick aims and lets go of the pointer; the left stick moves Simm.
+	check(s.pointer != null, "the mouse's point is kept")
+	_d_axis(s, JOY_AXIS_RIGHT_X, 0.6)
+	_d_axis(s, JOY_AXIS_RIGHT_Y, 0.8)
+	s.tick(DEMO_DT)
+	var rx := _d_f32(0.6)
+	var ry := _d_f32(0.8)
+	var n := Options.js_hypot(rx, ry)
+	var turned := InputRules.rotate_vector(rx / n, ry / n, 0)
+	same([s.aim.x, s.aim.y, s.face, s.pointer, s.pad_aimed], [turned[0], turned[1], 1, null, true], "the right stick aims down and right as game.js:573 does, turns Simm and lets go of the pointer")
+	_d_axis(s, JOY_AXIS_RIGHT_X, 0.0)
+	_d_axis(s, JOY_AXIS_RIGHT_Y, 0.0)
+	_d_axis(s, JOY_AXIS_LEFT_X, -1.0)
+	var x0: float = s.st.player.x
+	_d_frames(s, 10)
+	_d_axis(s, JOY_AXIS_LEFT_X, 0.0)
+	_d_frames(s, 2)
+	check(s.st.player.x < x0 - 10.0 and s.aim.x == -1.0 and s.aim.y == 0.0, "the left stick moves Simm left and the aim follows the move (%.2f to %.2f)" % [x0, s.st.player.x])
+	# F5, F6 and F9.
+	saves = s.saves_written
+	_d_tap(s, KEY_F5)
+	check(s.saves_written == saves + 1, "F5 saves to memory (demo)")
+	check(s.st.drops.any(func(d): return d.id == "berries") == (float(s.st.worldAge) < 5008.0), "the berries are there while the world age is under 5008")
+	var age: float = s.st.worldAge
+	_d_tap(s, KEY_F6)
+	check(absf(float(s.st.worldAge) - (age + 600.0 + DEMO_DT)) < 1e-9 and not s.st.drops.any(func(d): return d.id == "berries"), "F6 moves the world age 600 s on and the berries go (demo)")
+	var keep: Variant = _d_round([s.st.player, s.st.inventory, s.st.day, s.st.drops, s.st.interior])
+	var loads: int = s.page_loads
+	_d_tap(s, KEY_F9)
+	same([s.page_loads, s.phase(), s.view().title.start], [loads + 1, "title", TitleScreen.TEXT.en["continue"]], "F9 reloads the page from memory (demo)")
+	_d_tap(s, KEY_ENTER)
+	same(_d_round([s.st.player, s.st.inventory, s.st.day, s.st.drops, s.st.interior]), keep, "and the game goes on as it was saved")
+	_d_done(s)
+	return true
+
+
+func test_demo_ledger() -> bool:
+	var parts: Array = []
+	var open_parts := 0
+	for entry in ledger.get("rows", []):
+		for part in entry.parts:
+			if part.kind == "open":
+				open_parts += 1
+			if part.part == "a GAME-007 demo scene":
+				parts.append([entry.id, part.kind, part.get("rows", [])])
+	same(parts, [["G7-16", "rows", ["G7-103", "G7-104"]], ["G7-29", "rows", ["G7-105"]], ["G7-42", "rows", ["G7-106"]], ["G7-54", "rows", ["G7-104", "G7-108"]], ["G7-70", "rows", ["G7-105"]]],
+		"the ledger's five demo scene parts point at this slice's rows")
+	check(open_parts == 3 and int(ledger.counts.parts_by_kind.open) == 3, "3 open parts are left in the ledger (%d)" % open_parts)
 	return true

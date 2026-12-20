@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, and in the tenth slice for G4-18, G4-19, G4B-16 and G6-112.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, in the tenth slice for G4-18, G4-19, G4B-16 and G6-112, and in the eleventh slice for G7-16, G7-29, G7-42, G7-54 and G7-70.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,15 +21,15 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 557,
+  "rows_in_coverage": 564,
   "by_status": {
    "pass": 314,
-   "method": 103,
+   "method": 110,
    "proposal": 76,
    "qualified": 64
   },
   "parts_by_kind": {
-   "rows": 146,
+   "rows": 151,
    "here": 1,
    "pc": 10,
    "art": 14,
@@ -37,7 +37,7 @@
    "design": 6,
    "measure": 1,
    "limit": 22,
-   "open": 8
+   "open": 3
   }
  },
  "rows": [
@@ -1529,8 +1529,11 @@
     },
     {
      "part": "a GAME-007 demo scene",
-     "kind": "open",
-     "note": "GAME-007 has no demo scene; a later GAME-007 slice"
+     "kind": "rows",
+     "rows": [
+      "G7-103",
+      "G7-104"
+     ]
     }
    ]
   },
@@ -1605,8 +1608,10 @@
     },
     {
      "part": "a GAME-007 demo scene",
-     "kind": "open",
-     "note": "as G7-16"
+     "kind": "rows",
+     "rows": [
+      "G7-105"
+     ]
     }
    ]
   },
@@ -1694,8 +1699,10 @@
     },
     {
      "part": "a GAME-007 demo scene",
-     "kind": "open",
-     "note": "as G7-16"
+     "kind": "rows",
+     "rows": [
+      "G7-106"
+     ]
     }
    ]
   },
@@ -1810,8 +1817,11 @@
     },
     {
      "part": "a GAME-007 demo scene",
-     "kind": "open",
-     "note": "as G7-16"
+     "kind": "rows",
+     "rows": [
+      "G7-104",
+      "G7-108"
+     ]
     }
    ]
   },
@@ -1894,8 +1904,10 @@
     },
     {
      "part": "a GAME-007 demo scene",
-     "kind": "open",
-     "note": "as G7-16"
+     "kind": "rows",
+     "rows": [
+      "G7-105"
+     ]
     }
    ]
   }

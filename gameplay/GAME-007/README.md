@@ -1406,3 +1406,114 @@ Evidence and opinion: the drops, the scores, the targets, the toasts, the frame 
 ## Rollback (tenth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `e20718a` (the same files as `7432b15`), and delete `fixtures/room_route.cjs`, `fixtures/room_route.json` and `evidence/g7_47` to `g7_51`.
+
+## Eleventh slice: a demo scene
+
+Written by Fable (Claude production session). The hourly check took this slice at 11:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the tenth slice was in REVIEW. `AFTER_ART.md` item 7 asks for GAME-007's modules to be driven by keyboard and pad. Before this slice GAME-007 had no scene: its modules were replayed against the browser in tests only, and the ledger held one open item for it in 5 parts (G7-16, G7-29, G7-42, G7-54, G7-70). This slice adds a placeholder page, `demo/page_demo.tscn`, now the project's main scene, that drives the eight modules by keyboard, pad and mouse, and tests that drive the page by Godot input events and check that what it shows is what the modules give.
+
+## The page (eleventh slice)
+
+Boxes and text only, 1280 × 720. One page has the title, the new game question, one room of the home (the prefab home's first floor with its bed and chest), the HUD, the pause menu with its language page, help page and zoom buttons, the bag and the chest menu. Other menus open to a placeholder line. The save and the settings live in a dictionary in place of localStorage; nothing is written to disk.
+
+The modules do the rules, unchanged: `title_rules.gd` and `save_rules.gd` (the art gate, the save, the question), `options_rules.gd` (the keys and the pad in each state, the pause menu, the language, the zoom, sound, fullscreen, help), `hud_rules.gd` (the HUD, the toast, the controller line), `input_rules.gd` (the pointer, key up, blur, the camera turn), `i18n_rules.gd` with 0.6's table in `fixtures/browser_i18n.json`, `a11y_rules.gd` (the page language, the focus outline, the bag's labels) and `play_rules.gd` (the bag's Drop, the room's targets, A on a drop, the drop lifetime, the bed's clock). The walls and solid furniture are `fixtures/real_terrain.gd`'s copy of `game.js:458`. The menus' button boxes are 0.6's own, from `fixtures/browser_options.json`, so the d-pad moves as in 0.6; the drawing scales them into the page's panel.
+
+Page code in `page_demo.gd` that is not in a module, each from the 0.6 lines named in the script:
+
+- The frame (`game.js:882`, `:495` to `:508`, `model.js:82`): the clock and the day turn, hunger, the night and new day toasts, the walk (keys and the left stick, normalised above 1, `move_speed`, the x step and then the y step against the walls) and the aim following the walk.
+- The right stick's aim (`game.js:573` to `:574`): the aim, Simm's turn past 0.15 and letting go of the pointer. There is no camera turn here, since the page has no outside.
+- `enterHouse` for the prefab home (`game.js:72`), without its toast: the page starts Simm in the home.
+- The bed (`game.js:808`): health to the maximum, hunger at least 25, thirst at least 50, one more night, the save and "GOOD MORNING!". `play_rules.gd`'s `sleep` moves the clock.
+- The prompt line (`game.js:481`) and the save points: the pause menu, blur, the bed and F5 in place of pagehide, through `save_rules.gd`'s `save_text`.
+- Reading Godot's input into the modules: Godot key codes to the browser's codes, Godot's pad buttons to the standard layout, a trigger counts as held past a quarter of its travel.
+
+The tests check the clock and hunger against `model.js:82`'s numbers, the sleep against `sleep`, the right stick's aim against `game.js:573`'s formula and the walk against the walls. The bed's health, hunger and thirst changes are not checked: health was already full in the runs.
+
+## Keyboard and pad (eleventh slice)
+
+As in 0.6. Title: Enter or pad A starts or continues; pad Y starts a new game, and asks first when a save is there; a click presses a button. In the question: left and right or the d-pad move, Enter, Space or A press, Esc or B close. Playing: WASD, the arrows or the left stick move; the mouse or the right stick aim; E or pad A uses the target; Esc or pad Menu pauses; I, C, K, J or pad View open the bag; 1 to 6 or LB and RB pick a tool; Z and V or the d-pad left and right turn the camera, which is refused in a room; + and -, the wheel, or R3 with the right stick zoom. In a menu: the arrows, WASD, the d-pad or the left stick move; Enter, Space or A press; Esc, B or Menu close; [ and ] or LB and RB change a main menu's tab.
+
+Demo shortcuts, not in 0.6, also listed on the page's bottom strip:
+
+- F1 to F4 load a preset: a fresh page with nothing stored (the default); the checkpoint_v6 save of `fixtures/browser_saves.json`; a page whose art fails; the tenth slice's room with 19 of 20 slots and a berries drop that ends at world age 5008.
+- F5 saves the page to memory, as 0.6 does on pagehide. F9 saves and reloads the page from memory. F6 moves the world age 600 s on.
+- In the bag, up and down pick an item and Enter or pad A drop one; 0.6 has a Drop button per item (`game.js:66`).
+- Simm starts in the home's first floor, and the way out shows a note in place of the outside.
+
+## Findings (eleventh slice)
+
+1. 0.6's two language boxes are one above the other, so d-pad right does nothing on the language page; down moves to Eesti (G7-105).
+2. Before the first frame the controller line is the page's own Estonian text, also with English chosen; the first frame writes the line in the language (G7-106).
+3. Right after a drop at the entry facing right, the stone and the way out both score 16, so the locked way out stays the target and A there would go outside. This is `play_rules.gd`'s rule shown in the page, not a new browser run (G7-107).
+4. A script error in Godot stops only the function it is in; the caller goes on. A draw counter at the end of `_draw` did not see an error in a helper (the first run of the mutation check missed it). Both runners now count logged errors with a `Logger` (G7-109).
+
+## The ledger after this slice (eleventh slice)
+
+- G7-16: a GAME-007 demo scene now points at G7-103 and G7-104.
+- G7-29 and G7-70: at G7-105. G7-42: at G7-106. G7-54: at G7-104 and G7-108.
+
+COVERAGE.md now has 564 rows: 314 plain passes, 110 with a method note, 76 proposals and 64 qualified. The ledger's 212 parts are 151 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 3 open. The 3 open parts are 3 distinct items: what "dungeon gaps" means (G3-23), which tile wins a tie (G6-66) and A on a chest with X in one pad read (G6-77). `fixtures/gap_ledger.json` is 35,702 bytes; two builds gave the same bytes.
+
+## Files (eleventh slice)
+
+- `demo/page_demo.gd` and `demo/page_demo.tscn`: the page.
+- `project.godot`: the page as the main scene, a 1280 × 720 window.
+- `tests/run_tests.gd`: seven tests, an error counter for the demo tests, and the tenth slice's open-part count made to follow the ledger.
+- `tests/run_demo_frames.gd`: the page over real frames.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- No module changed.
+
+## Tests (eleventh slice)
+
+7 tests in `tests/run_tests.gd`; with the first ten slices the file has 112 tests and 17,237 checks, all passing. Before this slice it had 105 tests and 17,086 checks. The demo tests put the scene in the tree with its own frames off, send it key, pad button, pad axis, mouse move, click and wheel events through `handle_event`, step its frames at 60 a second and fail on any error Godot logs meanwhile.
+
+- `test_demo_scene_present`: the main scene; the script ASCII, its loads (the eight modules, the terrain copy, three fixtures), no random numbers, clock or disk writes; the default path; the title texts and buttons of F1 to F4 against `title_rules.gd`; F4's save loaded by `save_rules.gd`.
+- `test_demo_title_by_keys_and_pad`: Enter, pad A and a click start; A held on from the title; Y and the question by d-pad, arrows, B, Esc, A and clicks; the new game saved at once; the art failure; Eesti on the title and a reload.
+- `test_demo_pause_and_options`: the pause menu by pad, its save and labels; the outline; 10 d-pad and 5 key moves against `move_menu` on 0.6's boxes; the language page by pad; Esc and the close cross; zoom by keys, wheel and buttons with the stored zoom and view; sound; fullscreen; help closed by A; the pause zoom buttons; a reload.
+- `test_demo_hud_and_toasts`: the HUD against `hud_rules.gd`; the toast against its Hud; nothing counts in a menu; the clock and hunger; night and the new day; tools by number and shoulder; the controller line; the camera turn refused in a room.
+- `test_demo_room_play`: the bag's Drop against `drop_item`; the lock at the tie; 578 walking frames with the target and lock against `choose` each frame and no frame in a wall; the slide up a wall; the full bag and the pick-up; the berries' end; the bed against `sleep` and its save; the chest; the way out.
+- `test_demo_pointer_and_reload`: the mouse aim against `pointer_world` and `pointer_move`; a move of 0, 0; the right stick's aim; the left stick; key up; blur; menu hover and click; the wheel in a menu and in play; F5, F6 and F9.
+- `test_demo_ledger`: the five demo parts and the 3 open parts.
+
+`tests/run_demo_frames.gd` runs the page over real headless frames through 15 screens: the title, the art failure, a save that stops 0.6 at load, the question, the room, the pause menu, the language page, the skills menu, the help page, the bag before and after a Drop, the chest, Estonian at the largest zoom, night at the smallest zoom and walking by pad. Each step checks that its screen was drawn to the end of `_draw` and that no error was logged: 15 steps, 16 checks, 66 draws, all passing.
+
+Mutation check: 32 changes to `page_demo.gd`, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with both runners run on each. 28 of 32 were caught on the first run. The four misses were a lock not carried from frame to frame (the walk took its expected lock from the page itself, and no frame of the walks had two targets within 2), hunger at 0.05 (the test used the page's own constant), an error in a draw helper (finding 4) and the y step checked at the new x (no walk went diagonally into a wall). The lock at the tie, 0.6's 0.045, the error counter and the slide up a wall were added, and the check was run again from the start: 32 of 32 were caught, each with 1 to 13 failed checks. The changes: the pad history not shared; the lock not carried; no wall check on x; hunger at 0.05; night at 299; the toast counting down in a menu; the pause menu not saving; the language not stored; the zoom not stored; no right stick aim; the pointer not kept; key up ignored; blur not saving; F9 not saving first; a menu draw stopping on an error; the bed not saving; the bag's note not translated; the title texts staying English; the bag's moves reversed; the wheel swapped; drops never ending; the day not turning; no new day toast; the walk ignoring the stick; the camera turning in a room; the controller line not written; the title's pad not starting play; the tool refusal silent; the menu hover ignoring movement; a drop with no aim; the pick-up toast not translated; the y step checked at the new x.
+
+## Run (eleventh slice)
+
+From `gameplay/GAME-007`, the page in a window:
+
+```bash
+godot --path .
+```
+
+The tests, headless:
+
+```bash
+godot --headless --path . --script res://tests/run_tests.gd
+```
+
+```bash
+godot --headless --path . --script res://tests/run_demo_frames.gd
+```
+
+## What was looked at directly and what was not (eleventh slice)
+
+Looked at directly: the two runners and the mutation check in Linux headless Godot 4.7.2; the ledger build in Python 3.13; `src/game.js` lines 66, 72, 458, 481, 495 to 508, 545 to 546, 573 to 574, 808 and 882; `src/model.js` lines 5 and 82. No browser was run in this slice; the browser facts the page uses come from the first ten slices' fixtures.
+
+Not looked at:
+
+- The page in a window. The headless runs draw to no window, so what the boxes look like, the text sizes and the layout were not seen, and there is no screenshot.
+- Windows, the PC, a physical controller, a real mouse and family play were not run. The pad and the mouse were Godot input events sent by the tests.
+- The outside world, the other menus' contents (bag tabs, crafting, building, skills, journal, map), the chest's moves, the second floor, sound output, a real fullscreen window and a screen reader.
+- Window sizes other than 1280 × 720 and frame rates other than 60 a second.
+
+Evidence and opinion: the tests' results, the mutation check and the source lines are evidence. That the page is useful for the port, and the questions below, are opinion.
+
+## Limitations and questions for Codex (eleventh slice)
+
+- The page reads Godot's input itself (key codes, the pad layout, a trigger past 0.25). For the port: should Codex's input map take this over, with the modules fed the same browser codes?
+- The page is a placeholder for checking the modules by hand. For the port: is it useful to keep as a test bed beside the PC scenes, or should the next GAME-007 work stay in modules and tests?
+
+## Rollback (eleventh slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `37ff3ac` (the same files as `4ffc4ec`), and delete `demo/` and `tests/run_demo_frames.gd`.
