@@ -1,6 +1,6 @@
-# GAME-007: the title screen, loading a save, the pause menu and the options in browser 0.6 (two slices)
+# GAME-007: the title screen, loading a save, the pause menu, the options and the HUD in browser 0.6 (three slices)
 
-The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section at the end, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page.
+The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in the last section, covers the HUD and its toasts.
 
 Written by Fable (Claude production session). The hourly check took this slice at 01:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and nothing was DOING. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
 
@@ -329,3 +329,165 @@ Evidence and opinion: the findings are evidence from 0.6's code and the recorded
 ## Rollback (second slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `9c9356e`, and delete `options_rules.gd`, `fixtures/browser_options.mjs`, `fixtures/browser_options.json`, `fixtures/options_route.cjs`, `fixtures/options_route.json` and `evidence/g7_10` to `g7_21`.
+
+# Third slice: the HUD and its toasts
+
+The hourly check took this slice at 03:06 UTC on 20 Dec (receipt `3cef661`), when Codex's tip was still `878a7bf`. It is `AFTER_ART.md` item 7 again: the UI.
+
+The gap this slice closes: no COVERAGE row covered what the HUD itself shows (the hearts, the food bar, the clock, the effect lines, the protection line, the damage overlay), the toast's 4 s, the hotbar, the bag count, the points and level lines, the journal line or the controller line. The prompt's order is in G4B-13, the area name in the GAME-006 fifth slice, and the tracker's order in G6-23 and G6-86.
+
+This slice has one portable module, a golden file from 0.6's own functions, a route played in browser 0.6 by a synthetic pad (with two clicks for the language list), and headless tests that replay both through the module. There is no demo scene: the route's 7 screenshots show the real HUD.
+
+## What 0.6 has (third slice)
+
+- **The hearts** (`src/game.js:479`, `:487`). One heart per point of the most health, which is 5, plus the combat skill, plus 1 for the charm, plus 3 for the guardian skill (`src/model.js:79`). A heart is full while its index is below the health. The `hurt` mark shows while the damage flash runs; the `protected` mark and the label "Ajutine kaitse" show while the protection runs, else the label says "Elupunktid". The label gives the health as JavaScript prints it.
+- **The food bar** (`:479`): the width is the hunger as JavaScript prints it; the text is rounded up.
+- **The clock** (`:480`): ☀ and "Päev" until 300 s, then ☾ and "Öö" until 360 s, with the time to the next change rounded up to the second; "N. päev" in Estonian and "Day N" in English.
+- **The effect lines** (`:480`):
+  - the speed potion and the animal friend potion, with their seconds rounded up;
+  - outdoors on volcano ground, the volcano warning from 215 s and "VULKAAN PURSKAB!" from 225 s of the 240 s eruption cycle (`model.js:250`);
+  - outdoors on desert ground, the heat and the water, rounded up.
+- **The protection line** (`:488`) and **the damage overlay** (`:489`). The overlay's opacity is the flash divided by 0.55. 0.6 sets the flash only to 0.55 (`:470`), so in play the opacity runs from 1 down to 0.
+- **The prompt line** (`:483`): hidden in a menu and while Simm is down. Its text is GAME-004B's.
+- **The toast** (`:123`, `:492`): a notify shows the text and sets 4 s; every game frame takes its time off; at 0 or below it hides. The flash and the protection count down in the same statement.
+- **refresh** (`:208-216`):
+  - six tool slots, the selected one active and the ones not owned locked;
+  - the bag count, one slot per 20 of each item, rounded up (`model.js:83`);
+  - "N OSKUSPUNKTI", with the `has-points` mark above 0;
+  - "Tase N · I / View";
+  - the first open journal step's title, or "Sinu seiklus jätkub", then " · Seikluspäevik ↑".
+- **Tools by number and shoulder** (`:341-342`, `:569`): a tool not owned is refused with "Meisterda kõigepealt see tööriist."; LB and RB step through the owned tools.
+- **The controller line** (`:545-546`) and **the tracker** (`:587`): each is written only when its text changes. `changeLanguage` clears the tracker's cache (`:23`).
+- **When the HUD is drawn.** `update` ends with `updateHUD` (`:523`). `frame` runs `update` only with the game started, no menu open and the art loaded (`:882`). `changeLanguage` also draws the HUD (`:23`), and so do death (`:493`) and the end of loading (`:881`). Opening a menu does not (`:283`).
+- All of the above in Estonian and in English (`src/i18n.js`).
+
+## Trace table (third slice)
+
+| Part | 0.6 source | Module | Evidence |
+|---|---|---|---|
+| Hearts, their label and marks | `game.js:479`, `:487`; `model.js:79` | `max_health`, `hearts_text`, `hearts_label`, `hud` | 116 Node cases; 58 browser steps |
+| Food bar | `game.js:479` | `food` | 116 Node cases; 58 browser steps, as Chromium keeps them |
+| Clock and day | `game.js:480` | `clock` | 13 clock cases in 2 languages; nightfall in the browser |
+| Effect lines | `game.js:480`; `model.js:250` | `effect_lines`, `eruption_phase` | the potion, desert, volcano, snow, cave and indoor cases; the desert and volcano runs |
+| Protection line, overlay | `game.js:488-489` | `protection_line`, `overlay_opacity` | 6 protection cases; the desert run |
+| Prompt line hidden | `game.js:483` | `hud` | the menu and the down case; the pause menu and the language change in the browser |
+| Toast and countdowns | `game.js:123`, `:492` | `Hud.notify`, `Hud.frame` | 16 scripts, 2,666 steps to the bit; 58 browser steps |
+| refresh | `game.js:208-216`; `model.js:83` | `refresh`, `hotbar`, `bag_count` | 20 cases; 58 browser steps |
+| Selecting and cycling tools | `game.js:341-342`, `:569` | `select_tool`, `cycle_tool` | 10 and 72 cases; 6 shoulder presses in the browser |
+| Controller line | `game.js:545-546` | `Hud.controller` | 2 sequences of 9 reads; 3 browser runs |
+| Tracker cache | `game.js:587`, `:23` | `Hud.track`, `Hud.language_changed` | 6 steps; 3 browser runs |
+
+## Findings (third slice)
+
+The source of each finding is in brackets: "browser" means browser 0.6 in headless Chromium 158; "Node" means 0.6's own functions run in Node 22.
+
+1. The toast stays up one frame longer than 4 s. After a notify, 240 frames of 1/60 s leave 9.2e-15 s, so it hides on the 241st frame, at 4.017 s. At the 50 ms frame cap it hides on the 81st frame (4.05 s); at 144 frames a second on the 576th, at 4 s (Node).
+2. In a menu nothing counts down. After 1.5 s in the pause menu, the game time, the toast (1.433 s left), the potions and the clock were as before (browser). The welcome toast stays up while the menu is open; the menu covers it at 1280 × 720 (browser, screenshot `g7_23`).
+3. The HUD is not drawn while a menu is open, so the prompt line stays shown behind the pause menu, as the last frame left it. The `paused` check in `updateHUD` takes effect only when `changeLanguage` draws the HUD: after English was chosen in the open list, the HUD was in English with the prompt hidden, and the next game frame showed the prompt again (browser). The menus cover the HUD at 1280 × 720, so this is not seen on screen (screenshots `g7_23`, `g7_25`).
+4. The points line takes the plural after 1: "1 OSKUSPUNKTI" and "1 SKILL POINTS" (Node).
+5. Chromium keeps 6 significant digits of the food bar width and the overlay opacity that 0.6 writes. 0.6 writes "33.38349850000002%" and the page reads back "33.3835%" (browser). At values within a hair of halfway, Chromium's 6th digit went either way (browser: 33.30325000000015 kept as 33.3032, 33.288251500000165 as 33.2883).
+6. A selected tool that is not owned shows as both active and locked (Node). In play the number keys refuse such a tool and LB and RB skip it, so this needs the tool list to lose the selected tool. This slice did not look for a way that happens.
+7. Health that is not a whole number rounds the hearts up: 2.5 shows three full hearts, and the label says "2.5 / 5" (Node).
+8. The controller line is written only when its text changes: 4 writes in the 25 steps of the camp run (pad in, pad out, pad in, English); the frames with the pad out after the first one wrote nothing (browser). In Estonian with no pad nothing is written at load, since the page already says "KLAVIATUUR + HIIR"; in English the first frame writes (Node; browser for Estonian).
+9. The tracker is written only when its text changes: 2 writes in the 25 steps of the camp run, the second after the language change (browser).
+10. LB and RB skip the tools not owned. With the hand, the axe, the pickaxe and the torch, RB went from slot 1 to 2, 3, 5 and back to 1; LB went to 5, then 3 (browser).
+11. At load `refresh` replaces the page's own "Tase 1 · K / Menu" with "Tase N · I / View" while the title is still showing (browser: "Tase 4 · I / View" on the title).
+12. A new toast replaces the old one and gets the full 4 s: the night toast came while the welcome toast was still up (1.117 s left at the step before) and started at 4 s (browser, screenshot `g7_24`).
+13. In the desert with no water, the heat hurt once the save's 7.7 s of heat damage passed 8 s: one heart lost, both marks, "◈ Temporary protection · 2 s" and the toast "HOT! DRINK WATER OR FIND THE OASIS." The flash was over within 0.55 s while the protection ran on to 2 s (browser, screenshot `g7_26`).
+14. On the volcano, the warning came between the 2nd and 3rd second after the save continued at 212.5 s of the cycle, and "VULKAAN PURSKAB!" 10 s later (browser, screenshots `g7_27`, `g7_28`). Indoors or in a cave on volcano or desert ground, neither line shows (Node).
+
+## Files (third slice)
+
+- `hud_rules.gd`: the rules as static functions (`max_health`, `hearts_text`, `hearts_label`, `food`, `clock`, `eruption_phase`, `effect_lines`, `protection_line`, `overlay_opacity`, `hud`, `hotbar`, `bag_count`, `refresh`, `cycle_tool`, `select_tool`), and one `Hud` object per page load for what 0.6 keeps between frames: `notify`, `frame`, `controller`, `track` and `language_changed`. It uses `options_rules.gd` for JavaScript's number text. Texts in Estonian and English.
+- `fixtures/browser_hud.mjs` and `fixtures/browser_hud.json`: the golden file. Node 22, no packages, no network. `src/model.js` and `src/i18n.js` are imported; 10 pieces of `src/game.js` are copied at run time as exact text, each found once (their lines are in the file's `copied` field). The header of the `.mjs` names every stand-in. It holds 116 HUD cases (58 states in both languages), 20 refresh cases, 72 cycling cases, 10 selecting cases, 16 toast scripts, 2 controller sequences, 1 tracker sequence and the texts. Two runs gave the same bytes (306,525 bytes, sha256 `5afd7d8a…6b16`). Every number that is not a whole number is also listed in an `f64` table (1,876 entries).
+- `fixtures/hud_route.cjs` and `fixtures/hud_route.json`: the route in browser 0.6, in headless Chromium 158 (158.0.8127.36) on Linux. It uses one synthetic standard pad that can be plugged in and out, and two clicks. The repository is served on a local port with one read-only line appended to the served copy of `src/game.js`; three MutationObservers list every text written to the controller line, the tracker and the toast. The prepared saves are the version 6 save from `browser_saves.json` (title case `save_pad_a`) with the fields each run names changed. 3 runs, no page errors:
+  - `camp_nightfall_et`: 51 inputs, 25 recorded steps;
+  - `desert_heat_en`: 19 inputs, 17 steps;
+  - `volcano_et`: 18 inputs, 16 steps.
+  The route was recorded twice and both recordings pass the replay; the second is committed (249,996 bytes). It has its own `f64` table.
+- `evidence/`: seven 1280×720 screenshots from the route.
+  - `g7_22_hud_estonian_before_night.png`: the HUD in Estonian after A, 3 s before night.
+  - `g7_23_pause_menu_hud_kept.png`: the pause menu after 1.5 s; the HUD is behind it.
+  - `g7_24_night_toast.png`: the night toast, the moon and "Öö · 0:59".
+  - `g7_25_english_chosen_in_menu.png`: the language list after English was chosen.
+  - `g7_26_desert_heat_hurt.png`: the desert line, 2 of 5 hearts and the heat toast in English.
+  - `g7_27_volcano_warning.png`: the volcano warning.
+  - `g7_28_volcano_erupting.png`: "VULKAAN PURSKAB!".
+
+## Tests (third slice)
+
+16 tests in `tests/run_tests.gd`; with the first two slices the file has 48 tests and 12,804 checks, all passing.
+
+- `test_hud_golden_present`, `test_hud_sources_unchanged`: the case counts, Node 22, the four 0.6 files have the recorded sha256, and the 10 copied pieces name lines of `game.js`.
+- `test_hud_texts_match_browser`: 14 pieces of text in each language, the volcano warning, the six tool names, and the points, level and protection lines.
+- `test_max_health_matches_browser`, `test_hud_cases_match_browser`, `test_hud_findings`: the most hearts and the whole HUD for the 116 cases, and findings 7 and 14 with the clock, overlay and prompt cases.
+- `test_refresh_cases_match_browser`, `test_tool_cycle_matches_browser`, `test_tool_select_matches_browser`: the 20 refresh cases (findings 4 and 6), the 72 cycling cases and the 10 selecting cases with their toast.
+- `test_toast_countdowns_match_browser`, `test_toast_findings`: the 16 scripts; at each of the 2,666 steps the toast's shown state, its time, the flash and the protection are the same doubles as 0.6's (finding 1).
+- `test_controller_line_matches_browser`, `test_tracker_writes_match_browser`: the text and the number of writes after each read (finding 8), and the tracker's cache cleared by a language change.
+- `test_hud_route_present`, `test_hud_route_replay`, `test_hud_route_findings`: the three browser runs. At each of the 58 recorded steps:
+  - the module computes the HUD and the refresh lines from the game's values the browser recorded, and they are compared with the page;
+  - the food bar width and the overlay are compared as Chromium keeps them: at most 6 significant digits and at most half a unit of the 6th digit from what 0.6 writes;
+  - the toast shows exactly while its time is above 0, with the text written last;
+  - the module's toast, fed the same notifies and the game time between steps, has the browser's time left to within 1e-9 s;
+  - the controller line and the tracker match the browser's texts and write counts;
+  - after LB and RB, the module's tool is the browser's.
+  `test_hud_route_findings` checks findings 2, 3, 5, 8, 9, 12, 13 and 14 on the recorded steps.
+
+Mutation check: 40 changes to `hud_rules.gd`, each in its own copy of the package, with the full test file run on each. 40 of 40 were caught, each with 1 to 172 failed checks. In the first run of the check two were missed, "the volcano line indoors too" and "the desert line indoors too", because no case put Simm indoors on volcano or desert ground; the two cases were added to the golden file and both were then caught. The changes:
+
+- The toast at 3.5 s; night at 290 s and only after 300 s; the overlay full at a flash of 0.5; stacks of 10 in the bag; the volcano warning at 210 s and the eruption at 230 s; the eruption clock not repeating.
+- A part heart shown empty; the guardian adding 2 hearts; the charm adding none; the hearts label in Godot's number text.
+- The food text and the clock rounded down; the food bar width rounded; the Estonian day label in English; the English clock saying "Daytime".
+- The volcano and desert lines indoors; the speed line rounded down; the animal friend line showing the speed time; the effect lines on one row; the protection line rounded down; the overlay held at 1; the prompt shown in a menu; the hurt mark following the protection.
+- A selected tool never shown locked; the bag counting whole stacks only; one point in the singular; the points mark at 0 points; no text when the journal is done; cycling stopping on a locked tool; a locked tool selectable.
+- A new toast adding to the time left; the toast hiding only below 0; the flash going below 0.
+- The controller line and the tracker written every frame; a language change keeping the tracker cache; the page starting the controller line in English.
+
+## Run (third slice)
+
+From the repository root, the golden file with Node 22:
+
+```bash
+node gameplay/GAME-007/fixtures/browser_hud.mjs
+```
+
+Then the route, with Playwright and its Chromium. It reads the desert and volcano points from `browser_hud.json`:
+
+```bash
+node gameplay/GAME-007/fixtures/hud_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (third slice)
+
+Looked at directly: `src/game.js`, `src/model.js`, `src/i18n.js` and `src/index.html` at the hashes in the golden file; browser 0.6 in headless Chromium 158 on Linux in 3 runs, recorded twice; the 7 screenshots.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run.
+- The HUD at other window sizes than 1280 × 720.
+- The frame counts in finding 1 come from Node with fixed frame times. The browser runs read the time left, not each frame.
+- Sound.
+
+Evidence and opinion: the findings are evidence from 0.6's code and the recorded runs. "Possible changes" below is opinion.
+
+## Not in this package (third slice)
+
+- The prompt's text and its target: GAME-004B (G4B-13). The build panel: GAME-005C. The area name: GAME-006 fifth slice. The tracker's text and which request it follows: GAME-006 (G6-23, G6-86). The text of each toast: the package that raises it. The tool and item art.
+- Death and the morning: GAME-005. One zombie hit took a heart in the camp run; the run ends before Simm is down, since `openModal` returns at once while Simm is down (`:283`) and the language list could not be opened. The HUD with Simm down is checked in Node only.
+- A demo scene.
+
+## Possible changes (third slice; not 0.6, not built)
+
+- Use the singular for one point: "1 OSKUSPUNKT" and "1 SKILL POINT" (finding 4).
+- Hide the prompt line when a menu opens (finding 3). At 1280 × 720 the menus cover it, so this matters only if a PC menu leaves the HUD visible.
+
+## Limitations and questions for Codex (third slice)
+
+- Does the PC port keep the toast's count in game time, so that it holds in menus (finding 2), and the plural after 1 (finding 4)? Fable has not seen the PC HUD.
+- The route ran at one window size and in Chromium only; finding 5 is about Chromium's style values and says nothing about the PC.
+
+## Rollback (third slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5d3c861`, and delete `hud_rules.gd`, `fixtures/browser_hud.mjs`, `fixtures/browser_hud.json`, `fixtures/hud_route.cjs`, `fixtures/hud_route.json` and `evidence/g7_22` to `g7_28`.

@@ -12,6 +12,7 @@ const SaveRules := preload("res://save_rules.gd")
 const TitleScreen := preload("res://title_rules.gd")
 const RealTerrain := preload("res://fixtures/real_terrain.gd")
 const Options := preload("res://options_rules.gd")
+const Hud := preload("res://hud_rules.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -46,6 +47,22 @@ const TESTS := [
 	"test_change_language_matches_browser",
 	"test_sound_and_fullscreen_match_browser",
 	"test_options_route_replay",
+	"test_hud_golden_present",
+	"test_hud_sources_unchanged",
+	"test_hud_texts_match_browser",
+	"test_max_health_matches_browser",
+	"test_hud_cases_match_browser",
+	"test_hud_findings",
+	"test_refresh_cases_match_browser",
+	"test_tool_cycle_matches_browser",
+	"test_tool_select_matches_browser",
+	"test_toast_countdowns_match_browser",
+	"test_toast_findings",
+	"test_controller_line_matches_browser",
+	"test_tracker_writes_match_browser",
+	"test_hud_route_present",
+	"test_hud_route_replay",
+	"test_hud_route_findings",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -61,6 +78,8 @@ var route: Dictionary
 var terrain
 var golden2: Dictionary
 var route2: Dictionary
+var golden3: Dictionary
+var route3: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -77,6 +96,8 @@ func _run() -> void:
 	terrain = RealTerrain.new()
 	golden2 = _load_exact("res://fixtures/browser_options.json")
 	route2 = _load_exact("res://fixtures/options_route.json")
+	golden3 = _load_exact("res://fixtures/browser_hud.json")
+	route3 = _load_exact("res://fixtures/hud_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -1114,3 +1135,401 @@ func compare_options_step(p: Options, st: Dictionary, what: String) -> void:
 			same(v.modal.notes, st.modal.notes, what + ": notes")
 		if st.menu == "help":
 			check(v.modal.scroll == st.modal.scroll, "%s: scrolled to %s (module %s)" % [what, st.modal.scroll, v.modal.scroll])
+
+
+# ---------- Third slice: the HUD and its toasts ----------
+
+func test_hud_golden_present() -> bool:
+	check(str(golden3.get("node", "")).begins_with("v22."), "the HUD golden file names Node 22 (%s)" % golden3.get("node"))
+	check(golden3.get("hud_cases", []).size() == 116, "116 HUD cases recorded (58 states in 2 languages)")
+	check(golden3.get("refresh_cases", []).size() == 20, "20 refresh cases recorded")
+	check(golden3.get("cycle_cases", []).size() == 72, "72 tool cycling cases recorded")
+	check(golden3.get("select_cases", []).size() == 10, "10 tool selecting cases recorded")
+	check(golden3.get("toast_cases", []).size() == 16, "16 toast scripts recorded (8 in 2 languages)")
+	check(golden3.get("controller_cases", []).size() == 2 and golden3.get("tracker_cases", []).size() == 1, "the controller line in 2 languages and one tracker sequence")
+	return true
+
+
+func test_hud_sources_unchanged() -> bool:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html"]:
+		check(FileAccess.get_sha256(root.path_join(f)) == golden3.sources.get(f), f + " is the 0.6 file the HUD golden file read")
+	var lines := FileAccess.get_file_as_string(root.path_join("src/game.js")).split("\n").size()
+	check(golden3.copied.size() == 10, "10 pieces of game.js copied into the Node run (%d)" % golden3.copied.size())
+	for name in golden3.copied:
+		var span: Array = golden3.copied[name]
+		check(int(span[0]) >= 1 and int(span[1]) >= int(span[0]) and int(span[1]) <= lines, "copied piece %s names lines of game.js" % name)
+	same(golden3.copied.updateHUD, [478, 490], "updateHUD is game.js:478-490")
+	same(golden3.copied.countdown, [492, 492], "the countdowns are on game.js:492")
+	return true
+
+
+func test_hud_texts_match_browser() -> bool:
+	var keys := ["night", "day", "speed", "peace", "erupting", "heat", "water", "protected", "health", "continues", "journal", "keyboard", "pad", "craft_first"]
+	var pieces_at := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+	for lang in ["et", "en"]:
+		var g: Dictionary = golden3.texts[lang]
+		for i in keys.size():
+			var pr: Array = g.pieces[pieces_at[i]]
+			check(pr[1] == Hud.TEXT[lang][keys[i]], "%s %s: %s" % [lang, keys[i], pr[1]])
+			check(pr[0] == Hud.TEXT["et"][keys[i]], "et %s is the text 0.6 translates" % keys[i])
+		check(g.warning == Hud.TEXT[lang].warning, lang + ": the volcano warning")
+		var names := []
+		var ids := []
+		for t in g.tools:
+			ids.append(t[0])
+			names.append(t[1])
+		same(ids, Hud.TOOLS, lang + ": the six tools in 0.6's order")
+		same(names, Hud.TEXT[lang].tools, lang + ": the tool names")
+		var pts := []
+		for n in [0, 1, 2, 5, 11]:
+			pts.append("%d%s" % [n, Hud.TEXT[lang].points])
+		same(pts, g.points, lang + ": the points line, with the plural after 1")
+		var lv := []
+		for n in [1, 2, 12]:
+			lv.append("%s%d%s" % [Hud.TEXT[lang].level, n, Hud.TEXT[lang].level_keys])
+		same(lv, g.level, lang + ": the level line")
+		same([Hud.protection_line(0.2, lang), Hud.protection_line(3.0, lang)], g.protection, lang + ": the protection line")
+	check(Hud.PAGE_CONTROLLER == golden3.texts.et.pieces[11][0], "index.html starts the controller line as KLAVIATUUR + HIIR")
+	return true
+
+
+func test_max_health_matches_browser() -> bool:
+	var n := 0
+	for c in golden3.hud_cases:
+		var s: Dictionary = c.state
+		check(Hud.max_health(int(s.combat), s.charm, s.guardian) == int(s.max_health), "%s: %d hearts at most" % [c.id, s.max_health])
+		n += 1
+	check(n == 116, "every HUD case checked")
+	return true
+
+
+func test_hud_cases_match_browser() -> bool:
+	for c in golden3.hud_cases:
+		var want: Dictionary = c.hud.duplicate()
+		# Not this slice's: the build panel (GAME-005C) and the tracker's text (GAME-006).
+		for k in ["build_hidden", "tracker", "tracker_writes"]:
+			want.erase(k)
+		same(Hud.hud(c.state, c.lang), want, "%s %s: the HUD" % [c.lang, c.id])
+	return true
+
+
+func hud_case(id: String, lang: String) -> Dictionary:
+	for c in golden3.hud_cases:
+		if c.id == id and c.lang == lang:
+			return c
+	return {}
+
+
+func test_hud_findings() -> bool:
+	# Fractional health: a heart is full while its index is below the health.
+	var c := hud_case("hearts_2_5_of_5", "et")
+	check(c.hud.hearts == "\u2665 \u2665 \u2665 \u2661 \u2661" and c.hud.hearts_label == "2.5 / 5 \u00b7 Elupunktid", "2.5 health shows three full hearts and the label 2.5 / 5")
+	# The food bar's width is the raw number; the text rounds up.
+	c = hud_case("hunger_33.333333333333336", "et")
+	check(c.hud.food_width == "33.333333333333336%" and c.hud.food_text == "34%", "a third of the food: the width keeps 17 digits, the text says 34%")
+	# The clock rounds up and changes at 300 s.
+	check(hud_case("time_299.5_day_5", "et").hud.time == "P\u00e4ev \u00b7 0:01", "half a second before night the clock says 0:01")
+	check(hud_case("time_300_day_7", "en").hud.time == "Night \u00b7 1:00" and hud_case("time_300_day_7", "en").hud.sun == Hud.MOON, "at 300 s it is night with a minute to go")
+	check(hud_case("time_359.999_day_12", "et").hud.time == "\u00d6\u00f6 \u00b7 0:01", "a millisecond before the day ends the clock says 0:01")
+	# The damage overlay goes past full above 0.55.
+	check(hud_case("protect_0_flash_0.6", "et").hud.overlay == "1.0909090909090908", "a flash of 0.6 sets an opacity above 1")
+	check(hud_case("protect_2.7_flash_0.3", "et").hud.overlay == "0.5454545454545454", "a flash of 0.3 sets 0.5454545454545454")
+	# The volcano warning and the desert line only outdoors in their biome.
+	check(hud_case("volcano_age_215", "en").hud.effects == Hud.TEXT.en.warning and hud_case("volcano_age_225", "en").hud.effects == "VOLCANO ERUPTING!", "the volcano warns at 215 s and erupts at 225 s of its 240 s cycle")
+	check(hud_case("volcano_age_455", "et").hud.effects != "" and hud_case("volcano_age_465", "et").hud.effects != "" and hud_case("volcano_age_240", "et").hud.effects == "", "the cycle repeats: 455 s warns, 465 s erupts, 240 s is quiet")
+	check(hud_case("cave", "et").hud.effects == "\u27a4 KIIRUS 3 s", "in a cave only the potion lines show")
+	check(hud_case("volcano_ground_in_cave", "et").hud.effects == "" and hud_case("desert_ground_interior", "en").hud.effects == "", "indoors on volcano or desert ground neither line shows")
+	# The prompt line hides in a menu and while Simm is down.
+	check(hud_case("paused", "et").hud.interaction_hidden and hud_case("down", "et").hud.interaction_hidden and not hud_case("fresh", "et").hud.interaction_hidden, "the prompt hides in a menu and when Simm is down")
+	return true
+
+
+func test_refresh_cases_match_browser() -> bool:
+	for c in golden3.refresh_cases:
+		var r := Hud.refresh(c.tools, int(c.tool), c.inventory, int(c.bag_slots), int(c.points), int(c.level), c.journal_title, c.lang)
+		var bar := []
+		for b in r.hotbar:
+			bar.append({"cls": b.cls, "title": b.title, "label": b.label, "pressed": b.pressed, "html": "<kbd>%d</kbd><i>%s</i>" % [b.key, b.tool]})
+		r.hotbar = bar
+		same(r, c.out, "%s %s: the hotbar, bag, points, level and journal line" % [c.lang, c.id])
+	for c in golden3.refresh_cases:
+		if c.id == "locked_bow_selected":
+			check(c.out.hotbar[3].cls == "tool-slot active locked", c.lang + ": a selected tool not owned shows active and locked")
+		if c.id == "points_1_level_2":
+			check(c.out.points == ("1 OSKUSPUNKTI" if c.lang == "et" else "1 SKILL POINTS"), c.lang + ": one point takes the plural")
+		if c.id == "journal_done":
+			check(c.journal_title == null, c.lang + ": with every step done the line falls back to the continuing text")
+	return true
+
+
+func test_tool_cycle_matches_browser() -> bool:
+	for c in golden3.cycle_cases:
+		var t := Hud.cycle_tool(c.tools, int(c.start), int(c.d))
+		check(t == int(c.tool) and t == int(c.active), "%s from %d by %d: tool %d" % [c.tools, c.start, c.d, c.tool])
+	return true
+
+
+func test_tool_select_matches_browser() -> bool:
+	for c in golden3.select_cases:
+		var r := Hud.select_tool(["hand", "axe"], 0, int(c.i))
+		check(r.tool == int(c.tool), "%s slot %d: tool %d" % [c.lang, c.i, c.tool])
+		var h := Hud.Hud.new()
+		if r.refused:
+			h.notify(Hud.TEXT[c.lang].craft_first)
+		check((h.toast_text if not h.toast_hidden else null) == c.toast and h.toast_time == float(c.toast_time), "%s slot %d: the toast" % [c.lang, c.i])
+		check(r.refused != c.refreshed, "%s slot %d: the hotbar is redrawn only when the tool changes" % [c.lang, c.i])
+	return true
+
+
+func translated(text: String, lang: String) -> String:
+	for pr in golden3.texts[lang].pieces:
+		if pr[0] == text:
+			return pr[1]
+	return text
+
+
+func test_toast_countdowns_match_browser() -> bool:
+	var steps := 0
+	for c in golden3.toast_cases:
+		var h := Hud.Hud.new()
+		h.damage_flash = Hud.FLASH_FULL
+		h.invulnerable = 3.0
+		var k := 0
+		var shown := 0
+		var bad := 0
+		for s in c.script:
+			if s[0] == "notify":
+				h.notify(translated(s[1], c.lang))
+				check(h.toast_text == c.shown[shown], "%s %s: the toast says %s" % [c.lang, c.id, c.shown[shown]])
+				shown += 1
+				if not same_step(h, c.steps[k]):
+					bad += 1
+				k += 1
+			else:
+				for i in int(s[2]):
+					h.frame(s[1])
+					if not same_step(h, c.steps[k]):
+						bad += 1
+					k += 1
+		check(bad == 0 and k == c.steps.size(), "%s %s: all %d steps the same doubles as 0.6 (%d differ)" % [c.lang, c.id, c.steps.size(), bad])
+		steps += k
+	check(steps > 2000, "%d countdown steps compared" % steps)
+	return true
+
+
+static func same_step(h, st: Array) -> bool:
+	return h.toast_hidden == st[0] and h.toast_time == float(st[1]) and h.damage_flash == float(st[2]) and h.invulnerable == float(st[3])
+
+
+static func first_hidden(st: Array) -> int:
+	for i in st.size():
+		if st[i][0]:
+			return i
+	return -1
+
+
+func toast_case(id: String) -> Dictionary:
+	for c in golden3.toast_cases:
+		if c.id == id and c.lang == "et":
+			return c
+	return {}
+
+
+func test_toast_findings() -> bool:
+	# Step 0 is the notify; step n is after the nth frame.
+	check(first_hidden(toast_case("frames_60hz").steps) == 241, "at 60 frames a second the toast hides after the 241st frame, not the 240th")
+	check(toast_case("frames_60hz").steps[240][1] > 0.0, "after 240 frames of 1/60 s the toast still has %s s left" % toast_case("frames_60hz").steps[240][1])
+	check(first_hidden(toast_case("frames_capped").steps) == 81, "at the 0.05 s frame cap it hides after the 81st frame")
+	check(first_hidden(toast_case("frames_144hz").steps) == 576, "at 144 frames a second it hides after the 576th frame")
+	check(first_hidden(toast_case("zero_frames").steps) == 6, "frames of 0 s do not count it down; one frame of 4 s hides it")
+	var rep := toast_case("replaced")
+	check(rep.shown.size() == 2 and rep.steps[41][1] == 4.0 and first_hidden(rep.steps) == 41 + 81, "a new toast replaces the old one and gets the full 4 s again")
+	check(not toast_case("late_notify").steps[200][0] and toast_case("late_notify").steps[199][1] < -9.0, "toastTime keeps falling with no toast shown; the next notify sets it back to 4")
+	# In a menu update does not run (game.js:882), so none of the three counts down.
+	var h := Hud.Hud.new()
+	h.notify("x")
+	h.damage_flash = 0.3
+	h.invulnerable = 2.0
+	check(h.toast_time == 4.0 and h.damage_flash == 0.3 and h.invulnerable == 2.0, "with no update frame the toast, the flash and the protection hold")
+	return true
+
+
+func test_controller_line_matches_browser() -> bool:
+	for c in golden3.controller_cases:
+		var h := Hud.Hud.new()
+		for st in c.steps:
+			h.controller(st[0], c.lang)
+			check(h.controller_text == st[1] and h.controller_writes == int(st[2]), "%s pad %s: %s, written %d times" % [c.lang, st[0], st[1], st[2]])
+	check(int(golden3.controller_cases[0].steps[0][2]) == 0 and int(golden3.controller_cases[1].steps[0][2]) == 1,
+		"in Estonian the first write waits for a pad; in English the first frame writes")
+	return true
+
+
+func test_tracker_writes_match_browser() -> bool:
+	var h := Hud.Hud.new()
+	for st in golden3.tracker_cases[0].steps:
+		h.track(st[0], st[1])
+		check(h.tracker_text == st[2] and h.tracker_writes == int(st[3]), "%s: written %d times" % [st[2], st[3]])
+	h.track("LEINA", "Porgand: 1/3")
+	check(h.tracker_writes == 4, "the same text again is not written")
+	h.language_changed()
+	h.track("LEINA", "Porgand: 1/3")
+	check(h.tracker_writes == 5, "after a language change the same text is written once more")
+	return true
+
+
+# ---------- Third slice: the route in browser 0.6 ----------
+
+## Chromium keeps a style number to 6 significant digits: 0.6 writes
+## "33.38349850000002%" and the page reads back "33.3835%". At a value within
+## a hair of halfway (33.30325000000015, 33.288251500000165) Chromium's last
+## digit goes either way, so this checks the 6 digits and the distance: at most
+## half a unit of the 6th digit from what 0.6 wrote.
+static func css_kept(written: String, kept: String) -> bool:
+	if written.ends_with("%") != kept.ends_with("%"):
+		return false
+	var x := Options.js_number(written.trim_suffix("%"))
+	var y := Options.js_number(kept.trim_suffix("%"))
+	if x == 0.0:
+		return kept.trim_suffix("%") == "0"
+	var digits := kept.trim_suffix("%").replace("-", "").replace(".", "").lstrip("0")
+	var unit := pow(10.0, floor(log(absf(x)) / log(10.0)) - 5.0)
+	return digits.length() <= 6 and absf(x - y) <= unit * 0.5000001
+
+
+func test_hud_route_present() -> bool:
+	check(str(route3.get("chromium", "")).begins_with("158."), "the HUD route names Chromium 158 (%s)" % route3.get("chromium"))
+	check(route3.get("runs", []).size() == 3, "3 browser runs recorded")
+	var steps := 0
+	for r in route3.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+	check(steps == 58, "58 recorded steps (%d)" % steps)
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	for f in ["src/game.js", "src/model.js", "src/i18n.js", "src/index.html", "gameplay/GAME-007/fixtures/browser_saves.json"]:
+		check(FileAccess.get_sha256(root.path_join(f)) == route3.sources.get(f), f + " is the file the browser runs read")
+	return true
+
+
+func test_hud_route_replay() -> bool:
+	for run in route3.runs:
+		var h := Hud.Hud.new()
+		var pad_in: bool = run.pad_at_load
+		var drawn_in_menu := false
+		var k := 0
+		var lang := ""
+		var toast_writes := 0
+		var last_elapsed := 0.0
+		var prev = null
+		for input in run.inputs:
+			match input[0]:
+				"pad_in":
+					pad_in = input[1]
+				"click":
+					if String(input[1]).contains("data-language"):
+						drawn_in_menu = true
+				"record":
+					var st: Dictionary = run.steps[k]
+					var what := "%s, %s" % [run.id, st.label]
+					check(st.label == input[1], "%s: step %d is %s" % [run.id, k, input[1]])
+					if not st.paused:
+						drawn_in_menu = false
+					# The HUD: computed from the game's values; while a menu is open
+					# 0.6 keeps the last frame's HUD unless a language change redrew it.
+					var s: Dictionary = st.state.duplicate()
+					s.paused = drawn_in_menu
+					var v := Hud.hud(s, st.language)
+					for key in ["hearts", "hearts_hurt", "hearts_protected", "hearts_label", "food_text", "sun", "day", "time", "effects", "protection", "interaction_hidden"]:
+						same(v[key], st.hud[key], what + ": " + key)
+					check(css_kept(v.food_width, st.hud.food_width), "%s: the food bar %s kept as %s" % [what, v.food_width, st.hud.food_width])
+					check(css_kept(v.overlay, st.hud.overlay), "%s: the overlay %s kept as %s" % [what, v.overlay, st.hud.overlay])
+					check(Hud.max_health(int(s.combat), s.charm, s.guardian) == int(s.max_health), what + ": the most hearts")
+					# refresh: the hotbar, bag, points, level and journal line.
+					var r := Hud.refresh(s.tools, int(s.tool), s.inventory, int(s.bag_slots), int(s.points), int(s.level), s.journal_title, st.language)
+					var bar := []
+					for b in r.hotbar:
+						bar.append({"cls": b.cls, "title": b.title, "label": b.label, "pressed": b.pressed, "key": str(b.key)})
+					r.hotbar = bar
+					same(r, st.bar, what + ": the hotbar, bag, points, level and journal line")
+					# The toast: shown while its time is above 0, with the text written last.
+					check(st.toast_hidden == (float(s.toast_time) <= 0.0), what + ": the toast shows exactly while its time is above 0")
+					if int(st.write_counts.toast) > 0:
+						check(st.toast == run.writes.toast[int(st.write_counts.toast) - 1], what + ": the toast shows the text written last")
+					# The module's toast, fed the same notifies and the game time between steps.
+					if int(st.write_counts.toast) > toast_writes:
+						toast_writes = int(st.write_counts.toast)
+						h.notify(run.writes.toast[toast_writes - 1])
+						last_elapsed = float(s.toast_time) + float(s.elapsed) - Hud.TOAST_SECONDS
+					h.frame(float(s.elapsed) - last_elapsed)
+					last_elapsed = float(s.elapsed)
+					if toast_writes > 0:
+						check(absf(h.toast_time - float(s.toast_time)) < 1e-9 and h.toast_hidden == st.toast_hidden, "%s: the module's toast has %s s left (browser %s)" % [what, h.toast_time, s.toast_time])
+					# The controller line and the tracker, written only on change.
+					if lang != "" and st.language != lang:
+						h.language_changed()
+					lang = st.language
+					h.controller(pad_in, lang)
+					check(h.controller_text == st.controller and h.controller_writes == int(st.write_counts.controllerStatus),
+						"%s: controller line %s, written %d times (module %d)" % [what, st.controller, st.write_counts.controllerStatus, h.controller_writes])
+					var parts: PackedStringArray = String(st.tracker).split(" \u00b7 ", true, 1)
+					h.track(parts[0], parts[1])
+					check(h.tracker_text == st.tracker and h.tracker_writes == int(st.write_counts.questTracker), "%s: tracker written %d times" % [what, st.write_counts.questTracker])
+					# Tool cycling by LB and RB.
+					if st.label in ["RB", "LB"]:
+						check(Hud.cycle_tool(s.tools, int(prev.state.tool), 1 if st.label == "RB" else -1) == int(s.tool), "%s: tool %d" % [what, s.tool])
+					prev = st
+					k += 1
+		check(k == run.steps.size(), "%s: all %d steps replayed" % [run.id, run.steps.size()])
+	return true
+
+
+func route_step(run_id: String, label: String) -> Dictionary:
+	for r in route3.runs:
+		if r.id == run_id:
+			for st in r.steps:
+				if st.label == label:
+					return st
+	return {}
+
+
+func test_hud_route_findings() -> bool:
+	# In a menu nothing counts down: the same game time, toast, potions and protection.
+	var a := route_step("camp_nightfall_et", "Menu: pause menu")
+	var b := route_step("camp_nightfall_et", "pause menu, 1.5 s later")
+	same([a.state.elapsed, a.state.toast_time, a.state.speed, a.state.time], [b.state.elapsed, b.state.toast_time, b.state.speed, b.state.time], "1.5 s in the pause menu: the game time, the toast, the potion and the clock all hold")
+	check(not b.toast_hidden and b.toast == "Tere tagasi, Simm!", "the welcome toast stays up behind the pause menu")
+	# The prompt line stays as the last frame drew it; a language change redraws the HUD.
+	check(not b.hud.interaction_hidden, "behind the pause menu the prompt line is still shown")
+	var c := route_step("camp_nightfall_et", "English chosen in the list")
+	check(c.hud.interaction_hidden and c.hud.time.begins_with("Night"), "after English is chosen in the open list the HUD is redrawn in English with the prompt hidden")
+	check(not route_step("camp_nightfall_et", "B: list closed").hud.interaction_hidden, "the next game frame shows the prompt again")
+	# The night toast.
+	check(route_step("camp_nightfall_et", "1 s later").toast == "\u00d6\u00f6 saabus. L\u00f5ke, t\u00f5rvik ja kodu kaitsevad sind." and route_step("camp_nightfall_et", "1 s later").hud.time == "\u00d6\u00f6 \u00b7 1:00", "at nightfall the clock says 1:00 and the night toast replaces the welcome")
+	# Chromium keeps 6 digits of the width 0.6 writes.
+	var shorter := 0
+	var all := 0
+	for r in route3.runs:
+		for st in r.steps:
+			all += 1
+			var written := Options.js_number_text(st.state.hunger) + "%"
+			if written != st.hud.food_width and css_kept(written, st.hud.food_width):
+				shorter += 1
+	check(shorter >= 50, "in %d of %d steps Chromium keeps fewer digits of the food bar width than 0.6 writes" % [shorter, all])
+	# The controller line: one write per change, none at load in Estonian without a pad.
+	var run: Dictionary = route3.runs[0]
+	same(run.writes.controllerStatus, ["XBOX \u00b7 VIEW KOTT \u00b7 Y EHITA \u00b7 RT T\u00d6\u00d6RIIST", "KLAVIATUUR + HIIR", "XBOX \u00b7 VIEW KOTT \u00b7 Y EHITA \u00b7 RT T\u00d6\u00d6RIIST", "XBOX \u00b7 VIEW BAG \u00b7 Y BUILD \u00b7 RT TOOL"],
+		"the controller line is written 4 times in 25 steps: pad in, out, in, then English")
+	check(int(route_step("camp_nightfall_et", "title, no pad").write_counts.controllerStatus) == 0, "in Estonian with no pad nothing is written at load")
+	for r in route3.runs:
+		for key in ["controllerStatus", "questTracker"]:
+			var list: Array = r.writes[key]
+			for i in range(1, list.size()):
+				check(list[i] != list[i - 1], "%s %s: each write changes the text" % [r.id, key])
+	# The desert heat: hurt and protected, the overlay and the protection line.
+	var d := route_step("desert_heat_en", "A: the save continues")
+	check(d.hud.hearts_hurt and d.hud.hearts_protected and d.hud.protection == "\u25c8 Temporary protection \u00b7 2 s" and d.toast == "HOT! DRINK WATER OR FIND THE OASIS.", "the desert heat hurts: both marks, the protection line and the heat toast")
+	check(route_step("desert_heat_en", "400 ms later").hud.overlay == "0" and route_step("desert_heat_en", "400 ms later").hud.hearts_protected, "the flash is over after 0.55 s while the protection runs on")
+	# The volcano: quiet, the warning, the eruption.
+	check(route_step("volcano_et", "2 s later").hud.effects == "" and route_step("volcano_et", "3 s later").hud.effects == Hud.TEXT.et.warning and route_step("volcano_et", "12 s later").hud.effects == "VULKAAN PURSKAB!", "on the volcano: quiet, then the warning, then the eruption")
+	return true

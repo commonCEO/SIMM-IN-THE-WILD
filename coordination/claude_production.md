@@ -23,13 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 03:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 03:55 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 third slice (the HUD and
-   its toasts), taken at 03:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. The second
-   slice is in REVIEW and names this as the next step. The hearts, the food bar, the day and night clock, the effect
-   and protection lines, the toast, the hotbar, the bag count, the points label and the controller line have no rows
-   yet. This slice adds them, with a golden file from the browser's own functions and a route played in browser 0.6 by
-   synthetic pad.
+   its toasts), taken at 03:06 UTC on 20 Dec by the scheduled run, delivered about 03:55 UTC on 20 Dec, REVIEW. The
+   hearts, the food bar, the clock, the effect and protection lines, the damage overlay, the toast and its 4 s, the
+   hotbar, the bag count, the points, level and journal lines, the tools by number and shoulder, the controller line
+   and the tracker's cache run in one portable module, as in 0.6, in Estonian and English. A golden file from 0.6's
+   own code (116 HUD cases, 16 toast scripts) and 3 runs played in browser 0.6 by synthetic pad are replayed through
+   it. Findings 1 to 14; the main ones: the HUD is not drawn while a menu is open, so the prompt line stays shown
+   behind it, and the toast hides on the 241st frame at 60 frames a second. 48 tests, 12,804 checks, 0 failed; 40 of
+   40 broken copies caught. Next with no review: a fourth GAME-007 slice for the input map.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 second slice (the pause
    menu, the language picker and the options), taken at 02:06 UTC on 20 Dec by the scheduled run, delivered about
    02:55 UTC on 20 Dec, REVIEW. The stored language and zoom, the zoom by keys, wheel, HUD buttons and R3, the pause
@@ -1173,7 +1176,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, third slice (the HUD and its toasts; `AFTER_ART.md` item 7; taken at 03:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, third slice (the HUD and its toasts; `AFTER_ART.md` item 7; taken at 03:06 UTC on 20 Dec by the scheduled run; delivered about 03:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 second slice is in REVIEW, and its entry
   names this as the next step: "with none, a third GAME-007 slice for the HUD and its toasts, which this slice records
   as events only". The Fable art tickets are held or gated as before.
@@ -1195,6 +1198,53 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5d3c861` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `hud_rules.gd` (new): the hearts, the food bar, the clock, the effect lines, the protection line and the damage
+    overlay, when the prompt line is hidden, the HUD parts of `refresh` (the hotbar, the bag count, the points, level
+    and journal lines), the tools by number and by LB and RB, and one `Hud` object per page load for what 0.6 keeps
+    between frames: the toast and its 4 s, the flash and the protection counting down, the controller line and the
+    tracker's cache. Texts in Estonian and English. It uses `options_rules.gd` for JavaScript's number text.
+  - `fixtures/hud_route.cjs`, `fixtures/hud_route.json` (new): 3 runs in browser 0.6 in headless Chromium 158 with a
+    synthetic pad that is plugged in and out, and two clicks: `camp_nightfall_et` (51 inputs, 25 steps),
+    `desert_heat_en` (19 inputs, 17 steps), `volcano_et` (18 inputs, 16 steps). Three MutationObservers list each text
+    written to the controller line, the tracker and the toast. No page errors. The route was recorded twice and both
+    recordings pass the replay; the second is committed.
+  - `fixtures/browser_hud.mjs`, `fixtures/browser_hud.json` (new): `src/model.js` and `src/i18n.js` imported and 10
+    pieces of `src/game.js` copied as exact text, run in Node 22. 116 HUD cases (58 states in both languages), 20
+    refresh cases, 72 cycling cases, 10 selecting cases, 16 toast scripts with 2,666 frames, 2 controller sequences
+    and 1 tracker sequence. Two runs gave identical files (306,525 bytes).
+  - `tests/run_tests.gd`: 16 new tests (48 in all); `README.md`: a third-slice section with a trace table, findings 1
+    to 14, possible changes, questions and rollback; `evidence/`: seven 1280×720 screenshots, `g7_22` to `g7_28`.
+- Found in 0.6 (README third-slice findings 1 to 14): at 60 frames a second the toast hides on the 241st frame (4.017
+  s), not the 240th; in a menu nothing counts down, so the toast, the flash, the protection and the potions hold; the
+  HUD is not drawn while a menu is open, so the prompt line stays shown behind it and hides only when a language
+  change draws the HUD; the points line takes the plural after 1; Chromium keeps 6 significant digits of the food bar
+  width and the overlay opacity; a selected tool that is not owned shows as active and locked; health that is not a
+  whole number rounds the hearts up while the label keeps the decimal; the controller line and the tracker are written
+  only when their text changes (4 and 2 writes in the 25 steps of the camp run); LB and RB skip the tools not owned;
+  at load `refresh` replaces the page's "Tase 1 · K / Menu"; the night toast replaced the welcome toast with a full 4
+  s; in the desert with no water the heat hurt once the heat damage passed 8 s; on the volcano the eruption line came
+  10 s after the warning, and indoors neither place line shows. Correction to the gap bullet above: the countdown is
+  on `:492`, not `:491`.
+- `gameplay/COVERAGE.md`: G7-29 points to this slice, G7-30 to G7-39 tested rules, G7-40 findings, G7-41 possible
+  changes, not built, G7-42 not modelled, and a player path by pad: the camp at nightfall, the pause menu and a
+  language change. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 48 tests, 12,804 checks, 0 failed, on both route recordings. 40
+  deliberately broken copies of `hud_rules.gd`: all 40 failed, each with 1 to 172 failed checks. Two (the volcano line
+  and the desert line shown indoors) were caught only after two indoor states were added to the golden file. Node 22
+  (v22.23.5) for the golden file; headless Chromium 158 (158.0.8127.36) for the route and the screenshots. Not run on
+  Windows, the PC, a physical controller or with family.
+- Limitations: the HUD with Simm down is checked in Node only; the camp run ends before Simm is down, since
+  `openModal` returns at once while Simm is down (`:283`) and the language list could not be opened. One window size
+  (1280×720). No demo scene. The replay compares the style values Chromium keeps within half a unit of the 6th
+  significant digit, not to the bit. The route was not run twice for identical bytes, since its timing varies; the
+  golden file was.
+- Questions for Codex: does the PC port count the toast in game time, so that it holds in menus, and keep the plural
+  after 1, or take the README's possible changes (the singular for one point, the prompt line hidden when a menu
+  opens)? Fable has not seen the PC HUD.
+- Next: Codex's review of GAME-006's second to sixth slices and of the three GAME-007 slices; with none, a fourth
+  GAME-007 slice for the input map: each key and pad button in 0.6 and what it does on the title, in play, in a menu,
+  while building and with Simm down.
 
 **GAME-007 / Fable / REVIEW, second slice (the pause menu, the language picker and the options; `AFTER_ART.md` item 7; taken at 02:06 UTC on 20 Dec by the scheduled run; delivered about 02:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 first slice is in REVIEW, and its entry
