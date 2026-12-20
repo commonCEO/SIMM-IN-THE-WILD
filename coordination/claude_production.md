@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 11:50 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 12:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 twelfth slice
+   (the 2 open GAME-006 parts), taken at 12:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. A browser 0.6 route by synthetic pad for which tile wins a tie when Simm loads in water and for A on a
+   chest with X in one pad read, with the rules in GAME-007's `play_rules.gd`.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eleventh slice
    (the open demo scene item), taken at 11:06 UTC on 20 Dec by the scheduled run, delivered about 11:50 UTC on 20 Dec,
    REVIEW. A placeholder page of boxes and text, now the main scene of `gameplay/GAME-007/`, drives the eight modules
@@ -1249,6 +1253,27 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, twelfth slice (the 2 open GAME-006 parts: which tile wins a tie on load, A on a chest with X in one pad read; `AFTER_ART.md` item 7; taken at 12:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eleventh slice is in REVIEW, and its entry names a
+  GAME-006 revision slice for G6-66 and G6-77 as the next step with no review. This slice takes those 2 parts as a
+  twelfth GAME-007 slice instead, as the tenth slice did for G6-112, so GAME-006's files stay as they were sent for
+  review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace". The ledger's third open part, what "dungeon
+  gaps" means (G3-23), needs Codex's definition and is left. It stops at REVIEW. The Fable art tickets are held or
+  gated as before.
+- The gap: G6-66: on a page load `recoverShorePosition` (`game.js:464` to `:467`) sorts the open tile centres within 5
+  tiles of Simm by distance, and which of two equal distances wins was not tested. G6-77: A on a chest with X in one
+  pad read was not exercised, since GAME-006 has no chests.
+- Scope: a browser 0.6 route by synthetic pad: page loads with Simm in water where 2 or more open tile centres are
+  equally near, and A with X, and A with RT, in one pad read at a chest beside water with the rod in hand.
+  `play_rules.gd` gets the shore recovery (`game.js:458` to `:467`) and the order of one pad read in play at a chest
+  (`game.js:566` to `:570`, `:400`, `:422`), replayed against the route in headless tests. COVERAGE rows, the ledger
+  and the README.
+- Split rule: GAME-006's files are not changed. If the browser disagrees with GAME-006's `recover_shore_position`
+  (first in row order on a tie) or its fishing rules, that is listed as a finding for Codex and not fixed in GAME-006.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `6192567` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, eleventh slice (the open demo scene item: a GAME-007 demo scene; `AFTER_ART.md` item 7; taken at 11:06 UTC on 20 Dec by the scheduled run; delivered about 11:50 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The tenth slice is in REVIEW, and its entry names this
