@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, and in the eighth slice for G7-70.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, and in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,15 +21,15 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 538,
+  "rows_in_coverage": 548,
   "by_status": {
-   "pass": 300,
-   "method": 100,
-   "proposal": 74,
+   "pass": 307,
+   "method": 102,
+   "proposal": 75,
    "qualified": 64
   },
   "parts_by_kind": {
-   "rows": 133,
+   "rows": 142,
    "here": 1,
    "pc": 10,
    "art": 14,
@@ -37,7 +37,7 @@
    "design": 6,
    "measure": 1,
    "limit": 22,
-   "open": 21
+   "open": 12
   }
  },
  "rows": [
@@ -259,8 +259,10 @@
    "parts": [
     {
      "part": "the speed potion in play: walking 1.5 times as fast for its seconds",
-     "kind": "open",
-     "note": "only the factor is tested; the HUD line is G7-32; a later slice with the potion route"
+     "kind": "rows",
+     "rows": [
+      "G7-92"
+     ]
     },
     {
      "part": "the potion's HUD line",
@@ -772,8 +774,10 @@
     },
     {
      "part": "regrowth of resources",
-     "kind": "open",
-     "note": "regrowResources (model.js:152) is not replayed by any package; only the beacon sets a regrowth time (G6-87); a later slice"
+     "kind": "rows",
+     "rows": [
+      "G7-88..G7-91"
+     ]
     },
     {
      "part": "paying for the house order",
@@ -810,8 +814,10 @@
     },
     {
      "part": "potions in play",
-     "kind": "open",
-     "note": "as G4-21"
+     "kind": "rows",
+     "rows": [
+      "G7-92"
+     ]
     },
     {
      "part": "sleep",
@@ -902,8 +908,11 @@
     },
     {
      "part": "the chest menu's stack moves",
-     "kind": "open",
-     "note": "no row covers moving stacks in and out of a chest; a later slice"
+     "kind": "rows",
+     "rows": [
+      "G7-85",
+      "G7-86"
+     ]
     },
     {
      "part": "resources",
@@ -915,8 +924,10 @@
     },
     {
      "part": "regrowth",
-     "kind": "open",
-     "note": "as G5-38"
+     "kind": "rows",
+     "rows": [
+      "G7-88..G7-91"
+     ]
     },
     {
      "part": "water sources",
@@ -1003,8 +1014,11 @@
     },
     {
      "part": "the chest menu's stack moves",
-     "kind": "open",
-     "note": "as G5B-28"
+     "kind": "rows",
+     "rows": [
+      "G7-85",
+      "G7-86"
+     ]
     },
     {
      "part": "the garden menu",
@@ -1033,8 +1047,10 @@
     },
     {
      "part": "regrowth timing",
-     "kind": "open",
-     "note": "as G5-38"
+     "kind": "rows",
+     "rows": [
+      "G7-88..G7-91"
+     ]
     },
     {
      "part": "zombies",
@@ -1366,8 +1382,11 @@
     },
     {
      "part": "the chest menu's stack moves",
-     "kind": "open",
-     "note": "as G5B-28"
+     "kind": "rows",
+     "rows": [
+      "G7-85",
+      "G7-86"
+     ]
     }
    ]
   },
@@ -1766,8 +1785,11 @@
     },
     {
      "part": "the chest's stack moves",
-     "kind": "open",
-     "note": "as G5B-28"
+     "kind": "rows",
+     "rows": [
+      "G7-85",
+      "G7-86"
+     ]
     },
     {
      "part": "the draw after a camera turn and how cam follows Simm",

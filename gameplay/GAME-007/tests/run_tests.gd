@@ -17,6 +17,7 @@ const InputRules := preload("res://input_rules.gd")
 const I18n := preload("res://i18n_rules.gd")
 const A11y := preload("res://a11y_rules.gd")
 const Gap := preload("res://gap_rules.gd")
+const Play := preload("res://play_rules.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -113,6 +114,11 @@ const TESTS := [
 	"test_stick_scroll_rule",
 	"test_page_scroll_rule",
 	"test_remembered_scroll",
+	"test_play_route_present",
+	"test_chest_moves",
+	"test_regrowth_rule",
+	"test_speed_potion_rule",
+	"test_play_findings",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -137,6 +143,7 @@ var route5: Dictionary
 var ledger: Dictionary
 var route7: Dictionary
 var route8: Dictionary
+var route9: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -162,6 +169,7 @@ func _run() -> void:
 	ledger = _load("res://fixtures/gap_ledger.json")
 	route7 = _load("res://fixtures/menus_route.json")
 	route8 = _load("res://fixtures/scroll_route.json")
+	route9 = _load("res://fixtures/play_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -3383,4 +3391,402 @@ func test_remembered_scroll() -> bool:
 	check(js[557].contains("if(!menuCache.length&&direction.y)$('modalContent').scrollTop+=direction.y*110;else moveMenu(direction.x,direction.y);menuRepeatAt=now+260;}"), "game.js:558: a new direction, then 260 ms")
 	check(js[558].contains("if(!menuCache.length&&direction.y)$('modalContent').scrollTop+=direction.y*110;else moveMenu(direction.x,direction.y);menuRepeatAt=now+85;}"), "game.js:559: then every 85 ms")
 	check(js[881].begins_with("function frame(time){") and js[881].contains("const pad=readPad();") and js[881].count("readPad(") == 1, "game.js:882: one pad read per animation frame")
+	return true
+
+
+# ---------- Ninth slice: the chest's moves, regrowth and the speed potion ----------
+
+## fixtures/play_route.json: browser 0.6 by a synthetic pad (fixtures/play_route.cjs).
+const RUNS9 := ["chest_en", "chest_full_en", "regrow_en", "speed_en", "speed_boat_en"]
+const SHOTS9 := ["g7_45_chest_full_bag.png", "g7_46_speed_potion_used.png"]
+## Why each regrowth pick is not back after the sleep, or "alive" when it is.
+const REASONS9 := {268: "alive", 260: "alive", 182: "alive", 101: "time", 52561: "alive", 113331: "alive", 8002: "time", 105: "time",
+	10398: "time", 148: "time", 215: "type", 60082: "type", 600: "cave", 52: "npc", 188: "alive", 10784: "alive", 94: "building", 49435: "alive"}
+
+
+func route9_run(id: String) -> Dictionary:
+	for r in route9.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+func route9_step(id: String, label: String) -> Dictionary:
+	for s in route9_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+## save_pad_a's state, the save every run starts from before its edits.
+func save9() -> Dictionary:
+	for c in golden.get("title_cases", []):
+		if c.id == "save_pad_a":
+			return JSON.parse_string(c.raw).state
+	return {}
+
+
+## The item ids: newGame (model.js:9) gives the bag one key for each name.
+func names9() -> Array:
+	return save9().get("inventory", {}).keys()
+
+
+func full_bag9(nonzero: Dictionary) -> Dictionary:
+	var inv := {}
+	for k in names9():
+		inv[k] = 0
+	for k in nonzero:
+		inv[k] = int(nonzero[k])
+	return inv
+
+
+static func nonzero9(inv: Dictionary) -> Dictionary:
+	var out := {}
+	for k in inv:
+		if int(inv[k]) != 0:
+			out[k] = inv[k]
+	return out
+
+
+## The pad buttons pressed before each record, from the run's input log.
+static func segments9(r: Dictionary) -> Array:
+	var segs: Array = []
+	var cur: Array = []
+	for x in r.inputs:
+		if x[0] == "record":
+			segs.append(cur)
+			cur = []
+		elif x[0] == "pad":
+			for b in x[1]:
+				if not cur.has(int(b)):
+					cur.append(int(b))
+	return segs
+
+
+func resources9(picks: Array) -> Array:
+	return picks.map(func(p): return {"id": p.id, "x": float(p.x), "y": float(p.y), "type": p.type, "alive": p.alive, "removed": p.removed, "hp": p.hp, "in_cave": p.in_cave})
+
+
+static func pick_state9(res: Array, times: Dictionary) -> Array:
+	return res.map(func(x): return {"id": x.id, "alive": x.alive, "removed": x.removed, "hp": x.hp, "regrowth": times.get(str(int(x.id)), null)})
+
+
+static func read_state9(picks: Array) -> Array:
+	return picks.map(func(p): return {"id": p.id, "alive": p.alive, "removed": p.removed, "hp": p.hp, "regrowth": p.regrowth})
+
+
+func test_play_route_present() -> bool:
+	check(str(route9.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route9.get("chromium"))
+	same(route9.get("sources", {}), route8.get("sources", {}), "the ninth slice's runs read the six files the eighth slice's runs read")
+	same(route9.get("runs", []).map(func(r): return r.id), RUNS9, "5 browser runs")
+	var steps := 0
+	var shots: Array = []
+	for r in route9.get("runs", []):
+		steps += r.steps.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		check(r.inputs.filter(func(x): return x[0] == "record").size() == r.steps.size(), r.id + ": one record input for each step")
+		check(r.inputs.all(func(x): return ["pad", "axes", "record"].has(x[0])), r.id + ": the synthetic pad only, no keyboard and no clicks")
+		same(r.viewport, [1280, 720], r.id + ": the window size")
+		check(r.lang == "en", r.id + ": English stored before the boot")
+		check(r.steps[0].label == "A: the save continues" and r.steps[0].started and r.steps[0].menu == null, r.id + ": A continues the save first")
+		check(r.steps.all(func(s): return s.game.toast.writes != null), r.id + ": each record counts the toast's writes")
+		for k in r:
+			if str(k).begins_with("frames"):
+				var fr: Array = r[k]
+				var rising := fr.size() > 50
+				for i in range(1, fr.size()):
+					rising = rising and float(fr[i].t) > float(fr[i - 1].t)
+				check(rising, "%s %s: %d logged frames, their times rise" % [r.id, k, fr.size()])
+		shots.append_array(r.shots)
+	check(steps == 58, "58 recorded steps (%d)" % steps)
+	same(shots, SHOTS9, "2 screenshots")
+	for f in shots:
+		check(FileAccess.file_exists("res://evidence/" + f), "evidence/%s is in the package" % f)
+	var cjs := FileAccess.get_file_as_string("res://fixtures/play_route.cjs")
+	check(cjs.contains("new MutationObserver(") and cjs.contains("if (window.__logging) requestAnimationFrame(f);") and cjs.contains("get resources(){return resources}"),
+		"the route counts toast writes, logs frames and reads the resources")
+	return true
+
+
+func test_chest_moves() -> bool:
+	var names := names9()
+	check(names.size() == 37 and names.has("cloth") and names.has("fiber") and names.has("water"), "%d item ids from save_pad_a's bag" % names.size())
+	var english: String = table5().translate(Play.BAG_FULL_TOAST)
+	check(english == "Backpack full. Make room or use a storage chest.", "the bag-full toast in English (%s)" % english)
+	var moves := 0
+	var fails := 0
+	var dpad := 0
+	var labels := 0
+	for id in ["chest_en", "chest_full_en"]:
+		var r := route9_run(id)
+		var segs := segments9(r)
+		var opened: Dictionary = r.steps[1]
+		check(opened.label == "A: the chest menu" and opened.game.menu == "chest" and segs[1] == [0], id + ": A opens the chest menu")
+		var inv := full_bag9(r.steps[0].game.inventory)
+		var chest: Dictionary = opened.game.chest.duplicate()
+		same(opened.menu_ids, Play.chest_keys(inv, chest), id + ": the menu's keys on opening")
+		check(opened.game.focus_key == Play.chest_keys(inv, chest)[0], id + ": the first button has the focus on opening")
+		for i in range(2, r.steps.size()):
+			var prev: Dictionary = r.steps[i - 1].game
+			var s: Dictionary = r.steps[i]
+			var g: Dictionary = s.game
+			var b: Array = segs[i]
+			var w0 := int(prev.toast.writes)
+			var what := "%s step %d (%s)" % [id, i, s.label]
+			if b == [0] or b == [2]:
+				var act := Play.press("a" if b == [0] else "x", str(prev.focus_key))
+				var m := Play.move(inv, chest, act.id, act.to_chest, act.stack, int(g.bag_slots), names)
+				moves += 1
+				same(nonzero9(m.inventory), g.inventory, what + ": the bag")
+				same(m.chest, g.chest, what + ": the chest")
+				check(Play.used_slots(m.inventory) == int(g.used_slots), what + ": the used slots")
+				if m.ok:
+					var keys := Play.chest_keys(m.inventory, m.chest)
+					check(int(g.toast.writes) == w0, what + ": no toast")
+					same(s.menu_ids, keys, what + ": the menu opened again with these keys")
+					check(g.focus_key == Play.focus_after(str(prev.focus_key), keys), what + ": the focus after the move (%s)" % g.focus_key)
+				else:
+					fails += 1
+					check(int(g.toast.writes) == w0 + 1 and g.toast.text == english, what + ": one bag-full toast")
+					same(s.menu_ids, r.steps[i - 1].menu_ids, what + ": the menu is not opened again")
+					check(g.focus_key == prev.focus_key, what + ": the focus stays")
+				inv = m.inventory
+				chest = m.chest
+			elif b.size() == 1 and [12, 13, 14, 15].has(b[0]):
+				dpad += 1
+				same(g.inventory, prev.inventory, what + ": the d-pad moves no item")
+				same(g.chest, prev.chest, what + ": the d-pad moves no item from the chest")
+				check(int(g.toast.writes) == w0 and s.menu_ids.has(g.focus_key) and g.focus_key != prev.focus_key, what + ": the d-pad moves the focus")
+			elif b == [1]:
+				check(g.menu == null and not g.paused, what + ": B closes the menu")
+			else:
+				check(false, what + ": an input this test does not know")
+			if g.menu == "chest":
+				for st in g.stacks:
+					var k := Play.key_parts(st[0])
+					var n := int((inv if k.to_chest else chest).get(k.id, 0))
+					check(st[1] == "Move stack (%d)" % Play.stack_label_count(n), "%s: %s says %s for %d" % [what, st[0], st[1], n])
+					labels += 1
+				for row in g.rows:
+					var k := Play.key_parts(row[0])
+					var n := int((inv if k.to_chest else chest).get(k.id, 0))
+					check(str(row[1]).contains(" \u00b7 %d " % n), "%s: %s shows %d" % [what, row[0], n])
+	check(moves == 14 and fails == 3 and dpad == 12, "14 moves by A and X, 3 of them refused, 12 d-pad steps (%d, %d, %d)" % [moves, fails, dpad])
+	check(labels == 115, "115 stack labels read (%d)" % labels)
+	# Direct cases of the same rules.
+	var bag := full_bag9({"fiber": 380, "cloth": 15})
+	check(Play.used_slots(bag) == 20 and Play.stack_amount(bag, {"cloth": 30}, "cloth", false, 20) == 5 and Play.stack_amount(bag, {"cloth": 30}, "cloth", true, 20) == 15,
+		"a full bag with 15 cloth takes 5 more; a deposit takes up to 20 of the bag's")
+	check(Play.stack_amount(bag, {"water": 3}, "water", false, 20) == 0 and not Play.can_add(bag, 20, "water", 1) and Play.can_add(bag, 25, "water", 1),
+		"no new item fits a full bag; 25 slots (one bag upgrade) take it")
+	check(not Play.transfer(bag, {}, "nothing", true, 1, 20, names).ok and not Play.transfer(bag, {"cloth": 3}, "cloth", false, 0, 20, names).ok, "an unknown id or an amount under 1 moves nothing")
+	same(Play.press("x", "out:cloth"), Play.press("x", "out:cloth:stack"), "X does the same on a row and on its stack button")
+	check(not Play.press("a", "out:cloth").stack and Play.press("a", "out:cloth:stack").stack, "A moves one on a row and a stack on the stack button")
+	return true
+
+
+func test_regrowth_rule() -> bool:
+	var r := route9_run("regrow_en")
+	var st := save9()
+	var home: Dictionary = st.home
+	var npcs: Array = r.npcs
+	var buildings: Array = st.buildings + r.pick_buildings
+	check(int(home.level) == 0 and home.order == null and st.buildings.is_empty(), "save_pad_a has no house and no buildings")
+	same(npcs.map(func(n): return n.id), ["ranger", "miner", "trader", "karjon", "anyo", "diego"], "the six NPCs and their places")
+	var res := resources9(r.picks_loaded)
+	var times := {}
+	for p in r.picks:
+		if p.regrowth_from_save != null:
+			times[str(int(p.id))] = float(p.regrowth_from_save)
+	check(r.picks_loaded.all(func(p): return not p.alive) and times.size() == 14, "the 18 picks load dead, 14 with a time from the save")
+	same(r.picks_loaded.map(func(p): return p.regrowth), r.picks.map(func(p): return p.regrowth_from_save), "the loaded times are the save's")
+	check(r.picks_loaded.filter(func(p): return p.removed).map(func(p): return int(p.id)) == [260, 52], "wood 260 and 52 load as removed stumps")
+	var fr: Array = r.frames
+	var tick := float(fr[0].tick)
+	var bad_tick := 0
+	var bad_state := 0
+	var check_ages: Array = []
+	for k in range(1, fr.size()):
+		var t := Play.world_tick(tick, float(fr[k].age) - float(fr[k - 1].age))
+		if absf(float(t.tick) - float(fr[k].tick)) > 1e-6:
+			bad_tick += 1
+		tick = float(fr[k].tick)
+		if t.check:
+			var out := Play.regrow(res, times, float(fr[k - 1].age), home, npcs, buildings)
+			res = out.resources
+			times = out.regrowth
+			check_ages.append(float(fr[k - 1].age))
+		if diff(res.map(func(x): return 1 if x.alive else 0), fr[k].alive) != "" or diff(res.map(func(x): return times.get(str(int(x.id)), null)), fr[k].regrowth) != "":
+			bad_state += 1
+	check(bad_tick == 0 and bad_state == 0, "%d frames: world_tick gives each frame's worldTick and regrow each frame's picks (%d, %d off)" % [fr.size(), bad_tick, bad_state])
+	check(check_ages.size() == 8, "8 checks in the 8 logged seconds (%d)" % check_ages.size())
+	var gaps: Array = []
+	for i in range(1, check_ages.size()):
+		gaps.append(float(check_ages[i]) - float(check_ages[i - 1]))
+	check(gaps.all(func(x): return x >= 1.0 - 1e-6 and x < 1.02), "the checks come 1 s apart plus the part of a frame over 1 s (%s)" % str(gaps))
+	var first := float(check_ages[0])
+	for p in [[8002, 360.0], [105, 1080.0], [10398, 720.0], [148, 360.0]]:
+		check(float(times[str(p[0])]) == first + p[1] and float(times[str(p[0])]) == Play.first_due(res.filter(func(x): return int(x.id) == p[0])[0].type, first),
+			"pick %d with no time gets the first check's world age + %d" % [p[0], p[1]])
+	same(pick_state9(res, times), read_state9(r.picks_world), "the picks read after the 8 seconds")
+	# The sleep.
+	var before: Dictionary = route9_step("regrow_en", "8 seconds standing").game
+	var after: Dictionary = route9_step("regrow_en", "A: rest until morning").game
+	var slept := Play.sleep(float(before.world_age), float(before.time), int(before.day))
+	var sleep_age := float(after.world_age) - float(after.time)
+	check(absf(sleep_age - float(slept.world_age)) < 1e-6 and int(after.day) == int(slept.day) and float(slept.time) == 0.0,
+		"resting adds 360 minus the time of day (%.3f), day %d" % [float(slept.world_age) - float(before.world_age), int(after.day)])
+	check(int(after.toast.writes) == int(before.toast.writes) + 1 and after.toast.text == table5().translate("HEA HOMMIK!"), "one morning toast (%s)" % after.toast.text)
+	var o := Play.regrow(res, times, sleep_age, home, npcs, buildings)
+	same(pick_state9(o.resources, o.regrowth), read_state9(r.picks_sleep), "the picks after the sleep")
+	same(read_state9(r.picks_after), read_state9(r.picks_sleep), "1.5 seconds later nothing more came back")
+	var reasons := {}
+	for x in o.resources:
+		var due: float = float(o.regrowth.get(str(int(x.id)), -1.0))
+		reasons[int(x.id)] = Play.regrow_block(x, due, sleep_age, home, npcs, buildings)
+	same(reasons, REASONS9, "why each pick is or is not back after the sleep")
+	check(o.resources.filter(func(x): return x.alive).all(func(x): return x.hp == 3 and not x.removed), "a pick that comes back has 3 hp and is not a removed stump")
+	# The measures behind the npc and building reasons.
+	var at := func(id: int) -> Dictionary: return res.filter(func(x): return int(x.id) == id)[0]
+	var anyo: Dictionary = npcs.filter(func(n): return n.id == "anyo")[0]
+	var dist := func(id: int) -> float: return Vector2(float(anyo.x) - at.call(id).x, float(anyo.y) - at.call(id).y).length()
+	check(dist.call(52) < 56.0 and dist.call(52) > 50.0 and dist.call(188) > 56.0 and dist.call(10784) > 18.0 and dist.call(10784) < 23.0,
+		"Anyo: wood 52 at %.1f px (under 56), wood 188 at %.1f px, pebble 10784 at %.1f px (over 18)" % [dist.call(52), dist.call(188), dist.call(10784)])
+	var c94 := Vector2((17 + 0.5) * 32, (38 + 0.5) * 32) - Vector2(at.call(94).x, at.call(94).y)
+	var c49 := Vector2((26 + 0.5) * 32, (49 + 0.5) * 32) - Vector2(at.call(49435).x, at.call(49435).y)
+	check(absf(c94.x) < 30 and absf(c94.y) < 30 and c94.length() > 30 and absf(c49.x) >= 30 and absf(c49.y) < 30,
+		"herb 94 is in the chest's 60 x 60 box at %.1f px from its centre; herb 49435 is %.1f px off on x" % [c94.length(), absf(c49.x)])
+	# Direct cases the browser run does not drive: the yard, the prefab house and the death times.
+	var dead := {"id": 1, "x": 800.0, "y": 1000.0, "type": "herbs", "alive": false, "in_cave": false}
+	check(Play.regrow_block(dead, 0.0, 10.0, {"level": 1, "x": 24, "y": 33, "order": null}, [], []) == "yard" and Play.prefab_blocked({"level": 1, "x": 24, "y": 33}, 800.0, 1000.0),
+		"a dead herb at (800, 1000) by a level 1 home is in the yard (and the prefab box)")
+	check(Play.regrow_block(dead, 0.0, 10.0, {"level": 0, "x": 24, "y": 33, "order": {"day": 9}}, [], []) == "yard" and not Play.prefab_blocked({"level": 0, "x": 24, "y": 33}, 800.0, 1000.0),
+		"an ordered house makes the yard before it is built; the prefab box needs level 1")
+	var near := dead.duplicate()
+	near.x = 700.0
+	check(Play.regrow_block(near, 0.0, 10.0, {"level": 1, "x": 24, "y": 33, "order": null}, [], []) == "yard" and not Play.prefab_blocked({"level": 1, "x": 24, "y": 33}, 700.0, 1000.0),
+		"x 700 is in the yard and not in the prefab box")
+	check(Play.death_due("chop", "wood", 10.0) == 1090.0 and Play.death_due("chop", "stone", 10.0) == 370.0 and Play.death_due("gather", "pebble", 10.0) == 730.0
+		and Play.death_due("gather", "branch", 10.0) == 370.0 and Play.death_due("build", "herbs", 10.0) == 370.0, "the times a resource gets when it dies (game.js:352, :453, model.js:198)")
+	return true
+
+
+func test_speed_potion_rule() -> bool:
+	var speeds := {}
+	var bad := 0
+	var ends: Array = []
+	for pair in [["speed_en", "frames_before"], ["speed_en", "frames_during"], ["speed_en", "frames_end"], ["speed_boat_en", "frames_before"], ["speed_boat_en", "frames_during"]]:
+		var fr: Array = route9_run(pair[0])[pair[1]]
+		for k in range(1, fr.size()):
+			var a: Dictionary = fr[k - 1]
+			var b: Dictionary = fr[k]
+			var dt := float(b.age) - float(a.age)
+			var eff := {} if a.speed == null else {"speed": float(a.speed)}
+			var f := Play.frame(eff, dt, b.boat != null, b.paused)
+			var left = f.effects.get("speed", null)
+			if dt <= 0 or (left == null) != (b.speed == null) or (left != null and absf(float(left) - float(b.speed)) > 1e-6):
+				bad += 1
+			var lx := float(b.lx)
+			var want := lx * float(f.speed) * dt if absf(lx) > 0.18 else 0.0
+			if absf((float(b.x) - float(a.x)) - want) > 1e-6 or float(b.y) != float(a.y):
+				bad += 1
+			if absf(lx) > 0.18:
+				var key := "%s %.1f" % [pair[0], f.speed]
+				speeds[key] = int(speeds.get(key, 0)) + 1
+			if a.speed != null and float(a.speed) > 0 and float(b.speed) == 0:
+				ends.append([float(a.age), float(b.age), (float(b.x) - float(a.x)) / dt])
+	check(bad == 0, "every logged frame: the effect counts down by the frame's time and Simm moves stick x speed x time (%d off)" % bad)
+	same(speeds, {"speed_en 105.0": 243, "speed_en 157.5": 178, "speed_boat_en 85.0": 59, "speed_boat_en 127.5": 59}, "moving frames by speed: 105 and 157.5 on foot, 85 and 127.5 in the boat")
+	var steps: Array = route9_run("speed_en").steps
+	var labels: Array = steps.map(func(s): return s.label)
+	var i1 := labels.find("A on use: the first potion")
+	var i2 := labels.find("A on use: the second potion")
+	var p0: Dictionary = steps[i1 - 1].game
+	var p1: Dictionary = steps[i1].game
+	var p2: Dictionary = steps[i1 + 1].game
+	check(int(p0.inventory.speedPotion) == 2 and int(p1.inventory.speedPotion) == 1 and p0.paused and p1.paused, "the first potion is drunk in the paused bag")
+	same(Play.drink(p0.effects, "speedPotion", 2), p1.effects, "drink gives 90 seconds")
+	check(steps[i1 + 1].label == "1000 ms in the bag" and float(p2.effects.speed) == 90.0 and float(p2.world_age) == float(p1.world_age) and float(p1.world_age) == float(p0.world_age),
+		"1000 ms in the bag: the world age and the 90 seconds stand still")
+	var q0: Dictionary = steps[i2 - 1].game
+	var q1: Dictionary = steps[i2].game
+	check(float(q0.effects.speed) > 86.0 and float(q0.effects.speed) < 88.0 and float(q1.effects.speed) == 90.0 and not q1.inventory.has("speedPotion"),
+		"the second potion during the effect sets %.2f back to 90, not %.2f, and uses the last potion" % [float(q0.effects.speed), float(q0.effects.speed) + 90.0])
+	same(Play.drink(q0.effects, "speedPotion", 1), q1.effects, "drink sets 90 whatever is left")
+	check(p1.focus_key == "use:speedPotion" and q1.focus_key == "wood", "after a potion the focus stays on Use; after the last one it goes to the first bag slot")
+	check(p1.bag_feedback == table5().translate("Kasutasid") + " Speed potion", "the bag's note: %s" % p1.bag_feedback)
+	var drunk := float(q1.world_age)
+	check(ends.size() == 1 and float(ends[0][0]) < drunk + 90.0 and float(ends[0][1]) >= drunk + 90.0 - 1e-9 and absf(float(ends[0][2]) - 105.0) < 1e-6,
+		"the effect ends on the frame where 90 world seconds have passed since the last potion, and that frame moves at 105 (%s)" % str(ends))
+	var boat: Array = route9_run("speed_boat_en").steps
+	var bl: Array = boat.map(func(s): return s.label)
+	var b1: Dictionary = boat[bl.find("A on use: the potion")].game
+	check(b1.boat == "boat-route" and float(b1.effects.speed) == 90.0, "the potion in the boat")
+	check(Play.drink({}, "healPotion", 3) == null and Play.drink({}, "speedPotion", 0) == null, "drink: no effect for a heal potion; nothing with none in the bag")
+	same(Play.drink({"speed": 4.0}, "peacePotion", 1), {"speed": 4.0, "peace": 120.0}, "a peace potion gives 120 seconds and keeps the speed")
+	same(Play.frame({"speed": 30.0}, 0.5, false, true), {"effects": {"speed": 30.0}, "speed": 0.0}, "a paused frame counts nothing down")
+	return true
+
+
+func test_play_findings() -> bool:
+	var js := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/game.js")).split("\n")
+	var md := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../../src/model.js")).split("\n")
+	check(md[2] == "export const STACK_SIZE = 20;" and Play.STACK_SIZE == 20, "model.js:3: stacks of 20")
+	check(md[82] == "export function usedSlots(s){return Object.values(s.inventory).reduce((n,v)=>n+Math.ceil(v/STACK_SIZE),0);}", "model.js:83: usedSlots")
+	check(md[83].begins_with("export function addItem(s,id,amount){if(!Object.hasOwn(s.inventory,id)||!Number.isInteger(amount)||amount<0)return false;") and md[83].contains("if(usedSlots(s)>(s.bagSlots||20))"), "model.js:84: addItem")
+	check(md[132] == " if(!names[id]||!Number.isInteger(amount)||amount<1)return false;chest.items??={};" and md[133] == " if(toChest){if((s.inventory[id]||0)<amount)return false;s.inventory[id]-=amount;chest.items[id]=(chest.items[id]||0)+amount;}"
+		and md[134] == " else{if((chest.items[id]||0)<amount||!addItem(s,id,amount))return false;chest.items[id]-=amount;}return true;", "model.js:133 to :135: transferItem")
+	check(md[148].contains("else if(id==='speedPotion')s.effects.speed=90;else if(id==='peacePotion')s.effects.peace=120;"), "model.js:149: 90 and 120 seconds, set, not added")
+	check(md[150].begins_with("export function tickEffects(s,dt){for(const k of Object.keys(s.effects))s.effects[k]=Math.max(0,s.effects[k]-dt);"), "model.js:151: tickEffects")
+	check(md[151].contains("if(r.inCave||r.alive||!['wood','herbs','berries','cactus',...Object.keys(forageDefs)].includes(r.type))continue;"), "model.js:152: the cave, alive and type skips")
+	check(md[152] == " const due=s.regrowth[r.id]??(s.regrowth[r.id]=s.worldAge+(r.type==='wood'?1080:r.type==='pebble'?720:360));", "model.js:153: the first time")
+	check(md[154].contains("(r.type==='wood'?56:18)") and md[154].contains("Math.abs((b.x+.5)*32-r.x)<30&&Math.abs((b.y+.5)*32-r.y)<30"), "model.js:155: the NPC gap and the building box")
+	check(md[155] == " r.alive=true;r.removed=false;r.hp=3;delete s.regrowth[r.id];}}", "model.js:156: back with 3 hp")
+	check(md[184].contains("branch:{item:'wood',quantity:1,label:'Korja oks',delay:360}") and md[184].contains("delay:720},sand:{item:'sand',quantity:3,label:'Korja liiva',delay:360}")
+		and Play.FORAGE_DELAY == {"branch": 360, "pebble": 720, "sand": 360}, "model.js:185: the three loose kinds and their delays")
+	check(md[197].contains("s.regrowth[r.id]=s.worldAge+def.delay;"), "model.js:198: gatherLoose sets the delay")
+	check(md[262] == "export function prefabBlocked(s,x,y){const h=homeState(s);return h.level>0&&x>(h.x-2)*32&&x<(h.x+3)*32&&y>(h.y-3)*32&&y<(h.y+.4)*32;}", "model.js:263: prefabBlocked")
+	check(js[351].contains("if(r.hp<=0){r.alive=false;state.regrowth[r.id]=state.worldAge+(r.type==='wood'?1080:360);"), "game.js:352: a chop or a pick sets 1080 or 360")
+	check(js[452].contains("resource.alive=false;state.regrowth[resource.id]=state.worldAge+360;"), "game.js:453: a building on a loose resource sets 360")
+	check(js[491].begins_with("  elapsed+=dt;tickEffects(state,dt);") and js[497].contains("const speed=(state.boatId?85:105)*(state.effects.speed>0?1.5:1)"), "game.js:492 and :498: the effects count down before the speed is read")
+	check(js[505].begins_with("  worldTick+=dt;if(worldTick>=1){worldTick=0;") and js[505].ends_with("regrowResources(state,resources);respawnWildlife();}") and js[507].contains("advanceTime(state,dt);"),
+		"game.js:506 and :508: the check each world second, before advanceTime")
+	check(js[561].contains("if(menuKind==='chest'&&pressed(2))transferFocusedStack();"), "game.js:562: X in the chest menu")
+	check(js[577].begins_with("function moveChestStack(id,toChest){const source=toChest?state.inventory:chestOpen.items;let amount=Math.min(STACK_SIZE,source[id]||0);if(!toChest)while(amount>0&&!addItem({...state,inventory:{...state.inventory}},id,amount))amount--;")
+		and js[577].ends_with("else notify(tr('Seljakott on t\u00e4is. Tee ruumi v\u00f5i kasuta hoiukasti.'));}"), "game.js:578: moveChestStack")
+	check(js[578] == "function transferFocusedStack(){const key=menuCache[menuIndex]?.dataset.key;if(!key)return;const[direction,id]=key.split(':');moveChestStack(id,direction==='in');}", "game.js:579: X splits the key")
+	check(js[596].contains("A liigutab \u00fche eseme. X liigutab kuni 20 eset."), "game.js:597: the menu's note names A and X")
+	check(js[597].contains("if(!n)continue;") and js[597].contains("stack.textContent=tr`Liiguta pakk (${Math.min(STACK_SIZE,n)})`;"), "game.js:598: rows above 0 only; the label is min(20, n)")
+	check(js[627] == " else if(t.kind==='chest'){chestOpen=t.ref;chestOpen.items??={};openModal('chest');}", "game.js:628: A on a chest")
+	check(js[807].begins_with("function sleepUntilMorning(){state.worldAge+=360-state.time;state.day++;state.time=0;") and js[807].contains("regrowResources(state,resources);"), "game.js:808: the sleep")
+	check(js[881].contains("const dt=last?Math.min((time-last)/1000,.05):0;") and js[881].contains("if(!paused&&started&&assetsReady){update(dt,pad);draw();}"), "game.js:882: update runs only when not paused")
+	check(js[62].contains("openModal('bag');const use=$('bagUse');if(use&&!use.disabled)focusMenu(menuCache.indexOf(use));"), "game.js:63: Use keeps the focus while it is there")
+	var hint: String = table5().translate("Vasak kang / ristnupud: vali \u00b7 A: kinnita \u00b7 B: tagasi")
+	check(js[337].contains("tr('Vasak kang / ristnupud: vali \u00b7 A: kinnita \u00b7 B: tagasi')"), "game.js:338: the hint for the other menus")
+	# Finding: a stack move into a full bag moves what fits the open stack.
+	var fit: Dictionary = route9_step("chest_full_en", "X on out:cloth: as much as fits").game
+	check(int(fit.inventory.cloth) == 20 and int(fit.chest.cloth) == 25 and int(fit.used_slots) == 20 and int(fit.toast.writes) == 1, "a full bag with 15 cloth: X moves 5 with no toast")
+	# Finding: the stack label does not look at the bag.
+	var none: Dictionary = route9_step("chest_full_en", "X on out:cloth: nothing fits").game
+	check(none.stacks.has(["out:cloth:stack", "Move stack (20)"]) and int(none.used_slots) == 20 and Play.stack_amount(full_bag9(none.inventory), none.chest, "cloth", false, 20) == 0,
+		"with 20 of 20 slots the button says Move stack (20) and moves 0")
+	# Finding: the hint line does not name X.
+	var chest_hints: Array = []
+	for id in ["chest_en", "chest_full_en"]:
+		for s in route9_run(id).steps:
+			if s.game.menu == "chest":
+				chest_hints.append(s.game.hint)
+	check(chest_hints.size() == 28 and chest_hints.all(func(h): return h == hint and not h.contains("X")), "28 chest menu reads (%d): the hint is %s, with no X" % [chest_hints.size(), hint])
+	# Finding: an emptied row sends the focus to the first button.
+	for p in [["chest_en", "X on in:wood: the rest", "in:stone"], ["chest_en", "A on in:stone:stack: a stack", "out:cloth"], ["chest_en", "A on out:cloth:stack: the rest", "in:cloth"]]:
+		var s := route9_step(p[0], p[1])
+		check(s.game.focus_key == p[2] and s.menu_ids[0] == p[2], "%s: the focus goes to the first button, %s" % [p[1], p[2]])
+	# Finding: an emptied chest item stays at 0.
+	var last := route9_step("chest_en", "A on out:cloth:stack: the rest")
+	check(last.game.chest.has("cloth") and int(last.game.chest.cloth) == 0 and not last.menu_ids.has("out:cloth"), "the chest keeps cloth at 0 and shows no row for it")
+	# Finding: the toast's 4 seconds do not run in the menu.
+	var full: Array = route9_run("chest_full_en").steps
+	var after_fail: Array = full.slice(full.map(func(s): return s.label).find("X on out:cloth: nothing fits"))
+	check(after_fail.filter(func(s): return s.game.menu == "chest").all(func(s): return float(s.game.toast.time) == 4.0) and float(after_fail[-1].game.toast.time) < 4.0,
+		"the bag-full toast stays at 4 seconds while the menu is open")
 	return true
