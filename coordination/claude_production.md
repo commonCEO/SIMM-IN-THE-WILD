@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 04:40 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 05:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fifth slice
+   (localization and accessibility), taken at 05:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. No row covers `tr` itself, the whole phrase table, or the page's accessibility attributes (`lang`, the
+   `aria-*` attributes, the status regions, the focus outline and the one reduced-motion rule).
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fourth slice (the input
    left after G7-24: the pointer, key up, blur and a hidden page, the camera turn), taken at 04:06 UTC on 20 Dec by
    the scheduled run, delivered about 04:40 UTC on 20 Dec, REVIEW. The pointer point with the camera and the height,
@@ -1186,6 +1190,36 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, fifth slice (localization and accessibility; `AFTER_ART.md` item 7; taken at 05:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fourth slice is in REVIEW, and its entry
+  names this as the next step: "a fifth GAME-007 slice for the two parts of item 7 with no slice yet: localization
+  (the whole `src/i18n.js` table in both languages and the texts written outside it) and what 0.6 has for
+  accessibility". The Fable art tickets are held or gated as before.
+- The gap: each slice so far tests its own texts in both languages (G7-12, G7-26, G7-39 and the other packages' text
+  rows), and G7-17 covers the stored language and `changeLanguage`. No row covers `tr` itself (`src/i18n.js:530-537`):
+  Estonian is the source, and English is made by replacing each phrase of the table, the longest first, only where no
+  letter touches it, outside HTML tags, with a cache of up to 1,500 texts. No row covers `localizedData` (`:538`),
+  which translates data strings on each read, or the whole table (584 phrases, counted in Node) and which texts 0.6
+  passes to `tr` that the table does not cover in full. No row covers accessibility: the page's `lang`, which starts
+  as "et" in `index.html` and is set by `changeLanguage` (`game.js:22`); the `aria-label` and `title` texts translated
+  with the page (`:19`, `:22`); `aria-pressed` on the tool slots, the language buttons, the sound button and the
+  recipe filters (`:210`, `:22`, `:289`, `:275`); `role="tab"`, `aria-selected` and the tab order on the menu tabs
+  (`:59`); `aria-disabled` on recipes that cannot be made (`:278`); the hearts' label (`:486`); the status regions
+  (`index.html`, `:65`, `:259`); `aria-hidden` on the item icons and portraits (`:231`, `:605`, `:682`); the focus
+  outline (`style.css:2`, `:7`); and the one reduced-motion rule (`style.css:16`), which stops only the title art's
+  animation.
+- Scope: `tr` and `localizedData` as rules, run on 0.6's own table in Node and replayed through a module; every text
+  in `src/game.js` and `src/index.html` that goes through `tr`, listed with its English result and whether Estonian
+  words are left; the accessibility attributes above, read from the page in browser 0.6 in both languages on the
+  title, in play, in the pause menu, the bag, a bench and the skill tree, with reduced motion on and off; a route by
+  pad and keyboard that reads them; COVERAGE rows and a player path.
+- Split rule: what each text says stays with the package that shows it; this slice tests how `tr` makes the English,
+  which texts come out with Estonian left in, and the attributes. No screen reader is run; the attributes are read
+  from the page.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `2508af1` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, fourth slice (the input left after G7-24: the pointer, key up, blur and a hidden page, the camera turn; `AFTER_ART.md` item 7; taken at 04:06 UTC on 20 Dec by the scheduled run; scope corrected at about 04:30 UTC; delivered about 04:40 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 third slice is in REVIEW, and its entry
