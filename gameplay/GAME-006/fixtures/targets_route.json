@@ -1,0 +1,1649 @@
+{
+ "about": "GAME-006 sixth slice: the cave chests, the home door and the furniture of the home in browser 0.6, played by synthetic pad.",
+ "prepared_state": "Part A is a new game. Part B starts from the part A save with tools [\"hand\",\"axe\",\"pickaxe\",\"torch\"], player at (2080, 1000), caveDiscovered true, home {\"level\":1,\"x\":24,\"y\":33,\"order\":null}.",
+ "points": [
+  {
+   "label": "B start",
+   "x": 2080,
+   "y": 1000,
+   "h": 1,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": null,
+   "prompt": "A / E \u00b7 Korja v\u00e4ike kivi",
+   "lock": {
+    "kind": "resource",
+    "x": 2064,
+    "y": 1040
+   },
+   "chests": null,
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 106208,
+     "type": "pebble",
+     "x": 2064,
+     "y": 1040,
+     "hp": 1,
+     "alive": true,
+     "removed": false,
+     "inCave": false,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Tere tagasi, Simm!"
+  },
+  {
+   "label": "B1 walked to the hidden cave mouth",
+   "x": 2080,
+   "y": 966.3999999999992,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "lock": {
+    "kind": "cave",
+    "x": 2080,
+    "y": 928
+   },
+   "chests": null,
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Tere tagasi, Simm!"
+  },
+  {
+   "label": "B1 A at the cave mouth",
+   "x": 1024,
+   "y": 880,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "lock": null,
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Uuri koopasaale. V\u00e4ljap\u00e4\u00e4s on valguskaare juures.",
+   "before": {
+    "x": 2080,
+    "y": 966.3999999999992,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": null,
+    "prompt": "A / E \u00b7 Sisene salakoopasse",
+    "lock": {
+     "kind": "cave",
+     "x": 2080,
+     "y": 928
+    },
+    "chests": null,
+    "room_items": null,
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 5,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": "Tere tagasi, Simm!"
+   }
+  },
+  {
+   "label": "B2 walked to the first chest of the forest cave",
+   "x": 746.7436153103903,
+   "y": 1590.0775943652727,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 Ava hoiukast",
+   "lock": {
+    "kind": "chest",
+    "x": 752,
+    "y": 1616
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 701,
+     "type": "copperOre",
+     "x": 768,
+     "y": 1536,
+     "hp": 3,
+     "alive": true,
+     "removed": false,
+     "inCave": true,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B2 in front of the chest",
+   "x": 746.7436153103903,
+   "y": 1590.0775943652727,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 Ava hoiukast",
+   "lock": {
+    "kind": "chest",
+    "x": 752,
+    "y": 1616
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 701,
+     "type": "copperOre",
+     "x": 768,
+     "y": 1536,
+     "hp": 3,
+     "alive": true,
+     "removed": false,
+     "inCave": true,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B2 A: the chest menu",
+   "x": 746.7436153103903,
+   "y": 1590.0775943652727,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 Ava hoiukast",
+   "lock": {
+    "kind": "chest",
+    "x": 752,
+    "y": 1616
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 701,
+     "type": "copperOre",
+     "x": 768,
+     "y": 1536,
+     "hp": 3,
+     "alive": true,
+     "removed": false,
+     "inCave": true,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": "chest",
+   "menu_text": "IGA ASI OMA KOHALE Hoiukast \u2715 A liigutab \u00fche eseme. X liigutab kuni 20 eset. Seljakotist \u2192 kasti v\u00f5i kastist \u2192 seljakotti. Sama ruumi ja korruse l\u00e4hedasi kaste kasutatakse meisterdamisel automaatselt. SELJAKOTT \u2192 KAST KAST \u2192 SELJAKOTT Joogivesi \u00b7 3 \u2190 Liiguta pakk (3) Kangas \u00b7 2 \u2190 Liiguta pakk (2) Vasak kang / ristnupud: vali \u00b7 A: kinnita \u00b7 B: tagasi",
+   "toast": null,
+   "before": {
+    "x": 746.7436153103903,
+    "y": 1590.0775943652727,
+    "h": 0,
+    "in_cave": true,
+    "cave_kind": "forest",
+    "interior": null,
+    "prompt": "A / E \u00b7 Ava hoiukast",
+    "lock": {
+     "kind": "chest",
+     "x": 752,
+     "y": 1616
+    },
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": null,
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 5,
+    "crystal_found": false,
+    "resources_near": [
+     {
+      "id": 701,
+      "type": "copperOre",
+      "x": 768,
+      "y": 1536,
+      "hp": 3,
+      "alive": true,
+      "removed": false,
+      "inCave": true,
+      "caveKind": null
+     }
+    ],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": null
+   }
+  },
+  {
+   "label": "B2 B closes the menu",
+   "x": 746.7436153103903,
+   "y": 1590.0775943652727,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 Ava hoiukast",
+   "lock": {
+    "kind": "chest",
+    "x": 752,
+    "y": 1616
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 5,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 701,
+     "type": "copperOre",
+     "x": 768,
+     "y": 1536,
+     "hp": 3,
+     "alive": true,
+     "removed": false,
+     "inCave": true,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B3 walked to the exit",
+   "x": 1018.6930059446919,
+   "y": 918.5989242241674,
+   "h": 0,
+   "in_cave": true,
+   "cave_kind": "forest",
+   "interior": null,
+   "prompt": "A / E \u00b7 Mine metsa",
+   "lock": {
+    "kind": "exit",
+    "x": 1024,
+    "y": 928
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B3 A at the exit",
+   "x": 2080,
+   "y": 976,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": null,
+   "prompt": "A / E \u00b7 Sisene salakoopasse",
+   "lock": {
+    "kind": "cave",
+    "x": 2080,
+    "y": 928
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [
+    {
+     "id": 106208,
+     "type": "pebble",
+     "x": 2064,
+     "y": 1040,
+     "hp": 1,
+     "alive": true,
+     "removed": false,
+     "inCave": false,
+     "caveKind": null
+    }
+   ],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null,
+   "before": {
+    "x": 1018.6930059446919,
+    "y": 918.5989242241674,
+    "h": 0,
+    "in_cave": true,
+    "cave_kind": "forest",
+    "interior": null,
+    "prompt": "A / E \u00b7 Mine metsa",
+    "lock": {
+     "kind": "exit",
+     "x": 1024,
+     "y": 928
+    },
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": null,
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": null
+   }
+  },
+  {
+   "label": "B4 walked to the home door",
+   "x": 789.7155556258716,
+   "y": 1109.4214959723242,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": null,
+   "prompt": "A / E \u00b7 Sisene koju",
+   "lock": {
+    "kind": "prefab",
+    "x": 784,
+    "y": 1088
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B4 in front of the home door",
+   "x": 789.7155556258716,
+   "y": 1109.4214959723242,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": null,
+   "prompt": "A / E \u00b7 Sisene koju",
+   "lock": {
+    "kind": "prefab",
+    "x": 784,
+    "y": 1088
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": null,
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B4 A: into the home",
+   "x": 192,
+   "y": 240,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "prompt": "A / E \u00b7 Mine \u00f5ue",
+   "lock": {
+    "kind": "houseExit",
+    "x": 192,
+    "y": 256
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": [
+    {
+     "type": "bed",
+     "x": 3,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0
+    },
+    {
+     "type": "chest",
+     "x": 8,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0,
+     "items": {}
+    }
+   ],
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba.",
+   "before": {
+    "x": 789.7155556258716,
+    "y": 1109.4214959723242,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": null,
+    "prompt": "A / E \u00b7 Sisene koju",
+    "lock": {
+     "kind": "prefab",
+     "x": 784,
+     "y": 1088
+    },
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": null,
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": null
+   }
+  },
+  {
+   "label": "B5 walked below the bed",
+   "x": 116.40252000000022,
+   "y": 183.30189000000016,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "lock": null,
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": [
+    {
+     "type": "bed",
+     "x": 3,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0
+    },
+    {
+     "type": "chest",
+     "x": 8,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0,
+     "items": {}
+    }
+   ],
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba."
+  },
+  {
+   "label": "B5 stick north below the bed",
+   "hold": [
+    0,
+    -1
+   ],
+   "start": {
+    "x": 116.40252000000022,
+    "y": 183.30189000000016,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": {
+     "id": "prefab-home",
+     "level": 0
+    },
+    "prompt": "A / E \u00b7 H\u00fcppa",
+    "lock": null,
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0,
+      "items": {}
+     }
+    ],
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba."
+   },
+   "end": {
+    "x": 116.40252000000022,
+    "y": 132.5553900000006,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": {
+     "id": "prefab-home",
+     "level": 0
+    },
+    "prompt": "A / E \u00b7 Puhka voodis",
+    "lock": {
+     "kind": "bed",
+     "x": 112,
+     "y": 112
+    },
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0,
+      "items": {}
+     }
+    ],
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba."
+   },
+   "stopped": true,
+   "trail_every_50ms": [
+    [
+     116.4,
+     178.06
+    ],
+    [
+     116.4,
+     172.81
+    ],
+    [
+     116.4,
+     167.55
+    ],
+    [
+     116.4,
+     162.3
+    ],
+    [
+     116.4,
+     155.31
+    ],
+    [
+     116.4,
+     150.06
+    ],
+    [
+     116.4,
+     144.81
+    ],
+    [
+     116.4,
+     139.56
+    ],
+    [
+     116.4,
+     134.31
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ],
+    [
+     116.4,
+     132.56
+    ]
+   ],
+   "x": 116.40252000000022,
+   "y": 132.5553900000006,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "prompt": "A / E \u00b7 Puhka voodis",
+   "lock": {
+    "kind": "bed",
+    "x": 112,
+    "y": 112
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": [
+    {
+     "type": "bed",
+     "x": 3,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0
+    },
+    {
+     "type": "chest",
+     "x": 8,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0,
+     "items": {}
+    }
+   ],
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": "Sinu kodu. Puhka voodis v\u00f5i sisusta tuba."
+  },
+  {
+   "label": "B5 walked below the chest",
+   "x": 268.49935029321335,
+   "y": 178.45927798246674,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "lock": null,
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": [
+    {
+     "type": "bed",
+     "x": 3,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0
+    },
+    {
+     "type": "chest",
+     "x": 8,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0,
+     "items": {}
+    }
+   ],
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  },
+  {
+   "label": "B5 stick north below the chest",
+   "hold": [
+    0,
+    -1
+   ],
+   "start": {
+    "x": 268.49935029321335,
+    "y": 178.45927798246674,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": {
+     "id": "prefab-home",
+     "level": 0
+    },
+    "prompt": "A / E \u00b7 H\u00fcppa",
+    "lock": null,
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0,
+      "items": {}
+     }
+    ],
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": null
+   },
+   "end": {
+    "x": 268.49935029321335,
+    "y": 125.96977798246658,
+    "h": 0,
+    "in_cave": false,
+    "cave_kind": null,
+    "interior": {
+     "id": "prefab-home",
+     "level": 0
+    },
+    "prompt": "A / E \u00b7 Ava hoiukast",
+    "lock": {
+     "kind": "chest",
+     "x": 272,
+     "y": 112
+    },
+    "chests": {
+     "forest": [
+      {
+       "type": "chest",
+       "x": 23,
+       "y": 50,
+       "items": {
+        "water": 3,
+        "cloth": 2
+       }
+      },
+      {
+       "type": "chest",
+       "x": 61,
+       "y": 12,
+       "items": {
+        "ironOre": 4,
+        "crystal": 1
+       }
+      }
+     ]
+    },
+    "room_items": [
+     {
+      "type": "bed",
+      "x": 3,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0
+     },
+     {
+      "type": "chest",
+      "x": 8,
+      "y": 3,
+      "room": "prefab-home",
+      "level": 0,
+      "items": {}
+     }
+    ],
+    "home": {
+     "level": 1,
+     "x": 24,
+     "y": 33,
+     "order": null
+    },
+    "health": 2,
+    "crystal_found": false,
+    "resources_near": [],
+    "drops_near": [],
+    "menu": null,
+    "menu_text": null,
+    "toast": null
+   },
+   "stopped": true,
+   "trail_every_50ms": [
+    [
+     268.5,
+     173.22
+    ],
+    [
+     268.5,
+     167.96
+    ],
+    [
+     268.5,
+     162.72
+    ],
+    [
+     268.5,
+     157.47
+    ],
+    [
+     268.5,
+     152.21
+    ],
+    [
+     268.5,
+     145.22
+    ],
+    [
+     268.5,
+     139.97
+    ],
+    [
+     268.5,
+     134.72
+    ],
+    [
+     268.5,
+     129.47
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ],
+    [
+     268.5,
+     125.97
+    ]
+   ],
+   "x": 268.49935029321335,
+   "y": 125.96977798246658,
+   "h": 0,
+   "in_cave": false,
+   "cave_kind": null,
+   "interior": {
+    "id": "prefab-home",
+    "level": 0
+   },
+   "prompt": "A / E \u00b7 Ava hoiukast",
+   "lock": {
+    "kind": "chest",
+    "x": 272,
+    "y": 112
+   },
+   "chests": {
+    "forest": [
+     {
+      "type": "chest",
+      "x": 23,
+      "y": 50,
+      "items": {
+       "water": 3,
+       "cloth": 2
+      }
+     },
+     {
+      "type": "chest",
+      "x": 61,
+      "y": 12,
+      "items": {
+       "ironOre": 4,
+       "crystal": 1
+      }
+     }
+    ]
+   },
+   "room_items": [
+    {
+     "type": "bed",
+     "x": 3,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0
+    },
+    {
+     "type": "chest",
+     "x": 8,
+     "y": 3,
+     "room": "prefab-home",
+     "level": 0,
+     "items": {}
+    }
+   ],
+   "home": {
+    "level": 1,
+    "x": 24,
+    "y": 33,
+    "order": null
+   },
+   "health": 2,
+   "crystal_found": false,
+   "resources_near": [],
+   "drops_near": [],
+   "menu": null,
+   "menu_text": null,
+   "toast": null
+  }
+ ],
+ "source_sha256": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69"
+ },
+ "served_change": "one line appended to the served copy of src/game.js: ;window.__simm={get state(){return state},get resources(){return resources},get zombies(){return zombies},get animals(){return animals},get bats(){return bats},get tool(){return tools[tool].id},get menuKind(){return menuKind},get paused(){return paused},get started(){return started},get aim(){return {x:aim.x,y:aim.y}},get targetLock(){return targetLock?{kind:targetLock.kind,x:targetLock.x,y:targetLock.y}:null},nav:{blocked:(x,y,c)=>blocked(x,y,false,c),height:(x,y)=>heightAt(x,y)}};",
+ "input": "synthetic standard pad only; empty localStorage; Estonian",
+ "page_errors": [],
+ "steps": [
+  {
+   "label": "title screen, A: a new game at camp",
+   "at_s": 1,
+   "x": 992,
+   "y": 992,
+   "day": 1,
+   "time": 1,
+   "world_age": 1,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 0,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [
+    [
+     "wolf",
+     768,
+     704,
+     365
+    ],
+    [
+     "wolf",
+     1280,
+     1024,
+     290
+    ]
+   ],
+   "menu": null,
+   "focused": null,
+   "quest": "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka laagri laual.",
+   "toast": "Karjon teab, kus koobas peitub. A / E suhtleb v\u00f5i h\u00fcppab. View / I avab men\u00fc\u00fc.",
+   "prompt": "A / E \u00b7 H\u00fcppa",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Rohelaane mets",
+   "build_info": "",
+   "step": "A"
+  },
+  {
+   "label": "PREPARED: the part A save with tools [\"hand\",\"axe\",\"pickaxe\",\"torch\"], player at (2080, 1000), caveDiscovered true, home {\"level\":1,\"x\":24,\"y\":33,\"order\":null}; A continues",
+   "at_s": 1,
+   "x": 2080,
+   "y": 1000,
+   "day": 1,
+   "time": 1.9,
+   "world_age": 1.9,
+   "in_cave": false,
+   "interior": null,
+   "health": 5,
+   "hunger": 100,
+   "thirst": 100,
+   "xp": 0,
+   "level": 1,
+   "points": 0,
+   "skills": {},
+   "nights": 0,
+   "bag_slots": 20,
+   "used_slots": 0,
+   "tools": [
+    "hand",
+    "axe",
+    "pickaxe",
+    "torch"
+   ],
+   "tool": "hand",
+   "inventory": {},
+   "home": {
+    "level": 1,
+    "order": null
+   },
+   "zombies": [],
+   "bats_near": [],
+   "hostiles_near": [],
+   "menu": null,
+   "focused": null,
+   "quest": "LEINA \u00b7 Porgand: 0/3",
+   "toast": "Tere tagasi, Simm!",
+   "prompt": "A / E \u00b7 Korja v\u00e4ike kivi",
+   "bag": "0/20",
+   "hearts": "\u2665 \u2665 \u2665 \u2665 \u2665",
+   "area": "Lumem\u00e4ed",
+   "build_info": "",
+   "step": "B"
+  }
+ ]
+}

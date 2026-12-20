@@ -63,6 +63,13 @@ const TESTS := [
 	"test_steps_match_browser",
 	"test_jumps_match_browser",
 	"test_areas_route_by_pad",
+	"test_targets_golden_present",
+	"test_cave_chests_match_browser",
+	"test_targets_match_browser",
+	"test_garden_labels_match_browser",
+	"test_room_furniture_matches_browser",
+	"test_finished_house_placement_matches_browser",
+	"test_targets_route_by_pad",
 	"test_scene_pad_route",
 	"test_scene_keyboard_route",
 	"test_scene_presets_and_checkpoint",
@@ -81,6 +88,8 @@ var eroute: Dictionary
 var groute: Dictionary
 var areas: Dictionary
 var aroute: Dictionary
+var targets: Dictionary
+var troute: Dictionary
 
 
 func _initialize() -> void:
@@ -96,6 +105,8 @@ func _run() -> void:
 	groute = _load("res://fixtures/endgame_route.json")
 	areas = _load("res://fixtures/browser_areas.json")
 	aroute = _load("res://fixtures/areas_route.json")
+	targets = _load("res://fixtures/browser_targets.json")
+	troute = _load("res://fixtures/targets_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -2639,4 +2650,324 @@ func test_scene_event_presets() -> bool:
 		s.tick(1.0 / 60.0)
 	check(s.w.state.caveDiscovered and s.toast == Combat.MSG_CAVE_FOUND, "and the cave is found with the toast")
 	s.queue_free()
+	return true
+
+
+# ------------------------------------------------ sixth slice: A targets
+
+## A 0.6 terrain world with no resources, no NPC records changed and the
+## pickaxe in hand, as browser_targets.mjs sets up its runs.
+func target_world(x: float, y: float) -> Dictionary:
+	var w := real_world({"player": [x, y], "resources": []})
+	w.state.inCave = false
+	w.state.caveKind = null
+	w.state.interior = null
+	w.state.boatId = null
+	w.state.drops = []
+	w.state.erase("dungeonChests")
+	w.tool = Combat.TOOLS.find("pickaxe")
+	w.target_lock = null
+	w.log.clear()
+	return w
+
+
+## Ids name positions; JavaScript writes 772 where Godot writes 772.0.
+func target_view(t: Dictionary) -> Dictionary:
+	if t.is_empty():
+		return {}
+	var id: String = str(t.id).replace(".0:", ":")
+	if id.ends_with(".0"):
+		id = id.left(id.length() - 2)
+	return {"kind": t.kind, "id": id, "x": t.x, "y": t.y}
+
+
+## browser_targets.json was made from the same 0.6 files as the other goldens.
+func test_targets_golden_present() -> bool:
+	check(not targets.is_empty(), "browser_targets.json loads")
+	var src: Dictionary = targets.get("source", {})
+	check(src.get("game_js_sha256", "") == golden.source_sha256["src/game.js"], "same game.js as browser_region.json")
+	check(src.get("model_js_sha256", "") == golden.source_sha256["src/model.js"], "same model.js")
+	check(targets.chest_runs.size() == 11 and targets.target_runs.size() == 12 and targets.garden_labels.size() == 75
+		and targets.rooms.size() == 4 and targets.placements.size() == 6, "11 chest runs, 12 target runs, 75 labels, 4 rooms, 6 placement sets")
+	return true
+
+
+## browser_targets.json part 1: the cave chests are made on entering a cave,
+## one pair per cave kind, and kept when Simm leaves and comes back
+## (game.js:812, :389, :366).
+func test_cave_chests_match_browser() -> bool:
+	var runs: Array = targets.chest_runs
+	var w := target_world(992, 928)
+	var st: Dictionary = w.state
+	var n := [0]
+	var at := func(x: float, y: float) -> void:
+		st.player.x = x
+		st.player.y = y
+	var compare := func(label: String) -> void:
+		var r: Dictionary = runs[n[0]]
+		check(r.label == label, "run %d is %s" % [n[0], label])
+		check(bool(st.inCave) == bool(r.in_cave) and st.get("caveKind", null) == r.cave_kind, "%s: in the cave %s, kind %s" % [label, str(r.in_cave), str(r.cave_kind)])
+		check(near(st.player.x, r.player[0]) and near(st.player.y, r.player[1]), "%s: Simm at %s" % [label, str(r.player)])
+		check(same_value(st.get("dungeonChests", null), r.chests), "%s: the chests are %s" % [label, JSON.stringify(r.chests)])
+		var notes := []
+		for e in r.log:
+			if e[0] == "notify":
+				notes.append("notify:" + e[1])
+		var got := []
+		for e in w.log:
+			if e.begins_with("notify:"):
+				got.append(e)
+		check(got == notes, "%s: toasts %s" % [label, str(notes)])
+		w.log.clear()
+		n[0] += 1
+	compare.call("fresh save, outside")
+	at.call(Region.CAVE.x, Region.CAVE.y + 30)
+	Region.interact(w)
+	compare.call("A at the hidden cave")
+	at.call(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y)
+	Region.interact(w)
+	compare.call("A at the exit")
+	at.call(Region.VOLCANO.x, Region.VOLCANO.y + 30)
+	Region.interact(w)
+	compare.call("A at the volcano")
+	at.call(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y)
+	Region.interact(w)
+	compare.call("A at the exit of the volcano")
+	st.dungeonChests.forest[0].items = {"cloth": 2}
+	st.dungeonChests.forest[1].items.ironOre = 1
+	compare.call("the forest chests emptied in part (the chest menu, GAME-005C, stands in)")
+	at.call(Region.CAVE.x, Region.CAVE.y + 30)
+	Region.interact(w)
+	compare.call("A at the hidden cave again")
+	at.call(752, 1616 - 30)
+	var t := Region.get_target(w)
+	check(t.get("ref", null) != null and is_same(t.ref, st.dungeonChests.forest[0]), "A beside the first chest points at the saved chest record itself")
+	w.log.clear()
+	Region.interact(w)
+	check(w.log == ["other_module:chest"], "and the press goes to the chest menu (GAME-005C): %s" % str(w.log))
+	w.log.clear()
+	compare.call("A beside the first forest chest")
+	at.call(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y)
+	Region.interact(w)
+	compare.call("A at the exit")
+	st.tools = ["hand", "axe", "pickaxe"]
+	at.call(Region.CAVE.x, Region.CAVE.y + 30)
+	Region.interact(w)
+	compare.call("A at the hidden cave without the torch")
+	# An older save: in a cave with no cave kind, the forest pair is made.
+	var o := target_world(752, 1616 - 30)
+	o.state.inCave = true
+	var r: Dictionary = runs[10]
+	var ot := Region.get_target(o)
+	check(same_value(target_view(ot), {"kind": r.target.kind, "id": r.target.id, "x": r.target.x, "y": r.target.y}), "no cave kind: %s" % str(target_view(ot)))
+	check(same_value(o.state.dungeonChests, r.chests), "and only the forest pair is made")
+	return true
+
+
+## browser_targets.json part 2: twelve runs, 56 steps. Each step is the
+## target, its distance, both prompts and the lock after the call, from the
+## same position, aim and state as in 0.6; a press on a chest, a bed or the
+## home door goes to the module that owns that menu.
+func test_targets_match_browser() -> bool:
+	var runs: Array = targets.target_runs
+	var steps := 0
+	for run in runs:
+		var su: Dictionary = run.setup
+		var w := real_world({"player": [992, 928], "resources": su.resources})
+		w.state.inCave = bool(su.in_cave)
+		w.state.caveKind = su.cave_kind
+		w.state.crystalFound = bool(su.crystal_found)
+		w.state.interior = null
+		w.state.boatId = null
+		w.state.erase("dungeonChests")
+		w.state.home = su.home.duplicate(true)
+		w.state.worldAge = float(su.world_age)
+		w.state.drops = su.drops.duplicate(true)
+		w.state.buildings = su.buildings.duplicate(true)
+		w.state.meteorArrived = false
+		w.tool = Combat.TOOLS.find("pickaxe")
+		w.aim = {"x": 1.0, "y": 0.0}
+		w.target_lock = null
+		for sp in run.steps:
+			steps += 1
+			if sp.has("aim"):
+				w.aim = {"x": float(sp.aim[0]), "y": float(sp.aim[1])}
+			if sp.has("set"):
+				for k in sp.set:
+					w.state[k] = sp.set[k]
+			w.state.player.x = float(sp.at[0])
+			w.state.player.y = float(sp.at[1])
+			var where := "%s, at %s" % [run.label, str(sp.at)]
+			check(w.terrain.height_at(sp.at[0], sp.at[1]) == int(sp.h), "%s: height %d" % [where, int(sp.h)])
+			var t := Region.get_target(w)
+			var e = sp.target
+			if e == null:
+				check(t.is_empty(), "%s: no target (got %s)" % [where, str(target_view(t))])
+			else:
+				check(same_value(target_view(t), {"kind": e.kind, "id": e.id, "x": e.x, "y": e.y}), "%s: %s %s (got %s)" % [where, e.kind, e.id, str(target_view(t))])
+				check(near(t.get("d", -1.0), e.d, 1e-9), "%s: distance %s" % [where, str(e.d)])
+				check(t.get("label", "") == e.label_et and t.get("label_en", "") == e.label_en, "%s: prompt %s / %s (got %s)" % [where, e.label_et, e.label_en, t.get("label", "")])
+			var lk = sp.lock
+			var got_lock = w.target_lock
+			check((lk == null and got_lock == null) or (lk != null and got_lock != null and same_value(target_view(got_lock), lk)), "%s: lock %s" % [where, str(lk)])
+			if sp.has("press"):
+				w.log.clear()
+				Region.interact(w)
+				var kind: String = e.kind
+				check(w.log == ["other_module:" + kind], "%s: A goes to the %s menu's module (%s)" % [where, kind, str(w.log)])
+	check(steps == 56, "56 steps replayed")
+	return true
+
+
+## browser_targets.json part 3: gardenDescription for five crops at fifteen
+## ages each, in Estonian and English (game.js:580).
+func test_garden_labels_match_browser() -> bool:
+	var st := {"worldAge": 0.0}
+	var bad := 0
+	var first := ""
+	for r in targets.garden_labels:
+		st.worldAge = float(r.world_age)
+		var bed := {"type": "garden", "x": 0, "y": 0, "crop": r.crop, "planted": float(r.planted)}
+		var et := Region.garden_description(st, bed, "et")
+		var en := Region.garden_description(st, bed, "en")
+		if et != r.et or en != r.en or not near(Region.crop_progress(st, bed), r.progress, 1e-12):
+			bad += 1
+			if first == "":
+				first = "%s at %s: %s / %s against %s / %s" % [r.crop, str(r.world_age), et, en, r.et, r.en]
+	check(bad == 0, "75 bed labels as 0.6 (first difference: %s)" % first)
+	return true
+
+
+## browser_targets.json part 4: blocked() in a room, every 4 px: the room's
+## edge and the bed, chest, table and walls of that room and floor; an open
+## door, stairs, a lamp and a fire do not block, and furniture of another
+## floor or another house does not count (game.js:458, model.js:127-128, :200-209).
+func test_room_furniture_matches_browser() -> bool:
+	for room in targets.rooms:
+		var w := target_world(192, 160)
+		w.state.interior = room.interior.duplicate(true)
+		w.state.roomItems = room.items.duplicate(true)
+		var bad := 0
+		var blocked := 0
+		var first := ""
+		for j in room.rows.size():
+			var row: String = room.rows[j]
+			for k in row.length():
+				var x: float = room.x0 + k * room.step
+				var y: float = room.y0 + j * room.step
+				var got: bool = w.terrain.blocked(w, x, y, false, false)
+				if got:
+					blocked += 1
+				if got != (row[k] == "1"):
+					bad += 1
+					if first == "":
+						first = "(%d, %d)" % [x, y]
+		check(bad == 0, "%s: %d points, %d blocked, as 0.6 (first difference at %s)" % [room.label, room.rows.size() * room.cols, blocked, first])
+	return true
+
+
+## browser_targets.json part 5: the boat and the star beacon on and around a
+## finished 5 by 4 house, a house with one roof missing and one with no door,
+## and with an empty bag (game.js:428-449, :440).
+func test_finished_house_placement_matches_browser() -> bool:
+	for p in targets.placements:
+		var w := target_world(float(p.player[0]), float(p.player[1]))
+		w.state.buildings = p.buildings.duplicate(true)
+		for k in p.inventory:
+			w.state.inventory[k] = int(p.inventory[k])
+		var ids := []
+		for h in Region.find_houses(w.state.buildings):
+			ids.append(h.id)
+		check(ids == p.houses, "%s: houses %s" % [p.label, str(p.houses)])
+		var recipe: Dictionary = Region.BOAT_RECIPE if p.build == "boat" else Region.BEACON_RECIPE
+		for a in p.answers:
+			var r := Region.build_placement(w, recipe, int(a.gx), int(a.gy))
+			check(r.valid == a.valid and r.reason == a.reason_et, "%s, tile (%d, %d): %s (got %s)" % [p.label, a.gx, a.gy, a.reason_et if a.reason_et != "" else "valid", r.reason if r.reason != "" else "valid"])
+	return true
+
+
+## A world at one recorded point of targets_route.json: Simm's position, the
+## scene, the home, the cave chests and the resources and drops 0.6 had within
+## 70 px. Creatures are not placed.
+func route_world(pt: Dictionary) -> Dictionary:
+	var w := target_world(float(pt.x), float(pt.y))
+	var st: Dictionary = w.state
+	st.inCave = bool(pt.in_cave)
+	st.caveKind = pt.cave_kind
+	st.crystalFound = bool(pt.crystal_found)
+	st.home = pt.home.duplicate(true)
+	if pt.chests != null:
+		st.dungeonChests = pt.chests.duplicate(true)
+	if pt.interior != null:
+		st.interior = {"id": pt.interior.id, "level": int(pt.interior.level), "outside": {"x": 784.0, "y": 1130.0}}
+		st.roomItems = pt.room_items.duplicate(true)
+	st.meteorArrived = false
+	w.resources = []
+	for r in pt.resources_near:
+		w.resources.append({"id": r.id, "type": r.type, "x": float(r.x), "y": float(r.y), "hp": r.hp, "alive": r.alive,
+			"removed": r.removed, "inCave": r.inCave, "caveKind": r.caveKind})
+	st.drops = pt.drops_near.duplicate(true)
+	w.tool = Combat.TOOLS.find("hand")
+	w.input_mode = "pad"
+	return w
+
+
+## targets_route.json: a new game, then a PREPARED save (pickaxe and torch,
+## the home bought at level 1) played by synthetic pad in browser 0.6: into
+## the forest cave, A at its first chest, out again, A at the home door, and
+## inside the stick held north below the bed and below the chest. Each outdoor
+## and cave point: the same HUD line and lock from the same position. Each A:
+## the same result from the state before it. Each held stick: Simm stops
+## within 2.5 px of where 0.6 stopped.
+func test_targets_route_by_pad() -> bool:
+	check(not troute.is_empty() and troute.page_errors.is_empty(), "the route file loads, no page errors")
+	var prompts := 0
+	var presses := 0
+	var holds := 0
+	for pt in troute.points:
+		var label: String = pt.label
+		if pt.has("hold"):
+			holds += 1
+			var w := route_world(pt.start)
+			var p: Dictionary = w.state.player
+			var axes := [float(pt.hold[0]), float(pt.hold[1]), 0.0, 0.0]
+			var still := 0
+			var last := Vector2(p.x, p.y)
+			for i in 600:
+				step(w, 1, pad([], axes))
+				still = still + 1 if Vector2(p.x, p.y).distance_to(last) < 0.01 else 0
+				last = Vector2(p.x, p.y)
+				if still >= 18:
+					break
+			check(still >= 18 and absf(p.x - float(pt.end.x)) <= 2.5 and absf(p.y - float(pt.end.y)) <= 2.5,
+				"%s: stops at (%.2f, %.2f), 0.6 at (%.2f, %.2f)" % [label, p.x, p.y, float(pt.end.x), float(pt.end.y)])
+			var room := RealTerrain.scene_items(w.state)
+			check(RealTerrain.solid_building(room, p.x, p.y - 2.0) and not w.terrain.blocked(w, p.x, p.y, false, false),
+				"%s: the furniture is what stops Simm" % label)
+			continue
+		if pt.has("before"):
+			presses += 1
+			var w := route_world(pt.before)
+			Region.interact(w)
+			var st: Dictionary = w.state
+			check(bool(st.inCave) == bool(pt.in_cave) and st.get("caveKind", null) == pt.cave_kind, "%s: in the cave %s, kind %s" % [label, str(pt.in_cave), str(pt.cave_kind)])
+			if pt.interior == null:
+				check(near(st.player.x, pt.x) and near(st.player.y, pt.y), "%s: Simm at (%.1f, %.1f)" % [label, float(pt.x), float(pt.y)])
+				check(same_value(st.get("dungeonChests", null), pt.chests), "%s: the cave chests %s" % [label, JSON.stringify(pt.chests)])
+			if pt.menu == "chest":
+				check(w.log.has("other_module:chest"), "%s: the press goes to the chest menu's module (GAME-005C)" % label)
+			if pt.interior != null:
+				check(w.log.has("other_module:prefab"), "%s: the press goes to the home's module (GAME-005C)" % label)
+			continue
+		if pt.interior != null or pt.prompt == null:
+			continue
+		prompts += 1
+		var w := route_world(pt)
+		var got := " ".join(Region.hud_prompt(w).split(" ", false))
+		var want := " ".join(str(pt.prompt).split(" ", false))
+		var lk = w.target_lock
+		var lock_ok: bool = (pt.lock == null and lk == null) or (pt.lock != null and lk != null and lk.kind == pt.lock.kind
+			and near(lk.x, pt.lock.x) and near(lk.y, pt.lock.y))
+		check(got == want and lock_ok, "%s: \"%s\", lock %s (got \"%s\", %s)" % [label, want, str(pt.lock), got, str(lk)])
+	check(prompts == 8 and presses == 4 and holds == 2, "8 prompts, 4 presses and 2 held sticks replayed (%d, %d, %d)" % [prompts, presses, holds])
 	return true

@@ -5,8 +5,8 @@
 ## points recorded in Node from model.js itself (browser_travel.json).
 ##
 ## Same interface as fixtures/arena.gd, so combat_rules.gd and region_rules.gd
-## run on either. Not modelled: furniture inside a room (worldItems), so a room
-## is only its four walls. Shelter is a flag the caller sets, as on the arena.
+## run on either. In a room the furniture of that room and floor is solid too
+## (sixth slice). Shelter is a flag the caller sets, as on the arena.
 extends RefCounted
 
 const TILE := 32
@@ -175,11 +175,34 @@ func solid_building_at(w: Dictionary, x: float, y: float) -> bool:
 	return solid_building(w.state.get("buildings", []), x, y)
 
 
-## game.js:457-463. In a room only the walls of the room count (see above).
+## model.js:127-128 sameScene and sceneBuildings: in a room, the items of that
+## room and floor; outside, the buildings.
+static func scene_items(st: Dictionary) -> Array:
+	var inter = st.get("interior", null)
+	if inter == null:
+		return st.get("buildings", [])
+	var out := []
+	for b in st.get("roomItems", []):
+		if _or_null(b.get("room", null)) == _or_null(inter.get("id", null)) and _or_zero(b.get("level", 0)) == _or_zero(inter.get("level", 0)):
+			out.append(b)
+	return out
+
+
+## JavaScript's `v||null` and `v||0` for the values a save holds.
+static func _or_null(v):
+	return null if v == null or str(v) == "" else v
+
+
+static func _or_zero(v) -> float:
+	return 0.0 if v == null else float(v)
+
+
+## game.js:457-463. In a room: the room's edge and its solid furniture
+## (solidBuildingAt over worldItems, sixth slice).
 func blocked(w: Dictionary, x: float, y: float, enemy: bool, in_cave: bool) -> bool:
 	var st: Dictionary = w.state
 	if st.get("interior", null) != null:
-		return x < 2 * 32 or x > 10 * 32 or y < 2 * 32 or y > 8 * 32
+		return x < 2 * 32 or x > 10 * 32 or y < 2 * 32 or y > 8 * 32 or solid_building(scene_items(st), x, y)
 	if in_cave:
 		return dungeon_blocked(x, y)
 	if x < 60 or y < 70 or x > WORLD_W * TILE - 38 or y > WORLD_H * TILE - 60:

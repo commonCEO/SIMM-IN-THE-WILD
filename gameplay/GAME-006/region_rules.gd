@@ -148,6 +148,32 @@ const MSG_BUILD_TREE := "Eemalda esmalt puu, k\u00e4nd v\u00f5i kivi."          
 const MSG_BUILD_TAKEN := "See ruut on juba h\u00f5ivatud."                                  # game.js:445
 const MSG_BUILD_MISSING := "Puudu: "                                                        # game.js:448
 const MSG_PLACED := " paigaldatud. Vali j\u00e4rgmine ruut."                               # game.js:454
+const MSG_BUILD_HOUSE := "Valmis maja on ees."                                              # game.js:440
+
+## The remaining A targets (sixth slice).
+## game.js:812 ensureDungeonChests: the two chests of each cave kind. Any kind
+## but "volcano" gets the forest pair; a cave with no kind counts as "forest".
+const DUNGEON_CHESTS := {
+	"volcano": [{"type": "chest", "x": 23, "y": 50, "items": {"gold": 2, "ironOre": 4}},
+		{"type": "chest", "x": 61, "y": 12, "items": {"star": 2, "crystal": 2}}],
+	"forest": [{"type": "chest", "x": 23, "y": 50, "items": {"water": 3, "cloth": 2}},
+		{"type": "chest", "x": 61, "y": 12, "items": {"ironOre": 4, "crystal": 1}}],
+}
+## model.js:143 crops, copied from GAME-005B/production_rules.gd (CROPS) with
+## the English names of src/i18n.js:286, :300, :301, :383 and :384 added.
+const CROPS := {
+	"carrot": {"name": "Porgand", "name_en": "Carrot", "duration": 180, "yield": 3},
+	"potato": {"name": "Kartul", "name_en": "Potato", "duration": 240, "yield": 4},
+	"berries": {"name": "Marjad", "name_en": "Berries", "duration": 210, "yield": 3},
+	"herbs": {"name": "Ravimtaimed", "name_en": "Medicinal herbs", "duration": 180, "yield": 3},
+	"magicFlower": {"name": "V\u00f5lulilled", "name_en": "Magic flowers", "duration": 300, "yield": 2},
+}
+## game.js:580, with src/i18n.js:235-239 for English.
+const TXT_STAGE := {
+	"et": ["Saagik\u00fcps", "Valmimas", "Kasvab", "V\u00f5rsed"],
+	"en": ["Ready to harvest", "Ripening", "Growing", "Sprouting"],
+}
+const TXT_TIME_LEFT := {"et": " \u00b7 Saagini ~%d min", "en": " \u00b7 Harvest in ~%d min"}
 
 ## Fishing (third slice).
 const SHORE_RADII := [20, 30, 40, 50, 60, 70]   # game.js:421: radius 20 to 75 in steps of 10
@@ -339,8 +365,10 @@ static func npc_dialog(st: Dictionary, n: Dictionary, names: Dictionary) -> Dict
 ## (w.target_lock, the browser's targetLock) changes on every call, as in 0.6
 ## where the prompt asks getTarget each frame. In the boat 0.6 returns before
 ## chooseTarget: the whale below 240 px, else going ashore, and land things are
-## never candidates. Not modelled here: a room (empty answer), the home door
-## (prefab), the cave chests and a garden's crop label; each has its own module.
+## never candidates. The sixth slice adds the cave chests (made here on first
+## use, as getTarget does through ensureDungeonChests), the home door (prefab)
+## and a planted bed's crop label. Not modelled here: targets inside a room
+## (empty answer; interiorTarget is GAME-005C's).
 static func get_target(w: Dictionary) -> Dictionary:
 	var st: Dictionary = w.state
 	if st.get("interior", null) != null:
@@ -353,6 +381,8 @@ static func get_target(w: Dictionary) -> Dictionary:
 	if t == null:
 		return {}
 	var out := {"kind": t.kind, "id": t.id, "x": t.x, "y": t.y, "label": t.label_et, "label_en": t.label_en}
+	if t.has("d"):
+		out.d = t.d
 	if refs.has(t.id):
 		out.ref = refs[t.id]
 	return out
@@ -385,6 +415,13 @@ static func target_snapshot(w: Dictionary, refs: Dictionary) -> Dictionary:
 			"in_cave": bool(res.get("inCave", false)), "cave_kind": str(res.get("caveKind", "forest"))})
 		refs[id] = res
 	if in_cave:
+		var kind := _cave_kind(st)
+		var chests := ensure_dungeon_chests(st)
+		for i in chests.size():
+			var c: Dictionary = chests[i]
+			var cid := "dchest:%s:%d" % [kind, i]
+			src.append({"kind": "chest", "id": cid, "x": (c.x + 0.5) * 32, "y": (c.y + 0.5) * 32, "in_cave": true, "cave_kind": kind})
+			refs[cid] = c
 		if not st.get("crystalFound", false):
 			src.append({"kind": "crystal", "id": "crystal", "x": DUNGEON_CRYSTAL.x, "y": DUNGEON_CRYSTAL.y, "in_cave": true})
 		src.append({"kind": "exit", "id": "exit", "x": DUNGEON_SPAWN.x, "y": DUNGEON_SPAWN.y, "in_cave": true})
@@ -395,12 +432,20 @@ static func target_snapshot(w: Dictionary, refs: Dictionary) -> Dictionary:
 		for b in st.get("buildings", []):
 			if ["chest", "garden", "boat", "door", "fire", "furnace"].has(b.type):
 				var id := str(b.get("id", "%s:%d:%d" % [b.type, int(b.x), int(b.y)]))
-				src.append({"kind": b.type, "id": id, "x": (b.x + 0.5) * 32, "y": (b.y + 0.5) * 32})
+				var s := {"kind": b.type, "id": id, "x": (b.x + 0.5) * 32, "y": (b.y + 0.5) * 32}
+				if b.type == "garden" and str(b.get("crop", "")) != "" and b.get("crop", null) != null:
+					s.crop_label_et = garden_description(st, b, "et")
+					s.crop_label_en = garden_description(st, b, "en")
+				src.append(s)
 				refs[id] = b
 		var rb = st.get("rainbow", null)
 		if rb != null:
 			src.append({"kind": "rainbow", "id": "rainbow:%d" % int(rb.day), "x": rb.x, "y": rb.y,
 				"claimed": rb.claimed, "until": rb.until})
+		var home = prefab_house(st)
+		if home != null:
+			src.append({"kind": "prefab", "id": "prefab", "x": (home.door.x + 0.5) * 32, "y": (home.door.y + 1) * 32})
+			refs["prefab"] = home
 		src.append({"kind": "volcano", "id": "volcano", "x": VOLCANO.x, "y": VOLCANO.y})
 		src.append({"kind": "campRest", "id": "campRest", "x": BASE.x - 55, "y": BASE.y + 6})
 		src.append({"kind": "bench", "id": "bench", "x": BASE.x + 35, "y": BASE.y})
@@ -643,6 +688,7 @@ static func enter_cave(w: Dictionary, kind: String) -> bool:
 	st.player.y = float(DUNGEON_SPAWN.y - 48)
 	w.charge = null
 	w.arrows.clear()
+	ensure_dungeon_chests(st)
 	Combat._notify(w, MSG_CAVE_ENTER)
 	Combat.save(w)
 	return true
@@ -659,6 +705,141 @@ static func exit_cave(w: Dictionary) -> void:
 	w.charge = null
 	w.arrows.clear()
 	Combat.save(w)
+
+
+# ------------------------------------------------- sixth slice: A targets
+
+## The cave kind 0.6 reads for the chests and the scene filter
+## (state.caveKind||'forest').
+static func _cave_kind(st: Dictionary) -> String:
+	var k = st.get("caveKind", null)
+	return str(k) if k != null and str(k) != "" else "forest"
+
+
+## game.js:812 ensureDungeonChests: the chest pair of this cave kind, made the
+## first time it is asked for and kept in st.dungeonChests (saved) after that.
+## 0.6 asks on entering a cave (:389), in getTarget (:366) and when drawing.
+static func ensure_dungeon_chests(st: Dictionary) -> Array:
+	if st.get("dungeonChests", null) == null:
+		st.dungeonChests = {}
+	var kind := _cave_kind(st)
+	if st.dungeonChests.get(kind, null) == null:
+		st.dungeonChests[kind] = (DUNGEON_CHESTS.volcano if kind == "volcano" else DUNGEON_CHESTS.forest).duplicate(true)
+	return st.dungeonChests[kind]
+
+
+## model.js:262 prefabHouse: the bought home as a house record, or null while
+## the home is at level 0. 0.6 builds a new record on every call.
+static func prefab_house(st: Dictionary):
+	if st.get("home", null) == null:
+		st.home = {"level": 0, "x": 24, "y": 33, "order": null}
+	var h: Dictionary = st.home
+	if int(h.get("level", 0)) == 0:
+		return null
+	return {"id": "prefab-home", "minX": h.x - 2, "maxX": h.x + 2, "minY": h.y - 3, "maxY": h.y,
+		"door": {"x": h.x, "y": h.y}, "tiles": [], "prefab": true, "level": h.level}
+
+
+## model.js:145 cropProgress, copied from GAME-005B/production_rules.gd.
+static func crop_progress(st: Dictionary, bed: Dictionary) -> float:
+	if bed.get("crop", null) == null:
+		return 0.0
+	return minf(1.0, maxf(0.0, (float(st.worldAge) - float(bed.planted)) / float(CROPS[bed.crop].duration)))
+
+
+## game.js:580 gardenDescription, copied from GAME-005B/production_rules.gd
+## with the English text added: the prompt over a planted bed.
+static func garden_description(st: Dictionary, bed: Dictionary, lang := "et") -> String:
+	var crop: Dictionary = CROPS[bed.crop]
+	var progress := crop_progress(st, bed)
+	var left := ceilf(maxf(0.0, float(crop.duration) - (float(st.worldAge) - float(bed.planted))))
+	var stages: Array = TXT_STAGE["en" if lang == "en" else "et"]
+	var stage: String = stages[0] if progress >= 1.0 else stages[1] if progress >= 0.66 else stages[2] if progress >= 0.33 else stages[3]
+	var text := "%s \u00b7 %s \u00b7 %d%%" % [crop.name_en if lang == "en" else crop.name, stage, int(floor(progress * 100.0))]
+	if left != 0.0:
+		text += TXT_TIME_LEFT["en" if lang == "en" else "et"] % int(ceil(left / 60.0))
+	return text
+
+
+static func _house_at(buildings: Array, x: int, y: int, types: Array):
+	for n in buildings:
+		if int(n.x) == x and int(n.y) == y and types.has(n.type):
+			return n
+	return null
+
+
+## model.js:160 findHouses, copied from GAME-005C/house_rules.gd (find_houses):
+## a full rectangle of floor tiles, walls, doors or windows round its edge, a
+## door, a roof on every tile and an inside.
+static func find_houses(buildings: Array) -> Array:
+	var tiles := {}
+	var floors := []
+	for b in buildings:
+		if b.type == "floor" or b.type == "stoneFloor":
+			floors.append(b)
+			tiles["%d,%d" % [int(b.x), int(b.y)]] = b
+	var seen := {}
+	var houses := []
+	for f in floors:
+		if seen.has("%d,%d" % [int(f.x), int(f.y)]):
+			continue
+		var group := []
+		var stack := [f]
+		while not stack.is_empty():
+			var b = stack.pop_back()
+			var k := "%d,%d" % [int(b.x), int(b.y)]
+			if seen.has(k):
+				continue
+			seen[k] = true
+			group.append(b)
+			for o in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+				var nk := "%d,%d" % [int(b.x) + o[0], int(b.y) + o[1]]
+				if tiles.has(nk) and not seen.has(nk):
+					stack.append(tiles[nk])
+		var xs := []
+		var ys := []
+		for b in group:
+			xs.append(int(b.x))
+			ys.append(int(b.y))
+		var min_x: int = xs.min()
+		var min_y: int = ys.min()
+		if group.size() != (int(xs.max()) - min_x + 1) * (int(ys.max()) - min_y + 1):
+			continue
+		var keys := {}
+		for b in group:
+			keys["%d,%d" % [int(b.x), int(b.y)]] = true
+		var boundary := []
+		for b in group:
+			for o in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+				if not keys.has("%d,%d" % [int(b.x) + o[0], int(b.y) + o[1]]):
+					boundary.append(b)
+					break
+		var door = null
+		for b in boundary:
+			door = _house_at(buildings, int(b.x), int(b.y), ["door"])
+			if door != null:
+				break
+		var walled := true
+		for b in boundary:
+			if _house_at(buildings, int(b.x), int(b.y), ["wall", "door", "window"]) == null:
+				walled = false
+		var roofed := true
+		for b in group:
+			if _house_at(buildings, int(b.x), int(b.y), ["roof"]) == null:
+				roofed = false
+		if group.size() > boundary.size() and door != null and walled and roofed:
+			houses.append({"id": "house:%d:%d" % [min_x, min_y], "tiles": group, "door": door, "minX": min_x, "minY": min_y,
+				"maxX": int(xs.max()), "maxY": int(ys.max())})
+	return houses
+
+
+## game.js:440: is (gx, gy) a tile of a finished house?
+static func _finished_house_tile(buildings: Array, gx: int, gy: int) -> bool:
+	for h in find_houses(buildings):
+		for t in h.tiles:
+			if int(t.x) == gx and int(t.y) == gy:
+				return true
+	return false
 
 
 ## game.js:217 costFor: 10% less per craft rank, at least 1 of each.
@@ -680,8 +861,8 @@ static func boat_placement(w: Dictionary, gx: int, gy: int) -> Dictionary:
 
 ## game.js:428-449 placement, the checks the boat and the star beacon meet
 ## outdoors, in 0.6 order. GAME-005C has placement for every build type; this is
-## its subset for the two this package places. Not checked here: the tiles of a
-## finished house (findHouses), which GAME-005C has.
+## its subset for the two this package places. The sixth slice adds the tiles of
+## a finished house (:440, findHouses).
 static func build_placement(w: Dictionary, recipe: Dictionary, gx: int, gy: int) -> Dictionary:
 	var st: Dictionary = w.state
 	var cx := (gx + 0.5) * 32
@@ -699,6 +880,8 @@ static func build_placement(w: Dictionary, recipe: Dictionary, gx: int, gy: int)
 		reason = MSG_BUILD_EDGE
 	elif gx >= home.x - 2 and gx <= home.x + 2 and gy >= home.y - 3 and gy <= home.y + 1:
 		reason = MSG_BUILD_PLOT
+	elif _finished_house_tile(st.get("buildings", []), gx, gy):
+		reason = MSG_BUILD_HOUSE
 	elif recipe.id == "boat" and not (w.terrain.water(cx, cy) and w.terrain.biome_at(cx, cy) == "sea"):
 		reason = MSG_BOAT_SEA
 	elif recipe.id != "boat" and w.terrain.water(cx, cy):

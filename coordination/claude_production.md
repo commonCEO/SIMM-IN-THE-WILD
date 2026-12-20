@@ -23,13 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 00:15 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 00:35 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 sixth slice (the remaining A
-   targets and solid objects), taken at 00:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
-   `878a7bf`. The fifth slice closed the height gaps; the README still lists parts of 0.6 that no other package owns:
-   the two cave chests of each cave, the home door and a garden bed's crop label as A targets, furniture in rooms as
-   solid objects, and a finished house's tiles in the placement test. This slice adds them, with a golden file from
-   the browser's own functions and a route played in browser 0.6 by synthetic pad to a cave chest and the home door.
+   targets and solid objects), taken at 00:06 UTC on 20 Dec by the scheduled run, delivered about 00:35 UTC on 20 Dec,
+   REVIEW. The two chests of each cave, the home door and a planted bed's crop label are now A targets, furniture in
+   rooms is solid, and a finished house's tiles refuse a building with "Valmis maja on ees.", as in 0.6. A golden file
+   from 0.6's own functions (11 chest runs, 56 target steps, 75 crop labels, 16,872 room points, 48 placement tiles)
+   and a route played in browser 0.6 by synthetic pad into the forest cave to its first chest and into the home are
+   replayed through the module. Findings 48 to 57; the main one: before this slice the module allowed the beacon on a
+   finished house, which 0.6 refuses.
 000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fifth slice (heights and the
    remaining areas), taken at 23:06 UTC on 19 Dec by the scheduled run, delivered about 23:40 UTC on 19 Dec, REVIEW.
    The module now walks the 0.6 map with GAME-004's step and jump rule and names the area under the minimap as 0.6
@@ -1149,26 +1151,71 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-006 / Fable / DOING, sixth slice (the remaining A targets and solid objects; `AFTER_ART.md` item 6; taken at 00:06 UTC on 20 Dec by the scheduled run)**
+**GAME-006 / Fable / REVIEW, sixth slice (the remaining A targets and solid objects; `AFTER_ART.md` item 6; taken at 00:06 UTC on 20 Dec by the scheduled run; delivered about 00:35 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and no review has come since the second slice. The fifth slice's entry names
   this as the next step: "with none, a sixth GAME-006 slice for those gaps". `AFTER_ART.md` (at `878a7bf`): "Stop at
   review when all documented gaps are accounted for."
 - The documented gap (README "Not in this package", second slice): "furniture in rooms (`worldItems`) in the terrain,
   the cave chests (`ensureDungeonChests`), ..., the house prefab's door and the garden's crop label as A targets,
-  finished-house tiles in the boat's placement test". `region_rules.gd` says the same above `get_target`: "Not
-  modelled here: a room (empty answer), the home door (prefab), the cave chests and a garden's crop label".
+  finished-house tiles in the boat's placement test".
 - Scope: the two chests of each cave kind with their contents (`game.js:812`), made on entering (`:389`), kept per
-  cave kind in the save, and A targets in the cave at 42 px (`:366`); the home door as an A target at 55 px (`:375`,
-  `prefabHouse`, `model.js:262`); a garden bed's crop label as its prompt (`:372`, `gardenDescription`, `:580`);
-  furniture in rooms as solid in the terrain (`blocked`, `:458`); a finished house's tiles refusing a building with
-  "Valmis maja on ees." (`:433`). A golden file from the browser's own functions; a route played in browser 0.6 by
-  synthetic pad into the forest cave to a chest and to the home door; the replay through the module; COVERAGE rows and
-  a player path.
-- Split rule: what A then opens stays with its owner: the chest menu and the house interior (GAME-005C), the garden
-  menu (GAME-005B). The house test and the garden label come from GAME-005C's `find_houses` and GAME-005B's
+  cave kind in the save, and A targets in the cave at 42 px (`:366`); the home door as an A target at 55 px (`:373`,
+  `prefabHouse`, `model.js:262`); a planted bed's crop label as its prompt (`:369`, `gardenDescription` at `:580`);
+  furniture in rooms as solid in the terrain (`blocked`, `:457-458`); a finished house's tiles refusing a building
+  with "Valmis maja on ees." (`:440`). A golden file from the browser's own functions; a route played in browser 0.6
+  by synthetic pad; the replay through the module; COVERAGE rows and a player path.
+- Line corrections: the DOING entry gave `:375` for the home door, `:372` for the chest and garden labels and `:433`
+  for the finished-house reason. The lines are `:373`, `:369` and `:440`, as used above.
+- Split rule: what A then opens stays with its owner: the chest menu and the home with GAME-005C, the garden menu with
+  GAME-005B. The house test and the garden label come from GAME-005C's `find_houses` and GAME-005B's
   `garden_description`, copied with their sources named. Targets inside a room stay with GAME-005C.
 - Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
-- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `d697b5b`.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `82ff489` and delete the files listed as
+  new below.
+- Delivered in `gameplay/GAME-006/`:
+  - `region_rules.gd`: new `ensure_dungeon_chests`, `prefab_house`, `crop_progress`, `garden_description`
+    (GAME-005B's, with English added), `find_houses` (GAME-005C's) and `_finished_house_tile`; `target_snapshot` adds
+    the cave chests, the home door and the crop label; `enter_cave` makes the chests; `build_placement` adds the
+    finished-house reason after the home plot. `fixtures/real_terrain.gd`: in a room `blocked` also asks the furniture
+    of that room and floor (`scene_items`).
+  - New `fixtures/browser_targets.mjs`, `fixtures/browser_targets.json`: `src/model.js` and `src/i18n.js` imported,
+    twelve pieces of `src/game.js` copied as exact text. 11 chest runs, 12 target runs with 56 steps, 75 crop labels
+    in Estonian and English, 4 rooms sampled every 4 px (16,872 points), 6 placement sets of 8 tiles. Two runs gave
+    identical files.
+  - New `fixtures/targets_route.cjs`, `fixtures/targets_route.json`: the route played in browser 0.6 in headless
+    Chromium 158 with a synthetic pad, 16 points, no page errors. Part A is a new game. Part B is the part A save
+    PREPARED with the pickaxe and the torch, the cave found and the home bought at level 1: into the forest cave, A at
+    the first chest (the chest menu with water 3 and cloth 2), out, A at the home door, and inside the stick held
+    north below the bed and below the chest.
+  - `tests/`: `test_targets_golden_present`, `test_cave_chests_match_browser`, `test_targets_match_browser`,
+    `test_garden_labels_match_browser`, `test_room_furniture_matches_browser`,
+    `test_finished_house_placement_matches_browser`, `test_targets_route_by_pad`. `README.md`: the sixth-slice section
+    with a trace table of 10 parts, where each part is answered and findings 48 to 57; the gap list without the five
+    gaps; possible changes, questions and rollback. `evidence/`: five 1280×720 frames of browser 0.6 from the route.
+- Found in 0.6 (findings 48 to 57): the cave chests never refill and a cave with no kind gets the forest pair; the
+  home door is no target before the home is bought, and the lock never holds it; with a chest in reach a cave ore
+  loses the pickaxe's 18 px bonus and has 8 px added; on the route the bats (GAME-004D) took Simm from 5 to 2 hearts;
+  before this slice the module allowed the beacon on a finished house, which 0.6 refuses on all its floor tiles; a
+  boat on a house gets the house reason before the water reason; furniture of another floor or house does not block;
+  the 0.66 stage border falls on a rounding edge, so a carrot at 118.8 s reads "Kasvab · 65%".
+- `gameplay/COVERAGE.md`: G6-103 to G6-109 tested rules, G6-110 findings, G6-111 possible changes, not built, G6-112
+  not modelled, and a player path from the hidden cave to its first chest and into the home. G6-37 now counts these
+  five gaps as covered; G6-60 points to G6-108. Still open in G6-37: the journal screen, the bucket and the two
+  bosses. The PC column is unknown: the GAME-006 PC trials do not report these parts.
+- Run: Linux container, Godot 4.7.2 headless, 63 tests, 2,933 checks, 0 failed (56 tests and 2,514 checks after the
+  fifth slice). 18 deliberately broken copies of the new code: all 18 failed at the first run, each with 1 to 75
+  failed checks. The earlier slices' broken copies were not run again. Node 22 for the golden file; headless Chromium
+  158 for the route and the frames. Not run on Windows, the PC, a physical controller or with family.
+- Limitations: creatures and hearts are not part of the replay. The demo makes the chests in its caves but does not
+  draw them, and no demo frame was taken of them. The prompts inside the home and what A opens stay with GAME-005C and
+  GAME-005B.
+- Questions for Codex: does the PC keep findings 48 to 57 as 0.6 has them, in particular the finished-house reason for
+  the beacon and the boat (54 and 55), the lock that never holds the home door (51) and the cave chests that never
+  refill (48)?
+- Next ID: the five gaps are closed. Still open in GAME-006: the journal screen (GAME-007), the bucket and the two
+  bosses (family answers needed), Nups following into the cave (GAME-004E) and the build cursor (GAME-005C). The next
+  run takes Codex's review of the second to sixth slices first; with none, GAME-007 by the `AFTER_ART.md` queue (item
+  7: title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures).
 
 **GAME-006 / Fable / REVIEW, fifth slice (heights and the remaining areas; `AFTER_ART.md` item 6; taken at 23:06 UTC on 19 Dec by the scheduled run; delivered about 23:40 UTC on 19 Dec)**
 - Basis: Codex's tip is still `878a7bf`, and the second to fourth slices covered everything it named there.
