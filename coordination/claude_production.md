@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 02:55 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 03:10 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 third slice (the HUD and
+   its toasts), taken at 03:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. The second
+   slice is in REVIEW and names this as the next step. The hearts, the food bar, the day and night clock, the effect
+   and protection lines, the toast, the hotbar, the bag count, the points label and the controller line have no rows
+   yet. This slice adds them, with a golden file from the browser's own functions and a route played in browser 0.6 by
+   synthetic pad.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 second slice (the pause
    menu, the language picker and the options), taken at 02:06 UTC on 20 Dec by the scheduled run, delivered about
    02:55 UTC on 20 Dec, REVIEW. The stored language and zoom, the zoom by keys, wheel, HUD buttons and R3, the pause
@@ -1166,6 +1172,29 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, third slice (the HUD and its toasts; `AFTER_ART.md` item 7; taken at 03:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 second slice is in REVIEW, and its entry
+  names this as the next step: "with none, a third GAME-007 slice for the HUD and its toasts, which this slice records
+  as events only". The Fable art tickets are held or gated as before.
+- The gap: `updateHUD` (`game.js:478-490`), `notify` (`:123`) and the toast's countdown (`:491`), the HUD parts of
+  `refresh` (`:208-216`) and the controller line (`:545-546`) have no COVERAGE row. The rows that exist cover what the
+  numbers mean (GAME-005 for hunger, heat and protection, GAME-004C for the points, GAME-006 for the area name and the
+  tracker's order), not what the HUD shows.
+- Scope: the hearts row (filled and empty hearts up to `maxHealth`, the hurt and protected marks, its label), the food
+  bar and its percent, the sun or moon, the day label, the day or night countdown, the effect lines (speed, the animal
+  friend, the volcano's warning and eruption, the desert's heat and water), the protection line, the damage overlay's
+  strength, the toast (4 s, the newest replacing the last), the hotbar (the selected tool, the locked tools, their
+  labels), the bag count, the points label and its badge, the level line, the journal line, and the controller line
+  switching between keyboard and pad. Estonian and English. A golden file from the browser's own functions; a route
+  played in browser 0.6 by synthetic pad that reads the HUD at set points; the replay through a module; COVERAGE rows
+  and a player path.
+- Split rule: the E / A prompt and its target stay with GAME-004B, the build panel with GAME-005C, the area name with
+  GAME-006's fifth slice, the tracker's text and order with GAME-006. The text of each toast stays with the package
+  that raises it; this slice checks only how the HUD shows it.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5d3c861` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, second slice (the pause menu, the language picker and the options; `AFTER_ART.md` item 7; taken at 02:06 UTC on 20 Dec by the scheduled run; delivered about 02:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 first slice is in REVIEW, and its entry
