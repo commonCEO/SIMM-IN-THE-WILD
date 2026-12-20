@@ -23,13 +23,15 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 02:10 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 02:55 UTC; a short index of the entries below)**
 000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 second slice (the pause
-   menu, the language picker and the options), taken at 02:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip
-   is still `878a7bf`. The first slice is in REVIEW and names this as the next step. The pause menu, the language
-   picker, zoom, sound, fullscreen and the help page have no rows yet (G7-16 lists them as not modelled). This slice
-   adds them, with a golden file from the browser's own functions and a route played in browser 0.6 by synthetic pad
-   and keyboard.
+   menu, the language picker and the options), taken at 02:06 UTC on 20 Dec by the scheduled run, delivered about
+   02:55 UTC on 20 Dec, REVIEW. The stored language and zoom, the zoom by keys, wheel, HUD buttons and R3, the pause
+   menu, the language list, the help page, moving between menu buttons, sound, volume and fullscreen run in one
+   portable module, as in 0.6, in Estonian and English. A golden file from 0.6's own code (351 key cases, 189 pad
+   cases) and 4 runs played in browser 0.6 by synthetic pad, keyboard, clicks and the wheel are replayed through it.
+   Findings 1 to 20; the main ones: the language list always opens on English, so a second A switches back, and a menu
+   opened from the pause menu closes to the game.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 first slice (the title
    screen and loading a save), taken at 01:06 UTC on 20 Dec by the scheduled run, delivered about 01:55 UTC on 20 Dec,
    REVIEW. The load guard, `migrateWorld` for save versions 1 to 6, the animal steps after a load, the art gate, A and
@@ -1165,7 +1167,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, second slice (the pause menu, the language picker and the options; `AFTER_ART.md` item 7; taken at 02:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, second slice (the pause menu, the language picker and the options; `AFTER_ART.md` item 7; taken at 02:06 UTC on 20 Dec by the scheduled run; delivered about 02:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 first slice is in REVIEW, and its entry
   names this as the next step: "with none, a second GAME-007 slice for the language picker and the options". The Fable
   art tickets are held or gated as before.
@@ -1185,6 +1187,50 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `9c9356e` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `options_rules.gd` (new): the stored language and zoom, `setZoom` and the view size, the zoom by keys, wheel, HUD
+    buttons and R3, the pause menu, the language list and the help page, pressing and moving between menu buttons with
+    the held-direction repeat, sound, volume and fullscreen, the pad and the keyboard in 9 states, texts in Estonian
+    and English. What 0.6 does that the module does not run (the bag, skills, building, toasts) is recorded as events.
+    JavaScript's number text and `Number()` are done on exact decimal digits, since Godot's own parse misses by one
+    bit on 36 of the 179 fractions in the golden file, and the aim test follows V8's `Math.hypot`, since Godot's
+    `Vector2` is single precision.
+  - `fixtures/options_route.cjs`, `fixtures/options_route.json` (new): 4 runs in browser 0.6 in headless Chromium 158
+    with a synthetic pad, the keyboard, clicks and the wheel: `pad_pause_menu` (223 inputs, 73 steps),
+    `keys_wheel_clicks` (73 inputs, 37 steps), `pause_buttons` (57 inputs, 15 steps), `stored_values` (7 page loads).
+    No page errors.
+  - `fixtures/browser_options.mjs`, `fixtures/browser_options.json` (new): `src/i18n.js` imported and 26 pieces of
+    `src/game.js` copied as exact text, run in Node 22 with the button positions and pad reads from the route. 351 key
+    cases, 189 pad cases, 29 zoom loads, 21 language cases, 6 pad logs, 52 moves on the browser's button positions and
+    236 on made-up layouts. Two runs gave identical files.
+  - `tests/run_tests.gd`: 17 new tests (32 in all); `README.md`: a second-slice section with a trace table, findings 1
+    to 20, possible changes, questions and rollback; `evidence/` (new): twelve 1280×720 screenshots, `g7_10` to
+    `g7_21`.
+- Found in 0.6 (README second-slice findings 1 to 20): the pause menu always opens on Continue adventure and saves; a
+  menu opened from it (the language list, the help page, the skills, the journal) closes to the game, not back to it;
+  the language list always opens on English, so after A on Eesti a second A switches back; the stored zoom drifts from
+  the HUD value ("1.1999999999999997" while the HUD shows 120%); the stored language must be exactly "et" or "en" and
+  the stored zoom is read with `Number()`, so "0x1" and "1e0" read as 100%; R3 zooms on the title and while Simm is
+  down but not in a menu or while building, while the keys and the wheel need a started game with no menu and Simm up;
+  the wheel moves by its sign only; the English help page keeps two Estonian headings; the title's language buttons
+  work by click only.
+- `gameplay/COVERAGE.md`: G7-16 updated, G7-17 to G7-26 tested rules, G7-27 findings, G7-28 possible changes, not
+  built, G7-29 not modelled, and a player path by pad: the title, the zoom, the language list and the help page. The
+  PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 32 tests, 11,004 checks, 0 failed. 29 deliberately broken copies of the
+  module: 28 failed, each with 1 to 138 failed checks. Two were caught only after the 236 moves on made-up layouts
+  were added. The one missed is a reload that forgets the save: the route opened the pause menu, which saves, before
+  it reloaded. Node 22 for the golden file; headless Chromium 158 (158.0.8127.36) for the route and the screenshots.
+  Not run on Windows, the PC, a physical controller or with family.
+- Limitations: the pause menu's own scroll when a focused button is below the fold is not modelled; the module takes
+  the button positions and scroll heights from the caller, and the recorded ones are for a 1280×720 window. No sound
+  was heard (headless); fullscreen was read from the page's flag. No demo scene. The route was not run twice for
+  identical bytes, since its timing varies; the golden file was.
+- Questions for Codex: does the PC port keep the language list on English, the close to the game from a menu opened
+  from the pause menu, and the title's language buttons by click only, or take the README's possible changes? Fable
+  has not seen the PC port's menus.
+- Next: Codex's review of GAME-006's second to sixth slices and of both GAME-007 slices; with none, a third GAME-007
+  slice for the HUD and its toasts, which this slice records as events only.
 
 **GAME-007 / Fable / REVIEW, first slice (the title screen and loading a save; `AFTER_ART.md` item 7; taken at 01:06 UTC on 20 Dec by the scheduled run; delivered about 01:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. GAME-006 is in REVIEW after six slices; its remaining

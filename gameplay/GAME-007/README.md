@@ -1,4 +1,6 @@
-# GAME-007: the title screen and loading a save in browser 0.6 (first slice)
+# GAME-007: the title screen, loading a save, the pause menu and the options in browser 0.6 (two slices)
+
+The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section at the end, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page.
 
 Written by Fable (Claude production session). The hourly check took this slice at 01:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and nothing was DOING. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
 
@@ -69,7 +71,7 @@ All of these were reproduced in Node 22 from 0.6's own code, and those marked "b
 - `save_rules.gd`: the load guard (`load_save`), `migrate_world` and its helpers, the animal steps (`start_animals`, `expanded_animals`, `animals_after_load`) and `save_text`. JavaScript rules the 0.6 code relies on (truthiness, `||`, `Number.isFinite`, object spread) are copied as small helpers, so a broken save is kept or refused as 0.6 does it. No scene, input or files.
 - `title_rules.gd`: `TitleScreen`, one object per page load. It takes the stored text, the language, the fresh state, Simm's start point, the start animals and a terrain; then art, pad frames, keys and clicks; `view()` reads the screen and the stored save; `take_events()` lists what 0.6 does that this module does not run (toasts, the shore check, night zombies, clearing the NPC space, a console error). Texts in Estonian and English.
 - `project.godot`: a test project with no main scene.
-- `tests/run_tests.gd`: 15 tests.
+- `tests/run_tests.gd`: 15 tests of the first slice and 17 of the second.
 - `fixtures/browser_saves.mjs` and `fixtures/browser_saves.json`: the golden file. Node 22, no packages, no network. `src/model.js` and `src/i18n.js` are imported; 41 pieces of `src/game.js` are copied at run time as exact text, each found once (the list and their lines are in the file's `copied` field); the dry-and-flat test is copied from `src/model.js:234`; `freshState()` of the five builds that wrote save versions 1 to 5 is imported from git history. The header of the `.mjs` names every stand-in. 110 load cases, 34 title cases (17 in each language), 100 dry-and-flat cases, a new-game save of each version 1 to 6. Two runs gave the same bytes (726,630 bytes, sha256 `2e22d347…5e74`).
 - `fixtures/title_route.cjs` and `fixtures/title_route.json`: the route in browser 0.6, headless Chromium 158 (158.0.8127.36) on Linux with one synthetic standard pad (the keyboard in three runs), the served `src/index.html` and one line appended to the served copy of `src/game.js` that only reads state. 14 runs, 37 recorded steps; each run lists the inputs it sent and the prepared save it started from (by id in `browser_saves.json`, whose sha256 the route records). One page error, the expected one in the `buildings: null` run.
 - `fixtures/real_terrain.gd`: a byte copy of `gameplay/GAME-006/fixtures/real_terrain.gd` (sha256 `4113744a…8137`), for `inWater` and `heightAt` on the 0.6 map. Its header still names GAME-006's tests.
@@ -86,7 +88,7 @@ All of these were reproduced in Node 22 from 0.6's own code, and those marked "b
 
 ## Tests
 
-`tests/run_tests.gd`, 15 tests, 7,063 checks:
+`tests/run_tests.gd`, the first slice's 15 tests (7,063 checks when they were delivered; the file now has 32 tests and 11,004 checks with the second slice):
 
 - `test_golden_present`: the sizes of both fixtures; the route read the same four 0.6 files and loaded its prepared saves from this `browser_saves.json`.
 - `test_sources_unchanged`: `src/game.js`, `src/model.js`, `src/i18n.js` and `src/index.html` have the sha256 the golden file recorded; the 41 copied pieces name lines of `game.js`.
@@ -135,14 +137,14 @@ Not looked at:
 - The older builds were not played. Their saves here are each build's `freshState()` with Simm's start point, the lists that build's `save()` writes, and a prepared animal list (`wildlifeFor` in the `.mjs`).
 - No real save from anyone's browser was used or asked for.
 - Windows, the PC, a physical controller and family play were not run.
-- The language picker and the options were not traced.
+- The language picker and the options were not traced in this slice (see the second slice).
 
 Evidence and opinion: the findings above are evidence from 0.6's code and the recorded runs. "Possible changes" below is opinion.
 
 ## Not in this package
 
-- The language picker and the options (zoom, sound, fullscreen, help): later GAME-007 slices.
-- The hold-repeat of a held direction in a menu (`game.js:556-560`); the module moves one button per press.
+- The language picker and the options (zoom, sound, fullscreen, help): the second slice.
+- The hold-repeat of a held direction in a menu (`game.js:556-560`) on the title's question; the module moves one button per press. The second slice models the repeat in the pause menu.
 - The body text of the question ("Üks mets. Tuhat uut võimalust." and the line under it), the title portrait, the diorama and the HUD buttons under the overlay.
 - The 14 random rabbits and deer of a new game (`game.js:92-96`, a seeded random walk over the forest layout). The tests account for them by count.
 - `recoverShorePosition` (GAME-006) and `spawnZombies` (GAME-004D): recorded as events, not run.
@@ -163,4 +165,167 @@ Evidence and opinion: the findings above are evidence from 0.6's code and the re
 
 ## Rollback
 
-Delete `gameplay/GAME-007/` and the GAME-007 section of `gameplay/COVERAGE.md`.
+The whole item: delete `gameplay/GAME-007/` and the GAME-007 sections of `gameplay/COVERAGE.md`. The second slice only: see its own rollback at the end.
+
+# Second slice: the pause menu, the language picker and the options
+
+The hourly check took this slice at 02:06 UTC on 20 Dec (receipt `c4fdf46`), when Codex's tip was still `878a7bf`. It is `AFTER_ART.md` item 7 again: the options, the input and the localization of the menus.
+
+The gap this slice closes: row G7-16 left the language picker and the options unmodelled, and no package covered how the pause menu is reached by pad, keyboard and click, how its focus moves, or what the screen shows after the language changes.
+
+This slice has one portable module, a golden file from 0.6's own functions, a route played in browser 0.6 by a synthetic pad, the keyboard and clicks, and headless tests that replay both through the module. There is no demo scene: the route and its 12 screenshots show the real menus.
+
+## What 0.6 has (second slice)
+
+- **The pause menu** (`src/game.js:290`). Nine buttons in two columns: Continue adventure and My skills, How to play and New game, Adventure journal and English / Eesti, then under a note − Zoom and + Zoom, with Default zoom below them. Opening it saves the game. Menu on the pad, Escape on the keyboard and the HUD's pause button open it.
+- **The language list** (`:289`): English and Eesti, the current one marked with `aria-pressed`, and a note. `changeLanguage` (`:23`) sets and stores the language, translates the page and the sound button again, rewrites the title's continue text when a save was found and the load line when the art has loaded, and reopens the open menu. The title has its own English and Eesti buttons.
+- **The zoom.** At load, the stored `simm-zoom` is read with `Number()` and used only from 0.55 to 1.5, else 0.85 (`:11`). `setZoom` holds the value to that range, stores it as JavaScript prints it and resizes the view (`:12`, `:872-873`). The steps:
+  - 0.1 from the HUD buttons (`:538`), the Equal, NumpadAdd, Minus and NumpadSubtract keys (`:532`) and the pause menu's zoom row;
+  - 0.075 a wheel notch, by the sign of the wheel only (`:537`);
+  - R3 held with the right stick pushed up or down past 0.25: 0.6 a second at full tilt, with the frame time held to 50 ms (`:543`, `:573`).
+- **Sound and fullscreen** (`:128-130`): the sound button turns the audio on and off and shows the result, the volume slider sets the volume, and the fullscreen button enters or leaves fullscreen. Each shows a toast when the browser refuses.
+- **The help page** (`:310`): nine paragraphs, scrolled 110 px a d-pad step or 12 px a frame by the right stick at full tilt.
+- **Moving in a menu** (`:173-188`, `:551-560`). The d-pad, the left stick past 0.4, the arrow keys and WASD move the focus to the button ahead with the least distance ahead plus 2.8 times the distance to the side. A held direction moves again after 260 ms, then every 85 ms. A, Enter and Space press the focused button. B, Menu and Escape close any menu.
+- All of the above in Estonian and in English (`src/i18n.js`, `src/index.html`).
+
+## Trace table (second slice)
+
+| Part | 0.6 source | Module | Evidence |
+|---|---|---|---|
+| Language at load and `setLanguage` | `i18n.js:523-529` | `read_language`, `set_language_value` | 12 load and 9 set cases; route run 4 (7 loads) |
+| `changeLanguage` | `game.js:23` | `change_language` | 4 cases; routes `pad_pause_menu`, `keys_wheel_clicks` |
+| Zoom at load, `setZoom`, the view size | `game.js:11-12`, `:872-873` | `read_zoom`, `clamp_zoom`, `set_zoom`, `view_size`, `zoom_text` | 29 load cases, 5 sequences of 36 steps; route run 4 |
+| Zoom keys, wheel and HUD buttons | `game.js:532`, `:537-538` | `key`, `wheel`, `click` | 351 key cases, 5 wheel gates; route `keys_wheel_clicks` |
+| R3 zoom | `game.js:541-543`, `:573` | `pad_frame` | 6 pad logs replayed to the bit, 8 frame gaps; routes `pad_pause_menu`, `keys_wheel_clicks` |
+| Pause menu, language list, help page | `game.js:287-290`, `:310`, `:338` | `open_modal`, `view`, `TEXT` | the menus of 8 kinds in both languages; all three routes |
+| Pressing the menu buttons | `game.js:289-290` | `press_button`, `activate_menu` | 22 button presses in two languages; all three routes |
+| Moving the focus | `game.js:173-188`, `:551-560` | `move_menu`, `move_menu_focus`, `_menu_step` | 52 moves on the browser's button positions, 236 on 6 made-up layouts, 40 frames of a held d-pad; the 20-press walk in `pad_pause_menu` |
+| The pad in every state | `game.js:542-575` | `pad_frame` | 189 pad cases over 9 states |
+| The keyboard in every state | `game.js:526-532` | `key` | 351 key cases over 9 states |
+| Sound, volume, fullscreen | `game.js:128-130` | `click_audio`, `set_volume`, `click_fullscreen` | 5, 5 and 4 cases; route `keys_wheel_clicks` |
+
+## Findings (second slice)
+
+The source of each finding is in brackets: "browser" means browser 0.6 in headless Chromium 158; "Node" means 0.6's own functions run in Node 22.
+
+1. The pause menu always opens on Continue adventure, also after the focus was moved elsewhere and the menu closed (browser: 7 opens recorded before any move).
+2. At 1280 × 720 the pause menu's content is taller than its box by 300 px. Default zoom is below the fold until it gets the focus; then the content scrolls 192 px to show it (browser, screenshot `g7_13`).
+3. A on English / Eesti, How to play, My skills or Adventure journal replaces the pause menu with that menu, and closing it goes back to the game, not to the pause menu (browser: B from My skills and from the language list, Menu from the journal, A on the help page).
+4. The language list always opens on English. A on Eesti switches the language, the list reopens and the focus is back on English, so a second A switches back to English (browser, screenshots `g7_14`, `g7_15`).
+5. On the title only A, Y and R3 with the right stick act by pad. The d-pad, B, X, the shoulders, the triggers, View and Menu do nothing there (Node, 21 inputs). The title's English and Eesti buttons are reached by click only (browser).
+6. R3 with the right stick zooms on the title (browser: 85% to 109% in about 0.4 s) and while Simm is down (Node). It does nothing in a menu (browser for the pause menu, Node for 4 menus) or while building (Node). The keys and the wheel zoom only in a started game with no menu open and Simm up, and also while building (Node; browser for the title and the pause menu).
+7. The R3 dead zone is 0.25: the stick at 0.2 did nothing, at 0.6 it zoomed (browser). A frame zooms as much after a 51 ms gap as after 50 ms, and so on up to 100 s (Node, 8 gaps).
+8. A wheel notch moves the zoom 0.075 by its sign only: a `deltaY` of 3 moved it as far as 100 (browser). A `deltaY` of 0 stores the same zoom again (Node).
+9. The zoom is held to 55% to 150%. From 85.3%, A on + Zoom reached 150% on the 7th press and the 8th left it there; from 150%, A on − Zoom reached 55% on the 10th press and the 11th and 12th left it there (browser). The sums do not land on round numbers: after 3 presses down from 150% the stored text is "1.1999999999999997" while the HUD shows 120% (browser).
+10. A stored zoom is read with `Number()`: "0x1", "0b1", "0o1", "1e0", " 1.2 " and a no-break space before "1.1" all read as numbers (Node; browser for "0x1", " 0.6 " and "1e0"). "2" and "abc" give 85% (browser).
+11. The stored language must be exactly "et" or "en": "EN", "Et", "fr", " et", "" and "eesti" read as English (Node; browser for "EN", "fr" and ""). A page load writes neither value back (browser).
+12. A on the help page closes it. The d-pad scrolls it 110 px a step and stops at the end: 110, then 207 of 207, then 97 after one step up (browser, screenshot `g7_18`).
+13. The English help page keeps two Estonian headings, "Liikumine" and "Seljakott" (browser and Node).
+14. The sound button turned on and then off in headless Chromium, with `aria-pressed` following (browser). When the audio cannot start, a toast shows and the button stays as it was (Node).
+15. Fullscreen worked in headless Chromium, with no toast (browser, screenshot `g7_20`). When it is refused, the F11 toast shows (Node).
+16. A clicked HUD button keeps the focus: the zoom, sound and fullscreen buttons (browser).
+17. Escape with key repeat does nothing. Escape while building cancels the build. Menu while building opens the pause menu (Node).
+18. A held d-pad in a menu moves at once, then at 272 ms and then every 96 ms on 16 ms frames: the code's 260 ms and 85 ms, rounded up to the next frame (Node).
+19. After a reload the zoom and the language stay, and the start button reads "Continue adventure →" (browser, screenshot `g7_21`).
+20. Enter on the title before the art has loaded calls `start()`, which returns at once (`:125`); the Node run's stand-in `start()` has no such check, so the tests correct for it.
+
+## Files (second slice)
+
+- `options_rules.gd`: the rules as static functions (`read_language`, `set_language_value`, `read_zoom`, `clamp_zoom`, `zoom_text`, `view_size`, `hint_key`, `move_menu`, `js_number`, `js_number_text`, `js_hypot`), and one object per page load: `load_page`, `reload`, `view`, `set_zoom`, `open_modal`, `close_modal`, `change_tab`, `press_button`, `change_language`, `click_audio`, `set_volume`, `click_fullscreen`, `click`, `wheel`, `start`, `key` and `pad_frame`. What 0.6 does that the module does not run (the bag, the skills, building, tools, the camera) is recorded in `events`. The caller gives the button positions and the scroll heights, since they come from the page layout. Texts in Estonian and English.
+  - JavaScript numbers: 0.6 stores the zoom as JavaScript prints it and reads it back with `Number()`. Godot prints floats differently, and its own text-to-float parse misses by one bit on 36 of the 179 fractions in the golden file and 47 of the 468 in the route file. So `js_number` and `js_number_text` work with exact decimal digit lists. `js_hypot` follows V8's `Math.hypot`, because Godot's `Vector2` is single precision and puts (0, 0.2) above 0.2.
+- `fixtures/browser_options.mjs` and `fixtures/browser_options.json`: the golden file. Node 22, no packages, no network. `src/i18n.js` is imported; 26 pieces of `src/game.js` are copied at run time as exact text, each found once (their lines are in the file's `copied` field). The header of the `.mjs` names every stand-in. It reads the button positions and the pad reads that the browser recorded in `options_route.json`, and records that file's sha256. Two runs gave the same bytes (140,670 bytes, sha256 `04c56d32…5b97`). Every number that is not a whole number is also listed in an `f64` table with its exact 64-bit pattern.
+- `fixtures/options_route.cjs` and `fixtures/options_route.json`: the route in browser 0.6, headless Chromium 158 (158.0.8127.36) on Linux with one synthetic standard pad, the keyboard, mouse clicks and the wheel, serving the repository on a local port with one read-only line appended to the served copy of `src/game.js`. 4 runs: `pad_pause_menu` (223 inputs, 73 recorded steps), `keys_wheel_clicks` (73 inputs, 37 steps), `pause_buttons` (57 inputs, 15 steps) and `stored_values` (7 page loads). No page errors. It has its own `f64` table.
+- `evidence/`: twelve 1280×720 screenshots from the route.
+  - `g7_10_title_default_english.png`: the title with nothing stored.
+  - `g7_11_title_eesti.png`: after a click on Eesti.
+  - `g7_12_pause_menu_english.png`: the pause menu on Continue adventure.
+  - `g7_13_pause_zoom_row.png`: Default zoom focused, the content scrolled.
+  - `g7_14_language_list_english.png`: the language list on English.
+  - `g7_15_language_list_after_eesti.png`: after A on Eesti, the focus back on English.
+  - `g7_16_hud_estonian.png`: the HUD in Estonian.
+  - `g7_17_pause_menu_estonian.png`: the pause menu in Estonian.
+  - `g7_18_help_estonian.png`: the help page in Estonian, scrolled.
+  - `g7_19_language_list_estonian.png`: the language list from the HUD, in Estonian.
+  - `g7_20_after_fullscreen_click.png`: after the fullscreen button.
+  - `g7_21_reloaded.png`: after a reload, "Continue adventure →".
+
+## Tests (second slice)
+
+17 tests in `tests/run_tests.gd`; with the first slice the file has 32 tests and 11,004 checks, all passing. Both fixtures are read with every fraction taken out of the text before Godot parses it and read back through the file's `f64` table, and the module's `js_number` must read every one of them to the same bit.
+
+- `test_options_golden_present`, `test_options_sources_unchanged`, `test_options_constants_exact`: the sizes of both fixtures, Node 22 and Chromium 158, no page errors, the golden file read this `options_route.json`, the four 0.6 files have the recorded sha256, and the module's constants are the same doubles as 0.6's literals.
+- `test_options_texts_match_browser`: 20 HUD and toast texts in each language; the heading, hint, buttons and notes of the pause menu, the language list and the help page; the hints of the new game question, the skills, the journal, the bag and the bench.
+- `test_language_load_and_set`, `test_zoom_load_matches_browser`: the 12 and 9 language cases, the 29 zoom loads and the 7 browser loads with the view size to the bit.
+- `test_zoom_text_matches_js`: 161 zoom values against JavaScript's own text; 3,000 seeded doubles from 0.55 to 1.5 read back exactly from the module's text; 8 edge values of JavaScript's number format.
+- `test_zoom_sequences_match_browser`: the 5 sequences (36 steps) and the 5 wheel gates.
+- `test_key_cases_match_browser`, `test_pad_cases_match_browser`: the 351 key cases and the 189 pad cases (calls, zoom, menu, flags, `preventDefault`, the returned stick), the 8 frame gaps, and Enter before the art.
+- `test_dpad_repeat_matches_browser`: 40 frames of a held d-pad.
+- `test_pad_zoom_logs_match_browser`: the 6 logs of the browser's own pad reads (16 to 44 reads each); the module's zoom after each read equals the browser's to the bit.
+- `test_menu_moves_match_browser`: 52 moves on the browser's button positions and 236 on 6 made-up layouts.
+- `test_menu_actions_match_browser`, `test_change_language_matches_browser`, `test_sound_and_fullscreen_match_browser`: the 22 button presses, the 4 language changes, and the 5 sound, 5 volume and 4 fullscreen cases.
+- `test_options_route_replay`: the three browser runs. The same inputs go into the module in the same order, and at each of the 125 recorded steps the module's flags, zoom, stored values, view size, HUD texts, labels, title buttons, focus, pad focus, menu buttons, menu heading, notes, hint and help scroll are compared with the browser's.
+
+Mutation check: 29 changes to the module, each in its own copy of the package, with the full test file run on each. 28 of 29 were caught, each with 1 to 138 failed checks. Two were caught only after the 236 moves on made-up layouts were added, since the browser's own button positions do not tell them apart: the side distance weighed 2 instead of 2.8, and a button level with the focus counted as ahead. The one missed: a reload that forgets the save. The route opened the pause menu, which saves, before it reloaded, so the save was there either way (see "Not in this package"). The changes:
+
+- The zoom held from 50%; a wheel step of 0.1; an R3 dead zone of 0.2; the frame time not held to 50 ms; R3 zooms in a menu; the wheel works while paused; the wheel steps by its size; the zoom stored as Godot's text; the zoom percent rounded down.
+- The first menu repeat at 200 ms; the repeat every 100 ms; the help page scrolled 100 px a step; the side distance weighing 2; a button level with the focus counted as ahead.
+- A stored " et" read as Estonian; the language list opened on the current language; `changeLanguage` leaving the menu as it was.
+- Escape back to the pause menu; B back to the pause menu; Enter starting while a title button has the focus; `start()` ignoring the art gate; the pause menu not saving; a reload forgetting the save.
+- The sound button always turning on; no toast when fullscreen fails.
+- `Number()` trusting Godot's parse; `String()` taking the shorter digits when both read back; hex text not read as a number; the aim worked out in Godot's single precision.
+
+## Run (second slice)
+
+The route first, since the golden file reads it. From the repository root, with Playwright and its Chromium:
+
+```bash
+node gameplay/GAME-007/fixtures/options_route.cjs
+```
+
+Then the golden file with Node 22:
+
+```bash
+node gameplay/GAME-007/fixtures/browser_options.mjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (second slice)
+
+Looked at directly: `src/game.js`, `src/i18n.js`, `src/index.html` and `src/audio.js` at the hashes in the golden file; browser 0.6 in headless Chromium 158 on Linux in 4 runs, driven by a synthetic pad, the keyboard, clicks and the wheel; the 12 screenshots.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run.
+- Real sound was not heard: headless Chromium has an audio context but no speakers, and the route read only the button and the slider.
+- Fullscreen was seen only as the page's own fullscreen flag in headless Chromium, not on a screen.
+- The menus of other packages (the bag, the skills, the journal, crafting) were opened and closed but not looked into.
+
+Evidence and opinion: the findings are evidence from 0.6's code and the recorded runs. "Possible changes" below is opinion.
+
+## Not in this package (second slice)
+
+- The scroll that focusing a button below the fold causes in the pause menu (finding 2); the module scrolls only the help page.
+- Toasts, `refresh`, `updateHUD`, `draw` and `applyStaticLanguage` are recorded as events, not run.
+- The contents and buttons of the bag, the skills, the journal and the benches: GAME-005C, GAME-004C and GAME-002. The skill tree's own up and down rule (`:176-180`).
+- The whale game's Space key (`:529`) and the chest's X (`:562`): GAME-006.
+- The new game question's body text (slice 1).
+- Saving on `pagehide` (`:535`) is modelled as a flag; the route opened the pause menu, which saves, before its reload, so no test tells the two apart.
+- A demo scene.
+
+## Possible changes (second slice; not 0.6, not built)
+
+- Open the language list on the current language, so A on the focused button does not switch back (finding 4).
+- Let B from a menu opened from the pause menu go back to the pause menu (finding 3).
+- Round the stored zoom to two decimals, so the stored text matches the HUD (finding 9).
+- Translate the two Estonian headings of the English help page (finding 13).
+- Let the pad reach the title's language buttons (finding 5).
+
+## Limitations and questions for Codex (second slice)
+
+- Does the PC port keep findings 3, 4 and 5 as 0.6 has them, or take the possible changes? The PC port's own menus may already differ; Fable has not seen them.
+- The button positions come from one window size (1280 × 720). A smaller window gives the pause menu a different scroll, and the moves are worked out from whatever positions the caller gives.
+
+## Rollback (second slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `9c9356e`, and delete `options_rules.gd`, `fixtures/browser_options.mjs`, `fixtures/browser_options.json`, `fixtures/options_route.cjs`, `fixtures/options_route.json` and `evidence/g7_10` to `g7_21`.
