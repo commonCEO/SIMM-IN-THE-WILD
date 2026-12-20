@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 06:27 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 07:14 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 seventh slice (three
+   open accessibility items), taken at 07:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. Ledger items 9 to 11 are open: the pause menu's own scroll, the language list's `aria-pressed` in the
+   browser, and the attributes of the journal, build, map, NPC, chest, whale and help menus.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 sixth slice (the gap
    ledger), taken at 06:06 UTC on 20 Dec by the scheduled run, delivered about 06:27 UTC on 20 Dec, REVIEW. Each of
    the 65 COVERAGE rows of 525 that qualify their status is split into its open parts, 211 in all, each with one kind,
@@ -1204,6 +1208,25 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, seventh slice (three open accessibility items: the other menus' attributes, the language list in the browser and the pause menu's scroll; `AFTER_ART.md` item 7; taken at 07:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The sixth slice is in REVIEW, and its entry names this
+  as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
+  when all documented gaps are accounted for". The ledger now accounts for each gap; this slice closes three of its 12
+  open items and adds no new scope. It stops at REVIEW. The Fable art tickets are held or gated as before.
+- The gap: ledger items 9 to 11. G7-64 reads the language list's `aria-pressed` from the source only (`game.js:289`).
+  G7-70 lists the attributes of the journal, build, map, NPC, chest, whale and help menus and of the language list as
+  not modelled. In the source, the journal, build and map menus get their tabs from `drawTabs` (`:59`), the map's
+  canvas has `aria-label="Maailmakaart"` inside a text passed to `tr` (`:591`), and the NPC portrait has `aria-hidden`
+  (`:605`). G7-29 leaves the pause menu's own scroll untested, because it needs a short window.
+- Scope: a route in browser 0.6 by synthetic pad, with the keyboard only where the pad has no binding, that opens each
+  of those menus in both languages and reads the same attributes as the fifth slice's route, plus a run in a short
+  window that moves the pad focus to the last pause menu item and reads the scroll. `a11y_rules.gd` gets the rules the
+  route shows; replay tests; COVERAGE rows; the ledger's items 9 to 11 point at the new rows.
+- Split rule: other packages' modules and tests are not changed.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `6daf7b5` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, sixth slice (the gap ledger: every COVERAGE row with a part left open; `AFTER_ART.md` item 7; taken at 06:06 UTC on 20 Dec by the scheduled run; delivered about 06:27 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fifth slice is in REVIEW, and its entry
