@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 05:45 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 06:12 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 sixth slice (the gap
+   ledger), taken at 06:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. 49 of the 525
+   COVERAGE rows qualify their status with a part left open or a pointer to another package; no test checks the
+   pointers, and no list gives each open part an owner.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fifth slice
    (localization and accessibility), taken at 05:06 UTC on 20 Dec by the scheduled run, delivered about 05:45 UTC on
    20 Dec, REVIEW. `tr` and `localizedData` run on 0.6's own 584 phrases in one portable module, and the page's
@@ -1196,6 +1200,28 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, sixth slice (the gap ledger: every COVERAGE row with a part left open; `AFTER_ART.md` item 7; taken at 06:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fifth slice is in REVIEW, and its entry
+  names this as the next step: "a sixth GAME-007 slice for the last part of item 7, "Close gaps across the entire
+  trace"". `AFTER_ART.md` item 7 also says "Stop at review when all documented gaps are accounted for". The Fable art
+  tickets are held or gated as before.
+- The gap: `gameplay/COVERAGE.md` has 525 rows from GAME-001 to GAME-007. 404 are a plain pass and 72 are proposals,
+  not built. The other 49 qualify their status: some pass with a part not tested, some point at another package's
+  rows, and some are marked as a gap, not covered or not planned (for example G3-21 to G3-23, G4-18, G4C-22, G5-38,
+  G5B-28, G5C-44, G6-43, G6-93, G6-112, G7-16, G7-29, G7-42, G7-54 and G7-70). No test checks that a row pointed at
+  exists and passes, and no list gives each open part an owner.
+- Scope: a ledger in `gameplay/GAME-007/` with each of those rows split into its open parts, and one disposition per
+  part: closed by a named row that passes; closed in this slice by a new test; left to the PC or Codex; art; family;
+  or open, with the slice that would close it. A Godot test that reads `COVERAGE.md` and the ledger and fails when a
+  qualified row is missing from the ledger, a row pointed at does not exist or does not pass, or a status no longer
+  matches. Parts that 0.6's own code in Node or the existing recordings can close are closed with tests in this
+  package; the rest are named with an owner. COVERAGE rows for the ledger and status changes where a part is closed.
+- Split rule: other packages' modules and tests are not changed; a closed part gets its test here and its row's status
+  says so.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `3e3db28` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, fifth slice (localization and accessibility; `AFTER_ART.md` item 7; taken at 05:06 UTC on 20 Dec by the scheduled run; delivered about 05:45 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 fourth slice is in REVIEW, and its entry
