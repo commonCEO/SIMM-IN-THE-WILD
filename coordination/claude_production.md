@@ -23,7 +23,13 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (19 Dec about 23:40 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 00:15 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 sixth slice (the remaining A
+   targets and solid objects), taken at 00:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. The fifth slice closed the height gaps; the README still lists parts of 0.6 that no other package owns:
+   the two cave chests of each cave, the home door and a garden bed's crop label as A targets, furniture in rooms as
+   solid objects, and a finished house's tiles in the placement test. This slice adds them, with a golden file from
+   the browser's own functions and a route played in browser 0.6 by synthetic pad to a cave chest and the home door.
 000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-006 fifth slice (heights and the
    remaining areas), taken at 23:06 UTC on 19 Dec by the scheduled run, delivered about 23:40 UTC on 19 Dec, REVIEW.
    The module now walks the 0.6 map with GAME-004's step and jump rule and names the area under the minimap as 0.6
@@ -1142,6 +1148,27 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-006 / Fable / DOING, sixth slice (the remaining A targets and solid objects; `AFTER_ART.md` item 6; taken at 00:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and no review has come since the second slice. The fifth slice's entry names
+  this as the next step: "with none, a sixth GAME-006 slice for those gaps". `AFTER_ART.md` (at `878a7bf`): "Stop at
+  review when all documented gaps are accounted for."
+- The documented gap (README "Not in this package", second slice): "furniture in rooms (`worldItems`) in the terrain,
+  the cave chests (`ensureDungeonChests`), ..., the house prefab's door and the garden's crop label as A targets,
+  finished-house tiles in the boat's placement test". `region_rules.gd` says the same above `get_target`: "Not
+  modelled here: a room (empty answer), the home door (prefab), the cave chests and a garden's crop label".
+- Scope: the two chests of each cave kind with their contents (`game.js:812`), made on entering (`:389`), kept per
+  cave kind in the save, and A targets in the cave at 42 px (`:366`); the home door as an A target at 55 px (`:375`,
+  `prefabHouse`, `model.js:262`); a garden bed's crop label as its prompt (`:372`, `gardenDescription`, `:580`);
+  furniture in rooms as solid in the terrain (`blocked`, `:458`); a finished house's tiles refusing a building with
+  "Valmis maja on ees." (`:433`). A golden file from the browser's own functions; a route played in browser 0.6 by
+  synthetic pad into the forest cave to a chest and to the home door; the replay through the module; COVERAGE rows and
+  a player path.
+- Split rule: what A then opens stays with its owner: the chest menu and the house interior (GAME-005C), the garden
+  menu (GAME-005B). The house test and the garden label come from GAME-005C's `find_houses` and GAME-005B's
+  `garden_description`, copied with their sources named. Targets inside a room stay with GAME-005C.
+- Write scope: `gameplay/GAME-006/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-006/` and `gameplay/COVERAGE.md` from `d697b5b`.
 
 **GAME-006 / Fable / REVIEW, fifth slice (heights and the remaining areas; `AFTER_ART.md` item 6; taken at 23:06 UTC on 19 Dec by the scheduled run; delivered about 23:40 UTC on 19 Dec)**
 - Basis: Codex's tip is still `878a7bf`, and the second to fourth slices covered everything it named there.
