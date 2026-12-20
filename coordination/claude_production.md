@@ -23,7 +23,10 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 09:51 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 10:07 UTC; a short index of the entries below)**
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 tenth slice (one
+   open play item), taken at 10:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. A drop
+   inside a room: the bag's Drop, the drop as a room target, picking it up, floors, the way out and expiry.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 ninth slice (three
    open play items), taken at 09:06 UTC on 20 Dec by the scheduled run, delivered about 09:51 UTC on 20 Dec, REVIEW. A
    route in browser 0.6 by synthetic pad (5 runs, 58 steps, frame logs at camp and with the potion) moves single items
@@ -1230,6 +1233,29 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, tenth slice (one open play item: a drop inside a room; `AFTER_ART.md` item 7; taken at 10:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The ninth slice is in REVIEW, and its entry names this
+  as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
+  when all documented gaps are accounted for". The ledger has 12 open parts in 5 items; this slice takes one of them,
+  a drop inside a room (4 parts: G4-18, G4-19, G4B-16, G6-112), which browser 0.6 can close, and adds no new scope.
+  The GAME-007 demo scene (5 parts), which the ninth entry also named, is a build of its own and is left for the slice
+  after. It stops at REVIEW. The Fable art tickets are held or gated as before.
+- The gap: in a room the bag's Drop puts one item on the floor 20 px ahead of Simm with the room and the floor
+  (`game.js:66`; `model.js:86`), and a full bag drops what does not fit the same way (`game.js:345`). In a room only
+  the drops of that room and floor are targets, under 40 px, beside the bed, chest, stairs, fire and furnace under 45
+  px and the way out under 50 px (`game.js:619` to `:623`); outside, room drops are not targets (`:364`). A picks a
+  drop up, or says the bag is full (`:384`). Drops expire 600 world seconds after they fall (`model.js:4`, `:82`). No
+  package replays a drop in a room.
+- Scope: a route in browser 0.6 by synthetic pad inside the home: drop items from the bag, on a second floor where the
+  prepared house has one; read the target and its label near the bed, the chest, the stairs and the way out; pick
+  drops up with A, also with a full bag; leave the room and come back; and let a drop expire, with the world age set
+  by the prepared save. Rules added to `play_rules.gd`; replay tests; COVERAGE rows; the ledger's 4 parts point at the
+  new rows.
+- Split rule: other packages' modules and tests are not changed.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `7432b15` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, ninth slice (three open play items: the chest menu's stack moves, the regrowth of resources and the speed potion in play; `AFTER_ART.md` item 7; taken at 09:06 UTC on 20 Dec by the scheduled run; delivered about 09:51 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eighth slice is in REVIEW, and its entry names this
