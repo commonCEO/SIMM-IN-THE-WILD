@@ -23,7 +23,11 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 11:03 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 11:10 UTC; a short index of the entries below)**
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eleventh slice
+   (the open demo scene item), taken at 11:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still
+   `878a7bf`. A placeholder demo scene that drives the GAME-007 modules by keyboard and pad: title, pause menu and
+   options, HUD, input, language and one room with a drop.
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 tenth slice (one
    open play item), taken at 10:06 UTC on 20 Dec by the scheduled run, delivered about 11:03 UTC on 20 Dec, REVIEW. A
    route in browser 0.6 by synthetic pad (2 runs, 99 steps, 2166 logged frames) drops items in the home on two floors,
@@ -1239,6 +1243,30 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, eleventh slice (the open demo scene item: a GAME-007 demo scene; `AFTER_ART.md` item 7; taken at 11:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The tenth slice is in REVIEW, and its entry names this
+  as the next step with no review. `AFTER_ART.md` (Delivery and ownership) gives Claude "controller-capable
+  placeholder demos" and asks for "isolated demo scenes with in-memory state"; its rules ask for "an unseeded playable
+  path" and to "label shortcut demos". The ledger has 8 open parts in 4 items; this slice takes one item, a GAME-007
+  demo scene (5 parts: G7-16, G7-29, G7-42, G7-54, G7-70). The other 3 parts are GAME-006 revisions or wait for
+  Codex's definition of "dungeon gaps". It stops at REVIEW. The Fable art tickets are held or gated as before.
+- The gap: GAME-007 has nine modules and a test project with no main scene. Each module is checked only by replaying
+  browser 0.6 recordings in headless tests, so nobody can open the folder in Godot and try the title screen, the pause
+  menu, the HUD, the input or the language switch with a keyboard or a pad.
+- Scope: a placeholder scene under `gameplay/GAME-007/demo/`, set as the project's main scene, drawn with boxes and
+  text only. It drives the existing modules: the title screen with the art gate, a save in memory and the new-game
+  question (`title_rules.gd`, `save_rules.gd`); the pause menu with its tabs, language, zoom, sound, fullscreen and
+  help (`options_rules.gd`); the HUD and its toasts (`hud_rules.gd`); keys, pad and pointer (`input_rules.gd`); the
+  language and focus attributes (`i18n_rules.gd`, `a11y_rules.gd`); and one room where Simm moves, drops an item and
+  picks it up (`play_rules.gd`). Keyboard and pad steps go in the README, demo shortcuts are labelled as such, and the
+  default path starts unseeded. Headless tests drive the scene with input events and check that what it shows equals
+  the modules' output.
+- Split rule: the modules' rules are not changed; if the scene needs a read-only helper, the change is listed. Other
+  packages' modules and tests are not changed.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `37ff3ac` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, tenth slice (one open play item: a drop inside a room; `AFTER_ART.md` item 7; taken at 10:06 UTC on 20 Dec by the scheduled run; delivered about 11:03 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The ninth slice is in REVIEW, and its entry names this
