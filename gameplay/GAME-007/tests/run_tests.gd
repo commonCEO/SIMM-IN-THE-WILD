@@ -3899,7 +3899,9 @@ func test_room_route_present() -> bool:
 			var ok := fr.size() >= 18
 			for i in fr.size():
 				ok = ok and int(fr[i].ds) >= 0 and int(fr[i].ds) < r.drop_sets.size() and (i == 0 or float(fr[i].t) > float(fr[i - 1].t))
-			check(ok, "%s %s: %d logged frames, their times rise, each names a drop set" % [r.id, k, fr.size()])
+				# No logged frame is paused, so the world age rises in each one.
+				ok = ok and not fr[i].p and (i == 0 or float(fr[i].age) > float(fr[i - 1].age))
+			check(ok, "%s %s: %d logged frames, their times and world ages rise, none paused, each names a drop set" % [r.id, k, fr.size()])
 			frames += fr.size()
 		shots.append_array(r.shots)
 	check(steps == 99, "99 recorded steps (%d)" % steps)
@@ -4036,6 +4038,20 @@ func test_room_targets_rule() -> bool:
 		and not Play.drawn(wood, true, "forest", null, 0) and not Play.drawn(stone, false, "forest", "room-b", 0), "a drop is drawn only in its place, room and floor (game.js:855)")
 	check(Play.outdoor_drop({"inCave": true, "caveKind": null, "room": null}, true, "forest") and not Play.outdoor_drop({"inCave": true, "caveKind": "desert", "room": null}, true, "forest")
 		and not Play.outdoor_drop({"inCave": false, "room": null}, true, "forest"), "in a cave a drop needs the cave's kind, forest when unset")
+	# Direct cases the run did not reach: no place on floor 2 lay within 45 px of
+	# the first floor's furniture, and no two drops were in range at once.
+	var spot := {"x": 112.0, "y": 140.0}
+	var floor1 := Play.room_candidates(spot, [], items10(0), ROOM10, 0, names)
+	var floor2 := Play.room_candidates(spot, [], items10(0), ROOM10, 1, names)
+	check(floor1.any(func(c): return c.kind == "bed") and not floor2.any(func(c): return c.kind == "bed"),
+		"the first floor's bed is a candidate at (112, 140) on the first floor and not on the second (sameScene, model.js:127)")
+	var p2 := {"x": 100.0, "y": 100.0}
+	var a2 := {"x": 1.0, "y": 0.0}
+	var two := Play.room_candidates(p2, [{"id": "wood", "amount": 1, "x": 110.0, "y": 100.0, "room": ROOM10, "level": 0}, {"id": "stone", "amount": 1, "x": 100.0, "y": 107.0, "room": ROOM10, "level": 0}], [], ROOM10, 0, names)
+	var held := Play.choose(two, p2, a2, {"kind": "drop", "ref": 1, "x": 100.0, "y": 107.0})
+	var gone := Play.choose(two, p2, a2, {"kind": "drop", "ref": 2, "x": 90.0, "y": 90.0})
+	check(two.size() == 2 and Play.score(two[0], p2, a2) == 6.0 and Play.score(two[1], p2, a2) == 7.0 and held.target.ref == 1 and gone.target.ref == 0,
+		"two drops in range: the locked stone (7) stays against the wood (6); a lock on a drop that is gone gives the wood")
 	return true
 
 
@@ -4178,4 +4194,17 @@ func test_room_findings() -> bool:
 	check(out.interior == null and out.drops.size() == 2 and out.drops.all(func(d): return d.room == ROOM10) and out.target.kind == "prefab" and route10_run("room_en").frames.outside.all(func(f): return int(f.lv) == -1),
 		"outside, the fiber on the first floor and the wood on the second stay in the save's drops")
 	check(back.interior.level == 1 and back.target.kind == "drop" and back.target.label == "Pick up Wood", "back in and up the stairs, the second floor's wood is the target again")
+	# The ledger: the four parts that waited for a drop in a room point at this slice's rows.
+	var ledger: Dictionary = _load("res://fixtures/gap_ledger.json")
+	var drop_parts: Array = []
+	var open_parts := 0
+	for entry in ledger.get("rows", []):
+		for part in entry.parts:
+			if part.kind == "open":
+				open_parts += 1
+			if str(part.part).begins_with("a drop inside a room"):
+				drop_parts.append([entry.id, part.kind, part.get("rows", [])])
+	same(drop_parts, [["G4-18", "rows", ["G7-94..G7-99"]], ["G4-19", "rows", ["G7-95", "G7-96", "G7-98"]], ["G4B-16", "rows", ["G7-95", "G7-96", "G7-98"]], ["G6-112", "rows", ["G7-94..G7-99"]]],
+		"the ledger's four drop parts point at G7-94 to G7-99")
+	check(open_parts == 8 and int(ledger.counts.parts_by_kind.open) == 8, "8 open parts are left in the ledger (%d)" % open_parts)
 	return true

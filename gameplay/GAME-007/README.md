@@ -1294,3 +1294,115 @@ Evidence and opinion: the moves, the counts, the toasts, the frame logs, the dis
 ## Rollback (ninth slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `c43c20b` (the same files as `226f2a7`), and delete `play_rules.gd`, `fixtures/play_route.cjs`, `fixtures/play_route.json` and `evidence/g7_45` and `g7_46`.
+
+## Tenth slice: a drop inside a room
+
+Written by Fable (Claude production session). The hourly check took this slice at 10:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and the ninth slice was in REVIEW. `AFTER_ART.md` item 7 lists GAME-007's fixtures; this slice closes one of the ledger's 5 open items, in 4 parts: a drop inside a room as a target (G4-18, G4-19, G4B-16, G6-112). No package had replayed a drop in a room: GAME-004B tested the target choice outside, in caves and in the boat, and GAME-005C and GAME-005B the room's furniture and the way out.
+
+## The route (tenth slice)
+
+`fixtures/room_route.cjs` serves `src/` from this checkout and plays browser 0.6 in headless Chromium 158 with a synthetic pad only: buttons and sticks, no keyboard and no clicks. Its serving, the synthetic pad and the save edits are those of `menus_route.cjs`, with read-only getters added for the open chest, the bag's note, the current target, the target lock and the elapsed time. At each step it reads the room and floor, Simm's place and aim, the target and its prompt, the lock, the drops, the bag and the used slots, the chest, the toast and how many times the page wrote it, the bag's note, the world age, the day, the time, the home, whether the game is paused, the open menu and the focused key. In 22 parts of the first run and 2 of the second it logs the state after each animation frame, 2123 and 43 frames, each with the target, the lock and an index into the run's list of drop sets. It wrote `fixtures/room_route.json`: 2 runs, 99 steps, no page errors.
+
+1. `room_en`: at the home's door (784, 1112). The home is level 2; its room has the bed at tile (3, 3), a chest with 40 cloth at (8, 3) and, from `enterHouse`, the stairs at (9, 6). The bag has 340 fibre, 3 wood and 1 stone, 19 of 20 slots; world age 5000, time 10; one berries drop lies in the room and ends at 5008. Into the home, six drops from the bag, the bed and the chest with drops on their tiles, a full bag, floor 2, outside and back, and two nights in the bed. 95 steps and 22 frame logs.
+2. `outdoor_en`: on the meadow at (700, 952), with a stone that has the home's room id at (700, 930) and a wood with no room at (720, 952). 4 steps and two frame logs.
+
+Screenshots: `evidence/g7_47_room_below_bed.png`, `g7_48_room_left_of_chest.png`, `g7_49_room_first_floor_after_down.png`, `g7_50_room_second_floor_drop.png` and `g7_51_room_drop_outdoors.png`.
+
+## Rules added (tenth slice)
+
+In `play_rules.gd`, a section after the ninth slice's rules:
+
+- The bag's Drop (`game.js:66`, `model.js:4`, `:86`): `drop_item`, 20 px ahead along the aim, with the room, the floor, the cave flag and kind, and an end 600 world seconds on.
+- The lifetime (`model.js:82`): `keep_drops`.
+- The targets inside a room (`game.js:619` to `:623`) and the choice among them (`game.js:354` to `:358`): `in_room`, `room_candidates`, `score` and `choose`.
+- A on a drop (`game.js:384`, `model.js:84`): `pick_up`.
+- Outside (`game.js:364`, `:855`): `outdoor_drop`, `outdoor_label` and `drawn`.
+
+No other module changed.
+
+## Findings (tenth slice)
+
+1. Drop in the bag's detail puts one item 20 px ahead along the aim, with the room's id, its floor and an end at the world age plus 600. The bag's note says "Dropped one on the ground. Pick it up again with A / E." and the bag opens again on the same item while one is left; the stone was the last one, and the focus went to the wood slot (G7-94).
+2. Inside, the drops of the same room and floor under 40 px come first, then the chest, stairs, bed, fire and furnace under 45 px from their tile centres, then the way out at (192, 256) under 50 px. `chooseTarget` scores each by its distance less 4 times its dot with the aim and keeps a locked target while it is at most 2 above the best. The module's target and lock equal the browser's on all 2041 logged frames inside after the first of each log (G7-95).
+3. The pick-up label inside is "Pick up Wood": two tr calls, the name with its capital and no amount. Outside it is "Pick up wood (1)": one template with the name in lower case and the amount. `game.js:5` reads the names through `localizedData`, so the name is in the language before `toLowerCase`; the module gives "Korja puit (1)" in Estonian (G7-95, G7-100).
+4. A drop on the bed's tile scored 16.00 against the bed's 17.21 from below; the bed held the lock within 2, so A rested and the wood stayed. From the bed's right side the wood scored 30.21 against 32.99 and A picked it up (G7-96, screenshot `g7_47`).
+5. A stone dropped under the chest scored 16.00 against the chest's 10.73 from below, so A opened the chest. From the left the stone scored 10.35 against 17.19 and was the target (G7-96, screenshot `g7_48`).
+6. A on a drop that fits the bag takes it whole and says "You picked up your items."; with 20 of 20 slots the stone was refused with "Backpack full." and stayed, while the wood, which had a stack, was taken. The chest menu writes another text for a full bag, "Backpack full. Make room or use a storage chest." (G7-97).
+7. The wood dropped on floor 2 lay 20.00 px from Simm's place on floor 1 after "Go downstairs"; without the floor filter it would have scored 21.54 against the way out's 28, so the filter is what made A go outside. While Simm was outside, the fibre and the wood stayed in the drops, neither drawn nor targeted; back on floor 2 the wood was the target again (G7-98, screenshots `g7_49`, `g7_50`).
+8. The berries were there at world age 5007.9996 and gone at 5008.0162. Resting adds 360 minus the time of day to the world age without removing drops; the same frame's update removes the ones that have ended, as A is read before the update. The first night (5018.03 to 5350.02) kept the fibre, which ends at 5609.67; the second (5381.82 to 5710.02) removed it in that frame (G7-99).
+9. Outside, the stone with the home's room id lay 6.25 px from Simm and was no candidate; the wood with no room, 25.46 px away, was the target. After A the HUD said "A / E · Jump" and the stone stayed (G7-100, screenshot `g7_51`).
+
+Not driven in the run: `addOrDrop` inside a room, a drop past a wall, the rooms of the door houses, saving and loading with drops in a room and the Estonian labels in play. A pick-up of 3 at once, as `addOrDrop` makes, is a direct module case in `test_room_pickup_rule`.
+
+## The ledger after this slice (tenth slice)
+
+- G4-18 and G6-112: a drop inside a room now points at G7-94 to G7-99.
+- G4-19 and G4B-16: a drop inside a room now points at G7-95, G7-96 and G7-98.
+
+COVERAGE.md now has 557 rows: 314 plain passes, 103 with a method note, 76 proposals and 64 qualified. The ledger's 212 parts are 146 rows, 1 here, 10 pc, 14 art, 4 family, 6 design, 1 measure, 22 limit and 8 open. The 8 open parts are 4 distinct items: what "dungeon gaps" means, which tile wins a tie, A on a chest with X in one pad read, and a GAME-007 demo scene. `fixtures/gap_ledger.json` is 35,583 bytes, sha256 `411797bd…2d1d`; two builds gave the same bytes.
+
+## Files (tenth slice)
+
+- `play_rules.gd`: the rules above.
+- `fixtures/room_route.cjs`: the route.
+- `fixtures/room_route.json`: the 2 runs, with the sources' hashes, the inputs, the steps, the frame logs, the drop sets and the page errors. 1,155,450 bytes.
+- `evidence/g7_47` to `g7_51`: the five screenshots.
+- `fixtures/gap_ledger_src.py`, `fixtures/build_gap_ledger.py`, `fixtures/gap_ledger.json`: the ledger update.
+- `tests/run_tests.gd`: six tests.
+
+## Tests (tenth slice)
+
+6 tests in `tests/run_tests.gd`; with the first nine slices the file has 105 tests and 17,086 checks, all passing. Before this slice it had 99 tests and 16,892 checks.
+
+- `test_room_route_present`: Chromium 158, the six source hashes of the ninth slice's route, 2 runs and 99 steps, no page errors, pad inputs only, one record input per step, the window size, the toast's write count at each step, 2166 logged frames with rising times and world ages, none paused, the five screenshots and the prepared state of both runs.
+- `test_room_drop_rule`: finding 1. Each of the 6 drops replayed through `drop_item` from the step before: the bag, the place, the room, the floor and the end; the bag's note and the menu; the room's furniture on each floor; direct cases for an item not in the bag and a drop in a cave.
+- `test_room_targets_rule`: findings 2, 3 and 9. `room_candidates` and `choose` over every logged frame inside, with the lock carried from frame to frame; the 36 step records with a target, their distances, labels and prompts; the 8 labels in English; outside, the room filter, the template label in both languages and the HUD after A; direct cases for the first floor's bed seen from the second floor and for two drops in range with a lock on the second.
+- `test_room_pickup_rule`: finding 6. Each of the 7 presses of A on a drop replayed through `pick_up`: the bag, the drops and the toast with its write count; the refused stone at 20 of 20, the wood into its stack, the two full-bag texts and a direct case of 3 at once.
+- `test_room_lifetime_rule`: finding 8. `keep_drops` over every frame of `room_en`, the berries' last and first frames, the two nights frame by frame and the fibre's end.
+- `test_room_findings`: findings 3 to 5, 7 and the ledger's four parts, and the source lines `model.js:4`, `:82`, `:86`, `:127` and `game.js:66`, `:356` to `:358`, `:364`, `:384`, `:566`, `:620` to `:623`, `:855`, `:882`.
+
+Mutation check: 61 changes, each in its own copy of the package with its own copy of `src/` and `COVERAGE.md`, with the full test file run on each: 28 to `play_rules.gd`, 17 to the route's recording, 3 to `COVERAGE.md`, 8 to `game.js` and 5 to `model.js`. 58 of 61 were caught on the first run, each with 1 to 18 failed checks. The three misses were states the run did not reach: no place on floor 2 lay within 45 px of the first floor's furniture, so the furniture's floor check was never needed; no two drops were in range at once, so a lock matched by kind alone chose the same; and the route test checked the frames' clock but not the world age. Direct checks were added to `test_room_targets_rule` and `test_room_route_present`, and each of the three changes, run again, failed them. A change to `game.js` also changes its hash, which eight tests check, and a change to `model.js` changes its hash, which five tests check; each of the 13 also failed the check on its source line in `test_room_findings`. The recording was made from the unchanged files, so for `game.js` and `model.js` these checks tie the rules to the source text, not to a new run. The first pass stopped at the 42nd change, which named a step label the run uses twice; that change was fixed and the last 20 ran on a frozen copy of the same files. The changes:
+
+- `play_rules.gd`: drops last 610; a drop 22 px ahead; drops under 30 px; furniture under 40 px; the way out under 30 px; the way out at y 250; furniture at the tile corner; the way out's labels swapped; the room label in lower case; no floor filter for drops; furniture of every floor (caught on the second run); the aim weighs 3; the lock margin 1; no lock; the lock matched by kind only (caught on the second run); drops end 1 s early; a drop of 2; a drop with no room; a drop on floor 0; the cave kind default volcano; a full bag takes nothing; the refused toast says picked up; outside, drops with a room count; the outdoor label keeps the capital; the outdoor label without the amount; drawn on every floor; the bed's label; the full-bag text.
+- The recording: a frame targets the drop below the bed; a frame without its lock; the drop on the bed as the target; the wood on the bed 1 px east; a full bag takes the stone; a full bag leaves the wood; the fibre ends at 5709; the fibre kept after the second night; the berries gone a frame early; the outdoor stone with no room; the outdoor label with a capital; a page error; a key press; floor 1 targets the floor 2 wood; room drops gone outside; another bag note; two frames at one world age (caught on the second run).
+- `COVERAGE.md`: G7-95 removed; G7-99 removed; G7-96 no longer passes.
+- `game.js`: a drop 24 px ahead; outside, drops with a room; a pick-up adds one more; room drops under 30 px; furniture under 40 px; the way out under 40 px; drawn on every floor; the lock margin 1.
+- `model.js`: drops last 610; drops kept at their end; a drop of 2; a drop with no room; `sameScene` without the floor.
+
+## Run (tenth slice)
+
+From the repository root, with Node 22 and the pre-installed Playwright and Chromium, no network:
+
+```bash
+node gameplay/GAME-007/fixtures/room_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (tenth slice)
+
+Looked at directly: the 2 runs in headless Chromium 158 (158.0.8127.36) on Linux with a synthetic pad, run by Node 22 (v22.23.5); the five screenshots; `src/game.js` lines 5, 66, 72, 73, 173, 354 to 358, 360, 364, 384, 457, 458, 481, 508, 566, 619 to 623, 632, 633, 808, 855 and 882; `src/model.js` lines 4, 5, 82, 84, 86, 127, 257 and 262; the tests in Linux headless Godot 4.7.2; the ledger build in Python 3.13.
+
+Not looked at:
+
+- Windows, the PC, a physical controller and family play were not run. The route set the sticks to exact values.
+- `addOrDrop` inside a room, a drop past a wall, the rooms of the door houses, and saving and loading with drops in a room.
+- The Estonian page; the runs are in English, and the tests translate the Estonian texts through the fifth slice's table.
+- Window sizes other than 1280 × 720 and frame rates other than the headless browser's.
+
+Evidence and opinion: the drops, the scores, the targets, the toasts, the frame logs and the source lines are evidence. That the two labels should match, that a drop should not land on furniture, and the possible changes below, are opinion.
+
+## Possible changes (tenth slice; not 0.6, not built)
+
+- The same pick-up label inside and outside a room.
+- A drop that does not land on a furniture tile.
+- One full-bag text for the pick-up and the chest menu.
+
+## Limitations and questions for Codex (tenth slice)
+
+- A drop on a furniture tile can be reached only from a side where the furniture scores worse. For the port: keep 0.6's choice, or move a drop off furniture when it is made?
+- Drops in a room count down while Simm is outside and asleep; each of the run's two nights in the bed used about 330 of a drop's 600 world seconds. For the port: is that the intended lifetime?
+
+## Rollback (tenth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `e20718a` (the same files as `7432b15`), and delete `fixtures/room_route.cjs`, `fixtures/room_route.json` and `evidence/g7_47` to `g7_51`.

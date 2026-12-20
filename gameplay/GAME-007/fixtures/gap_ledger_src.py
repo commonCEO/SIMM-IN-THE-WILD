@@ -17,10 +17,10 @@ E['G4-18']=[('walls and furniture blocking inside a room', R, ['G6-60','G6-108']
             ('entering, floors and the room identity', R, ['G5C-19','G5C-20','G5C-21']),
             ("room items' and the way out's ranges", R, ['G5C-01','G5B-01']),
             ('the choice among several targets (shared chooseTarget)', R, ['G4B-01','G4B-04','G4B-06']),
-            ('a drop inside a room as a target (under 40 px)', OPEN, 'no package replays a drop in a room; a GAME-005C revision or a later GAME-007 slice')]
+            ('a drop inside a room as a target (under 40 px)', R, ['G7-94..G7-99'])]
 E['G4-19']=[('outside, caves and the boat', R, ['G4B-01..G4B-12']),
             ('rooms', R, ['G5C-01','G5B-01']),
-            ('a drop inside a room', OPEN, 'as G4-18')]
+            ('a drop inside a room', R, ['G7-95','G7-96','G7-98'])]
 E['G4-20']=[('the prompts and what A, E and X do', R, ['G4B-11','G4B-13']),
             ('fishing', R, ['G6-74..G6-79']),
             ('the bow charge', R, ['G4D-01','G4D-02','G4D-05','G4D-14']),
@@ -38,7 +38,7 @@ E['G4-23']=[('enemies, weapons, damage and defeat on a stand-in arena', R, ['G4D
 E['G4-24']=[('Nups: meteor, greeting, commands, following, nest work and saves', R, ['G4E-01..G4E-26'])]
 E['G4B-16']=[("room items' and the way out's ranges", R, ['G5C-01','G5B-01']),
              ('the choice among several targets', R, ['G4B-01','G4B-04','G4B-06']),
-             ('a drop inside a room', OPEN, 'as G4-18')]
+             ('a drop inside a room', R, ['G7-95','G7-96','G7-98'])]
 E['G4B-17']=[('Space holds the bow charge and shoots on release', R, ['G4D-01','G4D-05'])]
 E['G4C-08']=[('a real save file', R, ['G7-01','G7-02','G7-13'])]
 E['G4C-12']=[('a physical pad', PC, 'a synthetic pad in Chromium and synthetic events in Godot; a physical controller on the PC is Codex\'s or the family\'s')]
@@ -160,7 +160,7 @@ E['G6-112']=[("the cave bats in the route's replay", R, ['G4D-09']),
              ('what A opens at the door', R, ['G5C-19']),
              ('what A opens at a bed', R, ['G5-13','G5B-17']),
              ('targets inside a room', R, ['G5C-01','G5B-01']),
-             ('a drop inside a room', OPEN, 'as G4-18'),
+             ('a drop inside a room', R, ['G7-94..G7-99']),
              ('the chests and furniture as drawn', ART, 'drawing')]
 E['G7-13']=[('the save text byte for byte', LIM, 'the same JSON value as 0.6, not the same text')]
 E['G7-16']=[("the question's body text", ART, 'UI copy shown as written; G7-12 tests the texts that change'),

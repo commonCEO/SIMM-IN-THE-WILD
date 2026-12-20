@@ -23,10 +23,16 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 10:07 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 11:03 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 tenth slice (one
-   open play item), taken at 10:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. A drop
-   inside a room: the bag's Drop, the drop as a room target, picking it up, floors, the way out and expiry.
+   open play item), taken at 10:06 UTC on 20 Dec by the scheduled run, delivered about 11:03 UTC on 20 Dec, REVIEW. A
+   route in browser 0.6 by synthetic pad (2 runs, 99 steps, 2166 logged frames) drops items in the home on two floors,
+   on the bed and under the chest, picks them up with a full bag, goes outside and back and sleeps two nights. The
+   rules in `play_rules.gd` pick the browser's target and lock on all 2041 logged frames inside. G7-94 to G7-102 are
+   new and the ledger's 4 drop parts point at them. A drop on the bed or under the chest loses to the furniture from
+   the side it was dropped from, and the label inside has no amount. 105 tests, 17,086 checks, 0 failed; 58 of 61
+   broken copies caught on the first run and the rest after direct checks. Next with no review: an eleventh GAME-007
+   slice for a GAME-007 demo scene.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 ninth slice (three
    open play items), taken at 09:06 UTC on 20 Dec by the scheduled run, delivered about 09:51 UTC on 20 Dec, REVIEW. A
    route in browser 0.6 by synthetic pad (5 runs, 58 steps, frame logs at camp and with the potion) moves single items
@@ -1234,7 +1240,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, tenth slice (one open play item: a drop inside a room; `AFTER_ART.md` item 7; taken at 10:06 UTC on 20 Dec by the scheduled run)**
+**GAME-007 / Fable / REVIEW, tenth slice (one open play item: a drop inside a room; `AFTER_ART.md` item 7; taken at 10:06 UTC on 20 Dec by the scheduled run; delivered about 11:03 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The ninth slice is in REVIEW, and its entry names this
   as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
   when all documented gaps are accounted for". The ledger has 12 open parts in 5 items; this slice takes one of them,
@@ -1256,6 +1262,50 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `7432b15` and delete the files the REVIEW
   entry lists as new.
+- Corrections to the DOING entry: `addOrDrop` (`game.js:345`), the full-bag drop the entry names, was not driven in a
+  room; a pick-up of 3 at once, as it makes, is a direct module case (G7-97). The room has no fire or furnace, so
+  those two of the five furniture labels were not read in play.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `fixtures/room_route.cjs`, `fixtures/room_route.json` (new): 2 runs and 99 steps in headless Chromium 158 by
+    synthetic pad only, with no page errors. In the home on two floors: six drops from the bag, the bed and the chest
+    with drops on their tiles, a full bag, the stairs both ways, outside and back, and two nights in the bed, with
+    2123 logged frames; on the meadow, a drop that carries the home's room id beside one that does not.
+  - `evidence/g7_47_room_below_bed.png` to `g7_51_room_drop_outdoors.png` (new): five screenshots.
+  - `play_rules.gd`: a tenth slice section with the bag's Drop, the lifetime, `interiorTarget` with `chooseTarget`, A
+    on a drop, and the drops outside and as drawn (`model.js:4`, `:82`, `:86`, `:127`; `game.js:66`, `:354` to `:358`,
+    `:364`, `:384`, `:619` to `:623`, `:855`).
+  - `tests/run_tests.gd`: 6 new tests (105 in all); `README.md`: a tenth-slice section with the route, 9 findings,
+    questions and rollback; the ledger rebuilt (35,583 bytes, two builds gave the same bytes).
+- Found inside: drops of the same room and floor under 40 px come first, then the furniture under 45 px and the way
+  out under 50 px, and the shared `chooseTarget` picks among them. The module's target and lock equal the browser's on
+  all 2041 logged frames inside. The pick-up label inside is "Pick up Wood", with no amount; outside it is "Pick up
+  wood (1)".
+- Found at the furniture: wood dropped on the bed scored 16.00 against the bed's 17.21, but the locked bed stayed the
+  target within its margin of 2, so A rested; from the bed's right side A took the wood. A stone under the chest
+  scored 16.00 against the chest's 10.73, so A opened the chest; from the left A took the stone.
+- Found with a full bag, the floors and the lifetime: at 20 of 20 slots A refused the stone with "Backpack full." and
+  took a wood into its stack. A drop on floor 2 is not a target on floor 1, though it lay 20.00 px away; room drops
+  stay in the save while Simm is outside. Resting does not remove drops; the same frame's update does, so the fibre
+  (end 5609.67) lasted the first night and went in the frame the second night ended.
+- `gameplay/COVERAGE.md`: G7-94 to G7-100 pass and G7-101 passes with the 0.6 behaviour reproduced; G7-102 holds the
+  proposals; a tenth player path. The 4 open parts of G4-18, G4-19, G4B-16 and G6-112 now point at G7-94 to G7-99. The
+  ledger has 557 rows and 212 parts; 8 parts are open as 4 distinct items. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 105 tests, 17,086 checks, 0 failed. 58 of 61 deliberately broken copies
+  (28 of `play_rules.gd`, 17 of the recording, 3 of `COVERAGE.md`, 8 of `game.js`, 5 of `model.js`) failed on the
+  first run, each with 1 to 18 failed checks; the other 3, states the run did not reach (furniture seen from another
+  floor, two drops in range at once, a world age that stands still), failed once direct checks were added; each
+  `game.js` and `model.js` change also failed the check on its source line in the tenth slice's tests. Headless
+  Chromium 158 (158.0.8127.36) with a synthetic pad, Node 22, Python 3.13 for the ledger build. Not run on Windows,
+  the PC, a physical controller or with family.
+- Limitations: `addOrDrop` in a room, a drop past a wall, the door houses' rooms and saving with drops in a room were
+  not driven. English only; one window, 1280 × 720, and one frame rate, the headless browser's. The sticks were set to
+  exact values.
+- Questions for Codex: should the port keep 0.6's choice where a drop on a furniture tile is reachable only from some
+  sides, or move such a drop off the furniture (G7-102 lists it as a proposal only)? Is a drop's 600 world seconds,
+  which also run while Simm sleeps, the intended lifetime?
+- Next: Codex's review of GAME-006's second to sixth slices and of the ten GAME-007 slices. With no review, an
+  eleventh GAME-007 slice for a GAME-007 demo scene (5 open parts). Which tile wins a tie and A on a chest with X in
+  one pad read are GAME-006 revisions, and what "dungeon gaps" means needs Codex's definition.
 
 **GAME-007 / Fable / REVIEW, ninth slice (three open play items: the chest menu's stack moves, the regrowth of resources and the speed potion in play; `AFTER_ART.md` item 7; taken at 09:06 UTC on 20 Dec by the scheduled run; delivered about 09:51 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eighth slice is in REVIEW, and its entry names this
