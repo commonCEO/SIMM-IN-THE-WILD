@@ -1,6 +1,6 @@
-# GAME-007: the title screen, loading a save, the pause menu, the options and the HUD in browser 0.6 (three slices)
+# GAME-007: the title screen, loading a save, the pause menu, the options, the HUD and the input in browser 0.6 (four slices)
 
-The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in the last section, covers the HUD and its toasts.
+The first slice (below up to "Rollback") covers the title screen and loading a save. The second slice, in its own section, covers the pause menu, the language picker, zoom, sound, fullscreen and the help page. The third slice, in its own section, covers the HUD and its toasts. The fourth slice, in the last section, covers the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, and the pad and the keys in the chest menu and the whale game.
 
 Written by Fable (Claude production session). The hourly check took this slice at 01:06 UTC on 20 Dec, when Codex's tip was `878a7bf` and nothing was DOING. `AFTER_ART.md` item 7 (at `878a7bf`): "GAME-007 title, options, UI, input, accessibility, localization and checkpoint compatibility fixtures. Include earlier menu and input coverage here. Close gaps across the entire trace, then verify the campaign in order with Codex."
 
@@ -491,3 +491,159 @@ Evidence and opinion: the findings are evidence from 0.6's code and the recorded
 ## Rollback (third slice)
 
 Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `5d3c861`, and delete `hud_rules.gd`, `fixtures/browser_hud.mjs`, `fixtures/browser_hud.json`, `fixtures/hud_route.cjs`, `fixtures/hud_route.json` and `evidence/g7_22` to `g7_28`.
+
+# Fourth slice: the pointer, key up, blur, the camera turn, the chest menu and the whale game
+
+The hourly check took this slice at 04:06 UTC on 20 Dec (receipt `7b9a208`, scope corrected in `c37697c`), when Codex's tip was still `878a7bf`. It is `AFTER_ART.md` item 7 again: the input.
+
+The gap this slice closes: G7-24 covers the keys and the pad in nine states, with Ctrl as the only modifier tried. No row covered:
+
+- the pointer on the canvas and on menu buttons;
+- key up, blur, a hidden page and pagehide;
+- Alt and Meta;
+- the camera turn's own step, refusal and toast;
+- the pad and the keys in the chest menu and the whale game.
+
+This slice has one new portable module, two branches added to the second slice's `options_rules.gd`, a golden file from 0.6's own code, a route played in browser 0.6 by mouse, keyboard and a synthetic pad, and headless tests that replay both. There is no demo scene: the route's 4 screenshots show the real screens.
+
+## What 0.6 has (fourth slice)
+
+- **Modifiers** (`src/game.js:526`). With Ctrl, Alt or Meta held, keydown returns before anything else: no action, the key is not held and the page default is not prevented.
+- **Key up** (`:534`). Any key up writes `false` for that key. Space up also clears `whaleHeld` and calls `endAction`, in every state.
+- **Blur, a hidden page and pagehide** (`:535`). Blur empties the keys, drops the bow's charge and saves. A visibility change does the same and sets the frame clock `last` to 0, and saves only when the page is hidden. pagehide only saves.
+- **The pointer point** (`:536`). The client point, scaled from the canvas box to the world view and offset by `cam`. Outdoors it is turned back by the camera (`model.js:125`) and then lifted three times by the height under it times 12 (`model.js:114`). In a cave or a room there is no turn and no height.
+- **Pointer move** (`:539`). A move with no movement does nothing. Otherwise the mouse becomes the input, the aim is the unit vector from Simm to the point (length 0 counts as 1), Simm faces the side when the aim is more than 0.15 to it, and the point is kept as `canvas._pointer`.
+- **Pointer down, up and cancel** (`:540`). A press does nothing before the start, in a menu or with Simm down. Otherwise the mouse becomes the input, the canvas takes the focus and the pointer, and the press places at the point while building or else calls `beginAction`. pointerup is `endAction` itself. pointercancel drops the charge.
+- **The menu buttons' pointer move** (`:162`). Moving over a button that is not the focused one focuses it without scrolling; a move with no movement does nothing.
+- **The camera turn** (`:60`). In a cave or a room it is refused with no toast. Otherwise the camera steps by one of four views, the pointer point is forgotten, the scene is drawn and the toast says "Vaade: " and the view's name, then " · Z/V või D-pad ←/→". Z and d-pad left turn by −1, V and d-pad right by 1.
+- **The whale game and the chest menu** (`:529`, `:550`, `:561`, `:562`). In any menu, each pad read sets `whaleHeld` from RT or a held Space key. During the whale game, Space down sets `whaleHeld` and does nothing else, and A presses no button. In the chest menu X moves the focused stack.
+
+## Trace table (fourth slice)
+
+| Part | 0.6 source | Module | Evidence |
+|---|---|---|---|
+| Alt and Meta | `game.js:526` | `Options.key` (one flag for Ctrl, Alt and Meta) | 792 Node cases; Alt+Z, Meta+V, Alt+4 in the browser |
+| Key up | `game.js:534` | `key_up` | 12 Node cases; Space up with the bow in the browser |
+| Blur, hidden, shown, pagehide | `game.js:535` | `blur`, `visibility_change`, `page_hide` | 12 Node cases; 4 dispatched events in the browser |
+| The pointer point | `game.js:536`; `model.js:114`, `:125` | `pointer_world`, `rotate_vector` | 480 Node points and 48 quarter turns; 9 browser moves |
+| Pointer move | `game.js:539` | `pointer_move` | 98 Node cases; 9 browser moves |
+| Pointer down, up, cancel | `game.js:540` | `pointer_down`, `pointer_up`, `pointer_cancel` | 6 states in Node; 3 presses and 1 dispatched cancel in the browser |
+| Menu buttons by pointer | `game.js:162` | `menu_pointer_move` | 5 Node cases |
+| Camera turn | `game.js:60` | `rotate_camera` | 60 Node cases; 5 turns and 2 refusals in the browser |
+| Chest menu and whale game | `game.js:529`, `:550`, `:561-562` | `Options.key`, `Options.pad_frame` (`whale_playing`, `whale_held`) | 198 key and 78 pad cases, 5 RT reads in Node; the cave and whale runs |
+
+## Findings (fourth slice)
+
+"Browser" means browser 0.6 in headless Chromium 158; "Node" means 0.6's own code run in Node 22.
+
+1. With Alt or Meta held, no key acts, is held or has its default prevented, in all 12 states and 33 key codes (792 of 792 cases, Node). In the browser Alt+Z and Meta+V left the camera at 1 with no toast, and Alt+4 left the hand selected.
+2. Key up writes `false` for every key, pressed before or not, so the key table keeps every key it has seen (Node: KeyQ false after a key up with no key down). In the browser the table held AltLeft and MetaLeft as `false` after the Alt and Meta presses.
+3. Space up calls `endAction` on the title and in menus too, and lets go of the whale (Node). With the bow drawn 0.65 s, Space up shot one arrow (browser).
+4. Blur with the bow drawn drops the charge: after a blur with Space held and the charge at 0.47 s, the charge was empty, letting go of Space shot nothing, and the save was written once (browser). Blur keeps `last` and does not pause (Node and browser).
+5. A hidden page empties the keys while the key is still physically down. With W held, Simm walked from x 1200 to 1142.25; after the hidden page Simm stood at 1140.4965 for the next 0.4 s with W still down (browser). The hidden page wrote the save once and set `last` to 0; the shown page set `last` to 0 and wrote nothing; pagehide wrote once and kept the keys (browser, each read in the same call as the dispatch).
+6. pointercancel drops the charge and writes nothing; the mouse up after it shot nothing (browser).
+7. pointerup calls `endAction` with the pointer event in every state; `endAction` (`:401`) reads no parameter, so the event has no effect (Node).
+8. A pointer press with the hand called `attack`, which sets the swing to 0.2 s and the action cooldown to 0.35 s; the read 0.15 s later found 0.05 s and 0.2 s, and the canvas had the focus (browser). The press does nothing on the title, in a menu or with Simm down (Node).
+9. A pointer on Simm's own point aims 0, 0 (Node). The aim keeps its last value when the pointer does not move.
+10. Chromium's first mouse move reports the whole distance from 0, 0 as movement: the move to 640, 360 came with movement 640, 360 (browser). Every move in the route had movement, so none was skipped.
+11. Outdoors the pointer point is lifted by the height under it. The 480 Node points cover heights 0 to 9; the module with GAME-006's terrain (`fixtures/real_terrain.gd`) gives the same 480 points, bit for bit. The camp route points were all at height 0.
+12. In the cave the camera turn is refused with no toast: Z and d-pad right left the camera at 1 (browser). The pointer point in the cave was not turned, at camera 1 (browser).
+13. A camera between views turns by 1 and names the view "undefined": 1.5 turned to 0.5 or 2.5 with the toast "Vaade: undefined" and the tail (Node). Only a save can hold such a camera (G7-02).
+14. During the whale game Enter calls `activateMenu`, which finds no shown button, because the start button is hidden (`:610`, `:160-161`), so nothing happens (browser). Pad A presses nothing there (Node and browser).
+15. RT and Space raise the whale marker by 0.72 a second and it falls by 0.48 a second when let go (`model.js` `whaleStep`): RT held 0.5 s took it from 0 to 0.36, and let go 0.5 s back to 0.12 (browser).
+16. `whaleHeld` is set from RT or Space in every menu, not only the whale's: RT in the chest menu set it (Node and browser). It has no effect there, since the whale game runs only in the whale menu (`:615`).
+17. Escape during the whale game closes the menu and leaves the game object at status `playing` (browser). The next press at the whale makes a new game (`:637`).
+18. Pad X in the chest menu moved the focused stack, 12 wood, into the chest and wrote the save once (browser, screenshot `g7_31`).
+
+## Files (fourth slice)
+
+- `input_rules.gd`: the rules as static functions (`rotate_vector`, `pointer_world`, `pointer_move`, `pointer_down`, `pointer_up`, `pointer_cancel`, `menu_pointer_move`, `key_up`, `blur`, `visibility_change`, `page_hide`, `rotate_camera`) and the camera toast's texts in Estonian and English. Points are pairs of floats, not `Vector2`, which is single precision. The height is the caller's: `pointer_world` takes a Callable.
+- `options_rules.gd` (second slice, in REVIEW) gained two fields and two branches for this slice: `whale_playing` and `whale_held`; in `key`, Space during the whale game sets `whale_held` and returns; in `pad_frame`, each read in a menu sets `whale_held` from RT or a held Space, and A presses a button only when the whale game is not playing. The 48 tests of the first three slices pass unchanged.
+- `fixtures/browser_input.mjs` and `fixtures/browser_input.json`: the golden file. Node 22, no packages, no network. `src/model.js` and `src/i18n.js` are imported; 34 pieces of `src/game.js` are copied at run time as exact text, each found once (the second slice's 26 and 8 new ones; their lines are in the file's `copied` field). Each `heightAt` call is listed with its point and its height. The header of the `.mjs` names every stand-in. It holds 792 modifier cases, 198 key and 78 pad cases in the chest menu and the whale game, 5 RT reads, 12 key up and 12 focus cases, 60 camera cases, 480 pointer points, 48 quarter turns, 98 pointer moves, 6 button states, 5 menu pointer cases and the texts. Two runs gave the same bytes (417,997 bytes, sha256 `6a25a5fd…5c87`). Every number that is not a whole number is also listed in an `f64` table (1,033 entries).
+- `fixtures/input_route.cjs` and `fixtures/input_route.json`: the route in browser 0.6, in headless Chromium 158 (158.0.8127.36) on Linux, with Playwright's mouse and keyboard and one synthetic standard pad. The repository is served on a local port with one read-only line appended to the served copy of `src/game.js`. A listener on the canvas logs each pointer move, a MutationObserver lists the toast texts, and `Storage.setItem` is wrapped to count the save's writes. Four events are dispatched by the script, since headless Chromium does not lose the focus or hide the page: blur, the visibility change (hidden, then shown), pagehide and pointercancel. For these four, the state just before and just after is read in the same call as the dispatch, so no frame runs in between. The prepared saves are the version 6 save from `browser_saves.json` (title case `save_pad_a`) with the fields each run names changed. 3 runs, no page errors:
+  - `camp_mouse_et`: 71 inputs, 34 recorded steps;
+  - `cave_chest_en`: 24 inputs, 10 steps;
+  - `whale_et`: 24 inputs, 10 steps.
+  The route was recorded twice after its last change and both recordings pass the replay; the second is committed (124,124 bytes). It has its own `f64` table.
+- `evidence/`: four 1280×720 screenshots from the route.
+  - `g7_29_pointer_aim_camp.png`: the camp at camera 0 after the fourth pointer move, with the welcome toast.
+  - `g7_30_camera_turn_toast.png`: the camp after Z, camera 3, with the view toast.
+  - `g7_31_cave_chest_menu.png`: the first chest of the forest cave in English, 12 wood focused.
+  - `g7_32_whale_game_started.png`: the whale game after A started it, in Estonian.
+
+## Tests (fourth slice)
+
+19 tests in `tests/run_tests.gd`; with the first three slices the file has 67 tests and 13,690 checks, all passing.
+
+- `test_input_golden_present`, `test_input_sources_unchanged`: the case counts, Node 22, the four 0.6 files have the recorded sha256 (`game.js` the same as the second slice's), the 34 copied pieces name lines of `game.js`, and 8 of them start with the expected text.
+- `test_modifier_cases_match_browser`: the 792 Alt and Meta cases through `Options.key` with its modifier flag (finding 1).
+- `test_menu_key_cases_match_browser`, `test_menu_pad_cases_match_browser`: the 198 keys and 78 pad reads in the chest menu and the whale game, with `whale_held`, and the 5 RT reads on one whale game.
+- `test_keyup_and_focus_match_browser`: key up, blur, hidden, shown and pagehide (findings 2 to 5), and the same result in each of the three states.
+- `test_camera_cases_match_browser`, `test_input_texts_match_browser`: the 60 camera cases with their toasts (findings 12, 13) and the texts in both languages.
+- `test_rotate_vector_matches_browser`, `test_pointer_world_matches_browser`: the 48 quarter turns, and the 480 points to the bit, each height asked at 0.6's point and in 0.6's order, then again with the real terrain's heights (finding 11).
+- `test_pointer_move_matches_browser`, `test_pointer_buttons_match_browser`, `test_menu_pointer_matches_browser`: the 98 moves, the 6 button states (finding 7) and the 5 menu pointer cases.
+- `test_input_findings`: findings 2, 3, 4, 9, 12, 13, 14, 16 and 18 on the golden cases.
+- `test_input_route_present`, `test_input_route_pointer`, `test_input_route_camera`, `test_input_route_keys_and_buttons`, `test_input_route_chest_and_whale`: the three browser runs.
+  - Each of the 9 moves the canvas saw goes through `pointer_world`, with the real terrain's heights, and `pointer_move`; the aim, the face and the kept point are compared with the browser's doubles.
+  - Each Z, V and d-pad turn goes through `rotate_camera`; the camera, the toast written and the forgotten pointer are compared. The Alt and Meta presses go through `Options.key`.
+  - The bow by Space and by mouse, the hand press, and the four dispatched events are compared with the module's results (findings 3 to 6, 8).
+  - The chest menu and the whale game go through `Options.key` and `Options.pad_frame` (findings 14 to 18).
+
+Mutation check: 44 changes, 39 to `input_rules.gd` and 5 to the whale branches in `options_rules.gd`, each in its own copy of the package, with the full test file run on each. 44 of 44 were caught, each with 1 to 527 failed checks. The first run of the check was stopped after "Simm turns at an aim of 0.1" was missed, since no pointer move had an aim between 0.1 and 0.15 to the side. Three moves near that edge (aims 0.119, 0.148 and 0.158 to the side) and the 48 quarter turns were added to the golden file, one change was added for the turns, and the check was run again from the start; the change was then caught with 7 failed checks. The changes:
+
+- The pointer point: the height lifting 10 px a step; two height passes; the turn the wrong way; quarter 1 turned the wrong way; a part turn rounded to a whole turn; the turn and the heights also indoors; the canvas left edge ignored; the canvas height used for x.
+- Pointer move: Simm turning at an aim of 0.1, and at any aim; the face left and right swapped; the aim on Simm not a number; a move with no movement still aiming; only a sideways move counting; the point not kept.
+- The buttons: a press acting in a menu or with Simm down; no pointer capture; a press while building starting the action; pointercancel keeping the charge; pointerup saving; the menu pointer acting with no movement or on the focused button.
+- Key up and focus: key up forgetting the key; Space up keeping the whale held; every key up ending the action; blur keeping the keys or resetting the frame clock; a shown page saving; a hidden page keeping the frame clock; pagehide emptying the keys.
+- The camera: turning in a cave; keeping the pointer point; a camera between views named as north, or rounded; the turn without the added 4; the English view word; the English toast without the d-pad.
+- The whale branches in `options_rules.gd`: Space in the whale game pressing the button; Space holding in the whale menu before the game; RT holding only in the whale menu; a held Space key not holding; A pressing the button in the whale game.
+
+## Run (fourth slice)
+
+From the repository root, the golden file with Node 22:
+
+```bash
+node gameplay/GAME-007/fixtures/browser_input.mjs
+```
+
+Then the route, with Playwright and its Chromium:
+
+```bash
+node gameplay/GAME-007/fixtures/input_route.cjs
+```
+
+The tests are the same command as for the first slice.
+
+## What was looked at directly and what was not (fourth slice)
+
+Looked at directly: `src/game.js`, `src/model.js`, `src/i18n.js` and `src/index.html` at the hashes in the golden file; browser 0.6 in headless Chromium 158 on Linux in 3 runs, recorded twice after the last change to the route; the 4 screenshots.
+
+Not looked at:
+
+- Windows, the PC, a physical controller, a physical mouse and family play were not run.
+- A real loss of focus, a real hidden page and a real pointer cancel: the script dispatched these four events. The listeners ran as they would, but what a browser does around a real one (the order of events, frames while hidden) was not seen.
+- A press while building in the browser: the place call at the pointer is checked in Node only.
+- Heights above 0 under the pointer in the browser: the route's outdoor points were at the camp.
+- Touch and pen input; other window sizes than 1280 × 720.
+
+Evidence and opinion: the findings are evidence from 0.6's code and the recorded runs. "Possible changes" below is opinion.
+
+## Not in this package (fourth slice)
+
+- What each call does: the action and the bow (GAME-004D), placing (GAME-005C), the whale game's rules (GAME-006), the chest's stack moves (GAME-006 sixth slice), the menus (their packages).
+- The keys and the pad in the nine states of G7-24, and the view, bag and tab keys and the pad's art gate: G7-24.
+- The draw that follows a camera turn, and how `cam` follows Simm.
+
+## Possible changes (fourth slice; not 0.6, not built)
+
+- Pause on blur or a hidden page (finding 5). 0.6 empties the keys but keeps the game running, so night and its zombies go on while the window is in the background.
+- Round the camera when a save is read, so a camera between views cannot reach the toast (finding 13).
+
+## Limitations and questions for Codex (fourth slice)
+
+- Does the PC port read a pointer at all, and if it does, does it follow 0.6's point (finding 11) and the 0.15 face turn? Fable has not seen the PC input code.
+- `options_rules.gd` changed after its REVIEW delivery; the change adds the whale branches and leaves the 48 earlier tests passing. If Codex has reviewed the second slice already, the diff in this slice's commit is what to look at.
+
+## Rollback (fourth slice)
+
+Check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `c37697c`, and delete `input_rules.gd`, `fixtures/browser_input.mjs`, `fixtures/browser_input.json`, `fixtures/input_route.cjs`, `fixtures/input_route.json` and `evidence/g7_29` to `g7_32`.

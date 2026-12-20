@@ -603,6 +603,8 @@ var volume := VOLUME_DEFAULT
 var fullscreen := false
 var fullscreen_fails := false
 var tool_is_bow := false
+var whale_playing := false     # the whale menu's game is running (whaleGame.status 'playing'); fourth slice
+var whale_held := false        # 0.6's whaleHeld; fourth slice
 var actions_run := true        # false: game actions are only recorded, as in browser_options.mjs
 var events: Array = []
 
@@ -917,6 +919,10 @@ func key(code: String, repeat := false, modifier := false) -> bool:
 		if menu_kind in WORKBENCH_KINDS and code in ["PageUp", "PageDown"]:
 			events.append(["changeRecipeFilter", -1 if code == "PageUp" else 1])
 			return prevented
+		# :529, fourth slice: Space during the whale game holds the marker and does nothing else.
+		if menu_kind == "whale" and whale_playing and code == "Space":
+			whale_held = true
+			return true
 		if code == "BracketLeft":
 			change_tab(-1)
 			return prevented
@@ -1006,6 +1012,8 @@ func pad_frame(down: Array, axes: Array, now_ms: float) -> Dictionary:
 		pad_previous = held
 		return {"x": 0.0, "y": 0.0}
 	if paused:
+		# :550, fourth slice: in any menu the marker is held while RT or Space is down.
+		whale_held = held.has(PAD_RT) or bool(keys.get("Space", false))
 		if pressed.call(PAD_B) or pressed.call(PAD_MENU):
 			close_modal()
 		else:
@@ -1038,7 +1046,9 @@ func pad_frame(down: Array, axes: Array, now_ms: float) -> Dictionary:
 				menu_repeat_at = 0.0
 			if pressed.call(PAD_A):
 				input_mode = "pad"
-				activate_menu()
+				# :561, fourth slice: A does not press a button during the whale game.
+				if not (menu_kind == "whale" and whale_playing):
+					activate_menu()
 			if menu_kind in WORKBENCH_KINDS:
 				if pressed.call(PAD_LT):
 					events.append(["changeRecipeFilter", -1])

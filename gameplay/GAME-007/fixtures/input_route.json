@@ -1,0 +1,5964 @@
+{
+ "about": "GAME-007 fourth slice: the pointer, key up, blur and a hidden page, Alt and Meta, the camera turn, the chest menu and the whale game, played in browser 0.6 (src/index.html served from this checkout) in headless Chromium by mouse, keyboard and a synthetic pad, with four events dispatched by the script. Read with getters appended to the served game.js; nothing in src/ changed.",
+ "chromium": "158.0.8127.36",
+ "viewport": [
+  1280,
+  720
+ ],
+ "sources": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/i18n.js": "8595a270b98251a1f38319768547a67f911ed0a40ceb408f34e7b7a284728ea2",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69",
+  "gameplay/GAME-007/fixtures/browser_saves.json": "2e22d3479594a4be729a908b85cb718037d4bc7d8db9665b943eb5e5a2b35e74"
+ },
+ "runs": [
+  {
+   "id": "camp_mouse_et",
+   "about": "Estonian. The save_pad_a save at camp (1200, 992), camera 0, with the tools hand, axe, pickaxe and bow. The pad is in from the start; A continues.",
+   "lang": "et",
+   "inputs": [
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the save continues"
+    ],
+    [
+     "mouse_move",
+     640,
+     360
+    ],
+    [
+     "record",
+     "mouse to 640, 360"
+    ],
+    [
+     "mouse_move",
+     900,
+     300
+    ],
+    [
+     "record",
+     "mouse to 900, 300"
+    ],
+    [
+     "mouse_move",
+     400,
+     500
+    ],
+    [
+     "record",
+     "mouse to 400, 500"
+    ],
+    [
+     "mouse_move",
+     1000,
+     620
+    ],
+    [
+     "record",
+     "mouse to 1000, 620"
+    ],
+    [
+     "press",
+     "KeyZ"
+    ],
+    [
+     "record",
+     "Z: the camera turns"
+    ],
+    [
+     "mouse_move",
+     700,
+     250
+    ],
+    [
+     "record",
+     "mouse to 700, 250 with the camera turned"
+    ],
+    [
+     "press",
+     "KeyV"
+    ],
+    [
+     "record",
+     "V"
+    ],
+    [
+     "press",
+     "KeyV"
+    ],
+    [
+     "record",
+     "V again"
+    ],
+    [
+     "pad",
+     [
+      15
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "d-pad right"
+    ],
+    [
+     "pad",
+     [
+      14
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "d-pad left"
+    ],
+    [
+     "mouse_move",
+     520,
+     440
+    ],
+    [
+     "record",
+     "mouse to 520, 440 at camera 1"
+    ],
+    [
+     "press",
+     "Alt+KeyZ"
+    ],
+    [
+     "record",
+     "Alt+Z"
+    ],
+    [
+     "press",
+     "Meta+KeyV"
+    ],
+    [
+     "record",
+     "Meta+V"
+    ],
+    [
+     "press",
+     "Alt+Digit4"
+    ],
+    [
+     "record",
+     "Alt+4"
+    ],
+    [
+     "mouse_move",
+     760,
+     360
+    ],
+    [
+     "mouse_down"
+    ],
+    [
+     "record",
+     "mouse down with the hand"
+    ],
+    [
+     "mouse_up"
+    ],
+    [
+     "record",
+     "mouse up"
+    ],
+    [
+     "press",
+     "Digit4"
+    ],
+    [
+     "record",
+     "4: the bow"
+    ],
+    [
+     "key_down",
+     "Space"
+    ],
+    [
+     "record",
+     "Space held 0.5 s with the bow"
+    ],
+    [
+     "key_up",
+     "Space"
+    ],
+    [
+     "record",
+     "Space let go"
+    ],
+    [
+     "key_down",
+     "Space"
+    ],
+    [
+     "record",
+     "Space held again"
+    ],
+    [
+     "dispatch",
+     "blur"
+    ],
+    [
+     "record",
+     "blur while Space is held"
+    ],
+    [
+     "key_up",
+     "Space"
+    ],
+    [
+     "record",
+     "Space let go after the blur"
+    ],
+    [
+     "mouse_down"
+    ],
+    [
+     "record",
+     "mouse down with the bow"
+    ],
+    [
+     "dispatch",
+     "pointercancel"
+    ],
+    [
+     "record",
+     "pointercancel"
+    ],
+    [
+     "mouse_up"
+    ],
+    [
+     "record",
+     "mouse up after the cancel"
+    ],
+    [
+     "mouse_down"
+    ],
+    [
+     "record",
+     "mouse down with the bow again"
+    ],
+    [
+     "mouse_up"
+    ],
+    [
+     "record",
+     "mouse up: the arrow"
+    ],
+    [
+     "key_down",
+     "KeyW"
+    ],
+    [
+     "record",
+     "W held"
+    ],
+    [
+     "dispatch",
+     "hidden"
+    ],
+    [
+     "record",
+     "page hidden while W is held"
+    ],
+    [
+     "record",
+     "0.4 s later"
+    ],
+    [
+     "dispatch",
+     "shown"
+    ],
+    [
+     "record",
+     "page shown"
+    ],
+    [
+     "key_up",
+     "KeyW"
+    ],
+    [
+     "record",
+     "W let go"
+    ],
+    [
+     "dispatch",
+     "pagehide"
+    ],
+    [
+     "record",
+     "pagehide"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "A: the save continues",
+     "at_s": 1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 640, 360",
+     "at_s": 1.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.023802777946290328,
+      0.9997166737441363
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1200.4705882352941,
+      1011.7647058823529
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 1,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 900, 300",
+     "at_s": 1.3,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.9949155892628786,
+      -0.10071231425053656
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1353.4117647058824,
+      976.4705882352941
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 400, 500",
+     "at_s": 1.5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.809320929129603,
+      0.5873666943850288
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1059.2941176470588,
+      1094.1176470588234
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 3,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 1000, 620",
+     "at_s": 1.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7543353962463955,
+      0.6564892306578941
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1412.235294117647,
+      1176.7058823529412
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 4,
+     "toast_count": 1
+    },
+    {
+     "label": "Z: the camera turns",
+     "at_s": 2.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 3,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7543353962463955,
+      0.6564892306578941
+     ],
+     "cam": [
+      616,
+      -1392
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: L\u00c4\u00c4S \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 4,
+     "toast_count": 2
+    },
+    {
+     "label": "mouse to 700, 250 with the camera turned",
+     "at_s": 2.3,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 3,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7824649548414869,
+      0.6226946237481981
+     ],
+     "cam": [
+      616,
+      -1392
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1244.9411764705883,
+      1027.764705882353
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: L\u00c4\u00c4S \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 5,
+     "toast_count": 2
+    },
+    {
+     "label": "V",
+     "at_s": 2.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7824649548414869,
+      0.6226946237481981
+     ],
+     "cam": [
+      824,
+      800
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: P\u00d5HI \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 5,
+     "toast_count": 3
+    },
+    {
+     "label": "V again",
+     "at_s": 2.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7824649548414869,
+      0.6226946237481981
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 5,
+     "toast_count": 4
+    },
+    {
+     "label": "d-pad right",
+     "at_s": 3.3,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 2,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7824649548414869,
+      0.6226946237481981
+     ],
+     "cam": [
+      -1576,
+      -1184
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: L\u00d5UNA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 5,
+     "toast_count": 5
+    },
+    {
+     "label": "d-pad left",
+     "at_s": 3.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.7824649548414869,
+      0.6226946237481981
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 5,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse to 520, 440 at camera 1",
+     "at_s": 3.8,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.6898977666007313,
+      0.7239068114331589
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1266.8235294117649,
+      1062.1176470588234
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 6,
+     "toast_count": 6
+    },
+    {
+     "label": "Alt+Z",
+     "at_s": 4.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.6898977666007313,
+      0.7239068114331589
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1266.8235294117649,
+      1062.1176470588234
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 6,
+     "toast_count": 6
+    },
+    {
+     "label": "Meta+V",
+     "at_s": 4.4,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.6898977666007313,
+      0.7239068114331589
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1266.8235294117649,
+      1062.1176470588234
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 6,
+     "toast_count": 6
+    },
+    {
+     "label": "Alt+4",
+     "at_s": 4.7,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.6898977666007313,
+      0.7239068114331589
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1266.8235294117649,
+      1062.1176470588234
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 6,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse down with the hand",
+     "at_s": 5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": 0.04999999999999998,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0.19999999999999996,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse up",
+     "at_s": 5.2,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -0.11659999999999948,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0.033400000000000526,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "4: the bow",
+     "at_s": 5.5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -0.4165999999999994,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "Space held 0.5 s with the bow",
+     "at_s": 6.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -1.0832000000000002,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": {
+      "time": 0.6498999999999998
+     },
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false,
+      "Space": true
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "Space let go",
+     "at_s": 6.3,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -1.2498999999999993,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false,
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0.09999999999999995,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "Space held again",
+     "at_s": 6.8,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -1.7165999999999975,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": {
+      "time": 0.4500000000000002
+     },
+     "keys": {
+      "KeyZ": false,
+      "KeyV": false,
+      "AltLeft": false,
+      "MetaLeft": false,
+      "Digit4": false,
+      "Space": true
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "blur while Space is held",
+     "at_s": 6.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -1.8831999999999978,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "Space let go after the blur",
+     "at_s": 7.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -2.049799999999998,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": false,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse down with the bow",
+     "at_s": 7.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -2.533199999999996,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": {
+      "time": 0.4667
+     },
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": true,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "pointercancel",
+     "at_s": 7.7,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -2.6831999999999954,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": true,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse up after the cancel",
+     "at_s": 7.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -2.8497999999999952,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": true,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse down with the bow again",
+     "at_s": 8.5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -3.4164999999999925,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": {
+      "time": 0.566699999999999
+     },
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 1,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+     "toast_hidden": true,
+     "save_writes": 1,
+     "move_count": 7,
+     "toast_count": 6
+    },
+    {
+     "label": "mouse up: the arrow",
+     "at_s": 8.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1200,
+     "y": 992,
+     "face": 1,
+     "swing": -3.5830999999999933,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      1008
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0.08339999999999967,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 3,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "W held",
+     "at_s": 9.2,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1142.2500000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.133099999999993,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      950
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "Space": false,
+      "KeyW": true
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 3,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "page hidden while W is held",
+     "at_s": 9.7,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1140.4965000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.149799999999994,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      949
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 4,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "0.4 s later",
+     "at_s": 10.2,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1140.4965000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.149799999999994,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      949
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 4,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "page shown",
+     "at_s": 10.3,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1140.4965000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.283099999999997,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      949
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 4,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "W let go",
+     "at_s": 10.5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1140.4965000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.449799999999998,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      949
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyW": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 4,
+     "move_count": 7,
+     "toast_count": 7
+    },
+    {
+     "label": "pagehide",
+     "at_s": 10.6,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": false,
+     "interior": false,
+     "x": 1140.4965000000025,
+     "y": 992,
+     "face": -1,
+     "swing": -4.616500000000001,
+     "aim": [
+      0.267972918481869,
+      -0.9634264450181496
+     ],
+     "cam": [
+      -1368,
+      949
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      1219.764705882353,
+      920.9411764705882
+     ],
+     "charge": null,
+     "keys": {
+      "KeyW": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 3,
+     "arrows_fired": 2,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles.",
+     "toast_hidden": false,
+     "save_writes": 5,
+     "move_count": 7,
+     "toast_count": 7
+    }
+   ],
+   "shots": [
+    "g7_29_pointer_aim_camp.png",
+    "g7_30_camera_turn_toast.png"
+   ],
+   "dispatches": [
+    {
+     "kind": "blur",
+     "step": 21,
+     "before": {
+      "save_writes": 0,
+      "keys": {
+       "KeyZ": false,
+       "KeyV": false,
+       "AltLeft": false,
+       "MetaLeft": false,
+       "Digit4": false,
+       "Space": true
+      },
+      "charge": {
+       "time": 0.46660000000000057
+      },
+      "last": 7335.5,
+      "paused": false
+     },
+     "after": {
+      "save_writes": 1,
+      "keys": {},
+      "charge": null,
+      "last": 7335.5,
+      "paused": false
+     }
+    },
+    {
+     "kind": "pointercancel",
+     "step": 24,
+     "before": {
+      "save_writes": 1,
+      "keys": {
+       "Space": false
+      },
+      "charge": {
+       "time": 0.4667
+      },
+      "last": 8135.5,
+      "paused": false
+     },
+     "after": {
+      "save_writes": 1,
+      "keys": {
+       "Space": false
+      },
+      "charge": null,
+      "last": 8135.5,
+      "paused": false
+     }
+    },
+    {
+     "kind": "hidden",
+     "step": 29,
+     "before": {
+      "save_writes": 3,
+      "keys": {
+       "Space": false,
+       "KeyW": true
+      },
+      "charge": null,
+      "last": 9752.1,
+      "paused": false
+     },
+     "after": {
+      "save_writes": 4,
+      "keys": {},
+      "charge": null,
+      "last": 0,
+      "paused": false
+     }
+    },
+    {
+     "kind": "shown",
+     "step": 31,
+     "before": {
+      "save_writes": 4,
+      "keys": {},
+      "charge": null,
+      "last": 10718.7,
+      "paused": false
+     },
+     "after": {
+      "save_writes": 4,
+      "keys": {},
+      "charge": null,
+      "last": 0,
+      "paused": false
+     }
+    },
+    {
+     "kind": "pagehide",
+     "step": 33,
+     "before": {
+      "save_writes": 4,
+      "keys": {
+       "KeyW": false
+      },
+      "charge": null,
+      "last": 11035.4,
+      "paused": false
+     },
+     "after": {
+      "save_writes": 5,
+      "keys": {
+       "KeyW": false
+      },
+      "charge": null,
+      "last": 11035.4,
+      "paused": false
+     }
+    }
+   ],
+   "stored": {
+    "simm-language": "et",
+    "simm-save-v1": "{\"version\":6,\"state\":{\"inventory\":{\"bone\":0,\"cloth\":0,\"fang\":0,\"fur\":0,\"frostShard\":0,\"trollMoss\":0,\"gold\":0,\"banana\":0,\"salve\":0,\"wood\":9,\"stone\":0,\"berries\":0,\"crystal\":0,\"star\":0,\"herbs\":0,\"meat\":0,\"roast\":0,\"stew\":0,\"ironOre\":0,\"copperOre\":0,\"iron\":0,\"copper\":0,\"slab\":0,\"fish\":0,\"cookedFish\":0,\"carrot\":0,\"potato\":0,\"magicFlower\":0,\"healPotion\":0,\"speedPotion\":0,\"peacePotion\":0,\"water\":0,\"pearl\":0,\"fiber\":0,\"sand\":0,\"glass\":0,\"bakedPotato\":0},\"bagSlots\":20,\"gathered\":{\"wood\":0,\"stone\":0,\"berries\":0},\"tools\":[\"hand\",\"axe\",\"pickaxe\",\"bow\"],\"buildings\":[],\"skills\":{\"combat\":0,\"craft\":0,\"gather\":0,\"star\":0},\"level\":1,\"xp\":0,\"points\":0,\"health\":5,\"hunger\":100,\"day\":4,\"time\":0,\"worldAge\":0,\"drops\":[],\"crystalFound\":false,\"alienFriend\":false,\"alienFollowing\":true,\"alien\":null,\"shelterFound\":false,\"nightsSurvived\":0,\"beaconBuilt\":false,\"meteorArrived\":true,\"inCave\":false,\"stumpsRemoved\":[],\"regrowth\":{},\"wildlifeReturns\":[],\"effects\":{},\"thirst\":100,\"heat\":0,\"camera\":0,\"jump\":0,\"interior\":null,\"roomItems\":[],\"npcQuests\":{},\"harvested\":0,\"whalesReleased\":0,\"boatId\":null,\"worldVersion\":6,\"home\":{\"level\":0,\"x\":24,\"y\":33,\"order\":null},\"caveKind\":null,\"caveDiscovered\":false,\"rainbow\":null,\"rainbowCheckedDay\":0,\"player\":{\"x\":1200,\"y\":992,\"face\":1,\"walk\":0},\"wildlife\":[{\"type\":\"wolf\",\"x\":768,\"y\":704,\"homeX\":768,\"homeY\":704,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"wolf\",\"x\":1280,\"y\":1024,\"homeX\":1280,\"homeY\":1024,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"bear\",\"x\":1248,\"y\":384,\"homeX\":1248,\"homeY\":384,\"hp\":7,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1568,\"y\":384,\"homeX\":1568,\"homeY\":384,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1664,\"y\":256,\"homeX\":1664,\"homeY\":256,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1360,\"y\":1456,\"homeX\":1360,\"homeY\":1456,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1872,\"y\":1552,\"homeX\":1872,\"homeY\":1552,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2128,\"y\":592,\"homeX\":2128,\"homeY\":592,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2480,\"y\":400,\"homeX\":2480,\"homeY\":400,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"arcticFox\",\"x\":2768,\"y\":592,\"homeX\":2768,\"homeY\":592,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"polarBear\",\"x\":2704,\"y\":336,\"homeX\":2704,\"homeY\":336,\"hp\":8,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2000,\"y\":400,\"homeX\":2000,\"homeY\":400,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2992,\"y\":432,\"homeX\":2992,\"homeY\":432,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2320,\"y\":656,\"homeX\":2320,\"homeY\":656,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2896,\"y\":304,\"homeX\":2896,\"homeY\":304,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"jaguar\",\"x\":1392,\"y\":2480,\"homeX\":1392,\"homeY\":2480,\"hp\":5,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":496,\"y\":2192,\"homeX\":496,\"homeY\":2192,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0}],\"depleted\":[]}}"
+   },
+   "moves": [
+    [
+     640,
+     360,
+     640,
+     360
+    ],
+    [
+     900,
+     300,
+     260,
+     -60
+    ],
+    [
+     400,
+     500,
+     -500,
+     200
+    ],
+    [
+     1000,
+     620,
+     600,
+     120
+    ],
+    [
+     700,
+     250,
+     -300,
+     -370
+    ],
+    [
+     520,
+     440,
+     -180,
+     190
+    ],
+    [
+     760,
+     360,
+     240,
+     -80
+    ]
+   ],
+   "toasts": [
+    "Tere tagasi, Simm!",
+    "Vaade: L\u00c4\u00c4S \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+    "Vaade: P\u00d5HI \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+    "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+    "Vaade: L\u00d5UNA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+    "Vaade: IDA \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192",
+    "Saak j\u00e4i maha \u2014 korja A / E-ga \u00fcles."
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "cave_chest_en",
+   "about": "English. The save_pad_a save in the forest cave in front of its first chest (752, 1596), camera 1, with 12 wood and 5 stone. The pad is in from the start; A continues.",
+   "lang": "en",
+   "inputs": [
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the save continues"
+    ],
+    [
+     "press",
+     "KeyZ"
+    ],
+    [
+     "record",
+     "Z in the cave"
+    ],
+    [
+     "pad",
+     [
+      15
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "d-pad right in the cave"
+    ],
+    [
+     "mouse_move",
+     640,
+     360
+    ],
+    [
+     "record",
+     "mouse to 640, 360"
+    ],
+    [
+     "mouse_move",
+     300,
+     200
+    ],
+    [
+     "record",
+     "mouse to 300, 200"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the chest menu"
+    ],
+    [
+     "pad",
+     [
+      7
+     ]
+    ],
+    [
+     "record",
+     "RT held in the chest menu"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "RT let go"
+    ],
+    [
+     "pad",
+     [
+      2
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "X: the focused stack"
+    ],
+    [
+     "press",
+     "Escape"
+    ],
+    [
+     "record",
+     "Escape"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "A: the save continues",
+     "at_s": 0.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "Z in the cave",
+     "at_s": 1.2,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "d-pad right in the cave",
+     "at_s": 1.5,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 640, 360",
+     "at_s": 1.7,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      0.023802777946290328,
+      0.9997166737441363
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      752.4705882352941,
+      1615.764705882353
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 1,
+     "toast_count": 1
+    },
+    {
+     "label": "mouse to 300, 200",
+     "at_s": 1.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {
+      "KeyZ": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "A: the chest menu",
+     "at_s": 2.5,
+     "started": true,
+     "paused": true,
+     "menu": "chest",
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BUTTON",
+     "focus_key": "in:wood",
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "RT held in the chest menu",
+     "at_s": 2.9,
+     "started": true,
+     "paused": true,
+     "menu": "chest",
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": true,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BUTTON",
+     "focus_key": "in:wood",
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "RT let go",
+     "at_s": 3.2,
+     "started": true,
+     "paused": true,
+     "menu": "chest",
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 12,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BUTTON",
+     "focus_key": "in:wood",
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "X: the focused stack",
+     "at_s": 3.8,
+     "started": true,
+     "paused": true,
+     "menu": "chest",
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 0,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BUTTON",
+     "focus_key": "in:stone",
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 1,
+     "move_count": 2,
+     "toast_count": 1
+    },
+    {
+     "label": "Escape",
+     "at_s": 4.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "en",
+     "input_mode": "mouse",
+     "camera": 1,
+     "in_cave": true,
+     "interior": false,
+     "x": 752,
+     "y": 1596,
+     "face": -1,
+     "swing": 0,
+     "aim": [
+      -0.9370537588613529,
+      -0.3491851271228622
+     ],
+     "cam": [
+      376,
+      1404
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": [
+      552.4705882352941,
+      1521.6470588235295
+     ],
+     "charge": null,
+     "keys": {
+      "Escape": false
+     },
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 0,
+      "stone": 5,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Welcome back, Simm!",
+     "toast_hidden": false,
+     "save_writes": 1,
+     "move_count": 2,
+     "toast_count": 1
+    }
+   ],
+   "shots": [
+    "g7_31_cave_chest_menu.png"
+   ],
+   "dispatches": [],
+   "stored": {
+    "simm-language": "en",
+    "simm-save-v1": "{\"version\":6,\"state\":{\"inventory\":{\"bone\":0,\"cloth\":0,\"fang\":0,\"fur\":0,\"frostShard\":0,\"trollMoss\":0,\"gold\":0,\"banana\":0,\"salve\":0,\"wood\":12,\"stone\":5,\"berries\":0,\"crystal\":0,\"star\":0,\"herbs\":0,\"meat\":0,\"roast\":0,\"stew\":0,\"ironOre\":0,\"copperOre\":0,\"iron\":0,\"copper\":0,\"slab\":0,\"fish\":0,\"cookedFish\":0,\"carrot\":0,\"potato\":0,\"magicFlower\":0,\"healPotion\":0,\"speedPotion\":0,\"peacePotion\":0,\"water\":0,\"pearl\":0,\"fiber\":0,\"sand\":0,\"glass\":0,\"bakedPotato\":0},\"bagSlots\":20,\"gathered\":{\"wood\":0,\"stone\":0,\"berries\":0},\"tools\":[\"hand\",\"axe\"],\"buildings\":[],\"skills\":{\"combat\":0,\"craft\":0,\"gather\":0,\"star\":0},\"level\":1,\"xp\":0,\"points\":0,\"health\":5,\"hunger\":100,\"day\":4,\"time\":0,\"worldAge\":0,\"drops\":[],\"crystalFound\":false,\"alienFriend\":false,\"alienFollowing\":true,\"alien\":null,\"shelterFound\":false,\"nightsSurvived\":0,\"beaconBuilt\":false,\"meteorArrived\":true,\"inCave\":true,\"stumpsRemoved\":[],\"regrowth\":{},\"wildlifeReturns\":[],\"effects\":{},\"thirst\":100,\"heat\":0,\"camera\":1,\"jump\":0,\"interior\":null,\"roomItems\":[],\"npcQuests\":{},\"harvested\":0,\"whalesReleased\":0,\"boatId\":null,\"worldVersion\":6,\"home\":{\"level\":0,\"x\":24,\"y\":33,\"order\":null},\"caveKind\":null,\"caveDiscovered\":true,\"rainbow\":null,\"rainbowCheckedDay\":0,\"player\":{\"x\":752,\"y\":1596,\"face\":1,\"walk\":0},\"wildlife\":[{\"type\":\"wolf\",\"x\":768,\"y\":704,\"homeX\":768,\"homeY\":704,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"wolf\",\"x\":1280,\"y\":1024,\"homeX\":1280,\"homeY\":1024,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"bear\",\"x\":1248,\"y\":384,\"homeX\":1248,\"homeY\":384,\"hp\":7,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1568,\"y\":384,\"homeX\":1568,\"homeY\":384,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1664,\"y\":256,\"homeX\":1664,\"homeY\":256,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1360,\"y\":1456,\"homeX\":1360,\"homeY\":1456,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1872,\"y\":1552,\"homeX\":1872,\"homeY\":1552,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2128,\"y\":592,\"homeX\":2128,\"homeY\":592,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2480,\"y\":400,\"homeX\":2480,\"homeY\":400,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"arcticFox\",\"x\":2768,\"y\":592,\"homeX\":2768,\"homeY\":592,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"polarBear\",\"x\":2704,\"y\":336,\"homeX\":2704,\"homeY\":336,\"hp\":8,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2000,\"y\":400,\"homeX\":2000,\"homeY\":400,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2992,\"y\":432,\"homeX\":2992,\"homeY\":432,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2320,\"y\":656,\"homeX\":2320,\"homeY\":656,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2896,\"y\":304,\"homeX\":2896,\"homeY\":304,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"jaguar\",\"x\":1392,\"y\":2480,\"homeX\":1392,\"homeY\":2480,\"hp\":5,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":496,\"y\":2192,\"homeX\":496,\"homeY\":2192,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0}],\"depleted\":[]}}"
+   },
+   "moves": [
+    [
+     640,
+     360,
+     640,
+     360
+    ],
+    [
+     300,
+     200,
+     -340,
+     -160
+    ]
+   ],
+   "toasts": [
+    "Welcome back, Simm!"
+   ],
+   "page_errors": []
+  },
+  {
+   "id": "whale_et",
+   "about": "Estonian. The save_pad_a save in a boat on the sea at (5660, 2096), 196 px from the whale. The pad is in from the start; A continues.",
+   "lang": "et",
+   "inputs": [
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the save continues"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the whale menu"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A: the game starts"
+    ],
+    [
+     "pad",
+     [
+      0
+     ]
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "A during the game"
+    ],
+    [
+     "press",
+     "Enter"
+    ],
+    [
+     "record",
+     "Enter during the game"
+    ],
+    [
+     "pad",
+     [
+      7
+     ]
+    ],
+    [
+     "record",
+     "RT held 0.5 s"
+    ],
+    [
+     "pad",
+     []
+    ],
+    [
+     "record",
+     "RT let go 0.5 s"
+    ],
+    [
+     "key_down",
+     "Space"
+    ],
+    [
+     "record",
+     "Space held 0.5 s"
+    ],
+    [
+     "key_up",
+     "Space"
+    ],
+    [
+     "record",
+     "Space let go"
+    ],
+    [
+     "press",
+     "Escape"
+    ],
+    [
+     "record",
+     "Escape"
+    ]
+   ],
+   "steps": [
+    {
+     "label": "A: the save continues",
+     "at_s": 0.9,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": null,
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "A: the whale menu",
+     "at_s": 1.6,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "mouse",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": {
+      "status": "ready",
+      "marker": 0.5,
+      "progress": 0
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "whaleStart",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "A: the game starts",
+     "at_s": 2,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0.308048,
+      "progress": 0.04132799999999992
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "A during the game",
+     "at_s": 2.5,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {},
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0.08408000000000003,
+      "progress": 0.003999999999999927
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "Enter during the game",
+     "at_s": 2.7,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false
+     },
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0,
+      "progress": 0
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "RT held 0.5 s",
+     "at_s": 3.2,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false
+     },
+     "whale_held": true,
+     "whale": {
+      "status": "playing",
+      "marker": 0.35999999999999993,
+      "progress": 0.026687999999999885
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "RT let go 0.5 s",
+     "at_s": 3.7,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false
+     },
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0.11999999999999986,
+      "progress": 0.18668799999999988
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "Space held 0.5 s",
+     "at_s": 4.4,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false,
+      "Space": true
+     },
+     "whale_held": true,
+     "whale": {
+      "status": "playing",
+      "marker": 0.5879999999999997,
+      "progress": 0.3146480000000001
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "Space let go",
+     "at_s": 4.9,
+     "started": true,
+     "paused": true,
+     "menu": "whale",
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false,
+      "Space": false
+     },
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0.37204799999999927,
+      "progress": 0.43865600000000005
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "BODY",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    },
+    {
+     "label": "Escape",
+     "at_s": 5.1,
+     "started": true,
+     "paused": false,
+     "menu": null,
+     "language": "et",
+     "input_mode": "pad",
+     "camera": 0,
+     "in_cave": false,
+     "interior": false,
+     "x": 5660,
+     "y": 2096,
+     "face": 1,
+     "swing": 0,
+     "aim": [
+      1,
+      0
+     ],
+     "cam": [
+      5284,
+      1904
+     ],
+     "viewport": [
+      752.9411764705883,
+      423.5294117647059
+     ],
+     "rect": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+     },
+     "pointer": null,
+     "charge": null,
+     "keys": {
+      "Enter": false,
+      "Space": false,
+      "Escape": false
+     },
+     "whale_held": false,
+     "whale": {
+      "status": "playing",
+      "marker": 0.37204799999999927,
+      "progress": 0.43865600000000005
+     },
+     "action_cooldown": 0,
+     "tool": 0,
+     "arrows_fired": 0,
+     "inventory": {
+      "bone": 0,
+      "cloth": 0,
+      "fang": 0,
+      "fur": 0,
+      "frostShard": 0,
+      "trollMoss": 0,
+      "gold": 0,
+      "banana": 0,
+      "salve": 0,
+      "wood": 9,
+      "stone": 0,
+      "berries": 0,
+      "crystal": 0,
+      "star": 0,
+      "herbs": 0,
+      "meat": 0,
+      "roast": 0,
+      "stew": 0,
+      "ironOre": 0,
+      "copperOre": 0,
+      "iron": 0,
+      "copper": 0,
+      "slab": 0,
+      "fish": 0,
+      "cookedFish": 0,
+      "carrot": 0,
+      "potato": 0,
+      "magicFlower": 0,
+      "healPotion": 0,
+      "speedPotion": 0,
+      "peacePotion": 0,
+      "water": 0,
+      "pearl": 0,
+      "fiber": 0,
+      "sand": 0,
+      "glass": 0,
+      "bakedPotato": 0
+     },
+     "menu_index": 0,
+     "focus": "game",
+     "focus_key": null,
+     "toast": "Tere tagasi, Simm!",
+     "toast_hidden": false,
+     "save_writes": 0,
+     "move_count": 0,
+     "toast_count": 1
+    }
+   ],
+   "shots": [
+    "g7_32_whale_game_started.png"
+   ],
+   "dispatches": [],
+   "stored": {
+    "simm-language": "et",
+    "simm-save-v1": "{\"version\":6,\"state\":{\"inventory\":{\"bone\":0,\"cloth\":0,\"fang\":0,\"fur\":0,\"frostShard\":0,\"trollMoss\":0,\"gold\":0,\"banana\":0,\"salve\":0,\"wood\":9,\"stone\":0,\"berries\":0,\"crystal\":0,\"star\":0,\"herbs\":0,\"meat\":0,\"roast\":0,\"stew\":0,\"ironOre\":0,\"copperOre\":0,\"iron\":0,\"copper\":0,\"slab\":0,\"fish\":0,\"cookedFish\":0,\"carrot\":0,\"potato\":0,\"magicFlower\":0,\"healPotion\":0,\"speedPotion\":0,\"peacePotion\":0,\"water\":0,\"pearl\":0,\"fiber\":0,\"sand\":0,\"glass\":0,\"bakedPotato\":0},\"bagSlots\":20,\"gathered\":{\"wood\":0,\"stone\":0,\"berries\":0},\"tools\":[\"hand\",\"axe\"],\"buildings\":[{\"type\":\"boat\",\"x\":176,\"y\":65,\"id\":\"boat-route\"}],\"skills\":{\"combat\":0,\"craft\":0,\"gather\":0,\"star\":0},\"level\":1,\"xp\":0,\"points\":0,\"health\":5,\"hunger\":100,\"day\":4,\"time\":0,\"worldAge\":0,\"drops\":[],\"crystalFound\":false,\"alienFriend\":false,\"alienFollowing\":true,\"alien\":null,\"shelterFound\":false,\"nightsSurvived\":0,\"beaconBuilt\":false,\"meteorArrived\":true,\"inCave\":false,\"stumpsRemoved\":[],\"regrowth\":{},\"wildlifeReturns\":[],\"effects\":{},\"thirst\":100,\"heat\":0,\"camera\":0,\"jump\":0,\"interior\":null,\"roomItems\":[],\"npcQuests\":{},\"harvested\":0,\"whalesReleased\":0,\"boatId\":\"boat-route\",\"worldVersion\":6,\"home\":{\"level\":0,\"x\":24,\"y\":33,\"order\":null},\"caveKind\":null,\"caveDiscovered\":false,\"rainbow\":null,\"rainbowCheckedDay\":0,\"player\":{\"x\":5660,\"y\":2096,\"face\":1,\"walk\":0},\"wildlife\":[{\"type\":\"wolf\",\"x\":768,\"y\":704,\"homeX\":768,\"homeY\":704,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"wolf\",\"x\":1280,\"y\":1024,\"homeX\":1280,\"homeY\":1024,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"bear\",\"x\":1248,\"y\":384,\"homeX\":1248,\"homeY\":384,\"hp\":7,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1568,\"y\":384,\"homeX\":1568,\"homeY\":384,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"skeleton\",\"x\":1664,\"y\":256,\"homeX\":1664,\"homeY\":256,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1360,\"y\":1456,\"homeX\":1360,\"homeY\":1456,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":1872,\"y\":1552,\"homeX\":1872,\"homeY\":1552,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2128,\"y\":592,\"homeX\":2128,\"homeY\":592,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"snowHare\",\"x\":2480,\"y\":400,\"homeX\":2480,\"homeY\":400,\"hp\":1,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"arcticFox\",\"x\":2768,\"y\":592,\"homeX\":2768,\"homeY\":592,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"polarBear\",\"x\":2704,\"y\":336,\"homeX\":2704,\"homeY\":336,\"hp\":8,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2000,\"y\":400,\"homeX\":2000,\"homeY\":400,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"ibex\",\"x\":2992,\"y\":432,\"homeX\":2992,\"homeY\":432,\"hp\":3,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2320,\"y\":656,\"homeX\":2320,\"homeY\":656,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"troll\",\"x\":2896,\"y\":304,\"homeX\":2896,\"homeY\":304,\"hp\":4,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"jaguar\",\"x\":1392,\"y\":2480,\"homeX\":1392,\"homeY\":2480,\"hp\":5,\"dir\":0,\"timer\":1,\"step\":0},{\"type\":\"fox\",\"x\":496,\"y\":2192,\"homeX\":496,\"homeY\":2192,\"hp\":2,\"dir\":0,\"timer\":1,\"step\":0}],\"depleted\":[]}}"
+   },
+   "moves": [],
+   "toasts": [
+    "Tere tagasi, Simm!"
+   ],
+   "page_errors": []
+  }
+ ],
+ "f64": {
+  "752.9411764705883": "8887878787878740",
+  "423.5294117647059": "7978787878787a40",
+  "1.1": "9a9999999999f13f",
+  "0.023802777946290328": "f2435563c15f983f",
+  "0.9997166737441363": "28e75fd2adfdef3f",
+  "1200.4705882352941": "e2e1e1e1e1c19240",
+  "1011.7647058823529": "1e1e1e1e1e9e8f40",
+  "1.3": "cdccccccccccf43f",
+  "0.9949155892628786": "ab44c53759d6ef3f",
+  "-0.10071231425053656": "0cb2024048c8b9bf",
+  "1353.4117647058824": "a6a5a5a5a5259540",
+  "976.4705882352941": "c4c3c3c3c3838e40",
+  "1.5": "000000000000f83f",
+  "-0.809320929129603": "2f8f5201f5e5e9bf",
+  "0.5873666943850288": "1f96e43cb5cbe23f",
+  "1059.2941176470588": "2d2d2d2d2d8d9040",
+  "1094.1176470588234": "7878787878189140",
+  "1.6": "9a9999999999f93f",
+  "0.7543353962463955": "b4fd22fc8323e83f",
+  "0.6564892306578941": "6742fbb3f501e53f",
+  "1412.235294117647": "f1f0f0f0f0109640",
+  "1176.7058823529412": "d3d2d2d2d2629240",
+  "2.1": "cdcccccccccc0040",
+  "2.3": "6666666666660240",
+  "0.7824649548414869": "01eee9f1f309e93f",
+  "0.6226946237481981": "d8978c461dede33f",
+  "1244.9411764705883": "c4c3c3c3c3739340",
+  "1027.764705882353": "0f0f0f0f0f0f9040",
+  "2.6": "cdcccccccccc0440",
+  "2.9": "3333333333330740",
+  "3.3": "6666666666660a40",
+  "3.6": "cdcccccccccc0c40",
+  "3.8": "6666666666660e40",
+  "0.6898977666007313": "4e46247ba413e63f",
+  "0.7239068114331589": "35a00e9e3e2ae73f",
+  "1266.8235294117649": "4c4b4b4b4bcb9340",
+  "1062.1176470588234": "7878787878989040",
+  "4.1": "6666666666661040",
+  "4.4": "9a99999999991140",
+  "4.7": "cdcccccccccc1240",
+  "0.04999999999999998": "979999999999a93f",
+  "0.267972918481869": "a6f845e27726d13f",
+  "-0.9634264450181496": "388b2eb263d4eebf",
+  "1219.764705882353": "0f0f0f0f0f0f9340",
+  "920.9411764705882": "8787878787c78c40",
+  "0.19999999999999996": "989999999999c93f",
+  "5.2": "cdcccccccccc1440",
+  "-0.11659999999999948": "58aeb6627fd9bdbf",
+  "0.033400000000000526": "1e705f07ce19a13f",
+  "5.5": "0000000000001640",
+  "-0.4165999999999994": "c8dee00b93a9dabf",
+  "6.1": "6666666666661840",
+  "-1.0832000000000002": "6a6ff085c954f1bf",
+  "0.6498999999999998": "e973b515fbcbe43f",
+  "6.3": "3333333333331940",
+  "-1.2498999999999993": "8c53742497fff3bf",
+  "0.09999999999999995": "969999999999b93f",
+  "6.8": "3333333333331b40",
+  "-1.7165999999999975": "7604c58f3177fbbf",
+  "0.4500000000000002": "d0ccccccccccdc3f",
+  "6.9": "9a99999999991b40",
+  "-1.8831999999999978": "2c3cbd529621febf",
+  "7.1": "6666666666661c40",
+  "-2.049799999999998": "f1b9da8afd6500c0",
+  "7.6": "6666666666661e40",
+  "-2.533199999999996": "45d1915cfe4304c0",
+  "0.4667": "cac342ad69dedd3f",
+  "7.7": "cdcccccccccc1e40",
+  "-2.6831999999999954": "7704c58f317705c0",
+  "7.9": "9a99999999991f40",
+  "-2.8497999999999952": "512041f163cc06c0",
+  "8.5": "0000000000002140",
+  "-3.4164999999999925": "9145b6f3fd540bc0",
+  "0.566699999999999": "0f95d4096822e23f",
+  "8.6": "3333333333332140",
+  "-3.5830999999999933": "6d61325530aa0cc0",
+  "0.08339999999999967": "9e847cd0b359b53f",
+  "9.2": "6666666666662240",
+  "1142.2500000000025": "0b00000000d99140",
+  "-4.133099999999993": "e963cc5d4b8810c0",
+  "9.7": "6666666666662340",
+  "1140.4965000000025": "e6f97e6afcd19140",
+  "-4.149799999999994": "5ac3d32b659910c0",
+  "10.2": "6666666666662440",
+  "10.3": "9a99999999992440",
+  "-4.283099999999997": "87fd65f7e42111c0",
+  "10.5": "0000000000002540",
+  "-4.449799999999998": "92f6065f98cc11c0",
+  "10.6": "3333333333332540",
+  "-4.616500000000001": "9fefa7c64b7712c0",
+  "0.46660000000000057": "1012143fc6dcdd3f",
+  "7335.5": "0000000080a7bc40",
+  "8135.5": "0000000080c7bf40",
+  "9752.1": "cdcccccc0c0cc340",
+  "10718.7": "9a99999959efc440",
+  "11035.4": "33333333b38dc540",
+  "0.9": "cdccccccccccec3f",
+  "1.2": "333333333333f33f",
+  "1.7": "333333333333fb3f",
+  "752.4705882352941": "c4c3c3c3c3838740",
+  "1615.764705882353": "0f0f0f0f0f3f9940",
+  "1.9": "666666666666fe3f",
+  "-0.9370537588613529": "7fe81c2a58fcedbf",
+  "-0.3491851271228622": "c6814f930c59d6bf",
+  "552.4705882352941": "c4c3c3c3c3438140",
+  "1521.6470588235295": "9796969696c69740",
+  "2.5": "0000000000000440",
+  "3.2": "9a99999999990940",
+  "0.5": "000000000000e03f",
+  "0.308048": "0a4966f50eb7d33f",
+  "0.04132799999999992": "f073d190f128a53f",
+  "0.08408000000000003": "f7673f524486b53f",
+  "0.003999999999999927": "a8a9f1d24d62703f",
+  "2.7": "9a99999999990540",
+  "0.35999999999999993": "09d7a3703d0ad73f",
+  "0.026687999999999885": "d257c85c19549b3f",
+  "3.7": "9a99999999990d40",
+  "0.11999999999999986": "ae1e85eb51b8be3f",
+  "0.18668799999999988": "751f477364e5c73f",
+  "0.5879999999999997": "35894160e5d0e23f",
+  "0.3146480000000001": "a11d705d3123d43f",
+  "4.9": "9a99999999991340",
+  "0.37204799999999927": "7cb3226aa2cfd73f",
+  "0.43865600000000005": "626d8c9df012dc3f",
+  "5.1": "6666666666661440"
+ }
+}

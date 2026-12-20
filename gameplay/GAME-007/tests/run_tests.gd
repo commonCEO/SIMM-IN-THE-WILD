@@ -13,6 +13,7 @@ const TitleScreen := preload("res://title_rules.gd")
 const RealTerrain := preload("res://fixtures/real_terrain.gd")
 const Options := preload("res://options_rules.gd")
 const Hud := preload("res://hud_rules.gd")
+const InputRules := preload("res://input_rules.gd")
 
 const TESTS := [
 	"test_golden_present",
@@ -63,6 +64,25 @@ const TESTS := [
 	"test_hud_route_present",
 	"test_hud_route_replay",
 	"test_hud_route_findings",
+	"test_input_golden_present",
+	"test_input_sources_unchanged",
+	"test_modifier_cases_match_browser",
+	"test_menu_key_cases_match_browser",
+	"test_menu_pad_cases_match_browser",
+	"test_keyup_and_focus_match_browser",
+	"test_camera_cases_match_browser",
+	"test_rotate_vector_matches_browser",
+	"test_pointer_world_matches_browser",
+	"test_pointer_move_matches_browser",
+	"test_pointer_buttons_match_browser",
+	"test_menu_pointer_matches_browser",
+	"test_input_texts_match_browser",
+	"test_input_findings",
+	"test_input_route_present",
+	"test_input_route_pointer",
+	"test_input_route_camera",
+	"test_input_route_keys_and_buttons",
+	"test_input_route_chest_and_whale",
 ]
 
 ## The 14 rabbits and deer that game.js:92-96 places by a seeded random walk are
@@ -80,6 +100,8 @@ var golden2: Dictionary
 var route2: Dictionary
 var golden3: Dictionary
 var route3: Dictionary
+var golden4: Dictionary
+var route4: Dictionary
 var f64_numbers := 0
 var f64_inexact := 0
 var f64_module_misreads := 0
@@ -98,6 +120,8 @@ func _run() -> void:
 	route2 = _load_exact("res://fixtures/options_route.json")
 	golden3 = _load_exact("res://fixtures/browser_hud.json")
 	route3 = _load_exact("res://fixtures/hud_route.json")
+	golden4 = _load_exact("res://fixtures/browser_input.json")
+	route4 = _load_exact("res://fixtures/input_route.json")
 	for t in TESTS:
 		_current = t
 		var before := _failures
@@ -1532,4 +1556,536 @@ func test_hud_route_findings() -> bool:
 	check(route_step("desert_heat_en", "400 ms later").hud.overlay == "0" and route_step("desert_heat_en", "400 ms later").hud.hearts_protected, "the flash is over after 0.55 s while the protection runs on")
 	# The volcano: quiet, the warning, the eruption.
 	check(route_step("volcano_et", "2 s later").hud.effects == "" and route_step("volcano_et", "3 s later").hud.effects == Hud.TEXT.et.warning and route_step("volcano_et", "12 s later").hud.effects == "VULKAAN PURSKAB!", "on the volcano: quiet, then the warning, then the eruption")
+	return true
+
+
+# ---------- Fourth slice: the pointer, key up, blur, Alt and Meta, the camera turn, the chest and the whale game ----------
+
+const STATES4 := {
+	"chest": {"started": true, "paused": true, "menu_kind": "chest"},
+	"whale_ready": {"started": true, "paused": true, "menu_kind": "whale", "whale_playing": false},
+	"whale_playing": {"started": true, "paused": true, "menu_kind": "whale", "whale_playing": true},
+}
+const ROOM_RECT := {"left": 0, "top": 0, "width": 1280, "height": 720}
+
+
+static func state4(name: String) -> Dictionary:
+	return STATES2[name] if STATES2.has(name) else STATES4[name]
+
+
+## A height lookup that answers from the heights the Node run recorded, in the
+## order 0.6 asked for them, and counts each point that is not the recorded one.
+## Returns [counters, Callable].
+static func recorded_heights(heights: Array) -> Array:
+	var st := {"i": 0, "bad": 0, "extra": 0}
+	var f := func(x: float, y: float) -> float:
+		if st.i >= heights.size():
+			st.extra += 1
+			return 0.0
+		var e: Array = heights[st.i]
+		st.i += 1
+		if float(e[0]) != x or float(e[1]) != y:
+			st.bad += 1
+		return float(e[2])
+	return [st, f]
+
+
+func test_input_golden_present() -> bool:
+	var counts := {"modifier_cases": 792, "menu_key_cases": 198, "menu_pad_cases": 78, "whale_rt_reads": 5,
+		"keyup_cases": 12, "focus_cases": 12, "camera_cases": 60, "pointer_world_cases": 480,
+		"pointer_move_cases": 98, "pointer_button_cases": 6, "menu_pointer_cases": 5, "rotate_cases": 48}
+	for k in counts:
+		var n: int = golden4.get(k, []).size()
+		check(n == counts[k], "%d %s recorded (%d)" % [counts[k], k, n])
+	check(golden4.get("states", {}).size() == 12 and golden4.get("codes", []).size() == 33, "12 states and 33 key codes")
+	check(str(golden4.get("node", "")).begins_with("v22."), "the golden file names Node 22 (%s)" % golden4.get("node"))
+	return true
+
+
+func test_input_sources_unchanged() -> bool:
+	var root := ProjectSettings.globalize_path("res://").path_join("../../")
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html"]:
+		check(FileAccess.get_sha256(root.path_join(f)) == golden4.sources.get(f), f + " is the 0.6 file the golden file read")
+	check(golden4.sources.get("src/game.js") == golden2.sources.get("src/game.js"), "the same game.js as the second slice's golden file")
+	var lines := FileAccess.get_file_as_string(root.path_join("src/game.js")).split("\n")
+	check(golden4.copied.size() == 34, "34 pieces of game.js copied into the Node run (%d)" % golden4.copied.size())
+	for name in golden4.copied:
+		var span: Array = golden4.copied[name]
+		check(int(span[0]) >= 1 and int(span[1]) >= int(span[0]) and int(span[1]) <= lines.size(), "copied piece %s names lines of game.js" % name)
+	var heads := {"isOutside": "function isOutside(", "rotateCamera": "function rotateCamera(", "keyup": "window.addEventListener('keyup'",
+		"blur": "window.addEventListener('blur'", "pointerWorld": "function pointerWorld(", "pointermove": "canvas.addEventListener('pointermove'",
+		"pointerdown": "canvas.addEventListener('pointerdown'"}
+	for name in heads:
+		var line: String = lines[int(golden4.copied[name][0]) - 1]
+		check(line.strip_edges().begins_with(heads[name]), "game.js:%d is %s" % [golden4.copied[name][0], name])
+	check(lines[161].contains("pointermove") and lines[161].contains("focusMenu"), "game.js:162 is the menu buttons' pointermove")
+	return true
+
+
+func test_modifier_cases_match_browser() -> bool:
+	var wrong := 0
+	var acting := 0
+	for c in golden4.modifier_cases:
+		if not c.calls.is_empty() or c.prevented or c.key_held:
+			acting += 1
+		var p := opt_page(state4(c.state))
+		var prevented := p.key(c.code, false, true)
+		var got := [calls_of(p, ["store", "scroll"]), prevented, p.keys.get(c.code, false) == true, p.paused, menu_or_null(p), p.started]
+		var want := [c.calls, c.prevented, c.key_held, c.paused, c.menu, c.started]
+		var d := diff(got, want)
+		if d != "":
+			wrong += 1
+			check(false, "%s %s %s: %s" % [c.state, c.code, c.mod, d])
+	check(acting == 0, "with Alt or Meta held no key acts, is held or is kept from the page, in any of the 12 states (%d of 792 act)" % acting)
+	check(wrong == 0, "792 Alt and Meta cases as in 0.6 (%d differ)" % wrong)
+	return true
+
+
+func test_menu_key_cases_match_browser() -> bool:
+	var wrong := 0
+	for c in golden4.menu_key_cases:
+		var p := opt_page(STATES4[c.state])
+		var prevented := p.key(c.code, c.mod == "repeat", false)
+		var got := [calls_of(p, ["store", "scroll"]), p.zoom, p.paused, menu_or_null(p), p.started, p.build_type, prevented, p.keys.has(c.code), p.whale_held]
+		var want := [c.calls, c.zoom, c.paused, c.menu, c.started, c.build, c.prevented, c.key_held, c.whale_held]
+		var d := diff(got, want)
+		if d != "":
+			wrong += 1
+			check(false, "%s %s %s: %s" % [c.state, c.code, c.mod, d])
+	check(wrong == 0, "198 keys in the chest menu and the whale game as in 0.6 (%d differ)" % wrong)
+	return true
+
+
+func test_menu_pad_cases_match_browser() -> bool:
+	var wrong := 0
+	for c in golden4.menu_pad_cases:
+		var p := opt_page(STATES4[c.state])
+		if c.space_held:
+			p.keys["Space"] = true
+		p.pad_read_at = 980.0
+		var ret := p.pad_frame(c.down, c.axes, 1000.0)
+		var got := [calls_of(p, ["store"]), p.zoom, p.paused, menu_or_null(p), p.started, p.build_type, p.input_mode, p.whale_held, ret]
+		var want := [c.calls, c.zoom, c.paused, c.menu, c.started, c.build, c.input_mode, c.whale_held, c.ret]
+		var d := diff(got, want)
+		if d != "":
+			wrong += 1
+			check(false, "%s %s %s space %s: %s" % [c.state, JSON.stringify(c.down), JSON.stringify(c.axes), c.space_held, d])
+	check(wrong == 0, "78 pad reads in the chest menu and the whale game as in 0.6 (%d differ)" % wrong)
+	var p := opt_page(STATES4.whale_playing)
+	p.pad_read_at = 980.0
+	for r in golden4.whale_rt_reads:
+		p.events.clear()
+		p.pad_frame(r.down, [0, 0, 0, 0], 1000.0)
+		same([p.whale_held, calls_of(p, ["store"])], [r.whale_held, r.calls], "RT %s on one whale game: held as the button is" % JSON.stringify(r.down))
+	return true
+
+
+func test_keyup_and_focus_match_browser() -> bool:
+	for c in golden4.keyup_cases:
+		var r := InputRules.key_up({"Space": true, "KeyW": true}, c.code)
+		same([r.calls, r.keys, r.get("whale_held", true)], [c.calls, c.keys, c.whale_held], "key up %s in %s" % [c.code, c.state])
+		same(c.charge, {"time": 0.3}, "key up %s in %s: the charge is left to endAction" % [c.code, c.state])
+	for c in golden4.focus_cases:
+		var r: Dictionary
+		match c.kind:
+			"blur": r = InputRules.blur()
+			"hidden": r = InputRules.visibility_change(true)
+			"shown": r = InputRules.visibility_change(false)
+			"pagehide": r = InputRules.page_hide()
+		var after := {"keys": {"Space": true, "KeyD": true}, "charge": {"time": 0.3}, "last": 1234.5, "calls": []}
+		after.merge(r, true)
+		same([after.calls, after.keys, after.charge, after.last], [c.calls, c.keys, c.charge, c.last], "%s in %s" % [c.kind, c.state])
+		check(c.paused == (c.state == "pause"), "%s in %s leaves the pause as it was" % [c.kind, c.state])
+	for kind in ["blur", "hidden", "shown", "pagehide"]:
+		var rows: Array = golden4.focus_cases.filter(func(x): return x.kind == kind)
+		var first: Dictionary = rows[0]
+		for x in rows:
+			same([x.calls, x.keys, x.charge, x.last], [first.calls, first.keys, first.charge, first.last], "%s does the same in %s as in %s" % [kind, x.state, first.state])
+	return true
+
+
+func test_camera_cases_match_browser() -> bool:
+	var names := {}
+	for c in golden4.camera_cases:
+		var r := InputRules.rotate_camera(c.camera, c.place == "cave", c.place == "interior", int(c.d), c.lang)
+		same([r.camera, r.calls, r.pointer_cleared], [c.camera_after, c.calls, c.pointer_cleared],
+			"%s %s camera %s turned %s" % [c.lang, c.place, c.camera, c.d])
+		if not c.calls.is_empty():
+			names[c.calls[1][1]] = true
+	check(names.size() == 10, "8 view toasts and 2 for a camera between views (%d)" % names.size())
+	return true
+
+
+func test_rotate_vector_matches_browser() -> bool:
+	for c in golden4.rotate_cases:
+		same(InputRules.rotate_vector(float(c.x), float(c.y), c.quarter), c.out, "model.js rotateVector(%s, %s, %s)" % [c.x, c.y, c.quarter])
+	return true
+
+
+func test_pointer_world_matches_browser() -> bool:
+	var wrong := 0
+	var terrain_wrong := 0
+	var heights_seen := {}
+	var lifted := 0
+	for c in golden4.pointer_world_cases:
+		var hs := recorded_heights(c.heights)
+		var st: Dictionary = hs[0]
+		var pos := InputRules.pointer_world(float(c.client[0]), float(c.client[1]), c.rect, float(c.viewport[0]), float(c.viewport[1]),
+			float(c.cam[0]), float(c.cam[1]), c.camera, c.outside, hs[1])
+		var d := diff(pos, c.pos)
+		if d != "" or st.bad != 0 or st.extra != 0 or st.i != c.heights.size():
+			wrong += 1
+			check(false, "%s camera %s client %s: %s, %d of %d heights asked, %d at other points" % [c.place, c.camera, JSON.stringify(c.client), d, st.i, c.heights.size(), st.bad])
+		check(c.heights.size() == (3 if c.outside else 0), "%s: 0.6 asks for %d heights" % [c.place, c.heights.size()])
+		# The same answer with GAME-006's copy of model.js:114 in place of the recorded heights.
+		var asked := []
+		var real := func(x: float, y: float) -> float:
+			var h: int = terrain.height_at(x, y)
+			asked.append([x, y, h])
+			return float(h)
+		var pos2 := InputRules.pointer_world(float(c.client[0]), float(c.client[1]), c.rect, float(c.viewport[0]), float(c.viewport[1]),
+			float(c.cam[0]), float(c.cam[1]), c.camera, c.outside, real)
+		if diff(pos2, c.pos) != "" or diff(asked, c.heights) != "":
+			terrain_wrong += 1
+		for e in c.heights:
+			heights_seen[int(e[2])] = true
+		if c.outside and diff(pos, InputRules.rotate_vector(
+				(float(c.client[0]) - float(c.rect.left)) * float(c.viewport[0]) / float(c.rect.width) + float(c.cam[0]),
+				(float(c.client[1]) - float(c.rect.top)) * float(c.viewport[1]) / float(c.rect.height) + float(c.cam[1]), -c.camera)) != "":
+			lifted += 1
+	check(wrong == 0, "480 pointer points as in 0.6, each height asked at 0.6's point (%d differ)" % wrong)
+	check(terrain_wrong == 0, "the same 480 points with the real terrain's heights (%d differ)" % terrain_wrong)
+	check(heights_seen.size() >= 5, "the cases cover %d different heights" % heights_seen.size())
+	check(lifted > 100, "%d outdoor points are moved by the height under them" % lifted)
+	return true
+
+
+func test_pointer_move_matches_browser() -> bool:
+	var wrong := 0
+	for c in golden4.pointer_move_cases:
+		var outside: bool = c.get("outside", false)
+		var player: Array = c.get("player", [192, 240])
+		var hs := recorded_heights(c.get("heights", []))
+		var pos := InputRules.pointer_world(float(c.client[0]), float(c.client[1]), ROOM_RECT, float(c.viewport[0]), float(c.viewport[1]),
+			float(c.cam[0]), float(c.cam[1]), c.get("camera", 0), outside, hs[1])
+		var r := InputRules.pointer_move(float(c.movement[0]), float(c.movement[1]), pos, float(player[0]), float(player[1]), int(c.face_before))
+		var got := [r.get("aim", [1, 0]), r.get("face", c.face_before), r.get("pointer", null), r.get("input_mode", "pad")]
+		var d := diff(got, [c.aim, c.face, c.pointer, c.input_mode])
+		if d != "" or not c.calls.is_empty():
+			wrong += 1
+			check(false, "client %s move %s face %s: %s" % [JSON.stringify(c.client), JSON.stringify(c.movement), c.face_before, d])
+	check(wrong == 0, "98 pointer moves as in 0.6 (%d differ)" % wrong)
+	return true
+
+
+func test_pointer_buttons_match_browser() -> bool:
+	var flags := {"title": [false, false, false, false], "playing": [true, false, false, false], "pause": [true, true, false, false],
+		"dead": [true, false, true, false], "building": [true, false, false, true], "not_ready": [false, false, false, false]}
+	for c in golden4.pointer_button_cases:
+		var f: Array = flags[c.state]
+		var pos := InputRules.pointer_world(700.0, 300.0, ROOM_RECT, 640.0, 360.0, -128.0, 80.0, 0, false, Callable())
+		var down := InputRules.pointer_down(f[0], f[1], f[2], f[3], 7, pos)
+		same([down.calls, down.get("input_mode", "pad")], [c.pointerdown.calls, c.pointerdown.input_mode], "pointerdown in " + c.state)
+		same(c.pointerdown.charge, {"time": 0.4}, "pointerdown in %s leaves the charge to beginAction" % c.state)
+		var up_calls := []
+		for x in c.pointerup.calls:
+			up_calls.append([x[0]])
+			check(x.size() == 2 and int(x[1].pointerId) == 7, "pointerup in %s hands endAction the event" % c.state)
+		same(InputRules.pointer_up(), up_calls, "pointerup in " + c.state)
+		var cancel := InputRules.pointer_cancel()
+		same([cancel.calls, cancel.charge], [c.pointercancel.calls, c.pointercancel.charge], "pointercancel in " + c.state)
+	return true
+
+
+func test_menu_pointer_matches_browser() -> bool:
+	for c in golden4.menu_pointer_cases:
+		var b := InputRules.menu_pointer_move(int(c.button), int(c.focused_before), float(c.movement[0]), float(c.movement[1]))
+		var calls := [] if b < 0 else [["focusMenu", b, false]]
+		var focused := int(c.focused_before) if b < 0 else b
+		same([calls, focused], [c.calls, c.focused], "pointer over button %s moved %s" % [c.button, JSON.stringify(c.movement)])
+	return true
+
+
+func test_input_texts_match_browser() -> bool:
+	for lang in ["et", "en"]:
+		var t: Dictionary = golden4.texts[lang]
+		var m: Dictionary = InputRules.TEXT[lang]
+		same([m.view, m.names, m.tail], [t["Vaade: "], [t["P\u00d5HI"], t["IDA"], t["L\u00d5UNA"], t["L\u00c4\u00c4S"]], t[" \u00b7 Z/V v\u00f5i D-pad \u2190/\u2192"]],
+			"the camera turn's texts in " + lang)
+	return true
+
+
+## What 0.6 does that a port could easily do otherwise, each read from the golden file.
+func test_input_findings() -> bool:
+	var row := func(list: Array, keys: Dictionary):
+		for x in list:
+			var ok := true
+			for k in keys:
+				if diff(x.get(k), keys[k]) != "":
+					ok = false
+			if ok:
+				return x
+		return {}
+	var enter = row.call(golden4.menu_key_cases, {"state": "whale_playing", "code": "Enter", "mod": null})
+	var pad_a = row.call(golden4.menu_pad_cases, {"state": "whale_playing", "down": [0], "space_held": false})
+	same([enter.calls, pad_a.calls, pad_a.input_mode], [[["activateMenu"]], [], "pad"],
+		"during the whale game Enter presses the focused button, while pad A only takes the pad as the input")
+	for s in ["chest", "whale_ready"]:
+		var rt = row.call(golden4.menu_pad_cases, {"state": s, "down": [7]})
+		check(rt.whale_held == true, "RT sets the whale's hold in the %s menu too" % s)
+	var on_simm = row.call(golden4.pointer_move_cases, {"client": [640, 320], "movement": [1, 0], "face_before": 1})
+	same([on_simm.aim, on_simm.pointer], [[0, 0], [192, 240]], "a pointer on Simm's own point aims 0, 0")
+	var space_title = row.call(golden4.keyup_cases, {"state": "title", "code": "Space"})
+	same(space_title.calls, [["endAction"]], "Space up calls endAction on the title too")
+	var w = row.call(golden4.keyup_cases, {"state": "playing", "code": "KeyQ"})
+	check(w.keys.has("KeyQ") and w.keys.KeyQ == false, "key up leaves the key in the table as false, even one never pressed")
+	var half = row.call(golden4.camera_cases, {"lang": "en", "place": "outside", "camera": 1.5, "d": 1})
+	same([half.camera_after, half.calls[1][1]], [2.5, "View: undefined \u00b7 Z/V or D-pad \u2190/\u2192"],
+		"a camera between views steps by 1 and names the view undefined")
+	var blur = row.call(golden4.focus_cases, {"state": "pause", "kind": "blur"})
+	same([blur.paused, blur.last], [true, 1234.5], "blur neither pauses nor resets the frame clock")
+	var x = row.call(golden4.menu_pad_cases, {"state": "chest", "down": [2]})
+	same(x.calls, [["transferFocusedStack"]], "pad X in the chest menu moves the focused stack")
+	var cave = row.call(golden4.camera_cases, {"lang": "et", "place": "cave", "camera": 0, "d": 1})
+	same(cave.calls, [], "the camera turn in a cave is refused without a toast")
+	return true
+
+
+# ---------- Fourth slice: the route played in browser 0.6 ----------
+
+## Each recorded step with the inputs sent since the step before it:
+## [{inputs, prev, step}], the first step's prev being {}.
+static func route4_pairs(run: Dictionary) -> Array:
+	var out := []
+	var since := []
+	var prev := {}
+	var i := 0
+	for x in run.inputs:
+		if x[0] == "record":
+			var st: Dictionary = run.steps[i]
+			out.append({"inputs": since, "prev": prev, "step": st})
+			prev = st
+			since = []
+			i += 1
+		else:
+			since.append(x)
+	return out
+
+
+func route4_run(id: String) -> Dictionary:
+	for r in route4.get("runs", []):
+		if r.id == id:
+			return r
+	return {}
+
+
+func route4_step(id: String, label: String) -> Dictionary:
+	for s in route4_run(id).get("steps", []):
+		if s.label == label:
+			return s
+	return {}
+
+
+func test_input_route_present() -> bool:
+	check(str(route4.get("chromium", "")).begins_with("158."), "the route names Chromium 158 (%s)" % route4.get("chromium"))
+	for f in ["src/game.js", "src/i18n.js", "src/model.js", "src/index.html"]:
+		check(route4.get("sources", {}).get(f) == golden4.sources.get(f), f + ": the browser runs read the file the golden file read")
+	check(route4.get("runs", []).size() == 3, "3 browser runs recorded")
+	var steps := 0
+	var moves := 0
+	for r in route4.get("runs", []):
+		steps += r.steps.size()
+		moves += r.moves.size()
+		check(r.page_errors.is_empty(), r.id + ": no page errors in the browser")
+		var records: int = r.inputs.filter(func(x): return x[0] == "record").size()
+		check(records == r.steps.size(), r.id + ": one record input for each step")
+	check(steps == 54, "54 recorded steps (%d)" % steps)
+	check(moves == 9, "9 pointer moves seen by the canvas (%d)" % moves)
+	check(route4_run("camp_mouse_et").dispatches.size() == 5, "5 events dispatched by the script, all in the camp run")
+	return true
+
+
+## The pointer: each move the canvas saw, through pointer_world (with the real
+## terrain's heights) and pointer_move, against the aim, the face and the point
+## the browser kept.
+func test_input_route_pointer() -> bool:
+	var replayed := 0
+	for r in route4.runs:
+		var mi := 0
+		for pair in route4_pairs(r):
+			var step: Dictionary = pair.step
+			var prev: Dictionary = pair.prev
+			for x in pair.inputs:
+				if x[0] != "mouse_move":
+					continue
+				var m: Array = r.moves[mi]
+				mi += 1
+				check(float(m[0]) == float(x[1]) and float(m[1]) == float(x[2]), "%s: the canvas saw the move at %s, %s" % [r.id, x[1], x[2]])
+				same([step.cam, step.viewport, step.camera, step.x, step.y], [prev.cam, prev.viewport, prev.camera, prev.x, prev.y],
+					"%s %s: the view and Simm did not move during the pointer move" % [r.id, step.label])
+				var outside: bool = not step.in_cave and not step.interior
+				var pos := InputRules.pointer_world(float(m[0]), float(m[1]), step.rect, float(step.viewport[0]), float(step.viewport[1]),
+					float(step.cam[0]), float(step.cam[1]), step.camera, outside, terrain.height_at)
+				var got := InputRules.pointer_move(float(m[2]), float(m[3]), pos, float(step.x), float(step.y), int(prev.face))
+				same([got.aim, got.face, got.pointer, got.input_mode], [step.aim, step.face, step.pointer, step.input_mode],
+					"%s %s: the aim, the face and the point as in 0.6" % [r.id, step.label])
+				replayed += 1
+		check(mi == r.moves.size(), "%s: every move the canvas saw was replayed" % r.id)
+	check(replayed == 9, "9 pointer moves replayed (%d)" % replayed)
+	var cave := route4_step("cave_chest_en", "mouse to 640, 360")
+	check(cave.camera == 1 and cave.in_cave, "the cave run's pointer was read at camera 1, in the cave, where it is not turned")
+	return true
+
+
+## The camera turn: each Z, V and d-pad left or right, with and without Alt or
+## Meta, through rotate_camera (or, with a modifier, options_rules' key), against
+## the browser's camera, toast and pointer.
+func test_input_route_camera() -> bool:
+	var turns := 0
+	var refused := 0
+	var modified := 0
+	for r in route4.runs:
+		for pair in route4_pairs(r):
+			var step: Dictionary = pair.step
+			var prev: Dictionary = pair.prev
+			var d := 0
+			var mod := false
+			for x in pair.inputs:
+				if x[0] == "press" and (x[1].ends_with("KeyZ") or x[1].ends_with("KeyV")):
+					d = -1 if x[1].ends_with("KeyZ") else 1
+					mod = x[1].contains("+")
+				elif x[0] == "pad" and diff(x[1], [Options.PAD_LEFT]) == "":
+					d = -1
+				elif x[0] == "pad" and diff(x[1], [Options.PAD_RIGHT]) == "":
+					d = 1
+			if d == 0:
+				continue
+			if mod:
+				var p := opt_page({"started": true})
+				var code := "KeyZ" if d < 0 else "KeyV"
+				p.key(code, false, true)
+				same([calls_of(p, []), step.camera, step.toast_count, step.pointer], [[], prev.camera, prev.toast_count, prev.pointer],
+					"%s %s: no turn with the modifier" % [r.id, step.label])
+				modified += 1
+				continue
+			var want := InputRules.rotate_camera(prev.camera, step.in_cave, step.interior, d, r.lang)
+			check(diff(step.camera, want.camera) == "", "%s %s: camera %s as in 0.6 (%s)" % [r.id, step.label, want.camera, step.camera])
+			if want.calls.is_empty():
+				refused += 1
+				same([step.toast_count, step.pointer], [prev.toast_count, prev.pointer], "%s %s: refused without a toast" % [r.id, step.label])
+			else:
+				turns += 1
+				check(step.toast_count == prev.toast_count + 1 and r.toasts[step.toast_count - 1] == want.calls[1][1],
+					"%s %s: the toast %s" % [r.id, step.label, want.calls[1][1]])
+				check(step.pointer == null, "%s %s: the pointer is forgotten" % [r.id, step.label])
+	check(turns == 5 and refused == 2 and modified == 2, "5 turns, 2 refused in the cave, 2 with Alt or Meta (%d, %d, %d)" % [turns, refused, modified])
+	var alt4 := route4_step("camp_mouse_et", "Alt+4")
+	check(alt4.tool == 0, "Alt+4 does not pick the bow")
+	return true
+
+
+## Key up, the buttons, blur, a hidden page and pagehide in the camp run.
+func test_input_route_keys_and_buttons() -> bool:
+	var run := route4_run("camp_mouse_et")
+	var s := func(label: String) -> Dictionary: return route4_step("camp_mouse_et", label)
+	# The hand: pointerdown starts the action (attack sets the swing and the cooldown).
+	var down := InputRules.pointer_down(true, false, false, false, 1, [0.0, 0.0])
+	var hand: Dictionary = s.call("mouse down with the hand")
+	check(down.calls[2] == ["beginAction"] and hand.swing > 0.0 and hand.action_cooldown > 0.0 and hand.focus == "game" and hand.input_mode == "mouse",
+		"mouse down with the hand: beginAction swings, the canvas has the focus")
+	# The bow by Space: key up is endAction, which shoots.
+	var held: Dictionary = s.call("Space held 0.5 s with the bow")
+	var go: Dictionary = s.call("Space let go")
+	var up := InputRules.key_up(held.keys, "Space")
+	same([up.calls, up.keys.Space], [[["endAction"]], false], "the module's Space up")
+	check(held.charge != null and held.charge.time > 0.4 and go.charge == null and go.arrows_fired == held.arrows_fired + 1 and go.keys.Space == false,
+		"Space up with the bow drawn shoots one arrow")
+	# The events the script dispatched, read in the same call as the dispatch.
+	var by_kind := {}
+	for e in run.dispatches:
+		by_kind[e.kind] = e
+	var cases := {"blur": InputRules.blur(), "hidden": InputRules.visibility_change(true), "shown": InputRules.visibility_change(false),
+		"pagehide": InputRules.page_hide(), "pointercancel": InputRules.pointer_cancel()}
+	for kind in cases:
+		var e: Dictionary = by_kind[kind]
+		var r: Dictionary = cases[kind]
+		var want := {"keys": e.before.keys, "charge": e.before.charge, "last": e.before.last}
+		for k in ["keys", "charge", "last"]:
+			if r.has(k):
+				want[k] = r[k]
+		same([e.after.keys, e.after.charge, e.after.last, e.after.save_writes - e.before.save_writes, e.after.paused],
+			[want.keys, want.charge, want.last, r.calls.count(["save"]), e.before.paused], kind + " as the module says")
+	check(by_kind.blur.before.charge != null and by_kind.pointercancel.before.charge != null, "blur and pointercancel came while the bow was drawn")
+	# After the blur and after the cancel, letting go shoots nothing.
+	var after_blur: Dictionary = s.call("Space let go after the blur")
+	var after_cancel: Dictionary = s.call("mouse up after the cancel")
+	var bow_down: Dictionary = s.call("mouse down with the bow")
+	check(after_blur.arrows_fired == go.arrows_fired and after_cancel.arrows_fired == go.arrows_fired, "no arrow after a blur or a cancel")
+	check(bow_down.charge != null, "mouse down with the bow draws it")
+	var arrow: Dictionary = s.call("mouse up: the arrow")
+	check(arrow.arrows_fired == go.arrows_fired + 1 and InputRules.pointer_up() == [["endAction"]], "mouse up with the bow drawn shoots one arrow")
+	# A hidden page empties the keys: Simm stops although W is still down.
+	var w: Dictionary = s.call("W held")
+	var hidden: Dictionary = s.call("page hidden while W is held")
+	var later: Dictionary = s.call("0.4 s later")
+	var start: Dictionary = s.call("A: the save continues")
+	check(w.x < start.x and later.x == hidden.x and later.y == hidden.y and hidden.keys.is_empty(), "W walks; after the hidden page Simm stands with W still down")
+	var let_go: Dictionary = s.call("W let go")
+	same(let_go.keys, {"KeyW": false}, "W up after the hidden page leaves KeyW false in the table")
+	return true
+
+
+## The chest menu and the whale game, through options_rules (pad and keys) and
+## input_rules (key up), against the browser.
+func test_input_route_chest_and_whale() -> bool:
+	var c := func(label: String) -> Dictionary: return route4_step("cave_chest_en", label)
+	var w := func(label: String) -> Dictionary: return route4_step("whale_et", label)
+	var p := opt_page(STATES4.chest)
+	p.pad_read_at = 980.0
+	p.pad_frame([Options.PAD_RT], [0, 0, 0, 0], 1000.0)
+	check(c.call("A: the chest menu").menu == "chest" and c.call("RT held in the chest menu").whale_held == true and p.whale_held,
+		"RT in the chest menu sets the whale's hold, in 0.6 and in the module")
+	p.pad_frame([], [0, 0, 0, 0], 1100.0)
+	check(c.call("RT let go").whale_held == false and not p.whale_held, "RT let go clears it")
+	p.events.clear()
+	p.pad_frame([Options.PAD_X], [0, 0, 0, 0], 1200.0)
+	var before: Dictionary = c.call("RT let go")
+	var after: Dictionary = c.call("X: the focused stack")
+	check(calls_of(p, ["store"]) == [["transferFocusedStack"]] and before.focus_key == "in:wood" and before.inventory.wood == 12 and after.inventory.wood == 0
+		and after.save_writes == before.save_writes + 1, "X moves the focused stack: 12 wood into the chest, one save")
+	check(c.call("Escape").menu == null, "Escape closes the chest menu")
+	# The whale game.
+	var ready := opt_page(STATES4.whale_ready)
+	ready.pad_read_at = 980.0
+	ready.pad_frame([Options.PAD_A], [0, 0, 0, 0], 1000.0)
+	check(calls_of(ready, ["store"]) == [["activateMenu"]] and w.call("A: the whale menu").whale.status == "ready" and w.call("A: the game starts").whale.status == "playing",
+		"A presses the start button: the game is playing")
+	var playing := opt_page(STATES4.whale_playing)
+	playing.pad_read_at = 980.0
+	playing.pad_frame([Options.PAD_A], [0, 0, 0, 0], 1000.0)
+	var a_game: Dictionary = w.call("A during the game")
+	check(calls_of(playing, ["store"]).is_empty() and playing.input_mode == "pad" and a_game.whale.status == "playing" and a_game.menu == "whale",
+		"A during the game presses nothing")
+	var enter_p := opt_page(STATES4.whale_playing)
+	enter_p.key("Enter")
+	var enter: Dictionary = w.call("Enter during the game")
+	check(calls_of(enter_p, ["store", "scroll"]) == [["activateMenu"]] and enter.whale.status == "playing" and enter.menu == "whale",
+		"Enter during the game calls activateMenu, which finds no shown button (the start button is hidden)")
+	var rt_p := opt_page(STATES4.whale_playing)
+	rt_p.pad_read_at = 980.0
+	rt_p.pad_frame([Options.PAD_RT], [0, 0, 0, 0], 1000.0)
+	var rt: Dictionary = w.call("RT held 0.5 s")
+	var rt_go: Dictionary = w.call("RT let go 0.5 s")
+	check(rt_p.whale_held and rt.whale_held and rt.whale.marker > enter.whale.marker and not rt_go.whale_held and rt_go.whale.marker < rt.whale.marker,
+		"RT held raises the marker, let go it falls")
+	var sp := opt_page(STATES4.whale_playing)
+	var prevented := sp.key("Space")
+	var space: Dictionary = w.call("Space held 0.5 s")
+	var space_go: Dictionary = w.call("Space let go")
+	var up := InputRules.key_up(space.keys, "Space")
+	check(sp.whale_held and prevented and calls_of(sp, ["store", "scroll"]).is_empty() and space.whale_held and space.whale.marker > rt_go.whale.marker,
+		"Space held raises the marker and presses nothing")
+	check(up.whale_held == false and not space_go.whale_held and space_go.whale.marker < space.whale.marker, "Space up lets go of the whale")
+	var esc: Dictionary = w.call("Escape")
+	check(esc.menu == null and esc.whale.status == "playing", "Escape closes the menu and leaves the game object as it was (status still playing)")
 	return true

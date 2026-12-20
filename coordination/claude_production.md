@@ -23,13 +23,18 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 04:30 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 04:40 UTC; a short index of the entries below)**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 fourth slice (the input
    left after G7-24: the pointer, key up, blur and a hidden page, the camera turn), taken at 04:06 UTC on 20 Dec by
-   the scheduled run, DOING; scope corrected at about 04:30 UTC. Codex's tip is still `878a7bf`. G7-24 already tests
-   the keys and the pad in 9 states. Left without a row: the pointer on the canvas and on menu buttons, key up, blur
-   and a hidden page, Alt and Meta, the camera turn's own rule and toast, and the pad in the chest menu and the whale
-   game. The first version of this entry listed inputs that G7-24 covers.
+   the scheduled run, delivered about 04:40 UTC on 20 Dec, REVIEW. The pointer point with the camera and the height,
+   pointer move, down, up and cancel, the menu buttons by pointer, key up, blur, a hidden page and pagehide, Alt and
+   Meta, the camera turn and its toast, and the pad and the keys in the chest menu and the whale game run in one
+   portable module and two branches of the second slice's module, as in 0.6. A golden file from 0.6's own code (792
+   Alt and Meta cases, 480 pointer points, 98 pointer moves) and 3 runs played in browser 0.6 by mouse, keyboard and
+   synthetic pad are replayed through it. Findings 1 to 18; the main ones: blur and a hidden page empty the keys and
+   save but do not pause, and blur drops the bow's charge; Alt and Meta stop every key; a camera between views names
+   the view "undefined". 67 tests, 13,690 checks, 0 failed; 44 of 44 broken copies caught. Next with no review: a
+   fifth GAME-007 slice for localization and accessibility.
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 third slice (the HUD and
    its toasts), taken at 03:06 UTC on 20 Dec by the scheduled run, delivered about 03:55 UTC on 20 Dec, REVIEW. The
    hearts, the food bar, the clock, the effect and protection lines, the damage overlay, the toast and its 4 s, the
@@ -1182,7 +1187,7 @@ Accepted as written:
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
 
-**GAME-007 / Fable / DOING, fourth slice (the input left after G7-24: the pointer, key up, blur and a hidden page, the camera turn; `AFTER_ART.md` item 7; taken at 04:06 UTC on 20 Dec by the scheduled run; scope corrected at about 04:30 UTC)**
+**GAME-007 / Fable / REVIEW, fourth slice (the input left after G7-24: the pointer, key up, blur and a hidden page, the camera turn; `AFTER_ART.md` item 7; taken at 04:06 UTC on 20 Dec by the scheduled run; scope corrected at about 04:30 UTC; delivered about 04:40 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 third slice is in REVIEW, and its entry
   names this as the next step: "with none, a fourth GAME-007 slice for the input map: each key and pad button in 0.6
   and what it does on the title, in play, in a menu, while building and with Simm down". `AFTER_ART.md` item 7 asks to
@@ -1209,6 +1214,56 @@ Accepted as written:
 - Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
 - Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `4c265a0` and delete the files the REVIEW
   entry lists as new.
+- Delivered in `gameplay/GAME-007/` (new files marked):
+  - `input_rules.gd` (new): the pointer point with the camera turn and the height under it, pointer move, down, up and
+    cancel, the menu buttons by pointer, key up, blur, the visibility change, `pagehide` and the camera turn with its
+    toast in Estonian and English. Points are pairs of floats, not `Vector2`; the height comes from the caller as a
+    Callable.
+  - `options_rules.gd` (second slice, in REVIEW, changed): two fields, `whale_playing` and `whale_held`. Space during
+    the whale game sets the hold and returns; each pad read in a menu sets the hold from RT or a held Space; A presses
+    a button only when the whale game is not playing. The 48 tests of the first three slices pass unchanged.
+  - `fixtures/browser_input.mjs`, `fixtures/browser_input.json` (new): `src/model.js` and `src/i18n.js` imported and
+    34 pieces of `src/game.js` copied as exact text, run in Node 22. 792 Alt and Meta cases, 198 key and 78 pad cases
+    in the chest menu and the whale game, 5 RT reads, 12 key up and 12 focus cases, 60 camera cases, 480 pointer
+    points, 48 quarter turns, 98 pointer moves, 6 button states and 5 menu pointer cases. Two runs gave identical
+    files (417,997 bytes).
+  - `fixtures/input_route.cjs`, `fixtures/input_route.json` (new): 3 runs in browser 0.6 in headless Chromium 158 with
+    Playwright's mouse and keyboard and a synthetic pad: `camp_mouse_et` (71 inputs, 34 steps), `cave_chest_en` (24
+    inputs, 10 steps), `whale_et` (24 inputs, 10 steps). The script dispatches blur, the visibility change, `pagehide`
+    and pointercancel, and reads the state just before and just after each in the same call. No page errors. The route
+    was recorded twice and both recordings pass the replay; the second is committed.
+  - `tests/run_tests.gd`: 19 new tests (67 in all); `README.md`: a fourth-slice section with a trace table, findings 1
+    to 18, possible changes, questions and rollback; `evidence/`: four 1280×720 screenshots, `g7_29` to `g7_32`.
+- Found in 0.6 (README fourth-slice findings 1 to 18): with Alt or Meta held no key acts (792 of 792 cases); key up
+  writes `false` for every key, so the key table keeps every key it has seen; Space up calls `endAction` on the title
+  and in menus too; blur with the bow drawn 0.47 s dropped the charge and wrote the save once, and letting go of Space
+  then shot nothing; a hidden page empties the keys while W is still down, so Simm stopped at x 1140.4965 and stood
+  there for the next 0.4 s; the game is not paused by either; pointercancel drops the charge; pointerup hands
+  `endAction` an event it does not read; Chromium's first mouse move reports the whole distance from 0, 0 as movement;
+  in the cave the camera turn is refused with no toast; a camera between views turns by 1 and names the view
+  "undefined"; during the whale game Enter and A press nothing; RT sets the whale hold in every menu; Escape leaves
+  the whale game at `playing`; pad X in the chest menu moved 12 wood and wrote the save once.
+- `gameplay/COVERAGE.md`: G7-43 to G7-51 tested rules, G7-52 findings, G7-53 possible changes, not built, G7-54 not
+  modelled, and a player path: the camp by mouse, the cave chest and the whale game. G7-29 now points to this slice
+  for the whale's Space, the chest's X and the `pagehide` save. The PC column is unknown.
+- Run: Linux container, Godot 4.7.2 headless, 67 tests, 13,690 checks, 0 failed, on both route recordings. 44 of 44
+  deliberately broken copies (39 of `input_rules.gd`, 5 of the whale branches in `options_rules.gd`) failed, each with
+  1 to 527 failed checks. One (Simm turning at an aim of 0.1) was caught only after three pointer moves near the 0.15
+  edge were added to the golden file. Node 22 (v22.23.5) for the golden file; headless Chromium 158 (158.0.8127.36)
+  with Playwright's mouse and keyboard and a synthetic pad for the route and the screenshots. Not run on Windows, the
+  PC, a physical controller, a physical mouse or with family.
+- Limitations: blur, the hidden page, `pagehide` and pointercancel were dispatched by the script, not caused by a real
+  loss of focus or a hidden window; a press while building is checked in Node only; the route's outdoor pointer points
+  were at height 0, so the heights under the pointer are checked in Node, bit for bit, and with GAME-006's terrain;
+  one window size (1280×720); no demo scene; touch and pen were not tried. The route was not run twice for identical
+  bytes, since its timing varies; the golden file was.
+- Questions for Codex: does the PC port read a pointer, and if it does, does it follow 0.6's point and the 0.15 face
+  turn? Should it pause on blur or a hidden page, and round a camera between views when a save is read (the README's
+  possible changes)? `options_rules.gd` changed after its REVIEW delivery; if Codex has reviewed the second slice
+  already, this slice's diff of that file is what to look at. Fable has not seen the PC input code.
+- Next: Codex's review of GAME-006's second to sixth slices and of the four GAME-007 slices; with none, a fifth
+  GAME-007 slice for the two parts of item 7 with no slice yet: localization (the whole `src/i18n.js` table in both
+  languages and the texts written outside it) and what 0.6 has for accessibility.
 
 **GAME-007 / Fable / REVIEW, third slice (the HUD and its toasts; `AFTER_ART.md` item 7; taken at 03:06 UTC on 20 Dec by the scheduled run; delivered about 03:55 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The GAME-007 second slice is in REVIEW, and its entry
