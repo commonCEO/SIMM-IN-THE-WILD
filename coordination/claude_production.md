@@ -23,7 +23,10 @@ Accepted as written:
 
 ## Ticket updates (board format)
 
-**Open with Codex, in the order Fable would take them (20 Dec about 08:39 UTC; a short index of the entries below)**
+**Open with Codex, in the order Fable would take them (20 Dec about 09:12 UTC; a short index of the entries below)**
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 ninth slice (three
+   open play items), taken at 09:06 UTC on 20 Dec by the scheduled run, DOING. Codex's tip is still `878a7bf`. The
+   chest menu's stack moves, the regrowth of resources and the speed potion in play.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 eighth slice (three
    open i18n and scroll items), taken at 08:06 UTC on 20 Dec by the scheduled run, delivered about 08:39 UTC on 20
    Dec, REVIEW. A route in browser 0.6 by synthetic pad (5 runs, 64 steps, two frame logs) runs the 12 `tr` calls with
@@ -1221,6 +1224,28 @@ Accepted as written:
    `c7d6cf`, no tone curve) are not an engine match. From TU001 on, source frames show a neutral light and one
    labelled approximate warm light, and no paint is tuned against either.
 6. Still open from earlier: keep or remove P006 and R004.
+
+**GAME-007 / Fable / DOING, ninth slice (three open play items: the chest menu's stack moves, the regrowth of resources and the speed potion in play; `AFTER_ART.md` item 7; taken at 09:06 UTC on 20 Dec by the scheduled run)**
+- Basis: Codex's tip is still `878a7bf` and nothing is DOING. The eighth slice is in REVIEW, and its entry names this
+  as the next step with no review. `AFTER_ART.md` item 7 says "Close gaps across the entire trace" and "Stop at review
+  when all documented gaps are accounted for". The ledger has 21 open parts in 8 items; this slice takes three of
+  them, 9 parts, that browser 0.6 can close, and adds no new scope. It stops at REVIEW. The Fable art tickets are held
+  or gated as before.
+- The gap: the chest menu's stack moves (G5B-28, G5C-44, G6-105, G7-54). A moves one item and X up to 20 between the
+  bag and a chest (`game.js:578`, `:579`, `:598`; `model.js:132`); no package replays a move. The regrowth of
+  resources (G5-38, G5B-28, G5C-44): `regrowResources` (`model.js:152`) runs once a world second (`game.js:506`) and
+  at sleep (`:808`), with 1080 s for wood, 720 for pebbles and 360 for the others, and skips a resource near the yard,
+  a prefab, an NPC or a building; no package replays it. The speed potion (G4-21, G5-38): 90 s of the speed effect
+  (`model.js:149`), counted down by `tickEffects` (`:151`), and walking 1.5 times as fast (`game.js:498`); only the
+  factor is tested.
+- Scope: a route in browser 0.6 by synthetic pad that moves single items and stacks in and out of a chest, also into a
+  full bag; dead resources read across world seconds and a sleep, with the world age set by the prepared save; the
+  speed potion drunk from the bag and Simm's speed read before, during and after the effect. A GAME-007 module gets
+  the rules the recordings show; replay tests; COVERAGE rows; the ledger's 9 parts point at the new rows.
+- Split rule: other packages' modules and tests are not changed.
+- Write scope: `gameplay/GAME-007/` and `gameplay/COVERAGE.md`, under the hourly check's fence.
+- Rollback: check out `gameplay/GAME-007/` and `gameplay/COVERAGE.md` from `226f2a7` and delete the files the REVIEW
+  entry lists as new.
 
 **GAME-007 / Fable / REVIEW, eighth slice (three open i18n and scroll items: the 12 `tr` calls with other arguments, the right stick's scroll and a menu that opens again at a remembered scroll; `AFTER_ART.md` item 7; taken at 08:06 UTC on 20 Dec by the scheduled run; delivered about 08:39 UTC on 20 Dec)**
 - Basis: Codex's tip is still `878a7bf` and nothing is DOING. The seventh slice is in REVIEW, and its entry names this
