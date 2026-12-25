@@ -21,7 +21,7 @@ void fragment() {
 	float m = mk.r;
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
 	vec3 t = texture(turf, wp.xz * 0.5).rgb * turf_tint;
-	t *= mix(0.60, 1.22, mk.b);
+	t *= mix(0.34, 1.42, mk.b);
 	vec2 q = (wp.xz - tile_at) / tile;
 	vec2 id = floor(q);
 	vec2 f = abs(fract(q) - 0.5);

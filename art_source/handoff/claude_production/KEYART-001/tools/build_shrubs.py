@@ -6,38 +6,24 @@ from foliage import *
 
 out = sys.argv[1]
 t0 = time.time()
-GREEN = palette([(0.0, '0c2418', '12301d', '183a20'), (0.25, '1a4423', '245628', '316a2c'), (0.50, '2f6a2a', '44822c', '5f9a32'), (0.72, '5a8f2c', '80a934', 'a3c03c'), (0.88, '8eae34', 'b5c640', 'd3d851'), (1.0, 'c3ca48', 'e4de60', 'f6ee8c')])
-LIME = palette([(0.0, '1c3312', '274216', '33521a'), (0.25, '3c5f1c', '547822', '6d8f28'), (0.50, '6c8a24', '8da42d', 'aab835'), (0.72, 'a0ac30', 'c2c43e', 'd9d250'), (0.88, 'c8c440', 'e2d859', 'f0e67a'), (1.0, 'e4dc60', 'f5ec86', 'fdf6b8')], seed=5)
-LF = petal(na=4, m=2, dome=0.50, bend=0.55, tip=0.35, belly=0.52)
+GREEN = palette([(0.0, '0c2418', '12301d', '183a20'), (0.25, '1a4423', '245628', '316a2c'), (0.50, '2f6a2a', '44822c', '5f9a32'), (0.72, '5a8f2c', '80a934', 'a3c03c'), (0.88, '86a832', 'abc03c', 'c9d04a'), (1.0, 'b4c040', 'd2d252', 'e8e070')])
+LIME = palette([(0.0, '1c3312', '274216', '33521a'), (0.25, '3c5f1c', '547822', '6d8f28'), (0.50, '6c8a24', '8da42d', 'aab835'), (0.72, 'a0ac30', 'c2c43e', 'd9d250'), (0.88, 'bfbf3a', 'd8d04e', 'e8df6a'), (1.0, 'd8d250', 'eae270', 'f8f09c')], seed=5)
+LF = petal(na=5, m=2, dome=0.60, bend=0.58, tip=0.30, belly=0.50)
 
 
-def mound(name, spec, pal, seed, leaf_len=0.62, wid=0.62):
+def mound(name, spec, pal, seed, s=0.128, gap=0.205):
+    """Rounded leafy mound for the forest edge, built from the same leaf umbrellas as the oak."""
     rng = np.random.default_rng(seed)
-    balls = [(np.array(c, float), r) for c, r in spec]
-    top = max(c[1] + r for c, r in balls)
+    lobes = [(np.array(c, float), np.array([r, r * 0.92, r]) * 1.10) for c, r in spec]
+    top = max(c[1] + r[1] for c, r in lobes)
     B = Bunch()
 
     def sun(p, nrm):
-        d = min([np.linalg.norm(p + nrm * 0.08 - c) - r for c, r in balls])
-        return float(0.05 + 0.50 * (0.5 + 0.5 * nrm[1]) ** 1.7 + 0.34 * np.clip(p[1] / top, 0, 1) ** 1.2 - 0.30 * np.clip(-d / 0.12, 0, 1))
-    for c, r in balls:
-        core(B, c, r * 0.80, 0.02)
-        ax = np.array([c[0] * 0.9, 0.8, c[2] * 0.9])
-        ax /= np.linalg.norm(ax)
-        A = frame(ax, (0.3, 0, 1) if ax[1] > 0.95 else (0, 1, 0))
-        ph0 = rng.random() * 6.28
-        dirs = [ax]
-        for cnt, pol in ((5, 50), (8, 90)):
-            for k in range(cnt):
-                ph, th = ph0 + pol + 2 * np.pi * (k + 0.12 * rng.normal()) / cnt, np.radians(pol + 5 * rng.normal())
-                dirs.append(np.cos(th) * ax + np.sin(th) * (np.cos(ph) * A[:, 0] + np.sin(ph) * A[:, 2]))
-        for d in dirs:
-            p = c + d * r * 0.88
-            if p[1] < 0.03 or any(((p - a) ** 2).sum() < (b * 0.93) ** 2 for a, b in balls if a is not c):
-                continue
-            rosette(B, LF, p, d + [0, 0.12, 0], r * leaf_len, rng, sun, n=6, inner=3, wid=wid, spread=84, droop=0.28, soft=c, mix_n=0.3, fall=0.14, tone=0.03 * rng.normal())
+        d = min((np.linalg.norm((p + nrm * 0.08 - c) / r) - 1) * r.min() for c, r in lobes)
+        return float(0.10 + 0.42 * (0.5 + 0.5 * nrm[1]) ** 1.5 + 0.30 * np.clip(p[1] / top, 0, 1) ** 1.2 - 0.26 * np.clip(0.07 - d, 0, 0.10) / 0.10)
+    n = lobed(B, LF, lobes, rng, gap, s, sun)
     nt, V = save_plant(os.path.join(out, name + '.glb'), name, B, pal)
-    print(f'{time.time() - t0:5.1f}s', name, nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
+    print(f'{time.time() - t0:5.1f}s', name, n, 'umbrellas', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
 
 
 mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3)
@@ -56,18 +42,18 @@ def berry(name, seed, size=1.0):
     # berries first, leaves keep clear of them
     bs = []
     for i in range(4000):
-        if len(bs) >= 26:
+        if len(bs) >= 19:
             break
         y = rng.uniform(-0.40, 0.92)
         a = rng.uniform(0, 6.283)
         q = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
-        r = rng.uniform(0.036, 0.052) * size
+        r = rng.uniform(0.044, 0.060) * size
         c = C + q * R * 1.04
         if c[1] > r * 1.2 and all(np.linalg.norm(c - b) > (r + s) * (1.05 if i % 5 == 0 else 1.9) for b, s in bs):
             bs.append((c, r))
     fl = []
     for i in range(4000):
-        if len(fl) >= 9:
+        if len(fl) >= 5:
             break
         y = rng.uniform(0.1, 0.90)
         a = rng.uniform(0, 6.283)
@@ -78,7 +64,7 @@ def berry(name, seed, size=1.0):
 
     def shade_of(y, extra=0.0):
         return 0.08 + 0.52 * (0.5 + 0.5 * y) ** 1.5 + extra
-    n = 150                                             # small oval leaves, facing out, hanging a little
+    n = 230                                             # small oval leaves, facing out, hanging a little
     for i in range(n):
         y = 1 - (i + 0.5) / n * 1.62
         a = i * 2.39996 + 0.3 * rng.normal()
@@ -87,13 +73,13 @@ def berry(name, seed, size=1.0):
         o = o / max(np.linalg.norm(o), 1e-3)
         t = np.cross(q, rng.normal(size=3))
         d = np.array([0, -0.75, 0]) * (1 - max(y, 0) * 0.6) + o * (0.35 + 0.5 * max(y, 0)) + 0.55 * t / np.linalg.norm(t)
-        s = 0.115 * size * (1 + 0.18 * rng.normal())
+        s = 0.128 * size * (1 + 0.18 * rng.normal())
         p = C + q * R * (0.86 + 0.10 * rng.random())
         d = d / np.linalg.norm(d)
         if p[1] < 0.03:
             continue
-        B.leaf(rnd, p - d * s * 0.45, frame(d, q), (s, s * 0.66, s * 0.66), shade_of(y, 0.07 * rng.normal()) - 0.06 * rnd[3], soft=C, mix_n=0.25)
-    m = 62                                              # long pointed leaves standing out of the dome
+        B.leaf(rnd, p - d * s * 0.45, frame(d, q), (s, s * 0.80, s * 0.80), shade_of(y, 0.10 * rng.normal()) - 0.06 * rnd[3], soft=C, mix_n=0.25)
+    m = 54                                              # long pointed leaves standing out of the dome
     for i in range(m):
         y = 0.96 - (i + 0.5) / m * 1.25
         a = i * 2.39996 + 1.0 + 0.3 * rng.normal()
@@ -101,8 +87,8 @@ def berry(name, seed, size=1.0):
         d = q + np.array([0, 0.35 + 0.35 * max(y, 0), 0]) + 0.16 * rng.normal(size=3)
         s = (0.150 + 0.045 * max(y, 0)) * size * (1 + 0.14 * rng.normal())
         p = C + q * R * 0.80
-        B.leaf(tip, p, frame(d, q + [0, 0.5, 0]), (s, s * 0.40, s * 0.40), shade_of(y, 0.12 + 0.06 * rng.normal()) - 0.16 + 0.26 * tip[3], soft=C, mix_n=0.2)
-    LPAL = palette([(0.0, '10240c', '183010', '213c13'), (0.25, '264a16', '375f1c', '4a7421'), (0.50, '4d7620', '6d9128', '8fa930'), (0.72, '86a02b', 'adb837', 'c9ca44'), (0.88, 'b4b83a', 'd2cf4c', 'e6de64'), (1.0, 'd6d04e', 'ebe268', 'f8f09a')], seed=9)
+        B.leaf(tip, p, frame(d, q + [0, 0.5, 0]), (s, s * 0.52, s * 0.52), shade_of(y, 0.08 + 0.07 * rng.normal()) - 0.18 + 0.24 * tip[3], soft=C, mix_n=0.2)
+    LPAL = palette([(0.0, '0d1c09', '14270c', '1c330f'), (0.25, '1f3c11', '2d5016', '3f651b'), (0.50, '40641a', '5b7d20', '7b9628'), (0.72, '728c24', '98a92f', 'b9bf3c'), (0.88, 'a4ad34', 'c7c846', 'dfd95e'), (1.0, 'd0cb4a', 'e8e066', 'f8f09a')], seed=9)
 
     def berries_f(P):
         d = np.full(len(P), 9.0, F32)
@@ -123,7 +109,7 @@ def berry(name, seed, size=1.0):
         o /= np.linalg.norm(o, axis=1, keepdims=True)
         e = ((P - c) * o).sum(1) / np.array([b[1] for b in bs], F32)[k]
         t = step(-0.7, 0.9, N[:, 1])[:, None]
-        col_ = hexc('152b63') * (1 - t) + hexc('3a70c4') * t
+        col_ = hexc('0e1f4c') * (1 - t) + hexc('2c5caa') * t
         t = step(0.93, 0.97, e)[:, None]
         return col_ * (1 - t) + hexc('12224a') * t
 

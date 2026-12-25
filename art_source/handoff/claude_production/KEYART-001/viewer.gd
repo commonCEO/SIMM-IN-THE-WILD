@@ -14,7 +14,9 @@ func _ready() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = Look.environment({"back": "6d7a50"})
 	add_child(we)
-	add_child(Look.sun({"shadow_far": 40.0}))
+	var sp := {"shadow_far": 40.0}
+	for kv in String(opt.get("set", "")).split(",", false): sp[kv.split(":")[0]] = float(kv.split(":")[1])
+	add_child(Look.sun(sp))
 	add_child(Look.fill())
 	if opt.ground != "none":
 		var g := MeshInstance3D.new()

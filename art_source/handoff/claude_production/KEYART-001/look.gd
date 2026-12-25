@@ -27,7 +27,7 @@ static func environment(p := {}) -> Environment:
 	e.background_color = Color(p.get("back", "20301c"))
 	e.sky = sky()
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	e.ambient_light_energy = p.get("ambient", 0.42)
+	e.ambient_light_energy = p.get("ambient", 0.34)
 	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	e.tonemap_white = 4.0
@@ -54,13 +54,26 @@ static func sun(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
 	s.rotation_degrees = Vector3(-p.get("elev", 40.0), p.get("yaw", -82.0), 0)
 	s.light_color = Color(p.get("sun", "ffdfae"))
-	s.light_energy = p.get("sun_energy", 2.6)
-	s.light_angular_distance = 1.2
+	s.light_energy = p.get("sun_energy", 2.9)
+	s.light_angular_distance = p.get("soft", 0.0)
 	s.shadow_enabled = true
-	s.shadow_blur = 1.2
+	s.shadow_blur = p.get("blur", 2.2)
+	s.shadow_bias = p.get("bias", 0.1)
+	s.shadow_normal_bias = p.get("nbias", 2.0)
 	s.shadow_opacity = p.get("shadow", 0.92)
 	s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	s.directional_shadow_max_distance = p.get("shadow_far", 30.0)
+	return s
+
+static func face(p := {}) -> DirectionalLight3D:
+	# A soft light from the front that only people receive (render layer 2), so faces read while the ground keeps its shade.
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-24, p.get("face_yaw", -30.0), 0)
+	s.light_color = Color(p.get("face", "ffd9a6"))
+	s.light_energy = p.get("face_energy", 0.80)
+	s.light_specular = 0.0
+	s.light_cull_mask = 2
+	s.shadow_enabled = false
 	return s
 
 static func fill(p := {}) -> DirectionalLight3D:

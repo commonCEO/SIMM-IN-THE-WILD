@@ -164,6 +164,108 @@ def rosette(B, L, c, axis, s, rng, shade_fn, n=6, inner=3, wid=0.50, spread=78, 
             B.leaf(L, p, R, (l, l * wid, l * wid), sh - fall * L[3] + (0.07 if k_ else 0.0), soft=soft, mix_n=mix_n)
 
 
+def umbrella(B, L, c, nrm, s, rng, shade, soft, wid=0.62, outer=7, inner=4, under=0.22, crown=0.16, mix_n=0.32):
+    """One painted twig end: plump leaves hanging like an umbrella around a knob, bright ones on top, darker towards the ground."""
+    ax = np.asarray(nrm, float) + [0, 0.42, 0]
+    ax /= np.linalg.norm(ax)
+    A = frame(ax, (0.3, 0, 1) if abs(ax[1]) > 0.95 else (0, 1, 0))
+    ph0 = rng.random() * 6.28
+    for cnt, pol, size, lift, add in ((outer, 80, 1.0, 0.0, 0.0), (inner, 47, 0.74, 0.16, crown)):
+        for k in range(cnt):
+            ph = ph0 + lift * 9 + 2 * np.pi * (k + 0.10 * rng.normal()) / cnt
+            o = np.cos(ph) * A[:, 0] + np.sin(ph) * A[:, 2]
+            th = np.radians(pol + 5 * rng.normal())
+            d = np.cos(th) * ax + np.sin(th) * o + np.array([0, -0.30 if add == 0 else -0.10, 0])
+            d /= np.linalg.norm(d)
+            m = ax * np.sin(th) - o * np.cos(th) * 0.8 + np.array([0, 0.30, 0])
+            R = frame(d, m)
+            l = s * size * (1 + 0.09 * rng.normal())
+            p = np.asarray(c) + ax * s * lift + o * s * 0.06
+            low = np.clip(-o[1] * 0.9 - 0.10, -0.5, 1)                    # leaves on the lower side of the umbrella are in its shade
+            B.leaf(L, p, R, (l, l * wid, l * wid), shade + add - under * low - 0.07 * L[3] + 0.035 * rng.normal(), soft=soft, mix_n=mix_n)
+
+
+def meridian(na=6, wid=0.40, t0=0.10, t1=1.85, dome=0.16):
+    """Leaf that lies on a ball of radius 1, from near its pole down over the side; the tip turns in a little.
+    Returns unit positions as (polar angle, sideways angle, radius), triangles, along 0..1 and rim 0..1."""
+    A, along, rim = [], [], []
+    for i in range(na + 1):
+        t = i / na
+        w = wid * (np.sin(np.pi * min(t * 1.02, 1.0) ** 0.72) ** 0.62 * (1 - 0.42 * max(0.0, t - 0.55) / 0.45) if 0 < i < na else 0.0)
+        for u in ((-1, 0, 1) if 0 < i < na else (0,)):
+            A.append((t0 + (t1 - t0) * t, u * w, 1.0 + (dome * (1 - 1.35 * abs(u)) * np.sin(np.pi * t) ** 0.5 if 0 < i < na else -0.02)))
+            along.append(t)
+            rim.append(abs(u) if 0 < i < na else 0.5)
+    T = [[0, 1, 2], [0, 2, 3]]
+    for i in range(na - 2):
+        p = 1 + 3 * i
+        for k in (0, 1):
+            T += [[p + k, p + k + 3, p + k + 1], [p + k + 1, p + k + 3, p + k + 4]]
+    e = 1 + 3 * (na - 2)
+    T += [[e, e + 3, e + 1], [e + 1, e + 3, e + 2]]
+    return np.array(A), np.array(T), np.array(along), np.array(rim)
+
+
+OUTER, INNER = meridian(6, 0.47, 0.22, 1.98, 0.18), meridian(5, 0.45, 0.02, 1.08, 0.17)
+
+
+def cluster(B, c, nrm, s, rng, shade, soft, outer=8, inner=5, tall=0.92):
+    """The painted twig end: broad leaves that run from a knob over a ball and hang down, bright on top, dark between and below."""
+    ax = np.asarray(nrm, float) * 0.55 + [0, 0.75, 0]
+    ax /= np.linalg.norm(ax)
+    F = frame(ax, (0.3, 0, 1) if abs(ax[1]) > 0.95 else (0, 1, 0))
+    X, Z = F[:, 0], F[:, 2]
+    ph0 = rng.random() * 6.28
+    for (A, T, al, rim), cnt, size, add in ((OUTER, outer, 1.0, 0.0), (INNER, inner, 1.10, 0.13)):
+        for k in range(cnt):
+            ph = ph0 + size * 7 + 2 * np.pi * (k + 0.09 * rng.normal()) / cnt
+            j = 1 + 0.06 * rng.normal()
+            pol = A[:, 0] * (1 + 0.05 * rng.normal())
+            side = ph + A[:, 1] * (2 * np.pi / cnt) / np.maximum(np.sin(np.clip(pol, 0.35, 2.0)), 0.55) * 1.18
+            r = A[:, 2] * s * size * j
+            d = np.cos(pol)[:, None] * ax * tall + np.sin(pol)[:, None] * (np.cos(side)[:, None] * X + np.sin(side)[:, None] * Z)
+            P = np.asarray(c) + d * r[:, None]
+            fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+            t = T
+            if (fn * d[T].mean(1)).sum() < 0:
+                t, fn = T[:, ::-1], -fn
+            n = np.zeros_like(P)
+            for q in range(3):
+                np.add.at(n, t[:, q], fn)
+            n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+            ball = d / np.linalg.norm(d, axis=1, keepdims=True)
+            o = P - soft
+            o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-9)
+            n = 0.45 * n + 0.38 * ball + 0.17 * o
+            n /= np.linalg.norm(n, axis=1, keepdims=True)
+            v = shade + add + 0.30 * (ball[:, 1] - 0.35) - 0.13 * rim - 0.10 * np.clip(al - 0.75, 0, 1) * 4 * (add == 0) + 0.03 * rng.normal()
+            B.add(P, n, t, np.stack([np.clip(0.10 + 0.80 * (1 - rim * 0.75), 0, 1), np.clip(v, 0.02, 0.98)], 1))
+
+
+def lobed(B, L, lobes, rng, gap, s, sun, **kw):
+    """Umbrellas spread evenly over rounded lobes, each lobe a (centre, radii) pair. Nothing inside a neighbouring lobe or on the underside."""
+    placed = []
+    for i, (c, r) in enumerate(lobes):
+        core(B, c, 1.0, 0.03, squash=np.asarray(r) - 0.80 * s)
+        area = 4 * np.pi * (((r[0] * r[1]) ** 1.6 + (r[0] * r[2]) ** 1.6 + (r[1] * r[2]) ** 1.6) / 3) ** (1 / 1.6)
+        n = int(area / (gap * gap * 0.866))
+        t0_ = rng.random() * 6.28
+        for k in range(n):
+            y = 1 - (k + 0.5) / n * 2
+            a = t0_ + k * 2.39996
+            q = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
+            p = c + q * r
+            nr = q / r
+            nr /= np.linalg.norm(nr)
+            if nr[1] < -0.62 or any((((p - c2) / (r2 - 0.25 * s)) ** 2).sum() < 1 for j, (c2, r2) in enumerate(lobes) if j != i):
+                continue
+            if any(((p - e) ** 2).sum() < (0.74 * gap) ** 2 for e in placed):
+                continue
+            placed.append(p)
+            cluster(B, p - nr * s * 0.62, nr, s * (1 + 0.07 * rng.normal()), rng, sun(p, nr), c, **kw)
+    return len(placed)
+
+
 def palette(rows, w=128, h=128, seed=3, streak=0.03):
     """rows: list of (v, base hex, middle hex, tip hex), v 0 shade to 1 sun."""
     v = np.linspace(0, 1, h)

@@ -574,7 +574,7 @@ class Glb:
             col = None if col is None else col[src]
             joints = None if joints is None else joints[src]
             weights = None if weights is None else weights[src]
-            morphs = None if morphs is None else [m[src] for m in morphs]
+            morphs = None if morphs is None else [tuple(x[src] for x in m) if isinstance(m, tuple) else m[src] for m in morphs]
             T = inv.reshape(-1, 3)
         at = dict(POSITION=self.acc(V.astype(F32), 'VEC3', 5126, 34962, bounds=True), NORMAL=self.acc(N.astype(F32), 'VEC3', 5126, 34962))
         if uv is not None:
@@ -589,7 +589,13 @@ class Glb:
         idx = T.reshape(-1).astype(np.uint32 if len(V) > 65535 else np.uint16)
         p = dict(attributes=at, indices=self.acc(idx, 'SCALAR', 5125 if idx.dtype == np.uint32 else 5123, 34963), material=mat)
         if morphs:
-            p['targets'] = [dict(POSITION=self.acc(m.astype(F32), 'VEC3', 5126, 34962, bounds=True)) for m in morphs]
+            p['targets'] = []
+            for m in morphs:                         # an array moves points; a pair (points, normals) turns the surface as well
+                m = m if isinstance(m, tuple) else (m,)
+                d = dict(POSITION=self.acc(m[0].astype(F32), 'VEC3', 5126, 34962, bounds=True))
+                if len(m) > 1:
+                    d['NORMAL'] = self.acc(m[1].astype(F32), 'VEC3', 5126, 34962)
+                p['targets'].append(d)
         return p
 
     def mesh(self, name, prims, targets=None):

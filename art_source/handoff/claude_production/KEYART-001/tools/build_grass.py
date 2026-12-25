@@ -38,5 +38,5 @@ def tuft(name, n, spread, h, w, seed, lean):
     print(name, len(T))
 
 
-tuft('grass_tuft', 9, 0.030, 0.052, 0.0115, 1, 0.55)
-tuft('grass_tall', 11, 0.036, 0.100, 0.0135, 2, 0.50)
+tuft('grass_tuft', 9, 0.034, 0.034, 0.0125, 1, 0.70)
+tuft('grass_tall', 11, 0.036, 0.070, 0.0135, 2, 0.60)

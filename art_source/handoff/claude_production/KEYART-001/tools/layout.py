@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 PPM = 192.0
 cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
-LEAN = dict(oak=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, tent=6, bench=0, boulder=0)
-H0 = dict(oak=3.47, pine=3.20, birch=3.30, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.66, tent=1.36)
+LEAN = dict(oak=21, oak_low=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, flower_mound=6, tent=6, bench=0, boulder=0)
+H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.34, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.66, tent=1.36)
 items = []
 
 
@@ -32,26 +32,86 @@ def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw
     items.append(dict(asset=asset, part=part, pos=[round(float(v), 4) for v in g], yaw=yaw, scale=round(float(scale), 4), lean=L, **kw))
 
 
+def unit(v):
+    v = np.asarray(v, float)
+    return v / np.linalg.norm(v)
+
+
+def frame2(a, b):
+    """Rotation whose first column is a and whose second is b made square to a."""
+    a = unit(a)
+    b = unit(np.asarray(b, float) - a * np.dot(a, b))
+    return np.stack([a, b, np.cross(a, b)], 1)
+
+
+def quat(m):
+    w = math.sqrt(max(0, 1 + m[0, 0] + m[1, 1] + m[2, 2])) / 2
+    x = math.copysign(math.sqrt(max(0, 1 + m[0, 0] - m[1, 1] - m[2, 2])) / 2, m[2, 1] - m[1, 2])
+    y = math.copysign(math.sqrt(max(0, 1 - m[0, 0] + m[1, 1] - m[2, 2])) / 2, m[0, 2] - m[2, 0])
+    z = math.copysign(math.sqrt(max(0, 1 - m[0, 0] - m[1, 1] + m[2, 2])) / 2, m[1, 0] - m[0, 1])
+    return [round(v, 5) for v in (x, y, z, w)]
+
+
+def least(a, b):
+    """Smallest rotation from direction a to b."""
+    a, b = unit(a), unit(b)
+    v, c = np.cross(a, b), np.dot(a, b)
+    k = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + k + k @ k / (1 + c)
+
+
+def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, bend=0.55):
+    """Turns for an arm: rest directions of the upper arm, the forearm and the held thing, and where each should point."""
+    out = []
+    R = np.eye(3)
+    if upper is not None:
+        R = least(upper0, upper)
+        out.append(['upper_arm_' + side] + quat(R))
+    if fore is not None:
+        F = least(R @ unit(fore0), fore) @ R
+        if held is not None:
+            up = -unit(fore)
+            H = frame2(held, up) @ frame2(held0, palm0).T
+            # roll of the forearm that brings the held thing towards its aim
+            a, b = F @ unit(held0), unit(held)
+            f = unit(fore)
+            pa, pb = unit(a - f * np.dot(a, f)), unit(b - f * np.dot(b, f))
+            ang = math.atan2(np.dot(np.cross(pa, pb), f), np.dot(pa, pb)) * bend
+            k = np.array([[0, -f[2], f[1]], [f[2], 0, -f[0]], [-f[1], f[0], 0]])
+            F = (np.eye(3) + math.sin(ang) * k + (1 - math.cos(ang)) * k @ k) @ F
+            out.append(['forearm_' + side] + quat(F @ R.T))
+            out.append(['hand_' + side] + quat(H @ F.T))
+            print('arm', side, 'forearm roll', round(math.degrees(ang)), 'hand turn', round(math.degrees(math.acos(np.clip((np.trace(H @ F.T) - 1) / 2, -1, 1)))))
+        else:
+            out.append(['forearm_' + side] + quat(F @ R.T))
+    return out
+
+
 # characters: extra turns per bone on top of the untouched idle, in degrees about the character's own axes
-put('simm', 893, 786, top=537, yaw=24, anim='idle', turn=[['head', -3, 7, 0], ['upper_arm_l', 6, 0, -7], ['upper_arm_r', 4, 0, 7], ['forearm_l', -10, 0, 0], ['forearm_r', -10, 0, 0]])
-put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l_socket', 'watering_can', [0, 0, 0], [0, 180, 0], 1.0], ['hand_r_socket', 'daisies', [0, 0, 0], [0, 0, 0], 1.0]],
-    turn=[['head', -4, 8, 0], ['upper_arm_l', 4, 0, -14], ['forearm_l', -8, 0, -4], ['upper_arm_r', -8, 0, 22], ['forearm_r', -92, 18, 0]])
-put('bronkings', 1452, 676, top=402, yaw=-6, anim='idle', turn=[['head', -4, 4, 0], ['upper_arm_l', 6, 0, -14], ['forearm_l', -12, 0, 2], ['upper_arm_r', 8, 0, 20], ['forearm_r', -62, 14, 0]])
+put('simm', 893, 786, top=537, yaw=42, anim='idle', turn=[['head', -2, -24, 0], ['upper_arm_l', 6, 0, -7], ['upper_arm_r', 4, 0, 7], ['forearm_l', -10, 0, 0], ['forearm_r', -10, 0, 0]])
+put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l', 'watering_can', [-0.030, -0.126, 0.022], [0, 172, 0], 1.10], ['hand_r', 'daisies', [0.058, -0.105, 0.045], [4, 0, -5], 1.25]],
+    turn=[['head', -4, 10, 0]]
+    + reach('l', (-0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.33, -0.94, -0.04), fore=(-0.26, -0.95, 0.12))
+    + reach('r', (0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0.25, 0.97), (0, 1, 0), upper=(0.24, -0.95, 0.14), fore=(0.575, 0.56, 0.58), held=(0.05, 0.96, 0.18)))
+HD = unit([0.55, 0.22, 0.80])                  # hammer handle in the hanging right hand, from build_bronkings.py
+put('bronkings', 1452, 676, top=402, yaw=0, anim='idle',
+    turn=[['head', -3, 2, 0], ['upper_arm_l', 5, 0, 2], ['forearm_l', -14, 0, 3]]
+    + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.12, -0.99, 0.02), fore=(0.34, -0.60, 0.72), held=(0.84, 0.36, 0.40)))
 # props
-put('tent', 592, 598, scale=0.98, yaw=-34)
-put('bench', 1108, 518, scale=1.0, yaw=-40)
+put('tent', 592, 598, scale=0.98, yaw=-29)
+put('bench', 1108, 524, scale=1.07, yaw=-40)
 put('boulder', 1310, 676, scale=0.97, yaw=0)
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=20)
 put('oak', 1490, 352, top=-85, yaw=150)
-put('oak', 780, 196, top=-215, yaw=70)
-put('oak', 100, 1205, top=630, yaw=250)
-put('oak', 425, 160, top=-330, yaw=310)
+put('oak_low', 768, 238, scale=0.86, yaw=70)
+put('oak', 100, 1205, top=630, yaw=250, dim=False)
+put('oak_low', 425, 150, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)
 put('pine', 975, 240, top=-160, yaw=40)
 put('pine', 2030, 950, top=280, yaw=70)
 put('pine', 1840, 330, top=-170, yaw=120)
-put('pine', 415, 1310, top=1000, yaw=90)
+put('pine', 415, 1310, top=1000, yaw=90, dim=False)
 put('pine', 1330, 1105, top=858, yaw=200)
 put('pine', 1960, 1310, top=800, yaw=20)
 put('birch', 1640, 1238, top=672, yaw=0)
@@ -59,14 +119,13 @@ put('birch', 1640, 1238, top=672, yaw=0)
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
 put('berry_bush', 643, 890, scale=0.92, yaw=130)
 put('berry_bush', 1752, 655, scale=0.62, yaw=200)
-put('mound_lime', 500, 1040, scale=1.05, yaw=10)
+put('flower_mound', 505, 1030, scale=1.02, yaw=0)
 put('mound_a', 30, 620, scale=1.10, yaw=30)
 put('mound_b', 300, 600, scale=0.70, yaw=80)
 put('mound_lime', 1880, 1235, scale=1.35, yaw=160)
 put('mound_lime', 1735, 1290, scale=1.10, yaw=60)
 put('mound_a', 1540, 1185, scale=0.80, yaw=220)
 put('mound_b', 1360, 300, scale=0.72, yaw=0)
-put('mound_b', 560, 545, scale=0.45, yaw=140)
 put('mound_a', 1215, 1275, scale=0.80, yaw=100)
 put('mound_a', 640, 1300, scale=0.90, yaw=10)
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
@@ -83,7 +142,6 @@ put('stone_c', 1168, 800, scale=1.0, yaw=60)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
 put('stone_c', 1250, 745, scale=1.2, yaw=130)
 put('stone_c', 1395, 742, scale=0.9, yaw=210)
-put('stone_b', 560, 1075, scale=0.8, yaw=70)
 # flowers
 for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (472, 240, 'Blush', 1.4), (1292, 245, 'Cream', 1.5), (1205, 290, 'Gold', 1.6), (1552, 420, 'Gold', 1.7), (1600, 455, 'Cream', 1.4),
                          (372, 600, 'Gold', 1.4), (352, 532, 'Blue', 1.5), (1040, 1050, 'Cream', 1.4), (455, 1000, 'Blush', 1.4), (700, 1010, 'Cream', 1.2), (1500, 1000, 'Cream', 1.1), (1400, 370, 'Gold', 1.3),
@@ -92,16 +150,37 @@ for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (47
     put('wildflowers_wf001', px, py, scale=sc, yaw=(px * 7) % 360, part='WF001_' + part)
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
-for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak', 1.1), (560, -40, 'pine', 1.1), (700, -150, 'oak', 1.1), (930, -130, 'pine', 1.2), (1130, -60, 'oak', 1.05), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
-                     (1700, 160, 'oak', 1.05), (2000, 60, 'pine', 1.15), (2130, 300, 'oak', 1.05), (2200, 620, 'pine', 1.1), (-120, 760, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak', 1.1), (1500, -260, 'oak', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2200, 1150, 'oak', 1.0)]:
-    put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
+for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
+                     (1700, 170, 'oak_low', 1.05), (2000, 60, 'pine', 1.15), (2130, 300, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-120, 760, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
+    put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)), dim=py < 300 or px > 1800)
 for px, py, a, s in [(330, 90, 'mound_b', 1.3), (520, 60, 'mound_a', 1.2), (860, 60, 'mound_b', 1.2), (1050, 110, 'mound_b', 0.9), (1420, 60, 'mound_a', 1.2), (1700, 300, 'mound_b', 1.0), (1950, 330, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
                      (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (1880, 860, 'mound_b', 0.9), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
+# small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
+edge = np.array([(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 700), (1420, 745), (1330, 790), (1330, 850), (1240, 900), (1130, 925), (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)], float)
+kinds = [('understory_us001', 'US001_Fan', 0.75), ('understory_us001', 'US001_Skirt', 0.8), ('understory_us001', 'US001_Bank', 0.7), ('wildflowers_wf001', 'WF001_Gold', 0.8), ('wildflowers_wf001', 'WF001_Cream', 0.8), ('wildflowers_wf001', 'WF001_Blush', 0.9), ('herbs_hb001', 'HB001_A', 0.55), ('herbs_hb001', 'HB001_C', 0.55), ('wildflowers_wf001', 'WF001_Gold', 0.6)]
+rs = np.random.default_rng(41)
+made, seen = 0, []
+while made < 120:
+    px, py = rs.uniform(-20, 2070), rs.uniform(150, 1270)
+    a, b = edge, np.roll(edge, -1, 0)
+    t = np.clip((([px, py] - a) * (b - a)).sum(1) / ((b - a) ** 2).sum(1), 0, 1)
+    dist = np.min(np.linalg.norm(a + (b - a) * t[:, None] - [px, py], axis=1))
+    x1, y1, x2, y2 = a[:, 0], a[:, 1], b[:, 0], b[:, 1]
+    inside = np.count_nonzero(((y1 > py) != (y2 > py)) & (px < (x2 - x1) * (py - y1) / np.where(y2 == y1, 1e-9, y2 - y1) + x1)) % 2 == 1
+    if inside or dist < 14 or rs.random() > 0.30 + 0.5 * math.exp(-dist / 90) + 0.4 * min(dist / 500, 1):
+        continue
+    if any((px - q[0]) ** 2 + ((py - q[1]) * 1.4) ** 2 < 62 ** 2 for q in seen):
+        continue
+    seen.append((px, py))
+    k = kinds[int(rs.integers(len(kinds)))]
+    put(k[0], px, py, scale=k[2] * rs.uniform(0.8, 1.25), yaw=float(rs.uniform(0, 360)), part=k[1])
+    made += 1
+
 # crowns outside the picture that only throw shade: picture position of the middle of the shadow, size
 shade = []
-for px, py, s in [(150, 420, 1.3), (430, 420, 0.9), (640, 120, 1.4), (1090, 180, 1.2), (1300, 110, 1.3), (1700, 460, 1.0), (1880, 780, 1.1), (190, 900, 1.1), (560, 1180, 1.0), (1000, 1230, 1.1), (1440, 1090, 0.9), (330, 740, 0.7), (1950, 240, 1.3), (330, 250, 1.1), (1640, 800, 0.8), (740, 1080, 0.55)]:
+for px, py, s in [(150, 420, 1.2), (430, 430, 0.9), (1180, 330, 0.8), (1700, 460, 0.9), (2010, 830, 1.0), (190, 900, 1.0), (330, 740, 0.6), (1880, 420, 0.8)]:
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]), 3), s])
 
@@ -124,7 +203,32 @@ def noise(cells, seed):
 e = m + 0.42 * noise(56, 1) + 0.30 * noise(150, 2) + 0.16 * noise(380, 3)
 soil = np.clip((e - 0.5) / 0.30 + 0.5, 0, 1)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
-macro = np.clip(0.5 + 0.9 * noise(18, 5) + 0.5 * noise(50, 6), 0, 1)
+macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
+# how light the turf is painted, read off the painting on a coarse grid (20 across, 13 down): dark under the trees, bright in the open
+TONE = """
+45 45 45 45 45 45 45 45 45 45 45 45 45 45 45 45 45 45 45 45
+45 45 45 45 50 50 50 50 45 45 45 45 45 50 50 45 45 45 45 45
+45 45 45 50 55 60 60 60 55 60 60 60 70 80 70 60 55 50 50 50
+50 50 50 60 70 80 80 90 105 105 105 105 100 100 85 80 65 55 60 60
+50 50 55 70 80 85 90 100 110 110 110 110 110 105 95 95 80 60 65 65
+50 50 60 75 90 85 90 100 110 110 110 110 110 110 105 100 85 65 65 65
+50 50 65 80 90 85 90 100 110 110 110 110 110 110 110 105 105 90 75 60
+60 65 75 100 100 100 100 100 110 110 110 110 110 110 110 115 120 110 85 60
+55 60 80 85 85 95 100 105 110 110 110 110 110 110 110 118 115 95 75 60
+50 55 70 88 108 112 106 104 106 106 106 106 106 100 88 86 76 66 56 48
+45 55 68 80 86 92 102 112 114 114 114 114 108 78 60 62 64 58 50 45
+45 50 58 62 66 74 88 96 98 98 98 95 86 68 52 52 52 50 46 42
+42 44 48 52 55 62 72 76 78 78 78 74 68 55 48 48 48 45 42 42"""
+tg = np.array([[float(x) for x in r.split()] for r in TONE.strip().splitlines()]) / 100
+xs = (np.arange(N) + 0.5) / N - 0.5
+wx, wz = np.meshgrid(xs * SPAN + c0[0], xs * SPAN + c0[1])
+pic = np.array([[cam.project([x, 0.0, z]) for x in wx[0, ::64]] for z in wz[::64, 0]])                   # picture position of a coarse net on the ground
+gx, gy = np.clip(pic[..., 0] / 2048 * 20 - 0.5, 0, 18.999), np.clip(pic[..., 1] / 1270 * 13 - 0.5, 0, 11.999)
+ix, iy = gx.astype(int), gy.astype(int)
+fx, fy = gx - ix, gy - iy
+tone = (tg[iy, ix] * (1 - fx) + tg[iy, ix + 1] * fx) * (1 - fy) + (tg[iy + 1, ix] * (1 - fx) + tg[iy + 1, ix + 1] * fx) * fy
+tone = np.asarray(Image.fromarray(tone.astype(np.float32)).resize((N, N), Image.BICUBIC)).astype(float)
+macro = np.clip((tone - 0.30) / 1.10 + macro, 0, 1)
 rgb = np.stack([soil, soft, macro], 2)
 Image.fromarray((rgb * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)).save('../assets/ground_mask.png')
 json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open('../layout.json', 'w'), indent=1)

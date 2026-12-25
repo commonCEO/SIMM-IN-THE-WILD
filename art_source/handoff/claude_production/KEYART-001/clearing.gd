@@ -25,6 +25,7 @@ func _ready() -> void:
 	var sun := Look.sun(P)
 	add_child(sun)
 	add_child(Look.fill(P))
+	add_child(Look.face(P))
 	_ground(L.mask)
 	for it in L["items"]: _place(it)
 	for s in L["shade"]: _shade(s, sun)
@@ -41,11 +42,11 @@ func _camera(c: Dictionary) -> void:
 	if not plain:
 		var a := CameraAttributesPractical.new()
 		a.dof_blur_far_enabled = true
-		a.dof_blur_far_distance = c.focus + 2.6
+		a.dof_blur_far_distance = c.focus + 3.0
 		a.dof_blur_far_transition = 5.5
 		a.dof_blur_near_enabled = true
-		a.dof_blur_near_distance = c.focus - 2.0
-		a.dof_blur_near_transition = 2.4
+		a.dof_blur_near_distance = c.focus - 3.3
+		a.dof_blur_near_transition = 2.2
 		a.dof_blur_amount = P.get("dof", 0.055)
 		cam.attributes = a
 	add_child(cam)
@@ -65,8 +66,8 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 1.0), P.get("sg", 0.90), P.get("sb", 0.80)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.62), P.get("tg", 0.70), P.get("tb", 0.50)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.90), P.get("sg", 0.70), P.get("sb", 0.60)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.60), P.get("tb", 0.42)))
 	mi.material_override = mat
 	add_child(mi)
 
@@ -81,7 +82,10 @@ func _place(it: Dictionary) -> void:
 	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0)))
 	n.transform = Transform3D(lean * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
+	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if it.has("anim"):
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.layers = 3
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)
@@ -91,29 +95,25 @@ func _place(it: Dictionary) -> void:
 		if sk: _pose(sk, it)
 
 func _pose(sk: Skeleton3D, it: Dictionary) -> void:
-	# Extra turns on top of the untouched action, in the character's own space: [bone, x, y, z] in degrees, parents first
+	# Extra turns on top of the untouched action, in the character's own space: [bone, x, y, z] in degrees or [bone, x, y, z, w] as a quaternion, parents first
 	for t in it.get("turn", []):
 		var i := sk.find_bone(t[0])
 		if i < 0: continue
 		var g := sk.get_bone_global_pose(i)
-		var r := Basis.from_euler(Vector3(deg_to_rad(t[1]), deg_to_rad(t[2]), deg_to_rad(t[3])))
+		var r := Basis(Quaternion(t[1], t[2], t[3], t[4])) if t.size() > 4 else Basis.from_euler(Vector3(deg_to_rad(t[1]), deg_to_rad(t[2]), deg_to_rad(t[3])))
 		var p := sk.get_bone_parent(i)
 		var lp := (sk.get_bone_global_pose(p).affine_inverse() if p >= 0 else Transform3D()) * Transform3D(r * g.basis, g.origin)
 		sk.set_bone_pose_rotation(i, lp.basis.get_rotation_quaternion())
-	# Things in the hands hang straight: [socket, asset, offset, turn, scale]
+	# Things in the hands hang straight: [bone, asset, offset in the rest pose that the bone carries along, turn, scale]
 	for h in it.get("hold", []):
 		var i := sk.find_bone(h[0])
-		var at := BoneAttachment3D.new()
-		var pos := Vector3.ZERO
-		if i >= 0: pos = sk.get_bone_global_pose(i).origin
-		else:
-			var s := sk.get_parent().find_child(h[0], true, false) as Node3D
-			pos = sk.global_transform.affine_inverse() * s.global_position
-		at.free()
+		var rest := sk.get_bone_global_rest(i)
+		var pos := sk.get_bone_global_pose(i) * (rest.affine_inverse() * (rest.origin + Vector3(h[2][0], h[2][1], h[2][2])))
 		var o: Node3D = (load("res://assets/%s.glb" % h[1]) as PackedScene).instantiate()
-		o.position = pos + Vector3(h[2][0], h[2][1], h[2][2])
+		o.position = pos
 		o.rotation_degrees = Vector3(h[3][0], h[3][1], h[3][2])
 		o.scale = Vector3.ONE * h[4]
+		for m in o.find_children("*", "MeshInstance3D", true, false): m.layers = 3
 		sk.add_child(o)
 
 func _shade(s: Array, sun: DirectionalLight3D) -> void:
@@ -137,7 +137,7 @@ func _grass() -> void:
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
-	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 2600)), 0.42, 1.0]]:
+	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1100)), 0.42, 1.0]]:
 		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
 		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 		var xf: Array[Transform3D] = []
@@ -154,7 +154,7 @@ func _grass() -> void:
 			var s := rng.randf_range(0.75, 1.25)
 			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.25), s))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "4f6a26")).lerp(Color(P.get("g1", "93983a")), clampf(k.b + rng.randf_range(-0.25, 0.25), 0, 1))
+			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-0.14, 0.14), 0, 1))
 			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 0.92))).srgb_to_linear())
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
