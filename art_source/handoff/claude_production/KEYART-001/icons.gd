@@ -18,7 +18,7 @@ const POSE := {
 }
 
 # Heads of the characters for the goals page and the map: [middle of the picture above the ground, height of the picture, turn]
-const FACE := {"simm": [1.115, 0.66, 16.0], "leina": [1.245, 0.70, 14.0], "bronkings": [1.515, 0.60, 12.0]}
+const FACE := {"simm": [1.115, 0.66, 16.0], "leina": [1.245, 0.70, 14.0], "bronkings": [1.515, 0.60, 12.0], "nups": [0.475, 0.50, 16.0]}
 
 func _ready() -> void:
 	var o := {"in": "items", "out": "icons", "px": "512", "only": ""}
@@ -70,9 +70,10 @@ func _ready() -> void:
 			vp.add_child(node)
 			node.rotation_degrees.y = FACE[n][2]
 			var ap := node.find_child("AnimationPlayer", true, false) as AnimationPlayer
-			ap.play("idle")
-			ap.seek(0.4, true)
-			ap.pause()
+			if ap:
+				ap.play("idle")
+				ap.seek(0.4, true)
+				ap.pause()
 			cam.position = Vector3(0, FACE[n][0], 10)
 			cam.size = FACE[n][1]
 			for i in 4: await get_tree().process_frame

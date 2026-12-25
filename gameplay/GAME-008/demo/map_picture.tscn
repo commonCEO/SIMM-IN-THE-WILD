@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/map_picture.gd" id="1"]
+
+[node name="MapPicture" type="Node3D"]
+script = ExtResource("1")

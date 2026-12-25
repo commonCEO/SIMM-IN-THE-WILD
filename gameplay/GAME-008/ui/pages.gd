@@ -278,6 +278,11 @@ func _goals() -> void:
 	var g: Dictionary = c.goal()
 	box(Rect2(140, 240, 1768, 390), CARD, Kit.CREAM, 3, 30)
 	if g.is_empty(): mark("tick", Vector2(1024, 430), 170)
+	elif g.need.is_empty():
+		# nothing to carry: one large picture and the words
+		o.append({"k": "disc", "at": Vector2(400, 435), "s": 150.0})
+		pic(g.pic, Vector2(400, 435), 250)
+		text(g.text, Vector2(620, 435), 84, Kit.CREAM, 0, 1220, 700)
 	else:
 		text(g.text, Vector2(184, 296), 52, Kit.CREAM, 0, 1100, 700)
 		var n: int = g.need.size()

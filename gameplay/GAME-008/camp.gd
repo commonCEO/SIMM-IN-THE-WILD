@@ -8,6 +8,7 @@ const PLACE_FIRE := "fire"
 const PLACE_FURNACE := "furnace"
 const PLACE_WATER := "water"
 const GOALS := ["pickaxe", "fire", "rest", "torch", "garden", "leina"]
+const FACE := {"ranger": "face_leina", "miner": "face_bronkings"}
 const HOME := ["floor", "stoneFloor", "wall", "window", "door", "roof", "ceiling", "stairs", "chest", "bed", "table", "garden", "boat", "nest", "furnace", "fire"]
 const LIGHT := ["torch", "fire", "deskLamp", "wallLamp", "yardLamp", "crystalLamp", "frostLamp", "goldLamp", "beacon"]
 const ORDER := ["pickaxe", "fiber", "axe", "fire", "torch", "chest", "bow", "rod", "table", "bed", "garden", "bag", "furnace", "water", "healPotion"]
@@ -499,7 +500,7 @@ func raw_need(id: String) -> Array:
 func goal() -> Dictionary:
 	var g := goal_id()
 	match g:
-		"": return {}
+		"": return _friend_goal()
 		"rest": return {"id": g, "pic": "bed", "text": say("g_rest"), "need": []}
 		"leina":
 			# the last goal has steps of its own, so the words and the picture follow the plant
@@ -508,6 +509,17 @@ func goal() -> Dictionary:
 			var step := carrots()
 			return {"id": g, "pic": "face_leina" if step == "bring" else "garden", "text": say("g_" + step), "need": need_l, "step": step}
 	return {"id": g, "pic": g, "text": say("g_" + g), "need": raw_need(g)}
+
+
+func _friend_goal() -> Dictionary:
+	# After the first goals every day has a small one: hear what a friend wishes, then bring it. Nothing is lost by leaving it.
+	for id in ["ranger", "miner"]:
+		var w := wish(id)
+		if int(friend(id).day) != s.day or w.get("kind", "") != "small": continue
+		return {"id": "wish", "who": id, "pic": FACE[id], "text": say("g_wish_" + id), "need": w.need.keys().map(func(k): return {"pic": k, "have": have(k), "need": int(w.need[k])})}
+	for id in ["ranger", "miner"]:
+		if int(friend(id).day) != s.day: return {"id": "talk", "who": id, "pic": FACE[id], "text": say("g_talk_" + id), "need": []}
+	return {}
 
 
 func carrots() -> String:
@@ -530,7 +542,8 @@ func wanted() -> Dictionary:
 	for n in g.need:
 		if n.have < n.need: out[n.pic] = true
 	if out.is_empty():
-		if g.id == "rest": out["tent"] = true
+		if g.has("who"): out[{"ranger": "leina", "miner": "bronkings"}[g.who]] = true
+		elif g.id == "rest": out["tent"] = true
 		elif not by_id[g.id].get("build", false): out["bench"] = true
 	return out
 

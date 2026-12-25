@@ -1,5 +1,5 @@
 extends SceneTree
-## GAME-008 headless tests: the rules (camp.gd) and the pages (ui/pages.gd, ui/window.gd).
+## GAME-008 headless tests: the rules (camp.gd), the ground (yard.gd) and the pages (ui/pages.gd, ui/window.gd).
 ## From gameplay/GAME-008 run:
 ##   godot --headless --path . --import          (once, for the pictures and class names)
 ##   godot --headless --path . --script res://tests/run_tests.gd
@@ -11,6 +11,7 @@ const Kit := preload("res://ui/kit.gd")
 const Pages := preload("res://ui/pages.gd")
 const Win := preload("res://ui/window.gd")
 const Hud := preload("res://ui/hud.gd")
+const Yard := preload("res://yard.gd")
 
 const TESTS := [
 	"test_data_comes_from_browser_0_6",
@@ -44,6 +45,12 @@ const TESTS := [
 	"test_nothing_is_lost_by_one_press",
 	"test_two_languages",
 	"test_hud_signs",
+	"test_yard_walking_never_sticks",
+	"test_yard_everything_can_be_used",
+	"test_yard_choice_does_not_flicker",
+	"test_yard_ways_for_the_mouse",
+	"test_yard_building",
+	"test_yard_mined_boulder",
 ]
 
 
@@ -764,4 +771,176 @@ func test_hud_signs() -> bool:
 	for pair in [[Kit.TEXT, Kit.INK], [Kit.TEXT, Kit.INK_DEEP], [Color("33291c"), Color("fbf3dc")], [Color("a2491f"), Color("fbf3dc")], [Color("26352c"), Color("f7f0da")]]:
 		var bg: Color = Color("6b7a4a").blend(pair[1])         # over a light meadow
 		check(Kit.contrast(pair[0], bg) >= 4.5, "contrast %.1f" % Kit.contrast(pair[0], bg))
+	return true
+
+
+# ================================================================ the ground
+func _yard() -> RefCounted:
+	return Yard.new(JSON.parse_string(FileAccess.get_file_as_string("res://layout.json")))
+
+
+func _all(_k: String) -> bool:
+	return true
+
+
+func test_yard_walking_never_sticks() -> bool:
+	var y = _yard()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var p := Vector2(0, -0.03)
+	check(y.free_at(p), "Simm starts on free ground")
+	var way := Vector2.RIGHT
+	var out := 0
+	var seen := {}
+	for i in 6000:
+		if i % 25 == 0: way = Vector2.RIGHT.rotated(rng.randf() * TAU)
+		p = y.walk(p, way * 0.032)
+		if not y.inside(y.clamp_in(p)) and y.clamp_in(p).distance_to(p) > 0.01: out += 1
+		if not y.free_at(p.move_toward(Vector2(0.5, -0.5), 0.002), 0.17): out += 1
+		seen[Vector2i((p * 2.0).round())] = true
+	same(out, 0, "steps that ended in a thing or outside the clearing")
+	check(seen.size() > 70, "the walk came around in the clearing (%d half metre fields)" % seen.size())
+	# from every free place there is a way in at least three of eight directions
+	var tight := 0
+	var places := 0
+	for x in range(-13, 18):
+		for z in range(-20, 7):
+			var q := Vector2(x, z) * 0.25
+			if not y.free_at(q): continue
+			places += 1
+			var n := 0
+			for d in 8:
+				if y.walk(q, Vector2.RIGHT.rotated(d * TAU / 8) * 0.3).distance_to(q) > 0.15: n += 1
+			if n < 3: tight += 1
+	check(places > 200, "free places tested (%d)" % places)
+	same(tight, 0, "places where Simm is stuck")
+	return true
+
+
+func test_yard_everything_can_be_used() -> bool:
+	var y = _yard()
+	var kinds := {}
+	for key in y.things:
+		var kind: String = y.things[key].kind
+		kinds[kind] = kinds.get(kind, 0) + 1
+		var q: Vector2 = y.stand(key, Vector2.ZERO, _all)
+		check(q != Vector2.INF and y.free_at(q), "%s: there is a place to stand" % key)
+		check(y.gap(key, q) <= Yard.REACH, "%s: it is in reach from there" % key)
+		var f: Vector2 = (y.things[key].at - q).normalized()
+		same(y.pick(q, f, _all), key, "chosen from its own place")
+		for other in y.things:
+			if other != key and (y.things[other].at as Vector2).distance_to(q) < 1.6 and y.pick(q, f, _all, other) != key: check(false, "%s stays chosen instead of %s" % [other, key])
+		same(y.pick(q, f, func(k): return k != key) == key, false, "%s is not chosen when it is gone" % key)
+	# what the way to the first pickaxe, the fire and the raised bed needs is there
+	check(kinds.get("branch", 0) >= 3 and kinds.get("pebble", 0) >= 3 and kinds.get("herb", 0) >= 1 and kinds.get("tree", 0) >= 2, "enough for the first tools (%s)" % kinds)
+	for k in ["bench", "tent", "boulder", "leina", "bronkings"]: same(kinds.get(k, 0), 1, k)
+	return true
+
+
+func test_yard_choice_does_not_flicker() -> bool:
+	# from one thing to its neighbour the choice changes once, on the way back once, and not at the same spot
+	var y = _yard()
+	var pairs := 0
+	for a in y.things:
+		for b in y.things:
+			var pa: Vector2 = y.things[a].at
+			var pb: Vector2 = y.things[b].at
+			if a >= b or y.solids.has(a) or y.solids.has(b) or pa.distance_to(pb) > 1.1: continue
+			var only := func(k: String) -> bool: return k in [a, b]
+			var side := (pb - pa).orthogonal().normalized() * 0.3
+			var f := -side.normalized()
+			var now := ""
+			var there := 0
+			var back := 0
+			var t1 := 0.0
+			var t2 := 0.0
+			for i in 101:
+				var n: String = y.pick(pa.lerp(pb, i / 100.0) + side, f, only, now)
+				if now != "" and n != now:
+					there += 1
+					t1 = i / 100.0
+				now = n
+			for i in 101:
+				var n: String = y.pick(pb.lerp(pa, i / 100.0) + side, f, only, now)
+				if n != now:
+					back += 1
+					t2 = 1.0 - i / 100.0
+				now = n
+			pairs += 1
+			same([there, back], [1, 1], "changes between %s and %s" % [a, b])
+			check(t1 > t2, "%s and %s: the choice holds a little (%.2f, %.2f)" % [a, b, t1, t2])
+	check(pairs >= 5, "pairs of neighbours tested (%d)" % pairs)
+	# a thing the goal needs wins against a neighbour that is a little nearer
+	var spot: Vector2 = y.things["log_a_37"].at + Vector2(0.18, -0.02)
+	same(y.pick(spot, Vector2(-1, -0.3).normalized(), _all, "tent", {}, {"log_a_37": true}), "log_a_37", "the branch that the goal needs, not the tent beside it")
+	return true
+
+
+func test_yard_ways_for_the_mouse() -> bool:
+	var y = _yard()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	for i in 60:
+		var a: Vector2 = y.push(Vector2(rng.randf_range(-3, 4), rng.randf_range(-4.8, 1.5)))
+		var b: Vector2 = y.push(Vector2(rng.randf_range(-3, 4), rng.randf_range(-4.8, 1.5)))
+		var w: PackedVector2Array = y.path(a, b)
+		var p := a
+		for q in w:
+			for s in 200:
+				if p.distance_to(q) < 0.06: break
+				p = y.walk(p, (q - p).limit_length(0.03))
+		if p.distance_to(b) > 0.25: check(false, "way %s to %s ends at %s" % [a, b, p])
+	check(true, "60 ways end where the mouse pointed")
+	var out: PackedVector2Array = y.path(Vector2.ZERO, Vector2(9, 9))
+	check(out.size() > 0 and y.inside(out[-1]), "a click outside the clearing leads to its edge")
+	return true
+
+
+func test_yard_building() -> bool:
+	var y = _yard()
+	var c = Camp.new()
+	for e in c.data.recipes:
+		var id: String = e.id
+		if not e.get("build", false): continue
+		var places := 0
+		var spot := Vector2.INF
+		for x in range(-12, 18):
+			for z in range(-19, 7):
+				var q := Vector2(x, z) * Yard.GRID
+				if y.fits(id, q, 0, _all):
+					places += 1
+					spot = q
+		check(places >= 8, "%s fits in at least 8 places of the clearing (%d)" % [id, places])
+		if spot == Vector2.INF: continue
+		var n: int = y.solids.size()
+		y.add_piece("built_1", id, spot, 0)
+		same(y.fits(id, spot, 0, _all), false, "%s: not twice in the same place" % id)
+		same(y.solids.size(), n + 1, "%s: one more thing" % id)
+		y.remove_piece("built_1")
+		same([y.fits(id, spot, 0, _all), y.solids.size()], [true, n], "%s: free again" % id)
+		for d in 8:
+			for t in 8:
+				var q: Vector2 = y.in_front(id, Vector2(0.4, -0.3), Vector2.RIGHT.rotated(d * TAU / 8), t)
+				if Yard.distance(Yard.piece(id, q, t), Vector2(0.4, -0.3)) < Yard.BODY: check(false, "%s turned %d stands on Simm" % [id, t])
+	same(y.fits("fire", Vector2(1.14, -2.24), 0, _all), false, "not in the bench")
+	same(y.fits("fire", Vector2(9, 9), 0, _all), false, "not outside")
+	var loose := 0
+	for key in y.things:
+		if y.solids.has(key) or not y.fits("fire", y.things[key].at, 0, func(k): return k != key): continue
+		loose += 1
+		same(y.fits("fire", y.things[key].at, 0, _all), false, "%s lies there; when it is taken the fire fits" % key)
+	check(loose >= 2, "loose things tried (%d)" % loose)
+	var free := Vector2(0.25, 0.5)
+	same([y.fits("fire", free, 0, _all), y.fits("fire", free, 0, _all, [free + Vector2(0.3, 0)])], [true, false], "not on somebody's feet")
+	return true
+
+
+func test_yard_mined_boulder() -> bool:
+	var y = _yard()
+	var at: Vector2 = y.solids["boulder"].at
+	same([y.free_at(at), y.fits("fire", at, 0, _all)], [false, false], "the boulder is in the way")
+	y.open("boulder", true)
+	same([y.free_at(at), y.fits("fire", at, 0, _all)], [true, false], "mined: Simm can walk there, nothing can be built there")
+	y.open("boulder", false)
+	check(not y.free_at(at) and y.free_at(y.push(at)), "back again: whoever stands there is put beside it")
 	return true

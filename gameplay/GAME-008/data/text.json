@@ -618,5 +618,21 @@
 "back_up": {
 "et": "Pane tagasi",
 "en": "Put back"
+},
+"g_wish_ranger": {
+"et": "Leina soov",
+"en": "Leina's wish"
+},
+"g_wish_miner": {
+"et": "Bronkingsi soov",
+"en": "Bronkings' wish"
+},
+"g_talk_ranger": {
+"et": "R\u00e4\u00e4gi Leinaga",
+"en": "Talk to Leina"
+},
+"g_talk_miner": {
+"et": "R\u00e4\u00e4gi Bronkingsiga",
+"en": "Talk to Bronkings"
 }
 }

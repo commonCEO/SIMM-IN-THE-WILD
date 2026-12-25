@@ -1,0 +1,121 @@
+extends Node3D
+# One person in the clearing: the untouched model with its own actions, leaned back as the painting draws people,
+# with a turn towards what matters, eyes that blink, things in the hands and, for Simm, a swing of the arm.
+# Nothing in the model, its rig or its actions is changed: turns are added after the action, every frame.
+
+const STEP := 0.27 / 0.4                 # metres the feet of the walk action really cover per second
+
+var model: Node3D
+var player: AnimationPlayer
+var rig: Rig
+var lids: Array = []                     # [mesh, blend shape index]
+var size := 1.0
+var lean := 19.0
+var yaw := 0.0                           # where the person looks now, radians, 0 is towards the player
+var want := 0.0                          # where the person turns to
+var act := ""
+var speed := 1.0
+var shut := 0.0                          # 0 open, 1 closed; the blink adds to it
+var _blink := 2.0
+var _rng := RandomNumberGenerator.new()
+
+
+class Rig extends SkeletonModifier3D:
+	var turns := []                      # [bone, turn in the person's own space], the painted stance
+	var stance := 1.0
+	var bend := []                       # [bone, turn]: the swing or the reach of this moment
+	var holds := []                      # {bone, node, rest, local, free}: free things hang straight, others follow the hand
+
+	func _process_modification() -> void:
+		var sk := get_skeleton()
+		for t in turns: _turn(sk, t[0], Quaternion.IDENTITY.slerp(t[1], stance))
+		for t in bend: _turn(sk, t[0], t[1])
+		for h in holds:
+			var g: Transform3D = sk.get_bone_global_pose(h.bone) * h.rest.affine_inverse()
+			h.node.transform = Transform3D(h.local.basis, g * h.local.origin) if h.free else g * h.local
+
+	func _turn(sk: Skeleton3D, bone: int, q: Quaternion) -> void:
+		var g := sk.get_bone_global_pose(bone)
+		var p := sk.get_bone_parent(bone)
+		var up := sk.get_bone_global_pose(p) if p >= 0 else Transform3D()
+		sk.set_bone_pose_rotation(bone, (up.affine_inverse() * Transform3D(Basis(q) * g.basis, g.origin)).basis.get_rotation_quaternion())
+
+
+func setup(it: Dictionary, seed_: int) -> void:
+	# it: the person's entry in layout.json
+	_rng.seed = seed_
+	size = it.scale
+	lean = it.get("lean", 0.0)
+	yaw = deg_to_rad(it.yaw)
+	want = yaw
+	position = Vector3(it.pos[0], it.pos[1], it.pos[2])
+	model = (load("res://assets/%s.glb" % it.asset) as PackedScene).instantiate()
+	add_child(model)
+	for m in model.find_children("*", "MeshInstance3D", true, false):
+		m.layers = 3
+		var b: int = m.find_blend_shape_by_name("blink")
+		if b >= 0: lids.append([m, b])
+	player = model.find_child("AnimationPlayer", true, false)
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	player.playback_default_blend_time = 0.15
+	for a in player.get_animation_list(): player.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+	var sk := model.find_child("Skeleton3D", true, false) as Skeleton3D
+	rig = Rig.new()
+	sk.add_child(rig)
+	for t in it.get("turn", []):
+		var q := Quaternion(t[1], t[2], t[3], t[4]) if t.size() > 4 else Basis.from_euler(Vector3(deg_to_rad(t[1]), deg_to_rad(t[2]), deg_to_rad(t[3]))).get_rotation_quaternion()
+		if sk.find_bone(t[0]) >= 0: rig.turns.append([sk.find_bone(t[0]), q])
+	for h in it.get("hold", []):
+		var o: Node3D = (load("res://assets/%s.glb" % h[1]) as PackedScene).instantiate()
+		var rest := sk.get_bone_global_rest(sk.find_bone(h[0]))
+		var b := Basis.from_euler(Vector3(deg_to_rad(h[3][0]), deg_to_rad(h[3][1]), deg_to_rad(h[3][2]))).scaled(Vector3.ONE * float(h[4]))
+		hold(h[0], o, Transform3D(b, rest.origin + Vector3(h[2][0], h[2][1], h[2][2])), true)
+	play("idle")
+	step(0.0)
+
+
+func hold(bone: String, node: Node3D, local: Transform3D, hangs := false) -> void:
+	# local: where the thing is in the person's own space while the person stands in the rest pose
+	var sk := rig.get_skeleton()
+	for m in node.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+	sk.add_child(node)
+	rig.holds.append({"bone": sk.find_bone(bone), "node": node, "rest": sk.get_bone_global_rest(sk.find_bone(bone)), "local": local, "free": hangs})
+
+
+func drop(node: Node3D) -> void:
+	rig.holds = rig.holds.filter(func(h): return h.node != node)
+	node.queue_free()
+
+
+func play(name_: String, speed_ := 1.0) -> void:
+	speed = speed_
+	if act == name_ or not player.has_animation(name_): return
+	act = name_
+	player.play(name_)
+
+
+func face(way: Vector2) -> void:
+	if way.length() > 0.01: want = atan2(way.x, way.y)
+
+
+func ahead() -> Vector2:
+	return Vector2(sin(yaw), cos(yaw))
+
+
+func bone(name_: String) -> int:
+	return rig.get_skeleton().find_bone(name_)
+
+
+func step(dt: float) -> void:
+	yaw = lerp_angle(yaw, want, 1.0 - exp(-14.0 * dt))
+	player.advance(dt * speed)
+	_blink -= dt
+	if _blink < -0.18: _blink = _rng.randf_range(1.8, 5.0)
+	var b := maxf(shut, clampf(1.0 - absf(_blink + 0.09) / 0.09, 0.0, 1.0))
+	for l in lids: l[0].set_blend_shape_value(l[1], b)
+	transform = Transform3D(Basis(Vector3.RIGHT, -deg_to_rad(lean)) * Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * size), position)
+
+
+func head() -> Vector3:
+	# a point above the head, for signs and speech
+	return to_global(Vector3(0, {"simm": 1.46, "leina": 1.58, "bronkings": 1.82}.get(str(name), 1.6), 0))

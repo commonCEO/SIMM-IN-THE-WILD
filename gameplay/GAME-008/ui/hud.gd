@@ -8,11 +8,13 @@ var v := {
 	"level": 2, "xp": 1.0, "points": 0, "hearts": 5.0, "max_hearts": 5, "food": 100.0, "food_show": 0.0,
 	"sky": "day", "sky_left": 1.0, "tools": [], "tool": 0, "tool_name": "", "tool_show": 0.0, "tool_bump": -1,
 	"bag": null, "goal": null, "prompt": null, "rows": [], "flying": [], "pad": false, "numbers": false, "frame": false, "bubble": null, "sparks": [],
-	"banner": null, "legend": [], "arrow": null, "fade": 0.0, "hide": false,
+	"banner": null, "legend": [], "arrow": null, "fade": 0.0, "hide": false, "heads": {},
 }
 var rects := {}
 var scale_ui := 1.0
 var t := 0.0
+var _dt := 0.0
+var _seat := {}                          # where the last sign hung: {id, n, pos}
 
 
 func _ready() -> void:
@@ -27,6 +29,7 @@ func u() -> float:
 
 func _process(d: float) -> void:
 	t += d
+	_dt = d
 	queue_redraw()
 
 
@@ -48,6 +51,7 @@ func _draw() -> void:
 	_sky(k)
 	_hotbar(k)
 	if v.goal != null and v.bubble == null: _goal(k)
+	if v.banner != null: _banner(k)
 	if v.arrow != null and v.bubble == null: _arrow(k)
 	if v.bubble != null: _bubble(k)
 	elif v.prompt != null: _prompt(k)
@@ -55,7 +59,6 @@ func _draw() -> void:
 	_sparks(k)
 	_rows(k)
 	_flying(k)
-	if v.banner != null: _banner(k)
 	_sleep(k)
 
 
@@ -82,6 +85,7 @@ func _hearts(k: float) -> void:
 	var n: int = v.max_hearts
 	var r := Rect2(Vector2(171, 36) * k, Vector2(103 + 56 * (n - 1), 84) * k)
 	panel(r, 42, Kit.LINE_SOFT, 2.5)
+	rects["hearts"] = r
 	for i in n:
 		var c := r.position + Vector2(50 + 56 * i, 43) * k
 		var full := clampf(v.hearts - i, 0, 1)
@@ -213,6 +217,51 @@ func _goal(k: float) -> void:
 		Kit.tick(self, r.position + Vector2(r.size.x / k - 10, 12) * k, 30 * k * g.done)
 
 
+# ---------------------------------------------------------------- where a sign hangs
+func _hang(kind: String, id: String, s: Vector2, at: Vector2, k: float) -> Rect2:
+	# Above the thing or the head it belongs to, else beside it. In the window, not over a face, a banner or the hearts, and it does not jump about.
+	var m := 14.0 * k
+	var head: Rect2 = v.heads.get(id, Rect2(at - Vector2(0, 0), Vector2.ZERO))
+	var c := head.get_center()
+	var top := minf(at.y, head.position.y)
+	var list := [Vector2(c.x - s.x / 2, top - s.y - 16 * k), Vector2(head.end.x + 30 * k, c.y - s.y * 0.36), Vector2(head.position.x - 30 * k - s.x, c.y - s.y * 0.36)]
+	var simm: Rect2 = v.heads.get("simm", Rect2())
+	if id != "simm" and simm.size.x > 0.0: list.append(Vector2(c.x - s.x / 2, minf(top, simm.position.y) - s.y - 16 * k))
+	var best := Rect2()
+	var cost := INF
+	var n := 0
+	for i in list.size():
+		var r := Rect2((list[i] as Vector2).clamp(Vector2(m, m), (size - s - Vector2(m, 200 * k)).max(Vector2(m, m))), s)
+		var q := 30.0 * i + r.position.distance_to(list[i]) / k * 0.4 - (45.0 if _seat.get("id", "") == kind + id and _seat.n == i else 0.0)
+		for h in v.heads: q += _covers(r, v.heads[h].grow(4 * k)) * (1500.0 if h == id else 420.0 if h == "simm" else 260.0)
+		for h in ["hearts", "goal", "sky", "banner"]: q += _covers(r, rects.get(h, Rect2())) * 500.0
+		if q < cost:
+			cost = q
+			best = r
+			n = i
+	if _seat.get("id", "") == kind + id: best.position = (_seat.pos as Vector2).lerp(best.position, 1.0 - exp(-16.0 * _dt))
+	_seat = {"id": kind + id, "n": n, "pos": best.position}
+	return best
+
+
+func _covers(r: Rect2, other: Rect2) -> float:
+	return r.intersection(other).get_area() / maxf(1.0, other.get_area()) if other.has_area() else 0.0
+
+
+func _tip(r: Rect2, to: Vector2, k: float, s: float, line: Color, fill: Color) -> void:
+	# the little point of a sign, on the side where the thing is
+	var p := Vector2(clampf(to.x, r.position.x + 40 * k, r.end.x - 40 * k), r.end.y)
+	var d := Vector2.DOWN
+	if to.y < r.end.y + 4 * k:
+		if to.x < r.position.x: d = Vector2.LEFT
+		elif to.x > r.end.x: d = Vector2.RIGHT
+		else: return
+		p = Vector2(r.position.x if d.x < 0.0 else r.end.x, clampf(to.y, r.position.y + 40 * k, r.end.y - 40 * k))
+	var o := d.orthogonal()
+	draw_colored_polygon(PackedVector2Array([p - d * 3 * k + o * 13 * s * k, p - d * 3 * k - o * 13 * s * k, p + d * 16 * s * k]), line)
+	draw_colored_polygon(PackedVector2Array([p - d * 6 * k + o * 10.5 * s * k, p - d * 6 * k - o * 10.5 * s * k, p + d * 10 * s * k]), fill)
+
+
 # ---------------------------------------------------------------- one prompt, at the thing itself
 func _prompt(k: float) -> void:
 	# {at: Vector2 on screen, key, text, pic (optional), hits: [done, all] (optional), also: {key, text} (optional, a second thing to do here)}
@@ -227,12 +276,9 @@ func _prompt(k: float) -> void:
 	var hits: Array = p.get("hits", [])
 	var hw: float = (20.0 + 26.0 * hits[1]) * k if hits.size() else 0.0
 	var w: float = 18 * k + gw + (14 * k if gw > 0 else 0.0) + pw + tw + hw + 26 * k + aw
-	var at: Vector2 = p.at
-	var r := Rect2(Vector2(clampf(at.x - w / 2, 12 * k, size.x - w - 12 * k), clampf(at.y - 92 * k, 150 * k, size.y - 330 * k)), Vector2(w, 76 * k))
-	var tip := Vector2(clampf(at.x, r.position.x + 40 * k, r.end.x - 40 * k), r.end.y)
+	var r := _hang("prompt ", p.get("who", "thing"), Vector2(w, 76 * k), p.at, k)
 	panel(r, 38, Kit.CREAM if p.key != "" else Kit.NEED, 3.0, Kit.INK_DEEP)
-	draw_colored_polygon(PackedVector2Array([tip + Vector2(-13, -2) * k, tip + Vector2(13, -2) * k, tip + Vector2(0, 16) * k]), Kit.CREAM if p.key != "" else Kit.NEED)
-	draw_colored_polygon(PackedVector2Array([tip + Vector2(-11, -5) * k, tip + Vector2(11, -5) * k, tip + Vector2(0, 10) * k]), Kit.INK_DEEP)
+	_tip(r, v.heads[p.who].get_center() if v.heads.has(p.get("who", "")) else p.at, k, 1.0, Kit.CREAM if p.key != "" else Kit.NEED, Kit.INK_DEEP)
 	var x := r.position.x + 18 * k
 	var y := r.get_center().y
 	if p.key != "":
@@ -256,10 +302,17 @@ func _prompt(k: float) -> void:
 
 func _arrow(k: float) -> void:
 	# one bouncing arrow over the nearest thing that the goal needs
-	var at: Vector2 = v.arrow + Vector2(0, -34.0 - 12.0 * absf(sin(t * 4.2))) * k
+	var hop := 34.0 + 12.0 * absf(sin(t * 4.2))
+	var at: Vector2 = v.arrow + Vector2(0, -hop) * k
+	var turn := 0.0
+	if at.y < 52 * k:                                      # no room above, such as over Leina: it points from the side
+		at = v.arrow + Vector2(62.0 + hop, 60.0) * k
+		turn = PI / 2
 	for e in [[30.0, Color("14201a")], [23.0, Color("ffdc7a")]]:
 		var s: float = e[0] * k
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-0.42, -1.5) * s, at + Vector2(0.42, -1.5) * s, at + Vector2(0.42, -0.35) * s, at + Vector2(1.0, -0.35) * s, at + Vector2(0, 0.85) * s, at + Vector2(-1.0, -0.35) * s, at + Vector2(-0.42, -0.35) * s]), e[1])
+		var out := PackedVector2Array()
+		for q in [Vector2(-0.42, -1.5), Vector2(0.42, -1.5), Vector2(0.42, -0.35), Vector2(1.0, -0.35), Vector2(0, 0.85), Vector2(-1.0, -0.35), Vector2(-0.42, -0.35)]: out.append(at + (q as Vector2).rotated(turn) * s)
+		draw_colored_polygon(out, e[1])
 
 
 func _legend(k: float) -> void:
@@ -318,14 +371,10 @@ func _bubble(k: float) -> void:
 	var need: Array = b.get("need", [])
 	var gives: Array = b.get("gives", [])
 	var h := 92.0 + 48 * lines.size() + (112 if need.size() else 0) + 86
-	var at: Vector2 = b.at
-	var r := Rect2(Vector2(clampf(at.x - w * k / 2, 12 * k, size.x - (w + 12) * k), clampf(at.y - (h + 30) * k, 14 * k, size.y - (h + 190) * k)), Vector2(w, h) * k)
+	var r := _hang("bubble ", b.get("who", "thing"), Vector2(w, h) * k, b.at, k)
 	rects["bubble"] = r
 	draw_style_box(Kit.box(Color("fbf3dcf7"), Color("8a6a3c"), 4 * k, 34 * k, 16 * k, Color(0, 0, 0, 0.35)), r)
-	var tip := Vector2(clampf(at.x, r.position.x + 60 * k, r.end.x - 60 * k), r.end.y)
-	if at.y > r.end.y:
-		draw_colored_polygon(PackedVector2Array([tip + Vector2(-20, -5) * k, tip + Vector2(20, -5) * k, tip + Vector2(0, 26) * k]), Color("8a6a3c"))
-		draw_colored_polygon(PackedVector2Array([tip + Vector2(-16, -7) * k, tip + Vector2(16, -7) * k, tip + Vector2(0, 18) * k]), Color("fbf3dc"))
+	_tip(r, v.heads[b.who].get_center() if v.heads.has(b.get("who", "")) else b.at, k, 1.6, Color("8a6a3c"), Color("fbf3dc"))
 	var dark := Color("33291c")
 	Kit.write(self, b.name, r.position + Vector2(40, 46) * k, 40 * k, Color("a2491f"), 0, 800)
 	if b.has("flower"): Kit.flower(self, r.position + Vector2(w - 62, 58) * k, (84 + 10 * b.get("bump", 0.0)) * k, b.flower, true)

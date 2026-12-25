@@ -349,7 +349,7 @@ func _draw() -> void:
 func _map(r: Rect2, k: float) -> void:
 	draw_style_box(Kit.box(Color("2b3d2c"), Kit.CREAM, 4 * k, 30 * k), r)
 	var q := r.grow(-14 * k)
-	if map_picture == null and ResourceLoader.exists("res://ui/map_camp.png"): map_picture = load("res://ui/map_camp.png")
+	if map_picture == null and ResourceLoader.exists("res://ui/map_camp.jpg"): map_picture = load("res://ui/map_camp.jpg")
 	if map_picture: draw_texture_rect(map_picture, q, false)
 	for m in ui.marks:
 		var at: Vector2 = q.position + (m.at as Vector2) * q.size

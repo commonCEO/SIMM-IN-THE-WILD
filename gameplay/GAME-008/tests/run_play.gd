@@ -1,0 +1,526 @@
+extends SceneTree
+## GAME-008: the playable clearing, played without a picture by controller, keyboard and mouse events.
+## From gameplay/GAME-008 run (after one --import):
+##   godot --headless --path . --script res://tests/run_play.gd
+## Exit code 0 when every check passes. A test that stops on a script error counts as failed.
+
+const Yard := preload("res://yard.gd")
+const Robot := preload("res://demo/robot.gd")
+
+const TESTS := [
+	"test_whole_way_by_controller",
+	"test_first_pickaxe_by_mouse_alone",
+	"test_keyboard",
+	"test_mouse_on_the_ground",
+	"test_holding_a",
+	"test_tools_choose_themselves",
+	"test_full_bag_loses_nothing",
+	"test_build_lift_and_take_apart",
+	"test_windows_stop_the_clearing",
+	"test_night",
+	"test_signs_leave_faces_free",
+	"test_trees_open_for_simm",
+	"test_nups_is_never_in_the_way",
+	"test_goal_panel_tells_the_truth",
+	"test_new_adventure",
+	"test_english",
+]
+
+
+class Errors extends Logger:
+	var errors := 0
+	func _log_error(_f: String, _file: String, _line: int, _code: String, _why: String, _edit: bool, type: int, _bt: Array[ScriptBacktrace]) -> void:
+		if type != Logger.ERROR_TYPE_WARNING: errors += 1
+
+
+var m
+var _errors := Errors.new()
+var _checks := 0
+var _failures := 0
+var _current := ""
+
+
+func _initialize() -> void:
+	OS.add_logger(_errors)
+	process_frame.connect(_run, CONNECT_ONE_SHOT)
+
+
+func _run() -> void:
+	root.size = Vector2i(1920, 1080)
+	m = load("res://demo/main.tscn").instantiate()
+	m.manual = true
+	root.add_child(m)
+	await process_frame
+	for t in TESTS:
+		_current = t
+		var before := _failures
+		var logged := _errors.errors
+		if m.started: fresh()
+		var finished = await call(t)
+		check(finished == true, "ran to the end without a script error")
+		check(_errors.errors == logged, "no error was logged (%d)" % (_errors.errors - logged))
+		print("%s %s" % ["ok  " if _failures == before else "FAIL", t])
+	print("GAME-008 play: %d tests, %d checks, %d failed" % [TESTS.size(), _checks, _failures])
+	quit(1 if _failures else 0)
+
+
+func check(ok: bool, what: String) -> void:
+	_checks += 1
+	if ok: return
+	_failures += 1
+	print("  not ok in %s: %s" % [_current, what])
+
+
+func same(a, b, what: String) -> void:
+	check(a == b, "%s: got %s, wanted %s" % [what, str(a), str(b)])
+
+
+# ================================================================ hands
+func send(e: InputEvent) -> void:
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func pad(b: int, on := true) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b as JoyButton
+	e.pressed = on
+	send(e)
+
+
+func tap(b: int, wait := 0.3) -> void:
+	pad(b)
+	pad(b, false)
+	run(wait)
+
+
+func key(k: Key, on := true) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = k
+	e.pressed = on
+	send(e)
+
+
+func type_key(k: Key, wait := 0.3) -> void:
+	key(k)
+	key(k, false)
+	run(wait)
+
+
+func click(at: Vector2, button := MOUSE_BUTTON_LEFT, wait := 0.1) -> void:
+	var o := InputEventMouseMotion.new()
+	o.position = at
+	o.relative = Vector2(5, 5)
+	send(o)
+	for on in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.position = at
+		e.button_index = button
+		e.pressed = on
+		send(e)
+	run(wait)
+
+
+func run(seconds: float) -> void:
+	for i in ceili(seconds * 30.0): m.step(1.0 / 30)
+
+
+func until(done: Callable, limit := 12.0) -> bool:
+	for i in int(limit * 30.0):
+		if done.call(): return true
+		m.step(1.0 / 30)
+	return done.call()
+
+
+func draw() -> void:
+	for i in 3: await process_frame
+
+
+func fresh() -> void:
+	# a new adventure through the same function that the menu uses
+	if m.win.is_open(): m.win.close()
+	m.fade = {"p": 0.0, "to": 0.0, "then": Callable()}
+	if m.mode == "build": m._leave_build()
+	m._close_talk()
+	m.cards.clear()
+	m._again()
+	m.c.lang = "et"
+	m.walked = 1.0
+	run(0.1)
+
+
+func beside(id: String) -> void:
+	# Simm stands where this thing can be used
+	m.pos = m.world.yard.stand(id, m.pos, m._there)
+	m.world.people.simm.face(m.world.yard.things[id].at - m.pos)
+	m.route.clear()
+	m._aim()
+	m.step(0.02)
+
+
+func on_screen(id: String) -> Vector2:
+	var at: Vector2 = m.world.yard.things[id].at
+	return m.world.screen(Vector3(at.x, 0.05, at.y))
+
+
+func texts() -> Array:
+	return m.hud.v.rows.map(func(q): return q.text)
+
+
+# ================================================================ tests
+func test_whole_way_by_controller() -> bool:
+	same(m.mode, "title", "the game opens with the title")
+	var r = Robot.new(m)
+	var order := []
+	var last := ""
+	for i in 30 * 150:
+		r.think(1.0 / 30)
+		m.step(1.0 / 30)
+		if r.goal != last:
+			last = r.goal
+			order.append(last)
+		if last == "none" or m.c.s.day > 6: break
+	same(order.slice(0, 10), ["pickaxe", "fire", "rest", "torch", "garden", "leina:plant", "leina:grow", "leina:pick", "leina:bring", order[9] if order.size() > 9 else ""], "the goals come one after another")
+	check(m.c.s.helped.get("ranger", false), "Leina has the carrots")
+	check(m.c.s.nups.friend, "Nups is a friend")
+	var first := 0
+	for k in r.press_for:
+		if not k.begins_with("wish") and not k.begins_with("talk") and k != "none": first += r.press_for[k]
+	check(first <= 45, "at most 45 presses from the title to the carrots (%d)" % first)
+	check(order.any(func(q): return q.begins_with("wish")) or order.any(func(q): return q.begins_with("talk")), "afterwards every day has a small goal (%s)" % [order.slice(9)])
+	var at := 0.0
+	for e in r.log_:
+		if e[1] == "done leina:bring": at = e[0]
+	check(at > 20.0 and at < 90.0, "that takes a script %.0f seconds" % at)
+	print("  presses %d to the carrots, %.0f s; first pickaxe %d presses, %.0f s" % [first, at, r.press_for.get("pickaxe", 0), r.log_[0][0]])
+	r.stick(Vector2.ZERO)
+	r.hold("a", false)
+	return true
+
+
+func test_first_pickaxe_by_mouse_alone() -> bool:
+	# a child with a mouse: every click goes to something that glows or to the bright button
+	var clicks := 0
+	for step in 40:
+		if m.c.s.tools.has("pickaxe"): break
+		if m.win.is_open():
+			await draw()
+			var a = null
+			for q in m.win.list:
+				if q.k == "click" and q.id == "do": a = q
+			if a == null: break
+			click(m.win.offset() + (a.r as Rect2).get_center() * m.win.u())
+			clicks += 1
+			run(0.4)
+			continue
+		check(m.hud.v.arrow != null or m.target != "", "there is a sign for what to do")
+		var id := ""
+		var d := INF
+		for q in m.wanted:
+			var g: float = m.world.yard.gap(q, m.pos)
+			if g < d:
+				d = g
+				id = q
+		if id == "": break
+		click(on_screen(id))
+		clicks += 1
+		until(func(): return m.win.is_open() or (m.errand == "" and m.busy.is_empty() and m.route.is_empty()), 8.0)
+		run(0.1)
+	check(m.c.s.tools.has("pickaxe"), "the pickaxe is made with the mouse alone")
+	check(clicks <= 12, "at most 12 clicks (%d)" % clicks)
+	same(m.pad, false, "the signs show the mouse")
+	print("  clicks to the first pickaxe: %d" % clicks)
+	return true
+
+
+func test_keyboard() -> bool:
+	var a: Vector2 = m.pos
+	key(KEY_D)
+	run(0.5)
+	key(KEY_D, false)
+	run(0.2)
+	check(m.pos.x > a.x + 0.4 and absf(m.pos.y - a.y) < 0.35, "D walks to the right (%s to %s)" % [a, m.pos])
+	same(m.pad, false, "keyboard signs")
+	beside("stone_b_42")
+	same([m.target, m.hud.v.prompt.key], ["stone_b_42", "a"], "the sign at the stone")
+	type_key(KEY_E, 0.7)
+	same(m.c.have("stone"), 1, "E takes the stone")
+	type_key(KEY_2)
+	same(m.c.tool_id(), "axe", "2 is the axe")
+	type_key(KEY_3)
+	same(m.c.tool_id(), "axe", "3 is still empty")
+	check(m.hud.v.rows.size() > 0 and m.hud.v.rows[-1].bad, "and the screen says so")
+	for k in [KEY_TAB, KEY_I]:
+		type_key(k)
+		same([m.win.is_open(), m.win.ui.page], [true, "bag"], "the bag opens")
+		type_key(KEY_ESCAPE)
+		same(m.win.is_open(), false, "Esc closes it")
+	type_key(KEY_ESCAPE)
+	same(m.win.ui.page if m.win.is_open() else "", "pause", "Esc is the pause when nothing is open")
+	type_key(KEY_ESCAPE)
+	type_key(KEY_B)
+	same(m.win.is_open(), true, "B opens what can be built")
+	type_key(KEY_BACKSPACE)
+	return true
+
+
+func test_mouse_on_the_ground() -> bool:
+	var to := Vector2.INF
+	for i in 32:
+		var q: Vector2 = m.pos + Vector2.RIGHT.rotated(i * TAU / 32) * 1.2
+		if to == Vector2.INF and m.world.yard.free_at(q) and m._under(m.world.screen(Vector3(q.x, 0, q.y))) == "": to = q
+	check(to != Vector2.INF, "there is bare ground to click on")
+	click(m.world.screen(Vector3(to.x, 0, to.y)))
+	until(func(): return m.route.is_empty())
+	check(m.pos.distance_to(to) < 0.15, "Simm walks to the place that was clicked (%s)" % m.pos)
+	click(on_screen("berry_bush_20"))
+	until(func(): return m.c.have("berries") > 0)
+	check(m.c.have("berries") >= 3, "a click on a bush goes there and picks the berries")
+	click(on_screen("tent"))
+	until(func(): return m.win.is_open() and m.win.ui.page == "card")
+	same([m.c.s.day, m.win.ui.page], [2, "card"], "a click on the tent goes there and sleeps")
+	click(Vector2(5, 5), MOUSE_BUTTON_RIGHT, 0.4)
+	same(m.win.is_open(), false, "the right button closes the morning card")
+	click(Vector2(300, 500), MOUSE_BUTTON_WHEEL_DOWN)
+	same(m.c.tool_id(), "axe", "the wheel takes the next tool")
+	return true
+
+
+func test_holding_a() -> bool:
+	# one long press is enough for a tree
+	beside("oak_7")
+	pad(JOY_BUTTON_A)
+	until(func(): return m.c.have("wood") > 0, 6.0)
+	pad(JOY_BUTTON_A, false)
+	same(m.c.have("wood"), 5, "a tree gives 5 wood after 3 hits of one long press")
+	same(m._there("oak_7"), false, "the tree is down")
+	check(m.world.other["oak_7"].visible, "a stump is left")
+	run(1.4)
+	check(not m.world.nodes["oak_7"].visible, "the tree is gone after its fall")
+	return true
+
+
+func test_tools_choose_themselves() -> bool:
+	beside("boulder")
+	same([m.hud.v.prompt.key, m.hud.v.prompt.get("pic", "")], ["", "pickaxe"], "without a pickaxe the sign shows what is missing")
+	tap(JOY_BUTTON_A)
+	same([m.c.have("stone"), m.hud.v.rows[-1].bad], [0, true], "A says it too and nothing happens")
+	m.c.s.tools.append("pickaxe")
+	m.c.s.tool = 0
+	m.step(0.02)
+	same(m.hud.v.prompt.key, "a", "with a pickaxe the sign has a button")
+	for i in 3: tap(JOY_BUTTON_A, 0.8)
+	same([m.c.tool_id(), m.c.have("stone")], ["pickaxe", 4], "the pickaxe comes into the hand by itself, 3 hits give 4 stone")
+	return true
+
+
+func test_full_bag_loses_nothing() -> bool:
+	for i in m.c.s.slots: m.c.s.bag["x%d" % i] = 1
+	beside("log_b_38")
+	tap(JOY_BUTTON_A, 0.7)
+	check(m._there("log_b_38"), "the branch still lies there")
+	check(texts().has(m.c.say("b_full")), "the screen says that the bag is full (%s)" % [texts()])
+	return true
+
+
+func test_build_lift_and_take_apart() -> bool:
+	m.c.add("wood", 5)
+	m.c.add("stone", 4)
+	m.pos = Vector2(0.4, -0.3)
+	m.world.people.simm.want = 0.0
+	m._begin_build("fire", false)
+	run(0.1)
+	same([m.mode, m.building.ok], ["build", true], "a free place in front of Simm")
+	same(m.world._tool, null, "both hands are free while building")
+	tap(JOY_BUTTON_A)
+	same([m.mode, m.c.s.placed.size(), m.c.have("wood"), m.c.have("stone")], ["play", 1, 0, 0], "the fire stands and is paid")
+	var id: String = m.c.s.placed[0].key
+	var at: Vector2 = m.c.s.placed[0].at
+	beside(id)
+	same([m.target, m.hud.v.prompt.get("also", {}).get("key", "")], [id, "x"], "the sign offers to lift it")
+	tap(JOY_BUTTON_X)
+	same([m.mode, m.c.s.placed.size()], ["build", 0], "lifted")
+	tap(JOY_BUTTON_X)
+	same(m.building.turn, 1, "X turns it")
+	tap(JOY_BUTTON_B)
+	same([m.mode, m.c.s.placed.size(), m.c.s.placed[0].at, m.c.s.placed[0].turn], ["play", 1, at, 0], "B puts it back where it stood")
+	id = m.c.s.placed[0].key
+	beside(id)
+	tap(JOY_BUTTON_X)
+	tap(JOY_BUTTON_Y)
+	same([m.mode, m.c.s.placed.size(), m.c.have("wood"), m.c.have("stone")], ["play", 0, 5, 4], "taken apart: everything comes back")
+	same(m.world.nodes.has(id), false, "nothing is left on the ground")
+	same(m.world.lights.size(), 0, "and no light")
+	return true
+
+
+func test_windows_stop_the_clearing() -> bool:
+	run(1.0)
+	var time: float = m.c.s.time
+	m._open_bag("")
+	run(3.0)
+	same(m.c.s.time, time, "the day waits while a window is open")
+	tap(JOY_BUTTON_B)
+	run(1.0)
+	check(m.c.s.time > time, "and goes on afterwards")
+	return true
+
+
+func test_night() -> bool:
+	var energy: float = m.world.sun.light_energy
+	m.c.s.time = m.c.data.night_from - 0.5
+	run(1.0)
+	check(m.hud.v.banner != null or m.banners.size() > 0, "the evening is announced")
+	same(m.hud.v.sky != "day", true, "the sky sign changes")
+	m.c.s.time = m.c.data.night_from + 20.0
+	run(0.2)
+	check(m.world.sun.light_energy < energy * 0.5 and m.world.night > 0.9, "the light is low and blue")
+	check(m.world._flies.any(func(f): return f[0].visible), "fireflies")
+	var hearts: float = m.c.s.health
+	m.c.s.time = m.c.data.day_length - 0.5
+	run(1.5)
+	same([m.c.s.day, m.c.s.health], [2, hearts], "who stays up sees the next morning, nobody is hurt")
+	beside("tent")
+	tap(JOY_BUTTON_A, 1.5)
+	same([m.c.s.day, m.win.ui.page], [3, "card"], "sleeping leads to the morning card")
+	return true
+
+
+func test_signs_leave_faces_free() -> bool:
+	var worst := 0.0
+	var where := ""
+	var n := 0
+	for s in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+		root.size = s
+		await draw()
+		for id in ["leina", "bronkings"]:
+			for i in 8:
+				var q: Vector2 = m.world.yard.things[id].at + Vector2.RIGHT.rotated(i * TAU / 8) * 0.62
+				if not m.world.yard.free_at(q): continue
+				m.pos = q
+				m.world.people.simm.face(m.world.yard.things[id].at - q)
+				for talk in [false, true]:
+					m._close_talk()
+					if talk: m._talk(id)
+					run(0.2)
+					m.hud._seat = {}                 # the place where the sign comes to rest, not its way there
+					await draw()
+					var r: Rect2 = m.hud.rects.get("bubble" if talk else "prompt", Rect2())
+					if not r.has_area():
+						if talk: check(false, "%s has a bubble at %s" % [id, s])
+						continue
+					n += 1
+					check(Rect2(Vector2.ZERO, Vector2(s)).encloses(r), "%s: the sign is inside the window %s: %s" % [id, s, r])
+					var part: float = m.hud._covers(r, m.hud.v.heads[id])
+					if part > worst:
+						worst = part
+						where = "%s at %s, talk %s, Simm %d" % [id, s, talk, i]
+	m._close_talk()
+	root.size = Vector2i(1920, 1080)
+	await draw()
+	check(n > 40, "signs looked at (%d)" % n)
+	check(worst < 0.12, "a sign covers at most %.0f percent of the face it belongs to (%s)" % [worst * 100.0, where])
+	return true
+
+
+func test_trees_open_for_simm() -> bool:
+	var oak = m.world._veils.filter(func(v): return v.asset == "oak" and v.n.position.x < -3.6)[0]
+	same(oak.a, 1.0, "closed while nobody is behind it")
+	m.pos = Vector2(-3.0, -3.1)
+	run(1.0)
+	check(oak.a < 0.5, "the oak turns half open when Simm is behind it (%.2f)" % oak.a)
+	m.pos = Vector2(0.3, -0.5)
+	run(1.0)
+	same(oak.a, 1.0, "and closes again")
+	return true
+
+
+func test_nups_is_never_in_the_way() -> bool:
+	m.c.s.nups = {"come": true, "friend": false, "day": 1} if not m.c.s.nups is Dictionary else (m.c.s.nups as Dictionary).merged({"come": true}, true)
+	m.world.nups.visible = true
+	m.world.nups.at = Vector2(0.4, -0.6)
+	m.pos = Vector2(0.4, 0.0)
+	m.world.people.simm.want = PI
+	run(0.1)
+	same([m.target, m.hud.v.prompt.text], ["nups", m.c.say("greet")], "a new friend can be greeted")
+	tap(JOY_BUTTON_A, 0.4)
+	check(m.c.s.nups.friend and m.c.have("star") == 6, "Nups is a friend and gives 6 star metal")
+	tap(JOY_BUTTON_A, 0.4)
+	run(0.5)
+	tap(JOY_BUTTON_A, 0.2)
+	check(m.world.nups.joy > 0.0 or m.target != "nups", "Nups likes to be petted")
+	# it follows, and work beside it is still chosen first
+	for id in ["log_c_39", "stone_b_42"]:
+		beside(id)
+		m.world.nups.at = m.world.yard.push(m.world.yard.things[id].at + Vector2(0.05, -0.05), 0.13)
+		m.step(0.02)
+		same(m.target, id, "Nups stands on it and it can still be taken")
+	m.pos = Vector2(0.4, 0.5)
+	m.world.nups.at = Vector2(0.4, 0.9)
+	for v in [1.0, 0.0]:
+		var e := InputEventJoypadMotion.new()
+		e.axis = JOY_AXIS_LEFT_Y
+		e.axis_value = v
+		send(e)
+		run(0.35)
+	check(m.pos.y > 0.9, "Simm walks through the place where Nups stood (%s)" % m.pos)
+	return true
+
+
+func test_goal_panel_tells_the_truth() -> bool:
+	# a wish that was not fulfilled must not get a tick when a new day begins
+	for g in ["pickaxe", "fire", "rest", "torch", "garden", "leina", "slept"]: m.c.s.done[g] = true
+	m.c.s.tools.append_array(["pickaxe", "torch"])
+	m.c.s.helped["ranger"] = true
+	m.c.friend("ranger").met = 1
+	m.c.friend("ranger").day = 1
+	m.c.s.day = 2
+	m.last_day = 2
+	run(2.5)
+	same(m.c.goal().id, "talk", "each day starts with a friend")
+	m._talk("leina")
+	run(2.5)
+	m._close_talk()
+	run(0.1)
+	same([m.c.goal().id, m.c.goal().who], ["wish", "ranger"], "then Leina has a wish")
+	m.goal_old = {}
+	m._sleep()
+	until(func(): return m.win.is_open())
+	tap(JOY_BUTTON_A)
+	run(0.2)
+	same([m.c.goal().id, m.goal_old.is_empty()], ["talk", true], "the next day begins without a false tick")
+	return true
+
+
+func test_new_adventure() -> bool:
+	for id in ["log_b_38", "oak_7"]:
+		m.c.take(id, m.world.yard.things[id].kind)
+		m.world.used(id, Vector2.ZERO)
+	run(1.5)
+	m.c.add("wood", 9)
+	m.c.add("stone", 9)
+	m.pos = Vector2(0.4, -0.3)
+	m._begin_build("fire", false)
+	run(0.1)
+	tap(JOY_BUTTON_A)
+	var things: int = m.world.yard.things.size()
+	m._again()
+	run(0.3)
+	same([m.c.s.bag.size(), m.c.s.placed.size(), m.c.s.day, m.world.yard.things.size()], [0, 0, 1, things - 1], "bag, buildings and day start over")
+	same([m.world.nodes["log_b_38"].visible, m.world.nodes["oak_7"].visible, m.world.other["oak_7"].visible], [true, true, false], "branch and tree stand again, no stump")
+	same(m.c.goal_id(), "pickaxe", "the first goal is back")
+	return true
+
+
+func test_english() -> bool:
+	m.c.lang = "en"
+	m.win.rebuild()
+	var words := JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json")) as Dictionary
+	var en := {}
+	for k in words: en[words[k].en] = true
+	for id in ["log_b_38", "boulder", "bench", "tent", "leina", "berry_bush_20", "oak_7"]:
+		beside(id)
+		check(m.hud.v.prompt != null and en.has(m.hud.v.prompt.text), "%s: the sign is English (%s)" % [id, m.hud.v.prompt.text if m.hud.v.prompt else ""])
+	check((m.hud.v.goal.text as String).begins_with("Make"), "the goal is English (%s)" % m.hud.v.goal.text)
+	m.c.lang = "et"
+	return true
