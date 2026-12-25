@@ -12,15 +12,13 @@ rng = np.random.default_rng(seed)
 
 # crown: lobes of leaf rosettes with hollows between them, so branches show like in the painting
 C0 = np.array([0.0, 2.08 - drop, 0.0])
-lobes = [(C0 + [0.02, 0.28, -0.02], np.array([1.06, 0.66, 1.02]))]
-for k in range(5):                                     # shoulders
-    a = 2 * np.pi * k / 5 + 0.35 + 0.16 * rng.normal()
-    e = 1.04 + 0.05 * rng.normal()
-    lobes.append((C0 + [np.cos(a) * e, 0.00 + 0.08 * rng.normal(), np.sin(a) * e * 0.95], np.array([0.46, 0.38, 0.46]) * (1 + 0.06 * rng.normal())))
-for k in range(5):                                     # low lobes at the ends of the big limbs
-    a = 2 * np.pi * k / 5 + 0.98 + 0.16 * rng.normal()
-    e = (1.02 if k % 2 else 0.80) + 0.05 * rng.normal()
-    lobes.append((C0 + [np.cos(a) * e, (-0.50 if k % 2 else -0.62) + 0.05 * rng.normal(), np.sin(a) * e * 0.95], np.array([0.42, 0.26, 0.42]) * (1 + 0.07 * rng.normal())))
+lobes = [(C0 + [0.02, 0.41, -0.04], np.array([1.02, 0.55, 0.98]))]
+for a_, e, y, r in ((8, 1.06, 0.04, 0.44), (172, 1.05, 0.02, 0.45), (232, 1.02, 0.05, 0.45), (302, 1.03, 0.03, 0.44)):            # shoulders, the front stays open and shows the limbs
+    a = np.radians(a_ + 5 * rng.normal())
+    lobes.append((C0 + [np.cos(a) * e, y, np.sin(a) * e * 0.95], np.array([r, r * 0.80, r]) * (1 + 0.05 * rng.normal())))
+for a_, e, y, r in ((52, 0.98, -0.46, 0.42), (104, 0.96, -0.60, 0.46), (150, 1.12, -0.42, 0.38), (205, 0.98, -0.50, 0.42), (268, 0.92, -0.58, 0.44), (330, 1.04, -0.48, 0.42)):   # low lobes at the ends of the big limbs
+    a = np.radians(a_ + 5 * rng.normal())
+    lobes.append((C0 + [np.cos(a) * e, y, np.sin(a) * e * 0.95], np.array([r, r * 0.60, r]) * (1 + 0.06 * rng.normal())))
 
 # wood
 FORK = np.array([0.0, 1.02 - 0.60 * drop, 0.0])
@@ -99,11 +97,11 @@ def sun(p, nrm):
     """0 shade, 1 sun: upper side of each lobe and upper part of the crown, darker where lobes meet."""
     h = np.clip((p[1] - (TOP - 1.75)) / 1.75, 0, 1)
     d = min((np.linalg.norm((p + nrm * 0.12 - c) / r) - 1) * r.min() for c, r in lobes)
-    return float(0.23 + 0.26 * (0.5 + 0.5 * nrm[1]) ** 1.3 + 0.26 * h ** 1.1 - 0.26 * np.clip(0.10 - d, 0, 0.14) / 0.14)
+    return float(0.25 + 0.28 * (0.5 + 0.5 * nrm[1]) ** 1.4 + 0.27 * h ** 1.1 - 0.26 * np.clip(0.10 - d, 0, 0.14) / 0.14)
 
 
-n = lobed(B, L, lobes, rng, 0.400, 0.252, sun, draw=twig, poke=0.25, sink=1.15, inside=0.25, close=0.80, size_var=0.12)
+n = lobed(B, L, lobes, rng, 0.330, 0.188, sun, draw=posy, poke=0.55, sink=1.25, inside=0.10, close=0.84, size_var=0.16, crown=C0 - [0, 0.35, 0])
 print(f'{time.time() - t0:5.1f}s', n, 'twig ends')
-pal = palette([(0.0, '0a1c12', '11291a', '183622'), (0.25, '163a24', '24522f', '346a36'), (0.50, '2d5d2a', '4c7f34', '719c3c'), (0.72, '6a8f30', '9fb53c', 'cbcf4c'), (0.88, 'a3af38', 'd2ce4a', 'eddd60'), (1.0, 'cdc444', 'ecdc5c', 'faee88')])
+pal = palette([(0.0, '0b1d14', '12291b', '193522'), (0.25, '173823', '24502e', '356936'), (0.50, '2f5d2a', '4f8134', '78a13d'), (0.72, '74962f', 'b0bf3c', 'e0da4e'), (0.88, 'b4ba38', 'e4db4c', 'f8e964'), (1.0, 'd8cc46', 'f4e45e', 'fdf28e')])
 nt, V = save_plant(out, 'oak', B, pal, wood)
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

@@ -31,6 +31,7 @@ func _ready() -> void:
 	for s in L["shade"]: _shade(s, sun)
 	_grass()
 	if not plain: _overlay()
+	if P.get("hud", 1.0) > 0.0: _hud()
 
 func _camera(c: Dictionary) -> void:
 	var cam := Camera3D.new()
@@ -45,9 +46,9 @@ func _camera(c: Dictionary) -> void:
 		a.dof_blur_far_distance = c.focus + 3.0
 		a.dof_blur_far_transition = 5.5
 		a.dof_blur_near_enabled = true
-		a.dof_blur_near_distance = c.focus - P.get("near", 2.7)
+		a.dof_blur_near_distance = c.focus - P.get("near", 1.35)
 		a.dof_blur_near_transition = 2.0
-		a.dof_blur_amount = P.get("dof", 0.055)
+		a.dof_blur_amount = P.get("dof", 0.065)
 		cam.attributes = a
 	add_child(cam)
 	cam.current = true
@@ -122,7 +123,7 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 	var n: Node3D = (load("res://assets/oak.glb") as PackedScene).instantiate()
 	n.scale = Vector3.ONE * s[2]
 	n.rotation_degrees = Vector3(0, s[0] * 71.0, 0)
-	n.position = Vector3(s[0], 0, s[1]) + d * (7.0 / d.y) - Vector3(0, 2.4 * s[2], 0)
+	n.position = Vector3(s[0], s[3], s[1]) + d * ((7.0 if s[3] == 0.0 else 4.0) / d.y) - Vector3(0, 2.4 * s[2], 0)
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	add_child(n)
@@ -177,13 +178,22 @@ func _grass() -> void:
 func _overlay() -> void:
 	var cl := CanvasLayer.new()
 	var r := ColorRect.new()
-	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://overlay.gdshader")
 	r.material = m
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_child(r)
 	add_child(cl)
+
+func _hud() -> void:
+	# The painted instruments. The same scene draws the playable HUD with other values
+	var cl := CanvasLayer.new()
+	add_child(cl)
+	var h: Control = preload("res://ui/hud.gd").new()
+	h.v.merge({"level": 2, "xp": 1.0, "points": 0, "hearts": 5.0, "max_hearts": 5, "sky": "day", "tool": 0, "frame": true, "bag": null, "goal": null,
+		"tools": [{"pic": "hand", "have": true}, {"pic": "axe", "have": true}, {"pic": "pickaxe", "have": true}, {"pic": "bow_arrow", "have": true}, {"pic": "leaf", "have": true}, {"pic": "rod", "have": true}]}, true)
+	cl.add_child(h)
 
 func _process(_d: float) -> void:
 	frames += 1

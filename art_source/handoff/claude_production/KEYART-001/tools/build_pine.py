@@ -16,23 +16,23 @@ def hand(k):
     """A frond along +X, 1 long: narrow at the trunk, spreading into seven rounded fingers with grooves running back."""
     r = np.random.default_rng(100 + k)
     fing = []
-    for ang, L in ((8, 0.56), (-9, 0.55), (25, 0.51), (-26, 0.51), (44, 0.41), (-45, 0.41)):
-        fing.append((np.radians(ang + 2.0 * r.normal()), L * (1 + 0.05 * r.normal()), 0.066 + 0.004 * r.normal()))
-    O = 0.44
+    for ang, L, rr in ((0, 0.60, 0.064), (15.5, 0.53, 0.062), (-15.5, 0.54, 0.062), (31, 0.47, 0.060), (-31, 0.46, 0.060), (49, 0.37, 0.056), (-49, 0.36, 0.056)):
+        fing.append((np.radians(ang + 2.5 * r.normal()), L * (1 + 0.09 * r.normal()), rr * (1 + 0.06 * r.normal())))
+    O = 0.38
 
     def droop(x):
-        return -0.03 * np.maximum(x, 0) - 0.20 * np.maximum(x - 0.40, 0) ** 1.6
+        return -0.02 * np.maximum(x, 0) - 0.30 * np.maximum(x - 0.38, 0) ** 1.6
 
     def f(P):
-        d = tube(P, [(0, 0, 0), (0.22, droop(0.22), 0), (0.50, droop(0.50), 0)], [0.050, 0.070, 0.085], 0.02)
+        d = tube(P, [(0, 0, 0), (0.22, droop(0.22) + 0.012, 0), (0.55, droop(0.55) + 0.012, 0)], [0.050, 0.074, 0.070], 0.02)
         for a, L, rr in fing:
             c, s = np.cos(a), np.sin(a)
-            pt = [np.array([O - 0.10 + c * (L + 0.10) * t, droop(O + L * t) - 0.10 * max(t - 0.5, 0) ** 1.5 * 2.83, s * (L + 0.06) * t]) for t in (0.0, 0.35, 0.70, 1.0)]
-            d = smin(d, tube(P, pt, [rr * 0.70, rr * 0.92, rr * 1.10, rr * 0.98], 0.01), 0.018)
+            pt = [np.array([O - 0.12 + c * (L + 0.12) * t, droop(O - 0.12 + c * (L + 0.12) * t) - 0.10 * max(t - 0.55, 0) ** 1.5 * 2.6 - 0.10 * abs(s) * t, s * (L + 0.05) * t * (1 - 0.10 * t)]) for t in (0.0, 0.35, 0.70, 1.0)]
+            d = smin(d, tube(P, pt, [rr * 0.70, rr * 0.95, rr * 1.08, rr * 0.90], 0.01), 0.020)
         q = P.copy()
-        q[:, 1] = q[:, 1] - droop(np.hypot(P[:, 0], P[:, 2]) * np.sign(P[:, 0]))
-        web = ellipsoid(q, (0.50, -0.016, 0), (0.32, 0.050, 0.250))
-        return smin(d, web, 0.035)
+        q[:, 1] = q[:, 1] - droop(P[:, 0]) + 0.16 * np.abs(P[:, 2])
+        web = ellipsoid(q, (0.45, -0.012, 0), (0.36, 0.052, 0.270))
+        return smin(d, web, 0.030)
     p = Part(f'hand{k}', f, (-0.08, -0.45, -0.50), (1.14, 0.13, 0.50), 0.017, 560, None)
     p.fing, p.O = fing, O
     return p
@@ -50,7 +50,7 @@ def make_hands():
             q = p.V[:, [0, 2]] - np.array([p.O, 0])
             t = np.clip((q @ np.array([np.cos(a), np.sin(a)])) / L, 0, 1.1)
             off = np.abs(q @ np.array([-np.sin(a), np.cos(a)]))
-            best = np.maximum(best, t * step(0.085, 0.020, off))
+            best = np.maximum(best, t * step(0.080, 0.012, off))
         p.tip = best
 
 
@@ -60,7 +60,7 @@ cached(section(__file__, '# hands', '# tree'), HANDS, make_hands)
 H = 3.20
 B = Bunch()
 # height of the ring at the trunk, reach, hands, slope down in degrees
-tiers = [(2.84, 0.31, 5, 24), (2.57, 0.46, 6, 17), (2.27, 0.62, 7, 13), (1.95, 0.77, 8, 10), (1.61, 0.91, 9, 8), (1.25, 1.03, 10, 7), (0.89, 1.12, 10, 6)]
+tiers = [(2.84, 0.33, 4, 27), (2.57, 0.49, 5, 20), (2.27, 0.65, 6, 16), (1.95, 0.80, 7, 13), (1.61, 0.94, 7, 11), (1.25, 1.06, 8, 9), (0.89, 1.15, 8, 8)]
 
 
 def put(p, base, yaw, pitch, roll, s, depth):
@@ -68,8 +68,12 @@ def put(p, base, yaw, pitch, roll, s, depth):
     V = (p.V * s) @ R.T + base
     N = p.N @ R.T
     up = np.clip(0.5 + 0.5 * N[:, 1], 0, 1)
+    side = V * [1, 0, 1]
+    side = side / np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-6)
+    N = 0.64 * N + 0.36 * (side * 0.92 + [0, 0.30, 0])           # the tree as a whole has a sunny and a shady side
+    N /= np.linalg.norm(N, axis=1, keepdims=True)
     under = np.clip((p.V[:, 0] - 0.30) / 0.55, 0, 1) ** 1.2      # near the trunk the tier above shades it
-    v = 0.02 + 0.27 * up ** 1.3 * (0.08 + 0.92 * under) + 0.52 * p.tip ** 1.8 * up ** 0.8 + 0.08 * depth + 0.04 * rng.normal()
+    v = 0.04 + 0.21 * up ** 1.3 * (0.10 + 0.90 * under) + 0.62 * p.tip ** 1.9 * up ** 0.8 + 0.07 * depth + 0.035 * rng.normal()
     v = v * (0.40 + 0.60 * p.ao)
     u = np.clip(0.05 + 0.9 * np.maximum(p.tip, 0.6 * under), 0, 1)
     B.add(V, N, p.T, np.stack([u, np.clip(v, 0.02, 0.98)], 1))
@@ -153,6 +157,6 @@ def make_wood():
 cached(section(__file__, '# trunk', '# colours'), wood, make_wood)
 
 # colours
-pal = palette([(0.0, '081d19', '0b2620', '103027'), (0.25, '0f2e26', '164034', '1d4f3f'), (0.50, '1a4a3a', '266149', '387a57'), (0.72, '2f6d50', '4a8c63', '71a877'), (0.88, '5a9569', '85b57f', 'afcc8e'), (1.0, '96bd85', 'bfd496', 'e2e6ac')], seed=4)
+pal = palette([(0.0, '081d19', '0b2620', '103027'), (0.25, '112c27', '193c34', '23493e'), (0.50, '1f463a', '2d5c49', '427658'), (0.72, '2f6d50', '4c8f62', '7fae72'), (0.88, '5a9569', '8fbb78', 'bfd486'), (1.0, '9fc27f', 'cbdb90', 'e9eaac')], seed=4)
 nt, V = save_plant(out, 'pine', B, pal, wood, wood_size=512)
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

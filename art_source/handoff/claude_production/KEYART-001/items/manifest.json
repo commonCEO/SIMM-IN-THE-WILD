@@ -20,40 +20,40 @@
    "sha256": "bb8faced2dd0241e18416ae8ffb396057ab295d322cad970647704aa3ed50949"
   },
   "axe": {
-   "triangles": 1598,
+   "triangles": 1600,
    "low": [
-    -0.0578,
+    -0.0698,
     -0.1967,
-    -0.0422
+    -0.0442
    ],
    "high": [
-    0.1613,
+    0.1853,
     0.4044,
-    0.0422
+    0.0442
    ],
    "materials": [
     "axe_paint"
    ],
-   "bytes": 87308,
-   "sha256": "de11d33f1bf54bb7f4b0e06a3843cb5c1432579e74abe787936ba68193b7e6ae"
+   "bytes": 80164,
+   "sha256": "19b127c23c8ba3066b1341c6f8f928d9016d4274867be48714802a9ea5d729d3"
   },
   "ironAxe": {
    "triangles": 3000,
    "low": [
-    -0.0578,
+    -0.0698,
     -0.1963,
-    -0.0422
+    -0.0442
    ],
    "high": [
-    0.1604,
+    0.1845,
     0.4034,
-    0.0422
+    0.0442
    ],
    "materials": [
     "ironAxe_paint"
    ],
-   "bytes": 175704,
-   "sha256": "4b160020a221a52654c43f0be6769a6b563b005b946783e696886220377d1730"
+   "bytes": 172412,
+   "sha256": "16922161e0c964079e5f0620852af19cb700d301e0983315023930db170543ab"
   },
   "pickaxe": {
    "triangles": 1960,
@@ -148,20 +148,20 @@
   "leaf": {
    "triangles": 1700,
    "low": [
-    -0.1079,
-    -0.1993,
-    -0.0159
+    -0.1383,
+    -0.1991,
+    -0.0158
    ],
    "high": [
-    0.1078,
-    0.221,
-    0.0265
+    0.1382,
+    0.2209,
+    0.0337
    ],
    "materials": [
     "leaf_paint"
    ],
-   "bytes": 120532,
-   "sha256": "757b82e43047da3d245c6ea547dbadcc1d36fb80f9da6b0d790bff9f8bde2c13"
+   "bytes": 108792,
+   "sha256": "355f96479c6008dae9bb7246d1229c7179d0337e047a39bab6b71cb7d2add05b"
   },
   "rod": {
    "triangles": 2380,
@@ -888,8 +888,8 @@
    "materials": [
     "heart_paint"
    ],
-   "bytes": 46864,
-   "sha256": "8dc95cf4026048164a57448758e162f9c6bce5a6da0340ee4544e6d725b3f1f2"
+   "bytes": 45836,
+   "sha256": "d84357949302aca51a2b86b8e8200e79b270c0857df13a2def75f2f482667374"
   }
  },
  "camp_pieces": {

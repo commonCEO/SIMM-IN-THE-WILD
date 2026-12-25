@@ -357,20 +357,20 @@ def bench():
         add(f'roll{i}', log_, (x - 0.10, T - 0.02, z - 0.06), (x + 0.10, T + hh + 0.03, z + 0.06), 0.0085, 260, log_paint, 0.7)
 
     # hammer lying on the top
-    ha, hb = np.array([-0.235, T + 0.028, 0.105]), np.array([-0.030, T + 0.034, -0.115])
+    ha, hb = np.array([-0.250, T + 0.034, 0.120]), np.array([-0.020, T + 0.044, -0.125])
     hd = (hb - ha) / np.linalg.norm(hb - ha)
     hs_ = np.cross(hd, [0, 1, 0])
 
     def ham_h(P):
-        return tube(P, [ha, (ha + hb) / 2, hb], [0.0215, 0.0185, 0.0175], 0.0)
+        return tube(P, [ha, (ha + hb) / 2, hb], [0.0320, 0.0275, 0.0250], 0.0)
 
     def ham_s(P):
         R = np.stack([hs_, [0, 1, 0], hd], 1)
-        d = box(P, hb + hd * 0.006 + [0, 0.010, 0], (0.080, 0.032, 0.030), 0.011, R)
+        d = box(P, hb + hd * 0.006 + [0, 0.010, 0], (0.108, 0.043, 0.042), 0.014, R)
         q = local(P, hb + hd * 0.006 + [0, 0.010, 0], R)
-        return smin(d, box(q, (0.070, 0, 0), (0.024, 0.036, 0.034), 0.010), 0.008)
+        return smin(d, box(q, (0.094, 0, 0), (0.030, 0.048, 0.047), 0.013), 0.008)
     add('hammer_handle', ham_h, np.minimum(ha, hb) - 0.04, np.maximum(ha, hb) + 0.04, 0.0080, 260, wood(0, 71, '96532a', '5f3016', 'c07c44'), 0.7)
-    add('hammer_head', ham_s, hb - 0.13, hb + 0.13, 0.0080, 380, lambda P, N: steel(P, N, '7f8487', '474c50', 'c6cbca', 8), 0.8)
+    add('hammer_head', ham_s, hb - 0.17, hb + 0.17, 0.0085, 380, lambda P, N: steel(P, N, '666b70', '363a3e', 'c2c7c8', 8), 0.8)
 
     # ore lumps, parchment, cloth, spanner, vise
     def ore(c, r, seed):
@@ -448,7 +448,7 @@ def bench():
         return np.minimum(d, r)
 
     def vise_paint(P, N):
-        c = steel(P, N, '6d7173', '3c4042', 'b4b8b5', 14)
+        c = steel(P, N, '55585a', '2e3132', 'a8aca9', 14)
         b = np.minimum(np.hypot(P[:, 1] - T + 0.010, P[:, 2] - 0.120), np.hypot(P[:, 1] - T + 0.010, P[:, 2] + 0.030))
         return mix(c, 'd0d3ce', step(0.014, 0.010, b))
     add('vise', vise, (LX - 0.11, T - 0.21, -0.08), (LX + 0.15, T + 0.03, 0.17), 0.0078, 1100, vise_paint, 1.0)

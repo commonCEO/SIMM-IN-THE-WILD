@@ -20,7 +20,10 @@ prim = j['meshes'][j['nodes'][mesh_node]['mesh']]['primitives'][0]
 tex = j['textures'][j['materials'][prim['material']]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']
 im = np.asarray(Image.open(io.BytesIO(image(j, b, tex))).convert('RGB')) / 255.0
 m = grade.skin_mask(im)
-g.j['images'][tex]['bufferView'], g.j['images'][tex]['mimeType'] = g.view(png_bytes(grade.warm(im, m, GAIN), 94)), 'image/jpeg'
+coat = grade.yellow_cloth(im) * (1 - m)
+out = grade.warm(grade.warm(im, m, GAIN), coat, (1.02, 0.97, 0.52))     # the painted jacket is a deep amber yellow
+g.j['images'][tex]['bufferView'], g.j['images'][tex]['mimeType'] = g.view(png_bytes(out, 94)), 'image/jpeg'
+print('jacket texels', int((coat > 0.5).sum()))
 print('skin texels', int((m > 0.5).sum()), 'of', m.size, 'picture', im.shape)
 specs = [dict(c=(-0.0785, 1.0415, 0.1712), n=(-0.31, 0.05, 0.95), shift=0.004, a=0.0300, b=0.0385, h=0.0200, sink=0.0125),
          dict(c=(0.0765, 1.0420, 0.1718), n=(0.28, 0.06, 0.95), shift=0.004, a=0.0300, b=0.0385, h=0.0200, sink=0.0125)]

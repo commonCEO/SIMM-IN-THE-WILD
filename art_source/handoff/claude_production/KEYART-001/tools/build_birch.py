@@ -50,12 +50,12 @@ def wood_f(P):
     for k in range(7):
         a = k * 0.9 + 0.2
         c, s = np.cos(a), np.sin(a)
-        d = smin(d, tube(P, [(0.12 * c, 0.13, 0.08 * s), (0.22 * c, 0.04, 0.17 * s), (0.31 * c, -0.03, 0.25 * s)], [0.055, 0.045, 0.022], 0.01), 0.05)
+        d = smin(d, tube(P, [(0.11 * c, 0.09, 0.07 * s), (0.18 * c, 0.02, 0.14 * s), (0.25 * c, -0.04, 0.21 * s)], [0.050, 0.040, 0.020], 0.01), 0.05)
     return d + 0.004 * noise(P * np.array([10, 4, 10], F32), 1.0, 3)
 
 
 def wood_paint(P, N):
-    c = np.repeat(hexc('e9dccb')[None], len(P), 0) * (1 + 0.035 * fbm(P * np.array([6, 9, 6], F32), 2.0, 2, 5)[:, None])
+    c = np.repeat(hexc('f1e0ca')[None], len(P), 0) * (1 + 0.035 * fbm(P * np.array([6, 9, 6], F32), 2.0, 2, 5)[:, None])
     q = P * np.array([8.0, 24.0, 8.0], F32)
     lent = step(0.40, 0.50, noise(q, 1.0, 21)) * step(0.0, 0.10, P[:, 1])
     big = step(0.50, 0.60, noise(P * np.array([5.0, 13.0, 5.0], F32), 1.0, 33))
@@ -88,11 +88,10 @@ B = Bunch()
 LV = oval(3, 0.18, 0.10)
 
 
-def cascade(c, w, h, tone, soft):
+def cascade(c, w, h, tone, soft, s=0.086):
     """One hanging bunch: small round leaves overlapping like shingles on a drop that is broad on top and runs out in strands."""
     al, sd, up, T = LV
     core(B, c - [0, h * 0.30, 0], 1.0, max(0.08, tone - 0.20), squash=(w * 0.60, h * 0.28, w * 0.60))
-    s = 0.100
     rows = max(3, int(round(h / (s * 0.60))))
     lob = rng.random(4) * 6.28
     for i in range(rows):
@@ -133,7 +132,7 @@ for rows_, back in ((FRONT, 0), (BACK, 1)):
     for X, Y, w, h, z in rows_:
         c = pic(X, Y, z)
         hi = np.clip((c[1] - 1.1) / 1.9, 0, 1)
-        cascade(c, w / 384 * 0.96, h / 363, 0.50 + 0.20 * hi + 0.06 * rng.normal() - 0.14 * back, None)
-pal = palette([(0.0, '3a3f0e', '4b4c12', '5d5a16'), (0.25, '656318', '82781e', '9c8a24'), (0.50, '9b8a22', 'c0a52b', 'd8b636'), (0.72, 'c4a430', 'e6be40', 'f3cf54'), (0.88, 'debb42', 'f4d65e', 'fbe47c'), (1.0, 'eed264', 'f9e682', 'fdf1a6')])
+        cascade(c + [0, 0, -0.12 if back else (-0.10 if abs(X - 520) > 270 else -0.24)], w / 384 * 0.96, h / 363, 0.48 + 0.22 * hi + 0.06 * rng.normal() - 0.14 * back, None, 0.112 if back else 0.086)
+pal = palette([(0.0, '2f3a0e', '3d4811', '4c5614'), (0.25, '55601a', '6f7a1e', '888e24'), (0.50, '8a8f22', 'aeaa2a', 'c8bf34'), (0.72, 'b8b02e', 'dccb3c', 'eedb4e'), (0.88, 'd9c93e', 'f0df58', 'f9eb74'), (1.0, 'ecdc60', 'f8ec7e', 'fdf4a2')])
 nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024)
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

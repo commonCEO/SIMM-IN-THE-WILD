@@ -305,6 +305,47 @@ def twig(B, c, nrm, s, rng, shade, soft, rings=RINGS, tilt=0.62, own=0.62):
             B.add(P, n, t, np.stack([np.clip(0.06 + 0.92 * al * (1 - 0.40 * np.abs(sd)), 0, 1), np.clip(v, 0.02, 0.98)], 1))
 
 
+PLUMP, PLUMP3 = oval(4, 0.17, 0.09), oval(4, 0.15, 0.10, 0.02)
+# a painted posy: a flower of small light leaves on top, a second row between them, larger dark ones hanging below
+POSY = ((6, 1.70, 2.46, 0.37, 0.88, -0.24, PLUMP), (8, 1.16, 2.06, 0.31, 0.95, -0.13, PLUMP), (8, 0.60, 1.52, 0.27, 1.00, 0.03, PLUMP), (6, 0.05, 0.94, 0.235, 1.06, 0.19, PLUMP3))
+
+
+def posy(B, c, nrm, s, rng, shade, soft, rings=POSY, tilt=0.55, own=0.56, crown=None, far=0.45):
+    """The painted twig end at its true size: a small ball of plump oval leaves. crown: centre of the whole tree, so one side of the crown turns away from the sun."""
+    ax = np.asarray(nrm, float) * tilt + [0, 0.70, 0]
+    ax /= np.linalg.norm(ax)
+    F = frame(ax, (0.3, 0, 1) if abs(ax[1]) > 0.95 else (0, 1, 0))
+    X, Z = F[:, 0], F[:, 2]
+    ph0 = rng.random() * 6.28
+    sq = (1 + 0.08 * rng.normal(size=3)) * [1.04, 0.92, 1.04]
+    core(B, c, s * 0.93, max(0.04, shade - 0.24), squash=sq)
+    for ri, (cnt, a0, a1, wid, rad, add, (al, sd, up, T)) in enumerate(rings):
+        for k in range(cnt):
+            ph = ph0 + ri * 0.45 + 2 * np.pi * (k + 0.11 * rng.normal()) / cnt
+            j = 1 + 0.08 * rng.normal()
+            pol = a0 + 0.07 * rng.normal() + (a1 - a0) * j * al
+            side = ph + sd * wid * j / np.maximum(np.sin(np.clip(pol, 0.30, 2.4)), 0.42) + 0.12 * rng.normal() * al
+            r = (rad + up) * s * (1 + 0.035 * rng.normal())
+            d = np.cos(pol)[:, None] * ax + np.sin(pol)[:, None] * (np.cos(side)[:, None] * X + np.sin(side)[:, None] * Z)
+            P = np.asarray(c) + d * r[:, None] * sq
+            fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+            t = T
+            if (fn * d[T].mean(1)).sum() < 0:
+                t, fn = T[:, ::-1], -fn
+            n = np.zeros_like(P)
+            for q in range(3):
+                np.add.at(n, t[:, q], fn)
+            n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+            o = P - soft
+            o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-9)
+            w = o if crown is None else P - crown
+            w = w / np.maximum(np.linalg.norm(w, axis=1, keepdims=True), 1e-9)
+            n = own * n + (1 - own) * ((1 - far) * (0.7 * d + 0.3 * o) + far * w)
+            n /= np.linalg.norm(n, axis=1, keepdims=True)
+            v = shade + add + 0.045 * rng.normal() - 0.13 * np.abs(sd) - 0.20 * np.clip(0.35 - al, 0, 1) / 0.35 + 0.09 * np.clip(al - 0.35, 0, 0.4) / 0.4 * (1 - np.abs(sd))
+            B.add(P, n, t, np.stack([np.clip(0.06 + 0.92 * al * (1 - 0.40 * np.abs(sd)), 0, 1), np.clip(v, 0.02, 0.98)], 1))
+
+
 def lobed(B, L, lobes, rng, gap, s, sun, draw=None, poke=0.0, sink=0.80, inside=0.25, close=0.74, size_var=0.07, **kw):
     """Umbrellas spread evenly over rounded lobes, each lobe a (centre, radii) pair. Nothing inside a neighbouring lobe or on the underside."""
     placed = []
@@ -325,7 +366,7 @@ def lobed(B, L, lobes, rng, gap, s, sun, draw=None, poke=0.0, sink=0.80, inside=
             if any(((p - e) ** 2).sum() < (close * gap) ** 2 for e in placed):
                 continue
             placed.append(p)
-            kk = dict(kw, rings=kw.get('rings', RINGS)[1:]) if draw is twig and nr[1] > 0.40 else kw      # the hanging ring is hidden on top of the crown
+            kk = dict(kw, rings=kw.get('rings', POSY if draw is posy else RINGS)[1:]) if draw in (twig, posy) and nr[1] > (0.10 if draw is posy else 0.40) else kw      # the hanging ring is hidden on top of the crown
             (draw or cluster)(B, p - nr * s * (0.62 - poke * rng.normal()), nr, s * (1 + size_var * rng.normal()), rng, sun(p, nr), c, **kk)
     return len(placed)
 

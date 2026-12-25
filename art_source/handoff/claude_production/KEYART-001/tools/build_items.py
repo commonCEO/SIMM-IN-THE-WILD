@@ -37,11 +37,11 @@ def hand(out):
 
 
 def axe_head(col, thin=0.006):
-    pts = [(-0.062, 0.268), (-0.060, 0.352), (0.040, 0.362), (0.150, 0.394), (0.166, 0.330), (0.164, 0.262), (0.142, 0.196), (0.040, 0.258)]
+    pts = [(-0.074, 0.252), (-0.072, 0.366), (0.045, 0.374), (0.172, 0.402), (0.190, 0.330), (0.188, 0.248), (0.164, 0.178), (0.045, 0.234)]
 
     def f(P):
         x, y, z = P.T
-        half = lerp(0.040, thin, step(0.035, 0.165, x))
+        half = lerp(0.042, thin, step(0.045, 0.188, x))
         d2 = poly2(x, y, pts)
         a, b = d2 + 0.010, (np.abs(z) - half) * 0.92 + 0.004
         return smax(a, b, 0.012) - 0.006
@@ -49,7 +49,7 @@ def axe_head(col, thin=0.006):
 
     def paint(P, N):
         c = soft(b, d, l, speck=0.05)(P, N)
-        c = mix(c, edge, 0.85 * step(0.118, 0.140, P[:, 0] + 0.10 * (P[:, 1] - 0.3) ** 2))
+        c = mix(c, edge, 0.85 * step(0.138, 0.162, P[:, 0] + 0.10 * (P[:, 1] - 0.3) ** 2))
         return mix(c, d, 0.35 * step(0.02, -0.06, P[:, 0]))
     return S('head', f, paint, 0.0055, 900, 0.30, at=(0, 0.3, 0))
 
@@ -131,7 +131,7 @@ def boneBow(out):
 @item
 def leaf(out):
     t = np.linspace(0, 1, 15)
-    w = 0.106 * np.sin(np.pi * t ** 0.80) ** 0.80 * (1 - 0.25 * t ** 3)
+    w = 0.137 * np.sin(np.pi * t ** 0.80) ** 0.80 * (1 - 0.25 * t ** 3)
     pts = list(zip(w, -0.108 + 0.325 * t)) + list(zip(-w[1:-1][::-1], (-0.108 + 0.325 * t)[1:-1][::-1]))
 
     def f(P):
@@ -704,7 +704,7 @@ def magicFlower(out):
 @item
 def heart(out):
     f = lambda P: smax(heart2(P[:, 0], P[:, 1], 0.125) + 0.45 * np.abs(P[:, 2]) - 0.014, np.abs(P[:, 2]) - 0.050, 0.03) * 0.9
-    save('heart', [S('heart', f, soft('f8705a', 'd9402f', 'ffa08a', hi=0.8), 0.006, 900, 0.17)], out, ground=None, tint=(0.8, 0.35, 0.3), strength=0.5)
+    save('heart', [S('heart', f, soft('f77f6e', 'e0594a', 'ffae9c', hi=0.8, lo=0.4), 0.006, 900, 0.17)], out, ground=None, tint=(0.8, 0.35, 0.3), strength=0.5)
 
 
 ITEMS['wood'] = ITEMS.pop('wood_')
