@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 PPM = 192.0
 cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
-LEAN = dict(oak=21, oak_low=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, flower_mound=6, tent=6, bench=0, boulder=0)
-H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.34, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.66, tent=1.36)
+LEAN = dict(oak=21, oak_low=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
+H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.66, tent=1.36)
 items = []
 
 
@@ -94,18 +94,18 @@ put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l', 'watering_
     + reach('l', (-0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.33, -0.94, -0.04), fore=(-0.26, -0.95, 0.12))
     + reach('r', (0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0.25, 0.97), (0, 1, 0), upper=(0.24, -0.95, 0.14), fore=(0.575, 0.56, 0.58), held=(0.05, 0.96, 0.18)))
 HD = unit([0.55, 0.22, 0.80])                  # hammer handle in the hanging right hand, from build_bronkings.py
-put('bronkings', 1452, 676, top=402, yaw=0, anim='idle',
+put('bronkings', 1430, 674, top=400, yaw=0, anim='idle',
     turn=[['head', -3, 2, 0], ['upper_arm_l', 5, 0, 2], ['forearm_l', -14, 0, 3]]
     + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.12, -0.99, 0.02), fore=(0.34, -0.60, 0.72), held=(0.84, 0.36, 0.40)))
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
-put('bench', 1108, 524, scale=1.07, yaw=-40)
-put('boulder', 1310, 676, scale=0.97, yaw=0)
+put('bench', 1104, 536, scale=1.07, yaw=-40, squash=[1.0, 1.10, 0.76])
+put('boulder', 1312, 692, scale=1.14, yaw=0, squash=[1.0, 1.06, 0.86])
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=20)
 put('oak', 1490, 352, top=-85, yaw=150)
 put('oak_low', 768, 238, scale=0.86, yaw=70)
-put('oak', 100, 1205, top=630, yaw=250, dim=False)
+put('oak', 100, 1205, top=630, yaw=250)
 put('oak_low', 425, 150, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)
 put('pine', 975, 240, top=-160, yaw=40)
@@ -114,7 +114,7 @@ put('pine', 1840, 330, top=-170, yaw=120)
 put('pine', 415, 1310, top=1000, yaw=90, dim=False)
 put('pine', 1330, 1105, top=858, yaw=200)
 put('pine', 1960, 1310, top=800, yaw=20)
-put('birch', 1640, 1238, top=672, yaw=0)
+put('birch', 1625, 1232, top=690, yaw=0)
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
 put('berry_bush', 643, 890, scale=0.92, yaw=130)
@@ -124,7 +124,8 @@ put('mound_a', 30, 620, scale=1.10, yaw=30)
 put('mound_b', 300, 600, scale=0.70, yaw=80)
 put('mound_lime', 1880, 1235, scale=1.35, yaw=160)
 put('mound_lime', 1735, 1290, scale=1.10, yaw=60)
-put('mound_a', 1540, 1185, scale=0.80, yaw=220)
+put('mound_dark', 1548, 1185, scale=0.85, yaw=220)
+put('mound_dark', 1462, 905, scale=1.05, yaw=20)
 put('mound_b', 1360, 300, scale=0.72, yaw=0)
 put('mound_a', 1215, 1275, scale=0.80, yaw=100)
 put('mound_a', 640, 1300, scale=0.90, yaw=10)
@@ -153,7 +154,7 @@ rng = np.random.default_rng(12)
 for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
                      (1700, 170, 'oak_low', 1.05), (2000, 60, 'pine', 1.15), (2130, 300, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-120, 760, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)), dim=py < 300 or px > 1800)
-for px, py, a, s in [(330, 90, 'mound_b', 1.3), (520, 60, 'mound_a', 1.2), (860, 60, 'mound_b', 1.2), (1050, 110, 'mound_b', 0.9), (1420, 60, 'mound_a', 1.2), (1700, 300, 'mound_b', 1.0), (1950, 330, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
+for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1050, 110, 'mound_dark', 0.8), (1420, 60, 'mound_a', 1.2), (1700, 300, 'mound_dark', 1.0), (1950, 330, 'mound_dark', 1.2), (2020, 520, 'mound_b', 1.1),
                      (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (1880, 860, 'mound_b', 0.9), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
@@ -180,7 +181,7 @@ while made < 120:
 
 # crowns outside the picture that only throw shade: picture position of the middle of the shadow, size
 shade = []
-for px, py, s in [(150, 420, 1.2), (430, 430, 0.9), (1180, 330, 0.8), (1700, 460, 0.9), (2010, 830, 1.0), (190, 900, 1.0), (330, 740, 0.6), (1880, 420, 0.8)]:
+for px, py, s in [(120, 420, 1.0), (700, 250, 0.8), (2010, 830, 1.0), (190, 900, 0.9), (360, 720, 0.6), (1900, 420, 0.8)]:
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]), 3), s])
 

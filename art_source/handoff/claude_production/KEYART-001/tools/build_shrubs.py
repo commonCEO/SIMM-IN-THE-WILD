@@ -11,7 +11,10 @@ LIME = palette([(0.0, '1c3312', '274216', '33521a'), (0.25, '3c5f1c', '547822', 
 LF = petal(na=5, m=2, dome=0.60, bend=0.58, tip=0.30, belly=0.50)
 
 
-def mound(name, spec, pal, seed, s=0.128, gap=0.205):
+HEDGE = ((8, 0.98, 1.95, 0.35, 0.94, -0.10, BIG), (7, 0.48, 1.32, 0.29, 1.00, 0.06, BIG), (5, 0.06, 0.74, 0.21, 1.04, 0.20, SMALL))
+
+
+def mound(name, spec, pal, seed, s=0.122, gap=0.190):
     """Rounded leafy mound for the forest edge, built from the same leaf umbrellas as the oak."""
     rng = np.random.default_rng(seed)
     lobes = [(np.array(c, float), np.array([r, r * 0.92, r]) * 1.10) for c, r in spec]
@@ -21,11 +24,13 @@ def mound(name, spec, pal, seed, s=0.128, gap=0.205):
     def sun(p, nrm):
         d = min((np.linalg.norm((p + nrm * 0.08 - c) / r) - 1) * r.min() for c, r in lobes)
         return float(0.10 + 0.42 * (0.5 + 0.5 * nrm[1]) ** 1.5 + 0.30 * np.clip(p[1] / top, 0, 1) ** 1.2 - 0.26 * np.clip(0.07 - d, 0, 0.10) / 0.10)
-    n = lobed(B, LF, lobes, rng, gap, s, sun)
+    n = lobed(B, LF, lobes, rng, gap, s, sun, draw=twig, poke=0.25, sink=1.0, inside=0.20, close=0.80, size_var=0.12, rings=HEDGE)
     nt, V = save_plant(os.path.join(out, name + '.glb'), name, B, pal)
     print(f'{time.time() - t0:5.1f}s', name, n, 'umbrellas', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
 
 
+DARK = palette([(0.0, '07150f', '0c2017', '11291d'), (0.25, '10301f', '173f29', '215234'), (0.50, '1e4a30', '2b623c', '3f7d49'), (0.72, '35713f', '4d8d4b', '6ba657'), (0.88, '568e4a', '74a655', '95bd66'), (1.0, '7fa656', 'a0c069', 'c0d684')], seed=7)
+mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8)
 mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3)
 mound('mound_b', [((0, 0.18, 0), 0.25), ((0.28, 0.13, 0.03), 0.19), ((-0.05, 0.11, 0.23), 0.17)], GREEN, 4)
 mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6)

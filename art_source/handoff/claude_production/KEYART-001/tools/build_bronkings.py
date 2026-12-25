@@ -520,30 +520,31 @@ def arm_paint(P, N):
 
 HA = HV                                # long axis of the hammer head, upright across the handle
 HW = np.cross(HA, HD)
-HC = SOCK + HD * 0.292
+HC = SOCK + HD * 0.318
 HR = np.stack([HD, HA, HW], 1)
+HB = (0.128, 0.242, 0.120)              # half sizes of the hammer head
 
 
 def hammer_head_f(P):
     q = local(P, HC, HR)
-    d = box(q, (0, 0, 0), (0.104, 0.205, 0.098), 0.026)
-    r = np.maximum(np.abs(q[:, 0]) - 0.104, np.abs(q[:, 2]) - 0.098)
-    neck = r + lerp(0.0000, 0.0065, step(0.158, 0.138, np.abs(q[:, 1])))
+    d = box(q, (0, 0, 0), HB, 0.030)
+    r = np.maximum(np.abs(q[:, 0]) - HB[0], np.abs(q[:, 2]) - HB[2])
+    neck = r + lerp(0.0000, 0.0065, step(0.186, 0.164, np.abs(q[:, 1])))
     return smax(d, neck, 0.006)
 
 
 def hammer_head_paint(P, N):
     q = local(P, HC, HR)
     c = col(P, hexc('55514f')) * (1 + 0.09 * fbm(P, 14, 3, 101)[:, None])
-    e = np.sort(np.stack([np.abs(q[:, 0]) - 0.104, np.abs(q[:, 1]) - 0.205, np.abs(q[:, 2]) - 0.098], 1), 1)
+    e = np.sort(np.stack([np.abs(q[:, 0]) - HB[0], np.abs(q[:, 1]) - HB[1], np.abs(q[:, 2]) - HB[2]], 1), 1)
     c = mix(c, hexc('b9b2a8'), 0.55 * step(-0.030, -0.012, e[:, 1]))                     # worn edges
-    c = mix(c, hexc('544d47'), 0.55 * step(0.0055, 0.0015, np.abs(np.abs(q[:, 1]) - 0.148)))
+    c = mix(c, hexc('544d47'), 0.55 * step(0.0055, 0.0015, np.abs(np.abs(q[:, 1]) - 0.175)))
     scr = step(0.80, 0.92, noise(q * np.array([30, 8, 30], F32), 1.0, 103))
     return mix(c, hexc('b3ada5'), 0.35 * scr)
 
 
 def handle_f(P):
-    d = cone(P, SOCK - HD * 0.215, SOCK + HD * 0.402, 0.0330, 0.0300)
+    d = cone(P, SOCK - HD * 0.215, SOCK + HD * 0.452, 0.0340, 0.0310)
     d = smin(d, sphere(P, SOCK - HD * 0.214, 0.0370), 0.012)
     s = (P - SOCK.astype(F32)) @ HD.astype(F32)
     return d - 0.0016 * step(0.150, 0.145, np.abs(s)) * (0.5 + 0.5 * np.sin(s * 420))
@@ -622,8 +623,8 @@ parts = [
     Part('pouch', pouch_f, (-0.21, 0.49, 0.10), (0.05, 0.80, 0.35), 0.0048 * Q, 1700, pouch_paint, texel=1.2),
     Part('tools', tools_f, (-0.15, 0.52, 0.10), (0.26, 1.01, 0.34), 0.0036 * Q, 2700, steel_paint, mat='steel'),
     Part('cloth', cloth_f, (-0.28, 0.55, 0.04), (-0.15, 0.75, 0.29), 0.0050 * Q, 360, cloth_paint),
-    Part('hammer_head', hammer_head_f, (0.28, 0.58, 0.08), (0.74, 1.12, 0.50), 0.0090 * Q, 900, hammer_head_paint),
-    Part('hammer_handle', handle_f, (0.12, 0.66, -0.22), (0.64, 0.95, 0.44), 0.0062 * Q, 700, handle_paint),
+    Part('hammer_head', hammer_head_f, (0.24, 0.52, 0.04), (0.82, 1.20, 0.60), 0.0100 * Q, 900, hammer_head_paint),
+    Part('hammer_handle', handle_f, (0.12, 0.64, -0.24), (0.70, 0.99, 0.50), 0.0062 * Q, 700, handle_paint),
 ]
 NAMES = {p.name: p for p in parts}
 # parts that must keep hidden faces: eyes stay whole for the blink

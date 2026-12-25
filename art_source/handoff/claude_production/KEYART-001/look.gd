@@ -52,7 +52,7 @@ static func environment(p := {}) -> Environment:
 
 static func sun(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-p.get("elev", 40.0), p.get("yaw", -82.0), 0)
+	s.rotation_degrees = Vector3(-p.get("elev", 40.0), p.get("yaw", -101.0), 0)
 	s.light_color = Color(p.get("sun", "ffdfae"))
 	s.light_energy = p.get("sun_energy", 2.9)
 	s.light_angular_distance = p.get("soft", 0.0)
@@ -70,7 +70,7 @@ static func face(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
 	s.rotation_degrees = Vector3(-24, p.get("face_yaw", -30.0), 0)
 	s.light_color = Color(p.get("face", "ffd9a6"))
-	s.light_energy = p.get("face_energy", 0.80)
+	s.light_energy = p.get("face_energy", 1.0)
 	s.light_specular = 0.0
 	s.light_cull_mask = 2
 	s.shadow_enabled = false

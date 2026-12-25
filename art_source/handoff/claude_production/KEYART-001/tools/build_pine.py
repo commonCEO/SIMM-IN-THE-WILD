@@ -153,6 +153,6 @@ def make_wood():
 cached(section(__file__, '# trunk', '# colours'), wood, make_wood)
 
 # colours
-pal = palette([(0.0, '0a1f1e', '0d2724', '122f2a'), (0.25, '112b27', '17392f', '1f4437'), (0.50, '1c4133', '2a543e', '3f6a4a'), (0.72, '345c45', '4f7a56', '769a66'), (0.88, '5e8660', '88aa70', 'b0c382'), (1.0, '97b078', 'bfcb8d', 'e2dfa4')], seed=4)
+pal = palette([(0.0, '081d19', '0b2620', '103027'), (0.25, '0f2e26', '164034', '1d4f3f'), (0.50, '1a4a3a', '266149', '387a57'), (0.72, '2f6d50', '4a8c63', '71a877'), (0.88, '5a9569', '85b57f', 'afcc8e'), (1.0, '96bd85', 'bfd496', 'e2e6ac')], seed=4)
 nt, V = save_plant(out, 'pine', B, pal, wood, wood_size=512)
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

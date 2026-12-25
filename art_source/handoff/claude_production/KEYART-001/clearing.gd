@@ -45,8 +45,8 @@ func _camera(c: Dictionary) -> void:
 		a.dof_blur_far_distance = c.focus + 3.0
 		a.dof_blur_far_transition = 5.5
 		a.dof_blur_near_enabled = true
-		a.dof_blur_near_distance = c.focus - 3.3
-		a.dof_blur_near_transition = 2.2
+		a.dof_blur_near_distance = c.focus - P.get("near", 2.7)
+		a.dof_blur_near_transition = 2.0
 		a.dof_blur_amount = P.get("dof", 0.055)
 		cam.attributes = a
 	add_child(cam)
@@ -80,7 +80,8 @@ func _place(it: Dictionary) -> void:
 			if c != keep: c.queue_free()
 		keep.position = Vector3.ZERO
 	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0)))
-	n.transform = Transform3D(lean * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
+	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
+	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
 	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

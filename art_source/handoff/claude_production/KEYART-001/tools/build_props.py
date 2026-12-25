@@ -566,7 +566,7 @@ def mound():
         for c, r in rocks:
             q = (P - A3(*c)) / A3(*r)
             y = np.maximum(y, np.where(np.linalg.norm(q, axis=1) < 1.35, q[:, 1], -9))
-        return (y - 0.05) * 1.1 + 0.42 * noise(P, 6.0, 14) + 0.20 * noise(P, 13.0, 15)
+        return (y - 0.30) * 1.1 + 0.50 * noise(P, 6.0, 14) + 0.26 * noise(P, 13.0, 15)
 
     def moss(P):
         m = moss_field(P)
@@ -580,10 +580,10 @@ def mound():
 
     def moss_paint(P, N):
         t = 0.5 + 0.5 * N[:, 1]
-        c = flat(P, '7f8a20')
-        c = mix(c, '46561a', 0.85 * step(0.62, 0.22, t))
-        c = mix(c, 'c0b83c', 0.75 * step(0.50, 0.98, t + 0.30 * noise(P, 9.0, 8)))
-        c = mix(c, 'd9cf5c', 0.45 * step(0.10, 0.6, fbm(P, 34.0, 2, 9)) * step(0.6, 0.9, t))
+        c = flat(P, '6c7a22')
+        c = mix(c, '36481a', 0.90 * step(0.70, 0.30, t))
+        c = mix(c, 'a9a634', 0.75 * step(0.60, 1.0, t + 0.34 * noise(P, 9.0, 8)))
+        c = mix(c, 'd6cb58', 0.45 * step(0.10, 0.6, fbm(P, 34.0, 2, 9)) * step(0.6, 0.9, t))
         return c * (1 + 0.20 * fbm(P, 40.0, 2, 10))[:, None]
     lo, hi = A3(-0.76, -0.05, -0.42), A3(0.72, 0.54, 0.52)
     parts = [Part('rock', rock, lo, hi, 0.0175, 2000, rock_paint, texel=0.8, keep=lambda V: V[:, 1] > -0.03),

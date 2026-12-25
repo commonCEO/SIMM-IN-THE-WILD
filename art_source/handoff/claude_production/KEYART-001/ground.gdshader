@@ -11,8 +11,8 @@ uniform vec3 soil_tint = vec3(1.0);
 uniform vec3 turf_tint = vec3(1.0);
 uniform vec2 tile = vec2(0.425, 0.69);
 uniform vec2 tile_at = vec2(0.115, -0.055);
-uniform float tile_line = 0.16;
-uniform float tile_tone = 0.05;
+uniform float tile_line = 0.27;
+uniform float tile_tone = 0.07;
 varying vec3 wp;
 float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
