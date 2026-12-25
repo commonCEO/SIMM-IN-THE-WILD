@@ -1,0 +1,279 @@
+"""foliage: thick rounded leaves, leaf balls and palettes for the painted trees and shrubs.
+
+Every leaf vertex gets a place in a small palette image: across = base to tip, down = shade to sun.
+Changing the palette recolours the plant (summer, autumn, snow) without touching the mesh.
+"""
+import numpy as np
+from clay import *
+
+
+def frame(d, up=(0, 1, 0)):
+    """Columns: side, along d, normal (as close to up as possible)."""
+    d = np.asarray(d, float)
+    d = d / np.linalg.norm(d)
+    u = np.asarray(up, float)
+    n = u - d * (u @ d)
+    if np.linalg.norm(n) < 1e-4:
+        u = np.array([1.0, 0, 0])
+        n = u - d * (u @ d)
+    n /= np.linalg.norm(n)
+    return np.stack([np.cross(d, n), d, n], 1)
+
+
+def leaf(na=5, nb=3, round_tip=0.55, width=0.62, thick=0.20, cup=0.22, bend=0.30, point=0.0):
+    """Closed, thick leaf along +Y from 0 to 1, top side +Z. Returns V, T, N, t (0 base, 1 tip)."""
+    s = np.linspace(0, 1, na + 1)
+    prof = np.sin(np.pi * np.clip(s, 0, 1) ** round_tip)
+    prof = np.maximum(prof, 0) ** (0.62 + 0.5 * point)
+    prof[0], prof[-1] = 0.0, 0.0
+    V, t = [], []
+    ring = 2 * nb
+    for i in range(1, na):
+        for k in range(ring):
+            a = 2 * np.pi * k / ring
+            x = np.cos(a) * width * 0.5 * prof[i]
+            z = np.sin(a) * thick * 0.5 * prof[i] ** 0.7
+            z += -cup * (abs(x) / (width * 0.5)) ** 2 * width * 0.5
+            V.append([x, s[i], z - bend * s[i] ** 2 * 0.5])
+            t.append(s[i])
+    b = len(V)
+    V.append([0, 0.0, 0])
+    t.append(0)
+    V.append([0, 1.0, -bend * 0.5])
+    t.append(1)
+    T = []
+    for k in range(ring):
+        k1 = (k + 1) % ring
+        T.append([b, k1, k])
+        for i in range(na - 2):
+            p, q = i * ring + k, i * ring + k1
+            T += [[p, q, p + ring], [q, q + ring, p + ring]]
+        e = (na - 2) * ring
+        T.append([b + 1, e + k, e + k1])
+    V, T, t = np.array(V), np.array(T), np.array(t)
+    c = V.mean(0)
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    if (fn * (V[T].mean(1) - c)).sum() < 0:
+        T = T[:, ::-1]
+        fn = -fn
+    n = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(n, T[:, k], fn)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return V, T, n, t
+
+
+def dome_leaf(na=5, m=4, width=1.0, dome=0.30, bend=0.30, tip=0.0, belly=0.46):
+    """Rounded leaf, one curved shell with turned-down rims, along +Y from 0 to 1, top side +Z.
+    Half the triangles of a closed leaf; the material is two-sided. tip 0 round, 1 pointed."""
+    s = (1 - np.cos(np.pi * np.arange(na + 1) / na)) / 2
+    prof = np.sqrt(np.clip(1 - ((s - belly) / np.where(s < belly, belly, 1 - belly)) ** 2, 0, 1))
+    if tip > 0:
+        prof = np.where(s > belly, prof * (1 - tip) + tip * (1 - np.clip((s - belly) / (1 - belly), 0, 1) ** 1.5), prof)
+    V, t = [], []
+    for i in range(1, na):
+        for k in range(m + 1):
+            u = np.sin((k / m - 0.5) * np.pi)  # points crowd towards the rim
+            z = dome * width * 0.5 * prof[i] ** 0.8 * (1 - 1.25 * u * u)
+            V.append([u * width * 0.5 * prof[i], s[i], z - bend * s[i] ** 2 * 0.5])
+            t.append(s[i])
+    b = len(V)
+    V += [[0, 0, -dome * width * 0.10], [0, 1.0, -bend * 0.5 - dome * width * 0.10]]
+    t += [0, 1]
+    T = []
+    c = m + 1
+    for i in range(na - 2):
+        for k in range(m):
+            p = i * c + k
+            T += [[p, p + 1, p + c], [p + 1, p + c + 1, p + c]]
+    for k in range(m):
+        T.append([b, k + 1, k])
+        e = (na - 2) * c + k
+        T.append([b + 1, e, e + 1])
+    V, T, t = np.array(V), np.array(T), np.array(t)
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    f = fn[:, 2] < 0
+    T[f] = T[f][:, ::-1]
+    fn[f] *= -1
+    n = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(n, T[:, k], fn)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return V, T, n, t
+
+
+class Bunch:
+    """Collects instanced pieces with palette coordinates."""
+
+    def __init__(self):
+        self.V, self.N, self.T, self.UV, self.n = [], [], [], [], 0
+
+    def add(self, V, N, T, uv):
+        self.V.append(V)
+        self.N.append(N)
+        self.T.append(T + self.n)
+        self.UV.append(uv)
+        self.n += len(V)
+
+    def leaf(self, L, base, R, size, shade, soft=None, mix_n=0.0, tone=0.0):
+        """L from leaf(); R columns side, along, normal; size (length, width, thick) factors."""
+        V, T, N, t = L
+        s = np.array([size[1], size[0], size[2]])
+        P = (V * s) @ R.T + base
+        n = (N / s) @ R.T
+        n /= np.linalg.norm(n, axis=1, keepdims=True)
+        if soft is not None and mix_n > 0:
+            o = P - soft
+            o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-9)
+            n = n * (1 - mix_n) + o * mix_n
+            n /= np.linalg.norm(n, axis=1, keepdims=True)
+        sh = shade if np.isscalar(shade) else shade
+        v = np.clip(sh + 0.10 * (N[:, 2]) + tone, 0.02, 0.98)
+        self.add(P, n, T, np.stack([np.clip(0.04 + 0.92 * t, 0, 1), v], 1))
+
+    def arrays(self):
+        return (np.concatenate(self.V).astype(F32), np.concatenate(self.N).astype(F32), np.concatenate(self.T), np.concatenate(self.UV).astype(F32))
+
+
+def petal(na=4, m=2, width=1.0, dome=0.42, bend=0.55, tip=0.55, belly=0.48, crease=0.35):
+    """Pointed oval leaf, one shell with a soft midrib ridge, along +Y from 0 to 1, top side +Z."""
+    V, T, n, t = dome_leaf(na=na, m=m, width=width, dome=dome, bend=bend, tip=tip, belly=belly)
+    return V, T, n, t
+
+
+def rosette(B, L, c, axis, s, rng, shade_fn, n=6, inner=3, wid=0.50, spread=78, droop=0.35, soft=None, mix_n=0.3, fall=0.16, tone=0.0, up=(0, 1, 0)):
+    """Leaves hanging around a knob like the painted oak twigs. s leaf length; axis points away from the twig."""
+    A = frame(axis, up if abs(np.dot(axis, up)) < 0.95 * np.linalg.norm(axis) else (0.3, 0, 1))
+    ax, X, Z = A[:, 1], A[:, 0], A[:, 2]
+    ph0 = rng.random() * 6.28
+    sets = [(n, spread, 1.0, 0.0)]
+    if inner:
+        sets.append((inner, spread * 0.84, 0.72, 0.13))
+    for k_, (cnt, pol, sz, lift) in enumerate(sets):
+        for k in range(cnt):
+            ph = ph0 + k_ * 0.6 + 2 * np.pi * (k + 0.13 * rng.normal()) / cnt
+            th = np.radians(pol + 6 * rng.normal())
+            o = np.cos(ph) * X + np.sin(ph) * Z
+            d = np.cos(th) * ax + np.sin(th) * o + np.array([0, -droop, 0])
+            d /= np.linalg.norm(d)
+            m = ax * np.sin(th) - o * np.cos(th) + np.array([0, 0.25, 0])     # upper side faces out of the ball
+            R = frame(d, m)
+            l = s * sz * (1 + 0.10 * rng.normal())
+            p = c + ax * s * (0.02 + lift) + o * s * 0.05
+            sh = shade_fn(p + d * l * 0.45, R[:, 2]) + tone + 0.04 * rng.normal()
+            B.leaf(L, p, R, (l, l * wid, l * wid), sh - fall * L[3] + (0.07 if k_ else 0.0), soft=soft, mix_n=mix_n)
+
+
+def palette(rows, w=128, h=128, seed=3, streak=0.03):
+    """rows: list of (v, base hex, middle hex, tip hex), v 0 shade to 1 sun."""
+    v = np.linspace(0, 1, h)
+    u = np.linspace(0, 1, w)
+    vs = np.array([r[0] for r in rows])
+    cols = np.array([[hexc(c) for c in r[1:]] for r in rows])  # rows, 3 stops, rgb
+    lin = srgb_to_linear(cols)
+    img = np.zeros((h, w, 3))
+    for c in range(3):
+        st = np.stack([np.interp(v, vs, lin[:, k, c]) for k in range(3)], 1)
+        img[:, :, c] = np.stack([np.interp(u, [0, 0.55, 1.0], st[i]) for i in range(h)])
+    r = np.random.default_rng(seed).random((h, 1, 1)) - 0.5
+    return np.clip(linear_to_srgb(img) * (1 + streak * r), 0, 1)
+
+
+def ball(B, L, c, axis, r, rng, shade_fn, rings=((3, 14, 0.62), (6, 40, 0.86), (9, 68, 1.0), (10, 97, 1.0), (8, 124, 0.92)), leaf_len=0.62, leaf_wid=0.56, lift=14, squash=(1, 1, 1), jitter=1.0, mix_n=0.45, skip=None):
+    """A dome of overlapping leaves like the painted leaf balls. rings: (count, polar angle, size)."""
+    A = frame(axis, (0, 0, 1) if abs(axis[1]) > 0.9 * np.linalg.norm(axis) else (0, 1, 0))
+    ax = A[:, 1]
+    X, Z = A[:, 0], A[:, 2]
+    ph0 = rng.random() * 6.28
+    for ri, (n, pol, sz) in enumerate(rings):
+        for k in range(n):
+            ph = ph0 + ri * 0.55 + 2 * np.pi * (k + 0.20 * jitter * rng.normal()) / n
+            th = np.radians(pol + 5 * jitter * rng.normal())
+            out = np.cos(ph) * X + np.sin(ph) * Z
+            nrm = np.cos(th) * ax + np.sin(th) * out
+            tan = -np.sin(th) * ax + np.cos(th) * out          # away from the crown of the ball
+            l = np.radians(lift + 6 * rng.normal())
+            d = np.cos(l) * tan + np.sin(l) * nrm
+            m = np.cos(l) * nrm - np.sin(l) * tan
+            R = np.stack([np.cross(d, m), d, m], 1)
+            s = sz * r * (1 + 0.09 * jitter * rng.normal())
+            p = c + (nrm * r * 0.90 - tan * s * leaf_len * 0.42) * np.asarray(squash)
+            if skip is not None and skip(p + d * s * leaf_len * 0.55 + nrm * 0.02):
+                continue
+            B.leaf(L, p, R, (s * leaf_len, s * leaf_wid, s * leaf_wid), shade_fn(p + d * s * leaf_len * 0.5, nrm), soft=c, mix_n=mix_n, tone=0.05 * rng.normal())
+
+
+def core(B, c, r, shade=0.06, squash=(1, 1, 1), n=1):
+    """Dark ball inside the leaves so no light shows through."""
+    V = np.array([[0, 1, 0], [0.894, 0.447, 0], [0.276, 0.447, 0.851], [-0.724, 0.447, 0.526], [-0.724, 0.447, -0.526], [0.276, 0.447, -0.851], [0.724, -0.447, 0.526], [-0.276, -0.447, 0.851], [-0.894, -0.447, 0], [-0.276, -0.447, -0.851], [0.724, -0.447, -0.526], [0, -1, 0]])
+    T = np.array([[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 5, 4], [0, 1, 5], [1, 2, 6], [2, 3, 7], [3, 4, 8], [4, 5, 9], [5, 1, 10], [2, 7, 6], [3, 8, 7], [4, 9, 8], [5, 10, 9], [1, 6, 10], [6, 7, 11], [7, 8, 11], [8, 9, 11], [9, 10, 11], [10, 6, 11]])
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    if (fn * V[T].mean(1)).sum() < 0:
+        T = T[:, ::-1]
+    B.add(V * r * np.asarray(squash) + c, V, T, np.stack([np.full(12, 0.2), np.full(12, shade)], 1))
+
+
+def save_plant(path, name, B, pal, wood=None, wood_size=1024, wood_tint=(0.55, 0.42, 0.34), leaf_rough=0.95, wood_rough=0.95, strength=0.9, extra=()):
+    """Writes leaves (palette material), baked solid parts and extra patches (V, N, T, UV, image, roughness) into one GLB."""
+    g = Glb()
+    prims, nt, allV = [], 0, []
+    if wood:
+        tex = bake(wood, wood_size, tint=wood_tint, strength=strength)
+        wt = g.image(png_bytes(tex), name + '_paint')
+        wm = g.material(name + '_paint', tex=wt, rough=wood_rough)
+        off = np.cumsum([0] + [len(p.V) for p in wood])
+        prims.append(g.prim(np.concatenate([p.V for p in wood]), np.concatenate([p.N for p in wood]), np.concatenate([p.T + o for p, o in zip(wood, off)]), wm, uv=np.concatenate([p.UV.reshape(-1, 2) for p in wood])))
+        nt += sum(len(p.T) for p in wood)
+        allV += [p.V for p in wood]
+    for k, (V, N, T, UV, img, rough) in enumerate(extra):
+        t = g.image(png_bytes(img), f'{name}_cloth{k}')
+        prims.append(g.prim(V.astype(F32), N.astype(F32), T, g.material(f'{name}_cloth{k}', tex=t, rough=rough), uv=UV.astype(F32)))
+        nt += len(T)
+        allV.append(V)
+    if B is not None:
+        V, N, T, UV = B.arrays()
+        lt = g.image(png_bytes(pal), name + '_palette')
+        lm = g.material(name + '_leaves', tex=lt, rough=leaf_rough, two_sided=True)
+        prims.append(g.prim(V, N, T, lm, uv=UV))
+        nt += len(T)
+        allV.append(V)
+    g.node(name, mesh=g.mesh(name, prims))
+    g.save(path)
+    return nt, np.concatenate(allV)
+
+
+def sheet(fn, nu, nv, thick, paint, size=512):
+    """A cloth patch: fn(u, v) gives points, two sides thick apart. paint(u, v, inside) gives the picture (left half outside, right half inside)."""
+    u, v = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1), indexing='ij')
+    e = 1e-3
+    P = fn(u.ravel(), v.ravel())
+    du = fn(np.clip(u.ravel() + e, 0, 1), v.ravel()) - fn(np.clip(u.ravel() - e, 0, 1), v.ravel())
+    dv = fn(u.ravel(), np.clip(v.ravel() + e, 0, 1)) - fn(u.ravel(), np.clip(v.ravel() - e, 0, 1))
+    n = np.cross(dv, du)
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    bad = ~np.isfinite(n).all(1) | (np.linalg.norm(n, axis=1) < 0.5)
+    n[bad] = n[~bad].mean(0)
+    k = len(P)
+    idx = np.arange(k).reshape(nu + 1, nv + 1)
+    a, b, c, d = idx[:-1, :-1].ravel(), idx[1:, :-1].ravel(), idx[1:, 1:].ravel(), idx[:-1, 1:].ravel()
+    T1 = np.concatenate([np.stack([a, b, c], 1), np.stack([a, c, d], 1)])
+    fnm = np.cross(P[T1[:, 1]] - P[T1[:, 0]], P[T1[:, 2]] - P[T1[:, 0]])
+    if (fnm * n[T1[:, 0]]).sum() < 0:
+        T1 = T1[:, ::-1]
+    V = np.concatenate([P + n * thick / 2, P - n * thick / 2])
+    N = np.concatenate([n, -n])
+    T = np.concatenate([T1, T1[:, ::-1] + k])
+    rim = np.concatenate([idx[:, 0], idx[-1, 1:], idx[::-1, -1][1:], idx[0, ::-1][1:]])
+    R = []
+    for i, j in zip(rim[:-1], rim[1:]):
+        R += [[i, j, j + k], [i, j + k, i + k]]
+    T = np.concatenate([T, np.array(R)])
+    uu, vv = u.ravel(), v.ravel()
+    UV = np.concatenate([np.stack([0.01 + 0.48 * uu, 0.01 + 0.98 * vv], 1), np.stack([0.51 + 0.48 * uu, 0.01 + 0.98 * vv], 1)])
+    yy, xx = np.meshgrid((np.arange(size) + 0.5) / size, (np.arange(size) + 0.5) / size, indexing='ij')
+    ins = xx > 0.5
+    pu = np.clip((np.where(ins, xx - 0.5, xx) - 0.01) / 0.48, 0, 1)
+    img = paint(pu.ravel(), np.clip((yy.ravel() - 0.01) / 0.98, 0, 1), ins.ravel()).reshape(size, size, 3)
+    return V, N, T, UV, np.clip(img, 0, 1)
+
+

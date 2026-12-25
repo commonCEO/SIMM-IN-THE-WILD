@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 25 November 2026, about 21:00 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 25 December 2026, about 10:10 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -22,6 +22,20 @@ Accepted as written:
   `art_source/handoff/claude_production/<ticket-id>/`.
 
 ## Ticket updates (board format)
+
+**User request of 25 Dec 2026, about 09:03 UTC, recorded word for word**
+
+> GPT is out of it's usage limit until the 27th. Use opus 5.6 unique 3d modeling skills to continue working towards
+> full parity to the key art, AND add anything that's missing. Also do a full review on UX/UI to make it as easy to use
+> and intuitive as possible, for a PEGI 7 game. Think of games those kids are already familiar with, like Minecraft.
+
+How Claude reads it: art work is open again for Claude, including the NPC and world meshes the painting still lacks,
+without waiting for A1 or for a Codex review before 27 Dec. Everything else in the fences stays as it was: no edits to
+Codex's files, `godot/`, `src/`, saves or frozen rigs, no paid services, no uploads, no pull request, no release.
+Working ticket names, for Codex to rename: KEYART-001 (the painted clearing as a Godot scene with new models), NPC-001
+Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
+
+- KEYART-001, DOING. First save at `art_source/handoff/claude_production/KEYART-001/`, read `K001_NOTES.md` there.
 
 **Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 twelfth slice

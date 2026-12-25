@@ -1,0 +1,73 @@
+"""Helper for clay.py, run by Blender in the background: thins each part and unwraps all parts into one atlas."""
+import os
+import sys
+import bpy
+import bmesh
+import numpy as np
+
+tmp = sys.argv[sys.argv.index('--') + 1]
+d = np.load(os.path.join(tmp, 'in.npz'))
+targets, texel, opt = d['target'], d['texel'], d['opt']
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o)
+objs = []
+for i, target in enumerate(targets):
+    V, T = d[f'V{i}'], d[f'T{i}']
+    me = bpy.data.meshes.new(f'p{i:03d}')
+    me.vertices.add(len(V))
+    me.vertices.foreach_set('co', V.astype(np.float32).ravel())
+    me.loops.add(len(T) * 3)
+    me.loops.foreach_set('vertex_index', T.ravel())
+    me.polygons.add(len(T))
+    me.polygons.foreach_set('loop_start', np.arange(0, len(T) * 3, 3, dtype=np.int32))
+    me.polygons.foreach_set('loop_total', np.full(len(T), 3, dtype=np.int32))
+    me.update(calc_edges=True)
+    ob = bpy.data.objects.new(me.name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    if target and len(T) > target:
+        m = ob.modifiers.new('d', 'DECIMATE')
+        m.ratio = float(target) / len(T)
+        m.use_collapse_triangulate = True
+        bpy.context.view_layer.objects.active = ob
+        ob.select_set(True)
+        bpy.ops.object.modifier_apply(modifier='d')
+        ob.select_set(False)
+    objs.append(ob)
+if opt[0]:
+    for ob in objs:
+        ob.data.uv_layers.new(name='UVMap')
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=np.radians(opt[2]), island_margin=0.0, area_weight=0.0, correct_aspect=False, scale_to_bounds=False)
+    bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.average_islands_scale()
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for ob, s in zip(objs, texel):
+        if s != 1.0:
+            uv = np.empty(len(ob.data.loops) * 2, np.float32)
+            ob.data.uv_layers[0].data.foreach_get('uv', uv)
+            ob.data.uv_layers[0].data.foreach_set('uv', uv * float(s))
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.select_all(action='SELECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=float(opt[1]))
+    bpy.ops.object.mode_set(mode='OBJECT')
+out = {}
+for i, ob in enumerate(objs):
+    me = ob.data
+    v = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get('co', v)
+    me.calc_loop_triangles()
+    n = len(me.loop_triangles)
+    t = np.empty(n * 3, np.int32)
+    l = np.empty(n * 3, np.int32)
+    me.loop_triangles.foreach_get('vertices', t)
+    me.loop_triangles.foreach_get('loops', l)
+    out[f'V{i}'], out[f'T{i}'] = v.reshape(-1, 3), t.reshape(-1, 3)
+    if opt[0]:
+        uv = np.empty(len(me.loops) * 2, np.float32)
+        me.uv_layers[0].data.foreach_get('uv', uv)
+        out[f'UV{i}'] = uv.reshape(-1, 2)[l]
+np.savez(os.path.join(tmp, 'out.npz'), **out)

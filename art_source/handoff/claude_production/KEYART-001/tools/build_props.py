@@ -1,0 +1,711 @@
+"""Camp props after the painting. Run: python3 build_props.py <out folder> <tent|bench|boulder|logs|stones|can|daisies> ..."""
+import sys, time, os
+from clay import *
+from foliage import *
+
+OUT = sys.argv[1]
+t0 = time.time()
+A3 = lambda *a: np.array(a, F32)
+
+
+def mix(c, d, k):
+    k = np.clip(k, 0, 1)[:, None]
+    return c * (1 - k) + (hexc(d) if isinstance(d, str) else np.asarray(d)) * k
+
+
+def flat(P, h):
+    return np.repeat(hexc(h)[None].astype(F32), len(P), 0)
+
+
+def grain(P, base, dark, light, axis, seed=1, scale=1.0, amount=0.5):
+    """Soft painted wood: long streaks along axis."""
+    s = np.full(3, 26.0 * scale)
+    s[axis] = 2.6 * scale
+    n = fbm(P * s.astype(F32), 1.0, 3, seed)
+    c = flat(P, base)
+    c = mix(c, dark, amount * step(0.05, 0.55, n))
+    return mix(c, light, amount * step(0.05, 0.60, -n))
+
+
+def finish(name, parts, size=1024, reach=0.10, B=None, pal=None, extra=(), tint=(0.50, 0.36, 0.28), rough=0.85, strength=0.9, F=None, n=20):
+    G = F or union(parts)
+    shade(parts, G, reach=reach, n=n, steps=5, ground=0.0)
+    nt, V = save_plant(os.path.join(OUT, name + '.glb'), name, B, pal, parts, wood_size=size, wood_tint=tint, wood_rough=rough, strength=strength, extra=extra)
+    print(f'{time.time() - t0:5.1f}s {name} {nt} triangles, size', np.round(V.max(0) - V.min(0), 2), 'low', round(float(V[:, 1].min()), 3))
+
+
+LEAF = palette([(0.0, '14300f', '1c4014', '275018'), (0.25, '2b5a18', '3a711e', '4f8626'), (0.50, '4a7f22', '66992b', '84ae33'), (0.72, '7da32e', 'a0ba38', 'bfce45'), (0.88, 'aabb3b', 'c8d04b', 'dfde62'), (1.0, 'cdd24e', 'e5e36a', 'f5f0a0')], seed=2)
+
+
+# ---------------------------------------------------------------- tent
+def tent():
+    W, Zf, Zb, H = 0.70, 0.46, -0.44, 1.12
+    apF, apB = A3(0, H, 0.24), A3(0, H, -0.34)
+    poles = []                                        # (points, radii)
+
+    def pole(foot, ap, over, r0, r1, seed):
+        foot, ap = np.asarray(foot, float), np.asarray(ap, float)
+        d = ap - foot
+        e = ap + d / np.linalg.norm(d) * over
+        r = np.random.default_rng(seed)
+        pts = [foot + (e - foot) * t + np.append(r.normal(size=2) * 0.008, 0)[[0, 2, 1]] * (0 < t < 1) for t in (0, 0.25, 0.5, 0.75, 1.0)]
+        poles.append((pts, [r0 * (1 + 0.07 * r.normal()) + (r1 - r0) * t for t in (0, 0.25, 0.5, 0.75, 1.0)]))
+    pole((-W, 0.0, Zf), apF + A3(0.0, 0, 0.022), 0.23, 0.036, 0.034, 1)
+    pole((W, 0.0, Zf + 0.02), apF + A3(0.0, 0, -0.026), 0.24, 0.043, 0.036, 2)
+    pole((-W, 0.0, Zb), apB + A3(0, 0, -0.022), 0.20, 0.035, 0.032, 3)
+    pole((W, 0.0, Zb), apB + A3(0, 0, 0.026), 0.25, 0.037, 0.034, 4)
+    poles.append(([A3(0, H + 0.015, Zf - 0.05), A3(0, H + 0.022, -0.05), A3(0, H + 0.015, -0.55)], [0.036, 0.034, 0.036]))      # ridge
+    poles.append(([A3(W - 0.055, 0.115, 0.30), A3(W - 0.03, 0.12, -0.1), A3(W - 0.055, 0.135, -0.66)], [0.030, 0.032, 0.032]))      # low rail on the right
+
+    def one(k):
+        pts, r = poles[k]
+
+        def f(P):
+            d = tube(P, pts, r, 0.01)
+            return d + 0.0035 * noise(P * A3(22, 22, 22), 1.0, 5 + k)
+        return f
+
+    def paint(k):
+        pts = poles[k][0]
+
+        def g(P, N):
+            c = grain(P, 'a86a3a', '71401f', 'cf9358', 1 if k < 4 else 2, seed=k + 3, scale=0.9, amount=0.55)
+            knot = step(0.62, 0.72, noise(P, 13.0, 40 + k))
+            c = mix(c, '5e3318', 0.7 * knot)
+            ends = np.minimum(np.linalg.norm(P - pts[0], axis=1), np.linalg.norm(P - pts[-1], axis=1))
+            ax = np.asarray(pts[-1]) - np.asarray(pts[0])
+            ax = ax / np.linalg.norm(ax)
+            cut = step(0.55, 0.80, np.abs(N @ ax)) * step(0.06, 0.04, ends)
+            return mix(c, 'dcab72', cut)
+        return g
+    parts = []
+    for k in range(len(poles)):
+        q = np.array(poles[k][0])
+        parts.append(Part(f'pole{k}', one(k), q.min(0) - 0.07, q.max(0) + 0.07, 0.010, 620 if k < 4 else 420, paint(k), texel=1.0))
+
+    def rope(c, ax, R, turns, seed):
+        def f(P):
+            d = np.full(len(P), 9.0, F32)
+            for i in range(turns):
+                a = np.asarray(ax, float) + 0.25 * np.random.default_rng(seed + i).normal(size=3)
+                d = smin(d, ring(P, c + np.asarray(ax) * (i - (turns - 1) / 2) * 0.026, a / np.linalg.norm(a), R, 0.0145), 0.004)
+            return d
+        return f
+    for i, (c, s) in enumerate(((apF, 10), (apB, 20))):
+        parts.append(Part(f'rope{i}', rope(c + A3(0, 0.005, 0), (0.0, 0.0, 1.0), 0.066, 3, s), c - 0.12, c + 0.12, 0.007, 700, lambda P, N: grain(P, 'c49a5c', '8c6432', 'e2c087', 0, 9, 2.0, 0.5), texel=1.0))
+
+    # bedroll seen in the doorway
+    def roll(P):
+        return cyl(P, (0.10, 0.13, -0.05), (0.42, 0.13, -0.10), 0.115, 0.03) + 0.004 * noise(P, 20.0, 3)
+    parts.append(Part('bedroll', roll, (-0.05, 0.0, -0.25), (0.58, 0.27, 0.10), 0.010, 380, lambda P, N: grain(P, '6e4a2c', '4b2f1b', '8d6540', 0, 5, 1.2, 0.5), texel=0.5))
+    build(parts, hide_depth=0.004)
+
+    # canvas: cream cloth with soft folds; the inside is dark
+    def cloth(folds, seed):
+        def g(u, v, ins):
+            P = np.stack([u * 7, v * 5, np.full_like(u, seed)], 1).astype(F32)
+            c = np.repeat(hexc('dcc7a0')[None], len(u), 0) * (1 + 0.05 * fbm(P, 1.0, 3, seed))[:, None]
+            c = c * (1 + 0.018 * np.sin(u * 420) * np.sin(v * 520))[:, None]
+            fl = folds(u, v)
+            c = mix(c, 'a98e68', 0.62 * step(0.05, 1.0, -fl))
+            c = mix(c, 'f1e0bd', 0.45 * step(0.1, 1.0, fl))
+            c = mix(c, '9a7f58', 0.55 * step(0.86, 1.0, v) * (0.6 + 0.4 * noise(P, 3.0, seed + 5)))
+            c = mix(c, '8a6d49', 0.45 * step(0.10, 0.0, v))
+            stain = step(0.35, 0.7, fbm(P, 0.7, 2, seed + 9))
+            c = mix(c, 'b99c70', 0.35 * stain)
+            return np.where(ins[:, None], c * hexc('4a3524')[None] * 0.9, c)
+        return g
+
+    def ff(u, v):                                       # folds of the front flap, tighter towards the top
+        return np.sin(u * 2 * np.pi * 4.3 + 0.5 + 0.8 * np.sin(v * 2.0)) * 0.8 + 0.35 * np.sin(u * 2 * np.pi * 9.1 + 1.0)
+
+    def front(u, v):
+        a = np.array([-0.015, H - 0.03, 0.275])
+        l, r = np.array([-W + 0.075, 0.03, Zf - 0.01]), np.array([-0.055, 0.005, Zf + 0.075])
+        hem = 0.030 * np.sin(u * 19) + 0.020 * np.sin(u * 47 + 1)
+        b = l + (r - l) * u[:, None]
+        vv = v * (1 + (hem - 0.02) * (v > 0.8) * (v - 0.8) / 0.2)
+        P = a + (b - a) * vv[:, None]
+        P[:, 2] += 0.034 * ff(u, v) * vv ** 0.8 + 0.035 * np.sin(np.pi * u) * vv
+        P[:, 0] += 0.016 * np.cos(u * 2 * np.pi * 4.3 + 0.5) * vv + (0.05 * vv * step(0.85, 1.0, u)) * -1
+        P[:, 1] = np.maximum(P[:, 1], 0.012)
+        return P
+
+    def side(sx):
+        def g(u, v):
+            t0_, t1_ = np.array([sx * 0.030, H + 0.005, 0.25]), np.array([sx * 0.030, H + 0.005, -0.34])
+            b0, b1 = np.array([sx * (W - 0.055), 0.125 if sx > 0 else 0.05, Zf - 0.035]), np.array([sx * (W - 0.055), 0.125 if sx > 0 else 0.05, Zb + 0.02])
+            P = (t0_ + (t1_ - t0_) * u[:, None]) * (1 - v[:, None]) + (b0 + (b1 - b0) * u[:, None]) * v[:, None]
+            n = np.array([-sx * 0.84, -0.54, 0])
+            sag = 0.050 * np.sin(np.pi * u) * np.sin(np.pi * np.clip(v, 0, 1)) + 0.010 * fs(u, v) * np.sin(np.pi * v) ** 0.5
+            return P + n * sag[:, None]
+        return g
+
+    def fs(u, v):
+        return np.sin((u * 2.2 + v * (0.9 - u)) * 2 * np.pi * 1.6 + 0.6) * 0.7 + 0.3 * np.sin(u * 2 * np.pi * 5 + v * 3)
+
+    def back(u, v):
+        a = np.array([0, H - 0.03, -0.36])
+        l, r = np.array([-W + 0.05, 0.03, Zb]), np.array([W - 0.05, 0.03, Zb])
+        P = a + (l + (r - l) * u[:, None] - a) * v[:, None]
+        P[:, 2] += 0.02 * np.sin(u * 2 * np.pi * 5) * v
+        return P
+    extra = []
+    for fn, nu, nv, fo, s in ((front, 34, 10, ff, 1), (side(1), 16, 10, fs, 2), (side(-1), 14, 8, fs, 3), (back, 14, 6, lambda u, v: np.sin(u * 2 * np.pi * 5), 4)):
+        V, N, T, UV, img = sheet(fn, nu, nv, 0.012, cloth(fo, s), 512)
+        extra.append((V, N, T, UV, img, 0.95))
+    # orient: outside pictures must face away from the tent
+    fixed = []
+    for V, N, T, UV, img, rough in extra:
+        k = len(V) // 2
+        o = V[:k] - np.array([0, 0.45, 0.0])
+        if (N[:k] * o).sum() < 0:
+            UV = np.concatenate([UV[k:], UV[:k]])
+        fixed.append((V, N, T, UV, img, rough))
+
+    # vines on both right poles
+    B = Bunch()
+    rl = petal(na=5, m=2, dome=0.40, bend=0.35, tip=0.10, belly=0.55)
+    rng = np.random.default_rng(4)
+
+    def vine(pts, lo, hi, n, size, side_bias):
+        pts = np.array(pts)
+        a, b = pts[0], pts[-1]
+        d = (b - a) / np.linalg.norm(b - a)
+        for i in range(n):
+            t = lo + (hi - lo) * (i + 0.5) / n
+            c = a + (b - a) * t
+            w = i * 2.4
+            q = frame(d, (0, 1, 0))[:, 0]
+            o = np.cos(w) * q * side_bias + np.sin(w) * np.cross(d, q) + np.array([0, 0.25, 0.55])
+            o /= np.linalg.norm(o)
+            for s_ in (-1, 1):
+                if rng.random() < 0.12:
+                    continue
+                e = o + s_ * 0.9 * np.cross(o, d) + np.array([0, -0.35, 0.15]) + 0.15 * rng.normal(size=3)
+                s = size * (1 + 0.18 * rng.normal())
+                B.leaf(rl, c + o * 0.030, frame(e, o + [0, 0.6, 0.5]), (s, s * 0.80, s * 0.80), 0.62 + 0.16 * rng.normal() - 0.10 * rl[3], mix_n=0)
+    vine(poles[1][0], 0.13, 0.62, 6, 0.120, 1.0)
+    vine(poles[3][0], 0.10, 0.80, 10, 0.115, 1.0)
+    vine(poles[4][0], 0.55, 0.95, 3, 0.100, 1.0)
+    # plant with pink and white flowers between the right feet, and a tuft at the front foot
+    fl = []
+    for c, n, s in ((A3(W + 0.02, 0.03, 0.02), 13, 0.165), (A3(W - 0.17, 0.02, Zf + 0.10), 11, 0.135), (A3(W + 0.07, 0.02, Zb + 0.10), 8, 0.13)):
+        for i in range(n):
+            a = i * 2.39996
+            el = 0.25 + 0.55 * (i / n)
+            o = np.array([np.cos(a) * np.cos(el), np.sin(el), np.sin(a) * np.cos(el)])
+            l = s * (1 + 0.15 * rng.normal())
+            B.leaf(rl, c + o * 0.015, frame(o, (0, 1, 0)), (l, l * 0.56, l * 0.56), 0.50 + 0.22 * (i / n) + 0.08 * rng.normal(), mix_n=0)
+    for i in range(6):
+        a = i * 1.05 + 0.3
+        fl.append((A3(W + 0.02 + 0.055 * np.cos(a), 0.165 + 0.03 * (i % 3), 0.03 + 0.055 * np.sin(a)), A3(np.cos(a) * 0.5, 1.0, np.sin(a) * 0.5 + 0.4)))
+
+    def petals(P):
+        d = np.full(len(P), 9.0, F32)
+        for c, q in fl:
+            A = frame(q, (0.3, 0, 1))
+            for k in range(5):
+                a = k * 2 * np.pi / 5
+                o = np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]
+                d = np.minimum(d, ellipsoid(P, c + o * 0.019, A3(0.015, 0.008, 0.015), A))
+            d = np.minimum(d, sphere(P, c + A[:, 1] * 0.005, 0.010))
+        return d
+
+    def pet_paint(P, N):
+        k = np.argmin(np.stack([np.linalg.norm(P - c, axis=1) for c, q in fl]), 0)
+        r = np.linalg.norm(P - np.array([f[0] for f in fl], F32)[k], axis=1)
+        c = np.where((k % 3 == 0)[:, None], hexc('e2849a')[None], hexc('fdf3ea')[None])
+        return mix(c, 'eab043', step(0.0135, 0.011, r))
+    p = Part('flowers', petals, (W - 0.12, 0.10, -0.11), (W + 0.16, 0.30, 0.17), 0.0055, 1000, pet_paint, texel=1.0)
+    build([p], hide_depth=None)
+    p.UV = p.UV * 0.12 + np.array([0.875, 0.875])        # its own corner of the picture
+    for q in parts:
+        q.UV = np.stack([q.UV[..., 0] * 0.87, q.UV[..., 1]], -1) if False else q.UV
+    pf = [p]
+    FU = union(parts)
+
+    def F(P):                                            # soft darkness inside and under the cloth
+        y = P[:, 1]
+        inside = np.maximum.reduce([np.abs(P[:, 0]) - (W - 0.10) * (1 - y / H), P[:, 2] - 0.20, -0.36 - P[:, 2]])
+        return np.minimum(FU(P), np.maximum(inside, 0.02 - inside * 0))
+    shade(parts, FU, reach=0.14, n=20, steps=5, ground=0.0)
+    p.ao = np.full(len(p.V), 1.0)
+    # one picture for poles, one small for flowers
+    g = Glb()
+    prims, nt, allV = [], 0, []
+    for grp, size, nm in ((parts, 1024, 'tent_wood'), (pf, 128, 'tent_flowers')):
+        if grp is pf:
+            p.UV = (p.UV - np.array([0.875, 0.875])) / 0.12
+        im = bake(grp, size, tint=(0.45, 0.32, 0.24), strength=0.9)
+        m = g.material(nm, tex=g.image(png_bytes(im), nm), rough=0.9)
+        off = np.cumsum([0] + [len(q.V) for q in grp])
+        prims.append(g.prim(np.concatenate([q.V for q in grp]), np.concatenate([q.N for q in grp]), np.concatenate([q.T + o for q, o in zip(grp, off)]), m, uv=np.concatenate([q.UV.reshape(-1, 2) for q in grp])))
+        nt += sum(len(q.T) for q in grp)
+        allV += [q.V for q in grp]
+    for k, (V, N, T, UV, img, rough) in enumerate(fixed):
+        m = g.material(f'tent_cloth{k}', tex=g.image(png_bytes(img), f'tent_cloth{k}'), rough=rough)
+        prims.append(g.prim(V.astype(F32), N.astype(F32), T, m, uv=UV.astype(F32)))
+        nt += len(T)
+        allV.append(V)
+    V, N, T, UV = B.arrays()
+    prims.append(g.prim(V, N, T, g.material('tent_leaves', tex=g.image(png_bytes(LEAF), 'tent_leaves'), rough=0.95, two_sided=True), uv=UV))
+    nt += len(T)
+    allV.append(V)
+    g.node('tent', mesh=g.mesh('tent', prims))
+    g.save(os.path.join(OUT, 'tent.glb'))
+    V = np.concatenate(allV)
+    print(f'{time.time() - t0:5.1f}s tent {nt} triangles, size', np.round(V.max(0) - V.min(0), 2), 'low', round(float(V[:, 1].min()), 3))
+
+
+# ---------------------------------------------------------------- bench
+def bench():
+    LX, LZ, TOP, TH = 0.50, 0.41, 0.50, 0.105             # half length, half depth, height of the top, slab thickness
+    parts = []
+
+    def add(name, f, lo, hi, h, tris, paint, texel=1.0):
+        parts.append(Part(name, f, lo, hi, h, tris, paint, texel=texel))
+    wood = lambda ax, seed, b='c98245', d='8f4f22', l='eab070', a=0.50: (lambda P, N: grain(P, b, d, l, ax, seed, 0.8, a))
+
+    def slab(P):
+        d = box(P, (0, TOP - TH / 2, 0), (LX, TH / 2, LZ), 0.022)
+        for z in (-0.145, 0.130):
+            d = smax(d, -box(P, (0, TOP + 0.006, z), (LX + 0.1, 0.012, 0.0035), 0.002), 0.006)
+        d = smax(d, -box(P, (0.20, TOP + 0.004, 0.0), (0.003, 0.009, 0.130), 0.001), 0.004)
+        return d + 0.0035 * noise(P * A3(3, 8, 8), 1.0, 3)
+
+    def slab_paint(P, N):
+        k = np.where(P[:, 2] < -0.145, 1, np.where(P[:, 2] < 0.130, 2, 3))
+        c = grain(P + (k * 3.7)[:, None], 'cf8a4c', '9a5828', 'efb878', 0, 11, 0.8, 0.5)
+        seam = np.minimum(np.abs(P[:, 2] + 0.145), np.abs(P[:, 2] - 0.130))
+        c = mix(c, '6b3a1a', 0.75 * step(0.010, 0.003, seam) * step(0.2, 0.6, np.abs(N[:, 1]) + np.abs(N[:, 0])))
+        edge = step(0.35, 0.10, np.abs(N).max(1) - 0.62)
+        c = mix(c, 'f3c58a', 0.55 * edge)
+        end = step(0.8, 0.95, np.abs(N[:, 0]))
+        r = np.hypot((P[:, 1] - TOP + 0.05) * 1.0, (P[:, 2] - np.round(P[:, 2] / 0.27) * 0.27))
+        return mix(c, 'a9662f', 0.35 * end * (0.5 + 0.5 * np.sin(r * 190)))
+    add('slab', slab, (-LX - 0.02, TOP - TH - 0.02, -LZ - 0.02), (LX + 0.02, TOP + 0.02, LZ + 0.02), 0.0125, 1500, slab_paint, 1.0)
+    lx, lz, lw = LX - 0.105, LZ - 0.100, 0.074
+    for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
+        def leg(P, sx=sx, sz=sz):
+            d = box(P, (sx * lx, (TOP - TH) / 2, sz * lz), (lw, (TOP - TH) / 2 + 0.01, lw), 0.014)
+            for q in (0.13, 0.285):
+                d = smax(d, -cyl(P, (sx * lx, q, sz * (lz + lw + 0.02)), (sx * lx, q, sz * (lz + lw - 0.012)), 0.0125), 0.004)
+            return d + 0.003 * noise(P * A3(9, 3, 9), 1.0, 7)
+
+        def leg_paint(P, N, sx=sx, sz=sz, i=i):
+            c = grain(P + i * 2.3, 'c27a3e', '8a4b20', 'e6ab6a', 1, 21 + i, 0.8, 0.5)
+            for q in (0.13, 0.285):
+                r = np.hypot(P[:, 0] - sx * lx, P[:, 1] - q)
+                c = mix(c, '4d2a13', step(0.017, 0.012, r) * step(0.5, 0.8, np.abs(N[:, 2]) + 0.5 * (np.abs(P[:, 2]) < lz + lw - 0.004)))
+            return mix(c, 'f0c088', 0.45 * step(0.35, 0.10, np.abs(N).max(1) - 0.62))
+        add(f'leg{i}', leg, (sx * lx - 0.10, -0.01, sz * lz - 0.10), (sx * lx + 0.10, TOP - TH + 0.03, sz * lz + 0.10), 0.0115, 420, leg_paint, 0.9)
+    for i, (a, b) in enumerate((((-lx, 0.17, lz), (lx, 0.17, lz)), ((-lx, 0.17, -lz), (lx, 0.17, -lz)), ((lx, 0.20, -lz), (lx, 0.20, lz)), ((-lx, 0.20, -lz), (-lx, 0.20, lz)))):
+        a, b = np.array(a), np.array(b)
+        hf = np.abs(b - a) / 2 + np.array([0.0, 0.036, 0.0]) + np.where(np.abs(b - a) < 1e-6, 0.024, 0) * np.array([1, 0, 1])
+        add(f'rail{i}', lambda P, c=(a + b) / 2, hf=hf: box(P, c, hf, 0.010), (a + b) / 2 - hf - 0.02, (a + b) / 2 + hf + 0.02, 0.011, 160, wood(0 if i < 2 else 2, 31 + i, 'b06c34', '7a421c', 'd69a5c'), 0.6)
+
+    def shelf(P):
+        return box(P, (0, 0.105, 0), (lx, 0.016, lz - 0.02), 0.006)
+    add('shelf', shelf, (-lx - 0.02, 0.07, -lz), (lx + 0.02, 0.14, lz), 0.012, 220, wood(0, 41, '9a5c2e', '6b3a1a', 'be8248'), 0.4)
+    T = TOP
+
+    # crate with a mug and a stone, rolls of wood beside it (back right corner)
+    cx, cz = 0.300, -0.225
+
+    def crate(P):
+        d = box(P, (cx, T + 0.085, cz), (0.128, 0.088, 0.115), 0.010)
+        d = smax(d, -box(P, (cx, T + 0.125, cz), (0.106, 0.092, 0.093), 0.006), 0.006)
+        for x in (-0.0425, 0.0425):
+            d = smax(d, -box(P, (cx + x, T + 0.085, cz + 0.12), (0.002, 0.1, 0.009)), 0.003)
+        return d
+    add('crate', crate, (cx - 0.15, T - 0.01, cz - 0.14), (cx + 0.15, T + 0.19, cz + 0.14), 0.0090, 620, wood(0, 51, 'c07a3e', '87491f', 'e8af70'), 0.9)
+
+    def mug(P):
+        c = (cx + 0.045, 0, cz - 0.040)
+        d = cyl(P, (c[0], T + 0.02, c[2]), (c[0], T + 0.315, c[2]), 0.064, 0.008)
+        d = smin(d, ring(P, (c[0], T + 0.312, c[2]), (0, 1, 0), 0.062, 0.0125), 0.006)
+        d = smin(d, ring(P, (c[0], T + 0.235, c[2]), (0, 1, 0), 0.064, 0.0065), 0.004)
+        return smax(d, -cyl(P, (c[0], T + 0.16, c[2]), (c[0], T + 0.36, c[2]), 0.051, 0.004), 0.004)
+
+    def steel(P, N, a='8d918f', d='55595a', l='cfd2cd', seed=3):
+        c = flat(P, a)
+        c = mix(c, d, 0.7 * step(0.2, -0.7, N[:, 1]))
+        c = mix(c, l, 0.65 * step(0.25, 0.95, N[:, 1]))
+        return c * (1 + 0.08 * fbm(P, 22.0, 2, seed))[:, None]
+
+    def mug_paint(P, N):
+        c = steel(P, N, '9a9d99', '63676a', 'dcdedA', 4)
+        r = np.hypot(P[:, 0] - cx - 0.045, P[:, 2] - cz + 0.040)
+        return mix(c, '2b2f33', step(0.056, 0.049, r) * step(T + 0.315, T + 0.29, P[:, 1]))
+    add('mug', mug, (cx - 0.05, T + 0.01, cz - 0.14), (cx + 0.13, T + 0.34, cz + 0.05), 0.0080, 760, mug_paint, 0.9)
+
+    def stone(P):
+        d = ellipsoid(P, (cx - 0.015, T + 0.165, cz + 0.055), (0.052, 0.062, 0.044))
+        return d + 0.006 * noise(P, 14.0, 5)
+    add('stone', stone, (cx - 0.09, T + 0.08, cz - 0.01), (cx + 0.06, T + 0.25, cz + 0.12), 0.0085, 260, lambda P, N: steel(P, N, '8f918c', '5f625f', 'bfc0b8', 6), 0.6)
+    for i, (x, z, r, hh, tx) in enumerate(((0.128, -0.265, 0.036, 0.185, -0.03), (0.080, -0.215, 0.034, 0.165, -0.05), (0.140, -0.180, 0.031, 0.200, 0.03))):
+        def log_(P, x=x, z=z, r=r, hh=hh, tx=tx):
+            return cyl(P, (x, T - 0.005, z), (x + tx, T + hh, z), r, 0.010) + 0.002 * noise(P * A3(30, 6, 30), 1.0, 3)
+
+        def log_paint(P, N, i=i):
+            c = grain(P + i, 'a9642f', '6f3b18', 'd08e50', 1, 61 + i, 1.1, 0.55)
+            return mix(c, 'e3b074', step(0.75, 0.92, N[:, 1]))
+        add(f'roll{i}', log_, (x - 0.10, T - 0.02, z - 0.06), (x + 0.10, T + hh + 0.03, z + 0.06), 0.0085, 260, log_paint, 0.7)
+
+    # hammer lying on the top
+    ha, hb = np.array([-0.235, T + 0.028, 0.105]), np.array([-0.030, T + 0.034, -0.115])
+    hd = (hb - ha) / np.linalg.norm(hb - ha)
+    hs_ = np.cross(hd, [0, 1, 0])
+
+    def ham_h(P):
+        return tube(P, [ha, (ha + hb) / 2, hb], [0.0215, 0.0185, 0.0175], 0.0)
+
+    def ham_s(P):
+        R = np.stack([hs_, [0, 1, 0], hd], 1)
+        d = box(P, hb + hd * 0.006 + [0, 0.010, 0], (0.080, 0.032, 0.030), 0.011, R)
+        q = local(P, hb + hd * 0.006 + [0, 0.010, 0], R)
+        return smin(d, box(q, (0.070, 0, 0), (0.024, 0.036, 0.034), 0.010), 0.008)
+    add('hammer_handle', ham_h, np.minimum(ha, hb) - 0.04, np.maximum(ha, hb) + 0.04, 0.0080, 260, wood(0, 71, '96532a', '5f3016', 'c07c44'), 0.7)
+    add('hammer_head', ham_s, hb - 0.13, hb + 0.13, 0.0080, 380, lambda P, N: steel(P, N, '7f8487', '474c50', 'c6cbca', 8), 0.8)
+
+    # ore lumps, parchment, cloth, spanner, vise
+    def ore(c, r, seed):
+        c = np.asarray(c)
+
+        def f(P):
+            q = P - c.astype(F32)
+            d = np.linalg.norm(q / A3(1.1, 0.72, 0.95), axis=1) - r
+            for k in range(9):
+                n = np.random.default_rng(seed + k).normal(size=3)
+                n /= np.linalg.norm(n)
+                d = smax(d, (q @ n.astype(F32)) - r * 0.74, r * 0.16)
+            return d * 0.8
+        return f
+    for i, (c, r) in enumerate((((-0.345, T + 0.026, 0.055), 0.046), ((0.185, T + 0.030, 0.205), 0.042), ((0.225, T + 0.024, 0.170), 0.026))):
+        add(f'ore{i}', ore(c, r, 5 * i + 1), np.array(c) - r * 1.4, np.array(c) + r * 1.4, 0.0075, 240, lambda P, N, i=i: steel(P, N, '4c5157', '2a2d32', '8c9296', 9 + i), 0.6)
+
+    def parch(P):
+        R = rot(0, 24, 0)
+        q = local(P, (0.165, T + 0.0055, 0.200), R)
+        d = box(q, (0, 0, 0), (0.145, 0.0060, 0.105), 0.003)
+        return d + 0.006 * noise(q * A3(9, 0, 9), 1.0, 4) * step(0.09, 0.14, np.abs(q[:, 0]))
+
+    def parch_paint(P, N):
+        q = local(P, (0.165, T, 0.200), rot(0, 24, 0))
+        c = flat(P, 'efd9a4') * (1 + 0.05 * fbm(P, 16.0, 2, 8))[:, None]
+        e = np.maximum(np.abs(q[:, 0]) - 0.125, np.abs(q[:, 2]) - 0.085)
+        c = mix(c, 'c79f60', 0.6 * step(-0.005, 0.02, e))
+        ln = step(0.0035, 0.0015, np.abs(((q[:, 2] + 0.2) % 0.034) - 0.017)) * (np.abs(q[:, 0]) < 0.10) * (noise(q, 30.0, 3) > -0.35)
+        return mix(c, 'a07b48', 0.55 * ln)
+    add('parchment', parch, (-0.02, T - 0.006, 0.05), (0.35, T + 0.020, 0.35), 0.0062, 260, parch_paint, 0.9)
+
+    def cloth(P):
+        # lies on the top near the front edge and hangs over it
+        x = P[:, 0] + 0.215
+        w = 0.0085 * np.sin(x * 62 + 0.4)
+        pts = [(T + 0.006, LZ - 0.150), (T + 0.010, LZ - 0.02), (T - 0.012, LZ + 0.014), (T - 0.13, LZ + 0.024), (T - 0.265, LZ + 0.028)]
+        d = np.full(len(P), 9.0, F32)
+        for (y0, z0), (y1, z1) in zip(pts[:-1], pts[1:]):
+            a, b = np.array([y0, z0]), np.array([y1, z1])
+            q = P[:, 1:3] - a
+            q = q - np.stack([w * 0, w], 1) * step(T, T - 0.08, P[:, 1])[:, None]
+            t = np.clip(q @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+            d = np.minimum(d, np.linalg.norm(q - t[:, None] * (b - a), axis=1))
+        hem = 0.012 * np.sin(x * 90) + 0.010 * np.sin(x * 41 + 1)
+        e = np.maximum(np.abs(x) - 0.066 - 0.010 * noise(P, 9.0, 4), (T - 0.235 + hem) - P[:, 1])
+        return smax(d - 0.0072, e, 0.004)
+
+    def cloth_paint(P, N):
+        c = flat(P, 'f3dfb4') * (1 + 0.04 * fbm(P, 14.0, 2, 3))[:, None]
+        x = P[:, 0] + 0.215
+        c = mix(c, 'c9a873', 0.55 * step(0.2, 1.0, -np.sin(x * 62 + 0.4)) * step(T, T - 0.05, P[:, 1]))
+        return mix(c, 'd6b680', 0.6 * step(T - 0.17, T - 0.25, P[:, 1]))
+    add('cloth', cloth, (-0.32, T - 0.27, LZ - 0.17), (-0.11, T + 0.03, LZ + 0.06), 0.0062, 900, cloth_paint, 1.0)
+
+    def spanner(P):
+        x0, z0 = 0.045, LZ + 0.024
+        d = tube(P, [(x0, T - 0.075, z0), (x0, T - 0.235, z0 + 0.004)], [0.0115, 0.0135], 0)
+        for y, r in ((T - 0.055, 0.034), (T - 0.258, 0.027)):
+            e = cyl(P, (x0, y, z0 - 0.010), (x0, y, z0 + 0.012), r, 0.005)
+            e = smax(e, -cyl(P, (x0, y, z0 - 0.05), (x0, y, z0 + 0.05), r * 0.50), 0.004)
+            if y > T - 0.1:
+                e = smax(e, -box(P, (x0 + 0.012, y + 0.032, z0), (0.013, 0.032, 0.05)), 0.004)
+            d = smin(d, e, 0.008)
+        return d
+    add('spanner', spanner, (0.0, T - 0.30, LZ + 0.0), (0.09, T - 0.01, LZ + 0.05), 0.0060, 620, lambda P, N: steel(P, N, '7b8081', '474b4d', 'c9ccc6', 12), 0.9)
+
+    def vise(P):
+        x0 = LX + 0.018
+        d = box(P, (x0, T - 0.060, 0.045), (0.022, 0.085, 0.105), 0.010)
+        d = np.minimum(d, box(P, (LX - 0.035, T + 0.008, 0.045), (0.060, 0.011, 0.100), 0.006))
+        d = smin(d, box(P, (x0 + 0.045, T - 0.085, 0.045), (0.020, 0.052, 0.070), 0.010), 0.006)
+        d = np.minimum(d, cyl(P, (x0, T - 0.100, 0.045), (x0 + 0.115, T - 0.100, 0.045), 0.0145, 0.004))
+        r = ring(P, (x0 + 0.095, T - 0.135, 0.045), (1, 0, 0), 0.047, 0.0125)
+        return np.minimum(d, r)
+
+    def vise_paint(P, N):
+        c = steel(P, N, '6d7173', '3c4042', 'b4b8b5', 14)
+        b = np.minimum(np.hypot(P[:, 1] - T + 0.010, P[:, 2] - 0.120), np.hypot(P[:, 1] - T + 0.010, P[:, 2] + 0.030))
+        return mix(c, 'd0d3ce', step(0.014, 0.010, b))
+    add('vise', vise, (LX - 0.11, T - 0.21, -0.08), (LX + 0.15, T + 0.03, 0.17), 0.0078, 1100, vise_paint, 1.0)
+    build(parts, hide_depth=0.005, log=lambda s: print(f'{time.time() - t0:5.1f}s bench', s))
+    finish('bench', parts, 1024, reach=0.12, rough=0.78, tint=(0.46, 0.30, 0.22))
+
+
+# ---------------------------------------------------------------- boulder
+def boulder():
+    C, R = A3(0, 0.235, 0), A3(0.50, 0.40, 0.44)
+    rg = np.random.default_rng(23)
+    cuts = []
+    for k in range(17):
+        n = rg.normal(size=3)
+        n[1] = abs(n[1]) * 0.75
+        n /= np.linalg.norm(n)
+        cuts.append((n.astype(F32), float(rg.uniform(0.86, 0.95))))
+
+    def rock(P):
+        q = (P - C) / R
+        d = np.linalg.norm(q, axis=1) - 1
+        for n, o in cuts:
+            d = smax(d, q @ n - o, 0.055)
+        d = d * 0.40
+        d = d + 0.007 * noise(P, 7.0, 3) + 0.0035 * noise(P, 19.0, 4)
+        crack = np.abs(noise(P * A3(3.2, 4.2, 3.2), 1.0, 9))
+        return d + 0.010 * step(0.035, 0.0, crack)
+
+    def moss_field(P):
+        """More than 0 where moss grows: the crown, a slanting run down the front left, patches near the foot."""
+        q = (P - C) / R
+        lob = 0.34 * noise(P, 5.6, 14) + 0.18 * noise(P, 12.0, 15)
+        crown = (q[:, 1] - 0.42) * 1.7 + lob + 0.22 * q[:, 2] * 0 - 0.10 * q[:, 0]
+        a, b = A3(0.10, 0.62, 0.62), A3(-0.42, -0.52, 0.86)
+        t = np.clip(((q - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+        run = 0.20 - np.linalg.norm(q - a - t[:, None] * (b - a), axis=1) + 0.55 * lob
+        a2, b2 = A3(0.62, 0.30, 0.50), A3(0.74, -0.60, 0.40)
+        t2 = np.clip(((q - a2) @ (b2 - a2)) / ((b2 - a2) @ (b2 - a2)), 0, 1)
+        run2 = 0.10 - np.linalg.norm(q - a2 - t2[:, None] * (b2 - a2), axis=1) + 0.6 * lob
+        a3, b3 = A3(-0.7, 0.45, -0.4), A3(-0.8, -0.5, -0.5)
+        t3 = np.clip(((q - a3) @ (b3 - a3)) / ((b3 - a3) @ (b3 - a3)), 0, 1)
+        run3 = 0.18 - np.linalg.norm(q - a3 - t3[:, None] * (b3 - a3), axis=1) + 0.6 * lob
+        foot = (-0.42 - q[:, 1]) * 0.8 + 0.9 * lob - 0.06
+        return np.maximum.reduce([crown, run, run2, run3, foot])
+
+    def moss(P):
+        m = moss_field(P)
+        up = 0.030 * step(-0.05, 0.22, m)
+        d = rock(P) - up + 0.004 * noise(P, 30.0, 6) + 0.0022 * noise(P, 62.0, 7)
+        return smax(d, -m * 0.10, 0.012)
+
+    def rock_paint(P, N):
+        c = flat(P, '9a9089') * (1 + 0.13 * fbm(P, 5.0, 3, 2) + 0.07 * fbm(P, 24.0, 2, 3))[:, None]
+        c = mix(c, '726a66', 0.65 * step(0.1, -0.5, N[:, 1]))
+        c = mix(c, 'c9bfb2', 0.55 * step(0.30, 0.90, N[:, 1] + 0.3 * noise(P, 9.0, 5)))
+        c = mix(c, '4e4744', 0.7 * step(0.05, 0.0, np.abs(noise(P * A3(3.2, 4.2, 3.2), 1.0, 9))))
+        return mix(c, '6d6b3d', 0.40 * step(-0.18, 0.0, moss_field(P)))
+
+    def moss_paint(P, N):
+        t = 0.5 + 0.5 * N[:, 1]
+        c = flat(P, '7f8a22')
+        c = mix(c, '4f6218', 0.8 * step(0.60, 0.20, t))
+        c = mix(c, 'b9b53a', 0.75 * step(0.55, 0.98, t + 0.18 * noise(P, 11.0, 8)))
+        c = mix(c, 'd6cb52', 0.35 * step(0.15, 0.6, fbm(P, 40.0, 2, 9)) * step(0.6, 0.9, t))
+        return c * (1 + 0.16 * fbm(P, 46.0, 2, 10))[:, None]
+    lo, hi = C - R * 1.12 - 0.02, C + R * 1.12 + 0.03
+    lo[1] = -0.05
+    parts = [Part('rock', rock, lo, hi, 0.0165, 2600, rock_paint, texel=0.9, keep=lambda V: V[:, 1] > -0.03),
+             Part('moss', moss, lo, hi, 0.0120, 6500, moss_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03)]
+    build(parts, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s boulder', s))
+    # tufts at the foot
+    B = Bunch()
+    rng = np.random.default_rng(3)
+    bl = petal(na=4, m=2, dome=0.35, bend=0.35, tip=0.85, belly=0.35)
+    for a0, n, s in ((150, 9, 0.16), (205, 7, 0.13), (95, 7, 0.12), (40, 9, 0.15), (330, 7, 0.13), (265, 6, 0.12)):
+        a = np.radians(a0)
+        c = A3(np.cos(a) * R[0] * 0.96, 0.0, np.sin(a) * R[2] * 0.96)
+        for i in range(n):
+            w = i * 2.4
+            d = np.array([np.cos(a) * 0.5 + 0.5 * np.cos(w), 0.95, np.sin(a) * 0.5 + 0.5 * np.sin(w)])
+            l = s * (1 + 0.2 * rng.normal())
+            B.leaf(bl, c + 0.02 * np.array([np.cos(w), 0, np.sin(w)]), frame(d, (np.cos(a), 0.3, np.sin(a))), (l, l * 0.24, l * 0.24), 0.45 + 0.35 * bl[3] + 0.08 * rng.normal(), mix_n=0)
+    finish('boulder', parts, 1024, reach=0.16, B=B, pal=LEAF, rough=0.95, tint=(0.42, 0.38, 0.36), n=24)
+
+
+# ---------------------------------------------------------------- fallen branches
+def logs():
+    sets = {
+        'log_a': [([(-0.17, 0.045, 0.05), (-0.02, 0.050, 0.0), (0.17, 0.060, -0.07)], [0.043, 0.042, 0.036]), ([(-0.02, 0.05, 0.0), (-0.05, 0.045, 0.10), (-0.085, 0.040, 0.165)], [0.034, 0.032, 0.030]), ([(-0.03, 0.055, 0.0), (-0.09, 0.075, -0.06)], [0.022, 0.017])],
+        'log_b': [([(-0.33, 0.035, 0.11), (-0.10, 0.045, 0.02), (0.12, 0.050, 0.00), (0.33, 0.060, -0.11)], [0.034, 0.034, 0.030, 0.027]), ([(0.02, 0.05, 0.01), (0.08, 0.085, -0.10), (0.125, 0.13, -0.19)], [0.026, 0.021, 0.018]), ([(0.10, 0.05, 0.0), (0.20, 0.040, 0.06), (0.30, 0.028, 0.09)], [0.024, 0.021, 0.020])],
+        'log_c': [([(-0.17, 0.034, 0.23), (-0.03, 0.045, 0.06), (0.13, 0.055, -0.03), (0.31, 0.050, -0.09)], [0.034, 0.034, 0.033, 0.030]), ([(0.00, 0.045, 0.04), (-0.18, 0.045, 0.01), (-0.34, 0.034, 0.04)], [0.028, 0.026, 0.023]), ([(-0.18, 0.045, 0.01), (-0.27, 0.060, -0.05)], [0.019, 0.016]), ([(0.10, 0.06, -0.02), (0.085, 0.13, -0.05), (0.095, 0.20, -0.06)], [0.020, 0.018, 0.015])]}
+    parts = []
+    names = list(sets)
+    for i, k in enumerate(names):
+        tubes = sets[k]
+
+        def f(P, tubes=tubes, i=i):
+            d = None
+            for pts, r in tubes:
+                e = tube(P, pts, r, 0.015)
+                a, b = np.array(pts[-2], float), np.array(pts[-1], float)        # flat cut at the end
+                n = (b - a) / np.linalg.norm(b - a)
+                e = smax(e, (P - b.astype(F32)) @ n.astype(F32) - r[-1] * 0.25, 0.008)
+                d = e if d is None else smin(d, e, 0.018)
+            a, b = np.array(tubes[0][0][1], float), np.array(tubes[0][0][0], float)
+            n = (b - a) / np.linalg.norm(b - a)
+            d = smax(d, (P - b.astype(F32)) @ n.astype(F32) - tubes[0][1][0] * 0.25, 0.008)
+            return d + 0.0035 * noise(P * A3(18, 18, 18), 1.0, 5 + i)
+
+        def paint(P, N, tubes=tubes, i=i):
+            c = grain(P[:, [1, 0, 2]], '8f5530', '57301a', 'bd7f49', 1, 3 + i, 0.8, 0.6)
+            c = mix(c, '6b3d20', 0.5 * step(0.0, -0.8, N[:, 1]))
+            for pts, r in tubes + [([tubes[0][0][1], tubes[0][0][0]], [0, tubes[0][1][0]])]:
+                a, b = np.array(pts[-2], float), np.array(pts[-1], float)
+                n = (b - a) / np.linalg.norm(b - a)
+                k_ = step(0.80, 0.93, N @ n.astype(F32)) * step(r[-1] * 1.6, r[-1] * 1.2, np.linalg.norm(P - b.astype(F32), axis=1))
+                c = mix(c, 'd9a468', k_)
+            return c
+        q = np.concatenate([np.array(p) for p, _ in tubes])
+        parts.append(Part(k, f, q.min(0) - 0.06, q.max(0) + 0.06, 0.0085, 1100, paint, texel=1.0))
+    build(parts, hide_depth=None)
+    for p in parts:
+        shade([p], p.f, reach=0.06, n=16, steps=4, ground=0.0)
+    for p in parts:
+        q = Part.__new__(Part)
+        q.__dict__.update(p.__dict__)
+        save_plant(os.path.join(OUT, p.name + '.glb'), p.name, None, None, [q], wood_size=512, wood_tint=(0.45, 0.30, 0.22))
+        print(f'{time.time() - t0:5.1f}s', p.name, len(p.T), 'triangles', np.round(p.V.max(0) - p.V.min(0), 2))
+
+
+# ---------------------------------------------------------------- stones
+def stones():
+    parts = []
+    for i, (r, seed) in enumerate((((0.165, 0.100, 0.125), 3), ((0.215, 0.125, 0.150), 8), ((0.075, 0.050, 0.062), 12))):
+        rg = np.random.default_rng(seed)
+        cuts = []
+        for k in range(12):
+            n = rg.normal(size=3)
+            n[1] = abs(n[1])
+            n /= np.linalg.norm(n)
+            cuts.append((n.astype(F32), float(rg.uniform(0.80, 0.92))))
+
+        def f(P, r=A3(*r), cuts=cuts, seed=seed):
+            q = (P - A3(0, r[1] * 0.62, 0)) / r
+            d = np.linalg.norm(q, axis=1) - 1
+            for n, o in cuts:
+                d = smax(d, q @ n - o, 0.07)
+            return d * float(r.min()) + 0.004 * noise(P, 12.0, seed)
+
+        def paint(P, N, seed=seed):
+            c = flat(P, 'a19a93') * (1 + 0.12 * fbm(P, 9.0, 3, seed))[:, None]
+            c = mix(c, '716a66', 0.6 * step(0.2, -0.5, N[:, 1]))
+            c = mix(c, 'd6cec2', 0.55 * step(0.35, 0.95, N[:, 1]))
+            return mix(c, '8a8a3c', 0.45 * step(0.05, 0.0, P[:, 1]) * step(-0.1, 0.3, noise(P, 9.0, seed + 1)))
+        hi = A3(*r) * 1.2
+        parts.append(Part(f'stone_{"abc"[i]}', f, (-hi[0], -0.03, -hi[2]), (hi[0], hi[1] * 1.6, hi[2]), 0.0085 if i < 2 else 0.005, (420, 480, 220)[i], paint, keep=lambda V: V[:, 1] > -0.02))
+    build(parts, hide_depth=0.5)
+    for p in parts:
+        shade([p], p.f, reach=0.08, n=16, steps=4, ground=0.0)
+        save_plant(os.path.join(OUT, p.name + '.glb'), p.name, None, None, [p], wood_size=256, wood_tint=(0.42, 0.38, 0.36))
+        print(f'{time.time() - t0:5.1f}s', p.name, len(p.T), 'triangles', np.round(p.V.max(0) - p.V.min(0), 2))
+
+
+# ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X
+def can():
+    top, bot = -0.105, -0.330
+
+    def body(P):
+        d = cone(P, (0, bot + 0.02, 0), (0, top - 0.01, 0), 0.098, 0.082)
+        d = smax(d, bot - P[:, 1], 0.010)
+        d = smax(d, P[:, 1] - top, 0.008)
+        for y, r in ((bot + 0.012, 0.099), (bot + 0.075, 0.0955), (top - 0.008, 0.0855)):
+            d = smin(d, ring(P, (0, y, 0), (0, 1, 0), r, 0.0075), 0.004)
+        d = smax(d, -cyl(P, (0, top - 0.05, 0), (0, top + 0.05, 0), 0.070, 0.004), 0.004)
+        half = np.maximum(cyl(P, (0, top - 0.004, 0), (0, top + 0.008, 0), 0.082, 0.003), 0.006 - P[:, 0])
+        d = smin(d, half, 0.004)
+        s = [(0.075, bot + 0.055, 0), (0.150, bot + 0.120, 0), (0.205, top + 0.010, 0)]
+        d = smin(d, tube(P, s, [0.024, 0.019, 0.0155], 0.01), 0.012)
+        a, b = np.array(s[1], float), np.array(s[2], float)
+        n = (b - a) / np.linalg.norm(b - a)
+        d = smin(d, cone(P, b - n * 0.004, b + n * 0.040, 0.016, 0.043), 0.008)
+        return smax(d, (P - (b + n * 0.046).astype(F32)) @ n.astype(F32), 0.006)
+
+    def handles(P):
+        d = tube(P, bezier(A3(0.066, top - 0.004, 0), A3(0.035, 0.040, 0), A3(-0.066, top - 0.004, 0), 9), [0.0110] * 10, 0.0)
+        return np.minimum(d, tube(P, bezier(A3(-0.080, top - 0.025, 0), A3(-0.190, top - 0.045, 0), A3(-0.090, bot + 0.060, 0), 9), [0.0105] * 10, 0.0))
+
+    def paint(P, N):
+        c = flat(P, 'a4a8a4')
+        c = mix(c, '6b7072', 0.7 * step(0.15, -0.7, N[:, 1]) + 0.25 * step(0.2, 0.9, N[:, 0]))
+        c = mix(c, 'dfe1da', 0.6 * step(0.2, 0.9, N[:, 1]) + 0.30 * step(0.2, 0.9, -N[:, 0]))
+        c = c * (1 + 0.07 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
+        ins = step(0.075, 0.066, np.hypot(P[:, 0], P[:, 2])) * step(top - 0.004, top - 0.02, P[:, 1]) * step(0.2, 0.5, N[:, 1] - 0.2 * (P[:, 1] < bot + 0.02))
+        c = mix(c, '30363a', ins)
+        a, b = np.array([0.150, bot + 0.120, 0]), np.array([0.205, top + 0.010, 0])
+        n = (b - a) / np.linalg.norm(b - a)
+        q = P - (b + n * 0.044).astype(F32)
+        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.05, 0.045, np.linalg.norm(q, axis=1))
+        u, w = q @ np.cross(n, [0, 0, 1.0]).astype(F32), q[:, 2]
+        dots = step(0.0040, 0.0025, np.hypot((u + 0.1) % 0.014 - 0.007, (w + 0.1) % 0.014 - 0.007))
+        return mix(c, '3a4044', face * dots)
+    parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.29, top + 0.09, 0.12), 0.0072, 2600, paint, texel=1.0),
+             Part('handles', handles, (-0.17, bot, -0.03), (0.10, 0.03, 0.03), 0.0060, 900, paint, texel=0.8)]
+    build(parts, hide_depth=0.003)
+    F = union(parts)
+    shade(parts, F, reach=0.08, n=20, steps=5)
+    nt, V = save_plant(os.path.join(OUT, 'watering_can.glb'), 'watering_can', None, None, parts, wood_size=512, wood_tint=(0.45, 0.45, 0.48), wood_rough=0.55)
+    print(f'{time.time() - t0:5.1f}s watering_can', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
+
+
+# ---------------------------------------------------------------- daisies, origin at the grip, growing along +Y
+def daisies():
+    heads = [((0.010, 0.255, 0.030), (0.15, 0.55, 0.85), 0.060), ((0.085, 0.215, 0.020), (0.60, 0.45, 0.75), 0.055), ((-0.060, 0.200, 0.030), (-0.45, 0.45, 0.80), 0.050), ((0.040, 0.300, -0.020), (0.25, 0.9, 0.35), 0.046)]
+
+    def petals(P):
+        d = np.full(len(P), 9.0, F32)
+        for c, q, r in heads:
+            A = frame(q, (0, 1, 0.1))
+            c = np.array(c)
+            for k in range(8):
+                a = k * 2 * np.pi / 8
+                o = np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]
+                R = np.stack([o, A[:, 1], np.cross(o, A[:, 1])], 1)
+                d = np.minimum(d, ellipsoid(P, c + o * r * 0.62 + A[:, 1] * 0.003, A3(r * 0.42, r * 0.105, r * 0.215), R))
+        return d
+
+    def eyes(P):
+        d = np.full(len(P), 9.0, F32)
+        for c, q, r in heads:
+            A = frame(q, (0, 1, 0.1))
+            d = np.minimum(d, ellipsoid(P, np.array(c) + A[:, 1] * 0.007, A3(r * 0.30, r * 0.20, r * 0.30), A))
+        return d
+
+    def stems(P):
+        d = tube(P, [(0, -0.075, 0), (0, 0.02, 0)], [0.012, 0.017])
+        for c, q, r in heads:
+            c = np.array(c)
+            d = smin(d, tube(P, [(0, 0.0, 0), c * [0.35, 0.55, 0.3], c - np.array(q) / np.linalg.norm(q) * 0.006], [0.0095, 0.0080, 0.0075], 0.01), 0.006)
+        for k in range(3):
+            a = k * 2.1
+            d = smin(d, tube(P, [(0, -0.07, 0), (0.016 * np.cos(a), -0.115, 0.016 * np.sin(a)), (0.022 * np.cos(a), -0.150, 0.022 * np.sin(a))], [0.009, 0.0065, 0.004]), 0.004)
+        return d
+    lo, hi = (-0.14, -0.17, -0.10), (0.17, 0.38, 0.12)
+    parts = [Part('petals', petals, lo, hi, 0.0056, 3000, lambda P, N: mix(flat(P, 'fbf7ee'), 'dcd3c4', 0.5 * step(0.2, -0.8, N[:, 1]))),
+             Part('eyes', eyes, lo, hi, 0.0060, 420, lambda P, N: mix(flat(P, 'f2b632'), 'd48a1c', 0.6 * step(0.3, -0.6, N[:, 1])), texel=0.8),
+             Part('stems', stems, lo, hi, 0.0060, 900, lambda P, N: mix(mix(flat(P, '5c8a2a'), '33611c', 0.6 * step(0.3, -0.6, N[:, 1])), 'b9572c', step(-0.060, -0.080, P[:, 1])), texel=0.6)]
+    build(parts, hide_depth=None)
+    shade(parts, union(parts), reach=0.05, n=16, steps=4)
+    B = Bunch()
+    rng = np.random.default_rng(2)
+    lf = petal(na=5, m=2, dome=0.40, bend=0.55, tip=0.60, belly=0.45)
+    for i in range(13):
+        a = i * 2.39996
+        y = 0.035 + 0.155 * (i / 13)
+        o = np.array([np.cos(a), 0.55, np.sin(a)])
+        s = 0.120 * (1 + 0.15 * rng.normal())
+        B.leaf(lf, np.array([0.012 * np.cos(a), y, 0.012 * np.sin(a)]), frame(o, (0, 1, 0)), (s, s * 0.48, s * 0.48), 0.42 + 0.02 * i + 0.08 * rng.normal(), mix_n=0)
+    nt, V = save_plant(os.path.join(OUT, 'daisies.glb'), 'daisies', B, LEAF, parts, wood_size=512, wood_tint=(0.6, 0.55, 0.5))
+    print(f'{time.time() - t0:5.1f}s daisies', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
+
+
+for k in sys.argv[2:]:
+    globals()[k]()

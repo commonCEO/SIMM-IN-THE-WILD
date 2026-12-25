@@ -1,0 +1,642 @@
+"""clay: soft, rounded game models built from signed distances in numpy.
+
+Shapes are written as functions of a point cloud that return a distance. They are joined with rounded seams,
+turned into a mesh with surface nets, pulled onto the exact surface, thinned and unwrapped in Blender,
+shaded with baked occlusion and painted per texel from 3D position. No outside service, no random seed
+that is not written down. Axes: metres, Y up, +Z towards the front, as in glTF and Godot.
+"""
+import json
+import os
+import struct
+import subprocess
+import tempfile
+import numpy as np
+
+F32 = np.float32
+BLENDER = os.environ.get('BLENDER', '/opt/blender/blender-3.6.23-linux-x64/blender')
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+# ---------------------------------------------------------------- joins
+def smin(a, b, k):
+    if k <= 0:
+        return np.minimum(a, b)
+    h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)
+    return b * (1 - h) + a * h - k * h * (1 - h)
+
+
+def smax(a, b, k):
+    return -smin(-a, -b, k)
+
+
+def step(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+# ---------------------------------------------------------------- shapes
+def rot(rx=0.0, ry=0.0, rz=0.0):
+    """Rotation matrix, degrees, applied x then y then z."""
+    rx, ry, rz = np.radians([rx, ry, rz])
+    cx, sx, cy, sy, cz, sz = np.cos(rx), np.sin(rx), np.cos(ry), np.sin(ry), np.cos(rz), np.sin(rz)
+    X = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Z @ Y @ X
+
+
+def local(P, c, R=None):
+    q = P - np.asarray(c, F32)
+    return q if R is None else q @ np.asarray(R, F32)  # transpose of R applied from the left
+
+
+def sphere(P, c, r):
+    return np.linalg.norm(P - np.asarray(c, F32), axis=1) - r
+
+
+def ellipsoid(P, c, r, R=None):
+    q = local(P, c, R)
+    r = np.asarray(r, F32)
+    k0 = np.linalg.norm(q / r, axis=1)
+    k1 = np.linalg.norm(q / (r * r), axis=1)
+    return np.where(k0 < 1e-6, -r.min(), k0 * (k0 - 1) / np.maximum(k1, 1e-9))
+
+
+def cone(P, a, b, ra, rb):
+    """Round cone from a to b."""
+    a = np.asarray(a, F32)
+    b = np.asarray(b, F32)
+    ba = b - a
+    l2 = float(ba @ ba)
+    rr = ra - rb
+    a2 = l2 - rr * rr
+    if a2 <= 1e-12:
+        return sphere(P, a, ra) if ra >= rb else sphere(P, b, rb)
+    il2 = 1.0 / l2
+    pa = P - a
+    y = pa @ ba
+    z = y - l2
+    x2 = ((pa * l2 - np.outer(y, ba)) ** 2).sum(1)
+    y2 = y * y * l2
+    z2 = z * z * l2
+    k = np.sign(rr) * rr * rr * x2
+    d = (np.sqrt(np.maximum(x2 * a2 * il2, 0)) + y * rr) * il2 - ra
+    d = np.where(np.sign(z) * a2 * z2 > k, np.sqrt(x2 + z2) * il2 - rb, d)
+    d = np.where(np.sign(y) * a2 * y2 < k, np.sqrt(x2 + y2) * il2 - ra, d)
+    return d.astype(F32)
+
+
+def tube(P, pts, radii, k=0.0):
+    d = None
+    for i in range(len(pts) - 1):
+        e = cone(P, pts[i], pts[i + 1], radii[i], radii[i + 1])
+        d = e if d is None else smin(d, e, k)
+    return d
+
+
+def box(P, c, half, r=0.0, R=None):
+    q = np.abs(local(P, c, R)) - (np.asarray(half, F32) - r)
+    return np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0) - r
+
+
+def cyl(P, a, b, rad, r=0.0):
+    """Flat-ended cylinder from a to b with rounded rims."""
+    a = np.asarray(a, F32)
+    b = np.asarray(b, F32)
+    ax = b - a
+    L = float(np.linalg.norm(ax))
+    ax = ax / L
+    pa = P - (a + b) / 2
+    y = pa @ ax
+    x = np.linalg.norm(pa - np.outer(y, ax), axis=1)
+    qx = x - (rad - r)
+    qy = np.abs(y) - (L / 2 - r)
+    return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
+
+
+def ring(P, c, axis, R, r, squash=1.0):
+    ax = np.asarray(axis, float)
+    ax = (ax / np.linalg.norm(ax)).astype(F32)
+    q = P - np.asarray(c, F32)
+    y = q @ ax
+    x = np.linalg.norm(q - np.outer(y, ax), axis=1) - R
+    return np.hypot(x, y / squash) - r
+
+
+def bezier(p0, p1, p2, n=10):
+    t = np.linspace(0, 1, n)[:, None]
+    p0, p1, p2 = map(np.asarray, (p0, p1, p2))
+    return (1 - t) ** 2 * p0 + 2 * t * (1 - t) * p1 + t ** 2 * p2
+
+
+def mirror(P):
+    Q = P.copy()
+    Q[:, 0] = np.abs(Q[:, 0])
+    return Q
+
+
+# ---------------------------------------------------------------- soft noise
+def _hash(i, seed):
+    n = (i[:, 0] * 374761393 + i[:, 1] * 668265263 + i[:, 2] * 2147483647 + seed * 1274126177) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    n = n ^ (n >> 16)
+    return (n & 0xFFFFFF).astype(F32) / 0xFFFFFF
+
+
+def noise(P, scale=1.0, seed=0):
+    """Smooth value noise in -1..1."""
+    q = np.asarray(P, np.float64) * scale
+    i = np.floor(q).astype(np.int64)
+    f = (q - i).astype(F32)
+    u = f * f * (3 - 2 * f)
+    out = 0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (u[:, 0] if dx else 1 - u[:, 0]) * (u[:, 1] if dy else 1 - u[:, 1]) * (u[:, 2] if dz else 1 - u[:, 2])
+                out = out + w * _hash(i + np.array([dx, dy, dz]), seed)
+    return out * 2 - 1
+
+
+def fbm(P, scale=1.0, octaves=3, seed=0):
+    a, s, tot = 0, 1.0, 0
+    for o in range(octaves):
+        a = a + s * noise(P, scale * 2 ** o, seed + o * 17)
+        tot += s
+        s *= 0.5
+    return a / tot
+
+
+# ---------------------------------------------------------------- mesh from distance
+_COR = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]])
+_EDG = [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]
+
+
+def grad(f, P, e):
+    g = np.empty_like(P)
+    for a in range(3):
+        d = np.zeros(3, F32)
+        d[a] = e
+        g[:, a] = f(P + d) - f(P - d)
+    return g / (2 * e)
+
+
+def normals(f, P, e):
+    g = grad(f, P, e)
+    return g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+
+
+def settle(f, P, h, it=3):
+    for _ in range(it):
+        d = f(P)
+        g = grad(f, P, h * 0.2)
+        g2 = np.maximum((g * g).sum(1), 0.05)
+        s = np.clip(d / g2, -0.6 * h, 0.6 * h)
+        P = (P - g * s[:, None]).astype(F32)
+    return P
+
+
+def surface(f, lo, hi, h, block=16, slack=1.8):
+    """Surface nets over a sparse grid. Returns verts, quads (outward winding)."""
+    lo = np.asarray(lo, float)
+    nb = np.maximum(1, np.ceil((np.asarray(hi, float) - lo) / h / block).astype(int))
+    n = nb * block + 1
+    D = np.empty(n, F32)
+    bc = np.stack(np.meshgrid(*[np.arange(m) for m in nb], indexing='ij'), -1).reshape(-1, 3)
+    centre = (lo + (bc + 0.5) * block * h).astype(F32)
+    dc = f(centre)
+    near = np.abs(dc) < block * h * 0.866 * slack
+    for b, d in zip(bc[~near], dc[~near]):
+        x, y, z = b * block
+        D[x:x + block + 1, y:y + block + 1, z:z + block + 1] = np.sign(d) * h
+    g = np.stack(np.meshgrid(*[np.arange(block + 1)] * 3, indexing='ij'), -1).reshape(-1, 3)
+    act = bc[near]
+    for s in range(0, len(act), 48):
+        chunk = act[s:s + 48]
+        P = (lo + (chunk[:, None, :] * block + g[None]) * h).reshape(-1, 3).astype(F32)
+        v = f(P).reshape(len(chunk), block + 1, block + 1, block + 1)
+        for b, w in zip(chunk, v):
+            x, y, z = b * block
+            D[x:x + block + 1, y:y + block + 1, z:z + block + 1] = w
+    s = D < 0
+    cnt = sum(s[c[0]:n[0] - 1 + c[0], c[1]:n[1] - 1 + c[1], c[2]:n[2] - 1 + c[2]].astype(np.int8) for c in _COR)
+    cells = np.argwhere((cnt > 0) & (cnt < 8))
+    idx = np.full(n - 1, -1, np.int64)
+    idx[tuple(cells.T)] = np.arange(len(cells))
+    val = np.stack([D[tuple((cells + c).T)] for c in _COR], 1)
+    acc = np.zeros((len(cells), 3))
+    num = np.zeros(len(cells))
+    for a, b in _EDG:
+        da, db = val[:, a], val[:, b]
+        m = (da < 0) != (db < 0)
+        t = np.where(m, da / np.where(m, da - db, 1), 0)
+        acc += np.where(m[:, None], _COR[a] + t[:, None] * (_COR[b] - _COR[a]), 0)
+        num += m
+    V = (lo + (cells + acc / num[:, None]) * h).astype(F32)
+    Q = []
+    for ax in range(3):
+        u, w = (ax + 1) % 3, (ax + 2) % 3
+        sl0 = [slice(None)] * 3
+        sl1 = [slice(None)] * 3
+        sl0[ax] = slice(0, -1)
+        sl1[ax] = slice(1, None)
+        A, B = s[tuple(sl0)], s[tuple(sl1)]
+        e = np.argwhere(A != B)
+        ok = (e[:, u] > 0) & (e[:, w] > 0) & (e[:, u] < n[u] - 1) & (e[:, w] < n[w] - 1)
+        e = e[ok]
+        ins = A[tuple(e.T)]
+        du = np.zeros(3, int)
+        dw = np.zeros(3, int)
+        du[u] = 1
+        dw[w] = 1
+        q = np.stack([idx[tuple((e - du - dw).T)], idx[tuple((e - dw).T)], idx[tuple(e.T)], idx[tuple((e - du).T)]], 1)
+        q[~ins] = q[~ins][:, ::-1]
+        Q.append(q)
+    return settle(f, V, h), np.concatenate(Q)
+
+
+_JOB = None
+
+
+def _run(i):
+    return _JOB(i)
+
+
+def pmap(fn, n, workers=4):
+    """fn(i) for i in range(n) over forked workers; results in order, the same as a plain loop."""
+    global _JOB
+    import multiprocessing as mp
+    if n < 2 or workers < 2:
+        return [fn(i) for i in range(n)]
+    _JOB = fn
+    with mp.get_context('fork').Pool(min(workers, n)) as pool:
+        r = pool.map(_run, range(n), chunksize=1)
+    _JOB = None
+    return r
+
+
+def par(f, least=30000, workers=4):
+    """The same function, evaluated in four slices when the cloud is large and we are not inside a worker."""
+    import multiprocessing as mp
+
+    def g(P):
+        if len(P) < least or mp.current_process().daemon:
+            return f(P)
+        c = np.array_split(P, workers)
+        return np.concatenate(pmap(lambda i: f(c[i]), workers, workers))
+    return g
+
+
+class Part:
+    """One closed shell: distance function, box, grid step, target triangles, paint and weights."""
+
+    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None):
+        self.name, self.f, self.lo, self.hi, self.h, self.tris = name, f, lo, hi, h, tris
+        self.paint, self.weights, self.mat, self.texel, self.keep = paint, weights, mat, texel, keep
+        self.V = self.T = self.N = self.UV = None
+
+
+def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004, max_angle=66.0):
+    """Mesh every part, drop faces buried in other parts, thin and unwrap in Blender, settle again."""
+    few = len(parts) < 3
+    for p, (V, Q) in zip(parts, pmap(lambda i: surface(par(parts[i].f) if few else parts[i].f, parts[i].lo, parts[i].hi, parts[i].h), len(parts), 1 if few else 4)):
+        p.V, p.T = V, np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]])
+    if hide_depth is not None:
+        for p in parts:
+            hid = np.zeros(len(p.V), bool)
+            for o in parts:
+                if o is p or not hasattr(o, 'f'):
+                    continue
+                lo = np.asarray(o.lo) - 0.01
+                hi = np.asarray(o.hi) + 0.01
+                m = ((p.V > lo) & (p.V < hi)).all(1) & ~hid
+                if m.any():
+                    i = np.flatnonzero(m)
+                    hid[i[o.f(p.V[i]) < -hide_depth]] = True
+            if p.keep is not None:
+                hid |= ~p.keep(p.V)
+            T = p.T[~hid[p.T].all(1)] if p.keep is None else p.T[~hid[p.T].any(1)]
+            used = np.unique(T)
+            m = np.full(len(p.V), -1, np.int64)
+            m[used] = np.arange(len(used))
+            p.V, p.T = p.V[used], m[T]
+    with tempfile.TemporaryDirectory() as tmp:
+        d = {}
+        for i, p in enumerate(parts):
+            d[f'V{i}'], d[f'T{i}'] = p.V, p.T.astype(np.int32)
+        d['target'] = np.array([p.tris for p in parts])
+        d['texel'] = np.array([p.texel for p in parts], float)
+        d['opt'] = np.array([1 if uv else 0, margin, max_angle])
+        np.savez(os.path.join(tmp, 'in.npz'), **d)
+        r = subprocess.run([BLENDER, '-b', '--factory-startup', '-noaudio', '-P', os.path.join(HERE, 'clay_blender.py'), '--', tmp],
+                           capture_output=True, text=True)
+        if not os.path.exists(os.path.join(tmp, 'out.npz')):
+            raise RuntimeError(r.stdout[-3000:] + r.stderr[-3000:])
+        o = np.load(os.path.join(tmp, 'out.npz'))
+        for i, p in enumerate(parts):
+            p.V, p.T = o[f'V{i}'].astype(F32), o[f'T{i}'].astype(np.int64)
+            p.UV = o[f'UV{i}'].astype(F32) if uv else None  # per corner
+
+    def fin(i):
+        p = parts[i]
+        V = settle(p.f, p.V, p.h, 2)
+        return V, normals(p.f, V, p.h * 0.35).astype(F32)
+    for p, (V, N) in zip(parts, pmap(fin, len(parts))):
+        p.V, p.N = V, N
+    log(f'{len(parts)} parts, {sum(len(p.T) for p in parts)} triangles')
+    return parts
+
+
+def cached(tag, parts, fn):
+    """fn() builds and shades the parts; the result is kept on disk under the hash of tag, so later runs load it."""
+    import hashlib, pickle
+    d = os.path.join(HERE, '..', 'cache')
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, hashlib.sha256(tag.encode()).hexdigest()[:20] + '.pkl')
+    if os.path.exists(p):
+        for q, a in zip(parts, pickle.load(open(p, 'rb'))):
+            q.__dict__.update(a)
+        return False
+    fn()
+    pickle.dump([{k: v for k, v in q.__dict__.items() if isinstance(v, np.ndarray)} for q in parts], open(p, 'wb'))
+    return True
+
+
+def section(path, a, b):
+    """The builder's own source between two marker lines, used as a cache tag."""
+    t = open(path).read()
+    return t[t.index(a):t.index(b)]
+
+
+def union(parts):
+    fs = [(p.f, np.asarray(p.lo) - 0.02, np.asarray(p.hi) + 0.02) for p in parts]
+
+    def f(P):
+        d = np.full(len(P), 1.0, F32)
+        for g, lo, hi in fs:
+            m = ((P > lo) & (P < hi)).all(1)
+            if m.any():
+                i = np.flatnonzero(m)
+                d[i] = np.minimum(d[i], g(P[i]))
+        return d
+    return f
+
+
+def shade(parts, F, workers=4, **kw):
+    """Occlusion for every part, split over the cores."""
+    jobs = [(p, s, min(s + 3000, len(p.V))) for p in parts for s in range(0, len(p.V), 3000)]
+    r = pmap(lambda i: occlusion(F, jobs[i][0].V[jobs[i][1]:jobs[i][2]], jobs[i][0].N[jobs[i][1]:jobs[i][2]], **kw), len(jobs), workers)
+    for p in parts:
+        p.ao = np.concatenate([a for a, j in zip(r, jobs) if j[0] is p])
+
+
+def _dirs(n):
+    i = np.arange(n) + 0.5
+    ph = np.arccos(1 - i / n)  # upper hemisphere
+    th = np.pi * (1 + 5 ** 0.5) * i
+    return np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], 1)
+
+
+def occlusion(F, V, N, reach=0.12, n=20, steps=5, ground=None):
+    """Soft occlusion 0..1 at vertices by short marches over the hemisphere."""
+    up = np.where(np.abs(N[:, 1:2]) < 0.9, np.array([[0, 1, 0]], F32), np.array([[1, 0, 0]], F32))
+    X = np.cross(up, N)
+    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    Y = np.cross(N, X)
+    tot = np.zeros(len(V))
+    ws = 0
+    for d in _dirs(n):
+        w = d[2]
+        D = X * d[0] + Y * d[1] + N * d[2]
+        vis = np.ones(len(V))
+        for k in range(1, steps + 1):
+            t = reach * (k / steps) ** 1.6
+            q = (V + N * 0.002 + D * t).astype(F32)
+            dist = F(q)
+            if ground is not None:
+                dist = np.minimum(dist, q[:, 1] - ground)
+            vis = np.minimum(vis, np.clip(dist / (t * 0.35) + 0.5, 0, 1))
+        tot += w * vis
+        ws += w
+    return (tot / ws).astype(F32)
+
+
+# ---------------------------------------------------------------- texture baking
+def raster(uv, tris, size):
+    """uv: per corner (T,3,2). Returns triangle index and barycentrics per texel (-1 when empty)."""
+    tid = np.full((size, size), -1, np.int32)
+    bar = np.zeros((size, size, 3), F32)
+    P = uv * size - 0.5
+    for i in range(len(tris)):
+        a, b, c = P[i]
+        x0, y0 = np.floor(P[i].min(0) - 0.01).astype(int)
+        x1, y1 = np.ceil(P[i].max(0) + 0.01).astype(int)
+        x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, size - 1), min(y1, size - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        X, Y = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(den) < 1e-12:
+            continue
+        w0 = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Y - c[1])) / den
+        w1 = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Y - c[1])) / den
+        w2 = 1 - w0 - w1
+        m = (w0 >= -0.02) & (w1 >= -0.02) & (w2 >= -0.02)
+        if m.any():
+            yy, xx = Y[m], X[m]
+            tid[yy, xx] = i
+            bar[yy, xx] = np.stack([w0[m], w1[m], w2[m]], 1)
+    return tid, bar
+
+
+def dilate(img, mask, px=10):
+    img = img.copy()
+    mask = mask.copy()
+    for _ in range(px):
+        acc = np.zeros_like(img)
+        n = np.zeros(mask.shape, F32)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            m = np.roll(mask, (dy, dx), (0, 1))
+            acc += np.roll(img, (dy, dx), (0, 1)) * m[..., None]
+            n += m
+        new = (~mask) & (n > 0)
+        img[new] = acc[new] / n[new][:, None]
+        mask |= new
+    return img
+
+
+def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.3)):
+    """Paint every texel from its 3D point, darken by the baked occlusion towards a warm tint. sRGB 0..1."""
+    img = np.zeros((size, size, 3), F32)
+    mask = np.zeros((size, size), bool)
+
+    def one(i):
+        p = parts[i]
+        uv = p.UV.reshape(-1, 3, 2)
+        tid, bar = raster(uv, p.T, size)
+        yy, xx = np.nonzero(tid >= 0)
+        t = tid[yy, xx]
+        w = bar[yy, xx][:, :, None]
+        tri = p.T[t]
+        P = (p.V[tri] * w).sum(1)
+        N = (p.N[tri] * w).sum(1)
+        N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        c = np.clip(p.paint(P.astype(F32), N.astype(F32)), 0, 1)
+        if getattr(p, 'ao', None) is not None:
+            ao = (p.ao[tri] * w[:, :, 0]).sum(1)[:, None]
+            c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - strength * (1 - ao))
+        return yy, xx, c.astype(F32)
+    for yy, xx, c in pmap(one, len(parts)):
+        img[yy, xx] = c
+        mask[yy, xx] = True
+    out = dilate(img, mask)
+    empty = ~mask
+    out[empty & (out.sum(2) == 0)] = fill
+    return out
+
+
+# ---------------------------------------------------------------- glTF
+def srgb_to_linear(c):
+    c = np.asarray(c, float)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def linear_to_srgb(c):
+    c = np.clip(np.asarray(c, float), 0, None)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def hexc(h):
+    h = h.lstrip('#')
+    return np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)], F32)
+
+
+class Glb:
+    def __init__(self, generator='clay.py'):
+        self.j = dict(asset=dict(version='2.0', generator=generator), scene=0, scenes=[dict(nodes=[])], nodes=[], meshes=[],
+                      materials=[], accessors=[], bufferViews=[], buffers=[{}])
+        self.b = bytearray()
+
+    def view(self, raw, target=None):
+        while len(self.b) % 4:
+            self.b.append(0)
+        v = dict(buffer=0, byteOffset=len(self.b), byteLength=len(raw))
+        if target:
+            v['target'] = target
+        self.b += raw
+        self.j['bufferViews'].append(v)
+        return len(self.j['bufferViews']) - 1
+
+    def acc(self, a, typ, comp, target=None, norm=False, bounds=False):
+        a = np.ascontiguousarray(a)
+        d = dict(bufferView=self.view(a.tobytes(), target), componentType=comp, count=len(a), type=typ)
+        if norm:
+            d['normalized'] = True
+        if bounds:
+            d['min'] = [float(x) for x in a.reshape(len(a), -1).min(0)]
+            d['max'] = [float(x) for x in a.reshape(len(a), -1).max(0)]
+        self.j['accessors'].append(d)
+        return len(self.j['accessors']) - 1
+
+    def image(self, path_or_bytes, name, mime='image/png'):
+        raw = path_or_bytes if isinstance(path_or_bytes, bytes) else open(path_or_bytes, 'rb').read()
+        self.j.setdefault('images', []).append(dict(name=name, mimeType=mime, bufferView=self.view(raw)))
+        self.j.setdefault('samplers', [dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)])
+        self.j.setdefault('textures', []).append(dict(sampler=0, source=len(self.j['images']) - 1))
+        return len(self.j['textures']) - 1
+
+    def material(self, name, color=(1, 1, 1), tex=None, rough=0.9, metal=0.0, two_sided=False, extra=None, normal=None):
+        m = dict(name=name, pbrMetallicRoughness=dict(baseColorFactor=[float(x) for x in srgb_to_linear(color)] + [1.0], metallicFactor=metal, roughnessFactor=rough))
+        if tex is not None:
+            m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=tex)
+        if normal is not None:
+            m['normalTexture'] = dict(index=normal)
+        if two_sided:
+            m['doubleSided'] = True
+        if extra:
+            m.update(extra)
+        self.j['materials'].append(m)
+        return len(self.j['materials']) - 1
+
+    def prim(self, V, N, T, mat, uv=None, col=None, joints=None, weights=None, morphs=None):
+        """uv per corner is welded here; other attributes are per vertex."""
+        T = np.asarray(T)
+        if uv is not None and len(uv) == T.size:
+            key = np.concatenate([T.reshape(-1, 1).astype(np.int64), np.round(uv * 65536).astype(np.int64)], 1)
+            _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+            src = T.reshape(-1)[first]
+            inv = inv.reshape(-1)
+            V, N, uv = V[src], N[src], uv[first]
+            col = None if col is None else col[src]
+            joints = None if joints is None else joints[src]
+            weights = None if weights is None else weights[src]
+            morphs = None if morphs is None else [m[src] for m in morphs]
+            T = inv.reshape(-1, 3)
+        at = dict(POSITION=self.acc(V.astype(F32), 'VEC3', 5126, 34962, bounds=True), NORMAL=self.acc(N.astype(F32), 'VEC3', 5126, 34962))
+        if uv is not None:
+            at['TEXCOORD_0'] = self.acc(uv.astype(F32), 'VEC2', 5126, 34962)
+        if col is not None:
+            c = np.clip(srgb_to_linear(col) * 65535 + 0.5, 0, 65535).astype(np.uint16)
+            c = np.concatenate([c, np.full((len(c), 1), 65535, np.uint16)], 1)
+            at['COLOR_0'] = self.acc(c, 'VEC4', 5123, 34962, norm=True)
+        if joints is not None:
+            at['JOINTS_0'] = self.acc(joints.astype(np.uint8), 'VEC4', 5121, 34962)
+            at['WEIGHTS_0'] = self.acc(weights.astype(F32), 'VEC4', 5126, 34962)
+        idx = T.reshape(-1).astype(np.uint32 if len(V) > 65535 else np.uint16)
+        p = dict(attributes=at, indices=self.acc(idx, 'SCALAR', 5125 if idx.dtype == np.uint32 else 5123, 34963), material=mat)
+        if morphs:
+            p['targets'] = [dict(POSITION=self.acc(m.astype(F32), 'VEC3', 5126, 34962, bounds=True)) for m in morphs]
+        return p
+
+    def mesh(self, name, prims, targets=None):
+        m = dict(name=name, primitives=prims)
+        if targets:
+            m['weights'] = [0.0] * len(targets)
+            m['extras'] = dict(targetNames=list(targets))
+        self.j['meshes'].append(m)
+        return len(self.j['meshes']) - 1
+
+    def node(self, name, parent=None, **kw):
+        self.j['nodes'].append(dict(name=name, **kw))
+        i = len(self.j['nodes']) - 1
+        if parent is None:
+            self.j['scenes'][0]['nodes'].append(i)
+        else:
+            self.j['nodes'][parent].setdefault('children', []).append(i)
+        return i
+
+    def save(self, path):
+        while len(self.b) % 4:
+            self.b.append(0)
+        self.j['buffers'][0]['byteLength'] = len(self.b)
+        for k in [k for k, v in self.j.items() if v == [] and k != 'nodes']:
+            del self.j[k]
+        js = json.dumps(self.j, separators=(',', ':')).encode()
+        js += b' ' * (-len(js) % 4)
+        with open(path, 'wb') as f:
+            f.write(struct.pack('<4sII', b'glTF', 2, 12 + 8 + len(js) + 8 + len(self.b)))
+            f.write(struct.pack('<I4s', len(js), b'JSON') + js)
+            f.write(struct.pack('<I4s', len(self.b), b'BIN\0') + bytes(self.b))
+
+
+def read_glb(path):
+    b = open(path, 'rb').read()
+    n = struct.unpack('<I', b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    o = 20 + n
+    m = struct.unpack('<I', b[o:o + 4])[0]
+    return j, b[o + 8:o + 8 + m]
+
+
+def png_bytes(img, quality=None):
+    """img: sRGB 0..1 array. PNG, or JPEG when quality is given."""
+    import io
+    from PIL import Image
+    f = io.BytesIO()
+    a = Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
+    a.save(f, 'JPEG', quality=quality, subsampling=0) if quality else a.save(f, 'PNG', optimize=True)
+    return f.getvalue()
