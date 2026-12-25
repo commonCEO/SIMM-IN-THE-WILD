@@ -320,8 +320,16 @@ func step(dt: float) -> void:
 	else: world.people.simm.play("idle")
 	_friends(dt)
 	_nups(dt)
+	world.hold_tool(_in_hand())
 	world.step(dt)
 	_say(dt)
+
+
+func _in_hand() -> String:
+	# The chosen tool, but free hands for building, for a talk and for petting. A lit torch stays.
+	var id: String = c.tool_id()
+	if id != "torch" and (mode == "build" or not talk.is_empty() or world.nups.joy > 0.0): return ""
+	return id
 
 
 func _walk(dt: float) -> void:
@@ -573,7 +581,6 @@ func _turn_tool(d: int) -> void:
 
 
 func _show_tool() -> void:
-	world.hold_tool(c.tool_id())
 	hud.v.tool_show = 1.8
 	sounds.play("tick")
 
@@ -600,7 +607,7 @@ func _open_bag(filter: String) -> void:
 func _marks() -> void:
 	var goal := ""
 	for k in c.wanted(): goal = k
-	var list := [{"id": "leina", "at": Vector2(-1.007, -3.248), "pic": "face_leina"}, {"id": "bronkings", "at": Vector2(2.892, -0.967), "pic": "face_bronkings"}, {"id": "bench", "at": Vector2(1.14, -2.24), "pic": "table"}, {"id": "tent", "at": Vector2(-1.74, -1.65), "pic": "bed"}]
+	var list := [{"id": "leina", "at": Vector2(-1.007, -3.248), "pic": "face_leina"}, {"id": "bronkings", "at": Vector2(2.892, -0.967), "pic": "face_bronkings"}, {"id": "bench", "at": Vector2(1.14, -2.24), "pic": "bench"}, {"id": "tent", "at": Vector2(-1.74, -1.65), "pic": "tent"}]
 	for p in c.s.placed:
 		if p.id in ["fire", "garden", "chest", "furnace"]: list.append({"id": p.id, "at": p.at, "pic": p.id})
 	if world.nups.visible: list.append({"id": "nups", "at": world.nups.at, "pic": "face_nups"})
@@ -627,7 +634,6 @@ func _did(what: String, arg: String) -> void:
 				if c.s.tools.has(arg):
 					for i in c.data.tools.size():
 						if c.data.tools[i].id == arg: c.s.tool = i
-					world.hold_tool(c.tool_id())
 		"level": _level_up()
 		"option":
 			sounds.on = c.options.sound
@@ -669,7 +675,9 @@ func _again() -> void:
 	pos = Vector2(-0.001, -0.032)
 	world.people.simm.want = deg_to_rad(42.0)
 	world.nups.visible = false
-	world.hold_tool("hand")
+	world.nups.joy = 0.0
+	world.nups.wave = 0.0
+	for list in [hud.v.rows, hud.v.sparks, hud.v.flying]: list.clear()
 	hits.clear()
 	banners.clear()
 	cards.clear()
@@ -709,7 +717,6 @@ func _level_up() -> void:
 func _begin_build(id: String, lifted: bool, turn := 0) -> void:
 	mode = "build"
 	building = {"id": id, "turn": turn, "at": pos, "ok": false, "lifted": lifted}
-	if c.tool_id() != "torch": world.hold_tool("")      # both hands for the work; a torch stays lit
 	_free_keys()
 	_ghost()
 
@@ -757,7 +764,6 @@ func _leave_build() -> void:
 		world.add_piece(p.key, p.id, p.at, p.turn)
 	building = {}
 	world.hide_ghost()
-	world.hold_tool(c.tool_id())
 	mode = "play"
 	sounds.play("close")
 
@@ -892,7 +898,7 @@ func _close_talk() -> void:
 	if talk.is_empty(): return
 	var t := talk
 	talk = {}
-	if t.get("friend", false): _card({"pic": "face_" + t.id, "title": c.say("c_" + t.id), "sub": "", "tiles": []})
+	if t.get("friend", false): _card({"pic": "face_" + t.id, "title": c.say("c_" + t.id), "sub": c.say("c_friend2"), "tiles": []})
 
 
 func _spark(id: String, kind: String) -> void:
@@ -924,9 +930,10 @@ func _falling() -> void:
 			d = q.distance_to(Vector2(0.4, -1.2))
 			best = q
 	star = {"at": best}
-	_banner({"pic": "star", "title": c.say("nups_falls"), "sub": ""})
+	_banner({"id": "fall", "pic": "star", "title": c.say("nups_falls"), "sub": ""})
 	sounds.play("star")
 	world.fall(best, func() -> void:
+		if star.get("at") != best: return                  # a new adventure has begun meanwhile
 		star = {}
 		world.nups.at = best
 		world.nups.visible = true
@@ -941,6 +948,7 @@ func _hello() -> void:
 		var first: bool = not c.s.seen.has("star")
 		var r: Dictionary = c.greet_nups()
 		if not r.ok: return _no("b_full", "bag")
+		banners = banners.filter(func(b): return b.get("id", "") != "fall")      # it is here already
 		world.nups.wave = 1.5
 		sounds.play("nups")
 		_loot(r, world.over("nups"), first)
@@ -1012,7 +1020,8 @@ func _say(dt: float) -> void:
 	_say_goal(dt)
 	_say_banner(dt)
 	_say_prompt()
-	_say_light()
+	_say_rings()
+	_hour()
 
 
 func _say_goal(dt: float) -> void:
@@ -1109,7 +1118,7 @@ func _say_talk() -> void:
 
 const GIVES := {"wood": ["branch", "tree"], "stone": ["pebble", "boulder"], "herbs": ["herb"], "berries": ["bush"]}
 
-func _say_light() -> void:
+func _say_rings() -> void:
 	# rings under what the goal needs, and one arrow over the nearest of them
 	hud.v.arrow = null
 	if mode != "play" or win.is_open() or fade.p > 0.0:
@@ -1128,7 +1137,10 @@ func _say_light() -> void:
 	wanted = {}
 	for e in list: wanted[e.key] = true
 	if list.size() and list[0].key != target and talk.is_empty() and walked >= 0.6: hud.v.arrow = world.over(list[0].key)
-	# the sky of this hour
+
+
+func _hour() -> void:
+	# the light of this hour, also while something is being built
 	var warm := 0.0
 	var dark := 0.0
 	var t: float = c.s.time

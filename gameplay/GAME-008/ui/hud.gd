@@ -15,12 +15,28 @@ var scale_ui := 1.0
 var t := 0.0
 var _dt := 0.0
 var _seat := {}                          # where the last sign hung: {id, n, pos}
+var corner: Control                      # level, hearts and goal: a node of their own, so that they can turn clear together
+var is_corner := false
+const CORNER := ["level", "hearts", "goal"]
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if is_corner: return
+	corner = (get_script() as GDScript).new()
+	corner.is_corner = true
+	corner.v = v
+	corner.rects = rects
+	corner.show_behind_parent = true
+	add_child(corner)
+
+
+func _under_corner() -> bool:
+	# Simm's face is behind the corner
+	var f: Rect2 = v.heads.get("simm", Rect2())
+	return f.has_area() and CORNER.any(func(id): return (rects.get(id, Rect2()) as Rect2).intersects(f))
 
 
 func u() -> float:
@@ -30,6 +46,9 @@ func u() -> float:
 func _process(d: float) -> void:
 	t += d
 	_dt = d
+	if corner:
+		corner.scale_ui = scale_ui
+		corner.modulate.a = move_toward(corner.modulate.a, 0.22 if _under_corner() else 1.0, d * 5.0)
 	queue_redraw()
 
 
@@ -39,18 +58,22 @@ func panel(r: Rect2, radius: float, line: Color, w: float, fill := Kit.INK, glow
 
 
 func _draw() -> void:
-	rects.clear()
+	for id in rects.keys():
+		if (id in CORNER) == is_corner: rects.erase(id)
 	var k := u()
+	if is_corner:
+		if v.hide: return
+		_level(k)
+		_hearts(k)
+		if v.goal != null and v.bubble == null: _goal(k)
+		return
 	if v.hide:
 		_sleep(k)
 		return
 	if v.frame:
 		draw_style_box(Kit.box(Color(0, 0, 0, 0), Color("d8c687e6"), 3.0 * k, 17 * k), Rect2(Vector2.ONE * k, size - Vector2.ONE * 2 * k))
-	_level(k)
-	_hearts(k)
 	_sky(k)
 	_hotbar(k)
-	if v.goal != null and v.bubble == null: _goal(k)
 	if v.banner != null: _banner(k)
 	if v.arrow != null and v.bubble == null: _arrow(k)
 	if v.bubble != null: _bubble(k)
@@ -226,7 +249,11 @@ func _hang(kind: String, id: String, s: Vector2, at: Vector2, k: float) -> Rect2
 	var top := minf(at.y, head.position.y)
 	var list := [Vector2(c.x - s.x / 2, top - s.y - 16 * k), Vector2(head.end.x + 30 * k, c.y - s.y * 0.36), Vector2(head.position.x - 30 * k - s.x, c.y - s.y * 0.36)]
 	var simm: Rect2 = v.heads.get("simm", Rect2())
-	if id != "simm" and simm.size.x > 0.0: list.append(Vector2(c.x - s.x / 2, minf(top, simm.position.y) - s.y - 16 * k))
+	if id != "simm" and simm.size.x > 0.0:
+		# two people close together: over both of them, or beside both of them
+		list.append(Vector2(c.x - s.x / 2, minf(top, simm.position.y) - s.y - 16 * k))
+		list.append(Vector2(maxf(head.end.x, simm.end.x) + 24 * k, c.y - s.y * 0.36))
+		list.append(Vector2(minf(head.position.x, simm.position.x) - 24 * k - s.x, c.y - s.y * 0.36))
 	var best := Rect2()
 	var cost := INF
 	var n := 0

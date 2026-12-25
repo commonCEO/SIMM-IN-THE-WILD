@@ -11,7 +11,7 @@ const CARD := Color("22332680")
 const CARD_BG := Color("1b2a20")          # the colour a card really has on the window, for the contrast test
 const TABS := [["bag", "bag"], ["goals", "table"], ["skills", "star"], ["map", "leaf"]]
 const FILTERS := [["now", "hand"], ["tools", "pickaxe"], ["food", "stew"], ["home", "bed"], ["light", "torch"], ["all", "chest"]]
-const PLACE_PIC := {"bench": "table", "fire": "fire", "furnace": "furnace", "water": "water"}
+const PLACE_PIC := {"bench": "bench", "fire": "fire", "furnace": "furnace", "water": "water"}
 const SKILL_PIC := {"combat": "bow", "quickdraw": "bow_arrow", "guardian": "heart", "craft": "table", "mason": "slab", "smelter": "furnace", "gather": "leaf", "logger": "axe", "angler": "rod", "leap": "stairs", "star": "star", "frost": "frostShard", "helper": "berries"}
 const QUEST_PIC := ["wood", "pickaxe", "torch", "crystal", "star", "door", "bed", "beacon"]
 
@@ -274,6 +274,10 @@ func _item_card(id: String) -> void:
 
 
 # ---------------------------------------------------------------- goals: pictures, a path, two people
+static func quests_done(c) -> Array:
+	return [c.s.seen.has("wood"), c.s.tools.has("pickaxe"), c.s.tools.has("torch"), false, false, false, false, false]
+
+
 func _goals() -> void:
 	var g: Dictionary = c.goal()
 	box(Rect2(140, 240, 1768, 390), CARD, Kit.CREAM, 3, 30)
@@ -310,7 +314,7 @@ func _goals() -> void:
 			pic(lack, Vector2(212, 580), 60)
 			text(c.say("s_" + lack), Vector2(254, 580), 36, Kit.TEXT, 0, 1500)
 	# the long way of the whole game as a row of pictures; what is behind you has a tick
-	var done: Array = [c.s.seen.has("wood"), c.s.tools.has("pickaxe"), c.s.tools.has("torch"), false, false, false, false, false]
+	var done := quests_done(c)
 	var now := done.find(false)
 	o.append({"k": "path", "from": Vector2(250, 734), "to": Vector2(1798, 734), "p": float(now) / 7.0})
 	for i in 8:
@@ -333,7 +337,8 @@ func _goals() -> void:
 			var q := Rect2(x, r.position.y + 92, 206, 112)
 			box(q, Kit.SLOT, Kit.LINE_DIM, 2, 22)
 			pic(m, q.position + Vector2(58, 56), 90)
-			text("%d/%d" % [mini(c.have(m), int(p.request[m])), int(p.request[m])], q.position + Vector2(110, 56), 38, Kit.TEXT, 0, 90, 700)
+			if c.s.helped.get(p.id, false): text("\u00d7%d" % int(p.request[m]), q.position + Vector2(110, 56), 38, Kit.TEXT, 0, 90, 700)
+			else: text("%d/%d" % [mini(c.have(m), int(p.request[m])), int(p.request[m])], q.position + Vector2(110, 56), 38, Kit.TEXT, 0, 90, 700)
 			x += 222
 		if c.s.helped.get(p.id, false): mark("tick", Vector2(x + 40, r.position.y + 148), 70)
 		else:
@@ -393,7 +398,7 @@ func _node(k: Dictionary, at: Vector2, r: float) -> void:
 # ---------------------------------------------------------------- map
 func _map() -> void:
 	o.append({"k": "map", "r": Rect2(140, 240, 1240, 880)})
-	var list := [["you", "face_simm", ""], ["leina", "face_leina", ""], ["bronkings", "face_bronkings", ""], ["bench", "table", ""], ["tent", "bed", ""]]
+	var list := [["you", "face_simm", ""], ["leina", "face_leina", ""], ["bronkings", "face_bronkings", ""], ["bench", "bench", ""], ["tent", "tent", ""]]
 	for i in list.size():
 		var y := 300.0 + i * 160
 		o.append({"k": "disc", "at": Vector2(1500, y + 10), "s": 58.0})

@@ -40,6 +40,8 @@ func show_page(page: String, focus := "", back_again := false) -> void:
 
 func open_bag(goal: String) -> void:
 	# The bag opens on the goal's recipe when it is known; a player does not have to search for it.
+	# The goals page starts on the step that is next, also when another step was looked at the day before.
+	memory.erase("goals")
 	ui.filter = "now"
 	show_page("bag", "recipe:" + goal if c.by_id.has(goal) else "")
 
@@ -67,6 +69,7 @@ func rebuild() -> void:
 			for i in ids:
 				if i.begins_with("item:"): pick = i
 		if ui.page == "settings": pick = "lang:" + c.lang
+		if ui.page == "goals": pick = "quest:%d" % Pages.quests_done(c).find(false)
 		if pick == "":
 			for i in ids:
 				if want == "" or i.begins_with(want):

@@ -18,11 +18,16 @@ const TESTS := [
 	"test_build_lift_and_take_apart",
 	"test_windows_stop_the_clearing",
 	"test_night",
+	"test_light_goes_on_while_building",
+	"test_free_hands",
 	"test_signs_leave_faces_free",
 	"test_trees_open_for_simm",
+	"test_the_corner_turns_clear",
 	"test_nups_is_never_in_the_way",
 	"test_goal_panel_tells_the_truth",
+	"test_goals_page_starts_at_the_next_step",
 	"test_new_adventure",
+	"test_new_adventure_while_the_star_falls",
 	"test_english",
 ]
 
@@ -386,9 +391,55 @@ func test_night() -> bool:
 	return true
 
 
+func test_light_goes_on_while_building() -> bool:
+	m.c.add("wood", 5)
+	m.c.add("stone", 4)
+	m.c.s.time = m.c.data.night_from + 20.0
+	run(0.2)
+	m._begin_build("fire", false)
+	run(0.2)
+	same([m.mode, m.world.night > 0.9], ["build", true], "building at night, by night light")
+	m.c.s.time = 10.0
+	run(0.2)
+	same([m.mode, m.world.night], ["build", 0.0], "building by day, by daylight")
+	return true
+
+
+func test_free_hands() -> bool:
+	m.c.s.tool = 1
+	run(0.1)
+	var axe: Node = m.world._tool
+	same([m.world.held, axe != null], ["axe", true], "the chosen tool is in the hand")
+	run(0.5)
+	same(m.world._tool, axe, "and stays the same thing while nothing changes")
+	beside("leina")
+	m._talk("leina")
+	run(0.1)
+	same([m.talk.is_empty(), m.world._tool], [false, null], "no axe in the hand during a talk")
+	m._close_talk()
+	run(0.1)
+	same(m.world.held, "axe", "the axe is back")
+	m.c.add("wood", 5)
+	m.c.add("stone", 4)
+	m._begin_build("fire", false)
+	run(0.1)
+	same(m.world._tool, null, "both hands for building")
+	tap(JOY_BUTTON_B)
+	same([m.mode, m.world.held], ["play", "axe"], "and the axe again")
+	m.c.s.nups = {"come": true, "friend": true, "pets": 0, "day": 1}
+	m.world.nups.visible = true
+	m.world.nups.at = m.pos + Vector2(0.5, 0)
+	m.world.nups.joy = 1.0
+	run(0.1)
+	same(m.world._tool, null, "no axe over the head of Nups")
+	return true
+
+
 func test_signs_leave_faces_free() -> bool:
 	var worst := 0.0
 	var where := ""
+	var worst_simm := 0.0
+	var where_simm := ""
 	var n := 0
 	for s in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
 		root.size = s
@@ -415,11 +466,16 @@ func test_signs_leave_faces_free() -> bool:
 					if part > worst:
 						worst = part
 						where = "%s at %s, talk %s, Simm %d" % [id, s, talk, i]
+					part = m.hud._covers(r, m.hud.v.heads.simm)
+					if part > worst_simm:
+						worst_simm = part
+						where_simm = "%s at %s, talk %s, Simm %d" % [id, s, talk, i]
 	m._close_talk()
 	root.size = Vector2i(1920, 1080)
 	await draw()
 	check(n > 40, "signs looked at (%d)" % n)
 	check(worst < 0.12, "a sign covers at most %.0f percent of the face it belongs to (%s)" % [worst * 100.0, where])
+	print("  a sign covers at most %.0f percent of the face it belongs to and %.0f percent of Simm's (%s)" % [worst * 100.0, worst_simm * 100.0, where_simm])
 	return true
 
 
@@ -432,6 +488,23 @@ func test_trees_open_for_simm() -> bool:
 	m.pos = Vector2(0.3, -0.5)
 	run(1.0)
 	same(oak.a, 1.0, "and closes again")
+	return true
+
+
+func test_the_corner_turns_clear() -> bool:
+	# level, hearts and goal stand over the wood at the upper left: nobody may be lost behind them
+	m.pos = Vector2(-3.0, -3.1)
+	run(0.1)
+	for i in 90:
+		await process_frame
+		if m.hud.corner.modulate.a < 0.3: break
+	check(m.hud.corner.modulate.a < 0.3, "the corner is clear when Simm is behind it (%.2f)" % m.hud.corner.modulate.a)
+	m.pos = Vector2(0.3, 0.0)
+	run(0.1)
+	for i in 90:
+		await process_frame
+		if m.hud.corner.modulate.a >= 1.0: break
+	same(m.hud.corner.modulate.a, 1.0, "and comes back")
 	return true
 
 
@@ -492,6 +565,20 @@ func test_goal_panel_tells_the_truth() -> bool:
 	return true
 
 
+func test_goals_page_starts_at_the_next_step() -> bool:
+	var steps := []
+	for seen in [[], ["wood"], ["pickaxe"], ["torch"]]:
+		for id in seen:
+			if id == "wood": m.c.s.seen[id] = true
+			else: m.c.s.tools.append(id)
+		m._open_bag("")
+		m.win.use("tab:goals")
+		steps.append(m.win.ui.focus)
+		m.win.close()
+	same(steps, ["quest:0", "quest:1", "quest:2", "quest:3"], "wood, pickaxe, torch and then the crystal")
+	return true
+
+
 func test_new_adventure() -> bool:
 	for id in ["log_b_38", "oak_7"]:
 		m.c.take(id, m.world.yard.things[id].kind)
@@ -509,6 +596,15 @@ func test_new_adventure() -> bool:
 	same([m.c.s.bag.size(), m.c.s.placed.size(), m.c.s.day, m.world.yard.things.size()], [0, 0, 1, things - 1], "bag, buildings and day start over")
 	same([m.world.nodes["log_b_38"].visible, m.world.nodes["oak_7"].visible, m.world.other["oak_7"].visible], [true, true, false], "branch and tree stand again, no stump")
 	same(m.c.goal_id(), "pickaxe", "the first goal is back")
+	return true
+
+
+func test_new_adventure_while_the_star_falls() -> bool:
+	m._falling()
+	run(0.4)
+	m._again()
+	run(3.0)
+	same([m.world.nups.visible, m.c.s.nups.come], [false, false], "Nups does not land in the new adventure")
 	return true
 
 

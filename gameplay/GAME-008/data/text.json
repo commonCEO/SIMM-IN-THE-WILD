@@ -500,7 +500,7 @@
 "en": "You"
 },
 "bench": {
-"et": "Laud",
+"et": "Meistrilaud",
 "en": "Bench"
 },
 "tent": {
@@ -634,5 +634,9 @@
 "g_talk_miner": {
 "et": "R\u00e4\u00e4gi Bronkingsiga",
 "en": "Talk to Bronkings"
+},
+"c_friend2": {
+"et": "Tal on iga p\u00e4ev uus soov.",
+"en": "There is a new wish every day."
 }
 }

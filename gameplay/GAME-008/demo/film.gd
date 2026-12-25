@@ -1,6 +1,7 @@
 extends Node
 # Pictures of the game while the scripted player plays it. The time between two pictures is played without drawing.
-# User args: --at=seconds:file.png,seconds:file.png  --keys (keyboard pictures)  --lang=en  --film=folder --from= --to= --fps=
+# User args: --view=night,garden --out=folder     moments set up by hand, see views() below; no player
+#            --at=seconds:file.png,seconds:file.png  --keys (keyboard pictures)  --lang=en  --film=folder --from= --to= --fps=
 #            --do=seconds:button,seconds:button     extra presses at a given time, e.g. 30:view
 #            --bag=wood:9,stone:4  --time=290       what is in the bag and how late it is at the start
 var m
@@ -13,6 +14,8 @@ var film := ""
 var span := [0.0, 0.0, 12.0]
 var n := 0
 var idle := false
+var list := []                           # views still to draw
+var out := "."
 
 
 func _ready() -> void:
@@ -37,13 +40,145 @@ func _ready() -> void:
 			"from": span[0] = float(kv[1])
 			"to": span[1] = float(kv[1])
 			"fps": span[2] = float(kv[1])
-	if kv_is("lang"): m.win.rebuild()
+			"view": list = Array(kv[1].split(","))
+			"out": out = kv[1]
+	m.win.rebuild()
 
 
-func kv_is(id: String) -> bool:
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--" + id + "="): return true
-	return false
+# ---------------------------------------------------------------- moments set up by hand
+func stand(id: String, at: Vector2, turn := 0, crop := "", p := 0.0) -> String:
+	if not m.world.yard.fits(id, at, turn, m._there): print("the game would not let %s stand at %s" % [id, at])
+	m._n += 1
+	var d := {"id": id, "at": at, "turn": turn, "day": m.c.s.day, "paid": m.c.cost(id), "key": "built_%d" % m._n}
+	if crop != "":
+		d["crop"] = crop
+		d["planted"] = m.c.s.age - p * float(m.c.data.crops[crop].seconds)
+	m.c.s.placed.append(d)
+	m.world.add_piece(d.key, id, at, turn)
+	return d.key
+
+
+func simm(at: Vector2, to: Vector2) -> void:
+	m.pos = at
+	m.world.people.simm.face(to - at)
+
+
+func friend_nups(at: Vector2) -> void:
+	m.c.s.nups = {"come": true, "friend": true, "pets": 1, "day": 1}
+	m.world.nups.at = at
+	m.world.nups.visible = true
+
+
+func tools(list_: Array, now: String) -> void:
+	for id in list_:
+		if not m.c.s.tools.has(id): m.c.s.tools.append(id)
+	for i in m.c.data.tools.size():
+		if m.c.data.tools[i].id == now: m.c.s.tool = i
+
+
+func later() -> void:
+	# some days in: the first goals are reached
+	for g in ["pickaxe", "fire", "rest", "torch", "garden", "leina", "slept", "plant"]: m.c.s.done[g] = true
+	tools(["pickaxe", "torch"], "axe")
+	for k in ["wood", "stone", "herbs", "fiber", "berries", "carrot"]: m.c.s.seen[k] = true
+	m.c.s.helped["ranger"] = true
+	m.c.s.level = 4
+	m.c.s.xp = 60
+	m.c.s.day = 4
+	m.last_day = 4
+	for id in ["ranger", "miner"]: m.c.friend(id).met = 1
+
+
+func views(id: String) -> void:
+	if m.win.is_open(): m.win.close()
+	m.cards.clear()
+	m.fade = {"p": 0.0, "to": 0.0, "then": Callable()}
+	if m.mode == "build": m._leave_build()
+	m._close_talk()
+	m._again()
+	m.walked = 1.0
+	m.pad = not keyboard
+	match id:
+		"dusk":
+			stand("fire", Vector2(0.25, -0.75))
+			friend_nups(Vector2(0.75, -0.25))
+			simm(Vector2(-0.25, -0.25), Vector2(0.25, -0.75))
+			m.c.s.time = 291.0
+			m.last_sky = "day"
+		"night":
+			later()
+			stand("fire", Vector2(-0.75, -0.5))
+			tools([], "torch")
+			friend_nups(Vector2(0.9, 0.55))
+			simm(Vector2(0.75, 0.1), Vector2(1.4, 0.8))
+			m.c.s.time = 322.0
+			m.last_sky = "night"
+		"blocked":
+			m.c.add("wood", 5)
+			m.c.add("stone", 4)
+			simm(Vector2(0.3, -1.6), Vector2(1.1, -2.1))
+			m._begin_build("fire", false)
+		"lifted":
+			stand("fire", Vector2(0.25, -0.25))
+			simm(Vector2(0.95, -0.25), Vector2(0.25, -0.25))
+			m._lift(m.c.s.placed[0].key)
+		"pet":
+			later()
+			friend_nups(Vector2(0.55, -0.35))
+			simm(Vector2(0.0, -0.35), Vector2(0.55, -0.35))
+			m.step(0.02)
+			m._hello()
+		"wish":
+			later()
+			simm(Vector2(2.35, -0.05), Vector2(2.89, -0.97))
+			m._talk("bronkings")
+			m._talk_on()
+		"garden":
+			later()
+			stand("garden", Vector2(-0.75, -0.75), 0, "carrot", 1.0)
+			stand("garden", Vector2(0.75, -0.75), 0, "berries", 1.0)
+			stand("garden", Vector2(-0.75, 0.0), 0, "herbs", 0.7)
+			stand("garden", Vector2(0.75, 0.0), 0, "magicFlower", 1.0)
+			stand("garden", Vector2(-0.25, 0.75), 0, "potato", 0.15)
+			stand("garden", Vector2(0.75, 0.75), 0, "berries", 0.5)
+			friend_nups(Vector2(1.5, 0.3))
+			simm(Vector2(0.0, -0.45), Vector2(-0.75, -0.75))
+		"camp":
+			later()
+			stand("fire", Vector2(0.0, -1.0))
+			stand("chest", Vector2(-0.75, -0.5), 1)
+			stand("table", Vector2(1.0, -1.0))
+			stand("yardLamp", Vector2(-1.5, -0.25))
+			stand("garden", Vector2(-0.25, 0.5), 0, "berries", 0.6)
+			stand("garden", Vector2(0.75, 0.5), 0, "carrot", 1.0)
+			friend_nups(Vector2(1.95, 0.75))
+			simm(Vector2(1.45, 0.45), Vector2(0.75, 0.5))
+		"goals", "map", "skills":
+			later()
+			stand("fire", Vector2(0.25, -0.75))
+			stand("garden", Vector2(-0.5, 0.25), 0, "carrot", 0.5)
+			friend_nups(Vector2(0.75, -0.25))
+			m.c.s.points = 2
+			m.c.s.friends.ranger.petals = 2
+			m._talk("leina")
+			m._close_talk()
+			m.c.add("berries", 2)
+			m.step(0.02)
+			m._open_bag("")
+			m.win.use("tab:" + id)
+		"bag":
+			later()
+			for q in [["wood", 14], ["stone", 9], ["herbs", 6], ["fiber", 4], ["berries", 12], ["carrot", 3], ["star", 6]]: m.c.add(q[0], q[1])
+			simm(Vector2(0.55, -1.75), Vector2(1.1, -2.1))
+			m.step(0.02)
+			m._open_bag("")
+		"oak": simm(Vector2(-3.0, -3.1), Vector2(-2.0, -2.0))
+		"front": simm(Vector2(0.2, 1.55), Vector2(0.2, 3.0))
+		"title": m._title(true)
+		"pause", "help", "settings": m.win.show_page(id)
+	for i in 40: m.step(1.0 / 60)
+
+
 
 
 func play(until: float) -> void:
@@ -66,6 +201,14 @@ func _process(_d: float) -> void:
 		if frames > 3: get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [film, n])
 		n += 1
 		if span[0] + n / span[2] > span[1]: get_tree().quit()
+		return
+	if list.size():
+		if frames == 1: views(list[0])
+		if frames < 4: return
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, list[0]])
+		list.remove_at(0)
+		frames = 0
 		return
 	if shots.is_empty(): return get_tree().quit()
 	if frames == 1: play(shots[0][0])

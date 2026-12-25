@@ -20,6 +20,7 @@ var moving := false
 var joy := 0.0                           # seconds of being petted that are left
 var wave := 0.0                          # seconds of waving that are left
 var _blink := 1.5
+var _shine := []                         # the antennae, which glow in the dark
 var _rng := RandomNumberGenerator.new()
 
 
@@ -33,7 +34,20 @@ func _init() -> void:
 	for s in ["l", "r"]:
 		arms[s] = m.find_child("arm_" + s, true, false)
 		ears[s] = m.find_child("antenna_" + s, true, false)
+		for q in [ears[s]] + ears[s].find_children("*", "MeshInstance3D", true, false):
+			if not q is MeshInstance3D: continue
+			var mat := (q.mesh.surface_get_material(0) as BaseMaterial3D).duplicate() as BaseMaterial3D
+			mat.emission_enabled = true
+			mat.emission = Color.BLACK
+			mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			mat.emission_texture = mat.albedo_texture
+			q.set_surface_override_material(0, mat)
+			_shine.append(mat)
 	lids = m.find_child("lids", true, false)
+
+
+func glow(dark: float) -> void:
+	for m in _shine: m.emission = Color(2.4, 2.4, 1.5) * dark
 
 
 func face(way: Vector2) -> void:

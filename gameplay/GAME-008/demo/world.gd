@@ -6,8 +6,8 @@ const Actor := preload("res://demo/actor.gd")
 const Nups := preload("res://demo/nups.gd")
 
 const ASPECT := 2048.0 / 1270.0
-const SIZE_OF := {"fire": 1.0, "garden": 1.0}
 const GLOW := {"fire": [0.42, 3.4, "ffa552"], "torch": [0.0, 1.5, "ffb060"], "yardLamp": [0.98, 2.2, "ffd890"], "deskLamp": [0.3, 1.4, "ffd890"], "wallLamp": [0.4, 1.4, "ffd890"], "crystalLamp": [0.4, 1.8, "b9a0ff"], "frostLamp": [0.4, 1.8, "a0e0ff"], "goldLamp": [0.4, 2.0, "ffe08a"], "beacon": [1.2, 3.2, "ffe9a0"], "furnace": [0.3, 1.2, "ff9040"]}
+const LAMP := 4                          # the layer of things that shine: they take no part in the shadows of their own light
 const PLANTS := [Vector2(-0.25, -0.14), Vector2(0.0, -0.14), Vector2(0.25, -0.14), Vector2(-0.25, 0.14), Vector2(0.0, 0.14), Vector2(0.25, 0.14)]
 
 var yard
@@ -33,6 +33,7 @@ var _rings := []
 var _spot: MeshInstance3D
 var _flies := []
 var _tool: Node3D
+var held := ""                           # which tool that is
 var _torch: OmniLight3D
 var _veils := []                         # trees that can stand between the camera and Simm: {key, at, s, mats, a}
 
@@ -42,6 +43,8 @@ func _ready() -> void:
 	yard = Yard.new(JSON.parse_string(FileAccess.get_file_as_string("res://layout.json")))
 	super()
 	set_process(false)
+	nups = Nups.new()
+	nups.visible = false
 	for c in get_children():
 		if c is Camera3D: cam = c
 		if c is WorldEnvironment: env = c.environment
@@ -51,8 +54,6 @@ func _ready() -> void:
 			else: soft = c
 	get_viewport().size_changed.connect(_frame)
 	_frame()
-	nups = Nups.new()
-	nups.visible = false
 	add_child(nups)
 	_torch = _light("torch", Vector3.ZERO)
 	_torch.visible = false
@@ -123,7 +124,7 @@ func _see(dt: float) -> void:
 	# a tree that covers a good part of him turns half open
 	var p := Vector2(people.simm.position.x, people.simm.position.z)
 	for v in _veils:
-		var to := 0.42 if v.n.visible and hidden(v, p) >= (0.25 if v.a < 1.0 else 0.37) else 1.0
+		var to := 0.36 if v.n.visible and hidden(v, p) >= (0.25 if v.a < 1.0 else 0.37) else 1.0
 		if v.a == to: continue
 		v.a = move_toward(v.a, to, dt * 2.6)
 		for m in v.mats: m.distance_fade_max_distance = 0.01 if v.a >= 1.0 else v.n.position.distance_to(cam.position) / v.a
@@ -304,6 +305,7 @@ func add_piece(key: String, id: String, at: Vector2, turn: int) -> void:
 	o.transform = home[key]
 	if GLOW.has(id):
 		var l := _light(id, Vector3(0, GLOW[id][0], 0.05))
+		for q in o.find_children("*", "MeshInstance3D", true, false): q.layers = LAMP
 		o.add_child(l)
 		lights.append([l, GLOW[id][1], id, key])
 	yard.add_piece(key, id, at, turn)
@@ -384,6 +386,7 @@ func _light(id: String, at: Vector3) -> OmniLight3D:
 	l.omni_attenuation = 1.3
 	l.light_specular = 0.1
 	l.shadow_enabled = id == "fire"
+	l.shadow_caster_mask = ~LAMP         # its own stones and flame would draw thin lines across the ground
 	l.shadow_blur = 2.0
 	l.position = at
 	add_child(l)
@@ -422,15 +425,15 @@ func rings(list: Array) -> void:
 
 func hold_tool(id: String) -> void:
 	# The chosen tool in Simm's right hand. The grip is where the hand is in the rest pose, the head points forward.
+	if id == "hand": id = ""
+	if id == held: return
+	held = id
 	var a: Actor = people.simm
-	if _tool:
-		if str(_tool.name) == id: return
-		a.drop(_tool)
-		_tool = null
+	if _tool: a.drop(_tool)
+	_tool = null
 	_torch.visible = id == "torch"
-	if id in ["", "hand"]: return
+	if id == "": return
 	_tool = (load("res://items/%s.glb" % {"bow": "bow_arrow"}.get(id, id)) as PackedScene).instantiate()
-	_tool.name = id
 	var b := Basis(Vector3.UP, deg_to_rad(-90.0)) * Basis(Vector3.FORWARD, deg_to_rad(0.0))
 	var up := {"torch": 28.0, "rod": 40.0, "bow": 80.0}.get(id, 62.0) as float
 	a.hold("hand_r", _tool, Transform3D((Basis(Vector3.RIGHT, deg_to_rad(up)) * b).scaled(Vector3.ONE * 1.12), Vector3(0.244, 0.405, 0.062)))
@@ -446,7 +449,8 @@ func set_hour(dusk: float, dark: float) -> void:
 	soft.light_color = Color("fff0d8").lerp(Color("7f9cff"), dark)
 	soft.light_energy = lerpf(0.22, 0.20, dark)
 	near_light.light_color = Color("ffd8b0").lerp(Color("a9bcff"), dark)
-	near_light.light_energy = lerpf(1.0, 0.50, dark)
+	near_light.light_energy = lerpf(1.0, 0.72, dark)
+	nups.glow(dark)
 	env.ambient_light_energy = lerpf(0.34, 0.42, dark)
 	env.ambient_light_color = Color("5a78c8")
 	env.ambient_light_sky_contribution = 1.0 - 0.75 * dark
@@ -458,6 +462,9 @@ func step(dt: float) -> void:
 	for a in people.values(): a.step(dt)
 	if nups.visible: nups.step(dt)
 	_see(dt)
+	# the soft foreground of the painting begins in front of Simm, wherever he walks
+	var near: float = -(cam.global_transform.affine_inverse() * people.simm.head()).z
+	cam.attributes.dof_blur_near_distance = minf(L.camera.focus - 1.35, near - 0.10)
 	for e in fx.duplicate():
 		e.t += dt
 		var p := clampf(e.t / e.d, 0.0, 1.0)
