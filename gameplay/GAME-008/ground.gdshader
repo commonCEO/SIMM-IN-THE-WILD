@@ -1,0 +1,41 @@
+shader_type spatial;
+// Clearing floor: turf and trodden earth blended by a mask, faint laid tiles in the earth.
+uniform sampler2D mask : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D soil : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D soil_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D turf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D turf_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 mask_center;
+uniform float mask_span = 16.0;
+uniform vec3 soil_tint = vec3(1.0);
+uniform vec3 turf_tint = vec3(1.0);
+uniform vec2 tile = vec2(0.425, 0.69);
+uniform vec2 tile_at = vec2(0.115, -0.055);
+uniform float tile_line = 0.27;
+uniform float tile_tone = 0.07;
+varying vec3 wp;
+float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec3 mk = texture(mask, (wp.xz - mask_center) / mask_span + 0.5).rgb;
+	float m = mk.r;
+	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
+	vec3 t = texture(turf, wp.xz * 0.5).rgb * turf_tint;
+	t *= mix(0.34, 1.42, mk.b);
+	vec2 q = (wp.xz - tile_at) / tile;
+	vec2 id = floor(q);
+	vec2 f = abs(fract(q) - 0.5);
+	vec2 px = fwidth(q);
+	vec2 e = (0.5 - f) * tile;                       // metres to the nearest seam
+	float w = 0.0055 + 0.003 * h2(id);
+	float seam = 1.0 - smoothstep(w, w + 0.010, min(e.x, e.y));
+	float inside = smoothstep(0.75, 1.0, mk.g);
+	s *= 1.0 - tile_line * seam * inside;
+	s *= 1.0 + tile_tone * (h2(id + 3.0) - 0.5) * 2.0 * inside;
+	s = mix(s * vec3(0.86, 0.84, 0.72), s, smoothstep(0.45, 1.0, mk.g));
+	ALBEDO = mix(t, s, m);
+	NORMAL_MAP = mix(texture(turf_n, wp.xz * 0.5).rgb, texture(soil_n, wp.xz * 0.5).rgb, m);
+	NORMAL_MAP_DEPTH = 0.7;
+	ROUGHNESS = 0.97;
+	SPECULAR = 0.15;
+}

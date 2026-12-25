@@ -17,6 +17,9 @@ const POSE := {
 	"healPotion": STAND, "speedPotion": STAND, "peacePotion": STAND, "water": STAND, "crystal": STAND, "frostShard": STAND, "glass": {"roll": 0.0, "yaw": -22.0, "pitch": 8.0}, "salve": {"roll": 0.0, "yaw": -10.0, "pitch": 24.0},
 }
 
+# Heads of the characters for the goals page and the map: [middle of the picture above the ground, height of the picture, turn]
+const FACE := {"simm": [1.115, 0.66, 16.0], "leina": [1.245, 0.70, 14.0], "bronkings": [1.515, 0.60, 12.0]}
+
 func _ready() -> void:
 	var o := {"in": "items", "out": "icons", "px": "512", "only": ""}
 	for a in OS.get_cmdline_user_args():
@@ -63,6 +66,21 @@ func _ready() -> void:
 			push_error("cannot read " + n)
 			continue
 		var node := d.generate_scene(st) as Node3D
+		if FACE.has(n):
+			vp.add_child(node)
+			node.rotation_degrees.y = FACE[n][2]
+			var ap := node.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			ap.play("idle")
+			ap.seek(0.4, true)
+			ap.pause()
+			cam.position = Vector3(0, FACE[n][0], 10)
+			cam.size = FACE[n][1]
+			for i in 4: await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			vp.get_texture().get_image().save_png(String(o.out).path_join("face_" + n + ".png"))
+			node.queue_free()
+			await get_tree().process_frame
+			continue
 		var p: Dictionary = POSE.get(n, LOOSE)
 		var turn := Basis(Vector3.BACK, deg_to_rad(p.roll)) * Basis(Vector3.RIGHT, deg_to_rad(p.pitch)) * Basis(Vector3.UP, deg_to_rad(p.yaw))
 		node.transform = Transform3D(turn, Vector3.ZERO)

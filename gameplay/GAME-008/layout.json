@@ -1,0 +1,3012 @@
+{
+ "camera": {
+  "pos": [
+   0.6822916666666666,
+   11.111351698258872,
+   12.910622602239624
+  ],
+  "pitch": 38.0,
+  "fov": 22.0,
+  "focus": 17.01454062573514
+ },
+ "mask": {
+  "center": [
+   0.7,
+   -1.2
+  ],
+  "span": 18.0
+ },
+ "items": [
+  {
+   "asset": "simm",
+   "part": null,
+   "pos": [
+    -0.001,
+    0.0,
+    -0.0319
+   ],
+   "yaw": 42,
+   "scale": 0.9711,
+   "lean": 19,
+   "anim": "idle",
+   "turn": [
+    [
+     "head",
+     -2,
+     -24,
+     0
+    ],
+    [
+     "upper_arm_l",
+     6,
+     0,
+     -7
+    ],
+    [
+     "upper_arm_r",
+     4,
+     0,
+     7
+    ],
+    [
+     "forearm_l",
+     -10,
+     0,
+     0
+    ],
+    [
+     "forearm_r",
+     -10,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "asset": "leina",
+   "part": null,
+   "pos": [
+    -1.0074,
+    0.0,
+    -3.248
+   ],
+   "yaw": 22,
+   "scale": 1.1537,
+   "lean": 20,
+   "anim": "idle",
+   "hold": [
+    [
+     "hand_l",
+     "watering_can",
+     [
+      -0.03,
+      -0.126,
+      0.022
+     ],
+     [
+      0,
+      172,
+      0
+     ],
+     1.1
+    ],
+    [
+     "hand_r",
+     "daisies",
+     [
+      0.058,
+      -0.105,
+      0.045
+     ],
+     [
+      4,
+      0,
+      -5
+     ],
+     1.25
+    ]
+   ],
+   "turn": [
+    [
+     "head",
+     -4,
+     10,
+     0
+    ],
+    [
+     "upper_arm_l",
+     0.01954,
+     -0.00467,
+     -0.05151,
+     0.99847
+    ],
+    [
+     "forearm_l",
+     -0.02444,
+     -0.00352,
+     -0.08079,
+     0.99643
+    ],
+    [
+     "upper_arm_r",
+     -0.06896,
+     -0.01647,
+     0.00643,
+     0.99746
+    ],
+    [
+     "forearm_r",
+     -0.70095,
+     0.1686,
+     0.42756,
+     0.54538
+    ],
+    [
+     "hand_r",
+     0.21655,
+     0.03247,
+     -0.38638,
+     0.89597
+    ]
+   ]
+  },
+  {
+   "asset": "bronkings",
+   "part": null,
+   "pos": [
+    2.8915,
+    0.0,
+    -0.9666
+   ],
+   "yaw": 0,
+   "scale": 0.8793,
+   "lean": 19,
+   "anim": "idle",
+   "turn": [
+    [
+     "head",
+     -3,
+     2,
+     0
+    ],
+    [
+     "upper_arm_l",
+     5,
+     0,
+     2
+    ],
+    [
+     "forearm_l",
+     -14,
+     0,
+     3
+    ],
+    [
+     "upper_arm_r",
+     -0.00981,
+     -0.00214,
+     -0.04727,
+     0.99883
+    ],
+    [
+     "forearm_r",
+     -0.36004,
+     0.17319,
+     0.15401,
+     0.90369
+    ],
+    [
+     "hand_r",
+     0.09057,
+     -0.06596,
+     -0.24301,
+     0.96353
+    ]
+   ]
+  },
+  {
+   "asset": "tent",
+   "part": null,
+   "pos": [
+    -1.7395,
+    0.0,
+    -1.6482
+   ],
+   "yaw": -29,
+   "scale": 0.98,
+   "lean": 6
+  },
+  {
+   "asset": "bench",
+   "part": null,
+   "pos": [
+    1.1421,
+    0.0,
+    -2.2355
+   ],
+   "yaw": -40,
+   "scale": 1.07,
+   "lean": 0,
+   "squash": [
+    1.0,
+    1.1,
+    0.76
+   ]
+  },
+  {
+   "asset": "boulder",
+   "part": null,
+   "pos": [
+    2.2386,
+    -0.0,
+    -0.8109
+   ],
+   "yaw": 0,
+   "scale": 1.14,
+   "lean": 0,
+   "squash": [
+    1.0,
+    1.06,
+    0.86
+   ]
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    -3.6596,
+    -0.0,
+    -1.2219
+   ],
+   "yaw": 20,
+   "scale": 0.8876,
+   "lean": 21
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    3.5778,
+    0.0,
+    -4.1675
+   ],
+   "yaw": 150,
+   "scale": 0.8313,
+   "lean": 21
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    -0.9925,
+    0.0,
+    -5.5299
+   ],
+   "yaw": 70,
+   "scale": 0.86,
+   "lean": 21
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    -3.4906,
+    0.0,
+    2.8699
+   ],
+   "yaw": 250,
+   "scale": 0.8482,
+   "lean": 21
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    -3.4033,
+    0.0,
+    -6.6844
+   ],
+   "yaw": 310,
+   "scale": 0.9,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    4.962,
+    0.0,
+    -1.7223
+   ],
+   "yaw": 0,
+   "scale": 0.8826,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    0.362,
+    0.0,
+    -5.5048
+   ],
+   "yaw": 40,
+   "scale": 0.7952,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    5.6295,
+    0.0,
+    1.2049
+   ],
+   "yaw": 70,
+   "scale": 1.0421,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    5.8022,
+    0.0,
+    -4.4196
+   ],
+   "yaw": 120,
+   "scale": 0.9534,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -1.9785,
+    0.0,
+    3.479
+   ],
+   "yaw": 90,
+   "scale": 0.4583,
+   "lean": 21,
+   "dim": false
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    2.1099,
+    0.0,
+    2.2504
+   ],
+   "yaw": 200,
+   "scale": 0.3846,
+   "lean": 21
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    4.7718,
+    0.0,
+    3.479
+   ],
+   "yaw": 20,
+   "scale": 0.7396,
+   "lean": 21
+  },
+  {
+   "asset": "birch",
+   "part": null,
+   "pos": [
+    3.3732,
+    0.0,
+    3.0304
+   ],
+   "yaw": 0,
+   "scale": 0.8548,
+   "lean": 19
+  },
+  {
+   "asset": "berry_bush",
+   "part": null,
+   "pos": [
+    -2.2621,
+    0.0,
+    0.2522
+   ],
+   "yaw": 0,
+   "scale": 1.1,
+   "lean": 8
+  },
+  {
+   "asset": "berry_bush",
+   "part": null,
+   "pos": [
+    -1.2314,
+    0.0,
+    0.7691
+   ],
+   "yaw": 130,
+   "scale": 0.92,
+   "lean": 8
+  },
+  {
+   "asset": "berry_bush",
+   "part": null,
+   "pos": [
+    4.673,
+    -0.0,
+    -1.1332
+   ],
+   "yaw": 200,
+   "scale": 0.62,
+   "lean": 8
+  },
+  {
+   "asset": "flower_mound",
+   "part": null,
+   "pos": [
+    -1.8007,
+    0.0,
+    1.7582
+   ],
+   "yaw": 0,
+   "scale": 1.02,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -4.8417,
+    0.0,
+    -1.4467
+   ],
+   "yaw": 30,
+   "scale": 1.1,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    -3.3732,
+    -0.0,
+    -1.6297
+   ],
+   "yaw": 80,
+   "scale": 0.7,
+   "lean": 6
+  },
+  {
+   "asset": "mound_lime",
+   "part": null,
+   "pos": [
+    4.5113,
+    0.0,
+    3.048
+   ],
+   "yaw": 160,
+   "scale": 1.35,
+   "lean": 6
+  },
+  {
+   "asset": "mound_lime",
+   "part": null,
+   "pos": [
+    3.8081,
+    0.0,
+    3.366
+   ],
+   "yaw": 60,
+   "scale": 1.1,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    3.064,
+    0.0,
+    2.7492
+   ],
+   "yaw": 220,
+   "scale": 0.85,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    2.8706,
+    0.0,
+    0.8798
+   ],
+   "yaw": 20,
+   "scale": 1.05,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    2.819,
+    0.0,
+    -4.7716
+   ],
+   "yaw": 0,
+   "scale": 0.72,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    1.5259,
+    0.0,
+    3.2804
+   ],
+   "yaw": 100,
+   "scale": 0.8,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -1.0007,
+    0.0,
+    3.4227
+   ],
+   "yaw": 10,
+   "scale": 0.9,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    5.7249,
+    0.0,
+    -0.7425
+   ],
+   "yaw": 60,
+   "scale": 0.9,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -5.3663,
+    0.0,
+    -4.4196
+   ],
+   "yaw": 0,
+   "scale": 1.0,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -5.3373,
+    0.0,
+    -6.9607
+   ],
+   "yaw": 90,
+   "scale": 1.4,
+   "lean": 6
+  },
+  {
+   "asset": "mound_lime",
+   "part": null,
+   "pos": [
+    2.0222,
+    0.0,
+    -8.2736
+   ],
+   "yaw": 200,
+   "scale": 1.2,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -1.8747,
+    0.0,
+    -7.5296
+   ],
+   "yaw": 30,
+   "scale": 0.9,
+   "lean": 6
+  },
+  {
+   "asset": "log_a",
+   "part": null,
+   "pos": [
+    -1.7081,
+    0.0,
+    -0.8281
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "log_b",
+   "part": null,
+   "pos": [
+    1.4838,
+    0.0,
+    0.6947
+   ],
+   "yaw": 0.0,
+   "scale": 0.95,
+   "lean": 0
+  },
+  {
+   "asset": "log_c",
+   "part": null,
+   "pos": [
+    0.7117,
+    0.0,
+    1.2898
+   ],
+   "yaw": 0.0,
+   "scale": 0.98,
+   "lean": 0
+  },
+  {
+   "asset": "stone_a",
+   "part": null,
+   "pos": [
+    1.68,
+    0.0,
+    -0.064
+   ],
+   "yaw": 20,
+   "scale": 1.08,
+   "lean": 0
+  },
+  {
+   "asset": "stone_c",
+   "part": null,
+   "pos": [
+    1.4295,
+    0.0,
+    0.0795
+   ],
+   "yaw": 60,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "stone_b",
+   "part": null,
+   "pos": [
+    -0.4,
+    0.0,
+    1.2898
+   ],
+   "yaw": 0,
+   "scale": 1.05,
+   "lean": 0
+  },
+  {
+   "asset": "stone_c",
+   "part": null,
+   "pos": [
+    1.8793,
+    0.0,
+    -0.365
+   ],
+   "yaw": 130,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "stone_c",
+   "part": null,
+   "pos": [
+    2.6495,
+    0.0,
+    -0.3897
+   ],
+   "yaw": 210,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -2.4005,
+    0.0,
+    -5.9517
+   ],
+   "yaw": 320,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -2.1196,
+    0.0,
+    -4.867
+   ],
+   "yaw": 135,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -2.9257,
+    0.0,
+    -5.5048
+   ],
+   "yaw": 64,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    2.4299,
+    0.0,
+    -5.4421
+   ],
+   "yaw": 44,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    1.8385,
+    0.0,
+    -4.891
+   ],
+   "yaw": 155,
+   "scale": 1.6,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    3.8676,
+    0.0,
+    -3.418
+   ],
+   "yaw": 64,
+   "scale": 1.7,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    4.1059,
+    0.0,
+    -3.049
+   ],
+   "yaw": 40,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -2.9699,
+    -0.0,
+    -1.6297
+   ],
+   "yaw": 84,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blue",
+   "pos": [
+    -3.1864,
+    0.0,
+    -2.2744
+   ],
+   "yaw": 304,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    0.7583,
+    0.0,
+    1.8919
+   ],
+   "yaw": 80,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -2.0679,
+    0.0,
+    1.5543
+   ],
+   "yaw": 305,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -0.8784,
+    0.0,
+    1.6227
+   ],
+   "yaw": 220,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    2.983,
+    0.0,
+    1.5543
+   ],
+   "yaw": 60,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    3.0002,
+    0.0,
+    -3.9647
+   ],
+   "yaw": 80,
+   "scale": 1.3,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    7.1005,
+    0.0,
+    -6.3867
+   ],
+   "yaw": 145,
+   "scale": 1.8,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    7.5109,
+    0.0,
+    -6.5483
+   ],
+   "yaw": 170,
+   "scale": 1.7,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    6.9002,
+    0.0,
+    -5.2313
+   ],
+   "yaw": 215,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    5.7338,
+    0.0,
+    -2.5903
+   ],
+   "yaw": 270,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -0.2648,
+    0.0,
+    2.3459
+   ],
+   "yaw": 340,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -3.2822,
+    0.0,
+    0.0795
+   ],
+   "yaw": 20,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -3.8664,
+    0.0,
+    -0.4894
+   ],
+   "yaw": 110,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    4.2431,
+    0.0,
+    -0.5731
+   ],
+   "yaw": 310,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    0.2557,
+    0.0,
+    2.7795
+   ],
+   "yaw": 30,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -3.025,
+    0.0,
+    -3.8535
+   ],
+   "yaw": 60,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -0.0992,
+    0.0,
+    -4.5359
+   ],
+   "yaw": 180,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    1.0946,
+    0.0,
+    -4.3044
+   ],
+   "yaw": 70,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -2.466,
+    0.0,
+    -4.3044
+   ],
+   "yaw": 40,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -3.0709,
+    0.0,
+    -0.8281
+   ],
+   "yaw": 150,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -1.8765,
+    0.0,
+    0.5442
+   ],
+   "yaw": 40,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    4.3023,
+    0.0,
+    -2.0046
+   ],
+   "yaw": 100,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    2.8297,
+    0.0,
+    0.6947
+   ],
+   "yaw": 70,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -1.0244,
+    0.0,
+    2.1539
+   ],
+   "yaw": 300,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -3.1423,
+    0.0,
+    1.6227
+   ],
+   "yaw": 170,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -6.1192,
+    0.0,
+    -4.4196
+   ],
+   "yaw": 90.2968049190406,
+   "scale": 1.15,
+   "lean": 21,
+   "dim": false
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -5.8302,
+    0.0,
+    -8.2736
+   ],
+   "yaw": 340.83105942939284,
+   "scale": 1.15,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    -5.042,
+    0.0,
+    -9.8816
+   ],
+   "yaw": 68.15533843431407,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -2.8028,
+    0.0,
+    -9.5463
+   ],
+   "yaw": 64.54490775051873,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    -2.3361,
+    0.0,
+    -9.3813
+   ],
+   "yaw": 125.96012661454469,
+   "scale": 1.0,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -0.0593,
+    0.0,
+    -11.1142
+   ],
+   "yaw": 82.99484877236614,
+   "scale": 1.2,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    1.4701,
+    0.0,
+    -9.218
+   ],
+   "yaw": 241.36046739820247,
+   "scale": 1.0,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    3.1376,
+    0.0,
+    -11.6726
+   ],
+   "yaw": 41.42857756444109,
+   "scale": 1.15,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    5.1589,
+    0.0,
+    -9.5463
+   ],
+   "yaw": 322.67137453368497,
+   "scale": 1.15,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    5.2489,
+    0.0,
+    -6.4135
+   ],
+   "yaw": 308.9269760702072,
+   "scale": 1.05,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    8.4375,
+    0.0,
+    -4.4196
+   ],
+   "yaw": 1.0177315871832215,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    7.2177,
+    0.0,
+    -1.4467
+   ],
+   "yaw": 194.92781821876594,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    -5.3428,
+    0.0,
+    -0.2419
+   ],
+   "yaw": 38.46645864854638,
+   "scale": 1.0,
+   "lean": 21,
+   "dim": false
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    -6.2832,
+    0.0,
+    -2.3919
+   ],
+   "yaw": 92.8637851539565,
+   "scale": 1.0,
+   "lean": 21,
+   "dim": false
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    -4.6268,
+    0.0,
+    -13.6797
+   ],
+   "yaw": 150.08257462791698,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak_low",
+   "part": null,
+   "pos": [
+    4.5017,
+    0.0,
+    -11.6726
+   ],
+   "yaw": 163.30180386717953,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    7.4645,
+    0.0,
+    -12.4474
+   ],
+   "yaw": 168.53277273980424,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "oak",
+   "part": null,
+   "pos": [
+    -7.4665,
+    0.0,
+    -12.0555
+   ],
+   "yaw": 333.90601231403747,
+   "scale": 1.1,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "pine",
+   "part": null,
+   "pos": [
+    6.155,
+    0.0,
+    2.7795
+   ],
+   "yaw": 93.15759219197416,
+   "scale": 1.15,
+   "lean": 21,
+   "dim": true
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    -4.1928,
+    0.0,
+    -7.5296
+   ],
+   "yaw": 67.64047588243366,
+   "scale": 1.0,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    -2.9118,
+    0.0,
+    -7.9715
+   ],
+   "yaw": 241.38377065962004,
+   "scale": 1.2,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    -0.4872,
+    0.0,
+    -7.9715
+   ],
+   "yaw": 340.782733206712,
+   "scale": 1.0,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    0.8631,
+    0.0,
+    -7.2424
+   ],
+   "yaw": 332.2119151597505,
+   "scale": 0.8,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    3.5062,
+    0.0,
+    -7.9715
+   ],
+   "yaw": 316.8899999724505,
+   "scale": 1.2,
+   "lean": 6
+  },
+  {
+   "asset": "mound_dark",
+   "part": null,
+   "pos": [
+    4.9812,
+    0.0,
+    -4.7716
+   ],
+   "yaw": 23.168050532501322,
+   "scale": 1.0,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    6.4445,
+    0.0,
+    -2.3919
+   ],
+   "yaw": 337.21060497448815,
+   "scale": 1.1,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    -4.8113,
+    0.0,
+    -2.7921
+   ],
+   "yaw": 233.72653285961113,
+   "scale": 1.1,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -4.2927,
+    0.0,
+    0.843
+   ],
+   "yaw": 313.7601043891067,
+   "scale": 1.1,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    5.0283,
+    0.0,
+    0.5442
+   ],
+   "yaw": 146.91544850015433,
+   "scale": 0.9,
+   "lean": 6
+  },
+  {
+   "asset": "mound_b",
+   "part": null,
+   "pos": [
+    -4.1741,
+    0.0,
+    -4.4196
+   ],
+   "yaw": 78.98037642300176,
+   "scale": 0.8,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    1.2471,
+    0.0,
+    -9.218
+   ],
+   "yaw": 285.4692276820895,
+   "scale": 1.2,
+   "lean": 6
+  },
+  {
+   "asset": "mound_a",
+   "part": null,
+   "pos": [
+    -1.2392,
+    0.0,
+    -8.5819
+   ],
+   "yaw": 238.18840955704212,
+   "scale": 1.0,
+   "lean": 6
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    5.2591,
+    0.0,
+    1.6233
+   ],
+   "yaw": 125.92182119924644,
+   "scale": 0.8275,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    5.0391,
+    0.0,
+    -2.3099
+   ],
+   "yaw": 351.2440562156506,
+   "scale": 0.5871,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -3.8767,
+    0.0,
+    -0.0428
+   ],
+   "yaw": 115.95803213176967,
+   "scale": 0.6578,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    3.2611,
+    0.0,
+    2.3147
+   ],
+   "yaw": 46.77330872741162,
+   "scale": 0.6599,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    5.2264,
+    0.0,
+    -1.9534
+   ],
+   "yaw": 18.96777010700788,
+   "scale": 0.8454,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -1.6639,
+    0.0,
+    2.7355
+   ],
+   "yaw": 104.42948478315431,
+   "scale": 0.6188,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -3.6831,
+    0.0,
+    2.5144
+   ],
+   "yaw": 34.769890854444014,
+   "scale": 0.5765,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    2.7492,
+    0.0,
+    0.7516
+   ],
+   "yaw": 208.92839391482377,
+   "scale": 0.8836,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -5.0406,
+    0.0,
+    -4.856
+   ],
+   "yaw": 312.0759856221374,
+   "scale": 0.5559,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    0.8369,
+    0.0,
+    1.188
+   ],
+   "yaw": 347.8409256151251,
+   "scale": 1.0255,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -2.0097,
+    0.0,
+    1.7697
+   ],
+   "yaw": 268.58420148417275,
+   "scale": 0.869,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -2.3716,
+    0.0,
+    2.2393
+   ],
+   "yaw": 49.93518724457848,
+   "scale": 0.6269,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -0.1933,
+    0.0,
+    1.4245
+   ],
+   "yaw": 354.5799830813612,
+   "scale": 1.1072,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -2.5332,
+    0.0,
+    2.8771
+   ],
+   "yaw": 78.70477539000018,
+   "scale": 0.8043,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -2.8956,
+    -0.0,
+    -0.0735
+   ],
+   "yaw": 262.0347641345245,
+   "scale": 0.5331,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    3.457,
+    0.0,
+    2.0275
+   ],
+   "yaw": 149.02555559871175,
+   "scale": 0.6332,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -2.2755,
+    0.0,
+    -2.373
+   ],
+   "yaw": 285.8421236649958,
+   "scale": 0.6564,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -4.967,
+    0.0,
+    -2.6111
+   ],
+   "yaw": 68.27963197881347,
+   "scale": 0.6385,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    3.5256,
+    0.0,
+    0.4207
+   ],
+   "yaw": 175.88261261054078,
+   "scale": 0.879,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    5.2566,
+    0.0,
+    2.1899
+   ],
+   "yaw": 235.6885649700782,
+   "scale": 0.6267,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    2.8047,
+    0.0,
+    -3.4827
+   ],
+   "yaw": 197.85783246534314,
+   "scale": 1.0902,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    1.2269,
+    0.0,
+    3.1132
+   ],
+   "yaw": 83.2917662964806,
+   "scale": 0.8638,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -4.6437,
+    0.0,
+    -0.2456
+   ],
+   "yaw": 75.66096839256804,
+   "scale": 0.6617,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -4.1714,
+    0.0,
+    0.607
+   ],
+   "yaw": 152.65136173325695,
+   "scale": 0.7684,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -5.5911,
+    0.0,
+    -3.4624
+   ],
+   "yaw": 198.4469225061617,
+   "scale": 0.6811,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -1.5551,
+    0.0,
+    1.4286
+   ],
+   "yaw": 252.19549420835713,
+   "scale": 0.7951,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    -2.0791,
+    0.0,
+    -0.4649
+   ],
+   "yaw": 312.4615666721207,
+   "scale": 0.8462,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    3.1303,
+    0.0,
+    -3.1992
+   ],
+   "yaw": 322.7664142874285,
+   "scale": 0.6325,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    5.2179,
+    0.0,
+    0.3519
+   ],
+   "yaw": 248.6897432682454,
+   "scale": 0.5977,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    0.8248,
+    -0.0,
+    -4.2561
+   ],
+   "yaw": 328.1653523908605,
+   "scale": 0.766,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -2.0269,
+    0.0,
+    2.2878
+   ],
+   "yaw": 127.58832684842336,
+   "scale": 0.7925,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -2.4906,
+    0.0,
+    -0.1358
+   ],
+   "yaw": 121.43494940668785,
+   "scale": 0.7142,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    2.9407,
+    0.0,
+    -3.9622
+   ],
+   "yaw": 217.6713204854374,
+   "scale": 0.6462,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    6.2915,
+    0.0,
+    -0.9378
+   ],
+   "yaw": 48.72478689304534,
+   "scale": 0.853,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -3.9458,
+    0.0,
+    -1.3941
+   ],
+   "yaw": 340.05309552022123,
+   "scale": 0.8903,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    4.7877,
+    0.0,
+    2.832
+   ],
+   "yaw": 10.125186908056296,
+   "scale": 0.9516,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    -1.6272,
+    0.0,
+    3.1064
+   ],
+   "yaw": 320.06795532249004,
+   "scale": 0.8161,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    2.9599,
+    0.0,
+    -0.188
+   ],
+   "yaw": 148.74454739591096,
+   "scale": 0.6298,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -1.9518,
+    -0.0,
+    0.704
+   ],
+   "yaw": 10.952542603616804,
+   "scale": 0.6138,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    1.6419,
+    0.0,
+    -4.4428
+   ],
+   "yaw": 72.64214874011826,
+   "scale": 0.5879,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    4.5201,
+    0.0,
+    -1.5266
+   ],
+   "yaw": 210.2392477226666,
+   "scale": 0.6449,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -4.3107,
+    0.0,
+    0.957
+   ],
+   "yaw": 162.12288075265536,
+   "scale": 0.9922,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    4.0531,
+    0.0,
+    1.9296
+   ],
+   "yaw": 144.2747143339578,
+   "scale": 0.64,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    7.0665,
+    0.0,
+    -4.2112
+   ],
+   "yaw": 326.5014304018951,
+   "scale": 1.0801,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    4.3328,
+    0.0,
+    -4.1306
+   ],
+   "yaw": 335.7267943535365,
+   "scale": 0.9762,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    5.2038,
+    0.0,
+    3.0034
+   ],
+   "yaw": 34.36687574814436,
+   "scale": 0.7114,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    2.4794,
+    0.0,
+    3.1987
+   ],
+   "yaw": 345.23280317187914,
+   "scale": 0.891,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    4.8748,
+    0.0,
+    -4.4279
+   ],
+   "yaw": 157.0531207140919,
+   "scale": 0.9377,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -1.8135,
+    0.0,
+    -3.4047
+   ],
+   "yaw": 271.2667520608449,
+   "scale": 0.7438,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    3.3123,
+    0.0,
+    -0.5606
+   ],
+   "yaw": 326.48204210794466,
+   "scale": 0.5942,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -3.7123,
+    0.0,
+    2.183
+   ],
+   "yaw": 87.2335361425971,
+   "scale": 0.9751,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    5.4117,
+    -0.0,
+    1.1195
+   ],
+   "yaw": 43.14712141029427,
+   "scale": 0.7486,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    5.8297,
+    0.0,
+    -1.0333
+   ],
+   "yaw": 49.63373561322123,
+   "scale": 0.6309,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -5.0282,
+    0.0,
+    -3.3026
+   ],
+   "yaw": 218.14956787561516,
+   "scale": 0.6124,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -0.7544,
+    0.0,
+    -5.9398
+   ],
+   "yaw": 297.8817079741411,
+   "scale": 0.7589,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -2.4043,
+    0.0,
+    -2.8531
+   ],
+   "yaw": 164.3225200101723,
+   "scale": 0.4983,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    -5.7431,
+    0.0,
+    -6.6162
+   ],
+   "yaw": 122.24381516135186,
+   "scale": 0.8243,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -1.275,
+    0.0,
+    2.0609
+   ],
+   "yaw": 215.3089803399024,
+   "scale": 0.8844,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -2.1705,
+    0.0,
+    2.912
+   ],
+   "yaw": 90.13466790635138,
+   "scale": 0.8655,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    3.1211,
+    0.0,
+    1.7295
+   ],
+   "yaw": 137.07380587414013,
+   "scale": 0.4933,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    6.0826,
+    0.0,
+    -1.8773
+   ],
+   "yaw": 218.29256288383135,
+   "scale": 0.5853,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    1.6224,
+    0.0,
+    1.8189
+   ],
+   "yaw": 1.3430645424352017,
+   "scale": 0.6697,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    3.3184,
+    0.0,
+    -3.7752
+   ],
+   "yaw": 284.2432413416325,
+   "scale": 0.5685,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -1.3193,
+    0.0,
+    -4.3457
+   ],
+   "yaw": 42.358816668762536,
+   "scale": 0.4468,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    6.4382,
+    0.0,
+    -2.5992
+   ],
+   "yaw": 256.1871903924771,
+   "scale": 0.6517,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    3.3584,
+    0.0,
+    3.1536
+   ],
+   "yaw": 195.82768533701955,
+   "scale": 0.8884,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -3.2174,
+    0.0,
+    -0.7614
+   ],
+   "yaw": 3.2064482112339077,
+   "scale": 0.908,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -1.7403,
+    0.0,
+    -4.1043
+   ],
+   "yaw": 348.96268791748133,
+   "scale": 0.8321,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    2.4415,
+    0.0,
+    2.8064
+   ],
+   "yaw": 8.446733153408399,
+   "scale": 0.6083,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -5.6893,
+    -0.0,
+    -4.2184
+   ],
+   "yaw": 61.291360517971604,
+   "scale": 0.5213,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    -3.0072,
+    0.0,
+    2.6637
+   ],
+   "yaw": 34.73088305736222,
+   "scale": 0.7221,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -2.0159,
+    0.0,
+    -1.3232
+   ],
+   "yaw": 84.66806210633871,
+   "scale": 0.6615,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -3.8949,
+    0.0,
+    2.9741
+   ],
+   "yaw": 218.97654147338923,
+   "scale": 0.6241,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -0.6066,
+    0.0,
+    -4.1963
+   ],
+   "yaw": 306.48213769883824,
+   "scale": 0.4482,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    0.9747,
+    0.0,
+    2.6407
+   ],
+   "yaw": 17.660896060262296,
+   "scale": 0.7776,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    1.645,
+    0.0,
+    3.1865
+   ],
+   "yaw": 49.469743546808985,
+   "scale": 0.9551,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    0.8111,
+    0.0,
+    -6.1235
+   ],
+   "yaw": 213.2020259180077,
+   "scale": 0.6466,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    3.7924,
+    -0.0,
+    0.989
+   ],
+   "yaw": 266.0056820611585,
+   "scale": 0.7375,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    5.5903,
+    0.0,
+    1.9817
+   ],
+   "yaw": 122.44225417874695,
+   "scale": 0.7407,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    2.4316,
+    0.0,
+    -5.6869
+   ],
+   "yaw": 189.5977123163759,
+   "scale": 0.5661,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    4.7374,
+    0.0,
+    -0.5271
+   ],
+   "yaw": 281.7536879522271,
+   "scale": 0.6392,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    2.0672,
+    0.0,
+    -6.0391
+   ],
+   "yaw": 249.58288309628514,
+   "scale": 0.5762,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -4.5508,
+    0.0,
+    -4.1747
+   ],
+   "yaw": 350.6010730676522,
+   "scale": 0.8622,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -3.363,
+    -0.0,
+    0.5741
+   ],
+   "yaw": 294.8737457838238,
+   "scale": 0.7064,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -2.4075,
+    0.0,
+    -3.7357
+   ],
+   "yaw": 137.11390559970624,
+   "scale": 0.5503,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    4.2126,
+    0.0,
+    -1.0018
+   ],
+   "yaw": 123.63252489930053,
+   "scale": 0.6287,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    4.8573,
+    0.0,
+    -5.189
+   ],
+   "yaw": 319.8744500717667,
+   "scale": 0.7756,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    -5.4289,
+    0.0,
+    -5.3392
+   ],
+   "yaw": 43.83306168537811,
+   "scale": 0.5096,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    2.0528,
+    0.0,
+    0.8618
+   ],
+   "yaw": 95.07706625736832,
+   "scale": 0.669,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    6.6585,
+    0.0,
+    -3.6821
+   ],
+   "yaw": 84.22198770265462,
+   "scale": 1.0453,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    4.0513,
+    0.0,
+    1.1981
+   ],
+   "yaw": 53.20283897484097,
+   "scale": 0.846,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    4.595,
+    0.0,
+    2.5957
+   ],
+   "yaw": 94.80976216846639,
+   "scale": 0.5607,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -3.4031,
+    0.0,
+    -2.1577
+   ],
+   "yaw": 94.8499788388283,
+   "scale": 0.65,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -4.6053,
+    0.0,
+    -1.7563
+   ],
+   "yaw": 147.11625720837608,
+   "scale": 0.8466,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -5.6594,
+    0.0,
+    -4.9814
+   ],
+   "yaw": 120.91781858826432,
+   "scale": 0.7814,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    5.1891,
+    0.0,
+    -6.3371
+   ],
+   "yaw": 38.710263864903006,
+   "scale": 1.0229,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    3.9517,
+    0.0,
+    -2.9959
+   ],
+   "yaw": 222.9602725742893,
+   "scale": 0.844,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    5.2454,
+    0.0,
+    0.8777
+   ],
+   "yaw": 288.17007502511757,
+   "scale": 0.5469,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -3.4816,
+    0.0,
+    3.2074
+   ],
+   "yaw": 145.37173361517168,
+   "scale": 0.8072,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -0.5701,
+    0.0,
+    2.5249
+   ],
+   "yaw": 134.25070128550027,
+   "scale": 0.798,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    1.756,
+    0.0,
+    2.1067
+   ],
+   "yaw": 242.06956822435978,
+   "scale": 0.7548,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    5.5321,
+    0.0,
+    -5.5082
+   ],
+   "yaw": 358.23766217845997,
+   "scale": 0.5681,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -5.3591,
+    0.0,
+    -4.4334
+   ],
+   "yaw": 328.157334947881,
+   "scale": 0.8881,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -3.997,
+    0.0,
+    2.279
+   ],
+   "yaw": 345.7095652199882,
+   "scale": 0.9455,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -3.5349,
+    0.0,
+    -3.9845
+   ],
+   "yaw": 90.37280600832732,
+   "scale": 0.7401,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    0.5944,
+    0.0,
+    2.2013
+   ],
+   "yaw": 22.674560662865353,
+   "scale": 0.4712,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Blush",
+   "pos": [
+    -3.0311,
+    0.0,
+    3.1628
+   ],
+   "yaw": 155.59498788348097,
+   "scale": 0.8883,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    0.2089,
+    0.0,
+    2.4983
+   ],
+   "yaw": 332.93060895268957,
+   "scale": 0.8874,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    6.727,
+    0.0,
+    -2.3716
+   ],
+   "yaw": 204.82323931099285,
+   "scale": 0.6742,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -4.3596,
+    0.0,
+    -3.4306
+   ],
+   "yaw": 17.215740571294518,
+   "scale": 0.9663,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Skirt",
+   "pos": [
+    -1.1453,
+    0.0,
+    2.5344
+   ],
+   "yaw": 172.90576820175602,
+   "scale": 0.687,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_C",
+   "pos": [
+    -3.4312,
+    0.0,
+    1.1579
+   ],
+   "yaw": 5.033630137062648,
+   "scale": 0.4493,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Fan",
+   "pos": [
+    4.459,
+    0.0,
+    2.9846
+   ],
+   "yaw": 166.79791745784564,
+   "scale": 0.7872,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    -1.485,
+    0.0,
+    0.2078
+   ],
+   "yaw": 246.94466476773138,
+   "scale": 0.6763,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    2.4239,
+    0.0,
+    -3.9288
+   ],
+   "yaw": 171.51940856288707,
+   "scale": 0.6156,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    6.4545,
+    0.0,
+    -1.6139
+   ],
+   "yaw": 55.15103891478767,
+   "scale": 0.6786,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Gold",
+   "pos": [
+    5.8078,
+    0.0,
+    0.6979
+   ],
+   "yaw": 216.90596388658494,
+   "scale": 0.8187,
+   "lean": 0
+  },
+  {
+   "asset": "herbs_hb001",
+   "part": "HB001_A",
+   "pos": [
+    5.1444,
+    0.0,
+    -0.2395
+   ],
+   "yaw": 267.77403317365133,
+   "scale": 0.6128,
+   "lean": 0
+  },
+  {
+   "asset": "wildflowers_wf001",
+   "part": "WF001_Cream",
+   "pos": [
+    -3.3811,
+    0.0,
+    -1.343
+   ],
+   "yaw": 110.52073219525289,
+   "scale": 0.8497,
+   "lean": 0
+  },
+  {
+   "asset": "understory_us001",
+   "part": "US001_Bank",
+   "pos": [
+    3.8364,
+    0.0,
+    2.7888
+   ],
+   "yaw": 37.733006764902356,
+   "scale": 0.5789,
+   "lean": 0
+  }
+ ],
+ "shade": [
+  [
+   -4.771,
+   -3.418,
+   1.0,
+   0
+  ],
+  [
+   -1.426,
+   -5.38,
+   0.8,
+   0
+  ],
+  [
+   5.743,
+   0.314,
+   1.0,
+   0
+  ],
+  [
+   -3.492,
+   0.843,
+   0.9,
+   0
+  ],
+  [
+   -2.868,
+   -0.573,
+   0.6,
+   0
+  ],
+  [
+   5.967,
+   -3.418,
+   0.8,
+   0
+  ],
+  [
+   5.802,
+   -5.12,
+   1.25,
+   2.0
+  ],
+  [
+   5.802,
+   -4.735,
+   1.2,
+   0.9
+  ]
+ ]
+}

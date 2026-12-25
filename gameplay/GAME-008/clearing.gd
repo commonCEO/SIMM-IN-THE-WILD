@@ -1,0 +1,204 @@
+extends Node3D
+# The painted clearing in the real renderer. Reads layout.json. User args: --shot=file --wait=frames --plain (no blur, no vignette)
+var frames := 0
+var shot := ""
+var wait := 8
+var plain := false
+var L: Dictionary
+var maskimg: Image
+var P := {}
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shot="): shot = a.substr(7)
+		if a.begins_with("--wait="): wait = int(a.substr(7))
+		if a == "--plain": plain = true
+		if a.begins_with("--set="):
+			for kv in a.substr(6).split(","):
+				var p := kv.split(":")
+				P[p[0]] = float(p[1]) if p[1].is_valid_float() else p[1]
+	L = JSON.parse_string(FileAccess.get_file_as_string("res://layout.json"))
+	_camera(L.camera)
+	var we := WorldEnvironment.new()
+	we.environment = Look.environment(P)
+	add_child(we)
+	var sun := Look.sun(P)
+	add_child(sun)
+	add_child(Look.fill(P))
+	add_child(Look.face(P))
+	_ground(L.mask)
+	for it in L["items"]: _place(it)
+	for s in L["shade"]: _shade(s, sun)
+	_grass()
+	if not plain: _overlay()
+	if P.get("hud", 1.0) > 0.0: _hud()
+
+func _camera(c: Dictionary) -> void:
+	var cam := Camera3D.new()
+	cam.position = Vector3(c.pos[0], c.pos[1], c.pos[2])
+	cam.rotation_degrees = Vector3(-c.pitch, 0, 0)
+	cam.fov = c.fov
+	cam.near = 1.0
+	cam.far = 60.0
+	if not plain:
+		var a := CameraAttributesPractical.new()
+		a.dof_blur_far_enabled = true
+		a.dof_blur_far_distance = c.focus + 3.0
+		a.dof_blur_far_transition = 5.5
+		a.dof_blur_near_enabled = true
+		a.dof_blur_near_distance = c.focus - P.get("near", 1.35)
+		a.dof_blur_near_transition = 2.0
+		a.dof_blur_amount = P.get("dof", 0.065)
+		cam.attributes = a
+	add_child(cam)
+	cam.current = true
+
+func _ground(m: Dictionary) -> void:
+	var mi := MeshInstance3D.new()
+	var p := PlaneMesh.new()
+	p.size = Vector2(44, 44)
+	mi.mesh = p
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://ground.gdshader")
+	for k in ["soil", "turf"]:
+		var f: String = {"soil": "gs001", "turf": "tu001"}[k]
+		mat.set_shader_parameter(k, load("res://assets/%s_basecolor.png" % f))
+		mat.set_shader_parameter(k + "_n", load("res://assets/%s_normal.png" % f))
+	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
+	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
+	mat.set_shader_parameter("mask_span", m.span)
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.90), P.get("sg", 0.70), P.get("sb", 0.60)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.60), P.get("tb", 0.42)))
+	mi.material_override = mat
+	add_child(mi)
+
+func _place(it: Dictionary) -> void:
+	var ps: PackedScene = load("res://assets/%s.glb" % it.asset)
+	var n: Node3D = ps.instantiate()
+	if it.part != null:
+		var keep := n.find_child(it.part, true, false) as Node3D
+		for c in keep.get_parent().get_children():
+			if c != keep: c.queue_free()
+		keep.position = Vector3.ZERO
+	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0)))
+	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
+	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
+	add_child(n)
+	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if it.has("anim"):
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if ap and ap.has_animation(it.anim):
+			ap.play(it.anim)
+			ap.seek(it.get("time", 0.4), true)
+			ap.pause()
+		var sk := n.find_child("Skeleton3D", true, false) as Skeleton3D
+		if sk: _pose(sk, it)
+
+func _pose(sk: Skeleton3D, it: Dictionary) -> void:
+	# Extra turns on top of the untouched action, in the character's own space: [bone, x, y, z] in degrees or [bone, x, y, z, w] as a quaternion, parents first
+	for t in it.get("turn", []):
+		var i := sk.find_bone(t[0])
+		if i < 0: continue
+		var g := sk.get_bone_global_pose(i)
+		var r := Basis(Quaternion(t[1], t[2], t[3], t[4])) if t.size() > 4 else Basis.from_euler(Vector3(deg_to_rad(t[1]), deg_to_rad(t[2]), deg_to_rad(t[3])))
+		var p := sk.get_bone_parent(i)
+		var lp := (sk.get_bone_global_pose(p).affine_inverse() if p >= 0 else Transform3D()) * Transform3D(r * g.basis, g.origin)
+		sk.set_bone_pose_rotation(i, lp.basis.get_rotation_quaternion())
+	# Things in the hands hang straight: [bone, asset, offset in the rest pose that the bone carries along, turn, scale]
+	for h in it.get("hold", []):
+		var i := sk.find_bone(h[0])
+		var rest := sk.get_bone_global_rest(i)
+		var pos := sk.get_bone_global_pose(i) * (rest.affine_inverse() * (rest.origin + Vector3(h[2][0], h[2][1], h[2][2])))
+		var o: Node3D = (load("res://assets/%s.glb" % h[1]) as PackedScene).instantiate()
+		o.position = pos
+		o.rotation_degrees = Vector3(h[3][0], h[3][1], h[3][2])
+		o.scale = Vector3.ONE * h[4]
+		for m in o.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		sk.add_child(o)
+
+func _shade(s: Array, sun: DirectionalLight3D) -> void:
+	var d := sun.basis.z
+	var n: Node3D = (load("res://assets/oak.glb") as PackedScene).instantiate()
+	n.scale = Vector3.ONE * s[2]
+	n.rotation_degrees = Vector3(0, s[0] * 71.0, 0)
+	n.position = Vector3(s[0], s[3], s[1]) + d * ((7.0 if s[3] == 0.0 else 4.0) / d.y) - Vector3(0, 2.4 * s[2], 0)
+	for m in n.find_children("*", "MeshInstance3D", true, false):
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	add_child(n)
+
+func _mask(x: float, z: float) -> Color:
+	var c := Vector2(L.mask.center[0], L.mask.center[1])
+	var u := (Vector2(x, z) - c) / float(L.mask.span) + Vector2(0.5, 0.5)
+	if u.x < 0 or u.y < 0 or u.x >= 1 or u.y >= 1: return Color(0, 0, 0.5)
+	return maskimg.get_pixel(int(u.x * maskimg.get_width()), int(u.y * maskimg.get_height()))
+
+func _grass() -> void:
+	maskimg = (load("res://assets/ground_mask.png") as Texture2D).get_image()
+	if maskimg.is_compressed(): maskimg.decompress()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 77
+	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1100)), 0.42, 1.0]]:
+		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
+		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		var xf: Array[Transform3D] = []
+		var cl: Array[Color] = []
+		var tall: bool = spec[0] == "grass_tall"
+		for i in spec[1]:
+			var z := rng.randf_range(-8.6, 3.6)
+			var half := lerpf(7.6, 4.7, (z + 8.6) / 12.2)
+			var x := 0.58 + rng.randf_range(-half, half)
+			var k := _mask(x, z)
+			var near := 1.0 - absf(k.g - 0.30) / 0.30       # thicker along the edge of the clearing
+			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
+			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
+			var s := rng.randf_range(0.75, 1.25)
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.25), s))
+			xf.append(Transform3D(b, Vector3(x, 0, z)))
+			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-0.14, 0.14), 0, 1))
+			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 0.92))).srgb_to_linear())
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = mesh
+		mm.instance_count = xf.size()
+		for i in xf.size():
+			mm.set_instance_transform(i, xf[i])
+			mm.set_instance_color(i, cl[i])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://grass.gdshader")
+		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+		src.free()
+
+func _overlay() -> void:
+	var cl := CanvasLayer.new()
+	var r := ColorRect.new()
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://overlay.gdshader")
+	r.material = m
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(r)
+	add_child(cl)
+
+func _hud() -> void:
+	# The painted instruments. The same scene draws the playable HUD with other values
+	var cl := CanvasLayer.new()
+	add_child(cl)
+	var h: Control = preload("res://ui/hud.gd").new()
+	h.v.merge({"level": 2, "xp": 1.0, "points": 0, "hearts": 5.0, "max_hearts": 5, "sky": "day", "tool": 0, "frame": true, "bag": null, "goal": null,
+		"tools": [{"pic": "hand", "have": true}, {"pic": "axe", "have": true}, {"pic": "pickaxe", "have": true}, {"pic": "bow_arrow", "have": true}, {"pic": "leaf", "have": true}, {"pic": "rod", "have": true}]}, true)
+	cl.add_child(h)
+
+func _process(_d: float) -> void:
+	frames += 1
+	if shot != "" and frames == wait:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(shot)
+		print("saved ", shot)
+		get_tree().quit()

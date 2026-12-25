@@ -1,0 +1,622 @@
+{
+"take": {
+"et": "V\u00f5ta",
+"en": "Take"
+},
+"pick": {
+"et": "Korja",
+"en": "Pick"
+},
+"chop": {
+"et": "Raiu",
+"en": "Chop"
+},
+"mine": {
+"et": "L\u00f6\u00f6",
+"en": "Mine"
+},
+"talk": {
+"et": "R\u00e4\u00e4gi",
+"en": "Talk"
+},
+"craft": {
+"et": "Meisterda",
+"en": "Make"
+},
+"rest": {
+"et": "Puhka",
+"en": "Rest"
+},
+"cook": {
+"et": "K\u00fcpseta",
+"en": "Cook"
+},
+"open": {
+"et": "Ava",
+"en": "Open"
+},
+"need_axe": {
+"et": "Vaja kirvest",
+"en": "Needs an axe"
+},
+"need_pickaxe": {
+"et": "Vaja kirkat",
+"en": "Needs a pickaxe"
+},
+"tab_bag": {
+"et": "Kott",
+"en": "Bag"
+},
+"tab_goals": {
+"et": "\u00dclesanded",
+"en": "Goals"
+},
+"tab_skills": {
+"et": "Oskused",
+"en": "Skills"
+},
+"tab_map": {
+"et": "Kaart",
+"en": "Map"
+},
+"f_now": {
+"et": "Praegu",
+"en": "For now"
+},
+"f_tools": {
+"et": "T\u00f6\u00f6riistad",
+"en": "Tools"
+},
+"f_food": {
+"et": "S\u00f6\u00f6k",
+"en": "Food"
+},
+"f_home": {
+"et": "Kodu",
+"en": "Home"
+},
+"f_light": {
+"et": "Valgus",
+"en": "Light"
+},
+"f_all": {
+"et": "K\u00f5ik",
+"en": "All"
+},
+"b_make": {
+"et": "Tee",
+"en": "Make"
+},
+"b_build": {
+"et": "Ehita",
+"en": "Build"
+},
+"b_first": {
+"et": "Tee enne",
+"en": "First make"
+},
+"b_have": {
+"et": "Olemas",
+"en": "Got it"
+},
+"b_missing": {
+"et": "Puudu",
+"en": "Missing"
+},
+"b_bench": {
+"et": "Mine laua juurde",
+"en": "Go to the bench"
+},
+"b_fire": {
+"et": "Vaja l\u00f5ket",
+"en": "Needs a fire"
+},
+"b_furnace": {
+"et": "Vaja ahju",
+"en": "Needs a furnace"
+},
+"b_water": {
+"et": "Mine vee \u00e4\u00e4rde",
+"en": "Go to the water"
+},
+"b_full": {
+"et": "Kott on t\u00e4is",
+"en": "The bag is full"
+},
+"b_basic": {
+"et": "Tee enne",
+"en": "First make"
+},
+"made": {
+"et": "Valmis!",
+"en": "Done!"
+},
+"eat": {
+"et": "S\u00f6\u00f6",
+"en": "Eat"
+},
+"not_hungry": {
+"et": "K\u00f5ht on t\u00e4is",
+"en": "Not hungry"
+},
+"no_food": {
+"et": "Korja marju",
+"en": "Pick berries"
+},
+"used_for": {
+"et": "Sellest saab teha",
+"en": "You can make"
+},
+"more": {
+"et": "Leia uusi asju, siis n\u00e4ed uusi retsepte.",
+"en": "Find new things to see new recipes."
+},
+"empty_bag": {
+"et": "Kott on t\u00fchi",
+"en": "The bag is empty"
+},
+"choose": {
+"et": "Vali",
+"en": "Choose"
+},
+"close": {
+"et": "Sulge",
+"en": "Close"
+},
+"back": {
+"et": "Tagasi",
+"en": "Back"
+},
+"s_wood": {
+"et": "Korja oksi v\u00f5i raiu puud.",
+"en": "Pick up branches or chop a tree."
+},
+"s_stone": {
+"et": "Korja kive v\u00f5i l\u00f6\u00f6 kirkaga suurt kivi.",
+"en": "Pick up stones or mine a boulder."
+},
+"s_herbs": {
+"et": "Korja metsast taimi.",
+"en": "Pick plants in the forest."
+},
+"s_fiber": {
+"et": "Tee maitsetaimest.",
+"en": "Make it from a herb."
+},
+"s_berries": {
+"et": "Korja marjap\u00f5\u00f5sast.",
+"en": "Pick from a berry bush."
+},
+"s_ironOre": {
+"et": "L\u00f6\u00f6 kirkaga koopas.",
+"en": "Mine it in the cave."
+},
+"s_copperOre": {
+"et": "L\u00f6\u00f6 kirkaga koopas.",
+"en": "Mine it in the cave."
+},
+"s_iron": {
+"et": "Sulata ahjus rauamaaki.",
+"en": "Smelt iron ore in a furnace."
+},
+"s_copper": {
+"et": "Sulata ahjus vasemaaki.",
+"en": "Smelt copper ore in a furnace."
+},
+"s_slab": {
+"et": "Sulata ahjus kivi.",
+"en": "Smelt stone in a furnace."
+},
+"s_glass": {
+"et": "Sulata ahjus liiva.",
+"en": "Smelt sand in a furnace."
+},
+"s_sand": {
+"et": "Korja rannast.",
+"en": "Pick it up on the beach."
+},
+"s_meat": {
+"et": "Saad jahil.",
+"en": "You get it by hunting."
+},
+"s_fish": {
+"et": "P\u00fc\u00fca \u00f5ngega.",
+"en": "Catch it with a rod."
+},
+"s_carrot": {
+"et": "Kasvata kastpeenras.",
+"en": "Grow it in a raised bed."
+},
+"s_potato": {
+"et": "Kasvata kastpeenras.",
+"en": "Grow it in a raised bed."
+},
+"s_water": {
+"et": "T\u00e4ida pudel vee \u00e4\u00e4res.",
+"en": "Fill a bottle at the water."
+},
+"s_bone": {
+"et": "Saad luukeredelt.",
+"en": "You get it from skeletons."
+},
+"s_cloth": {
+"et": "Saad \u00f6istelt pahalastelt.",
+"en": "You get it from night baddies."
+},
+"s_fang": {
+"et": "Saad huntidelt.",
+"en": "You get it from wolves."
+},
+"s_fur": {
+"et": "Saad karudelt ja huntidelt.",
+"en": "You get it from bears and wolves."
+},
+"s_frostShard": {
+"et": "Saad j\u00e4\u00e4karudelt.",
+"en": "You get it from polar bears."
+},
+"s_trollMoss": {
+"et": "Saad trollidelt.",
+"en": "You get it from trolls."
+},
+"s_crystal": {
+"et": "Leiad koopast.",
+"en": "Find it in the cave."
+},
+"s_star": {
+"et": "Saad Nupsilt.",
+"en": "You get it from Nups."
+},
+"s_gold": {
+"et": "Leiad vikerkaare l\u00f5pust.",
+"en": "Find it at the end of a rainbow."
+},
+"s_magicFlower": {
+"et": "Saad Anyolt.",
+"en": "You get it from Anyo."
+},
+"g_pickaxe": {
+"et": "Tee kirka",
+"en": "Make a pickaxe"
+},
+"g_fire": {
+"et": "Tee l\u00f5ke",
+"en": "Build a fire"
+},
+"g_rest": {
+"et": "Puhka telgis",
+"en": "Rest in the tent"
+},
+"g_torch": {
+"et": "Tee t\u00f5rvik",
+"en": "Make a torch"
+},
+"g_leina": {
+"et": "Aita Leinat",
+"en": "Help Leina"
+},
+"c_pickaxe": {
+"et": "Kirka on valmis!",
+"en": "Your pickaxe is ready!"
+},
+"c_pickaxe2": {
+"et": "N\u00fc\u00fcd saad l\u00fc\u00fca suuri kive.",
+"en": "Now you can mine boulders."
+},
+"c_fire": {
+"et": "L\u00f5ke p\u00f5leb!",
+"en": "Your fire is burning!"
+},
+"c_fire2": {
+"et": "Siin saab s\u00fc\u00fca teha.",
+"en": "You can cook here."
+},
+"c_torch": {
+"et": "T\u00f5rvik on valmis!",
+"en": "Your torch is ready!"
+},
+"c_torch2": {
+"et": "N\u00fc\u00fcd n\u00e4ed pimedas.",
+"en": "Now you can see in the dark."
+},
+"c_morning": {
+"et": "Tere hommikust!",
+"en": "Good morning!"
+},
+"c_level": {
+"et": "Uus tase!",
+"en": "Level up!"
+},
+"c_level2": {
+"et": "Vali endale oskus.",
+"en": "Choose a skill."
+},
+"day": {
+"et": "{0}. p\u00e4ev",
+"en": "Day {0}"
+},
+"yesterday": {
+"et": "Eile tegid",
+"en": "Yesterday you made"
+},
+"dusk": {
+"et": "L\u00e4heb pimedaks",
+"en": "It is getting dark"
+},
+"leina_1": {
+"et": "Tere! Kas tood mulle kolm porgandit?",
+"en": "Hi! Can you bring me three carrots?"
+},
+"bronkings_1": {
+"et": "Tere! Kas tood mulle kaks rauakangi?",
+"en": "Hi! Can you bring me two iron ingots?"
+},
+"give": {
+"et": "Anna",
+"en": "Give"
+},
+"thanks": {
+"et": "Ait\u00e4h sulle!",
+"en": "Thank you!"
+},
+"learn": {
+"et": "\u00d5pi",
+"en": "Learn"
+},
+"learned": {
+"et": "Oskad",
+"en": "Learned"
+},
+"need_point": {
+"et": "Vaja t\u00e4hte",
+"en": "Needs a star"
+},
+"learn_first": {
+"et": "\u00d5pi enne",
+"en": "First learn"
+},
+"stars": {
+"et": "T\u00e4hti",
+"en": "Stars"
+},
+"put": {
+"et": "Pane siia",
+"en": "Put it here"
+},
+"turn": {
+"et": "P\u00f6\u00f6ra",
+"en": "Turn"
+},
+"no_room": {
+"et": "Siia ei mahu",
+"en": "No room here"
+},
+"subtitle": {
+"et": "Metsikus looduses",
+"en": "In the wild"
+},
+"play": {
+"et": "M\u00e4ngi",
+"en": "Play"
+},
+"go_on": {
+"et": "Edasi",
+"en": "Continue"
+},
+"new_game": {
+"et": "Uus m\u00e4ng",
+"en": "New game"
+},
+"help": {
+"et": "Abi",
+"en": "Help"
+},
+"settings": {
+"et": "Seaded",
+"en": "Settings"
+},
+"pause": {
+"et": "Paus",
+"en": "Pause"
+},
+"sure": {
+"et": "Kas alustad otsast?",
+"en": "Start from the beginning?"
+},
+"sure2": {
+"et": "Vana m\u00e4ng kaob \u00e4ra.",
+"en": "Your old game will be gone."
+},
+"keep": {
+"et": "Ei, m\u00e4ngin edasi",
+"en": "No, keep playing"
+},
+"start_over": {
+"et": "Jah, alusta uut",
+"en": "Yes, start again"
+},
+"language": {
+"et": "Keel",
+"en": "Language"
+},
+"size": {
+"et": "Suurus",
+"en": "Size"
+},
+"sound": {
+"et": "Heli",
+"en": "Sound"
+},
+"auto": {
+"et": "T\u00f6\u00f6riist ise k\u00e4tte",
+"en": "Pick the tool for me"
+},
+"on": {
+"et": "Sees",
+"en": "On"
+},
+"off": {
+"et": "V\u00e4ljas",
+"en": "Off"
+},
+"h_move": {
+"et": "Liigu",
+"en": "Move"
+},
+"h_act": {
+"et": "Tee, v\u00f5ta, r\u00e4\u00e4gi",
+"en": "Do, take, talk"
+},
+"h_back": {
+"et": "Tagasi",
+"en": "Back"
+},
+"h_tool": {
+"et": "Kasuta t\u00f6\u00f6riista",
+"en": "Use the tool"
+},
+"h_build": {
+"et": "Ehita",
+"en": "Build"
+},
+"h_choose": {
+"et": "Vali t\u00f6\u00f6riist",
+"en": "Choose a tool"
+},
+"h_bag": {
+"et": "Kott",
+"en": "Bag"
+},
+"h_pause": {
+"et": "Paus",
+"en": "Pause"
+},
+"h_eat": {
+"et": "S\u00f6\u00f6",
+"en": "Eat"
+},
+"you": {
+"et": "Sina",
+"en": "You"
+},
+"bench": {
+"et": "Laud",
+"en": "Bench"
+},
+"tent": {
+"et": "Telk",
+"en": "Tent"
+},
+"g_garden": {
+"et": "Tee kastpeenar",
+"en": "Build a raised bed"
+},
+"g_plant": {
+"et": "Istuta porgandid",
+"en": "Plant carrots"
+},
+"g_grow": {
+"et": "Porgandid kasvavad",
+"en": "The carrots are growing"
+},
+"g_pick": {
+"et": "Korja porgandid",
+"en": "Pick the carrots"
+},
+"g_bring": {
+"et": "Vii porgandid Leinale",
+"en": "Take the carrots to Leina"
+},
+"c_garden": {
+"et": "Peenar on valmis!",
+"en": "The raised bed is ready!"
+},
+"c_garden2": {
+"et": "Vali, mida istutad.",
+"en": "Choose what to plant."
+},
+"plant": {
+"et": "Istuta",
+"en": "Plant"
+},
+"plant_title": {
+"et": "Mida istutad?",
+"en": "What will you plant?"
+},
+"plant_sub": {
+"et": "Taimed kasvavad ka siis, kui sa magad.",
+"en": "Plants grow while you sleep, too."
+},
+"harvest": {
+"et": "Korja saak",
+"en": "Harvest"
+},
+"growing": {
+"et": "Kasvab",
+"en": "Growing"
+},
+"lift": {
+"et": "T\u00f5sta",
+"en": "Move"
+},
+"apart": {
+"et": "V\u00f5ta lahti",
+"en": "Take apart"
+},
+"still_growing": {
+"et": "Taim kasvab veel",
+"en": "The plant is still growing"
+},
+"greet": {
+"et": "Tervita",
+"en": "Say hello"
+},
+"pet": {
+"et": "Paita",
+"en": "Pet"
+},
+"c_nups": {
+"et": "Nups on sinu s\u00f5ber!",
+"en": "Nups is your friend!"
+},
+"c_nups2": {
+"et": "Ta tuleb sinuga kaasa.",
+"en": "It comes along with you."
+},
+"nups_falls": {
+"et": "T\u00e4helangus!",
+"en": "A falling star!"
+},
+"stop": {
+"et": "Aitab t\u00e4naseks",
+"en": "Stop for today"
+},
+"friend": {
+"et": "S\u00f5ber",
+"en": "Friend"
+},
+"thanks2": {
+"et": "Ait\u00e4h, Simm! Sa oled tore s\u00f5ber.",
+"en": "Thank you, Simm! You are a great friend."
+},
+"c_leina": {
+"et": "Leina on sinu s\u00f5ber!",
+"en": "Leina is your friend!"
+},
+"c_bronkings": {
+"et": "Bronkings on sinu s\u00f5ber!",
+"en": "Bronkings is your friend!"
+},
+"new_find": {
+"et": "Uus leid",
+"en": "New find"
+},
+"later": {
+"et": "Hiljem",
+"en": "Later"
+},
+"back_up": {
+"et": "Pane tagasi",
+"en": "Put back"
+}
+}

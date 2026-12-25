@@ -1,0 +1,15 @@
+.godot/
+*.import
+*.uid
+out/
+shots/
+# pictures that Godot takes out of the models when it imports them
+items/*.png
+assets/*_*_*.png
+assets/*_*_*.jpg
+assets/simm_*.png
+assets/simm_*.jpg
+assets/leina_*.png
+assets/leina_*.jpg
+assets/bronkings_*.png
+assets/nups_*.png

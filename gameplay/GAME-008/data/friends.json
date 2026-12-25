@@ -1,0 +1,134 @@
+{
+ "about": "PROPOSAL, written for GAME-008 and not in browser 0.6: small wishes from day 2, a new line each day, small gifts after help. The first big wish and its reward stay as in 0.6 (data/game.json, people).",
+ "petals": 5,
+ "ranger": {
+  "gift": {
+   "berries": 3
+  },
+  "lines": [
+   {
+    "et": "Taimed kasvavad ka siis, kui sa magad.",
+    "en": "Plants grow even while you sleep."
+   },
+   {
+    "et": "N\u00e4gin hommikul siili. Ta jooksis p\u00f5\u00f5sasse.",
+    "en": "I saw a hedgehog this morning. It ran into a bush."
+   },
+   {
+    "et": "Karikakrad p\u00f6\u00f6ravad end p\u00e4ikese poole.",
+    "en": "Daisies turn towards the sun."
+   },
+   {
+    "et": "Nups l\u00f5hnab nagu mets. Mulle meeldib see.",
+    "en": "Nups smells like the forest. I like that."
+   },
+   {
+    "et": "Porgandist saab magusa l\u00f5unas\u00f6\u00f6gi.",
+    "en": "Carrots make a sweet lunch."
+   }
+  ],
+  "wishes": [
+   {
+    "need": {
+     "herbs": 2
+    },
+    "give": {
+     "berries": 3
+    },
+    "text": {
+     "et": "Kas tood mulle kaks maitsetaime?",
+     "en": "Can you bring me two herbs?"
+    }
+   },
+   {
+    "need": {
+     "berries": 3
+    },
+    "give": {
+     "wood": 4
+    },
+    "text": {
+     "et": "Kas tood mulle kolm marja?",
+     "en": "Can you bring me three berries?"
+    }
+   },
+   {
+    "need": {
+     "wood": 2
+    },
+    "give": {
+     "herbs": 3
+    },
+    "text": {
+     "et": "Kas tood mulle puitu? Vajan kahte.",
+     "en": "Can you bring me wood? I need two."
+    }
+   }
+  ]
+ },
+ "miner": {
+  "gift": {
+   "stone": 3
+  },
+  "lines": [
+   {
+    "et": "L\u00f6\u00f6 suurt kivi kirkaga. Siis saad palju kive.",
+    "en": "Hit a big rock with the pickaxe. You get many stones."
+   },
+   {
+    "et": "L\u00f5kke \u00e4\u00e4res on \u00f6\u00f6sel hea ja soe.",
+    "en": "It is nice and warm by the fire at night."
+   },
+   {
+    "et": "Ma teen t\u00e4na uut haamrit.",
+    "en": "I am making a new hammer today."
+   },
+   {
+    "et": "V\u00e4sinud? Telgis saab alati puhata.",
+    "en": "Tired? You can always rest in the tent."
+   },
+   {
+    "et": "Leina teeb parimat suppi. Psst, see on saladus!",
+    "en": "Leina makes the best soup. Psst, that is a secret!"
+   }
+  ],
+  "wishes": [
+   {
+    "need": {
+     "stone": 3
+    },
+    "give": {
+     "wood": 4
+    },
+    "text": {
+     "et": "Kas tood mulle kolm kivi?",
+     "en": "Can you bring me three stones?"
+    }
+   },
+   {
+    "need": {
+     "wood": 3
+    },
+    "give": {
+     "stone": 4
+    },
+    "text": {
+     "et": "Kas tood mulle puitu? Vajan kolme.",
+     "en": "Can you bring me wood? I need three."
+    }
+   },
+   {
+    "need": {
+     "berries": 3
+    },
+    "give": {
+     "stone": 4
+    },
+    "text": {
+     "et": "K\u00f5ht on t\u00fchi. Kas sul on kolm marja?",
+     "en": "I am hungry. Do you have three berries?"
+    }
+   }
+  ]
+ }
+}

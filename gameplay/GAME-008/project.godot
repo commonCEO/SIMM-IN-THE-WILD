@@ -1,0 +1,25 @@
+; GAME-008 project. Open this folder in Godot 4.7 and press play: the camp of the approved painting with the new,
+; picture-first interface (res://demo/main.tscn). Keyboard, mouse and controller work side by side.
+
+config_version=5
+
+[application]
+
+config/name="GAME-008 easy interface"
+run/main_scene="res://demo/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="disabled"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=2
+textures/default_filters/anisotropic_filtering_level=3

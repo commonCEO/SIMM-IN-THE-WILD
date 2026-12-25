@@ -1,0 +1,1141 @@
+{
+ "about": "Exported from src/model.js and src/i18n.js by fixtures/export_data.mjs. Do not edit by hand.",
+ "sources": {
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938",
+  "src/i18n.js": "8595a270b98251a1f38319768547a67f911ed0a40ceb408f34e7b7a284728ea2"
+ },
+ "stack": 20,
+ "start": {
+  "tools": [
+   "hand",
+   "axe"
+  ],
+  "health": 5,
+  "hunger": 100,
+  "slots": 20,
+  "level": 1,
+  "xp": 0,
+  "points": 0,
+  "day": 1,
+  "time": 0
+ },
+ "day_length": 360,
+ "night_from": 300,
+ "hunger_per_second": 0.045,
+ "level_step": 35,
+ "tools": [
+  {
+   "id": "hand",
+   "name": {
+    "et": "K\u00e4si",
+    "en": "Hand"
+   }
+  },
+  {
+   "id": "axe",
+   "name": {
+    "et": "Kirves",
+    "en": "Axe"
+   }
+  },
+  {
+   "id": "pickaxe",
+   "name": {
+    "et": "Kirka",
+    "en": "Pickaxe"
+   }
+  },
+  {
+   "id": "bow",
+   "name": {
+    "et": "Vibu",
+    "en": "Bow"
+   }
+  },
+  {
+   "id": "torch",
+   "name": {
+    "et": "T\u00f5rvik",
+    "en": "Torch"
+   }
+  },
+  {
+   "id": "rod",
+   "name": {
+    "et": "\u00d5ng",
+    "en": "Fishing rod"
+   }
+  }
+ ],
+ "items": {
+  "bone": {
+   "et": "Luu",
+   "en": "Bone"
+  },
+  "cloth": {
+   "et": "Kangas",
+   "en": "Cloth"
+  },
+  "fang": {
+   "et": "Kihv",
+   "en": "Fang"
+  },
+  "fur": {
+   "et": "Karusnahk",
+   "en": "Fur"
+  },
+  "frostShard": {
+   "et": "J\u00e4\u00e4kild",
+   "en": "Frost shard"
+  },
+  "trollMoss": {
+   "et": "Trollisammal",
+   "en": "Troll moss"
+  },
+  "gold": {
+   "et": "Kuld",
+   "en": "Gold"
+  },
+  "banana": {
+   "et": "Banaan",
+   "en": "Banana"
+  },
+  "salve": {
+   "et": "Ravisalv",
+   "en": "Healing salve"
+  },
+  "wood": {
+   "et": "Puit",
+   "en": "Wood"
+  },
+  "stone": {
+   "et": "Kivi",
+   "en": "Stone"
+  },
+  "berries": {
+   "et": "Marjad",
+   "en": "Berries"
+  },
+  "crystal": {
+   "et": "Kristall",
+   "en": "Crystal"
+  },
+  "star": {
+   "et": "T\u00e4hemetall",
+   "en": "Star metal"
+  },
+  "herbs": {
+   "et": "Maitsetaim",
+   "en": "Herb"
+  },
+  "meat": {
+   "et": "Metsloomaliha",
+   "en": "Wild meat"
+  },
+  "roast": {
+   "et": "K\u00fcpseliha",
+   "en": "Roast meat"
+  },
+  "stew": {
+   "et": "Metsahautis",
+   "en": "Forest stew"
+  },
+  "ironOre": {
+   "et": "Rauamaak",
+   "en": "Iron ore"
+  },
+  "copperOre": {
+   "et": "Vasemaak",
+   "en": "Copper ore"
+  },
+  "iron": {
+   "et": "Rauakang",
+   "en": "Iron ingot"
+  },
+  "copper": {
+   "et": "Vasekang",
+   "en": "Copper ingot"
+  },
+  "slab": {
+   "et": "Kiviplaat",
+   "en": "Stone slab"
+  },
+  "fish": {
+   "et": "Kala",
+   "en": "Fish"
+  },
+  "cookedFish": {
+   "et": "K\u00fcpsetatud kala",
+   "en": "Cooked fish"
+  },
+  "carrot": {
+   "et": "Porgand",
+   "en": "Carrot"
+  },
+  "potato": {
+   "et": "Kartul",
+   "en": "Potato"
+  },
+  "magicFlower": {
+   "et": "V\u00f5lulill",
+   "en": "Magic flower"
+  },
+  "healPotion": {
+   "et": "Tervendav jook",
+   "en": "Healing potion"
+  },
+  "speedPotion": {
+   "et": "Kiirusejook",
+   "en": "Speed potion"
+  },
+  "peacePotion": {
+   "et": "Loomas\u00f5bra jook",
+   "en": "Animal friendship potion"
+  },
+  "water": {
+   "et": "Joogivesi",
+   "en": "Drinking water"
+  },
+  "pearl": {
+   "et": "Merep\u00e4rl",
+   "en": "Sea pearl"
+  },
+  "fiber": {
+   "et": "Taimekiud",
+   "en": "Plant fibre"
+  },
+  "sand": {
+   "et": "Liiv",
+   "en": "Sand"
+  },
+  "glass": {
+   "et": "Klaas",
+   "en": "Glass"
+  },
+  "bakedPotato": {
+   "et": "K\u00fcpsekartul",
+   "en": "Baked potato"
+  }
+ },
+ "recipes": [
+  {
+   "id": "boneBow",
+   "cost": {
+    "bone": 3,
+    "fiber": 2,
+    "wood": 2
+   },
+   "gear": "bow",
+   "name": {
+    "et": "Tugevdatud vibu",
+    "en": "Reinforced bow"
+   }
+  },
+  {
+   "id": "salve",
+   "cost": {
+    "trollMoss": 1,
+    "herbs": 1
+   },
+   "item": true,
+   "hand": true,
+   "name": {
+    "et": "Ravisalv",
+    "en": "Healing salve"
+   }
+  },
+  {
+   "id": "fiberFromCloth",
+   "cost": {
+    "cloth": 1
+   },
+   "quantity": 4,
+   "item": true,
+   "output": "fiber",
+   "hand": true,
+   "name": {
+    "et": "Taimekiud kangast",
+    "en": "Fibre from cloth"
+   }
+  },
+  {
+   "id": "hunterCharm",
+   "cost": {
+    "fang": 2,
+    "fur": 2,
+    "fiber": 1
+   },
+   "gear": "charm",
+   "name": {
+    "et": "Jahimehe amulett",
+    "en": "Hunter charm"
+   }
+  },
+  {
+   "id": "frostLamp",
+   "cost": {
+    "frostShard": 2,
+    "bone": 1,
+    "stone": 2
+   },
+   "build": true,
+   "name": {
+    "et": "J\u00e4\u00e4latern",
+    "en": "Frost lantern"
+   }
+  },
+  {
+   "id": "goldLamp",
+   "cost": {
+    "gold": 3,
+    "glass": 1,
+    "wood": 2
+   },
+   "build": true,
+   "name": {
+    "et": "Kuldlatern",
+    "en": "Golden lantern"
+   }
+  },
+  {
+   "id": "fiber",
+   "cost": {
+    "herbs": 1
+   },
+   "quantity": 3,
+   "item": true,
+   "hand": true,
+   "name": {
+    "et": "Taimekiud",
+    "en": "Plant fibre"
+   }
+  },
+  {
+   "id": "axe",
+   "cost": {
+    "wood": 3,
+    "stone": 4,
+    "fiber": 1
+   },
+   "name": {
+    "et": "Kivikirves",
+    "en": "Stone axe"
+   }
+  },
+  {
+   "id": "pickaxe",
+   "cost": {
+    "wood": 3,
+    "stone": 3,
+    "fiber": 1
+   },
+   "name": {
+    "et": "Kivikirka",
+    "en": "Stone pickaxe"
+   }
+  },
+  {
+   "id": "torch",
+   "cost": {
+    "wood": 2,
+    "fiber": 1
+   },
+   "name": {
+    "et": "T\u00f5rvik",
+    "en": "Torch"
+   }
+  },
+  {
+   "id": "bow",
+   "cost": {
+    "wood": 6,
+    "fiber": 3
+   },
+   "name": {
+    "et": "Vibu",
+    "en": "Bow"
+   }
+  },
+  {
+   "id": "rod",
+   "cost": {
+    "wood": 4,
+    "fiber": 2
+   },
+   "name": {
+    "et": "\u00d5ng",
+    "en": "Fishing rod"
+   }
+  },
+  {
+   "id": "ironAxe",
+   "cost": {
+    "wood": 3,
+    "iron": 2,
+    "fiber": 1
+   },
+   "gear": "axe",
+   "name": {
+    "et": "Raudkirves",
+    "en": "Iron axe"
+   }
+  },
+  {
+   "id": "copperPickaxe",
+   "cost": {
+    "wood": 3,
+    "copper": 2,
+    "fiber": 1
+   },
+   "gear": "pickaxe",
+   "name": {
+    "et": "Vaskkirka",
+    "en": "Copper pickaxe"
+   }
+  },
+  {
+   "id": "bag",
+   "cost": {
+    "fiber": 12,
+    "herbs": 2
+   },
+   "upgrade": true,
+   "name": {
+    "et": "Suurem seljakott (+5 pesa)",
+    "en": "Larger backpack (+5 slots)"
+   }
+  },
+  {
+   "id": "roast",
+   "cost": {
+    "meat": 1
+   },
+   "cook": true,
+   "name": {
+    "et": "K\u00fcpsetatud liha",
+    "en": "Roast meat"
+   }
+  },
+  {
+   "id": "bakedPotato",
+   "cost": {
+    "potato": 1
+   },
+   "cook": true,
+   "name": {
+    "et": "K\u00fcpsekartul",
+    "en": "Baked potato"
+   }
+  },
+  {
+   "id": "stew",
+   "cost": {
+    "meat": 1,
+    "carrot": 1,
+    "potato": 1,
+    "herbs": 1,
+    "water": 1
+   },
+   "cook": true,
+   "name": {
+    "et": "Metsahautis",
+    "en": "Forest stew"
+   }
+  },
+  {
+   "id": "cookedFish",
+   "cost": {
+    "fish": 1
+   },
+   "cook": true,
+   "name": {
+    "et": "K\u00fcpsetatud kala",
+    "en": "Cooked fish"
+   }
+  },
+  {
+   "id": "iron",
+   "cost": {
+    "ironOre": 2
+   },
+   "smelt": true,
+   "name": {
+    "et": "Rauakang",
+    "en": "Iron ingot"
+   }
+  },
+  {
+   "id": "copper",
+   "cost": {
+    "copperOre": 2
+   },
+   "smelt": true,
+   "name": {
+    "et": "Vasekang",
+    "en": "Copper ingot"
+   }
+  },
+  {
+   "id": "slab",
+   "cost": {
+    "stone": 2
+   },
+   "smelt": true,
+   "name": {
+    "et": "Kiviplaat",
+    "en": "Stone slab"
+   }
+  },
+  {
+   "id": "glass",
+   "cost": {
+    "sand": 2
+   },
+   "smelt": true,
+   "name": {
+    "et": "Klaas",
+    "en": "Glass"
+   }
+  },
+  {
+   "id": "fire",
+   "cost": {
+    "wood": 5,
+    "stone": 4
+   },
+   "build": true,
+   "name": {
+    "et": "L\u00f5ke",
+    "en": "Campfire"
+   }
+  },
+  {
+   "id": "furnace",
+   "cost": {
+    "stone": 12,
+    "wood": 4
+   },
+   "build": true,
+   "name": {
+    "et": "Sulatusahi",
+    "en": "Furnace"
+   }
+  },
+  {
+   "id": "floor",
+   "cost": {
+    "wood": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Puitp\u00f5rand",
+    "en": "Wooden floor"
+   }
+  },
+  {
+   "id": "wall",
+   "cost": {
+    "wood": 2
+   },
+   "build": true,
+   "name": {
+    "et": "Puitsein",
+    "en": "Wooden wall"
+   }
+  },
+  {
+   "id": "door",
+   "cost": {
+    "wood": 3,
+    "fiber": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Uks",
+    "en": "Door"
+   }
+  },
+  {
+   "id": "stoneFloor",
+   "cost": {
+    "slab": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Kivip\u00f5rand",
+    "en": "Stone floor"
+   }
+  },
+  {
+   "id": "beacon",
+   "cost": {
+    "wood": 10,
+    "star": 4,
+    "crystal": 2,
+    "iron": 2,
+    "copper": 2
+   },
+   "build": true,
+   "name": {
+    "et": "T\u00e4hemajakas",
+    "en": "Star beacon"
+   }
+  },
+  {
+   "id": "roof",
+   "cost": {
+    "wood": 2,
+    "fiber": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Katus",
+    "en": "Roof"
+   }
+  },
+  {
+   "id": "window",
+   "cost": {
+    "wood": 2,
+    "glass": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Aknaga sein",
+    "en": "Window wall"
+   }
+  },
+  {
+   "id": "chest",
+   "cost": {
+    "wood": 6,
+    "fiber": 2
+   },
+   "build": true,
+   "name": {
+    "et": "Hoiukast",
+    "en": "Storage chest"
+   }
+  },
+  {
+   "id": "bed",
+   "cost": {
+    "wood": 5,
+    "fiber": 6
+   },
+   "build": true,
+   "name": {
+    "et": "Voodi",
+    "en": "Bed"
+   }
+  },
+  {
+   "id": "table",
+   "cost": {
+    "wood": 4
+   },
+   "build": true,
+   "name": {
+    "et": "Laud",
+    "en": "Table"
+   }
+  },
+  {
+   "id": "stairs",
+   "cost": {
+    "wood": 8
+   },
+   "build": true,
+   "name": {
+    "et": "Trepp",
+    "en": "Stairs"
+   }
+  },
+  {
+   "id": "ceiling",
+   "cost": {
+    "wood": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Vahelagi",
+    "en": "Ceiling"
+   }
+  },
+  {
+   "id": "garden",
+   "cost": {
+    "wood": 4,
+    "stone": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Kastpeenar",
+    "en": "Raised bed"
+   }
+  },
+  {
+   "id": "boat",
+   "cost": {
+    "wood": 25,
+    "iron": 2,
+    "fiber": 4
+   },
+   "build": true,
+   "name": {
+    "et": "S\u00f5udepaat",
+    "en": "Rowboat"
+   }
+  },
+  {
+   "id": "deskLamp",
+   "cost": {
+    "wood": 2,
+    "copper": 1,
+    "glass": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Laualamp",
+    "en": "Desk lamp"
+   }
+  },
+  {
+   "id": "wallLamp",
+   "cost": {
+    "iron": 2,
+    "glass": 1
+   },
+   "build": true,
+   "name": {
+    "et": "Seinalatern",
+    "en": "Wall lantern"
+   }
+  },
+  {
+   "id": "yardLamp",
+   "cost": {
+    "wood": 3,
+    "iron": 1,
+    "glass": 1
+   },
+   "build": true,
+   "name": {
+    "et": "\u00d5uelatern",
+    "en": "Yard lantern"
+   }
+  },
+  {
+   "id": "crystalLamp",
+   "cost": {
+    "crystal": 1,
+    "copper": 1,
+    "stone": 2
+   },
+   "build": true,
+   "name": {
+    "et": "Kristalllamp",
+    "en": "Crystal lamp"
+   }
+  },
+  {
+   "id": "healPotion",
+   "cost": {
+    "herbs": 2,
+    "berries": 2,
+    "water": 1
+   },
+   "item": true,
+   "name": {
+    "et": "Tervendav jook",
+    "en": "Healing potion"
+   }
+  },
+  {
+   "id": "speedPotion",
+   "cost": {
+    "magicFlower": 1,
+    "carrot": 1,
+    "water": 1
+   },
+   "item": true,
+   "name": {
+    "et": "Kiirusejook",
+    "en": "Speed potion"
+   }
+  },
+  {
+   "id": "peacePotion",
+   "cost": {
+    "magicFlower": 1,
+    "herbs": 2,
+    "water": 1
+   },
+   "item": true,
+   "name": {
+    "et": "Loomas\u00f5bra jook",
+    "en": "Animal friendship potion"
+   }
+  },
+  {
+   "id": "water",
+   "cost": {},
+   "item": true,
+   "water": true,
+   "hand": true,
+   "name": {
+    "et": "T\u00e4ida veepudel",
+    "en": "Fill water bottle"
+   }
+  },
+  {
+   "id": "nest",
+   "cost": {
+    "wood": 8,
+    "star": 2,
+    "fiber": 3
+   },
+   "build": true,
+   "name": {
+    "et": "Tulnuka pesa",
+    "en": "Alien nest"
+   }
+  }
+ ],
+ "foods": {
+  "banana": [
+   22,
+   1
+  ],
+  "stew": [
+   65,
+   3
+  ],
+  "roast": [
+   40,
+   2
+  ],
+  "cookedFish": [
+   45,
+   2
+  ],
+  "berries": [
+   25,
+   1
+  ],
+  "carrot": [
+   30,
+   1
+  ],
+  "bakedPotato": [
+   35,
+   1
+  ]
+ },
+ "people": [
+  {
+   "id": "ranger",
+   "name": "LEINA",
+   "request": {
+    "carrot": 3
+   },
+   "reward": {
+    "herbs": 4,
+    "wood": 8
+   },
+   "line": {
+    "et": "TERE! SEEMNEST V\u00d5IB KASVADA SUUR IDEE.",
+    "en": "HELLO! A BIG IDEA CAN GROW FROM A TINY SEED."
+   },
+   "task": {
+    "et": "KASVATA JA TOO KOLM PORGANDIT.",
+    "en": "GROW AND BRING THREE CARROTS."
+   }
+  },
+  {
+   "id": "miner",
+   "name": "BRONKINGS",
+   "request": {
+    "iron": 2
+   },
+   "reward": {
+    "crystal": 2,
+    "copper": 3
+   },
+   "line": {
+    "et": "HEA T\u00d6\u00d6 ALGAB AUSAST KAUBAST.",
+    "en": "GOOD WORK BEGINS WITH A FAIR DEAL."
+   },
+   "task": {
+    "et": "TOO KAKS RAUAKANGI. AITAN SUL SEPANA EDASI J\u00d5UDA.",
+    "en": "BRING TWO IRON INGOTS. I WILL HELP YOU LEARN THE CRAFT."
+   }
+  }
+ ],
+ "skills": [
+  {
+   "id": "combat",
+   "branch": "combat",
+   "max": 3,
+   "requires": null,
+   "name": {
+    "et": "Vapper seikleja",
+    "en": "Brave adventurer"
+   },
+   "description": {
+    "et": "+1 l\u00f6\u00f6gij\u00f5udu ja \u00fcks lisas\u00fcda igal astmel.",
+    "en": "+1 attack power and one extra heart per rank."
+   }
+  },
+  {
+   "id": "quickdraw",
+   "branch": "combat",
+   "max": 1,
+   "requires": "combat",
+   "name": {
+    "et": "T\u00e4psuslask",
+    "en": "Quick draw"
+   },
+   "description": {
+    "et": "Vibu laeb 35% kiiremini ning laetud nool teeb rohkem kahju.",
+    "en": "Your bow charges 35% faster and charged arrows deal more damage."
+   }
+  },
+  {
+   "id": "guardian",
+   "branch": "combat",
+   "max": 1,
+   "requires": "combat",
+   "name": {
+    "et": "Kindel s\u00fcda",
+    "en": "Steady heart"
+   },
+   "description": {
+    "et": "Kolm lisas\u00fcdant. Pikem puutumatus p\u00e4rast pihta saamist.",
+    "en": "Three extra hearts. Longer protection after taking damage."
+   }
+  },
+  {
+   "id": "craft",
+   "branch": "craft",
+   "max": 3,
+   "requires": null,
+   "name": {
+    "et": "Nutikas meister",
+    "en": "Clever crafter"
+   },
+   "description": {
+    "et": "Meisterdamine ja ehitamine maksab iga astmega 10% v\u00e4hem.",
+    "en": "Crafting and building cost 10% less per rank."
+   }
+  },
+  {
+   "id": "mason",
+   "branch": "craft",
+   "max": 1,
+   "requires": "craft",
+   "name": {
+    "et": "Kivimeister",
+    "en": "Stoneworker"
+   },
+   "description": {
+    "et": "Sulatusahjust saad kaks korda rohkem kiviplaate.",
+    "en": "Smelt twice as many stone slabs."
+   }
+  },
+  {
+   "id": "smelter",
+   "branch": "craft",
+   "max": 1,
+   "requires": "craft",
+   "name": {
+    "et": "Ahjumeister",
+    "en": "Fire keeper"
+   },
+   "description": {
+    "et": "Puit p\u00f5leb ahjus ja l\u00f5kkes kaks korda kauem.",
+    "en": "Wood burns twice as long in furnaces and campfires."
+   }
+  },
+  {
+   "id": "gather",
+   "branch": "gather",
+   "max": 3,
+   "requires": null,
+   "name": {
+    "et": "Metsa s\u00f5ber",
+    "en": "Forest friend"
+   },
+   "description": {
+    "et": "Korjad rohkem materjale ning t\u00f6\u00f6riistad t\u00f6\u00f6tavad kiiremini.",
+    "en": "Gather more materials and use tools faster."
+   }
+  },
+  {
+   "id": "logger",
+   "branch": "gather",
+   "max": 1,
+   "requires": "gather",
+   "name": {
+    "et": "Puuraidur",
+    "en": "Woodcutter"
+   },
+   "description": {
+    "et": "Igast puust saad veel kaks puitu. K\u00e4nnud annavad kolm puitu.",
+    "en": "Get two extra wood per tree. Stumps yield three wood."
+   }
+  },
+  {
+   "id": "angler",
+   "branch": "gather",
+   "max": 1,
+   "requires": "gather",
+   "name": {
+    "et": "Kalameister",
+    "en": "Master angler"
+   },
+   "description": {
+    "et": "Iga \u00f5nnestunud p\u00fc\u00fcgiga saad kaks kala.",
+    "en": "Every successful catch yields two fish."
+   }
+  },
+  {
+   "id": "star",
+   "branch": "star",
+   "max": 3,
+   "requires": null,
+   "name": {
+    "et": "T\u00e4heleiutaja",
+    "en": "Star inventor"
+   },
+   "description": {
+    "et": "Nups aeglustab l\u00e4hedasi vastaseid tugevamalt ja t\u00f6\u00f6tab kiiremini.",
+    "en": "Nups slows nearby enemies more and works faster."
+   }
+  },
+  {
+   "id": "frost",
+   "branch": "star",
+   "max": 1,
+   "requires": "star",
+   "name": {
+    "et": "T\u00e4heudu",
+    "en": "Star mist"
+   },
+   "description": {
+    "et": "Nupsi aeglustav aura ulatub kaugemale.",
+    "en": "Nups's slowing aura reaches farther."
+   }
+  },
+  {
+   "id": "leap",
+   "branch": "gather",
+   "max": 2,
+   "requires": "gather",
+   "name": {
+    "et": "K\u00f5rge h\u00fcpe",
+    "en": "High jump"
+   },
+   "description": {
+    "et": "Iga aste lubab h\u00fcpata \u00fche maapinna astme v\u00f5rra k\u00f5rgemale.",
+    "en": "Each rank lets you jump one terrain level higher."
+   }
+  },
+  {
+   "id": "helper",
+   "branch": "star",
+   "max": 1,
+   "requires": "star",
+   "name": {
+    "et": "Usin abiline",
+    "en": "Eager helper"
+   },
+   "description": {
+    "et": "Baasi j\u00e4etud Nups toob kaks korda rohkem marju.",
+    "en": "Nups brings twice as many berries when left at camp."
+   }
+  }
+ ],
+ "quests": {
+  "et": [
+   "Esimesed varud",
+   "T\u00f6\u00f6riistad seikluseks",
+   "Valgus pimeduses",
+   "Metsa saladus",
+   "S\u00f5ber t\u00e4htedelt",
+   "Oma paik maailmas",
+   "Kolm t\u00e4histaevast",
+   "T\u00e4hemajakas"
+  ],
+  "en": [
+   "First supplies",
+   "Tools for adventure",
+   "Light in the dark",
+   "Forest secret",
+   "A friend from the stars",
+   "A place of your own",
+   "Three starry nights",
+   "Star beacon"
+  ]
+ },
+ "loose": {
+  "branch": {
+   "item": "wood",
+   "n": 1
+  },
+  "pebble": {
+   "item": "stone",
+   "n": 1
+  },
+  "sand": {
+   "item": "sand",
+   "n": 3
+  }
+ },
+ "gather": {
+  "tree": {
+   "item": "wood",
+   "n": 5,
+   "hits": 3,
+   "tool": "axe"
+  },
+  "boulder": {
+   "item": "stone",
+   "n": 4,
+   "hits": 3,
+   "tool": "pickaxe"
+  },
+  "bush": {
+   "item": "berries",
+   "n": 3,
+   "hits": 1
+  },
+  "herb": {
+   "item": "herbs",
+   "n": 3,
+   "hits": 1
+  }
+ },
+ "crops": {
+  "carrot": {
+   "seconds": 180,
+   "n": 3
+  },
+  "potato": {
+   "seconds": 240,
+   "n": 4
+  },
+  "berries": {
+   "seconds": 210,
+   "n": 3
+  },
+  "herbs": {
+   "seconds": 180,
+   "n": 3
+  },
+  "magicFlower": {
+   "seconds": 300,
+   "n": 2
+  }
+ }
+}

@@ -1,0 +1,767 @@
+extends SceneTree
+## GAME-008 headless tests: the rules (camp.gd) and the pages (ui/pages.gd, ui/window.gd).
+## From gameplay/GAME-008 run:
+##   godot --headless --path . --import          (once, for the pictures and class names)
+##   godot --headless --path . --script res://tests/run_tests.gd
+## Exit code 0 when every check passes. A test that stops on a script error counts as failed.
+## The playable scene has its own test: tests/run_play.gd.
+
+const Camp := preload("res://camp.gd")
+const Kit := preload("res://ui/kit.gd")
+const Pages := preload("res://ui/pages.gd")
+const Win := preload("res://ui/window.gd")
+const Hud := preload("res://ui/hud.gd")
+
+const TESTS := [
+	"test_data_comes_from_browser_0_6",
+	"test_numbers_stand_in_the_source",
+	"test_start",
+	"test_bag_is_all_or_nothing",
+	"test_tools_and_harvest",
+	"test_first_pickaxe",
+	"test_step_only_when_all_is_there",
+	"test_costs_with_the_craft_skill",
+	"test_every_recipe_has_an_answer",
+	"test_recipes_show_up_when_known",
+	"test_goals_to_leinas_carrots",
+	"test_raised_bed_matches_browser",
+	"test_morning_tells_what_changed",
+	"test_things_grow_back",
+	"test_lift_move_and_take_apart",
+	"test_friends_only_grow",
+	"test_wishes_can_be_met_here",
+	"test_nups",
+	"test_levels_and_skills",
+	"test_food_and_night",
+	"test_texts",
+	"test_pages_can_be_read",
+	"test_pages_stay_inside_and_do_not_overlap",
+	"test_everything_reachable_by_pad",
+	"test_presses_for_the_first_pickaxe",
+	"test_refusal_is_shown_in_the_window",
+	"test_way_back_keeps_its_place",
+	"test_mouse",
+	"test_nothing_is_lost_by_one_press",
+	"test_two_languages",
+	"test_hud_signs",
+]
+
+
+class Errors extends Logger:
+	var errors := 0
+	func _log_error(_f: String, _file: String, _line: int, _code: String, _why: String, _edit: bool, type: int, _bt: Array[ScriptBacktrace]) -> void:
+		if type != Logger.ERROR_TYPE_WARNING: errors += 1
+
+
+var _errors := Errors.new()
+var _checks := 0
+var _failures := 0
+var _current := ""
+
+
+func _initialize() -> void:
+	OS.add_logger(_errors)
+	process_frame.connect(_run, CONNECT_ONE_SHOT)
+
+
+func _run() -> void:
+	for t in TESTS:
+		_current = t
+		var before := _failures
+		var logged := _errors.errors
+		var finished = call(t)
+		check(finished == true, "ran to the end without a script error")
+		check(_errors.errors == logged, "no error was logged (%d)" % (_errors.errors - logged))
+		print("%s %s" % ["ok  " if _failures == before else "FAIL", t])
+	print("GAME-008: %d tests, %d checks, %d failed" % [TESTS.size(), _checks, _failures])
+	quit(1 if _failures > 0 else 0)
+
+
+func check(ok: bool, what: String) -> void:
+	_checks += 1
+	if not ok:
+		_failures += 1
+		print("  not ok in %s: %s" % [_current, what])
+
+
+func same(a, b, what: String) -> void:
+	check(str(a) == str(b), "%s: got %s, wanted %s" % [what, a, b])
+
+
+func camp(items := {}) -> RefCounted:
+	var c = Camp.new()
+	for k in items: c.add(k, items[k])
+	return c
+
+
+func window(c, places := ["bench"], pad := true) -> Control:
+	var w = Win.new()
+	w.c = c
+	w.ui.pad = pad
+	w.ui.places = places
+	w.size = Vector2(1920, 1080)
+	return w
+
+
+# ---------------------------------------------------------------- data
+func _source(path: String) -> String:
+	return ProjectSettings.globalize_path("res://").path_join("../../" + path)
+
+
+func test_data_comes_from_browser_0_6() -> bool:
+	var c = camp()
+	for f in c.data.sources:
+		var p := _source(f)
+		if not FileAccess.file_exists(p):
+			print("  note: %s is not beside this project, so its hash was not compared" % f)
+			continue
+		same(FileAccess.get_sha256(p), c.data.sources[f], f + " unchanged since the export")
+	same(c.data.recipes.size(), 48, "recipes")
+	same(c.data.items.size(), 37, "items")
+	same(c.data.skills.size(), 13, "skills")
+	return true
+
+
+func test_numbers_stand_in_the_source() -> bool:
+	# Numbers that live inside functions of game.js were copied by hand. This reads the lines they came from.
+	var p := _source("src/game.js")
+	if not FileAccess.file_exists(p): return true
+	var t := FileAccess.get_file_as_string(p)
+	for a in ["const n=(r.type==='wood'?5:r.type==='stone'?4:3)+(state.skills.gather||0)", "r.type==='wood'?1080:360", "['berries','herbs','cactus'].includes(r.type)?3:1+(state.skills.gather||0)",
+			"state.time>55||state.day>1", "addOrDrop('star',6);gainXP(state,35)", "state.worldAge+=360-state.time;state.day++;state.time=0;"]:
+		check(t.contains(a), "game.js has: " + a)
+	var m := FileAccess.get_file_as_string(_source("src/model.js"))
+	for a in ["(s.worldAge-bed.planted)/crops[bed.crop].duration", "s.harvested++;gainXP(s,10)", "s.npcQuests[npc.id]=true;gainXP(s,35)"]:
+		check(m.contains(a), "model.js has: " + a)
+	return true
+
+
+func test_start() -> bool:
+	var c = camp()
+	same(c.s.tools, ["hand", "axe"], "tools at the start")
+	same(c.s.slots, 20, "bag")
+	same(c.max_health(), 5, "hearts")
+	same(c.goal_id(), "pickaxe", "first goal")
+	same(c.used(), 0, "empty bag")
+	return true
+
+
+func test_bag_is_all_or_nothing() -> bool:
+	var c = camp({"wood": 25})
+	same(c.used(), 2, "25 wood is two stacks of at most 20")
+	same(c.stacks().map(func(e): return e.n), [20, 5], "stacks")
+	c.s.slots = 2
+	check(c.add("wood", 15), "15 more still fit into the second stack")
+	check(not c.add("wood", 1), "the 41st does not fit")
+	same(c.have("wood"), 40, "nothing was added by the refusal")
+	check(not c.add("stone", 1), "no free slot for a new thing")
+	return true
+
+
+# ---------------------------------------------------------------- gathering and making
+func test_tools_and_harvest() -> bool:
+	var c = camp()
+	same(c.can_work("tree"), "", "the axe comes into the hand by itself")
+	check(c.take_tool("tree"), "the tool was changed")
+	same(c.tool_id(), "axe", "axe in hand")
+	c.options.auto_tool = false
+	c.s.tool = 0
+	same(c.can_work("tree"), "need_axe", "without the help the player chooses, as in 0.6")
+	c.options.auto_tool = true
+	same(c.can_work("boulder"), "need_pickaxe", "no pickaxe yet")
+	for e in [["branch", "wood", 1], ["pebble", "stone", 1], ["herb", "herbs", 3], ["bush", "berries", 3], ["tree", "wood", 5], ["boulder", "stone", 4]]:
+		var d = camp()
+		var r: Dictionary = d.harvest(e[0])
+		same([r.id, r.n], [e[1], e[2]], e[0])
+	var g = camp()
+	g.s.skills = {"gather": 2, "logger": 1}
+	same(g.harvest("tree").n, 9, "5 wood, 2 for gathering, 2 for the logger")
+	same(g.harvest("branch").n, 1, "a branch stays one piece")
+	same(g.power("tree"), 3, "hits get stronger")
+	return true
+
+
+func test_first_pickaxe() -> bool:
+	var c = camp({"wood": 3, "stone": 3, "herbs": 1})
+	var st: Dictionary = c.status("pickaxe", ["bench"])
+	same([st.act, st.get("step", "")], ["step", "fiber"], "fibre first, offered by the same button")
+	var a: Dictionary = c.make("pickaxe", ["bench"])
+	same([a.id, a.n], ["fiber", 3], "one herb gives three fibres")
+	same(c.status("pickaxe", ["bench"]).act, "make", "now the pickaxe")
+	check(c.make("pickaxe", ["bench"]).ok, "made")
+	check(c.s.tools.has("pickaxe"), "in the hotbar")
+	same([c.have("wood"), c.have("stone"), c.have("herbs"), c.have("fiber")], [0, 0, 0, 2], "paid exactly")
+	same(c.status("pickaxe", ["bench"]).why, "have", "it says that it is there")
+	return true
+
+
+func test_step_only_when_all_is_there() -> bool:
+	var c = camp({"wood": 2, "stone": 3, "herbs": 1})
+	same(c.status("pickaxe", ["bench"]).act, "none", "wood is missing, so no half steps")
+	c.add("wood", 1)
+	same(c.status("pickaxe", []).act, "step", "fibre can be made anywhere by hand")
+	c.make("pickaxe", [])
+	same(c.status("pickaxe", []).why, "bench", "the pickaxe itself needs the bench")
+	same(c.make("pickaxe", []).ok, false, "and is not made elsewhere")
+	return true
+
+
+func test_costs_with_the_craft_skill() -> bool:
+	var c = camp()
+	same(c.cost("fire"), {"wood": 5, "stone": 4}, "fire")
+	c.s.skills["craft"] = 3
+	same(c.cost("fire"), {"wood": 4, "stone": 3}, "a tenth less per rank, rounded up")
+	return true
+
+
+func test_every_recipe_has_an_answer() -> bool:
+	# No recipe may leave the big button without a word or a picture
+	var c = camp()
+	for places in [[], ["bench"], ["bench", "fire", "furnace", "water"]]:
+		for id in c.by_id:
+			var st: Dictionary = c.status(id, places)
+			check(st.act in ["make", "build", "step"] or c.words.has("b_" + st.why), "%s at %s has a reason with words" % [id, places])
+			if st.why == "missing": check(st.lack.size() > 0 and c.words.has("s_" + st.lack[0].pic), "%s: a word on where to find %s" % [id, st.lack[0].pic])
+	return true
+
+
+func test_recipes_show_up_when_known() -> bool:
+	var c = camp()
+	check(c.known("pickaxe"), "the goal is always shown")
+	check(not c.known("frostLamp"), "a recipe with unknown materials waits")
+	var n: int = c.hidden_count()
+	c.add("wood", 1)
+	c.add("stone", 1)
+	check(c.hidden_count() < n, "finding things shows more recipes")
+	c.options.discover = false
+	same(c.hidden_count(), 0, "the help can be switched off")
+	return true
+
+
+func test_goals_to_leinas_carrots() -> bool:
+	var c = camp()
+	var seen := []
+	var all := func():
+		if seen.is_empty() or seen[-1] != c.goal_id(): seen.append(c.goal_id())
+	all.call()
+	same(c.wanted(), {"wood": true, "stone": true, "herbs": true}, "materials for the pickaxe glow")
+	for e in [["wood", 3], ["stone", 3], ["herbs", 1]]: c.add(e[0], e[1])
+	same(c.wanted(), {"bench": true}, "then the bench")
+	c.make("pickaxe", ["bench"])
+	c.make("pickaxe", ["bench"])
+	all.call()
+	for e in [["wood", 20], ["stone", 9]]: c.add(e[0], e[1])
+	check(c.place("fire", Vector2.ZERO).ok, "fire")
+	all.call()
+	same(c.wanted(), {"tent": true}, "the tent glows for resting")
+	c.rest()
+	all.call()
+	check(c.make("torch", ["bench"]).ok, "torch")
+	all.call()
+	check(c.place("garden", Vector2(1, 1)).ok, "bed")
+	all.call()
+	same([c.goal().step, c.wanted()], ["plant", {"garden": true}], "plant")
+	check(c.plant(c.beds()[0], "carrot"), "planted")
+	same([c.goal().step, c.wanted()], ["grow", {"tent": true}], "wait or sleep")
+	c.rest()
+	same([c.goal().step, c.wanted()], ["pick", {"garden": true}], "ripe in the morning")
+	check(c.harvest_bed(c.beds()[0]).ok, "harvest")
+	same([c.goal().step, c.wanted()], ["bring", {"leina": true}], "to Leina")
+	c.greet("ranger")
+	same(c.grant("ranger").reward, {"herbs": 4.0, "wood": 8.0}, "her thanks from 0.6")
+	all.call()
+	same(seen, ["pickaxe", "fire", "rest", "torch", "garden", "leina", ""], "the way through the prototype")
+	return true
+
+
+# ---------------------------------------------------------------- bed, morning, world
+func _with_bed() -> RefCounted:
+	var c = camp({"wood": 4, "stone": 1})
+	c.place("garden", Vector2(0, 0))
+	return c
+
+
+func test_raised_bed_matches_browser() -> bool:
+	for crop in camp().data.crops:
+		var c = _with_bed()
+		check(c.plant(0, crop), "plant " + crop)
+		check(not c.plant(0, "carrot"), "a full bed takes no second plant")
+		var want := {"carrot": [180, 3], "potato": [240, 4], "berries": [210, 3], "herbs": [180, 3], "magicFlower": [300, 2]}[crop] as Array
+		c.advance(want[0] - 1.0)
+		check(c.progress(0) < 1.0 and not c.harvest_bed(0).ok, crop + " is not ripe one second early")
+		c.advance(1.0)
+		var xp: int = c.s.xp
+		var r: Dictionary = c.harvest_bed(0)
+		same([r.ok, r.id, r.n], [true, crop, want[1]], "harvest")
+		check(c.s.xp == xp + 10 or r.level_up, "10 points")
+		same(c.progress(0), 0.0, "the bed is empty again")
+	return true
+
+
+func test_morning_tells_what_changed() -> bool:
+	var c = _with_bed()
+	c.add("herbs", 2)
+	c.plant(0, "carrot")
+	c.greet("ranger")
+	c.rest()
+	c.greet("ranger")
+	same(c.wish("ranger").kind, "small", "a small wish on the second day")
+	check(c.grant("ranger").ok, "helped Leina")
+	c.s.placed[0].planted = c.s.age - 1.0
+	var r: Dictionary = c.rest()
+	same(r.day, 3, "third day")
+	same(r.news.map(func(n): return n.kind), ["ripe", "gift"], "ripe carrots and a gift")
+	same([r.news[1].who, r.news[1].pic, r.news[1].n], ["ranger", "berries", 3], "three berries from Leina")
+	same(c.rest().news, [], "a quiet night has no news, and the gift does not repeat")
+	return true
+
+
+func test_things_grow_back() -> bool:
+	var c = camp()
+	check(c.take("oak_0", "tree").ok and c.take("herb_0", "herb").ok, "taken")
+	check(not c.is_there("oak_0") and not c.is_there("herb_0"), "gone")
+	same(c.take("herb_0", "herb").why, "gone", "not twice")
+	same(c.rest().news.map(func(n): return n.kind), ["back"], "the herb is back in the morning")
+	check(c.is_there("herb_0") and not c.is_there("oak_0"), "the tree needs three days")
+	c.rest()
+	c.rest()
+	check(c.is_there("oak_0"), "the tree is back")
+	var f = camp()
+	f.s.slots = 1
+	f.add("stone", 1)
+	same(f.take("oak_1", "tree").why, "full", "a full bag")
+	check(f.is_there("oak_1"), "leaves the tree standing")
+	return true
+
+
+func test_lift_move_and_take_apart() -> bool:
+	var c = camp({"wood": 9, "stone": 5})
+	c.place("fire", Vector2(1, 0))
+	c.place("garden", Vector2(2, 0))
+	same([c.have("wood"), c.have("stone")], [0, 0], "paid")
+	check(c.lift(0), "lifted")
+	check(not c.lift(0), "one thing in the hands")
+	check(c.put_down(Vector2(3, 3), 1), "put down elsewhere")
+	same([c.s.placed[1].id, c.s.placed[1].at, c.s.placed[1].turn], ["fire", Vector2(3, 3), 1], "moved without cost")
+	check(c.lift(1), "lifted again")
+	same(c.take_apart().back, {"wood": 5, "stone": 4}, "all materials come back")
+	same([c.have("wood"), c.have("stone"), c.s.placed.size()], [5, 4, 1], "in the bag")
+	c.plant(0, "carrot")
+	same(c.can_lift(0), "still_growing", "a bed with a plant stays")
+	check(not c.lift(0), "so nothing is destroyed by accident")
+	var f = camp({"wood": 5, "stone": 4})
+	f.place("fire", Vector2.ZERO)
+	f.s.slots = 1
+	f.lift(0)
+	same(f.take_apart().why, "full", "no room for wood and stone")
+	same([f.have("wood"), f.s.carry.id], [0, "fire"], "nothing half done")
+	check(f.put_back(), "back to its place")
+	same(f.s.placed[0].at, Vector2.ZERO, "where it stood")
+	var g = camp({"wood": 4, "stone": 1})
+	g.s.done = {"fire": true, "rest": true}
+	g.s.tools.append_array(["pickaxe", "torch"])
+	g.place("garden", Vector2.ZERO)
+	same(g.goal_id(), "leina", "bed built")
+	g.lift(0)
+	same(g.goal_id(), "leina", "carrying it changes no goal")
+	g.take_apart()
+	same(g.goal_id(), "garden", "a bed is needed again")
+	return true
+
+
+# ---------------------------------------------------------------- friends and Nups
+func test_friends_only_grow() -> bool:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	for run in 40:
+		var c = camp()
+		var before := {"ranger": 0.0, "miner": 0.0}
+		for i in 60:
+			var id: String = ["ranger", "miner"][rng.randi() % 2]
+			match rng.randi() % 5:
+				0: c.greet(id)
+				1:
+					if rng.randf() < 0.5: c.add(["wood", "stone", "herbs", "berries", "carrot"][rng.randi() % 5], 3)
+				2: c.grant(id)
+				3: c.rest()
+				4: c.advance(rng.randf() * 100.0)
+			for k in before:
+				var now: float = c.friend(k).petals
+				check(now >= before[k] and now <= 5.0, "petals never fall and stop at five")
+				before[k] = now
+	var d = camp()
+	d.greet("ranger")
+	var p: float = d.friend("ranger").petals
+	for i in 30: d.rest()
+	same(d.friend("ranger").petals, p, "staying away for thirty days costs nothing")
+	check(d.greet("ranger").first, "and she is glad to see Simm")
+	check(not d.greet("ranger").first, "a second hello on the same day counts once")
+	return true
+
+
+func test_wishes_can_be_met_here() -> bool:
+	var c = camp()
+	for id in ["ranger", "miner"]:
+		check(c.friends[id].lines.size() >= 5 and c.friends[id].wishes.size() >= 3, id + " has something new to say")
+		for w in c.friends[id].wishes:
+			var a := 0
+			var b := 0
+			for k in w.need:
+				check(k in ["wood", "stone", "herbs", "berries"], "%s can be found in the clearing" % k)
+				a += int(w.need[k])
+			for k in w.give: b += int(w.give[k])
+			check(b > a, "the thanks are larger than the wish")
+	c.greet("miner")
+	same(c.wish("miner").kind, "big", "the first day asks for what 0.6 asks for")
+	same(c.line("miner"), "", "with the line of 0.6")
+	c.rest()
+	c.greet("miner")
+	check(c.line("miner") != "", "a new line on the second day")
+	c.add("iron", 2)
+	same(c.wish("miner").kind, "big", "what can be handed over now comes first")
+	check(c.grant("miner").ok, "given")
+	same(c.wish("miner").kind, "small", "today's small wish is still open")
+	c.add("stone", 3)
+	check(c.grant("miner").ok, "given")
+	check(c.wish("miner").is_empty(), "nothing more today")
+	return true
+
+
+func test_nups() -> bool:
+	var c = camp()
+	c.advance(55.0)
+	check(not c.nups_comes(), "not at 55 seconds")
+	c.advance(0.1)
+	check(c.nups_comes(), "right after")
+	check(not c.nups_comes(), "only once")
+	same(c.pet(), 0, "petting needs a friend")
+	var r: Dictionary = c.greet_nups()
+	same([r.id, r.n], ["star", 6], "six star metal, as in 0.6")
+	check(not c.greet_nups().ok, "only once")
+	for i in 20: c.pet()
+	same(c.s.nups.pets, 20, "as often as a child likes")
+	var d = camp()
+	d.rest()
+	check(d.nups_comes(), "or on the second morning")
+	return true
+
+
+func test_levels_and_skills() -> bool:
+	var c = camp()
+	check(not c.gain(34) and c.gain(1), "level two at 35 points")
+	same([c.s.level, c.s.xp, c.s.points], [2, 0, 1], "one star to spend")
+	same(c.can_learn("logger"), "learn_first", "gathering first")
+	check(c.learn("gather"), "learned")
+	same(c.can_learn("logger"), "need_point", "no star left")
+	c.s.points = 1
+	check(c.learn("combat"), "learned")
+	same([c.max_health(), c.s.health], [6, 6.0], "one heart more, and it is full")
+	return true
+
+
+func test_food_and_night() -> bool:
+	var c = camp({"berries": 2, "bakedPotato": 1})
+	c.s.food = 50.0
+	same(c.food_in_bag(), "bakedPotato", "order of 0.6")
+	check(c.eat().ok, "eaten")
+	same(c.s.food, 85.0, "35 more")
+	c.s.food = 100.0
+	same(c.eat().why, "not_hungry", "a full stomach keeps the food")
+	same(c.have("berries"), 2, "berries kept")
+	c.s.time = 260.0
+	same(c.sky().sky, "dusk", "a sinking sun before the night")
+	c.s.time = 300.0
+	same(c.sky().sky, "night", "night from 300 seconds")
+	c.s.food = 3.0
+	c.rest()
+	same([c.s.food, c.s.time, c.sky().sky], [25.0, 0.0, "day"], "the morning helps a hungry player")
+	return true
+
+
+func test_texts() -> bool:
+	var c = camp()
+	var all := {}
+	for k in c.words: all[k] = c.words[k]
+	for id in ["ranger", "miner"]:
+		for i in c.friends[id].lines.size(): all["%s_line_%d" % [id, i]] = c.friends[id].lines[i]
+		for i in c.friends[id].wishes.size(): all["%s_wish_%d" % [id, i]] = c.friends[id].wishes[i].text
+	for k in all:
+		for l in ["et", "en"]:
+			var t: String = all[k].get(l, "")
+			check(t != "", "%s has %s" % [k, l])
+			check(not t.contains("\u2014") and not t.contains("\u2013"), "%s has no long dash" % k)
+			check(t.split(" ").size() <= 11, "%s is short: %s" % [k, t])
+			check(t != t.to_upper() or t.length() < 4, "%s is not in capitals" % k)
+	return true
+
+
+# ---------------------------------------------------------------- pages
+const STATES := {
+	"start": {},
+	"some": {"wood": 2, "stone": 3, "herbs": 1},
+	"rich": {"wood": 34, "stone": 19, "herbs": 5, "berries": 6, "fiber": 3, "carrot": 3, "iron": 2, "copper": 4, "crystal": 1, "meat": 3, "water": 2, "potato": 2, "glass": 2, "sand": 7, "fur": 1, "bakedPotato": 1},
+}
+const ALL := ["bag", "goals", "skills", "map", "pause", "settings", "help", "new", "plant", "title", "card"]
+
+
+func _pages(run: Callable) -> void:
+	# every page, three bags, both languages, pad and keys, every filter and every focus on the bag page
+	for l in ["et", "en"]:
+		for state in STATES:
+			for pad in [true, false]:
+				var c = camp(STATES[state])
+				c.lang = l
+				c.s.points = 2
+				if state == "rich":
+					c.s.slots = 40
+					c.s.tools.append_array(["pickaxe", "torch"])
+					c.s.food = 40.0
+					c.friend("ranger").petals = 2.5
+				var w = window(c, ["bench", "fire"], pad)
+				w.ui.card = {"sign": "sun", "title": c.say("c_morning"), "sub": c.say("day", "3"), "stop": true, "tiles": [{"pic": "carrot", "sign": "news"}, {"pic": "berries", "n": 3, "face": "face_leina"}, {"pic": "leaf", "sign": "sprout"}, {"pic": "garden", "sign": "tick"}, {"pic": "torch", "sign": "tick"}, {"pic": "fire", "sign": "tick"}, {"pic": "chest", "sign": "tick"}]}
+				w.ui.saved = state == "rich"
+				for p in ALL:
+					w.show_page(p)
+					run.call(w, "%s %s %s" % [p, l, state])
+					if p == "bag":
+						for f in Pages.FILTERS:
+							w._filter(f[0])
+							for a in w.areas():
+								w._focus(a.id)
+								run.call(w, "%s %s %s %s" % [p, l, state, a.id])
+					if p == "skills":
+						for a in w.areas():
+							w._focus(a.id)
+							run.call(w, "%s %s %s" % [p, l, a.id])
+				w.free()
+
+
+func test_pages_can_be_read() -> bool:
+	# 31 units are 26 px at 1920 x 1080, the smallest text the Xbox guideline 101 names for a console.
+	# 4.5 to 1 is the contrast it names for text (102). Both are checked for every word on every page.
+	var worst := {"size": 999.0, "contrast": 99.0, "words": 0, "page": ""}
+	var bad := {}
+	_pages(func(w, name):
+		var words := 0
+		for e in w.list:
+			if e.k == "text":
+				worst.size = minf(worst.size, e.s)
+				if e.s < Pages.SMALL - 0.01: bad["'%s' is %.1f units" % [e.t, e.s]] = name
+				if Kit.width(e.t, e.s, e.w) > e.room + 1.0: bad["'%s' needs %.0f and has %.0f units" % [e.t, Kit.width(e.t, e.s, e.w), e.room]] = name
+				var bg: Color = Color("16231b").blend(e.bg)
+				var k := Kit.contrast(Color("16231b").blend(e.c), bg)
+				worst.contrast = minf(worst.contrast, k)
+				if k < 4.5: bad["'%s' has a contrast of %.1f" % [e.t, k]] = name
+				words += (e.t as String).split(" ", false).size()
+			elif e.k == "count":
+				worst.size = minf(worst.size, e.s)
+				if e.s < Pages.SMALL: bad["count %s is %.1f units" % [e.t, e.s]] = name
+		if words > worst.words:
+			worst.words = words
+			worst.page = name)
+	for b in bad: check(false, b + " (first on %s)" % bad[b])
+	check(bad.is_empty(), "all text is large and clear enough")
+	print("  smallest text %.1f units (%.1f px at 1080p), lowest contrast %.1f, most words on one page %d (%s)" % [worst.size, worst.size * 0.8504, worst.contrast, worst.words, worst.page])
+	check(worst.words <= 45, "no page has more than 45 words")
+	return true
+
+
+func test_pages_stay_inside_and_do_not_overlap() -> bool:
+	var bad := {}
+	var small := [9999.0]
+	_pages(func(w, name):
+		var a: Array = w.areas()
+		var page := Rect2(0, 0, 2048, 1270)
+		for i in a.size():
+			if not page.encloses(a[i].r): bad["%s leaves the screen" % a[i].id] = name
+			small[0] = minf(small[0], minf(a[i].r.size.x, a[i].r.size.y))
+			for j in range(i + 1, a.size()):
+				if a[i].r.grow(-2).intersects(a[j].r.grow(-2)): bad["%s lies on %s" % [a[i].id, a[j].id]] = name
+		for e in w.list:
+			if e.k == "text":
+				var tw := Kit.width(e.t, e.s, e.w)
+				var x: float = e.at.x - [0.0, tw / 2, tw][e.a]
+				if x < 0 or x + tw > 2048 or e.at.y < 10 or e.at.y > 1260: bad["'%s' leaves the screen" % e.t] = name)
+	for b in bad: check(false, b + " (first on %s)" % bad[b])
+	check(bad.is_empty(), "all things are inside")
+	print("  smallest thing to press %.0f units (%.0f px at 1080p)" % [small[0], small[0] * 0.8504])
+	check(small[0] >= 90.0, "nothing to press is smaller than 90 units")
+	return true
+
+
+func test_everything_reachable_by_pad() -> bool:
+	var bad := {}
+	for state in STATES:
+		var c = camp(STATES[state])
+		c.s.points = 1
+		var w = window(c, ["bench", "fire"])
+		w.ui.saved = true
+		w.ui.card = {"sign": "sun", "title": "a", "stop": true, "tiles": []}
+		for p in ALL:
+			w.show_page(p)
+			if p == "bag": w._filter("all")
+			var start: String = w.ui.focus
+			if p == "bag": check(start.begins_with("recipe:"), "the bag opens on a recipe")
+			var seen := {start: true}
+			var todo := [start]
+			while todo.size():
+				var from: String = todo.pop_back()
+				for d in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+					w.ui.focus = from
+					if from.begins_with("recipe:"):
+						# the page scrolls with the focus, so stand on the row first
+						var i: int = c.book(w.ui.filter, w.ui.places).map(func(e): return e.id).find(from.substr(7))
+						w.ui.scroll = clampi(w.ui.scroll, i / 5 - 4, i / 5)
+					w.rebuild()
+					w.move(d)
+					if not seen.has(w.ui.focus):
+						seen[w.ui.focus] = true
+						todo.append(w.ui.focus)
+			for a in w.areas():
+				if not seen.has(a.id): bad["%s %s: %s cannot be reached" % [p, state, a.id]] = 1
+			if p == "bag":
+				for e in c.book("all", w.ui.places):
+					if not seen.has("recipe:" + e.id): bad["bag %s: recipe %s cannot be reached" % [state, e.id]] = 1
+		w.free()
+	for b in bad: check(false, b)
+	check(bad.is_empty(), "four directions reach everything")
+	return true
+
+
+func test_presses_for_the_first_pickaxe() -> bool:
+	# Browser 0.6: 10 presses on the measured route, 5 on the shortest possible one (fixtures/ux_route.json).
+	var c = camp({"wood": 3, "stone": 3, "herbs": 1})
+	var w = window(c)
+	var n := 1                                  # A at the bench opens the page
+	w.open_bag(c.goal_id())
+	same(w.ui.focus, "recipe:pickaxe", "it opens on the goal")
+	while not c.s.tools.has("pickaxe") and n < 20:
+		w.press("a")
+		n += 1
+	w.press("b")
+	n += 1
+	check(not w.is_open(), "closed")
+	same(n, 4, "A at the bench, A, A, B")
+	w.free()
+	return true
+
+
+func test_refusal_is_shown_in_the_window() -> bool:
+	# DESIGN-003 found that refusals in 0.6 go to a message under the open menu
+	var c = camp({"wood": 1})
+	var w = window(c, [])
+	var said := []
+	w.did.connect(func(what, _arg): said.append(what))
+	w.open_bag(c.goal_id())
+	w.press("a")
+	same(said, ["no"], "the scene hears it")
+	check(w.is_open(), "the window stays")
+	check(w.ui.say.size() > 0 and not w.ui.say.good, "the answer is part of the page")
+	var words: Array = w.list.filter(func(e): return e.k == "text").map(func(e): return e.t)
+	check(words.count(c.say("b_missing")) >= 1, "in words")
+	check(w.list.any(func(e): return e.k == "pic" and e.id == c.missing("pickaxe")[0].pic), "and with the picture of what is missing")
+	same(w.ui.focus, "recipe:pickaxe", "the focus does not jump")
+	w.free()
+	return true
+
+
+func test_way_back_keeps_its_place() -> bool:
+	var c = camp()
+	var w = window(c)
+	w.show_page("pause")
+	w.move(Vector2.DOWN)
+	w.move(Vector2.DOWN)
+	same(w.ui.focus, "settings", "third button")
+	w.press("a")
+	same([w.ui.page, w.ui.focus], ["settings", "lang:et"], "settings open on the language that is on, not on the first one")
+	w.press("a")
+	same(c.lang, "et", "so a second A changes nothing")
+	w.press("b")
+	same([w.ui.page, w.ui.focus], ["pause", "settings"], "back stands on the button that led away")
+	w.press("b")
+	check(not w.is_open(), "and once more leads to the game")
+	w.show_page("goals")
+	w.press("rb")
+	same(w.ui.page, "skills", "tabs")
+	w.press("lb")
+	w.press("lb")
+	same(w.ui.page, "bag", "tabs the other way")
+	w.press("lb")
+	same(w.ui.page, "map", "round")
+	w.free()
+	return true
+
+
+func test_mouse() -> bool:
+	var c = camp({"wood": 9, "stone": 9, "fiber": 3})
+	var w = window(c, ["bench"], false)
+	w.open_bag("pickaxe")
+	var at := func(id: String) -> Vector2:
+		for e in w.list:
+			if e.k in ["area", "click"] and e.id == id: return w.offset() + e.r.get_center() * w.u()
+		return Vector2.ZERO
+	w.click(at.call("recipe:torch"))
+	same([w.ui.sel, c.s.tools.has("torch")], ["torch", false], "the first click only chooses")
+	w.click(at.call("do"))
+	check(c.s.tools.has("torch"), "the large button makes it")
+	w.click(at.call("recipe:pickaxe"))
+	w.click(at.call("recipe:pickaxe"))
+	check(c.s.tools.has("pickaxe"), "or a second click on the same thing")
+	w.click(at.call("tab:map"))
+	same(w.ui.page, "map", "tabs can be clicked")
+	w.click(at.call("key:b"))
+	check(not w.is_open(), "close can be clicked")
+	w.free()
+	return true
+
+
+func test_nothing_is_lost_by_one_press() -> bool:
+	# A new game needs two presses on two different places, and the first answer keeps the old one
+	var c = camp()
+	var w = window(c)
+	var said := []
+	w.did.connect(func(what, _arg): said.append(what))
+	w.ui.saved = true
+	w.show_page("title")
+	same(w.ui.focus, "go_on", "the title offers the old game first")
+	w.move(Vector2.DOWN)
+	w.press("a")
+	same([w.ui.page, w.ui.focus], ["new", "keep"], "the safe answer has the focus")
+	w.press("a")
+	same([w.ui.page, w.ui.focus], ["title", "new_game"], "it leads back")
+	check(not said.has("start_over"), "nothing happened")
+	w.press("a")
+	w.move(Vector2.DOWN)
+	w.press("a")
+	check(said.has("start_over"), "only the second answer starts again")
+	w.free()
+	return true
+
+
+func test_two_languages() -> bool:
+	var c = camp({"wood": 3})
+	var w = window(c)
+	w.show_page("settings")
+	w.move(Vector2.RIGHT)
+	w.press("a")
+	same([c.lang, w.ui.focus], ["en", "lang:en"], "English at once, and the focus stays")
+	check(w.list.any(func(e): return e.k == "text" and e.t == "Settings"), "the page is drawn in English")
+	w.press("b")
+	w.show_page("bag")
+	check(w.list.any(func(e): return e.k == "text" and e.t.replace("\n", " ") == c.recipe_name("pickaxe")), "names too")
+	w.free()
+	return true
+
+
+func test_hud_signs() -> bool:
+	# the sizes that hud.gd writes with, read from its text
+	var t := FileAccess.get_file_as_string("res://ui/hud.gd")
+	var r := RegEx.create_from_string("Kit\\.write\\(self, [^\\n]*?, ([0-9.]+) \\* k, ")
+	var sizes := []
+	for m in r.search_all(t): sizes.append(float(m.get_string(1)))
+	check(sizes.size() >= 10, "found %d sizes" % sizes.size())
+	for s in sizes: check(s >= 31.0, "HUD text of %.0f units" % s)
+	for pair in [[Kit.TEXT, Kit.INK], [Kit.TEXT, Kit.INK_DEEP], [Color("33291c"), Color("fbf3dc")], [Color("a2491f"), Color("fbf3dc")], [Color("26352c"), Color("f7f0da")]]:
+		var bg: Color = Color("6b7a4a").blend(pair[1])         # over a light meadow
+		check(Kit.contrast(pair[0], bg) >= 4.5, "contrast %.1f" % Kit.contrast(pair[0], bg))
+	return true

@@ -1,0 +1,3692 @@
+{
+ "about": "Browser 0.6 on a 1920 x 1080 screen: visible words, text sizes, buttons and presses. Read from the running page in headless Chromium. Canvas text is not included.",
+ "browser": "Chromium 158.0.8127.36",
+ "node": "v22.23.5",
+ "sources": {
+  "src/game.js": "99a1b7ae3d4ccb9e713461506b50e56051e3b417babc5f1abcae3e8433ee46ad",
+  "src/index.html": "59fdfd957ce384ed818a11dbd4309cf20de1887e25fda42cba1e360fb8189b69",
+  "src/style.css": "5bd5557e03b29fbb0221cc7660236da42979822e8b50474e6c63f5fc04d84cd9",
+  "src/model.js": "65bcd567ed3c349c293ef8e0749f1d93bcd1d5f00200a17ff877433659699938"
+ },
+ "screens": [
+  {
+   "id": "title",
+   "about": "The title screen without a save.",
+   "menu": null,
+   "words": 53,
+   "texts": 14,
+   "buttons": 4,
+   "smallest_px": 11,
+   "middle_px": 14,
+   "largest_px": 110,
+   "words_under_18px": 48,
+   "words_under_26px": 50,
+   "longest_text_words": 18,
+   "smallest_button": [
+    36,
+    "BUTTON"
+   ],
+   "menu_scroll": null,
+   "texts_seen": [
+    [
+     11,
+     "MATTISE JA SIMMI SUUR SEIKLUS \u00b7 0.6.0"
+    ],
+    [
+     110,
+     "SIMM"
+    ],
+    [
+     29,
+     "Metsikus looduses"
+    ],
+    [
+     16,
+     "\u00dcks v\u00e4ike avastaja. Terve maailm v\u00f5imalusi. Leia metsa saladused, ehita oma kodu ja saa s\u00f5braks t\u00e4htedelt saabunud Nupsiga."
+    ],
+    [
+     14,
+     "English"
+    ],
+    [
+     14,
+     "Eesti"
+    ],
+    [
+     12,
+     "\u2767 Avasta"
+    ],
+    [
+     12,
+     "\u2692 Ehita"
+    ],
+    [
+     12,
+     "\u2726 S\u00f5brune"
+    ],
+    [
+     19,
+     "Alusta seiklust \u2192"
+    ],
+    [
+     17,
+     "Uus m\u00e4ng"
+    ],
+    [
+     11,
+     "Y"
+    ],
+    [
+     11,
+     "WASD + hiir v\u00f5i Xboxi pult \u00b7 A alustab \u00b7 Y uus m\u00e4ng"
+    ],
+    [
+     12,
+     "Iga suur seiklus algab v\u00e4ikesest sammust."
+    ]
+   ],
+   "buttons_seen": [
+    [
+     79,
+     36,
+     "BUTTON",
+     "English"
+    ],
+    [
+     65,
+     36,
+     "BUTTON",
+     "Eesti"
+    ],
+    [
+     558,
+     63,
+     "startButton",
+     "Alusta seiklust \u2192"
+    ],
+    [
+     558,
+     56,
+     "newGameButton",
+     "Uus m\u00e4ng Y"
+    ]
+   ]
+  },
+  {
+   "id": "first_minute",
+   "about": "The first second of a new game, pad in hand.",
+   "menu": null,
+   "words": 93,
+   "texts": 33,
+   "buttons": 20,
+   "smallest_px": 8,
+   "middle_px": 10,
+   "largest_px": 20,
+   "words_under_18px": 92,
+   "words_under_26px": 93,
+   "longest_text_words": 24,
+   "smallest_button": [
+    16,
+    "volume"
+   ],
+   "menu_scroll": null,
+   "texts_seen": [
+    [
+     11,
+     "100%"
+    ],
+    [
+     20,
+     "SIMM"
+    ],
+    [
+     10,
+     "0.6.0"
+    ],
+    [
+     12,
+     "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     15,
+     "1. p\u00e4ev"
+    ],
+    [
+     11,
+     "P\u00e4ev \u00b7 4:59"
+    ],
+    [
+     17,
+     "0 OSKUSPUNKTI"
+    ],
+    [
+     11,
+     "Tase 1 \u00b7 I / View"
+    ],
+    [
+     11,
+     "85%"
+    ],
+    [
+     10,
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     10,
+     "Heli"
+    ],
+    [
+     10,
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     10,
+     "? Abi"
+    ],
+    [
+     10,
+     "EN / ET"
+    ],
+    [
+     10,
+     "\u2630 Paus"
+    ],
+    [
+     13,
+     "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka "
+    ],
+    [
+     12,
+     "A / E \u00b7 H\u00fcppa"
+    ],
+    [
+     13,
+     "Karjon teab, kus koobas peitub. A / E suhtleb v\u00f5i h\u00fcppab. View / I avab men\u00fc\u00fc."
+    ],
+    [
+     10,
+     "Rohelaane mets"
+    ],
+    [
+     10,
+     "XBOX \u00b7 VIEW KOTT \u00b7 Y EHITA \u00b7 RT T\u00d6\u00d6RIIST"
+    ],
+    [
+     12,
+     "0/20"
+    ],
+    [
+     8,
+     "I / View"
+    ],
+    [
+     8,
+     "C / A laual"
+    ],
+    [
+     9,
+     "1"
+    ],
+    [
+     9,
+     "2"
+    ],
+    [
+     9,
+     "3"
+    ],
+    [
+     9,
+     "4"
+    ],
+    [
+     9,
+     "5"
+    ],
+    [
+     9,
+     "6"
+    ],
+    [
+     12,
+     "\u25a6 Ehita"
+    ],
+    [
+     8,
+     "B / Y"
+    ],
+    [
+     12,
+     "S\u00f6\u00f6"
+    ],
+    [
+     8,
+     "R / LT"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     235,
+     67,
+     "journalButton",
+     "SIMM 0.6.0Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     210,
+     67,
+     "skillsButton",
+     "\u2726 0 OSKUSPUNKTITase 1 \u00b7 I / View"
+    ],
+    [
+     31,
+     31,
+     "zoomOut",
+     "\u2212"
+    ],
+    [
+     31,
+     31,
+     "zoomIn",
+     "+"
+    ],
+    [
+     78,
+     31,
+     "audioButton",
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     75,
+     16,
+     "volume",
+     ""
+    ],
+    [
+     81,
+     31,
+     "fullscreenButton",
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     45,
+     31,
+     "helpButton",
+     "? Abi"
+    ],
+    [
+     55,
+     31,
+     "languageButton",
+     "EN / ET"
+    ],
+    [
+     56,
+     31,
+     "pauseButton",
+     "\u2630 Paus"
+    ],
+    [
+     69,
+     51,
+     "bagButton",
+     "\ud83c\udf92 0/20I / View"
+    ],
+    [
+     62,
+     51,
+     "craftButton",
+     "\u2692C / A laual"
+    ],
+    [
+     55,
+     55,
+     "tool-slot active",
+     "1"
+    ],
+    [
+     55,
+     55,
+     "tool-slot",
+     "2"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "3"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "4"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "5"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "6"
+    ],
+    [
+     67,
+     51,
+     "buildButton",
+     "\u25a6 EhitaB / Y"
+    ],
+    [
+     62,
+     51,
+     "eatButton",
+     "S\u00f6\u00f6R / LT"
+    ]
+   ]
+  },
+  {
+   "id": "after_toast",
+   "about": "Six seconds later, the first toast is gone.",
+   "menu": null,
+   "words": 79,
+   "texts": 32,
+   "buttons": 20,
+   "smallest_px": 8,
+   "middle_px": 10,
+   "largest_px": 20,
+   "words_under_18px": 78,
+   "words_under_26px": 79,
+   "longest_text_words": 24,
+   "smallest_button": [
+    16,
+    "volume"
+   ],
+   "menu_scroll": null,
+   "texts_seen": [
+    [
+     11,
+     "100%"
+    ],
+    [
+     20,
+     "SIMM"
+    ],
+    [
+     10,
+     "0.6.0"
+    ],
+    [
+     12,
+     "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     15,
+     "1. p\u00e4ev"
+    ],
+    [
+     11,
+     "P\u00e4ev \u00b7 4:54"
+    ],
+    [
+     17,
+     "0 OSKUSPUNKTI"
+    ],
+    [
+     11,
+     "Tase 1 \u00b7 I / View"
+    ],
+    [
+     11,
+     "85%"
+    ],
+    [
+     10,
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     10,
+     "Heli"
+    ],
+    [
+     10,
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     10,
+     "? Abi"
+    ],
+    [
+     10,
+     "EN / ET"
+    ],
+    [
+     10,
+     "\u2630 Paus"
+    ],
+    [
+     13,
+     "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 0/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka "
+    ],
+    [
+     12,
+     "A / E \u00b7 H\u00fcppa"
+    ],
+    [
+     10,
+     "Rohelaane mets"
+    ],
+    [
+     10,
+     "XBOX \u00b7 VIEW KOTT \u00b7 Y EHITA \u00b7 RT T\u00d6\u00d6RIIST"
+    ],
+    [
+     12,
+     "0/20"
+    ],
+    [
+     8,
+     "I / View"
+    ],
+    [
+     8,
+     "C / A laual"
+    ],
+    [
+     9,
+     "1"
+    ],
+    [
+     9,
+     "2"
+    ],
+    [
+     9,
+     "3"
+    ],
+    [
+     9,
+     "4"
+    ],
+    [
+     9,
+     "5"
+    ],
+    [
+     9,
+     "6"
+    ],
+    [
+     12,
+     "\u25a6 Ehita"
+    ],
+    [
+     8,
+     "B / Y"
+    ],
+    [
+     12,
+     "S\u00f6\u00f6"
+    ],
+    [
+     8,
+     "R / LT"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     235,
+     67,
+     "journalButton",
+     "SIMM 0.6.0Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     210,
+     67,
+     "skillsButton",
+     "\u2726 0 OSKUSPUNKTITase 1 \u00b7 I / View"
+    ],
+    [
+     31,
+     31,
+     "zoomOut",
+     "\u2212"
+    ],
+    [
+     31,
+     31,
+     "zoomIn",
+     "+"
+    ],
+    [
+     78,
+     31,
+     "audioButton",
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     75,
+     16,
+     "volume",
+     ""
+    ],
+    [
+     81,
+     31,
+     "fullscreenButton",
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     45,
+     31,
+     "helpButton",
+     "? Abi"
+    ],
+    [
+     55,
+     31,
+     "languageButton",
+     "EN / ET"
+    ],
+    [
+     56,
+     31,
+     "pauseButton",
+     "\u2630 Paus"
+    ],
+    [
+     69,
+     51,
+     "bagButton",
+     "\ud83c\udf92 0/20I / View"
+    ],
+    [
+     62,
+     51,
+     "craftButton",
+     "\u2692C / A laual"
+    ],
+    [
+     55,
+     55,
+     "tool-slot active",
+     "1"
+    ],
+    [
+     55,
+     55,
+     "tool-slot",
+     "2"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "3"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "4"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "5"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "6"
+    ],
+    [
+     67,
+     51,
+     "buildButton",
+     "\u25a6 EhitaB / Y"
+    ],
+    [
+     62,
+     51,
+     "eatButton",
+     "S\u00f6\u00f6R / LT"
+    ]
+   ]
+  },
+  {
+   "id": "bag",
+   "about": "View: the bag of a new game.",
+   "menu": "bag",
+   "words": 32,
+   "texts": 12,
+   "buttons": 7,
+   "smallest_px": 13,
+   "middle_px": 22,
+   "largest_px": 58,
+   "words_under_18px": 3,
+   "words_under_26px": 30,
+   "longest_text_words": 7,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "K\u00d5IK VAJALIK KAASAS"
+    ],
+    [
+     58,
+     "Sinu seljakott"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     21,
+     "0 / 20 \u00b7 Vali ese, siis vali tegevus."
+    ],
+    [
+     21,
+     "Janu: 100% \u00b7 Kuumus: 0%"
+    ],
+    [
+     22.08,
+     "Seljakott on t\u00fchi."
+    ],
+    [
+     19,
+     "LB/RB v\u00f5i [ / ]: vaheleht \u00b7 A: kinnita \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ]
+   ]
+  },
+  {
+   "id": "journal",
+   "about": "RB: the journal.",
+   "menu": "journal",
+   "words": 101,
+   "texts": 28,
+   "buttons": 7,
+   "smallest_px": 11,
+   "middle_px": 22,
+   "largest_px": 58,
+   "words_under_18px": 6,
+   "words_under_26px": 98,
+   "longest_text_words": 16,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 1739,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "IGA SAMM LOEB"
+    ],
+    [
+     58,
+     "Sinu seikluse lugu"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     24,
+     "01"
+    ],
+    [
+     24,
+     "Esimesed varud"
+    ],
+    [
+     18,
+     "Korja maast oksi v\u00f5i raiu kirvega puud. Kogu viis puitu."
+    ],
+    [
+     11,
+     "SINU J\u00c4RGMINE SAMM"
+    ],
+    [
+     24,
+     "02"
+    ],
+    [
+     24,
+     "T\u00f6\u00f6riistad seikluseks"
+    ],
+    [
+     18,
+     "Kivikirka vajab 3 puitu, 3 v\u00e4ikest kivi ja 1 taimekiudu. Kiud saad maitsetaimest; kirka valmista laual."
+    ],
+    [
+     24,
+     "03"
+    ],
+    [
+     24,
+     "Valgus pimeduses"
+    ],
+    [
+     18,
+     "Meisterda t\u00f5rvik: 2 puitu ja 1 taimekiud tahiks."
+    ],
+    [
+     24,
+     "04"
+    ],
+    [
+     24,
+     "Metsa saladus"
+    ],
+    [
+     18,
+     "K\u00fcsi Karjonilt vihjet. Koobas peitub kaugel idas, m\u00e4gede l\u00f5unaservas."
+    ],
+    [
+     24,
+     "05"
+    ],
+    [
+     24,
+     "S\u00f5ber t\u00e4htedelt"
+    ],
+    [
+     18,
+     "Leia ida poolt meteoriit ja \u00fctle Nupsile tere."
+    ],
+    [
+     24,
+     "06"
+    ],
+    [
+     24,
+     "Oma paik maailmas"
+    ],
+    [
+     18,
+     "Vii Bronkingsile maja materjalid. Kolme p\u00e4eva p\u00e4rast astu oma koju."
+    ],
+    [
+     19,
+     "Parem kang / hiireratas: keri \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ]
+   ]
+  },
+  {
+   "id": "craft_away",
+   "about": "RB: making, away from the bench.",
+   "menu": "craft",
+   "words": 115,
+   "texts": 52,
+   "buttons": 25,
+   "smallest_px": 13,
+   "middle_px": 21.12,
+   "largest_px": 58,
+   "words_under_18px": 36,
+   "words_under_26px": 109,
+   "longest_text_words": 13,
+   "smallest_button": [
+    40,
+    "all"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "MEISTERDAMISLAUD"
+    ],
+    [
+     58,
+     "Valmista midagi head"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     30,
+     "SELJAKOTT"
+    ],
+    [
+     14,
+     "0/20"
+    ],
+    [
+     18,
+     "Sinu varud on kogu aeg n\u00e4htaval. L\u00e4hedase kasti materjalid lisanduvad retsepti juures."
+    ],
+    [
+     14,
+     "Seljakott on t\u00fchi."
+    ],
+    [
+     17.28,
+     "K\u00f5ik"
+    ],
+    [
+     17.28,
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     17.28,
+     "Varustus"
+    ],
+    [
+     18,
+     "K\u00e4sitsi meisterdamine \u2014 t\u00f6\u00f6riistad vajavad lauda"
+    ],
+    [
+     21.12,
+     "Taimekiud \u00d73"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kivikirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00f5rvik"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "\u00d5ng"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kivikirves"
+    ],
+    [
+     15,
+     "Juba olemas"
+    ],
+    [
+     21.12,
+     "Tervendav jook"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00e4ida veepudel"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Suurem seljakott (+5 pesa)"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Raudkirves"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vaskkirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Tugevdatud vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Ravisalv"
+    ],
+    [
+     21.12,
+     "Taimekiud kangast \u00d74"
+    ],
+    [
+     30,
+     "Taimekiud \u00d73"
+    ],
+    [
+     21.12,
+     "Saad valmistada k\u00e4sitsi."
+    ],
+    [
+     21.12,
+     "Materjalid"
+    ],
+    [
+     19.2,
+     "Maitsetaim"
+    ],
+    [
+     14.4,
+     "Kotis: 0 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "0 / 1"
+    ],
+    [
+     19.2,
+     "Puudu: 1 Maitsetaim"
+    ],
+    [
+     21.12,
+     "A \u00b7 Valmista"
+    ],
+    [
+     18,
+     "Kotis: 0"
+    ],
+    [
+     19,
+     "Kang / ristnupud \u00b7 Vali A \u00b7 Valmista v\u00f5i ehita LT/RT \u00b7 Kategooria LB/RB \u00b7 Vaheleht B \u00b7 Tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ],
+    [
+     57,
+     40,
+     "all",
+     "K\u00f5ik"
+    ],
+    [
+     102,
+     40,
+     "tools",
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     94,
+     40,
+     "supplies",
+     "Varustus"
+    ],
+    [
+     365,
+     96,
+     "fiber",
+     "Taimekiud \u00d73Vaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "pickaxe",
+     "KivikirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "torch",
+     "T\u00f5rvikVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bow",
+     "VibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "rod",
+     "\u00d5ngVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "axe",
+     "KivikirvesJuba olemas\u2713"
+    ],
+    [
+     365,
+     96,
+     "healPotion",
+     "Tervendav jookVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "water",
+     "T\u00e4ida veepudelVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bag",
+     "\u25a3Suurem seljakott (+5 pesa)Vaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "ironAxe",
+     "RaudkirvesVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "copperPickaxe",
+     "VaskkirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "boneBow",
+     "Tugevdatud vibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "salve",
+     "RavisalvVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "fiberFromCloth",
+     "Taimekiud kangast \u00d74Vaata tingimusi\u25cb"
+    ],
+    [
+     450,
+     54,
+     "recipeConfirm",
+     "A \u00b7 Valmista"
+    ]
+   ]
+  },
+  {
+   "id": "build",
+   "about": "RB: building.",
+   "menu": "build",
+   "words": 133,
+   "texts": 58,
+   "buttons": 26,
+   "smallest_px": 13,
+   "middle_px": 19.2,
+   "largest_px": 58,
+   "words_under_18px": 48,
+   "words_under_26px": 128,
+   "longest_text_words": 13,
+   "smallest_button": [
+    40,
+    "all"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "OMA KODU, OMA REEGLID"
+    ],
+    [
+     58,
+     "Ehita oma kodu"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     30,
+     "SELJAKOTT"
+    ],
+    [
+     14,
+     "0/20"
+    ],
+    [
+     18,
+     "Sinu varud on kogu aeg n\u00e4htaval. L\u00e4hedase kasti materjalid lisanduvad retsepti juures."
+    ],
+    [
+     14,
+     "Seljakott on t\u00fchi."
+    ],
+    [
+     17.28,
+     "K\u00f5ik"
+    ],
+    [
+     17.28,
+     "Majad"
+    ],
+    [
+     17.28,
+     "Sisustus"
+    ],
+    [
+     17.28,
+     "Valgustus"
+    ],
+    [
+     18,
+     "Telli maja Bronkingsilt v\u00f5i vali paigutamiseks sisustus."
+    ],
+    [
+     21.12,
+     "Metsamaja"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "L\u00f5ke"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Hoiukast"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kastpeenar"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Voodi"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Laud"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Sulatusahi"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Laualamp"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Seinalatern"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "\u00d5uelatern"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kristalllamp"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "S\u00f5udepaat"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Tulnuka pesa"
+    ],
+    [
+     21.12,
+     "T\u00e4hemajakas"
+    ],
+    [
+     30,
+     "Metsamaja"
+    ],
+    [
+     21.12,
+     "Bronkings ehitab ja uuendab sinu kodu. T\u00f6\u00f6 kestab kolm m\u00e4ngup\u00e4eva."
+    ],
+    [
+     21.12,
+     "Materjalid"
+    ],
+    [
+     19.2,
+     "Puit"
+    ],
+    [
+     14.4,
+     "Kotis: 0 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "0 / 25"
+    ],
+    [
+     19.2,
+     "Kivi"
+    ],
+    [
+     14.4,
+     "Kotis: 0 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "0 / 15"
+    ],
+    [
+     19.2,
+     "Taimekiud"
+    ],
+    [
+     14.4,
+     "Kotis: 0 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "0 / 6"
+    ],
+    [
+     19.2,
+     "Vii materjalid Bronkingsile laagris."
+    ],
+    [
+     21.12,
+     "A \u00b7 Telli maja"
+    ],
+    [
+     19,
+     "Kang / ristnupud \u00b7 Vali A \u00b7 Valmista v\u00f5i ehita LT/RT \u00b7 Kategooria LB/RB \u00b7 Vaheleht B \u00b7 Tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ],
+    [
+     57,
+     40,
+     "all",
+     "K\u00f5ik"
+    ],
+    [
+     72,
+     40,
+     "house",
+     "Majad"
+    ],
+    [
+     90,
+     40,
+     "furniture",
+     "Sisustus"
+    ],
+    [
+     101,
+     40,
+     "lighting",
+     "Valgustus"
+    ],
+    [
+     365,
+     96,
+     "house",
+     "MetsamajaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "fire",
+     "L\u00f5keVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "chest",
+     "HoiukastVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "garden",
+     "KastpeenarVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bed",
+     "VoodiVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "table",
+     "LaudVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "furnace",
+     "SulatusahiVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "deskLamp",
+     "LaualampVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "wallLamp",
+     "SeinalaternVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "yardLamp",
+     "\u00d5uelaternVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "crystalLamp",
+     "KristalllampVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "boat",
+     "S\u00f5udepaatVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "nest",
+     "Tulnuka pesaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "beacon",
+     "T\u00e4hemajakasVaata tingimusi\u25cb"
+    ],
+    [
+     450,
+     54,
+     "recipeConfirm",
+     "A \u00b7 Telli maja"
+    ]
+   ]
+  },
+  {
+   "id": "skills",
+   "about": "RB: skills.",
+   "menu": "skills",
+   "words": 82,
+   "texts": 47,
+   "buttons": 21,
+   "smallest_px": 11,
+   "middle_px": 22,
+   "largest_px": 58,
+   "words_under_18px": 16,
+   "words_under_26px": 76,
+   "longest_text_words": 10,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "TASE 1"
+    ],
+    [
+     58,
+     "Vali oma rada"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     26,
+     "0"
+    ],
+    [
+     18,
+     "oskuspunkti"
+    ],
+    [
+     25,
+     "Vapper seikleja"
+    ],
+    [
+     23,
+     "Vapper seikleja"
+    ],
+    [
+     13,
+     "0/3"
+    ],
+    [
+     23,
+     "T\u00e4psuslask"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     23,
+     "Kindel s\u00fcda"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     25,
+     "Nutikas meister"
+    ],
+    [
+     23,
+     "Nutikas meister"
+    ],
+    [
+     13,
+     "0/3"
+    ],
+    [
+     23,
+     "Kivimeister"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     23,
+     "Ahjumeister"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     25,
+     "Metsa s\u00f5ber"
+    ],
+    [
+     23,
+     "Metsa s\u00f5ber"
+    ],
+    [
+     13,
+     "0/3"
+    ],
+    [
+     23,
+     "Puuraidur"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     23,
+     "Kalameister"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     23,
+     "K\u00f5rge h\u00fcpe"
+    ],
+    [
+     13,
+     "0/2 \u00b7 \ud83d\udd12"
+    ],
+    [
+     25,
+     "T\u00e4heleiutaja"
+    ],
+    [
+     23,
+     "T\u00e4heleiutaja"
+    ],
+    [
+     13,
+     "0/3"
+    ],
+    [
+     23,
+     "T\u00e4heudu"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     23,
+     "Usin abiline"
+    ],
+    [
+     13,
+     "0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     11,
+     "V\u00d5ITLUS"
+    ],
+    [
+     34.56,
+     "Vapper seikleja"
+    ],
+    [
+     23,
+     "+1 l\u00f6\u00f6gij\u00f5udu ja \u00fcks lisas\u00fcda igal astmel."
+    ],
+    [
+     18,
+     "Aste 0 / 3"
+    ],
+    [
+     23,
+     "J\u00e4rgmise tasemega teenid uue oskuspunkti."
+    ],
+    [
+     21.12,
+     "Vajad oskuspunkti"
+    ],
+    [
+     19,
+     "Vasak kang / ristnupud: vali \u00b7 A: \u00f5pi \u00b7 LB/RB: vaheleht \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ],
+    [
+     306,
+     123,
+     "combat",
+     "Vapper seikleja0/3"
+    ],
+    [
+     306,
+     123,
+     "quickdraw",
+     "T\u00e4psuslask0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "guardian",
+     "Kindel s\u00fcda0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "craft",
+     "Nutikas meister0/3"
+    ],
+    [
+     306,
+     123,
+     "mason",
+     "Kivimeister0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "smelter",
+     "Ahjumeister0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "gather",
+     "Metsa s\u00f5ber0/3"
+    ],
+    [
+     306,
+     123,
+     "logger",
+     "Puuraidur0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "angler",
+     "Kalameister0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "leap",
+     "\u219fK\u00f5rge h\u00fcpe0/2 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "star",
+     "T\u00e4heleiutaja0/3"
+    ],
+    [
+     306,
+     123,
+     "frost",
+     "T\u00e4heudu0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     306,
+     123,
+     "helper",
+     "Usin abiline0/1 \u00b7 \ud83d\udd12"
+    ],
+    [
+     436,
+     58,
+     "learnSkillButton",
+     "Vajad oskuspunkti"
+    ]
+   ]
+  },
+  {
+   "id": "map",
+   "about": "RB: the map.",
+   "menu": "map",
+   "words": 30,
+   "texts": 10,
+   "buttons": 7,
+   "smallest_px": 13,
+   "middle_px": 22,
+   "largest_px": 58,
+   "words_under_18px": 2,
+   "words_under_26px": 28,
+   "longest_text_words": 13,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "SUUR MAAILM"
+    ],
+    [
+     58,
+     "Sinu maailm"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     23,
+     "Vihje: Karjon tunneb koopaid. D\u017eungel l\u00f5unas, lumem\u00e4ed kirdes, k\u00f5rb idas, meri kaugel idas."
+    ],
+    [
+     19,
+     "LB/RB v\u00f5i [ / ]: vaheleht \u00b7 A: kinnita \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ]
+   ]
+  },
+  {
+   "id": "pause",
+   "about": "Menu: the pause menu.",
+   "menu": "pause",
+   "words": 44,
+   "texts": 14,
+   "buttons": 10,
+   "smallest_px": 13,
+   "middle_px": 34,
+   "largest_px": 58,
+   "words_under_18px": 12,
+   "words_under_26px": 30,
+   "longest_text_words": 9,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 763,
+    "window": 744
+   },
+   "texts_seen": [
+    [
+     13,
+     "V\u00d5TA HETK ENDALE"
+    ],
+    [
+     58,
+     "Seiklus ootab sind"
+    ],
+    [
+     34,
+     "J\u00e4tka seiklust"
+    ],
+    [
+     34,
+     "\u2726 Minu oskused"
+    ],
+    [
+     34,
+     "? Kuidas m\u00e4ngida"
+    ],
+    [
+     34,
+     "Uus m\u00e4ng"
+    ],
+    [
+     34,
+     "\u2691 Seiklusp\u00e4evik"
+    ],
+    [
+     34,
+     "English / Eesti"
+    ],
+    [
+     23,
+     "M\u00e4ng on pausil ja sinu seiklus salvestatud."
+    ],
+    [
+     20,
+     "\u2212 Suum"
+    ],
+    [
+     20,
+     "+ Suum"
+    ],
+    [
+     20,
+     "Vaikesuum"
+    ],
+    [
+     16,
+     "Hiirerullik v\u00f5i hoia R3 ja liiguta paremat kangi \u00fcles/alla."
+    ],
+    [
+     19,
+     "Vasak kang / ristnupud: vali \u00b7 A: kinnita \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     489,
+     110,
+     "resumeGame",
+     "J\u00e4tka seiklust"
+    ],
+    [
+     489,
+     110,
+     "pauseSkills",
+     "\u2726 Minu oskused"
+    ],
+    [
+     489,
+     110,
+     "pauseHelp",
+     "? Kuidas m\u00e4ngida"
+    ],
+    [
+     489,
+     110,
+     "pauseNew",
+     "Uus m\u00e4ng"
+    ],
+    [
+     489,
+     110,
+     "pauseJournal",
+     "\u2691 Seiklusp\u00e4evik"
+    ],
+    [
+     489,
+     110,
+     "pauseLanguage",
+     "English / Eesti"
+    ],
+    [
+     489,
+     54,
+     "pauseZoomOut",
+     "\u2212 Suum"
+    ],
+    [
+     489,
+     54,
+     "pauseZoomIn",
+     "+ Suum"
+    ],
+    [
+     489,
+     54,
+     "pauseZoomReset",
+     "Vaikesuum"
+    ]
+   ]
+  },
+  {
+   "id": "craft_bench",
+   "about": "Making at the camp bench with 3 wood, 3 stone and 1 herb.",
+   "menu": "craft",
+   "words": 114,
+   "texts": 57,
+   "buttons": 25,
+   "smallest_px": 11,
+   "middle_px": 19.2,
+   "largest_px": 58,
+   "words_under_18px": 39,
+   "words_under_26px": 108,
+   "longest_text_words": 13,
+   "smallest_button": [
+    40,
+    "all"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "MEISTERDAMISLAUD"
+    ],
+    [
+     58,
+     "Valmista midagi head"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     30,
+     "SELJAKOTT"
+    ],
+    [
+     14,
+     "3/20"
+    ],
+    [
+     18,
+     "Sinu varud on kogu aeg n\u00e4htaval. L\u00e4hedase kasti materjalid lisanduvad retsepti juures."
+    ],
+    [
+     11,
+     "Puit"
+    ],
+    [
+     12,
+     "3"
+    ],
+    [
+     11,
+     "Kivi"
+    ],
+    [
+     12,
+     "3"
+    ],
+    [
+     11,
+     "Maitsetaim"
+    ],
+    [
+     12,
+     "1"
+    ],
+    [
+     17.28,
+     "K\u00f5ik"
+    ],
+    [
+     17.28,
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     17.28,
+     "Varustus"
+    ],
+    [
+     18,
+     "Meisterdamislaud l\u00e4hedal"
+    ],
+    [
+     21.12,
+     "Taimekiud \u00d73"
+    ],
+    [
+     15,
+     "A \u00b7 Valmista"
+    ],
+    [
+     21.12,
+     "Kivikirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00f5rvik"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "\u00d5ng"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kivikirves"
+    ],
+    [
+     15,
+     "Juba olemas"
+    ],
+    [
+     21.12,
+     "Tervendav jook"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00e4ida veepudel"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Suurem seljakott (+5 pesa)"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Raudkirves"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vaskkirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Tugevdatud vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Ravisalv"
+    ],
+    [
+     21.12,
+     "Taimekiud kangast \u00d74"
+    ],
+    [
+     30,
+     "Taimekiud \u00d73"
+    ],
+    [
+     21.12,
+     "Saad valmistada k\u00e4sitsi."
+    ],
+    [
+     21.12,
+     "Materjalid"
+    ],
+    [
+     19.2,
+     "Maitsetaim"
+    ],
+    [
+     14.4,
+     "Kotis: 1 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "1 / 1"
+    ],
+    [
+     19.2,
+     "Valmis meisterdamiseks"
+    ],
+    [
+     21.12,
+     "A \u00b7 Valmista"
+    ],
+    [
+     18,
+     "Kotis: 0"
+    ],
+    [
+     19,
+     "Kang / ristnupud \u00b7 Vali A \u00b7 Valmista v\u00f5i ehita LT/RT \u00b7 Kategooria LB/RB \u00b7 Vaheleht B \u00b7 Tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ],
+    [
+     57,
+     40,
+     "all",
+     "K\u00f5ik"
+    ],
+    [
+     102,
+     40,
+     "tools",
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     94,
+     40,
+     "supplies",
+     "Varustus"
+    ],
+    [
+     365,
+     96,
+     "fiber",
+     "Taimekiud \u00d73A \u00b7 Valmista\u25cf"
+    ],
+    [
+     365,
+     96,
+     "pickaxe",
+     "KivikirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "torch",
+     "T\u00f5rvikVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bow",
+     "VibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "rod",
+     "\u00d5ngVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "axe",
+     "KivikirvesJuba olemas\u2713"
+    ],
+    [
+     365,
+     96,
+     "healPotion",
+     "Tervendav jookVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "water",
+     "T\u00e4ida veepudelVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bag",
+     "\u25a3Suurem seljakott (+5 pesa)Vaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "ironAxe",
+     "RaudkirvesVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "copperPickaxe",
+     "VaskkirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "boneBow",
+     "Tugevdatud vibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "salve",
+     "RavisalvVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "fiberFromCloth",
+     "Taimekiud kangast \u00d74Vaata tingimusi\u25cb"
+    ],
+    [
+     450,
+     54,
+     "recipeConfirm",
+     "A \u00b7 Valmista"
+    ]
+   ]
+  },
+  {
+   "id": "craft_missing",
+   "about": "The pickaxe chosen while the fibre is missing.",
+   "menu": "craft",
+   "words": 127,
+   "texts": 62,
+   "buttons": 25,
+   "smallest_px": 11,
+   "middle_px": 19.2,
+   "largest_px": 58,
+   "words_under_18px": 47,
+   "words_under_26px": 122,
+   "longest_text_words": 13,
+   "smallest_button": [
+    40,
+    "all"
+   ],
+   "menu_scroll": {
+    "inside": 679,
+    "window": 679
+   },
+   "texts_seen": [
+    [
+     13,
+     "MEISTERDAMISLAUD"
+    ],
+    [
+     58,
+     "Valmista midagi head"
+    ],
+    [
+     22,
+     "SELJAKOTT"
+    ],
+    [
+     22,
+     "\u00dcLESANDED"
+    ],
+    [
+     22,
+     "MEISTERDAMINE"
+    ],
+    [
+     22,
+     "EHITAMINE"
+    ],
+    [
+     22,
+     "OSKUSED"
+    ],
+    [
+     22,
+     "KAART"
+    ],
+    [
+     30,
+     "SELJAKOTT"
+    ],
+    [
+     14,
+     "3/20"
+    ],
+    [
+     18,
+     "Sinu varud on kogu aeg n\u00e4htaval. L\u00e4hedase kasti materjalid lisanduvad retsepti juures."
+    ],
+    [
+     11,
+     "Puit"
+    ],
+    [
+     12,
+     "3"
+    ],
+    [
+     11,
+     "Kivi"
+    ],
+    [
+     12,
+     "3"
+    ],
+    [
+     11,
+     "Maitsetaim"
+    ],
+    [
+     12,
+     "1"
+    ],
+    [
+     17.28,
+     "K\u00f5ik"
+    ],
+    [
+     17.28,
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     17.28,
+     "Varustus"
+    ],
+    [
+     18,
+     "Meisterdamislaud l\u00e4hedal"
+    ],
+    [
+     21.12,
+     "Taimekiud \u00d73"
+    ],
+    [
+     15,
+     "A \u00b7 Valmista"
+    ],
+    [
+     21.12,
+     "Kivikirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00f5rvik"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "\u00d5ng"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Kivikirves"
+    ],
+    [
+     15,
+     "Juba olemas"
+    ],
+    [
+     21.12,
+     "Tervendav jook"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "T\u00e4ida veepudel"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Suurem seljakott (+5 pesa)"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Raudkirves"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Vaskkirka"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Tugevdatud vibu"
+    ],
+    [
+     15,
+     "Vaata tingimusi"
+    ],
+    [
+     21.12,
+     "Ravisalv"
+    ],
+    [
+     21.12,
+     "Taimekiud kangast \u00d74"
+    ],
+    [
+     30,
+     "Kivikirka"
+    ],
+    [
+     21.12,
+     "Valmista see laagri meisterdamislaual."
+    ],
+    [
+     21.12,
+     "Materjalid"
+    ],
+    [
+     19.2,
+     "Puit"
+    ],
+    [
+     14.4,
+     "Kotis: 3 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "3 / 3"
+    ],
+    [
+     19.2,
+     "Kivi"
+    ],
+    [
+     14.4,
+     "Kotis: 3 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "3 / 3"
+    ],
+    [
+     19.2,
+     "Taimekiud"
+    ],
+    [
+     14.4,
+     "Kotis: 0 \u00b7 Kastis: 0"
+    ],
+    [
+     19.2,
+     "0 / 1"
+    ],
+    [
+     19.2,
+     "Puudu: 1 Taimekiud"
+    ],
+    [
+     21.12,
+     "A \u00b7 Valmista"
+    ],
+    [
+     19,
+     "Kang / ristnupud \u00b7 Vali A \u00b7 Valmista v\u00f5i ehita LT/RT \u00b7 Kategooria LB/RB \u00b7 Vaheleht B \u00b7 Tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "SELJAKOTT"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "\u00dcLESANDED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "MEISTERDAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "EHITAMINE"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "OSKUSED"
+    ],
+    [
+     287,
+     57,
+     "BUTTON",
+     "KAART"
+    ],
+    [
+     57,
+     40,
+     "all",
+     "K\u00f5ik"
+    ],
+    [
+     102,
+     40,
+     "tools",
+     "T\u00f6\u00f6riistad"
+    ],
+    [
+     94,
+     40,
+     "supplies",
+     "Varustus"
+    ],
+    [
+     365,
+     96,
+     "fiber",
+     "Taimekiud \u00d73A \u00b7 Valmista\u25cf"
+    ],
+    [
+     365,
+     96,
+     "pickaxe",
+     "KivikirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "torch",
+     "T\u00f5rvikVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bow",
+     "VibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "rod",
+     "\u00d5ngVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "axe",
+     "KivikirvesJuba olemas\u2713"
+    ],
+    [
+     365,
+     96,
+     "healPotion",
+     "Tervendav jookVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "water",
+     "T\u00e4ida veepudelVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "bag",
+     "\u25a3Suurem seljakott (+5 pesa)Vaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "ironAxe",
+     "RaudkirvesVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "copperPickaxe",
+     "VaskkirkaVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "boneBow",
+     "Tugevdatud vibuVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "salve",
+     "RavisalvVaata tingimusi\u25cb"
+    ],
+    [
+     365,
+     96,
+     "fiberFromCloth",
+     "Taimekiud kangast \u00d74Vaata tingimusi\u25cb"
+    ],
+    [
+     450,
+     54,
+     "recipeConfirm",
+     "A \u00b7 Valmista"
+    ]
+   ]
+  },
+  {
+   "id": "near_person",
+   "about": "In front of Bronkings.",
+   "menu": null,
+   "words": 83,
+   "texts": 33,
+   "buttons": 20,
+   "smallest_px": 8,
+   "middle_px": 10,
+   "largest_px": 20,
+   "words_under_18px": 82,
+   "words_under_26px": 83,
+   "longest_text_words": 24,
+   "smallest_button": [
+    16,
+    "volume"
+   ],
+   "menu_scroll": null,
+   "texts_seen": [
+    [
+     11,
+     "100%"
+    ],
+    [
+     20,
+     "SIMM"
+    ],
+    [
+     10,
+     "0.6.0"
+    ],
+    [
+     12,
+     "Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     15,
+     "4. p\u00e4ev"
+    ],
+    [
+     11,
+     "P\u00e4ev \u00b7 4:59"
+    ],
+    [
+     17,
+     "0 OSKUSPUNKTI"
+    ],
+    [
+     11,
+     "Tase 1 \u00b7 I / View"
+    ],
+    [
+     11,
+     "85%"
+    ],
+    [
+     10,
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     10,
+     "Heli"
+    ],
+    [
+     10,
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     10,
+     "? Abi"
+    ],
+    [
+     10,
+     "EN / ET"
+    ],
+    [
+     10,
+     "\u2630 Paus"
+    ],
+    [
+     13,
+     "Sinu esimene kivikirka \u00b7 Korja oksi ja v\u00e4ikseid kive. Puit 3/3 \u00b7 Kivi 0/3 \u00b7 Maitsetaim 0/1 \u2192 Taimekiud 0/1. Tee maitsetaimest men\u00fc\u00fcs taimekiud; meisterda kirka "
+    ],
+    [
+     12,
+     "A / E \u00b7 R\u00e4\u00e4gi: BRONKINGS"
+    ],
+    [
+     13,
+     "Tere tagasi, Simm!"
+    ],
+    [
+     10,
+     "Rohelaane mets"
+    ],
+    [
+     10,
+     "XBOX \u00b7 VIEW KOTT \u00b7 Y EHITA \u00b7 RT T\u00d6\u00d6RIIST"
+    ],
+    [
+     12,
+     "1/20"
+    ],
+    [
+     8,
+     "I / View"
+    ],
+    [
+     8,
+     "C / A laual"
+    ],
+    [
+     9,
+     "1"
+    ],
+    [
+     9,
+     "2"
+    ],
+    [
+     9,
+     "3"
+    ],
+    [
+     9,
+     "4"
+    ],
+    [
+     9,
+     "5"
+    ],
+    [
+     9,
+     "6"
+    ],
+    [
+     12,
+     "\u25a6 Ehita"
+    ],
+    [
+     8,
+     "B / Y"
+    ],
+    [
+     12,
+     "S\u00f6\u00f6"
+    ],
+    [
+     8,
+     "R / LT"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     235,
+     67,
+     "journalButton",
+     "SIMM 0.6.0Esimesed varud \u00b7 Seiklusp\u00e4evik \u2191"
+    ],
+    [
+     210,
+     67,
+     "skillsButton",
+     "\u2726 0 OSKUSPUNKTITase 1 \u00b7 I / View"
+    ],
+    [
+     31,
+     31,
+     "zoomOut",
+     "\u2212"
+    ],
+    [
+     31,
+     31,
+     "zoomIn",
+     "+"
+    ],
+    [
+     78,
+     31,
+     "audioButton",
+     "\u266b Heli v\u00e4ljas"
+    ],
+    [
+     75,
+     16,
+     "volume",
+     ""
+    ],
+    [
+     81,
+     31,
+     "fullscreenButton",
+     "\u26f6 T\u00e4isekraan"
+    ],
+    [
+     45,
+     31,
+     "helpButton",
+     "? Abi"
+    ],
+    [
+     55,
+     31,
+     "languageButton",
+     "EN / ET"
+    ],
+    [
+     56,
+     31,
+     "pauseButton",
+     "\u2630 Paus"
+    ],
+    [
+     66,
+     51,
+     "bagButton",
+     "\ud83c\udf92 1/20I / View"
+    ],
+    [
+     62,
+     51,
+     "craftButton",
+     "\u2692C / A laual"
+    ],
+    [
+     55,
+     55,
+     "tool-slot active",
+     "1"
+    ],
+    [
+     55,
+     55,
+     "tool-slot",
+     "2"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "3"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "4"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "5"
+    ],
+    [
+     55,
+     55,
+     "tool-slot locked",
+     "6"
+    ],
+    [
+     67,
+     51,
+     "buildButton",
+     "\u25a6 EhitaB / Y"
+    ],
+    [
+     62,
+     51,
+     "eatButton",
+     "S\u00f6\u00f6R / LT"
+    ]
+   ]
+  },
+  {
+   "id": "person",
+   "about": "A: the talk with Bronkings.",
+   "menu": "npc",
+   "words": 44,
+   "texts": 12,
+   "buttons": 3,
+   "smallest_px": 13,
+   "middle_px": 21.12,
+   "largest_px": 58,
+   "words_under_18px": 5,
+   "words_under_26px": 30,
+   "longest_text_words": 8,
+   "smallest_button": [
+    52,
+    "closeModal"
+   ],
+   "menu_scroll": {
+    "inside": 770,
+    "window": 744
+   },
+   "texts_seen": [
+    [
+     13,
+     "S\u00d5BRAD JA \u00dcLESANDED"
+    ],
+    [
+     58,
+     "BRONKINGS"
+    ],
+    [
+     15,
+     "SEPP \u00b7 22"
+    ],
+    [
+     37.44,
+     "HEA T\u00d6\u00d6 ALGAB AUSAST KAUBAST."
+    ],
+    [
+     32,
+     "TOO KAKS RAUAKANGI. AITAN SUL SEPANA EDASI J\u00d5UDA."
+    ],
+    [
+     21.12,
+     "Rauakang 0/2"
+    ],
+    [
+     21.12,
+     "TASU:"
+    ],
+    [
+     21.12,
+     "Kristall \u00d72"
+    ],
+    [
+     21.12,
+     "Vasekang \u00d73"
+    ],
+    [
+     24,
+     "ANNA ASJAD JA V\u00d5TA TASU"
+    ],
+    [
+     24,
+     "Minu maja \u00b7 telli v\u00f5i uuenda"
+    ],
+    [
+     19,
+     "Vasak kang / ristnupud: vali \u00b7 A: kinnita \u00b7 B: tagasi"
+    ]
+   ],
+   "buttons_seen": [
+    [
+     52,
+     52,
+     "closeModal",
+     "\u2715"
+    ],
+    [
+     500,
+     85,
+     "npcQuestButton",
+     "ANNA ASJAD JA V\u00d5TA TASU"
+    ],
+    [
+     500,
+     87,
+     "housingButton",
+     "Minu maja \u00b7 telli v\u00f5i uuenda"
+    ]
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "first_pickaxe_pad",
+   "about": "From the world to the world with a pad: open the bag, two tabs to the right, try the pickaxe, read the refusal, make fibre, make the pickaxe, close.",
+   "start": {
+    "tools": [
+     "hand",
+     "axe"
+    ],
+    "inventory": {
+     "wood": 3,
+     "stone": 3,
+     "herbs": 1
+    },
+    "menu": null
+   },
+   "first_focus": "fiber",
+   "presses_to_the_refusal": 5,
+   "refusal": {
+    "text_letters": 18,
+    "shown": true,
+    "covered_by": "modal-top"
+   },
+   "refused": {
+    "tools": [
+     "hand",
+     "axe"
+    ],
+    "inventory": {
+     "wood": 3,
+     "stone": 3,
+     "herbs": 1
+    },
+    "menu": "craft"
+   },
+   "fibre": {
+    "tools": [
+     "hand",
+     "axe"
+    ],
+    "inventory": {
+     "wood": 3,
+     "stone": 3,
+     "fiber": 3
+    },
+    "menu": "craft"
+   },
+   "made": {
+    "tools": [
+     "hand",
+     "axe",
+     "pickaxe"
+    ],
+    "inventory": {
+     "fiber": 2
+    },
+    "menu": "craft"
+   },
+   "end": {
+    "tools": [
+     "hand",
+     "axe",
+     "pickaxe"
+    ],
+    "inventory": {
+     "fiber": 2
+    },
+    "menu": null
+   },
+   "presses": [
+    "view",
+    "rb",
+    "rb",
+    "right",
+    "a",
+    "left",
+    "a",
+    "right",
+    "a",
+    "b"
+   ],
+   "count": 10
+  },
+  {
+   "id": "first_pickaxe_known",
+   "about": "A at the bench, A on the fibre, right, A on the pickaxe, B. Only for a player who already knows that the fibre comes first.",
+   "steps": [
+    [
+     "a",
+     {
+      "tools": [
+       "hand",
+       "axe"
+      ],
+      "menu": "craft",
+      "focus": "fiber"
+     }
+    ],
+    [
+     "a",
+     {
+      "tools": [
+       "hand",
+       "axe"
+      ],
+      "menu": "craft",
+      "focus": "fiber"
+     }
+    ],
+    [
+     "right",
+     {
+      "tools": [
+       "hand",
+       "axe"
+      ],
+      "menu": "craft",
+      "focus": "pickaxe"
+     }
+    ],
+    [
+     "a",
+     {
+      "tools": [
+       "hand",
+       "axe",
+       "pickaxe"
+      ],
+      "menu": "craft",
+      "focus": "pickaxe"
+     }
+    ],
+    [
+     "b",
+     {
+      "tools": [
+       "hand",
+       "axe",
+       "pickaxe"
+      ],
+      "menu": null,
+      "focus": "pickaxe"
+     }
+    ]
+   ],
+   "count": 5
+  }
+ ],
+ "errors_a": [],
+ "errors_b": [],
+ "errors_c": []
+}

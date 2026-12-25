@@ -1,0 +1,97 @@
+class_name Look
+# Light, air and colour shared by the key art scene and the asset viewer.
+
+static func sky() -> Sky:
+	var m := ShaderMaterial.new()
+	var sh := Shader.new()
+	sh.code = """
+shader_type sky;
+uniform vec3 top : source_color = vec3(0.80, 0.86, 0.80);
+uniform vec3 side : source_color = vec3(0.40, 0.50, 0.42);
+uniform vec3 low : source_color = vec3(0.36, 0.29, 0.16);
+void sky() {
+	float y = EYEDIR.y;
+	vec3 c = y > 0.0 ? mix(side, top, smoothstep(0.0, 0.8, y)) : mix(side, low, smoothstep(0.0, 0.7, -y));
+	COLOR = c;
+}
+"""
+	m.shader = sh
+	var s := Sky.new()
+	s.sky_material = m
+	s.radiance_size = Sky.RADIANCE_SIZE_64
+	return s
+
+static func environment(p := {}) -> Environment:
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(p.get("back", "20301c"))
+	e.sky = sky()
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	e.ambient_light_energy = p.get("ambient", 0.34)
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.tonemap_white = 4.0
+	e.tonemap_exposure = p.get("exposure", 1.0)
+	e.ssao_enabled = true
+	e.ssao_radius = 0.45
+	e.ssao_intensity = 2.0
+	e.ssao_power = 1.4
+	e.ssao_light_affect = 0.15
+	e.ssil_enabled = p.get("ssil", false)
+	e.glow_enabled = true
+	e.glow_intensity = p.get("glow", 0.55)
+	e.glow_strength = 1.0
+	e.glow_bloom = 0.06
+	e.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	e.glow_hdr_threshold = 0.9
+	if p.get("fog", 0.0) > 0.0:                    # the forest behind the clearing sinks into dark green air
+		e.fog_enabled = true
+		e.fog_mode = Environment.FOG_MODE_DEPTH
+		e.fog_light_color = Color(p.get("fog_color", "1d3322"))
+		e.fog_light_energy = 1.0
+		e.fog_density = p.get("fog", 0.0)
+		e.fog_depth_begin = p.get("fog_from", 20.6)
+		e.fog_depth_end = p.get("fog_to", 27.0)
+		e.fog_depth_curve = 0.8
+		e.fog_sky_affect = 0.0
+	e.adjustment_enabled = true
+	e.adjustment_brightness = p.get("brightness", 1.0)
+	e.adjustment_contrast = p.get("contrast", 1.06)
+	e.adjustment_saturation = p.get("saturation", 1.06)
+	return e
+
+static func sun(p := {}) -> DirectionalLight3D:
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-p.get("elev", 40.0), p.get("yaw", -101.0), 0)
+	s.light_color = Color(p.get("sun", "ffdfae"))
+	s.light_energy = p.get("sun_energy", 2.9)
+	s.light_specular = p.get("spec", 0.12)     # a full sheen greys every dark green
+	s.light_angular_distance = p.get("soft", 0.0)
+	s.shadow_enabled = true
+	s.shadow_blur = p.get("blur", 2.2)
+	s.shadow_bias = p.get("bias", 0.1)
+	s.shadow_normal_bias = p.get("nbias", 2.0)
+	s.shadow_opacity = p.get("shadow", 0.92)
+	s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	s.directional_shadow_max_distance = p.get("shadow_far", 30.0)
+	return s
+
+static func face(p := {}) -> DirectionalLight3D:
+	# A soft light from the front that only people receive (render layer 2), so faces read while the ground keeps its shade.
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-24, p.get("face_yaw", -30.0), 0)
+	s.light_color = Color(p.get("face", "ffd8b0"))
+	s.light_energy = p.get("face_energy", 1.0)
+	s.light_specular = 0.0
+	s.light_cull_mask = 2
+	s.shadow_enabled = false
+	return s
+
+static func fill(p := {}) -> DirectionalLight3D:
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-30, p.get("fill_yaw", -18.0), 0)
+	s.light_color = Color(p.get("fill", "fff0d8"))
+	s.light_energy = p.get("fill_energy", 0.22)
+	s.light_specular = 0.0
+	s.shadow_enabled = false
+	return s
