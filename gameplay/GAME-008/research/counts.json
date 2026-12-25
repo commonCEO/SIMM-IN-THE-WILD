@@ -1,0 +1,133 @@
+{
+ "read": 800,
+ "kept": 697,
+ "dropped": {
+  "no words": 42,
+  "cat picture": 12,
+  "copied family story": 9,
+  "copy of another review": 9,
+  "asks for votes": 3,
+  "tick box form": 28
+ },
+ "votes_kept": 280190,
+ "long": 395,
+ "votes_long": 145969,
+ "threads": 14,
+ "posts": 315,
+ "themes": {
+  "people with stories": {
+   "all": 204,
+   "votes_all": 97532,
+   "long": 178,
+   "posts": 40
+  },
+  "calm, no pressure": {
+   "all": 179,
+   "votes_all": 81574,
+   "long": 162,
+   "posts": 31
+  },
+  "mine and light combat": {
+   "all": 138,
+   "votes_all": 35851,
+   "long": 138,
+   "posts": 33
+  },
+  "one maker, updates, fair price": {
+   "all": 131,
+   "votes_all": 72934,
+   "long": 120,
+   "posts": 21
+  },
+  "fishing": {
+   "all": 127,
+   "votes_all": 31504,
+   "long": 116,
+   "posts": 29
+  },
+  "growing and small successes": {
+   "all": 113,
+   "votes_all": 67772,
+   "long": 112,
+   "posts": 29
+  },
+  "the look": {
+   "all": 108,
+   "votes_all": 58336,
+   "long": 103,
+   "posts": 20
+  },
+  "like the games they grew up with": {
+   "all": 105,
+   "votes_all": 26768,
+   "long": 98,
+   "posts": 27
+  },
+  "one more day, hours vanish": {
+   "all": 105,
+   "votes_all": 59531,
+   "long": 90,
+   "posts": 6
+  },
+  "secrets and discovery": {
+   "all": 85,
+   "votes_all": 51853,
+   "long": 85,
+   "posts": 14
+  },
+  "animals and pets": {
+   "all": 97,
+   "votes_all": 25331,
+   "long": 84,
+   "posts": 24
+  },
+  "always something to do, own choice": {
+   "all": 84,
+   "votes_all": 49085,
+   "long": 83,
+   "posts": 26
+  },
+  "music and sound": {
+   "all": 83,
+   "votes_all": 54979,
+   "long": 81,
+   "posts": 19
+  },
+  "seasons, weather, festivals": {
+   "all": 82,
+   "votes_all": 30615,
+   "long": 79,
+   "posts": 18
+  },
+  "playing together": {
+   "all": 75,
+   "votes_all": 52714,
+   "long": 69,
+   "posts": 11
+  },
+  "making the place your own": {
+   "all": 57,
+   "votes_all": 18135,
+   "long": 52,
+   "posts": 12
+  },
+  "help in hard times": {
+   "all": 77,
+   "votes_all": 44339,
+   "long": 49,
+   "posts": 0
+  },
+  "mods": {
+   "all": 48,
+   "votes_all": 39366,
+   "long": 47,
+   "posts": 19
+  },
+  "easy to start, for any age": {
+   "all": 47,
+   "votes_all": 48623,
+   "long": 44,
+   "posts": 8
+  }
+ }
+}
