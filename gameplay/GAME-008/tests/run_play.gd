@@ -16,6 +16,7 @@ const TESTS := [
 	"test_tools_choose_themselves",
 	"test_full_bag_loses_nothing",
 	"test_build_lift_and_take_apart",
+	"test_chest_bed_and_furnace",
 	"test_windows_stop_the_clearing",
 	"test_night",
 	"test_light_goes_on_while_building",
@@ -324,7 +325,7 @@ func test_full_bag_loses_nothing() -> bool:
 	beside("log_b_38")
 	tap(JOY_BUTTON_A, 0.7)
 	check(m._there("log_b_38"), "the branch still lies there")
-	check(texts().has(m.c.say("b_full")), "the screen says that the bag is full (%s)" % [texts()])
+	check(texts().has(m.c.say("use_chest")), "the screen says that the bag is full (%s)" % [texts()])
 	return true
 
 
@@ -356,6 +357,74 @@ func test_build_lift_and_take_apart() -> bool:
 	same([m.mode, m.c.s.placed.size(), m.c.have("wood"), m.c.have("stone")], ["play", 0, 5, 4], "taken apart: everything comes back")
 	same(m.world.nodes.has(id), false, "nothing is left on the ground")
 	same(m.world.lights.size(), 0, "and no light")
+	return true
+
+
+func built(id: String, at: Vector2) -> String:
+	# this thing stands in the clearing, paid for, at a place the game allows
+	for k in m.c.by_id[id].cost: m.c.add(k, m.c.cost(id)[k])
+	check(m.world.yard.fits(id, at, 0, m._there), "%s fits at %s" % [id, at])
+	check(m.c.place(id, at, 0).ok, "%s is paid for" % id)
+	m._n += 1
+	var p: Dictionary = m.c.s.placed[-1]
+	p["key"] = "built_%d" % m._n
+	m.world.add_piece(p.key, id, at, 0)
+	return p.key
+
+
+func test_chest_bed_and_furnace() -> bool:
+	# Every thing with an obvious use answers to A; X still lifts it
+	var chest := built("chest", Vector2(0.25, -0.5))
+	m.c.add("wood", 24)
+	m.c.add("stone", 5)
+	beside(chest)
+	same([m.target, m.hud.v.prompt.text, m.hud.v.prompt.also.key], [chest, m.c.say("open"), "x"], "the sign on the chest")
+	tap(JOY_BUTTON_A)
+	same([m.win.ui.page, m.win.ui.focus], ["chest", "mine:wood#0"], "A opens it")
+	var time: float = m.c.s.time
+	tap(JOY_BUTTON_A)
+	tap(JOY_BUTTON_DPAD_RIGHT)
+	tap(JOY_BUTTON_A)
+	same([m.c.s.bag, m.c.s.placed[0].items], [{"wood": 4}, {"wood": 20, "stone": 5}], "two stacks went in")
+	same(m.c.s.time, time, "the day waits while the chest is open")
+	tap(JOY_BUTTON_X)
+	same([m.c.s.bag, m.c.s.placed[0].items], [{}, {"wood": 24, "stone": 5}], "X puts in what the chest already has")
+	tap(JOY_BUTTON_B)
+	same([m.win.is_open(), m.mode], [false, "play"], "B closes it")
+	tap(JOY_BUTTON_X)
+	same([m.mode, m.c.s.carry.items], ["build", {"wood": 24, "stone": 5}], "X lifts it with everything inside")
+	tap(JOY_BUTTON_B)
+	same(m.c.s.placed[0].items, {"wood": 24, "stone": 5}, "and B puts it back")
+	# the bench uses what lies in the chest
+	m.c.add("fiber", 1)
+	beside("bench")
+	tap(JOY_BUTTON_A)
+	tap(JOY_BUTTON_A)
+	same([m.c.s.tools.has("pickaxe"), m.c.s.placed[0].items], [true, {"wood": 21, "stone": 2}], "a pickaxe from the things in the chest")
+	tap(JOY_BUTTON_B)
+	# taken apart with things inside
+	chest = m.c.s.placed[0].key
+	beside(chest)
+	tap(JOY_BUTTON_X)
+	tap(JOY_BUTTON_Y)
+	same([m.mode, m.c.s.placed.size(), m.c.s.bag], ["play", 0, {"wood": 27, "stone": 2, "fiber": 2}], "taken apart: material and contents are in the bag")
+	# a furnace opens the recipes it is for
+	var oven := built("furnace", Vector2(0.25, -0.5))
+	beside(oven)
+	same([m.target, m.hud.v.prompt.text], [oven, m.c.say("smelt")], "the sign on the furnace")
+	tap(JOY_BUTTON_A)
+	same([m.win.ui.page, m.win.ui.focus], ["bag", "recipe:slab"], "stone slabs come first, since there is stone")
+	tap(JOY_BUTTON_A)
+	same([m.c.have("slab"), m.c.have("stone")], [1, 0], "smelted")
+	tap(JOY_BUTTON_B)
+	# a bed is as good as the tent
+	var bed := built("bed", Vector2(0.25, 0.75))
+	beside(bed)
+	same([m.target, m.hud.v.prompt.text], [bed, m.c.say("rest")], "the sign on the bed")
+	var day: int = m.c.s.day
+	tap(JOY_BUTTON_A)
+	check(until(func(): return m.win.ui.page == "card"), "a morning comes")
+	same([m.c.s.day, m.c.s.done.has("rest")], [day + 1, true], "the next day, and the goal is met")
 	return true
 
 

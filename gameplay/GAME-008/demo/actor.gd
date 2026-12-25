@@ -3,7 +3,10 @@ extends Node3D
 # with a turn towards what matters, eyes that blink, things in the hands and, for Simm, a swing of the arm.
 # Nothing in the model, its rig or its actions is changed: turns are added after the action, every frame.
 
-const STEP := 0.27 / 0.4                 # metres the feet of the walk action really cover per second
+const BEAT := 0.4                        # seconds from one step of the walk action to the next
+const HOP := 0.045                       # metres; see step()
+
+signal landed                            # a foot meets the ground
 
 var model: Node3D
 var player: AnimationPlayer
@@ -16,6 +19,8 @@ var want := 0.0                          # where the person turns to
 var act := ""
 var speed := 1.0
 var shut := 0.0                          # 0 open, 1 closed; the blink adds to it
+var hop := 0.0
+var _beat := 0
 var _blink := 2.0
 var _rng := RandomNumberGenerator.new()
 
@@ -24,11 +29,13 @@ class Rig extends SkeletonModifier3D:
 	var turns := []                      # [bone, turn in the person's own space], the painted stance
 	var stance := 1.0
 	var bend := []                       # [bone, turn]: the swing or the reach of this moment
+	var gait := []                       # [bone, turn]: the knees while walking
 	var holds := []                      # {bone, node, rest, local, free}: free things hang straight, others follow the hand
 
 	func _process_modification() -> void:
 		var sk := get_skeleton()
 		for t in turns: _turn(sk, t[0], Quaternion.IDENTITY.slerp(t[1], stance))
+		for t in gait: _turn(sk, t[0], t[1])
 		for t in bend: _turn(sk, t[0], t[1])
 		for h in holds:
 			var g: Transform3D = sk.get_bone_global_pose(h.bone) * h.rest.affine_inverse()
@@ -109,6 +116,23 @@ func bone(name_: String) -> int:
 func step(dt: float) -> void:
 	yaw = lerp_angle(yaw, want, 1.0 - exp(-14.0 * dt))
 	player.advance(dt * speed)
+	# In the walk action both feet stay at the ground, also the one that comes forward, so they slide. It is played as a light run:
+	# the knee of the leg that comes forward bends, and the body leaves the ground a little while the legs are apart.
+	var up := 0.0
+	rig.gait = []
+	if act == "walk":
+		var p := player.current_animation_position / BEAT
+		var much := minf(1.0, speed)
+		up = pow(sin(PI * p), 2.0) * HOP * much
+		for side in [["r", cos(PI * p)], ["l", -cos(PI * p)]]:
+			var k: float = maxf(0.0, side[1]) * much
+			rig.gait.append([bone("thigh_" + side[0]), Quaternion(Vector3.RIGHT, deg_to_rad(-20.0 * k))])
+			rig.gait.append([bone("shin_" + side[0]), Quaternion(Vector3.RIGHT, deg_to_rad(62.0 * k))])
+		if int(p) != _beat:
+			_beat = int(p)
+			landed.emit()
+	hop = lerpf(hop, up, 1.0 - exp(-40.0 * dt))
+	model.position.y = hop
 	_blink -= dt
 	if _blink < -0.18: _blink = _rng.randf_range(1.8, 5.0)
 	var b := maxf(shut, clampf(1.0 - absf(_blink + 0.09) / 0.09, 0.0, 1.0))

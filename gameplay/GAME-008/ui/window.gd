@@ -5,10 +5,10 @@ signal did(what: String, arg: String)
 const Kit := preload("res://ui/kit.gd")
 const Pages := preload("res://ui/pages.gd")
 const MAIN := ["bag", "goals", "skills", "map"]
-const START := {"bag": "recipe:", "goals": "quest:", "skills": "skill:gather", "map": "map", "pause": "go_on", "settings": "lang:", "help": "back", "new": "keep", "title": "", "card": "ok", "plant": "crop:carrot"}
+const START := {"bag": "recipe:", "goals": "quest:", "skills": "skill:gather", "map": "map", "pause": "go_on", "settings": "lang:", "help": "back", "new": "keep", "title": "", "card": "ok", "plant": "crop:carrot", "chest": "inside:"}
 
 var c
-var ui := {"page": "", "focus": "", "filter": "now", "scroll": 0, "say": {}, "places": [], "pad": false, "marks": [], "card": {}, "saved": false, "sel": ""}
+var ui := {"page": "", "focus": "", "filter": "now", "scroll": 0, "say": {}, "places": [], "pad": false, "marks": [], "card": {}, "saved": false, "sel": "", "chest": -1}
 var list: Array = []
 var memory := {}
 var stack: Array = []
@@ -44,6 +44,13 @@ func open_bag(goal: String) -> void:
 	memory.erase("goals")
 	ui.filter = "now"
 	show_page("bag", "recipe:" + goal if c.by_id.has(goal) else "")
+
+
+func open_chest(i: int) -> void:
+	# into an empty chest things can only be put, so the focus starts in the bag
+	ui.chest = i
+	var st: Array = c.stacks()
+	show_page("chest", "mine:%s#0" % st[0].id if c.chest_stacks(i).is_empty() and st.size() else "")
 
 
 func open_card(d: Dictionary) -> void:
@@ -141,6 +148,8 @@ func _focus(id: String) -> void:
 func press(b: String) -> void:
 	match b:
 		"a": use(ui.focus)
+		"x":
+			if ui.page == "chest": _put_same()
 		"b": back()
 		"lb", "rb":
 			if ui.page in MAIN: use("tab:" + MAIN[posmod(MAIN.find(ui.page) + (1 if b == "rb" else -1), 4)])
@@ -187,6 +196,7 @@ func use(id: String) -> void:
 			elif ui.page == "skills": use("skill:gather")
 		"recipe": _make(p[1])
 		"item": _eat(p[1].split("#")[0])
+		"inside", "mine": _move_stack(id)
 		"skill":
 			if c.learn(p[1]):
 				did.emit("learned", p[1])
@@ -248,6 +258,39 @@ func _make(id: String) -> void:
 	rebuild()
 	did.emit("made", r.id)
 	if r.level_up: did.emit("level", "")
+
+
+func _move_stack(id: String) -> void:
+	# The whole stack goes to the other side. The focus stays on this side, so a row can be emptied by pressing A again and again.
+	var side := id.split(":")[0]
+	var item := id.split(":")[1].split("#")[0]
+	var slot := int(id.split("#")[1])
+	var from: Array = c.stacks() if side == "mine" else c.chest_stacks(ui.chest)
+	if slot >= from.size(): return
+	var n: int = c.store(ui.chest, item, from[slot].n) if side == "mine" else c.fetch(ui.chest, item, from[slot].n)
+	if n == 0:
+		ui.say = {"text": c.say("b_chest_full" if side == "mine" else "b_full"), "pic": "chest" if side == "mine" else "bag", "good": false}
+		rebuild()
+		did.emit("no", "")
+		return
+	ui.say = {}
+	_stay(side, slot)
+	did.emit("moved_stack", item)
+
+
+func _stay(side: String, slot: int) -> void:
+	var st: Array = c.stacks() if side == "mine" else c.chest_stacks(ui.chest)
+	ui.focus = "%s:%s#%d" % [side, st[mini(slot, st.size() - 1)].id, mini(slot, st.size() - 1)] if st.size() else side + ":#0"
+	rebuild()
+
+
+func _put_same() -> void:
+	var n: int = c.store_same(ui.chest)
+	ui.say = {"text": "+%d" % n, "pic": "chest", "good": true} if n else {}
+	var p: PackedStringArray = (ui.focus as String).split(":")
+	if p.size() > 1: _stay(p[0], int(p[1].split("#")[1]))
+	else: rebuild()
+	did.emit("moved_stack" if n else "no", "")
 
 
 func _eat(id: String) -> void:

@@ -29,6 +29,8 @@ const TESTS := [
 	"test_morning_tells_what_changed",
 	"test_things_grow_back",
 	"test_lift_move_and_take_apart",
+	"test_chest_keeps_things",
+	"test_chest_helps_the_bench",
 	"test_friends_only_grow",
 	"test_wishes_can_be_met_here",
 	"test_nups",
@@ -40,6 +42,7 @@ const TESTS := [
 	"test_everything_reachable_by_pad",
 	"test_presses_for_the_first_pickaxe",
 	"test_refusal_is_shown_in_the_window",
+	"test_chest_page",
 	"test_way_back_keeps_its_place",
 	"test_mouse",
 	"test_nothing_is_lost_by_one_press",
@@ -376,6 +379,75 @@ func test_lift_move_and_take_apart() -> bool:
 	return true
 
 
+func _with_chest(items := {}, inside := {}) -> RefCounted:
+	var c = camp({"wood": 6, "fiber": 2})
+	c.place("chest", Vector2(1, 0))
+	for k in inside: c.s.placed[0].items[k] = inside[k]
+	for k in items: c.add(k, items[k])
+	return c
+
+
+func test_chest_keeps_things() -> bool:
+	var c = _with_chest({"wood": 34, "stone": 3})
+	same([c.in_bag("wood"), c.chest_stacks(0)], [34, []], "a new chest is empty")
+	same(c.store(0, "wood", 20), 20, "a stack goes in")
+	same([c.in_bag("wood"), c.s.placed[0].items, c.have("wood")], [14, {"wood": 20}, 34], "and is still there to be used")
+	same(c.store(0, "wood", 20), 14, "never more than there is")
+	same(c.s.bag, {"stone": 3}, "the bag is lighter")
+	same(c.fetch(0, "wood", 20), 20, "a stack comes out")
+	same([c.in_bag("wood"), c.s.placed[0].items], [20, {"wood": 14}], "the rest stays")
+	c.add("stone", 2)
+	same(c.store_same(0), 20, "only what the chest already has")
+	same([c.s.bag, c.s.placed[0].items], [{"stone": 5}, {"wood": 34}], "the stone stays in the bag")
+	# the limits of both sides
+	var f = _with_chest({"stone": 30}, {"wood": 19 * 20, "stone": 15})
+	same(f.store(0, "stone", 20), 5, "a full chest takes only what fits")
+	same(f.store(0, "stone", 20), 0, "and then nothing")
+	same([f.in_bag("stone"), f.s.placed[0].items.stone], [25, 20], "nothing is lost")
+	f.s.slots = 2
+	same(f.fetch(0, "wood", 20), 0, "a full bag takes nothing out")
+	same(f.fetch(0, "stone", 20), 15, "but fills its own stack")
+	same(f.in_bag("stone") + f.s.placed[0].items.stone, 45, "nothing is lost either")
+	# lifting, moving and taking apart
+	var m = _with_chest({}, {"berries": 4, "wood": 3})
+	m.lift(0)
+	m.put_down(Vector2(3, 3), 2)
+	same(m.s.placed[0].items, {"berries": 4, "wood": 3}, "a moved chest keeps its things")
+	m.lift(0)
+	m.s.slots = 2
+	same(m.take_apart(), {"ok": false, "why": "full"}, "no room for all of it")
+	same([m.s.bag, m.s.carry.items], [{}, {"berries": 4, "wood": 3}], "nothing half done")
+	m.s.slots = 3
+	same(m.take_apart().back, {"wood": 9, "fiber": 2, "berries": 4}, "material and contents come back")
+	same(m.s.bag, {"wood": 9, "fiber": 2, "berries": 4}, "all of it")
+	same(_with_chest({}, {"berries": 2}).eat().why, "no_food", "food is eaten from the bag")
+	return true
+
+
+func test_chest_helps_the_bench() -> bool:
+	# model.js:129 to 142: the bag is used first, then the chests
+	var c = _with_chest({"wood": 1, "stone": 3, "fiber": 1}, {"wood": 9})
+	same(c.need("pickaxe").map(func(n): return n.have), [10, 3, 1], "the bench counts both")
+	check(c.make("pickaxe", ["bench"]).ok, "made")
+	same([c.s.bag, c.s.placed[0].items], [{}, {"wood": 7}], "one wood from the bag, two from the chest")
+	var s = _with_chest({"wood": 2}, {"herbs": 1})
+	var r: Dictionary = s.make("torch", ["bench"])
+	same([r.ok, r.id, s.in_bag("fiber")], [true, "fiber", 3], "the missing part is made from what lies in the chest")
+	var b = _with_chest({"stone": 4}, {"wood": 5})
+	check(b.place("fire", Vector2(2, 2)).ok, "building uses it too")
+	same([b.s.bag, b.s.placed[0].items], [{}, {}], "paid from both")
+	var g = _with_chest({}, {"carrot": 3})
+	check(g.can_give("ranger"), "Leina's carrots may lie in the chest")
+	check(g.give("ranger").ok, "given")
+	same(g.s.placed[0].items, {}, "taken from the chest")
+	# an exchange that fails half way leaves both sides as they were
+	var h = _with_chest({"stone": 1}, {"carrot": 4})
+	h.s.slots = 1
+	same(h.give("ranger").why, "full", "no room for the thanks")
+	same([h.s.bag, h.s.placed[0].items], [{"stone": 1}, {"carrot": 4}], "nothing half done")
+	return true
+
+
 # ---------------------------------------------------------------- friends and Nups
 func test_friends_only_grow() -> bool:
 	var rng := RandomNumberGenerator.new()
@@ -508,7 +580,13 @@ const STATES := {
 	"some": {"wood": 2, "stone": 3, "herbs": 1},
 	"rich": {"wood": 34, "stone": 19, "herbs": 5, "berries": 6, "fiber": 3, "carrot": 3, "iron": 2, "copper": 4, "crystal": 1, "meat": 3, "water": 2, "potato": 2, "glass": 2, "sand": 7, "fur": 1, "bakedPotato": 1},
 }
-const ALL := ["bag", "goals", "skills", "map", "pause", "settings", "help", "new", "plant", "title", "card"]
+const ALL := ["bag", "goals", "skills", "map", "pause", "settings", "help", "new", "plant", "title", "card", "chest"]
+const INSIDE := {"start": {}, "some": {"stone": 7}, "rich": {"wood": 61, "berries": 20, "magicFlower": 3, "frostShard": 11, "trollMoss": 2, "copperOre": 14, "healPotion": 1}}
+
+
+func _chest_for(c, w, state: String) -> void:
+	c.s.placed.append({"id": "chest", "at": Vector2.ZERO, "turn": 0, "day": 1, "paid": {"wood": 6, "fiber": 2}, "items": (INSIDE[state] as Dictionary).duplicate()})
+	w.ui.chest = 0
 
 
 func _pages(run: Callable) -> void:
@@ -527,9 +605,18 @@ func _pages(run: Callable) -> void:
 				var w = window(c, ["bench", "fire"], pad)
 				w.ui.card = {"sign": "sun", "title": c.say("c_morning"), "sub": c.say("day", "3"), "stop": true, "tiles": [{"pic": "carrot", "sign": "news"}, {"pic": "berries", "n": 3, "face": "face_leina"}, {"pic": "leaf", "sign": "sprout"}, {"pic": "garden", "sign": "tick"}, {"pic": "torch", "sign": "tick"}, {"pic": "fire", "sign": "tick"}, {"pic": "chest", "sign": "tick"}]}
 				w.ui.saved = state == "rich"
+				_chest_for(c, w, state)
 				for p in ALL:
 					w.show_page(p)
 					run.call(w, "%s %s %s" % [p, l, state])
+					if p == "chest":
+						for a in w.areas():
+							w._focus(a.id)
+							run.call(w, "%s %s %s %s" % [p, l, state, a.id])
+						for full in ["b_full", "b_chest_full"]:
+							w.ui.say = {"text": c.say(full), "pic": "chest", "good": false}
+							w.rebuild()
+							run.call(w, "%s %s %s" % [p, l, full])
 					if p == "bag":
 						for f in Pages.FILTERS:
 							w._filter(f[0])
@@ -602,6 +689,7 @@ func test_everything_reachable_by_pad() -> bool:
 		var c = camp(STATES[state])
 		c.s.points = 1
 		var w = window(c, ["bench", "fire"])
+		_chest_for(c, w, state)
 		w.ui.saved = true
 		w.ui.card = {"sign": "sun", "title": "a", "stop": true, "tiles": []}
 		for p in ALL:
@@ -668,6 +756,50 @@ func test_refusal_is_shown_in_the_window() -> bool:
 	check(words.count(c.say("b_missing")) >= 1, "in words")
 	check(w.list.any(func(e): return e.k == "pic" and e.id == c.missing("pickaxe")[0].pic), "and with the picture of what is missing")
 	same(w.ui.focus, "recipe:pickaxe", "the focus does not jump")
+	w.free()
+	return true
+
+
+func test_chest_page() -> bool:
+	var c = _with_chest({"wood": 24, "stone": 3, "berries": 2})
+	var w = window(c)
+	var said := []
+	w.did.connect(func(what, arg): said.append([what, arg]))
+	w.open_chest(0)
+	same(w.ui.focus, "mine:wood#0", "an empty chest: the focus starts in the bag")
+	w.press("a")
+	same([c.s.placed[0].items, c.in_bag("wood"), w.ui.focus], [{"wood": 20}, 4, "mine:wood#0"], "one press puts the whole stack in, the focus stays")
+	w.press("a")
+	same([c.s.placed[0].items, w.ui.focus], [{"wood": 24}, "mine:stone#0"], "the next press takes the next stack")
+	w.press("a")
+	w.press("a")
+	same([c.s.bag, w.ui.focus], [{}, "mine:#0"], "the bag is empty and the focus is still on its side")
+	w.press("a")
+	same(c.s.placed[0].items, {"wood": 24, "stone": 3, "berries": 2}, "one press too many does nothing")
+	check(not w.list.any(func(e): return e.k == "glyph" and e.g == "a"), "and the page does not offer A")
+	check(w.move(Vector2.LEFT), "to the other side")
+	check(w.ui.focus.begins_with("inside:"), "the chest")
+	w.close()
+	w.open_chest(0)
+	same(w.ui.focus, "inside:wood#0", "a chest with things in it: the focus starts there")
+	w.press("a")
+	same([c.s.bag, w.ui.focus], [{"wood": 20}, "inside:wood#0"], "out comes a stack")
+	w.press("x")
+	same([c.s.bag, c.s.placed[0].items.wood], [{}, 24], "X puts all of the same kind back")
+	check(not w.list.any(func(e): return e.k == "glyph" and e.g == "x"), "X is only offered when there is something for it")
+	# a full bag is said on the page itself
+	c.s.slots = 1
+	c.add("herbs", 1)
+	w.press("a")
+	same([w.ui.say.text, c.s.bag, c.s.placed[0].items.wood], [c.say("b_full"), {"herbs": 1}, 24], "refused in words, nothing moved")
+	same(said[-1], ["no", ""], "and heard")
+	c.s.placed[0].items = {}
+	for i in 20: c.s.placed[0].items["thing%d" % i] = 1
+	w.ui.focus = "mine:herbs#0"
+	w._move_stack("mine:herbs#0")
+	same([w.ui.say.text, c.s.bag], [c.say("b_chest_full"), {"herbs": 1}], "a full chest says so too")
+	w.press("b")
+	same([w.ui.page, said[-1][0]], ["", "closed"], "B closes")
 	w.free()
 	return true
 

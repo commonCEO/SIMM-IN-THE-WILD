@@ -50,6 +50,7 @@ func stand(id: String, at: Vector2, turn := 0, crop := "", p := 0.0) -> String:
 	if not m.world.yard.fits(id, at, turn, m._there): print("the game would not let %s stand at %s" % [id, at])
 	m._n += 1
 	var d := {"id": id, "at": at, "turn": turn, "day": m.c.s.day, "paid": m.c.cost(id), "key": "built_%d" % m._n}
+	if id == "chest": d["items"] = {}
 	if crop != "":
 		d["crop"] = crop
 		d["planted"] = m.c.s.age - p * float(m.c.data.crops[crop].seconds)
@@ -172,6 +173,35 @@ func views(id: String) -> void:
 			simm(Vector2(0.55, -1.75), Vector2(1.1, -2.1))
 			m.step(0.02)
 			m._open_bag("")
+		"chest":
+			later()
+			for q in [["wood", 14], ["stone", 9], ["herbs", 6], ["berries", 12], ["carrot", 3], ["star", 6]]: m.c.add(q[0], q[1])
+			stand("chest", Vector2(0.25, -0.5))
+			m.c.s.placed[0].items = {"wood": 26, "stone": 17, "fiber": 8, "potato": 5}
+			simm(Vector2(0.25, 0.15), Vector2(0.25, -0.5))
+			m.step(0.02)
+			m._use(m.c.s.placed[0].key)
+			m.win.move(Vector2.RIGHT)
+		"store", "share":
+			later()
+			stand("chest", Vector2(-0.75, -0.5), 1)
+			stand("bed", Vector2(0.25, 0.5), 2)
+			friend_nups(Vector2(0.75, -0.35))
+			m.c.s.placed[0].items = {"wood": 26, "stone": 17, "fiber": 8, "potato": 5}
+			m.c.add("wood", 1)
+			simm(Vector2(-0.05, -0.45), Vector2(-0.75, -0.5))
+			m.step(0.02)
+			if id == "share":
+				m._open_bag("home")
+				m.win._focus("recipe:chest")
+		"full":
+			later()
+			friend_nups(Vector2(-0.6, 0.35))
+			m.c.add("wood", 400)
+			simm(m.world.yard.stand("stone_c_44", Vector2(0.3, 0.3), m._there), m.world.yard.things["stone_c_44"].at)
+			m.step(0.02)
+			m._use("stone_c_44")
+			for i in 60: m.step(1.0 / 60)
 		"oak": simm(Vector2(-3.0, -3.1), Vector2(-2.0, -2.0))
 		"front": simm(Vector2(0.2, 1.55), Vector2(0.2, 3.0))
 		"title": m._title(true)

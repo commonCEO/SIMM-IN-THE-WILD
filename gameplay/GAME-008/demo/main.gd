@@ -11,7 +11,7 @@ const Sounds := preload("res://demo/sounds.gd")
 const Kit := preload("res://ui/kit.gd")
 
 const WALK := 1.9                        # metres per second
-const PLAYBACK := 1.9                    # the walk action runs faster than it was made, so the feet keep up better
+const PLAYBACK := 1.9                    # with this the feet pass under the body at walking speed (actor.gd, step)
 const DEAD := 0.22                       # stick play that is ignored while walking
 const STICK := 0.40                      # as in the GDD: a menu step needs this much
 const FIRST := 0.26                      # as in the GDD: the first repeat of a held direction
@@ -83,6 +83,7 @@ func _ready() -> void:
 	layer.add_child(win)
 	sounds = Sounds.new()
 	add_child(sounds)
+	world.people.simm.landed.connect(func() -> void: sounds.play("step"))
 	hud.v.frame = false
 	hud.v.numbers = true
 	_title(false)
@@ -360,7 +361,6 @@ func _walk(dt: float) -> void:
 	pos = world.yard.walk(pos, way * WALK * dt)
 	walked += pos.distance_to(old)
 	if route.size() and pos.distance_to(old) < 0.15 * WALK * dt: route.remove_at(0)      # something is in the way
-	if fmod(walked, 0.5) < pos.distance_to(old): sounds.play("step")
 
 
 func _arrive() -> void:
@@ -423,6 +423,13 @@ func _use(key: String) -> void:
 		"tent": _sleep()
 		"leina", "bronkings": _talk(key)
 		"fire": _open_bag("food")
+		"furnace": _open_bag("", "slab")
+		"bed": _sleep()
+		"chest":
+			_free_keys()
+			world.shake(key)
+			sounds.play("open")
+			win.open_chest(_placed(key))
 		"garden": _garden(key)
 
 
@@ -490,7 +497,7 @@ func _take(key: String) -> void:
 	var t: Dictionary = world.yard.things[key]
 	var first: bool = not c.s.seen.has(_gives(t.kind))
 	var r: Dictionary = c.take(key, t.kind)
-	if not r.ok: return _no("b_full", "bag")
+	if not r.ok: return _no("use_chest", "chest")
 	var from := world.screen(Vector3(t.at.x, 0.2, t.at.y))
 	world.used(key, pos)
 	sounds.play({"branch": "wood", "pebble": "stone"}.get(t.kind, "leaf"))
@@ -514,7 +521,7 @@ func _hit(key: String) -> void:
 	var r: Dictionary = c.take(key, t.kind)
 	if not r.ok:
 		hits[key] = int(c.data.gather[t.kind].hits) - 1
-		return _no("b_full", "bag")
+		return _no("use_chest", "chest")
 	hits.erase(key)
 	world.used(key, pos)
 	sounds.play("fall" if t.kind == "tree" else "crack")
@@ -595,11 +602,11 @@ func _eat() -> void:
 
 
 # ================================================================ windows
-func _open_bag(filter: String) -> void:
+func _open_bag(filter: String, first := "") -> void:
 	_close_talk()
 	win.ui.places = places
 	sounds.play("open")
-	win.open_bag(c.goal_id())
+	win.open_bag(first if first != "" else c.goal_id())
 	if filter != "": win._filter(filter)
 	_marks()
 
@@ -626,6 +633,7 @@ func _did(what: String, arg: String) -> void:
 		"learned": sounds.play("level")
 		"no": sounds.play("no")
 		"ate": sounds.play("eat")
+		"moved_stack": sounds.play("lift")
 		"made":
 			sounds.play("craft")
 			if arg in ["pickaxe", "torch"]:
@@ -783,7 +791,7 @@ func _lift(key: String) -> void:
 func _apart() -> void:
 	var at := world.screen(Vector3(building.at.x, 0.3, building.at.y))
 	var r: Dictionary = c.take_apart()
-	if not r.ok: return _no("b_full", "bag")
+	if not r.ok: return _no("use_chest", "chest")
 	building.lifted = false
 	_leave_build()
 	sounds.play("crack")
@@ -802,7 +810,7 @@ func _garden(key: String) -> void:
 		return
 	if c.progress(i) < 1.0: return _no("still_growing", c.s.placed[i].crop)
 	var r: Dictionary = c.harvest_bed(i)
-	if not r.ok: return _no("b_full", "bag")
+	if not r.ok: return _no("use_chest", "chest")
 	sounds.play("leaf")
 	_loot(r, world.over(key))
 
@@ -881,7 +889,7 @@ func _talk_on() -> void:
 	if talk.step == "wish" and c.can_grant(who):
 		var had: bool = c.s.helped.get(who, false)
 		var r: Dictionary = c.grant(who)
-		if not r.ok: return _no("b_full", "bag")
+		if not r.ok: return _no("use_chest", "chest")
 		talk.step = "thanks"
 		talk.bump = 1.0
 		talk["kind"] = r.kind
@@ -947,7 +955,7 @@ func _hello() -> void:
 	if not c.s.nups.friend:
 		var first: bool = not c.s.seen.has("star")
 		var r: Dictionary = c.greet_nups()
-		if not r.ok: return _no("b_full", "bag")
+		if not r.ok: return _no("use_chest", "chest")
 		banners = banners.filter(func(b): return b.get("id", "") != "fall")      # it is here already
 		world.nups.wave = 1.5
 		sounds.play("nups")
@@ -1084,6 +1092,9 @@ func _say_prompt() -> void:
 			"tent": p.text = c.say("rest")
 			"leina", "bronkings": p.text = c.say("talk")
 			"fire": p.text = c.say("cook")
+			"furnace": p.text = c.say("smelt")
+			"bed": p.text = c.say("rest")
+			"chest": p.text = c.say("open")
 			"garden":
 				var i := _placed(target)
 				var crop: String = c.s.placed[i].get("crop", "") if i >= 0 else ""

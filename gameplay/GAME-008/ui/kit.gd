@@ -253,8 +253,8 @@ static func mark(ci: CanvasItem, kind: String, c: Vector2, s: float, color := CR
 			ci.draw_arc(c - Vector2(0, h * 0.18), h * 0.28, PI, TAU, 14, CREAM, h * 0.16, true)
 			ci.draw_style_box(box(CREAM, Color(0, 0, 0, 0), 0, h * 0.14), Rect2(c + Vector2(-0.44, -0.16) * h, Vector2(0.88, 0.70) * h))
 		"play": ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-0.52, -0.80) * h, c + Vector2(0.86, 0) * h, c + Vector2(-0.52, 0.80) * h]), color)
-		"right", "up", "down":
-			var turn: float = {"right": 0.0, "up": -PI / 2, "down": PI / 2}[kind]
+		"right", "left", "up", "down":
+			var turn: float = {"right": 0.0, "left": PI, "up": -PI / 2, "down": PI / 2}[kind]
 			var p := PackedVector2Array()
 			for q in [Vector2(-0.8, -0.24), Vector2(0.05, -0.24), Vector2(0.05, -0.70), Vector2(0.9, 0), Vector2(0.05, 0.70), Vector2(0.05, 0.24), Vector2(-0.8, 0.24)]: p.append(c + (q as Vector2).rotated(turn) * h)
 			ci.draw_colored_polygon(p, color)

@@ -36,6 +36,7 @@ func build() -> Array:
 		"help": _help()
 		"new": _new()
 		"plant": _plant()
+		"chest": _chest()
 		"title": _title()
 		"card": _card()
 	return o
@@ -197,12 +198,12 @@ func _bag() -> void:
 	if st.is_empty(): text(c.say("empty_bag"), Vector2(1660, 1010), BODY, Kit.TEXT_DIM, 1, 480)
 
 
-func _hint(y: float) -> void:
+func _hint(y: float, x := 880.0) -> void:
 	# the answer appears here, next to the button that was pressed
 	var a: Dictionary = ui.get("say", {})
 	if a.is_empty(): return
 	var good: bool = a.get("good", true)
-	var r := Rect2(880, y, 500, 78)
+	var r := Rect2(x, y, 500, 78)
 	var fill := Color("33481f") if good else Color("55401c")
 	box(r, fill, Kit.GOOD if good else Kit.NEED, 3, 24)
 	if good: mark("tick", r.position + Vector2(44, 39), 46)
@@ -210,6 +211,49 @@ func _hint(y: float) -> void:
 	var pw := 70.0 if a.get("pic", "") != "" else 0.0
 	text(a.text, r.position + Vector2(82, 39), 36, Color.WHITE, 0, 404 - pw, 700, fill)
 	if pw > 0: pic(a.pic, r.position + Vector2(456, 39), 64)
+
+
+func _chest() -> void:
+	# Chest and bag side by side, as in Minecraft. One press sends the whole stack to the other side.
+	box(Rect2(104, 96, 1840, 1054), BACK, Kit.LINE_SOFT, 3.0, 34, 24)
+	var there: bool = ui.focus.begins_with("inside:")
+	var id: String = ui.focus.split(":")[1].split("#")[0] if ui.focus.contains(":") else ""
+	_slots("inside:", 140.0, "chest", c.item_name("chest"), c.chest_stacks(ui.chest), c.CHEST_SLOTS)
+	_slots("mine:", 1110.0, "bag", c.say("tab_bag"), c.stacks(), c.s.slots)
+	if id != "":
+		o.append({"k": "disc", "at": Vector2(1024, 570), "s": 66.0})
+		mark("right" if there else "left", Vector2(1024, 570), 78)
+	if ui.get("say", {}).size(): _hint(918.0, 774.0)
+	elif id != "":
+		var w := Kit.width(c.item_name(id), 44, 700)
+		pic(id, Vector2(1024 - w / 2 - 20, 956), 82)
+		text(c.item_name(id), Vector2(1024 - w / 2 + 34, 956), 44, Kit.CREAM, 0, 700, 700)
+	var hw := Kit.width(c.say("chest_hint"), BODY, 600)
+	pic("bench", Vector2(1024 - hw / 2 - 24, 1074), 78)
+	text(c.say("chest_hint"), Vector2(1024 - hw / 2 + 30, 1074), BODY, Kit.TEXT, 0, 900)
+	var f := []
+	if id != "": f.append(["a", c.say("take_out" if there else "put_in")])
+	if c.s.bag.keys().any(func(k): return c.s.placed[ui.chest].items.has(k)): f.append(["x", c.say("put_same")])
+	_foot(f + [["b", c.say("close")]])
+
+
+func _slots(side: String, x: float, picture: String, title: String, st: Array, slots: int) -> void:
+	pic(picture, Vector2(x + 44, 172), 88)
+	text(title, Vector2(x + 102, 174), 42, Kit.CREAM, 0, 480, 700)
+	text("%d/%d" % [st.size(), slots], Vector2(x + 798, 174), 36, Kit.NEED if st.size() >= slots else Kit.TEXT_DIM, 2, 180, 700)
+	var rows := 4 if slots <= 20 else 5
+	var cols := ceili(slots / float(rows))
+	var gap := 12.0 if cols < 8 else 8.0
+	var a := minf((798 - (cols - 1) * gap) / cols, (636 - (rows - 1) * gap) / rows)
+	for i in slots:
+		var r := Rect2(x + (i % cols) * (a + gap), 236 + (i / cols) * (a + gap), a, a)
+		box(r, Kit.SLOT, Kit.LINE_DIM, 2, 20)
+		if i >= st.size(): continue
+		pic(st[i].id, r.get_center() - Vector2(4, 4), a * 0.70)
+		if st[i].n > 1: o.append({"k": "count", "t": str(st[i].n), "at": r.end - Vector2(14, 24), "s": 38.0})
+		area("%s%s#%d" % [side, st[i].id, i], r, 20)
+	# an empty side keeps one place for the focus, so that the last press does not throw it over to the other side
+	if st.is_empty(): area(side + "#0", Rect2(x, 236, a, a), 20, false)
 
 
 func _recipe_card(id: String) -> void:
@@ -229,6 +273,7 @@ func _recipe_card(id: String) -> void:
 		var r := Rect2(880, y, 500, h - 8)
 		box(r, CARD, Kit.LINE_DIM, 2, 20)
 		pic(n.pic, r.position + Vector2(50, r.size.y / 2), h * 0.74)
+		if c.in_bag(n.pic) < mini(n.have, n.need): pic("chest", r.position + Vector2(76, r.size.y / 2 + 17), 38)      # some of it lies in the chest
 		text(c.item_name(n.pic), r.position + Vector2(100, r.size.y / 2), BODY, Kit.TEXT, 0, 240)
 		text("%d/%d" % [mini(n.have, n.need), n.need], r.position + Vector2(432, r.size.y / 2), 38, Kit.TEXT if ok else Kit.NEED, 2, 110, 700)
 		mark("tick" if ok else "empty", r.position + Vector2(464, r.size.y / 2), 38)

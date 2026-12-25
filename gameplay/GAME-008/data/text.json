@@ -638,5 +638,33 @@
 "c_friend2": {
 "et": "Tal on iga p\u00e4ev uus soov.",
 "en": "There is a new wish every day."
+},
+"smelt": {
+"et": "Sulata",
+"en": "Smelt"
+},
+"put_in": {
+"et": "Pane kasti",
+"en": "Put in"
+},
+"take_out": {
+"et": "V\u00f5ta kotti",
+"en": "Take out"
+},
+"put_same": {
+"et": "Pane k\u00f5ik samad",
+"en": "Put all the same"
+},
+"chest_hint": {
+"et": "Meistrilaud kasutab ka kasti asju.",
+"en": "The bench can use these things too."
+},
+"b_chest_full": {
+"et": "Kast on t\u00e4is",
+"en": "The chest is full"
+},
+"use_chest": {
+"et": "Kott on t\u00e4is. Kasuta hoiukasti.",
+"en": "The bag is full. Use a chest."
 }
 }

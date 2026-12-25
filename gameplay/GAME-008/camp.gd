@@ -7,6 +7,7 @@ const PLACE_BENCH := "bench"
 const PLACE_FIRE := "fire"
 const PLACE_FURNACE := "furnace"
 const PLACE_WATER := "water"
+const CHEST_SLOTS := 20                  # PROPOSAL: as many as the first bag. Browser 0.6 has no limit
 const GOALS := ["pickaxe", "fire", "rest", "torch", "garden", "leina"]
 const FACE := {"ranger": "face_leina", "miner": "face_bronkings"}
 const HOME := ["floor", "stoneFloor", "wall", "window", "door", "roof", "ceiling", "stairs", "chest", "bed", "table", "garden", "boat", "nest", "furnace", "fire"]
@@ -56,45 +57,119 @@ func recipe_name(id: String) -> String:
 	return by_id[id].name[lang].split(" (")[0] if by_id.has(id) else id
 
 
-# ---------------------------------------------------------------- the bag
-func have(id: String) -> int:
+# ---------------------------------------------------------------- the bag and the chests
+func in_bag(id: String) -> int:
 	return int(s.bag.get(id, 0))
 
 
-func used() -> int:
+func have(id: String) -> int:
+	# What the bench, the building and the wishes can use: the bag and every chest of the camp.
+	# model.js:129 counts chests within 120 steps, which is about the size of this clearing.
+	var n := in_bag(id)
+	for d in s.placed: n += int(d.get("items", {}).get(id, 0))
+	return n
+
+
+func used(box: Dictionary = s.bag) -> int:
 	var n := 0
-	for id in s.bag: n += ceili(float(s.bag[id]) / float(data.stack))
+	for id in box: n += ceili(float(box[id]) / float(data.stack))
 	return n
 
 
 func fits(id: String, n: int) -> bool:
-	var h := have(id)
-	return used() - ceili(h / float(data.stack)) + ceili((h + n) / float(data.stack)) <= s.slots
+	return room(s.bag, s.slots, id) >= n
+
+
+func room(box: Dictionary, slots: int, id: String) -> int:
+	# how many more of this go into the box
+	var h := int(box.get(id, 0))
+	return (slots - used(box) + ceili(h / float(data.stack))) * int(data.stack) - h
 
 
 func add(id: String, n: int) -> bool:
 	# All or nothing, as addItem in model.js
 	if n <= 0 or not fits(id, n): return false
-	s.bag[id] = have(id) + n
+	s.bag[id] = in_bag(id) + n
 	if not s.seen.has(id): s.new[id] = true
 	s.seen[id] = true
 	return true
 
 
-func stacks() -> Array:
+func stacks(box: Dictionary = s.bag) -> Array:
 	var out := []
-	for id in s.bag:
-		var n: int = s.bag[id]
+	for id in box:
+		var n: int = box[id]
 		while n > 0:
 			out.append({"id": id, "n": mini(n, int(data.stack))})
 			n -= int(data.stack)
 	return out
 
 
+func _boxes() -> Array:
+	var out := [s.bag]
+	for d in s.placed:
+		if d.has("items"): out.append(d.items)
+	return out
+
+
 func _pay(cost: Dictionary) -> void:
+	# from the bag first, then from the chests, as in model.js:129 to 131
 	for id in cost:
-		s.bag[id] = have(id) - int(cost[id])
-		if s.bag[id] <= 0: s.bag.erase(id)
+		var n := int(cost[id])
+		for box in _boxes():
+			var k := mini(n, int(box.get(id, 0)))
+			if k <= 0: continue
+			_out_of(box, id, k)
+			n -= k
+
+
+func _out_of(box: Dictionary, id: String, n: int) -> void:
+	box[id] = int(box[id]) - n
+	if box[id] <= 0: box.erase(id)
+
+
+func _keep() -> Array:
+	# a picture of the bag and the chests, for an exchange that may fail half way
+	return _boxes().map(func(b): return b.duplicate())
+
+
+func _undo(old: Array) -> void:
+	var now := _boxes()
+	for i in now.size():
+		now[i].clear()
+		now[i].merge(old[i])
+
+
+func chest_stacks(i: int) -> Array:
+	return stacks(s.placed[i].get("items", {}))
+
+
+func store(i: int, id: String, n: int) -> int:
+	# from the bag into this chest, as much as fits; returns how many went over
+	var box: Dictionary = s.placed[i].items
+	var k := mini(mini(n, in_bag(id)), room(box, CHEST_SLOTS, id))
+	if k <= 0: return 0
+	_out_of(s.bag, id, k)
+	box[id] = int(box.get(id, 0)) + k
+	return k
+
+
+func fetch(i: int, id: String, n: int) -> int:
+	# out of this chest into the bag, as much as fits
+	var box: Dictionary = s.placed[i].items
+	var k := mini(mini(n, int(box.get(id, 0))), room(s.bag, s.slots, id))
+	if k <= 0: return 0
+	_out_of(box, id, k)
+	s.bag[id] = in_bag(id) + k
+	return k
+
+
+func store_same(i: int) -> int:
+	# everything of which the chest already has some
+	var n := 0
+	for id in s.bag.keys():
+		if s.placed[i].items.has(id): n += store(i, id, in_bag(id))
+	return n
 
 
 # ---------------------------------------------------------------- making things
@@ -143,7 +218,9 @@ func place_for(id: String) -> String:
 func step_for(id: String, places: Array) -> String:
 	# If everything that is missing can be made right now from the bag, return the first thing to make; else "".
 	var first := ""
-	var left: Dictionary = s.bag.duplicate()
+	var left := {}
+	for box in _boxes():
+		for k in box: left[k] = int(left.get(k, 0)) + int(box[k])
 	var c := cost(id)
 	for k in c:
 		if have(k) >= int(c[k]): left[k] = have(k) - int(c[k])
@@ -185,10 +262,10 @@ func status(id: String, places: Array) -> Dictionary:
 
 
 func _fits_after(id: String) -> bool:
-	var old: Dictionary = s.bag.duplicate()
+	var old := _keep()
 	_pay(cost(id))
 	var ok := fits(output(id), quantity(id))
-	s.bag = old
+	_undo(old)
 	return ok
 
 
@@ -214,6 +291,7 @@ func place(id: String, at: Vector2, turn := 0) -> Dictionary:
 	var paid := cost(id)
 	_pay(paid)
 	s.placed.append({"id": id, "at": at, "turn": turn, "day": s.day, "paid": paid})
+	if id == "chest": s.placed[-1]["items"] = {}
 	_made(id)
 	return {"ok": true, "id": id, "level_up": gain(8)}
 
@@ -246,13 +324,14 @@ func put_back() -> bool:
 
 
 func take_apart() -> Dictionary:
-	# All materials come back, or nothing happens when the bag is too full
+	# All materials come back, and what lay in a chest, or nothing happens when the bag is too full
 	if s.carry.is_empty(): return {"ok": false}
-	var old: Dictionary = s.bag.duplicate()
-	var paid: Dictionary = s.carry.paid
+	var old := _keep()
+	var paid: Dictionary = s.carry.paid.duplicate()
+	for k in s.carry.get("items", {}): paid[k] = int(paid.get(k, 0)) + int(s.carry.items[k])
 	for k in paid:
 		if not add(k, int(paid[k])):
-			s.bag = old
+			_undo(old)
 			return {"ok": false, "why": "full"}
 	var id: String = s.carry.id
 	s.carry = {}
@@ -418,13 +497,13 @@ func gain(n: int) -> bool:
 
 func food_in_bag() -> String:
 	for k in ["stew", "cookedFish", "roast", "bakedPotato", "carrot", "banana", "berries"]:
-		if have(k) > 0: return k
+		if in_bag(k) > 0: return k
 	return ""
 
 
 func eat(id := "") -> Dictionary:
 	var f := id if id != "" else food_in_bag()
-	if f == "" or have(f) <= 0 or not data.foods.has(f): return {"ok": false, "why": "no_food"}
+	if f == "" or in_bag(f) <= 0 or not data.foods.has(f): return {"ok": false, "why": "no_food"}
 	if s.food >= 100.0 and s.health >= max_health(): return {"ok": false, "why": "not_hungry"}
 	_pay({f: 1})
 	s.food = minf(100.0, s.food + data.foods[f][0])
@@ -566,11 +645,11 @@ func can_give(id: String) -> bool:
 func give(id: String) -> Dictionary:
 	if not can_give(id): return {"ok": false}
 	var p := person(id)
-	var old: Dictionary = s.bag.duplicate()
+	var old := _keep()
 	_pay(p.request)
 	for k in p.reward:
 		if not add(k, int(p.reward[k])):
-			s.bag = old
+			_undo(old)
 			return {"ok": false, "why": "full"}
 	s.helped[id] = true
 	_petal(id, 2.0)
@@ -639,11 +718,11 @@ func grant(id: String) -> Dictionary:
 		var r := give(id)
 		if r.ok: r["kind"] = "big"
 		return r
-	var old: Dictionary = s.bag.duplicate()
+	var old := _keep()
 	_pay(w.need)
 	for k in w.give:
 		if not add(k, int(w.give[k])):
-			s.bag = old
+			_undo(old)
 			return {"ok": false, "why": "full"}
 	friend(id).wish = s.day
 	friend(id).helped = s.day
