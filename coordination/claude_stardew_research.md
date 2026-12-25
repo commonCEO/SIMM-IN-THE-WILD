@@ -108,23 +108,28 @@ Read in the source of browser 0.6.
 
 These are proposals. The order is mine: first what the counts support most and what costs least.
 
-### Being built into the playable prototype now (gameplay/GAME-008)
+### In the playable prototype (gameplay/GAME-008)
 
-| | Idea | Why |
-|---|---|---|
-| 1 | **Friends who remember you.** Leina and Bronkings have a flower with five petals. A greeting on a new day, a small wish and the big wish fill petals. Petals never fall off. They say something new each day. | people, 45 % |
-| 2 | **Nups can be petted.** It closes its eyes, leans its head and wiggles its antennae. Works as often as the child likes. | animals, 21 %, and the complaint about the cat and dog |
-| 3 | **The raised bed shows the plant**: sprout, half grown, ripe. | growth, 28 % |
-| 4 | **The morning tells what changed**: which plant is ripe, what grew back, and a small gift from a friend who was helped the day before. | growth, 28 %, and the morning quote above |
-| 5 | **Built things can be lifted and moved, or taken apart with everything returned.** | "I like that you cannot "mess up"", and own place, 13 % |
-| 6 | **The morning is a good place to stop.** The morning card has a second button for ending the game for today. | 23 % write about lost hours; this is a children's game |
-| 7 | **A star for a first find.** | discovery, 22 % |
-| 8 | **Every thing says where it comes from and what it is for**, inside the bag. | 14 reviews need a wiki |
+All of these can be played there. The rows G8 are in `gameplay/COVERAGE.md`. None of it is in browser 0.6 or in the PC build, and no child has tried it.
+
+| | Idea | What is there now | Why | Row |
+|---|---|---|---|---|
+| 1 | **Friends who remember you** | Leina and Bronkings each have a flower with five petals. The first talk of a day adds half a petal, a small wish one, the big request two. A petal never falls off. Each of them has five lines and three small wishes that come one per day and then start again. | people, 45 % | G8-14 |
+| 2 | **A gift in the morning** | Who was helped the day before gives three berries (Leina) or three stones (Bronkings). | people, 45 %, and the morning quote above | G8-11 |
+| 3 | **A reason to get up** | After the first goals each day has a friend's small wish as its goal, in pictures. | something to do, 21 % | G8-08 |
+| 4 | **Nups can be petted** | It closes its eyes, leans its head and wiggles its antennae. It works as often as the child likes. | animals, 21 %, and the complaint about the cat and dog | G8-15 |
+| 5 | **The raised bed shows the plant** | Sprout, half grown and ripe, with models of their own for all five crops (the sprout is shared). | growth, 28 % | G8-09 |
+| 6 | **The morning tells what changed** | A card with pictures: what is ripe, what grew, what came back and the gift. | growth, 28 % | G8-10, G8-11 |
+| 7 | **Nothing can be messed up** | Built things can be lifted, turned, moved, or taken apart with everything returned. | "I like that you cannot "mess up"", and own place, 13 % | G8-12 |
+| 8 | **The morning is a good place to stop** | The morning card has a second button for ending the game for today. | 23 % write about lost hours, and this is a children's game | G8-11 |
+| 9 | **A star for a first find** | The line that says what was picked up has a star the first time. | discovery, 22 % | |
+| 10 | **Every thing says what it is for** | The page of a thing in the bag shows what can be made from it, and a recipe shows where its missing part comes from. | 14 reviews need a wiki | G8-07 |
+| 11 | **Chests that help** | The bench, the building and the wishes use what lies in the chests. One button puts away everything that the chest already holds. | the thread about chests | G8-13 |
 
 ### Next, for Codex's queue
 
-1. Three new lines and a second wish for each of the six people. This needs text and no new system.
-2. Three growth pictures for each of the five crops.
+1. New lines and small wishes for all six people. The prototype has them for Leina and Bronkings (`data/friends.json`). The other four need text.
+2. The growth models of the five crops. They exist (`gameplay/GAME-008/assets`) and wait for Codex's review.
 3. Fishing keeps its easy rule (it always works). A press at the right moment can give a second fish. A miss costs nothing.
 4. A mark on the ground that shows what the tool will hit.
 5. Sound on after the first press on "Play", because 21 percent of the long reviews praise music and SIMM's melody is off by default.
@@ -139,12 +144,12 @@ These are proposals. The order is mine: first what the counts support most and w
 
 ## What to leave out
 
-Stardew Valley itself is not rated for seven-year-olds. PEGI lists it as 12 because of games of chance ([PEGI search](https://pegi.info/search-pegi?q=stardew%20valley), read through a summary, so the reason is not checked word for word). ESRB lists it as E10+ with "Fantasy Violence, Mild Blood, Mild Language, Simulated Gambling, Use of Alcohol and Tobacco" ([ESRB](https://www.esrb.org/ratings/37151/stardew-valley/)).
+Stardew Valley itself is not rated for seven-year-olds. PEGI's own page gives it a 12 "because it features moving images which teach games of chance" and says that "The player can visit a casino location" ([PEGI search](https://pegi.info/search-pegi?q=Stardew+Valley)). ESRB lists it as E10+ with "Fantasy Violence, Mild Blood, Mild Language, Simulated Gambling, Use of Alcohol and Tobacco" ([ESRB](https://www.esrb.org/ratings/37151/stardew-valley/)).
 
-- **Casino, wheels and any game of chance.** This is the reason for Stardew's PEGI 12. Paid random items start at PEGI 16 since June 2026.
+- **Casino, wheels and any game of chance.** This is the reason for Stardew's PEGI 12. The rule has become stricter: "If a game contains themes that prominently reference gambling, it gets a PEGI 12." and "Simulation of gambling, like games of chance that are normally carried out in casinos or gambling halls, will be classified with a PEGI 18." Paid random items get PEGI 16 or 18 since June 2026 ([PEGI, what the labels mean](https://pegi.info/what-do-the-labels-mean)).
 - **Beer, wine and tobacco.** Named by ESRB.
 - **Dating and marriage.** Friendship covers what the reviews praise about people.
-- **Losing things for staying away.** Since June 2026 PEGI looks at daily tasks and return rewards: "PEGI 7 where rewards are neutral or positive." and "PEGI 12 where players are penalised for not returning (eg lost content or reduced progress)." ([Lewis Silkin, 18 Mar 2026](https://www.lewissilkin.com/insights/2026/03/18/pegi-announces-major-update-to-age-rating-criteria-what-games-businesses-need-to-102mn9y), a law firm's summary; PEGI's own text was not opened). The daily wishes in the prototype follow the day in the game, not the real calendar, and nothing is lost by ignoring them.
+- **Losing things for staying away.** PEGI rates daily quests and log-in streaks as 7 since June 2026, under the name "Pressure to play". "If players are punished by losing rewards or game status when they do not return in time, the game will be classified as PEGI 12" ([PEGI, what the labels mean](https://pegi.info/what-do-the-labels-mean)). The daily wishes in the prototype follow the days of the game and not the real calendar, and nothing is lost by ignoring them. Whether PEGI would still put its "Pressure to play" label on them is a question for PEGI. I read the sentence as being about real days.
 - **Passing out when the day ends, short days, daily watering.** These are the chores and the time pressure that the complaints name.
 - **Hard fishing.** 16 reviews complain about it.
 
