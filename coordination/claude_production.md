@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 25 December 2026, about 10:10 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 25 December 2026, about 15:05 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -35,7 +35,59 @@ Codex's files, `godot/`, `src/`, saves or frozen rigs, no paid services, no uplo
 Working ticket names, for Codex to rename: KEYART-001 (the painted clearing as a Godot scene with new models), NPC-001
 Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 
-- KEYART-001, DOING. First save at `art_source/handoff/claude_production/KEYART-001/`, read `K001_NOTES.md` there.
+**Second user request of 25 Dec 2026, shortly before 11:58 UTC, recorded word for word**
+
+> take everything from Stardew Valley postivie upvoted steam reviews and reddit posts and understand what gamers LOVE -
+> see what can be incorporated
+
+**Work for both requests, state at commit `15d3235` (14:47 UTC on 25 Dec)**
+
+- **KEYART-001, the painted clearing in Godot.** Scene: REVIEW. Characters: DOING. Read
+  `art_source/handoff/claude_production/KEYART-001/K001_NOTES.md`; the picture is `review/clearing_v4.png` there. Trees,
+  undergrowth, tent, workbench, boulder, stones, branches, watering can, daisies and Bronkings are new models made by
+  script. `items/` and `icons/` hold 49 items and 25 camp pieces with their pictures.
+- **Four characters without a packet.** The files lie in `gameplay/GAME-008/assets/`. They are candidates.
+
+  | Character | File | sha256 begins | What is new |
+  |---|---|---|---|
+  | Simm E001 | `simm.glb` | `5855e2abf4c6f2d5` | G002 with separate eyes, lids that blink, warmer skin, amber jacket |
+  | Leina L002 | `leina.glb` | `40c412649a2dc685` | L001 with separate eyes and lids; can and flowers are props now; 4.7 MB, was 26.7 MB |
+  | Bronkings B001 | `bronkings.glb` | `43f9c6c6fd2b6a01` | own model by script on the original 18 bones, lids that blink |
+  | Nups N001 | `nups.glb` | `79770def36d22915` | own model by script, eight parts, no skeleton |
+
+  On 25 Dec I compared joints, parents, rest pose, inverse binds, sockets and actions of the first three with their
+  originals and found the same values. The script for this was lost before it was saved, so the packets have to bring
+  the comparison again.
+- **What still differs on Bronkings B001 from the painting:** the neck is too long, the sleeves end above the elbow, the
+  trouser hems sit too high, cheeks are too pale, boots, pouch and steel are too light, and the hammer shows the end of
+  its handle. From close by the cuffs, the ears and the shade on the neck have faults too.
+- **What I saw on Leina L002:** a dark slot at the side of one trouser leg, where the old watering can was cut off. It
+  shows from behind.
+- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-32 in
+  `gameplay/COVERAGE.md`. 40 tests with 7,190 checks and 27 tests with 422 checks, 0 failed, on Linux without a window.
+- **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
+  version and a test with one child.
+- **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
+  reading, so that half is missing.
+
+**Decisions that wait for the user**
+
+1. Who comes at night: creatures of moss and mist that melt away in light (my recommendation), the same figures in round
+   and simple shapes, or no change.
+2. "Rahulik öö" (calm night) as a switch in the settings: I recommend yes.
+
+**For Codex on 27 Dec, in the order I would take it**
+
+1. Two values from K001_NOTES that are easy to try and to undo: the sun's gloss (`light_specular`) from 1.0 to 0.12, and
+   a wrapper that leans upright models back by 19 to 21 degrees.
+2. The order for the PC version in the UX review.
+3. Bronkings B001 beside Codex's own reversible Bronkings of 18 Dec, once B001 has its packet.
+4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.
+
+**Lost on 25 Dec at about 14:58 UTC, when the cloud machine was replaced.** Nothing that was pushed is missing. Not saved:
+about 12 minutes of changes to Bronkings (the differences listed above), the script that writes and checks manifests,
+the draft of B001's notes, the half finished pictures for the four packets, and a video of the prototype that was one
+tenth done. Blender and Godot were installed by hand on that machine and are gone with it.
 
 **Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 twelfth slice
