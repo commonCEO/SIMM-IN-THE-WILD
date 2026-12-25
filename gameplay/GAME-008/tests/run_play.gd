@@ -17,11 +17,11 @@ const TESTS := [
 	"test_full_bag_loses_nothing",
 	"test_build_lift_and_take_apart",
 	"test_chest_bed_and_furnace",
-	"test_windows_stop_the_clearing",
+	"test_tapping_a_all_the_time", "test_windows_stop_the_clearing",
 	"test_night",
 	"test_light_goes_on_while_building",
 	"test_free_hands",
-	"test_signs_leave_faces_free",
+	"test_signs_leave_faces_free", "test_signs_in_three_sizes",
 	"test_trees_open_for_simm",
 	"test_the_corner_turns_clear",
 	"test_nups_is_never_in_the_way",
@@ -285,6 +285,7 @@ func test_mouse_on_the_ground() -> bool:
 	click(on_screen("tent"))
 	until(func(): return m.win.is_open() and m.win.ui.page == "card")
 	same([m.c.s.day, m.win.ui.page], [2, "card"], "a click on the tent goes there and sleeps")
+	run(0.7)
 	click(Vector2(5, 5), MOUSE_BUTTON_RIGHT, 0.4)
 	same(m.win.is_open(), false, "the right button closes the morning card")
 	click(Vector2(300, 500), MOUSE_BUTTON_WHEEL_DOWN)
@@ -428,6 +429,35 @@ func test_chest_bed_and_furnace() -> bool:
 	return true
 
 
+func test_tapping_a_all_the_time() -> bool:
+	# a child who never stops tapping A still sees the morning card once, for a moment, and does not sleep through the next day
+	beside("tent")
+	var seen := 0.0
+	var cards := 0
+	var open := false
+	for i in 30 * 8:
+		if i % 5 == 0:
+			pad(JOY_BUTTON_A)
+			pad(JOY_BUTTON_A, false)
+		m.step(1.0 / 30)
+		var now: bool = m.win.ui.page == "card"
+		if now and not open: cards += 1
+		if now: seen += 1.0 / 30
+		open = now
+	same([cards, m.c.s.day], [1, 2], "one night, one card")
+	check(seen >= 0.6 and seen < 1.0, "the card stays for %.2f s" % seen)
+	# what a friend says stays too, and the next tap goes on
+	beside("leina")
+	tap(JOY_BUTTON_A, 0.05)
+	var step: String = m.talk.get("step", "")
+	tap(JOY_BUTTON_A, 0.05)
+	same(m.talk.get("step", ""), step, "a second tap at once leaves the words there")
+	run(0.3)
+	tap(JOY_BUTTON_A, 0.05)
+	check(m.talk.get("step", "") != step, "a tap after that goes on")
+	return true
+
+
 func test_windows_stop_the_clearing() -> bool:
 	run(1.0)
 	var time: float = m.c.s.time
@@ -543,9 +573,65 @@ func test_signs_leave_faces_free() -> bool:
 	root.size = Vector2i(1920, 1080)
 	await draw()
 	check(n > 40, "signs looked at (%d)" % n)
-	check(worst < 0.12, "a sign covers at most %.0f percent of the face it belongs to (%s)" % [worst * 100.0, where])
+	check(worst < 0.02, "a sign leaves the face it belongs to free (%.0f percent covered, %s)" % [worst * 100.0, where])
+	check(worst_simm < 0.2, "a sign covers less than a fifth of Simm's face (%.0f percent, %s)" % [worst_simm * 100.0, where_simm])
 	print("  a sign covers at most %.0f percent of the face it belongs to and %.0f percent of Simm's (%s)" % [worst * 100.0, worst_simm * 100.0, where_simm])
 	return true
+
+
+func test_signs_in_three_sizes() -> bool:
+	# The size in the settings makes the signs larger. At every size and in every window they stay inside and apart.
+	var bad := {}
+	var n := 0
+	for l in ["et", "en"]:
+		m.c.lang = l
+		for s in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+			root.size = s
+			for step in 3:
+				m.c.options.size = step
+				m.win.did.emit("option", "size")
+				for pads in [true, false]:
+					for what in ["walk", "talk", "build", "hungry", "news"]:
+						fresh_signs()
+						m.pad = pads
+						match what:
+							"talk":
+								m.pos = Vector2(2.35, -0.05)
+								m._talk("bronkings")
+							"build":
+								for id in ["wood", "stone"]: m.c.add(id, 5)
+								m._begin_build("fire", false)
+							"hungry": m.c.s.food = 30.0
+							"news": m._banner({"pic": "pickaxe", "title": m.c.say("c_pickaxe"), "sub": m.c.say("c_pickaxe2")})
+						run(1.0)
+						m.hud._seat = {}
+						await draw()
+						var r: Dictionary = m.hud.rects.duplicate()
+						if what == "hungry": r["food"] = Rect2(Vector2(r.hearts.end.x + 20 * m.hud.u(), r.hearts.position.y), Vector2(327, 84) * m.hud.u())
+						var here := "%s %s size %d pad %s %s" % [what, s, step, pads, l]
+						var fixed: Array = ["level", "hearts", "food", "goal", "sky", "bar", "bag", "legend", "banner"].filter(func(id): return r.has(id))
+						for id in fixed + ["prompt", "bubble"]:
+							if not r.has(id): continue
+							n += 1
+							if not Rect2(Vector2.ZERO, Vector2(s)).grow(1.0).encloses(r[id]): bad["%s leaves the window" % id] = "%s %s" % [here, r[id]]
+						for i in fixed.size():
+							for j in range(i + 1, fixed.size()):
+								if r[fixed[i]].grow(-1.0).intersects(r[fixed[j]].grow(-1.0)): bad["%s lies on %s" % [fixed[i], fixed[j]]] = here
+	for b in bad: check(false, "%s (last on %s)" % [b, bad[b]])
+	check(n > 1000, "signs looked at (%d)" % n)
+	m.c.options.size = 0
+	m.win.did.emit("option", "size")
+	root.size = Vector2i(1920, 1080)
+	fresh_signs()
+	return true
+
+
+func fresh_signs() -> void:
+	m._close_talk()
+	if m.mode == "build": m._leave_build()
+	m.c.s.food = 100.0
+	m.banners.clear()
+	m.pos = Vector2(0.3, -0.5)
 
 
 func test_trees_open_for_simm() -> bool:
@@ -587,7 +673,11 @@ func test_nups_is_never_in_the_way() -> bool:
 	same([m.target, m.hud.v.prompt.text], ["nups", m.c.say("greet")], "a new friend can be greeted")
 	tap(JOY_BUTTON_A, 0.4)
 	check(m.c.s.nups.friend and m.c.have("star") == 6, "Nups is a friend and gives 6 star metal")
+	until(func(): return m.win.is_open())
+	run(0.7)
+	same(m.win.ui.page, "card", "the card about a new friend")
 	tap(JOY_BUTTON_A, 0.4)
+	same(m.win.is_open(), false, "A closes it")
 	run(0.5)
 	tap(JOY_BUTTON_A, 0.2)
 	check(m.world.nups.joy > 0.0 or m.target != "nups", "Nups likes to be petted")

@@ -63,8 +63,8 @@ func in_bag(id: String) -> int:
 
 
 func have(id: String) -> int:
-	# What the bench, the building and the wishes can use: the bag and every chest of the camp.
-	# model.js:129 counts chests within 120 steps, which is about the size of this clearing.
+	# What the bench, the building and the wishes can use: the bag and every chest of this clearing.
+	# Browser 0.6 counts the chests within 120 units of Simm (model.js:129) and takes gifts for people from the bag only.
 	var n := in_bag(id)
 	for d in s.placed: n += int(d.get("items", {}).get(id, 0))
 	return n
@@ -453,8 +453,10 @@ func is_there(thing: String) -> bool:
 
 
 func take(thing: String, kind: String) -> Dictionary:
-	# Picks a thing of the world up. A tree needs 1080 s in browser 0.6, three days; the rest 360 s, one day.
-	# PROPOSAL: it is back in the morning and not at the same hour, so the morning can tell about it.
+	# Picks a thing of the world up. In browser 0.6 a tree is back after 1080 s (three days), a pebble after 720 s, a branch,
+	# berries and herbs after 360 s (game.js:352, model.js:185), and a big stone never (model.js:152).
+	# PROPOSAL: a tree needs three nights, everything else one, and it is back in the morning, so the morning can tell about it.
+	# The big stone comes back too, because this clearing is the whole world here.
 	if not is_there(thing): return {"ok": false, "why": "gone"}
 	var r := harvest(kind)
 	if r.ok: s.gone[thing] = s.day + (3 if kind == "tree" else 1)

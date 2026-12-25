@@ -1318,3 +1318,63 @@ The steps were played in browser 0.6 in headless Chromium 158 with a synthetic p
   6. A and View: the bag. A and Y: the build menu. A and Menu: the pause menu. X and View: the cast toast, then the bag, and the cast ends (G7-113).
 - Demo-only shortcuts: the prepared saves, written to localStorage before the page loads; the buttons of a pair are pressed in one pad write. This is the browser game itself; the script reads the page and, through one line appended to the served copy of `src/game.js`, the state (read-only getters).
 - Gaps: a wait long enough for a bite, a page load in a cave or a room with water, the boat, the chest's moves (the ninth slice), the Estonian texts in this run; the PC port, Windows, a physical controller and family play were not seen.
+
+## GAME-008: the clearing, playable, with the new interface (a test bed for the UX review and the Stardew Valley research of 25 December 2026)
+
+Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (40 tests, 7190 checks) and `tests/run_play.gd` (24 tests, 285 checks), run on Linux, headless, with Godot 4.7.2. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
+
+Rows with "proposal" in the rule are not browser 0.6. They wait for the user's and Codex's decision. PC column: Fable has not seen the PC, so every row is unknown.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G8-01 | The numbers are those of browser 0.6: the start state, 48 recipes, 37 items, foods, 13 skills, five crops, the requests of Leina and Bronkings | `src/model.js`, `src/i18n.js`, exported by `fixtures/export_data.mjs` with their hashes | `test_data_comes_from_browser_0_6`, `test_numbers_stand_in_the_source`, `test_start` | pass | unknown |
+| G8-02 | The bag: 20 slots of 20; what does not fit is not taken and stays where it was | `src/model.js` `addItem` | `test_bag_is_all_or_nothing`, `test_full_bag_loses_nothing` | pass | unknown |
+| G8-03 | Gathering: tree three hits and five wood, boulder three hits and four stone, berries and herbs one press and three, loose things one; 10 XP and 2 XP | `src/game.js:346-352`, `src/model.js:185`, `:198` | `test_tools_and_harvest` | pass | unknown |
+| G8-04 | Proposal: the right tool comes into the hand by itself, a switch turns it off | 0.6 refuses, `src/game.js:349` | `test_tools_choose_themselves`, `test_tools_and_harvest`, `test_free_hands` | pass | unknown |
+| G8-05 | Proposal: when one part is missing and can be made right now, the button makes that part first and says so; the first pickaxe needs four presses at the bench | 0.6 needs ten on the measured route, `fixtures/ux_route.json` | `test_first_pickaxe`, `test_step_only_when_all_is_there`, `test_presses_for_the_first_pickaxe` | pass | unknown |
+| G8-06 | Proposal: a recipe shows up when all its materials have been in the bag once, or when a goal asks for it; a switch turns it off | 0.6 shows all, `src/game.js:256-278` | `test_recipes_show_up_when_known` | pass | unknown |
+| G8-07 | Every recipe says on its own page why it cannot be made; no refusal is hidden behind the window | DESIGN-003 | `test_every_recipe_has_an_answer`, `test_refusal_is_shown_in_the_window` | pass | unknown |
+| G8-08 | Proposal: one goal at a time, in pictures with have and need; six steps lead to Leina's carrots, after that each day has a friend's small wish | 0.6 has eight steps with full sentences | `test_goals_to_leinas_carrots`, `test_goal_panel_tells_the_truth`, `test_goals_page_starts_at_the_next_step` | pass | unknown |
+| G8-09 | The raised bed: five crops, their times and harvests; proposal: three pictures of growth | `src/model.js:143-146` | `test_raised_bed_matches_browser` | pass | unknown |
+| G8-10 | Proposal: what was picked is back in the morning, trees after three nights, the rest after one | 0.6: 1080, 720 and 360 s, `src/game.js:352`, `src/model.js:152`, `:185` | `test_things_grow_back` | pass | unknown |
+| G8-11 | Proposal: the morning card shows what grew, what is ripe, what came back and a friend's gift, and has a second button to stop for today | 0.6 shows a toast, `src/game.js:808` | `test_morning_tells_what_changed`, `test_night` | pass | unknown |
+| G8-12 | Proposal: any built thing can be lifted, turned, moved, put back and taken apart, with all material back | 0.6 breaks walls with half the wood back, `src/game.js:407` | `test_lift_move_and_take_apart`, `test_build_lift_and_take_apart`, `test_yard_building` | pass | unknown |
+| G8-13 | Proposal: a chest of 20 slots moves whole stacks, X puts away what is already inside, and the bench, building and wishes use every chest of the clearing | 0.6: `src/game.js:578-579`, `:596-600`; `src/model.js:129-131` | `test_chest_keeps_things`, `test_chest_helps_the_bench`, `test_chest_page`, `test_chest_bed_and_furnace` | pass | unknown |
+| G8-14 | Proposal: a friend's flower with five petals, a new line and a small wish each day of the game; nothing is lost by staying away; every wish can be met in this clearing | 0.6 has one request per person, `src/model.js:171` | `test_friends_only_grow`, `test_wishes_can_be_met_here` | pass | unknown |
+| G8-15 | Nups: comes 55 s into the first day or on a later day, gives six star metal and 35 XP; proposal: can be petted, follows, and never stands in the way of work | `src/game.js:391`, `:509` | `test_nups`, `test_nups_is_never_in_the_way`, `test_new_adventure_while_the_star_falls` | pass | unknown |
+| G8-16 | XP, levels, points and the skills that change gathering and crafting costs | `src/model.js` `gainXP`, `upgrade` | `test_levels_and_skills`, `test_costs_with_the_craft_skill` | pass | unknown |
+| G8-17 | Hunger, food values and the order of eating; dusk, night at 300 s and the next day at 360 s | `src/model.js`, `src/game.js:479` | `test_food_and_night`, `test_night` | pass (no consequence at 0 hunger) | unknown |
+| G8-18 | Proposal: a card takes no press for its first 0.6 s and a talk for 0.3 s, and Simm gets up a step away from the bed, so tapping A all the time neither hides a card nor sleeps through a day | none in 0.6 | `test_tapping_a_all_the_time` | pass | unknown |
+| G8-19 | Proposal: no text under 26 px and nothing to press under 78 px at 1080p, contrast at least 4.5 to 1, at most 45 words on a page, nothing outside its box, in both languages, with three bags, for controller and keyboard | Xbox guidelines 101 and 102, NN/g | `test_pages_can_be_read`, `test_pages_stay_inside_and_do_not_overlap` | pass (26.4 px, 78 px, 5.2 to 1, 39 words) | unknown |
+| G8-20 | Everything on every page can be reached with four directions, and the way back stands on the button that led away | Xbox guideline 112 | `test_everything_reachable_by_pad`, `test_way_back_keeps_its_place` | pass | unknown |
+| G8-21 | Proposal: the mouse alone is enough: a click on the ground walks, a click on a thing goes there and does it | none in 0.6 | `test_mouse`, `test_mouse_on_the_ground`, `test_first_pickaxe_by_mouse_alone`, `test_yard_ways_for_the_mouse` | pass (10 clicks to the first pickaxe) | unknown |
+| G8-22 | The keyboard alone is enough; signs show the buttons of the device used last | 0.6 names both devices at once | `test_keyboard`, `test_hud_signs` | pass | unknown |
+| G8-23 | Estonian and English: every text exists in both and fits, and the change works at once | `src/i18n.js` | `test_texts`, `test_two_languages`, `test_english` | pass | unknown |
+| G8-24 | Proposal: a sign never covers the face it belongs to and covers at most a fifth of Simm's; the settings have three sizes for the signs, and at each of them the signs stay inside the window and apart | none in 0.6 | `test_signs_leave_faces_free`, `test_signs_in_three_sizes` (four window sizes) | pass (0 and 12 percent) | unknown |
+| G8-25 | Proposal: trees turn see-through when Simm is behind them, and so does the corner with the hearts | none in 0.6 | `test_trees_open_for_simm`, `test_the_corner_turns_clear` | pass | unknown |
+| G8-26 | Walking never sticks, every thing can be reached and used, and the chosen thing does not flicker | none, own ground | `test_yard_walking_never_sticks`, `test_yard_everything_can_be_used`, `test_yard_choice_does_not_flicker`, `test_yard_mined_boulder` | pass | unknown |
+| G8-27 | One press never destroys anything: a new adventure asks first and stands on "keep" | GDD section 7 | `test_nothing_is_lost_by_one_press`, `test_new_adventure` | pass | unknown |
+| G8-28 | Proposal: holding A goes on with the work, so three hits need one press | 0.6 needs a press per hit | `test_holding_a` | pass | unknown |
+| G8-29 | The day stands still while a window is open; the light follows the hour also while building | `src/game.js` main loop | `test_windows_stop_the_clearing`, `test_light_goes_on_while_building` | pass | unknown |
+| G8-30 | The whole way from the title to Leina's carrots by controller | the rows above | `test_whole_way_by_controller` | pass (39 presses, 60 s with pauses for reading) | unknown |
+| G8-31 | Not modelled: monsters, damage and defeat, thirst, fuel, water, fishing and the bow in use, rooms, other regions, saving, B for Nups to wait or follow, taking out stumps, turning the camera | README, "Left out" | none | not built | unknown |
+
+### Player path: from the title to Leina's carrots by controller (GAME-008)
+
+The steps were played by the scripted player of `demo/robot.gd`, which sends controller events to the running scene (`test_whole_way_by_controller`, and the film made with `demo/film.sh`). No physical controller and no family play.
+
+- Normal start: a new adventure. Simm stands in the middle of the clearing with the hand and the axe, an empty bag, five hearts and the goal "Tee kirka".
+- Controller steps and what the player sees:
+  1. A on "Mängi": the title goes away, the goal shows three branches, three stones and one herb in pictures (G8-08).
+  2. Left stick and A: "Võta" beside branches and stones, "Korja" at the herb. A yellow arrow shows the nearest thing that is still missing. Each thing ticks off in the goal (G8-03, G8-08).
+  3. A at the bench: the bag opens on the pickaxe. A: "Tee enne" makes the fibre. A: "Tee" makes the pickaxe. B closes. First pickaxe after 11 presses and 12 s (G8-05).
+  4. A held at the boulder and at a tree: the right tool comes into the hand, three dots count the hits, the tree turns see-through (G8-04, G8-25, G8-28).
+  5. Y: the bag opens on the things for the camp. A on the fire: a green ring shows where it will stand. A puts it down (G8-12).
+  6. A at the tent: night falls and the morning card comes up. Its button works after a moment. Simm stands a step away from the tent (G8-11, G8-18).
+  7. A star falls. A at Nups: a card says Nups is a friend, with six star metal (G8-15).
+  8. Two branches and A at the bench: the torch (G8-05).
+  9. Four wood, one stone and Y: the raised bed. A on it: "Mida istutad?" with five pictures, the carrot marked. A: planted (G8-09).
+  10. A at the tent: the next morning card shows a carrot with a star. A at the bed: three carrots (G8-10, G8-11).
+  11. A at Leina: "Tere! Kas tood mulle kolm porgandit?" with 3/3 and the thanks in pictures. A: she thanks, and a card says she is a friend (G8-14).
+- Demo-only shortcuts: none on this path. The prepared pictures (`--view`) set the state directly.
+- Gaps: a child has not played it; Windows, the PC, a physical controller, sound and frame rate were not tried; the state is not saved to disk.

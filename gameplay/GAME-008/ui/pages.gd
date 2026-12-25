@@ -105,19 +105,19 @@ func _frame() -> void:
 	box(Rect2(104, 206, 1840, 944), BACK, Kit.LINE_SOFT, 3.0, 34, 24)
 	for i in TABS.size():
 		var id: String = TABS[i][0]
-		var r := Rect2(440 + i * 298, 62, 282, 118)
+		var r := Rect2(403 + i * 314, 62, 300, 118)
 		var on: bool = ui.page == id
 		box(r, Color("4c4826") if on else Color("16231be8"), Kit.CREAM if on else Kit.LINE_DIM, 5.0 if on else 2.0, 26)
 		if id == "goals": mark("flag", r.position + Vector2(58, 59), 70)
 		elif id == "map": mark("map", r.position + Vector2(58, 59), 74)
 		else: pic(TABS[i][1], r.position + Vector2(58, 59), 78)
-		text(c.say("tab_" + id), r.position + Vector2(104, 59), 38, Color("fff4cf") if on else Kit.TEXT, 0, 168, 700, Color("4c4826") if on else Color("16231b"))
-		if id == "skills" and c.s.points > 0: mark("news", r.position + Vector2(262, 14), 46)
+		text(c.say("tab_" + id), r.position + Vector2(104, 59), 38, Color("fff4cf") if on else Kit.TEXT, 0, 172, 700, Color("4c4826") if on else Color("16231b"))
+		if id == "skills" and c.s.points > 0: mark("news", r.position + Vector2(280, 14), 46)
 		click("tab:" + id, r)
 		if not ui.pad: text(str(i + 1), r.position + Vector2(26, 26), SMALL, Kit.CREAM, 1, 60, 700, Color("16231b"))
 	if ui.pad:
-		glyph("lb", Vector2(440 - 90, 121), 52)
-		glyph("rb", Vector2(440 + 4 * 298, 121), 52)
+		glyph("lb", Vector2(403 - 90, 121), 52)
+		glyph("rb", Vector2(403 + 4 * 314, 121), 52)
 	_foot([["b", c.say("close")]])
 
 

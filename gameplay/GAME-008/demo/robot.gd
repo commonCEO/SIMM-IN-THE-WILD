@@ -16,6 +16,7 @@ var press_for := {}                      # goal -> presses
 var _held := ""
 var _spot := {}
 var _going := ""
+var _read := ""                          # the words that were on the screen last
 
 
 static func pos_none() -> Vector2:
@@ -107,6 +108,14 @@ func spot(key: String) -> Vector2:
 	return _spot.at
 
 
+func new_words(what: String, seconds: float) -> bool:
+	# something new to read: a person needs a moment for it
+	if what == _read: return false
+	_read = what
+	if what != "": rest = seconds
+	return what != ""
+
+
 func note(what: String) -> void:
 	log_.append([t, what])
 
@@ -126,9 +135,14 @@ func think(dt: float) -> void:
 	if m.win.is_open():
 		stick(Vector2.ZERO)
 		hold("a", false)
+		var page: String = m.win.ui.page
+		if new_words(page + str(m.win.ui.card.get("title", "")) if page == "card" else page, 1.6 if page == "card" else 0.9): return
 		return _window(g)
 	if m.mode == "build": return _build()
-	if not m.talk.is_empty(): return press("a", 0.9)
+	if not m.talk.is_empty():
+		if new_words("talk" + m.talk.step, 1.5): return
+		return press("a", 0.3)
+	new_words("", 0.0)
 	if not m.busy.is_empty():
 		if m.busy.kind != "work": hold("a", false)
 		return stick(Vector2.ZERO)

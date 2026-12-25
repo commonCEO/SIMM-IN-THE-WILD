@@ -5,6 +5,7 @@ signal did(what: String, arg: String)
 const Kit := preload("res://ui/kit.gd")
 const Pages := preload("res://ui/pages.gd")
 const MAIN := ["bag", "goals", "skills", "map"]
+const WAKE := 0.6         # seconds before a card takes a press: a child who keeps pressing A still sees the card
 const START := {"bag": "recipe:", "goals": "quest:", "skills": "skill:gather", "map": "map", "pause": "go_on", "settings": "lang:", "help": "back", "new": "keep", "title": "", "card": "ok", "plant": "crop:carrot", "chest": "inside:"}
 
 var c
@@ -14,6 +15,7 @@ var memory := {}
 var stack: Array = []
 var t := 0.0
 var pulse := 0.0
+var asleep := 0.0
 var map_picture: Texture2D
 
 
@@ -56,11 +58,17 @@ func open_chest(i: int) -> void:
 func open_card(d: Dictionary) -> void:
 	ui.card = d
 	show_page("card")
+	asleep = WAKE
+
+
+func step(d: float) -> void:
+	asleep = maxf(0.0, asleep - d)
 
 
 func close() -> void:
 	if ui.page != "": memory[ui.page] = ui.focus
 	ui.page = ""
+	asleep = 0.0
 	stack.clear()
 	list = []
 	queue_redraw()
@@ -146,6 +154,7 @@ func _focus(id: String) -> void:
 
 # ---------------------------------------------------------------- buttons
 func press(b: String) -> void:
+	if asleep > 0.0: return
 	match b:
 		"a": use(ui.focus)
 		"x":
@@ -321,6 +330,7 @@ func point(at: Vector2) -> String:
 
 
 func click(at: Vector2) -> bool:
+	if asleep > 0.0: return false
 	var q := (at - offset()) / u()
 	for e in list:
 		if e.k == "click" and e.r.has_point(q):
@@ -385,11 +395,16 @@ func _draw() -> void:
 				Kit.draw_pic(self, "leaf", off + (e.at + Vector2(352, -84)) * k, 130 * k)
 			"map": _map(Rect2(off + e.r.position * k, e.r.size * k), k)
 	for a in areas():
-		if a.id != ui.focus: continue
+		if a.id != ui.focus or asleep > WAKE / 2: continue
 		var grow := (7.0 + 5.0 * pulse + 1.5 * sin(t * 5.0)) * k
 		var r := Rect2(off + a.r.position * k, a.r.size * k).grow(grow)
 		draw_style_box(Kit.box(Color(0, 0, 0, 0), Color(0.03, 0.07, 0.04, 0.8), 11 * k, a.rad * k + grow), r.grow(2.5 * k))
 		draw_style_box(Kit.box(Color(0, 0, 0, 0), Color("fff0b8"), 6 * k, a.rad * k + grow), r)
+	if asleep > 0.0:
+		# the buttons of a card come into view when they start to work
+		var r := Rect2()
+		for e in areas(): r = e.r if r.size == Vector2.ZERO else r.merge(e.r)
+		draw_rect(Rect2(off + r.position * k, r.size * k).grow(20 * k), Color(Pages.BACK, clampf(asleep / WAKE * 2.0, 0.0, 1.0)))
 
 
 func _map(r: Rect2, k: float) -> void:

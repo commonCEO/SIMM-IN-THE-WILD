@@ -76,10 +76,10 @@ func _draw() -> void:
 	_hotbar(k)
 	if v.banner != null: _banner(k)
 	if v.arrow != null and v.bubble == null: _arrow(k)
+	_sparks(k)
 	if v.bubble != null: _bubble(k)
 	elif v.prompt != null: _prompt(k)
 	if v.legend.size(): _legend(k)
-	_sparks(k)
 	_rows(k)
 	_flying(k)
 	_sleep(k)
@@ -369,6 +369,8 @@ func _banner(k: float) -> void:
 	var w := tw + 196 * k
 	var h := (128.0 if sub != "" else 104.0) * k
 	var r := Rect2(Vector2(size.x / 2 - w / 2, (156.0 - 40.0 * (1.0 - a)) * k), Vector2(w, h))
+	var g: Rect2 = rects.get("goal", Rect2())
+	if r.intersects(g): r.position.y += g.end.y + 16 * k - 156 * k      # large signs in a small window: under the goal
 	rects["banner"] = r
 	draw_style_box(Kit.box(Color(Kit.INK_DEEP, 0.95 * a), Color(Kit.CREAM, a), 4 * k, 46 * k, 16 * k, Color(0, 0, 0, 0.35 * a)), r)
 	var c := Vector2(r.position.x + 82 * k, r.get_center().y)
@@ -397,15 +399,15 @@ func _bubble(k: float) -> void:
 	var w := 700.0
 	var need: Array = b.get("need", [])
 	var gives: Array = b.get("gives", [])
-	var h := 92.0 + 48 * lines.size() + (112 if need.size() else 0) + 86
+	var h := 98.0 + 48 * lines.size() + (112 if need.size() else 0) + 86
 	var r := _hang("bubble ", b.get("who", "thing"), Vector2(w, h) * k, b.at, k)
 	rects["bubble"] = r
 	draw_style_box(Kit.box(Color("fbf3dcf7"), Color("8a6a3c"), 4 * k, 34 * k, 16 * k, Color(0, 0, 0, 0.35)), r)
 	_tip(r, v.heads[b.who].get_center() if v.heads.has(b.get("who", "")) else b.at, k, 1.6, Color("8a6a3c"), Color("fbf3dc"))
 	var dark := Color("33291c")
 	Kit.write(self, b.name, r.position + Vector2(40, 46) * k, 40 * k, Color("a2491f"), 0, 800)
-	if b.has("flower"): Kit.flower(self, r.position + Vector2(w - 62, 58) * k, (84 + 10 * b.get("bump", 0.0)) * k, b.flower, true)
-	var y := 100.0
+	if b.has("flower"): Kit.flower(self, r.position + Vector2(w - 58, 48) * k, (74 + 10 * b.get("bump", 0.0)) * k, b.flower, true)
+	var y := 106.0
 	for l in lines:
 		Kit.write(self, l, r.position + Vector2(40, y) * k, 38 * k, dark, 0, 600)
 		y += 48

@@ -4,6 +4,7 @@ extends Node
 #            --at=seconds:file.png,seconds:file.png  --keys (keyboard pictures)  --lang=en  --film=folder --from= --to= --fps=
 #            --do=seconds:button,seconds:button     extra presses at a given time, e.g. 30:view
 #            --bag=wood:9,stone:4  --time=290       what is in the bag and how late it is at the start
+#            --size=2                               the size of the signs, as in the settings: 0, 1 or 2
 var m
 var robot
 var shots := []
@@ -36,12 +37,17 @@ func _ready() -> void:
 			"keys": keyboard = true
 			"idle": idle = true
 			"lang": m.c.lang = kv[1]
+			"size":
+				m.c.options.size = int(kv[1])
+				m.win.did.emit("option", "size")
 			"film": film = kv[1]
 			"from": span[0] = float(kv[1])
 			"to": span[1] = float(kv[1])
 			"fps": span[2] = float(kv[1])
 			"view": list = Array(kv[1].split(","))
 			"out": out = kv[1]
+	m.pad = not keyboard
+	m.win.ui.pad = m.pad
 	m.win.rebuild()
 
 
@@ -133,6 +139,7 @@ func views(id: String) -> void:
 			later()
 			simm(Vector2(2.35, -0.05), Vector2(2.89, -0.97))
 			m._talk("bronkings")
+			m.talk.shown = 1.0
 			m._talk_on()
 		"garden":
 			later()

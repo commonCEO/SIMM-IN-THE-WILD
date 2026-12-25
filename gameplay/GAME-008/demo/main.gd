@@ -310,7 +310,9 @@ func step(dt: float) -> void:
 			var f: Callable = fade.then
 			fade.then = Callable()
 			f.call()
-	if win.is_open(): _menu_sticks(dt)
+	if win.is_open():
+		win.step(dt)
+		_menu_sticks(dt)
 	elif mode in ["play", "build"] and fade.p == 0.0:
 		_walk(dt)
 		_hands(dt)
@@ -866,20 +868,32 @@ func _morning() -> void:
 			"gift": tiles.append({"pic": n.pic, "n": n.n, "face": "face_leina" if n.who == "ranger" else "face_bronkings"})
 			"back": tiles.append({"pic": "leaf", "sign": "sprout"})
 	for id in r.made: tiles.append({"pic": c.output(id), "sign": "tick"})
+	_get_up(target)
 	mode = "play"
 	world.set_hour(0.0, 0.0)
 	fade = {"p": 1.0, "to": 0.0, "then": func() -> void: _card({"sign": "sun", "title": c.say("c_morning"), "sub": c.say("day", str(c.s.day)), "tiles": tiles, "stop": true})}
 
 
+func _get_up(bed: String) -> void:
+	# Simm gets up a step away from the bed, towards the middle of the clearing. Whoever still taps A does not fall asleep again.
+	if not world.yard.things.has(bed): return
+	for q in world.yard.path(pos, Vector2(0.4, -0.6)):
+		while pos.distance_to(q) > 0.05 and world.yard.gap(bed, pos) < Yard.REACH + 0.15: pos = pos.move_toward(q, 0.05)
+	world.people.simm.face(Vector2(0.15, 1.0))
+
+
 # ================================================================ friends
 func _talk(id: String) -> void:
 	var g: Dictionary = c.greet(PEOPLE[id])
-	talk = {"id": id, "line": g.line, "step": "line" if g.line != "" else "wish", "bump": 1.0 if g.first else 0.0}
+	talk = {"id": id, "line": g.line, "step": "line" if g.line != "" else "wish", "bump": 1.0 if g.first else 0.0, "shown": 0.0}
 	if g.first: _spark(id, "flower")
 	sounds.play("hello_" + id)
 
 
 func _talk_on() -> void:
+	# A was pressed twice in a row: the words stay, so that they can be read
+	if talk.shown < 0.3: return
+	talk.shown = 0.0
 	# A while the bubble is open: the next thing that is said, or give, or good bye
 	var who: String = PEOPLE[talk.id]
 	if talk.step == "line":
@@ -922,7 +936,9 @@ func _friends(dt: float) -> void:
 		if near: a.face(pos - at)
 		else: a.want = deg_to_rad({"leina": 22.0, "bronkings": 0.0}[id])
 		a.play("talk" if talk.get("id", "") == id and talk.get("age", 0.0) < 1.6 else "idle")
-	if not talk.is_empty(): talk["age"] = talk.get("age", 0.0) + dt
+	if not talk.is_empty():
+		talk["age"] = talk.get("age", 0.0) + dt
+		talk.shown += dt
 	var s = world.people.simm
 	s.position = Vector3(pos.x, 0.0, pos.y)
 	if not talk.is_empty() and _way() == Vector2.ZERO: s.face(world.yard.things[talk.id].at - pos)
