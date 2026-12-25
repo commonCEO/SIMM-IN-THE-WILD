@@ -36,6 +36,22 @@ GODOT=/path/to/godot ./shot.sh out.png 2048x1270 --wait=6
 - `clearing.gd`, `look.gd`, `ground.gdshader`, `grass.gdshader`, `overlay.gdshader`: the scene, light and colour.
 - `review/clearing_v2.png`: the scene as rendered on this machine.
 
+## Items and camp pieces
+
+- `items/`: 74 GLB models, 49 items (tools, food, materials, potions, treasures) and 25 things the player builds
+  (fire, chest, bed, door, lamps, boat and so on). The names are the ids of `src/model.js`.
+- `icons/`: 160 x 160 px pictures with a transparent background, photographed from the same models.
+- `items/manifest.json`: triangles, bounds, materials and sha256, read back from the GLB files. The script stops when a
+  model is missing, extra, defined twice or without a picture.
+- Tools stand upright with the grip at the origin, so the same model can be held in a hand, dropped on the ground and
+  shown in a slot. Everything else rests on the ground at y = 0. Metres, +Y up, front to +Z.
+
+```bash
+cd tools && python3 build_items.py ../items && python3 build_pieces.py ../items && cd ..
+GODOT=/path/to/godot ./icons.sh items icons 160
+cd tools && python3 item_manifest.py ../items ../icons ../items/manifest.json
+```
+
 ## How it was rendered
 
 Godot 4.7.2 Forward+ on a software Vulkan driver (llvmpipe) on Linux under Xvfb. This is not the PC build and not the

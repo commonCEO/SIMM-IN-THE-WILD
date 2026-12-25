@@ -1,0 +1,1357 @@
+{
+ "note": "Read back from the GLB files. Metres, +Y up, front to +Z. Tools: grip at the origin. Others: ground at y = 0.",
+ "items": {
+  "hand": {
+   "triangles": 1800,
+   "low": [
+    -0.0954,
+    -0.1209,
+    -0.037
+   ],
+   "high": [
+    0.1692,
+    0.202,
+    0.037
+   ],
+   "materials": [
+    "hand_paint"
+   ],
+   "bytes": 80132,
+   "sha256": "bb8faced2dd0241e18416ae8ffb396057ab295d322cad970647704aa3ed50949"
+  },
+  "axe": {
+   "triangles": 1598,
+   "low": [
+    -0.0578,
+    -0.1967,
+    -0.0422
+   ],
+   "high": [
+    0.1613,
+    0.4044,
+    0.0422
+   ],
+   "materials": [
+    "axe_paint"
+   ],
+   "bytes": 87308,
+   "sha256": "de11d33f1bf54bb7f4b0e06a3843cb5c1432579e74abe787936ba68193b7e6ae"
+  },
+  "ironAxe": {
+   "triangles": 3000,
+   "low": [
+    -0.0578,
+    -0.1963,
+    -0.0422
+   ],
+   "high": [
+    0.1604,
+    0.4034,
+    0.0422
+   ],
+   "materials": [
+    "ironAxe_paint"
+   ],
+   "bytes": 175704,
+   "sha256": "4b160020a221a52654c43f0be6769a6b563b005b946783e696886220377d1730"
+  },
+  "pickaxe": {
+   "triangles": 1960,
+   "low": [
+    -0.2087,
+    -0.1967,
+    -0.0353
+   ],
+   "high": [
+    0.2066,
+    0.3792,
+    0.0352
+   ],
+   "materials": [
+    "pickaxe_paint"
+   ],
+   "bytes": 107796,
+   "sha256": "ba992138562a46710faece836ab6bcaa7c24498ed3b468cdf4a0130bf24791c4"
+  },
+  "copperPickaxe": {
+   "triangles": 2660,
+   "low": [
+    -0.2087,
+    -0.1963,
+    -0.0353
+   ],
+   "high": [
+    0.2066,
+    0.3782,
+    0.0355
+   ],
+   "materials": [
+    "copperPickaxe_paint"
+   ],
+   "bytes": 151556,
+   "sha256": "db511a9ab6e7284f15982d7d3505a0dc44308fc4a1fa1d843096274805c0b8c9"
+  },
+  "bow": {
+   "triangles": 2080,
+   "low": [
+    -0.104,
+    -0.3087,
+    -0.0303
+   ],
+   "high": [
+    0.1084,
+    0.3089,
+    0.0296
+   ],
+   "materials": [
+    "bow_paint"
+   ],
+   "bytes": 113104,
+   "sha256": "eda530a1dedeb64c768357a7409646678cd5dbea63e2373b132a0ced1a6831c2"
+  },
+  "bow_arrow": {
+   "triangles": 2900,
+   "low": [
+    -0.2331,
+    -0.3087,
+    -0.0303
+   ],
+   "high": [
+    0.2491,
+    0.3089,
+    0.0337
+   ],
+   "materials": [
+    "bow_arrow_paint"
+   ],
+   "bytes": 150856,
+   "sha256": "bcbf621e2ccc3a4a0e46e7c58cb62c21894285bc4be5cdc424b7b4a42516e105"
+  },
+  "boneBow": {
+   "triangles": 4300,
+   "low": [
+    -0.2331,
+    -0.3087,
+    -0.0303
+   ],
+   "high": [
+    0.2491,
+    0.3089,
+    0.0337
+   ],
+   "materials": [
+    "boneBow_paint"
+   ],
+   "bytes": 227468,
+   "sha256": "71bfefa4bdcca02e3ca4e5780da0500df386236e017ecd2e4d68652daa205ac3"
+  },
+  "leaf": {
+   "triangles": 1700,
+   "low": [
+    -0.1079,
+    -0.1993,
+    -0.0159
+   ],
+   "high": [
+    0.1078,
+    0.221,
+    0.0265
+   ],
+   "materials": [
+    "leaf_paint"
+   ],
+   "bytes": 120532,
+   "sha256": "757b82e43047da3d245c6ea547dbadcc1d36fb80f9da6b0d790bff9f8bde2c13"
+  },
+  "rod": {
+   "triangles": 2380,
+   "low": [
+    -0.0812,
+    -0.2207,
+    -0.0296
+   ],
+   "high": [
+    0.2734,
+    0.2744,
+    0.0298
+   ],
+   "materials": [
+    "rod_paint"
+   ],
+   "bytes": 139972,
+   "sha256": "ce02aa7d147547488c91f5742dcc7898e31f90c33c804135a2212dd166444712"
+  },
+  "torch": {
+   "triangles": 3000,
+   "low": [
+    -0.0936,
+    -0.2254,
+    -0.0704
+   ],
+   "high": [
+    0.0815,
+    0.5124,
+    0.0746
+   ],
+   "materials": [
+    "torch_paint",
+    "torch_glow"
+   ],
+   "bytes": 155236,
+   "sha256": "ddbbf4b999652129b32d55fa6c7da0a714e4fe95426381e17a715af68d7a0728"
+  },
+  "wood": {
+   "triangles": 2100,
+   "low": [
+    -0.1264,
+    -0.0001,
+    -0.1438
+   ],
+   "high": [
+    0.1128,
+    0.2069,
+    0.1478
+   ],
+   "materials": [
+    "wood_paint"
+   ],
+   "bytes": 176488,
+   "sha256": "d30e24ce5cc070257f76dfa7871c83edc7b615d4a04465c30c72d350ec175ba7"
+  },
+  "stone": {
+   "triangles": 1360,
+   "low": [
+    -0.161,
+    -0.0056,
+    -0.0879
+   ],
+   "high": [
+    0.1729,
+    0.1581,
+    0.1685
+   ],
+   "materials": [
+    "stone_paint"
+   ],
+   "bytes": 84356,
+   "sha256": "3ccbcf5f5a2b0b92c8445445d100db56fc91eb17a7861b408bd7176388c46374"
+  },
+  "fiber": {
+   "triangles": 4016,
+   "low": [
+    -0.1757,
+    -0.0117,
+    -0.1376
+   ],
+   "high": [
+    0.223,
+    0.1438,
+    0.1813
+   ],
+   "materials": [
+    "fiber_paint"
+   ],
+   "bytes": 279892,
+   "sha256": "42151b5bd22cf55256e09b6a5285adca37cf8b615ef6d3a2f397517723a73077"
+  },
+  "herbs": {
+   "triangles": 2860,
+   "low": [
+    -0.1925,
+    -0.0466,
+    -0.1096
+   ],
+   "high": [
+    0.1744,
+    0.3598,
+    0.1365
+   ],
+   "materials": [
+    "herbs_paint",
+    "herbs_leaves"
+   ],
+   "bytes": 219824,
+   "sha256": "db6f8d7283478e700b252cfaf5d6a6b9eed1061fafea2126336adb102c63b0db"
+  },
+  "berries": {
+   "triangles": 2720,
+   "low": [
+    -0.2042,
+    -0.0034,
+    -0.1951
+   ],
+   "high": [
+    0.1884,
+    0.178,
+    0.1973
+   ],
+   "materials": [
+    "berries_paint",
+    "berries_leaves"
+   ],
+   "bytes": 330092,
+   "sha256": "35a5707c1ac2f2dbe80816541d418661d09dcdff37273b3f1b8ad3125296e038"
+  },
+  "healPotion": {
+   "triangles": 3098,
+   "low": [
+    -0.098,
+    0.0044,
+    -0.0896
+   ],
+   "high": [
+    0.0979,
+    0.288,
+    0.1
+   ],
+   "materials": [
+    "healPotion_paint"
+   ],
+   "bytes": 157080,
+   "sha256": "dc738ce4a8778084bc587ab6d47af8e7308faf7aa916251c81e06c587aad6744"
+  },
+  "speedPotion": {
+   "triangles": 3098,
+   "low": [
+    -0.098,
+    0.0044,
+    -0.0896
+   ],
+   "high": [
+    0.0979,
+    0.288,
+    0.1
+   ],
+   "materials": [
+    "speedPotion_paint"
+   ],
+   "bytes": 164664,
+   "sha256": "4bc2933942dfd8799c00730c73e07b2fdb32cc97eae8a99a03689d8ea07bde88"
+  },
+  "peacePotion": {
+   "triangles": 3098,
+   "low": [
+    -0.098,
+    0.0044,
+    -0.0896
+   ],
+   "high": [
+    0.0979,
+    0.288,
+    0.1
+   ],
+   "materials": [
+    "peacePotion_paint"
+   ],
+   "bytes": 166468,
+   "sha256": "7c4beba68ffb1a0998241489b306684f9c50ebb6ec6d70aeb1e915573d6c7539"
+  },
+  "water": {
+   "triangles": 1980,
+   "low": [
+    -0.0739,
+    0.012,
+    -0.0739
+   ],
+   "high": [
+    0.0739,
+    0.3158,
+    0.082
+   ],
+   "materials": [
+    "water_paint"
+   ],
+   "bytes": 108268,
+   "sha256": "a0b30fb804de2688b0c84734680dfa0c76c3fd401bd7d75be13bff54cd76694d"
+  },
+  "meat": {
+   "triangles": 1620,
+   "low": [
+    -0.1341,
+    -0.0013,
+    -0.0773
+   ],
+   "high": [
+    0.2062,
+    0.2257,
+    0.0795
+   ],
+   "materials": [
+    "meat_paint"
+   ],
+   "bytes": 88144,
+   "sha256": "60fe2aeaccdfbcaf8b68f4f8c31f4d78898cde0e4a9e5af7107b116ae8b87c93"
+  },
+  "roast": {
+   "triangles": 1620,
+   "low": [
+    -0.1341,
+    -0.0013,
+    -0.0773
+   ],
+   "high": [
+    0.2062,
+    0.2257,
+    0.0795
+   ],
+   "materials": [
+    "roast_paint"
+   ],
+   "bytes": 86876,
+   "sha256": "778caa97379bb74381aa23b649d2556ef636765cb41c5e82a62487164a2824fe"
+  },
+  "fish": {
+   "triangles": 2200,
+   "low": [
+    -0.1477,
+    0.0315,
+    -0.0403
+   ],
+   "high": [
+    0.2017,
+    0.214,
+    0.0402
+   ],
+   "materials": [
+    "fish_paint"
+   ],
+   "bytes": 223264,
+   "sha256": "70db55ea88e1c113f8907744538a445e2d1a044d7c235cb56df82681208ebadd"
+  },
+  "cookedFish": {
+   "triangles": 2460,
+   "low": [
+    -0.2423,
+    0.0315,
+    -0.0403
+   ],
+   "high": [
+    0.2645,
+    0.214,
+    0.0402
+   ],
+   "materials": [
+    "cookedFish_paint"
+   ],
+   "bytes": 249324,
+   "sha256": "ff062525d6d59cb0f935b6bdfbf5a60b0d40feeb55e99a328030648217420274"
+  },
+  "carrot": {
+   "triangles": 1820,
+   "low": [
+    -0.0941,
+    0.0149,
+    -0.1018
+   ],
+   "high": [
+    0.1058,
+    0.3921,
+    0.1151
+   ],
+   "materials": [
+    "carrot_paint",
+    "carrot_leaves"
+   ],
+   "bytes": 115032,
+   "sha256": "f659f16338684c81b9668ff6bf2ca5d63ed017ed9d0b2807baa2d2020d40b758"
+  },
+  "potato": {
+   "triangles": 1220,
+   "low": [
+    -0.1574,
+    -0.0026,
+    -0.1021
+   ],
+   "high": [
+    0.1505,
+    0.1467,
+    0.1254
+   ],
+   "materials": [
+    "potato_paint"
+   ],
+   "bytes": 86664,
+   "sha256": "b6dbceb15a6ce12e92c5d38e40c3727b223abd115ba6243eb50229a9a33d4345"
+  },
+  "bakedPotato": {
+   "triangles": 1720,
+   "low": [
+    -0.1414,
+    -0.0061,
+    -0.095
+   ],
+   "high": [
+    0.1278,
+    0.1629,
+    0.0876
+   ],
+   "materials": [
+    "bakedPotato_paint"
+   ],
+   "bytes": 101540,
+   "sha256": "20981588b7dc6195d25afc88fc3bf9c6819e38c0df7bb10555d7840d6d3c91b8"
+  },
+  "stew": {
+   "triangles": 2700,
+   "low": [
+    -0.1496,
+    0.002,
+    -0.1496
+   ],
+   "high": [
+    0.1489,
+    0.1529,
+    0.1489
+   ],
+   "materials": [
+    "stew_paint"
+   ],
+   "bytes": 151884,
+   "sha256": "98c8cba75ec465d141dfbf55723607e17d834e8aab416cf2027ef28ca735145f"
+  },
+  "banana": {
+   "triangles": 900,
+   "low": [
+    -0.1477,
+    -0.0109,
+    -0.0436
+   ],
+   "high": [
+    0.1596,
+    0.1769,
+    0.0436
+   ],
+   "materials": [
+    "banana_paint"
+   ],
+   "bytes": 55608,
+   "sha256": "409f6772ffe76d443b8a43299c59023a171fb3c4ca73853bd4128df511ec0928"
+  },
+  "ironOre": {
+   "triangles": 2400,
+   "low": [
+    -0.1591,
+    0.0077,
+    -0.1175
+   ],
+   "high": [
+    0.1483,
+    0.197,
+    0.1368
+   ],
+   "materials": [
+    "ironOre_paint"
+   ],
+   "bytes": 146328,
+   "sha256": "26b01b8e4f3ed94812aec9ab54344d53d33b12f224571ce20c030600e39eacda"
+  },
+  "copperOre": {
+   "triangles": 2400,
+   "low": [
+    -0.1591,
+    0.0077,
+    -0.1175
+   ],
+   "high": [
+    0.1483,
+    0.197,
+    0.1368
+   ],
+   "materials": [
+    "copperOre_paint"
+   ],
+   "bytes": 145864,
+   "sha256": "02cd574ae72edf3dd47bbe3bdaebe66815df5e2ced683931cbc6667a97262372"
+  },
+  "iron": {
+   "triangles": 780,
+   "low": [
+    -0.11,
+    -0.0,
+    -0.1115
+   ],
+   "high": [
+    0.1096,
+    0.129,
+    0.1136
+   ],
+   "materials": [
+    "iron_paint"
+   ],
+   "bytes": 57860,
+   "sha256": "459ea3e9fff53e5d2e6cda46dea9eb6cab5479b1439d158f458c6f4379bab7e4"
+  },
+  "copper": {
+   "triangles": 780,
+   "low": [
+    -0.11,
+    -0.0,
+    -0.1115
+   ],
+   "high": [
+    0.1096,
+    0.129,
+    0.1136
+   ],
+   "materials": [
+    "copper_paint"
+   ],
+   "bytes": 56728,
+   "sha256": "c0629742119b8cf4853c368f16a9b89caccb7d34159d5a91323b18752b6a386b"
+  },
+  "gold": {
+   "triangles": 1680,
+   "low": [
+    -0.1087,
+    -0.0032,
+    -0.0769
+   ],
+   "high": [
+    0.109,
+    0.1776,
+    0.1301
+   ],
+   "materials": [
+    "gold_paint"
+   ],
+   "bytes": 102460,
+   "sha256": "38efc97af5a5db512826c4391c18d1ab01855127e3825c122ace5a4db2e8d11d"
+  },
+  "slab": {
+   "triangles": 1200,
+   "low": [
+    -0.1846,
+    0.002,
+    -0.1591
+   ],
+   "high": [
+    0.1574,
+    0.11,
+    0.1633
+   ],
+   "materials": [
+    "slab_paint"
+   ],
+   "bytes": 77100,
+   "sha256": "208d79da48aea2460d2e938e574d1ecfd15144a16cf6f395ffdfe7cccf34dd75"
+  },
+  "sand": {
+   "triangles": 900,
+   "low": [
+    -0.1741,
+    0.002,
+    -0.1669
+   ],
+   "high": [
+    0.1696,
+    0.1293,
+    0.1825
+   ],
+   "materials": [
+    "sand_paint"
+   ],
+   "bytes": 211308,
+   "sha256": "b264b172a988932deef32a22a3249b4fbb375ad67345ae5468fb5efe811d207c"
+  },
+  "glass": {
+   "triangles": 900,
+   "low": [
+    -0.134,
+    0.0,
+    -0.02
+   ],
+   "high": [
+    0.134,
+    0.28,
+    0.02
+   ],
+   "materials": [
+    "glass_paint"
+   ],
+   "bytes": 46840,
+   "sha256": "1a48dbf11562f5d99c1dc4b3e5bfb21b99e27ba0b72b280b756cbf6a72698ac4"
+  },
+  "crystal": {
+   "triangles": 1300,
+   "low": [
+    -0.1324,
+    -0.0183,
+    -0.0739
+   ],
+   "high": [
+    0.1396,
+    0.2955,
+    0.1173
+   ],
+   "materials": [
+    "crystal_paint",
+    "crystal_glow"
+   ],
+   "bytes": 92420,
+   "sha256": "fdd584faea44e0f0a367e7ea83180e340e0795a011a23b0a7b5330959825bf38"
+  },
+  "frostShard": {
+   "triangles": 660,
+   "low": [
+    -0.1128,
+    -0.0166,
+    -0.0396
+   ],
+   "high": [
+    0.1091,
+    0.2852,
+    0.0451
+   ],
+   "materials": [
+    "frostShard_glow"
+   ],
+   "bytes": 62380,
+   "sha256": "c369bb5c95ec783e6af7e81735da9d5f406a155ba91b770fb27f221d675e331c"
+  },
+  "star": {
+   "triangles": 898,
+   "low": [
+    -0.1615,
+    0.0119,
+    -0.052
+   ],
+   "high": [
+    0.1611,
+    0.3191,
+    0.052
+   ],
+   "materials": [
+    "star_glow"
+   ],
+   "bytes": 72932,
+   "sha256": "dec5ff0aa4c06cbb172bcb60e900c1029953770d4a84f03efd934236127c27a5"
+  },
+  "pearl": {
+   "triangles": 2218,
+   "low": [
+    -0.1306,
+    -0.0262,
+    -0.1234
+   ],
+   "high": [
+    0.1303,
+    0.2049,
+    0.1022
+   ],
+   "materials": [
+    "pearl_paint"
+   ],
+   "bytes": 156776,
+   "sha256": "24d9a492f3eac75774b9790bbaf7e9e18a4846c1f93b689c65faf61215fc62dc"
+  },
+  "bone": {
+   "triangles": 800,
+   "low": [
+    -0.1663,
+    -0.0022,
+    -0.0336
+   ],
+   "high": [
+    0.1668,
+    0.2531,
+    0.034
+   ],
+   "materials": [
+    "bone_paint"
+   ],
+   "bytes": 68784,
+   "sha256": "7d87dd47e81bcc98a2415905d3f8b842a3e034d09ea5fbec704bf686b1e931da"
+  },
+  "cloth": {
+   "triangles": 1780,
+   "low": [
+    -0.1405,
+    -0.0055,
+    -0.1112
+   ],
+   "high": [
+    0.1415,
+    0.1572,
+    0.1112
+   ],
+   "materials": [
+    "cloth_paint"
+   ],
+   "bytes": 118760,
+   "sha256": "aee6c9564fa1201fe4b69ff2889be00858a4e81ed31b487d8a5f906ee263eaef"
+  },
+  "fur": {
+   "triangles": 1700,
+   "low": [
+    -0.168,
+    -0.0096,
+    -0.029
+   ],
+   "high": [
+    0.1794,
+    0.3527,
+    0.029
+   ],
+   "materials": [
+    "fur_paint"
+   ],
+   "bytes": 169272,
+   "sha256": "9883b552b8f5c07cb25fff02e0f44799aa8c499b791b332811bb856a70a2ea03"
+  },
+  "fang": {
+   "triangles": 1120,
+   "low": [
+    -0.0822,
+    0.01,
+    -0.0509
+   ],
+   "high": [
+    0.0724,
+    0.2788,
+    0.0499
+   ],
+   "materials": [
+    "fang_paint"
+   ],
+   "bytes": 76856,
+   "sha256": "470bb5de17345a6f17c8af2315e2826020bc5437348053b50b6eaaadeb6bc7ec"
+  },
+  "trollMoss": {
+   "triangles": 2220,
+   "low": [
+    -0.162,
+    0.0003,
+    -0.1101
+   ],
+   "high": [
+    0.1455,
+    0.2105,
+    0.1361
+   ],
+   "materials": [
+    "trollMoss_paint",
+    "trollMoss_glow"
+   ],
+   "bytes": 169672,
+   "sha256": "471071e0941a1b4c5dd85fa290d3eadb0a133b30855402e3f3c03580c439e607"
+  },
+  "salve": {
+   "triangles": 2300,
+   "low": [
+    -0.1119,
+    0.002,
+    -0.1119
+   ],
+   "high": [
+    0.1111,
+    0.1609,
+    0.114
+   ],
+   "materials": [
+    "salve_paint"
+   ],
+   "bytes": 139372,
+   "sha256": "efeb2c1dab62ec13b363b7daeeedb337a36c733453ce70c6584e936ff3da37b3"
+  },
+  "magicFlower": {
+   "triangles": 2100,
+   "low": [
+    -0.1239,
+    -0.0099,
+    -0.1176
+   ],
+   "high": [
+    0.1363,
+    0.362,
+    0.1171
+   ],
+   "materials": [
+    "magicFlower_paint",
+    "magicFlower_glow",
+    "magicFlower_leaves"
+   ],
+   "bytes": 120892,
+   "sha256": "ba2296ab0cf2740b866f828b864e05b0281fc0c348c3c7951c5efd6f5eb3ece2"
+  },
+  "heart": {
+   "triangles": 900,
+   "low": [
+    -0.1379,
+    -0.1271,
+    -0.05
+   ],
+   "high": [
+    0.139,
+    0.1275,
+    0.05
+   ],
+   "materials": [
+    "heart_paint"
+   ],
+   "bytes": 46864,
+   "sha256": "8dc95cf4026048164a57448758e162f9c6bce5a6da0340ee4544e6d725b3f1f2"
+  }
+ },
+ "camp_pieces": {
+  "fire": {
+   "triangles": 4700,
+   "low": [
+    -0.3628,
+    -0.0223,
+    -0.3483
+   ],
+   "high": [
+    0.3532,
+    0.4744,
+    0.3462
+   ],
+   "materials": [
+    "fire_paint",
+    "fire_glow"
+   ],
+   "bytes": 379744,
+   "sha256": "fc416ec1160c56f8cd6bb93668a16546de6cf4da291c3ff1b0c03d1db4264ab0"
+  },
+  "furnace": {
+   "triangles": 4520,
+   "low": [
+    -0.3395,
+    -0.0997,
+    -0.3196
+   ],
+   "high": [
+    0.3394,
+    0.86,
+    0.33
+   ],
+   "materials": [
+    "furnace_paint",
+    "furnace_glow"
+   ],
+   "bytes": 361152,
+   "sha256": "582d743500ea3dccf2b9bb9b25830f118dd6fa81a11d04aa0df029d5e31e1d16"
+  },
+  "floor": {
+   "triangles": 1540,
+   "low": [
+    -0.4177,
+    -0.0037,
+    -0.4222
+   ],
+   "high": [
+    0.4178,
+    0.0794,
+    0.4216
+   ],
+   "materials": [
+    "floor_paint"
+   ],
+   "bytes": 164516,
+   "sha256": "2bbd4f610a2bfac01bb5dcb8907dfafbfe52184015e4d15e3fb756e3801b420d"
+  },
+  "stoneFloor": {
+   "triangles": 1620,
+   "low": [
+    -0.415,
+    -0.004,
+    -0.415
+   ],
+   "high": [
+    0.415,
+    0.064,
+    0.415
+   ],
+   "materials": [
+    "stoneFloor_paint"
+   ],
+   "bytes": 217920,
+   "sha256": "2748204f6e96474f4c0dc84481e5919f0ae09b3921477c2fd46819a5c440bafb"
+  },
+  "wall": {
+   "triangles": 2380,
+   "low": [
+    -0.5085,
+    -0.0032,
+    -0.0654
+   ],
+   "high": [
+    0.5079,
+    0.9212,
+    0.0735
+   ],
+   "materials": [
+    "wall_paint"
+   ],
+   "bytes": 210716,
+   "sha256": "2a0441c4ce074a0d316a3882d3f404fad54089733941a3282249efce606b9fe2"
+  },
+  "window": {
+   "triangles": 3100,
+   "low": [
+    -0.5085,
+    -0.0032,
+    -0.0654
+   ],
+   "high": [
+    0.5079,
+    0.9212,
+    0.107
+   ],
+   "materials": [
+    "window_paint"
+   ],
+   "bytes": 241268,
+   "sha256": "9247e99c2ff399f250ba14ac5191dfdfc1b415e20603ad12a510a6de3933a647"
+  },
+  "door": {
+   "triangles": 2698,
+   "low": [
+    -0.345,
+    0.0024,
+    -0.066
+   ],
+   "high": [
+    0.345,
+    0.9646,
+    0.0788
+   ],
+   "materials": [
+    "door_paint"
+   ],
+   "bytes": 212108,
+   "sha256": "790a95cce939cb88b6f68d6a081bfbed6d7360d30062efcc03614b301d285f75"
+  },
+  "roof": {
+   "triangles": 2900,
+   "low": [
+    -0.6103,
+    -0.0318,
+    -0.402
+   ],
+   "high": [
+    0.6116,
+    0.6241,
+    0.3936
+   ],
+   "materials": [
+    "roof_paint"
+   ],
+   "bytes": 303712,
+   "sha256": "666d5fe372cf1e3f259f435ec62feef07f4ea48a16cc8982d9d935bc19b34087"
+  },
+  "ceiling": {
+   "triangles": 1200,
+   "low": [
+    -0.453,
+    -0.0088,
+    -0.4212
+   ],
+   "high": [
+    0.4516,
+    0.1417,
+    0.4213
+   ],
+   "materials": [
+    "ceiling_paint"
+   ],
+   "bytes": 167188,
+   "sha256": "ad151b74c4a80609c805f985f952919a26928ed649494edd31054da786022f0d"
+  },
+  "chest": {
+   "triangles": 3520,
+   "low": [
+    -0.3,
+    -0.007,
+    -0.2085
+   ],
+   "high": [
+    0.3,
+    0.4891,
+    0.234
+   ],
+   "materials": [
+    "chest_paint"
+   ],
+   "bytes": 210788,
+   "sha256": "52d1aa0f9cfdbe3d562e9d250328c034c168f1be2c4ef49de9e595a85d313ffa"
+  },
+  "bed": {
+   "triangles": 3398,
+   "low": [
+    -0.3739,
+    -0.0119,
+    -0.6742
+   ],
+   "high": [
+    0.3739,
+    0.7487,
+    0.7147
+   ],
+   "materials": [
+    "bed_paint"
+   ],
+   "bytes": 240172,
+   "sha256": "7d0fbfd76d3ad76ffa136b960f59c03543527c43f450d2010ec923a95cc37e92"
+  },
+  "table": {
+   "triangles": 1658,
+   "low": [
+    -0.4734,
+    -0.0022,
+    -0.2779
+   ],
+   "high": [
+    0.4716,
+    0.467,
+    0.2783
+   ],
+   "materials": [
+    "table_paint"
+   ],
+   "bytes": 167220,
+   "sha256": "e8188e97b847026399169df2ef2ac8422309a4939c1e05920e51a7e9df702312"
+  },
+  "stairs": {
+   "triangles": 1600,
+   "low": [
+    -0.365,
+    0.0011,
+    -0.4279
+   ],
+   "high": [
+    0.365,
+    0.5716,
+    0.4281
+   ],
+   "materials": [
+    "stairs_paint"
+   ],
+   "bytes": 174856,
+   "sha256": "ac19f2db5349fe7de6a11852d52c21a657e4f58dc74ef78ebddde8f511c010ee"
+  },
+  "garden": {
+   "triangles": 2960,
+   "low": [
+    -0.4517,
+    -0.0088,
+    -0.3531
+   ],
+   "high": [
+    0.4525,
+    0.2299,
+    0.3526
+   ],
+   "materials": [
+    "garden_paint",
+    "garden_leaves"
+   ],
+   "bytes": 264224,
+   "sha256": "1cca44b41b40960675df9d5438d464a139954a1ab9629594cbb089ac6fc6235a"
+  },
+  "boat": {
+   "triangles": 3760,
+   "low": [
+    -0.815,
+    0.0508,
+    -0.7957
+   ],
+   "high": [
+    0.815,
+    0.4033,
+    0.7929
+   ],
+   "materials": [
+    "boat_paint"
+   ],
+   "bytes": 387540,
+   "sha256": "cd09809ccc79c0f5baf08a61f886f332aa72df9208b4c964c9c590d74791f1ae"
+  },
+  "deskLamp": {
+   "triangles": 1420,
+   "low": [
+    -0.093,
+    0.004,
+    -0.093
+   ],
+   "high": [
+    0.0929,
+    0.3252,
+    0.0929
+   ],
+   "materials": [
+    "deskLamp_paint",
+    "deskLamp_glow"
+   ],
+   "bytes": 102864,
+   "sha256": "b99e0ebe12fa2b25666b8de70f231a368697e3713777e05a9a91d5231d8f2f5b"
+  },
+  "wallLamp": {
+   "triangles": 1840,
+   "low": [
+    -0.0806,
+    0.0608,
+    -0.136
+   ],
+   "high": [
+    0.0805,
+    0.3882,
+    0.0805
+   ],
+   "materials": [
+    "wallLamp_paint",
+    "wallLamp_glow"
+   ],
+   "bytes": 114480,
+   "sha256": "9caed54d63a49e03bb2ca5f76c943844454602bf91fe64456ca8611b6be8f492"
+  },
+  "yardLamp": {
+   "triangles": 2820,
+   "low": [
+    -0.1297,
+    -0.0516,
+    -0.1341
+   ],
+   "high": [
+    0.3279,
+    1.0856,
+    0.1341
+   ],
+   "materials": [
+    "yardLamp_paint",
+    "yardLamp_glow"
+   ],
+   "bytes": 296916,
+   "sha256": "12e9f65ac4550510937b2e1b44b3cd70674beaa3668bd6f2da30c8c09666fc8a"
+  },
+  "crystalLamp": {
+   "triangles": 1820,
+   "low": [
+    -0.1148,
+    -0.0003,
+    -0.1148
+   ],
+   "high": [
+    0.1147,
+    0.3237,
+    0.1147
+   ],
+   "materials": [
+    "crystalLamp_paint",
+    "crystalLamp_glow"
+   ],
+   "bytes": 112160,
+   "sha256": "c2ef899005918865780fbb905640c52e594210d475508df527972b90f4e928b5"
+  },
+  "frostLamp": {
+   "triangles": 1820,
+   "low": [
+    -0.1148,
+    -0.0003,
+    -0.1148
+   ],
+   "high": [
+    0.1147,
+    0.3248,
+    0.1147
+   ],
+   "materials": [
+    "frostLamp_paint",
+    "frostLamp_glow"
+   ],
+   "bytes": 112036,
+   "sha256": "04378f2e20cbf5d83948940d24295af406fb3c40049ce2cde92b73b1c81a95b1"
+  },
+  "goldLamp": {
+   "triangles": 1420,
+   "low": [
+    -0.093,
+    0.004,
+    -0.093
+   ],
+   "high": [
+    0.0929,
+    0.3252,
+    0.0929
+   ],
+   "materials": [
+    "goldLamp_paint",
+    "goldLamp_glow"
+   ],
+   "bytes": 103476,
+   "sha256": "6e34f818923d10e27966f8a10cce0eff2563fe7c8ade5472b0273374eef0c6b9"
+  },
+  "beacon": {
+   "triangles": 3220,
+   "low": [
+    -0.2466,
+    -0.0358,
+    -0.2466
+   ],
+   "high": [
+    0.2481,
+    1.3038,
+    0.2481
+   ],
+   "materials": [
+    "beacon_paint",
+    "beacon_glow"
+   ],
+   "bytes": 299596,
+   "sha256": "0391020fee19ef9a6b6e916c9a158aaa1a059110ac09bb779bde0c6807a13278"
+  },
+  "nest": {
+   "triangles": 3300,
+   "low": [
+    -0.3958,
+    -0.0245,
+    -0.3956
+   ],
+   "high": [
+    0.3957,
+    0.2652,
+    0.3954
+   ],
+   "materials": [
+    "nest_paint"
+   ],
+   "bytes": 448044,
+   "sha256": "f1ac7461a1bcda4955ad0d64eaa3119aba6edf100e547667581151316e76e423"
+  },
+  "bag": {
+   "triangles": 3900,
+   "low": [
+    -0.1718,
+    0.0117,
+    -0.085
+   ],
+   "high": [
+    0.1718,
+    0.431,
+    0.12
+   ],
+   "materials": [
+    "bag_paint"
+   ],
+   "bytes": 243212,
+   "sha256": "8d1146749c32f8c34a94577e650b6ab2950e4a0ef3d83bb662bfe009bc582b30"
+  },
+  "hunterCharm": {
+   "triangles": 3100,
+   "low": [
+    -0.1329,
+    -0.001,
+    -0.0237
+   ],
+   "high": [
+    0.1334,
+    0.4068,
+    0.0476
+   ],
+   "materials": [
+    "hunterCharm_paint"
+   ],
+   "bytes": 176244,
+   "sha256": "5860bc3872f83e02ca0cc0155b4917f878731b5b198f44e9d9643d101df20f58"
+  }
+ }
+}
