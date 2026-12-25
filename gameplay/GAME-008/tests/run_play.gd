@@ -6,9 +6,13 @@ extends SceneTree
 
 const Yard := preload("res://yard.gd")
 const Robot := preload("res://demo/robot.gd")
+const Kit := preload("res://ui/kit.gd")
+
+const SHAPES := [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]     # windows the signs are looked at in
 
 const TESTS := [
 	"test_whole_way_by_controller",
+	"test_title_hides_nobody", "test_simm_stays_in_the_picture",
 	"test_first_pickaxe_by_mouse_alone",
 	"test_keyboard",
 	"test_mouse_on_the_ground",
@@ -21,7 +25,7 @@ const TESTS := [
 	"test_night",
 	"test_light_goes_on_while_building",
 	"test_free_hands",
-	"test_signs_leave_faces_free", "test_signs_in_three_sizes",
+	"test_signs_leave_faces_free", "test_signs_can_be_read", "test_signs_in_three_sizes",
 	"test_trees_open_for_simm",
 	"test_the_corner_turns_clear",
 	"test_nups_is_never_in_the_way",
@@ -174,6 +178,49 @@ func texts() -> Array:
 
 
 # ================================================================ tests
+func test_title_hides_nobody() -> bool:
+	# The first picture of the game is the clearing itself: no button and no word lies on Simm, Leina or Bronkings
+	for s in SHAPES + [Vector2i(3840, 1080)]:
+		root.size = s
+		for saved in [false, true]:
+			m._title(saved)
+			await draw()
+			var k: float = m.win.u()
+			var taken := []
+			for e in m.win.list:
+				if e.k == "box": taken.append(Rect2(m.win.offset() + e.r.position * k, e.r.size * k))
+				elif e.k == "logo": taken.append(Rect2(m.win.offset() + (e.at - Vector2(1.3, 0.6) * e.s) * k, Vector2(2.97, 1.2) * e.s * k))
+			check(taken.size() >= 5, "the title has a name and buttons (%d)" % taken.size())
+			for who in [["Simm", m.pos, 1.36], ["Leina", m.world.yard.things.leina.at, 1.70], ["Bronkings", m.world.yard.things.bronkings.at, 1.52]]:
+				var feet: Vector2 = m.world.screen(Vector3(who[1].x, 0, who[1].y))
+				var head: Vector2 = m.world.screen(Vector3(who[1].x, who[2], who[1].y))
+				var body := Rect2(Vector2(feet.x, head.y), Vector2(0, feet.y - head.y)).grow_individual((feet.y - head.y) * 0.22, 0, (feet.y - head.y) * 0.22, 0)
+				check(Rect2(Vector2.ZERO, Vector2(s)).encloses(body), "%s stands in the window %s" % [who[0], s])
+				check(not taken.any(func(q): return q.intersects(body)), "nothing lies on %s in %s" % [who[0], s])
+	root.size = Vector2i(1920, 1080)
+	fresh()
+	return true
+
+
+func test_simm_stays_in_the_picture() -> bool:
+	# Wherever he can walk, in every window: the feet and the whole head can be seen
+	fresh()
+	for s in SHAPES + [Vector2i(1440, 900), Vector2i(3840, 1080)]:
+		root.size = s
+		run(0.1)
+		var out := []
+		for i in Yard.EDGE.size():
+			for j in 5:
+				var p: Vector2 = Yard.EDGE[i].lerp(Yard.EDGE[(i + 1) % Yard.EDGE.size()], j / 5.0)
+				m.world.people.simm.position = Vector3(p.x, 0, p.y)
+				for q in [m.world.screen(Vector3(p.x, 0, p.y)), m.world.screen(m.world.people.simm.global_transform * Vector3(0, 1.44, 0))]:
+					if not Rect2(Vector2.ZERO, Vector2(s)).has_point(q): out.append([p, q])
+		check(out.is_empty(), "Simm stays in the picture in %s (%s)" % [s, out.slice(0, 2)])
+	root.size = Vector2i(1920, 1080)
+	fresh()
+	return true
+
+
 func test_whole_way_by_controller() -> bool:
 	same(m.mode, "title", "the game opens with the title")
 	var r = Robot.new(m)
@@ -540,7 +587,7 @@ func test_signs_leave_faces_free() -> bool:
 	var worst_simm := 0.0
 	var where_simm := ""
 	var n := 0
-	for s in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+	for s in SHAPES:
 		root.size = s
 		await draw()
 		for id in ["leina", "bronkings"]:
@@ -579,13 +626,84 @@ func test_signs_leave_faces_free() -> bool:
 	return true
 
 
+func test_signs_can_be_read() -> bool:
+	# What stands on the play screen itself: no letters under 26 px at 1080p, the letters on buttons included, few words,
+	# and enough contrast even where the sunlit ground shines through a panel. The words are counted like fixtures/ux_route.cjs does.
+	var rule := RegEx.create_from_string("[\\p{L}\\p{N}][\\p{L}\\p{N}%/.:-]*")
+	var least := {"size": 999.0, "text": ""}
+	var most := {}
+	var pad_et := {}                                  # the same device and language as the browser route
+	root.size = Vector2i(1920, 1080)
+	for l in ["et", "en"]:
+		for pads in [true, false]:
+			for what in ["start", "thing", "person", "two things", "talk", "build", "hungry", "news", "taken"]:
+				fresh()
+				m.c.lang = l
+				fresh_signs()
+				m.pad = pads
+				match what:
+					"start": m.walked = 0.0
+					"thing": beside("bench")
+					"person": beside("bronkings")
+					"two things": beside(built("fire", Vector2(0.25, -0.5)))
+					"talk":
+						m.pos = Vector2(2.35, -0.05)
+						m._talk("bronkings")
+					"build":
+						for id in ["wood", "stone"]: m.c.add(id, 5)
+						m._begin_build("fire", false)
+					"hungry": m.c.s.food = 30.0
+					"news": m._banner({"pic": "pickaxe", "title": m.c.say("c_pickaxe"), "sub": m.c.say("c_pickaxe2")})
+					"taken":
+						m._row("wood", "", true, false, 1)
+						m._row("stone", "", false, false, 1)
+				run(0.6)
+				m.pad = pads
+				await process_frame
+				Kit.heard = []
+				Kit.listen = true
+				m.hud.queue_redraw()
+				m.hud.corner.queue_redraw()
+				await process_frame
+				await process_frame
+				Kit.listen = false
+				var n := 0
+				var frames := 0
+				for e in Kit.heard:
+					n += rule.search_all(e[0]).size()
+					if e[0] == str(m.hud.v.level) and e[1] > 48.0: frames += 1      # the level is written once in every frame
+					if e[1] < least.size:
+						least.size = e[1]
+						least.text = "%s, %s, %s %s" % [e[0], what, "pad" if pads else "keys", l]
+				if not check_frames(n, frames, what): continue
+				n /= frames
+				most[what] = maxi(n, most.get(what, 0))
+				if pads and l == "et": pad_et[what] = n
+	check(least.size >= 26.0, "the smallest letters are %.1f px (%s)" % [least.size, least.text])
+	for what in most: check(most[what] <= 25, "%s: %d words" % [what, most[what]])
+	var ground := Color("f5cf90")
+	var low := 99.0
+	for e in [[Kit.INK, Kit.TEXT], [Kit.INK, Kit.GOOD], [Kit.INK_DEEP, Kit.TEXT], [Kit.INK_DEEP, Kit.TEXT_DIM], [Kit.INK_DEEP, Kit.NEED]]:
+		low = minf(low, Kit.contrast(ground.blend(e[0]), e[1]))
+	check(low >= 4.5, "the lowest contrast on a panel over sunlit ground is %.1f" % low)
+	print("  signs: smallest letters %.1f px at 1080p (%s), lowest contrast %.1f" % [least.size, least.text, low])
+	print("  words on the play screen, controller, Estonian: %s; the most in any language and device: %s" % [pad_et, most])
+	fresh()
+	return true
+
+
+func check_frames(n: int, frames: int, what: String) -> bool:
+	check(frames > 0 and n % maxi(frames, 1) == 0, "whole frames were written (%s: %d words in %d frames)" % [what, n, frames])
+	return frames > 0
+
+
 func test_signs_in_three_sizes() -> bool:
 	# The size in the settings makes the signs larger. At every size and in every window they stay inside and apart.
 	var bad := {}
 	var n := 0
 	for l in ["et", "en"]:
 		m.c.lang = l
-		for s in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768), Vector2i(2560, 1080)]:
+		for s in SHAPES:
 			root.size = s
 			for step in 3:
 				m.c.options.size = step

@@ -179,7 +179,7 @@ func _hotbar(k: float) -> void:
 		if not have: _outline_lock(q.get_center() + Vector2(34, 30) * k, k)
 		if v.numbers and not v.pad: Kit.write(self, str(i + 1), q.position + Vector2(18, 20) * k, 31 * k, Kit.CREAM if on else Kit.TEXT_DIM, 1, 700)
 	if v.pad and v.numbers:
-		var h := 46 * k
+		var h := 50 * k
 		Kit.glyph(self, "lb", Vector2(r.position.x - h * 1.45 - 12 * k, r.get_center().y), h, true)
 		Kit.glyph(self, "rb", Vector2(r.end.x + 12 * k, r.get_center().y), h, true)
 	if v.tool_show > 0.01 and v.tool_name != "":
@@ -194,7 +194,7 @@ func _hotbar(k: float) -> void:
 		var g := Rect2(b.position + Vector2(26, 113) * k, Vector2(84, 9) * k)
 		draw_style_box(Kit.box(Color("2f3d31"), Color(0, 0, 0, 0), 0, 4 * k), g)
 		if f > 0.01: draw_style_box(Kit.box(Kit.GOOD if f < 0.8 else Kit.NEED, Color(0, 0, 0, 0), 0, 4 * k), Rect2(g.position, Vector2(maxf(g.size.x * f, 9 * k), g.size.y)))
-		Kit.glyph(self, "view", Vector2(b.end.x - 30 * k, b.position.y + 4 * k), 42 * k, v.pad)
+		Kit.glyph(self, "view", Vector2(b.end.x - 33 * k, b.position.y + 4 * k), 48 * k, v.pad)
 		if v.bag.get("new", false):
 			var p := b.position + Vector2(14, 12) * k
 			draw_circle(p, 17 * k * (1.0 + 0.1 * sin(t * 5)), Kit.GOOD, true, -1, true)
@@ -295,7 +295,7 @@ func _prompt(k: float) -> void:
 	var p: Dictionary = v.prompt
 	var h := 54.0 * k
 	var also: Dictionary = p.get("also", {})
-	var aw := 0.0 if also.is_empty() else Kit.glyph_width(also.key, h * 0.84, v.pad) + 12 * k + Kit.width(also.text, 34 * k, 700) + 30 * k
+	var aw := 0.0 if also.is_empty() else Kit.glyph_width(also.key, h * 0.9, v.pad) + 12 * k + Kit.width(also.text, 34 * k, 700) + 30 * k
 	var gw := Kit.glyph_width(p.key, h, v.pad) if p.key != "" else 0.0
 	var ts := 38 * k
 	var tw := Kit.width(p.text, ts, 700)
@@ -323,7 +323,7 @@ func _prompt(k: float) -> void:
 	if aw > 0.0:
 		x += tw + hw + 30 * k
 		rects["also"] = Rect2(Vector2(x - 8 * k, r.position.y), Vector2(r.end.x - x + 8 * k, r.size.y))
-		x += Kit.glyph(self, also.key, Vector2(x, y), h * 0.84, v.pad) + 12 * k
+		x += Kit.glyph(self, also.key, Vector2(x, y), h * 0.9, v.pad) + 12 * k
 		Kit.write(self, also.text, Vector2(x, y), 34 * k, Kit.TEXT_DIM, 0, 700)
 
 

@@ -20,6 +20,10 @@ const SUN := Color("ffb62e")
 const PAD_COLOR := {"a": Color("6fb23c"), "b": Color("d8503f"), "x": Color("3f86d0"), "y": Color("e0ac2b")}
 const KEYS := {"a": "E", "b": "Esc", "x": "", "y": "B", "lb": "1", "rb": "6", "view": "I", "menu": "Esc", "rt": "", "lt": "R", "ls": "WASD"}
 
+const LETTER := 0.65          # height of the letters in a button picture, as a part of the picture: 48 units give 31, the smallest text allowed
+
+static var listen := false     # the tests switch this on and read in `heard` what was written, and how large
+static var heard := []
 static var _boxes := {}
 static var _fonts := {}
 static var _pics := {}
@@ -98,6 +102,7 @@ static func write(ci: CanvasItem, text: String, at: Vector2, size: float, color 
 	var n := int(roundf(size))
 	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, n).x
 	var p := Vector2(at.x - [0.0, w / 2, w][align], at.y + size * (0.34 if serif else 0.35))
+	if listen: heard.append([text, size])
 	if outline > 0.0: ci.draw_string_outline(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, n, int(outline), Color(0.04, 0.08, 0.06, 0.85 * color.a))
 	ci.draw_string(f, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, n, color)
 	return w
@@ -118,13 +123,18 @@ static func wrap(text: String, size: float, room: float, weight := 500) -> Packe
 
 
 # ---------------------------------------------------------------- pictures of buttons
+static func letters(kind: String, pad: bool) -> String:
+	# The letters inside a button picture; empty where the picture needs none.
+	if pad: return "" if kind in ["ls", "view", "menu"] else kind.to_upper()
+	return KEYS.get(kind, kind)
+
+
 static func glyph_width(kind: String, h: float, pad: bool) -> float:
 	if pad and (PAD_COLOR.has(kind) or kind in ["ls", "view", "menu"]): return h
 	if pad: return h * 1.45
 	if kind == "rt": return h * 0.72
 	if kind == "x": return h * 1.7
-	var t: String = KEYS.get(kind, kind)
-	return maxf(h, width(t, h * 0.56, 700) + h * 0.55)
+	return maxf(h, width(letters(kind, pad), h * LETTER, 700) + h * 0.5)
 
 
 static func glyph(ci: CanvasItem, kind: String, left: Vector2, h: float, pad: bool, press := 0.0) -> float:
@@ -137,7 +147,7 @@ static func glyph(ci: CanvasItem, kind: String, left: Vector2, h: float, pad: bo
 		ci.draw_circle(c + Vector2(0, h * 0.05), h * 0.5, Color(0, 0, 0, 0.45), true, -1, true)
 		ci.draw_circle(c + d, h * 0.5, col.darkened(0.25), true, -1, true)
 		ci.draw_circle(c + d - Vector2(0, h * 0.03), h * 0.44, col, true, -1, true)
-		write(ci, kind.to_upper(), c + d - Vector2(0, h * 0.02), h * 0.62, Color.WHITE, 1, 800)
+		write(ci, letters(kind, pad), c + d - Vector2(0, h * 0.02), h * LETTER, Color.WHITE, 1, 800)
 	elif pad and kind == "ls":
 		ci.draw_circle(c, h * 0.5, Color("2b3a33"), true, -1, true)
 		ci.draw_arc(c, h * 0.47, 0, TAU, 40, LINE_SOFT, h * 0.05, true)
@@ -153,7 +163,7 @@ static func glyph(ci: CanvasItem, kind: String, left: Vector2, h: float, pad: bo
 			ci.draw_style_box(box(Color("2b3a33"), CREAM, h * 0.055, h * 0.05), Rect2(c + Vector2(-0.07, -0.08) * h, Vector2(0.29, 0.29) * h))
 	elif pad:
 		ci.draw_style_box(box(Color("2b3a33"), LINE_SOFT, h * 0.05, h * 0.26), Rect2(left - Vector2(0, h * 0.36), Vector2(w, h * 0.72)))
-		write(ci, kind.to_upper(), c, h * 0.5, CREAM, 1, 800)
+		write(ci, letters(kind, pad), c, h * LETTER, CREAM, 1, 800)
 	elif kind == "rt":
 		var r := Rect2(left + Vector2(0, -h * 0.5), Vector2(w, h))
 		ci.draw_style_box(box(Color("f2ead2"), Color("56604f"), h * 0.04, h * 0.32), r)
@@ -166,7 +176,7 @@ static func glyph(ci: CanvasItem, kind: String, left: Vector2, h: float, pad: bo
 		if kind == "x":                      # the space bar, drawn so that it needs no word
 			var y := c.y + d.y
 			ci.draw_polyline(PackedVector2Array([Vector2(c.x - h * 0.5, y), Vector2(c.x - h * 0.5, y + h * 0.14), Vector2(c.x + h * 0.5, y + h * 0.14), Vector2(c.x + h * 0.5, y)]), Color("26352c"), h * 0.07, true)
-		else: write(ci, KEYS.get(kind, kind), c + d - Vector2(0, h * 0.03), h * 0.56, Color("26352c"), 1, 700)
+		else: write(ci, letters(kind, pad), c + d - Vector2(0, h * 0.03), h * LETTER, Color("26352c"), 1, 700)
 	return w
 
 

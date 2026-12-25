@@ -1,5 +1,5 @@
 #!/bin/bash
-# Contact sheet of models. usage: view.sh out.png WxH columns -- --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:height]],... [--size=] [--gap=] [--ground=soil|grass|none] [--anim=name@time] [--blend=name]
+# Contact sheet of models. usage: view.sh out.png WxH columns -- --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:height]],... [--size=] [--gap=] [--ground=soil|grass|none] [--anim=name@time] [--blend=name] [--clay=1]
 D=$(cd "$(dirname "$0")" && pwd)
 OUT=$(realpath -m "$1"); RES=$2; COLS=$3; shift 4
 T=$(mktemp -d)

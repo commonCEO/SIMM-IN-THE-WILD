@@ -631,14 +631,22 @@ func _pages(run: Callable) -> void:
 
 
 func test_pages_can_be_read() -> bool:
-	# 31 units are 26 px at 1920 x 1080, the smallest text the Xbox guideline 101 names for a console.
+	# 31 units are 26 px at 1920 x 1080, the smallest text the Xbox guideline 101 names for a console, letters on buttons included.
 	# 4.5 to 1 is the contrast it names for text (102). Both are checked for every word on every page.
-	var worst := {"size": 999.0, "contrast": 99.0, "words": 0, "page": ""}
+	# `all` counts like fixtures/ux_route.cjs does in browser 0.6: words, numbers and the letters on the buttons.
+	var worst := {"size": 999.0, "contrast": 99.0, "words": 0, "page": "", "all": 0, "all_page": ""}
+	var rule := RegEx.create_from_string("[\\p{L}\\p{N}][\\p{L}\\p{N}%/.:-]*")
 	var bad := {}
 	_pages(func(w, name):
 		var words := 0
+		var all := 0
 		for e in w.list:
-			if e.k == "text":
+			var t: String = Kit.letters(e.g, w.ui.pad) if e.k == "glyph" else str(e.get("t", ""))
+			all += rule.search_all(t).size()
+			if e.k == "glyph" and t != "":
+				worst.size = minf(worst.size, e.h * Kit.LETTER)
+				if e.h * Kit.LETTER < Pages.SMALL - 0.01: bad["the letters on %s are %.1f units" % [t, e.h * Kit.LETTER]] = name
+			elif e.k == "text":
 				worst.size = minf(worst.size, e.s)
 				if e.s < Pages.SMALL - 0.01: bad["'%s' is %.1f units" % [e.t, e.s]] = name
 				if Kit.width(e.t, e.s, e.w) > e.room + 1.0: bad["'%s' needs %.0f and has %.0f units" % [e.t, Kit.width(e.t, e.s, e.w), e.room]] = name
@@ -652,10 +660,13 @@ func test_pages_can_be_read() -> bool:
 				if e.s < Pages.SMALL: bad["count %s is %.1f units" % [e.t, e.s]] = name
 		if words > worst.words:
 			worst.words = words
-			worst.page = name)
+			worst.page = name
+		if all > worst.all:
+			worst.all = all
+			worst.all_page = name)
 	for b in bad: check(false, b + " (first on %s)" % bad[b])
 	check(bad.is_empty(), "all text is large and clear enough")
-	print("  smallest text %.1f units (%.1f px at 1080p), lowest contrast %.1f, most words on one page %d (%s)" % [worst.size, worst.size * 0.8504, worst.contrast, worst.words, worst.page])
+	print("  smallest text %.1f units (%.1f px at 1080p), lowest contrast %.1f, most words on one page %d (%s), counted like the browser route %d (%s)" % [worst.size, worst.size * 0.8504, worst.contrast, worst.words, worst.page, worst.all, worst.all_page])
 	check(worst.words <= 45, "no page has more than 45 words")
 	return true
 

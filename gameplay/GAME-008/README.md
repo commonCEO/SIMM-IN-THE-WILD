@@ -111,16 +111,17 @@ godot --headless --path . --script res://tests/run_play.gd
 ```
 
 - `run_tests.gd`: 40 tests, 7190 checks, 0 failed.
-- `run_play.gd`: 24 tests, 285 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_play.gd`: 27 tests, 422 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:
 
 | Measure | Result | Compared with |
 |---|---|---|
-| Smallest text | 31 units, 26.4 px at 1920 x 1080 | Xbox guideline 101: 26 px on a console |
+| Smallest text, letters on button pictures included | 31 units, 26.4 px at 1920 x 1080 | Xbox guideline 101: 26 px on a console |
 | Lowest contrast of text | 5.2 to 1 | Xbox guideline 102: 4.5 to 1 |
-| Most words on one page | 39 | 133 on the building page of browser 0.6 |
+| Words, numbers and button letters on the fullest page | 48 (chest, English, full bag) | 133 on the building page of browser 0.6 |
+| The same while playing | 9 in the first second, at most 23 in any of nine situations, both languages, both devices | 93 in the first second of browser 0.6 |
 | Smallest thing to press | 92 units, 78 px at 1920 x 1080 | 16 px (volume) in browser 0.6 |
 | First pickaxe, at the bench with everything in the bag | 4 presses | 10 presses on the measured route in browser 0.6, 5 on the shortest one |
 | Everything reachable with four directions | yes | |
@@ -129,6 +130,8 @@ Measured by the tests, for every page in both languages, with three different ba
 Pictures were rendered with Forward+ on a software Vulkan driver (llvmpipe). Colours and light can differ on a real graphics card.
 
 ## Pictures and films
+
+`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` has every page, `play_signs.jpg` fifteen moments in the clearing.
 
 ```bash
 demo/film.sh 1920x1080 --view=camp,night --out=/tmp/pictures
@@ -145,7 +148,7 @@ demo/film.sh 1280x720 --film=/tmp/film --from=0 --to=63 --fps=20
 1. No child has played it. The numbers above say that text is large enough and that few presses are needed. They do not say that an eight-year-old understands it.
 2. The sounds are made in code. Nobody has listened to them.
 3. One clearing. The map shows only this clearing, and all recipes that need other regions stay out of reach.
-4. The signs in the clearing were checked in windows of 1920 x 1080, 1280 x 720, 1024 x 768 and 2560 x 1080. Text grows and shrinks with the height of the window: 26.4 px at 1080 lines are 17.6 px at 720. The size in the settings makes the goal, the signs and the speech larger. The pages of the bag, the goals and the menus keep their size. Phones and touch are not covered.
+4. The signs in the clearing were checked in windows of 1920 x 1080, 1280 x 720, 1024 x 768 and 2560 x 1080, the title and Simm's way to every edge also in 3840 x 1080. Behind the trees at the far left and right a window that wide shows only grass. Text grows and shrinks with the height of the window: 26.4 px at 1080 lines are 17.6 px at 720. The size in the settings makes the goal, the signs and the speech larger. The pages of the bag, the goals and the menus keep their size. Phones and touch are not covered.
 5. Simm, Leina, Bronkings and Nups use versions that Codex has not reviewed (`simm.glb` is E001, `leina.glb` is L002, `bronkings.glb` is B001, `nups.glb` is N001). `coordination/claude_production.md` says which of them have a packet with rig evidence.
 6. The walk action has no lift of the foot. The scene bends the knee while the action plays (`demo/actor.gd`). A walk action with a lifted foot would be better.
 

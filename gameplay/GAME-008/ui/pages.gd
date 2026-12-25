@@ -121,8 +121,7 @@ func _frame() -> void:
 	_foot([["b", c.say("close")]])
 
 
-func _foot(list: Array) -> void:
-	var x := 1024.0
+func _foot(list: Array, x := 1024.0) -> void:
 	var w := -40.0
 	for f in list: w += Kit.glyph_width(f[0], 48, ui.pad) + 14 + Kit.width(f[1], BODY, 700) + 40
 	x -= w / 2
@@ -460,11 +459,12 @@ func _panel(w: float, h: float, title: String) -> Rect2:
 	return r
 
 
-func _choice(id: String, r: Rect2, mark: String, t: String, picture := "") -> void:
-	box(r, Color("2b3f2f"), Kit.LINE_DIM, 2, 30)
-	if picture != "": pic(picture, r.position + Vector2(84, r.size.y / 2), 92)
-	else: mark(mark, r.position + Vector2(84, r.size.y / 2), 70)
-	text(t, r.position + Vector2(160, r.size.y / 2), 46, Kit.TEXT, 0, r.size.x - 190, 700, Color("2b3f2f"))
+func _choice(id: String, r: Rect2, icon: String, t: String, go := false) -> void:
+	# go: the one thing most players want here, in the green that means "press A" on every other page
+	var fill := Color("3f7a24") if go else Color("2b3f2f")
+	box(r, fill, Kit.GOOD if go else Kit.LINE_DIM, 4 if go else 2, 30)
+	mark(icon, r.position + Vector2(84, r.size.y / 2), 76 if go else 70)
+	text(t, r.position + Vector2(160, r.size.y / 2), 56 if go else 46, Color.WHITE if go else Kit.TEXT, 0, r.size.x - 190, 700, fill)
 	area(id, r, 30)
 
 
@@ -472,7 +472,7 @@ func _pause() -> void:
 	var r := _panel(820, 800, c.say("pause"))
 	var i := 0
 	for e in [["go_on", "play"], ["help", "question"], ["settings", "gear"], ["new_game", "sprout"]]:
-		_choice(e[0], Rect2(r.position + Vector2(60, 140 + i * 156), Vector2(700, 136)), e[1], c.say(e[0]))
+		_choice(e[0], Rect2(r.position + Vector2(60, 140 + i * 156), Vector2(700, 136)), e[1], c.say(e[0]), i == 0)
 		i += 1
 	_foot([["a", c.say("choose")], ["b", c.say("go_on")]])
 
@@ -480,7 +480,7 @@ func _pause() -> void:
 func _new() -> void:
 	var r := _panel(980, 640, c.say("sure"))
 	text(c.say("sure2"), Vector2(1024, r.position.y + 150), 40, Kit.TEXT, 1, 860)
-	_choice("keep", Rect2(r.position + Vector2(90, 216), Vector2(800, 150)), "play", c.say("keep"))
+	_choice("keep", Rect2(r.position + Vector2(90, 216), Vector2(800, 150)), "play", c.say("keep"), true)
 	_choice("start_over", Rect2(r.position + Vector2(90, 396), Vector2(800, 150)), "sprout", c.say("start_over"))
 	_foot([["a", c.say("choose")], ["b", c.say("back")]])
 
@@ -512,19 +512,22 @@ func _settings() -> void:
 
 
 func _help() -> void:
-	var r := _panel(1300, 860, c.say("help"))
+	# One card for each button, so that nobody has to guess which picture belongs to which button
+	var r := _panel(1440, 900, c.say("help"))
 	var rows := [["ls", "h_move", "face_simm"], ["a", "h_act", "hand"], ["x", "h_tool", "axe"], ["y", "h_build", "fire"], ["view", "h_bag", "bag"], ["lb rb", "h_choose", "pickaxe"], ["lt", "h_eat", "roast"], ["b", "h_back", ""], ["menu", "h_pause", ""]]
 	for i in rows.size():
-		var at := r.position + Vector2(70 + (i % 2) * 600, 190 + (i / 2) * 134)
+		var q := Rect2(r.position + Vector2(50 + (i % 2) * 690, 136 + (i / 2) * 146), Vector2(650, 128))
+		box(q, CARD, Kit.LINE_DIM, 2, 26)
+		var at := q.position + Vector2(28, 64)
 		var w := 0.0
 		for g in (rows[i][0] as String).split(" "):
 			if g == "rb" and not ui.pad:
-				text("\u2026", at + Vector2(w + 12, -6), 44, Kit.TEXT, 1, 40, 700, Color("16231b"))
+				text("\u2026", at + Vector2(w + 12, -6), 44, Kit.TEXT, 1, 40, 700)
 				w += 34
 			w += glyph(g, at + Vector2(w, 0), 66) + 10
-		text(c.say(rows[i][1]), at + Vector2(maxf(w + 14, 130), 0), 40, Kit.TEXT, 0, 330, 700, Color("16231b"))
-		if rows[i][2] != "": pic(rows[i][2], at + Vector2(520, 0), 84)
-	var b := Rect2(r.position + Vector2(690, 684), Vector2(540, 104))
+		text(c.say(rows[i][1]), at + Vector2(maxf(w + 14, 130), 0), 40, Kit.TEXT, 0, 330, 700)
+		if rows[i][2] != "": pic(rows[i][2], q.position + Vector2(584, 64), 92)
+	var b := Rect2(r.position + Vector2(740, 720), Vector2(650, 128))
 	box(b, Color("2b3f2f"), Kit.LINE_DIM, 2, 30)
 	text(c.say("back"), b.get_center(), 46, Kit.TEXT, 1, 460, 700, Color("2b3f2f"))
 	area("back", b, 30)
@@ -550,23 +553,24 @@ func _plant() -> void:
 
 # ---------------------------------------------------------------- title and cards
 func _title() -> void:
-	o.append({"k": "logo", "at": Vector2(1024, 280)})
-	box(Rect2(764, 404, 520, 78), Color("16231bd0"), Color(0, 0, 0, 0), 0, 39)
-	text(c.say("subtitle"), Vector2(1024, 443), 46, Color("fff4cf"), 1, 480, 700, Color("26352a"))
-	var y := 560.0
+	# Everything stands in one column at the left, so that Simm, Leina and Bronkings can be seen
+	o.append({"k": "veil", "to": 720.0})
+	o.append({"k": "logo", "at": Vector2(262, 236), "s": 188.0})
+	box(Rect2(30, 352, 480, 76), Color("16231bd0"), Color(0, 0, 0, 0), 0, 38)
+	text(c.say("subtitle"), Vector2(270, 390), 44, Color("fff4cf"), 1, 450, 700, Color("26352a"))
+	var y := 500.0
 	var list := [["go_on", "play"], ["new_game", "sprout"]] if ui.get("saved", false) else [["play", "play"]]
 	for e in list:
-		var r := Rect2(704, y, 640, 150)
-		_choice(e[0], r, e[1], c.say(e[0]))
+		_choice(e[0], Rect2(30, y, 480, 150), e[1], c.say(e[0]), e == list[0])
 		y += 172
 	for i in 2:
 		var id: String = ["et", "en"][i]
-		var r := Rect2(704 + i * 328, y + 20, 312, 112)
+		var r := Rect2(30 + i * 246, y + 20, 234, 112)
 		var fill := Color("4c4826") if c.lang == id else Color("2b3f2f")
 		box(r, fill, Kit.CREAM if c.lang == id else Kit.LINE_DIM, 5 if c.lang == id else 2, 28)
-		text(["Eesti", "English"][i], r.get_center(), 42, Kit.TEXT, 1, 280, 700, fill)
+		text(["Eesti", "English"][i], r.get_center(), 42, Kit.TEXT, 1, 210, 700, fill)
 		area("lang:" + id, r, 28)
-	_foot([["a", c.say("choose")]])
+	_foot([["a", c.say("choose")]], 270)
 
 
 func _card() -> void:

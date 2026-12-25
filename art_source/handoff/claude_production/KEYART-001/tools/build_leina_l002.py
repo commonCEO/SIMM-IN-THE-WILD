@@ -1,7 +1,7 @@
-"""Leina L002 from L001. The rig, inverse binds, idle, talk and sockets are kept byte for byte.
+"""Leina L002 from L001. The rest pose, inverse binds, idle, talk and sockets are those of the original rig, byte for byte.
 Changes to the mesh: the fused plant and watering can are cut off (both are separate props now), the holes are closed, the hip pocket follows
 the hip and no longer the hand, the gloves get the painting's golden leather, and two eyes with a blink are added.
-Run: python3 build_leina_l002.py <leina_l001_game.glb> <out.glb>"""
+Run: python3 build_leina_l002.py <leina_l001_game.glb> <out.glb> <leina_original_rig.glb>"""
 import sys
 from clay import *
 from PIL import Image
@@ -204,6 +204,7 @@ bind = [(ix['jaw'], 0.94), (ix['head'], 0.06)]
 S = dict(a=0.0232, b=0.0290, h=0.0165, sink=0.0095)
 specs = [dict(c=(-0.0475, 1.2075, 0.1580), n=(-0.24, 0.02, 0.97), shift=0.020, **S), dict(c=(0.0580, 1.2075, 0.1580), n=(0.21, 0.02, 0.97), shift=0.020, **S)]
 extra = eyes.add(g, specs, bind, node['skin'], parent, 'leina', eyes.picture(iris='4a2d14', glow='a06a2c', wide=0.90, pupil=0.54, skin=tuple(np.array((0.735, 0.49, 0.42)) * GAIN), lash='4a2413'))
+exact_rig(g, *read_glb(sys.argv[3]))                   # L001 went through Blender, which changed the sixth decimal
 repack(g)
 g.save(sys.argv[2])
 print('leina L002:', len(FT) + extra, 'triangles,', round(len(open(sys.argv[2], 'rb').read()) / 1e6, 1), 'MB')

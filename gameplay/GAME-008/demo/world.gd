@@ -131,9 +131,10 @@ func _see(dt: float) -> void:
 
 
 func _frame() -> void:
-	# The picture always fills the window and never shows more than the painting does
+	# The picture always fills the window. A 16:9 window shows the painting's full width. A wider one shows more at the
+	# sides (behind the trees there is only grass), so that nobody's head is ever cut off at the top.
 	var s := get_viewport().get_visible_rect().size
-	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(L.camera.fov) / 2.0) * minf(1.0, ASPECT / (s.x / maxf(s.y, 1.0)))))
+	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(L.camera.fov) / 2.0) * minf(1.0, ASPECT / minf(s.x / maxf(s.y, 1.0), 16.0 / 9.0))))
 
 
 func _place(it: Dictionary) -> void:

@@ -1,5 +1,5 @@
 extends Node3D
-# Asset viewer. User args: --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|none]
+# Asset viewer. User args: --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|none] [--clay=1]
 var opt := {"views": "0:12", "out": "/tmp/v", "size": "1.9", "gap": "1.2", "ground": "soil", "anim": "", "fov": "20", "blend": ""}
 var cam: Camera3D
 var views: PackedStringArray
@@ -33,6 +33,11 @@ func _ready() -> void:
 		var n := _load(paths[k])
 		n.position.x += (k - (paths.size() - 1) / 2.0) * float(opt.gap)
 		add_child(n)
+		if opt.has("clay"):
+			var plain := StandardMaterial3D.new()
+			plain.albedo_color = Color("c4bcae")
+			plain.roughness = 1.0
+			for mi in n.find_children("*", "MeshInstance3D", true, false): mi.material_override = plain
 		if opt.anim != "":
 			var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 			if ap:

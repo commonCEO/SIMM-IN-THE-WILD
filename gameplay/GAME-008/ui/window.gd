@@ -390,9 +390,15 @@ func _draw() -> void:
 					var q: Vector2 = off + e.at * k
 					draw_colored_polygon(PackedVector2Array([q, q + Vector2.RIGHT.rotated(a - 0.11) * e.s * k, q + Vector2.RIGHT.rotated(a + 0.11) * e.s * k]), Color(1.0, 0.86, 0.45, 0.16))
 			"logo":
-				Kit.write(self, "SIMM", off + (e.at + Vector2(0, 8)) * k, 250 * k, Color(0.05, 0.10, 0.06, 0.55), 1, 800, false, 26 * k)
-				Kit.write(self, "SIMM", off + e.at * k, 250 * k, Color("ffe9b0"), 1, 800, false, 14 * k)
-				Kit.draw_pic(self, "leaf", off + (e.at + Vector2(352, -84)) * k, 130 * k)
+				var h: float = e.s * k
+				Kit.write(self, "SIMM", off + e.at * k + Vector2(0, h * 0.032), h, Color(0.05, 0.10, 0.06, 0.55), 1, 800, false, h * 0.104)
+				Kit.write(self, "SIMM", off + e.at * k, h, Color("ffe9b0"), 1, 800, false, h * 0.056)
+				Kit.draw_pic(self, "leaf", off + e.at * k + Vector2(1.408, -0.336) * h, h * 0.52)
+			"veil":
+				# the left side of the picture gets darker, so that the buttons stand out from the leaves
+				var x: float = off.x + e.to * k
+				var a := Color(0.03, 0.08, 0.05, 0.62)
+				draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(x, 0), Vector2(x, size.y), Vector2(0, size.y)]), PackedColorArray([a, Color(a, 0.0), Color(a, 0.0), a]))
 			"map": _map(Rect2(off + e.r.position * k, e.r.size * k), k)
 	for a in areas():
 		if a.id != ui.focus or asleep > WAKE / 2: continue

@@ -128,3 +128,34 @@ def repack(g):
             views.append(v)
         holder['bufferView'] = vmap[i]
     j['bufferViews'], g.b = views, buf
+
+
+def exact_rig(g, j0, b0):
+    """Put the rest pose, inverse binds, actions and sockets of the original rig (j0, b0) into g, byte for byte. Names and joint order must agree."""
+    j = g.j
+    at = {n.get('name'): i for i, n in enumerate(j['nodes'])}
+    s0, s1 = j0['skins'][0], j['skins'][0]
+    assert [j0['nodes'][i]['name'] for i in s0['joints']] == [j['nodes'][i]['name'] for i in s1['joints']], 'joint order differs'
+    made = {}
+
+    def take(i):
+        if i not in made:
+            a, x = dict(j0['accessors'][i]), accessor(j0, b0, i)
+            a['bufferView'] = g.view(x.tobytes())
+            a.pop('byteOffset', None)
+            j['accessors'].append(a)
+            made[i] = len(j['accessors']) - 1
+        return made[i]
+    frame = {'translation', 'rotation', 'scale', 'matrix'}
+    for n in j0['nodes']:
+        if 'mesh' in n:
+            continue
+        m = j['nodes'][at[n['name']]]
+        for k in frame:
+            m.pop(k, None)
+        m.update({k: list(n[k]) for k in frame if k in n})
+    s1['inverseBindMatrices'] = take(s0['inverseBindMatrices'])
+    j['animations'] = [dict(name=a['name'],
+                            samplers=[dict(s, input=take(s['input']), output=take(s['output'])) for s in a['samplers']],
+                            channels=[dict(c, target=dict(c['target'], node=at[j0['nodes'][c['target']['node']]['name']])) for c in a['channels']])
+                       for a in j0['animations']]
