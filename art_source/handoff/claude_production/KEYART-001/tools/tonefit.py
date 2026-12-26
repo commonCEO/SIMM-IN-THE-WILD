@@ -1,0 +1,84 @@
+"""How light the turf has to be so that the picture gets the brightness of the painting, on a coarse table of 40 by 26 fields.
+usage: tonefit.py scene.png mask.png painting.png tone.json [--show]
+scene.png and mask.png come from shot.sh (--plain --set=hud:0 and --set=hud:0,mask:1). Only places count where the mask shows ground and the ground
+mask shows turf. The table holds brightness only, no colour and no picture. Run layout.py afterwards, render again, repeat two or three times."""
+import json
+import math
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+scene, mask, painting, table = sys.argv[1:5]
+W, H = 2048, 1270
+SOFT = 9                                                                 # pixels over which both pictures are smoothed
+HUD = [(600, 1070, 1475, 1245), (0, 0, 520, 145), (1875, 15, 2048, 160)]     # tool bar, hearts and sun of the painting: no ground there
+
+
+def load(path, blur=0):
+    im = Image.open(path).convert('RGB').resize((W, H), Image.BOX)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(blur)) if blur else im, float) / 255
+
+
+def light(c):
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return c @ [0.2126, 0.7152, 0.0722]
+
+
+m = load(mask)
+free = ~((m[..., 0] > 0.5) & (m[..., 1] < 0.25) & (m[..., 2] > 0.5))
+free = np.asarray(Image.fromarray((free * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 127
+L = json.load(open('../layout.json'))
+c = L['camera']
+f = H / 2 / math.tan(math.radians(c['fov']) / 2)
+t = math.radians(c['pitch'])
+x, y = np.meshgrid(np.arange(W) + 0.5 - W / 2, H / 2 - np.arange(H) - 0.5)
+down = f * math.sin(t) - y * math.cos(t)                                  # the ray through a pixel, for a camera that looks down by the pitch
+ahead = f * math.cos(t) + y * math.sin(t)
+far = c['pos'][1] / np.maximum(down, 1e-6)
+gx, gz = c['pos'][0] + x * far, c['pos'][2] - ahead * far
+g = np.asarray(Image.open('../assets/ground_mask.png')).astype(float) / 255
+n, (cx, cz), span = g.shape[0], L['mask']['center'], L['mask']['span']
+u, v = ((gx - cx) / span + 0.5) * n, ((gz - cz) / span + 0.5) * n
+ok = free & (u >= 0) & (v >= 0) & (u < n) & (v < n) & (down > 0)
+g = g[np.clip(v, 0, n - 1).astype(int), np.clip(u, 0, n - 1).astype(int)]
+ok &= (g[..., 0] < 0.05) & (g[..., 3] > 0.93)
+for x0, y0, x1, y1 in HUD:
+    ok[y0:y1, x0:x1] = False
+want = np.log(light(load(painting, SOFT)) + 0.004) - np.log(light(load(scene, SOFT)) + 0.004)
+T = np.array(json.load(open(table))) / 100
+R, C = T.shape
+yy, xx = np.nonzero(ok)
+keep = np.random.default_rng(1).permutation(len(yy))[:60000]
+yy, xx = yy[keep], xx[keep]
+w = np.clip(want[yy, xx], -1.2, 1.2)
+a, b = np.clip((yy + 0.5) / H * R - 0.5, 0, R - 1.001), np.clip((xx + 0.5) / W * C - 0.5, 0, C - 1.001)
+i, j = a.astype(int), b.astype(int)
+p, q = a - i, b - j
+idx = np.stack([i * C + j, i * C + j + 1, (i + 1) * C + j, (i + 1) * C + j + 1], 1)
+wt = np.stack([(1 - p) * (1 - q), (1 - p) * q, p * (1 - q), p * q], 1)
+N = R * C
+near = np.zeros((N, N))                                                  # neighbouring fields should change alike
+for r in range(R):
+    for s in range(C):
+        for dr, ds in ((0, 1), (1, 0)):
+            if r + dr < R and s + ds < C:
+                k, l = r * C + s, (r + dr) * C + s + ds
+                near[k, k] += 1
+                near[l, l] += 1
+                near[k, l] -= 1
+                near[l, k] -= 1
+k = np.ones(len(w))
+unit = len(w) / N
+for _ in range(6):                                                       # flowers, stones and fallen leaves are outliers and count little
+    A = np.zeros((N, N))
+    y0 = np.zeros(N)
+    for e in range(4):
+        np.add.at(y0, idx[:, e], k * wt[:, e] * w)
+        for d in range(4):
+            np.add.at(A, (idx[:, e], idx[:, d]), k * wt[:, e] * wt[:, d])
+    z = np.linalg.solve(A + unit * (0.25 * near + 0.02 * np.eye(N)), y0)
+    k = 1 / np.maximum(1, np.abs((z[idx] * wt).sum(1) - w) / 0.15)
+new = np.clip(T + 1.10 * np.clip(0.55 * z.reshape(R, C), -0.30, 0.30), 0.05, 1.45)
+print(f'{len(yy)} places, brightness painted over mine: mean of the logarithm {w.mean():+.3f}, spread {np.sqrt((w ** 2).mean()):.3f}, largest change of the table {np.abs(new - T).max():.2f}')
+if '--show' not in sys.argv:
+    json.dump(np.round(new * 100, 1).tolist(), open(table, 'w'), separators=(',', ':'))

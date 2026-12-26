@@ -127,11 +127,11 @@ put('boulder', 1316, 693, scale=1.13, yaw=0)
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=0)
 put('oak', 1490, 352, top=-85, yaw=178)
-put('oak_low', 768, 238, scale=0.86, yaw=70)
+put('oak_low', 768, 238, scale=0.86, yaw=70, dim=False, bark=[0.53, 0.51, 0.51])      # the painting has a bright strip of grass where its shade would fall
 put('oak', 100, 1205, top=630, yaw=250, tone=[0.60, 0.76, 0.66])
 put('oak_low', 425, 150, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)
-put('pine', 975, 240, top=-160, yaw=40)
+put('pine', 975, 240, top=-160, yaw=40, dim=False)
 put('pine', 2008, 950, top=278, yaw=70)
 put('pine', 1776, 352, top=-160, yaw=120, tone=[0.42, 0.50, 0.62])
 put('pine', 415, 1310, top=1000, yaw=90, dim=False, tone=[0.50, 0.68, 0.80])
@@ -204,11 +204,11 @@ while made < 120:
 
 # crowns outside the picture that only throw shade: picture position of the middle of the shadow, size
 shade = []
-for px, py, s, h in [(120, 420, 1.0, 0), (700, 250, 0.8, 0), (2010, 830, 1.0, 0), (190, 900, 0.9, 0), (360, 720, 0.6, 0), (1900, 420, 0.8, 0), (1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: height of the middle, for shading a tree and not the ground
+for px, py, s, h in [(120, 420, 1.0, 0), (700, 250, 0.8, 0), (880, 205, 0.75, 0), (990, 215, 0.55, 0), (2010, 830, 1.0, 0), (190, 900, 0.9, 0), (360, 720, 0.6, 0), (1900, 420, 0.8, 0), (1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: height of the middle, for shading a tree and not the ground
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
-poly = [(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925),
+poly = [(712, 520), (728, 492), (762, 462), (786, 428), (822, 396), (880, 381), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925),
         (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)]
 g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
@@ -228,26 +228,13 @@ e = m + 0.42 * noise(56, 1) + 0.30 * noise(150, 2) + 0.16 * noise(380, 3)
 soil = np.clip((e - 0.5) / 0.17 + 0.5, 0, 1)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
 macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
-# how light the turf is painted, read off the painting on a coarse grid (20 across, 13 down): dark under the trees, bright in the open
-TONE = """
-45 45 45 45 45 44 41 37 35 36 40 43 44 43 42 41 41 41 41 42
-45 45 46 46 51 48 43 38 33 34 36 39 41 45 43 39 40 41 41 42
-45 46 47 54 57 58 52 46 41 45 47 50 61 69 59 50 47 46 47 48
-50 51 53 65 74 79 70 71 80 81 83 87 86 87 73 70 59 53 59 60
-49 49 55 72 84 85 81 82 87 87 88 93 95 93 88 92 82 64 67 65
-49 46 55 72 91 88 88 89 94 92 93 96 98 99 100 102 92 72 69 66
-49 45 57 74 91 93 100 104 106 103 103 102 99 96 99 103 111 98 80 61
-60 62 70 96 103 111 116 111 112 109 106 102 98 93 93 106 121 117 90 61
-56 61 81 84 86 102 113 117 113 110 107 102 97 92 89 102 112 99 78 60
-51 59 74 90 110 122 123 117 110 107 105 100 93 82 68 70 71 67 57 48
-48 62 77 85 88 100 119 127 119 116 114 109 97 65 48 53 60 58 50 45
-49 60 69 66 63 74 97 107 102 100 99 92 80 62 48 51 52 50 46 42
-45 52 56 52 47 54 70 81 81 79 79 73 67 56 50 50 50 45 42 42"""
-tg = np.array([[float(x) for x in r.split()] for r in TONE.strip().splitlines()]) / 100
+# how light the turf is, on a coarse table over the picture: read off the painting, then corrected by tonefit.py where the ground is visible
+tg = np.array(json.load(open('tone.json'))) / 100
+ROWS, COLS = tg.shape
 xs = (np.arange(N) + 0.5) / N - 0.5
 wx, wz = np.meshgrid(xs * SPAN + c0[0], xs * SPAN + c0[1])
 pic = np.array([[cam.project([x, 0.0, z]) for x in wx[0, ::64]] for z in wz[::64, 0]])                   # picture position of a coarse net on the ground
-gx, gy = np.clip(pic[..., 0] / 2048 * 20 - 0.5, 0, 18.999), np.clip(pic[..., 1] / 1270 * 13 - 0.5, 0, 11.999)
+gx, gy = np.clip(pic[..., 0] / 2048 * COLS - 0.5, 0, COLS - 1.001), np.clip(pic[..., 1] / 1270 * ROWS - 0.5, 0, ROWS - 1.001)
 ix, iy = gx.astype(int), gy.astype(int)
 fx, fy = gx - ix, gy - iy
 tone = (tg[iy, ix] * (1 - fx) + tg[iy, ix + 1] * fx) * (1 - fy) + (tg[iy + 1, ix] * (1 - fx) + tg[iy + 1, ix + 1] * fx) * fy

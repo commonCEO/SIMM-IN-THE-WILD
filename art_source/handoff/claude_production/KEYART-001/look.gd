@@ -62,9 +62,9 @@ static func environment(p := {}) -> Environment:
 
 static func sun(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-p.get("elev", 40.0), p.get("yaw", -101.0), 0)
+	s.rotation_degrees = Vector3(-p.get("elev", 47.0), p.get("yaw", -122.0), 0)
 	s.light_color = Color(p.get("sun", "ffdfae"))
-	s.light_energy = p.get("sun_energy", 2.9)
+	s.light_energy = p.get("sun_energy", 2.7)
 	s.light_specular = p.get("spec", 0.12)     # a full sheen greys every dark green
 	s.light_angular_distance = p.get("soft", 0.0)
 	s.shadow_enabled = true

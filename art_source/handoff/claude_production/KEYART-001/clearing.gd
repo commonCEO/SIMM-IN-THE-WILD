@@ -79,7 +79,7 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.61)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
 	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.61), P.get("tb", 0.60)))
 	mi.material_override = mat
 	add_child(mi)
@@ -96,14 +96,22 @@ func _place(it: Dictionary) -> void:
 	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
 	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
+	if P.has("mask"):                                      # a picture that shows where the ground is visible: everything that stands is plain magenta
+		var flat := StandardMaterial3D.new()
+		flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		flat.albedo_color = Color.MAGENTA
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
 	if it.has("blot"): _blot(n, it)
 	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	if it.has("tone"):                                     # a tree further back in the wood, darker as a whole
+	if it.has("tone") or it.has("bark"):                   # tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown
+		var one := [1.0, 1.0, 1.0]
 		for m in n.find_children("*", "MeshInstance3D", true, false):
 			for i in m.mesh.get_surface_count():
 				var mt: BaseMaterial3D = m.mesh.surface_get_material(i).duplicate()
-				mt.albedo_color = mt.albedo_color * Color(it.tone[0], it.tone[1], it.tone[2])
+				var t: Array = it.get("tone", one)
+				var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
+				mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
 				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
 		if P.get("people", 1.0) > 0.0: Look.people(n, P)

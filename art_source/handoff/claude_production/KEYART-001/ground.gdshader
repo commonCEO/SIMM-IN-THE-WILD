@@ -11,7 +11,7 @@ uniform vec3 soil_tint = vec3(1.0);
 uniform vec3 turf_tint = vec3(1.0);
 uniform vec2 tile = vec2(0.425, 0.69);
 uniform vec2 tile_at = vec2(0.115, -0.055);
-uniform float tile_line = 0.36;
+uniform float tile_line = 0.50;
 uniform float tile_tone = 0.07;
 varying vec3 wp;
 float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -21,7 +21,7 @@ void fragment() {
 	float m = mk.r;
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
 	vec3 t = texture(turf, wp.xz * 0.5).rgb * turf_tint;
-	t *= mix(0.34, 1.42, mk.b);
+	t *= mix(0.34, 1.42, mk.b) * mix(vec3(0.90, 1.02, 1.14), vec3(1.0), smoothstep(0.0, 0.55, mk.b));      // grass in the shade is cooler
 	vec2 q = (wp.xz - tile_at) / tile;
 	vec2 id = floor(q);
 	vec2 f = abs(fract(q) - 0.5);
