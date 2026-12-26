@@ -156,19 +156,23 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 	add_child(n)
 
 func _blot(n: Node3D, it: Dictionary) -> void:
-	# contact shade of a loose thing: it lies on the ground and goes away with the thing
+	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
+	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]))
+
+func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3) -> void:
 	var m := MeshInstance3D.new()
 	var q := PlaneMesh.new()
-	q.size = Vector2(it.blot[0], it.blot[1]) * 2.0
+	q.size = Vector2(w, d) * 2.0
 	m.mesh = q
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://blot.gdshader")
-	mat.set_shader_parameter("dark", it.blot[2])
+	mat.set_shader_parameter("dark", dark)
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(m)
 	m.top_level = true                                     # flat on the ground although the thing itself leans back; its place counts in the world only once it is in the tree
-	m.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(it.yaw)), Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+	m.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(yaw)), at)
 
 func _mask(x: float, z: float) -> Color:
 	var c := Vector2(L.mask.center[0], L.mask.center[1])

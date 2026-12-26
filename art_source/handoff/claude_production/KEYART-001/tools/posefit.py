@@ -17,14 +17,14 @@ HR, HC = np.stack([HD, HA, np.cross(HA, HD)], 1), np.array([0.3127, 0.7365, 0.02
 # Leina's feet and head are not free here: after the fit they were turned about their joints (degrees in the rest pose: foot_l 10.5, 21.0, -1.2; foot_r 2.1, 0.3, -6.5;
 # head 0, 2.6, 0) until the outline of the boots and of the face met the painting. poses.json holds these turns; a new fit keeps them.
 MARKS = dict(
-    leina=dict(keep=[], free='hips spine chest thigh_l shin_l thigh_r shin_r upper_arm_l forearm_l hand_l upper_arm_r forearm_r hand_r'.split(), marks=[
+    leina=dict(keep=['hand_r'], free='hips spine chest thigh_l shin_l thigh_r shin_r upper_arm_l forearm_l hand_l upper_arm_r forearm_r hand_r'.split(), marks=[
         ('head', (-0.0565, 1.2600, 0.1450), (733.6, 203.4), 3), ('head', (0.0565, 1.2600, 0.1450), (756, 200.7), 3), ('head', (0, 1.4350, 0.0000), (735, 160), 1),
         ('chest', (-0.1820, 1.0185, 0), (702.5, 250.5), 1.5), ('chest', (0.1820, 1.0185, 0), (767, 247.5), 1.5), ('chest', (0, 0.9400, 0.1050), (742.5, 262.5), 1),
         ('spine', (0, 0.7750, 0.1050), (745, 300), 1), ('hips', (0, 0.7180, 0.1120), (745.5, 308.5), 1.5), ('hips', (0, 0.5450, 0.0300), (742, 345), 1),
         ('thigh_l', (-0.1065, 0.3704, 0.0100), (718, 372), 1), ('thigh_r', (0.1065, 0.3704, 0.0100), (759, 368), 1), ('shin_l', (-0.1095, 0.2160, 0), (714.5, 405), 1), ('shin_r', (0.1095, 0.2160, 0), (760.5, 401), 1),
         ('upper_arm_l', (-0.2248, 0.8388, 0), (695, 282), 2), ('upper_arm_r', (0.2248, 0.8388, 0), (770.5, 284), 2),
         ('forearm_l', (-0.2248, 0.7081, 0.0150), (686, 305.5), 2), ('hand_l', (-0.2248, 0.6060, 0.0230), (679.7, 326.5), 2),
-        ('forearm_r', (0.2248, 0.7081, 0.0150), (790.5, 288.5), 2), ('hand_r', (0.2248, 0.6060, 0.0230), (806, 282), 2)]),
+        ('forearm_r', (0.2248, 0.7081, 0.0150), (790.5, 286), 2), ('hand_r', (0.2248, 0.6060, 0.0230), (806, 283.5), 2)]),
     bronkings=dict(keep=[], free='hips spine chest head thigh_l shin_l foot_l thigh_r shin_r foot_r upper_arm_l forearm_l hand_l upper_arm_r forearm_r hand_r'.split(), marks=[
         ('head', (-0.0685, 1.5636, 0.1515), (1422.3, 436), 3), ('head', (0.0685, 1.5636, 0.1515), (1443.6, 434.8), 3), ('head', (0, 1.5127, 0.1830), (1433.5, 444.5), 2),
         ('head', (-0.0738, 1.6325, 0.1470), (1421.3, 424.7), 2), ('head', (0.0738, 1.6325, 0.1470), (1445.8, 424.5), 2), ('head', (0.0086, 1.4194, 0.1557), (1435.5, 460.5), 2), ('head', (-0.0813, 1.4746, 0.1368), (1420.5, 452), 2), ('head', (0.0984, 1.4746, 0.1330), (1447.3, 450.5), 1.5),

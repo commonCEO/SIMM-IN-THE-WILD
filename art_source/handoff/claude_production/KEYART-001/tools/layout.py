@@ -38,6 +38,16 @@ def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw
     items.append(dict(asset=asset, part=part, pos=[round(float(v), 4) for v in g], yaw=yaw, scale=round(float(scale), 4), lean=L, **kw))
 
 
+def soles(*patches):
+    """Dark patches under the feet, given on the painting: middle, half width, half height in its pixels, turn in degrees, strength."""
+    out = []
+    for px, py, w, h, turn, dark in patches:
+        g = cam.ground(px, py)
+        m = float(np.linalg.norm(cam.ground(px + 1, py) - g))
+        out.append([round(float(v), 4) for v in (g[0], g[2], w * m, h * m / math.sin(math.radians(38)))] + [turn, dark])
+    return out
+
+
 def unit(v):
     v = np.asarray(v, float)
     return v / np.linalg.norm(v)
@@ -106,7 +116,7 @@ def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, b
 # characters: extra turns per bone on top of the untouched idle, in degrees about the character's own axes
 put('simm', 893, 786, top=537, yaw=42, anim='idle', turn=[['head', -2, -24, 0], ['upper_arm_l', 6, 0, -7], ['upper_arm_r', 4, 0, 7], ['forearm_l', -10, 0, 0], ['forearm_r', -10, 0, 0]])
 FIST = [0.0, -0.1021, 0.0080]                  # middle of Leina's closed hand under the wrist, from build_leina.py
-put('leina', 737, 444, top=148, yaw=14, anim='idle', hold=[['hand_l', 'watering_can', FIST, [-12, 172, 3.5], 1.10], ['hand_r', 'daisies', FIST, [4, 0, -5], 1.25]],
+put('leina', 737, 444, top=148, yaw=14, anim='idle', hold=[['hand_l', 'watering_can', FIST, [-12, 172, 3.5], 1.10], ['hand_r', 'daisies', [FIST[0], FIST[1], FIST[2] + 0.0150], [4, 0, -5], 1.25]], soles=soles((711, 449, 25, 8, 0, 0.80), (774, 441, 32, 9, -14, 0.80)),
     turn=[['spine', 0, 0, -2], ['chest', 0, 0, -2], ['head', 2.5, 3, 4.5], ['pony_base'] + quat(turnz(-7) @ turny(42)), ['pony_tip', 0, 0, -9], ['thigh_l', 0, -8, -2], ['foot_l', 0, -10, 2], ['thigh_r', 0, 6, 2], ['foot_r', 0, 8, -2]]
     + reach('l', (-0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.25, -0.965, -0.02), fore=(-0.42, -0.90, 0.12), held=(0.99, 0, 0.14))
     + reach('r', (0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(0.20, -0.98, 0.03), fore=(0.62, 0.22, 0.75), held=(0.05, 0.97, 0.20)))
@@ -127,7 +137,7 @@ put('boulder', 1316, 693, scale=1.13, yaw=0)
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=0)
 put('oak', 1490, 352, top=-85, yaw=178)
-put('oak_low', 768, 238, scale=0.86, yaw=70, dim=False, bark=[0.53, 0.51, 0.51])      # the painting has a bright strip of grass where its shade would fall
+put('oak_low', 768, 238, scale=0.86, yaw=70, dim=False, bark=[0.66, 0.63, 0.66])      # the painting has a bright strip of grass where its shade would fall
 put('oak', 100, 1205, top=630, yaw=250, tone=[0.60, 0.76, 0.66])
 put('oak_low', 425, 150, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)

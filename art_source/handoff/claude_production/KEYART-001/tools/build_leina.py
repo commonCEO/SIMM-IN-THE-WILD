@@ -181,12 +181,12 @@ MW = 0.0600                                                            # half wi
 JAW = np.array([1.2235, 0.0200, 0.1200, 0.0867, 0.1243])               # lower face: y, z, half width, half height, half depth
 CHIN = np.array([1.1343, 0.0787, 0.0663, 0.0373, 0.0631])
 CHEEK = np.array([0.0640, 1.1906, 0.0962, 0.0472, 0.0437, 0.0356])     # x, y, z and the three radii
-NOSE = np.array([1.1985, 0.1470, 0.0182, 0.0126, 0.0136])              # y, z and the three radii of the round tip
+NOSE = np.array([1.1915, 0.1462, 0.0222, 0.0122, 0.0136])              # y, z and the three radii of the round tip
 
 
 def smile(x):
     u = np.abs(x) / MW
-    return 1.1660 + 0.0175 * np.minimum(u, 1.15) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1))
+    return 1.1622 + 0.0212 * np.minimum(u, 1.15) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1))
 
 
 GAPE = [0.0050, 0.0105, 0.0008]                                        # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
@@ -214,7 +214,7 @@ def ear_f(M):
     n, t = Re[:, 0], Re[:, 2]                                                                      # out of the bowl; along the ear towards the face
     e = ellipsoid(M, EAR_C, EAR_R, Re)
     e = smin(e, ellipsoid(M, EAR_C + [0, -0.0320, 0] + t * 0.0100, (0.0130, 0.0165, 0.0190), Re), 0.014)
-    e = smax(e, -ellipsoid(M, EAR_C + [0, 0.0010, 0] + n * 0.0110 + t * 0.0060, (0.0105, 0.0260, 0.0225), Re), 0.010)
+    e = smax(e, -ellipsoid(M, EAR_C + [0, 0.0050, 0] + n * 0.0110 + t * 0.0070, (0.0105, 0.0205, 0.0175), Re), 0.010)
     return smin(e, ellipsoid(M, EAR_C + [0, -0.0120, 0] + t * 0.0300, (0.0095, 0.0120, 0.0100), Re), 0.010)
 
 
@@ -222,10 +222,10 @@ def face_f(P, whole=False):
     M = mirror(P)
     d = skull(P)
     d = smin(d, ellipsoid(M, tuple(CHEEK[:3]), tuple(CHEEK[3:])), 0.045)                          # cheeks lifted by the smile
-    d = smax(d, -ellipsoid(M, EYE + [0.0, 0.001, 0.0430], (0.0420, 0.0430, 0.0290)), 0.024)      # soft eye sockets
+    d = smax(d, -ellipsoid(M, EYE + [0.0030, 0.001, 0.0430], (0.0390, 0.0430, 0.0290)), 0.030)      # soft eye sockets
     d = smin(d, ellipsoid(M, (0.053, 1.2190, 0.1275), (0.0320, 0.0100, 0.0120)), 0.034)          # smiling lower lid
-    d = smin(d, cone(M, (0, 1.220, 0.134), (0, 1.207, 0.143), 0.002, 0.006), 0.022)              # nose
-    d = smin(d, ellipsoid(P, (0.0020, NOSE[0], NOSE[1]), tuple(NOSE[2:])), 0.015)
+    d = smin(d, cone(M, (0, 1.216, 0.133), (0, 1.200, 0.143), 0.003, 0.007), 0.026)              # nose
+    d = smin(d, ellipsoid(P, (0.0020, NOSE[0], NOSE[1]), tuple(NOSE[2:])), 0.019)
     ym, full = smile(P[:, 0])
     s, front = d, P[:, 2] > 0.05
     a, deep = gape(P[:, 0])
@@ -313,10 +313,10 @@ def head_paint(P, N):
     c = mix(c, hexc('f6b184'), 0.55 * gauss(M, (0.030, 1.290, 0.150), (0.060, 0.040, 0.060)))      # forehead
     c = mix(c, hexc('d5743f'), 0.36 * step(1.152, 1.092, P[:, 1]))                                  # jaw
     c = mix(c, hexc('d0703c'), 0.40 * step(0.026, 0.002, front_f(P)) * step(1.11, 1.16, P[:, 1]))   # shade of the hair on the skin
-    c = mix(c, BLUSH, 0.55 * gauss(M, (0.083, 1.1890, 0.112), (0.036, 0.026, 0.055)))
+    c = mix(c, BLUSH, np.where(P[:, 0] < 0, 0.42, 0.12) * gauss(M, (0.083, 1.1890, 0.112), (0.036, 0.026, 0.055)))
     c = mix(c, hexc('f9bd92'), 0.55 * gauss(M, (0.060, 1.2090, 0.135), (0.026, 0.011, 0.040)))      # light on the cheek below the eye
-    c = mix(c, hexc('e2693f'), 0.42 * gauss(M, (0.0, 1.1830, 0.160), (0.028, 0.0080, 0.026)))        # under the tip of the nose
-    c = mix(c, hexc('fcc8a0'), 0.70 * gauss(P, (0.000, 1.1995, 0.172), (0.018, 0.0110, 0.022)))     # light on the nose
+    c = mix(c, hexc('e2693f'), 0.34 * gauss(M, (0.0, 1.1750, 0.160), (0.030, 0.0080, 0.026)))        # under the tip of the nose
+    c = mix(c, hexc('fcc8a0'), 0.70 * gauss(P, (0.000, 1.1930, 0.172), (0.022, 0.0115, 0.022)))     # light on the nose
     e = ear_f(M)
     c = mix(c, hexc('e06a3c'), 0.62 * step(0.006, -0.002, e) * step(0.140, 0.155, M[:, 0]))
     c = mix(c, hexc('b25428'), 0.70 * step(1.088, 1.048, P[:, 1]))
@@ -325,10 +325,10 @@ def head_paint(P, N):
     v, front = P[:, 1] - ym, step(0.06, 0.09, P[:, 2])
     a = gape(P[:, 0])[0]
     lip = np.abs(v) - a                                                                            # distance from the edge of the lips
-    c = mix(c, hexc('d9643c'), 0.60 * front * np.exp(-(np.maximum(lip, 0) / 0.0090) ** 2) * step(1.14, 0.72, M[:, 0] / MW))
+    c = mix(c, hexc('d57440'), 0.62 * front * np.exp(-(np.maximum(lip, 0) / 0.0100) ** 2) * step(1.16, 0.72, M[:, 0] / MW))
     c = mix(c, hexc('f3a27c'), 0.50 * front * np.exp(-((v + a + 0.0095) / 0.0042) ** 2 - (P[:, 0] / 0.026) ** 2))
     c = mix(c, hexc('c4552c'), 0.40 * front * np.exp(-((v + a + 0.0205) / 0.0048) ** 2 - (P[:, 0] / 0.028) ** 2))
-    c = mix(c, hexc('a8482a'), 0.70 * front * np.exp(-(np.maximum(lip, 0) / 0.0026) ** 2) * step(MW + 0.006, MW - 0.008, M[:, 0]))
+    c = mix(c, hexc('b4582f'), 0.55 * front * np.exp(-(np.maximum(lip, 0) / 0.0030) ** 2) * step(MW + 0.006, MW - 0.008, M[:, 0]))
     deep = -face_f(P, True)
     c = mix(c, hexc('5c1c16'), front * step(0.0012, 0.0040, deep) * step(0.0022, 0.0002, lip))
     c = mix(c, hexc('efdcc0'), 0.96 * front * step(0.0040, 0.0056, deep) * step(-0.0006, 0.0006, v) * step(0.0014, -0.0002, lip) * step(MW * 0.80, MW * 0.66, M[:, 0]))          # upper teeth
@@ -504,7 +504,7 @@ def front_paint(P, N):
     c = gaps(P, c)
     lit = gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080))
     c = mix(c, hexc('f3c090'), 0.60 * lit)
-    return hair_tone(P, c, (0.80, 0.66, 0.60), 1.200, 1.370, 0.0)
+    return far_side(P, hair_tone(P, c, (0.80, 0.66, 0.60), 1.200, 1.370, 0.0))
 
 
 def cap_paint(P, N):
@@ -513,7 +513,7 @@ def cap_paint(P, N):
     c = mix(c, HAIR_D, 0.30 * step(1.17, 1.09, P[:, 1]))
     c = mix(c, HAIR_D, 0.45 * step(0.075, 0.035, np.linalg.norm(P - PONY.astype(F32), axis=1)))
     c = mix(c, hexc('f3c090'), 0.60 * gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080)))          # the light of the front hair runs on over the cap
-    return hair_tone(P, c, (0.80, 0.66, 0.62), 1.180, 1.375, 0.0)
+    return far_side(P, hair_tone(P, c, (0.80, 0.66, 0.62), 1.180, 1.375, 0.0))
 
 
 def on(*pts):
@@ -526,7 +526,8 @@ TUFT = [                                                                # one wa
     Lock([[0.0225, 1.4254, 0.0653], [-0.0232, 1.4111, 0.1076], [-0.0543, 1.3859, 0.1263], [-0.0699, 1.3535, 0.1335], [-0.0646, 1.3153, 0.1388]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 42),
     Lock([[-0.0025, 1.4289, 0.0615], [-0.0518, 1.4112, 0.0939], [-0.0804, 1.3830, 0.1092], [-0.0941, 1.3458, 0.1181], [-0.0879, 1.2998, 0.1283]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 43),
     Lock([[-0.0323, 1.4276, 0.0565], [-0.0832, 1.4045, 0.0840], [-0.1103, 1.3691, 0.1004], [-0.1211, 1.3218, 0.1080], [-0.1119, 1.2685, 0.1160]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 44),
-    Lock([[-0.0778, 1.4065, 0.0619], [-0.1212, 1.3628, 0.0837], [-0.1378, 1.3061, 0.0907], [-0.1327, 1.2524, 0.0944], [-0.1313, 1.2118, 0.0842], [-0.1088, 1.1629, 0.0153]], [0.0069, 0.0156, 0.0225, 0.0245, 0.0157, 0.0025], [0.0045, 0.0080, 0.0080, 0.0066, 0.0046, 0.0018], outward, 20, 45),  # in front of the near ear
+    Lock([[-0.1035, 1.3881, 0.0588], [-0.1374, 1.3428, 0.0711], [-0.1514, 1.2955, 0.0578], [-0.1515, 1.2588, 0.0389], [-0.1445, 1.2305, 0.0324]], [0.0069, 0.0166, 0.0225, 0.0191, 0.0049], [0.0045, 0.0080, 0.0080, 0.0062, 0.0020], outward, 20, 45),  # over the top of the near ear
+    Lock([[-0.0778, 1.4065, 0.0619], [-0.1233, 1.3627, 0.0811], [-0.1400, 1.3058, 0.0872], [-0.1368, 1.2517, 0.0869], [-0.1334, 1.2105, 0.0731], [-0.1110, 1.1669, 0.0143]], [0.0069, 0.0156, 0.0225, 0.0215, 0.0127, 0.0015], [0.0045, 0.0080, 0.0080, 0.0066, 0.0046, 0.0018], outward, 20, 46),  # in front of the near ear
 ]
 
 
@@ -540,7 +541,7 @@ def tuft_f(P, d):
 
 FRINGE = [
     # thin loose strands by the ears
-    Lock([[-0.1290, 1.1802, 0.0319], [-0.1379, 1.1518, 0.0360], [-0.1420, 1.1234, 0.0428], [-0.1518, 1.0973, 0.0457], [-0.1540, 1.0642, 0.0551]], [0.0025, 0.0057, 0.0086, 0.0071, 0.0012], [0.0024, 0.0042, 0.0050, 0.0040, 0.0014], (-0.46, 0.27, 0.85), 22, 60, ('a4642c', 0.62)),
+    Lock([[-0.1290, 1.1802, 0.0319], [-0.1379, 1.1518, 0.0360], [-0.1420, 1.1234, 0.0428], [-0.1518, 1.0973, 0.0457], [-0.1540, 1.0642, 0.0551]], [0.0022, 0.0046, 0.0064, 0.0054, 0.0012], [0.0022, 0.0036, 0.0042, 0.0036, 0.0014], (-0.46, 0.27, 0.85), 22, 60, ('8a5024', 0.75)),
     Lock([[0.1595, 1.3714, 0.0026], [0.1740, 1.3382, 0.0208], [0.1800, 1.3049, 0.0369], [0.1772, 1.2790, 0.0500], [0.1825, 1.2640, 0.0590], [0.1935, 1.2625, 0.0650]], [.0090, .0130, .0130, .0095, .0060, .0020], [.0060, .0080, .0080, .0055, .0020], outward, 20, 9),
 ]
 
@@ -549,6 +550,12 @@ def hair_tone(P, c, dark, lo, hi, pale):
     k = step(lo, hi, P[:, 1])[:, None]
     c = c * (np.asarray(dark, F32) * (1 - k) + k)
     return mix(c, hexc('efc090'), np.broadcast_to(np.asarray(pale, F32), len(P)))
+
+
+def far_side(P, c):
+    """The hair on the far side lies in the shade of the head: browner, as painted."""
+    k = step(0.075, 0.140, P[:, 0]) * step(1.440, 1.370, P[:, 1])
+    return c * (1 - k[:, None] * np.array([0.22, 0.08, -0.45], F32))
 
 
 def fringe_f(P):
@@ -629,6 +636,14 @@ def tail_place(P):
     return np.sqrt(best), np.interp(t, g, R).astype(F32), np.mod(s, TAIL_N).astype(F32), t
 
 
+ROOT = np.array([[0.0040, 1.4520, -0.1860], [-0.0105, 1.4320, -0.2000], [-0.0212, 1.4086, -0.2115], [-0.0387, 1.3649, -0.2290], [-0.0553, 1.3153, -0.2395], [-0.0500, 1.2550, -0.2500]])
+
+
+def root_f(P):
+    """The dark hair between the tail and the head, as painted: it hangs from the tie behind the near ear."""
+    return tube(P, ROOT, [0.0100, 0.0200, 0.0260, 0.0280, 0.0260, 0.0120], 0.014)
+
+
 def tail_mass(P):
     """The closed mass of the tail: seven broad soft locks side by side, with finer ones on them."""
     r, R, s, t = tail_place(P)
@@ -646,14 +661,14 @@ def tie_f(P):
 
 
 def tail_f(P):
-    d = smin(tail_mass(P), strands_f(TAIL, P, 0.0022), 0.0090)
+    d = smin(smin(tail_mass(P), root_f(P), 0.0060), strands_f(TAIL, P, 0.0022), 0.0090)
     return smin(d, tie_f(P), 0.003)
 
 
 def tail_group(P):
     """Regions for the unwrap: the locks of the mass, then every curl."""
     r, R, s, t = tail_place(P)
-    A = np.stack([tail_mass(P)] + [q.at(P) for q in TAIL] + [tie_f(P)])
+    A = np.stack([tail_mass(P)] + [q.at(P) for q in TAIL] + [tie_f(P), root_f(P)])
     g = np.argmin(A, 0)
     return np.where(g == 0, np.floor(s / 2).astype(int) + 4 * (t * 3).astype(int), 20 + g)
 
@@ -668,6 +683,7 @@ def tail_paint(P, N):
     c = c * (1 - k) + strands_paint(TAIL, P, N, shade=0.8) * k
     c = mix(c, HAIR_D, 0.30 * step(0.080, 0.030, np.linalg.norm(P - PONY.astype(F32), axis=1)))
     c = hair_tone(P, c, (0.80, 0.66, 0.60), 1.020, 1.330, 0.0)
+    c = mix(c, hexc('340e05'), 0.94 * step(-0.004, 0.006, tail_mass(P) - root_f(P)))
     return mix(c, hexc('4e1c0e'), step(0.0025, 0.0005, tie_f(P)))
 
 
@@ -695,33 +711,41 @@ def shirt_paint(P, N):
 
 # ---- arms: a wide cream sleeve that turns in the yellow one and hangs down, a thin wrist, a glove
 FIST = np.array([0.2248, 0.6060, 0.0230])
-SAG = np.array([[-0.0100, 0.0064, 0.0110], [-0.0057, 0.0000, -0.0134]])                           # how the cloth hangs away from the arm: near arm, far arm (x outward)
+SAG = np.array([-0.0100, 0.0064, 0.0110])                                                          # how the near sleeve hangs away from the arm (x outward)
 UR = [0.0280, 0.0412, 0.0375]                                                                      # its radii at the elbow, in the middle, at the end
+FAR_S = [((0.2248, 0.8380, -0.0180), 0.0395), ((0.2248, 0.6850, -0.0065), 0.0478)]                 # the far sleeve: a wide tube along the forearm
+HEM_P, HEM_N = np.array([0.2470, 0.7330, -0.0225]), np.array([0.4406, -0.8025, -0.4023])           # and the plane of its hem, which the key picture sees from the side
 
 
-CUT = [(0.7190, 0.35), (0.7370, 0.0)]                                                              # hem of the near and of the far cream sleeve: height and slope along z
+def hem(P):
+    """Distance beyond the hem of the cream sleeves, positive where the cloth has ended."""
+    return np.where(P[:, 0] < 0, 0.7190 + 0.35 * P[:, 2] - P[:, 1], (P - HEM_P.astype(F32)) @ HEM_N.astype(F32)).astype(F32)
+
+
+def under_out(P):
+    """The outside of the cream sleeves, without their hem."""
+    near = P[:, 0] < 0
+    M = mirror(P)
+    q = M - (SAG * step(0.860, 0.770, P[:, 1])[:, None]).astype(F32)
+    a, b, e = ELBOW, np.array([0.2248, 0.7560, 0.0095]), np.array([0.2248, 0.7000, 0.0150])
+    d = smin(cone(q, a - SL_D * 0.045, a, 0.0360, UR[0]), cone(q, a, b, UR[0], UR[1]), 0.012)
+    d = smin(d, cone(q, b, e, UR[1], UR[2]), 0.012)
+    f = smin(cone(M, a - SL_D * 0.045, a, 0.0370, 0.0330), cone(M, FAR_S[0][0], FAR_S[1][0], FAR_S[0][1], FAR_S[1][1]), 0.014)
+    d = np.where(near, d, f) + folds(P, 0.0028, 0.0016) * step(0.720, 0.760, P[:, 1])
+    return d - 0.0016 * step(-0.0190, -0.0160, hem(P))                                             # the turned-up hem
 
 
 def under_f(P):
     """Cream sleeves: wide, hanging, open at the hem."""
-    M = mirror(P)
-    near = P[:, 0] < 0
-    hang = step(0.860, 0.770, P[:, 1])[:, None]
-    M = M - (np.where(near[:, None], SAG[0].astype(F32), SAG[1].astype(F32)) * hang).astype(F32)
-    a, b, e = ELBOW, np.array([0.2248, 0.7560, 0.0095]), np.array([0.2248, 0.7000, 0.0150])
-    d = smin(cone(M, a - SL_D * 0.045, a, 0.0360, UR[0]), cone(M, a, b, UR[0], UR[1]), 0.012)
-    d = smin(d, cone(M, b, e, UR[1], UR[2]), 0.012) + folds(P, 0.0028, 0.0016) * step(0.720, 0.760, P[:, 1])
-    end = np.where(near, CUT[0][0] + CUT[0][1] * P[:, 2], CUT[1][0]) - P[:, 1]
-    d = d - 0.0016 * step(-0.0190, -0.0160, end)                                                  # the turned-up hem
-    d = smax(d, end, 0.0050)
-    return smax(d, -smax(d + 0.0085, -end - 0.0260, 0.006), 0.0030)
+    d, end = under_out(P), hem(P)
+    return smax(smax(d, end, 0.0050), -smax(d + 0.0100, -end - 0.0170, 0.006), 0.0030)
 
 
 def under_paint(P, N):
-    near = P[:, 0] < 0
-    end = np.where(near, CUT[0][0] + CUT[0][1] * P[:, 2], CUT[1][0]) - P[:, 1]
+    end = hem(P)
     c = col(P, CREAM) * (1 + 0.025 * fbm(P, 22, 2, 15)[:, None])
     c = mix(c, hexc('a8794e'), 0.50 * np.exp(-((end + 0.0185) / 0.0016) ** 2))
+    c = mix(c, hexc('6a4428'), 0.80 * step(-0.0030, -0.0100, end) * step(-0.0060, -0.0090, under_out(P)))        # inside the sleeve
     return mix(c, hexc('b28a60'), 0.45 * step(0.2, -0.7, N[:, 1]))
 
 
@@ -731,10 +755,12 @@ def wrist_f(P):
 
 
 GS = 0.86
-GZ, GO, GR = 0.93, 0.0005, 0.0225                                                                  # near hand: length along the bar, shift along it, radius of the wrist
+GZ, GO, GR = 0.93, 0.0005, 0.0190                                                                  # near hand: length along the bar, shift along it, radius of the wrist
 HT, HV, HK = np.array([0, 0, 1.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0])                    # thumb forward, forearm up, back of the hand away from the body
-FAR_FINGERS = [(0.0090, 0.0126), (-0.0140, 0.0132), (-0.0375, 0.0128), (-0.0595, 0.0114)]          # far hand: place along the bar and radius of each finger
-FAR_THUMB = [(-0.020, 0.036, 0.004), (-0.022, 0.0170, 0.0400), (-0.0105, -0.0050, 0.0590), (0.0000, -0.0230, 0.0570), (0.0040, -0.0350, 0.0440)]
+# the raised hand in the frame of the flower stem: right of it, along it, towards the viewer. Knuckle and tip of each finger (right, along) and its radius; the thumb
+FARQ = np.array([[0.5, 0.0, -0.8660254], [-0.8660254, 0.0, -0.5], [0.0, 1.0, 0.0]])
+FAR_FINGERS = [((0.0290, 0.0272), (0.0215, 0.0312), 0.0126), ((0.0326, 0.0045), (0.0152, 0.0090), 0.0136), ((0.0290, -0.0193), (0.0078, -0.0146), 0.0132), ((0.0168, -0.0412), (0.0018, -0.0366), 0.0116)]
+FAR_THUMB = [(-0.0298, 0.0149, 0.002), (-0.0273, 0.0478, 0.004), (-0.0155, 0.0702, 0.012), (0.0030, 0.0766, 0.020), (0.0165, 0.0713, 0.019)]
 
 
 def hand_q(P):
@@ -751,7 +777,7 @@ def near_glove(P):
     def at(a, b, d):
         return FIST + HT * a + HV * b + HK * d
     d = box(q, at(-0.003, 0.026, 0.012), (0.024, 0.030, 0.043), 0.021)
-    d = smin(d, cone(q, at(-0.006, 0.100, -0.002), at(-0.004, 0.054, 0.002), 0.0215, 0.0225), 0.020)
+    d = smin(d, cone(q, at(-0.006, 0.100, -0.002), at(-0.004, 0.054, 0.002), 0.0185, 0.0215), 0.020)
     for o, rr in [(0.0355, 0.0150), (0.0110, 0.0165), (-0.0140, 0.0162), (-0.0385, 0.0146)]:
         f = tube(q, [at(o, 0.024, 0.030), at(o, -0.014, 0.031), at(o, -0.030, 0.006), at(o, -0.014, -0.021)], [rr * 1.05, rr, rr * 0.96, rr * 0.90], 0.009)
         d = smin(d, f, 0.0060)
@@ -763,19 +789,24 @@ def near_glove(P):
     return smin(d, cu, 0.004) * GS
 
 
-def far_glove(P):
-    """The raised hand, traced from the painting: the thumb arches over the stem, four fingers close round it, a dark gap between them."""
-    q = (P - FIST).astype(F32)
-    d = box(q, (0.0100, 0.0120, -0.0160), (0.0160, 0.0290, 0.0400), 0.0155)
-    d = smin(d, cone(q, (0.0, 0.0800, 0.0), (0.0040, 0.0320, -0.0060), 0.0200, 0.0230), 0.018)
+def far_outer(q):
+    """Thumb and fingers of the raised hand, traced from the painting: the thumb arches over the stem, four fingers close round it in one soft bunch."""
     fi = None
-    for z, r in FAR_FINGERS:
-        f = tube(q, [(0.0190, -0.0040, z), (0.0140, -0.0300, z), (-0.0060, -0.0400, z), (-0.0220, -0.0310, z), (-0.0250, -0.0160, z)], [r * 1.05, r, r, r * 0.96, r * 0.88], 0.009)
-        fi = f if fi is None else smin(fi, f, 0.0050)
-    d = smin(d, fi, 0.0080)
-    d = smin(d, tube(q, FAR_THUMB, [0.0165, 0.0155, 0.0145, 0.0135, 0.0118], 0.010), 0.0080)
-    cu = np.hypot(q[:, 0] + 0.0010, q[:, 2]) - 0.0225 - 0.0050 * step(0.078, 0.104, q[:, 1])
-    cu = smax(smax(cu, q[:, 1] - 0.1520, 0.004), 0.0620 - q[:, 1], 0.004)
+    for (a, h), (b, g), r in FAR_FINGERS:
+        f = tube(q, [(a - 0.0300, h + 0.002, -0.0260), (a - 0.0060, h + 0.001, -0.0220), (a, h, -0.0030), ((a + b) / 2 + 0.003, (h + g) / 2, 0.0140), (b, g, 0.0175)], [r * 1.05, r, r, r * 0.96, r * 0.86], 0.009)
+        fi = f if fi is None else smin(fi, f, 0.0100)
+    return smin(fi, tube(q, FAR_THUMB, [0.0168, 0.0160, 0.0155, 0.0145, 0.0122], 0.010), 0.0030)
+
+
+def far_glove(P):
+    q = local(P, FIST, FARQ).astype(F32)
+    d = smin(box(q, (-0.0080, -0.0040, -0.0220), (0.0260, 0.0300, 0.0125), 0.0120), ellipsoid(q, (0.0, 0.0380, -0.0140), (0.0280, 0.0280, 0.0120)), 0.010)      # the palm, and the web between thumb and finger
+    d = smin(d, cone(q, (-0.0693, -0.0040, -0.0400), (-0.0274, -0.0040, -0.0205), 0.0200, 0.0225), 0.018)
+    d = smin(d, far_outer(q), 0.0080)
+    q = (P - FIST).astype(F32)
+    y = q[:, 1]
+    cu = (np.hypot(q[:, 0] + 0.0010, q[:, 2] - np.interp(y, [0.014, 0.105], [0.002, -0.0250])) - np.interp(y, [0.014, 0.090, 0.104, 0.125], [0.0235, 0.0310, 0.0305, 0.0200])).astype(F32) * 0.95
+    cu = smax(smax(cu, y - 0.1450, 0.004), 0.0500 - y, 0.004)
     return smin(d, cu, 0.004)
 
 
@@ -785,16 +816,23 @@ def glove_f(P):
 
 def glove_paint(P, N):
     far = P[:, 0] > 0
-    v = np.where(far, (P[:, 1] - FIST[1]) * 1.13, hand_q(P)[:, 1] - FIST[1]).astype(F32)
-    c = col(P, hexc('da8244')) * (1 + 0.05 * fbm(P, 34, 3, 17)[:, None])
-    c = np.where(far[:, None], c, mix(hexc('d08c3c'), hexc('dcc88e'), step(0.000, 0.040, v)) * (1 + 0.05 * fbm(P, 34, 3, 17)[:, None]))
-    c = mix(c, hexc('8f5222'), 0.45 * step(0.1, -0.8, N[:, 1]) * np.where(far, 0.3, 1.0))
-    q = P - FIST.astype(F32)
-    inner = gauss(q, (0.0, -0.004, 0.0300), (0.030, 0.034, 0.0110))                                # the palm behind the gap between thumb and fingers
-    c = mix(c, hexc('4a1c0c'), np.where(far, 0.85 * inner, 0))
-    c = np.where(far[:, None], mix(c, CUFF, step(0.0695, 0.0725, v)), mix(c, hexc('c8b878'), step(0.0695, 0.0725, v)))
-    c = mix(c, hexc('3a3614'), 0.70 * step(0.118, 0.140, v))                                      # in the shade of the sleeve
-    return mix(c, hexc('9a5c2a'), 0.55 * step(0.0018, 0.0006, np.abs(v - 0.0665)))
+    v = np.where(far, 0.0, hand_q(P)[:, 1] - FIST[1]).astype(F32)
+    n = (1 + 0.05 * fbm(P, 34, 3, 17)[:, None])
+    a = mix(hexc('d08c3c'), hexc('dcc88e'), step(0.000, 0.040, v)) * n
+    a = mix(a, hexc('8f5222'), 0.45 * step(0.1, -0.8, N[:, 1]))
+    a = mix(a, hexc('c8b878'), step(0.0695, 0.0725, v))
+    a = mix(a, hexc('9a5c2a'), 0.55 * step(0.0018, 0.0006, np.abs(v - 0.0665)))
+    # the raised hand: orange outside, one dark fold between thumb and fingers, the olive cuff cut off aslant
+    q = local(P, FIST, FARQ).astype(F32)
+    b = col(P, hexc('e0803c')) * n
+    b = mix(b, hexc('8f4a1c'), 0.25 * step(0.1, -0.8, N[:, 1]))
+    b = mix(b, hexc('7a2c10'), 0.65 * step(0.0240, 0.0130, np.hypot(q[:, 0] - 0.28 * q[:, 1], q[:, 2])))
+    b = mix(b, hexc('4a1c0c'), 0.92 * step(0.0010, 0.0060, far_outer(q)) * step(-0.0300, -0.0180, q[:, 2]))
+    e = q[:, 0] + 0.42 * q[:, 1] + 0.0300
+    b = mix(b, CUFF * n, step(0.0020, -0.0020, e))
+    b = mix(b, hexc('5a4418'), 0.50 * step(0.0024, 0.0008, np.abs(e)))
+    c = np.where(far[:, None], b, a)
+    return mix(c, hexc('3a3614'), 0.70 * step(0.724, 0.746, P[:, 1]))                              # in the shade of the sleeve
 
 
 # ---- dungarees
@@ -1002,32 +1040,46 @@ def stand(az, y, lift):
     return ray(env, [0, y, 0], n, lift, 0.35), np.stack([np.array([np.cos(a), 0, -np.sin(a)]), np.array([0, 1.0, 0]), n], 1)
 
 
-POUCH = [stand(az, 0.7350, 0.0150) + (s,) for az, s in ((-14, 1.10), (9, 1.18), (32, 1.08), (54, 1.18), (84, 1.08), (125, 1.1), (-150, 1.1))]
-PCOL = [hexc(h) for h in ('5a3a18', '3f3f14', '6a4319', '4c3415', '4a4a18', '5a3a18', '3f3f14')]
+# small uneven lumps side by side: angle round the body, height, size, width, tilt, colour, with a stud or not
+POUCH = [stand(az, y, 0.0135) + (s_, w_, rot(0, 0, t_), hexc(h_), k_) for az, y, s_, w_, t_, h_, k_ in (
+    (-18, 0.7355, 0.96, 0.95, 6, '4a3018', 0), (-5, 0.7325, 1.08, 0.86, -8, '34340f', 1), (8, 0.7365, 0.92, 1.05, 10, '553519', 0), (20, 0.7335, 1.04, 0.80, -4, '3a2c12', 0), (32, 0.7320, 1.14, 0.96, 6, '3b3c14', 1),
+    (47, 0.7365, 0.94, 1.02, -12, '4e3216', 0), (59, 0.7325, 1.06, 0.84, 5, '35320f', 0), (72, 0.7355, 1.10, 0.95, -7, '543618', 1), (88, 0.7330, 1.02, 0.95, 5, '3a3a13', 0), (125, 0.7340, 1.10, 1.00, 5, '4a3018', 1), (-150, 0.7340, 1.10, 1.00, -5, '3a3a13', 1))]
+
+
+def pouch_q(P, o, R, s_, w_, T):
+    q = local(P, o, R) / s_
+    return np.stack([(q @ T.astype(F32))[:, 0] / w_, (q @ T.astype(F32))[:, 1], q[:, 2]], 1)
 
 
 def pouches_f(P):
     d = None
-    for c, R, s in POUCH:
-        q = local(P, c, R) / s
-        e = box(q, (0, -0.002, 0.004), (0.0205, 0.0290, 0.0130), 0.0090)
-        e = smin(e, box(q, (0, 0.0170, 0.0105), (0.0215, 0.0115, 0.0090), 0.0055), 0.002)
-        e = np.minimum(e, sphere(q, (0, 0.0090, 0.0200), 0.0034)) * s
+    for o, R, s_, w_, T, _, k in POUCH:
+        q = pouch_q(P, o, R, s_, w_, T)
+        if k:                                                                      # a small bag with a flap and a stud
+            e = smin(box(q, (0, -0.002, 0.0030), (0.0200, 0.0275, 0.0120), 0.0115), ellipsoid(q, (0, -0.0090, 0.0060), (0.0195, 0.0185, 0.0165)), 0.006)
+            e = smin(e, box(q, (0, 0.0160, 0.0085), (0.0205, 0.0115, 0.0090), 0.0085), 0.002)
+            e = np.minimum(e, sphere(q, (0.002, 0.0070, 0.0185), 0.0038))
+        else:                                                                      # a bulb or a root, thicker below
+            e = smin(ellipsoid(q, (0, -0.0060, 0.0030), (0.0200, 0.0215, 0.0175)), ellipsoid(q, (0.002, 0.0120, 0.0010), (0.0125, 0.0165, 0.0115)), 0.010)
+        e = e * s_ * w_
         d = e if d is None else np.minimum(d, e)
     return d
 
 
 def pouches_paint(P, N):
     best, c = np.full(len(P), 9.0, F32), col(P, OLIVE)
-    for (o, R, s), k in zip(POUCH, PCOL):
-        q = local(P, o, R) / s
+    for o, R, s_, w_, T, k, st in POUCH:
+        q = pouch_q(P, o, R, s_, w_, T)
         e = np.linalg.norm(q, axis=1)
         m = e < best
         best[m] = e[m]
-        h = mix(col(P, k), k * 1.45, 0.55 * step(0.0040, 0.0015, np.abs(q[:, 1] - 0.0065)))
-        h = mix(h, hexc('a8843c'), step(0.0050, 0.0040, np.linalg.norm(q - np.array([0, 0.0090, 0.0200], F32), axis=1)))
+        h = mix(col(P, k), k * 1.6, 0.50 * step(0.0080, 0.0160, q[:, 1]) * step(-0.2, 0.7, N[:, 1] + 0.4 * N[:, 2]))
+        h = mix(h, k * 0.42, 0.70 * np.maximum(step(-0.012, -0.027, q[:, 1]), step(0.0140, 0.0200, np.abs(q[:, 0]))))
+        if st:
+            h = mix(h, k * 0.40, 0.55 * step(0.0030, 0.0008, np.abs(q[:, 1] - 0.0045)))
+            h = mix(h, hexc('b48f42'), step(0.0052, 0.0040, np.linalg.norm(q - np.array([0.002, 0.0070, 0.0185], F32), axis=1)))
         c[m] = h[m]
-    return c * (1 + 0.10 * fbm(P, 30, 2, 61)[:, None])
+    return c * (1 + 0.24 * noise(P * 95, 1.0, 61)[:, None])
 
 
 def belt_paint(P, N):
@@ -1050,7 +1102,8 @@ def bag_q(P):
 
 def bag_roll(q):
     """A cloth rolled up on the front edge of the bag."""
-    return smax(cone(q, (-0.0340, 0.1080, 0.0270), (0.0330, 0.0840, 0.0315), 0.0135, 0.0140), -ellipsoid(q, (-0.0530, 0.1150, 0.0265), (0.0100, 0.0070, 0.0070)), 0.004)
+    u = np.stack([q[:, 0], q[:, 1], 0.0300 + (q[:, 2] - 0.0300) * 1.35], 1)
+    return tube(u, [(-0.0410, 0.1115, 0.0290), (-0.0120, 0.0975, 0.0310), (0.0120, 0.0885, 0.0320), (0.0370, 0.0860, 0.0320)], [0.0092, 0.0118, 0.0128, 0.0118], 0.012) * 0.86
 
 
 def bag_f(P):
@@ -1059,7 +1112,21 @@ def bag_f(P):
     d = smax(d, q[:, 1] - 0.1010, 0.004)
     d = smin(d, box(q, (0, 0.0900, 0), (0.0600, 0.0090, 0.0285), 0.0080), 0.004)
     d = smax(d, -box(q, (0, 0.1100, 0), (0.0480, 0.0260, 0.0160), 0.010), 0.004)
-    return smin(d, bag_roll(q), 0.003)
+    return d
+
+
+def roll_f(P):
+    return bag_roll(bag_q(P))
+
+
+def roll_paint(P, N):
+    """A flat wooden handle on the edge of the bag: light from above, brown below, a dull end on the left."""
+    t = (bag_q(P)[:, 0] + 0.0470) / 0.0940
+    c = mix(col(P, hexc('a3561c')), hexc('d2802c'), step(-0.25, 0.65, N[:, 1]))
+    c = mix(c, hexc('6a3012'), 0.80 * step(-0.05, -0.65, N[:, 1]))
+    c = mix(c, hexc('8c5a34'), 0.80 * step(0.26, 0.08, t))
+    c = mix(c, hexc('5a2a12'), 0.80 * step(0.88, 0.97, t))
+    return c * (1 + 0.08 * noise(P * np.array([30, 160, 160], F32), 1.0, 69)[:, None])
 
 
 def bag_paint(P, N):
@@ -1070,19 +1137,14 @@ def bag_paint(P, N):
     # a leaf stitched on the front
     u, v = q[:, 0] + 0.0050, q[:, 1] - 0.0330
     leaf = np.hypot(u, 0) - 0.036 * np.sqrt(np.clip(1 - (v / 0.034) ** 2, 0, 1)) * (1 - 0.20 * v / 0.034)
-    c = mix(c, OLIVE_L, 0.85 * face * step(0.0020, -0.0010, leaf) * (np.abs(v) < 0.034))
-    c = mix(c, hexc('a3a234'), 0.60 * face * step(0.0020, 0.0008, np.abs(u)) * (np.abs(v) < 0.034))
+    c = mix(c, OLIVE_L, 0.85 * face * step(0.0030, -0.0030, leaf) * step(0.0350, 0.0315, np.abs(v)))
+    c = mix(c, hexc('a3a234'), 0.38 * face * step(0.0024, 0.0008, np.abs(u)) * (np.abs(v) < 0.032))
     vein = np.abs(((v - np.abs(u) * 0.8) / 0.016) % 1.0 - 0.5) * 0.016
-    c = mix(c, hexc('a3a234'), 0.45 * face * step(0.0016, 0.0006, vein) * step(-0.0015, -0.0030, leaf) * (np.abs(v) < 0.030))
+    c = mix(c, hexc('a3a234'), 0.24 * face * step(0.0020, 0.0006, vein) * step(-0.0015, -0.0030, leaf) * (np.abs(v) < 0.030))
     c = mix(c, hexc('c9c06a'), 0.55 * face * step(0.0018, 0.0008, np.abs(np.abs(u) - 0.0555)) * dash(q[:, 1], 0.0120, 0.55) * step(0.068, 0.064, q[:, 1]))
     c = mix(c, hexc('2e2c0c'), 0.6 * step(0.078, 0.084, q[:, 1]))
-    ro = bag_roll(q)
-    turn = np.arctan2(q[:, 1] - 0.0958 + 0.358 * q[:, 0], q[:, 2] - 0.0293)
-    r = mix(col(P, hexc('b9541a')), hexc('dd8a3a'), 0.75 * step(0.1, 0.9, N[:, 1]))
-    r = mix(r, hexc('6e2e0e'), 0.65 * step(-0.1, -0.9, N[:, 1]))
-    r = mix(r, hexc('6e2e0e'), 0.55 * step(0.10, 0.04, np.abs(turn + 0.55 + 0.10 * np.sin(q[:, 0] * 60))) * step(0.0, 0.01, q[:, 2] - 0.031))
-    c = np.where((ro < 0.0012)[:, None], r, c)
-    return np.where(((np.abs(q[:, 0]) < 0.0485) & (np.abs(q[:, 2]) < 0.0165) & (q[:, 1] > 0.082) & (ro > 0.0012))[:, None], hexc('2a1c0c'), c)
+    c = mix(c, hexc('241a0a'), 0.75 * step(0.0110, 0.0010, bag_roll(q)))                          # the shade of the handle that lies on the edge
+    return np.where(((np.abs(q[:, 0]) < 0.0485) & (np.abs(q[:, 2]) < 0.0165) & (q[:, 1] > 0.082))[:, None], hexc('2a1c0c'), c)
 
 
 BULBS = [(-0.0420, 0.1300, -0.004, 0.0165, 0), (-0.0150, 0.1330, 0.004, 0.0175, 1), (0.0120, 0.1340, -0.004, 0.0180, 0), (0.0370, 0.1290, 0.004, 0.0165, 1), (0.0590, 0.1260, -0.004, 0.0150, 0)]
@@ -1135,30 +1197,55 @@ def pocket_paint(P, N):
     return mix(c, hexc('d27f4a'), 0.55 * step(0.0018, 0.0008, np.abs(e)) * dash(q[:, 0] + q[:, 1], 0.0115, 0.55) * step(0.045, 0.043, q[:, 1]))
 
 
-HERB = []                                                                                          # a round bunch: leaves in rows round a dark middle
-for row, (n_h, up, wide, lh, tilt) in enumerate(((9, 0.092, 0.0420, 0.0230, 66), (8, 0.116, 0.0360, 0.0240, 46), (6, 0.138, 0.0220, 0.0250, 26), (2, 0.156, 0.0080, 0.0260, 10), (1, 0.182, 0.0, 0.0270, 4))):
-    for k in range(n_h):
-        a = 2 * np.pi * (k + 0.5 * (row % 2)) / n_h + 0.35 * row
-        o = np.array([np.cos(a), 0, 0.62 * np.sin(a)])
-        t = np.sin(np.radians(tilt)) * unit(o + [1e-6, 0, 0]) + np.cos(np.radians(tilt)) * np.array([0, 1.0, 0])
-        side = unit(np.cross(t, unit(o + [1e-6, 0, 0.3])))
-        HERB.append((np.array([0, up + 0.004 * np.sin(k * 2.4), 0.002]) + o * wide, np.stack([side, t, np.cross(side, t)], 1), lh * (0.92 + 0.12 * np.sin(k * 3.7 + row))))
+HERB = []                                                                                          # base, frame (across, along, out), length and half width of every leaf
+_r = np.random.default_rng(5)
+for el, n_, L_, w_, turn in ((4, 8, 0.034, 0.0130, 0.0), (32, 7, 0.036, 0.0135, 0.45), (60, 5, 0.034, 0.0125, 0.1), (84, 2, 0.034, 0.0120, 0.3)):
+    for k in range(n_):
+        az, e_ = 2 * np.pi * (k + turn) / n_ + _r.normal(0, 0.10), np.radians(el + _r.normal(0, 4))
+        o_, r_ = np.array([np.sin(az) * np.cos(e_), np.sin(e_), np.cos(az) * np.cos(e_)]), np.array([0.0300, 0.0440, 0.0190])
+        out_ = unit(o_ / r_)
+        up = unit(np.array([0.10 * np.sin(5 * k + el), 1.0, 0.0]) - out_ * (out_[1] + 0.10 * np.sin(5 * k + el) * out_[0]))
+        b_, n2 = unit(up * 0.86 + out_ * 0.50), unit(out_ * 0.86 - up * 0.50)
+        L2 = L_ * (0.90 + 0.28 * _r.random())
+        HERB.append((np.array([-0.0020, 0.0900, -0.0010]) + o_ * r_ - b_ * L2 * 0.40 - n2 * 0.002, np.stack([np.cross(b_, n2), b_, n2], 1), L2, w_))
+for x_, y_, lean, L_, w_ in ((-0.0200, 0.1240, -56, 0.030, 0.0100), (-0.0250, 0.1380, 24, 0.030, 0.0100), (-0.0290, 0.1460, -22, 0.042, 0.0115)):
+    a_ = np.radians(lean)
+    b_ = np.array([np.sin(a_), np.cos(a_), 0.12])
+    b_, n2 = unit(b_), unit(np.array([0.10, 0.0, 1.0]) - unit(b_) * unit(b_)[2])
+    HERB.append((np.array([x_, y_, 0.0]), np.stack([np.cross(b_, n2), b_, n2], 1), L_, w_))
+
+
+def herb_leaves(q):
+    """Distance to every leaf, how far out it lies from the rib and the way along."""
+    for c, R, L, w in HERB:
+        p = ((q - c.astype(F32)) @ R).astype(F32)
+        t = np.clip(p[:, 1] / L, 0, 1)
+        h = w * np.maximum(np.sin(np.pi * t ** 0.85), 0) ** 0.62
+        lift = p[:, 2] + 0.16 * L * t ** 2 - 0.22 * p[:, 0] ** 2 / w
+        d = smax((np.abs(p[:, 0]) - h) * 0.85, np.abs(lift) - 0.0038, 0.0030)
+        yield smax(smax(d, -p[:, 1] - 0.002, 0.002), p[:, 1] - L, 0.002).astype(F32), np.abs(p[:, 0]) / np.maximum(h, 1e-4), t
 
 
 def herbs_f(P):
     q = local(P, PQ_C, PQ_R).astype(F32)
     q = np.stack([q[:, 0], q[:, 1], q[:, 2] + 5.0 * q[:, 0] ** 2], 1)
-    d = ellipsoid(q, (0, 0.1000, 0.0020), (0.0420, 0.0460, 0.0190))
-    for c, R, L in HERB:
-        d = smin(d, ellipsoid(q, c, (L * 0.56, L, 0.0058), R), 0.0020)
+    d = smin(ellipsoid(q, (-0.0020, 0.0900, -0.0010), (0.0270, 0.0390, 0.0160)), cone(q, (-0.0100, 0.110, -0.001), (-0.0290, 0.150, -0.001), 0.0060, 0.0034), 0.006)
+    for e, _, _ in herb_leaves(q):
+        d = np.minimum(d, e)
     return d
 
 
 def herbs_paint(P, N):
     q = local(P, PQ_C, PQ_R)
-    c = col(P, hexc('4c5218')) * (1 + 0.16 * noise(P * 60, 1.0, 75)[:, None])
-    c = mix(c, hexc('7f8530'), 0.60 * step(0.0, 0.9, N[:, 1] + 0.3 * N[:, 2]))
-    return mix(c, hexc('2c300c'), 0.6 * step(0.112, 0.078, q[:, 1]))
+    q = np.stack([q[:, 0], q[:, 1], q[:, 2] + 5.0 * q[:, 0] ** 2], 1).astype(F32)
+    best, c = np.full(len(P), 0.004, F32), col(P, hexc('1c1a08'))
+    for i, (e, out_, t) in enumerate(herb_leaves(q)):
+        m = e < best
+        k = mix(col(P, hexc('363f12')), hexc('7b8a38'), 0.80 * step(0.20, 1.0, t)) * (0.84 + 0.30 * ((i * 0.618) % 1.0))
+        k = mix(k, hexc('9aa455'), 0.45 * step(0.16, 0.04, out_) * step(0.95, 0.70, t))
+        k = mix(k, hexc('1a1f08'), 0.70 * step(0.45, 0.12, t))
+        c[m], best[m] = k[m], e[m]
+    return c
 
 
 def boot_f(P):
@@ -1170,11 +1257,11 @@ def boot_paint(P, N):
     q = foot(P)
     c = col(P, BOOT) * (1 + 0.10 * fbm(P, 22, 3, 31)[:, None])
     c = mix(c, hexc('8c5a3a'), 0.70 * step(0.25, 0.95, N[:, 1]) * step(0.07, 0.15, q[:, 2]))
-    c = mix(c, hexc('cf9674'), 0.70 * gauss(np.stack([np.abs(q[:, 0] + 0.012 * np.sign(P[:, 0])), q[:, 1], q[:, 2]], 1), (0.012, 0.106, 0.138), (0.028, 0.022, 0.034)))
+    c = mix(c, hexc('d08a66'), 0.70 * gauss(np.stack([np.abs(q[:, 0] + 0.012 * np.sign(P[:, 0])), q[:, 1], q[:, 2]], 1), (0.012, 0.106, 0.138), (0.028, 0.022, 0.034)))
     c = mix(c, hexc('22130a'), 0.60 * step(0.050, 0.022, q[:, 1]))
-    c = mix(c, hexc('22130a'), 0.62 * step(0.105, 0.200, q[:, 1]))
+    c = mix(c, hexc('22130a'), 0.42 * step(0.105, 0.200, q[:, 1]))
     c = mix(c, hexc('2a180d'), 0.45 * np.exp(-((q[:, 1] - 0.128 + 0.25 * q[:, 2]) / 0.0065) ** 2) * step(-0.02, 0.05, q[:, 2]))
-    return mix(c, hexc('6f4a2c'), 0.30 * step(0.2, 0.9, fbm(P, 60, 2, 32)))
+    return c
 
 
 # ================================================================ brows and eyes
@@ -1185,12 +1272,12 @@ def on_head(x, y, lift):
 
 
 BROWS = [smooth_line([on_head(x, y, 0.0002) for x, y in line], 9) for line in (
-    [(-0.0320, 1.3065), (-0.0480, 1.3105), (-0.0670, 1.3050), (-0.0840, 1.2915)],
-    [(0.0320, 1.3065), (0.0480, 1.3120), (0.0670, 1.3105), (0.0840, 1.3010)])]                       # near and far
+    [(-0.0370, 1.3060), (-0.0530, 1.3105), (-0.0730, 1.3030), (-0.0900, 1.2850)],
+    [(0.0380, 1.3010), (0.0540, 1.3070), (0.0730, 1.3060), (0.0890, 1.2950)])]                       # near and far
 
 
 def brow_f(P):
-    r = np.interp(np.linspace(0, 1, 9), [0, 0.35, 0.7, 1], [0.0034, 0.0054, 0.0048, 0.0020])
+    r = np.interp(np.linspace(0, 1, 9), [0, 0.35, 0.7, 1], [0.0042, 0.0070, 0.0064, 0.0028])
     return np.minimum(tube(P, BROWS[0], r, 0.003), tube(P, BROWS[1], r, 0.003))
 
 
@@ -1203,15 +1290,15 @@ def eye_paint(P, N):
     s = np.where(P[:, 0] >= 0, 1.0, -1.0)
     q = (P - np.stack([s * EYE[0], np.full(len(P), EYE[1]), np.full(len(P), EYE[2])], 1)) / EYE_R
     q = q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)
-    x, y = q[:, 0] + s * 0.03 - 0.055, q[:, 1] + 0.015                                             # both look to the viewer's right
+    x, y = q[:, 0] + np.where(s < 0, 0.105, 0.045), q[:, 1] + 0.050                                # both look at the viewer of the key picture
     front = step(0.0, 0.1, q[:, 2])
-    r = np.hypot(x, y * 0.94) * 1.13
+    r = np.hypot(x, y * 0.94) * np.where(s < 0, 1.10, 1.13)
     c = col(P, hexc('ecdac4'))
     c = mix(c, hexc('c9a486'), 0.45 * step(0.35, 0.90, q[:, 1]))
     c = mix(c, hexc('2a150b'), front * step(1.030, 0.980, r))
     c = mix(c, hexc('5c3014'), front * step(0.93, 0.60, r) * step(0.30, -0.60, y))
     c = mix(c, hexc('140a06'), front * step(0.630, 0.550, r))
-    c = mix(c, hexc('ffffff'), front * step(0.225, 0.180, np.hypot(x - 0.26, y - 0.38)))
+    c = mix(c, hexc('ffffff'), front * step(0.0, 0.045, np.where(s < 0, 0.195, 0.250) - np.hypot(x - 0.26, y - 0.42)))
     c = mix(c, hexc('f6d3a4'), front * 0.9 * step(0.130, 0.085, np.hypot(x + 0.28, y + 0.30)))
     return mix(c, hexc('2e160c'), 0.85 * step(0.74, 0.90, q[:, 1]))                                  # shade of the lashes
 
@@ -1239,7 +1326,7 @@ parts = [
     Part('fringe', fringe_f, flo, fhi, 0.0030 * Q, 700, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),
     Part('ponytail', tail_f, tlo, thi, 0.0036 * Q, 7400, tail_paint, texel=1.3, loose=True, group=tail_group),
     Part('shirt', shirt_f, (-0.300, 0.700, -0.135), (0.300, 1.115, 0.135), 0.0052 * Q, 4300, shirt_paint),
-    Part('sleeves', under_f, (-0.290, 0.690, -0.060), (0.290, 0.895, 0.070), 0.0044 * Q, 1500, under_paint, loose=True),
+    Part('sleeves', under_f, (-0.290, 0.672, -0.085), (0.290, 0.895, 0.070), 0.0044 * Q, 1500, under_paint, loose=True),
     Part('gloves', glove_f, (-0.290, 0.540, -0.075), (0.290, 0.772, 0.115), 0.0038 * Q, 4200, glove_paint, texel=1.1, loose=True),
     Part('dungarees', dung_f, (-0.215, 0.140, -0.135), (0.215, 0.965, 0.150), 0.0055 * Q, 6400, dung_paint, texel=1.15),
     Part('straps', straps_f, (-0.130, 0.840, -0.130), (0.130, 1.110, 0.140), 0.0042 * Q, 1200, straps_paint),
@@ -1247,11 +1334,12 @@ parts = [
     Part('belt', belt_f, (-0.175, 0.715, -0.145), (0.175, 0.780, 0.145), 0.0042 * Q, 900, belt_paint),
     Part('pouches', pouches_f, (-0.190, 0.680, -0.170), (0.190, 0.792, 0.180), 0.0034 * Q, 1500, pouches_paint, texel=1.1),
     Part('bag', bag_f, (-0.275, 0.470, -0.010), (0.045, 0.760, 0.225), 0.0044 * Q, 1500, bag_paint, texel=1.3),
+    Part('roll', roll_f, (-0.290, 0.620, -0.020), (0.045, 0.790, 0.240), 0.0036 * Q, 420, roll_paint, texel=1.2),
     Part('bag_things', bag_things_f, (-0.290, 0.640, -0.030), (0.045, 0.860, 0.240), 0.0036 * Q, 620, bag_things_paint, texel=0.8),
     Part('pocket', pocket_f, (0.030, 0.390, -0.020), (0.250, 0.620, 0.170), 0.0040 * Q, 760, pocket_paint, texel=1.1),
     Part('herbs', herbs_f, (0.010, 0.520, -0.040), (0.290, 0.760, 0.200), 0.0034 * Q, 1900, herbs_paint, texel=0.8),
     Part('boots', boot_f, (-0.270, 0.010, -0.120), (0.270, 0.284, 0.245), 0.0046 * Q, 2700, boot_paint),
-    Part('soles', sole_f, (-0.270, -0.010, -0.120), (0.270, 0.042, 0.245), 0.0042 * Q, 900, flat('3a2414'), texel=0.6),
+    Part('soles', sole_f, (-0.270, -0.010, -0.120), (0.270, 0.042, 0.245), 0.0042 * Q, 900, flat('24150b'), texel=0.6),
 ]
 NAMES = {p.name: p for p in parts}
 if '--parts' in sys.argv:                                                                         # look at single parts only
@@ -1362,7 +1450,7 @@ def settled(V, N):
         near = step(0.05, 0.08, P[:, 2])
         to = np.where(w < a, w * rest / np.maximum(a, 1e-6), w - (a - rest) * (1 - step(0, 0.024, w - a)))
         P[:, 1] = P[:, 1] + (np.sign(v) * to - v) * near
-        P[:, 1] = P[:, 1] + 0.0030 * np.exp(-((P[:, 0] - EYE[0]) / 0.040) ** 2 - ((P[:, 1] - EYE[1]) / 0.050) ** 2) * near
+        P[:, 1] = P[:, 1] + (0.0036 + 0.16 * (P[:, 1] - EYE[1])) * np.exp(-((P[:, 0] - EYE[0]) / 0.040) ** 2 - ((P[:, 1] - EYE[1]) / 0.050) ** 2) * near
         return P
     V = np.asarray(V, float)
     e = 2e-5
@@ -1429,7 +1517,7 @@ def weights(p):
         return blend(*o)
     if n in ('belt', 'pouches'):
         return blend(*spinal(np.full(len(V), BY)))
-    if n in ('bag', 'bag_things'):
+    if n in ('bag', 'bag_things', 'roll'):
         t = 0.30 * step(0.66, 0.52, y)
         return blend(('hips', 0.62 * (1 - t)), ('spine', 0.38 * (1 - t)), ('thigh_l', t))
     return blend(*spinal(y))                                       # straps, buckles
