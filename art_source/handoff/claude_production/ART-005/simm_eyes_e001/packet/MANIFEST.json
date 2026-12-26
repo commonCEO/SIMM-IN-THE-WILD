@@ -1,0 +1,267 @@
+{
+ "id": "ART-005 Simm E001",
+ "file": "simm_e001_game.glb",
+ "bytes": 13556564,
+ "sha256": "5855e2abf4c6f2d54156e0204f197b28f6c10b9e8b134da36966424e28f076f7",
+ "triangles": 50748,
+ "parts": {
+  "SIMM_G001_BODY": {
+   "triangles": 49968,
+   "vertices": 35575,
+   "low": [
+    -0.3083,
+    0.0,
+    -0.282
+   ],
+   "high": [
+    0.3083,
+    1.4,
+    0.2501
+   ],
+   "materials": [
+    "Material.001"
+   ],
+   "blend_shapes": []
+  },
+  "simm_eyes": {
+   "triangles": 396,
+   "vertices": 218,
+   "low": [
+    -0.1037,
+    1.0031,
+    0.1509
+   ],
+   "high": [
+    0.1021,
+    1.0791,
+    0.1808
+   ],
+   "materials": [
+    "simm_eyes"
+   ],
+   "blend_shapes": []
+  },
+  "simm_lids": {
+   "triangles": 384,
+   "vertices": 312,
+   "low": [
+    -0.1046,
+    1.0502,
+    0.1513
+   ],
+   "high": [
+    0.1031,
+    1.0824,
+    0.1737
+   ],
+   "materials": [
+    "simm_lids"
+   ],
+   "blend_shapes": [
+    "blink"
+   ]
+  }
+ },
+ "other_nodes": [
+  "head",
+  "hand_l",
+  "forearm_l",
+  "upper_arm_l",
+  "hand_r_socket",
+  "hand_r",
+  "forearm_r",
+  "upper_arm_r",
+  "chest",
+  "spine",
+  "foot_l",
+  "shin_l",
+  "thigh_l",
+  "foot_r",
+  "shin_r",
+  "thigh_r",
+  "hips",
+  "root",
+  "SimmRig",
+  "simm"
+ ],
+ "joints": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "head",
+  "upper_arm_l",
+  "forearm_l",
+  "hand_l",
+  "upper_arm_r",
+  "forearm_r",
+  "hand_r",
+  "thigh_l",
+  "shin_l",
+  "foot_l",
+  "thigh_r",
+  "shin_r",
+  "foot_r"
+ ],
+ "actions": {
+  "gather": {
+   "channels": 51,
+   "seconds": 0.8
+  },
+  "idle": {
+   "channels": 51,
+   "seconds": 3.0
+  },
+  "walk": {
+   "channels": 51,
+   "seconds": 0.8
+  }
+ },
+ "pictures": [
+  {
+   "name": "Image",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 62109,
+   "sha256": "58b956bd1aa59d6d8f4492809213fa1aab419b446e1b0c76d03b75c14f5950ea"
+  },
+  {
+   "name": "texture_pbr_20250901_normal",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 2477331,
+   "sha256": "b89a4609cbb740cd837944c8e630995ceaee3e41af1206818e738dda686d758d"
+  },
+  {
+   "name": "texture_pbr_20250901",
+   "type": "image/jpeg",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 839492,
+   "sha256": "d05ede19f6115531fc8a6533335d0e4b35db5da4687210579d8b8924facee55a"
+  },
+  {
+   "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 3550759,
+   "sha256": "3dc4132e44070b6c2c0e371c781dbea4c3bd4768f7d5101f3030bbf13babdf25"
+  },
+  {
+   "name": "simm_eyes",
+   "type": "image/png",
+   "size": [
+    512,
+    256
+   ],
+   "bytes": 26095,
+   "sha256": "ad2794eed81deb3feccfb95c3e05c773d79679857b2bf9dd09932e3d4b7727d8"
+  }
+ ],
+ "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
+ "rig_against_original": {
+  "original": "simm_g002.glb",
+  "original_sha256": "3c0bf7e7271550257babbc873b19bad76b55f2ecfe099950d7e3cac73eb26fad",
+  "joint_names_and_order": true,
+  "nodes_kept": true,
+  "parents": true,
+  "rest_transforms_same_numbers": true,
+  "rest_transforms_largest_difference": 0.0,
+  "inverse_bind_matrices_same_bytes": true,
+  "inverse_bind_matrices_sha256": "2ce6caf33387aaca6e6c3cd464fa3d2968fe8c05ba3ac6779ea300a16e3d498d",
+  "actions": {
+   "gather": {
+    "channels": 51,
+    "same_channels": true,
+    "same_bytes": true
+   },
+   "idle": {
+    "channels": 51,
+    "same_channels": true,
+    "same_bytes": true
+   },
+   "walk": {
+    "channels": 51,
+    "same_channels": true,
+    "same_bytes": true
+   }
+  },
+  "extra_actions": [],
+  "sockets": {
+   "hand_r_socket": {
+    "parent": "hand_r",
+    "same": true
+   }
+  },
+  "everything_the_same": true
+ },
+ "imported_again": {
+  "program": "3.6.23",
+  "bones": 17,
+  "actions": [
+   "gather_SimmRig",
+   "idle_SimmRig",
+   "walk_SimmRig"
+  ],
+  "parts": {
+   "SIMM_G001_BODY": {
+    "triangles": 49968,
+    "vertices": 35575,
+    "low": [
+     -0.3083,
+     0.0,
+     -0.282
+    ],
+    "high": [
+     0.3083,
+     1.4,
+     0.2501
+    ],
+    "blend_shapes": []
+   },
+   "simm_eyes": {
+    "triangles": 396,
+    "vertices": 218,
+    "low": [
+     -0.1037,
+     1.0031,
+     0.1509
+    ],
+    "high": [
+     0.1021,
+     1.0791,
+     0.1808
+    ],
+    "blend_shapes": []
+   },
+   "simm_lids": {
+    "triangles": 384,
+    "vertices": 312,
+    "low": [
+     -0.1046,
+     1.0502,
+     0.1513
+    ],
+    "high": [
+     0.1031,
+     1.0824,
+     0.1737
+    ],
+    "blend_shapes": [
+     "blink"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "id": "NPC-001 Bronkings B002",
+ "file": "bronkings_b002_game.glb",
+ "bytes": 3816808,
+ "sha256": "00fbafaf0ab99c965b5bf5610144588883018a75f797ff999691674678c234c6",
+ "triangles": 50707,
+ "parts": {
+  "bronkings_skinned_character": {
+   "triangles": 50227,
+   "vertices": 36514,
+   "low": [
+    -0.4195,
+    -0.0,
+    -0.4452
+   ],
+   "high": [
+    0.7043,
+    1.747,
+    0.2858
+   ],
+   "materials": [
+    "Bronkings_painted",
+    "Bronkings_eyes",
+    "Bronkings_steel"
+   ],
+   "blend_shapes": []
+  },
+  "bronkings_lids": {
+   "triangles": 480,
+   "vertices": 384,
+   "low": [
+    -0.0969,
+    1.5806,
+    0.1219
+   ],
+   "high": [
+    0.0969,
+    1.6172,
+    0.1443
+   ],
+   "materials": [
+    "Bronkings_lids"
+   ],
+   "blend_shapes": [
+    "blink"
+   ]
+  }
+ },
+ "other_nodes": [
+  "jaw",
+  "head",
+  "hand_l_socket",
+  "hand_l",
+  "forearm_l",
+  "upper_arm_l",
+  "hand_r_socket",
+  "hand_r",
+  "forearm_r",
+  "upper_arm_r",
+  "chest",
+  "spine",
+  "foot_l",
+  "shin_l",
+  "thigh_l",
+  "foot_r",
+  "shin_r",
+  "thigh_r",
+  "hips",
+  "root",
+  "bronkings_rig",
+  "bronkings"
+ ],
+ "joints": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "head",
+  "jaw",
+  "upper_arm_l",
+  "forearm_l",
+  "hand_l",
+  "upper_arm_r",
+  "forearm_r",
+  "hand_r",
+  "thigh_l",
+  "shin_l",
+  "foot_l",
+  "thigh_r",
+  "shin_r",
+  "foot_r"
+ ],
+ "actions": {
+  "idle": {
+   "channels": 54,
+   "seconds": 3.0
+  },
+  "talk": {
+   "channels": 54,
+   "seconds": 2.0
+  }
+ },
+ "pictures": [
+  {
+   "name": "bronkings_basecolor",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1439527,
+   "sha256": "4b84cebf2cbe4f2209297094ab1991580ccc67b382da89223996bb4ee83dc392"
+  }
+ ],
+ "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
+ "modelled_parts": {
+  "head": 11367,
+  "eyes": 1299,
+  "brows": 760,
+  "shirt": 6394,
+  "arm_r": 3690,
+  "arm_l": 3692,
+  "trousers": 3296,
+  "boots": 3395,
+  "soles": 1087,
+  "laces": 612,
+  "apron": 4656,
+  "belt": 1482,
+  "straps": 1676,
+  "buckles": 560,
+  "pouch": 1663,
+  "tools": 2678,
+  "cloth": 360,
+  "hammer_head": 880,
+  "hammer_handle": 680,
+  "lids": 480
+ },
+ "rig_against_original": {
+  "original": "bronkings_original_rig.glb",
+  "original_sha256": "2b50f016e464b6a6f031863fdd32dfe31bccab724ed0a95c164d63f2ab948bd3",
+  "joint_names_and_order": true,
+  "nodes_kept": true,
+  "parents": true,
+  "rest_transforms_same_numbers": true,
+  "rest_transforms_largest_difference": 0.0,
+  "inverse_bind_matrices_same_bytes": true,
+  "inverse_bind_matrices_sha256": "497a3efad081b1d2532ba4770326ca2997f8c0b96b0916b0cf1e139538ce8635",
+  "actions": {
+   "idle": {
+    "channels": 54,
+    "same_channels": true,
+    "same_bytes": true
+   },
+   "talk": {
+    "channels": 54,
+    "same_channels": true,
+    "same_bytes": true
+   }
+  },
+  "extra_actions": [],
+  "sockets": {
+   "hand_l_socket": {
+    "parent": "hand_l",
+    "same": true
+   },
+   "hand_r_socket": {
+    "parent": "hand_r",
+    "same": true
+   }
+  },
+  "everything_the_same": true
+ },
+ "imported_again": {
+  "program": "3.6.23",
+  "bones": 18,
+  "actions": [
+   "idle_bronkings_rig",
+   "talk_bronkings_rig"
+  ],
+  "parts": {
+   "bronkings_skinned_character": {
+    "triangles": 50227,
+    "vertices": 36514,
+    "low": [
+     -0.4195,
+     -0.0,
+     -0.4452
+    ],
+    "high": [
+     0.7043,
+     1.747,
+     0.2858
+    ],
+    "blend_shapes": []
+   },
+   "bronkings_lids": {
+    "triangles": 480,
+    "vertices": 384,
+    "low": [
+     -0.0969,
+     1.5806,
+     0.1219
+    ],
+    "high": [
+     0.0969,
+     1.6172,
+     0.1443
+    ],
+    "blend_shapes": [
+     "blink"
+    ]
+   }
+  }
+ }
+}

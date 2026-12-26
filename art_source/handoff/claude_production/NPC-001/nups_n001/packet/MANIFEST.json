@@ -1,0 +1,326 @@
+{
+ "id": "NPC-001 Nups N001",
+ "file": "nups_n001_game.glb",
+ "bytes": 608964,
+ "sha256": "79770def36d2291575448b11e1253e1410d510709cea62e5170c6b19800e4e0c",
+ "triangles": 12520,
+ "parts": {
+  "body": {
+   "triangles": 2600,
+   "vertices": 1775,
+   "low": [
+    -0.1143,
+    0.0002,
+    -0.1137
+   ],
+   "high": [
+    0.1141,
+    0.2965,
+    0.0902
+   ],
+   "materials": [
+    "nups_skin"
+   ],
+   "blend_shapes": []
+  },
+  "head": {
+   "triangles": 5550,
+   "vertices": 3631,
+   "low": [
+    -0.2208,
+    0.2507,
+    -0.1686
+   ],
+   "high": [
+    0.2121,
+    0.555,
+    0.1802
+   ],
+   "materials": [
+    "nups_skin",
+    "nups_skin",
+    "nups_skin"
+   ],
+   "blend_shapes": []
+  },
+  "arm_r": {
+   "triangles": 700,
+   "vertices": 464,
+   "low": [
+    0.0343,
+    0.0933,
+    -0.0356
+   ],
+   "high": [
+    0.1979,
+    0.2659,
+    0.0526
+   ],
+   "materials": [
+    "nups_skin"
+   ],
+   "blend_shapes": []
+  },
+  "antenna_r": {
+   "triangles": 838,
+   "vertices": 633,
+   "low": [
+    0.0296,
+    0.4928,
+    -0.0224
+   ],
+   "high": [
+    0.18,
+    0.698,
+    0.054
+   ],
+   "materials": [
+    "nups_skin",
+    "nups_bulb"
+   ],
+   "blend_shapes": []
+  },
+  "arm_l": {
+   "triangles": 700,
+   "vertices": 463,
+   "low": [
+    -0.198,
+    0.0934,
+    -0.0359
+   ],
+   "high": [
+    -0.0341,
+    0.2658,
+    0.0529
+   ],
+   "materials": [
+    "nups_skin"
+   ],
+   "blend_shapes": []
+  },
+  "antenna_l": {
+   "triangles": 840,
+   "vertices": 602,
+   "low": [
+    -0.1804,
+    0.4927,
+    -0.0224
+   ],
+   "high": [
+    -0.0297,
+    0.698,
+    0.054
+   ],
+   "materials": [
+    "nups_skin",
+    "nups_bulb"
+   ],
+   "blend_shapes": []
+  },
+  "eyes": {
+   "triangles": 780,
+   "vertices": 418,
+   "low": [
+    -0.1634,
+    0.3648,
+    0.0864
+   ],
+   "high": [
+    0.1634,
+    0.4719,
+    0.1614
+   ],
+   "materials": [
+    "nups_eyes"
+   ],
+   "blend_shapes": []
+  },
+  "lids": {
+   "triangles": 512,
+   "vertices": 408,
+   "low": [
+    -0.1635,
+    0.4313,
+    0.0859
+   ],
+   "high": [
+    0.1635,
+    0.4771,
+    0.1566
+   ],
+   "materials": [
+    "nups_lids"
+   ],
+   "blend_shapes": [
+    "blink"
+   ]
+  }
+ },
+ "other_nodes": [
+  "nups"
+ ],
+ "joints": [],
+ "actions": {},
+ "pictures": [
+  {
+   "name": "nups_paint",
+   "type": "image/png",
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 213852,
+   "sha256": "46e986365250d59e37fb95d29989c30e53925ee1bc588adcdc6507622b4cdbb9"
+  },
+  {
+   "name": "nups_eyes",
+   "type": "image/png",
+   "size": [
+    512,
+    256
+   ],
+   "bytes": 20771,
+   "sha256": "83715fe6e0bc06faa8c4e0c93ffa06cbe4bba89f8a74ad65b5811c8376edab51"
+  },
+  {
+   "name": "nups_sparkle",
+   "type": "image/png",
+   "size": [
+    512,
+    256
+   ],
+   "bytes": 8834,
+   "sha256": "50d266b6925e449022b375f069c9d351d16af037c9839477a1aa5f9a2ef9c7b1"
+  }
+ ],
+ "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
+ "imported_again": {
+  "program": "3.6.23",
+  "bones": 0,
+  "actions": [],
+  "parts": {
+   "body": {
+    "triangles": 2600,
+    "vertices": 1775,
+    "low": [
+     -0.1143,
+     0.0002,
+     -0.1137
+    ],
+    "high": [
+     0.1141,
+     0.2965,
+     0.0902
+    ],
+    "blend_shapes": []
+   },
+   "head": {
+    "triangles": 5550,
+    "vertices": 3631,
+    "low": [
+     -0.2208,
+     0.2507,
+     -0.1686
+    ],
+    "high": [
+     0.2121,
+     0.555,
+     0.1802
+    ],
+    "blend_shapes": []
+   },
+   "antenna_r": {
+    "triangles": 838,
+    "vertices": 633,
+    "low": [
+     0.0296,
+     0.4928,
+     -0.0224
+    ],
+    "high": [
+     0.18,
+     0.698,
+     0.054
+    ],
+    "blend_shapes": []
+   },
+   "antenna_l": {
+    "triangles": 840,
+    "vertices": 602,
+    "low": [
+     -0.1804,
+     0.4927,
+     -0.0224
+    ],
+    "high": [
+     -0.0297,
+     0.698,
+     0.054
+    ],
+    "blend_shapes": []
+   },
+   "eyes": {
+    "triangles": 780,
+    "vertices": 418,
+    "low": [
+     -0.1634,
+     0.3648,
+     0.0864
+    ],
+    "high": [
+     0.1634,
+     0.4719,
+     0.1614
+    ],
+    "blend_shapes": []
+   },
+   "lids": {
+    "triangles": 512,
+    "vertices": 408,
+    "low": [
+     -0.1635,
+     0.4313,
+     0.0859
+    ],
+    "high": [
+     0.1635,
+     0.4771,
+     0.1566
+    ],
+    "blend_shapes": [
+     "blink"
+    ]
+   },
+   "arm_r": {
+    "triangles": 700,
+    "vertices": 464,
+    "low": [
+     0.0343,
+     0.0933,
+     -0.0356
+    ],
+    "high": [
+     0.1979,
+     0.2659,
+     0.0526
+    ],
+    "blend_shapes": []
+   },
+   "arm_l": {
+    "triangles": 700,
+    "vertices": 463,
+    "low": [
+     -0.198,
+     0.0934,
+     -0.0359
+    ],
+    "high": [
+     -0.0341,
+     0.2658,
+     0.0529
+    ],
+    "blend_shapes": []
+   }
+  }
+ }
+}

@@ -102,9 +102,8 @@ def head_f(P):
     ym, full = smile(P[:, 0])
     s, front = d, P[:, 2] > 0.05
     end = 0.020 * step(0.75, 0.0, full)
-    low = np.hypot((P[:, 1] - ym + 0.0085) * 0.80, s - 0.001) - 0.0080 * full + end
-    top = np.hypot((P[:, 1] - ym - 0.0050) * 0.90, s) - 0.0050 * full + end
-    d = smin(d, np.where(front, np.minimum(low, top), 1), 0.012)              # lips
+    low = np.hypot((P[:, 1] - ym + 0.0100) * 0.62, s + 0.002) - 0.0085 * full + end
+    d = smin(d, np.where(front, low, 1), 0.016)                               # a soft lower lip; the line of the mouth is paint, a crease this thin breaks up in the mesh
     return smin(d, ear_f(M), 0.014)
 
 
@@ -113,7 +112,7 @@ def head_paint(P, N):
     c = col(P, SKIN) * (1 + 0.016 * fbm(P, 22, 2, 3)[:, None])
     c = mix(c, hexc('f4b27c'), 0.7 * step(1.60, 1.72, P[:, 1]))
     c = mix(c, hexc('ea8a4e'), 0.55 * step(1.52, 1.42, P[:, 1]))                       # warmer towards the jaw
-    c = mix(c, BLUSH, 0.90 * gauss(M, (0.092, 1.514, 0.118), (0.040, 0.030, 0.060)))
+    c = mix(c, BLUSH, 0.70 * gauss(M, (0.092, 1.514, 0.118), (0.044, 0.033, 0.060)))
     c = mix(c, BLUSH, 0.42 * gauss(M, (0.0, 1.533, 0.190), (0.036, 0.028, 0.036)))
     c = mix(c, hexc('ee9468'), 0.50 * step(0.007, -0.001, ear_f(M)) * step(0.144, 0.162, M[:, 0]))
     c = mix(c, hexc('c4703f'), 0.35 * step(1.40, 1.30, P[:, 1]))
@@ -123,7 +122,7 @@ def head_paint(P, N):
     c = mix(c, hexc('d66a55'), 0.80 * front * step(-0.0170, -0.0125, v / np.maximum(full, 0.05)) * step(0.001, -0.001, v) * step(0.0, 0.30, full))
     c = mix(c, hexc('c35a44'), 0.62 * front * step(0.0110, 0.0080, v / np.maximum(full, 0.05)) * step(-0.001, 0.001, v) * step(0.0, 0.30, full))
     c = mix(c, hexc('f0a184'), 0.55 * front * gauss(P * [1, 0, 0] + np.stack([0 * v, v, 0 * v], 1), (0, -0.0085, 0), (0.024, 0.0032, 1)))      # light on the lower lip
-    line = np.exp(-(v / 0.0021) ** 2) * step(MW + 0.006, MW - 0.006, M[:, 0])
+    line = np.exp(-(v / (0.0014 + 0.0013 * full)) ** 2) * step(MW + 0.006, MW - 0.006, M[:, 0])
     c = mix(c, hexc('86341f'), 0.88 * front * line)
     return mix(c, hexc('b2502f'), 0.42 * gauss(M, (MW + 0.004, 1.5030, 0.130), (0.0075, 0.0095, 0.03)))
 
