@@ -21,6 +21,7 @@ SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034),
 WIDE = (0.056, 0.050)
 SKIP = ('eyes', 'lids')
 HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20)      # how far the hue may move; 0.26 for all others
+COOL = dict(bronkings=dict(head=0.05))                                            # how far blue may rise above the light of a spot: a cool rim on warm skin looks pink
 ONE = ('brows', 'soles', 'buckles', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
 
@@ -159,6 +160,8 @@ def main():
         amp = amp + new
         light = amp.mean(1, keepdims=True)                                       # broad light and shade may differ a lot, hue only a little
         amp = np.clip(light, -0.95, 0.95) + np.clip(amp - light, -HUE.get(n, 0.26), HUE.get(n, 0.26))
+        if n in COOL.get(who, {}):
+            amp[:, 2] = np.minimum(amp[:, 2], amp.mean(1) + COOL[who][n])
         table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
         d = np.abs(ref[m] - mine[m]).mean() * 255
         print(f'{n:14s} {int(m.sum()):5d} px, {len(c):2d} spots, mean difference now {d:5.1f} of 255, colour painted {(ref[m].mean(0) * 255).astype(int).tolist()} mine {(mine[m].mean(0) * 255).astype(int).tolist()}')

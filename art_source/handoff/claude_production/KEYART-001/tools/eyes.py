@@ -59,8 +59,8 @@ def dome(c, n, a, b, h, sink, na=18, nr=6):
     return V.astype(F32), N.astype(F32), T, np.array(UV, F32)
 
 
-def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, na=12, steps=(0, 0.2, 0.4, 0.6, 0.76, 0.86, 0.915, 1.0)):
-    """Upper lid as a shell round the dome. Returns open V, shut V, open N, shut N, T, UV (right half of the picture)."""
+def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, steps=(0, 0.2, 0.4, 0.6, 0.76, 0.86, 0.915, 1.0)):
+    """Upper lid as a shell round the dome; rest: size of the open lid, below 1 it hides inside the eye. Returns open V, shut V, open N, shut N, T, UV (right half of the picture)."""
     n = unit(n)
     u = unit(np.array([0, 1.0, 0]) - n * n[1])
     r = np.cross(u, n)
@@ -74,7 +74,7 @@ def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, na=12, steps
             e0, e1 = open_at - (open_at - 14) * q ** 2.4, shut_at + 30 * q ** 2.0
             t = steps[min(i, ns)]
             s = fat if i <= ns else 0.99
-            for e, dst, nn in ((e0, V0, N0), (e1, V1, N1)):
+            for e, dst, nn, s in ((e0, V0, N0, rest or s), (e1, V1, N1, s)):
                 el = np.radians(87 + (e - 87) * t)
                 p = np.array([np.sin(az) * np.cos(el), np.sin(el), np.cos(az) * np.cos(el)])
                 dst.append(np.asarray(c) - n * sink + (r * a * p[0] + u * b * p[1] + n * h * p[2]) * s)
@@ -112,7 +112,7 @@ def add(g, specs, joint, skin, parent, name, tex, mirror_gaze=True):
         if mirror_gaze:                              # both eyes look a little inwards
             d[3][:, 0] += s.get('shift', 0.0) * np.sign(s['c'][0])
     E = join(L)
-    K = join([lid(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink'], s.get('open', 52.0)) for s in specs])
+    K = join([lid(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink'], s.get('open', 52.0), rest=s.get('rest')) for s in specs])
     ti = g.image(png_bytes(tex), name + '_eyes')
     me = g.material(name + '_eyes', tex=ti, rough=0.22)
     ml = g.material(name + '_lids', tex=ti, rough=0.75, two_sided=True)

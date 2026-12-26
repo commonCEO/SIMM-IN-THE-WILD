@@ -442,6 +442,7 @@ def cap_f(P):
     d = s - 0.0190 - 0.0050 * big - 0.003 * (own - 0.5) - full_side(P)
     edge = P[:, 2] - np.interp(P[:, 1], HY, HZ).astype(F32) - 0.008 * noise(P * np.array([16, 26, 16], F32), 1.0, 25)
     d = smax(d, edge * 0.85, 0.018)
+    d = d + 0.0055 * step(0.0050, -0.0040, front_f(P))                                              # stays well below the swept hair where that covers it
     return smax(d, 1.075 - P[:, 1], 0.020)
 
 
@@ -474,8 +475,8 @@ def front_paint(P, N):
             q = hair_colours(P[m], N[m], big, fine, own, al)
             c[m] = mix(q, HAIR_D, 0.42 * step(0.012, 0.001, edge))
     c = mix(c, HAIR_D, 0.70 * np.exp(-((P[:, 0] - PART) / 0.0042) ** 2) * step(1.36, 1.40, P[:, 1]))
-    c = mix(c, hexc('43100a'), 0.75 * gauss(P, (-0.0930, 1.3500, 0.1270), (0.0110, 0.0190, 0.030)))   # shade in the gaps between the wisps
-    c = mix(c, hexc('5a180a'), 0.60 * gauss(P, (-0.0400, 1.4060, 0.1140), (0.0130, 0.0100, 0.030)))
+    c = mix(c, hexc('2e0803'), 0.96 * gauss(P, (-0.0930, 1.3500, 0.1270), (0.0130, 0.0210, 0.030)))   # shade in the gaps between the wisps
+    c = mix(c, hexc('3a0c04'), 0.88 * gauss(P, (-0.0400, 1.4060, 0.1140), (0.0150, 0.0120, 0.030)))
     lit = gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080))
     c = mix(c, hexc('f3c090'), 0.60 * lit)
     return hair_tone(P, c, (0.80, 0.66, 0.60), 1.200, 1.370, 0.0)
@@ -797,7 +798,7 @@ def glove_f(P):
 def glove_paint(P, N):
     far = P[:, 0] > 0
     v = np.where(far, (P[:, 1] - FIST[1]) * 1.13, hand_q(P)[:, 1] - FIST[1]).astype(F32)
-    c = col(P, GLOVE) * (1 + 0.05 * fbm(P, 34, 3, 17)[:, None])
+    c = col(P, hexc('da8244')) * (1 + 0.05 * fbm(P, 34, 3, 17)[:, None])
     c = np.where(far[:, None], c, mix(hexc('d08c3c'), hexc('dcc88e'), step(0.000, 0.040, v)) * (1 + 0.05 * fbm(P, 34, 3, 17)[:, None]))
     c = mix(c, hexc('8f5222'), 0.45 * step(0.1, -0.8, N[:, 1]) * np.where(far, 0.3, 1.0))
     q = P - FIST.astype(F32)
@@ -813,11 +814,19 @@ HEM = [0.2160, 0.0820]                                                          
 LEG = [0.0816, 0.0710, 0.0840, 0.0043, -0.0053]                                                    # radii at hip, knee, hem; extra for the near and for the far leg
 
 
-CREASE = np.array([(0.590, 0.0140), (0.556, 0.0080), (0.5244, 0.0080), (0.4879, 0.0100), (0.4552, 0.0100), (0.400, 0.0100)])       # height and place of the dark fold between the legs
+CREASE = np.array([(0.590, 0.0150), (0.550, 0.0092), (0.525, 0.0042), (0.500, 0.0010), (0.475, 0.0002), (0.450, 0.0016), (0.400, 0.0030)])       # height and place of the near leg's edge
 
 
 def crease_x(y):
     return np.interp(y, CREASE[::-1, 0], CREASE[::-1, 1])
+
+
+def hollow(P):
+    """0 to 1: the dark hollow between the legs as painted: a hard edge along the near leg, a soft one towards the far leg, pointed at the top."""
+    y = P[:, 1]
+    t = P[:, 0] - crease_x(y)
+    k = step(0.566, 0.510, y)
+    return step(-0.0024, 0.0024, t) * np.exp(-(np.maximum(t - 0.0015 - 0.0055 * k, 0) / (0.0030 + 0.0120 * k)) ** 2) * step(0.572, 0.548, y)
 
 
 def legs(P):
@@ -828,7 +837,8 @@ def legs(P):
     d = smin(d, cone(M, (0.064, 0.600, 0.0), (0.1060, 0.372, 0.008), LEG[0], LEG[1]) - side * step(0.60, 0.50, P[:, 1]), 0.03)
     d = smin(d, cone(M, (0.1060, 0.372, 0.008), (0.1095, 0.216, 0.0020), LEG[1], LEG[2]) - side, 0.02)
     d = smin(d, cone(P, GUSSET[0], GUSSET[1], GUSSET[2], GUSSET[3]), 0.030)                          # the cloth between the thighs, closed down to the painted gap
-    return d + 0.0130 * np.exp(-((P[:, 0] - crease_x(y0)) / 0.0150) ** 2) * step(0.580, 0.540, y0) * step(-0.01, 0.02, P[:, 2])
+    t = P[:, 0] - crease_x(y0) - 0.0090
+    return d + 0.0110 * np.exp(-(t / np.where(t < 0, 0.0115, 0.0190)) ** 2) * step(0.580, 0.530, y0) * step(-0.01, 0.02, P[:, 2])
 
 
 GUSSET = ((0.0, 0.590, 0.010), (0.0070, 0.4750, 0.010), 0.0560, 0.0430)
@@ -934,8 +944,7 @@ def dung_paint(P, N):
     seam = np.abs(np.arctan2(z - 0.004, M[:, 0] - ax))                                             # seam down the outside of the leg
     c = mix(c, CORAL_D, 0.55 * step(0.030, 0.012, seam) * step(0.70, 0.66, y))
     c = mix(c, CORAL_D, 0.35 * step(0.0030, 0.0010, np.abs(x - 0.010)) * step(0.60, 0.62, y) * step(0.70, 0.68, y) * front)
-    xc = crease_x(y)
-    c = mix(c, hexc('4c1206'), 0.90 * np.exp(-((x - xc) / 0.0170) ** 2) * step(0.585, 0.545, y) * step(0.40, 0.44, y) * step(-0.05, 0.0, z))      # the crease between the legs
+    c = mix(c, hexc('3c0d04'), 0.92 * hollow(P) * step(0.40, 0.43, y) * step(-0.05, 0.0, z))
     c = mix(c, CORAL_D, 0.42 * step(0.420, 0.210, y))
     inner = step(-0.05, 0.80, -N[:, 0] * np.sign(x)) * step(0.62, 0.52, y)
     c = mix(c, CORAL_D, inner * np.where(x > 0, 0.88, 0.30))                                         # only the far leg is dark on its inner side, as painted
@@ -1165,7 +1174,8 @@ def herbs_paint(P, N):
 
 
 def boot_f(P):
-    return boot_q(foot(P)) * float(FS.min())
+    d = boot_q(foot(P)) * float(FS.min())
+    return d - 0.0150 * np.exp(-((P[:, 1] - 0.165) / 0.050) ** 2) * step(0.122, 0.080, P[:, 0]) * (P[:, 0] > 0)          # the shaft of the far boot is wider on its inner side, as painted
 
 
 def boot_paint(P, N):

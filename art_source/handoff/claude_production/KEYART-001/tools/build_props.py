@@ -725,22 +725,22 @@ def stones():
 # ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X
 def can():
     """A plain grey can as painted: a thick round rim, a smooth body that widens to a light foot, a round hoop, a slim steep spout close to the body with a thick round rose."""
-    top, bot = -0.1146, -0.3560
-    rose, neck = np.array([0.146, top + 0.042, 0]), np.array([0.121, top - 0.008, 0])
+    top, bot = -0.1190, -0.3650
+    rose, neck = np.array([0.146, top + 0.044, 0]), np.array([0.1110, top - 0.001, 0])
     n = (rose - neck) / np.linalg.norm(rose - neck)
     seen = np.radians(163)                                                      # the side that faces the camera of the key picture; the spout is to its left
 
     def body(P):
         d = cone(P, (0, bot + 0.030, 0), (0, top - 0.02, 0), 0.0895, 0.0745)
-        d = smin(d, smax(np.hypot(P[:, 0], P[:, 2]) - 0.0975, np.abs(P[:, 1] - bot - 0.012) - 0.012, 0.010), 0.028)      # the foot
+        d = smin(d, smax(np.hypot(P[:, 0], P[:, 2]) - 0.0955, np.abs(P[:, 1] - bot - 0.012) - 0.012, 0.010), 0.028)      # the foot
         d = smax(d, bot - P[:, 1], 0.008)
         d = smax(d, P[:, 1] - top, 0.008)
         d = smin(d, ring(P, (0, top - 0.002, 0), (0, 1, 0), 0.0667, 0.0106), 0.008)
         d = smax(d, -cyl(P, (0, bot + 0.09, 0), (0, top + 0.06, 0), 0.0565, 0.012), 0.006)
-        d = smin(d, tube(P, [(0.064, top - 0.165, 0), (0.094, top - 0.078, 0), neck], [0.0240, 0.0130, 0.0115], 0.01), 0.016)
-        d = smin(d, cone(P, neck, rose - n * 0.016, 0.0115, 0.0400), 0.012)
-        d = smin(d, cyl(P, rose - n * 0.016, rose + n * 0.008, 0.0580, 0.0110), 0.006)
-        return smax(d, 0.150 - np.linalg.norm(P - (rose + n * 0.163).astype(F32), axis=1), 0.005)                # the face is a little hollow
+        d = smin(d, tube(P, [(0.064, top - 0.165, 0), (0.092, top - 0.078, 0), neck], [0.0240, 0.0140, 0.0130], 0.01), 0.016)
+        d = smin(d, cone(P, neck, rose - n * 0.028, 0.0130, 0.0260), 0.012)
+        d = smin(d, cyl(P, rose - n * 0.032, rose + n * 0.014, 0.0590, 0.0205), 0.006)                            # a thick round head
+        return smax(d, 0.080 - np.linalg.norm(P - (rose + n * 0.0885).astype(F32), axis=1), 0.007)                # its face is a little hollow
 
     def handles(P):
         t = np.linspace(0, np.pi, 17)
@@ -749,35 +749,35 @@ def can():
         return np.minimum(d, tube(P, bezier(A3(-0.070, top - 0.010, 0), A3(-0.158, top - 0.012, 0), A3(-0.082, top - 0.170, 0), 11), [0.0095] * 12, 0.0))
 
     def paint(P, N):
-        c = flat(P, '4b4746')
+        c = flat(P, '4b4d51')
         r = np.hypot(P[:, 0], P[:, 2])
         da = np.mod(np.arctan2(P[:, 0], P[:, 2]) - seen + np.pi, 2 * np.pi) - np.pi                             # 0 towards the camera of the key picture, negative on the side of the spout
         h = (P[:, 1] - bot) / (top - bot)
         wall = step(0.103, 0.097, r) * step(top + 0.004, top - 0.004, P[:, 1])
-        c = mix(c, '9a9288', 0.90 * np.exp(-((da + 1.00) / 0.34) ** 2) * wall * step(0.05, 0.75, h))          # the light side
-        c = mix(c, '5f5a59', 0.60 * np.exp(-((da - 0.55) / 0.34) ** 2) * wall)
-        c = mix(c, '2b2624', 0.60 * step(0.95, 1.45, da) * step(2.6, 1.9, da) * wall)
+        c = mix(c, '9a9690', 0.90 * np.exp(-((da + 1.00) / 0.34) ** 2) * wall * step(0.05, 0.75, h))          # the light side
+        c = mix(c, '85858a', 0.90 * step(0.20, 0.62, da) * step(2.4, 1.4, da) * wall * step(0.02, 0.35, h))   # light that comes back from the side of the trousers
         c = mix(c, '3c3738', 0.6 * step(0.0, -0.7, N[:, 1]))
+        c = mix(c, '2a2622', 0.55 * wall * step(top - 0.030, top - 0.012, P[:, 1]))                             # shade under the rim
         foot = step(bot + 0.040, bot + 0.018, P[:, 1]) * step(-0.5, 0.1, N[:, 1]) * step(0.075, 0.085, r)
-        c = mix(c, 'c8b4a0', foot * (0.22 + 0.74 * np.exp(-((da + 0.95) / 0.62) ** 2)))
+        c = mix(c, 'd2bca6', foot * (0.06 + 0.90 * np.exp(-((da + 1.05) / 0.58) ** 2)))
         rim = step(top - 0.010, top - 0.001, P[:, 1]) * step(0.052, 0.058, r) * step(0.082, 0.078, r)
-        c = mix(c, 'a59c90', rim * (0.55 + 0.45 * np.exp(-((da + 0.7) / 0.9) ** 2)))
+        c = mix(c, 'a59f96', rim * (0.45 + 0.55 * np.exp(-((np.abs(da) - 1.1) / 0.6) ** 2)))
         spout = step(0.088, 0.100, P[:, 0])
         c = mix(c, '7d766d', 0.70 * spout)
         c = c * (1 + 0.06 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
-        ins = step(0.0600, 0.0575, r) * step(top + 0.002, top - 0.010, P[:, 1])
-        c = mix(c, '1c1a12', ins * lerp(0.55, 1.0, step(top - 0.006, top - 0.045, P[:, 1])))
+        ins = step(0.0610, 0.0580, r) * step(top + 0.006, top - 0.006, P[:, 1])
+        c = mix(c, '0e0c07', ins * lerp(0.70, 1.0, step(top - 0.002, top - 0.030, P[:, 1])))
         q = P - rose.astype(F32)
         v = q @ n.astype(F32)
         rr = np.linalg.norm(q - v[:, None] * n.astype(F32), axis=1)
-        on = step(-0.030, -0.022, v) * spout
-        c = mix(c, '918a80', 0.80 * on)
-        c = mix(c, 'b3aa9c', 0.80 * on * step(0.047, 0.053, rr) * step(-0.012, -0.004, v))
-        c = mix(c, '6a625a', 0.65 * on * np.exp(-((rr - 0.0420) / 0.0045) ** 2) * step(-0.006, 0.0, v))
-        face = step(0.0385, 0.0355, rr) * step(-0.010, -0.004, v) * on
+        on = step(-0.044, -0.030, v) * spout
+        c = mix(c, '88827d', 0.85 * on)
+        c = mix(c, 'a8a3a0', 0.80 * on * np.exp(-((rr - 0.047) / 0.012) ** 2) * step(-0.010, 0.004, v))
+        c = mix(c, '4a4643', 0.80 * on * step(0.0370, 0.0300, rr) * step(-0.004, 0.004, v))                     # the hollow face
+        face = step(0.0330, 0.0300, rr) * step(-0.010, -0.004, v) * on
         u, w = q @ np.cross(n, [0, 0, 1.0]).astype(F32), q[:, 2]
         dots = step(0.0036, 0.0022, np.hypot((u + 0.1) % 0.0135 - 0.00675, (w + 0.1) % 0.0135 - 0.00675))
-        return mix(c, '4b4a46', 0.75 * face * dots)
+        return mix(c, '2f2d2b', 0.75 * face * dots)
     parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.24, top + 0.12, 0.12), 0.0050, 3000, paint, texel=1.0),
              Part('handles', handles, (-0.17, bot, -0.03), (0.10, 0.03, 0.03), 0.0050, 1000, paint, texel=0.8)]
     build(parts, hide_depth=0.003)
@@ -790,7 +790,7 @@ def can():
 # ---------------------------------------------------------------- daisies, origin at the grip, growing along +Y
 def daisies():
     """The bunch in Leina's hand, measured on the painting: two white flowers with orange hearts, one broad upright leaf, olive leaves to the sides, a red root."""
-    heads = [((0.046, 0.206, 0.040), (0.26, 0.20, 0.94), 0.0450, 5), ((-0.052, 0.198, 0.034), (-0.34, 0.16, 0.92), 0.0365, 5)]
+    heads = [((0.042, 0.206, 0.040), (0.26, 0.20, 0.94), 0.0460, 5), ((-0.060, 0.193, 0.034), (-0.40, 0.10, 0.91), 0.0370, 5)]
 
     def petals(P):
         d = np.full(len(P), 9.0, F32)
@@ -811,30 +811,31 @@ def daisies():
         d = np.full(len(P), 9.0, F32)
         for c, q, r, n in heads:
             A = frame(q, (0, 1, 0.1))
-            d = np.minimum(d, ellipsoid(P, np.array(c) + A[:, 1] * 0.006, A3(r * 0.33, r * 0.24, r * 0.33), A))
+            d = np.minimum(d, ellipsoid(P, np.array(c) + A[:, 1] * 0.0085, A3(r * 0.40, r * 0.25, r * 0.36), A))
         return d
 
     def stems(P):
-        d = tube(P, [(0, -0.075, 0), (0, 0.02, 0), (0.002, 0.150, -0.004)], [0.0095, 0.0120, 0.0075])
+        d = tube(P, [(-0.016, -0.078, 0), (-0.004, -0.030, -0.002), (0, 0.030, -0.002), (0.002, 0.150, -0.004)], [0.0060, 0.0085, 0.0095, 0.0075])
         for c, q, r, n in heads:
             c, q = np.array(c), np.array(q) / np.linalg.norm(q)
             d = smin(d, tube(P, [(0, 0.040, 0), c * [0.45, 0.62, 0.2], c - q * 0.022, c - q * 0.004], [0.0070, 0.0062, 0.0062, 0.0090], 0.01), 0.005)
         return d
 
     def root(P):
-        d = tube(P, [(0, -0.052, 0), (0.001, -0.076, 0.002), (-0.001, -0.098, 0.003), (-0.004, -0.124, 0.002)], [0.0100, 0.0165, 0.0125, 0.0026], 0.008)
-        return smin(d, tube(P, [(0.001, -0.094, 0.002), (0.007, -0.114, 0.005), (0.009, -0.130, 0.006)], [0.0046, 0.0030, 0.0014]), 0.003)
+        d = tube(P, [(-0.016, -0.074, 0), (-0.020, -0.092, 0.002), (-0.023, -0.112, 0.003), (-0.025, -0.134, 0.002)], [0.0100, 0.0165, 0.0160, 0.0055], 0.010)
+        return smin(d, tube(P, [(-0.025, -0.132, 0.002), (-0.027, -0.152, 0.002), (-0.025, -0.170, 0.003)], [0.0050, 0.0026, 0.0012]), 0.004)
 
     def white(P, N):
         c = mix(flat(P, 'fbf7ee'), 'd9cfc0', 0.55 * step(0.2, -0.8, N[:, 1]))
         for o, q, r, n in heads:
-            c = mix(c, 'e9b07a', 0.55 * np.exp(-(np.linalg.norm(P - np.array(o, F32), axis=1) / (r * 0.42)) ** 2))
-        return c
-    lo, hi = (-0.12, -0.17, -0.07), (0.14, 0.29, 0.11)
+            c = mix(c, 'e9b07a' if r > 0.04 else 'cfc3a2', 0.62 * np.exp(-(np.linalg.norm(P - np.array(o, F32), axis=1) / (r * 0.46)) ** 2))
+        o = np.array(heads[0][0]) + A3(0.022, -0.010, 0)
+        return mix(c, 'eab488', 0.50 * np.exp(-(np.linalg.norm(P - o.astype(F32), axis=1) / 0.017) ** 2))              # the warm shade on the right flower
+    lo, hi = (-0.12, -0.19, -0.07), (0.14, 0.29, 0.11)
     parts = [Part('petals', petals, lo, hi, 0.0032, 2400, white, texel=1.3),
-             Part('eyes', eyes, lo, hi, 0.0044, 320, lambda P, N: mix(flat(P, 'd9792a'), 'a34c16', 0.7 * step(0.3, -0.6, N[:, 1])), texel=0.8),
-             Part('stems', stems, lo, hi, 0.0048, 700, lambda P, N: mix(flat(P, '73801f'), '3f4d14', 0.6 * step(0.3, -0.6, N[:, 1])), texel=0.6),
-             Part('root', root, lo, hi, 0.0044, 380, lambda P, N: mix(flat(P, 'b0402a'), '6f2414', 0.6 * step(0.3, -0.7, N[:, 1]) + 0.3 * step(-0.135, -0.150, P[:, 1])), texel=0.6)]
+             Part('eyes', eyes, lo, hi, 0.0044, 320, lambda P, N: mix(np.where((P[:, 0] > 0)[:, None], flat(P, 'd9792a'), flat(P, '9c8a5e')), 'a34c16', 0.6 * step(0.3, -0.6, N[:, 1]) * (P[:, 0] > 0)), texel=0.8),
+             Part('stems', stems, lo, hi, 0.0048, 700, lambda P, N: mix(mix(flat(P, '73801f'), '3f4d14', 0.6 * step(0.3, -0.6, N[:, 1])), '2a0f06', 0.94 * step(0.070, 0.035, P[:, 1])), texel=0.6),
+             Part('root', root, lo, hi, 0.0044, 380, lambda P, N: mix(flat(P, '8a2f19'), '4a1c10', np.clip(0.5 * step(0.3, -0.7, N[:, 1]) + 0.9 * step(-0.132, -0.148, P[:, 1]) + 0.5 * step(-0.090, -0.078, P[:, 1]), 0, 1)), texel=0.6)]
     build(parts, hide_depth=None)
     shade(parts, union(parts), reach=0.05, n=16, steps=4)
     olive = palette([(0.0, '1d2807', '28350a', '36440f'), (0.30, '33420a', '46540e', '5c6714'), (0.58, '56640f', '6f7a16', '8a8c1e'), (0.80, '7d8717', '9a9b20', 'b5ae2c'), (1.0, 'aca526', 'c4bc38', 'd8cf58')], seed=5)
@@ -842,16 +843,16 @@ def daisies():
     broad = petal(na=8, m=3, dome=0.34, bend=0.20, tip=0.62, belly=0.36)
     hang = petal(na=8, m=3, dome=0.42, bend=2.4, tip=0.34, belly=0.46)
     #    base, direction, upper side, length, width, tone
-    for L, p, d, u, l, w, s in ((broad, (0.004, 0.178, -0.010), (0.30, 1.0, -0.06), (-0.5, 0.15, 1), 0.122, 0.050, 0.36),
-                                (broad, (0.000, 0.160, -0.006), (-0.10, 1.0, -0.02), (0.3, 0.15, 1), 0.108, 0.066, 0.20),
+    for L, p, d, u, l, w, s in ((broad, (0.004, 0.172, -0.010), (0.17, 1.0, -0.06), (-0.35, 0.15, 1), 0.122, 0.064, 0.27),
+                                (broad, (0.000, 0.160, -0.006), (-0.34, 1.0, -0.02), (0.3, 0.15, 1), 0.092, 0.066, 0.19),
                                 (broad, (-0.004, 0.142, -0.004), (-0.52, 1.0, 0.05), (0, 0.2, 1), 0.084, 0.050, 0.22),
                                 (hang, (0.002, 0.118, 0.004), (0.92, 0.50, 0.30), (0, 1, 0.35), 0.084, 0.066, 0.26),
                                 (hang, (0.004, 0.092, 0.006), (0.70, 0.20, 0.60), (0, 1, 0.6), 0.054, 0.042, 0.22),
-                                (hang, (-0.002, 0.120, 0.004), (-0.90, 0.36, 0.36), (0, 1, 0.45), 0.058, 0.054, 0.44),
+                                (hang, (-0.002, 0.120, 0.004), (-0.90, 0.36, 0.36), (0, 1, 0.45), 0.058, 0.058, 0.44),
                                 (hang, (0.000, 0.100, -0.006), (0.35, 0.50, -0.80), (0, 1, -0.4), 0.080, 0.050, 0.22),
                                 (hang, (-0.002, 0.084, -0.006), (-0.55, 0.40, -0.72), (0, 1, -0.4), 0.080, 0.050, 0.20),
-                                (hang, (0.002, 0.126, 0.008), (0.10, 0.80, 0.62), (0, 0.6, 1), 0.054, 0.034, 0.62),
-                                (hang, (-0.004, 0.124, 0.006), (-0.50, 0.85, 0.50), (0, 0.6, 1), 0.046, 0.030, 0.55)):
+                                (hang, (0.002, 0.126, 0.008), (0.10, 0.80, 0.62), (0, 0.6, 1), 0.054, 0.034, 0.44),
+                                (hang, (-0.004, 0.124, 0.006), (-0.50, 0.85, 0.50), (0, 0.6, 1), 0.046, 0.030, 0.36)):
         B.leaf(L, np.array(p), frame(d, u), (l, w, w), s, mix_n=0)
     nt, V = save_plant(os.path.join(OUT, 'daisies.glb'), 'daisies', B, olive, parts, wood_size=512, wood_tint=(0.6, 0.55, 0.5))
     print(f'{time.time() - t0:5.1f}s daisies', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
