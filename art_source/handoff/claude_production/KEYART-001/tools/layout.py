@@ -17,6 +17,10 @@ def tip(g, h, lean):
     return np.asarray(g, float) + h * np.array([0, math.cos(a), -math.sin(a)])
 
 
+# contact shade of loose things: half width, half depth, strength (they take it with them when they are picked up)
+BLOT = dict(stone_a=(0.26, 0.20, 0.75), stone_b=(0.33, 0.25, 0.75), stone_c=(0.12, 0.10, 0.70), log_a=(0.38, 0.16, 0.55), log_b=(0.38, 0.20, 0.55), log_c=(0.40, 0.22, 0.55), simm=(0.30, 0.22, 0.60), leina=(0.28, 0.20, 0.60), bronkings=(0.36, 0.25, 0.60))
+
+
 def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw):
     g = cam.ground(px, py)
     L = LEAN.get(asset, 0) if lean is None else lean
@@ -29,6 +33,8 @@ def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw
             else:
                 hi = m
         scale = lo / H0[asset]
+    if asset in BLOT:
+        kw.setdefault('blot', [round(v * (scale if n < 2 else 1), 3) for n, v in enumerate(BLOT[asset])])
     items.append(dict(asset=asset, part=part, pos=[round(float(v), 4) for v in g], yaw=yaw, scale=round(float(scale), 4), lean=L, **kw))
 
 
@@ -213,7 +219,7 @@ def noise(cells, seed):
 
 
 e = m + 0.42 * noise(56, 1) + 0.30 * noise(150, 2) + 0.16 * noise(380, 3)
-soil = np.clip((e - 0.5) / 0.30 + 0.5, 0, 1)
+soil = np.clip((e - 0.5) / 0.17 + 0.5, 0, 1)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
 macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
 # how light the turf is painted, read off the painting on a coarse grid (20 across, 13 down): dark under the trees, bright in the open
@@ -241,7 +247,24 @@ fx, fy = gx - ix, gy - iy
 tone = (tg[iy, ix] * (1 - fx) + tg[iy, ix + 1] * fx) * (1 - fy) + (tg[iy + 1, ix] * (1 - fx) + tg[iy + 1, ix + 1] * fx) * fy
 tone = np.asarray(Image.fromarray(tone.astype(np.float32)).resize((N, N), Image.BICUBIC)).astype(float)
 macro = np.clip((tone - 0.30) / 1.10 + macro, 0, 1)
-rgb = np.stack([soil, soft, macro], 2)
-Image.fromarray((rgb * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0)).save('../assets/ground_mask.png')
+# contact shade under everything that stays where it is: half width, half depth, strength
+FOOT = dict(oak=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.44, 0.36, 0.66), boulder=(0.60, 0.46, 0.66), bench=(0.72, 0.52, 0.42), tent=(0.80, 0.62, 0.62),
+            mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.52, 0.44, 0.45), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
+light = np.ones((N, N), np.float32)
+for i in items:
+    if i['asset'] in FOOT:
+        a, b, k = FOOT[i['asset']]
+        a, b = a * i['scale'], b * i['scale']
+        x, z = i['pos'][0] + 0.10 * a, i['pos'][2] + 0.04 * b                                              # a little away from the sun
+        u, v = int(((x - c0[0]) / SPAN + 0.5) * N), int(((z - c0[1]) / SPAN + 0.5) * N)
+        w = int(1.7 * a / SPAN * N) + 2
+        if u + w < 0 or v + w < 0 or u - w >= N or v - w >= N:
+            continue
+        y0, y1, x0, x1 = max(v - w, 0), min(v + w, N), max(u - w, 0), min(u + w, N)
+        d2 = ((wx[y0:y1, x0:x1] - x) / a) ** 2 + ((wz[y0:y1, x0:x1] - z) / b) ** 2
+        light[y0:y1, x0:x1] *= 1 - k * np.exp(-1.6 * d2 ** 1.3)
+light = np.clip(light + 0.06 * (1 - light) * (noise(150, 9) * 4), 0, 1)
+rgba = np.stack([soil, soft, macro, light], 2)
+Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.0)).save('../assets/ground_mask.png')
 json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open('../layout.json', 'w'), indent=1)
 print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'tile x', [round(float(cam.ground(x, 620)[0]), 3) for x in (757, 843, 920)], 'z', [round(float(cam.ground(1000, y)[2]), 3) for y in (620, 700, 783)])

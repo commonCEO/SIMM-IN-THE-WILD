@@ -75,8 +75,8 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.90), P.get("sg", 0.70), P.get("sb", 0.60)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.61), P.get("tb", 0.60)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.61)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.61), P.get("tb", 0.60)))
 	mi.material_override = mat
 	add_child(mi)
 
@@ -92,6 +92,7 @@ func _place(it: Dictionary) -> void:
 	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
 	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
+	if it.has("blot"): _blot(n, it)
 	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if it.has("tone"):                                     # a tree further back in the wood, darker as a whole
@@ -142,10 +143,25 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	add_child(n)
 
+func _blot(n: Node3D, it: Dictionary) -> void:
+	# contact shade of a loose thing: it lies on the ground and goes away with the thing
+	var m := MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = Vector2(it.blot[0], it.blot[1]) * 2.0
+	m.mesh = q
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://blot.gdshader")
+	mat.set_shader_parameter("dark", it.blot[2])
+	m.material_override = mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(m)
+	m.top_level = true                                     # flat on the ground although the thing itself leans back; its place counts in the world only once it is in the tree
+	m.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(it.yaw)), Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+
 func _mask(x: float, z: float) -> Color:
 	var c := Vector2(L.mask.center[0], L.mask.center[1])
 	var u := (Vector2(x, z) - c) / float(L.mask.span) + Vector2(0.5, 0.5)
-	if u.x < 0 or u.y < 0 or u.x >= 1 or u.y >= 1: return Color(0, 0, 0.5)
+	if u.x < 0 or u.y < 0 or u.x >= 1 or u.y >= 1: return Color(0, 0, 0.5, 1)
 	return maskimg.get_pixel(int(u.x * maskimg.get_width()), int(u.y * maskimg.get_height()))
 
 func _grass() -> void:
@@ -153,7 +169,7 @@ func _grass() -> void:
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
-	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1100)), 0.42, 1.0]]:
+	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1700)), 0.42, 1.0]]:
 		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
 		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 		var xf: Array[Transform3D] = []
@@ -168,10 +184,10 @@ func _grass() -> void:
 			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
 			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
 			var s := rng.randf_range(0.75, 1.25)
-			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 1.0), s * rng.randf_range(0.8, 1.25) * P.get("gh", 0.8), s * P.get("gw", 1.0)))
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.88), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.85) if tall else P.get("gh", 0.55)), s * P.get("gw", 0.88)))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.14), 0, 1))
-			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 1.38))).srgb_to_linear())
+			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07), 0, 1))
+			cl.append((base * Color(P.get("gr", 0.97), P.get("gg", 1.01), P.get("gb", 1.30)) * lerpf(0.55, 1.0, k.a)).srgb_to_linear())
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
