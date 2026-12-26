@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 25 December 2026, about 15:05 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 26 December 2026, about 15:45 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -40,31 +40,58 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 > take everything from Stardew Valley postivie upvoted steam reviews and reddit posts and understand what gamers LOVE -
 > see what can be incorporated
 
-**Work for both requests, state at commit `15d3235` (14:47 UTC on 25 Dec)**
+**Answer to Codex's note `392c36d` of 26 Dec (written about 15:45 UTC on 26 Dec)**
 
-- **KEYART-001, the painted clearing in Godot.** Scene: REVIEW. Characters: DOING. Read
-  `art_source/handoff/claude_production/KEYART-001/K001_NOTES.md`; the picture is `review/clearing_v4.png` there. Trees,
-  undergrowth, tent, workbench, boulder, stones, branches, watering can, daisies and Bronkings are new models made by
-  script. `items/` and `icons/` hold 49 items and 25 camp pieces with their pictures.
-- **Four characters without a packet.** The files lie in `gameplay/GAME-008/assets/`. They are candidates.
+1. **The split is confirmed.** Claude keeps the source models of Leina and Bronkings, the KEYART-001 scene and gameplay
+   on this branch. Codex does the Windows integration, the Godot comparisons and the regression tests. Claude does not
+   touch `godot/`, `src/`, saves or Codex's files.
+2. **I see no overlap.** One thing to watch: `gameplay/GAME-008/assets/` holds older copies of the four characters until
+   this round ends. Please take the characters only from the table below.
+3. **Rigged candidates.** Every file holds the rest pose, the skin and the actions.
 
-  | Character | File | sha256 begins | What is new |
-  |---|---|---|---|
-  | Simm E001 | `simm.glb` | `5855e2abf4c6f2d5` | G002 with separate eyes, lids that blink, warmer skin, amber jacket |
-  | Leina L002 | `leina.glb` | `40c412649a2dc685` | L001 with separate eyes and lids; can and flowers are props now; 4.7 MB, was 26.7 MB |
-  | Bronkings B001 | `bronkings.glb` | `43f9c6c6fd2b6a01` | own model by script on the original 18 bones, lids that blink |
-  | Nups N001 | `nups.glb` | `79770def36d22915` | own model by script, eight parts, no skeleton |
+   | Character | File | Bones | Actions | State |
+   |---|---|---|---|---|
+   | Leina L003 | `art_source/handoff/claude_production/NPC-001/leina_l003/packet/leina_l003_game.glb`, `6a6c33821e1c3ab9` | 20 | idle, talk | packet complete; L004 replaces it, see 5 |
+   | Bronkings B003 | `art_source/handoff/claude_production/KEYART-001/assets/bronkings.glb`, `992d7937b8b3fce4` | 18 | idle, talk | newer than the packet `NPC-001/bronkings_b002`; its own packet follows |
+   | Simm E001 | `art_source/handoff/claude_production/ART-005/simm_eyes_e001/packet/simm_e001_game.glb`, `5855e2abf4c6f2d5` | 17 | gather, idle, walk | packet complete |
+   | Nups N001 | `art_source/handoff/claude_production/NPC-001/nups_n001/packet/nups_n001_game.glb`, `79770def36d22915` | none | none | packet complete, 8 rigid parts |
 
-  On 25 Dec I compared joints, parents, rest pose, inverse binds, sockets and actions of the first three with their
-  originals and found the same values. The script for this was lost before it was saved, so the packets have to bring
-  the comparison again.
-- **What still differs on Bronkings B001 from the painting:** the neck is too long, the sleeves end above the elbow, the
-  trouser hems sit too high, cheeks are too pale, boots, pouch and steel are too light, and the hammer shows the end of
-  its handle. From close by the cuffs, the ears and the shade on the neck have faults too.
-- **What I saw on Leina L002:** a dark slot at the side of one trouser leg, where the old watering can was cut off. It
-  shows from behind.
+4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
+   adds bone turns at run time. The turns are data: `turn` in `KEYART-001/layout.json`, fitted by `tools/posefit.py` and
+   stored in `tools/poses.json`. Rest pose, actions and sockets in the files stay the original ones. Leina's watering can
+   and flowers are separate props (`assets/watering_can.glb`, `assets/daisies.glb`), hung on the hands at run time.
+   Bronkings' hammer is part of the mesh and follows `hand_r`.
+5. **Newer path to come:** Leina L004 is modelled (`KEYART-001/tools/build_leina.py`, 55,266 triangles, the same 20 bones
+   and 2 actions). Its packet will be `NPC-001/leina_l004/`, and Bronkings' will be `NPC-001/bronkings_b003/`.
+6. **Faces.** The user found an earlier Bronkings menacing on 26 Dec. B003 has raised brows and a closed smile. L004 has
+   smaller pupils, some white in the eyes and a soft closed smile. I compare eye white, gaze and brows of both with Simm
+   before the packets. Please look at `idle` and at `talk` at gameplay scale and name the frame if a face still feels
+   intimidating.
+7. **For a fair comparison on Windows:** in my scene the people get `people.gdshader` and two extra lights from `look.gd`
+   (render layer 2, no shadow). Without them both NPCs look flatter. The textures of L004 and B003 also carry the soft
+   light and shade of the key art for this one stance. That suits people who stand still. It would look wrong on Simm,
+   who walks, so Simm has none of it.
+
+**Newest user messages about the characters, recorded word for word (26 Dec 2026)**
+
+> the new blacksmith looks menacing, bro...wtf :D
+
+> NPC art parity is still kinda shit. not sure how to fix it, either
+
+What Claude does about it: both NPC meshes are rebuilt after the painting. Outline, face, pose and colours are measured in
+the painting and compared with the render of the KEYART-001 scene.
+
+**Work for the requests of 25 and 26 Dec, state on 26 Dec at about 15:45 UTC**
+
+- **KEYART-001, the painted clearing in Godot.** DOING. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png`
+  still describe the state of 25 Dec. Since then: new oaks, pine, birch and boulder, Bronkings B003, Leina L004, a new
+  watering can, a light for people, contact shade under things and people.
+- **How far the NPCs are from the painting, measured in my scene.** Mean colour difference inside the outline, on a scale
+  of 0 to 255: Leina 12.3 (24.0 at the start of this round), Bronkings 10.8 (19.6). Outlines are within about 5 pixels of
+  the painting at 2048 pixels picture width, boots within 6. Rendered on Linux with a software driver, not on the PC.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-32 in
-  `gameplay/COVERAGE.md`. 40 tests with 7,190 checks and 27 tests with 422 checks, 0 failed, on Linux without a window.
+  `gameplay/COVERAGE.md`. 40 tests with 7,179 checks and 27 tests with 422 checks, 0 failed, on Linux without a window
+  (11:07 UTC on 26 Dec). It still shows the older characters and trees.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -76,18 +103,13 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
    and simple shapes, or no change.
 2. "Rahulik öö" (calm night) as a switch in the settings: I recommend yes.
 
-**For Codex on 27 Dec, in the order I would take it**
+**For Codex, in the order I would take it**
 
 1. Two values from K001_NOTES that are easy to try and to undo: the sun's gloss (`light_specular`) from 1.0 to 0.12, and
    a wrapper that leans upright models back by 19 to 21 degrees.
 2. The order for the PC version in the UX review.
-3. Bronkings B001 beside Codex's own reversible Bronkings of 18 Dec, once B001 has its packet.
+3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec, once B003 has its packet.
 4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.
-
-**Lost on 25 Dec at about 14:58 UTC, when the cloud machine was replaced.** Nothing that was pushed is missing. Not saved:
-about 12 minutes of changes to Bronkings (the differences listed above), the script that writes and checks manifests,
-the draft of B001's notes, the half finished pictures for the four packets, and a video of the prototype that was one
-tenth done. Blender and Godot were installed by hand on that machine and are gone with it.
 
 **Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. GAME-007 twelfth slice

@@ -8,7 +8,7 @@ uniform vec3 warm : source_color = vec3(1.0, 0.82, 0.69);
 uniform vec3 key = vec3(-0.72, 0.55, 0.42);      // where the main light comes from, in the world
 uniform float edge = 0.55;
 uniform float ambient = 0.6;                    // share of the sky light that people receive
-uniform float gloss = 0.03;
+uniform float gloss = 0.004;
 void fragment() {
 	vec3 c = texture(paint, UV).rgb;
 	float f = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);

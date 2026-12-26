@@ -724,50 +724,62 @@ def stones():
 
 # ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X
 def can():
-    """A plain grey can as painted: a thick round rim, a smooth body that widens to a light foot, a hoop, a long spout from low on the body with a broad rose."""
-    top, bot = -0.105, -0.362
+    """A plain grey can as painted: a thick round rim, a smooth body that widens to a light foot, a round hoop, a slim steep spout close to the body with a thick round rose."""
+    top, bot = -0.1146, -0.3560
+    rose, neck = np.array([0.146, top + 0.042, 0]), np.array([0.121, top - 0.008, 0])
+    n = (rose - neck) / np.linalg.norm(rose - neck)
+    seen = np.radians(163)                                                      # the side that faces the camera of the key picture; the spout is to its left
 
     def body(P):
-        d = cone(P, (0, bot + 0.030, 0), (0, top - 0.02, 0), 0.0930, 0.0830)
-        d = smin(d, smax(np.hypot(P[:, 0], P[:, 2]) - 0.1010, np.abs(P[:, 1] - bot - 0.012) - 0.012, 0.010), 0.028)      # the foot
+        d = cone(P, (0, bot + 0.030, 0), (0, top - 0.02, 0), 0.0895, 0.0745)
+        d = smin(d, smax(np.hypot(P[:, 0], P[:, 2]) - 0.0975, np.abs(P[:, 1] - bot - 0.012) - 0.012, 0.010), 0.028)      # the foot
         d = smax(d, bot - P[:, 1], 0.008)
         d = smax(d, P[:, 1] - top, 0.008)
-        d = smin(d, ring(P, (0, top - 0.004, 0), (0, 1, 0), 0.0830, 0.0105), 0.010)
-        d = smax(d, -cyl(P, (0, bot + 0.09, 0), (0, top + 0.06, 0), 0.0700, 0.012), 0.006)
-        s = [(0.070, bot + 0.070, 0), (0.132, top - 0.105, 0), (0.172, top + 0.006, 0)]
-        d = smin(d, tube(P, s, [0.030, 0.0215, 0.0165], 0.01), 0.024)
-        a, b = np.array(s[1], float), np.array(s[2], float)
-        n = (b - a) / np.linalg.norm(b - a)
-        d = smin(d, cone(P, b - n * 0.004, b + n * 0.036, 0.017, 0.052), 0.014)
-        d = smax(d, (P - (b + n * 0.044).astype(F32)) @ n.astype(F32), 0.010)
-        return smin(d, ring(P, b + n * 0.036, n, 0.0500, 0.0068), 0.006)
+        d = smin(d, ring(P, (0, top - 0.002, 0), (0, 1, 0), 0.0667, 0.0106), 0.008)
+        d = smax(d, -cyl(P, (0, bot + 0.09, 0), (0, top + 0.06, 0), 0.0565, 0.012), 0.006)
+        d = smin(d, tube(P, [(0.064, top - 0.165, 0), (0.094, top - 0.078, 0), neck], [0.0240, 0.0130, 0.0115], 0.01), 0.016)
+        d = smin(d, cone(P, neck, rose - n * 0.016, 0.0115, 0.0400), 0.012)
+        d = smin(d, cyl(P, rose - n * 0.016, rose + n * 0.008, 0.0580, 0.0110), 0.006)
+        return smax(d, 0.150 - np.linalg.norm(P - (rose + n * 0.163).astype(F32), axis=1), 0.005)                # the face is a little hollow
 
     def handles(P):
-        d = tube(P, bezier(A3(0.070, top - 0.006, 0), A3(0, 0.111, 0), A3(-0.070, top - 0.006, 0), 13), [0.0105] * 13, 0.0)          # its highest point is the origin
-        return np.minimum(d, tube(P, bezier(A3(-0.080, top - 0.025, 0), A3(-0.142, top - 0.045, 0), A3(-0.090, bot + 0.095, 0), 9), [0.0105] * 10, 0.0))
+        t = np.linspace(0, np.pi, 17)
+        hoop = np.stack([0.0670 * np.sign(np.cos(t)) * np.abs(np.cos(t)) ** 0.62, top - 0.006 + (0.006 - top) * np.sin(t) ** 0.72, 0 * t], 1)          # its highest point is the origin
+        d = tube(P, hoop, [0.0098] * 17, 0.0)
+        return np.minimum(d, tube(P, bezier(A3(-0.070, top - 0.010, 0), A3(-0.158, top - 0.012, 0), A3(-0.082, top - 0.170, 0), 11), [0.0095] * 12, 0.0))
 
     def paint(P, N):
-        c = flat(P, '686260')
+        c = flat(P, '4b4746')
         r = np.hypot(P[:, 0], P[:, 2])
-        az = np.arctan2(P[:, 0], P[:, 2])                                       # 0 in front, positive towards the spout
-        wall = step(0.105, 0.098, r) * step(top + 0.004, top - 0.004, P[:, 1])
-        sheen = np.exp(-((np.abs(az) - 0.95) / 0.34) ** 2)                      # two soft upright lights, as on beaten tin
-        c = mix(c, 'a39b95', 0.75 * sheen * wall * step(-0.4, 0.3, 1 - np.abs(N[:, 1])))
-        c = mix(c, '4a4442', 0.45 * np.exp(-((np.abs(az) - 0.15) / 0.36) ** 2) * wall)
+        da = np.mod(np.arctan2(P[:, 0], P[:, 2]) - seen + np.pi, 2 * np.pi) - np.pi                             # 0 towards the camera of the key picture, negative on the side of the spout
+        h = (P[:, 1] - bot) / (top - bot)
+        wall = step(0.103, 0.097, r) * step(top + 0.004, top - 0.004, P[:, 1])
+        c = mix(c, '9a9288', 0.90 * np.exp(-((da + 1.00) / 0.34) ** 2) * wall * step(0.05, 0.75, h))          # the light side
+        c = mix(c, '5f5a59', 0.60 * np.exp(-((da - 0.55) / 0.34) ** 2) * wall)
+        c = mix(c, '2b2624', 0.60 * step(0.95, 1.45, da) * step(2.6, 1.9, da) * wall)
         c = mix(c, '3c3738', 0.6 * step(0.0, -0.7, N[:, 1]))
-        c = mix(c, 'c9c2bc', 0.75 * step(0.35, 0.95, N[:, 1]) + 0.35 * step(bot + 0.030, bot + 0.012, P[:, 1]) * step(-0.3, 0.2, N[:, 1]))
-        c = c * (1 + 0.07 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
-        ins = step(0.0725, 0.0700, r) * step(top + 0.004, top - 0.012, P[:, 1])
-        c = mix(c, '23282a', ins * lerp(0.55, 1.0, step(top - 0.01, top - 0.06, P[:, 1])))
-        a, b = np.array([0.132, top - 0.105, 0]), np.array([0.172, top + 0.006, 0])
-        n = (b - a) / np.linalg.norm(b - a)
-        q = P - (b + n * 0.044).astype(F32)
-        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.050, 0.045, np.linalg.norm(q, axis=1))
+        foot = step(bot + 0.040, bot + 0.018, P[:, 1]) * step(-0.5, 0.1, N[:, 1]) * step(0.075, 0.085, r)
+        c = mix(c, 'c8b4a0', foot * (0.22 + 0.74 * np.exp(-((da + 0.95) / 0.62) ** 2)))
+        rim = step(top - 0.010, top - 0.001, P[:, 1]) * step(0.052, 0.058, r) * step(0.082, 0.078, r)
+        c = mix(c, 'a59c90', rim * (0.55 + 0.45 * np.exp(-((da + 0.7) / 0.9) ** 2)))
+        spout = step(0.088, 0.100, P[:, 0])
+        c = mix(c, '7d766d', 0.70 * spout)
+        c = c * (1 + 0.06 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
+        ins = step(0.0600, 0.0575, r) * step(top + 0.002, top - 0.010, P[:, 1])
+        c = mix(c, '1c1a12', ins * lerp(0.55, 1.0, step(top - 0.006, top - 0.045, P[:, 1])))
+        q = P - rose.astype(F32)
+        v = q @ n.astype(F32)
+        rr = np.linalg.norm(q - v[:, None] * n.astype(F32), axis=1)
+        on = step(-0.030, -0.022, v) * spout
+        c = mix(c, '918a80', 0.80 * on)
+        c = mix(c, 'b3aa9c', 0.80 * on * step(0.047, 0.053, rr) * step(-0.012, -0.004, v))
+        c = mix(c, '6a625a', 0.65 * on * np.exp(-((rr - 0.0420) / 0.0045) ** 2) * step(-0.006, 0.0, v))
+        face = step(0.0385, 0.0355, rr) * step(-0.010, -0.004, v) * on
         u, w = q @ np.cross(n, [0, 0, 1.0]).astype(F32), q[:, 2]
-        dots = step(0.0040, 0.0025, np.hypot((u + 0.1) % 0.014 - 0.007, (w + 0.1) % 0.014 - 0.007))
-        return mix(c, '3a4044', face * dots)
-    parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.29, top + 0.09, 0.12), 0.0056, 3000, paint, texel=1.0),
-             Part('handles', handles, (-0.17, bot, -0.03), (0.10, 0.03, 0.03), 0.0060, 900, paint, texel=0.8)]
+        dots = step(0.0036, 0.0022, np.hypot((u + 0.1) % 0.0135 - 0.00675, (w + 0.1) % 0.0135 - 0.00675))
+        return mix(c, '4b4a46', 0.75 * face * dots)
+    parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.24, top + 0.12, 0.12), 0.0050, 3000, paint, texel=1.0),
+             Part('handles', handles, (-0.17, bot, -0.03), (0.10, 0.03, 0.03), 0.0050, 1000, paint, texel=0.8)]
     build(parts, hide_depth=0.003)
     F = union(parts)
     shade(parts, F, reach=0.08, n=20, steps=5)

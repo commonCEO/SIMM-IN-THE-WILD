@@ -302,6 +302,14 @@ class Part:
         self.V = self.T = self.N = self.UV = None
 
 
+def border(p):
+    """Vertices on an open edge (where hidden faces were taken away): they may only join their like, or a notch opens."""
+    e, c = np.unique(np.sort(np.concatenate([p.T[:, [0, 1]], p.T[:, [1, 2]], p.T[:, [2, 0]]]), 1), axis=0, return_counts=True)
+    b = np.zeros(len(p.V), bool)
+    b[e[c == 1]] = True
+    return b
+
+
 def tidy(p):
     """Collapses slivers and triangles that turned over when the thinned mesh was pulled back onto the surface."""
     n = 0
@@ -313,10 +321,12 @@ def tidy(p):
         bad = np.flatnonzero(((f * p.N[p.T].mean(1)).sum(1) < 0.15 * a) | (a < 0.03 * e.max(1) ** 2))
         if not len(bad):
             break
-        to, busy = np.arange(len(p.V)), np.zeros(len(p.V), bool)
+        to, busy, rim = np.arange(len(p.V)), np.zeros(len(p.V), bool), border(p)
         for t in bad[np.argsort(a[bad])]:
             k = int(np.argmin(e[t]))
             i, j = p.T[t, k], p.T[t, (k + 1) % 3]
+            if rim[j] and not rim[i]:
+                i, j = j, i
             if not busy[p.T[t]].any():
                 to[j] = i
                 busy[p.T[t]] = True
@@ -344,6 +354,7 @@ def mend(p, far=0.0006):
     """Vertices that did not reach the surface (they hang in a crease between two shapes) or went through a thin wall start again from their neighbours."""
     used = np.unique(p.T)
     bad = np.union1d(used[~(np.abs(p.f(p.V[used])) < far)], turned(p))
+    rim = border(p)
     for v in bad:
         ring1 = np.setdiff1d(p.T[(p.T == v).any(1)], bad)
         if not len(ring1):
@@ -360,7 +371,8 @@ def mend(p, far=0.0006):
             p.V[v] = c[k]
             p.N[v] = n[k]
         else:                                                     # no place for it: it joins the nearest neighbour
-            j = ring1[np.argmin(np.linalg.norm(A - p.V[v], axis=1))]
+            c = ring1[rim[ring1]] if rim[v] and rim[ring1].any() else ring1
+            j = c[np.argmin(np.linalg.norm(p.V[c] - p.V[v], axis=1))]
             p.T[p.T == v] = j
             ok = (p.T[:, 0] != p.T[:, 1]) & (p.T[:, 1] != p.T[:, 2]) & (p.T[:, 2] != p.T[:, 0])
             if p.UV is not None:

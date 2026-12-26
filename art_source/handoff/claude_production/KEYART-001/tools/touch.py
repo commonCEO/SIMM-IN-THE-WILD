@@ -17,11 +17,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from clay import srgb_to_linear                                                 # noqa: E402
 
-SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042))                           # spacing of the spots and their radius, metres
+SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
 SKIP = ('eyes', 'lids')
-HUE = dict(head=0.20, hair=0.20, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20)      # how far the hue may move; 0.26 for all others
-ONE = ('brows', 'soles', 'buckles')                                            # parts that take one colour
+HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20)      # how far the hue may move; 0.26 for all others
+ONE = ('brows', 'soles', 'buckles', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
 
 
