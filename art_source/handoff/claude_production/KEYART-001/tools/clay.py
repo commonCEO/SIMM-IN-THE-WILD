@@ -294,13 +294,41 @@ def par(f, least=30000, workers=4):
 class Part:
     """One closed shell: distance function, box, grid step, target triangles, paint and weights."""
 
-    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None):
+    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None, loose=False):
         self.name, self.f, self.lo, self.hi, self.h, self.tris = name, f, lo, hi, h, tris
         self.paint, self.weights, self.mat, self.texel, self.keep = paint, weights, mat, texel, keep
+        self.loose = loose            # moves against the other parts: hides nothing of them and loses nothing to them
         self.V = self.T = self.N = self.UV = None
 
 
-def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004, max_angle=66.0):
+def tidy(p):
+    """Collapses slivers and triangles that turned over when the thinned mesh was pulled back onto the surface."""
+    n = 0
+    for _ in range(6):
+        A = p.V[p.T]
+        f = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0])
+        a = np.linalg.norm(f, axis=1)
+        e = np.linalg.norm(A - np.roll(A, -1, 1), axis=2)                 # sides 0-1, 1-2, 2-0
+        bad = np.flatnonzero(((f * p.N[p.T].mean(1)).sum(1) < 0.15 * a) | (a < 0.03 * e.max(1) ** 2))
+        if not len(bad):
+            break
+        to, busy = np.arange(len(p.V)), np.zeros(len(p.V), bool)
+        for t in bad[np.argsort(a[bad])]:
+            k = int(np.argmin(e[t]))
+            i, j = p.T[t, k], p.T[t, (k + 1) % 3]
+            if not busy[p.T[t]].any():
+                to[j] = i
+                busy[p.T[t]] = True
+        p.T = to[p.T]
+        ok = (p.T[:, 0] != p.T[:, 1]) & (p.T[:, 1] != p.T[:, 2]) & (p.T[:, 2] != p.T[:, 0])
+        if p.UV is not None:
+            p.UV = p.UV.reshape(-1, 3, 2)[ok].reshape(-1, 2)
+        n += int((~ok).sum())
+        p.T = p.T[ok]
+    return n
+
+
+def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004, max_angle=66.0, clean=False):
     """Mesh every part, drop faces buried in other parts, thin and unwrap in Blender, settle again."""
     few = len(parts) < 3
     for p, (V, Q) in zip(parts, pmap(lambda i: surface(par(parts[i].f) if few else parts[i].f, parts[i].lo, parts[i].hi, parts[i].h), len(parts), 1 if few else 4)):
@@ -309,7 +337,7 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         for p in parts:
             hid = np.zeros(len(p.V), bool)
             for o in parts:
-                if o is p or not hasattr(o, 'f'):
+                if o is p or not hasattr(o, 'f') or getattr(o, 'loose', False) or getattr(p, 'loose', False):
                     continue
                 lo = np.asarray(o.lo) - 0.01
                 hi = np.asarray(o.hi) + 0.01
@@ -347,6 +375,8 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         return V, normals(p.f, V, p.h * 0.35).astype(F32)
     for p, (V, N) in zip(parts, pmap(fin, len(parts))):
         p.V, p.N = V, N
+    if clean:
+        log(f'{sum(tidy(p) for p in parts)} slivers and turned triangles collapsed')
     log(f'{len(parts)} parts, {sum(len(p.T) for p in parts)} triangles')
     return parts
 
@@ -419,7 +449,15 @@ def shade(parts, F, workers=4, fine=None, **kw):
         p.fine = Fine(p, fine) if fine else None
         P.append((p.fine.V[p.fine.first], p.fine.N[p.fine.first]) if fine else (p.V, p.N))
     jobs = [(i, s, min(s + 3000, len(q[0]))) for i, q in enumerate(P) for s in range(0, len(q[0]), 3000)]
-    r = pmap(lambda i: occlusion(F, P[jobs[i][0]][0][jobs[i][1]:jobs[i][2]], P[jobs[i][0]][1][jobs[i][1]:jobs[i][2]], **kw), len(jobs), workers)
+
+    def one(i):
+        k, a, b = jobs[i]
+        V, N = P[k][0][a:b], P[k][1][a:b]
+        if fine:                                                      # points inside a flat triangle move onto the true surface first
+            V = settle(parts[k].f, V, parts[k].h, 1)
+            N = normals(parts[k].f, V, parts[k].h * 0.35).astype(F32)
+        return occlusion(F, V, N, **kw)
+    r = pmap(one, len(jobs), workers)
     for i, p in enumerate(parts):
         p.ao = np.concatenate([a for a, j in zip(r, jobs) if j[0] == i])
         if fine:

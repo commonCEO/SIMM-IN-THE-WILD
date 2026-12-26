@@ -60,8 +60,8 @@ def least(a, b):
     return np.eye(3) + k + k @ k / (1 + c)
 
 
-def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, bend=0.55):
-    """Turns for an arm: rest directions of the upper arm, the forearm and the held thing, and where each should point."""
+def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, bend=0.55, palm=None):
+    """Turns for an arm: rest directions of the upper arm, the forearm and the held thing, and where each should point. palm: where palm0 should point, up the forearm when left out."""
     out = []
     R = np.eye(3)
     if upper is not None:
@@ -70,7 +70,7 @@ def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, b
     if fore is not None:
         F = least(R @ unit(fore0), fore) @ R
         if held is not None:
-            up = -unit(fore)
+            up = -unit(fore) if palm is None else unit(palm)
             H = frame2(held, up) @ frame2(held0, palm0).T
             # roll of the forearm that brings the held thing towards its aim
             a, b = F @ unit(held0), unit(held)
@@ -93,10 +93,10 @@ put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l', 'watering_
     turn=[['head', -4, 10, 0]]
     + reach('l', (-0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.33, -0.94, -0.04), fore=(-0.26, -0.95, 0.12))
     + reach('r', (0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0.25, 0.97), (0, 1, 0), upper=(0.24, -0.95, 0.14), fore=(0.575, 0.56, 0.58), held=(0.05, 0.96, 0.18)))
-HD = unit([0.55, 0.22, 0.80])                  # hammer handle in the hanging right hand, from build_bronkings.py
-put('bronkings', 1430, 674, top=400, yaw=0, anim='idle',
-    turn=[['head', -3, 2, 0], ['upper_arm_l', 5, 0, 2], ['forearm_l', -14, 0, 3]]
-    + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.12, -0.99, 0.02), fore=(0.34, -0.60, 0.72), held=(0.84, 0.36, 0.40)))
+HD = unit([0.60, 0.12, -0.80])                 # hammer handle in the hanging right hand, from build_bronkings.py
+put('bronkings', 1424, 681, top=403, yaw=14, anim='idle',
+    turn=[['head', -2, -3, 3], ['upper_arm_l', -8, 0, -9], ['forearm_l', -4, 0, 2], ['thigh_r', 0, 0, 8], ['foot_r', 0, 16, -8]]
+    + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.10, -0.985, 0.14), fore=(0.530, -0.790, 0.310), held=(0.802, 0.326, -0.500), palm=(-0.436, 0.877, 0.189)))
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1104, 536, scale=1.07, yaw=-40, squash=[1.0, 1.10, 0.76])
