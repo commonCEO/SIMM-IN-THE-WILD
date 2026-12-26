@@ -680,9 +680,8 @@ HLOW = unit(HD + 0.190 * HV)      # below the hand it hangs a little deeper, as 
 GS = 1.06
 
 
-def grip_f(P):
-    """Right hand closed round the thick handle, back of the hand away from the body, thumb forward."""
-    q = (SOCK + (P - SOCK) / GS).astype(F32)
+def grip_frame(P):
+    """The right hand's own frame: along the handle to the thumb, up, out of the back of the hand; wrap() goes round the handle."""
     g = HRAD / GS + 0.0120
 
     def at(a, b, d):
@@ -690,36 +689,65 @@ def grip_f(P):
 
     def wrap(o, ang, r=g):
         return at(o, r * np.sin(np.radians(ang)), r * np.cos(np.radians(ang)))
-    d = box(q, at(0.0, g + 0.004, 0.012), (0.062, 0.026, 0.031), 0.025, np.stack([HT, HV, HK], 1))
+    return (SOCK + (P - SOCK) / GS).astype(F32), g, at, wrap
+
+
+def grip_tubes(P):
+    q, g, at, wrap = grip_frame(P)
+    return [tube(q, [wrap(o, 52, g - 0.006), wrap(o, 12), wrap(o, -32), wrap(o, -78), wrap(o, -125), wrap(o, -165, g - 0.003)], [rr * 1.02, rr * 1.06, rr * 1.02, rr, rr * 0.96, rr * 0.88], 0.010)
+            for o, rr in ((0.0530, 0.0192), (0.0180, 0.0207), (-0.0180, 0.0202), (-0.0530, 0.0182))]
+
+
+def grip_f(P):
+    """Right hand closed round the thick handle, back of the hand away from the body, thumb forward."""
+    q, g, at, wrap = grip_frame(P)
+    d = box(q, at(0.0, g + 0.004, 0.014), (0.063, 0.027, 0.034), 0.026, np.stack([HT, HV, HK], 1))
     d = smin(d, cone(q, (0.3130, 0.840, 0.014), at(0.0, g + 0.012, 0.004), 0.0350, 0.0390), 0.03)
-    for o, rr in [(0.0530, 0.0190), (0.0180, 0.0205), (-0.0180, 0.0200), (-0.0530, 0.0180)]:
-        f = tube(q, [wrap(o, 52), wrap(o, 12), wrap(o, -32), wrap(o, -78), wrap(o, -125), wrap(o, -165, g - 0.003)], [rr * 1.05, rr * 1.04, rr, rr, rr * 0.96, rr * 0.88], 0.010)
-        d = smin(d, f, 0.0150)                                                                       # the fingers are hardly parted, as painted
+    fi = None
+    for f in grip_tubes(P): fi = f if fi is None else smin(fi, f, 0.0080)
+    d = smin(d, fi, 0.0125)
     th = tube(q, [at(0.014, g + 0.018, -0.006), at(0.016, g * 0.70, -g + 0.006), at(0.010, -g * 0.26, -g - 0.002)], [0.0225, 0.0195, 0.0170], 0.012)
-    return smin(d, th, 0.010) * GS
+    return smin(d, th, 0.008) * GS
 
 
 FC, FSC, FR = np.array([0.3127, 0.7140, 0.0200]), 1.48, rot(0, -66, 0)
 
 
-THUMB_GAP = (FC + FR @ (np.array([0.004, -0.054, 0.0420]) * FSC)) * [-1, 1, 1]
+THUMB_GAP = (FC + FR @ (np.array([0.004, -0.060, 0.0430]) * FSC)) * [-1, 1, 1]
+
+
+OPEN_C = np.array([0.3127, 0.800, 0.020])
+OPEN_FINGERS = [(-0.0318, 0.0146, 0.0130), (-0.0124, 0.0160, 0.0034), (0.0076, 0.0163, 0.0000), (0.0268, 0.0154, 0.0044)]      # along the knuckles to the thumb: place, radius, how much higher it ends
+
+
+def open_frame(P):
+    q = P * np.array([-1, 1, 1], F32)
+    return (OPEN_C + ((q - FC) @ FR) / FSC).astype(F32)
+
+
+def open_tubes(q):
+    """Fingers of the left hand: over the knuckle, down, and back into the palm."""
+    c = OPEN_C
+    return [tube(q, [c + [-0.0070, 0.0040, z * 0.92], c + [0.0068, -0.0320, z], c + [0.0105, -0.0620 + up, z], c + [-0.0100, -0.0885 + up, z], c + [-0.0330, -0.0760 + up, z * 0.98], c + [-0.0320, -0.0530 + up, z * 0.96]],
+                 [rr * 0.98, rr * 1.07, rr * 1.04, rr, rr * 0.96, rr * 0.88], 0.008) for z, rr, up in OPEN_FINGERS]
 
 
 def open_f(P):
-    """Left hand: loosely closed, its back to the front; the thumb hangs apart from the fingers at the body's side, as painted."""
-    c = np.array([0.3127, 0.800, 0.020])
-    q = P * np.array([-1, 1, 1], F32)
-    q = (c + ((q - FC) @ FR) / FSC).astype(F32)
-    d = cone(q, c + [0, 0.085, 0.002], c + [0, 0.034, 0.002], 0.0350, 0.0310)
+    """Left hand: a relaxed fist, its back to the front; the thumb hangs beside the forefinger at the body's side, as painted."""
+    c, q = OPEN_C, open_frame(P)
+    d = cone(q, c + [0, 0.085, 0.002], c + [0, 0.030, 0.001], 0.0350, 0.0300)
+    d = smin(d, box(q, c + [-0.0010, -0.0040, -0.0010], (0.0190, 0.0350, 0.0395), 0.0170), 0.020)                    # back of the hand and palm
     f = None
-    for z, L, rr in [(-0.0310, 0.068, 0.0152), (-0.0130, 0.084, 0.0162), (0.0060, 0.097, 0.0164), (0.0225, 0.100, 0.0154)]:
-        a = c + [0.004, -0.020, z]
-        t = tube(q, [c + [-0.001, 0.050, z * 0.30 + 0.002], a, a + [0.006, -L * 0.42, 0.001], a + [-0.014, -L * 0.72, 0.001], a + [-0.040, -L * 0.66, 0.0]], [0.0215, rr * 1.10, rr, rr * 0.97, rr * 0.90], 0.010)      # from the wrist over the knuckle to the curled tip
-        f = t if f is None else smin(f, t, 0.011)                                                  # the fingers are hardly parted
-    d = smin(d, f, 0.016)
-    th = tube(q, [c + [0.000, 0.004, 0.022], c + [-0.002, -0.022, 0.0460], c + [-0.006, -0.052, 0.0590], c + [-0.012, -0.080, 0.0540], c + [-0.017, -0.096, 0.0420]], [0.0170, 0.0145, 0.0130, 0.0122, 0.0112], 0.010)
-    d = smin(d, ellipsoid(q, c + [-0.016, -0.054, 0.034], (0.0130, 0.0340, 0.0260)), 0.006)                # the palm behind the gap
-    return smin(d, th, 0.009) * FSC
+    for t in open_tubes(q): f = t if f is None else smin(f, t, 0.0048)
+    d = smin(d, f, 0.0075)
+    th = tube(q, [c + [-0.0040, 0.0060, 0.0260], c + [-0.0030, -0.0240, 0.0460], c + [-0.0040, -0.0520, 0.0560], c + [-0.0100, -0.0780, 0.0530]], [0.0185, 0.0162, 0.0146, 0.0126], 0.010)
+    return smin(d, th, 0.0055) * FSC
+
+
+def creases(tubes, deep):
+    """1 in the valley between two fingers, 0 on their backs and away from them."""
+    e = np.sort(np.stack(tubes), 0)
+    return step(0.0056, 0.0008, e[1] - e[0]) * step(deep, 0.35 * deep, e[0])
 
 
 def hand_r(P):
@@ -734,7 +762,8 @@ def arm_paint(P, N):
     """The skin of the face, a little redder at the hands."""
     c = col(P, SKIN) * (1 + 0.014 * fbm(P, 20, 2, 91)[:, None])
     c = mix(c, hexc('bc6243'), 0.42 * step(0.84, 0.70, P[:, 1]))
-    return mix(c, hexc('772e18'), 0.60 * gauss(P, THUMB_GAP, (0.020, 0.032, 0.028)))                   # the gap between thumb and fingers
+    c = mix(c, hexc('8a3c22'), 0.42 * np.where(P[:, 0] < 0, creases(open_tubes(open_frame(P)), 0.0070) * step(-0.022, -0.040, open_frame(P)[:, 1] - OPEN_C[1]), creases(grip_tubes(P), 0.0085)))
+    return mix(c, hexc('772e18'), 0.45 * gauss(P, THUMB_GAP, (0.014, 0.034, 0.024)))                   # the gap between thumb and fingers
 
 
 HA = HV                           # long axis of the hammer head, upright across the handle
@@ -798,8 +827,8 @@ def snap(p):
 
 
 BROWS = [smooth_line([snap([q]) for q in line], 11) for line in (
-    [(-0.0390, 1.6305, 0.1440), (-0.0545, 1.6350, 0.1393), (-0.0721, 1.6350, 0.1331), (-0.0892, 1.6290, 0.1269), (-0.1010, 1.6170, 0.1119)],
-    [(0.0410, 1.6305, 0.1490), (0.0565, 1.6350, 0.1435), (0.0741, 1.6350, 0.1391), (0.0912, 1.6290, 0.1319), (0.1035, 1.6170, 0.1195)])]                       # near and far, as in the painting, a little higher at the inner ends
+    [(-0.0400, 1.6375, 0.1440), (-0.0550, 1.6375, 0.1393), (-0.0710, 1.6330, 0.1331), (-0.0855, 1.6240, 0.1269), (-0.0965, 1.6120, 0.1160)],
+    [(0.0420, 1.6375, 0.1490), (0.0570, 1.6375, 0.1435), (0.0730, 1.6330, 0.1391), (0.0875, 1.6240, 0.1319), (0.0985, 1.6120, 0.1230)])]                       # near and far, as in the painting, a little higher at the inner ends
 
 
 def brow_line(P):
@@ -808,11 +837,11 @@ def brow_line(P):
 
 
 def brow_f(P):
-    """Thick brows, flat on the forehead, high at the inner end and falling outwards: strong and kind."""
+    """Thick brows, flat on the forehead, high and thick at the nose and falling outwards: kind, also from the game camera 40 degrees above."""
     r, t = brow_line(P)
     s = head_f(P)
     side = np.sqrt(np.maximum(r ** 2 - s ** 2, 0))
-    return (np.hypot(side, s * 1.75) - np.interp(t, [0, 0.18, 0.45, 0.78, 1], [0.0088, 0.0126, 0.0136, 0.0110, 0.0060])) * 0.75
+    return (np.hypot(side, s * 1.75) - np.interp(t, [0, 0.15, 0.40, 0.75, 1], [0.0112, 0.0128, 0.0124, 0.0092, 0.0045])) * 0.75
 
 
 def brow_paint(P, N):
@@ -844,8 +873,8 @@ parts = [
     Part('head', lambda P: smin(big(head_f)(P), throat_f(P), 0.030), (-0.255, 1.18, -0.225), (0.255, 1.84, 0.260), 0.0036 * Q, 12400, bigp(head_paint), texel=2.0, group=head_regions, care=lambda p: lips(hs(p))),
     Part('brows', big(brow_f), (-0.150, 1.58, 0.03), (0.150, 1.70, 0.200), 0.0028 * Q, 1300, bigp(brow_paint), texel=1.4),
     Part('shirt', shirt_f, (-A, 0.78, -0.24), (A, 1.44, 0.25), 0.0070 * Q, 6800, shirt_paint),
-    Part('arm_r', hand_r, (0.17, 0.64, -0.15), (0.46, 1.16, 0.18), 0.0052 * Q, 4000, arm_paint, texel=1.15, loose=True),
-    Part('arm_l', hand_l, (-0.46, 0.53, -0.13), (-0.17, 1.16, 0.17), 0.0052 * Q, 4000, arm_paint, texel=1.15, loose=True),
+    Part('arm_r', hand_r, (0.17, 0.64, -0.15), (0.46, 1.16, 0.18), 0.0046 * Q, 5000, arm_paint, texel=1.15, loose=True),
+    Part('arm_l', hand_l, (-0.46, 0.53, -0.13), (-0.17, 1.16, 0.17), 0.0046 * Q, 5000, arm_paint, texel=1.15, loose=True),
     Part('trousers', hips_f, (-0.29, 0.185, -0.22), (0.29, 0.92, 0.22), 0.0070 * Q, 3300, hips_paint, texel=0.85),
     Part('boots', boot_f, (-0.34, 0.00, -0.16), (0.34, 0.30, 0.28), 0.0055 * Q, 3600, boot_paint),
     Part('soles', sole_f, (-0.34, -0.01, -0.16), (0.34, 0.04, 0.28), 0.0045 * Q, 900, flat('1d0f08'), texel=0.6),

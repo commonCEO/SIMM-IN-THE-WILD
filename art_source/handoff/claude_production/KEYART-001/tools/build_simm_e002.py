@@ -72,7 +72,7 @@ vest = vest - strap
 hand = skin * step(0.60, 0.55, y)
 face = skin * (1 - hand)
 flush = face * step(0.050, 0.075, z) * step(0.86, 0.90, y) * step(0.19, 0.16, np.abs(x)) * step(0.42, 0.49, sat)
-flush = flush * (1 - step(0.060, 0.045, np.abs(x)) * step(0.985, 0.970, y))                        # the red of the cheeks, not ears and lips
+flush = flush * (1 - step(0.060, 0.045, np.abs(x)) * step(0.985, 0.970, y) * step(0.915, 0.930, y))  # the red of the cheeks, not ears and lips
 
 # what each material is multiplied by, in linear light, and how much ridges and grooves show
 TONE = dict(face=(face, (1.12, 0.80, 0.62), 0.06), hand=(hand, (0.82, 0.39, 0.29), 0.10), coat=(coat, (0.71, 0.395, 0.02), 0.20),

@@ -28,7 +28,7 @@ SHIRT = hexc('cc7626')
 CREAM = hexc('dcc09a')
 CORAL, CORAL_D, CORAL_L = hexc('b04228'), hexc('6e2214'), hexc('c95a38')
 OLIVE, OLIVE_L = hexc('35370e'), hexc('727a1e')
-GLOVE, CUFF = hexc('bb7844'), hexc('594a16')
+GLOVE, CUFF = hexc('d29450'), hexc('a39a5e')
 BOOT = hexc('422817')
 
 
@@ -411,9 +411,9 @@ NEAR = [fat(c, w, 40 + i, sink=0.0090) for i, (c, w) in enumerate([             
     ([[-0.0325, 1.4270, 0.0430], [-0.0870, 1.4040, 0.0790], [-0.1180, 1.3660, 0.0900], [-0.1340, 1.3130, 0.0880], [-0.1330, 1.2520, 0.0830]], [0.0080, 0.0240, 0.0305, 0.0245, 0.0030]),
     ([[-0.0783, 1.4073, 0.0350], [-0.1241, 1.3632, 0.0580], [-0.1450, 1.3058, 0.0560], [-0.1460, 1.2554, 0.0480], [-0.1370, 1.2130, 0.0420], [-0.1290, 1.1800, 0.0480]], [0.0080, 0.0240, 0.0300, 0.0270, 0.0170, 0.0030]),
 ])]
-FARL = [fat(c, w, 50 + i, sink=0.0090) for i, (c, w) in enumerate([                                    # from the parting down the far side: beside the brow, out in a small flip, back over the ear
+FARL = [fat(c, w, 50 + i, sink=0.0090) for i, (c, w) in enumerate([                                    # from the parting down the far side: beside the brow, a round curl that turns in below the ear, back over the ear
     ([[0.0402, 1.4165, 0.0813], [0.0655, 1.3931, 0.1128], [0.0918, 1.3581, 0.1223], [0.1144, 1.3145, 0.1159], [0.1306, 1.2702, 0.1023]], [0.0070, 0.0165, 0.0225, 0.0190, 0.0030]),
-    ([[0.0558, 1.4401, 0.0547], [0.0812, 1.4317, 0.0674], [0.1086, 1.4091, 0.0824], [0.1376, 1.3559, 0.0855], [0.1519, 1.3082, 0.0758], [0.1626, 1.2778, 0.0677], [0.1779, 1.2621, 0.0694], [0.1974, 1.2656, 0.0673]], [0.0095, 0.0190, 0.0240, 0.0285, 0.0262, 0.0215, 0.0135, 0.0030]),
+    ([[0.0558, 1.4401, 0.0547], [0.0812, 1.4317, 0.0674], [0.1086, 1.4091, 0.0824], [0.1376, 1.3559, 0.0855], [0.1519, 1.3082, 0.0758], [0.1646, 1.2769, 0.0694], [0.1655, 1.2469, 0.0613], [0.1532, 1.2218, 0.0526]], [0.0095, 0.0190, 0.0240, 0.0285, 0.0262, 0.0232, 0.0165, 0.0030]),
     ([[0.0670, 1.4436, 0.0224], [0.0945, 1.4330, 0.0305], [0.1242, 1.4097, 0.0405], [0.1574, 1.3498, 0.0365], [0.1701, 1.2934, 0.0205], [0.1657, 1.2492, -0.0004], [0.1522, 1.2186, -0.0202]], [0.0095, 0.0195, 0.0245, 0.0290, 0.0270, 0.0180, 0.0040]),
 ])]
 FRONT = NEAR + FARL
@@ -536,8 +536,8 @@ def cap_paint(P, N):
 
 
 STRAND = [[-0.1330, 1.2420, 0.0640], [-0.1330, 1.2080, 0.0600], [-0.1310, 1.1740, 0.0560], [-0.1400, 1.1380, 0.0600], [-0.1520, 1.1020, 0.0640], [-0.1500, 1.0680, 0.0720], [-0.1400, 1.0480, 0.0800]]     # loose before the near ear
-CURL_F = [[0.1400, 1.2600, 0.0480], [0.1375, 1.2300, 0.0500], [0.1330, 1.2020, 0.0520], [0.1330, 1.1760, 0.0530], [0.1390, 1.1540, 0.0500], [0.1400, 1.1360, 0.0560]]                            # a short one before the far ear
-FRINGE = [fat(STRAND, [0.0050, 0.0088, 0.0098, 0.0100, 0.0092, 0.0068, 0.0025], 24, lambda q: CAM_H, 0.75), fat(CURL_F, [0.0050, 0.0086, 0.0096, 0.0092, 0.0070, 0.0025], 9, lambda q: CAM_H * FAR_, 0.75)]
+CURL_F = [[0.1323, 1.2600, 0.0438], [0.1305, 1.2300, 0.0462], [0.1260, 1.2020, 0.0482], [0.1250, 1.1800, 0.0492], [0.1230, 1.1640, 0.0522]]                            # a short one before the far ear
+FRINGE = [fat(STRAND, [0.0050, 0.0088, 0.0098, 0.0100, 0.0092, 0.0068, 0.0025], 24, lambda q: CAM_H, 0.75), fat(CURL_F, [0.0050, 0.0086, 0.0096, 0.0084, 0.0025], 9, lambda q: CAM_H * FAR_, 0.75)]
 
 
 def fringe_f(P):
@@ -717,7 +717,8 @@ GZ, GO, GR = 0.93, 0.0005, 0.0190                                               
 HT, HV, HK = np.array([0, 0, 1.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0])                    # thumb forward, forearm up, back of the hand away from the body
 # the raised hand in the frame of the flower stem: right of it, along it, towards the viewer. Knuckle and tip of each finger (right, along) and its radius; the thumb
 FARQ = np.array([[0.5, 0.0, -0.8660254], [-0.8660254, 0.0, -0.5], [0.0, 1.0, 0.0]])
-FAR_FINGERS = [((0.0290, 0.0272), (0.0215, 0.0312), 0.0126), ((0.0326, 0.0045), (0.0152, 0.0090), 0.0136), ((0.0290, -0.0193), (0.0078, -0.0146), 0.0132), ((0.0168, -0.0412), (0.0018, -0.0366), 0.0116)]
+FINGERS = [(0.0342, 0.0134, 0.0000), (0.0110, 0.0143, -0.0032), (-0.0126, 0.0140, -0.0022), (-0.0352, 0.0126, 0.0030)]      # near hand, along the bar from the thumb: place, radius, how much higher it ends
+FAR_FINGERS = [((0.0290, 0.0278), (0.0205, 0.0318), 0.0124), ((0.0330, 0.0046), (0.0150, 0.0090), 0.0133), ((0.0292, -0.0186), (0.0078, -0.0142), 0.0128), ((0.0176, -0.0404), (0.0022, -0.0360), 0.0113)]
 FAR_THUMB = [(-0.0285, 0.0330, 0.002), (-0.0262, 0.0500, 0.004), (-0.0155, 0.0702, 0.012), (0.0030, 0.0766, 0.020), (0.0165, 0.0713, 0.019)]
 
 
@@ -728,31 +729,52 @@ def hand_q(P):
     return np.stack([q[:, 0], q[:, 1], (FIST[2] + (q[:, 2] - FIST[2] - GO) / GZ).astype(F32)], 1)
 
 
+def near_tubes(q):
+    """The four fingers of the near hand, closed round the bar: knuckle, back, under the bar, tip in the palm."""
+    def at(a, b, d):
+        return FIST + HT * a + HV * b + HK * d
+    return [tube(q, [at(o * 0.94, 0.0200, 0.0135), at(o, -0.0080 + up, 0.0205), at(o, -0.0265 + up, 0.0075), at(o, -0.0235 + up, -0.0125), at(o, -0.0060, -0.0205)], [r * 1.04, r * 1.05, r, r * 0.97, r * 0.90], 0.008) for o, r, up in FINGERS]
+
+
+def near_fingers(q):
+    """Fingers of the near hand in one, and the thumb across them."""
+    def at(a, b, d):
+        return FIST + HT * a + HV * b + HK * d
+    fi = None
+    for f in near_tubes(q): fi = f if fi is None else smin(fi, f, 0.0052)
+    return fi, tube(q, [at(0.0200, 0.0420, -0.0040), at(0.0400, 0.0225, -0.0135), at(0.0390, -0.0020, -0.0270), at(0.0225, -0.0165, -0.0330)], [0.0150, 0.0146, 0.0136, 0.0118], 0.008)
+
+
+def creases(tubes):
+    """1 in the valley between two fingers, 0 on their backs and away from them."""
+    e = np.sort(np.stack(tubes), 0)
+    return step(0.0052, 0.0008, e[1] - e[0]) * step(0.0060, 0.0020, e[0])
+
+
 def near_glove(P):
-    """A closed hand round a bar along z, with a narrow wrist and a short cuff."""
+    """A closed hand round a bar along z: a soft back, four fingers, the thumb across them, a narrow wrist and a short cuff."""
     q = hand_q(P)
 
     def at(a, b, d):
         return FIST + HT * a + HV * b + HK * d
-    d = box(q, at(-0.003, 0.026, 0.012), (0.024, 0.030, 0.043), 0.021)
-    d = smin(d, cone(q, at(-0.006, 0.100, -0.002), at(-0.004, 0.054, 0.002), 0.0185, 0.0215), 0.020)
-    for o, rr in [(0.0355, 0.0150), (0.0110, 0.0165), (-0.0140, 0.0162), (-0.0385, 0.0146)]:
-        f = tube(q, [at(o, 0.024, 0.030), at(o, -0.014, 0.031), at(o, -0.030, 0.006), at(o, -0.014, -0.021)], [rr * 1.05, rr, rr * 0.96, rr * 0.90], 0.009)
-        d = smin(d, f, 0.0130)
-    th = tube(q, [at(0.012, 0.052, -0.010), at(0.028, 0.022, -0.024), at(0.022, -0.010, -0.034)], [0.0180, 0.0165, 0.0150], 0.010)
-    d = smin(d, th, 0.009)
+    d = box(q, at(-0.0010, 0.0230, 0.0030), (0.0185, 0.0210, 0.0410), 0.0165)
+    d = smin(d, cone(q, at(-0.006, 0.100, -0.002), at(-0.004, 0.044, 0.002), 0.0180, 0.0215), 0.018)
+    fi, th = near_fingers(q)
+    d = smin(smin(d, fi, 0.0060), th, 0.0040)
     u, v = q - at(-0.006, 0, -0.003).astype(F32), q[:, 1] - FIST[1]
     cu = np.hypot(u[:, 0], u[:, 2]) - GR - 0.0045 * step(0.090, 0.112, v)                         # the cuff, a little wider at its edge
-    cu = smax(smax(cu, v - 0.152, 0.004), 0.072 - v, 0.004)
+    cu = smax(smax(cu, v - 0.152, 0.004), 0.058 - v, 0.004)
     return smin(d, cu, 0.004) * GS
 
 
+def far_tubes(q):
+    return [tube(q, [(a - 0.0300, h + 0.002, -0.0260), (a - 0.0060, h + 0.001, -0.0220), (a, h, -0.0030), ((a + b) / 2 + 0.003, (h + g) / 2, 0.0140), (b, g, 0.0175)], [r * 1.05, r, r, r * 0.97, r * 0.90], 0.009) for (a, h), (b, g), r in FAR_FINGERS]
+
+
 def far_outer(q):
-    """Thumb and fingers of the raised hand, traced from the painting: the thumb arches over the stem, four fingers close round it in one soft bunch."""
+    """Thumb and fingers of the raised hand, traced from the painting: the thumb arches over the stem, four fingers close round it."""
     fi = None
-    for (a, h), (b, g), r in FAR_FINGERS:
-        f = tube(q, [(a - 0.0300, h + 0.002, -0.0260), (a - 0.0060, h + 0.001, -0.0220), (a, h, -0.0030), ((a + b) / 2 + 0.003, (h + g) / 2, 0.0140), (b, g, 0.0175)], [r * 1.05, r, r, r * 0.96, r * 0.86], 0.009)
-        fi = f if fi is None else smin(fi, f, 0.0150)
+    for f in far_tubes(q): fi = f if fi is None else smin(fi, f, 0.0052)
     return smin(fi, tube(q, FAR_THUMB, [0.0168, 0.0160, 0.0155, 0.0145, 0.0122], 0.010), 0.0030)
 
 
@@ -773,22 +795,22 @@ def glove_f(P):
 
 
 def glove_paint(P, N):
+    """One pair: golden gloves with sage cuffs. The dark fold of the raised hand is the stem's shade between thumb and fingers."""
     far = P[:, 0] > 0
-    v = np.where(far, 0.0, hand_q(P)[:, 1] - FIST[1]).astype(F32)
     n = (1 + 0.05 * fbm(P, 34, 3, 17)[:, None])
-    a = col(P, hexc('d29450')) * n
-    a = mix(a, hexc('c8b878'), step(0.0695, 0.0725, v))
-    a = mix(a, hexc('9a5c2a'), 0.55 * step(0.0018, 0.0006, np.abs(v - 0.0665)))
-    # the raised hand: one dark fold between thumb and fingers, the olive cuff cut off aslant
-    q = local(P, FIST, FARQ).astype(F32)
-    b = col(P, hexc('d29450')) * n
-    b = mix(b, hexc('5a1c0a'), 0.85 * step(0.0270, 0.0140, np.hypot(q[:, 0] - 0.28 * q[:, 1], q[:, 2])) * step(0.000, 0.020, q[:, 1]))
-    b = mix(b, hexc('4a1c0c'), 0.92 * step(0.0010, 0.0060, far_outer(q)) * step(-0.0300, -0.0180, q[:, 2]) * step(-0.004, 0.016, q[:, 1]))
-    e = q[:, 0] + 0.42 * q[:, 1] + 0.0300
-    b = mix(b, CUFF * n, step(0.0020, -0.0020, e))
-    b = mix(b, hexc('5a4418'), 0.50 * step(0.0024, 0.0008, np.abs(e)))
-    c = np.where(far[:, None], b, a)
-    return mix(c, hexc('3a3614'), 0.70 * step(0.724, 0.746, P[:, 1]))                              # in the shade of the sleeve
+    g = col(P, GLOVE) * n
+    qn, qf = hand_q(P), local(P, FIST, FARQ).astype(F32)
+    v = np.where(far, 0.0, qn[:, 1] - FIST[1]).astype(F32)
+    a = mix(g, hexc('7e3f16'), 0.55 * creases(near_tubes(qn)) * step(0.0120, -0.0020, qn[:, 1] - FIST[1]))
+    a = mix(a, CUFF * n, step(0.0535, 0.0565, v))
+    a = mix(a, hexc('7a5a2a'), 0.45 * step(0.0020, 0.0006, np.abs(v - 0.0520)))
+    b = mix(g, hexc('7e3f16'), 0.55 * creases(far_tubes(qf)))
+    b = mix(b, hexc('8a3f1a'), 0.55 * step(0.0010, 0.0060, far_outer(qf)) * step(-0.0300, -0.0180, qf[:, 2]) * step(-0.004, 0.016, qf[:, 1]))
+    e = qf[:, 0] + 0.42 * qf[:, 1] + 0.0300
+    k = step(0.0020, -0.0020, e) * step(0.0020, 0.0050, far_outer(qf))                             # the cuff ends at the hand, never on a finger
+    b = mix(b, CUFF * n, k)
+    b = mix(b, hexc('7a5a2a'), 0.45 * step(0.0024, 0.0008, np.abs(e)) * step(0.0020, 0.0050, far_outer(qf)))
+    return np.where(far[:, None], b, a)
 
 
 # ---- dungarees
@@ -1002,35 +1024,48 @@ def pouch_q(P, o, R, s_, w_, T):
     return np.stack([(q @ T.astype(F32))[:, 0] / w_, (q @ T.astype(F32))[:, 1], q[:, 2]], 1)
 
 
+STUD_AT = np.array([0.0015, 0.0050, 0.0178])
+
+
+def pouch(q, k):
+    if k:                                                                          # a small bag with a flap
+        e = smin(box(q, (0, -0.002, 0.0030), (0.0200, 0.0275, 0.0120), 0.0118), ellipsoid(q, (0, -0.0090, 0.0060), (0.0195, 0.0185, 0.0165)), 0.008)
+        return smin(e, box(q, (0, 0.0155, 0.0080), (0.0208, 0.0125, 0.0092), 0.0088), 0.0022)
+    return smin(ellipsoid(q, (0, -0.0060, 0.0030), (0.0200, 0.0215, 0.0175)), ellipsoid(q, (0.002, 0.0120, 0.0010), (0.0125, 0.0165, 0.0115)), 0.014)      # a bulb or a root, thicker below
+
+
 def pouches_f(P):
     d = None
     for o, R, s_, w_, T, _, k in POUCH:
-        q = pouch_q(P, o, R, s_, w_, T)
-        if k:                                                                      # a small bag with a flap and a stud
-            e = smin(box(q, (0, -0.002, 0.0030), (0.0200, 0.0275, 0.0120), 0.0115), ellipsoid(q, (0, -0.0090, 0.0060), (0.0195, 0.0185, 0.0165)), 0.006)
-            e = smin(e, box(q, (0, 0.0160, 0.0085), (0.0205, 0.0115, 0.0090), 0.0085), 0.002)
-            e = np.minimum(e, sphere(q, (0.002, 0.0070, 0.0185), 0.0038))
-        else:                                                                      # a bulb or a root, thicker below
-            e = smin(ellipsoid(q, (0, -0.0060, 0.0030), (0.0200, 0.0215, 0.0175)), ellipsoid(q, (0.002, 0.0120, 0.0010), (0.0125, 0.0165, 0.0115)), 0.010)
-        e = e * s_ * w_
-        d = e if d is None else np.minimum(d, e)
+        e = pouch(pouch_q(P, o, R, s_, w_, T), k) * s_ * w_
+        d = e if d is None else smin(d, e, 0.0024)
+    return d
+
+
+def pouch_studs_f(P):
+    """The round buttons of the small bags."""
+    d = None
+    for o, R, s_, w_, T, _, k in POUCH:
+        if k:
+            e = ellipsoid(pouch_q(P, o, R, s_, w_, T), STUD_AT, (0.0056 / w_, 0.0056, 0.0036)) * s_
+            d = e if d is None else np.minimum(d, e)
     return d
 
 
 def pouches_paint(P, N):
-    best, c = np.full(len(P), 9.0, F32), col(P, OLIVE)
-    for o, R, s_, w_, T, k, st in POUCH:
-        q = pouch_q(P, o, R, s_, w_, T)
-        e = np.linalg.norm(q, axis=1)
-        m = e < best
-        best[m] = e[m]
-        h = mix(col(P, k), k * 1.6, 0.32 * step(0.0080, 0.0160, q[:, 1]))
-        h = mix(h, k * 0.42, 0.35 * np.maximum(step(-0.012, -0.027, q[:, 1]), step(0.0140, 0.0200, np.abs(q[:, 0]))))
-        if st:
-            h = mix(h, k * 0.40, 0.55 * step(0.0030, 0.0008, np.abs(q[:, 1] - 0.0045)))
-            h = mix(h, hexc('b48f42'), step(0.0052, 0.0040, np.linalg.norm(q - np.array([0.002, 0.0070, 0.0185], F32), axis=1)))
-        c[m] = h[m]
-    return c * (1 + 0.24 * noise(P * 95, 1.0, 61)[:, None])
+    """Olive bags and brown bulbs. Colours meet in the valleys; the flap throws a soft dark line."""
+    E = np.stack([pouch(pouch_q(P, o, R, s_, w_, T), k) * s_ * w_ for o, R, s_, w_, T, _, k in POUCH])
+    i = np.argmin(E, 0); two = np.partition(E, 1, 0); c = np.zeros((len(P), 3), F32)
+    for j, (o, R, s_, w_, T, k, st) in enumerate(POUCH):
+        m = i == j
+        if not m.any(): continue
+        q = pouch_q(P[m], o, R, s_, w_, T)
+        h = mix(col(P[m], k), np.minimum(k * 1.45, 1), 0.32 * step(0.0060, 0.0170, q[:, 1]))
+        h = mix(h, k * 0.50, 0.35 * step(-0.012, -0.027, q[:, 1]))
+        if st: h = mix(h, k * 0.42, 0.60 * step(0.0036, 0.0006, np.abs(q[:, 1] - 0.0032)) * step(0.0225, 0.0170, np.abs(q[:, 0])))
+        c[m] = h
+    c = mix(c, hexc('1c1408'), 0.55 * step(0.0040, 0.0004, two[1] - two[0]))
+    return c * (1 + 0.07 * fbm(P, 60, 2, 61)[:, None])
 
 
 def belt_paint(P, N):
@@ -1100,22 +1135,33 @@ def bag_paint(P, N):
 BULBS = [(-0.0420, 0.1300, -0.004, 0.0165, 0), (-0.0150, 0.1330, 0.004, 0.0175, 1), (0.0120, 0.1340, -0.004, 0.0180, 0), (0.0370, 0.1290, 0.004, 0.0165, 1), (0.0590, 0.1260, -0.004, 0.0150, 0)]
 
 
+def bulb(q, k):
+    """One flower bulb with a short tip and its stalk in the bag."""
+    x, y, z, r, _ = BULBS[k]
+    e = smin(ellipsoid(q, (x, y, z), (r * 1.02, r * 1.08, r)), cone(q, (x, y + r * 0.70, z), (x + 0.0045, y + r * 1.42, z + 0.002), r * 0.40, r * 0.16), 0.010)
+    return smin(e, cone(q, (x * 0.80, 0.080, 0.0), (x, y, z), r * 0.75, r * 0.85), 0.008)
+
+
 def bag_things_f(P):
     """Flower bulbs that look out of the bag, one beside the other, with their stalks in the bag."""
     q = bag_q(P)
-    d = None
-    for x, y, z, r, k in BULBS:
-        e = smin(sphere(q, (x, y, z), r), cone(q, (x, y + r * 0.8, z), (x + 0.004, y + r * 1.18, z + 0.002), r * 0.30, r * 0.20), 0.008)
-        e = smin(e, cone(q, (x * 0.80, 0.080, 0.0), (x, y, z), r * 0.75, r * 0.85), 0.006)
-        d = e if d is None else np.minimum(d, e)
+    d = bulb(q, 0)
+    for k in range(1, len(BULBS)): d = smin(d, bulb(q, k), 0.0036)
     return d
 
 
 def bag_things_paint(P, N):
+    """Red-brown and straw-coloured bulbs in turn; the colours meet in the dark valley between two of them."""
     q = bag_q(P)
-    k = np.argmin(np.stack([np.hypot(q[:, 0] - b[0], (q[:, 1] - b[1]) * 0.35) for b in BULBS]), 0)
-    c = np.stack([hexc('4a2010'), hexc('6e4a22')])[np.array([b[4] for b in BULBS])[k]].astype(F32)
-    c = c * (1 + 0.16 * noise(np.stack([q[:, 0] * 190, q[:, 1] * 24, q[:, 2] * 190], 1), 1.0, 67)[:, None])
+    e = np.sort(np.stack([bulb(q, k) for k in range(len(BULBS))]), 0)
+    k = np.argmin(np.stack([bulb(q, k) for k in range(len(BULBS))]), 0)
+    C = np.stack([hexc('4e2414'), hexc('6e4c26')]).astype(F32)
+    c = C[np.array([b[4] for b in BULBS])[k]]
+    B = np.array([b[:4] for b in BULBS], F32)[k]
+    a = (q[:, 0] - B[:, 0]) / B[:, 3]
+    c = c * (1 + 0.05 * np.sin(a * 9.0 + k * 1.3) * step(1.0, 0.5, np.abs(a)))[:, None]             # the fine skins of a bulb, along it
+    c = mix(c, hexc('8a6438'), 0.35 * step(B[:, 1] + B[:, 3] * 0.75, B[:, 1] + B[:, 3] * 1.30, q[:, 1]))
+    c = mix(c, hexc('2a130a'), 0.60 * step(0.0046, 0.0004, e[1] - e[0]))
     return mix(c, hexc('2e160a'), 0.35 * step(0.122, 0.104, q[:, 1]))
 
 
@@ -1220,12 +1266,12 @@ def on_head(x, y, lift):
 
 
 BROWS = [smooth_line([on_head(x, y, 0.0002) for x, y in line], 9) for line in (
-    [(-0.0370, 1.3010), (-0.0530, 1.3065), (-0.0720, 1.3000), (-0.0870, 1.2850)],
-    [(0.0370, 1.3010), (0.0530, 1.3065), (0.0720, 1.3010), (0.0870, 1.2870)])]
+    [(-0.0370, 1.3050), (-0.0530, 1.3080), (-0.0700, 1.3000), (-0.0840, 1.2850)],
+    [(0.0370, 1.3050), (0.0530, 1.3080), (0.0700, 1.3005), (0.0840, 1.2860)])]
 
 
 def brow_f(P):
-    r = np.interp(np.linspace(0, 1, 9), [0, 0.35, 0.7, 1], [0.0026, 0.0062, 0.0060, 0.0024])
+    r = np.interp(np.linspace(0, 1, 9), [0, 0.30, 0.7, 1], [0.0040, 0.0064, 0.0056, 0.0022])
     return np.minimum(tube(P, BROWS[0], r, 0.003), tube(P, BROWS[1], r, 0.003))
 
 
@@ -1253,22 +1299,23 @@ tlo = tuple(np.minimum(tlo, (-0.14, 0.93, -0.50)))
 thi = tuple(np.maximum(thi, (0.12, 1.53, -0.105)))
 parts = [
     Part('head', lambda P: smin(head_f(P), throat_f(P), 0.022), (-0.200, 0.925, -0.180), (0.200, 1.440, 0.200), 0.0032 * Q, 8800, head_paint, texel=2.0, care=lips, group=mouth),
-    Part('brows', brow_f, (-0.110, 1.265, 0.05), (0.110, 1.345, 0.175), 0.0030 * Q, 520, flat('4a2214'), texel=1.0),
+    Part('brows', brow_f, (-0.110, 1.265, 0.05), (0.110, 1.345, 0.175), 0.0022 * Q, 900, flat('4a2214'), texel=1.0),
     Part('hair', cap_f, (-0.190, 0.985, -0.205), (0.210, 1.485, 0.150), 0.0044 * Q, 4600, cap_paint, texel=1.3, group=cap_group),
     Part('front_hair', front_f, (-0.200, 1.120, -0.140), (0.215, 1.490, 0.200), 0.0033 * Q, 7000, front_paint, texel=1.8, group=front_group),
     Part('fringe', fringe_f, flo, fhi, 0.0030 * Q, 700, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),
     Part('ponytail', tail_f, tlo, thi, 0.0036 * Q, 7400, tail_paint, texel=1.3, loose=True, group=tail_group),
     Part('shirt', shirt_f, (-0.300, 0.700, -0.135), (0.300, 1.115, 0.135), 0.0052 * Q, 4300, shirt_paint),
     Part('sleeves', under_f, (-0.290, 0.672, -0.085), (0.290, 0.895, 0.070), 0.0044 * Q, 1500, under_paint, loose=True),
-    Part('gloves', glove_f, (-0.290, 0.540, -0.075), (0.290, 0.772, 0.115), 0.0038 * Q, 4200, glove_paint, texel=1.1, loose=True),
+    Part('gloves', glove_f, (-0.290, 0.540, -0.075), (0.290, 0.772, 0.115), 0.0030 * Q, 5800, glove_paint, texel=1.1, loose=True),
     Part('dungarees', dung_f, (-0.215, 0.140, -0.135), (0.215, 0.965, 0.150), 0.0055 * Q, 6400, dung_paint, texel=1.15),
     Part('straps', straps_f, (-0.130, 0.840, -0.130), (0.130, 1.110, 0.140), 0.0042 * Q, 1200, straps_paint),
     Part('buckles', buckles_f, (-0.155, 0.770, 0.010), (0.155, 0.970, 0.155), 0.0026 * Q, 620, brass_paint, mat='metal'),
     Part('belt', belt_f, (-0.175, 0.715, -0.145), (0.175, 0.780, 0.145), 0.0042 * Q, 900, belt_paint),
-    Part('pouches', pouches_f, (-0.190, 0.680, -0.170), (0.190, 0.792, 0.180), 0.0034 * Q, 1500, pouches_paint, texel=1.1),
+    Part('pouches', pouches_f, (-0.190, 0.680, -0.170), (0.190, 0.792, 0.180), 0.0028 * Q, 2700, pouches_paint, texel=1.1),
+    Part('pouch_studs', pouch_studs_f, (-0.190, 0.700, -0.170), (0.190, 0.780, 0.180), 0.0016 * Q, 420, flat('a8874c'), texel=1.0),                 # the buttons of the small bags
     Part('bag', bag_f, (-0.275, 0.470, -0.010), (0.045, 0.760, 0.225), 0.0044 * Q, 1500, bag_paint, texel=1.3),
     Part('roll', roll_f, (-0.290, 0.620, -0.020), (0.045, 0.790, 0.240), 0.0036 * Q, 420, roll_paint, texel=1.2),
-    Part('bag_things', bag_things_f, (-0.290, 0.640, -0.030), (0.045, 0.860, 0.240), 0.0036 * Q, 620, bag_things_paint, texel=0.8),
+    Part('bag_things', bag_things_f, (-0.290, 0.640, -0.030), (0.045, 0.860, 0.240), 0.0028 * Q, 1300, bag_things_paint, texel=1.0),
     Part('pocket', pocket_f, (0.030, 0.390, -0.020), (0.250, 0.620, 0.170), 0.0040 * Q, 760, pocket_paint, texel=1.1),
     Part('herbs', herbs_f, (0.010, 0.520, -0.040), (0.290, 0.760, 0.200), 0.0034 * Q, 1900, herbs_paint, texel=0.8),
     Part('boots', boot_f, (-0.270, 0.010, -0.120), (0.270, 0.284, 0.245), 0.0046 * Q, 2700, boot_paint),
@@ -1398,7 +1445,7 @@ def weights(p):
         for s, k in (('_r', side), ('_l', ~side)):
             o += [('shin' + s, (1 - ft) * k), ('foot' + s, ft * k)]
         return blend(*o)
-    if n in ('belt', 'pouches'):
+    if n in ('belt', 'pouches', 'pouch_studs'):
         return blend(*spinal(np.full(len(V), BY)))
     if n in ('bag', 'bag_things', 'roll'):
         t = 0.30 * step(0.66, 0.52, y)
