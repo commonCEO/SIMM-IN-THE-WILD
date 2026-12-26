@@ -608,6 +608,35 @@ def raster(uv, tris, size):
     return tid, bar
 
 
+def slim(uv, tid, bar, size, few=4):
+    """Texels beside triangles that are too thin to cover texel centres: row, column, triangle, barycentrics. Without them such a triangle would show the colour of a neighbour in the atlas."""
+    n = np.bincount(tid[tid >= 0], minlength=len(uv))
+    out = [[], [], [], []]
+    for i in np.flatnonzero(n < few):
+        P = uv[i] * size - 0.5
+        lo, hi = np.floor(P.min(0) - 0.8).astype(int), np.ceil(P.max(0) + 0.8).astype(int)
+        lo, hi = np.maximum(lo, 0), np.minimum(hi, size - 1)
+        if (hi < lo).any():
+            continue
+        X, Y = [v.ravel() for v in np.meshgrid(np.arange(lo[0], hi[0] + 1), np.arange(lo[1], hi[1] + 1))]
+        Q = np.stack([X, Y], 1).astype(float)
+        best, w = np.full(len(Q), np.inf), np.zeros((len(Q), 3))
+        for a, b in ((0, 1), (1, 2), (2, 0)):                                       # nearest place on the rim
+            d = P[b] - P[a]
+            t = np.clip((Q - P[a]) @ d / max(d @ d, 1e-12), 0, 1)
+            r = np.linalg.norm(P[a] + t[:, None] * d - Q, axis=1)
+            m = r < best
+            best[m] = r[m]
+            w[m] = 0
+            w[m, a], w[m, b] = 1 - t[m], t[m]
+        m = (best < 1.5) & (tid[Y, X] < 0)
+        for k, v in zip(out, (Y[m], X[m], np.full(m.sum(), i), w[m])):
+            k.append(v)
+    if not out[0]:
+        return np.zeros(0, int), np.zeros(0, int), np.zeros(0, int), np.zeros((0, 3), F32)
+    return tuple(np.concatenate(k) for k in out)
+
+
 def dilate(img, mask, px=10):
     img = img.copy()
     mask = mask.copy()
@@ -636,8 +665,11 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         p = q or p
         tid, bar = raster(uv, p.T, size)
         yy, xx = np.nonzero(tid >= 0)
-        t = tid[yy, xx]
-        w = bar[yy, xx][:, :, None]
+        full = len(yy)
+        y2, x2, t2, w2 = slim(uv, tid, bar, size)
+        t = np.concatenate([tid[yy, xx], t2])
+        w = np.concatenate([bar[yy, xx], w2.astype(F32)])[:, :, None]
+        yy, xx = np.concatenate([yy, y2]), np.concatenate([xx, x2])
         tri = p.T[t]
         P = (p.V[tri] * w).sum(1)
         N = (p.N[tri] * w).sum(1)
@@ -646,14 +678,41 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         if ao is not None:
             ao = (ao[tri] * w[:, :, 0]).sum(1)[:, None]
             c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - st * (1 - ao))
-        return yy, xx, c.astype(F32)
-    for yy, xx, c in pmap(one, len(parts)):
-        img[yy, xx] = c
-        mask[yy, xx] = True
+        return yy, xx, c.astype(F32), full
+    done = pmap(one, len(parts))
+    for yy, xx, c, n in done:
+        img[yy[:n], xx[:n]] = c[:n]
+        mask[yy[:n], xx[:n]] = True
+    for yy, xx, c, n in done:                                                       # the borders of thin triangles only where nothing else is painted
+        m = ~mask[yy[n:], xx[n:]]
+        img[yy[n:][m], xx[n:][m]] = c[n:][m]
+        mask[yy[n:][m], xx[n:][m]] = True
     out = dilate(img, mask)
     empty = ~mask
     out[empty & (out.sum(2) == 0)] = fill
     return out
+
+
+def touched(paint, spots, r):
+    """A painted part with broad touches of colour on top: spots = rows of place and logarithm of the factor (linear light), see touch.py."""
+    S = np.asarray(spots, F32)
+
+    def f(P, N):
+        c, k = np.asarray(paint(P, N), F32), np.zeros((len(P), 3), F32)
+        for s in S:
+            d = ((P - s[:3]) ** 2).sum(1)
+            m = d < (3.4 * r) ** 2
+            k[m] += np.exp(-d[m] / (2 * r * r))[:, None] * s[3:]
+        return linear_to_srgb(srgb_to_linear(np.clip(c, 0, 1)) * np.exp(np.clip(k, -1.1, 1.1))).astype(F32)
+    return f
+
+
+def save_shape(path, parts, weights, bones):
+    """The mesh as arrays for touch.py: rest pose, triangles, the part of every vertex, joints and weights."""
+    off = np.cumsum([0] + [len(p.V) for p in parts])
+    w = [weights(p) for p in parts]
+    np.savez(path, V=np.concatenate([p.V for p in parts]), T=np.concatenate([p.T + o for p, o in zip(parts, off)]), part=np.concatenate([np.full(len(p.V), i) for i, p in enumerate(parts)]),
+             names=np.array([p.name for p in parts]), J=np.concatenate([a for a, _ in w]), W=np.concatenate([b for _, b in w]), bones=np.array(bones))
 
 
 # ---------------------------------------------------------------- glTF

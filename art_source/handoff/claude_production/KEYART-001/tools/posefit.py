@@ -10,6 +10,10 @@ import json, os, struct, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+HD = np.array([0.60, 0.12, -0.80]) / np.linalg.norm([0.60, 0.12, -0.80])      # Bronkings' hammer in the rest pose, from build_bronkings.py
+HA = np.array([0, 1.0, 0]) - HD * HD[1]
+HA = HA / np.linalg.norm(HA)
+HR, HC = np.stack([HD, HA, np.cross(HA, HD)], 1), np.array([0.3127, 0.7365, 0.0275]) + HD * 0.395
 MARKS = dict(
     leina=dict(free='hips spine chest head thigh_l shin_l foot_l thigh_r shin_r foot_r upper_arm_l forearm_l upper_arm_r forearm_r'.split(), marks=[
         ('head', (-0.0565, 1.2600, 0.1450), (734, 203), 2), ('head', (0.0565, 1.2600, 0.1450), (755, 201), 2), ('head', (0, 1.1770, 0.1450), (746, 222), 1), ('head', (0, 1.2195, 0.1630), (745.5, 213), 1),
@@ -21,6 +25,18 @@ MARKS = dict(
         ('upper_arm_l', (-0.2050, 0.8530, 0), (701, 283), 1), ('upper_arm_r', (0.2050, 0.8530, 0), (763, 279), 1),
         ('forearm_l', (-0.2248, 0.8000, 0.0030), (691.5, 294), 1), ('forearm_l', (-0.2248, 0.7120, 0.0150), (689, 308), 0.7), ('hand_l', (-0.2248, 0.6060, 0.0230), (680, 327), 1.5),
         ('forearm_r', (0.2248, 0.8000, 0.0030), (778, 288), 1), ('forearm_r', (0.2248, 0.7120, 0.0150), (789, 285), 0.7), ('hand_r', (0.2248, 0.6060, 0.0230), (806, 281), 1.5)]),
+    bronkings=dict(keep=[], free='hips spine chest head thigh_l shin_l foot_l thigh_r shin_r foot_r upper_arm_l forearm_l hand_l upper_arm_r forearm_r hand_r'.split(), marks=[
+        ('head', (-0.0685, 1.5636, 0.1515), (1422.3, 436), 3), ('head', (0.0685, 1.5636, 0.1515), (1443.6, 434.8), 3), ('head', (0, 1.5127, 0.1830), (1433.5, 444.5), 2),
+        ('head', (-0.0738, 1.6325, 0.1470), (1421.3, 424.7), 2), ('head', (0.0738, 1.6325, 0.1470), (1445.8, 424.5), 2), ('head', (0.0086, 1.4194, 0.1557), (1435.5, 460.5), 2), ('head', (-0.0813, 1.4746, 0.1368), (1420.5, 452), 2), ('head', (0.0984, 1.4746, 0.1330), (1447.3, 450.5), 1.5),
+        ('head', (-0.1850, 1.5360, 0.0290), (1396.6, 441.5), 2), ('head', (0.1850, 1.5360, 0.0290), (1455.5, 440.5), 2), ('head', (0, 1.7948, -0.0103), (1426, 397.9), 1.5), ('head', (0, 1.7200, -0.0100), (1424.6, 410), (3, 0.5)),
+        ('chest', (-0.2540, 1.2040, 0.0000), (1381, 491), 2.5), ('chest', (0.2540, 1.2040, 0.0000), (1456, 496), 2.5), ('chest', (-0.1390, 1.1700, 0.1800), (1407, 505), 0.7), ('chest', (0.1390, 1.1700, 0.1800), (1453.5, 504), 0.7),
+        ('chest', (0, 1.2380, 0.1600), (1433, 495), 1.5), ('spine', (-0.2380, 0.9000, 0.0000), (1387, 555), (1.5, 0.2)), ('spine', (0.2380, 0.9000, 0.0000), (1465, 556), (1.5, 0.2)), ('hips', (0, 0.4600, 0.2350), (1431, 630), 1),
+        ('hips', (-0.3050, 0.5600, 0.0200), (1378, 604), (1, 0.2)), ('hips', (0.3050, 0.5600, 0.0200), (1475.5, 602), (1, 0.2)),
+        ('shin_l', (-0.1430, 0.3000, 0), (1399.5, 641), 1.2), ('shin_l', (-0.1430, 0.2000, 0), (1400.5, 660), 1.2), ('shin_r', (0.1430, 0.3000, 0), (1455.5, 641), 1.2), ('shin_r', (0.1430, 0.2000, 0), (1457.5, 660), 1.2),
+        ('foot_r', (0.2090, 0.0400, 0.2230), (1493, 678), 1.2), ('foot_r', (0.1230, 0.0200, -0.0850), (1448, 676), 1), ('foot_l', (-0.2090, 0.0100, 0.2230), (1411, 694), 1.2),
+        ('upper_arm_l', (-0.2900, 1.0800, 0.0030), (1371.5, 512), (1.5, 0.3)), ('upper_arm_l', (-0.3180, 0.9440, 0.0100), (1368, 539), 2), ('forearm_l', (-0.3130, 0.8600, 0.0140), (1364, 562), (2.5, 0.6)), ('hand_l', (-0.3127, 0.7300, 0.0200), (1364, 578), (2, 0.8)),
+        ('upper_arm_r', (0.2900, 1.0800, 0.0030), (1459, 510), (1.5, 0.3)), ('upper_arm_r', (0.3180, 0.9440, 0.0100), (1470, 535), 2), ('forearm_r', (0.3130, 0.8600, 0.0140), (1490, 554), 1.5), ('hand_r', (0.3127, 0.7365, 0.0275), (1496, 566), 2)]
+        + [('hand_r', tuple(HC + HR @ (np.array(s) * [0.108, 0.248, 0.098])), p, 0.6) for s, p in {(-1, 1, 1): (1512, 507), (-1, 1, -1): (1531.5, 513), (1, 1, -1): (1557, 502), (1, 1, 1): (1540, 491), (-1, -1, 1): (1535, 578.5), (-1, -1, -1): (1551.5, 581), (1, -1, -1): (1577, 565)}.items()]),
 )
 
 
@@ -117,17 +133,17 @@ def main(who, idle, glb, show):
     HAND = {}
     v0 = np.zeros(3 * len(free) + 2)
     _, _, D0 = pose(v0)
-    HAND.update({k: D0[k][:3, :3] for k in ('hand_l', 'hand_r')})
+    HAND.update({k: D0[k][:3, :3] for k in spec.get('keep', ['hand_l', 'hand_r'])})
     mk = spec['marks']
-    aim, w = np.array([m[2] for m in mk], float), np.array([m[3] for m in mk], float)
+    aim, w = np.array([m[2] for m in mk], float), np.array([np.broadcast_to(m[3], 2) for m in mk], float)      # one weight, or one across and one up and down (an outline counts only across)
 
     def shot(v):
         M, _, _ = pose(v)
         q = np.array([(M[b] @ np.append(p, 1))[:3] for b, p, *_ in mk]) - C
         z = -(q @ Z)
         return np.stack([1024 + f * (q @ X) / z, 635 - f * (q @ Y) / z], 1)
-    stiff = np.concatenate([[3.2, 1.6, 1.6] if k in ('hips', 'spine', 'chest') else [2.6, 0.7, 0.7] if k[:5] in ('thigh', 'shin_', 'foot_') else [0.7, 0.7, 0.7] for k in free]) * 57.3 / 10      # degrees cost as much as pixels, bending the legs costs more
-    res = lambda v: np.concatenate([((shot(v) - aim) * w[:, None]).ravel(), v[:-2] * stiff, v[-2:] * 4])
+    stiff = np.concatenate([[3.2, 1.6, 0.6] if k in ('hips', 'spine', 'chest') else [2.6, 0.7, 0.7] if k[:5] in ('thigh', 'shin_', 'foot_') else [0.7, 0.7, 0.7] if k != 'hand_r' else [0.35, 0.35, 0.35] for k in free]) * 57.3 / 10      # degrees cost as much as pixels, bending the legs costs more
+    res = lambda v: np.concatenate([((shot(v) - aim) * w).ravel(), v[:-2] * stiff, v[-2:] * 4])
     v, lam = v0, 1e-2
     r = res(v)
     for _ in range(60):
@@ -144,7 +160,7 @@ def main(who, idle, glb, show):
     a, b = shot(v0), shot(v)
     print(f'{who}: mean distance of {len(mk)} marks {np.linalg.norm(a - aim, axis=1).mean():.1f} px before, {np.linalg.norm(b - aim, axis=1).mean():.1f} px after; step on the ground {v[-2:].round(3).tolist()} m')
     for m, p, q in zip(mk, a, b):
-        print(f'   {m[0]:12s} {str(m[1]):28s} painted {str(m[2]):13s} before {(p - m[2]).round(1)}  after {(q - m[2]).round(1)}')
+        print(f'   {m[0]:12s} {str(tuple(np.round(m[1], 3).tolist())):28s} painted {str(m[2]):13s} before {(p - m[2]).round(1)}  after {(q - m[2]).round(1)}')
     _, T, _ = pose(v)
     turns = [[k] + quat_of(T[k]) for k in order if np.degrees(np.arccos(np.clip((np.trace(T[k]) - 1) / 2, -1, 1))) > 0.3]
     for k in free:

@@ -111,7 +111,7 @@ put('leina', 737, 444, top=148, yaw=14, anim='idle', hold=[['hand_l', 'watering_
     + reach('l', (-0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.25, -0.965, -0.02), fore=(-0.42, -0.90, 0.12), held=(0.99, 0, 0.14))
     + reach('r', (0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(0.20, -0.98, 0.03), fore=(0.62, 0.22, 0.75), held=(0.05, 0.97, 0.20)))
 HD = unit([0.60, 0.12, -0.80])                 # hammer handle in the hanging right hand, from build_bronkings.py
-put('bronkings', 1424, 681, top=403, yaw=14, anim='idle',
+put('bronkings', 1424, 681, top=403, yaw=22, anim='idle',
     turn=[['head', -2, -3, 3], ['upper_arm_l', -8, 0, -9], ['forearm_l', -4, 0, 2], ['thigh_r', 0, 0, 8], ['foot_r', 0, 16, -8]]
     + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.10, -0.985, 0.14), fore=(0.530, -0.790, 0.310), held=(0.802, 0.326, -0.500), palm=(-0.436, 0.877, 0.189)))
 # where posefit.py has fitted a person to places measured in the painting, that pose and that place on the ground hold

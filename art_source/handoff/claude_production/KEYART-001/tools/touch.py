@@ -1,0 +1,170 @@
+"""Broad colour touches for a character, measured against the painting.
+
+touch.py who shape.npz bones.json render.png x0,y0,zoom painting.png touches.json [--fresh]
+
+The build script writes shape.npz (rest-pose mesh with the name of each part), the scene writes bones.json (skinning of the pose) and
+render.png (the crop of the scene that starts at painting pixel x0,y0 and is drawn zoom times as large). The model is projected here with
+the camera of layout.json. Both pictures are softened, so that only broad colour is compared. For each part a few wide soft spots are
+placed on the visible surface and their factors are found by least squares; places close to an edge of a part are left out and outliers
+count little. The result is a short table of places and factors (natural logarithm, linear light), no picture: the build script multiplies
+its own painted texture with it. A second run adds what is still missing to the same spots."""
+import json
+import os
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from clay import srgb_to_linear                                                 # noqa: E402
+
+SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042))                           # spacing of the spots and their radius, metres
+WIDE = (0.056, 0.050)
+SKIP = ('eyes', 'lids')
+ONE = ('brows', 'soles', 'buckles')                                            # parts that take one colour
+FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
+
+
+def project(npz, bones, who):
+    """Vertices of the model in the pose of the scene, in painting pixels, with their depth."""
+    B = json.load(open(bones))
+    B = B[[k for k in B if who in k.lower()][0]]
+    c = json.load(open(HERE + '/../layout.json'))['camera']
+    a = np.radians(c['pitch'])
+    C, X, Y, Z = np.array(c['pos']), np.array([1, 0, 0.0]), np.array([0, np.cos(a), -np.sin(a)]), np.array([0, np.sin(a), np.cos(a)])
+    f = 635 / np.tan(np.radians(c['fov']) / 2)
+    V, W = npz['V'].astype(float), np.zeros((len(npz['V']), 3))
+    for i, n in enumerate(npz['bones']):
+        w = (npz['W'] * (npz['J'] == i)).sum(1)
+        if w.any():
+            M = np.array(B[str(n)]).reshape(3, 4)
+            W += w[:, None] * (V @ M[:, :3].T + M[:, 3])
+    q = W - C
+    z = -(q @ Z)
+    return np.stack([1024 + f * (q @ X) / z, 635 - f * (q @ Y) / z], 1), z
+
+
+def raster(xy, z, T, w, h):
+    """Which triangle is in front at every pixel centre, and where inside it."""
+    a, b, c = xy[T[:, 0]], xy[T[:, 1]], xy[T[:, 2]]
+    area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    lo, hi = np.floor(np.minimum(np.minimum(a, b), c) - 0.5).astype(int), np.ceil(np.maximum(np.maximum(a, b), c) + 0.5).astype(int)
+    ok = (np.abs(area) > 1e-9) & (hi[:, 0] > 0) & (hi[:, 1] > 0) & (lo[:, 0] < w) & (lo[:, 1] < h)
+    size = (hi - lo).max(1)
+    depth, tid = np.full(w * h, np.inf), np.full(w * h, -1)
+    bar = np.zeros((w * h, 3))
+    k = 2
+    while k < 4 * max(w, h):
+        i = np.nonzero(ok & (size <= k) & (size > (k // 2 if k > 2 else 0)))[0]
+        for part in np.array_split(i, max(1, len(i) * k * k // 4000000)):
+            if len(part) == 0:
+                continue
+            gx, gy = np.meshgrid(np.arange(k), np.arange(k))
+            px, py = lo[part, 0][:, None] + gx.ravel(), lo[part, 1][:, None] + gy.ravel()
+            x, y = px + 0.5, py + 0.5
+            A, B_, C_, s = a[part], b[part], c[part], area[part][:, None]
+            v = ((x - A[:, :1]) * (C_[:, 1:] - A[:, 1:]) - (y - A[:, 1:]) * (C_[:, :1] - A[:, :1])) / s
+            u = ((B_[:, :1] - A[:, :1]) * (y - A[:, 1:]) - (B_[:, 1:] - A[:, 1:]) * (x - A[:, :1])) / s
+            m = (v >= -1e-6) & (u >= -1e-6) & (u + v <= 1 + 1e-6) & (px >= 0) & (py >= 0) & (px < w) & (py < h)
+            t = np.repeat(part, k * k).reshape(m.shape)[m]
+            q, v, u = (py * w + px)[m], v[m], u[m]
+            d = z[T[t, 0]] * (1 - u - v) + z[T[t, 1]] * v + z[T[t, 2]] * u
+            o = np.lexsort((d, q))
+            q, d, t, v, u = q[o], d[o], t[o], v[o], u[o]
+            first = np.r_[True, q[1:] != q[:-1]] if len(q) else np.zeros(0, bool)
+            q, d, t, v, u = q[first], d[first], t[first], v[first], u[first]
+            near = d < depth[q]
+            q = q[near]
+            depth[q], tid[q] = d[near], t[near]
+            bar[q] = np.stack([1 - u - v, v, u], 1)[near]
+        k *= 2
+    return tid.reshape(h, w), bar.reshape(h, w, 3)
+
+
+def grow(m, n):
+    """A mask, n pixels wider."""
+    for _ in range(n):
+        q = m.copy()
+        q[1:] |= m[:-1]
+        q[:-1] |= m[1:]
+        q[:, 1:] |= m[:, :-1]
+        q[:, :-1] |= m[:, 1:]
+        m = q
+    return m
+
+
+def spots(P, gap):
+    """Places that lie at least gap apart, chosen from P one after the other, always the one farthest from the others."""
+    i = [int(np.argmin(np.linalg.norm(P - P.mean(0), axis=1)))]
+    d = np.linalg.norm(P - P[i[0]], axis=1)
+    while d.max() > gap and len(i) < 60:
+        i.append(int(d.argmax()))
+        d = np.minimum(d, np.linalg.norm(P - P[i[-1]], axis=1))
+    return P[i]
+
+
+def main():
+    who, shape, bones, render, at, painting, out = sys.argv[1:8]
+    x0, y0, zoom = (int(v) for v in at.split(','))
+    npz = np.load(shape)
+    names, owner, T = [str(n) for n in npz['names']], npz['part'], npz['T']
+    im = Image.open(render).convert('RGB')
+    w, h = im.width // zoom, im.height // zoom
+    mine = np.asarray(im.filter(ImageFilter.GaussianBlur(1.5 * zoom)).resize((w, h), Image.BOX), float) / 255
+    ref = np.asarray(Image.open(painting).convert('RGB').filter(ImageFilter.GaussianBlur(1.0)).crop((x0, y0, x0 + w, y0 + h)), float) / 255
+    xy, z = project(npz, bones, who)
+    tid, bar = raster(xy - [x0, y0], z, T, w, h)
+    pid = np.where(tid >= 0, owner[T[np.maximum(tid, 0), 0]], -1)
+    P = (npz['V'][T[np.maximum(tid, 0)]] * bar[..., None]).sum(2)
+    a, b = srgb_to_linear(ref), srgb_to_linear(mine)
+    want = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.1, 1.1)
+    edge = np.zeros(pid.shape, bool)
+    edge[1:] |= pid[1:] != pid[:-1]
+    edge[:-1] |= pid[1:] != pid[:-1]
+    edge[:, 1:] |= pid[:, 1:] != pid[:, :-1]
+    edge[:, :-1] |= pid[:, 1:] != pid[:, :-1]
+    table = {} if '--fresh' in sys.argv or not os.path.exists(out) else json.load(open(out))
+    for i, n in enumerate(names):
+        if n in SKIP or not (pid == i).any():
+            continue
+        for wide in ((3, 2, 1, 0) if n in FAR else (2, 1, 0)):                   # keep away from the edges, less in small parts
+            m = (pid == i) & ~(grow(edge, wide - 1) if wide else np.zeros_like(edge))
+            if m.sum() > 60:
+                break
+        if m.sum() < 6:
+            continue
+        p, t = P[m], want[m]
+        gap, r = SPOT.get(n, WIDE)
+        old = table.get(n)
+        if old:
+            c, r, amp = np.array(old['at'])[:, :3], old['r'], np.array(old['at'])[:, 3:]
+        else:
+            c = spots(p, gap) if m.sum() > 60 and n not in ONE else p.mean(0)[None]
+            if len(c) == 1:
+                r = 0.5                                                          # a small part takes one colour
+            amp = np.zeros((len(c), 3))
+        G = np.exp(-((p[:, None] - c[None]) ** 2).sum(2) / (2 * r * r))
+        near = np.exp(-((c[:, None] - c[None]) ** 2).sum(2) / (2 * (1.3 * gap) ** 2)) * (1 - np.eye(len(c)))
+        near = np.diag(near.sum(1)) - near                                       # neighbouring spots should not differ much, least of all in hue
+        k = len(p) / len(c)
+        parts = []
+        for goal, had, soft in ((t.mean(1), amp.mean(1), 0.020), (t[:, 0] - t.mean(1), amp[:, 0] - amp.mean(1), 0.090), (t[:, 2] - t.mean(1), amp[:, 2] - amp.mean(1), 0.090)):
+            q = np.ones(len(p))
+            for _ in range(6):                                                   # outliers (an eye, a seam that lies elsewhere) count little
+                A = (G * q[:, None]).T @ G + k * (0.012 * np.eye(len(c)) + soft * near)
+                v = np.linalg.solve(A, (G * q[:, None]).T @ goal - k * soft * near @ had)
+                q = 1 / np.maximum(1, np.abs(G @ v - goal) / 0.12)
+            parts.append(v)
+        new = np.stack([parts[0] + parts[1], parts[0] - parts[1] - parts[2], parts[0] + parts[2]], 1)
+        amp = amp + new
+        light = amp.mean(1, keepdims=True)                                       # broad light and shade may differ a lot, hue only a little
+        amp = np.clip(light, -0.95, 0.95) + np.clip(amp - light, -0.30, 0.30)
+        table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
+        d = np.abs(ref[m] - mine[m]).mean() * 255
+        print(f'{n:14s} {int(m.sum()):5d} px, {len(c):2d} spots, mean difference now {d:5.1f} of 255, colour painted {(ref[m].mean(0) * 255).astype(int).tolist()} mine {(mine[m].mean(0) * 255).astype(int).tolist()}')
+    if '--show' not in sys.argv:
+        json.dump(table, open(out, 'w'), separators=(',', ':'))
+    m = pid >= 0
+    print(f'all: {int(m.sum())} px, mean difference {np.abs(ref[m] - mine[m]).mean() * 255:.1f} of 255')
+
+
+main()
