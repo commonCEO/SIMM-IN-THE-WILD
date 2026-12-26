@@ -1,0 +1,160 @@
+"""Fits the pose of a person to places measured in the painting.
+
+    python3 posefit.py leina bones_idle.json rig.glb [--show]
+
+bones_idle.json: written by clearing.gd (--bones=...) for a layout without extra turns. The marks below are places on the model in its rest pose and
+the pixel (2048 x 1270) where the painting shows the same place. The result, one quaternion for every bone, goes to poses.json, which layout.py reads.
+The rig, its rest pose and its actions are not touched: these are extra turns of one still picture on top of the idle action.
+"""
+import json, os, struct, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MARKS = dict(
+    leina=dict(free='hips spine chest head thigh_l shin_l foot_l thigh_r shin_r foot_r upper_arm_l forearm_l upper_arm_r forearm_r'.split(), marks=[
+        ('head', (-0.0565, 1.2600, 0.1450), (734, 203), 2), ('head', (0.0565, 1.2600, 0.1450), (755, 201), 2), ('head', (0, 1.1770, 0.1450), (746, 222), 1), ('head', (0, 1.2195, 0.1630), (745.5, 213), 1),
+        ('head', (-0.1650, 1.1940, -0.0120), (707, 211), 0.6), ('head', (0, 1.1080, 0.0700), (742, 234), 0.6),
+        ('chest', (-0.0690, 1.0200, 0.0300), (718, 243), 1), ('chest', (0.0690, 1.0200, 0.0300), (753, 242), 1), ('chest', (-0.0680, 0.9400, 0.1050), (727, 262), 1), ('chest', (0.0680, 0.9400, 0.1050), (757, 260), 1),
+        ('spine', (0, 0.7750, 0.1050), (745, 300), 1), ('hips', (0, 0.7180, 0.1120), (745, 311), 1), ('hips', (0, 0.5450, 0.0300), (742, 345), 1),
+        ('thigh_l', (-0.1065, 0.3704, 0.0100), (718, 372), 1), ('thigh_r', (0.1065, 0.3704, 0.0100), (759, 368), 1), ('shin_l', (-0.1095, 0.2160, 0), (714.5, 405), 1), ('shin_r', (0.1095, 0.2160, 0), (760.5, 401), 1),
+        ('foot_l', (-0.1380, 0.0540, 0.0890), (702, 441), 1.5), ('foot_r', (0.1380, 0.0540, 0.0890), (779, 437), 1.5), ('foot_l', (-0.0910, 0.0250, -0.0820), (723, 444), 0.7), ('foot_r', (0.0910, 0.0250, -0.0820), (752, 436), 0.7),
+        ('upper_arm_l', (-0.2050, 0.8530, 0), (701, 283), 1), ('upper_arm_r', (0.2050, 0.8530, 0), (763, 279), 1),
+        ('forearm_l', (-0.2248, 0.8000, 0.0030), (691.5, 294), 1), ('forearm_l', (-0.2248, 0.7120, 0.0150), (689, 308), 0.7), ('hand_l', (-0.2248, 0.6060, 0.0230), (680, 327), 1.5),
+        ('forearm_r', (0.2248, 0.8000, 0.0030), (778, 288), 1), ('forearm_r', (0.2248, 0.7120, 0.0150), (789, 285), 0.7), ('hand_r', (0.2248, 0.6060, 0.0230), (806, 281), 1.5)]),
+)
+
+
+def rotvec(r):
+    a = np.linalg.norm(r)
+    if a < 1e-9:
+        return np.eye(3)
+    k = np.asarray(r) / a
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
+
+
+def quat_of(m):
+    w = np.sqrt(max(0, 1 + np.trace(m))) / 2
+    v = [np.copysign(np.sqrt(max(0, 1 + 2 * m[i, i] - np.trace(m))) / 2, m[(i + 2) % 3, (i + 1) % 3] - m[(i + 1) % 3, (i + 2) % 3]) for i in range(3)]
+    return [round(float(q), 5) for q in (*v, w)]
+
+
+def from_turn(t):
+    if len(t) == 5:
+        x, y, z, w = np.array(t[1:]) / np.linalg.norm(t[1:])
+        return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+    a, b, c = np.radians(t[1:])
+    X = rotvec([a, 0, 0]); Y = rotvec([0, b, 0]); Z = rotvec([0, 0, c])
+    return Y @ X @ Z
+
+
+def rig(path):
+    d = open(path, 'rb').read()
+    n = struct.unpack('<I', d[12:16])[0]
+    j = json.loads(d[20:20 + n])
+    par = {c: i for i, q in enumerate(j['nodes']) for c in q.get('children', [])}
+
+    def loc(q):
+        m = np.eye(4)
+        if 'matrix' in q:
+            return np.array(q['matrix'], float).reshape(4, 4).T
+        x, y, z, w = q.get('rotation', [0, 0, 0, 1])
+        m[:3, :3] = from_turn(['', x, y, z, w]) * np.array(q.get('scale', [1, 1, 1]))
+        m[:3, 3] = q.get('translation', [0, 0, 0])
+        return m
+
+    def world(i):
+        m = loc(j['nodes'][i])
+        return world(par[i]) @ m if i in par and i in joints else m
+    joints = set(j['skins'][0]['joints'])
+    order, out = [], {}
+    for i in j['skins'][0]['joints']:
+        p = par.get(i)
+        out[j['nodes'][i]['name']] = (world(i)[:3, 3], j['nodes'][p]['name'] if p in joints else None)
+    while len(order) < len(out):
+        order += [k for k, (o, p) in out.items() if k not in order and (p is None or p in order)]
+    return order, out
+
+
+def main(who, idle, glb, show):
+    J = json.load(open(HERE + '/../layout.json'))
+    item = [i for i in J['items'] if i['asset'] == who][0]
+    c = J['camera']
+    a = np.radians(c['pitch'])
+    C, X, Y, Z, f = np.array(c['pos']), np.array([1, 0, 0.0]), np.array([0, np.cos(a), -np.sin(a)]), np.array([0, np.sin(a), np.cos(a)]), 635 / np.tan(np.radians(c['fov']) / 2)
+    B = json.load(open(idle))
+    B = B[[k for k in B if who in k.lower()][0]]
+    m4 = lambda v: np.vstack([np.array(v).reshape(3, 4), [0, 0, 0, 1]])
+    W = m4(B['_place'])
+    Wi = np.linalg.inv(W)
+    order, bones = rig(glb)
+    S = {k: Wi @ m4(B[k]) for k in order}                                       # skinning of the idle pose in the skeleton's space
+    spec = MARKS[who]
+    now = {t[0]: from_turn(t) for t in item['turn']}
+    free = spec['free']
+
+    def pose(v):
+        """Skinning matrices for extra turns v (rotation vectors on top of the present turns) and a step on the ground."""
+        D, T = {}, {}
+        for k in order:
+            o, p = bones[k]
+            Dp = D[p] if p else np.eye(4)
+            r = now.get(k, np.eye(3))
+            if k in free:
+                i = free.index(k)
+                r = rotvec(v[3 * i:3 * i + 3]) @ r
+            if k in HAND:                                                       # the hands keep their direction, because the things in them hang straight
+                r = HAND[k] @ Dp[:3, :3].T
+            T[k] = r
+            q = (Dp @ S[k] @ np.append(o, 1))[:3]
+            E = np.eye(4)
+            E[:3, :3] = r
+            E[:3, 3] = q - r @ q
+            D[k] = E @ Dp
+        step = np.eye(4)
+        step[[0, 2], 3] = v[-2:]
+        return {k: step @ W @ D[k] @ S[k] for k in order}, T, D
+    HAND = {}
+    v0 = np.zeros(3 * len(free) + 2)
+    _, _, D0 = pose(v0)
+    HAND.update({k: D0[k][:3, :3] for k in ('hand_l', 'hand_r')})
+    mk = spec['marks']
+    aim, w = np.array([m[2] for m in mk], float), np.array([m[3] for m in mk], float)
+
+    def shot(v):
+        M, _, _ = pose(v)
+        q = np.array([(M[b] @ np.append(p, 1))[:3] for b, p, *_ in mk]) - C
+        z = -(q @ Z)
+        return np.stack([1024 + f * (q @ X) / z, 635 - f * (q @ Y) / z], 1)
+    stiff = np.concatenate([[3.2, 1.6, 1.6] if k in ('hips', 'spine', 'chest') else [2.6, 0.7, 0.7] if k[:5] in ('thigh', 'shin_', 'foot_') else [0.7, 0.7, 0.7] for k in free]) * 57.3 / 10      # degrees cost as much as pixels, bending the legs costs more
+    res = lambda v: np.concatenate([((shot(v) - aim) * w[:, None]).ravel(), v[:-2] * stiff, v[-2:] * 4])
+    v, lam = v0, 1e-2
+    r = res(v)
+    for _ in range(60):
+        A = np.stack([(res(v + 1e-5 * e) - r) / 1e-5 for e in np.eye(len(v))], 1)
+        d = np.linalg.solve(A.T @ A + lam * np.eye(len(v)), -A.T @ r)
+        n = res(v + d)
+        if n @ n < r @ r:
+            done = r @ r - n @ n < 1e-6
+            v, r, lam = v + d, n, lam / 3
+            if done:
+                break
+        else:
+            lam *= 5
+    a, b = shot(v0), shot(v)
+    print(f'{who}: mean distance of {len(mk)} marks {np.linalg.norm(a - aim, axis=1).mean():.1f} px before, {np.linalg.norm(b - aim, axis=1).mean():.1f} px after; step on the ground {v[-2:].round(3).tolist()} m')
+    for m, p, q in zip(mk, a, b):
+        print(f'   {m[0]:12s} {str(m[1]):28s} painted {str(m[2]):13s} before {(p - m[2]).round(1)}  after {(q - m[2]).round(1)}')
+    _, T, _ = pose(v)
+    turns = [[k] + quat_of(T[k]) for k in order if np.degrees(np.arccos(np.clip((np.trace(T[k]) - 1) / 2, -1, 1))) > 0.3]
+    for k in free:
+        i = free.index(k)
+        print(f'   {k:12s} extra turn {np.degrees(v[3 * i:3 * i + 3]).round(1).tolist()}')
+    if not show:
+        P = HERE + '/poses.json'
+        J = json.load(open(P)) if os.path.exists(P) else {}
+        J[who] = dict(pos=[round(item['pos'][0] + float(v[-2]), 4), 0.0, round(item['pos'][2] + float(v[-1]), 4)], turn=turns)
+        open(P, 'w').write('{\n' + ',\n'.join(f'"{k}": {{"pos": {json.dumps(q["pos"])}, "turn": [\n  ' + ',\n  '.join(json.dumps(t) for t in q['turn']) + ']}' for k, q in J.items()) + '\n}\n')
+
+
+main(sys.argv[1], sys.argv[2], sys.argv[3], '--show' in sys.argv)

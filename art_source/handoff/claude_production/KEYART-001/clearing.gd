@@ -4,6 +4,7 @@ extends Node3D
 var frames := 0
 var shot := ""
 var wait := 8
+var bones := ""
 var plain := false
 var L: Dictionary
 var maskimg: Image
@@ -15,6 +16,7 @@ func _ready() -> void:
 		if a.begins_with("--shot="): shot = a.substr(7)
 		if a.begins_with("--wait="): wait = int(a.substr(7))
 		if a == "--plain": plain = true
+		if a.begins_with("--bones="): bones = a.substr(8)
 		if a.begins_with("--crop="): crop = a.substr(7).split_floats(",")
 		if a.begins_with("--set="):
 			for kv in a.substr(6).split(","):
@@ -29,8 +31,10 @@ func _ready() -> void:
 	add_child(sun)
 	add_child(Look.fill(P))
 	add_child(Look.face(P))
+	add_child(Look.bounce(P))
 	_ground(L.mask)
-	for it in L["items"]: _place(it)
+	for it in L["items"]:
+		if P.get("only", it.asset) == it.asset: _place(it)
 	for s in L["shade"]: _shade(s, sun)
 	_grass()
 	if not plain: _overlay()
@@ -102,7 +106,7 @@ func _place(it: Dictionary) -> void:
 				mt.albedo_color = mt.albedo_color * Color(it.tone[0], it.tone[1], it.tone[2])
 				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
-		for m in n.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		if P.get("people", 1.0) > 0.0: Look.people(n, P)
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)
@@ -130,7 +134,7 @@ func _pose(sk: Skeleton3D, it: Dictionary) -> void:
 		o.position = pos
 		o.rotation_degrees = Vector3(h[3][0], h[3][1], h[3][2])
 		o.scale = Vector3.ONE * h[4]
-		for m in o.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		Look.people(o, P)
 		sk.add_child(o)
 
 func _shade(s: Array, sun: DirectionalLight3D) -> void:
@@ -231,4 +235,19 @@ func _process(_d: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shot)
 		print("saved ", shot)
+		if bones != "": _dump_bones()
 		get_tree().quit()
+
+func _dump_bones() -> void:
+	# For tracing: where every bone carries the points of the rest pose, in the world, one entry for each person
+	var out := {}
+	for sk: Skeleton3D in find_children("*", "Skeleton3D", true, false):
+		var o := sk.owner if sk.owner else sk.get_parent()
+		var d := {}
+		for i in sk.get_bone_count():
+			var m := sk.global_transform * sk.get_bone_global_pose(i) * sk.get_bone_global_rest(i).affine_inverse()
+			d[sk.get_bone_name(i)] = [m.basis.x.x, m.basis.y.x, m.basis.z.x, m.origin.x, m.basis.x.y, m.basis.y.y, m.basis.z.y, m.origin.y, m.basis.x.z, m.basis.y.z, m.basis.z.z, m.origin.z]
+		var w := sk.global_transform
+		d["_place"] = [w.basis.x.x, w.basis.y.x, w.basis.z.x, w.origin.x, w.basis.x.y, w.basis.y.y, w.basis.z.y, w.origin.y, w.basis.x.z, w.basis.y.z, w.basis.z.z, w.origin.z]
+		out[String(o.name)] = d
+	FileAccess.open(bones, FileAccess.WRITE).store_string(JSON.stringify(out))

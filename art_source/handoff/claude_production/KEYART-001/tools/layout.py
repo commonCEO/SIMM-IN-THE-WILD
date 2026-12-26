@@ -1,6 +1,6 @@
 """Places everything where the painting shows it. Writes layout.json (world metres) and the ground mask.
 Upright things lean back from the camera (degrees), so they are seen from the side while the floor is seen from above, as painted."""
-import json, math
+import json, math, os
 import numpy as np
 from campose import Cam
 from PIL import Image, ImageDraw, ImageFilter
@@ -107,13 +107,19 @@ def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, b
 put('simm', 893, 786, top=537, yaw=42, anim='idle', turn=[['head', -2, -24, 0], ['upper_arm_l', 6, 0, -7], ['upper_arm_r', 4, 0, 7], ['forearm_l', -10, 0, 0], ['forearm_r', -10, 0, 0]])
 FIST = [0.0, -0.1021, 0.0080]                  # middle of Leina's closed hand under the wrist, from build_leina.py
 put('leina', 737, 444, top=148, yaw=14, anim='idle', hold=[['hand_l', 'watering_can', FIST, [0, 172, 0], 1.10], ['hand_r', 'daisies', FIST, [4, 0, -5], 1.25]],
-    turn=[['spine', 0, 0, -2], ['chest', 0, 0, -2], ['head', 6, 6, 1], ['pony_base'] + quat(turnz(-7) @ turny(42)), ['pony_tip', 0, 0, -9], ['thigh_l', 0, -8, -2], ['foot_l', 0, -10, 2], ['thigh_r', 0, 6, 2], ['foot_r', 0, 8, -2]]
+    turn=[['spine', 0, 0, -2], ['chest', 0, 0, -2], ['head', 2.5, 3, 4.5], ['pony_base'] + quat(turnz(-7) @ turny(42)), ['pony_tip', 0, 0, -9], ['thigh_l', 0, -8, -2], ['foot_l', 0, -10, 2], ['thigh_r', 0, 6, 2], ['foot_r', 0, 8, -2]]
     + reach('l', (-0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.25, -0.965, -0.02), fore=(-0.42, -0.90, 0.12), held=(0.99, 0, 0.14))
     + reach('r', (0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(0.20, -0.98, 0.03), fore=(0.62, 0.22, 0.75), held=(0.05, 0.97, 0.20)))
 HD = unit([0.60, 0.12, -0.80])                 # hammer handle in the hanging right hand, from build_bronkings.py
 put('bronkings', 1424, 681, top=403, yaw=14, anim='idle',
     turn=[['head', -2, -3, 3], ['upper_arm_l', -8, 0, -9], ['forearm_l', -4, 0, 2], ['thigh_r', 0, 0, 8], ['foot_r', 0, 16, -8]]
     + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.10, -0.985, 0.14), fore=(0.530, -0.790, 0.310), held=(0.802, 0.326, -0.500), palm=(-0.436, 0.877, 0.189)))
+# where posefit.py has fitted a person to places measured in the painting, that pose and that place on the ground hold
+if os.path.exists('poses.json'):
+    for who, q in json.load(open('poses.json')).items():
+        for it in items:
+            if it['asset'] == who:
+                it.update(pos=q['pos'], turn=q['turn'])
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1104, 536, scale=1.07, yaw=-40, squash=[1.0, 1.10, 0.76])

@@ -630,7 +630,7 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
     mask = np.zeros((size, size), bool)
 
     def one(i):
-        p, paint, ao = parts[i], parts[i].paint, getattr(parts[i], 'ao', None)
+        p, paint, ao, st = parts[i], parts[i].paint, getattr(parts[i], 'ao', None), getattr(parts[i], 'strength', strength)
         q = getattr(p, 'fine', None)
         uv = q.UV[q.T] if q else p.UV.reshape(-1, 3, 2)
         p = q or p
@@ -645,7 +645,7 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         c = np.clip(paint(P.astype(F32), N.astype(F32)), 0, 1)
         if ao is not None:
             ao = (ao[tri] * w[:, :, 0]).sum(1)[:, None]
-            c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - strength * (1 - ao))
+            c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - st * (1 - ao))
         return yy, xx, c.astype(F32)
     for yy, xx, c in pmap(one, len(parts)):
         img[yy, xx] = c

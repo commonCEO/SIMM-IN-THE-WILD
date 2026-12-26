@@ -79,9 +79,9 @@ static func sun(p := {}) -> DirectionalLight3D:
 static func face(p := {}) -> DirectionalLight3D:
 	# A soft light from the front that only people receive (render layer 2), so faces read while the ground keeps its shade.
 	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-24, p.get("face_yaw", -30.0), 0)
-	s.light_color = Color(p.get("face", "ffd8b0"))
-	s.light_energy = p.get("face_energy", 1.0)
+	s.rotation_degrees = Vector3(-p.get("face_elev", 36.0), p.get("face_yaw", -60.0), 0)
+	s.light_color = Color(p.get("face", "fff0cc"))
+	s.light_energy = p.get("face_energy", 2.0)
 	s.light_specular = 0.0
 	s.light_cull_mask = 2
 	s.shadow_enabled = false
@@ -91,7 +91,33 @@ static func fill(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
 	s.rotation_degrees = Vector3(-30, p.get("fill_yaw", -18.0), 0)
 	s.light_color = Color(p.get("fill", "fff0d8"))
-	s.light_energy = p.get("fill_energy", 0.22)
+	s.light_energy = p.get("fill_energy", 0.06)
 	s.light_specular = 0.0
 	s.shadow_enabled = false
 	return s
+
+static func bounce(p := {}) -> DirectionalLight3D:
+	# Warm light from the ground on the shaded side of people only: the shade on skin and cloth turns orange instead of grey.
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(p.get("bounce_elev", 10.0), p.get("bounce_yaw", 40.0), 0)
+	s.light_color = Color(p.get("bounce", "ffd9c4"))
+	s.light_energy = p.get("bounce_energy", 0.5)
+	s.light_specular = 0.0
+	s.light_cull_mask = 2
+	s.shadow_enabled = false
+	return s
+
+static func people(root: Node, p := {}) -> void:
+	# Painted light for skin, hair and cloth. Eyes and metal keep the materials of the file.
+	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		m.layers = 3
+		for i in m.mesh.get_surface_count():
+			var b := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if b == null or b.albedo_texture == null or b.metallic > 0.3 or "eye" in b.resource_name.to_lower(): continue
+			var s := ShaderMaterial.new()
+			s.shader = load("res://people.gdshader")
+			s.set_shader_parameter("paint", b.albedo_texture)
+			for k in ["wrap", "edge", "ambient", "gloss"]:
+				if p.has("p_" + k): s.set_shader_parameter(k, p["p_" + k])
+			if p.has("p_warm"): s.set_shader_parameter("warm", Color(p.p_warm))
+			m.set_surface_override_material(i, s)

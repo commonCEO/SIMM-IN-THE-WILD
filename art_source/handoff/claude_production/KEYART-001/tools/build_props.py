@@ -724,43 +724,49 @@ def stones():
 
 # ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X
 def can():
+    """A plain grey can as painted: a thick round rim, a smooth body that widens to a light foot, a hoop, a long spout from low on the body with a broad rose."""
     top, bot = -0.105, -0.362
 
     def body(P):
-        d = cone(P, (0, bot + 0.02, 0), (0, top - 0.01, 0), 0.098, 0.082)
-        d = smax(d, bot - P[:, 1], 0.010)
+        d = cone(P, (0, bot + 0.030, 0), (0, top - 0.02, 0), 0.0930, 0.0830)
+        d = smin(d, smax(np.hypot(P[:, 0], P[:, 2]) - 0.1010, np.abs(P[:, 1] - bot - 0.012) - 0.012, 0.010), 0.028)      # the foot
+        d = smax(d, bot - P[:, 1], 0.008)
         d = smax(d, P[:, 1] - top, 0.008)
-        for y, r in ((bot + 0.012, 0.099), (bot + 0.075, 0.0955), (top - 0.008, 0.0855)):
-            d = smin(d, ring(P, (0, y, 0), (0, 1, 0), r, 0.0075), 0.004)
-        d = smax(d, -cyl(P, (0, top - 0.05, 0), (0, top + 0.05, 0), 0.070, 0.004), 0.004)
-        half = np.maximum(cyl(P, (0, top - 0.004, 0), (0, top + 0.008, 0), 0.082, 0.003), 0.006 - P[:, 0])
-        d = smin(d, half, 0.004)
-        s = [(0.070, bot + 0.090, 0), (0.132, top - 0.105, 0), (0.172, top + 0.006, 0)]
-        d = smin(d, tube(P, s, [0.027, 0.021, 0.0165], 0.01), 0.012)
+        d = smin(d, ring(P, (0, top - 0.004, 0), (0, 1, 0), 0.0830, 0.0105), 0.010)
+        d = smax(d, -cyl(P, (0, bot + 0.09, 0), (0, top + 0.06, 0), 0.0700, 0.012), 0.006)
+        s = [(0.070, bot + 0.070, 0), (0.132, top - 0.105, 0), (0.172, top + 0.006, 0)]
+        d = smin(d, tube(P, s, [0.030, 0.0215, 0.0165], 0.01), 0.024)
         a, b = np.array(s[1], float), np.array(s[2], float)
         n = (b - a) / np.linalg.norm(b - a)
-        d = smin(d, cone(P, b - n * 0.004, b + n * 0.040, 0.017, 0.049), 0.008)
-        return smax(d, (P - (b + n * 0.046).astype(F32)) @ n.astype(F32), 0.006)
+        d = smin(d, cone(P, b - n * 0.004, b + n * 0.036, 0.017, 0.052), 0.014)
+        d = smax(d, (P - (b + n * 0.044).astype(F32)) @ n.astype(F32), 0.010)
+        return smin(d, ring(P, b + n * 0.036, n, 0.0500, 0.0068), 0.006)
 
     def handles(P):
         d = tube(P, bezier(A3(0.070, top - 0.006, 0), A3(0, 0.111, 0), A3(-0.070, top - 0.006, 0), 13), [0.0105] * 13, 0.0)          # its highest point is the origin
         return np.minimum(d, tube(P, bezier(A3(-0.080, top - 0.025, 0), A3(-0.190, top - 0.045, 0), A3(-0.090, bot + 0.095, 0), 9), [0.0105] * 10, 0.0))
 
     def paint(P, N):
-        c = flat(P, '746e6e')
-        c = mix(c, '4b4749', 0.7 * step(0.15, -0.7, N[:, 1]) + 0.25 * step(0.2, 0.9, N[:, 0]))
-        c = mix(c, 'aca6a5', 0.6 * step(0.2, 0.9, N[:, 1]) + 0.30 * step(0.2, 0.9, -N[:, 0]))
+        c = flat(P, '686260')
+        r = np.hypot(P[:, 0], P[:, 2])
+        az = np.arctan2(P[:, 0], P[:, 2])                                       # 0 in front, positive towards the spout
+        wall = step(0.105, 0.098, r) * step(top + 0.004, top - 0.004, P[:, 1])
+        sheen = np.exp(-((np.abs(az) - 0.95) / 0.34) ** 2)                      # two soft upright lights, as on beaten tin
+        c = mix(c, 'a39b95', 0.75 * sheen * wall * step(-0.4, 0.3, 1 - np.abs(N[:, 1])))
+        c = mix(c, '4a4442', 0.45 * np.exp(-((np.abs(az) - 0.15) / 0.36) ** 2) * wall)
+        c = mix(c, '3c3738', 0.6 * step(0.0, -0.7, N[:, 1]))
+        c = mix(c, 'c9c2bc', 0.75 * step(0.35, 0.95, N[:, 1]) + 0.35 * step(bot + 0.030, bot + 0.012, P[:, 1]) * step(-0.3, 0.2, N[:, 1]))
         c = c * (1 + 0.07 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
-        ins = step(0.075, 0.066, np.hypot(P[:, 0], P[:, 2])) * step(top - 0.004, top - 0.02, P[:, 1]) * step(0.2, 0.5, N[:, 1] - 0.2 * (P[:, 1] < bot + 0.02))
-        c = mix(c, '30363a', ins)
+        ins = step(0.0725, 0.0700, r) * step(top + 0.004, top - 0.012, P[:, 1])
+        c = mix(c, '23282a', ins * lerp(0.55, 1.0, step(top - 0.01, top - 0.06, P[:, 1])))
         a, b = np.array([0.132, top - 0.105, 0]), np.array([0.172, top + 0.006, 0])
         n = (b - a) / np.linalg.norm(b - a)
         q = P - (b + n * 0.044).astype(F32)
-        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.056, 0.051, np.linalg.norm(q, axis=1))
+        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.050, 0.045, np.linalg.norm(q, axis=1))
         u, w = q @ np.cross(n, [0, 0, 1.0]).astype(F32), q[:, 2]
         dots = step(0.0040, 0.0025, np.hypot((u + 0.1) % 0.014 - 0.007, (w + 0.1) % 0.014 - 0.007))
         return mix(c, '3a4044', face * dots)
-    parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.29, top + 0.09, 0.12), 0.0072, 2600, paint, texel=1.0),
+    parts = [Part('can', body, (-0.12, bot - 0.02, -0.12), (0.29, top + 0.09, 0.12), 0.0056, 3000, paint, texel=1.0),
              Part('handles', handles, (-0.17, bot, -0.03), (0.10, 0.03, 0.03), 0.0060, 900, paint, texel=0.8)]
     build(parts, hide_depth=0.003)
     F = union(parts)
@@ -772,7 +778,7 @@ def can():
 # ---------------------------------------------------------------- daisies, origin at the grip, growing along +Y
 def daisies():
     """The bunch in Leina's hand, measured on the painting: two white flowers with orange hearts, one broad upright leaf, olive leaves to the sides, a red root."""
-    heads = [((0.066, 0.186, 0.040), (0.26, 0.20, 0.94), 0.0520, 5), ((-0.052, 0.180, 0.034), (-0.34, 0.16, 0.92), 0.0420, 5)]
+    heads = [((0.062, 0.178, 0.040), (0.26, 0.20, 0.94), 0.0440, 5), ((-0.050, 0.172, 0.034), (-0.34, 0.16, 0.92), 0.0360, 5)]
 
     def petals(P):
         d = np.full(len(P), 9.0, F32)
@@ -804,8 +810,8 @@ def daisies():
         return d
 
     def root(P):
-        d = tube(P, [(0, -0.066, 0), (0.001, -0.092, 0.002), (-0.002, -0.120, 0.003), (-0.006, -0.146, 0.002)], [0.0110, 0.0160, 0.0125, 0.0030], 0.008)
-        return smin(d, tube(P, [(0.002, -0.112, 0.002), (0.012, -0.136, 0.006), (0.015, -0.155, 0.006)], [0.0050, 0.0034, 0.0016]), 0.003)
+        d = tube(P, [(0, -0.052, 0), (0.001, -0.076, 0.002), (-0.001, -0.098, 0.003), (-0.004, -0.124, 0.002)], [0.0100, 0.0165, 0.0125, 0.0026], 0.008)
+        return smin(d, tube(P, [(0.001, -0.094, 0.002), (0.007, -0.114, 0.005), (0.009, -0.130, 0.006)], [0.0046, 0.0030, 0.0014]), 0.003)
 
     def white(P, N):
         c = mix(flat(P, 'fbf7ee'), 'd9cfc0', 0.55 * step(0.2, -0.8, N[:, 1]))
@@ -824,10 +830,12 @@ def daisies():
     broad = petal(na=8, m=3, dome=0.34, bend=0.20, tip=0.62, belly=0.36)
     hang = petal(na=8, m=3, dome=0.38, bend=2.1, tip=0.58, belly=0.42)
     #    base, direction, upper side, length, width, tone
-    for L, p, d, u, l, w, s in ((broad, (0.002, 0.120, -0.010), (0.12, 1.0, -0.10), (0, 0.15, 1), 0.178, 0.092, 0.34),
-                                (broad, (-0.004, 0.128, -0.004), (-0.42, 1.0, 0.05), (0, 0.2, 1), 0.098, 0.060, 0.26),
-                                (hang, (0.002, 0.066, 0.004), (0.86, 0.62, 0.42), (0, 1, 0.45), 0.158, 0.092, 0.20),
-                                (hang, (-0.002, 0.070, 0.004), (-0.80, 0.62, 0.46), (0, 1, 0.45), 0.116, 0.074, 0.34),
+    for L, p, d, u, l, w, s in ((broad, (0.004, 0.146, -0.010), (0.34, 1.0, -0.06), (-0.5, 0.15, 1), 0.120, 0.054, 0.50),
+                                (broad, (0.000, 0.132, -0.006), (-0.10, 1.0, -0.02), (0.3, 0.15, 1), 0.104, 0.060, 0.30),
+                                (broad, (-0.004, 0.120, -0.004), (-0.62, 1.0, 0.05), (0, 0.2, 1), 0.078, 0.046, 0.24),
+                                (hang, (0.002, 0.072, 0.004), (0.86, 0.80, 0.36), (0, 1, 0.45), 0.118, 0.062, 0.36),
+                                (hang, (0.004, 0.058, 0.006), (0.60, 0.40, 0.66), (0, 1, 0.6), 0.074, 0.048, 0.20),
+                                (hang, (-0.002, 0.074, 0.004), (-0.80, 0.70, 0.46), (0, 1, 0.45), 0.082, 0.058, 0.50),
                                 (hang, (0.000, 0.080, -0.006), (0.35, 0.50, -0.80), (0, 1, -0.4), 0.110, 0.066, 0.22),
                                 (hang, (-0.002, 0.060, -0.006), (-0.55, 0.40, -0.72), (0, 1, -0.4), 0.110, 0.066, 0.20),
                                 (hang, (0.002, 0.100, 0.008), (0.10, 0.80, 0.62), (0, 0.6, 1), 0.062, 0.040, 0.62),

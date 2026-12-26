@@ -1,5 +1,5 @@
 extends Node3D
-# Asset viewer. User args: --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|studio|none] [--clay=1]
+# Asset viewer. User args: [--people=1 the light and the painted material that people get in the scene] --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|studio|none] [--clay=1]
 var opt := {"views": "0:12", "out": "/tmp/v", "size": "1.9", "gap": "1.2", "ground": "soil", "anim": "", "fov": "20", "blend": ""}
 var cam: Camera3D
 var views: PackedStringArray
@@ -18,6 +18,9 @@ func _ready() -> void:
 	for kv in String(opt.get("set", "")).split(",", false): sp[kv.split(":")[0]] = float(kv.split(":")[1])
 	add_child(Look.sun(sp))
 	add_child(Look.fill())
+	if opt.has("people"):
+		add_child(Look.face())
+		add_child(Look.bounce())
 	if opt.ground != "none":
 		var g := MeshInstance3D.new()
 		var p := PlaneMesh.new()
@@ -33,6 +36,7 @@ func _ready() -> void:
 		var n := _load(paths[k])
 		n.position.x += (k - (paths.size() - 1) / 2.0) * float(opt.gap)
 		add_child(n)
+		if opt.has("people") and not opt.has("clay"): Look.people(n)
 		if opt.has("clay"):
 			var plain := StandardMaterial3D.new()
 			plain.albedo_color = Color("c4bcae")
