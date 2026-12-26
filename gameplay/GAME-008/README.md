@@ -96,7 +96,7 @@ Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the 
 
 ## What was run
 
-On Linux, headless, Godot 4.7.2, 25 December 2026:
+On Linux, headless, Godot 4.7.2, last run on 26 December 2026 with the models named under Limits 5:
 
 ```bash
 godot --headless --path . --import
@@ -149,7 +149,7 @@ demo/film.sh 1280x720 --film=/tmp/film --from=0 --to=63 --fps=20
 2. The sounds are made in code. Nobody has listened to them.
 3. One clearing. The map shows only this clearing, and all recipes that need other regions stay out of reach.
 4. The signs in the clearing were checked in windows of 1920 x 1080, 1280 x 720, 1024 x 768 and 2560 x 1080, the title and Simm's way to every edge also in 3840 x 1080. Behind the trees at the far left and right a window that wide shows only grass. Text grows and shrinks with the height of the window: 26.4 px at 1080 lines are 17.6 px at 720. The size in the settings makes the goal, the signs and the speech larger. The pages of the bag, the goals and the menus keep their size. Phones and touch are not covered.
-5. Simm, Leina, Bronkings and Nups use versions that Codex has not reviewed (`simm.glb` is E001, `leina.glb` is L002, `bronkings.glb` is B001, `nups.glb` is N001). `coordination/claude_production.md` says which of them have a packet with rig evidence.
+5. Simm, Leina, Bronkings and Nups use versions that Codex has not reviewed (`simm.glb` is E001, `leina.glb` is L003, `bronkings.glb` is B002, `nups.glb` is N001). Each has a packet under `art_source/handoff/claude_production/` (ART-005/simm_eyes_e001, NPC-001/leina_l003, NPC-001/bronkings_b002, NPC-001/nups_n001). The packets of the first three hold the comparison with the original rig; Nups has no rig.
 6. The walk action has no lift of the foot. The scene bends the knee while the action plays (`demo/actor.gd`). A walk action with a lifted foot would be better.
 
 ## Rollback
