@@ -310,8 +310,9 @@ PLUMP, PLUMP3 = oval(4, 0.17, 0.09), oval(4, 0.15, 0.10, 0.02)
 POSY = ((6, 1.70, 2.46, 0.37, 0.88, -0.24, PLUMP), (8, 1.16, 2.06, 0.31, 0.95, -0.13, PLUMP), (8, 0.60, 1.52, 0.27, 1.00, 0.03, PLUMP), (6, 0.05, 0.94, 0.235, 1.06, 0.19, PLUMP3))
 
 
-def posy(B, c, nrm, s, rng, shade, soft, rings=POSY, tilt=0.55, own=0.56, crown=None, far=0.45):
-    """The painted twig end at its true size: a small ball of plump oval leaves. crown: centre of the whole tree, so one side of the crown turns away from the sun."""
+def posy(B, c, nrm, s, rng, shade, soft, rings=POSY, tilt=0.55, own=0.56, crown=None, far=0.45, hide=None):
+    """The painted twig end at its true size: a small ball of plump oval leaves. crown: centre of the whole tree, so one side of the crown turns away from the sun.
+    hide: centres and radii (one row of three each) of neighbouring balls; a leaf that lies wholly inside one of them is left out."""
     ax = np.asarray(nrm, float) * tilt + [0, 0.70, 0]
     ax /= np.linalg.norm(ax)
     F = frame(ax, (0.3, 0, 1) if abs(ax[1]) > 0.95 else (0, 1, 0))
@@ -328,6 +329,8 @@ def posy(B, c, nrm, s, rng, shade, soft, rings=POSY, tilt=0.55, own=0.56, crown=
             r = (rad + up) * s * (1 + 0.035 * rng.normal())
             d = np.cos(pol)[:, None] * ax + np.sin(pol)[:, None] * (np.cos(side)[:, None] * X + np.sin(side)[:, None] * Z)
             P = np.asarray(c) + d * r[:, None] * sq
+            if hide is not None and ((((P[:, None] - hide[0][None]) / hide[1][None]) ** 2).sum(-1) < 1).all(0).any():
+                continue
             fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
             t = T
             if (fn * d[T].mean(1)).sum() < 0:
@@ -369,6 +372,58 @@ def lobed(B, L, lobes, rng, gap, s, sun, draw=None, poke=0.0, sink=0.80, inside=
             kk = dict(kw, rings=kw.get('rings', POSY if draw is posy else RINGS)[1:]) if draw in (twig, posy) and nr[1] > (0.10 if draw is posy else 0.40) else kw      # the hanging ring is hidden on top of the crown
             (draw or cluster)(B, p - nr * s * (0.62 - poke * rng.normal()), nr, s * (1 + size_var * rng.normal()), rng, sun(p, nr), c, **kk)
     return len(placed)
+
+
+def cushions(B, lobes, rng, gap, s, sun, rings, poke=0.4, sink=1.05, inside=0.10, close=0.84, size_var=0.13, under=-0.62, skip=None, bare=0.80, **kw):
+    """Leaf cushions (posy) spread evenly over rounded lobes, each lobe a (centre, radii) pair. Every cushion knows its neighbours and leaves out what lies inside them.
+    skip(p): True where no cushion may sit, for windows that show the branches. bare: the farthest a point of a lobe may be from its next cushion, in gaps."""
+    spots = []
+    for i, (c, r) in enumerate(lobes):
+        core(B, c, 1.0, 0.03, squash=np.asarray(r) - sink * s)
+        area = 4 * np.pi * (((r[0] * r[1]) ** 1.6 + (r[0] * r[2]) ** 1.6 + (r[1] * r[2]) ** 1.6) / 3) ** (1 / 1.6)
+        n = int(area / (gap * gap * 0.866))
+        t0_ = rng.random() * 6.28
+        for k in range(n):
+            y = 1 - (k + 0.5) / n * 2
+            a = t0_ + k * 2.39996
+            q = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
+            p = c + q * r
+            nr = q / r
+            nr /= np.linalg.norm(nr)
+            if nr[1] < under or any((((p - c2) / (r2 - inside * s)) ** 2).sum() < 1 for j, (c2, r2) in enumerate(lobes) if j != i):
+                continue
+            if any(((p - e[0]) ** 2).sum() < (close * gap) ** 2 for e in spots) or (skip is not None and skip(p)):
+                continue
+            spots.append((p, nr, c))
+    # no bare patches: where the next cushion is too far away, one more is set
+    for i, (c, r) in enumerate(lobes):
+        k = np.arange(700)
+        y = 1 - (k + 0.5) / 350
+        q = np.stack([np.sqrt(1 - y * y) * np.cos(k * 2.39996), y, np.sqrt(1 - y * y) * np.sin(k * 2.39996)], 1)
+        P, N = c + q * r, q / r
+        N /= np.linalg.norm(N, axis=1, keepdims=True)
+        ok = N[:, 1] > under * 0.75
+        for j, (c2, r2) in enumerate(lobes):
+            if j != i:
+                ok &= (((P - c2) / (r2 - inside * s)) ** 2).sum(1) > 1
+        if skip is not None:
+            ok &= np.array([not skip(p) for p in P])
+        P, N = P[ok], N[ok]
+        while len(P):
+            far = np.linalg.norm(P[:, None] - np.array([e[0] for e in spots])[None], axis=2).min(1)
+            a = int(far.argmax())
+            if far[a] < bare * gap:
+                break
+            spots.append((P[a], N[a], c))
+    size = s * (1 + size_var * rng.normal(size=len(spots)))
+    mid = np.array([p - nr * z * (0.62 - poke * g) for (p, nr, c), z, g in zip(spots, size, rng.normal(size=len(spots)))])
+    mids, radii = np.array([c for c, r in lobes]), np.array([np.asarray(r) - 0.30 * s for c, r in lobes])
+    for k, (p, nr, c) in enumerate(spots):
+        dist = np.linalg.norm(mid - mid[k], axis=1)
+        near = np.flatnonzero((dist < 2.4 * s) & (dist > 0))
+        hide = (np.concatenate([mid[near], mids]), np.concatenate([np.repeat(0.94 * size[near][:, None], 3, 1), radii]))
+        posy(B, mid[k], nr, size[k], rng, sun(p, nr), c, rings=rings[1:] if nr[1] > 0.10 else rings, hide=hide, **kw)
+    return len(spots)
 
 
 def palette(rows, w=128, h=128, seed=3, streak=0.03):

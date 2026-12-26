@@ -76,7 +76,7 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.90), P.get("sg", 0.70), P.get("sb", 0.60)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.60), P.get("tb", 0.42)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.61), P.get("tb", 0.60)))
 	mi.material_override = mat
 	add_child(mi)
 
@@ -162,10 +162,10 @@ func _grass() -> void:
 			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
 			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
 			var s := rng.randf_range(0.75, 1.25)
-			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.25), s))
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 1.0), s * rng.randf_range(0.8, 1.25) * P.get("gh", 0.8), s * P.get("gw", 1.0)))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-0.14, 0.14), 0, 1))
-			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 0.92))).srgb_to_linear())
+			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.14), 0, 1))
+			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 1.38))).srgb_to_linear())
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
