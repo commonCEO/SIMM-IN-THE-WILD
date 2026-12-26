@@ -294,9 +294,10 @@ def par(f, least=30000, workers=4):
 class Part:
     """One closed shell: distance function, box, grid step, target triangles, paint and weights."""
 
-    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None, loose=False):
+    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None, loose=False, group=None):
         self.name, self.f, self.lo, self.hi, self.h, self.tris = name, f, lo, hi, h, tris
         self.paint, self.weights, self.mat, self.texel, self.keep = paint, weights, mat, texel, keep
+        self.group = group            # points to region numbers: regions are unwrapped apart, for locks that lie over each other
         self.loose = loose            # moves against the other parts: hides nothing of them and loses nothing to them
         self.V = self.T = self.N = self.UV = None
 
@@ -356,6 +357,8 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         d = {}
         for i, p in enumerate(parts):
             d[f'V{i}'], d[f'T{i}'] = p.V, p.T.astype(np.int32)
+            if p.group is not None:
+                d[f'G{i}'] = np.asarray(p.group(p.V)).astype(np.int32)
         d['target'] = np.array([p.tris for p in parts])
         d['texel'] = np.array([p.texel for p in parts], float)
         d['opt'] = np.array([1 if uv else 0, margin, max_angle])
@@ -377,8 +380,36 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         p.V, p.N = V, N
     if clean:
         log(f'{sum(tidy(p) for p in parts)} slivers and turned triangles collapsed')
+    for p in parts:                                               # vertices that did not reach the surface mark a broken place
+        e = np.abs(p.f(p.V))
+        b = np.flatnonzero(~(e < 0.0008))
+        if len(b):
+            k = b[np.argmax(np.nan_to_num(e[b], nan=9))]
+            log(f'  {p.name}: {len(b)} of {len(p.V)} vertices more than 0.8 mm off, worst {e[k] * 1000:.1f} mm at {np.round(p.V[k], 3).tolist()}')
+    if uv:
+        uv_check(parts, atlas, log)
     log(f'{len(parts)} parts, {sum(len(p.T) for p in parts)} triangles')
     return parts
+
+
+def uv_check(parts, size, log=print):
+    """Texture islands that lie on top of each other show up as triangles that get fewer texels than their area. Returns the lost share per part."""
+    UV = np.concatenate([p.UV.reshape(-1, 3, 2) for p in parts])
+    n = np.cumsum([0] + [len(p.UV) // 3 if p.UV.ndim == 2 else len(p.UV) for p in parts])
+    T = np.arange(len(UV) * 3).reshape(-1, 3)
+    tid, _ = raster(UV, T, size)
+    won = np.bincount(tid[tid >= 0], minlength=len(UV))
+    a, b = UV[:, 1] - UV[:, 0], UV[:, 2] - UV[:, 0]
+    area = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) * 0.5 * size * size
+    big = area > 6
+    lost = np.where(big, np.maximum(area - won - 2 * np.sqrt(area), 0), 0)
+    out = {}
+    for p, i, k in zip(parts, n[:-1], n[1:]):
+        s = lost[i:k].sum() / max(area[i:k].sum(), 1)
+        out[p.name] = s
+        if s > 0.004:
+            log(f'  {p.name}: {s * 100:.1f} percent of the texture is covered twice')
+    return out
 
 
 def cached(tag, parts, fn):
@@ -455,7 +486,8 @@ def shade(parts, F, workers=4, fine=None, **kw):
         V, N = P[k][0][a:b], P[k][1][a:b]
         if fine:                                                      # points inside a flat triangle move onto the true surface first
             V = settle(parts[k].f, V, parts[k].h, 1)
-            N = normals(parts[k].f, V, parts[k].h * 0.35).astype(F32)
+            M = normals(parts[k].f, V, parts[k].h * 0.35).astype(F32)
+            N = np.where(np.linalg.norm(M, axis=1, keepdims=True) > 0.5, M, N)      # where the slope of the shape is nought the mesh's own normal stays
         return occlusion(F, V, N, **kw)
     r = pmap(one, len(jobs), workers)
     for i, p in enumerate(parts):
@@ -475,7 +507,7 @@ def occlusion(F, V, N, reach=0.12, n=20, steps=5, ground=None):
     """Soft occlusion 0..1 at vertices by short marches over the hemisphere."""
     up = np.where(np.abs(N[:, 1:2]) < 0.9, np.array([[0, 1, 0]], F32), np.array([[1, 0, 0]], F32))
     X = np.cross(up, N)
-    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    X /= np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-6)
     Y = np.cross(N, X)
     tot = np.zeros(len(V))
     ws = 0

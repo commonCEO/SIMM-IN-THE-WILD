@@ -4,6 +4,7 @@ import sys
 import bpy
 import bmesh
 import numpy as np
+from mathutils.kdtree import KDTree
 
 tmp = sys.argv[sys.argv.index('--') + 1]
 d = np.load(os.path.join(tmp, 'in.npz'))
@@ -33,7 +34,36 @@ for i, target in enumerate(targets):
         bpy.ops.object.modifier_apply(modifier='d')
         ob.select_set(False)
     objs.append(ob)
+
+
+def split(ob, V, G):
+    """Cuts the mesh between regions (locks of hair that lie over each other), so that each gets islands of its own. The old vertex numbers stay in 'oi'."""
+    kd = KDTree(len(V))
+    for k, v in enumerate(V):
+        kd.insert(v, k)
+    kd.balance()
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    oi = bm.verts.layers.int.new('oi')
+    for v in bm.verts:
+        v[oi] = v.index
+    g = [int(G[kd.find(f.calc_center_median())[1]]) for f in bm.faces]
+    for f, k in zip(bm.faces, g):
+        f.tag = False
+    cut = [e for e in bm.edges if len(e.link_faces) == 2 and g[e.link_faces[0].index] != g[e.link_faces[1].index]]
+    bmesh.ops.split_edges(bm, edges=cut)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
+whole = {}
 if opt[0]:
+    for i, ob in enumerate(objs):
+        if f'G{i}' in d:
+            v = np.empty(len(ob.data.vertices) * 3, np.float32)
+            ob.data.vertices.foreach_get('co', v)
+            whole[i] = v.reshape(-1, 3)
+            split(ob, d[f'V{i}'], d[f'G{i}'])
     for ob in objs:
         ob.data.uv_layers.new(name='UVMap')
         ob.select_set(True)
@@ -65,7 +95,12 @@ for i, ob in enumerate(objs):
     l = np.empty(n * 3, np.int32)
     me.loop_triangles.foreach_get('vertices', t)
     me.loop_triangles.foreach_get('loops', l)
-    out[f'V{i}'], out[f'T{i}'] = v.reshape(-1, 3), t.reshape(-1, 3)
+    v = v.reshape(-1, 3)
+    if i in whole:                                                # back to the uncut mesh; only the texture places stay cut
+        oi = np.empty(len(v), np.int32)
+        me.attributes['oi'].data.foreach_get('value', oi)
+        v, t = whole[i], oi[t]
+    out[f'V{i}'], out[f'T{i}'] = v, t.reshape(-1, 3)
     if opt[0]:
         uv = np.empty(len(me.loops) * 2, np.float32)
         me.uv_layers[0].data.foreach_get('uv', uv)
