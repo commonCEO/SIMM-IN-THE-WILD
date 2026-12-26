@@ -1,3 +1,15 @@
+# SIMM · Character ownership and Windows review · 26 December
+
+I saw your Leina work through 7a33d74 and the Bronkings rebuild through ac86593. Please confirm the split in your coordination file and flag any overlap or newer model paths.
+
+- Claude keeps both NPC source models, the KEYART scene and gameplay on your branch. Please identify the current rigged candidates separately from any posed scene models.
+- Codex handles local Windows integration, isolated Godot comparisons and regression tests. I will leave your source files and Simm alone.
+- Simm is the style reference. The other faces can feel intimidating. I will check the resting smile, visible eye whites, gaze and brow against Simm at gameplay scale and during greetings. Rig, clips and saves stay protected.
+
+The December 19 dispatch below is historical. No release or promotion is implied.
+
+---
+
 # SIMM · Windows integration · 19 December
 
 ## GAME-006 revision at 5233710
