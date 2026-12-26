@@ -31,6 +31,53 @@ def picture(size=256, iris='2c170d', glow='7d481f', white='fdf3e2', skin=(0.9, 0
     return im
 
 
+def seat(face, x, y, w, h, high=0.0200, sink=0.0125, front=0.45, **more):
+    """A dome for the face given as a distance function: its visible edge runs w to both sides of x and h above and below y, seen from the front.
+    front: 0 lies flat on the skin, 1 looks straight ahead."""
+    Z = np.linspace(0.30, 0.0, 1501)
+
+    def skin(X, Y):
+        P = np.stack([np.repeat(X, len(Z)), np.repeat(Y, len(Z)), np.tile(Z, len(X))], 1).astype(F32)
+        d = face(P).reshape(len(X), -1)
+        i = (d < 0).argmax(1)
+        z1, z0, d1, d0 = Z[i], Z[i - 1], d[np.arange(len(X)), i], d[np.arange(len(X)), i - 1]
+        return z0 + (z1 - z0) * d0 / np.maximum(d0 - d1, 1e-9)
+    t = np.linspace(0, 2 * np.pi, 24, endpoint=False)
+    rx, ry = x + w * np.cos(t), y + h * np.sin(t)
+    A = np.stack([rx - x, ry - y, np.ones(24)], 1)
+    k = np.linalg.lstsq(A, skin(rx, ry), rcond=None)[0]
+    flat = unit([-k[0], -k[1], 1.0])
+    n = unit(flat * (1 - front) + np.array([0, 0, 1.0]) * front)
+    u = unit(np.array([0, 1.0, 0]) - n * n[1])
+    r = np.cross(u, n)
+    a, b, cx, cy = w * 1.28, h * 1.28, x, y
+    az = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    for _ in range(14):
+        c = np.array([cx, cy, k[0] * (cx - x) + k[1] * (cy - y) + k[2]])                          # on the plane through the edge
+        lo, hi = np.zeros(72), np.full(72, np.radians(100))
+        for _ in range(22):
+            m = (lo + hi) / 2
+            P = c - n * sink + np.outer(np.sin(m) * np.cos(az) * a, r) + np.outer(np.sin(m) * np.sin(az) * b, u) + np.outer(np.cos(m) * high, n)
+            out = face(P.astype(F32)) > 0
+            lo, hi = np.where(out, m, lo), np.where(out, hi, m)
+        a *= 2 * w / np.ptp(P[:, 0])
+        b *= 2 * h / np.ptp(P[:, 1])
+        cx += x - (P[:, 0].max() + P[:, 0].min()) / 2
+        cy += y - (P[:, 1].max() + P[:, 1].min()) / 2
+    assert np.degrees(m.max()) < 92, 'the dome stands clear of the skin: sink it deeper'
+    # where a closed lid, a shell a little larger than the dome, goes into the skin below the eye: its lash line runs just above
+    AZ, EL = np.linspace(-84, 84, 43), np.radians(np.linspace(20, -88, 217))
+    low = np.full(len(AZ), np.nan)
+    for i, q in enumerate(np.radians(AZ)):
+        P2 = c - n * sink + 1.07 * (np.outer(np.sin(q) * np.cos(EL) * a, r) + np.outer(np.sin(EL) * b, u) + np.outer(np.cos(q) * np.cos(EL) * high, n))
+        d = face(P2.astype(F32)) > 0
+        if d.any() and not d[-1]:
+            low[i] = np.degrees(EL[np.flatnonzero(d)[-1]])
+    ok = np.isfinite(low)
+    low = np.interp(AZ, AZ[ok], low[ok])
+    return dict(c=c, n=n, a=a, b=b, h=high, sink=sink, edge=P, low=(AZ, 87 - (84 - low) / 0.915), **more)
+
+
 def dome(c, n, a, b, h, sink, na=18, nr=6):
     """Front half of an ellipsoid standing on the face at c. Returns V, N, T, UV (left half of the picture)."""
     n = unit(n)
@@ -59,7 +106,7 @@ def dome(c, n, a, b, h, sink, na=18, nr=6):
     return V.astype(F32), N.astype(F32), T, np.array(UV, F32)
 
 
-def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, steps=(0, 0.2, 0.4, 0.6, 0.76, 0.86, 0.915, 1.0)):
+def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, low=None, steps=(0, 0.2, 0.4, 0.6, 0.76, 0.86, 0.915, 1.0)):
     """Upper lid as a shell round the dome; rest: size of the open lid, below 1 it hides inside the eye. Returns open V, shut V, open N, shut N, T, UV (right half of the picture)."""
     n = unit(n)
     u = unit(np.array([0, 1.0, 0]) - n * n[1])
@@ -71,7 +118,7 @@ def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, n
         for k in range(na + 1):
             az = np.radians(-84 + 168 * k / na)
             q = abs(az) / np.radians(84)
-            e0, e1 = open_at - (open_at - 14) * q ** 2.4, shut_at + 30 * q ** 2.0
+            e0, e1 = open_at - (open_at - 14) * q ** 2.4, shut_at + 30 * q ** 2.0 if low is None else np.interp(np.degrees(az), *low)
             t = steps[min(i, ns)]
             s = fat if i <= ns else 0.99
             for e, dst, nn, s in ((e0, V0, N0, rest or s), (e1, V1, N1, s)):
@@ -104,18 +151,36 @@ def join(parts):
     return [np.concatenate(x) for x in out]
 
 
-def add(g, specs, joint, skin, parent, name, tex, mirror_gaze=True):
-    """Adds <name>_eyes and <name>_lids to the open file g, both bound to one joint of its skin (or to a list of (joint, weight))."""
+def shell(s):
+    """The dome of one eye from its spec."""
+    return dome(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink'], s.get('na', 18), s.get('nr', 6))
+
+
+def domes(specs):
+    """All domes as one mesh: V, N, T, UV."""
+    return join([shell(s) for s in specs])
+
+
+def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None):
+    """Adds <name>_eyes and <name>_lids to the open file g, both bound to one joint of its skin (or to a list of (joint, weight)).
+    lids: None paints the lids in the skin colour of the picture; (material, place, lash) takes them from the figure's own picture:
+    place(eye, direction) is the texel of the skin beside that eye (0 is up, positive to the viewer's right), lash the texel of the lash line."""
     from clay import png_bytes
-    L = [dome(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink']) for s in specs]
+    L = [shell(s) for s in specs]
     for s, d in zip(specs, L):
         if mirror_gaze:                              # both eyes look a little inwards
             d[3][:, 0] += s.get('shift', 0.0) * np.sign(s['c'][0])
     E = join(L)
-    K = join([lid(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink'], s.get('open', 52.0), rest=s.get('rest')) for s in specs])
+    na = 15 if lids else 12
+    Q = [lid(s['c'], s['n'], s['a'], s['b'], s['h'], s['sink'], s.get('open', 52.0), rest=s.get('rest'), na=na, low=s.get('low')) for s in specs]
+    if lids:
+        for i, q in enumerate(Q):
+            own = np.array([lids[1](i, np.radians(-84 + 168 * (k + 0.5) / na)) for k in range(na)])[np.arange(len(q[4])) // 2 % na]
+            q[5][:] = np.where(q[5][:, 1:] > 0.5, lids[2], np.repeat(own, 3, axis=0))
+    K = join(Q)
     ti = g.image(png_bytes(tex), name + '_eyes')
     me = g.material(name + '_eyes', tex=ti, rough=0.22)
-    ml = g.material(name + '_lids', tex=ti, rough=0.75, two_sided=True)
+    ml = lids[0] if lids else g.material(name + '_lids', tex=ti, rough=0.75, two_sided=True)
 
     def bind(n):
         jj, ww = np.zeros((n, 4), np.uint8), np.zeros((n, 4), F32)
@@ -127,4 +192,9 @@ def add(g, specs, joint, skin, parent, name, tex, mirror_gaze=True):
     for n, m in ((name + '_eyes', a), (name + '_lids', b)):
         g.j['nodes'].append(dict(name=n, mesh=m, skin=skin))
         g.j['nodes'][parent].setdefault('children', []).append(len(g.j['nodes']) - 1)
-    return len(E[2]) + len(K[4])
+    return len(E[2]), len(K[4])
+
+
+def add(*a, **k):
+    """put(), and the number of triangles it added."""
+    return sum(put(*a, **k))

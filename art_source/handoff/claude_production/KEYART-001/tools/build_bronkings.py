@@ -8,6 +8,7 @@ import sys
 import time
 import numpy as np
 from clay import *
+import eyes
 
 src, out = sys.argv[1], sys.argv[2]
 QUICK = '--quick' in sys.argv
@@ -19,15 +20,14 @@ HIPS, SPINE, CHEST, HEAD, JAW = 0.7177, 0.8743, 1.0962, 1.2789, 1.4485
 ELBOW, WRIST, KNEE, ANKLE = 1.0048, 0.8482, 0.4437, 0.2088
 SOCK = np.array([0.3127, 0.7765 - 0.0400, 0.0275])      # middle of the right fist: 4 cm below the rig's socket, which stays inside the hand
 
-SKIN = hexc('ee9c6a')
-BLUSH = hexc('d9502e')
+SKIN = hexc('ce8766')
 SHIRT = hexc('cba07a')
 LEATHER, LEATHER_D, LEATHER_L = hexc('361a0d'), hexc('1a0b06'), hexc('6f4022')
 TAN = hexc('4a2309')
 TROUSER = hexc('17110d')
 BOOT = hexc('1e0f08')
 STEEL = hexc('35383b')
-BROW = hexc('1c0b06')
+BROW = hexc('2a140b')
 
 
 def col(P, c):
@@ -50,15 +50,6 @@ def unit(v):
 def dash(s, period, duty):
     f = np.abs(((s / period) % 1.0) - 0.5) * 2
     return step(duty + 0.12, duty - 0.12, f)
-
-
-SUN = np.array([-0.78, 0.38, 0.50], F32) / np.float32(np.linalg.norm([-0.78, 0.38, 0.50]))      # the painted light comes from the upper left
-
-
-def shaded(c, N, k, deep, a=-0.35, b=0.60):
-    """The painted light and shade: what turns away from the upper left sinks into a deep warm tone."""
-    t = 1 - step(a, b, N @ SUN)
-    return c * (1 - k * (1 - np.asarray(deep, F32)) * t[:, None])
 
 
 def smooth_line(C, n):
@@ -95,11 +86,12 @@ def hs(P):
 
 
 def head_regions(P):
-    """Region numbers for the unwrap: the skull, and front and back of each ear."""
+    """Region numbers for the unwrap: the skull, front and back of each ear, the inside of the mouth."""
     H = hs(P)
     E = ears(H)
     ear = (ear_f(E) < 0.003) & (skull(H) > 0.004) & (E[:, 0] > 0.140)
-    return np.where(ear, 1 + (local(E, EAR_B, EAR_R)[:, 0] > -0.006) + 2 * (P[:, 0] > 0), 0)
+    mouth = (np.abs(H[:, 0]) < MW + 0.01) & (np.abs(H[:, 1] - 1.475) < 0.045) & (H[:, 2] > 0.05) & (-head_f(H, True) > 0.0052)
+    return np.where(mouth, 9, np.where(ear, 1 + (local(E, EAR_B, EAR_R)[:, 0] > -0.006) + 2 * (P[:, 0] > 0), 0))
 
 
 def six_sides(P):
@@ -116,30 +108,33 @@ def bigp(f):
     return lambda P, N: f(hs(P), N)
 
 
-EYE = np.array([0.0640, 1.5685, 0.1150])
-EYE_R = np.array([0.0230, 0.0364, 0.0304])
-FAR_X, FAR_W = 0.0625, 1.34       # the far eye sits a little closer to the nose and is a little wider, as painted
-MW, MX = 0.0790, 0.0080           # half width of the smile and how far it is drawn to the far cheek
-GAPE = [0.0058, 0.0125, 0.0009]    # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
-
-
-def eyes(P):
-    """Both eyes in the place and size of the near one, mirrored."""
-    M = mirror(P)
-    M[:, 0] = np.where(P[:, 0] > 0, EYE[0] + (M[:, 0] - FAR_X) / FAR_W, M[:, 0])
-    return M
+EYE_AT, EYE_HALF = (0.0605, 1.5655), (0.0250, 0.0318)      # where the eyes sit and how far their visible edge runs from there
+MW, MX = 0.0630, 0.0030            # half width of the smile and how far it is drawn to the far cheek
+GAPE = [0.0058, 0.0125, 0.0004]    # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
 
 
 def smile(x):
     """Height of the line between the lips, how full the lips are there, and the cosine of its slope."""
     u = np.abs(x - MX) / MW
-    return 1.4545 + 0.0410 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.082 * np.minimum(u, 1.2) / MW) ** 2)
+    return 1.4640 + 0.0240 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.048 * np.minimum(u, 1.2) / MW) ** 2)
 
 
 def gape(x):
     """Half height (across the line of the lips) and depth of the open mouth, by the place across."""
     full = smile(x)[1]
-    return GAPE[0] * np.sqrt(full), GAPE[1] * full ** 0.7
+    return GAPE[0] * full ** 0.9, GAPE[1] * full ** 0.8
+
+
+def shut(v, a, rest):
+    """Distance from the line between the lips once the mouth, modelled open by a, is closed to rest."""
+    w = np.abs(v)
+    return np.where(w < a, w * rest / np.maximum(a, 1e-6), w - (a - rest) * (1 - step(0, 0.026, w - a)))
+
+
+def lips(P):
+    """The lips and the edge of the mouth, where every vertex counts."""
+    ym, full, c = smile(P[:, 0])
+    return (np.abs((P[:, 1] - ym) * c) < 0.0100) & (np.abs(P[:, 0] - MX) < MW + 0.005) & (P[:, 2] > 0.06) & (-head_f(P, True) < 0.0075)
 
 
 def dome(P, c, r, n):
@@ -175,68 +170,57 @@ def ear_f(M):
     return smin(e, ellipsoid(M, (0.1430, 1.5240, 0.0210), (0.0120, 0.0140, 0.0110)), 0.010)
 
 
-def head_f(P, whole=False):
+def face_f(P):
+    """The head without mouth and ears. The eyes sit on it as domes."""
     M = mirror(P)
     d = skull(P)
-    d = smin(d, ellipsoid(M, (0.0800, 1.5080, 0.0890), (0.0460, 0.0400, 0.0460)), 0.042)          # cheeks lifted by the smile
-    d = smin(d, ellipsoid(M, (0.0610, 1.6270, 0.1130), (0.0400, 0.0150, 0.0200)), 0.034)          # a soft ridge below the brows
-    d = smax(d, -ellipsoid(eyes(P), EYE + [0.0040, 0.001, 0.0390], (0.0325, 0.0430, 0.0265)), 0.030)      # soft eye sockets
-    d = smin(d, ellipsoid(M, (0.0660, 1.5340, 0.1270), (0.0340, 0.0110, 0.0140)), 0.018)          # smiling lower lid
-    d = smin(d, cone(M, (0, 1.5640, 0.1360), (0, 1.5440, 0.1470), 0.0060, 0.0130), 0.036)        # nose: large, round and soft, it starts below the eyes
-    d = smin(d, ellipsoid(M, (0, 1.5230, 0.1530), (0.0400, 0.0265, 0.0290)), 0.030)
-    d = smin(d, ellipsoid(M, (0.0300, 1.5170, 0.1410), (0.0150, 0.0130, 0.0145)), 0.018)
+    d = smin(d, ellipsoid(M, (0.0700, 1.5080, 0.0960), (0.0440, 0.0380, 0.0420)), 0.050)          # round cheeks
+    d = smin(d, ellipsoid(M, (0.0600, 1.6290, 0.1130), (0.0400, 0.0150, 0.0190)), 0.040)          # a soft ridge below the brows
+    d = smin(d, ellipsoid(M, (0, 1.4240, 0.1080), (0.0400, 0.0260, 0.0240)), 0.040)               # chin
+    d = smax(d, -ellipsoid(M, (0.0600, 1.5700, 0.1800), (0.0420, 0.0480, 0.0330)), 0.040)         # shallow, wide sockets
+    d = smin(d, cone(M, (0, 1.5720, 0.1380), (0, 1.5400, 0.1480), 0.0050, 0.0100), 0.030)        # bridge
+    return smin(d, ellipsoid(M, (0, 1.5270, 0.1600), (0.0275, 0.0220, 0.0230)), 0.016)           # a round nose
+
+
+def head_f(P, whole=False):
+    d = face_f(P)
     ym, full, c = smile(P[:, 0])
     v, s, front = (P[:, 1] - ym) * c, d, P[:, 2] > 0.04
     a, deep = gape(P[:, 0])
-    low = np.hypot((v + a + 0.0140) * 0.55, s + 0.004) - 0.0090 * full + 0.022 * step(0.95, 0.20, full)
-    d = smin(d, np.where(front, low, 1), 0.018)                                                    # full lower lip and the shade below it
+    u = np.abs(P[:, 0] - MX) / MW
+    low = np.hypot((v + a + 0.0105) * 0.60, s + 0.004) - 0.0072 + 0.024 * step(0.10, 1.00, u)
+    d = smin(d, np.where(front, low, 1), 0.016)                                                    # a small lower lip
+    ye = smile(np.array([MX + MW]))[0][0]
     for e in (-1, 1):
-        d = smax(d, -ellipsoid(P, (MX + e * (MW + 0.0050), 1.4975, 0.1400), (0.0095, 0.0180, 0.0140)), 0.016)     # dimples
+        d = d + 0.0022 * gauss(P, (MX + e * (MW + 0.0010), ye, 0.1300), (0.0110, 0.0110, 0.0400))     # a soft dent where the smile ends
     if not whole:
-        slot = smax(np.abs(v) - a, -s - deep, 0.003) + 0.030 * step(0.96, 1.06, np.abs(P[:, 0] - MX) / MW)
+        slot = smax(np.abs(v) - a, -s - deep, 0.003) + 0.030 * step(0.96, 1.06, u)
         d = np.where(front, smax(d, -slot, 0.0036), d)
     return smin(d, ear_f(ears(P)), 0.014)
 
 
 def head_paint(P, N):
+    """One even skin tone, soft red on both cheeks, on the nose and in the ears, and a warm line for the smile. No light and no shade."""
     M = mirror(P)
-    c = col(P, SKIN) * (1 + 0.016 * fbm(P, 22, 2, 3)[:, None])
-    c = shaded(c, N, 0.95, lerp(np.array([0.90, 0.78, 0.86], F32), np.array([1.00, 0.94, 1.02], F32), step(1.590, 1.690, P[:, 1])[:, None]))      # the crown stays light
-    c = mix(c, hexc('dc9468'), 0.55 * step(0.0, -0.7, N[:, 2]))                                        # the back of the head, which the painting does not show, keeps the plain skin
-    c = mix(c, hexc('fbcf9c'), 0.62 * step(0.15, 0.90, N @ SUN) * step(1.46, 1.58, P[:, 1]))              # pale forehead and temple in the light
-    c = mix(c, hexc('e08a4e'), 0.40 * step(1.50, 1.41, P[:, 1]))                                    # warmer towards the jaw
-    c = mix(c, hexc('cc5c46'), 0.74 * step(-0.01, 0.07, P[:, 0]) * gauss(P, (0.095, 1.505, 0.095), (0.055, 0.050, 0.090)))      # the far cheek is pink
-    c = mix(c, BLUSH, 0.22 * gauss(P, (-0.100, 1.505, 0.100), (0.036, 0.026, 0.060)))
-    c = mix(c, hexc('b8503a'), 0.55 * gauss(P, (0.070, 1.4880, 0.130), (0.034, 0.0320, 0.060)))      # and so is the far corner of the mouth
-    c = mix(c, hexc('c4604c'), 0.78 * gauss(P, (0.030, 1.4990, 0.150), (0.052, 0.0170, 0.045)))      # the underside of the nose and the upper lip are pink
-    c = mix(c, hexc('fbd6ae'), 0.65 * gauss(P, (-0.022, 1.5330, 0.176), (0.040, 0.012, 0.040)))      # light on the nose and across to the near cheek
-    c = mix(c, hexc('c0683a'), np.where(P[:, 0] > 0, 0.10, 0.30) * gauss(M, (0.0310, 1.5900, 0.140), (0.0130, 0.0240, 0.050)))      # shade beside the bridge of the nose
-    c = mix(c, hexc('c4703a'), 0.42 * gauss(P, (-0.0330, 1.6010, 0.142), (0.0130, 0.0190, 0.040)))      # and below the inner end of the near brow
+    c = col(P, SKIN) * (1 + 0.012 * fbm(P, 20, 2, 3)[:, None])
+    c = mix(c, hexc('c35b41'), 0.34 * gauss(M, (0.0920, 1.5120, 0.110), (0.034, 0.026, 0.060)))      # cheeks
+    c = mix(c, hexc('c46448'), 0.30 * gauss(M, (0.0, 1.5230, 0.182), (0.030, 0.022, 0.030)))        # nose
     E = ears(P)
     e = ear_f(E)
-    inner = step(0.0275, 0.0095, np.linalg.norm(local(E, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
-    c = mix(c, hexc('e58a55'), 0.60 * step(0.016, 0.006, e) * step(0.140, 0.156, E[:, 0]))
-    c = mix(c, hexc('ba3a1c'), 0.90 * inner * step(0.138, 0.150, E[:, 0]))
-    c = mix(c, hexc('a83c30'), 0.88 * step(0.020, 0.010, e) * step(0.128, 0.146, E[:, 0]) * (P[:, 0] > 0))              # the far ear is red all over
-    under = step(0.0015, 0.0110, skull(P)) * step(1.440, 1.400, P[:, 1])                             # everything the jaw overhangs: the neck lies in its shade
-    c = mix(c, hexc('8a3614'), under * (0.55 + 0.35 * step(-0.10, 0.03, P[:, 0])) * (0.35 + 0.65 * step(1.285, 1.365, P[:, 1])))
-    c = mix(c, hexc('b4602c'), 0.30 * step(1.390, 1.320, P[:, 1]))                                  # neck
-    c = mix(c, hexc('ffdcae'), lerp(0.60, 0.30, step(-0.02, 0.02, P[:, 0])) * gauss(M, (0.064, 1.6085, 0.140), (0.026, 0.0080, 0.05)))       # light on the lid between brow and eye
+    inner = step(0.0290, 0.0060, np.linalg.norm(local(E, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
+    c = mix(c, hexc('bc5637'), 0.62 * inner * step(0.138, 0.150, E[:, 0]))
+    c = mix(c, hexc('c77151'), 0.40 * step(0.016, 0.006, e) * step(0.140, 0.156, E[:, 0]))
     ym, full, cs = smile(P[:, 0])
-    mx = P[:, 0] - MX
-    v, front, u = (P[:, 1] - ym) * cs, step(0.05, 0.08, P[:, 2]), np.abs(mx) / MW
+    v, front, u = (P[:, 1] - ym) * cs, step(0.05, 0.08, P[:, 2]), np.abs(P[:, 0] - MX) / MW
     a = gape(P[:, 0])[0]
     lip = np.abs(v) - a                                                                            # distance from the edge of the lips
-    c = mix(c, hexc('f4a468'), 0.55 * front * np.exp(-((v - a - 0.0110) / 0.0085) ** 2) * step(0.95, 0.45, u) * step(0.045, -0.015, mx))      # light above the lips on the near side
-    t = -(v + a)
-    c = mix(c, hexc('9c3f2c'), 0.74 * front * step(-0.0015, 0.0025, t) * step(0.0340 * full + 0.002, 0.0200 * full, t) * step(1.00, 0.60, u))      # full dusky lower lip
-    c = mix(c, hexc('9c4a2c'), 0.75 * front * np.exp(-(np.maximum(lip, 0) / 0.0036) ** 2) * step(MW + 0.004, MW - 0.012, np.abs(mx)))      # soft edge of the lips
+    c = mix(c, hexc('ae4e37'), 0.28 * front * step(-0.0010, 0.0020, -(v + a)) * step(0.0150, 0.0060, -(v + a)) * step(0.80, 0.40, u))      # lower lip
+    c = mix(c, hexc('8c3c26'), 0.40 * front * np.exp(-(np.maximum(lip, 0) / 0.0026) ** 2) * step(MW + 0.004, MW - 0.010, np.abs(P[:, 0] - MX)))
     deep = -head_f(P, True)
-    c = mix(c, hexc('5a1c12'), front * step(0.0012, 0.0040, deep) * step(0.0022, 0.0002, lip) * step(0.98, 0.72, u))
+    c = mix(c, hexc('4e1710'), front * step(0.0030, 0.0055, deep) * step(0.0004, -0.0010, lip) * step(0.99, 0.80, u))
     c = mix(c, hexc('b8503f'), 0.85 * front * step(0.0050, 0.0080, deep) * step(-0.0026, -0.0040, v) * step(0.62, 0.40, u))      # tongue
-    for e, k, h, r, x, y in ((-1, 0.80, 'a83a18', 1.05, 0.0000, 1.4815), (1, 0.62, 'a84a2e', 1.0, 0.0, 1.4950)):
-        c = mix(c, hexc(h), k * gauss(P, (MX + e * (MW + 0.0010) + x, y, 0.120), (0.0140 * r, 0.0200 * r, 0.05)))
-    return c
+    line, w = shut(P[:, 1] - ym, a / cs, np.minimum(a, GAPE[2]) / cs) * cs, 0.0012 * full ** 0.7 + 0.0002
+    return mix(c, hexc('5a2013'), 0.92 * front * step(w + 0.0017, w - 0.0006, line) * step(1.03, 0.97, u) * step(0.0060, 0.0045, deep))      # the smile, drawn where the lips meet
 
 
 # ================================================================ clothes
@@ -325,23 +309,15 @@ def shirt_f(P):
 
 
 def shirt_paint(P, N):
+    """Cream linen: one colour, the lighter inner side of the rolled cuffs, the seam above them, a few creases on the chest."""
     M = mirror(P)
     c = col(P, SHIRT) * (1 + 0.030 * fbm(P, 16, 3, 11)[:, None])
-    c = mix(c, hexc('efd3ac'), 0.45 * step(0.45, 0.95, N @ SUN))
-    far = step(0.16, 0.26, P[:, 0])
-    c = shaded(c, N, 0.92, lerp(np.array([0.60, 0.48, 0.38], F32), np.array([0.70, 0.68, 0.72], F32), far[:, None]), -0.25, 0.85)
-    c = mix(c, hexc('ecd9c4'), 0.55 * step(-0.55, -0.92, N[:, 0]) * step(-0.21, -0.26, P[:, 0]))
-    c = mix(c, hexc('c9b095'), 0.60 * far * step(0.10, 0.75, N[:, 0]))
-    c = mix(c, c * np.array([0.72, 0.74, 0.86], F32), step(0.02, 0.20, P[:, 0]))                                              # the far side of the body lies in the shade
-    c = mix(c, hexc('8d6340'), 0.62 * step(-0.10, -0.16, P[:, 0]) * step(-0.262, -0.225, P[:, 0]) * step(1.215, 1.120, P[:, 1]))      # the shirt beside the bib lies in the shade of the arm
-    c = mix(c, hexc('8a5a34'), 0.42 * gauss(P, (0.02, 1.225, 0.160), (0.150, 0.060, 0.120)))           # shade of the chin
-    c = mix(c, hexc('3c2210'), 0.80 * step(0.996, 0.972, P[:, 1]) * step(0.165, 0.185, np.abs(P[:, 0])))      # the gap between cuff and bib
     al = (sleeves(P) - SH_B.astype(F32)) @ SH_D.astype(F32)
     out_ = step(0.215, 0.235, M[:, 0])
-    c = mix(c, mix(col(P, hexc('8f6a45')), hexc('84705c'), far), 0.50 * np.exp(-((al + 0.0810) / 0.0065) ** 2) * out_)                    # the line above the cuff
-    c = mix(c, hexc('e2c6a0'), 0.30 * step(-0.074, -0.062, al) * out_ * step(0.1, 0.6, N @ SUN))
+    c = mix(c, hexc('a07c58'), 0.42 * np.exp(-((al + 0.0810) / 0.0055) ** 2) * out_)
+    c = mix(c, hexc('dcbd94'), 0.40 * step(-0.074, -0.062, al) * out_)
     band = step(0.018, 0.010, np.abs(above(P))) * step(0.18, 0.16, M[:, 0]) * step(1.19, 1.21, P[:, 1])
-    c = mix(c, hexc('b08a62'), 0.45 * step(0.25, -0.75, noise(P * np.array([30, 26, 30], F32), 1.0, 17)) * step(1.17, 1.21, P[:, 1]) * step(0.17, 0.12, M[:, 0]) * (P[:, 2] > 0))      # creases on the chest
+    c = mix(c, hexc('b08a62'), 0.32 * step(0.25, -0.75, noise(P * np.array([30, 26, 30], F32), 1.0, 17)) * step(1.17, 1.21, P[:, 1]) * step(0.17, 0.12, M[:, 0]) * (P[:, 2] > 0))      # creases on the chest
     return mix(c, hexc('c9a078'), 0.22 * band)
 
 
@@ -358,7 +334,7 @@ def hips_f(P):
 
 def hips_paint(P, N):
     c = col(P, TROUSER) * (1 + 0.08 * fbm(P, 18, 3, 23)[:, None])
-    c = mix(c, hexc('332a1d'), 0.60 * step(0.0, 0.9, N @ unit([0.5, 0.3, 0.8]).astype(F32)))
+    c = 0.75 * c + 0.25 * hexc('332a1d')
     return mix(c, hexc('120b07'), 0.5 * step(0.275, 0.258, P[:, 1]))
 
 
@@ -392,9 +368,8 @@ def boot_f(P):
 def boot_paint(P, N):
     q = foot(P)
     c = col(P, BOOT) * (1 + 0.10 * fbm(P, 20, 3, 31)[:, None])
-    c = mix(c, hexc('5a4038'), 0.62 * step(0.25, 0.95, N[:, 1]) * step(0.05, 0.12, q[:, 2]))
-    c = mix(c, hexc('3f1f12'), 0.50 * step(0.2, 0.9, N[:, 2]) * step(0.16, 0.12, q[:, 1]))
-    c = mix(c, hexc('0f0603'), 0.70 * step(0.040, 0.008, q[:, 1]))
+    c = mix(c, hexc('4a2c20'), 0.35 * step(0.02, 0.10, q[:, 2]) * step(0.040, 0.080, q[:, 1]))        # worn lighter over the toes
+    c = mix(c, hexc('0f0603'), 0.55 * step(0.040, 0.008, q[:, 1]))
     seam = np.abs(q[:, 2] - 0.082 - 0.20 * (q[:, 1] - 0.08))
     return mix(c, hexc('0f0603'), 0.60 * step(0.0045, 0.0015, seam) * step(0.045, 0.060, q[:, 1]))
 
@@ -479,23 +454,18 @@ LEAF_C, LEAF_U = at_side(-62, 0.6320, 0.036)
 
 
 def apron_paint(P, N):
+    """Worn leather: a little lighter at the bib and at the hem, darker only where something lies on it."""
     r = apron_region(P)
     y = P[:, 1]
     c = col(P, LEATHER) * (1 + 0.13 * fbm(P, 9, 3, 43)[:, None] + 0.05 * fbm(P, 60, 2, 44)[:, None])
-    c = mix(c, LEATHER_L, 0.62 * step(0.98, 1.20, y))
-    c = mix(c, hexc('5e2e15'), 0.50 * step(0.00, -0.17, P[:, 0]) * step(0.94, 1.04, y))                # the lit side of the bib
-    c = mix(c, hexc('532c13'), 0.70 * step(0.56, 0.45, y))                                            # the skirt is lighter towards the hem
-    c = shaded(c, N, 0.55, (0.62, 0.52, 0.48))
-    c = mix(c, LEATHER_D, 0.12 * step(0.08, 0.26, P[:, 0]) * step(0.86, 0.76, y))
-    c = mix(c, LEATHER_D, 0.85 * gauss(P * [1, 1, 0], (TX, 0.940, 0), (0.048, 0.085, 1)))               # dark behind the tools
-    c = mix(c, LEATHER_D, 0.60 * gauss(P * [1, 1, 0], (0.060, 0.900, 0), (0.090, 0.060, 1)))
-    c = mix(c, LEATHER_D, 0.45 * step(-0.10, -0.20, P[:, 0]) * step(1.02, 0.92, y))
-    c = mix(c, hexc('0e0402'), 0.65 * gauss(P * [1, 1, 0], (PX + 0.010, PY - PH - 0.012, 0), (0.105, 0.036, 1)))      # shade below the pocket
-    c = mix(c, hexc('0e0402'), 0.55 * gauss(P * [1, 1, 0], (0.128, 0.690, 0), (0.075, 0.130, 1)))
+    c = mix(c, LEATHER_L, 0.40 * step(0.98, 1.20, y))
+    c = mix(c, hexc('532c13'), 0.45 * step(0.56, 0.45, y))
+    c = mix(c, LEATHER_D, 0.40 * gauss(P * [1, 1, 0], (TX, 0.940, 0), (0.048, 0.085, 1)))               # behind the tools
+    c = mix(c, LEATHER_D, 0.40 * gauss(P * [1, 1, 0], (PX + 0.010, PY - PH - 0.012, 0), (0.105, 0.030, 1)))      # below the pocket
     c = mix(c, hexc('6e3c1e'), 0.45 * step(-0.011, -0.002, r))
     s = P[:, 0] + y
     st = step(0.0030, 0.0014, np.abs(r + 0.0195)) * dash(np.where(np.abs(N[:, 0]) > 0.85, y, s), 0.0150, 0.55)
-    return mix(c, hexc('7a4a26'), 0.18 * st)
+    return mix(c, hexc('8a5830'), 0.30 * st)
 
 
 # ---- the pocket band across the waist
@@ -520,13 +490,10 @@ def band_paint(P, N):
     f = step(-0.105, -0.045, P[:, 2])
     v = lerp(0.834, band_top(P[:, 0]), f) - P[:, 1]
     c = col(P, hexc('351507')) * (1 + 0.12 * fbm(P, 12, 3, 51)[:, None])
-    near = step(0.09, -0.02, P[:, 0])
-    c = mix(c, hexc('6e3716'), (0.12 + 0.43 * near) * step(0.013, 0.003, v))
+    c = mix(c, hexc('6e3716'), 0.34 * step(0.013, 0.003, v))
     c = mix(c, LEATHER, step(0.055, 0.130, v) * f)
-    c = shaded(c, N, 0.60, (0.62, 0.52, 0.48))
-    c = mix(c, LEATHER_D, 0.55 * step(0.06, 0.22, P[:, 0]) * f)
     s = np.arctan2(P[:, 0], P[:, 2])
-    return mix(c, hexc('9a6838'), (0.08 + 0.27 * near) * step(0.0028, 0.0013, np.abs(v - 0.0175)) * dash(s, 0.062, 0.55))
+    return mix(c, hexc('9a6838'), 0.24 * step(0.0028, 0.0013, np.abs(v - 0.0175)) * dash(s, 0.062, 0.55))
 
 
 def leather_f(P):
@@ -569,13 +536,9 @@ def straps_f(P):
 
 def straps_paint(P, N):
     x = np.where(P[:, 2] > 0, np.abs(np.abs(P[:, 0]) - strap_x(P)), back_straps(P))
-    c = col(P, hexc('5a2912')) * (1 + 0.10 * fbm(P, 14, 3, 57)[:, None])
-    c = mix(c, hexc('873b19'), 0.75 * step(0.02, -0.06, P[:, 0]) * step(-0.02, 0.03, P[:, 2]))          # the strap in the light is orange
-    c = mix(c, hexc('36211b'), 0.75 * step(0.02, 0.10, P[:, 0]) * step(0.006, -0.012, P[:, 0] - strap_x(P)) * step(1.165, 1.215, P[:, 1]))      # deep shade beside the neck
+    c = col(P, hexc('6c3017')) * (1 + 0.10 * fbm(P, 14, 3, 57)[:, None])
     b = local(P, BUCKLE[-1], rot(-8, -18, 0))
     c = mix(c, hexc('3a1c0e'), 0.85 * step(0.003, -0.003, rounded(b[:, 0], b[:, 1], 0.0165, 0.0200, 0.006)) * step(0.04, 0.02, np.abs(b[:, 2])))      # dark inside the buckle
-    c = mix(c, hexc('c67c48'), 0.40 * step(0.0, -0.05, P[:, 0]) * step(1.200, 1.330, P[:, 1]))
-    c = mix(c, c * 0.80, step(0.02, 0.10, P[:, 0]))
     return mix(c, hexc('4a2210'), 0.40 * step(0.017, 0.025, x))
 
 
@@ -589,9 +552,7 @@ def buckles_f(P):
 
 
 def buckles_paint(P, N):
-    c = col(P, hexc('84603e')) * (1 + 0.05 * fbm(P, 40, 2, 71)[:, None])                              # dull bronze
-    c = mix(c, hexc('c29a70'), 0.6 * step(0.2, 0.9, N @ SUN))
-    return mix(c, hexc('7c4022'), step(0.0, 0.05, P[:, 0]))                                       # the far one lies in the shade
+    return col(P, hexc('94714c')) * (1 + 0.05 * fbm(P, 40, 2, 71)[:, None])                            # dull bronze
 
 
 # ---- the pocket with a rolled top
@@ -615,19 +576,15 @@ def pocket_f(P):
 def pocket_paint(P, N):
     q = pocket_q(P)
     c = col(P, TAN) * (1 + 0.10 * fbm(P, 12, 3, 61)[:, None])
-    c = mix(c, hexc('702f12'), 0.60 * step(0.05, -0.08, q[:, 0]) * step(-0.09, 0.06, q[:, 1]))
-    c = mix(c, hexc('2a1005'), 0.55 * step(-0.060, -0.120, q[:, 1]))
-    c = mix(c, hexc('260e05'), 0.55 * step(PH - 0.034, PH - 0.016, q[:, 1]))                         # shade under the roll
+    c = mix(c, hexc('5f2a10'), 0.40 * gauss(q * [1, 1, 0], (0, 0, 0), (0.075, 0.080, 1)))               # rubbed lighter in the middle
+    c = mix(c, hexc('260e05'), 0.40 * step(PH - 0.034, PH - 0.016, q[:, 1]))                         # under the roll
     r = rounded(q[:, 0], q[:, 1], PW, PH, 0.036)
-    c = mix(c, hexc('7a4a22'), 0.12 * step(0.0028, 0.0013, np.abs(r + 0.0150)) * dash(q[:, 0] + q[:, 1], 0.0150, 0.55))
-    return c
+    return mix(c, hexc('8a5830'), 0.22 * step(0.0028, 0.0013, np.abs(r + 0.0150)) * dash(q[:, 0] + q[:, 1], 0.0150, 0.55))
 
 
 def lip_paint(P, N):
-    q = pocket_q(P)
-    c = mix(col(P, hexc('8a5430')), hexc('6a3318'), step(-0.03, 0.10, q[:, 0])) * (1 + 0.06 * fbm(P, 24, 3, 63)[:, None])
-    c = mix(c, hexc('b5743f'), 0.55 * step(0.2, 0.9, N[:, 1]) * step(0.10, -0.06, q[:, 0]))
-    return mix(c, hexc('4a200c'), 0.55 * step(-0.1, -0.8, N[:, 1]))
+    c = col(P, hexc('8a5430')) * (1 + 0.06 * fbm(P, 24, 3, 63)[:, None])
+    return c
 
 
 STUDS = [POCKET_C + POCKET_R @ np.array([(x - PX) / 0.94, y - PY, 0.040]) for x, y in ((-0.136, 0.7500), (-0.0753, 0.7510))]
@@ -674,17 +631,13 @@ def tools_f(P):
 
 def steel_paint(P, N):
     c = col(P, STEEL) * (1 + 0.06 * fbm(P, 40, 2, 71)[:, None])
-    sun = N @ SUN
-    c = mix(c, hexc('a9a294'), 0.42 * step(0.50, 0.98, sun))
-    c = mix(c, hexc('c4bbab'), 0.60 * step(1.000, 1.045, P[:, 1]))
-    c = mix(c, hexc('7f8a8c'), 0.45 * step(0.02, 0.06, P[:, 0]) * step(0.930, 0.965, P[:, 1]))
-    c = mix(c, hexc('2c190f'), 0.75 * step(0.925, 0.860, P[:, 1]) * step(0.0595, 0.0560, P[:, 0]))      # they darken where they go down behind the leather
+    c = mix(c, hexc('8b8478'), 0.45 * step(1.000, 1.045, P[:, 1]))                                    # polished by use at the top
+    c = mix(c, hexc('2c190f'), 0.45 * step(0.925, 0.860, P[:, 1]) * step(0.0595, 0.0560, P[:, 0]))      # where they go down behind the leather
     left = step(0.0560, 0.0590, P[:, 0]) * step(0.128, 0.118, P[:, 0]) * step(0.862, 0.856, P[:, 1])
     c = mix(c, hexc('5a4030'), 0.55 * left * step(0.625, 0.660, P[:, 1]))                             # the near arm of the pliers is brown, its end orange
     c = mix(c, hexc('b05a26'), 0.90 * left * step(0.816, 0.824, P[:, 1]))
     c = mix(c, hexc('a39c8c'), 0.40 * step(0.05, 0.06, P[:, 0]) * step(0.622, 0.604, P[:, 1]))          # light tips
-    c = mix(c, hexc('241510'), 0.70 * gauss(P * [1, 1, 0], (0.1320, 0.6280, 0), (0.017, 0.034, 1)))       # dark joint
-    return mix(c, hexc('171413'), 0.62 * step(0.15, -0.6, sun))
+    return mix(c, hexc('241510'), 0.70 * gauss(P * [1, 1, 0], (0.1320, 0.6280, 0), (0.017, 0.034, 1)))    # dark joint
 
 
 LEAF_N = unit([-0.62, 0.10, 0.78])                                                                # the leaf shows its face to the front
@@ -778,12 +731,10 @@ def hand_l(P):
 
 
 def arm_paint(P, N):
-    c = col(P, hexc('dc8450')) * (1 + 0.02 * fbm(P, 20, 2, 91)[:, None])
-    c = mix(c, hexc('f0b87e'), 0.60 * step(0.45, 0.98, N @ SUN))
-    c = shaded(c, N, 1.0, (0.86, 0.68, 0.66), -0.45, 0.60)
-    c = mix(c, hexc('b05432'), 0.55 * step(0.82, 0.68, P[:, 1]))
-    c = mix(c, hexc('5a1c0a'), 0.85 * gauss(P, THUMB_GAP, (0.022, 0.034, 0.030)))                      # the dark gap between thumb and fingers
-    return mix(c, hexc('8e3a14'), lerp(0.60, 0.30, step(-0.1, 0.1, P[:, 0])) * step(0.885, 0.935, P[:, 1]))                                 # shade of the sleeve
+    """The skin of the face, a little redder at the hands."""
+    c = col(P, SKIN) * (1 + 0.014 * fbm(P, 20, 2, 91)[:, None])
+    c = mix(c, hexc('bc6243'), 0.42 * step(0.84, 0.70, P[:, 1]))
+    return mix(c, hexc('772e18'), 0.60 * gauss(P, THUMB_GAP, (0.020, 0.032, 0.028)))                   # the gap between thumb and fingers
 
 
 HA = HV                           # long axis of the hammer head, upright across the handle
@@ -810,13 +761,9 @@ def hammer_head_f(P):
 
 def hammer_head_paint(P, N):
     q = head_q(P)
-    n = local(N, (0, 0, 0), HR)
-    c = col(P, hexc('3c3c44')) * (1 + 0.09 * fbm(P, 14, 3, 101)[:, None])
-    c = mix(c, hexc('3a2918'), 0.88 * step(0.55, 0.85, -n[:, 0]))                                     # the face at the handle is brown, as painted
-    c = mix(c, hexc('38372f'), 0.45 * step(0.05, -0.22, q[:, 1]))
-    c = mix(c, hexc('87786f'), 0.80 * step(0.55, 0.85, n[:, 1]))
+    c = col(P, hexc('45444a')) * (1 + 0.09 * fbm(P, 14, 3, 101)[:, None])
     e = np.sort(np.stack([np.abs(q[:, 0]) - HB[0], np.abs(q[:, 1]) - HB[1], np.abs(q[:, 2]) - HB[2]], 1), 1)
-    c = mix(c, hexc('85745c'), 0.45 * step(-0.026, -0.010, e[:, 1]) * step(-0.24, 0.15, q[:, 1]))        # worn edges
+    c = mix(c, hexc('85786a'), 0.45 * step(-0.026, -0.010, e[:, 1]))                                  # worn edges
     scr = step(0.80, 0.92, noise(q * np.array([30, 8, 30], F32), 1.0, 103))
     return mix(c, hexc('8b8680'), 0.18 * scr)
 
@@ -830,10 +777,8 @@ def handle_f(P):
 
 def handle_paint(P, N):
     s = (P - SOCK.astype(F32)) @ HD.astype(F32)
-    c = col(P, hexc('4f2c1c')) * (1 + 0.12 * noise(P * np.array([60, 60, 12], F32), 1.0, 111)[:, None])
-    c = mix(c, hexc('8a4a28'), 0.60 * step(0.2, 0.9, N[:, 1]))
-    c = mix(c, hexc('160b07'), 0.70 * step(0.2, -0.7, N[:, 1]))
-    return mix(c, hexc('2b2015'), 0.80 * step(-0.030, -0.070, s))                                      # the lower end is darker
+    c = col(P, hexc('53301e')) * (1 + 0.12 * noise(P * np.array([60, 60, 12], F32), 1.0, 111)[:, None])
+    return mix(c, hexc('2b2015'), 0.45 * step(-0.030, -0.070, s))                                      # the lower end is darker with use
 
 
 # ================================================================ brows and eyes
@@ -853,8 +798,8 @@ def snap(p):
 
 
 BROWS = [smooth_line([snap([q]) for q in line], 11) for line in (
-    [(-0.0370, 1.6335, 0.1440), (-0.0538, 1.6383, 0.1393), (-0.0721, 1.6386, 0.1331), (-0.0901, 1.6334, 0.1269), (-0.1030, 1.6215, 0.1119)],
-    [(0.0400, 1.6340, 0.1490), (0.0605, 1.6407, 0.1435), (0.0831, 1.6408, 0.1351), (0.1070, 1.6325, 0.1195)])]                       # near and far, traced from the painting
+    [(-0.0390, 1.6305, 0.1440), (-0.0545, 1.6350, 0.1393), (-0.0721, 1.6350, 0.1331), (-0.0892, 1.6290, 0.1269), (-0.1010, 1.6170, 0.1119)],
+    [(0.0410, 1.6305, 0.1490), (0.0565, 1.6350, 0.1435), (0.0741, 1.6350, 0.1391), (0.0912, 1.6290, 0.1319), (0.1035, 1.6170, 0.1195)])]                       # near and far, as in the painting, a little higher at the inner ends
 
 
 def brow_line(P):
@@ -867,39 +812,25 @@ def brow_f(P):
     r, t = brow_line(P)
     s = head_f(P)
     side = np.sqrt(np.maximum(r ** 2 - s ** 2, 0))
-    return (np.hypot(side, s * 1.75) - np.interp(t, [0, 0.18, 0.45, 0.78, 1], [0.0134, 0.0168, 0.0176, 0.0134, 0.0070])) * 0.75
+    return (np.hypot(side, s * 1.75) - np.interp(t, [0, 0.18, 0.45, 0.78, 1], [0.0088, 0.0126, 0.0136, 0.0110, 0.0060])) * 0.75
 
 
 def brow_paint(P, N):
     _, t = brow_line(P)
-    c = mix(col(P, BROW), hexc('40200f'), 0.55 * step(0.55, 1.0, t))
-    return c * (1 + 0.16 * noise(np.stack([t * 30, P[:, 1] * 160, 0 * t], 1).astype(F32), 1.0, 121)[:, None])
+    return mix(col(P, BROW), hexc('43230f'), 0.6 * step(0.35, 1.0, t))
 
 
-def eye_f(P):
-    M = eyes(P)
-    y = (M[:, 1] - EYE[1]) / EYE_R[1]
-    M = np.stack([EYE[0] + (M[:, 0] - EYE[0]) / (1 - 0.26 * step(0.15, -1.0, y)), M[:, 1], M[:, 2]], 1).astype(F32)      # narrower towards the bottom, as painted
-    return ellipsoid(M, EYE, EYE_R) * 0.9
+def world(q):
+    """A point of the unscaled head space in the world."""
+    return HTOP + (np.asarray(q, float) - HTOP) * HS
 
 
-def eye_paint(P, N):
-    """Warm white, large dark brown iris, one clear light in each eye towards the sun."""
-    s = np.where(P[:, 0] >= 0, 1.0, -1.0)
-    q = (eyes(P) - EYE.astype(F32)) / EYE_R
-    q[:, 0] *= s
-    q = q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)
-    x, y = q[:, 0], q[:, 1] - 0.02
-    front = step(0.0, 0.1, q[:, 2])
-    r = np.hypot(x * 1.03, y)
-    c = col(P, hexc('ecd3b4'))
-    c = mix(c, hexc('a8764e'), 0.60 * step(0.25, 0.85, q[:, 1]))
-    c = mix(c, hexc('4a1e0c'), front * step(0.975, 0.925, r))
-    c = mix(c, hexc('8e4f2c'), front * step(0.94, 0.66, r) * step(0.22, -0.48, y))                        # the iris glows brown at the bottom
-    c = mix(c, hexc('1c0a05'), front * step(0.450, 0.360, np.hypot(x, y - 0.10)))
-    c = mix(c, hexc('1c0c07'), 0.9 * front * step(0.50, 0.74, q[:, 1]))                                    # shade of the upper lid
-    c = mix(c, hexc('ffe9cf'), front * step(0.040, 0.0, np.hypot(x + 0.24, y - 0.34) - np.where(s > 0, 0.088, 0.078)))
-    return mix(c, hexc('b87848'), front * 0.45 * step(0.150, 0.070, np.hypot(x - 0.22, y + 0.44)))
+class Eyes:
+    """Two domes on the face, made like Simm's: the iris fills the whole eye, the same lights in both, both look straight ahead."""
+    name = 'eyes'
+    specs = [eyes.seat(big(face_f), *world([k * EYE_AT[0], EYE_AT[1], 0])[:2], *(np.array(EYE_HALF) * HS[:2]), rest=0.965, na=44, nr=9) for k in (-1, 1)]
+    picture = eyes.picture(wide=1.04, pupil=0.52, iris='34180c', glow='8a4c26')
+    V, N, T, UV = eyes.domes(specs)
 
 
 def flat(h):
@@ -910,9 +841,8 @@ def flat(h):
 # ================================================================ parts
 A = 0.47
 parts = [
-    Part('head', lambda P: smin(big(head_f)(P), throat_f(P), 0.030), (-0.255, 1.18, -0.225), (0.255, 1.84, 0.260), 0.0036 * Q, 12400, bigp(head_paint), texel=2.0, group=head_regions),
-    Part('eyes', big(eye_f), (-0.115, 1.50, 0.060), (0.115, 1.630, 0.185), 0.0036 * Q, 1300, bigp(eye_paint), texel=3.0, mat='eye'),
-    Part('brows', big(brow_f), (-0.150, 1.58, 0.03), (0.150, 1.70, 0.200), 0.0034 * Q, 900, bigp(brow_paint), texel=1.4),
+    Part('head', lambda P: smin(big(head_f)(P), throat_f(P), 0.030), (-0.255, 1.18, -0.225), (0.255, 1.84, 0.260), 0.0036 * Q, 12400, bigp(head_paint), texel=2.0, group=head_regions, care=lambda p: lips(hs(p))),
+    Part('brows', big(brow_f), (-0.150, 1.58, 0.03), (0.150, 1.70, 0.200), 0.0028 * Q, 1300, bigp(brow_paint), texel=1.4),
     Part('shirt', shirt_f, (-A, 0.78, -0.24), (A, 1.44, 0.25), 0.0070 * Q, 6800, shirt_paint),
     Part('arm_r', hand_r, (0.17, 0.64, -0.15), (0.46, 1.16, 0.18), 0.0052 * Q, 4000, arm_paint, texel=1.15, loose=True),
     Part('arm_l', hand_l, (-0.46, 0.53, -0.13), (-0.17, 1.16, 0.17), 0.0052 * Q, 4000, arm_paint, texel=1.15, loose=True),
@@ -943,74 +873,21 @@ for p in parts:
 F = union(parts)
 shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.024 if QUICK else 0.011)
 for p in parts:
-    if p.name == 'eyes':
-        p.ao = 0.55 + 0.45 * p.ao
-    if p.name == 'head':                                                                          # the teeth stay light
-        q = hs(p.fine.V if p.fine else p.V)
-        m, _, c = smile(q[:, 0])
-        k = step(0.0034, 0.0056, -head_f(q, True)) * step(-0.0010, 0.0004, (q[:, 1] - m) * c) * (q[:, 2] > 0.06) * (np.abs(q[:, 0] - MX) < MW)
-        p.ao = p.ao * (1 - k) + 0.95 * k
-    p.strength = 0.55 if p.name in ('head', 'eyes', 'brows') else 1.0      # cloth and leather take the deep warm shade of the painting, skin a light one
+    p.strength = 0.55 if p.name in ('head', 'brows') else 1.0      # cloth and leather take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion')
 
 
 # ---------------------------------------------------------------- lids with a blink shape
-def lids():
-    V0, V1, T, C = [], [], [], []
-    na, steps = 15, (0, 0.2, 0.4, 0.6, 0.76, 0.85, 0.905, 1.0)
-    still = (0, 0.2, 0.4, 0.6, 0.76, 0.90, 0.90, 1.0)           # open: the strip of the lash line is folded away
-    ns = len(steps)
-    for s in (1, -1):
-        base = len(V0)
-        for i in range(ns + 1):
-            for k in range(na + 1):
-                az = np.radians(-82 + 164 * k / na)
-                edge0 = 62 - 44 * (abs(az) / np.radians(82)) ** 2.4
-                edge1 = -60 + 30 * (abs(az) / np.radians(82)) ** 2.0
-                sc = 1.0 + 0.075 * (1 - (abs(az) / np.radians(82)) ** 5) if i < ns else 1.0      # the corners sink into the skin
-                for edge, dst, st, sc in ((edge0, V0, still, 0.94), (edge1, V1, steps, sc)):               # open: tucked inside the eye
-                    el = np.radians(86 + (edge - 86) * st[min(i, ns - 1)])
-                    p = np.array([np.sin(az) * np.cos(el), np.sin(el), np.cos(az) * np.cos(el)]) * EYE_R * [FAR_W if s > 0 else 1, 1, 1] * sc
-                    dst.append(HTOP + ([FAR_X if s > 0 else -EYE[0], EYE[1], EYE[2]] + p - HTOP) * HS)
-                C.append(i)
-        for i in range(ns):
-            for k in range(na):
-                a = base + i * (na + 1) + k
-                b = a + na + 1
-                T += [[a, b, a + 1], [a + 1, b, b + 1]]
-    V0, V1, T, C = np.array(V0), np.array(V1), np.array(T), np.array(C)
-    n = np.zeros_like(V0)
-    fn = np.cross(V0[T[:, 1]] - V0[T[:, 0]], V0[T[:, 2]] - V0[T[:, 0]])
-    ctr = np.where(V0[T[:, 0], 0] > 0, FAR_X, -EYE[0])[:, None] * [1, 0, 0] * HS + [0, 1, 1] * (HTOP + (EYE - HTOP) * HS)
-    rim = C[T].min(1) >= ns - 1
-    flip = np.where(rim, fn @ [0, -0.7, 0.3], ((V0[T].mean(1) - ctr) * fn).sum(1)) < 0
-    T[flip] = T[flip][:, ::-1]
-    fn[flip] *= -1
-    n1 = np.zeros_like(V0)
-    f1 = np.cross(V1[T[:, 1]] - V1[T[:, 0]], V1[T[:, 2]] - V1[T[:, 0]])
-    for c in range(3):
-        np.add.at(n, T[:, c], fn)
-        np.add.at(n1, T[:, c], f1)
-    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-    n1 /= np.maximum(np.linalg.norm(n1, axis=1, keepdims=True), 1e-9)
-    row = C[T].min(1)
-    lash = (row >= ns - 1) | (row == ns - 3)  # the edge itself and the line that shows when the eye is shut
-    corner = T.reshape(-1)
-    skin = {}
-    for s in (1, -1):                                             # the lid goes on in the colour of the skin beside and above the eye, column by column
-        for k in range(na):
-            a = np.radians(-82 + 164 * (k + 0.5) / na)
-            skin[s, k] = spot('head', np.array([FAR_X if s > 0 else -EYE[0], EYE[1], EYE[2]]) + EYE_R * [FAR_W if s > 0 else 1, 1, 1] * [1.32 * np.sin(a), 1.32 * np.cos(a), 0.45])
-    own = np.array([skin[1 if t < len(T) // 2 else -1, (t % (len(T) // 2)) // 2 % na] for t in range(len(T))])
-    uv = np.where(np.repeat(lash, 3)[:, None], spot('brows', BROWS[1][5]), np.repeat(own, 3, axis=0)).astype(F32)
-    return V0.astype(F32), V1.astype(F32), n.astype(F32), n1.astype(F32), T, uv
+def beside_eye(i, turn):
+    """Atlas place of the skin beside an eye, so that its lid goes on in that colour."""
+    e, c = Eyes.specs[i]['edge'], Eyes.specs[i]['c']
+    return spot('head', c + (e[int(round((90 - np.degrees(turn)) / 5)) % 72] - c) * 1.22)
 
 
 def spot(name, p):
-    """Atlas place of the painted point nearest to p (head space)."""
+    """Atlas place of the painted point nearest to p."""
     q = NAMES[name]
-    p = HTOP + (np.asarray(p) - HTOP) * HS
-    t = np.argmin(np.linalg.norm(q.V[q.T].mean(1) - p, axis=1))
+    t = np.argmin(np.linalg.norm(q.V[q.T].mean(1) - np.asarray(p), axis=1))
     return q.UV.reshape(-1, 3, 2)[t].mean(0)
 
 
@@ -1042,9 +919,7 @@ def settled(V, N):
         ym, full, c = smile(P[:, 0])
         a = gape(P[:, 0])[0] / c                                                                       # straight up and down
         v, rest = P[:, 1] - ym, np.minimum(a, GAPE[2] / c)
-        w = np.abs(v)
-        to = np.where(w < a, w * rest / np.maximum(a, 1e-6), w - (a - rest) * (1 - step(0, 0.026, w - a)))
-        P[:, 1] = P[:, 1] + (np.sign(v) * to - v) * step(0.05, 0.08, P[:, 2])
+        P[:, 1] = P[:, 1] + (np.sign(v) * shut(v, a, rest) - v) * step(0.05, 0.08, P[:, 2])
         return HTOP + (P - HTOP) * HS
     V = np.asarray(V, float)
     e = 2e-5
@@ -1072,7 +947,7 @@ def weights(p):
         jw = step(1.432, 1.394, y) * step(0.015, 0.085, z) * step(0.130, 0.080, ax) * step(1.33, 1.372, y)
         k = step(0.0010, 0.0036, gape(x)[0])
         low = step(lerp(0.0095, -0.0006, k), lerp(-0.0095, -0.0050, k), y - ym) * step(0.08, 0.10, z)              # between the lips the step lies inside the mouth; at its corners it is wider than the mesh is fine
-        jw = np.maximum(jw, low * step(1.33, 1.372, y) * step(0.095, 0.064, ax))
+        jw = np.maximum(jw, low * step(1.33, 1.372, y) * step(MW + 0.016, MW - 0.015, ax))
         return blend(('chest', 1 - neck), ('head', neck * (1 - jw)), ('jaw', neck * jw))
     if n in ('eyes', 'brows'):
         return blend(('head', one))
@@ -1117,7 +992,7 @@ if os.path.exists(TOUCH) and '--plain' not in sys.argv:
             if p.name == n:
                 p.light = touches(q['at'], q['r'], q.get('lines', ()))                      # a layer of its own: the texture of the model holds no light
 if '--shape' in sys.argv:
-    save_shape(out.replace('.glb', '_shape.npz'), parts, weights, [j['nodes'][k]['name'] for k in j['skins'][0]['joints']])
+    save_shape(out.replace('.glb', '_shape.npz'), parts + [Eyes], weights, [j['nodes'][k]['name'] for k in j['skins'][0]['joints']])
 size = 1024 if QUICK else 2048
 tex, key = bake(parts, size, tint=(0.46, 0.30, 0.25), strength=1.0, fill=tuple(LEATHER), layer=True)
 open(out.replace('.glb', '_key.png'), 'wb').write(png_bytes(key))                                    # the light of the key picture, only for that stance and that hour
@@ -1146,13 +1021,13 @@ for a in g.j['animations']:
     for s in a['samplers']:
         s['input'], s['output'] = remap[s['input']], remap[s['output']]
 ti = g.image(png_bytes(tex), 'bronkings_basecolor')
-mats = dict(main=g.material('Bronkings_painted', tex=ti, rough=0.86), eye=g.material('Bronkings_eyes', tex=ti, rough=0.30), steel=g.material('Bronkings_steel', tex=ti, rough=0.52))
+mats = dict(main=g.material('Bronkings_painted', tex=ti, rough=0.86), steel=g.material('Bronkings_steel', tex=ti, rough=0.52))
 prims, counts = [], {}
 WEIGHTS = {p.name: weights(p) for p in parts}
 for p in parts:
     if p.name == 'head':
-        p.V, p.N = settled(p.V, p.N)
-for m in ('main', 'eye', 'steel'):
+        relax(p, *settled(p.V, p.N))
+for m in ('main', 'steel'):
     group = [p for p in parts if p.mat == m]
     if not group:
         continue
@@ -1167,17 +1042,9 @@ for p in parts:
     counts[p.name] = len(p.T)
 mesh_node = next(i for i, n in enumerate(g.j['nodes']) if 'mesh' in n)
 g.j['nodes'][mesh_node]['mesh'] = g.mesh('Bronkings_body', prims)
-V0, V1, Nl, Nl1, Tl, Ul = lids()
-lm = g.material('Bronkings_lids', tex=ti, rough=0.86, two_sided=True)
-jj = np.zeros((len(V0), 4), np.uint8)
-jj[:, 0] = J['head']
-ww = np.zeros((len(V0), 4), F32)
-ww[:, 0] = 1
-lid = g.mesh('Bronkings_lids', [g.prim(V0, Nl, Tl, lm, uv=Ul, joints=jj, weights=ww, morphs=[(V1 - V0, Nl1 - Nl)])], targets=['blink'])
 par = next(i for i, n in enumerate(g.j['nodes']) if mesh_node in n.get('children', []))
-g.j['nodes'].append(dict(name='bronkings_lids', mesh=lid, skin=0))
-g.j['nodes'][par]['children'].append(len(g.j['nodes']) - 1)
-counts['lids'] = len(Tl)
+lm = g.material('Bronkings_lids', tex=ti, rough=0.86, two_sided=True)
+counts['eyes'], counts['lids'] = eyes.put(g, Eyes.specs, J['head'], 0, par, 'bronkings', Eyes.picture, lids=(lm, beside_eye, spot('brows', world(BROWS[1][5]))))
 g.save(out)
 json.dump(dict(parts=counts, triangles=sum(counts.values()), texture=size), open(out.replace('.glb', '_parts.json'), 'w'), indent=1)
 print(f'{time.time() - t0:5.1f}s', sum(counts.values()), 'triangles', counts)

@@ -294,10 +294,11 @@ def par(f, least=30000, workers=4):
 class Part:
     """One closed shell: distance function, box, grid step, target triangles, paint and weights."""
 
-    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None, loose=False, group=None):
+    def __init__(self, name, f, lo, hi, h, tris, paint, weights=None, mat='main', texel=1.0, two_sided=False, keep=None, loose=False, group=None, care=None):
         self.name, self.f, self.lo, self.hi, self.h, self.tris = name, f, lo, hi, h, tris
         self.paint, self.weights, self.mat, self.texel, self.keep = paint, weights, mat, texel, keep
         self.group = group            # points to region numbers: regions are unwrapped apart, for locks that lie over each other
+        self.care = care              # points to truth: vertices that are never thinned out
         self.loose = loose            # moves against the other parts: hides nothing of them and loses nothing to them
         self.V = self.T = self.N = self.UV = None
 
@@ -348,6 +349,19 @@ def turned(p):
         np.add.at(n, p.T[:, k], f)
     used = np.unique(p.T)
     return used[(n[used] * p.N[used]).sum(1) < 0.10 * np.linalg.norm(n[used], axis=1)]
+
+
+def relax(p, V, N, moved=0.0002):
+    """Takes over the shape V with the normals N; where the shape moved, the normals come from the triangles themselves."""
+    A = V[p.T].astype(float)
+    f = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0])
+    n = np.zeros((len(V), 3))
+    for k in range(3):
+        np.add.at(n, p.T[:, k], f)
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    w = step(moved, moved * 5, np.linalg.norm(V - p.V, axis=1))[:, None]
+    n = N * (1 - w) + n * w
+    p.V, p.N = V, (n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)).astype(F32)
 
 
 def mend(p, far=0.0006):
@@ -411,6 +425,8 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
             d[f'V{i}'], d[f'T{i}'] = p.V, p.T.astype(np.int32)
             if p.group is not None:
                 d[f'G{i}'] = np.asarray(p.group(p.V)).astype(np.int32)
+            if getattr(p, 'care', None) is not None:
+                d[f'K{i}'] = np.asarray(p.care(p.V)).astype(bool)
         d['target'] = np.array([p.tris for p in parts])
         d['texel'] = np.array([p.texel for p in parts], float)
         d['opt'] = np.array([1 if uv else 0, margin, max_angle])

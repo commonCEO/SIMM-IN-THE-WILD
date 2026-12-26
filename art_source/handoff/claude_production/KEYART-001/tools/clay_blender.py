@@ -29,6 +29,9 @@ for i, target in enumerate(targets):
         m = ob.modifiers.new('d', 'DECIMATE')
         m.ratio = float(target) / len(T)
         m.use_collapse_triangulate = True
+        if f'K{i}' in d:                               # a vertex with weight 0 is never merged away
+            ob.vertex_groups.new(name='thin').add(np.flatnonzero(~d[f'K{i}']).tolist(), 1.0, 'REPLACE')
+            m.vertex_group = 'thin'
         bpy.context.view_layer.objects.active = ob
         ob.select_set(True)
         bpy.ops.object.modifier_apply(modifier='d')
