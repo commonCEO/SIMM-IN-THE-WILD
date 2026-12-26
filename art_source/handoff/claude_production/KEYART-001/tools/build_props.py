@@ -1,5 +1,5 @@
 """Camp props after the painting. Run: python3 build_props.py <out folder> <tent|bench|boulder|logs|stones|can|daisies> ..."""
-import sys, time, os
+import sys, time, os, json
 from PIL import Image, ImageDraw, ImageFilter
 from clay import *
 from foliage import *
@@ -463,96 +463,143 @@ def bench():
 
 
 # ---------------------------------------------------------------- boulder
-class Front:
-    """A drawing on the front of a round prop. Points are in the painting's enlarged crop (7 pixels to one painted pixel), seen at the scene's 38 degrees.
-    The back shows the same drawing mirrored."""
-    U0, W0, PX = 815.0, 749.0, 1505.0
+class Drawing:
+    """The key picture's camera for a prop that stands at pos: the painting pixel of a place, and drawings in those pixels laid on the prop."""
+    CAM, PITCH, F = np.array([0.6822917, 11.1113517, 12.9106226]), np.radians(38), 635 / np.tan(np.radians(11))
+    X, Y, Z = np.array([1.0, 0, 0]), np.array([0, np.cos(PITCH), -np.sin(PITCH)]), np.array([0, np.sin(PITCH), np.cos(PITCH)])
 
-    def __init__(self, polys, soft):
-        im = Image.new('L', (400, 320), 0)
+    def __init__(self, pos, scale):
+        self.pos, self.scale = np.array(pos, float), scale
+        self.k = self.F / float((self.CAM - self.pos) @ self.Z) * scale                    # painting pixels per metre of the model
+
+    def at(self, P):
+        w = self.pos + np.asarray(P, float) * self.scale - self.CAM
+        z = -(w @ self.Z)
+        return 1024 + self.F * (w @ self.X) / z, 635 - self.F * (w @ self.Y) / z
+
+    def dist(self, polys, x, y):
+        """Distance to the edge of the drawn shapes in metres of the model, positive inside."""
+        out = np.full(len(x), -1e9)
         for q in polys:
-            ImageDraw.Draw(im).polygon([(x / 4, y / 4) for x, y in q], fill=255)
-        self.soft = soft
-        self.a = np.asarray(im.filter(ImageFilter.GaussianBlur(soft / 4))).astype(F32) / 255
-
-    @classmethod
-    def at(cls, P):
-        s = np.where(P[:, 2] >= 0, 1.0, -1.0)
-        return cls.U0 + s * P[:, 0] * cls.PX, cls.W0 - (P[:, 1] * 0.788 - np.abs(P[:, 2]) * 0.616) * cls.PX
-
-    def __call__(self, P, wob=0.0):
-        """Distance to the edge in metres, positive inside the drawing."""
-        u, w = self.at(P)
-        u, w = np.clip(u / 4 + wob, 0, 398.9), np.clip(w / 4 + wob, 0, 318.9)
-        i, j = w.astype(int), u.astype(int)
-        f, g = w - i, u - j
-        v = (self.a[i, j] * (1 - g) + self.a[i, j + 1] * g) * (1 - f) + (self.a[i + 1, j] * (1 - g) + self.a[i + 1, j + 1] * g) * f
-        return (v - 0.5) * self.soft * 2.5 / self.PX
+            q = np.asarray(q, float)
+            d, odd = np.full(len(x), 1e18), np.zeros(len(x), bool)
+            for (ax, ay), (bx, by) in zip(q, np.roll(q, -1, 0)):
+                ex, ey = bx - ax, by - ay
+                t = np.clip(((x - ax) * ex + (y - ay) * ey) / max(ex * ex + ey * ey, 1e-9), 0, 1)
+                d = np.minimum(d, (x - ax - t * ex) ** 2 + (y - ay - t * ey) ** 2)
+                odd ^= ((ay > y) != (by > y)) & (x < ex * (y - ay) / np.where(by == ay, 1e-9, ey) + ax)
+            out = np.maximum(out, np.where(odd, 1, -1) * np.sqrt(d))
+        return (out / self.k).astype(F32)
 
 
 def boulder():
-    C, R = A3(0, 0.130, 0), A3(0.415, 0.325, 0.350)
-    cuts = [(unit3(n), o) for n, o in (((-0.62, 0.42, 0.66), 0.90), ((0.02, 0.60, 0.80), 0.93), ((0.10, -0.02, 1.0), 0.90), ((0.72, 0.22, 0.66), 0.92), ((0.92, 0.45, -0.1), 0.92),
-                                       ((-0.95, 0.10, 0.12), 0.93), ((0.1, 0.95, 0.2), 0.95), ((-0.55, 0.55, -0.6), 0.91), ((0.5, 0.5, -0.7), 0.91), ((0.0, 0.0, -1.0), 0.90), ((-0.36, -0.25, 0.90), 0.92))]
-    cap = Front([[(200, 0), (200, 440), (300, 440), (330, 520), (368, 585), (405, 530), (455, 432), (520, 402), (590, 440), (625, 482), (720, 492), (765, 560), (800, 575), (850, 540), (925, 590), (1000, 632), (1040, 560),
-                  (1072, 492), (1130, 545), (1195, 468), (1240, 452), (1310, 500), (1345, 480), (1500, 470), (1500, 0)],
-                 [(700, 520), (560, 672), (440, 722), (370, 800), (315, 905), (300, 1180), (560, 1180), (590, 960), (640, 835), (735, 720), (765, 600), (800, 540)],
-                 [(1055, 730), (1100, 690), (1142, 760), (1155, 850), (1205, 855), (1285, 760), (1330, 740), (1350, 800), (1500, 820), (1500, 1180), (1010, 1180), (1005, 960), (1060, 850)]], 15)
-    light = Front([[(735, 690), (790, 600), (850, 540), (930, 580), (1015, 640), (960, 700), (885, 765), (842, 835), (800, 780), (765, 745)], [(200, 480), (330, 500), (520, 380), (640, 470), (740, 500), (600, 590), (430, 640), (330, 700), (270, 800), (190, 800)]], 22)
+    """A low mossy boulder. Outline, moss and the light faces of the stone are lines traced by eye on the painting, in its pixels."""
+    D = Drawing((2.2596, 0, -0.8024), 1.13)
+    edge = np.array([(1234, 705), (1230.5, 690), (1229.5, 664), (1233, 652), (1240, 645), (1247, 633), (1255, 622), (1262, 615.5), (1270, 610.5), (1280, 605), (1290, 600), (1300, 596.5), (1310, 594), (1318, 593), (1330, 594), (1340, 596),
+                     (1350, 599.5), (1360, 604.5), (1367, 609), (1374, 616), (1380, 624), (1386, 634), (1391, 642), (1396, 651), (1400, 661), (1403, 673), (1404.5, 685), (1403, 698), (1397, 713), (1381, 727), (1355, 735), (1325, 738), (1295, 735),
+                     (1272, 726), (1255, 717), (1240, 710)], float)
+    moss_ = [[(1200, 560), (1200, 636), (1238, 640), (1246, 650), (1251, 657), (1254, 658.5), (1258, 653), (1262, 645), (1266, 637), (1271, 632.5), (1277, 634), (1282, 637), (1287, 642), (1294, 643), (1300, 641), (1305, 645), (1307, 650),
+              (1298, 655), (1290, 661), (1280, 669), (1272, 675), (1262, 681), (1254, 688), (1248, 698), (1245, 707), (1246, 760), (1282, 760), (1282, 730), (1284, 712), (1288, 702), (1294, 692), (1300, 684), (1303, 676), (1304, 670), (1309, 663),
+              (1314, 656), (1320, 654), (1326, 657), (1334, 661), (1342, 663.5), (1347, 660), (1350, 653), (1354, 648), (1359, 649), (1363, 651), (1368, 645), (1373, 640), (1378, 641), (1386, 646), (1394, 650), (1430, 650), (1430, 560)],
+             [(1350, 688), (1353, 684), (1357, 684), (1361, 688.5), (1365, 694.5), (1370, 696.5), (1377, 693), (1382, 690), (1385, 686.5), (1388, 686.5), (1391, 692), (1392, 702), (1396, 712), (1396, 770), (1340, 770), (1345, 722), (1349, 706), (1350, 690)]]
+    light_ = [[(1215, 640), (1243, 643), (1254, 660), (1271, 631), (1286, 642), (1303, 646), (1296, 652), (1280, 655), (1266, 661), (1254, 667), (1244, 675), (1237, 688), (1232, 700), (1215, 700)],
+              [(1305, 668), (1311, 660), (1320, 654), (1330, 659), (1342, 664), (1348, 660), (1344, 668), (1336, 676), (1328, 682), (1321, 690), (1317, 690), (1312, 683), (1308, 677)]]
+    C = np.array([0.0, 0.10, 0.0])
+    cx, cy = (float(v[0]) for v in D.at(C[None]))
+    ang = np.linspace(-np.pi, np.pi, 361)
+    rad = np.zeros(361)
+    for i, t in enumerate(ang):                                                      # how far the outline lies from the middle in every direction
+        u = np.array([np.cos(t), -np.sin(t)])
+        for a, b in zip(edge - [cx, cy], np.roll(edge, -1, 0) - [cx, cy]):
+            m = np.linalg.det(np.stack([u, a - b]))
+            if abs(m) > 1e-9:
+                r, w = np.linalg.solve(np.stack([u, a - b], 1), a)
+                if r > 0 and -1e-9 <= w <= 1 + 1e-9:
+                    rad[i] = max(rad[i], r)
+    rad = np.convolve(np.r_[rad[-6:-1], rad, rad[1:6]], np.ones(5) / 5, 'same')[5:-5] / D.k
+    deg = np.degrees(ang)
+    rad = rad - 0.0190 * step(10, 26, deg) * step(166, 150, deg)                       # the moss lies on the stone
+    cuts = [(unit3(n), o) for n, o in (((-0.50, 0.10, 0.86), 0.93), ((0.16, 0.10, 1.0), 0.93), ((0.62, 0.25, 0.70), 0.94), ((-0.10, 0.80, 0.55), 0.95), ((-0.55, 0.55, -0.6), 0.92), ((0.5, 0.5, -0.7), 0.92), ((0.0, 0.0, -1.0), 0.91))]
+
+    def place(P):
+        """Painting pixels, and the place inside the outline: width, height, depth towards the viewer, 1 at the edge."""
+        x, y = D.at(P)
+        u, v = (x - cx) / D.k, (cy - y) / D.k
+        r = np.interp(np.arctan2(v, u), ang, rad)
+        t = (np.asarray(P, float) - C) @ D.Z - 0.155 - 0.14 * step(0.04, 0.38, u)              # it bulges towards the viewer, most on the right, where the smith's boot stands behind it
+        return x, y, u / r, v / r, np.where(t > 0, t / 0.285, t / 0.21)
 
     def rock(P):
-        q = (P - C) / R
-        d = np.linalg.norm(q, axis=1) - 1
+        x, y, a, b, t = place(P)
+        q = np.stack([a, b, t], 1)
+        d = (np.abs(np.hypot(a, b)) ** 2.3 + np.abs(t) ** 2.3) ** (1 / 2.3) - 1
+        w = q @ np.stack([D.X, D.Y, D.Z])
         for n, o in cuts:
-            d = smax(d, q @ n - o, 0.040)
-        d = d * 0.34 + 0.004 * noise(P, 9.0, 3) + 0.0016 * noise(P, 24.0, 4)
-        return d - 0.012 * step(-0.004, 0.010, light(P))                      # the lit faces stand a little proud of the darker ones
+            d = smax(d, w @ n - o, 0.060)
+        foot = smax(ellipsoid(P, (-0.055, -0.02, 0.055), (0.335, 0.375, 0.290)), (np.hypot(a, b) - 0.985) * 0.33, 0.04)      # it stands broad on the ground, behind what the painting shows
+        d = smin(d * 0.33, foot.astype(F32), 0.070) + 0.0030 * noise(P, 9.0, 3) + 0.0012 * noise(P, 24.0, 4)
+        return (d - 0.0050 * step(-0.012, 0.014, D.dist(light_, x, y)) * step(-0.1, 0.1, t)).astype(F32)           # the lit faces stand a little proud of the darker ones
 
     def moss_field(P):
-        return cap(P, 1.4 * noise(P, 26.0, 15)) + 0.006 * noise(P, 34.0, 16)
+        x, y, a, b, t = place(P)
+        w = 0.6 * noise(P, 26.0, 15)
+        front = D.dist(moss_, x + w, y + 0.8 * w) + 0.0035 * noise(P, 34.0, 16)
+        back = 0.8 * (P[:, 1] - 0.215) + 0.035 * noise(P, 7.0, 21) + 0.010 * noise(P, 24.0, 22)
+        return lerp(back, front, step(-0.30, -0.02, t))
 
     def moss(P):
         m = moss_field(P)
-        d = rock(P) - 0.026 * step(-0.006, 0.026, m) + 0.0040 * noise(P, 26.0, 6) + 0.0026 * noise(P, 60.0, 7)
-        return smax(d, -m * 0.55, 0.010)
+        d = rock(P) - 0.0040 * step(-0.004, 0.006, m) - 0.0180 * step(-0.004, 0.058, m) + 0.0040 * noise(P, 17.0, 6) * step(0.0, 0.05, m) + 0.0014 * noise(P, 52.0, 7)
+        return smax(d, -m * 0.60, 0.006)
 
     def rock_paint(P, N):
-        u, w = Front.at(P)
-        c = flat(P, '968b83') * (1 + 0.10 * fbm(P, 6.0, 3, 2) + 0.06 * fbm(P, 28.0, 2, 3))[:, None]
-        c = mix(c, 'cbbcae', 0.85 * step(-0.004, 0.012, light(P)))
-        c = mix(c, '6d6157', 0.80 * step(700, 1020, w + 40 * noise(P, 7.0, 5)))
-        c = mix(c, '877f86', 0.55 * step(1020, 1250, u) * step(900, 700, w))
-        return mix(c, '655f3c', 0.45 * step(-0.012, 0.0, moss_field(P)))
+        x, y, a, b, t = place(P)
+        c = flat(P, '867c77') * (1 + 0.08 * fbm(P, 6.0, 3, 2) + 0.05 * fbm(P, 28.0, 2, 3))[:, None]
+        c = mix(c, 'b9ab9e', 0.85 * step(-0.010, 0.014, D.dist(light_, x, y)) * step(-0.1, 0.1, t))
+        c = mix(c, 'd3c0aa', 0.60 * step(1262, 1236, x) * step(700, 660, y))
+        c = mix(c, '5f554d', 0.70 * step(690, 728, y + 5 * noise(P, 7.0, 5)))
+        c = mix(c, '6c6569', 0.70 * step(1335, 1372, x))
+        return mix(c, '5c5a24', 0.60 * step(-0.016, 0.001, moss_field(P)))
 
     def moss_paint(P, N):
-        t = 0.5 + 0.5 * N[:, 1]
-        u, w = Front.at(P)
-        c = flat(P, '7d7f22')
-        c = mix(c, '5c6a18', 0.75 * step(560, 900, w))
-        c = mix(c, '3f4d14', 0.70 * step(0.55, 0.15, t))
-        c = mix(c, 'b5a838', 0.80 * step(0.62, 1.0, t + 0.20 * noise(P, 11.0, 8)) * step(620, 300, w))
-        c = mix(c, '6a7a26', 0.45 * step(950, 1300, u))
-        c = mix(c, '59631a', 0.40 * step(0.10, 0.55, fbm(P, 30.0, 2, 19)))
-        return c * (1 + 0.20 * fbm(P, 52.0, 2, 10))[:, None]
-    lo, hi = C - R * 1.12 - 0.02, C + R * 1.12 + 0.03
-    lo[1] = -0.05
-    parts = [Part('rock', rock, lo, hi, 0.0140, 2800, rock_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03),
-             Part('moss', moss, lo, hi, 0.0105, 6800, moss_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03),
-             Part('chip', lambda P: ellipsoid(P, A3(0.150, 0.402, 0.150), (0.034, 0.018, 0.024), rot(24, 0, -16)), A3(0.10, 0.36, 0.10), A3(0.20, 0.44, 0.20), 0.007, 120, lambda P, N: flat(P, 'cfc6b8'))]
-    build(parts, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s boulder', s))
-    # tufts at the foot: a high one on the left, a small bright one in front, low ones around
+        x, y, a, b, t = place(P)
+        up = 0.5 + 0.5 * N[:, 1]
+        c = flat(P, '86851f')
+        c = mix(c, 'bdb03a', 0.75 * step(1345, 1250, x + 0.9 * (y - 620)) * step(690, 640, y))              # light at the top on the left
+        c = mix(c, '5c6a1a', 0.70 * step(1335, 1385, x))                                                 # the far side lies in the shade
+        c = mix(c, '6a7016', 0.60 * step(655, 690, y))
+        c = mix(c, '3f4d12', 0.60 * step(0.50, 0.15, up))
+        c = mix(c, '5d6816', 0.38 * step(0.05, 0.50, fbm(P, 26.0, 2, 19)))                                      # soft dabs
+        c = mix(c, 'c9bc48', 0.30 * step(0.10, 0.55, fbm(P, 30.0, 2, 23)) * step(700, 630, y))
+        return c * (1 + 0.10 * fbm(P, 58.0, 2, 10))[:, None]
+    touch = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'touch_boulder.json')
+    touch = json.load(open(touch)) if os.path.exists(touch) and '--plain' not in sys.argv else {}
+    painted = lambda n, f: touched(f, touch[n]['at'], touch[n]['r'], touch[n].get('lines', ())) if n in touch else f
+    lo, hi = A3(-0.47, -0.05, -0.36), A3(0.47, 0.58, 0.58)
+    # the light chip that lies on the moss: under the painted pixel (1351, 625)
+    s = C + ((1347.5 - cx) * D.X - (628 - cy) * D.Y) / D.k + np.linspace(0.8, -0.2, 1001)[:, None] * D.Z
+    s = s[np.argmax(moss(s.astype(F32)) < 0)] - 0.004 * D.Z
+    parts = [Part('rock', rock, lo, hi, 0.0120, 3400, painted('rock', rock_paint), texel=1.0, keep=lambda V: V[:, 1] > -0.03),
+             Part('moss', moss, lo, hi, 0.0095, 7600, painted('moss', moss_paint), texel=1.0, keep=lambda V: V[:, 1] > -0.03),
+             Part('chip', lambda P: ellipsoid(P, s, (0.030, 0.012, 0.022), rot(34, 0, -20)) + 0.004 * noise(P, 34.0, 41), s - 0.05, s + 0.05, 0.0055, 160, painted('chip', lambda P, N: mix(flat(P, 'bdb693'), '8f8a63', 0.6 * step(0.1, -0.5, N[:, 1]))))]
+    build(parts, hide_depth=0.020, log=lambda s: print(f'{time.time() - t0:5.1f}s boulder', s))
+    if '--shape' in sys.argv:
+        n = [len(p.V) for p in parts]
+        save_shape(os.path.join(OUT, 'boulder_shape.npz'), parts, lambda p: (np.zeros((len(p.V), 4), int), np.tile([1.0, 0, 0, 0], (len(p.V), 1))), ['root'])
+    # soft grass at the foot: a high tuft on the left, small ones in front and on the right
     B = Bunch()
     rng = np.random.default_rng(3)
-    bl = petal(na=4, m=2, dome=0.35, bend=0.35, tip=0.85, belly=0.35)
-    for a0, n, s, out in ((172, 12, 0.150, 1.02), (150, 8, 0.100, 1.05), (74, 8, 0.075, 1.12), (112, 7, 0.070, 1.06), (30, 9, 0.105, 1.04), (330, 7, 0.12, 1.0), (265, 7, 0.11, 1.0), (215, 7, 0.12, 1.0)):
-        a = np.radians(a0)
-        c = A3(np.cos(a) * R[0] * out, 0.0, np.sin(a) * R[2] * out)
+    bl = petal(na=5, m=2, dome=0.25, bend=0.30, tip=0.95, belly=0.30)
+    ground = lambda x, y: np.linalg.solve(np.array([[D.Y @ [0, 0, 1], 0], [0, 1]]), [(cy - y) / D.k + C @ D.Y, 0])[0]
+    for x, y, n, s, wide, tone, spread in ((1222, 709, 20, 0.170, 0.11, 0.86, 0.36), (1217, 711, 12, 0.110, 0.13, 0.80, 0.62), (1229, 714, 9, 0.085, 0.14, 0.70, 0.6), (1273, 728, 10, 0.085, 0.17, 0.66, 0.40), (1326, 741, 13, 0.090, 0.22, 0.62, 0.50), (1398, 712, 7, 0.080, 0.13, 0.42, 0.6),
+                                           (1375, 731, 8, 0.075, 0.13, 0.45, 0.6), (-0.26, -0.200, 9, 0.105, 0.13, 0.55, 0.5), (0.06, -0.262, 8, 0.095, 0.13, 0.45, 0.6), (-0.375, 0.02, 8, 0.10, 0.13, 0.60, 0.5)):
+        c = np.array([(x - cx) / D.k, 0.0, ground(x, y)]) if x > 9 else np.array([x, 0.0, y])               # by painting pixel, or by place where the painting does not show it
         for i in range(n):
-            w = i * 2.4
-            d = np.array([np.cos(a) * 0.5 + 0.6 * np.cos(w), 0.95, np.sin(a) * 0.5 + 0.6 * np.sin(w)])
-            l = s * (1 + 0.2 * rng.normal())
-            B.leaf(bl, c + 0.02 * np.array([np.cos(w), 0, np.sin(w)]), frame(d, (np.cos(a), 0.3, np.sin(a))), (l, l * 0.26, l * 0.24), 0.45 + 0.35 * bl[3] + 0.08 * rng.normal(), mix_n=0)
-    finish('boulder', parts, 1024, reach=0.16, B=B, pal=LEAF, rough=0.95, tint=(0.42, 0.38, 0.36), n=24)
+            w = i * 2.4 + 0.5 * rng.normal()
+            d = np.array([spread * np.cos(w), 1.0, spread * np.sin(w)])
+            l = s * (0.95 + 0.22 * rng.normal())
+            B.leaf(bl, c + 0.016 * np.sqrt(i) * np.array([np.cos(w), 0, 0.7 * np.sin(w)]) - [0, 0.004, 0], frame(d, (np.cos(w), 0.3, np.sin(w))), (l, l * wide, l * wide), np.clip(tone - 0.22 + 0.34 * bl[3] + 0.07 * rng.normal(), 0.02, 0.98), mix_n=0.6)
+    finish('boulder', parts, 1024, reach=0.16, B=B, pal=LEAF, rough=0.95, tint=(0.42, 0.38, 0.36), strength=0.75, n=24)
 
 
 # ---------------------------------------------------------------- flower mound
@@ -895,4 +942,5 @@ def daisies():
 
 
 for k in sys.argv[2:]:
-    globals()[k]()
+    if not k.startswith('--'):
+        globals()[k]()

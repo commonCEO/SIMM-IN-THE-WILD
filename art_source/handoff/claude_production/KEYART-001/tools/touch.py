@@ -10,12 +10,12 @@ count little. The result is a short table of places and factors (natural logarit
 its own painted texture with it. A second run adds what is still missing to the same spots.
 
 Brush strokes: strokes_<who>.json next to this file holds, for each part, lines traced by eye on the painting: [half width in its pixels,
-[[x, y], ...]]. They are laid on the model here, and how much lighter, darker or warmer a stroke has to be is measured in the same way."""
+[[x, y], ...]]. The entry _hidden holds outlines of things that stand in front of the figure in the painting. The strokes are laid on the model here, and how much lighter, darker or warmer a stroke has to be is measured in the same way."""
 import json
 import os
 import sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from clay import srgb_to_linear, stroke                                         # noqa: E402
@@ -23,7 +23,7 @@ from clay import srgb_to_linear, stroke                                         
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
 SKIP = ('eyes', 'lids', 'fringe')
-HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, pocket=0.18, lip=0.16, straps=0.20, shirt=0.18)      # how far the hue may move; 0.26 for all others
+HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, pocket=0.18, lip=0.16, straps=0.10, shirt=0.18)      # how far the hue may move; 0.26 for all others
 PINK = dict(bronkings=dict(head=(0.16, 0.16)))                                    # skin: how far green may fall below and blue rise above the light of a spot
 ONE = ('brows', 'soles', 'buckles', 'studs', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
@@ -137,6 +137,10 @@ def main():
     if traced:
         t4, b4 = raster((xy - [x0, y0]) * 4, z, T, w * 4, h * 4)
         own4 = np.where(t4 >= 0, owner[T[np.maximum(t4, 0), 0]], -1)
+    for px in traced.pop('_hidden', []):                                           # what the painting hides behind something else is not compared
+        im_ = Image.new('L', (w, h), 0)
+        ImageDraw.Draw(im_).polygon([(x - x0, y - y0) for x, y in px], fill=1)
+        pid = np.where(np.asarray(im_) > 0, -1, pid)
     edge = np.zeros(pid.shape, bool)
     edge[1:] |= pid[1:] != pid[:-1]
     edge[:-1] |= pid[1:] != pid[:-1]

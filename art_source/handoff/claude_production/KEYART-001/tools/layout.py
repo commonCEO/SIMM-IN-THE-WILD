@@ -121,7 +121,7 @@ put('leina', 737, 442.4, top=148, yaw=14, anim='idle', hold=[['hand_l', 'waterin
     + reach('l', (-0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.25, -0.965, -0.02), fore=(-0.42, -0.90, 0.12), held=(0.99, 0, 0.14))
     + reach('r', (0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(0.20, -0.98, 0.03), fore=(0.62, 0.22, 0.75), held=(0.05, 0.97, 0.20)))
 HD = unit([0.60, 0.12, -0.80])                 # hammer handle in the hanging right hand, from build_bronkings.py
-put('bronkings', 1424, 681, top=403, yaw=22, anim='idle',
+put('bronkings', 1424, 681, top=403, yaw=22, anim='idle', soles=soles((1461, 691, 34, 8, -9, 0.80), (1409, 699, 15, 6, 0, 0.75), (1492, 684, 14, 9, -10, 0.45)),
     turn=[['head', -2, -3, 3], ['upper_arm_l', -8, 0, -9], ['forearm_l', -4, 0, 2], ['thigh_r', 0, 0, 8], ['foot_r', 0, 16, -8]]
     + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.10, -0.985, 0.14), fore=(0.530, -0.790, 0.310), held=(0.802, 0.326, -0.500), palm=(-0.436, 0.877, 0.189)))
 # where posefit.py has fitted a person to places measured in the painting, that pose and that place on the ground hold
@@ -133,7 +133,7 @@ if os.path.exists('poses.json'):
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1104, 536, scale=1.07, yaw=-40, squash=[1.0, 1.10, 0.76])
-put('boulder', 1316, 693, scale=1.13, yaw=0)
+put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 0.75), (1318, 732, 44, 8, 0, 0.85), (1382, 726, 24, 10, -28, 0.80)))
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=0)
 put('oak', 1490, 352, top=-85, yaw=178)
@@ -174,8 +174,8 @@ put('log_b', 1183, 880, scale=0.95)
 put('log_c', 1030, 962, scale=0.98)
 put('stone_a', 1213, 790, scale=1.08, yaw=20)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
-put('stone_c', 1249, 722, scale=0.95, yaw=130)
-put('stone_c', 1305, 737, scale=1.0, yaw=210)
+put('stone_c', 1247.5, 720, scale=0.92, yaw=130, tone=[1.0, 0.90, 0.80])
+put('stone_c', 1304, 731.5, scale=0.98, yaw=210, tone=[0.86, 0.72, 0.58])
 # flowers
 for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (472, 240, 'Blush', 1.4), (1292, 245, 'Cream', 1.5), (1205, 290, 'Gold', 1.6), (1552, 420, 'Gold', 1.7), (1600, 455, 'Cream', 1.4),
                          (372, 600, 'Gold', 1.4), (352, 532, 'Blue', 1.5), (1040, 1050, 'Cream', 1.4), (455, 1000, 'Blush', 1.4), (700, 1010, 'Cream', 1.2), (1500, 1000, 'Cream', 1.1), (1400, 370, 'Gold', 1.3),
