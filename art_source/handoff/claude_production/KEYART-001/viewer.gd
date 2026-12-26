@@ -1,5 +1,5 @@
 extends Node3D
-# Asset viewer. User args: --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|none] [--clay=1]
+# Asset viewer. User args: --glb=a.glb[,b.glb] --views=yaw:pitch[:zoom[:targety]],... --out=prefix [--anim=name@t] [--size=h] [--gap=m] [--ground=soil|grass|studio|none] [--clay=1]
 var opt := {"views": "0:12", "out": "/tmp/v", "size": "1.9", "gap": "1.2", "ground": "soil", "anim": "", "fov": "20", "blend": ""}
 var cam: Camera3D
 var views: PackedStringArray
@@ -12,7 +12,7 @@ func _ready() -> void:
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		if kv.size() == 2: opt[kv[0]] = kv[1]
 	var we := WorldEnvironment.new()
-	we.environment = Look.environment({"back": "6d7a50"})
+	we.environment = Look.environment({"back": "b4ada0" if opt.ground == "studio" else "6d7a50"})
 	add_child(we)
 	var sp := {"shadow_far": 40.0}
 	for kv in String(opt.get("set", "")).split(",", false): sp[kv.split(":")[0]] = float(kv.split(":")[1])
@@ -24,7 +24,7 @@ func _ready() -> void:
 		p.size = Vector2(60, 60)
 		g.mesh = p
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color("c9a56b") if opt.ground == "soil" else Color("7f8a35")
+		m.albedo_color = {"soil": Color("c9a56b"), "studio": Color("9a948a")}.get(opt.ground, Color("7f8a35"))
 		m.roughness = 1.0
 		g.material_override = m
 		add_child(g)

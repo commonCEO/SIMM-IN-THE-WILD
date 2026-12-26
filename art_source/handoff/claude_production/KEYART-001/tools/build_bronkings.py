@@ -19,15 +19,15 @@ ELBOW, WRIST, KNEE, ANKLE = 1.0048, 0.8482, 0.4437, 0.2088
 SOCK = np.array([0.3127, 0.7765, 0.0275])
 
 SKIN = hexc('ee9c66')
-BLUSH = hexc('d9683c')
+BLUSH = hexc('d65f36')
 SHIRT = hexc('dbb47e')
-LEATHER = hexc('552a16')
+LEATHER = hexc('4b2715')
 LEATHER_D = hexc('411e0c')
-TAN = hexc('7c421c')
-TROUSER = hexc('2f251a')
-BOOT = hexc('44200f')
+TAN = hexc('582a10')
+TROUSER = hexc('282018')
+BOOT = hexc('30180b')
 SOLE = hexc('3f2618')
-STEEL = hexc('8f9499')
+STEEL = hexc('7b8085')
 WOOD = hexc('5e3a24')
 BROW = hexc('2a1a13')
 
@@ -87,6 +87,15 @@ def skull(P):
     return d
 
 
+def ear_f(M):
+    """Ears that stand out as painted, with a thick rim round a shallow cup."""
+    Re = rot(0, 46, -10)
+    e = ellipsoid(M, (0.1730, 1.548, -0.004), (0.0215, 0.0650, 0.0510), Re)
+    e = smin(e, ellipsoid(M, (0.1590, 1.503, 0.002), (0.0150, 0.0210, 0.0200), Re), 0.015)
+    e = smax(e, -ellipsoid(M, (0.1865, 1.553, 0.0165), (0.0125, 0.0375, 0.0235), Re), 0.012)
+    return smin(e, ellipsoid(M, (0.1510, 1.533, 0.018), (0.012, 0.014, 0.010)), 0.010)
+
+
 def head_f(P):
     M = mirror(P)
     d = skull(P)
@@ -105,23 +114,16 @@ def head_f(P):
     d = smax(d, -mouth_cut(P), 0.005)
     # neck
     d = smin(d, cone(M, (0, 1.235, -0.014), (0, 1.41, -0.006), 0.096, 0.092), 0.035)
-    # ears, standing out as painted
-    Re = rot(0, 46, -10)
-    e = ellipsoid(M, (0.1730, 1.548, -0.004), (0.0185, 0.0650, 0.0510), Re)
-    e = smin(e, ellipsoid(M, (0.1590, 1.503, 0.002), (0.0150, 0.0210, 0.0200), Re), 0.015)
-    e = smax(e, -ellipsoid(M, (0.1870, 1.552, 0.013), (0.0125, 0.0440, 0.0310), Re), 0.014)
-    e = smin(e, ellipsoid(M, (0.1510, 1.533, 0.018), (0.012, 0.014, 0.010)), 0.010)
-    return smin(d, e, 0.014)
+    return smin(d, ear_f(M), 0.014)
 
 
 def head_paint(P, N):
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.016 * fbm(P, 22, 2, 3)[:, None])
     c = mix(c, hexc('f4b27c'), 0.7 * step(1.60, 1.72, P[:, 1]))
-    c = mix(c, BLUSH, 0.58 * gauss(M, (0.092, 1.508, 0.115), (0.036, 0.028, 0.050)))
+    c = mix(c, BLUSH, 0.80 * gauss(M, (0.092, 1.510, 0.115), (0.037, 0.029, 0.050)))
     c = mix(c, BLUSH, 0.45 * gauss(M, (0.0, 1.533, 0.190), (0.034, 0.026, 0.034)))
-    ear = step(0.140, 0.162, M[:, 0]) * step(1.43, 1.49, M[:, 1])
-    c = mix(c, hexc('d8592c'), 0.66 * ear)
+    c = mix(c, hexc('dc6a3a'), 0.56 * step(0.010, 0.001, ear_f(M)) * step(0.138, 0.158, M[:, 0]))
     c = mix(c, hexc('c4703f'), 0.35 * step(1.40, 1.30, P[:, 1]))
     c = mix(c, hexc('c67c4e'), 0.30 * gauss(M, (0.058, 1.612, 0.140), (0.045, 0.016, 0.05)))
     yu, yl = mouth_edges(P[:, 0])
@@ -152,11 +154,11 @@ def torso(P):
     M = mirror(P)
     S = M / np.array([1.30, 1.0, 1.0], F32)
     d = cone(S, (0, 1.120, -0.006), (0, 0.862, 0.012), 0.168, 0.187)
-    d = smin(d, cone(M, (0.05, 1.222, -0.012), (0.205, 1.172, -0.004), 0.064, 0.076), 0.07)
+    d = smin(d, cone(M, (0.05, 1.262, -0.014), (0.205, 1.176, -0.004), 0.066, 0.076), 0.07)
     return d
 
 
-SH_A, SH_B = np.array([0.2440, 1.1830, 0.0]), np.array([0.3185, 1.0440, 0.004])
+SH_A, SH_B = np.array([0.2440, 1.1830, 0.0]), np.array([0.3190, 1.0200, 0.004])
 SH_D = (SH_B - SH_A) / np.linalg.norm(SH_B - SH_A)
 
 
@@ -170,14 +172,16 @@ def shirt_f(P):
     d = torso(P)
     sl = cone(M, SH_A, SH_B + SH_D * 0.03, 0.079, 0.087)
     along = (M - SH_B.astype(F32)) @ SH_D.astype(F32)
-    d = smin(d, sl, 0.045) + folds(P) * step(1.27, 1.20, P[:, 1])
+    d = smin(d, sl, 0.045) + folds(P) * step(1.30, 1.22, P[:, 1])
     d = smax(d, np.where(M[:, 0] > 0.20, along, -1), 0.008)                                 # sleeve end
     hole = cone(M, SH_B - SH_D * 0.02, SH_B + SH_D * 0.08, 0.066, 0.070)
     d = smax(d, -hole, 0.006)
-    d = smin(d, ring(M, SH_B - SH_D * 0.004, SH_D, 0.0765, 0.0170, 1.55), 0.006)          # rolled cuff
-    d = smin(d, ring(M, SH_B - SH_D * 0.034, SH_D, 0.0805, 0.0085, 1.3), 0.006)
-    d = smin(d, ring(M, (0, 1.283, 0.006), (0, 1, 0.34), 0.1015, 0.0145, 1.25), 0.010)    # collar
-    d = smax(d, -cone(M, (0, 1.27, 0.0), (0, 1.45, 0.0), 0.084, 0.10), 0.006)
+    d = smin(d, ring(M, SH_B - SH_D * 0.008, SH_D, 0.0775, 0.0195, 1.75), 0.006)          # rolled cuff
+    d = smin(d, ring(M, SH_B - SH_D * 0.046, SH_D, 0.0815, 0.0095, 1.3), 0.006)
+    d = smin(d, cone(M, (0, 1.205, -0.010), (0, 1.318, -0.012), 0.142, 0.108), 0.045)      # the shirt rises to the collar
+    d = smax(d, P[:, 1] + 0.24 * P[:, 2] - 1.330, 0.010)
+    d = smin(d, ring(M, (0, 1.327, -0.0115), (0, 1, 0.24), 0.1055, 0.0155, 1.25), 0.010)  # collar right under the chin
+    d = smax(d, -cone(M, (0, 1.330, -0.011), (0, 1.50, -0.011), 0.086, 0.10), 0.006)
     return smax(d, 0.80 - P[:, 1], 0.01)
 
 
@@ -186,7 +190,7 @@ def shirt_paint(P, N):
     c = mix(c, hexc('b08a58'), 0.40 * step(0.15, -0.6, N[:, 1]))
     M = mirror(P)
     along = (M - SH_B.astype(F32)) @ SH_D.astype(F32)
-    cuff = step(-0.030, -0.024, along) * step(0.22, 0.24, M[:, 0])
+    cuff = step(-0.042, -0.036, along) * step(0.22, 0.24, M[:, 0])
     c = mix(c, hexc('e6cb9c'), 0.6 * cuff)
     return c
 
@@ -195,15 +199,15 @@ def hips_f(P):
     M = mirror(P)
     d = ellipsoid(M, (0, 0.765, 0.002), (0.222, 0.135, 0.176))
     d = smin(d, cone(M, (0.108, 0.715, 0.0), (0.140, 0.44, 0.008), 0.116, 0.098), 0.035)
-    d = smin(d, cone(M, (0.140, 0.44, 0.008), (0.1415, 0.262, 0.0), 0.098, 0.090), 0.02)
-    d = d + 0.0035 * noise(P * np.array([10, 24, 10], F32), 1.0, 21) * step(0.62, 0.40, P[:, 1])
-    d = smax(d, 0.250 - P[:, 1], 0.006)
-    return smin(d, ring(M, (0.1415, 0.258, 0.0), (0, 1, 0), 0.0790, 0.0185, 1.45), 0.006)
+    d = smin(d, cone(M, (0.140, 0.44, 0.006), (0.1425, 0.232, -0.0140), 0.100, 0.0985), 0.02)
+    d = d + 0.0050 * noise(P * np.array([10, 24, 10], F32), 1.0, 21) * step(0.62, 0.40, P[:, 1])
+    d = smax(d, 0.208 - P[:, 1], 0.006)
+    return smin(d, ring(M, (0.1425, 0.222, -0.0150), (0, 1, 0), 0.0880, 0.0195, 1.35), 0.006)
 
 
 def hips_paint(P, N):
     c = col(P, TROUSER) * (1 + 0.06 * fbm(P, 18, 3, 23)[:, None])
-    return mix(c, hexc('5f5644'), 0.7 * step(0.284, 0.276, P[:, 1]))
+    return mix(c, hexc('453d30'), 0.6 * step(0.252, 0.244, P[:, 1]))
 
 
 TOE = rot(0, 9, 0)
@@ -238,8 +242,8 @@ def on_boot(x, y, lift):
 def boot_paint(P, N):
     q = foot(P)
     c = col(P, BOOT) * (1 + 0.10 * fbm(P, 20, 3, 31)[:, None])
-    c = mix(c, hexc('9a6038'), 0.45 * step(0.3, 0.95, N[:, 1]) * step(0.06, 0.13, q[:, 2]))
-    c = mix(c, hexc('4c2817'), 0.8 * step(0.006, 0.002, np.abs(q[:, 2] - 0.090 - 0.16 * (q[:, 1] - 0.08))) * step(0.05, 0.06, q[:, 1]))
+    c = mix(c, hexc('74431f'), 0.45 * step(0.3, 0.95, N[:, 1]) * step(0.06, 0.13, q[:, 2]))
+    c = mix(c, hexc('241107'), 0.8 * step(0.006, 0.002, np.abs(q[:, 2] - 0.090 - 0.16 * (q[:, 1] - 0.08))) * step(0.05, 0.06, q[:, 1]))
     return c
 
 
@@ -307,7 +311,7 @@ def dash(s, period, duty):
 def apron_paint(P, N):
     r = apron_region(P)
     c = col(P, LEATHER) * (1 + 0.13 * fbm(P, 9, 3, 43)[:, None] + 0.05 * fbm(P, 60, 2, 44)[:, None])
-    c = mix(c, hexc('9c5c35'), 0.42 * step(0.80, 1.10, P[:, 1]))
+    c = mix(c, hexc('8a4d2b'), 0.36 * step(0.80, 1.10, P[:, 1]))
     c = mix(c, LEATHER_D, 0.5 * step(0.58, 0.43, P[:, 1]))
     c = mix(c, hexc('b9794a'), 0.65 * step(-0.010, -0.001, r))
     s = P[:, 0] * 1.0 + P[:, 1] * 1.0
@@ -394,8 +398,8 @@ def pouch_paint(P, N):
     r = pouch_region(P, PX, PY, 0.096, 0.118, 0.034)
     rf = pouch_region(P, PX, PY + 0.082, 0.102, 0.050, 0.030)
     c = col(P, TAN) * (1 + 0.11 * fbm(P, 12, 3, 61)[:, None])
-    c = mix(c, hexc('b87233'), 0.6 * step(-0.012, -0.002, rf))
-    c = mix(c, hexc('7a4320'), 0.5 * step(0.012, 0.0, np.abs(rf)) * step(0.0, -0.006, P[:, 1] - (PY + 0.034)))
+    c = mix(c, hexc('84481e'), 0.6 * step(-0.012, -0.002, rf))
+    c = mix(c, hexc('4e2810'), 0.5 * step(0.012, 0.0, np.abs(rf)) * step(0.0, -0.006, P[:, 1] - (PY + 0.034)))
     s = P[:, 0] + P[:, 1]
     c = mix(c, hexc('e0b274'), 0.8 * step(0.0030, 0.0014, np.abs(r + 0.013)) * dash(s, 0.0150, 0.55) * step(0.0, 0.004, rf))
     c = mix(c, hexc('e0b274'), 0.8 * step(0.0030, 0.0014, np.abs(rf + 0.011)) * dash(s, 0.0150, 0.55))
@@ -443,8 +447,8 @@ def tools_f(P):
 
 def steel_paint(P, N):
     c = col(P, STEEL) * (1 + 0.06 * fbm(P, 40, 2, 71)[:, None])
-    c = mix(c, hexc('d6d9d6'), 0.55 * step(0.2, 0.9, N[:, 1]))
-    return mix(c, hexc('565b61'), 0.55 * step(0.1, -0.7, N[:, 1]))
+    c = mix(c, hexc('c4c8c6'), 0.50 * step(0.2, 0.9, N[:, 1]))
+    return mix(c, hexc('43474c'), 0.60 * step(0.1, -0.7, N[:, 1]))
 
 
 def cloth_f(P):
@@ -513,7 +517,7 @@ def hand_l(P):
 
 
 def arm_paint(P, N):
-    c = col(P, SKIN) * (1 + 0.02 * fbm(P, 20, 2, 91)[:, None])
+    c = col(P, SKIN * np.array([0.98, 0.92, 0.87], F32)) * (1 + 0.02 * fbm(P, 20, 2, 91)[:, None])
     c = mix(c, hexc('dd946c'), 0.40 * step(0.86, 0.79, P[:, 1]))
     return mix(c, hexc('dc9169'), 0.25 * step(0.2, -0.8, N[:, 1]))
 
@@ -544,7 +548,7 @@ def hammer_head_paint(P, N):
 
 
 def handle_f(P):
-    d = cone(P, SOCK - HD * 0.215, SOCK + HD * 0.452, 0.0340, 0.0310)
+    d = cone(P, SOCK - HD * 0.215, SOCK + HD * 0.385, 0.0340, 0.0310)
     d = smin(d, sphere(P, SOCK - HD * 0.214, 0.0370), 0.012)
     s = (P - SOCK.astype(F32)) @ HD.astype(F32)
     return d - 0.0016 * step(0.150, 0.145, np.abs(s)) * (0.5 + 0.5 * np.sin(s * 420))
@@ -609,12 +613,12 @@ parts = [
     Part('brows', big(brow_f), (-0.140, 1.58, 0.05), (0.140, 1.68, 0.200), 0.0036 * Q, 760, flat('2a1a13'), texel=1.0),
     Part('teeth', big(teeth_f), (-0.090, 1.41, 0.04), (0.090, 1.500, 0.20), 0.0034 * Q, 500, flat('fbf3e4'), texel=1.0),
     Part('tongue', big(tongue_f), (-0.055, 1.40, 0.05), (0.055, 1.47, 0.17), 0.0050 * Q, 160, flat('c4574c'), texel=0.7),
-    Part('shirt', shirt_f, (-A, 0.78, -0.24), (A, 1.33, 0.24), 0.0070 * Q, 6000, shirt_paint),
+    Part('shirt', shirt_f, (-A, 0.78, -0.24), (A, 1.40, 0.24), 0.0070 * Q, 6400, shirt_paint),
     Part('arm_r', hand_r, (0.19, 0.67, -0.12), (0.43, 1.16, 0.15), 0.0052 * Q, 3500, arm_paint, texel=1.15),
     Part('arm_l', hand_l, (-0.43, 0.66, -0.10), (-0.19, 1.16, 0.13), 0.0052 * Q, 3500, arm_paint, texel=1.15),
-    Part('trousers', hips_f, (-0.27, 0.225, -0.22), (0.27, 0.92, 0.22), 0.0075 * Q, 3000, hips_paint, texel=0.85),
+    Part('trousers', hips_f, (-0.28, 0.185, -0.22), (0.28, 0.92, 0.22), 0.0070 * Q, 3300, hips_paint, texel=0.85),
     Part('boots', boot_f, (-0.28, 0.01, -0.14), (0.28, 0.28, 0.25), 0.0055 * Q, 3400, boot_paint),
-    Part('soles', sole_f, (-0.28, -0.01, -0.14), (0.28, 0.05, 0.26), 0.0050 * Q, 1100, flat('43291a'), texel=0.6),
+    Part('soles', sole_f, (-0.28, -0.01, -0.14), (0.28, 0.05, 0.26), 0.0050 * Q, 1100, flat('33200f'), texel=0.6),
     Part('laces', laces_f, (-0.24, 0.12, 0.02), (0.24, 0.235, 0.16), 0.0036 * Q, 700, flat('5e3b22'), texel=0.6),
     Part('apron', apron_f, (-0.37, 0.37, -0.15), (0.37, 1.21, 0.31), 0.0062 * Q, 4700, apron_paint, texel=1.2),
     Part('belt', belt_f, (-0.35, 0.76, -0.26), (0.35, 0.87, 0.29), 0.0052 * Q, 1500, belt_paint),
@@ -630,7 +634,7 @@ NAMES = {p.name: p for p in parts}
 # parts that must keep hidden faces: eyes stay whole for the blink
 build(parts, log=lambda s: print(f'{time.time() - t0:5.1f}s', s))
 F = union(parts)
-shade(parts, F, reach=0.13, n=14 if QUICK else 26, steps=5, ground=0.0)
+shade(parts, F, reach=0.13, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.024 if QUICK else 0.011)
 for p in parts:
     if p.name in ('eyes', 'teeth'):
         p.ao = 0.55 + 0.45 * p.ao
@@ -678,7 +682,7 @@ def lids():
     row = C[T].min(1)
     lash = (row >= ns - 1) | (row == ns - 3)  # the edge itself and the line that shows when the eye is shut
     corner = T.reshape(-1)
-    uv = np.where(np.repeat(lash, 3)[:, None], spot('brows', (0.05, 1.6440, 0.16)), spot('head', (0.030, 1.690, 0.128))).astype(F32)
+    uv = np.where(np.repeat(lash, 3)[:, None], spot('brows', (0.05, 1.6440, 0.16)), spot('head', (0.040, 1.632, 0.140))).astype(F32)
     return V0.astype(F32), V1.astype(F32), n.astype(F32), n1.astype(F32), T, uv
 
 
@@ -723,7 +727,7 @@ def weights(p):
     one = np.ones(len(V))
     n = p.name
     if n == 'head':
-        neck = step(1.225, 1.300, y + 0.9 * np.maximum(z - 0.055, 0))
+        neck = step(1.262, 1.340, y + 0.9 * np.maximum(z - 0.055, 0))
         x, y, z = hs(V).T
         yu, yl = mouth_edges(x)
         jw = step(1.500, 1.435, y) * step(0.015, 0.085, z) * step(0.130, 0.080, np.abs(x)) * step(1.33, 1.372, y)

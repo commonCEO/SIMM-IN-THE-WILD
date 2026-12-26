@@ -386,12 +386,44 @@ def union(parts):
     return f
 
 
-def shade(parts, F, workers=4, **kw):
-    """Occlusion for every part, split over the cores."""
-    jobs = [(p, s, min(s + 3000, len(p.V))) for p in parts for s in range(0, len(p.V), 3000)]
-    r = pmap(lambda i: occlusion(F, jobs[i][0].V[jobs[i][1]:jobs[i][2]], jobs[i][0].N[jobs[i][1]:jobs[i][2]], **kw), len(jobs), workers)
+class Fine:
+    """A finer mesh over a part, for shade and paint only: every triangle is cut into k x k pieces with sides of at most `edge`."""
+
+    def __init__(self, p, edge):
+        A, B, C = (np.stack([p.V[p.T], p.N[p.T]], 2), p.UV.reshape(-1, 3, 2), p.V[p.T])
+        k = np.clip(np.ceil(np.linalg.norm(C - np.roll(C, 1, 1), axis=2).max(1) / edge), 1, 24).astype(int)
+        V, N, U, T, o = [], [], [], [], 0
+        for n in np.unique(k):
+            s = np.flatnonzero(k == n)
+            g = [(i, j) for i in range(n + 1) for j in range(n + 1 - i)]
+            at = {q: x for x, q in enumerate(g)}
+            w = np.array([[n - i - j, i, j] for i, j in g], F32) / n
+            t = [[at[i, j], at[i + 1, j], at[i, j + 1]] for i, j in g if i + j < n] + [[at[i + 1, j], at[i + 1, j + 1], at[i, j + 1]] for i, j in g if i + j < n - 1]
+            q = np.einsum('gc,tcab->tgab', w, A[s])
+            V.append(q[:, :, 0].reshape(-1, 3))
+            N.append(q[:, :, 1].reshape(-1, 3))
+            U.append(np.einsum('gc,tca->tga', w, B[s]).reshape(-1, 2))
+            T.append((np.array(t)[None] + o + np.arange(len(s))[:, None, None] * len(g)).reshape(-1, 3))
+            o += len(s) * len(g)
+        self.V, self.N, self.UV, self.T = np.concatenate(V).astype(F32), np.concatenate(N), np.concatenate(U).astype(F32), np.concatenate(T)
+        self.N = (self.N / np.maximum(np.linalg.norm(self.N, axis=1, keepdims=True), 1e-9)).astype(F32)
+        # points that neighbours share are computed once
+        self.first, self.back = np.unique(np.round(np.concatenate([self.V * 2e4, self.N * 50], 1)).astype(np.int64), axis=0, return_index=True, return_inverse=True)[1:]
+        self.back = self.back.reshape(-1)
+
+
+def shade(parts, F, workers=4, fine=None, **kw):
+    """Occlusion for every part, split over the cores. fine: also between the vertices, on a grid of this size in metres."""
+    P = []
     for p in parts:
-        p.ao = np.concatenate([a for a, j in zip(r, jobs) if j[0] is p])
+        p.fine = Fine(p, fine) if fine else None
+        P.append((p.fine.V[p.fine.first], p.fine.N[p.fine.first]) if fine else (p.V, p.N))
+    jobs = [(i, s, min(s + 3000, len(q[0]))) for i, q in enumerate(P) for s in range(0, len(q[0]), 3000)]
+    r = pmap(lambda i: occlusion(F, P[jobs[i][0]][0][jobs[i][1]:jobs[i][2]], P[jobs[i][0]][1][jobs[i][1]:jobs[i][2]], **kw), len(jobs), workers)
+    for i, p in enumerate(parts):
+        p.ao = np.concatenate([a for a, j in zip(r, jobs) if j[0] == i])
+        if fine:
+            p.ao = p.ao[p.fine.back]
 
 
 def _dirs(n):
@@ -475,8 +507,10 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
     mask = np.zeros((size, size), bool)
 
     def one(i):
-        p = parts[i]
-        uv = p.UV.reshape(-1, 3, 2)
+        p, paint, ao = parts[i], parts[i].paint, getattr(parts[i], 'ao', None)
+        q = getattr(p, 'fine', None)
+        uv = q.UV[q.T] if q else p.UV.reshape(-1, 3, 2)
+        p = q or p
         tid, bar = raster(uv, p.T, size)
         yy, xx = np.nonzero(tid >= 0)
         t = tid[yy, xx]
@@ -485,9 +519,9 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         P = (p.V[tri] * w).sum(1)
         N = (p.N[tri] * w).sum(1)
         N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
-        c = np.clip(p.paint(P.astype(F32), N.astype(F32)), 0, 1)
-        if getattr(p, 'ao', None) is not None:
-            ao = (p.ao[tri] * w[:, :, 0]).sum(1)[:, None]
+        c = np.clip(paint(P.astype(F32), N.astype(F32)), 0, 1)
+        if ao is not None:
+            ao = (ao[tri] * w[:, :, 0]).sum(1)[:, None]
             c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - strength * (1 - ao))
         return yy, xx, c.astype(F32)
     for yy, xx, c in pmap(one, len(parts)):
