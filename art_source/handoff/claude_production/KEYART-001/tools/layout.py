@@ -89,7 +89,7 @@ def reach(side, upper0, fore0, held0, palm0, upper=None, fore=None, held=None, b
 
 # characters: extra turns per bone on top of the untouched idle, in degrees about the character's own axes
 put('simm', 893, 786, top=537, yaw=42, anim='idle', turn=[['head', -2, -24, 0], ['upper_arm_l', 6, 0, -7], ['upper_arm_r', 4, 0, 7], ['forearm_l', -10, 0, 0], ['forearm_r', -10, 0, 0]])
-put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l', 'watering_can', [-0.030, -0.126, 0.022], [0, 172, 0], 1.10], ['hand_r', 'daisies', [0.058, -0.105, 0.045], [4, 0, -5], 1.25]],
+put('leina', 742, 436, top=148, yaw=22, anim='idle', hold=[['hand_l', 'watering_can', [-0.022, -0.084, 0.022], [0, 172, 0], 1.10], ['hand_r', 'daisies', [0.058, -0.105, 0.045], [4, 0, -5], 1.25]],
     turn=[['head', -4, 10, 0]]
     + reach('l', (-0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.33, -0.94, -0.04), fore=(-0.26, -0.95, 0.12))
     + reach('r', (0.043, -0.18, 0), (0, -0.131, 0.015), (0, 0.25, 0.97), (0, 1, 0), upper=(0.24, -0.95, 0.14), fore=(0.575, 0.56, 0.58), held=(0.05, 0.96, 0.18)))

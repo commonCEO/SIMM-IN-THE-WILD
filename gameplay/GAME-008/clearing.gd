@@ -1,5 +1,6 @@
 extends Node3D
 # The painted clearing in the real renderer. Reads layout.json. User args: --shot=file --wait=frames --plain (no blur, no vignette)
+# --crop=x0,y0,x1,y1 (painting pixels, 2048 x 1270): the same camera, but only this part of the picture fills the window
 var frames := 0
 var shot := ""
 var wait := 8
@@ -7,12 +8,14 @@ var plain := false
 var L: Dictionary
 var maskimg: Image
 var P := {}
+var crop: PackedFloat64Array = []
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="): shot = a.substr(7)
 		if a.begins_with("--wait="): wait = int(a.substr(7))
 		if a == "--plain": plain = true
+		if a.begins_with("--crop="): crop = a.substr(7).split_floats(",")
 		if a.begins_with("--set="):
 			for kv in a.substr(6).split(","):
 				var p := kv.split(":")
@@ -40,6 +43,11 @@ func _camera(c: Dictionary) -> void:
 	cam.fov = c.fov
 	cam.near = 1.0
 	cam.far = 60.0
+	if crop.size() == 4:
+		var h: float = 2.0 * cam.near * tan(deg_to_rad(c.fov) / 2.0)
+		cam.projection = Camera3D.PROJECTION_FRUSTUM
+		cam.size = h * (crop[3] - crop[1]) / 1270.0
+		cam.frustum_offset = Vector2((crop[0] + crop[2]) / 2.0 - 1024.0, 635.0 - (crop[1] + crop[3]) / 2.0) * h / 1270.0
 	if not plain:
 		var a := CameraAttributesPractical.new()
 		a.dof_blur_far_enabled = true

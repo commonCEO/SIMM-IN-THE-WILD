@@ -616,7 +616,7 @@ func _open_bag(filter: String, first := "") -> void:
 func _marks() -> void:
 	var goal := ""
 	for k in c.wanted(): goal = k
-	var list := [{"id": "leina", "at": Vector2(-1.007, -3.248), "pic": "face_leina"}, {"id": "bronkings", "at": Vector2(2.892, -0.967), "pic": "face_bronkings"}, {"id": "bench", "at": Vector2(1.14, -2.24), "pic": "bench"}, {"id": "tent", "at": Vector2(-1.74, -1.65), "pic": "tent"}]
+	var list := [{"id": "leina", "at": Vector2(-1.007, -3.248), "pic": "face_leina"}, {"id": "bronkings", "at": Vector2(2.853, -0.906), "pic": "face_bronkings"}, {"id": "bench", "at": Vector2(1.14, -2.24), "pic": "bench"}, {"id": "tent", "at": Vector2(-1.74, -1.65), "pic": "tent"}]
 	for p in c.s.placed:
 		if p.id in ["fire", "garden", "chest", "furnace"]: list.append({"id": p.id, "at": p.at, "pic": p.id})
 	if world.nups.visible: list.append({"id": "nups", "at": world.nups.at, "pic": "face_nups"})
@@ -934,7 +934,7 @@ func _friends(dt: float) -> void:
 		var at: Vector2 = world.yard.things[id].at
 		var near := at.distance_to(pos) < 1.9 and mode != "title"
 		if near: a.face(pos - at)
-		else: a.want = deg_to_rad({"leina": 22.0, "bronkings": 0.0}[id])
+		else: a.want = deg_to_rad({"leina": 22.0, "bronkings": 14.0}[id])
 		a.play("talk" if talk.get("id", "") == id and talk.get("age", 0.0) < 1.6 else "idle")
 	if not talk.is_empty():
 		talk["age"] = talk.get("age", 0.0) + dt

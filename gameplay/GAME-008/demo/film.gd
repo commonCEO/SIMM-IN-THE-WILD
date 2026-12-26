@@ -235,7 +235,7 @@ func _process(_d: float) -> void:
 		if frames < 3: return
 		play(span[0] + n / span[2])
 		await RenderingServer.frame_post_draw
-		if frames > 3: get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [film, n])
+		if frames > 3: get_viewport().get_texture().get_image().save_jpg("%s/%04d.jpg" % [film, n], 0.96)
 		n += 1
 		if span[0] + n / span[2] > span[1]: get_tree().quit()
 		return

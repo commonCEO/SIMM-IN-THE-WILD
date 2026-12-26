@@ -706,7 +706,7 @@ def stones():
 
 # ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X
 def can():
-    top, bot = -0.105, -0.330
+    top, bot = -0.105, -0.392
 
     def body(P):
         d = cone(P, (0, bot + 0.02, 0), (0, top - 0.01, 0), 0.098, 0.082)
@@ -717,28 +717,28 @@ def can():
         d = smax(d, -cyl(P, (0, top - 0.05, 0), (0, top + 0.05, 0), 0.070, 0.004), 0.004)
         half = np.maximum(cyl(P, (0, top - 0.004, 0), (0, top + 0.008, 0), 0.082, 0.003), 0.006 - P[:, 0])
         d = smin(d, half, 0.004)
-        s = [(0.075, bot + 0.055, 0), (0.150, bot + 0.120, 0), (0.205, top + 0.010, 0)]
-        d = smin(d, tube(P, s, [0.024, 0.019, 0.0155], 0.01), 0.012)
+        s = [(0.070, bot + 0.090, 0), (0.132, top - 0.105, 0), (0.172, top + 0.006, 0)]
+        d = smin(d, tube(P, s, [0.027, 0.021, 0.0165], 0.01), 0.012)
         a, b = np.array(s[1], float), np.array(s[2], float)
         n = (b - a) / np.linalg.norm(b - a)
-        d = smin(d, cone(P, b - n * 0.004, b + n * 0.040, 0.016, 0.043), 0.008)
+        d = smin(d, cone(P, b - n * 0.004, b + n * 0.040, 0.017, 0.049), 0.008)
         return smax(d, (P - (b + n * 0.046).astype(F32)) @ n.astype(F32), 0.006)
 
     def handles(P):
         d = tube(P, bezier(A3(0.066, top - 0.004, 0), A3(0.035, 0.040, 0), A3(-0.066, top - 0.004, 0), 9), [0.0110] * 10, 0.0)
-        return np.minimum(d, tube(P, bezier(A3(-0.080, top - 0.025, 0), A3(-0.190, top - 0.045, 0), A3(-0.090, bot + 0.060, 0), 9), [0.0105] * 10, 0.0))
+        return np.minimum(d, tube(P, bezier(A3(-0.080, top - 0.025, 0), A3(-0.190, top - 0.045, 0), A3(-0.090, bot + 0.095, 0), 9), [0.0105] * 10, 0.0))
 
     def paint(P, N):
-        c = flat(P, 'a4a8a4')
-        c = mix(c, '6b7072', 0.7 * step(0.15, -0.7, N[:, 1]) + 0.25 * step(0.2, 0.9, N[:, 0]))
-        c = mix(c, 'dfe1da', 0.6 * step(0.2, 0.9, N[:, 1]) + 0.30 * step(0.2, 0.9, -N[:, 0]))
+        c = flat(P, '8b847a')
+        c = mix(c, '5a5651', 0.7 * step(0.15, -0.7, N[:, 1]) + 0.25 * step(0.2, 0.9, N[:, 0]))
+        c = mix(c, 'cdc5b6', 0.6 * step(0.2, 0.9, N[:, 1]) + 0.30 * step(0.2, 0.9, -N[:, 0]))
         c = c * (1 + 0.07 * fbm(P * A3(8, 30, 8), 1.0, 2, 5))[:, None]
         ins = step(0.075, 0.066, np.hypot(P[:, 0], P[:, 2])) * step(top - 0.004, top - 0.02, P[:, 1]) * step(0.2, 0.5, N[:, 1] - 0.2 * (P[:, 1] < bot + 0.02))
         c = mix(c, '30363a', ins)
-        a, b = np.array([0.150, bot + 0.120, 0]), np.array([0.205, top + 0.010, 0])
+        a, b = np.array([0.132, top - 0.105, 0]), np.array([0.172, top + 0.006, 0])
         n = (b - a) / np.linalg.norm(b - a)
         q = P - (b + n * 0.044).astype(F32)
-        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.05, 0.045, np.linalg.norm(q, axis=1))
+        face = step(0.75, 0.95, N @ n.astype(F32)) * step(0.056, 0.051, np.linalg.norm(q, axis=1))
         u, w = q @ np.cross(n, [0, 0, 1.0]).astype(F32), q[:, 2]
         dots = step(0.0040, 0.0025, np.hypot((u + 0.1) % 0.014 - 0.007, (w + 0.1) % 0.014 - 0.007))
         return mix(c, '3a4044', face * dots)

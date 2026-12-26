@@ -110,7 +110,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 40 tests, 7190 checks, 0 failed.
+- `run_tests.gd`: 40 tests, 7179 checks, 0 failed.
 - `run_play.gd`: 27 tests, 422 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
