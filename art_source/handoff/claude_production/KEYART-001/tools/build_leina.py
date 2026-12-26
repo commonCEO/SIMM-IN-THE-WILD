@@ -164,13 +164,13 @@ def nearest(locks, extra=()):
 
 
 def streaks(X, Y, I, shade=1.0):
+    """Soft single hairs along a strand, only a little lighter or darker than the rest."""
     q = np.stack([X * 1.5 + I * 7.31, Y * 1.3 + I * 1.7, I * 3.1], 1)
     a = noise(q, 1.0, 5) * 0.6 + noise(q * np.array([2.6, 1.6, 1.0], F32), 1.0, 9) * 0.4
-    c = col(X, HAIR) * (1 + 0.10 * noise(np.stack([I * 5.7, I * 0, I * 0], 1), 1.0, 3)[:, None])
-    c = mix(c, HAIR_L, 0.66 * step(-0.30, 0.60, a) * step(1.0, 0.35, np.abs(X)))
-    c = mix(c, HAIR_D, 0.42 * step(-0.10, -0.70, a))
-    c = mix(c, HAIR_D, 0.62 * shade * step(0.55, 1.0, np.abs(X)))
-    return mix(c, hexc('f0ae66'), 0.40 * step(0.60, 1.0, Y) * step(1.0, 0.5, np.abs(X)))
+    c = col(X, HAIR) * (1 + 0.08 * noise(np.stack([I * 5.7, I * 0, I * 0], 1), 1.0, 3)[:, None])
+    c = mix(c, HAIR_L, 0.30 * step(-0.30, 0.60, a) * step(1.0, 0.35, np.abs(X)))
+    c = mix(c, HAIR_D, 0.18 * step(-0.10, -0.70, a))
+    return mix(c, HAIR_D, 0.24 * shade * step(0.55, 1.0, np.abs(X)))
 
 
 # ================================================================ head
@@ -181,12 +181,21 @@ MW = 0.0600                                                            # half wi
 JAW = np.array([1.2235, 0.0200, 0.1200, 0.0867, 0.1243])               # lower face: y, z, half width, half height, half depth
 CHIN = np.array([1.1343, 0.0787, 0.0663, 0.0373, 0.0631])
 CHEEK = np.array([0.0640, 1.1906, 0.0962, 0.0472, 0.0437, 0.0356])     # x, y, z and the three radii
-NOSE = np.array([1.1945, 0.1485, 0.0222, 0.0162, 0.0166])              # y, z and the three radii of the round tip
+NOSE = np.array([1.1985, 0.1470, 0.0182, 0.0126, 0.0136])              # y, z and the three radii of the round tip
 
 
 def smile(x):
     u = np.abs(x) / MW
     return 1.1660 + 0.0175 * np.minimum(u, 1.15) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1))
+
+
+GAPE = [0.0050, 0.0105, 0.0008]                                        # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
+
+
+def gape(x):
+    """Half height and depth of the open mouth, by the place across."""
+    full = smile(x)[1]
+    return GAPE[0] * np.sqrt(full), GAPE[1] * full ** 0.7
 
 
 def skull(P):
@@ -209,24 +218,28 @@ def ear_f(M):
     return smin(e, ellipsoid(M, EAR_C + [0, -0.0120, 0] + t * 0.0300, (0.0095, 0.0120, 0.0100), Re), 0.010)
 
 
-def face_f(P):
+def face_f(P, whole=False):
     M = mirror(P)
     d = skull(P)
     d = smin(d, ellipsoid(M, tuple(CHEEK[:3]), tuple(CHEEK[3:])), 0.045)                          # cheeks lifted by the smile
     d = smax(d, -ellipsoid(M, EYE + [0.0, 0.001, 0.0430], (0.0420, 0.0430, 0.0290)), 0.024)      # soft eye sockets
-    d = smin(d, ellipsoid(M, (0.056, 1.2185, 0.1290), (0.0330, 0.0090, 0.0120)), 0.020)          # smiling lower lid
-    d = smin(d, cone(M, (0, 1.224, 0.136), (0, 1.206, 0.146), 0.003, 0.008), 0.026)              # nose
-    d = smin(d, ellipsoid(P, (0.0030, NOSE[0], NOSE[1]), tuple(NOSE[2:])), 0.022)
+    d = smin(d, ellipsoid(M, (0.053, 1.2190, 0.1275), (0.0320, 0.0100, 0.0120)), 0.034)          # smiling lower lid
+    d = smin(d, cone(M, (0, 1.220, 0.134), (0, 1.207, 0.143), 0.002, 0.006), 0.022)              # nose
+    d = smin(d, ellipsoid(P, (0.0020, NOSE[0], NOSE[1]), tuple(NOSE[2:])), 0.015)
     ym, full = smile(P[:, 0])
     s, front = d, P[:, 2] > 0.05
-    line = np.hypot((P[:, 1] - ym) * 0.9, s) - 0.0040 * full ** 0.8 + 0.030 * step(0.50, 1.00, np.abs(P[:, 0]) / MW)                                # the closed mouth is a soft groove
-    d = np.where(front, smax(d, -line, 0.010), d)
-    low = np.hypot((P[:, 1] - ym + 0.0125) * 0.50, s + 0.004) - 0.0072 * full + 0.020 * step(0.95, 0.20, full)
-    return smin(d, np.where(front, low, 1), 0.016)                                               # lower lip and the shade below it
+    a, deep = gape(P[:, 0])
+    low = np.hypot((P[:, 1] - ym + a + 0.0095) * 0.55, s + 0.004) - 0.0066 * full + 0.020 * step(0.95, 0.20, full)
+    d = smin(d, np.where(front, low, 1), 0.014)                                                  # lower lip and the shade below it
+    if whole:
+        return d
+    slot = smax(np.abs(P[:, 1] - ym) * 0.92 - a, -s - deep, 0.003)
+    slot = slot + 0.030 * step(0.96, 1.06, np.abs(P[:, 0]) / MW)
+    return np.where(front, smax(d, -slot, 0.0034), d)
 
 
 def head_f(P):
-    return smin(face_f(P), np.where(P[:, 0] < 0, ear_f(mirror(P)), 1.0), 0.012)                    # the other ear is under the hair
+    return smin(face_f(P), ear_f(mirror(P)), 0.012)
 
 
 SHO = [0.0300, 1.0133, -0.0080, 0.0959, 0.9907, -0.0030, 0.0380, 0.0570]                            # shoulder line: inner point, outer point, radii
@@ -299,7 +312,7 @@ def head_paint(P, N):
     c = col(P, SKIN) * (1 + 0.014 * fbm(P, 24, 2, 3)[:, None])
     c = mix(c, hexc('f6b184'), 0.55 * gauss(M, (0.030, 1.290, 0.150), (0.060, 0.040, 0.060)))      # forehead
     c = mix(c, hexc('d5743f'), 0.36 * step(1.152, 1.092, P[:, 1]))                                  # jaw
-    c = mix(c, hexc('d0703c'), 0.40 * step(0.024, 0.004, -(cap_edge(P))) * step(1.11, 1.16, P[:, 1]))   # shade of the hair on the skin
+    c = mix(c, hexc('d0703c'), 0.40 * step(0.026, 0.002, front_f(P)) * step(1.11, 1.16, P[:, 1]))   # shade of the hair on the skin
     c = mix(c, BLUSH, 0.55 * gauss(M, (0.083, 1.1890, 0.112), (0.036, 0.026, 0.055)))
     c = mix(c, hexc('f9bd92'), 0.55 * gauss(M, (0.060, 1.2090, 0.135), (0.026, 0.011, 0.040)))      # light on the cheek below the eye
     c = mix(c, hexc('e2693f'), 0.42 * gauss(M, (0.0, 1.1830, 0.160), (0.028, 0.0080, 0.026)))        # under the tip of the nose
@@ -310,11 +323,16 @@ def head_paint(P, N):
     c = mix(c, hexc('c9713f'), 0.42 * gauss(M, (0.056, 1.298, 0.135), (0.040, 0.013, 0.05)))        # upper lid
     ym, full = smile(P[:, 0])
     v, front = P[:, 1] - ym, step(0.06, 0.09, P[:, 2])
-    line = np.exp(-(v / (0.0020 + 0.0022 * full)) ** 2) * step(MW + 0.006, MW - 0.010, M[:, 0])
-    c = mix(c, hexc('d9643c'), 0.62 * front * np.exp(-((v + 0.0010) / 0.0100) ** 2) * step(1.12, 0.70, M[:, 0] / MW))
-    c = mix(c, hexc('f3a27c'), 0.55 * front * np.exp(-((v + 0.0125) / 0.0042) ** 2 - (P[:, 0] / 0.026) ** 2))
-    c = mix(c, hexc('c4552c'), 0.45 * front * np.exp(-((v + 0.0235) / 0.0048) ** 2 - (P[:, 0] / 0.028) ** 2))
-    c = mix(c, hexc('96391c'), 0.82 * front * line)
+    a = gape(P[:, 0])[0]
+    lip = np.abs(v) - a                                                                            # distance from the edge of the lips
+    c = mix(c, hexc('d9643c'), 0.60 * front * np.exp(-(np.maximum(lip, 0) / 0.0090) ** 2) * step(1.14, 0.72, M[:, 0] / MW))
+    c = mix(c, hexc('f3a27c'), 0.50 * front * np.exp(-((v + a + 0.0095) / 0.0042) ** 2 - (P[:, 0] / 0.026) ** 2))
+    c = mix(c, hexc('c4552c'), 0.40 * front * np.exp(-((v + a + 0.0205) / 0.0048) ** 2 - (P[:, 0] / 0.028) ** 2))
+    c = mix(c, hexc('a8482a'), 0.70 * front * np.exp(-(np.maximum(lip, 0) / 0.0026) ** 2) * step(MW + 0.006, MW - 0.008, M[:, 0]))
+    deep = -face_f(P, True)
+    c = mix(c, hexc('5c1c16'), front * step(0.0012, 0.0040, deep) * step(0.0022, 0.0002, lip))
+    c = mix(c, hexc('efdcc0'), 0.96 * front * step(0.0040, 0.0056, deep) * step(-0.0006, 0.0006, v) * step(0.0014, -0.0002, lip) * step(MW * 0.80, MW * 0.66, M[:, 0]))          # upper teeth
+    c = mix(c, hexc('c0594a'), 0.85 * front * step(0.0045, 0.0070, deep) * step(-0.0024, -0.0036, v) * step(MW * 0.62, MW * 0.40, M[:, 0]))                                      # tongue
     c = mix(c, hexc('c25c33'), 0.40 * gauss(M, (MW + 0.0045, 1.1885, 0.120), (0.0090, 0.0090, 0.03)))
     fr = np.zeros(len(P), F32)
     for fx, fy, r in FRECKLES:
@@ -379,7 +397,7 @@ def turn_about(P, axis, start):
 
 # The hair in front is swept from a parting above the far eye. Its strands run in circles round a point on the cheek, traced from the painting.
 PART = 0.036
-SWEEP = ((np.array([0.466, -0.441, 0.767]), 1, 74.0, [(-0.4, 5.0), (0.05, -0.5), (0.28, -5.0), (0.55, -11.0), (0.72, -9.5), (0.88, -4.0), (1.04, 0.0), (1.23, 2.4), (1.45, 2.2), (1.60, 1.5), (2.2, 5.0)]),
+SWEEP = ((np.array([0.466, -0.441, 0.767]), 1, 74.0, [(-0.4, 5.0), (0.05, 0.5), (0.28, -2.5), (0.55, -5.5), (0.72, -5.0), (0.88, -1.5), (1.04, 2.0), (1.23, 4.0), (1.45, 3.5), (1.60, 2.0), (2.2, 5.0)]),
          (np.array([-0.680, -0.391, 0.619]), -1, 95.5, [(-0.4, 1.0), (0.05, 0.3), (0.19, 1.4), (0.34, 0.8), (0.53, -0.4), (0.70, -2.0), (0.90, -3.0), (1.20, 0.0), (1.8, 6.0)]))
 TOP_ = np.array([PART, 1.391, 0.101]) - HC
 
@@ -396,7 +414,7 @@ def swept(P, k):
     fine = s * 0.0350 / 0.0046
     tip = np.where(big > 0, big, 0) ** 1.6
     rough = 0.0165 if k else lerp(0.0040, 0.0140, step(0.95, 1.25, al))                            # the hairline over the brow is even, beside the face it runs out in tips
-    edge = (th - base) * R + rough * (tip - 0.45) + 0.004 * (own - 0.5) * (rough / 0.0165)
+    edge = (th - base) * R + rough * (tip - 0.45) + 0.004 * (own - 0.5) * (rough / 0.0165) * step(0.0, 0.35, big)
     return th, al, big, own, fine, edge.astype(F32)
 
 
@@ -409,10 +427,10 @@ def cap_edge(P):
 def full_side(P):
     """The hair on the far side of the parting is fuller: extra thickness, from nothing at the parting to the side of the head."""
     x, y = P[:, 0], P[:, 1]
-    return 0.0170 * step(0.020, 0.115, x) * step(1.170, 1.215, y) + 0.0050 * step(1.345, 1.400, y) * step(-0.080, 0.020, x)
+    return 0.0150 * step(0.020, 0.115, x) * step(1.236, 1.285, y) + 0.0050 * step(1.345, 1.400, y) * step(-0.080, 0.020, x)
 
 
-def front_f(P):
+def front_f(P, sheet=False):
     s = skull(P)
     out_ = np.full(len(P), 0.05, F32)
     near = np.flatnonzero(s < 0.075)
@@ -420,26 +438,26 @@ def front_f(P):
     d = None
     back = q[:, 2] - np.interp(q[:, 1], FY, FZ).astype(F32)                              # the swept hair ends beside the head, behind it the hair is drawn to the tail
     thin = 0.22 + 0.78 * step(0.004, 0.056, back)
+    low = np.interp(q[:, 2], [-0.10, -0.04, 0.045, 0.075, 0.095, 0.110, 0.13], [1.300, 1.258, 1.250, 1.247, 1.232, 1.216, 1.200]).astype(F32)          # above the near ear the locks go back
+    low = np.where(q[:, 0] > 0, np.interp(q[:, 2], [-0.10, -0.04, 0.02, 0.05, 0.08, 0.12], [1.300, 1.262, 1.246, 1.250, 1.264, 1.292]).astype(F32), low)      # on the far side it ends beside the eye
     for k in (0, 1):
         th, al, big, own, fine, edge = swept(q, k)
-        h = 0.0240 + 0.0056 * big + 0.0045 * (own - 0.5) + full_side(q)
-        h = h * thin * (0.30 + 0.70 * step(0.0, 0.026, edge)) - 0.0075 * np.exp(-((q[:, 0] - PART) / 0.0045) ** 2) * step(0.0, 0.05, q[:, 1] - 1.36)
+        h = 0.0250 + 0.0026 * big + 0.0018 * (own - 0.5) * step(0.0, 0.35, big) + full_side(q)
+        h = h * thin * ((0.30 + 0.70 * step(0.0, 0.026, edge)) * (0.45 + 0.55 * step(0.0, 0.040, q[:, 1] - low)) if k else (0.20 + 0.80 * step(0.0, 0.034, edge)) * (0.24 + 0.76 * step(0.0, 0.050, q[:, 1] - low))) - 0.0032 * np.exp(-((q[:, 0] - PART) / 0.0070) ** 2) * step(0.0, 0.04, q[:, 1] - 1.36) * step(1.440, 1.405, q[:, 1])
         e = (s - h) * 0.80
         e = smax(e, -edge * 0.85, 0.007)
-        e = smax(e, (q[:, 0] - PART) * (1 if k == 0 else -1), 0.0045)
-        d = e if d is None else smin(d, e, 0.0015)
-    low = np.interp(q[:, 2], [-0.10, -0.04, 0.045, 0.075, 0.095, 0.110, 0.13], [1.300, 1.258, 1.250, 1.247, 1.232, 1.216, 1.200]).astype(F32)          # above the near ear the locks go back
-    low = np.where(q[:, 0] > 0, np.interp(q[:, 2], [-0.12, -0.05, 0.02, 0.07, 0.12], [1.170, 1.160, 1.150, 1.168, 1.190]).astype(F32), low)      # the far ear is covered
+        e = smax(e, (q[:, 0] - PART) * (1 if k == 0 else -1) - 0.040 * step(1.392, 1.428, q[:, 1]), 0.0045)
+        d = e if d is None else smin(d, e, 0.0060)
     d = smax(d, (low - q[:, 1]) * 0.8, 0.012)
     d = smax(d, -back * 0.8, 0.004)
-    out_[near] = d
+    out_[near] = d if sheet else tuft_f(q, d)
     return out_
 
 
 def cap_f(P):
     s = skull(P)
     big, own, fine, r = combed(P)
-    d = s - 0.0190 - 0.0050 * big - 0.003 * (own - 0.5) - full_side(P)
+    d = s - 0.0205 - 0.0022 * big - 0.0014 * (own - 0.5) * step(0.0, 0.35, big) - full_side(P)
     edge = P[:, 2] - np.interp(P[:, 1], HY, HZ).astype(F32) - 0.008 * noise(P * np.array([16, 26, 16], F32), 1.0, 25)
     d = smax(d, edge * 0.85, 0.018)
     d = d + 0.0055 * step(0.0050, -0.0040, front_f(P))                                              # stays well below the swept hair where that covers it
@@ -454,16 +472,22 @@ def combed(P):
     return big, own, s * 8.0, r
 
 
-def hair_colours(P, N, big, fine, own, along):
-    """Copper hair: dark where a lock slips under the next, warm middle, golden crest, soft single strands painted along the lock."""
+def hair_colours(P, N, big, fine, own, along, much=0.36):
+    """Copper hair, combed and soft: strands only a little lighter or darker than the rest. The run of light over the whole head comes with the measured touches."""
     n = noise(np.stack([fine * 0.55 + own * 37, along * 1.5, own * 11], 1).astype(F32), 1.0, 31)
     m = noise(np.stack([fine * 1.5, along * 2.4, own * 5 + 3], 1).astype(F32), 1.0, 32)
     c = col(P, HAIR) * (1 + 0.05 * fbm(P, 9, 2, 24)[:, None])
-    c = mix(c, HAIR_L, 0.50 * step(0.45, 1.0, big + 0.22 * n))
-    c = mix(c, HAIR_D, 0.62 * step(0.42, 0.0, big))
-    c = mix(c, HAIR_L, 0.50 * step(0.20, 0.70, n) * step(0.10, 0.5, big))
-    c = mix(c, HAIR_D, 0.40 * step(-0.20, -0.70, n))
-    return c * (1 + 0.13 * m)[:, None] * (0.92 + 0.16 * own)[:, None]
+    c = mix(c, HAIR_L, much * 0.50 * step(0.45, 1.0, big + 0.22 * n))
+    c = mix(c, HAIR_D, much * 0.62 * step(0.42, 0.0, big))
+    c = mix(c, HAIR_L, much * 0.60 * step(0.20, 0.70, n) * step(0.10, 0.5, big))
+    c = mix(c, HAIR_D, much * 0.50 * step(-0.20, -0.70, n))
+    return c * (1 + 0.09 * m)[:, None] * (0.95 + 0.10 * own)[:, None]
+
+
+def gaps(P, c):
+    """The two dark places of the painting between the curls over the brow."""
+    c = mix(c, hexc('4a1206'), 0.62 * gauss(P, (-0.0930, 1.3500, 0.1270), (0.0110, 0.0170, 0.030)))
+    return mix(c, hexc('5a1a0a'), 0.50 * gauss(P, (-0.0400, 1.4060, 0.1140), (0.0130, 0.0100, 0.030)))
 
 
 def front_paint(P, N):
@@ -473,10 +497,11 @@ def front_paint(P, N):
         if m.any():
             th, al, big, own, fine, edge = swept(P[m], k)
             q = hair_colours(P[m], N[m], big, fine, own, al)
-            c[m] = mix(q, HAIR_D, 0.42 * step(0.012, 0.001, edge))
-    c = mix(c, HAIR_D, 0.70 * np.exp(-((P[:, 0] - PART) / 0.0042) ** 2) * step(1.36, 1.40, P[:, 1]))
-    c = mix(c, hexc('2e0803'), 0.96 * gauss(P, (-0.0930, 1.3500, 0.1270), (0.0130, 0.0210, 0.030)))   # shade in the gaps between the wisps
-    c = mix(c, hexc('3a0c04'), 0.88 * gauss(P, (-0.0400, 1.4060, 0.1140), (0.0150, 0.0120, 0.030)))
+            c[m] = mix(q, HAIR_D, 0.26 * step(0.012, 0.001, edge))
+    c = mix(c, HAIR_D, 0.38 * np.exp(-((P[:, 0] - PART) / 0.0060) ** 2) * step(1.36, 1.39, P[:, 1]) * step(1.435, 1.405, P[:, 1]))
+    k = step(-0.0010, 0.0050, front_f(P, True) - np.stack([q.at(P) for q in TUFT]).min(0))
+    c = c * (1 - k[:, None]) + strands_paint(TUFT, P, N) * k[:, None]
+    c = gaps(P, c)
     lit = gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080))
     c = mix(c, hexc('f3c090'), 0.60 * lit)
     return hair_tone(P, c, (0.80, 0.66, 0.60), 1.200, 1.370, 0.0)
@@ -485,7 +510,7 @@ def front_paint(P, N):
 def cap_paint(P, N):
     big, own, fine, r = combed(P)
     c = hair_colours(P, N, big, fine, own, r)
-    c = mix(c, HAIR_D, 0.45 * step(1.17, 1.09, P[:, 1]))
+    c = mix(c, HAIR_D, 0.30 * step(1.17, 1.09, P[:, 1]))
     c = mix(c, HAIR_D, 0.45 * step(0.075, 0.035, np.linalg.norm(P - PONY.astype(F32), axis=1)))
     c = mix(c, hexc('f3c090'), 0.60 * gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080)))          # the light of the front hair runs on over the cap
     return hair_tone(P, c, (0.80, 0.66, 0.62), 1.180, 1.375, 0.0)
@@ -495,19 +520,28 @@ def on(*pts):
     return [hp(*p) if len(p) == 3 else np.asarray(p[0], float) for p in pts]
 
 
-T_ = [0.0045, 0.0085, 0.0085, 0.0030]                                                             # thickness of a loose lock on the head
+TUFT = [                                                                # one wavy tuft from the parting over the near brow to the ear, traced from the painting: its locks grow out of the swept hair
+    Lock([[0.0449, 1.4112, 0.0804], [0.0230, 1.3930, 0.1229], [0.0006, 1.3722, 0.1423], [-0.0163, 1.3519, 0.1470], [-0.0209, 1.3291, 0.1465]], [0.0059, 0.0122, 0.0137, 0.0108, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 40),  # over the inner end of the brow
+    Lock([[0.0396, 1.4199, 0.0687], [0.0013, 1.4055, 0.1145], [-0.0261, 1.3827, 0.1344], [-0.0435, 1.3553, 0.1411], [-0.0418, 1.3223, 0.1442]], [0.0059, 0.0122, 0.0142, 0.0117, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 41),
+    Lock([[0.0225, 1.4254, 0.0653], [-0.0232, 1.4111, 0.1076], [-0.0543, 1.3859, 0.1263], [-0.0699, 1.3535, 0.1335], [-0.0646, 1.3153, 0.1388]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 42),
+    Lock([[-0.0025, 1.4289, 0.0615], [-0.0518, 1.4112, 0.0939], [-0.0804, 1.3830, 0.1092], [-0.0941, 1.3458, 0.1181], [-0.0879, 1.2998, 0.1283]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 43),
+    Lock([[-0.0323, 1.4276, 0.0565], [-0.0832, 1.4045, 0.0840], [-0.1103, 1.3691, 0.1004], [-0.1211, 1.3218, 0.1080], [-0.1119, 1.2685, 0.1160]], [0.0064, 0.0137, 0.0161, 0.0132, 0.0027], [0.0045, 0.0080, 0.0085, 0.0062, 0.0020], outward, 20, 44),
+    Lock([[-0.0778, 1.4065, 0.0619], [-0.1212, 1.3628, 0.0837], [-0.1378, 1.3061, 0.0907], [-0.1327, 1.2524, 0.0944], [-0.1313, 1.2118, 0.0842], [-0.1088, 1.1629, 0.0153]], [0.0069, 0.0156, 0.0225, 0.0245, 0.0157, 0.0025], [0.0045, 0.0080, 0.0080, 0.0066, 0.0046, 0.0018], outward, 20, 45),  # in front of the near ear
+]
+
+
+def tuft_f(P, d):
+    """The swept hair d with the locks of the tuft: grown together at the root, free at the tip."""
+    for q in TUFT:
+        e, x, y = q.at(P, True)
+        d = smin(d, e, lerp(0.0150, 0.0050, step(0.10, 0.70, y)))
+    return d
+
+
 FRINGE = [
-    # wisps that fall from the parting to the near brow and the edge of the swept hair beside them, traced from the painting
-    Lock([[0.0187, 1.4253, 0.1050], [-0.0270, 1.4081, 0.1225], [-0.0607, 1.3819, 0.1315], [-0.0790, 1.3542, 0.1365], [-0.0853, 1.3300, 0.1420]], [.008, .0135, .0155, .0135, .0065], [.005, .0075, .0080, .0065, .0040], outward, 20, 3),
-    Lock([[0.0188, 1.4104, 0.1240], [-0.0083, 1.3899, 0.1400], [-0.0263, 1.3673, 0.1465], [-0.0358, 1.3427, 0.1475], [-0.0422, 1.3245, 0.1470]], [.006, .0120, .0140, .0120, .0060], [.005, .0070, .0075, .0060, .0040], outward, 20, 5),
-    Lock([[-0.0015, 1.4353, 0.0945], [-0.0436, 1.4204, 0.0955], [-0.0794, 1.3966, 0.1010], [-0.1060, 1.3646, 0.1065], [-0.1251, 1.3274, 0.1112], [-0.1369, 1.2892, 0.1120], [-0.1421, 1.2560, 0.1100]], [.007, .0140, .0175, .0185, .0170, .0130, .0060], [.004, .0060, .0070, .0070, .0065, .0055, .0035], outward, 24, 6),
-    # the hair in front of the near ear runs out in a point
-    Lock([[-0.1025, 1.3199, 0.1019], [-0.1155, 1.2859, 0.0972], [-0.1252, 1.2511, 0.0882], [-0.1297, 1.2262, 0.0825], [-0.1294, 1.2017, 0.0757]], [.0110, .0125, .0110, .0075, .0030], [.0060, .0075, .0065, .0050, .0025], outward, 18, 11),
-    Lock([[-0.1174, 1.3141, 0.0871], [-0.1281, 1.2773, 0.0804], [-0.1333, 1.2446, 0.0711], [-0.1319, 1.2173, 0.0701]], [.0110, .0125, .0100, .0035], [.0060, .0075, .0060, .0025], outward, 16, 12),
-    Lock([[-0.1308, 1.3078, 0.0685], [-0.1387, 1.2730, 0.0605], [-0.1409, 1.2503, 0.0546], [-0.1363, 1.2286, 0.0599]], [.0110, .0120, .0090, .0035], [.0060, .0070, .0055, .0025], outward, 16, 13),
     # thin loose strands by the ears
-    Lock([[-0.1249, 1.1704, 0.0388], [-0.1349, 1.1419, 0.0428], [-0.1449, 1.1135, 0.0467], [-0.1458, 1.0875, 0.0544], [-0.1390, 1.0709, 0.0629]], [.007, .011, .0115, .009, .002], [.005, .007, .006, .002], outward, 16, 8, ('a8652c', 0.45)),
-    Lock([[0.1595, 1.3714, 0.0026], [0.1755, 1.3382, 0.0208], [0.1871, 1.3049, 0.0369], [0.1936, 1.2740, 0.0497], [0.1849, 1.2487, 0.0533]], [.010, .014, .015, .012, .003], [.008, .010, .010, .007, .003], outward, 18, 9),
+    Lock([[-0.1290, 1.1802, 0.0319], [-0.1379, 1.1518, 0.0360], [-0.1420, 1.1234, 0.0428], [-0.1518, 1.0973, 0.0457], [-0.1540, 1.0642, 0.0551]], [0.0025, 0.0057, 0.0086, 0.0071, 0.0012], [0.0024, 0.0042, 0.0050, 0.0040, 0.0014], (-0.46, 0.27, 0.85), 22, 60, ('a4642c', 0.62)),
+    Lock([[0.1595, 1.3714, 0.0026], [0.1740, 1.3382, 0.0208], [0.1800, 1.3049, 0.0369], [0.1772, 1.2790, 0.0500], [0.1825, 1.2640, 0.0590], [0.1935, 1.2625, 0.0650]], [.0090, .0130, .0130, .0095, .0060, .0020], [.0060, .0080, .0080, .0055, .0020], outward, 20, 9),
 ]
 
 
@@ -518,7 +552,7 @@ def hair_tone(P, c, dark, lo, hi, pale):
 
 
 def fringe_f(P):
-    return strands_f(FRINGE, P, 0.0045)
+    return strands_f(FRINGE, P, 0.0070)
 
 
 def fringe_paint(P, N):
@@ -528,98 +562,44 @@ def fringe_paint(P, N):
 # ---- ponytail: a core and strands round it, some leave it with a curl
 
 
-TC = np.array([[0.0095, 1.4324, -0.138], [0.0126, 1.4648, -0.1862], [0.0093, 1.458, -0.2495], [0.0115, 1.41, -0.303], [0.0287, 1.3421, -0.3265], [0.0335, 1.2628, -0.3171], [0.0323, 1.1905, -0.3028], [0.0324, 1.1185, -0.2838], [0.0386, 1.0582, -0.2594], [0.0369, 1.0, -0.2459], [0.0288, 0.9493, -0.2428]])
-TR = np.array([0.0248, 0.0422, 0.0496, 0.0695, 0.072, 0.0645, 0.0695, 0.0794, 0.0794, 0.0546, 0.0248])
-STRANDS = [
-    (  # crest
-     [[0.0072, 1.458, -0.1342], [-0.0137, 1.4862, -0.1711], [-0.0118, 1.4944, -0.2218], [-0.0209, 1.4808, -0.2707], [-0.0262, 1.4547, -0.3148], [-0.0247, 1.426, -0.3563], [-0.003, 1.3915, -0.3931], [0.0019, 1.3643, -0.4119], [-0.0047, 1.3443, -0.4161]],
-     [0.0149, 0.0248, 0.0278, 0.0258, 0.0228, 0.0199, 0.0164, 0.0134, 0.0084], [0.0092, 0.0154, 0.0172, 0.016, 0.0142, 0.0123, 0.0126, 0.0103, 0.0065],
-     [[-0.376, 0.531, 0.759], [-0.731, 0.543, 0.413], [-0.556, 0.787, 0.265], [-0.69, 0.713, -0.12], [-0.686, 0.709, -0.163], [-0.84, 0.257, -0.478], [-0.837, 0.269, -0.476], [-0.839, 0.265, -0.476], [-0.878, 0.095, -0.469]], 'cf8038', 0.45),
-    (  # upper flick
-     [[-0.0045, 1.4441, -0.1492], [-0.0177, 1.4534, -0.1932], [-0.0325, 1.4376, -0.2392], [-0.0395, 1.4093, -0.2822], [-0.033, 1.3733, -0.3198], [-0.0312, 1.3353, -0.3451], [-0.0123, 1.2914, -0.3758], [-0.0089, 1.2583, -0.4055], [-0.0063, 1.2258, -0.4268], [-0.0097, 1.1999, -0.433], [-0.0094, 1.1785, -0.4303]],
-     [0.0129, 0.0218, 0.0278, 0.0298, 0.0278, 0.0248, 0.0203, 0.0164, 0.0139, 0.0124, 0.0084], [0.0077, 0.0131, 0.0167, 0.0179, 0.0167, 0.0149, 0.0122, 0.0123, 0.0104, 0.0093, 0.0063],
-     [[-0.924, 0.072, 0.375], [-0.895, -0.162, 0.415], [-0.836, -0.042, 0.547], [-0.904, 0.136, 0.405], [-0.977, 0.204, 0.065], [-0.975, -0.037, -0.22], [-0.893, -0.169, -0.418], [-0.887, -0.256, -0.385], [-0.874, 0.029, -0.485], [-0.871, 0.05, -0.489], [-0.864, 0.09, -0.495]], 'd58a40', 0.45),
-    (  # middle flick
-     [[-0.004, 1.4222, -0.2125], [0.0042, 1.3794, -0.261], [-0.0041, 1.3344, -0.2917], [-0.0183, 1.288, -0.3115], [-0.017, 1.2405, -0.3272], [-0.0165, 1.2054, -0.3347], [-0.0084, 1.1684, -0.3512], [0.0051, 1.1301, -0.3792], [-0.0025, 1.0963, -0.3892], [-0.0083, 1.0717, -0.389], [-0.0079, 1.0556, -0.3838]],
-     [0.0149, 0.0238, 0.0268, 0.0268, 0.0258, 0.0228, 0.0199, 0.0169, 0.0144, 0.0119, 0.0079], [0.0089, 0.0143, 0.0161, 0.0161, 0.0155, 0.0137, 0.0119, 0.0127, 0.0108, 0.0089, 0.006],
-     [[-0.689, -0.588, 0.424], [-0.542, 0.007, 0.84], [-0.78, 0.161, 0.605], [-0.966, 0.103, 0.236], [-0.987, 0.053, -0.151], [-0.928, 0.005, -0.373], [-0.879, -0.023, -0.476], [-0.874, 0.021, -0.485], [-0.884, -0.063, -0.463], [-0.892, -0.198, -0.406], [-0.892, -0.218, -0.395]], 'c06a28', 0.45),
-    (  # lower flick
-     [[0.0363, 1.3642, -0.2467], [0.0199, 1.3089, -0.2735], [0.0002, 1.2502, -0.2846], [-0.019, 1.1982, -0.2922], [-0.0251, 1.1493, -0.3068], [-0.025, 1.1047, -0.3181], [-0.0097, 1.0607, -0.3261], [-0.0117, 1.0304, -0.3063], [-0.0101, 1.0075, -0.2836], [0.0007, 0.9811, -0.2788], [0.0107, 0.9505, -0.2935], [-0.0025, 0.928, -0.3046], [-0.0104, 0.9127, -0.3064]],
-     [0.0149, 0.0238, 0.0278, 0.0288, 0.0288, 0.0268, 0.0243, 0.0228, 0.0218, 0.0199, 0.0164, 0.0134, 0.0084], [0.0086, 0.0138, 0.0161, 0.0167, 0.0167, 0.0155, 0.0141, 0.0132, 0.0159, 0.0145, 0.012, 0.0098, 0.0062],
-     [[-0.383, -0.024, 0.923], [-0.504, 0.196, 0.841], [-0.81, 0.169, 0.562], [-0.961, 0.109, 0.253], [-0.992, 0.023, -0.121], [-0.909, -0.144, -0.39], [-0.892, -0.215, -0.398], [-0.892, -0.258, -0.372], [-0.89, -0.314, -0.332], [-0.888, -0.336, -0.314], [-0.873, -0.442, -0.204], [-0.841, -0.539, -0.049], [-0.82, -0.572, 0.036]], 'a45422', 0.45),
-    (  # second end
-     [[0.0428, 1.2835, -0.2586], [0.0181, 1.2232, -0.2628], [-0.0067, 1.1657, -0.2668], [-0.026, 1.1147, -0.2667], [-0.0246, 1.0683, -0.2664], [-0.0133, 1.025, -0.2545], [0.0006, 0.9872, -0.2408], [0.0101, 0.9506, -0.2406], [0.0223, 0.9214, -0.2414]],
-     [0.0149, 0.0238, 0.0278, 0.0288, 0.0278, 0.0248, 0.0218, 0.0169, 0.0089], [0.0086, 0.0138, 0.0161, 0.0167, 0.0161, 0.0144, 0.0159, 0.0123, 0.0065],
-     [[-0.352, 0.18, 0.919], [-0.587, 0.219, 0.779], [-0.849, 0.165, 0.502], [-0.96, 0.073, 0.27], [-0.997, -0.017, 0.07], [-0.999, 0.01, 0.05], [-0.976, 0.114, 0.184], [-0.98, 0.088, 0.181], [-0.743, -0.607, 0.281]], '84441a', 0.45),
-    (  # inner
-     [[-0.0049, 1.4336, -0.1697], [0.0213, 1.3901, -0.2316], [0.0129, 1.3331, -0.2611], [0.0063, 1.2564, -0.2627], [0.001, 1.1828, -0.2428], [-0.0085, 1.1102, -0.2276], [0.0012, 1.0493, -0.2057], [0.0101, 0.9914, -0.208], [0.0163, 0.9549, -0.2204]],
-     [0.0174, 0.0328, 0.0377, 0.0357, 0.0328, 0.0328, 0.0278, 0.0199, 0.0084], [0.0096, 0.018, 0.0207, 0.0197, 0.018, 0.018, 0.0195, 0.0139, 0.0059],
-     [[-0.902, -0.423, 0.089], [-0.453, -0.235, 0.86], [-0.36, 0.159, 0.919], [-0.552, 0.223, 0.804], [-0.583, 0.269, 0.767], [-0.728, 0.254, 0.637], [-0.669, 0.137, 0.73], [-0.648, -0.016, 0.762], [-0.602, -0.039, 0.798]], '5a2a0c', 0.55),
-    (  # inner by the neck
-     [[0.0539, 1.2895, -0.2535], [0.0581, 1.1957, -0.2299], [0.0318, 1.1314, -0.2046], [0.0173, 1.072, -0.1882], [0.0235, 1.0197, -0.1896]],
-     [0.0179, 0.0238, 0.0258, 0.0218, 0.0089], [0.0098, 0.0131, 0.0142, 0.0153, 0.0063],
-     [[-0.351, 0.175, 0.92], [-0.34, 0.362, 0.868], [-0.339, 0.375, 0.863], [-0.392, 0.181, 0.902], [-0.4, 0.001, 0.917]], '4a200a', 0.6),
-    (  # tuft
-     [[-0.0193, 1.4821, -0.1981], [0.0073, 1.505, -0.1853], [0.0248, 1.5053, -0.1654], [0.0268, 1.4899, -0.1446]],
-     [0.0099, 0.0139, 0.0129, 0.0074], [0.0071, 0.01, 0.0093, 0.0058],
-     [[-0.803, 0.476, 0.358], [-0.446, 0.863, 0.237], [-0.346, 0.736, 0.582], [-0.314, 0.455, 0.833]], 'd9a066', 0.55),
+TC = np.array([[0.0095, 1.4324, -0.138], [0.0158, 1.4725, -0.183], [0.0125, 1.471, -0.2277], [0.0095, 1.4495, -0.2733], [0.0106, 1.4138, -0.3112], [0.0195, 1.3675, -0.3325], [0.0259, 1.3127, -0.3346], [0.0311, 1.2553, -0.3226], [0.0294, 1.2022, -0.3159], [0.0278, 1.153, -0.3077], [0.0265, 1.1044, -0.297], [0.0295, 1.0615, -0.2842], [0.0325, 1.0249, -0.2675], [0.0334, 0.9927, -0.2537], [0.0298, 0.9612, -0.2465]])
+TR = np.array([0.0248, 0.0251, 0.0381, 0.0482, 0.0542, 0.0602, 0.0622, 0.0602, 0.0627, 0.0702, 0.0752, 0.0732, 0.0632, 0.0471, 0.0281])
+CURL = [                                                               # centre lines and half widths of the ends that leave the mass, traced from the painting
+    ([[0.0184, 1.4952, -0.2301], [0.0087, 1.4819, -0.2735], [0.0088, 1.4526, -0.3198], [-0.0003, 1.4253, -0.3566], [0.0001, 1.3929, -0.3892], [0.0046, 1.3619, -0.4102], [0.0002, 1.3355, -0.4147]],
+     [0.0161, 0.0201, 0.0211, 0.0196, 0.0161, 0.011, 0.0035]),                                            # crest
+    ([[0.0299, 1.3442, -0.3134], [0.0214, 1.3069, -0.3487], [0.0107, 1.2729, -0.3812], [0.0036, 1.2412, -0.4074], [-0.0037, 1.2126, -0.4245], [-0.0079, 1.1873, -0.4299], [-0.0087, 1.1638, -0.4256]],
+     [0.0171, 0.0221, 0.0196, 0.0145, 0.012, 0.009, 0.003]),                                            # upper
+    ([[0.0281, 1.2471, -0.3304], [0.0206, 1.2023, -0.3428], [0.0121, 1.1644, -0.3582], [0.0038, 1.1326, -0.3758], [-0.0034, 1.1039, -0.3897], [-0.0081, 1.0774, -0.3923], [-0.0078, 1.0519, -0.384]],
+     [0.0171, 0.0211, 0.0191, 0.015, 0.0125, 0.0095, 0.003]),                                            # middle
+    ([[0.036, 1.0763, -0.2686], [0.0305, 1.0301, -0.2764], [0.023, 0.9923, -0.2911], [0.0131, 0.9621, -0.3068], [0.0046, 0.9366, -0.3186], [-0.0016, 0.9163, -0.3228], [-0.0058, 0.8965, -0.3201]],
+     [0.0181, 0.0231, 0.0211, 0.0166, 0.0125, 0.0085, 0.003]),                                            # low
+    ([[0.0414, 1.0513, -0.2475], [0.0364, 1.0066, -0.2502], [0.0292, 0.9694, -0.254], [0.0229, 0.9384, -0.2542], [0.0198, 0.9214, -0.2504], [0.0175, 0.9032, -0.2423]],
+     [0.0191, 0.0231, 0.0191, 0.013, 0.0085, 0.003]),                                            # end
+    ([[0.0496, 1.0673, -0.2273], [0.0458, 1.024, -0.2253], [0.0395, 0.9891, -0.2301], [0.0324, 0.9591, -0.2358], [0.0263, 0.935, -0.239]],
+     [0.0171, 0.0211, 0.0166, 0.01, 0.003]),                                            # inner
+    ([[0.0169, 1.488, -0.2287], [0.0213, 1.5045, -0.2025], [0.0282, 1.51, -0.1762], [0.0322, 1.5028, -0.1555], [0.0297, 1.4883, -0.1403]],
+     [0.012, 0.0135, 0.0125, 0.0095, 0.0035]),                                            # tuft
 ]
+CAM_T, OUT_T = unit([-0.937, 0.233, 0.260]), unit([-0.36, -0.26, -0.90])                             # at the tail: towards the camera of the key picture, and its outer side
 
 
-CAM_T, OUT_T = unit([-0.89, 0.15, 0.43]), unit([-0.36, -0.26, -0.90])                                # at the tail: towards the camera of the key picture, and its outer side
-RING = [(20, 0.02, 0.86, 1.00), (58, 0.00, 1.00, 1.08), (96, 0.02, 0.94, 1.05), (135, 0.00, 1.00, 1.10), (172, 0.03, 0.90, 1.05), (212, 0.00, 0.97, 1.10), (250, 0.02, 0.84, 1.05), (288, 0.00, 1.00, 1.10), (326, 0.03, 0.92, 1.05)]
-
-
-def tail_ring():
-    """Long wavy locks side by side round the tail, every one from the tie to its own end. 0 degrees is the outer side, 90 the side of the key picture."""
-    n = 60
-    C, R = smooth_line(TC, n), smooth_line(TR[:, None], n)[:, 0]
-    T = np.gradient(C, axis=0)
-    T /= np.linalg.norm(T, axis=1, keepdims=True)
-    A = CAM_T - T * (T @ CAM_T)[:, None]
-    A /= np.linalg.norm(A, axis=1, keepdims=True)
-    B = np.cross(T, A)
-    B *= np.sign((B @ OUT_T).sum())
-    out_, g = [], np.linspace(0, 1, n)
-    for k, (phi, t0, t1, wide) in enumerate(RING):
-        ts = np.linspace(t0, t1, 13)
-        at = lambda V: np.stack([np.interp(ts, g, V[:, i]) for i in range(3)], 1)
-        c, a, b, d, r = at(C), at(A), at(B), at(T), np.interp(ts, g, R)
-        u = np.linspace(0, 1, 13)
-        ph = np.radians(phi + (13 * np.sin(2 * np.pi * (1.25 * ts + 0.37 * k)) + 7 * np.sin(2 * np.pi * (2.3 * ts + 0.21 * k))) * step(0.05, 0.25, ts))
-        o = b * np.cos(ph)[:, None] + a * np.sin(ph)[:, None]
-        curl = 0.55 * np.clip((u - 0.80) / 0.20, 0, 1) ** 1.5                                       # the end turns away from the tail
-        P = c + o * (r * (0.66 + 0.07 * np.sin(2 * np.pi * (1.6 * ts + 0.29 * k)) + curl))[:, None]
-        w = np.clip(0.40 * r, 0.0085, 0.0300) * wide * np.interp(u, [0, 0.12, 0.68, 0.90, 1], [0.80, 1, 1, 0.62, 0.30])
-        out_.append(Lock(P, w, np.maximum(w * 0.62, 0.0045), o, 30, 40 + k))
+def bundle(C, W, seed):
+    """An end of the tail: three thin strands that lie together at first and part towards their tips, each of its own length."""
+    n = 40
+    c, w = smooth_line(C, n), np.maximum(smooth_line(np.asarray(W, float)[:, None], n)[:, 0], 0.0010)
+    d = np.gradient(c, axis=0)
+    a = np.cross(d, CAM_T)
+    a /= np.linalg.norm(a, axis=1, keepdims=True)
+    g, out_ = np.linspace(0, 1, n), []
+    for k, (o, end, near) in enumerate(((-0.52, 0.90, -0.25), (0.02, 1.0, 0.30), (0.52, 0.83, -0.10))):
+        u = np.linspace(0, 1, 12)
+        t = u * end
+        at = lambda V: np.stack([np.interp(t, g, V[:, i]) for i in range(3)], 1)
+        ww = np.interp(t, g, w)
+        P = at(c) + at(a) * (o * ww * (1 + 0.35 * u ** 2))[:, None] + CAM_T * (near * ww)[:, None]
+        h = ww * 0.66 * np.interp(u, [0, 0.55, 0.80, 1], [1, 1, 0.80, 0.34])
+        out_.append(Lock(P, h, np.maximum(h * 0.80, 0.0018), CAM_T, 24, seed + k))
     return out_
-
-
-def tail_locks():
-    """The locks of the painted tail, traced from the painting, and the ring of long locks under and behind them."""
-    L = []
-
-    for k, (C, W, H, N, tone, much) in enumerate(STRANDS):
-        L.append(Lock(C, W, H, N, 26, 20 + k, (tone, much)))
-    return L + tail_ring()
-
-
-def tail_mass(P):
-    """What fills the space between the locks; hardly seen."""
-    r, R, s, t = tail_place(P)
-    return (r - R * 0.60) * 0.80
-
-
-def tail_at(t):
-    n = 201
-    C, R = smooth_line(TC, n), smooth_line(TR[:, None], n)[:, 0]
-    s = np.linspace(0, 1, n)
-    return np.array([np.interp(t, s, C[:, k]) for k in range(3)]), np.interp(t, s, R)
-
-
-def tail_axis(c):
-    C = smooth_line(TC, 81)
-    return C[np.argmin(np.linalg.norm(C - c, axis=1))]
 
 
 TAIL_N, TAIL_TW = 7, 0.42                                               # locks round the tail and how far they wind along it
@@ -649,7 +629,15 @@ def tail_place(P):
     return np.sqrt(best), np.interp(t, g, R).astype(F32), np.mod(s, TAIL_N).astype(F32), t
 
 
-TAIL = tail_locks()
+def tail_mass(P):
+    """The closed mass of the tail: seven broad soft locks side by side, with finer ones on them."""
+    r, R, s, t = tail_place(P)
+    f = s - np.floor(s)
+    fine = 0.5 + 0.5 * np.cos(2 * np.pi * (3 * s + 0.8 * np.sin(2 * np.pi * 1.3 * t)))
+    return (r - R * (0.915 + 0.085 * (1 - np.abs(2 * f - 1) ** 2.4)) - 0.0016 * fine) * 0.85
+
+
+TAIL = [q for k, (c, w) in enumerate(CURL) for q in bundle(c, w, 20 + 3 * k)]
 TIE_C, TIE_A = np.array([0.0, 1.4260, -0.1600]), unit([0, 0.62, -0.78])
 
 
@@ -658,7 +646,7 @@ def tie_f(P):
 
 
 def tail_f(P):
-    d = smin(tail_mass(P), strands_f(TAIL, P, 0.0040), 0.004)
+    d = smin(tail_mass(P), strands_f(TAIL, P, 0.0022), 0.0090)
     return smin(d, tie_f(P), 0.003)
 
 
@@ -672,14 +660,14 @@ def tail_group(P):
 
 def tail_paint(P, N):
     r, R, s, t = tail_place(P)
-    c = strands_paint(TAIL, P, N, shade=0.75)
-    c = mix(c, HAIR_D, 0.60 * step(0.0, 0.004, np.stack([q.at(P) for q in TAIL]).min(0)))           # the filling between the locks lies in shade
-    c = mix(c, HAIR_D, 0.35 * step(0.080, 0.030, np.linalg.norm(P - PONY.astype(F32), axis=1)))
-    c = hair_tone(P, c, (0.74, 0.62, 0.54), 1.020, 1.330, 0.10 * step(0.2, 0.9, N[:, 1]) * step(1.36, 1.46, P[:, 1]))
-    n_ = 49
-    ax = np.stack([np.interp(t, np.linspace(0, 1, n_), smooth_line(TC, n_)[:, i]) for i in range(3)], 1)
-    u = ((P - ax) @ -OUT_T.astype(F32)) / np.maximum(R, 1e-3)                                       # -1 outside, 1 on the side of the head, which lies in shade
-    c = mix(c, hexc('3f1c0a'), 0.75 * step(-0.10, 0.75, u) * step(0.05, 0.20, t))
+    i = np.floor(s)
+    own = np.modf(np.abs(np.sin(i * 12.9898 + 3.1) * 43758.5453))[0].astype(F32)
+    c = hair_colours(P, N, 1 - np.abs(2 * (s - i) - 1) ** 2.4, s * 9.0, own, t * 5.0, 0.55)
+    ends = np.stack([q.at(P) for q in TAIL]).min(0)
+    k = step(-0.001, 0.004, tail_mass(P) - ends)[:, None]
+    c = c * (1 - k) + strands_paint(TAIL, P, N, shade=0.8) * k
+    c = mix(c, HAIR_D, 0.30 * step(0.080, 0.030, np.linalg.norm(P - PONY.astype(F32), axis=1)))
+    c = hair_tone(P, c, (0.80, 0.66, 0.60), 1.020, 1.330, 0.0)
     return mix(c, hexc('4e1c0e'), step(0.0025, 0.0005, tie_f(P)))
 
 
@@ -1196,11 +1184,14 @@ def on_head(x, y, lift):
     return np.array([x, y, z[np.flatnonzero(d < 0)[-1]]])
 
 
-BROW_LINE = smooth_line([on_head(0.0330, 1.3085, 0.0006), on_head(0.0480, 1.3110, 0.0006), on_head(0.0670, 1.3035, 0.0006), on_head(0.0840, 1.2880, 0.0002)], 9)
+BROWS = [smooth_line([on_head(x, y, 0.0002) for x, y in line], 9) for line in (
+    [(-0.0320, 1.3065), (-0.0480, 1.3105), (-0.0670, 1.3050), (-0.0840, 1.2915)],
+    [(0.0320, 1.3065), (0.0480, 1.3120), (0.0670, 1.3105), (0.0840, 1.3010)])]                       # near and far
 
 
 def brow_f(P):
-    return tube(mirror(P), BROW_LINE, np.interp(np.linspace(0, 1, 9), [0, 0.35, 0.7, 1], [0.0044, 0.0070, 0.0062, 0.0028]), 0.003)
+    r = np.interp(np.linspace(0, 1, 9), [0, 0.35, 0.7, 1], [0.0034, 0.0054, 0.0048, 0.0020])
+    return np.minimum(tube(P, BROWS[0], r, 0.003), tube(P, BROWS[1], r, 0.003))
 
 
 def eye_f(P):
@@ -1240,13 +1231,13 @@ tlo, thi = box_of(TAIL, 0.015)
 tlo = tuple(np.minimum(tlo, (-0.14, 0.93, -0.50)))
 thi = tuple(np.maximum(thi, (0.12, 1.53, -0.105)))
 parts = [
-    Part('head', lambda P: smin(head_f(P), throat_f(P), 0.022), (-0.200, 0.925, -0.180), (0.200, 1.440, 0.200), 0.0038 * Q, 7600, head_paint, texel=2.0),
+    Part('head', lambda P: smin(head_f(P), throat_f(P), 0.022), (-0.200, 0.925, -0.180), (0.200, 1.440, 0.200), 0.0032 * Q, 8800, head_paint, texel=2.0),
     Part('eyes', eye_f, (-0.097, 1.218, 0.075), (0.097, 1.302, 0.155), 0.0032 * Q, 1100, eye_paint, texel=3.0, mat='eye'),
-    Part('brows', brow_f, (-0.110, 1.285, 0.05), (0.110, 1.345, 0.175), 0.0030 * Q, 520, flat('5e2a12'), texel=1.0),
+    Part('brows', brow_f, (-0.110, 1.285, 0.05), (0.110, 1.345, 0.175), 0.0030 * Q, 520, flat('74371a'), texel=1.0),
     Part('hair', cap_f, (-0.190, 1.050, -0.205), (0.210, 1.485, 0.150), 0.0046 * Q, 3200, cap_paint, texel=1.3),
-    Part('front_hair', front_f, (-0.200, 1.150, -0.140), (0.215, 1.490, 0.190), 0.0038 * Q, 5200, front_paint, texel=1.8, group=lambda P: (P[:, 0] > PART).astype(int)),
-    Part('fringe', fringe_f, flo, fhi, 0.0034 * Q, 2200, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),
-    Part('ponytail', tail_f, tlo, thi, 0.0044 * Q, 7400, tail_paint, texel=1.3, loose=True, group=tail_group),
+    Part('front_hair', front_f, (-0.200, 1.120, -0.140), (0.215, 1.490, 0.200), 0.0033 * Q, 7000, front_paint, texel=1.8, group=lambda P: (P[:, 0] > PART).astype(int)),
+    Part('fringe', fringe_f, flo, fhi, 0.0030 * Q, 700, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),
+    Part('ponytail', tail_f, tlo, thi, 0.0036 * Q, 7400, tail_paint, texel=1.3, loose=True, group=tail_group),
     Part('shirt', shirt_f, (-0.300, 0.700, -0.135), (0.300, 1.115, 0.135), 0.0052 * Q, 4300, shirt_paint),
     Part('sleeves', under_f, (-0.290, 0.690, -0.060), (0.290, 0.895, 0.070), 0.0044 * Q, 1500, under_paint, loose=True),
     Part('gloves', glove_f, (-0.290, 0.540, -0.075), (0.290, 0.772, 0.115), 0.0038 * Q, 4200, glove_paint, texel=1.1, loose=True),
@@ -1277,7 +1268,11 @@ shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.0
 for p in parts:
     if p.name == 'eyes':
         p.ao = 0.55 + 0.45 * p.ao
-    p.strength = 0.55 if p.name in ('head', 'eyes', 'brows') else 1.0                                  # cloth and hair take the deep warm shade of the painting, skin a light one
+    if p.name == 'head':                                                                          # the teeth stay light
+        q = p.fine.V if p.fine else p.V
+        k = step(0.0030, 0.0050, -face_f(q, True)) * step(-0.0010, 0.0004, q[:, 1] - smile(q[:, 0])[0]) * (q[:, 2] > 0.06) * (np.abs(q[:, 0]) < MW)
+        p.ao = p.ao * (1 - k) + 0.95 * k
+    p.strength = 0.55 if p.name in ('head', 'eyes', 'brows', 'hair', 'front_hair', 'fringe') else 0.70 if p.name == 'ponytail' else 1.0                                  # cloth and hair take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion', {p.name: int((~np.isfinite(p.ao)).sum()) for p in parts if not np.isfinite(p.ao).all()})
 
 
@@ -1356,6 +1351,26 @@ def blend(*pairs):
     return o.astype(np.uint8), w.astype(F32)
 
 
+def settled(V, N):
+    """The face as it rests: the lips close to a fine line, the far eye sits a little higher as in the painting."""
+    def go(P):
+        P = P.copy()
+        ym, full = smile(P[:, 0])
+        a = gape(P[:, 0])[0]
+        v, rest = P[:, 1] - ym, np.minimum(a, GAPE[2])
+        w = np.abs(v)
+        near = step(0.05, 0.08, P[:, 2])
+        to = np.where(w < a, w * rest / np.maximum(a, 1e-6), w - (a - rest) * (1 - step(0, 0.024, w - a)))
+        P[:, 1] = P[:, 1] + (np.sign(v) * to - v) * near
+        P[:, 1] = P[:, 1] + 0.0030 * np.exp(-((P[:, 0] - EYE[0]) / 0.040) ** 2 - ((P[:, 1] - EYE[1]) / 0.050) ** 2) * near
+        return P
+    V = np.asarray(V, float)
+    e = 2e-5
+    grow = (go(V + [0, e, 0]) - go(V - [0, e, 0]))[:, 1] / (2 * e)
+    M = np.asarray(N, float) / np.stack([np.ones(len(V)), np.clip(grow, 0.15, 5), np.ones(len(V))], 1)
+    return go(V).astype(F32), (M / np.linalg.norm(M, axis=1, keepdims=True)).astype(F32)
+
+
 def spinal(y):
     a = step(SPINE - 0.07, SPINE + 0.07, y)
     b = step(CHEST - 0.09, CHEST + 0.06, y)
@@ -1381,7 +1396,9 @@ def weights(p):
         neck = step(1.040, 1.092, y + 0.9 * np.maximum(z - 0.045, 0) * step(1.045, 1.080, y))
         ym = smile(x)[0]
         jw = step(1.139, 1.104, y) * step(0.020, 0.090, z) * step(0.105, 0.060, np.abs(x)) * step(1.065, 1.090, y)
-        low = step(0.004, -0.013, y - ym) * step(0.08, 0.10, z)                      # wider than the mesh is fine, so that the lips stretch evenly
+        a = gape(x)[0]
+        k = step(0.0010, 0.0036, a)
+        low = step(lerp(0.0085, -0.0006, k), lerp(-0.0085, -0.0046, k), y - ym) * step(0.08, 0.10, z)              # between the lips the step lies inside the mouth; at its corners it is wider than the mesh is fine
         jw = np.maximum(jw, low * step(1.065, 1.090, y) * step(0.073, 0.048, np.abs(x)))
         return blend(('chest', 1 - neck), ('head', neck * (1 - jw)), ('jaw', neck * jw))
     if n in ('eyes', 'brows', 'hair', 'front_hair', 'fringe'):
@@ -1470,6 +1487,10 @@ for a in g.j['animations']:
 ti = g.image(png_bytes(tex), 'leina_basecolor')
 mats = dict(main=g.material('Leina_painted', tex=ti, rough=0.86), eye=g.material('Leina_eyes', tex=ti, rough=0.30), metal=g.material('Leina_metal', tex=ti, rough=0.45))
 prims, counts = [], {}
+WEIGHTS = {p.name: weights(p) for p in parts}
+for p in parts:
+    if p.name in ('head', 'eyes', 'brows'):
+        p.V, p.N = settled(p.V, p.N)
 for m in ('main', 'eye', 'metal'):
     group = [p for p in parts if p.mat == m]
     if not group:
@@ -1479,7 +1500,7 @@ for m in ('main', 'eye', 'metal'):
     off = np.cumsum([0] + [len(p.V) for p in group])
     T = np.concatenate([p.T + o for p, o in zip(group, off)])
     UV = np.concatenate([p.UV.reshape(-1, 2) for p in group])
-    w = [weights(p) for p in group]
+    w = [WEIGHTS[p.name] for p in group]
     prims.append(g.prim(V, N, T, mats[m], uv=UV, joints=np.concatenate([a for a, _ in w]), weights=np.concatenate([b for _, b in w])))
 for p in parts:
     counts[p.name] = len(p.T)
@@ -1487,6 +1508,7 @@ mesh_node = next(i for i, n in enumerate(g.j['nodes']) if 'mesh' in n)
 g.j['nodes'][mesh_node]['mesh'] = g.mesh('Leina_body', prims)
 if 'head' in [p.name for p in parts]:
     V0, V1, Nl, Nl1, Tl, Ul = lids()
+    (V0, Nl), (V1, Nl1) = settled(V0, Nl), settled(V1, Nl1)
     lm = g.material('Leina_lids', tex=ti, rough=0.86, two_sided=True)
     jj = np.zeros((len(V0), 4), np.uint8)
     jj[:, 0] = J['head']
