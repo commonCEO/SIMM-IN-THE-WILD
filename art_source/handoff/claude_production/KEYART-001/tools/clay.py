@@ -705,8 +705,22 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
     return out
 
 
-def touched(paint, spots, r):
-    """A painted part with broad touches of colour on top: spots = rows of place and logarithm of the factor (linear light), see touch.py."""
+def stroke(P, w, line):
+    """Weight 0 to 1 of a brush stroke of half width w along a line: full in the middle, thin and faint towards both ends."""
+    L = np.asarray(line, F32)
+    size = np.linalg.norm(L[1:] - L[:-1], axis=1)
+    run, best, u = np.concatenate([[0], np.cumsum(size)]), np.full(len(P), np.inf, F32), np.zeros(len(P), F32)
+    for k, (a, b) in enumerate(zip(L[:-1], L[1:])):
+        t = np.clip((P - a) @ (b - a) / max(float((b - a) @ (b - a)), 1e-12), 0, 1)
+        d = ((P - a - t[:, None] * (b - a)) ** 2).sum(1)
+        m = d < best
+        best[m], u[m] = d[m], (run[k] + t[m] * size[k]) / max(run[-1], 1e-9)
+    a = np.ones(len(P), F32) if run[-1] < 2.2 * w else step(-0.10, 0.35, u) * step(1.10, 0.65, u)
+    return np.exp(-best / (w * (0.55 + 0.45 * a)) ** 2) * (0.15 + 0.85 * a)
+
+
+def touched(paint, spots, r, lines=()):
+    """A painted part with broad touches of colour on top: spots = rows of place and logarithm of the factor (linear light), lines = brush strokes (half width, places, factor), see touch.py."""
     S = np.asarray(spots, F32)
 
     def f(P, N):
@@ -715,7 +729,16 @@ def touched(paint, spots, r):
             d = ((P - s[:3]) ** 2).sum(1)
             m = d < (3.4 * r) ** 2
             k[m] += np.exp(-d[m] / (2 * r * r))[:, None] * s[3:]
-        return linear_to_srgb(srgb_to_linear(np.clip(c, 0, 1)) * np.exp(np.clip(k, -1.1, 1.1))).astype(F32)
+        k = np.clip(k, -1.1, 1.1)
+        for w, line, tone in lines:
+            L = np.asarray(line, F32)
+            m = np.flatnonzero(((P > L.min(0) - 2.6 * w) & (P < L.max(0) + 2.6 * w)).all(1))
+            if not len(m):
+                continue
+            g, lum = stroke(P[m], w, L), c[m].mean(1)
+            own = lum / max(float((g * lum).sum() / max(float(g.sum()), 1e-6)), 1e-3) - 1                          # the hair under the brush: dark strokes sink into its dark lines, light ones lie on its light lines
+            k[m] += (g * np.clip(1 + 2.4 * np.sign(np.sum(tone)) * own, 0.4, 1.7))[:, None] * np.asarray(tone, F32)
+        return linear_to_srgb(srgb_to_linear(np.clip(c, 0, 1)) * np.exp(np.clip(k, -1.7, 1.4))).astype(F32)
     return f
 
 

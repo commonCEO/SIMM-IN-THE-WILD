@@ -7,7 +7,10 @@ render.png (the crop of the scene that starts at painting pixel x0,y0 and is dra
 the camera of layout.json. Both pictures are softened, so that only broad colour is compared. For each part a few wide soft spots are
 placed on the visible surface and their factors are found by least squares; places close to an edge of a part are left out and outliers
 count little. The result is a short table of places and factors (natural logarithm, linear light), no picture: the build script multiplies
-its own painted texture with it. A second run adds what is still missing to the same spots."""
+its own painted texture with it. A second run adds what is still missing to the same spots.
+
+Brush strokes: strokes_<who>.json next to this file holds, for each part, lines traced by eye on the painting: [half width in its pixels,
+[[x, y], ...]]. They are laid on the model here, and how much lighter, darker or warmer a stroke has to be is measured in the same way."""
 import json
 import os
 import sys
@@ -15,12 +18,12 @@ import numpy as np
 from PIL import Image, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from clay import srgb_to_linear                                                 # noqa: E402
+from clay import srgb_to_linear, stroke                                         # noqa: E402
 
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
-SKIP = ('eyes', 'lids')
-HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20, shirt=0.10)      # how far the hue may move; 0.26 for all others
+SKIP = ('eyes', 'lids', 'fringe')
+HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20, shirt=0.18)      # how far the hue may move; 0.26 for all others
 PINK = dict(bronkings=dict(head=(0.01, 0.0)))                                    # skin: how far green may fall below and blue rise above the light of a spot
 ONE = ('brows', 'soles', 'buckles', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
@@ -114,6 +117,9 @@ def main():
     mine = np.asarray(im.filter(ImageFilter.GaussianBlur(1.5 * zoom)).resize((w, h), Image.BOX), float) / 255
     ref = np.asarray(Image.open(painting).convert('RGB').filter(ImageFilter.GaussianBlur(1.0)).crop((x0, y0, x0 + w, y0 + h)), float) / 255
     xy, z, W, C = project(npz, bones, who)
+    layout = json.load(open(HERE + '/../layout.json'))
+    focal = 635 / np.tan(np.radians(layout['camera']['fov']) / 2)
+    scale = [i['scale'] for i in layout['items'] if i['asset'] == who][0]
     tid, bar = raster(xy - [x0, y0], z, T, w, h)
     pid = np.where(tid >= 0, owner[T[np.maximum(tid, 0), 0]], -1)
     P = (npz['V'][T[np.maximum(tid, 0)]] * bar[..., None]).sum(2)
@@ -123,6 +129,14 @@ def main():
     face = np.where(tid >= 0, np.abs(face[np.maximum(tid, 0)]), 0)                      # 1: seen from the front, 0: from the side
     a, b = srgb_to_linear(ref), srgb_to_linear(mine)
     want = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.1, 1.1)
+    a = srgb_to_linear(np.asarray(Image.open(painting).convert('RGB').crop((x0, y0, x0 + w, y0 + h)), float) / 255)
+    b = srgb_to_linear(np.asarray(im.filter(ImageFilter.GaussianBlur(0.75 * zoom)).resize((w, h), Image.BOX), float) / 255)
+    sharp = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.6, 1.6)                       # the same with the small strokes still in it
+    traced = os.path.join(HERE, f'strokes_{who}.json')
+    traced = json.load(open(traced)) if os.path.exists(traced) else {}
+    if traced:
+        t4, b4 = raster((xy - [x0, y0]) * 4, z, T, w * 4, h * 4)
+        own4 = np.where(t4 >= 0, owner[T[np.maximum(t4, 0), 0]], -1)
     edge = np.zeros(pid.shape, bool)
     edge[1:] |= pid[1:] != pid[:-1]
     edge[:-1] |= pid[1:] != pid[:-1]
@@ -172,6 +186,29 @@ def main():
         seen = seen * seen * (3 - 2 * seen) if len(c) > 1 else np.ones_like(seen)
         amp = np.clip(light, -0.95, 0.95) * (0.4 + 0.6 * seen) + tint * seen
         table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
+        if n in traced:
+            lines, had = [], [q[2] for q in old.get('lines', [])] if old else []
+            for half, px in traced[n]:                                                        # from pixels of the painting to places on the model
+                u = np.asarray(px, float)
+                g = np.concatenate([a_ + (b_ - a_) * np.linspace(0, 1, 9)[:-1, None] for a_, b_ in zip(u[:-1], u[1:])] + [u[-1:]])
+                j = np.clip(((g - [x0, y0]) * 4).astype(int), 0, [w * 4 - 1, h * 4 - 1])
+                ok = own4[j[:, 1], j[:, 0]] == i
+                j = j[ok]
+                if ok.sum() < 3:
+                    print('   a stroke misses', n, px)
+                    lines.append(None)
+                    continue
+                q = (npz['V'][T[t4[j[:, 1], j[:, 0]]]] * b4[j[:, 1], j[:, 0]][..., None]).sum(1)
+                size = np.linalg.norm(W[T[t4[j[:, 1], j[:, 0]], 0]].mean(0) - C)
+                lines.append((half * size / focal / scale, q[np.unique(np.linspace(0, len(q) - 1, 7).round().astype(int))]))
+            inside = (pid == i) & ~grow(edge, 0)
+            q, goal = P[inside], sharp[inside] - np.exp(-((P[inside][:, None] - c[None]) ** 2).sum(2) / (2 * r * r)) @ (amp - (np.array(old['at'])[:, 3:] if old else 0))
+            B = np.stack([stroke(q.astype(np.float32), o[0], o[1]) if o else np.zeros(len(q)) for o in lines], 1)
+            v = np.linalg.solve(B.T @ B + 1.2 * np.eye(len(lines)), B.T @ goal)
+            v = v + (np.array(had) if len(had) == len(lines) else 0)
+            light = np.clip(v.mean(1, keepdims=True), -1.5, 1.2)
+            v = light + np.clip(v - v.mean(1, keepdims=True), -0.24, 0.24)
+            table[n]['lines'] = [[round(float(o[0]), 5), np.round(o[1], 4).tolist(), np.round(k_, 3).tolist()] if o else [0.001, [[9, 9, 9], [9, 9, 9.01]], [0, 0, 0]] for o, k_ in zip(lines, v)]
         d = np.abs(ref[m] - mine[m]).mean() * 255
         print(f'{n:14s} {int(m.sum()):5d} px, {len(c):2d} spots, mean difference now {d:5.1f} of 255, colour painted {(ref[m].mean(0) * 255).astype(int).tolist()} mine {(mine[m].mean(0) * 255).astype(int).tolist()}')
     if '--show' not in sys.argv:
