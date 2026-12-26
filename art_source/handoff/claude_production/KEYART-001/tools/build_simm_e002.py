@@ -79,7 +79,7 @@ TONE = dict(face=(face, (1.12, 0.80, 0.62), 0.06), hand=(hand, (0.82, 0.39, 0.29
             hair=(hair, (0.44, 0.50, 0.62), 0.34), legs=(legs, (0.38, 0.41, 0.33), 0.22), cuff=(cuff, (0.33, 0.29, 0.25), 0.22),
             strap=(strap, (0.42, 0.38, 0.24), 0.22), boot=(boot, (0.33, 0.39, 0.40), 0.24), vest=(vest, (0.78, 1.04, 1.10), 0.16), pack=(pack, (0.30, 0.41, 0.38), 0.22))
 even = np.median(im[on & (face > 0.9) & (sat < 0.46) & (z > 0.10)], axis=0)
-lin = srgb_to_linear(grade.warm(im, 0.85 * flush, 0) + 0.85 * flush[..., None] * even)             # cheeks nearly as even as painted
+lin = srgb_to_linear(grade.warm(im, 0.58 * flush, 0) + 0.58 * flush[..., None] * even)             # softer red cheeks than in G002
 out, left = np.zeros_like(lin), np.ones(im.shape[:2], F32)
 for name, (m, k, r) in TONE.items():
     out += lin * (m * np.exp(r * R))[..., None] * np.asarray(k, F32)

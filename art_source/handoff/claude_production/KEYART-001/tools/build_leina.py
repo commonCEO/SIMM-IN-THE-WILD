@@ -333,10 +333,10 @@ def head_paint(P, N):
     """One even peach skin tone, soft red on both cheeks, on the nose and in the ears, freckles, a warm line for the smile. No light and no shade."""
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.012 * fbm(P, 24, 2, 3)[:, None])
-    c = mix(c, hexc('c65742'), 0.36 * gauss(M, (0.0800, 1.1920, 0.110), (0.030, 0.023, 0.055)))      # cheeks
-    c = mix(c, hexc('c96551'), 0.30 * gauss(M, (0.0, 1.1950, 0.164), (0.019, 0.015, 0.022)))         # nose
+    c = mix(c, hexc('c5583f'), 0.70 * gauss(M, (0.0780, 1.1910, 0.110), (0.027, 0.021, 0.060)))      # cheeks
+    c = mix(c, hexc('c75c44'), 0.46 * gauss(M, (0.0, 1.1930, 0.164), (0.019, 0.015, 0.022)))         # nose
     e = ear_f(M)
-    c = mix(c, hexc('c05f41'), 0.50 * step(0.006, -0.002, e) * step(0.128, 0.146, M[:, 0]))
+    c = mix(c, hexc('bd5638'), 0.62 * step(0.006, -0.002, e) * step(0.128, 0.146, M[:, 0]))
     ym, full = smile(P[:, 0])
     v, front, u = P[:, 1] - ym, step(0.06, 0.09, P[:, 2]), np.abs(P[:, 0]) / MW
     a = gape(P[:, 0])[0]

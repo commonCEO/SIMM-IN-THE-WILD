@@ -203,12 +203,12 @@ def head_paint(P, N):
     """One even skin tone, soft red on both cheeks, on the nose and in the ears, and a warm line for the smile. No light and no shade."""
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.012 * fbm(P, 20, 2, 3)[:, None])
-    c = mix(c, hexc('c35b41'), 0.34 * gauss(M, (0.0920, 1.5120, 0.110), (0.034, 0.026, 0.060)))      # cheeks
-    c = mix(c, hexc('c46448'), 0.30 * gauss(M, (0.0, 1.5230, 0.182), (0.030, 0.022, 0.030)))        # nose
+    c = mix(c, hexc('c4583c'), 0.72 * gauss(M, (0.0890, 1.5110, 0.110), (0.031, 0.024, 0.065)))      # cheeks
+    c = mix(c, hexc('c45c3f'), 0.46 * gauss(M, (0.0, 1.5200, 0.182), (0.030, 0.022, 0.030)))        # nose
     E = ears(P)
     e = ear_f(E)
     inner = step(0.0290, 0.0060, np.linalg.norm(local(E, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
-    c = mix(c, hexc('bc5637'), 0.62 * inner * step(0.138, 0.150, E[:, 0]))
+    c = mix(c, hexc('ba4f31'), 0.74 * inner * step(0.138, 0.150, E[:, 0]))
     c = mix(c, hexc('c77151'), 0.40 * step(0.016, 0.006, e) * step(0.140, 0.156, E[:, 0]))
     ym, full, cs = smile(P[:, 0])
     v, front, u = (P[:, 1] - ym) * cs, step(0.05, 0.08, P[:, 2]), np.abs(P[:, 0] - MX) / MW
