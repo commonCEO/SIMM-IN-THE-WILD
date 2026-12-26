@@ -106,7 +106,7 @@ def dome(c, n, a, b, h, sink, na=18, nr=6):
     return V.astype(F32), N.astype(F32), T, np.array(UV, F32)
 
 
-def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, low=None, steps=(0, 0.2, 0.4, 0.6, 0.74, 0.825, 0.910, 1.0)):
+def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, low=None, steps=(0, 0.2, 0.4, 0.58, 0.70, 0.79, 0.90, 1.0)):
     """Upper lid as a shell round the dome; rest: size of the open lid, below 1 it hides inside the eye. Returns open V, shut V, open N, shut N, T, UV (right half of the picture)."""
     n = unit(n)
     u = unit(np.array([0, 1.0, 0]) - n * n[1])

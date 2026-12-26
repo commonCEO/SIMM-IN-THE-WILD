@@ -189,6 +189,8 @@ def main():
         seen = np.clip((seen - 0.30) / 0.30, 0, 1)[:, None]
         seen = seen * seen * (3 - 2 * seen) if len(c) > 1 else np.ones_like(seen)
         amp = np.clip(light, -1.5, 1.1) * (0.4 + 0.6 * seen) + tint * seen
+        total = np.abs(np.exp(-((c[:, None] - c[None]) ** 2).sum(2) / (2 * r * r)) @ amp).max(1, keepdims=True)
+        amp = amp * np.minimum(1, 1.25 / np.maximum(total, 1e-6))                  # touches() stops at 1.1: spots that ask for more would only push the edge of that plateau outwards with every run
         table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
         if n in traced:
             lines, had = [], [q[2] for q in old.get('lines', [])] if old else []

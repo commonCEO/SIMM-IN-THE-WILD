@@ -749,8 +749,9 @@ def stroke(P, w, line):
 KEY = (1.7, 3.1)                                                                    # how the logarithm of a light factor is stored in a picture: (k + 1.7) / 3.1
 
 
-def touches(spots, r, lines=()):
-    """Broad touches of light as the logarithm of a factor (linear light): spots = rows of place and logarithm, lines = brush strokes (half width, places, logarithm), see touch.py."""
+def touches(spots, r, lines=(), grain=1.0):
+    """Broad touches of light as the logarithm of a factor (linear light): spots = rows of place and logarithm, lines = brush strokes (half width, places, logarithm), see touch.py.
+    grain = how much a stroke follows the light and dark lines of the paint under it: 1 for hair, 0 for cloth and skin."""
     S = np.asarray(spots, F32)
 
     def f(P, c):
@@ -759,7 +760,8 @@ def touches(spots, r, lines=()):
             d = ((P - s[:3]) ** 2).sum(1)
             m = d < (3.4 * r) ** 2
             k[m] += np.exp(-d[m] / (2 * r * r))[:, None] * s[3:]
-        k = np.clip(k, -1.1, 1.1)
+        m = np.maximum(np.abs(k).max(1, keepdims=True), 1e-6)
+        k *= np.where(m > 0.7, 0.7 + 0.4 * np.tanh((m - 0.7) / 0.4), m) / m                                       # a soft limit of 1.1 for all three channels together: a hard one per channel leaves patches with coloured rims
         for w, line, tone in lines:
             L = np.asarray(line, F32)
             m = np.flatnonzero(((P > L.min(0) - 2.6 * w) & (P < L.max(0) + 2.6 * w)).all(1))
@@ -767,7 +769,7 @@ def touches(spots, r, lines=()):
                 continue
             g, lum = stroke(P[m], w, L), c[m].mean(1)
             own = lum / max(float((g * lum).sum() / max(float(g.sum()), 1e-6)), 1e-3) - 1                          # the hair under the brush: dark strokes sink into its dark lines, light ones lie on its light lines
-            k[m] += (g * np.clip(1 + 2.4 * np.sign(np.sum(tone)) * own, 0.4, 1.7))[:, None] * np.asarray(tone, F32)
+            k[m] += (g * np.clip(1 + 2.4 * grain * np.sign(np.sum(tone)) * own, 0.4, 1.7))[:, None] * np.asarray(tone, F32)
         return np.clip(k, -1.7, 1.4)
     return f
 

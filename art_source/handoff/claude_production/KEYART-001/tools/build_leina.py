@@ -332,7 +332,7 @@ def shirt_f(P):
     return smax(d, 0.715 - P[:, 1], 0.01)
 
 
-FRECKLES = [(0.0430, 1.2080, 0.0019), (0.0540, 1.2030, 0.0016), (0.0640, 1.2085, 0.0020), (0.0500, 1.1945, 0.0015), (0.0610, 1.1950, 0.0016), (0.0730, 1.2020, 0.0015)]
+FRECKLES = [(0.0430, 1.2080, 0.0024), (0.0540, 1.2030, 0.0020), (0.0640, 1.2085, 0.0025), (0.0500, 1.1945, 0.0019), (0.0610, 1.1950, 0.0021), (0.0730, 1.2020, 0.0019)]
 
 
 def head_paint(P, N):
@@ -352,8 +352,10 @@ def head_paint(P, N):
     deep = -face_f(P, True)
     c = mix(c, hexc('521a14'), front * step(0.0026, 0.0050, deep) * step(0.0004, -0.0010, lip) * step(0.99, 0.80, u))
     c = mix(c, hexc('c0594a'), 0.85 * front * step(0.0045, 0.0070, deep) * step(-0.0024, -0.0036, v) * step(0.62, 0.40, u))      # tongue
-    line, w = shut(P[:, 1] - ym, a, np.minimum(a, GAPE[2])), 0.0010 * full ** 0.7 + 0.0002
-    c = mix(c, hexc('5e2216'), 0.92 * front * step(w + 0.0015, w - 0.0005, line) * step(1.03, 0.97, u) * step(0.0055, 0.0040, deep))      # the smile, drawn where the lips meet
+    line, w = shut(P[:, 1] - ym, a, np.minimum(a, GAPE[2])), 0.0011 * full ** 0.6 + 0.0009
+    c = mix(c, hexc('5e2216'), 0.92 * front * step(w + 0.0012, w - 0.0006, line) * step(1.03, 0.97, u) * step(0.0055, 0.0040, deep))      # the smile, drawn where the lips meet
+    ends = np.hypot(np.abs(P[:, 0]) - MW + 0.0008, P[:, 1] - smile(np.array([MW]))[0][0])
+    c = mix(c, hexc('5e2216'), 0.92 * front * step(0.0034, 0.0018, ends) * step(0.0055, 0.0040, deep))                             # round ends
     fr = np.zeros(len(P), F32)
     for k, (fx, fy, r) in enumerate(FRECKLES):
         for s in (-1, 1):
@@ -422,7 +424,13 @@ FARL = [fat(c, w, 50 + i, sink=0.0090) for i, (c, w) in enumerate([             
     ([[0.0558, 1.4401, 0.0547], [0.0812, 1.4317, 0.0674], [0.1086, 1.4091, 0.0824], [0.1376, 1.3559, 0.0855], [0.1519, 1.3082, 0.0758], [0.1646, 1.2769, 0.0694], [0.1655, 1.2469, 0.0613], [0.1532, 1.2218, 0.0526]], [0.0095, 0.0190, 0.0240, 0.0285, 0.0262, 0.0232, 0.0165, 0.0030]),
     ([[0.0670, 1.4436, 0.0224], [0.0945, 1.4330, 0.0305], [0.1242, 1.4097, 0.0405], [0.1574, 1.3498, 0.0365], [0.1701, 1.2934, 0.0205], [0.1657, 1.2492, -0.0004], [0.1522, 1.2186, -0.0202]], [0.0095, 0.0195, 0.0245, 0.0290, 0.0270, 0.0180, 0.0040]),
 ])]
-FRONT = NEAR + FARL
+FILL = [fat(c, w, 60 + i, sink=0.0080) for i, (c, w) in enumerate([                                    # thinner ones that lie in the gaps, a little deeper
+    ([[0.0440, 1.4115, 0.0830], [0.0325, 1.3900, 0.1255], [0.0170, 1.3710, 0.1430], [0.0045, 1.3560, 0.1500], [-0.0045, 1.3410, 0.1530]], [0.0060, 0.0125, 0.0140, 0.0105, 0.0025]),
+    ([[0.0330, 1.4170, 0.0700], [0.0045, 1.3985, 0.1150], [-0.0258, 1.3725, 0.1360], [-0.0480, 1.3480, 0.1420], [-0.0595, 1.3245, 0.1435]], [0.0060, 0.0130, 0.0150, 0.0115, 0.0025]),
+    ([[0.0150, 1.4250, 0.0600], [-0.0305, 1.4080, 0.1015], [-0.0660, 1.3780, 0.1190], [-0.0870, 1.3480, 0.1230], [-0.0980, 1.3150, 0.1245]], [0.0060, 0.0145, 0.0170, 0.0130, 0.0025]),
+    ([[-0.0150, 1.4270, 0.0500], [-0.0670, 1.4060, 0.0855], [-0.1000, 1.3710, 0.0985], [-0.1190, 1.3330, 0.0980], [-0.1270, 1.2880, 0.0960]], [0.0060, 0.0155, 0.0185, 0.0140, 0.0025]),
+])]
+FRONT = NEAR + FARL + FILL
 
 
 def hairline(P, k):
@@ -461,7 +469,7 @@ def front_f(P, sheet=False):
         return d
     for q in FRONT:
         e, x, y = q.at(P, True)
-        d = smin(d, e, lerp(0.0120, 0.0060, step(0.05, 0.45, y)))                                      # grown together at the root, a crisp crease further down
+        d = smin(d, e, lerp(0.0200, 0.0065, step(0.05, 0.50, y)))                                      # grown together at the root, a crisp crease further down
     return d
 
 
@@ -482,6 +490,7 @@ def pillow(s, seed, soft=0.08):
 def combed(P):
     """Locks of the hair that is drawn back to the tail: height, own number, fine strands, way along."""
     a, r = comb(P)
+    a = a + 0.13 * np.sin(2 * a + 0.6) + 0.06 * np.sin(3 * a - 1.1)                                       # broad and narrow ones in turn
     s = np.mod(a / (2 * np.pi) * 13 + 0.16 * np.sin(r * 3.0), 13)
     big, own = pillow(s, 11)
     return big, own, s * 8.0, r
@@ -500,11 +509,13 @@ def nape_f(P):
     return strands_f(BEHIND, P, 0.0060)
 
 
+GATHER = (np.array([0.0, 1.3700, -0.0960]), np.array([0.0, 1.4210, -0.1540]))
+
+
 def scalp_f(P):
-    """The hair that is drawn back to the tail, in broad round locks."""
-    s = skull(P)
+    """The hair that is drawn back to the tail, in broad flat locks; at the back it rises to a short neck that ends in the tie."""
     big, own, fine, r = combed(P)
-    d = s - 0.0165 - 0.0070 * big * step(0.10, 0.45, r) - far_full(P)
+    d = smin(skull(P) - 0.0180 - far_full(P), cone(P, *GATHER, 0.0680, 0.0265), 0.0340) - 0.0042 * big * (0.45 + 0.55 * own) * step(0.04, 0.30, r)
     edge = P[:, 2] - np.interp(P[:, 1], HY, HZ).astype(F32)
     return smax(smax(d * 0.9, edge * 0.85, 0.018), 1.075 - P[:, 1], 0.020)
 
@@ -542,8 +553,8 @@ def cap_paint(P, N):
 
 
 STRAND = [[-0.1330, 1.2420, 0.0640], [-0.1330, 1.2080, 0.0600], [-0.1310, 1.1740, 0.0560], [-0.1400, 1.1380, 0.0600], [-0.1520, 1.1020, 0.0640], [-0.1500, 1.0680, 0.0720], [-0.1400, 1.0480, 0.0800]]     # loose before the near ear
-CURL_F = [[0.1323, 1.2600, 0.0438], [0.1305, 1.2300, 0.0462], [0.1260, 1.2020, 0.0482], [0.1250, 1.1800, 0.0492], [0.1230, 1.1640, 0.0522]]                            # a short one before the far ear
-FRINGE = [fat(STRAND, [0.0050, 0.0088, 0.0098, 0.0100, 0.0092, 0.0068, 0.0025], 24, lambda q: CAM_H, 0.75), fat(CURL_F, [0.0050, 0.0086, 0.0096, 0.0084, 0.0025], 9, lambda q: CAM_H * FAR_, 0.75)]
+CURL_F = [[0.1390, 1.3060, 0.0560], [0.1370, 1.2680, 0.0520], [0.1320, 1.2340, 0.0490], [0.1270, 1.2040, 0.0490], [0.1250, 1.1810, 0.0500], [0.1230, 1.1640, 0.0525]]                            # a short one before the far ear, out of the lock above it
+FRINGE = [fat(STRAND, [0.0050, 0.0088, 0.0098, 0.0100, 0.0092, 0.0068, 0.0025], 24, lambda q: CAM_H, 0.75), fat(CURL_F, [0.0110, 0.0115, 0.0108, 0.0098, 0.0076, 0.0025], 9, lambda q: CAM_H * FAR_, 0.75)]
 
 
 def fringe_f(P):
@@ -575,14 +586,51 @@ CURL = [                                                               # centre 
      [0.0171, 0.0230, 0.0215, 0.0175, 0.0110, 0.0025]),                                            # far side, for the view from behind
 ]
 CAM_T = unit([-0.937, 0.233, 0.260])                                                                 # at the tail: towards the camera of the key picture
+WIDE_T = 1.55                                                            # the key picture shows the tail from one side only: across that line of sight it is this much thicker
+
+
+def slim_t(P):
+    """Space pressed together along the line of sight of the key picture: a round tail measured in it is an oval one."""
+    c = CAM_T.astype(F32)
+    return (P - (P @ c)[:, None] * c * F32(1 - 1 / WIDE_T)).astype(F32)
+
+
+def drift(C, side):
+    """Moves the points of a lock along that line of sight (positive: to the near side), which the key picture does not show."""
+    C = np.array(C, float)
+    return C + np.interp(np.linspace(0, 1, len(C)), np.linspace(0, 1, len(side)), side)[:, None] * CAM_T
+
+
+SIDE = [(0, 0.004, 0.020, 0.040, 0.050), (0, -0.012, -0.040, -0.062, -0.070), (0, 0.015, 0.050, 0.075, 0.082), (0, -0.012, -0.035, -0.055, -0.062), (0, 0.010, 0.026, 0.040, 0.044), (0, -0.010, -0.024, -0.036, -0.040),
+        (0, -0.010, -0.024, -0.034, -0.040)]                             # how far each of them drifts to the near (+) or the far side (-)
+SPRAY = [                                                                # locks that fall on both sides of the head and turn out at their ends
+    ([[-0.0060, 1.4500, -0.2060], [-0.0520, 1.4560, -0.2230], [-0.0990, 1.4040, -0.2510], [-0.1270, 1.3240, -0.2610], [-0.1450, 1.2420, -0.2350], [-0.1570, 1.1640, -0.2310], [-0.1770, 1.1020, -0.2060], [-0.2010, 1.0640, -0.1890]],
+     [0.0060, 0.0190, 0.0250, 0.0250, 0.0215, 0.0165, 0.0105, 0.0025], 1),
+    ([[0.0120, 1.4480, -0.2120], [0.0620, 1.4440, -0.2380], [0.1100, 1.3860, -0.2640], [0.1390, 1.3060, -0.2690], [0.1540, 1.2220, -0.2570], [0.1650, 1.1420, -0.2360], [0.1810, 1.0780, -0.2180], [0.2050, 1.0400, -0.2080]],
+     [0.0060, 0.0190, 0.0250, 0.0250, 0.0215, 0.0165, 0.0105, 0.0025], -1),
+    ([[-0.0040, 1.4640, -0.2260], [-0.0420, 1.4700, -0.2640], [-0.0820, 1.4240, -0.3110], [-0.1050, 1.3500, -0.3400], [-0.1080, 1.2740, -0.3170], [-0.1150, 1.2020, -0.3250], [-0.1350, 1.1500, -0.3060], [-0.1580, 1.1300, -0.2940]],
+     [0.0060, 0.0200, 0.0255, 0.0250, 0.0215, 0.0165, 0.0105, 0.0025], 1),
+    ([[0.0180, 1.4600, -0.2300], [0.0600, 1.4560, -0.2720], [0.1000, 1.4060, -0.3130], [0.1220, 1.3300, -0.3300], [0.1240, 1.2540, -0.3260], [0.1300, 1.1820, -0.3150], [0.1470, 1.1260, -0.3060], [0.1700, 1.1060, -0.3020]],
+     [0.0060, 0.0200, 0.0255, 0.0250, 0.0215, 0.0165, 0.0105, 0.0025], -1),
+]
 TAIL_N, TAIL_TW = 7, 0.40                                               # locks round the tail and how far they wind along it
-TAIL = [fat(c, np.asarray(w) * 1.15, 20 + 3 * k, lambda q: CAM_T, 0.85, 30) for k, (c, w) in enumerate(CURL)]
+def rooted(C, W, n=30):
+    """A lock that leaves the tail: it starts thin inside the mass, so that no blunt end lies on top."""
+    C, W = np.array(C, float), np.array(W, float)
+    m = smooth_line(TC, 60)
+    C[0] = C[0] + 0.55 * (m[np.argmin(((m - C[0]) ** 2).sum(1))] - C[0])
+    W[0] = 0.0060
+    return C, W
+
+
+TAIL = [fat(drift(rooted(c, w)[0], SIDE[k]), rooted(c, w)[1] * 1.15, 20 + 3 * k, lambda q: CAM_T, 0.95, 30) for k, (c, w) in enumerate(CURL)]
+TAIL += [fat(c, w, 120 + 5 * k, lambda q, e=e: CAM_T * e, 0.85, 34) for k, (c, w, e) in enumerate(SPRAY)]
 
 
 def tail_place(P):
     """Nearest place on the tail's axis: distance, thickness there, lock number and the way along (blended over neighbouring pieces, so that the locks run smoothly round a bend)."""
     m = 49
-    C, R = smooth_line(TC, m).astype(F32), smooth_line(TR[:, None], m)[:, 0].astype(F32)
+    P, C, R = slim_t(P), slim_t(smooth_line(TC, m).astype(F32)), smooth_line(TR[:, None], m)[:, 0].astype(F32)
     e = np.empty((m - 1, len(P)), F32)
     f = np.empty((m - 1, len(P)), F32)
     for k in range(m - 1):
@@ -610,12 +658,18 @@ def tail_place(P):
 
 ROOT = np.array([[0.0040, 1.4520, -0.1860], [-0.0060, 1.4310, -0.2010], [-0.0030, 1.4040, -0.2170], [0.0030, 1.3550, -0.2420], [-0.0040, 1.3020, -0.2540], [-0.0020, 1.2420, -0.2590], [-0.0140, 1.1900, -0.2440], [-0.0230, 1.1560, -0.2220], [-0.0200, 1.1400, -0.2050]])        # lies at the inner side of the tail
 ROOT_R = np.array([0.0100, 0.0200, 0.0260, 0.0290, 0.0275, 0.0250, 0.0200, 0.0125, 0.0025])
-ROOTS = [fat(ROOT, ROOT_R * 1.05, 70, lambda q: CAM_T, 0.85)]
+INNER = [                                                                # behind that lock the tail lies closed against the head: no light falls through between them
+    ([[0.0020, 1.4300, -0.1720], [0.0020, 1.3980, -0.1860], [0.0020, 1.3520, -0.2040], [0.0020, 1.3000, -0.2110], [0.0020, 1.2440, -0.2070], [0.0000, 1.1920, -0.1900], [-0.0020, 1.1480, -0.1680], [-0.0030, 1.1200, -0.1520]],
+     [0.0140, 0.0240, 0.0300, 0.0315, 0.0300, 0.0255, 0.0165, 0.0030]),
+    ([[0.0060, 1.4400, -0.2150], [0.0080, 1.4050, -0.2440], [0.0100, 1.3600, -0.2650], [0.0120, 1.3000, -0.2720], [0.0120, 1.2400, -0.2670], [0.0100, 1.1800, -0.2520], [0.0080, 1.1300, -0.2350]],
+     [0.0140, 0.0260, 0.0290, 0.0290, 0.0270, 0.0200, 0.0030]),
+]
+ROOTS = [fat(ROOT, ROOT_R * 1.05, 70, lambda q: CAM_T, 0.85)] + [fat(c, w, 72 + k, lambda q: CAM_T, 1.30) for k, (c, w) in enumerate(INNER)]
 
 
 def root_f(P):
-    """The lock between the tail and the head, as painted: it hangs from the tie behind the near ear."""
-    return strands_f(ROOTS, P, 0.0022)
+    """The lock between the tail and the head, as painted: it hangs from the tie behind the near ear; and the closed hair behind it."""
+    return strands_f(ROOTS, P, 0.0040)
 
 
 def tail_mass(P):
@@ -832,11 +886,11 @@ def crease_x(y):
 
 
 def hollow(P):
-    """0 to 1: the dark hollow between the legs as painted: a hard edge along the near leg, a soft one towards the far leg, pointed at the top."""
+    """0 to 1: the soft shade between the legs as painted: a quick edge along the near leg, a long one towards the far leg, round at the top."""
     y = P[:, 1]
     t = P[:, 0] - crease_x(y)
     k = step(0.566, 0.510, y)
-    return step(-0.0024, 0.0024, t) * np.exp(-(np.maximum(t - 0.0015 - 0.0055 * k, 0) / (0.0030 + 0.0120 * k)) ** 2) * step(0.572, 0.548, y)
+    return step(-0.0060, 0.0050, t) * np.exp(-(np.maximum(t - 0.0015 - 0.0055 * k, 0) / (0.0060 + 0.0130 * k)) ** 2) * step(0.566, 0.528, y)
 
 
 def legs(P):
@@ -931,7 +985,7 @@ def dung_f(P):
     d = smax(d, HEM[0] - y, HEM[1])                                                               # the trousers bulge over the boots
     rg = bib_region(P)
     s = torso(P)
-    up = smax(s - 0.0125 - 0.0040 * step(-0.012, -0.008, rg), rg, 0.007)
+    up = smax(s - 0.0125 - 0.0040 * step(-0.0165, -0.0065, rg), rg, 0.007)
     pk = frame_d(P, *PK, 0.012)
     up = up - np.where(P[:, 2] > 0, 0.0022 * step(0.0020, -0.0020, pk), 0)
     d = smin(d, up, 0.018)
@@ -946,7 +1000,7 @@ def dung_paint(P, N):
     c = mix(c, CORAL_L, 0.30 * step(0.1, 0.7, fbm(P, 7, 2, 43)))
     c = mix(c, hexc('8a3a1e'), 0.80 * step(0.765, 0.800, y))                                      # the bib is a little browner, as painted
     rg = bib_region(P)
-    s = np.where(np.abs(N[:, 0]) > 0.8, z, x) + y
+    s = np.where(front, np.where(np.abs(N[:, 0]) > 0.8, z, x) + y, 1.25 * y - 0.75 * np.abs(x))                # at the back the edges run aslant
     c = mix(c, CORAL_D, 0.55 * step(0.0022, 0.0008, np.abs(rg + 0.0135)) * step(0.72, 0.74, y))
     c = mix(c, hexc('d27f4a'), 0.38 * step(0.0020, 0.0008, np.abs(rg + 0.0185)) * dash(s, 0.0115, 0.55) * step(0.775, 0.785, y))
     pk = frame_d(P, *PK, 0.012)
@@ -956,7 +1010,7 @@ def dung_paint(P, N):
     seam = np.abs(np.arctan2(z - 0.004, M[:, 0] - ax))                                             # seam down the outside of the leg
     c = mix(c, CORAL_D, 0.55 * step(0.030, 0.012, seam) * step(0.70, 0.66, y))
     c = mix(c, CORAL_D, 0.35 * step(0.0030, 0.0010, np.abs(x - 0.010)) * step(0.60, 0.62, y) * step(0.70, 0.68, y) * front)
-    c = mix(c, hexc('3c0d04'), 0.92 * hollow(P) * step(0.40, 0.43, y) * step(-0.05, 0.0, z))
+    c = mix(c, hexc('6e2410'), 0.75 * hollow(P) * step(0.40, 0.43, y) * step(-0.05, 0.0, z))
     c = mix(c, CORAL_D, 0.18 * step(0.420, 0.210, y))                                                # dusty towards the hem
     q = local(P, PQ_C, PQ_R)
     pt = patch_d(P)
@@ -996,7 +1050,7 @@ def buckles_f(P):
         e = smax(e, -ellipsoid(P, np.add(b, (0, 0, 0.0125)), (r * 0.62, r * 0.62, 0.0072)), 0.0016)       # a shallow dish with a round rim
         d = e if d is None else np.minimum(d, e)
     b = ray(lambda q: dung_f(q), [0, 0.7700, 0], [np.sin(np.radians(58)), 0, np.cos(np.radians(58))], 0.0020, 0.3)
-    return np.minimum(d, ellipsoid(mirror(P), b, (0.0085, 0.0085, 0.0085)))
+    return np.minimum(np.minimum(d, ellipsoid(mirror(P), b, (0.0085, 0.0085, 0.0085))), belt_buckle_f(P))
 
 
 def brass_paint(P, N):
@@ -1009,7 +1063,7 @@ BY = 0.7470
 
 def belt_f(P):
     e = env(P)
-    return smax(smax(e - 0.0095, -0.012 - e, 0.004), np.abs(P[:, 1] - BY) - 0.0135, 0.005)
+    return smax(smax(e - 0.0095, -0.012 - e, 0.004), np.abs(P[:, 1] - BY) - 0.0165, 0.005)
 
 
 def stand(az, y, lift):
@@ -1019,10 +1073,9 @@ def stand(az, y, lift):
     return ray(env, [0, y, 0], n, lift, 0.35), np.stack([np.array([np.cos(a), 0, -np.sin(a)]), np.array([0, 1.0, 0]), n], 1)
 
 
-# small uneven lumps side by side: angle round the body, height, size, width, tilt, colour, with a stud or not
-POUCH = [stand(az, y, 0.0135) + (s_, w_, rot(0, 0, t_), hexc(h_), k_) for az, y, s_, w_, t_, h_, k_ in (
-    (-18, 0.7355, 0.96, 0.95, 6, '4a3018', 0), (-5, 0.7325, 1.08, 0.86, -8, '34340f', 1), (8, 0.7365, 0.92, 1.05, 10, '553519', 0), (20, 0.7335, 1.04, 0.80, -4, '3a2c12', 0), (32, 0.7320, 1.14, 0.96, 6, '3b3c14', 1),
-    (47, 0.7365, 0.94, 1.02, -12, '4e3216', 0), (59, 0.7325, 1.06, 0.84, 5, '35320f', 0), (72, 0.7355, 1.10, 0.95, -7, '543618', 1), (88, 0.7330, 1.02, 0.95, 5, '3a3a13', 0), (125, 0.7340, 1.10, 1.00, 5, '4a3018', 1), (-150, 0.7340, 1.10, 1.00, -5, '3a3a13', 1))]
+# soft little bags with a flap: angle round the body, height, size, width, tilt, colour, with a button
+POUCH = [stand(az, y, 0.0140) + (s_, w_, rot(0, 0, t_), hexc(h_), k_) for az, y, s_, w_, t_, h_, k_ in (
+    (-21, 0.7325, 1.00, 1.16, 6, '4c3a17', 1), (23, 0.7335, 0.94, 1.10, -7, '5a3518', 1), (45, 0.7290, 1.16, 1.18, 4, '3a3c14', 1), (72, 0.7330, 0.98, 1.12, -5, '573719', 1))]
 
 
 def pouch_q(P, o, R, s_, w_, T):
@@ -1075,9 +1128,21 @@ def pouches_paint(P, N):
 
 
 def belt_paint(P, N):
+    """Worn brown leather, lighter along both edges, with a stitched line."""
     v = np.abs(P[:, 1] - BY)
-    c = col(P, hexc('3c2c12')) * (1 + 0.10 * fbm(P, 18, 3, 51)[:, None])
-    return mix(c, hexc('7a5f2c'), 0.55 * step(0.0085, 0.0120, v))
+    c = col(P, hexc('5c3216')) * (1 + 0.10 * fbm(P, 18, 3, 51)[:, None])
+    c = mix(c, hexc('8a5228'), 0.60 * step(0.0118, 0.0150, v))
+    return mix(c, hexc('3a1d0c'), 0.40 * step(0.0014, 0.0005, np.abs(v - 0.0105)))
+
+
+BUCK = stand(2, BY, 0.0135)
+
+
+def belt_buckle_f(P):
+    """A square frame with a pin."""
+    q = local(P, *BUCK)
+    d = smax(box(q, (0, 0, 0), (0.0245, 0.0235, 0.0046), 0.0040), -box(q, (0, 0, 0), (0.0150, 0.0140, 0.0200), 0.0035), 0.0020)
+    return np.minimum(d, box(q, (0.0050, 0, 0.0030), (0.0170, 0.0030, 0.0026), 0.0024))
 
 
 # ---- olive bag at the hip
@@ -1138,37 +1203,59 @@ def bag_paint(P, N):
     return np.where(((np.abs(q[:, 0]) < 0.0485) & (np.abs(q[:, 2]) < 0.0165) & (q[:, 1] > 0.082))[:, None], hexc('2a1c0c'), c)
 
 
-BULBS = [(-0.0420, 0.1300, -0.004, 0.0165, 0), (-0.0150, 0.1330, 0.004, 0.0175, 1), (0.0120, 0.1340, -0.004, 0.0180, 0), (0.0370, 0.1290, 0.004, 0.0165, 1), (0.0590, 0.1260, -0.004, 0.0150, 0)]
+BULBS = [(-0.0430, 0.1290, -0.004, 0.0185, 0), (-0.0070, 0.1350, 0.003, 0.0215, 1), (0.0290, 0.1300, -0.004, 0.0190, 0), (0.0580, 0.1235, 0.003, 0.0160, 1)]
 
 
 def bulb(q, k):
-    """One flower bulb with a short tip and its stalk in the bag."""
+    """One round flower bulb with a short neck, and its foot in the bag."""
     x, y, z, r, _ = BULBS[k]
-    e = smin(ellipsoid(q, (x, y, z), (r * 1.02, r * 1.08, r)), cone(q, (x, y + r * 0.70, z), (x + 0.0045, y + r * 1.42, z + 0.002), r * 0.40, r * 0.16), 0.010)
+    e = smin(ellipsoid(q, (x, y, z), (r * 1.05, r * 0.95, r)), cone(q, (x, y + r * 0.60, z), (x + 0.0020, y + r * 1.25, z + 0.001), r * 0.42, r * 0.24), 0.009)
     return smin(e, cone(q, (x * 0.80, 0.080, 0.0), (x, y, z), r * 0.75, r * 0.85), 0.008)
 
 
-def bag_things_f(P):
-    """Flower bulbs that look out of the bag, one beside the other, with their stalks in the bag."""
-    q = bag_q(P)
-    d = bulb(q, 0)
-    for k in range(1, len(BULBS)): d = smin(d, bulb(q, k), 0.0036)
+def sprout(q, k):
+    """Two small leaves out of the neck of a bulb."""
+    x, y, z, r, _ = BULBS[k]
+    t, d = np.array([x + 0.0020, y + r * 1.05, z + 0.001]), None
+    for a, h in ((-0.36 + 0.10 * k, 1.35), (0.30 + 0.06 * k, 1.05)):
+        u = np.array([np.sin(a), np.cos(a), 0.25])
+        m = t + u * r * h * 0.55
+        e = smin(cone(q, t, m, 0.0040, 0.0058), cone(q, m, t + u * r * h + np.array([np.sign(a) * 0.003, 0, 0]), 0.0058, 0.0016), 0.002)
+        d = e if d is None else smin(d, e, 0.002)
     return d
+
+
+def bag_things_f(P):
+    """Flower bulbs that look out of the bag, one beside the other, already with green sprouts."""
+    q = bag_q(P)
+    d = None
+    for k in range(len(BULBS)):
+        e = smin(bulb(q, k), sprout(q, k), 0.0024)
+        d = e if d is None else smin(d, e, 0.0036)
+    return d
+
+
+def bag_things_group(P):
+    q = bag_q(P)
+    return np.argmin(np.stack([bulb(q, k) for k in range(len(BULBS))] + [np.min([sprout(q, k) for k in range(len(BULBS))], 0)]), 0)
 
 
 def bag_things_paint(P, N):
     """Red-brown and straw-coloured bulbs in turn; the colours meet in the dark valley between two of them."""
     q = bag_q(P)
-    e = np.sort(np.stack([bulb(q, k) for k in range(len(BULBS))]), 0)
-    k = np.argmin(np.stack([bulb(q, k) for k in range(len(BULBS))]), 0)
-    C = np.stack([hexc('4e2414'), hexc('6e4c26')]).astype(F32)
+    E = np.stack([bulb(q, k) for k in range(len(BULBS))])
+    e, k = np.sort(E, 0), np.argmin(E, 0)
+    g = np.min([sprout(q, k_) for k_ in range(len(BULBS))], 0)
+    C = np.stack([hexc('6b3018'), hexc('84592c')]).astype(F32)
     c = C[np.array([b[4] for b in BULBS])[k]]
     B = np.array([b[:4] for b in BULBS], F32)[k]
     a = (q[:, 0] - B[:, 0]) / B[:, 3]
     c = c * (1 + 0.05 * np.sin(a * 9.0 + k * 1.3) * step(1.0, 0.5, np.abs(a)))[:, None]             # the fine skins of a bulb, along it
-    c = mix(c, hexc('8a6438'), 0.35 * step(B[:, 1] + B[:, 3] * 0.75, B[:, 1] + B[:, 3] * 1.30, q[:, 1]))
-    c = mix(c, hexc('2a130a'), 0.60 * step(0.0046, 0.0004, e[1] - e[0]))
-    return mix(c, hexc('2e160a'), 0.35 * step(0.122, 0.104, q[:, 1]))
+    c = mix(c, hexc('a8804a'), 0.40 * step(B[:, 1] + B[:, 3] * 0.60, B[:, 1] + B[:, 3] * 1.10, q[:, 1]))
+    c = mix(c, hexc('2a130a'), 0.55 * step(0.0046, 0.0004, e[1] - e[0]))
+    c = mix(c, hexc('2e160a'), 0.35 * step(0.120, 0.102, q[:, 1]))
+    leaf = mix(col(P, hexc('4d6a1c')), hexc('86a03a'), 0.55 * step(B[:, 1] + B[:, 3] * 1.3, B[:, 1] + B[:, 3] * 2.2, q[:, 1]))
+    return mix(c, leaf, step(0.0006, -0.0006, g - e[0]))
 
 
 # ---- pocket with herbs on the other thigh
@@ -1300,28 +1387,28 @@ def box_of(locks, pad=0.012):
 
 
 flo, fhi = box_of(FRINGE)
-tlo, thi = box_of(TAIL, 0.015)
+tlo, thi = box_of(TAIL + ROOTS, 0.015)
 tlo = tuple(np.minimum(tlo, (-0.14, 0.93, -0.50)))
 thi = tuple(np.maximum(thi, (0.12, 1.53, -0.105)))
 parts = [
     Part('head', lambda P: smin(head_f(P), throat_f(P), 0.022), (-0.200, 0.925, -0.180), (0.200, 1.440, 0.200), 0.0032 * Q, 8800, head_paint, texel=2.0, care=lips, group=mouth),
     Part('brows', brow_f, (-0.110, 1.265, 0.05), (0.110, 1.345, 0.175), 0.0022 * Q, 900, flat('4a2214'), texel=1.0),
-    Part('hair', cap_f, (-0.190, 0.985, -0.205), (0.210, 1.485, 0.150), 0.0044 * Q, 4600, cap_paint, texel=1.3, group=cap_group),
-    Part('front_hair', front_f, (-0.200, 1.120, -0.140), (0.215, 1.490, 0.200), 0.0033 * Q, 7000, front_paint, texel=1.8, group=front_group),
+    Part('hair', cap_f, (-0.190, 0.985, -0.215), (0.210, 1.485, 0.150), 0.0044 * Q, 4900, cap_paint, texel=1.3, group=cap_group),
+    Part('front_hair', front_f, (-0.200, 1.120, -0.140), (0.215, 1.490, 0.200), 0.0033 * Q, 7600, front_paint, texel=1.8, group=front_group),
     Part('fringe', fringe_f, flo, fhi, 0.0030 * Q, 700, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),
-    Part('ponytail', tail_f, tlo, thi, 0.0036 * Q, 7400, tail_paint, texel=1.3, loose=True, group=tail_group),
+    Part('ponytail', tail_f, tlo, thi, 0.0038 * Q, 9400, tail_paint, texel=1.3, loose=True, group=tail_group),
     Part('shirt', shirt_f, (-0.300, 0.700, -0.135), (0.300, 1.115, 0.135), 0.0052 * Q, 4300, shirt_paint),
     Part('sleeves', under_f, (-0.290, 0.672, -0.085), (0.290, 0.895, 0.070), 0.0044 * Q, 1500, under_paint, loose=True),
     Part('gloves', glove_f, (-0.290, 0.540, -0.075), (0.290, 0.772, 0.115), 0.0030 * Q, 5800, glove_paint, texel=1.1, loose=True),
     Part('dungarees', dung_f, (-0.215, 0.140, -0.135), (0.215, 0.965, 0.150), 0.0055 * Q, 6400, dung_paint, texel=1.15),
     Part('straps', straps_f, (-0.130, 0.840, -0.130), (0.130, 1.110, 0.140), 0.0042 * Q, 1200, straps_paint),
-    Part('buckles', buckles_f, (-0.155, 0.770, 0.010), (0.155, 0.970, 0.155), 0.0026 * Q, 620, brass_paint, mat='metal'),
-    Part('belt', belt_f, (-0.175, 0.715, -0.145), (0.175, 0.780, 0.145), 0.0042 * Q, 900, belt_paint),
+    Part('buckles', buckles_f, (-0.155, 0.715, 0.010), (0.155, 0.970, 0.185), 0.0026 * Q, 900, brass_paint, mat='metal'),
+    Part('belt', belt_f, (-0.175, 0.715, -0.145), (0.175, 0.782, 0.145), 0.0042 * Q, 900, belt_paint),
     Part('pouches', pouches_f, (-0.190, 0.680, -0.170), (0.190, 0.792, 0.180), 0.0028 * Q, 2700, pouches_paint, texel=1.1),
     Part('pouch_studs', pouch_studs_f, (-0.190, 0.700, -0.170), (0.190, 0.780, 0.180), 0.0016 * Q, 420, flat('a8874c'), texel=1.0),                 # the buttons of the small bags
     Part('bag', bag_f, (-0.275, 0.470, -0.010), (0.045, 0.760, 0.225), 0.0044 * Q, 1500, bag_paint, texel=1.3),
     Part('roll', roll_f, (-0.290, 0.620, -0.020), (0.045, 0.790, 0.240), 0.0036 * Q, 420, roll_paint, texel=1.2),
-    Part('bag_things', bag_things_f, (-0.290, 0.640, -0.030), (0.045, 0.860, 0.240), 0.0028 * Q, 1300, bag_things_paint, texel=1.0),
+    Part('bag_things', bag_things_f, (-0.290, 0.640, -0.030), (0.045, 0.860, 0.240), 0.0026 * Q, 1500, bag_things_paint, texel=1.0, group=bag_things_group),
     Part('pocket', pocket_f, (0.030, 0.390, -0.020), (0.250, 0.620, 0.170), 0.0040 * Q, 760, pocket_paint, texel=1.1),
     Part('herbs', herbs_f, (0.010, 0.520, -0.040), (0.290, 0.760, 0.200), 0.0034 * Q, 1900, herbs_paint, texel=0.8),
     Part('boots', boot_f, (-0.270, 0.010, -0.120), (0.270, 0.284, 0.245), 0.0046 * Q, 2700, boot_paint),

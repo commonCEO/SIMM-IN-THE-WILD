@@ -116,7 +116,7 @@ GAPE = [0.0058, 0.0125, 0.0004]    # the mouth is modelled open and closed after
 def smile(x):
     """Height of the line between the lips, how full the lips are there, and the cosine of its slope."""
     u = np.abs(x - MX) / MW
-    return 1.4640 + 0.0240 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.048 * np.minimum(u, 1.2) / MW) ** 2)
+    return 1.4630 + 0.0275 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.055 * np.minimum(u, 1.2) / MW) ** 2)
 
 
 def gape(x):
@@ -156,8 +156,8 @@ def dome(P, c, r, n):
 def skull(P):
     """The skull sits a little to the far side of the face, as painted."""
     d = dome(mirror(P - np.array([0.0090, 0, 0], F32)), (0, 1.6030, -0.0100), (0.1445, 0.1760, 0.1610), 2.3)
-    d = smin(d, ellipsoid(mirror(P - np.array([0.0110, 0, 0], F32)), (0, 1.4860, 0.0120), (0.1060, 0.0930, 0.1300)), 0.075)
-    return smin(d, ellipsoid(mirror(P - np.array([0.0040, 0, 0], F32)), (0, 1.4320, 0.0680), (0.0740, 0.0400, 0.0640)), 0.050)
+    d = smin(d, ellipsoid(mirror(P - np.array([0.0135, 0, 0], F32)), (0, 1.4840, 0.0120), (0.1140, 0.0930, 0.1300)), 0.075)
+    return smin(d, ellipsoid(mirror(P - np.array([0.0070, 0, 0], F32)), (0, 1.4330, 0.0670), (0.0880, 0.0420, 0.0650)), 0.050)
 
 
 def ears(P):
@@ -209,7 +209,9 @@ def head_paint(P, N):
     """One even skin tone, soft red on both cheeks, on the nose and in the ears, and a warm line for the smile. No light and no shade."""
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.012 * fbm(P, 20, 2, 3)[:, None])
+    c = mix(c, hexc('c56f4a'), 0.42 * step(1.565, 1.480, P[:, 1]) * step(1.375, 1.415, P[:, 1]) * step(-0.02, 0.06, P[:, 2]))                 # the lower face is a little warmer
     c = mix(c, hexc('c4583c'), 0.72 * gauss(M, (0.0890, 1.5110, 0.110), (0.031, 0.024, 0.065)))      # cheeks
+    c = mix(c, hexc('bf5437'), 0.34 * gauss(M, (0.0760, 1.4860, 0.130), (0.020, 0.020, 0.060)))      # their lower edge, beside the corners of the smile
     c = mix(c, hexc('c45c3f'), 0.46 * gauss(M, (0.0, 1.5200, 0.182), (0.030, 0.022, 0.030)))        # nose
     E = ears(P)
     e = ear_f(E)
@@ -225,8 +227,10 @@ def head_paint(P, N):
     deep = -head_f(P, True)
     c = mix(c, hexc('4e1710'), front * step(0.0030, 0.0055, deep) * step(0.0004, -0.0010, lip) * step(0.99, 0.80, u))
     c = mix(c, hexc('b8503f'), 0.85 * front * step(0.0050, 0.0080, deep) * step(-0.0026, -0.0040, v) * step(0.62, 0.40, u))      # tongue
-    line, w = shut(P[:, 1] - ym, a / cs, np.minimum(a, GAPE[2]) / cs) * cs, 0.0012 * full ** 0.7 + 0.0002
-    return mix(c, hexc('5a2013'), 0.92 * front * step(w + 0.0017, w - 0.0006, line) * step(1.03, 0.97, u) * step(0.0060, 0.0045, deep))      # the smile, drawn where the lips meet
+    line, w = shut(P[:, 1] - ym, a / cs, np.minimum(a, GAPE[2]) / cs) * cs, 0.0014 * full ** 0.6 + 0.0014
+    ends = np.hypot(np.abs(P[:, 0] - MX) - MW + 0.0010, P[:, 1] - smile(np.array([MX + MW]))[0][0])
+    c = mix(c, hexc('5a2013'), 0.92 * front * step(0.0046, 0.0026, ends) * step(0.0060, 0.0045, deep))                             # round ends
+    return mix(c, hexc('5a2013'), 0.92 * front * step(w + 0.0012, w - 0.0008, line) * step(1.03, 0.97, u) * step(0.0060, 0.0045, deep))      # the smile, drawn where the lips meet
 
 
 # ================================================================ clothes
@@ -333,7 +337,7 @@ def hips_f(P):
     M[:, 0] += lerp(0.0100, -0.0030, step(-0.02, 0.02, P[:, 0])) * step(0.62, 0.48, P[:, 1]) * step(0.23, 0.29, P[:, 1])
     d = smin(d, cone(M, (0.104, 0.715, 0.0), (0.140, 0.44, 0.006), 0.107, 0.112), 0.035)
     wide = 0.008 * step(-0.03, 0.05, P[:, 0]) * step(0.50, 0.38, P[:, 1])                            # the painted far leg is the wider one
-    d = smin(d, cone(M, (0.140, 0.44, 0.006), (0.1440, 0.250, -0.0100), 0.112, 0.1140) - wide, 0.02)
+    d = smin(d, cone(M, (0.140, 0.44, 0.006), (0.1440, 0.250, -0.0100), 0.112, 0.1140) - wide - 0.0060 * step(0.340, 0.265, P[:, 1]), 0.02)
     d = d + 0.0060 * noise(P * np.array([10, 24, 10], F32), 1.0, 21) * step(0.62, 0.40, P[:, 1])
     return smax(d, lerp(0.250, 0.258, step(-0.02, 0.02, P[:, 0])) - P[:, 1], 0.024)
 
@@ -353,11 +357,17 @@ def foot(P):
     return local(M, (0.1430, 0, -0.004), TOE) / np.array([FS, 1.04, FS], F32)
 
 
+def cap_line(q):
+    """How far in front of the edge of the toe cap; the edge runs in an arc over the foot."""
+    return q[:, 2] - 0.112 - 0.10 * (q[:, 1] - 0.08) + 1.6 * q[:, 0] ** 2
+
+
 def boot_q(q):
     d = cone(q, (0.004, 0.250, -0.010), (0.002, 0.105, -0.006), 0.0960, 0.0850)
     d = smin(d, ellipsoid(q, (0.003, 0.070, 0.068), (0.0770, 0.0670, 0.1160)), 0.042)
     d = smin(d, ellipsoid(q, (0.004, 0.055, 0.126), (0.0800, 0.0625, 0.0750)), 0.030)
     d = smin(d, ellipsoid(q, (0, 0.054, -0.034), (0.0700, 0.0720, 0.0640)), 0.03)
+    d = d - 0.0026 * step(0.0020, 0.0052, cap_line(q))                                            # the toe cap, a second layer of leather
     w = np.sin((q[:, 1] - 0.150 + 0.25 * q[:, 2]) * 105) * step(0.130, 0.150, q[:, 1]) * step(0.215, 0.190, q[:, 1])      # soft creases above the instep
     d = d + 0.0022 * w * step(0.0, 0.05, q[:, 2])
     return smax(d, 0.006 - q[:, 1], 0.014)
@@ -368,25 +378,70 @@ def boot_f(P):
     q = foot(P)
     t, near = step(0.095, 0.165, q[:, 1]), P[:, 0] < 0
     q[:, 0] = (q[:, 0] - np.where(near, 0.0110, 0.0140) * t) / np.where(near, 1 - 0.10 * t, 1.0)
-    return boot_q(q)
+    return smax(boot_q(q), 0.0150 - q[:, 1], 0.010) + np.where(near, 0.0100, 0.0060) * step(0.232, 0.264, P[:, 1])
 
 
 def boot_paint(P, N):
     q = foot(P)
     c = col(P, BOOT) * (1 + 0.10 * fbm(P, 20, 3, 31)[:, None])
+    e = cap_line(q)
     c = mix(c, hexc('4a2c20'), 0.35 * step(0.02, 0.10, q[:, 2]) * step(0.040, 0.080, q[:, 1]))        # worn lighter over the toes
-    c = mix(c, hexc('0f0603'), 0.55 * step(0.040, 0.008, q[:, 1]))
-    seam = np.abs(q[:, 2] - 0.082 - 0.20 * (q[:, 1] - 0.08))
-    return mix(c, hexc('0f0603'), 0.60 * step(0.0045, 0.0015, seam) * step(0.045, 0.060, q[:, 1]))
+    c = mix(c, hexc('0f0603'), 0.55 * step(0.040, 0.020, q[:, 1]))
+    c = mix(c, hexc('0f0603'), 0.55 * step(0.0035, 0.0005, np.abs(e - 0.0025)) * step(0.030, 0.045, q[:, 1]))      # the edge of the toe cap
+    return mix(c, hexc('7a4c2a'), 0.45 * step(0.0016, 0.0007, np.abs(e - 0.0095)) * dash(q[:, 0], 0.0110, 0.55) * step(0.035, 0.050, q[:, 1]))
 
 
 def sole_f(P):
+    """A thick sole that stands out all round, with a heel and a notch before it."""
     q = foot(P)
     f2 = np.stack([q[:, 0], np.zeros(len(q), F32), q[:, 2]], 1)
-    w = ellipsoid(f2, (0.004, 0, 0.126), (0.0585, 1.0, 0.0560))
-    w = smin(w, ellipsoid(f2, (0.003, 0, 0.060), (0.0530, 1.0, 0.0860)), 0.03)
-    w = smin(w, ellipsoid(f2, (0, 0, -0.034), (0.0490, 1.0, 0.0460)), 0.03)
-    return smax(w, np.abs(q[:, 1] - 0.0070) - 0.0070, 0.005)
+    w = ellipsoid(f2, (0.004, 0, 0.126), (0.0770, 1.0, 0.0755))
+    w = smin(w, ellipsoid(f2, (0.003, 0, 0.060), (0.0700, 1.0, 0.0960)), 0.03)
+    w = smin(w, ellipsoid(f2, (0, 0, -0.034), (0.0690, 1.0, 0.0655)), 0.03)
+    d = smax(w, np.abs(q[:, 1] - 0.0125) - 0.0125, 0.007)
+    return smax(d, -box(q, (0, -0.002, 0.024), (0.12, 0.0110, 0.0190), 0.006), 0.004)
+
+
+def sole_paint(P, N):
+    q = foot(P)
+    c = col(P, hexc('412818')) * (1 + 0.08 * fbm(P, 26, 3, 33)[:, None])
+    c = mix(c, hexc('22130a'), 0.70 * step(0.0036, 0.0008, np.abs(q[:, 1] - 0.0165)))                 # the welt
+    return mix(c, hexc('2a180c'), 0.60 * step(0.006, 0.000, q[:, 1]))
+
+
+def lace_lines():
+    """Three laces across the instep of each boot and a small bow above them, as points on the leather."""
+    out_ = []
+    for s in (-1, 1):
+        def on(x, y, lift, z0=0.02):
+            z = np.linspace(z0, 0.24, 441).astype(F32)
+            q = np.stack([np.full(441, x, F32), np.full(441, y, F32), z], 1)
+            P = (q * np.array([FS, 1.04, FS], F32)) @ TOE.T.astype(F32) + np.array([0.1430, 0, -0.004], F32)
+            P[:, 0] *= s
+            d = boot_f(P)
+            k = np.flatnonzero(d < lift)
+            return P[k[-1]].astype(float) if len(k) else None
+        for y, w in ((0.1360, 0.0300), (0.1550, 0.0290), (0.1740, 0.0280)):
+            out_.append(([on(x, y + 0.004 * np.cos(x / w * 1.5), 0.0030) for x in np.linspace(-w, w, 7)], 0.0058))
+        k = on(0.004, 0.1900, 0.0060)
+        for e in (-1, 1):
+            out_.append(([k, on(0.004 + e * 0.0190, 0.2030, 0.0100), on(0.004 + e * 0.0330, 0.1960, 0.0085), on(0.004 + e * 0.0220, 0.1850, 0.0060), k], 0.0050))      # the loops of the bow
+            out_.append(([k, on(0.004 + e * 0.0110, 0.1780, 0.0055), on(0.004 + e * 0.0160, 0.1670, 0.0050)], 0.0044))
+    return out_
+
+
+LACES = None
+
+
+def laces_f(P):
+    global LACES
+    if LACES is None:
+        LACES = lace_lines()
+    d = None
+    for pts, r in LACES:
+        e = tube(P, pts, [r] * len(pts), 0.002)
+        d = e if d is None else np.minimum(d, e)
+    return d
 
 
 # ---- apron
@@ -518,65 +573,100 @@ def strap_x(P):
     far = step(-0.02, 0.02, P[:, 0])
     f = lerp(np.interp(y, [1.16, 1.19, 1.25, 1.30], [0.141, 0.146, 0.163, 0.182]), np.interp(y, [1.16, 1.19, 1.25, 1.30], [0.154, 0.152, 0.152, 0.153]), far)
     b = lerp(0.182, 0.153, far) - lerp(0.220, 0.191, far) * step(1.340, 0.90, y)
-    return np.where(z > 0.0, f, b) - 0.024 * (1 - far) * step(0.012, -0.040, z)
+    return np.where(z > 0.0, f, b) - 0.024 * (1 - far) * step(0.045, -0.080, z)
 
 
 def back_straps(P):
     """Distance in width to the nearer of the two straps, which cross on the back."""
     y = P[:, 1]
     k = step(1.340, 0.90, y)
-    return np.minimum(np.abs(P[:, 0] - (0.153 - 0.191 * k)), np.abs(P[:, 0] + (0.182 - 0.220 * k) - 0.024 * step(0.012, -0.040, P[:, 2])))
+    return np.minimum(np.abs(P[:, 0] - (0.153 - 0.191 * k)), np.abs(P[:, 0] + (0.182 - 0.220 * k) - 0.024 * step(0.045, -0.080, P[:, 2])))
 
 
 BUCKLE = {-1: on_apron(-0.1420, 1.158, 0.0400), 1: on_apron(0.160, 1.158, 0.0380)}
 
 
+def under_strap(P):
+    """The shirt without its small folds: chest, shoulders and sleeves."""
+    M = sleeves(P)
+    sl = smin(cone(M, SH_A, SH_B + SH_D * 0.03, 0.0840, 0.0970), ellipsoid(M, 0.52 * SH_A + 0.48 * SH_B + [0.000, 0, 0.004], (0.1090, 0.1300, 0.0990)), 0.030)
+    return smin(torso(P), sl, 0.040)
+
+
 def straps_f(P):
     M = mirror(P)
-    s = torso(P)
+    s = under_strap(P)
     x = np.abs(M[:, 0] - strap_x(P))
     x = np.where(P[:, 2] > 0, x, back_straps(P))
-    r = smax(x - lerp(np.interp(P[:, 1], [1.21, 1.30], [0.0275, 0.0220]), np.interp(P[:, 1], [1.16, 1.21, 1.30], [0.0290, 0.0335, 0.0385]), step(-0.06, 0.02, P[:, 2])), np.where(P[:, 2] > 0, 1.128, 0.825) - P[:, 1], 0.014)
-    return smax(np.abs(s - (0.0110 + 0.0165 * step(1.250, 1.185, P[:, 1]) * (P[:, 2] > 0))) - 0.0078, r * 0.85, 0.007)
+    r = smax(x - lerp(np.interp(P[:, 1], [1.21, 1.30], [0.0275, 0.0220]), np.interp(P[:, 1], [1.16, 1.21, 1.27, 1.32, 1.36], [0.0290, 0.0335, 0.0370, 0.0310, 0.0255]), step(-0.03, 0.05, P[:, 2])), np.where(P[:, 2] > 0, 1.128, 0.825) - P[:, 1], 0.014)
+    return smax(np.abs(s - (0.0060 + 0.0215 * step(1.250, 1.185, P[:, 1]) * (P[:, 2] > 0))) - 0.0082, r * 0.85, 0.008)
 
 
 def straps_paint(P, N):
     x = np.where(P[:, 2] > 0, np.abs(np.abs(P[:, 0]) - strap_x(P)), back_straps(P))
-    c = col(P, hexc('6c3017')) * (1 + 0.10 * fbm(P, 14, 3, 57)[:, None])
-    b = local(P, BUCKLE[-1], rot(-8, -18, 0))
-    c = mix(c, hexc('3a1c0e'), 0.85 * step(0.003, -0.003, rounded(b[:, 0], b[:, 1], 0.0165, 0.0200, 0.006)) * step(0.04, 0.02, np.abs(b[:, 2])))      # dark inside the buckle
+    c = col(P, hexc('613018')) * (1 + 0.10 * fbm(P, 14, 3, 57)[:, None])
+    for e in (-1, 1):
+        b = local(P, BUCKLE[e], rot(-8, 18 * e, 0))
+        c = mix(c, hexc('3a1c0e'), 0.85 * step(0.003, -0.003, rounded(b[:, 0], b[:, 1], 0.0165, 0.0200, 0.006)) * step(0.04, 0.02, np.abs(b[:, 2])))      # dark inside the buckle
     return mix(c, hexc('4a2210'), 0.40 * step(0.017, 0.025, x))
 
 
 def buckles_f(P):
-    """A square buckle on the near strap and the flat end of the far one."""
-    q = local(P, BUCKLE[-1], rot(-8, -18, 0))
-    d = np.hypot(rounded(q[:, 0], q[:, 1], 0.0175, 0.0210, 0.0080), q[:, 2]) - 0.0068
-    d = smin(d, cone(q, (0.000, 0.019, 0.002), (0.000, -0.012, 0.005), 0.0042, 0.0036), 0.003)
-    q = local(P, on_apron(0.149, 1.172, 0.0385), rot(-10, 20, 0))
-    return np.minimum(d, smax(rounded(q[:, 0], q[:, 1], 0.0140, 0.0500, 0.0090), np.abs(q[:, 2]) - 0.0050, 0.004))
+    """A square buckle on each strap."""
+    d = None
+    for e in (-1, 1):
+        q = local(P, BUCKLE[e], rot(-8, 18 * e, 0))
+        k = np.hypot(rounded(q[:, 0], q[:, 1], 0.0175, 0.0210, 0.0080), q[:, 2]) - 0.0068
+        k = smin(k, cone(q, (0.000, 0.019, 0.002), (0.000, -0.012, 0.005), 0.0042, 0.0036), 0.003)
+        d = k if d is None else np.minimum(d, k)
+    return d
 
 
 def buckles_paint(P, N):
     return col(P, hexc('94714c')) * (1 + 0.05 * fbm(P, 40, 2, 71)[:, None])                            # dull bronze
 
 
-# ---- the pocket with a rolled top
-LIP = [on_apron(x, y, l) for x, y, l in ((-0.1905, 0.7362, 0.034), (-0.1895, 0.7790, 0.052), (-0.1660, 0.7995, 0.066), (-0.1227, 0.8000, 0.071), (-0.0550, 0.7970, 0.067), (0.0200, 0.7965, 0.044))]
+# ---- the pocket with a folded edge
+def pocket_full(q):
+    """How far the pocket stands off the body, by the place on it."""
+    return 0.0480 + 0.0130 * np.cos(np.clip((q[:, 1] + 0.030) / 0.115, -1, 1) * np.pi / 2)
 
 
 def lip_f(P):
-    """The broad tan edge of the pocket; its near end hangs over the corner."""
-    k = np.array([1, 1, 1.7])                                                                     # flat, not round
-    return 0.75 * tube((((P - POCKET_C) @ POCKET_R) * k).astype(F32), [((p - POCKET_C) @ POCKET_R) * k for p in LIP], [0.0092, 0.0128, 0.0130, 0.0122, 0.0114, 0.0085], 0.008)
+    """The leather of the pocket folded over at the top: a broad tan edge that goes round its near side and ends in a flat tab on the far side."""
+    q, e = pocket_q(P), env(P)
+    far = step(PW - 0.022, PW + 0.012, q[:, 0])
+    body = smax(smax(e - lerp(pocket_full(q), 0.0250, far), 0.012 - e, 0.010), np.abs(q[:, 0] - 0.0150) - PW - 0.0150, 0.022)
+    y = q[:, 1] - (PH - 0.0165) - 0.0030 * np.sin(q[:, 0] * 38)
+    return smax(body - 0.0065, np.abs(y) - lerp(0.0185, 0.0125, far), 0.009)
+
+
+PEGS = [(-0.0580, 0.0230, 4), (-0.0330, 0.0320, -3), (-0.0060, 0.0260, 5), (0.0210, 0.0350, -4), (0.0480, 0.0270, 3)]      # place along the pocket, how far they look out, tilt
+
+
+def pegs_f(P):
+    """Wooden pegs that stand in the pocket, behind its folded edge."""
+    q, d = pocket_q(P), None
+    for x, h, t in PEGS:
+        z = np.linspace(-0.02, 0.09, 441)
+        ln = POCKET_C + np.stack([np.full(441, x), np.full(441, PH - 0.0165), z], 1) @ POCKET_R.T
+        z = z[np.flatnonzero(lip_f(ln.astype(F32)) < 0)[-1]] - 0.0185                               # the leather is 5 mm thick there
+        up = np.array([np.sin(np.radians(t)), np.cos(np.radians(t)), 0])
+        e = cyl(q, np.array([x, PH - 0.040, z]), np.array([x, PH, z]) + up * h, 0.0100, 0.0035)
+        d = e if d is None else np.minimum(d, e)
+    return d
+
+
+def pegs_paint(P, N):
+    q = pocket_q(P)
+    c = col(P, hexc('94602e')) * (1 + 0.08 * noise(q * np.array([160, 30, 160], F32), 1.0, 69)[:, None])
+    return mix(c, hexc('5a3218'), 0.60 * step(PH + 0.010, PH - 0.002, q[:, 1]))
 
 
 def pocket_f(P):
     q, e = pocket_q(P), env(P)
     r = rounded(q[:, 0], q[:, 1], PW, PH, 0.036)
-    full = 0.0480 + 0.0130 * np.cos(np.clip((q[:, 1] + 0.030) / 0.115, -1, 1) * np.pi / 2)
-    d = smax(smax(e - full, 0.010 - e, 0.010), r, 0.026)
-    return d
+    return smax(smax(e - pocket_full(q), 0.010 - e, 0.010), r, 0.026)
 
 
 def pocket_paint(P, N):
@@ -589,20 +679,18 @@ def pocket_paint(P, N):
 
 
 def lip_paint(P, N):
-    c = col(P, hexc('8a5430')) * (1 + 0.06 * fbm(P, 24, 3, 63)[:, None])
+    c = col(P, hexc('8f5c38')) * (1 + 0.06 * fbm(P, 24, 3, 63)[:, None])
     return c
 
 
-STUDS = [POCKET_C + POCKET_R @ np.array([(x - PX) / 0.94, y - PY, 0.040]) for x, y in ((-0.136, 0.7500), (-0.0753, 0.7510))]
-
-
 def studs_f(P):
+    """Two rivets that hold the folded edge."""
     d = None
-    for a in STUDS:
-        z = np.linspace(-0.09, 0.05, 561)
-        ln = a + z[:, None] * (POCKET_R @ np.array([0, 0, 1.0]))
-        k = ln[np.flatnonzero(pocket_f(ln.astype(F32)) < 0.001)[-1]]
-        e = ellipsoid(P, k, (0.0100, 0.0115, 0.0050), POCKET_R) if a is STUDS[1] else smax(ring(P, k, POCKET_R[:, 2], 0.0195, 0.0062, 1.0), -box(P, k + POCKET_R @ np.array([-0.021, 0.004, 0]), (0.018, 0.018, 0.02), 0.002, POCKET_R), 0.003)      # an open leather loop and a button
+    for x in (-0.0640, 0.0640):
+        z = np.linspace(-0.02, 0.09, 441)
+        ln = POCKET_C + np.stack([np.full(441, x), np.full(441, PH - 0.0165), z], 1) @ POCKET_R.T
+        k = ln[np.flatnonzero(lip_f(ln.astype(F32)) < 0.0005)[-1]]
+        e = ellipsoid(P, k, (0.0082, 0.0082, 0.0050), POCKET_R)
         d = e if d is None else np.minimum(d, e)
     return d
 
@@ -616,34 +704,91 @@ def _pts(C, lift):
     return [on_apron(x, y, l) for (x, y), l in zip(C, lift)]
 
 
-TONG = smooth_line(_pts([(-0.1100, 0.8014), (-0.1035, 0.8907), (-0.0830, 0.9700), (-0.0725, 1.0105), (-0.0540, 1.0265), (-0.0370, 1.0040), (-0.0315, 0.9530), (-0.0450, 0.8808), (-0.0500, 0.8035)], [0.033, 0.036, 0.040, 0.043, 0.044, 0.043, 0.040, 0.036, 0.033]), 33)
-HOOK = smooth_line(_pts([(0.036, 0.790), (0.046, 0.852), (0.060, 0.903), (0.083, 0.930), (0.110, 0.936), (0.128, 0.918), (0.134, 0.890)], [0.033, 0.036, 0.040, 0.043, 0.045, 0.045, 0.045]), 21)
-ROD = smooth_line(_pts([(-0.0157, 0.8206), (-0.0079, 0.8834), (0.0092, 0.9120), (0.0273, 0.9168), (0.0399, 0.9006), (0.0358, 0.8717)], [0.034, 0.036, 0.039, 0.040, 0.039, 0.034]), 15)
+SPAN_C = on_apron(-0.0600, 0.9880, 0.0400)                                                       # middle of the round head of the spanner
+SPAN_R = rot(-6, -14, 0)
+GRIP = _pts([(-0.1020, 0.9150), (-0.1100, 0.8650), (-0.1165, 0.8000)], [0.0380, 0.0360, 0.0330])
+SHANK = _pts([(-0.0920, 0.9560), (-0.1000, 0.9220), (-0.1045, 0.8980)], [0.0400, 0.0380, 0.0370])
+CHISEL = _pts([(-0.0150, 0.8000), (0.0060, 0.9120)], [0.0350, 0.0390])
+MALLET = on_apron(0.1010, 0.9300, 0.0480)                                                        # middle of the head of the small hammer
+MALLET_R = rot(-6, 20, 0) @ rot(0, 0, -14)
+HAFT = _pts([(0.0900, 0.9280), (0.0845, 0.8850), (0.0810, 0.8450), (0.0790, 0.8050)], [0.0480, 0.0460, 0.0520, 0.0560])
 PIV = on_apron(0.1309, 0.6322, 0.046)
+ARMS = (([(0.0725, 0.7800), (0.0775, 0.7450), (0.0889, 0.6858), (0.1041, 0.6365)], [(0.1099, 0.6097), (0.1124, 0.5654)]),
+        ([(0.1694, 0.8218), (0.1654, 0.7863), (0.1608, 0.7289), (0.1591, 0.6776), (0.1583, 0.6302)], [(0.1594, 0.6037), (0.1637, 0.5590)]))
 
 
-def tools_f(P):
-    d = chain(P, TONG, 0.0135)
-    d = np.minimum(d, chain(P, HOOK, np.interp(np.linspace(0, 1, 21), [0, 0.8, 1], [0.0140, 0.0150, 0.0105])))
-    d = np.minimum(d, chain(P, ROD, np.full(15, 0.0088)))
-    # long pliers that hang in front of the skirt: the arms run almost side by side to a flat joint, two short jaws below it
-    for C, tip in (([(0.0610, 0.8444), (0.0645, 0.8212), (0.0763, 0.7507), (0.0889, 0.6858), (0.1041, 0.6365)], [(0.1099, 0.6097), (0.1124, 0.5654)]), ([(0.1694, 0.8218), (0.1654, 0.7863), (0.1608, 0.7289), (0.1591, 0.6776), (0.1583, 0.6302)], [(0.1594, 0.6037), (0.1637, 0.5590)])):
-        g = chain(P, smooth_line(_pts(C, (0.050, 0.051, 0.051, 0.051, 0.052)), 17), np.interp(np.linspace(0, 1, 17), [0, 0.5, 1], [0.0135, 0.0142, 0.0150]))
+def spanner_f(P):
+    """A broad flat head whose mouth opens down and to the far side, on a short steel shank."""
+    q = local(P, SPAN_C, SPAN_R)
+    a, b = q[:, 0] * 0.970 + q[:, 1] * 0.243, -q[:, 0] * -0.243 - q[:, 1] * 0.970                    # across the mouth, out of the mouth
+    head = rounded(q[:, 0], q[:, 1], 0.0480, 0.0470, 0.0330)
+    gap = smax(np.abs(a - 0.0010) - 0.0165, -b - 0.0170, 0.012)
+    head = smax(head, -gap, 0.004)
+    d = smax(head, np.abs(q[:, 2]) - 0.0095, 0.006)
+    return smin(d, chain(P, SHANK, [0.0145, 0.0125, 0.0120]), 0.006)
+
+
+def chisel_f(P):
+    a, b = (np.asarray(p) for p in CHISEL)
+    u = unit(b - a)
+    q = P - b
+    al = q @ u
+    x = q @ unit(np.cross(u, [0, 0, 1.0]))
+    z = q @ unit(np.cross(unit(np.cross(u, [0, 0, 1.0])), u))
+    return smax(smax(np.abs(x) - 0.0125, np.abs(z) - 0.0060, 0.004), smax(al - 0.55 * x, -al - 0.13, 0.003), 0.003)
+
+
+def mallet_f(P):
+    """The steel head of the small hammer with bevelled ends."""
+    q = local(P, MALLET, MALLET_R)
+    d = box(q, (0, 0, 0), (0.0390, 0.0210, 0.0170), 0.0060)
+    return smin(d, box(q, (0.0400, 0, 0), (0.0080, 0.0245, 0.0195), 0.0060), 0.004)
+
+
+def pliers_f(P):
+    """Long pliers in front of the skirt: the arms run almost side by side to a flat joint, two short jaws below it."""
+    d = None
+    for C, tip in ARMS:
+        n = len(C)
+        g = chain(P, smooth_line(_pts(C, [0.050] + [0.051] * (n - 2) + [0.052]), 17), np.interp(np.linspace(0, 1, 17), [0, 0.5, 1], [0.0135, 0.0142, 0.0150]))
         jaw = chain(P, [on_apron(*C[-1], 0.052)] + [on_apron(x, y, 0.051) for x, y in tip], [0.0160, 0.0170, 0.0125])
-        d = np.minimum(d, smin(g, jaw, 0.006))
+        d = smin(g, jaw, 0.006) if d is None else np.minimum(d, smin(g, jaw, 0.006))
     a, b = on_apron(0.1041, 0.6440, 0.048), on_apron(0.1583, 0.6400, 0.048)
     return smin(d, np.minimum(cone(P, a, b, 0.0165, 0.0165), cone(P, a - [0, 0.028, 0], b - [0, 0.028, 0], 0.0150, 0.0150)), 0.010)
 
 
+def tools_f(P):
+    return np.minimum(np.minimum(spanner_f(P), chisel_f(P)), np.minimum(mallet_f(P), pliers_f(P)))
+
+
 def steel_paint(P, N):
     c = col(P, STEEL) * (1 + 0.06 * fbm(P, 40, 2, 71)[:, None])
-    c = mix(c, hexc('8b8478'), 0.45 * step(1.000, 1.045, P[:, 1]))                                    # polished by use at the top
-    c = mix(c, hexc('2c190f'), 0.45 * step(0.925, 0.860, P[:, 1]) * step(0.0595, 0.0560, P[:, 0]))      # where they go down behind the leather
-    left = step(0.0560, 0.0590, P[:, 0]) * step(0.128, 0.118, P[:, 0]) * step(0.862, 0.856, P[:, 1])
-    c = mix(c, hexc('5a4030'), 0.55 * left * step(0.625, 0.660, P[:, 1]))                             # the near arm of the pliers is brown, its end orange
-    c = mix(c, hexc('b05a26'), 0.90 * left * step(0.816, 0.824, P[:, 1]))
-    c = mix(c, hexc('a39c8c'), 0.40 * step(0.05, 0.06, P[:, 0]) * step(0.622, 0.604, P[:, 1]))          # light tips
+    q = local(P, SPAN_C, SPAN_R)
+    c = mix(c, hexc('77716a'), 0.50 * step(0.0060, 0.0085, np.abs(q[:, 2])) * step(0.068, 0.058, np.hypot(q[:, 0], q[:, 1])))      # faces of the spanner, polished by use
+    h = local(P, MALLET, MALLET_R)
+    c = mix(c, hexc('6c757e'), 0.35 * step(0.070, 0.055, np.abs(h[:, 0])) * step(0.045, 0.030, np.abs(h[:, 1])) * step(0.05, 0.03, np.abs(h[:, 2])))
+    b = np.asarray(CHISEL[1])
+    c = mix(c, hexc('8d8577'), 0.50 * step(-0.060, -0.030, (P - b) @ unit(b - np.asarray(CHISEL[0]))) * step(0.040, 0.025, np.abs(P[:, 0] - b[0])) * step(0.86, 0.88, P[:, 1]))
+    c = mix(c, hexc('857d70'), 0.35 * step(0.05, 0.06, P[:, 0]) * step(0.622, 0.604, P[:, 1]))          # light tips of the pliers
     return mix(c, hexc('241510'), 0.70 * gauss(P * [1, 1, 0], (0.1320, 0.6280, 0), (0.017, 0.034, 1)))    # dark joint
+
+
+def hafts_f(P):
+    """The wooden handles of the spanner and of the small hammer."""
+    return np.minimum(chain(P, smooth_line(GRIP, 9), np.interp(np.linspace(0, 1, 9), [0, 0.5, 1], [0.0120, 0.0140, 0.0130])),
+                      chain(P, smooth_line(HAFT, 13), np.interp(np.linspace(0, 1, 13), [0, 0.6, 1], [0.0095, 0.0125, 0.0135])))
+
+
+def hafts_paint(P, N):
+    c = col(P, hexc('7a4a2a')) * (1 + 0.09 * noise(P * np.array([170, 26, 170], F32), 1.0, 73)[:, None])
+    return mix(c, hexc('5a3218'), 0.45 * step(0.0, 0.03, P[:, 0]) * step(0.860, 0.890, P[:, 1]))
+
+
+def loop_f(P):
+    """The leather loop that holds the pliers: a flat strap that runs over the apron and over both arms."""
+    w = smin(env(P) - 0.0230, pliers_f(P) - 0.0050, 0.016)
+    y = P[:, 1] - 0.7480 - 0.12 * (P[:, 0] - 0.12)
+    return smax(np.abs(w) - 0.0044, smax(np.abs(y) - 0.0140, np.abs(P[:, 0] - 0.1200) - 0.0790, 0.004), 0.003)
 
 
 LEAF_N = unit([-0.62, 0.10, 0.78])                                                                # the leaf shows its face to the front
@@ -803,9 +948,13 @@ def hammer_head_paint(P, N):
     return mix(c, hexc('8b8680'), 0.18 * scr)
 
 
+HEND = np.array([0.2150, 0.6880, 0.2190])      # lower end of the handle, in front of the apron and beside the pliers
+
+
 def handle_f(P):
-    d = smin(cone(P, SOCK, SOCK + HD * 0.300, HRAD, HRAD * 1.06), cone(P, SOCK - HLOW * 0.215, SOCK, HRAD * 1.00, HRAD), 0.02)
-    d = smin(d, sphere(P, SOCK - HLOW * 0.215, HRAD * 1.04), 0.012)
+    t = np.linspace(0, 1, 9)[:, None]
+    low = (1 - t) ** 2 * SOCK + 2 * t * (1 - t) * (SOCK - HLOW * 0.075) + t * t * HEND
+    d = smin(cone(P, SOCK, SOCK + HD * 0.300, HRAD, HRAD * 1.06), tube(P, low, [HRAD] * 8 + [HRAD * 1.02], 0.01), 0.02)
     d = smin(d, cone(P, SOCK + HD * 0.28, SOCK + HD * 0.420, HRAD * 1.04, HRAD * 0.98), 0.01)
     return d + 0.0020 * noise(P * np.array([10, 40, 10], F32), 1.0, 115)
 
@@ -833,8 +982,8 @@ def snap(p):
 
 
 BROWS = [smooth_line([snap([q]) for q in line], 11) for line in (
-    [(-0.0400, 1.6375, 0.1440), (-0.0550, 1.6375, 0.1393), (-0.0710, 1.6330, 0.1331), (-0.0855, 1.6240, 0.1269), (-0.0965, 1.6120, 0.1160)],
-    [(0.0420, 1.6375, 0.1490), (0.0570, 1.6375, 0.1435), (0.0730, 1.6330, 0.1391), (0.0875, 1.6240, 0.1319), (0.0985, 1.6120, 0.1230)])]                       # near and far, as in the painting, a little higher at the inner ends
+    [(-0.0400, 1.6365, 0.1440), (-0.0550, 1.6420, 0.1393), (-0.0710, 1.6405, 0.1331), (-0.0855, 1.6300, 0.1269), (-0.0970, 1.6130, 0.1160)],
+    [(0.0420, 1.6365, 0.1490), (0.0570, 1.6420, 0.1435), (0.0730, 1.6405, 0.1391), (0.0875, 1.6300, 0.1319), (0.0990, 1.6130, 0.1230)])]                       # near and far, as in the painting, a little higher at the inner ends
 
 
 def brow_line(P):
@@ -847,7 +996,7 @@ def brow_f(P):
     r, t = brow_line(P)
     s = head_f(P)
     side = np.sqrt(np.maximum(r ** 2 - s ** 2, 0))
-    return (np.hypot(side, s * 1.75) - np.interp(t, [0, 0.15, 0.40, 0.75, 1], [0.0112, 0.0128, 0.0124, 0.0092, 0.0045])) * 0.75
+    return (np.hypot(side, s * 2.5) - np.interp(t, [0, 0.15, 0.40, 0.75, 1], [0.0110, 0.0124, 0.0116, 0.0090, 0.0050])) * 0.60
 
 
 def brow_paint(P, N):
@@ -877,20 +1026,24 @@ def flat(h):
 A = 0.47
 parts = [
     Part('head', lambda P: smin(big(head_f)(P), throat_f(P), 0.030), (-0.255, 1.18, -0.225), (0.255, 1.84, 0.260), 0.0036 * Q, 12400, bigp(head_paint), texel=2.0, group=head_regions, care=lambda p: lips(hs(p))),
-    Part('brows', big(brow_f), (-0.150, 1.58, 0.03), (0.150, 1.70, 0.200), 0.0028 * Q, 1300, bigp(brow_paint), texel=1.4),
+    Part('brows', big(brow_f), (-0.150, 1.58, 0.03), (0.150, 1.70, 0.200), 0.0022 * Q, 1800, bigp(brow_paint), texel=1.4),
     Part('shirt', shirt_f, (-A, 0.78, -0.24), (A, 1.44, 0.25), 0.0070 * Q, 6800, shirt_paint),
     Part('arm_r', hand_r, (0.17, 0.64, -0.15), (0.46, 1.16, 0.18), 0.0046 * Q, 5000, arm_paint, texel=1.15, loose=True),
     Part('arm_l', hand_l, (-0.46, 0.53, -0.13), (-0.17, 1.16, 0.17), 0.0046 * Q, 5000, arm_paint, texel=1.15, loose=True),
     Part('trousers', hips_f, (-0.29, 0.185, -0.22), (0.29, 0.92, 0.22), 0.0070 * Q, 3300, hips_paint, texel=0.85),
     Part('boots', boot_f, (-0.34, 0.00, -0.16), (0.34, 0.30, 0.28), 0.0055 * Q, 3600, boot_paint),
-    Part('soles', sole_f, (-0.34, -0.01, -0.16), (0.34, 0.04, 0.28), 0.0045 * Q, 900, flat('1d0f08'), texel=0.6),
+    Part('soles', sole_f, (-0.34, -0.01, -0.18), (0.34, 0.05, 0.30), 0.0045 * Q, 1500, sole_paint, texel=0.8),
+    Part('laces', laces_f, (-0.30, 0.10, 0.00), (0.30, 0.24, 0.26), 0.0026 * Q, 900, flat('6c4520'), texel=0.8),
     Part('apron', leather_f, (-0.38, 0.37, -0.26), (0.38, 1.24, 0.33), 0.0056 * Q, 6900, leather_paint, texel=1.25),
     Part('straps', straps_f, (-0.23, 0.80, -0.27), (0.23, 1.42, 0.27), 0.0052 * Q, 1700, straps_paint),
     Part('buckles', buckles_f, (-0.20, 1.12, 0.10), (0.20, 1.20, 0.28), 0.0028 * Q, 560, buckles_paint, mat='steel'),
     Part('pocket', pocket_f, (-0.31, 0.50, 0.04), (0.05, 0.86, 0.34), 0.0046 * Q, 1900, pocket_paint, texel=1.3),
-    Part('lip', lip_f, (-0.26, 0.70, 0.08), (0.08, 0.86, 0.34), 0.0034 * Q, 700, lip_paint, texel=1.2),
-    Part('studs', studs_f, (-0.27, 0.68, 0.08), (-0.03, 0.82, 0.34), 0.0030 * Q, 240, flat('74452a'), texel=0.6),
-    Part('tools', tools_f, (-0.21, 0.52, 0.08), (0.24, 1.08, 0.36), 0.0036 * Q, 3200, steel_paint, mat='steel'),
+    Part('lip', lip_f, (-0.31, 0.72, 0.02), (0.10, 0.84, 0.36), 0.0036 * Q, 1000, lip_paint, texel=1.2),
+    Part('pegs', pegs_f, (-0.26, 0.74, 0.08), (0.04, 0.88, 0.34), 0.0032 * Q, 500, pegs_paint, texel=0.9),
+    Part('studs', studs_f, (-0.27, 0.74, 0.08), (0.02, 0.82, 0.36), 0.0026 * Q, 160, flat('6e5236'), texel=0.6),
+    Part('tools', tools_f, (-0.21, 0.52, 0.08), (0.24, 1.08, 0.36), 0.0034 * Q, 3600, steel_paint, mat='steel'),
+    Part('hafts', hafts_f, (-0.18, 0.76, 0.08), (0.14, 0.97, 0.36), 0.0034 * Q, 700, hafts_paint, texel=0.9),
+    Part('loop', loop_f, (0.02, 0.71, 0.08), (0.22, 0.79, 0.36), 0.0030 * Q, 500, flat('3a1a0a'), texel=0.7, loose=True),
     Part('leaf', leaf_f, (-0.42, 0.52, 0.00), (-0.18, 0.83, 0.28), 0.0040 * Q, 420, leaf_paint),
     Part('hammer_head', hammer_head_f, (0.20, 0.45, -0.66), (0.90, 1.16, 0.06), 0.0100 * Q, 900, hammer_head_paint, loose=True, group=six_sides),
     Part('hammer_handle', handle_f, (0.10, 0.66, -0.46), (0.68, 0.92, 0.26), 0.0064 * Q, 900, handle_paint, loose=True),
@@ -910,7 +1063,7 @@ shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.0
 for p in parts:
     if p.name == 'head':
         p.ao = p.ao * (1 - inside(hs(p.fine.V)))                                                # the paint of the mouth already says how deep it is
-    p.strength = 0.55 if p.name in ('head', 'brows') else 1.0      # cloth and leather take the deep warm shade of the painting, skin a light one
+    p.strength = 0.55 if p.name in ('head', 'brows', 'arm_l', 'arm_r') else 1.0      # cloth and leather take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion')
 
 
@@ -1016,7 +1169,7 @@ def weights(p):
         for s, k in (('_r', r), ('_l', 1 - r)):
             out_ += [('thigh' + s, th * (1 - sh) * k), ('shin' + s, th * sh * k)]
         return blend(*out_)
-    if n in ('boots', 'soles'):
+    if n in ('boots', 'soles', 'laces'):
         ft = step(ANKLE + 0.030, ANKLE - 0.045, y)
         out_ = []
         for s, k in (('_r', x > 0), ('_l', x <= 0)):
@@ -1032,7 +1185,7 @@ if os.path.exists(TOUCH) and '--plain' not in sys.argv:
     for n, q in json.load(open(TOUCH)).items():
         for p in parts:
             if p.name == n:
-                p.light = touches(q['at'], q['r'], q.get('lines', ()))                      # a layer of its own: the texture of the model holds no light
+                p.light = touches(q['at'], q['r'], q.get('lines', ()), grain=0)                      # a layer of its own: the texture of the model holds no light
 if '--shape' in sys.argv:
     save_shape(out.replace('.glb', '_shape.npz'), parts + [Eyes], weights, [j['nodes'][k]['name'] for k in j['skins'][0]['joints']])
 size = 1024 if QUICK else 2048
