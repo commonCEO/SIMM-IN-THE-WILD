@@ -20,8 +20,8 @@ from clay import srgb_to_linear                                                 
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
 SKIP = ('eyes', 'lids')
-HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20)      # how far the hue may move; 0.26 for all others
-COOL = dict(bronkings=dict(head=0.05))                                            # how far blue may rise above the light of a spot: a cool rim on warm skin looks pink
+HUE = dict(head=0.20, hair=0.16, front_hair=0.16, ponytail=0.16, fringe=0.16, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20, shirt=0.10)      # how far the hue may move; 0.26 for all others
+PINK = dict(bronkings=dict(head=(0.01, 0.0)))                                    # skin: how far green may fall below and blue rise above the light of a spot
 ONE = ('brows', 'soles', 'buckles', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
 
@@ -42,7 +42,7 @@ def project(npz, bones, who):
             W += w[:, None] * (V @ M[:, :3].T + M[:, 3])
     q = W - C
     z = -(q @ Z)
-    return np.stack([1024 + f * (q @ X) / z, 635 - f * (q @ Y) / z], 1), z
+    return np.stack([1024 + f * (q @ X) / z, 635 - f * (q @ Y) / z], 1), z, W, C
 
 
 def raster(xy, z, T, w, h):
@@ -113,10 +113,14 @@ def main():
     w, h = im.width // zoom, im.height // zoom
     mine = np.asarray(im.filter(ImageFilter.GaussianBlur(1.5 * zoom)).resize((w, h), Image.BOX), float) / 255
     ref = np.asarray(Image.open(painting).convert('RGB').filter(ImageFilter.GaussianBlur(1.0)).crop((x0, y0, x0 + w, y0 + h)), float) / 255
-    xy, z = project(npz, bones, who)
+    xy, z, W, C = project(npz, bones, who)
     tid, bar = raster(xy - [x0, y0], z, T, w, h)
     pid = np.where(tid >= 0, owner[T[np.maximum(tid, 0), 0]], -1)
     P = (npz['V'][T[np.maximum(tid, 0)]] * bar[..., None]).sum(2)
+    fn = np.cross(W[T[:, 1]] - W[T[:, 0]], W[T[:, 2]] - W[T[:, 0]])
+    to = C - W[T].mean(1)
+    face = (fn * to).sum(1) / np.maximum(np.linalg.norm(fn, axis=1) * np.linalg.norm(to, axis=1), 1e-12)
+    face = np.where(tid >= 0, np.abs(face[np.maximum(tid, 0)]), 0)                      # 1: seen from the front, 0: from the side
     a, b = srgb_to_linear(ref), srgb_to_linear(mine)
     want = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.1, 1.1)
     edge = np.zeros(pid.shape, bool)
@@ -159,9 +163,14 @@ def main():
         new = np.stack([parts[0] + parts[1], parts[0] - parts[1] - parts[2], parts[0] + parts[2]], 1)
         amp = amp + new
         light = amp.mean(1, keepdims=True)                                       # broad light and shade may differ a lot, hue only a little
-        amp = np.clip(light, -0.95, 0.95) + np.clip(amp - light, -HUE.get(n, 0.26), HUE.get(n, 0.26))
-        if n in COOL.get(who, {}):
-            amp[:, 2] = np.minimum(amp[:, 2], amp.mean(1) + COOL[who][n])
+        tint = np.clip(amp - light, -HUE.get(n, 0.26), HUE.get(n, 0.26))
+        if n in PINK.get(who, {}):
+            tint[:, 1] = np.maximum(tint[:, 1], -PINK[who][n][0])
+            tint[:, 2] = np.minimum(tint[:, 2], PINK[who][n][1])
+        seen = (G * face[m][:, None]).sum(0) / np.maximum(G.sum(0), 1e-6)         # what the painting hardly shows keeps the plain colour of the part
+        seen = np.clip((seen - 0.30) / 0.30, 0, 1)[:, None]
+        seen = seen * seen * (3 - 2 * seen) if len(c) > 1 else np.ones_like(seen)
+        amp = np.clip(light, -0.95, 0.95) * (0.4 + 0.6 * seen) + tint * seen
         table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
         d = np.abs(ref[m] - mine[m]).mean() * 255
         print(f'{n:14s} {int(m.sum()):5d} px, {len(c):2d} spots, mean difference now {d:5.1f} of 255, colour painted {(ref[m].mean(0) * 255).astype(int).tolist()} mine {(mine[m].mean(0) * 255).astype(int).tolist()}')

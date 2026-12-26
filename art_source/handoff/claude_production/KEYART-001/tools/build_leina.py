@@ -1381,7 +1381,7 @@ def weights(p):
         neck = step(1.040, 1.092, y + 0.9 * np.maximum(z - 0.045, 0) * step(1.045, 1.080, y))
         ym = smile(x)[0]
         jw = step(1.139, 1.104, y) * step(0.020, 0.090, z) * step(0.105, 0.060, np.abs(x)) * step(1.065, 1.090, y)
-        low = step(0.001, -0.004, y - ym) * step(0.08, 0.10, z)
+        low = step(0.004, -0.013, y - ym) * step(0.08, 0.10, z)                      # wider than the mesh is fine, so that the lips stretch evenly
         jw = np.maximum(jw, low * step(1.065, 1.090, y) * step(0.073, 0.048, np.abs(x)))
         return blend(('chest', 1 - neck), ('head', neck * (1 - jw)), ('jaw', neck * jw))
     if n in ('eyes', 'brows', 'hair', 'front_hair', 'fringe'):

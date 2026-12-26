@@ -165,7 +165,7 @@ def head_f(P):
 def head_paint(P, N):
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.016 * fbm(P, 22, 2, 3)[:, None])
-    c = shaded(c, N, 0.95, lerp(np.array([0.88, 0.70, 0.92], F32), np.array([0.98, 0.92, 1.40], F32), step(1.590, 1.690, P[:, 1])[:, None]))      # the crown stays light and pink
+    c = shaded(c, N, 0.95, lerp(np.array([0.90, 0.78, 0.86], F32), np.array([1.00, 0.94, 1.02], F32), step(1.590, 1.690, P[:, 1])[:, None]))      # the crown stays light
     c = mix(c, hexc('dc9468'), 0.55 * step(0.0, -0.7, N[:, 2]))                                        # the back of the head, which the painting does not show, keeps the plain skin
     c = mix(c, hexc('fbcf9c'), 0.62 * step(0.15, 0.90, N @ SUN) * step(1.46, 1.58, P[:, 1]))              # pale forehead and temple in the light
     c = mix(c, hexc('e08a4e'), 0.40 * step(1.50, 1.41, P[:, 1]))                                    # warmer towards the jaw
@@ -179,7 +179,7 @@ def head_paint(P, N):
     inner = step(0.029, 0.015, np.linalg.norm(local(M, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
     c = mix(c, hexc('e58a55'), 0.60 * step(0.008, -0.002, e) * step(0.140, 0.156, M[:, 0]))
     c = mix(c, hexc('ba3a1c'), 0.90 * inner * step(0.138, 0.150, M[:, 0]))
-    c = mix(c, hexc('c04a28'), 0.72 * step(0.010, 0.000, e) * step(0.146, 0.160, P[:, 0]))              # the far ear is red all over
+    c = mix(c, hexc('a83c22'), 0.88 * step(0.010, 0.000, e) * step(0.146, 0.160, P[:, 0]))              # the far ear is red all over
     under = step(0.0015, 0.0110, skull(P)) * step(1.440, 1.400, P[:, 1])                             # everything the jaw overhangs: the neck lies in its shade
     c = mix(c, hexc('8a3614'), under * (0.55 + 0.35 * step(-0.10, 0.03, P[:, 0])) * (0.35 + 0.65 * step(1.285, 1.365, P[:, 1])))
     c = mix(c, hexc('b4602c'), 0.30 * step(1.390, 1.320, P[:, 1]))                                  # neck
@@ -914,7 +914,7 @@ def weights(p):
         x, y, z = hs(V).T
         ym = smile(x)[0]
         jw = step(1.500, 1.435, y) * step(0.015, 0.085, z) * step(0.130, 0.080, np.abs(x)) * step(1.33, 1.372, y)
-        low = step(0.001, -0.004, y - ym) * step(0.08, 0.10, z)
+        low = step(0.004, -0.014, y - ym) * step(0.08, 0.10, z)                      # wider than the mesh is fine, so that the lips stretch evenly
         jw = np.maximum(jw * step(1.480, 1.450, y), low * step(1.33, 1.372, y) * step(0.090, 0.060, np.abs(x)))
         return blend(('chest', 1 - neck), ('head', neck * (1 - jw)), ('jaw', neck * jw))
     if n in ('eyes', 'brows'):
