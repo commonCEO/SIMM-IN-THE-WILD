@@ -351,8 +351,8 @@ def turned(p):
     return used[(n[used] * p.N[used]).sum(1) < 0.10 * np.linalg.norm(n[used], axis=1)]
 
 
-def relax(p, V, N, moved=0.0002):
-    """Takes over the shape V with the normals N; where the shape moved, the normals come from the triangles themselves."""
+def relax(p, V, N, moved=0.0002, own=None):
+    """Takes over the shape V with the normals N. Where the shape moved, the normals come from the triangles themselves, or from own = (normals, where else they hold)."""
     A = V[p.T].astype(float)
     f = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0])
     n = np.zeros((len(V), 3))
@@ -360,6 +360,8 @@ def relax(p, V, N, moved=0.0002):
         np.add.at(n, p.T[:, k], f)
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
     w = step(moved, moved * 5, np.linalg.norm(V - p.V, axis=1))[:, None]
+    if own is not None:
+        n, w = own[0], np.maximum(w, np.asarray(own[1])[:, None])
     n = N * (1 - w) + n * w
     p.V, p.N = V, (n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)).astype(F32)
 
@@ -431,10 +433,11 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         d['texel'] = np.array([p.texel for p in parts], float)
         d['opt'] = np.array([1 if uv else 0, margin, max_angle])
         np.savez(os.path.join(tmp, 'in.npz'), **d)
-        r = subprocess.run([BLENDER, '-b', '--factory-startup', '-noaudio', '-P', os.path.join(HERE, 'clay_blender.py'), '--', tmp],
-                           capture_output=True, text=True)
-        if not os.path.exists(os.path.join(tmp, 'out.npz')):
-            raise RuntimeError(r.stdout[-3000:] + r.stderr[-3000:])
+        for job, made, threads in (('thin', 'thin.npz', ['-t', '1']), ('unwrap', 'out.npz', [])):
+            r = subprocess.run([BLENDER, '-b', '--factory-startup', '-noaudio', *threads, '-P', os.path.join(HERE, 'clay_blender.py'), '--', tmp, job],
+                               capture_output=True, text=True)
+            if not os.path.exists(os.path.join(tmp, made)):
+                raise RuntimeError(r.stdout[-3000:] + r.stderr[-3000:])
         o = np.load(os.path.join(tmp, 'out.npz'))
         for i, p in enumerate(parts):
             p.V, p.T = o[f'V{i}'].astype(F32), o[f'T{i}'].astype(np.int64)

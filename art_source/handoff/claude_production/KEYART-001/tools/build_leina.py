@@ -212,6 +212,12 @@ def mouth(P):
     return ((np.abs(P[:, 0]) < MW + 0.01) & (np.abs(P[:, 1] - MOUTH_Y) < 0.040) & (P[:, 2] > 0.05) & (-face_f(P, True) > 0.0046)).astype(int)
 
 
+def inside(P):
+    """1 inside the open mouth, 0 on the skin."""
+    box = (np.abs(P[:, 0]) < MW + 0.012) & (np.abs(P[:, 1] - MOUTH_Y) < 0.045) & (P[:, 2] > 0.05)
+    return step(0.0004, 0.0020, -face_f(P, True)) * box
+
+
 def skull(P):
     M = mirror(P)
     d = ellipsoid(M, (0, 1.2860, -0.0120), (0.1480, 0.1450, 0.1540))
@@ -1334,6 +1340,8 @@ for p in parts:
 F = union(parts)
 shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.022 if QUICK else 0.010)
 for p in parts:
+    if p.name == 'head':
+        p.ao = p.ao * (1 - inside(p.fine.V))                                                    # the paint of the mouth already says how deep it is
     p.strength = 0.55 if p.name in ('head', 'brows', 'hair', 'front_hair', 'fringe') else 0.70 if p.name == 'ponytail' else 1.0                                  # cloth and hair take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion', {p.name: int((~np.isfinite(p.ao)).sum()) for p in parts if not np.isfinite(p.ao).all()})
 
@@ -1387,6 +1395,11 @@ def settled(V, N):
     grow = (go(V + [0, e, 0]) - go(V - [0, e, 0]))[:, 1] / (2 * e)
     M = np.asarray(N, float) / np.stack([np.ones(len(V)), np.clip(grow, 0.15, 5), np.ones(len(V))], 1)
     return go(V).astype(F32), (M / np.linalg.norm(M, axis=1, keepdims=True)).astype(F32)
+
+
+def skin_light(V):
+    """Normals of the face as if it had no mouth, and where they hold: lips and mouth take the light of the skin around them."""
+    return normals(lambda P: face_f(P, True), V, 0.0020), inside(V)
 
 
 def spinal(y):
@@ -1497,7 +1510,7 @@ prims, counts = [], {}
 WEIGHTS = {p.name: weights(p) for p in parts}
 for p in parts:
     if p.name == 'head':
-        relax(p, *settled(p.V, p.N))
+        relax(p, *settled(p.V, p.N), own=skin_light(p.V))
 for m in ('main', 'metal'):
     group = [p for p in parts if p.mat == m]
     if not group:
@@ -1515,7 +1528,8 @@ mesh_node = next(i for i, n in enumerate(g.j['nodes']) if 'mesh' in n)
 g.j['nodes'][mesh_node]['mesh'] = g.mesh('Leina_body', prims)
 par = next(i for i, n in enumerate(g.j['nodes']) if mesh_node in n.get('children', []))
 lm = g.material('Leina_lids', tex=ti, rough=0.86, two_sided=True)
-counts['eyes'], counts['lids'] = eyes.put(g, Eyes.specs, J['head'], 0, par, 'leina', Eyes.picture, lids=(lm, beside_eye, spot('brows', BROWS[1][5])))
+counts['eyes'], counts['lids'] = eyes.put(g, Eyes.specs, J['head'], 0, par, 'leina', Eyes.picture, lids=(lm, beside_eye, spot('brows', BROWS[1][5])),
+                                          around=lambda V: normals(face_only, V, 0.004))
 g.save(out)
 json.dump(dict(parts=counts, triangles=sum(counts.values()), texture=size), open(out.replace('.glb', '_parts.json'), 'w'), indent=1)
 print(f'{time.time() - t0:5.1f}s', sum(counts.values()), 'triangles', counts)

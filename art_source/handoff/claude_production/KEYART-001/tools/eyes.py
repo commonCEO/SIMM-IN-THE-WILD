@@ -106,7 +106,7 @@ def dome(c, n, a, b, h, sink, na=18, nr=6):
     return V.astype(F32), N.astype(F32), T, np.array(UV, F32)
 
 
-def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, low=None, steps=(0, 0.2, 0.4, 0.6, 0.76, 0.86, 0.915, 1.0)):
+def lid(c, n, a, b, h, sink, open_at=52.0, shut_at=-60.0, fat=1.07, rest=None, na=12, low=None, steps=(0, 0.2, 0.4, 0.6, 0.74, 0.825, 0.910, 1.0)):
     """Upper lid as a shell round the dome; rest: size of the open lid, below 1 it hides inside the eye. Returns open V, shut V, open N, shut N, T, UV (right half of the picture)."""
     n = unit(n)
     u = unit(np.array([0, 1.0, 0]) - n * n[1])
@@ -161,10 +161,11 @@ def domes(specs):
     return join([shell(s) for s in specs])
 
 
-def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None):
+def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None, around=None):
     """Adds <name>_eyes and <name>_lids to the open file g, both bound to one joint of its skin (or to a list of (joint, weight)).
     lids: None paints the lids in the skin colour of the picture; (material, place, lash) takes them from the figure's own picture:
-    place(eye, direction) is the texel of the skin beside that eye (0 is up, positive to the viewer's right), lash the texel of the lash line."""
+    place(eye, direction) is the texel of the skin beside that eye (0 is up, positive to the viewer's right), lash the texel of the lash line.
+    around(points): the normals of the skin next to these points. A shut lid takes most of its light from them, so that it reads as skin and not as a disc."""
     from clay import png_bytes
     L = [shell(s) for s in specs]
     for s, d in zip(specs, L):
@@ -177,6 +178,10 @@ def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None):
         for i, q in enumerate(Q):
             own = np.array([lids[1](i, np.radians(-84 + 168 * (k + 0.5) / na)) for k in range(na)])[np.arange(len(q[4])) // 2 % na]
             q[5][:] = np.where(q[5][:, 1:] > 0.5, lids[2], np.repeat(own, 3, axis=0))
+    if around is not None:
+        for q in Q:
+            m = 0.22 * q[3] + 0.78 * np.asarray(around(q[1]), F32)
+            q[3][:] = m / np.linalg.norm(m, axis=1, keepdims=True)
     K = join(Q)
     ti = g.image(png_bytes(tex), name + '_eyes')
     me = g.material(name + '_eyes', tex=ti, rough=0.22)

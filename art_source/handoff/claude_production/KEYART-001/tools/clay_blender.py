@@ -1,4 +1,5 @@
-"""Helper for clay.py, run by Blender in the background: thins each part and unwraps all parts into one atlas."""
+"""Helper for clay.py, run by Blender in the background: `thin` thins each part, `unwrap` lays all parts out in one atlas.
+Blender's thinning gives another mesh in every run as soon as it may use several threads, so clay.py starts that step with -t 1."""
 import os
 import sys
 import bpy
@@ -6,8 +7,10 @@ import bmesh
 import numpy as np
 from mathutils.kdtree import KDTree
 
-tmp = sys.argv[sys.argv.index('--') + 1]
+tmp, job = sys.argv[sys.argv.index('--') + 1:]
 d = np.load(os.path.join(tmp, 'in.npz'))
+if job == 'unwrap':
+    d = {**d, **np.load(os.path.join(tmp, 'thin.npz'))}                      # the thinned V and T; G and K still belong to the full mesh in_V
 targets, texel, opt = d['target'], d['texel'], d['opt']
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
@@ -25,7 +28,7 @@ for i, target in enumerate(targets):
     me.update(calc_edges=True)
     ob = bpy.data.objects.new(me.name, me)
     bpy.context.scene.collection.objects.link(ob)
-    if target and len(T) > target:
+    if job == 'thin' and target and len(T) > target:
         m = ob.modifiers.new('d', 'DECIMATE')
         m.ratio = float(target) / len(T)
         m.use_collapse_triangulate = True
@@ -60,13 +63,23 @@ def split(ob, V, G):
 
 
 whole = {}
+if job == 'thin':
+    out = {}
+    for i, ob in enumerate(objs):
+        me = ob.data
+        v, t = np.empty(len(me.vertices) * 3, np.float32), np.empty(len(me.polygons) * 3, np.int32)
+        me.vertices.foreach_get('co', v)
+        me.loops.foreach_get('vertex_index', t)
+        out[f'V{i}'], out[f'T{i}'], out[f'W{i}'] = v.reshape(-1, 3), t.reshape(-1, 3), d[f'V{i}']
+    np.savez(os.path.join(tmp, 'thin.npz'), **out)
+    sys.exit()
 if opt[0]:
     for i, ob in enumerate(objs):
-        if f'G{i}' in d:
+        if f'G{i}' in d:                                          # full mesh W, regions G
             v = np.empty(len(ob.data.vertices) * 3, np.float32)
             ob.data.vertices.foreach_get('co', v)
             whole[i] = v.reshape(-1, 3)
-            split(ob, d[f'V{i}'], d[f'G{i}'])
+            split(ob, d[f'W{i}'], d[f'G{i}'])
     for ob in objs:
         ob.data.uv_layers.new(name='UVMap')
         ob.select_set(True)

@@ -91,10 +91,28 @@ out *= 1 + 1.6 * cap[..., None]
 pic = dilate(linear_to_srgb(np.clip(out, 0, 1)).astype(F32), on.copy(), 12)
 g.j['images'][tex]['bufferView'], g.j['images'][tex]['mimeType'] = g.view(png_bytes(pic, 94)), 'image/jpeg'
 
-LID = linear_to_srgb(srgb_to_linear(np.array((0.77, 0.585, 0.475))) * np.array(TONE['face'][1]) * 0.80)
 specs = [dict(c=(-0.0785, 1.0415, 0.1712), n=(-0.31, 0.05, 0.95), shift=0.004, a=0.0300, b=0.0385, h=0.0200, sink=0.0125, rest=0.965),
          dict(c=(0.0765, 1.0420, 0.1718), n=(0.28, 0.06, 0.95), shift=0.004, a=0.0300, b=0.0385, h=0.0200, sink=0.0125, rest=0.965)]
-n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=0.95, pupil=0.58, skin=tuple(LID)))
+
+
+def ring(Q, lo, hi):
+    """Points of the skin in a ring round one of the eyes, in sizes of the eye."""
+    r = [np.hypot((Q[..., 0] - s['c'][0]) / s['a'], (Q[..., 1] - s['c'][1]) / s['b']) for s in specs]
+    r = np.minimum(*r)
+    return (r > lo) & (r < hi) & (Q[..., 2] > 0.10)
+
+
+def around(Q):
+    """Normals of the skin next to these points: the mean over 12 mm, without the painted eye itself."""
+    k = np.flatnonzero(ring(V, 1.10, 1.75))
+    w = np.exp(-(((np.asarray(Q, F32)[:, None] - V[k][None]) ** 2).sum(2)) / 0.012 ** 2) + 1e-12
+    m = w @ N[k]
+    return m / np.linalg.norm(m, axis=1, keepdims=True)
+
+
+LID = np.median(pic[on & (face > 0.9) & ring(P, 1.12, 1.45)], axis=0)                               # the lids wear the skin that lies round the eyes
+n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=0.95, pupil=0.58, skin=tuple(LID)), around=around)
+print('lids', np.round(LID, 3).tolist())
 repack(g)                                                                                             # leaves out the old colour picture
 g.save(sys.argv[2])
 
