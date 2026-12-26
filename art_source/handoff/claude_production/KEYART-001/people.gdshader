@@ -9,8 +9,11 @@ uniform vec3 key = vec3(-0.72, 0.55, 0.42);      // where the main light comes f
 uniform float edge = 0.55;
 uniform float ambient = 0.6;                    // share of the sky light that people receive
 uniform float gloss = 0.004;
+uniform sampler2D lit : filter_linear_mipmap_anisotropic, repeat_disable;     // the light of the key picture, stored as (logarithm + 1.7) / 3.1. Only for a figure that stands there as in that picture, by day
+uniform float light_on = 0.0;
 void fragment() {
 	vec3 c = texture(paint, UV).rgb;
+	if (light_on > 0.0) c *= exp((texture(lit, UV).rgb * 3.1 - 1.7) * light_on);
 	float f = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float away = smoothstep(0.55, -0.35, dot(NORMAL, normalize((VIEW_MATRIX * vec4(key, 0.0)).xyz)));
 	ALBEDO = c * mix(vec3(1.0), vec3(0.50, 0.34, 0.27), smoothstep(0.30, 0.95, f) * away * edge);

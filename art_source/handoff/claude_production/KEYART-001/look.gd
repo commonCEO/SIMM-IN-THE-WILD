@@ -107,8 +107,9 @@ static func bounce(p := {}) -> DirectionalLight3D:
 	s.shadow_enabled = false
 	return s
 
-static func people(root: Node, p := {}) -> void:
+static func people(root: Node, p := {}, light: Texture2D = null) -> void:
 	# Painted light for skin, hair and cloth. Eyes and metal keep the materials of the file.
+	# light: the light of the key picture as a layer of its own (assets/<name>_key.png), only for the stance of that picture
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 3
 		for i in m.mesh.get_surface_count():
@@ -120,4 +121,7 @@ static func people(root: Node, p := {}) -> void:
 			for k in ["wrap", "edge", "ambient", "gloss"]:
 				if p.has("p_" + k): s.set_shader_parameter(k, p["p_" + k])
 			if p.has("p_warm"): s.set_shader_parameter("warm", Color(p.p_warm))
+			if light:
+				s.set_shader_parameter("lit", light)
+				s.set_shader_parameter("light_on", float(p.get("key", 1.0)))
 			m.set_surface_override_material(i, s)

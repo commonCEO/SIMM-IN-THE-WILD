@@ -108,13 +108,16 @@ func _place(it: Dictionary) -> void:
 		var one := [1.0, 1.0, 1.0]
 		for m in n.find_children("*", "MeshInstance3D", true, false):
 			for i in m.mesh.get_surface_count():
-				var mt: BaseMaterial3D = m.mesh.surface_get_material(i).duplicate()
+				var mt := m.mesh.surface_get_material(i) as BaseMaterial3D
+				if mt == null: continue                    # the dark patch below a loose thing
+				mt = mt.duplicate()
 				var t: Array = it.get("tone", one)
 				var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
 				mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
 				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
-		if P.get("people", 1.0) > 0.0: Look.people(n, P)
+		var key := "res://assets/%s_key.png" % it.asset
+		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)

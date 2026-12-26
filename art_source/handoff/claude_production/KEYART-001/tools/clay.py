@@ -665,9 +665,11 @@ def dilate(img, mask, px=10):
     return img
 
 
-def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.3)):
-    """Paint every texel from its 3D point, darken by the baked occlusion towards a warm tint. sRGB 0..1."""
+def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.3), layer=False):
+    """Paint every texel from its 3D point, darken by the baked occlusion towards a warm tint. sRGB 0..1.
+    With layer=True also the light layer: the logarithm of Part.light for every texel, stored as KEY says."""
     img = np.zeros((size, size, 3), F32)
+    key = np.full((size, size, 3), KEY[0] / KEY[1], F32)
     mask = np.zeros((size, size), bool)
 
     def one(i):
@@ -687,22 +689,28 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         N = (p.N[tri] * w).sum(1)
         N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
         c = np.clip(paint(P.astype(F32), N.astype(F32)), 0, 1)
+        lit = getattr(parts[i], 'light', None)
+        l = (lit(P.astype(F32), c.astype(F32)) + KEY[0]) / KEY[1] if layer and lit else None
         if ao is not None:
             ao = (ao[tri] * w[:, :, 0]).sum(1)[:, None]
             c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - st * (1 - ao))
-        return yy, xx, c.astype(F32), full
+        return yy, xx, c.astype(F32), full, l
     done = pmap(one, len(parts))
-    for yy, xx, c, n in done:
+    for yy, xx, c, n, l in done:
         img[yy[:n], xx[:n]] = c[:n]
         mask[yy[:n], xx[:n]] = True
-    for yy, xx, c, n in done:                                                       # the borders of thin triangles only where nothing else is painted
+        if l is not None:
+            key[yy[:n], xx[:n]] = l[:n]
+    for yy, xx, c, n, l in done:                                                    # the borders of thin triangles only where nothing else is painted
         m = ~mask[yy[n:], xx[n:]]
         img[yy[n:][m], xx[n:][m]] = c[n:][m]
         mask[yy[n:][m], xx[n:][m]] = True
+        if l is not None:
+            key[yy[n:][m], xx[n:][m]] = l[n:][m]
     out = dilate(img, mask)
     empty = ~mask
     out[empty & (out.sum(2) == 0)] = fill
-    return out
+    return (out, dilate(key, mask)) if layer else out
 
 
 def stroke(P, w, line):
@@ -719,12 +727,15 @@ def stroke(P, w, line):
     return np.exp(-best / (w * (0.55 + 0.45 * a)) ** 2) * (0.15 + 0.85 * a)
 
 
-def touched(paint, spots, r, lines=()):
-    """A painted part with broad touches of colour on top: spots = rows of place and logarithm of the factor (linear light), lines = brush strokes (half width, places, factor), see touch.py."""
+KEY = (1.7, 3.1)                                                                    # how the logarithm of a light factor is stored in a picture: (k + 1.7) / 3.1
+
+
+def touches(spots, r, lines=()):
+    """Broad touches of light as the logarithm of a factor (linear light): spots = rows of place and logarithm, lines = brush strokes (half width, places, logarithm), see touch.py."""
     S = np.asarray(spots, F32)
 
-    def f(P, N):
-        c, k = np.asarray(paint(P, N), F32), np.zeros((len(P), 3), F32)
+    def f(P, c):
+        k = np.zeros((len(P), 3), F32)
         for s in S:
             d = ((P - s[:3]) ** 2).sum(1)
             m = d < (3.4 * r) ** 2
@@ -738,7 +749,17 @@ def touched(paint, spots, r, lines=()):
             g, lum = stroke(P[m], w, L), c[m].mean(1)
             own = lum / max(float((g * lum).sum() / max(float(g.sum()), 1e-6)), 1e-3) - 1                          # the hair under the brush: dark strokes sink into its dark lines, light ones lie on its light lines
             k[m] += (g * np.clip(1 + 2.4 * np.sign(np.sum(tone)) * own, 0.4, 1.7))[:, None] * np.asarray(tone, F32)
-        return linear_to_srgb(srgb_to_linear(np.clip(c, 0, 1)) * np.exp(np.clip(k, -1.7, 1.4))).astype(F32)
+        return np.clip(k, -1.7, 1.4)
+    return f
+
+
+def touched(paint, spots, r, lines=()):
+    """A paint with the touches in it. For things that never turn, such as the boulder; people get them as a layer of their own (Part.light), so that their texture stays free of any light."""
+    k = touches(spots, r, lines)
+
+    def f(P, N):
+        c = np.asarray(paint(P, N), F32)
+        return linear_to_srgb(srgb_to_linear(np.clip(c, 0, 1)) * np.exp(k(P, c))).astype(F32)
     return f
 
 

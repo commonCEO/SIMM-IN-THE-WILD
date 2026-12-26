@@ -36,7 +36,7 @@ func _ready() -> void:
 		var n := _load(paths[k])
 		n.position.x += (k - (paths.size() - 1) / 2.0) * float(opt.gap)
 		add_child(n)
-		if opt.has("people") and not opt.has("clay"): Look.people(n)
+		if opt.has("people") and not opt.has("clay"): Look.people(n, {}, _key(paths[k]) if opt.has("key") else null)
 		if opt.has("clay"):
 			var plain := StandardMaterial3D.new()
 			plain.albedo_color = Color("c4bcae")
@@ -72,6 +72,12 @@ func _load(p: String) -> Node3D:
 	var err := d.append_from_file(p, s)
 	if err != OK: push_error("cannot read %s" % p)
 	return d.generate_scene(s)
+
+func _key(p: String) -> Texture2D:
+	# --key=1: the light of the key picture on top of the plain texture, from <model>_key.png
+	var im := Image.load_from_file(p.replace(".glb", "_key.png"))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
 
 func _next() -> void:
 	i += 1

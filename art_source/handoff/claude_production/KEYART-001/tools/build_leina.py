@@ -333,7 +333,6 @@ def head_paint(P, N):
     c = mix(c, hexc('b4582f'), 0.55 * front * np.exp(-(np.maximum(lip, 0) / 0.0030) ** 2) * step(MW + 0.006, MW - 0.008, M[:, 0]))
     deep = -face_f(P, True)
     c = mix(c, hexc('5c1c16'), front * step(0.0012, 0.0040, deep) * step(0.0022, 0.0002, lip) * step(MW * 0.98, MW * 0.70, M[:, 0]))
-    c = mix(c, hexc('efdcc0'), 0.96 * front * step(0.0040, 0.0056, deep) * step(-0.0006, 0.0006, v) * step(0.0014, -0.0002, lip) * step(MW * 0.80, MW * 0.66, M[:, 0]))          # upper teeth
     c = mix(c, hexc('c0594a'), 0.85 * front * step(0.0045, 0.0070, deep) * step(-0.0024, -0.0036, v) * step(MW * 0.62, MW * 0.40, M[:, 0]))                                      # tongue
     c = mix(c, hexc('c25c33'), 0.40 * gauss(M, (MW + 0.0045, 1.1885, 0.120), (0.0090, 0.0090, 0.03)))
     fr = np.zeros(len(P), F32)
@@ -524,7 +523,8 @@ def cap_paint(P, N):
     c = hair_colours(P, N, big, fine, own, r)
     c = mix(c, HAIR_D, 0.30 * step(1.17, 1.09, P[:, 1]))
     k = step(0.008, 0.001, nape_f(P)) * step(1.215, 1.165, P[:, 1])
-    c = mix(c, strands_paint(BEHIND, P, N) * np.array([0.42, 0.56, 0.95], F32), 0.96 * k)
+    seen = step(-0.45, 0.10, N @ CAM_H.astype(F32))[:, None]
+    c = mix(c, strands_paint(BEHIND, P, N) * (np.array([0.42, 0.56, 0.95], F32) * seen + np.array([0.86, 0.84, 0.88], F32) * (1 - seen)), 0.96 * k)
     c = mix(c, HAIR_D, 0.45 * step(0.075, 0.035, np.linalg.norm(P - PONY.astype(F32), axis=1)))
     c = mix(c, hexc('f3c090'), 0.60 * gauss(P, (-0.080, 1.405, 0.030), (0.060, 0.045, 0.080)))          # the light of the front hair runs on over the cap
     return far_side(P, hair_tone(P, c, (0.80, 0.66, 0.62), 1.180, 1.375, 0.0))
@@ -553,11 +553,9 @@ def tuft_f(P, d):
     return d
 
 
-FRINGE = [
-    # thin loose strands by the ears
-    Lock([[-0.1284, 1.2333, 0.0626], [-0.1247, 1.2040, 0.0477], [-0.1253, 1.1747, 0.0315], [-0.1377, 1.1371, 0.0408], [-0.1502, 1.0942, 0.0476], [-0.1542, 1.0538, 0.0583]], [0.0060, 0.0078, 0.0086, 0.0105, 0.0105, 0.0060], [0.0040, 0.0052, 0.0056, 0.0060, 0.0056, 0.0034], (-0.46, 0.27, 0.85), 24, 60, ('705a36', 0.92)),
-    Lock([[0.1464, 1.3913, -0.0035], [0.1613, 1.3555, 0.0161], [0.1700, 1.3221, 0.0315], [0.1788, 1.2958, 0.0447], [0.1818, 1.2719, 0.0540], [0.1738, 1.2508, 0.0563], [0.1609, 1.2383, 0.0532]], [0.0120, 0.0160, 0.0180, 0.0185, 0.0165, 0.0120, 0.0040], [0.0080, 0.0105, 0.0115, 0.0110, 0.0100, 0.0075, 0.0028], outward, 28, 9, ('7c5a38', 0.80)),
-]
+STRAND = [[-0.1284, 1.2333, 0.0626], [-0.1247, 1.2040, 0.0477], [-0.1253, 1.1747, 0.0315], [-0.1377, 1.1371, 0.0408], [-0.1502, 1.0942, 0.0476], [-0.1542, 1.0538, 0.0583]]     # thin and loose before the near ear
+CURL_F = [[0.1464, 1.3913, -0.0035], [0.1613, 1.3555, 0.0161], [0.1700, 1.3221, 0.0315], [0.1788, 1.2958, 0.0447], [0.1818, 1.2719, 0.0540], [0.1738, 1.2508, 0.0563], [0.1609, 1.2383, 0.0532]]      # beside the far temple
+FRINGE = []                                                             # filled below, when the bundles are known
 
 
 def hair_tone(P, c, dark, lo, hi, pale):
@@ -573,7 +571,7 @@ def far_side(P, c):
 
 
 def fringe_f(P):
-    return strands_f(FRINGE, P, 0.0070)
+    return strands_f(FRINGE, P, 0.0026)
 
 
 def fringe_paint(P, N):
@@ -608,7 +606,7 @@ CURL = [                                                               # centre 
 CAM_T, OUT_T = unit([-0.937, 0.233, 0.260]), unit([-0.36, -0.26, -0.90])                             # at the tail: towards the camera of the key picture, and its outer side
 
 
-def bundle(C, W, seed, cam=None):
+def bundle(C, W, seed, cam=None, tone=None):
     """An end of the tail: three thin strands that lie together at first and part towards their tips, each of its own length."""
     n = 40
     cam = CAM_T if cam is None else cam
@@ -624,7 +622,7 @@ def bundle(C, W, seed, cam=None):
         ww = np.interp(t, g, w)
         P = at(c) + at(a) * (o * ww * (1 + 0.35 * u ** 2))[:, None] + cam * (near * ww)[:, None]
         h = ww * 0.66 * np.interp(u, [0, 0.55, 0.80, 1], [1, 1, 0.80, 0.34])
-        out_.append(Lock(P, h, np.maximum(h * 0.80, 0.0018), cam, 24, seed + k))
+        out_.append(Lock(P, h, np.maximum(h * 0.80, 0.0018), cam, 24, seed + k, tone))
     return out_
 
 
@@ -676,6 +674,7 @@ def tail_mass(P):
 
 
 BEHIND = [q for k, (c, w) in enumerate(NAPE) for q in bundle(c, w, 80 + 3 * k, CAM_H)]
+FRINGE += bundle(STRAND, [0.0062, 0.0080, 0.0088, 0.0105, 0.0100, 0.0050], 24, CAM_H, ('8a6038', 0.80)) + bundle(CURL_F, [0.0110, 0.0150, 0.0175, 0.0185, 0.0165, 0.0120, 0.0040], 9, CAM_H, ('8a4f28', 0.60))
 TAIL = [q for k, (c, w) in enumerate(CURL) for q in bundle(c, w, 20 + 3 * k)]
 TIE_C, TIE_A = np.array([0.0, 1.4260, -0.1600]), unit([0, 0.62, -0.78])
 
@@ -1385,10 +1384,6 @@ shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.0
 for p in parts:
     if p.name == 'eyes':
         p.ao = 0.55 + 0.45 * p.ao
-    if p.name == 'head':                                                                          # the teeth stay light
-        q = p.fine.V if p.fine else p.V
-        k = step(0.0030, 0.0050, -face_f(q, True)) * step(-0.0010, 0.0004, q[:, 1] - smile(q[:, 0])[0]) * (q[:, 2] > 0.06) * (np.abs(q[:, 0]) < MW)
-        p.ao = p.ao * (1 - k) + 0.95 * k
     p.strength = 0.55 if p.name in ('head', 'eyes', 'brows', 'hair', 'front_hair', 'fringe') else 0.70 if p.name == 'ponytail' else 1.0                                  # cloth and hair take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion', {p.name: int((~np.isfinite(p.ao)).sum()) for p in parts if not np.isfinite(p.ao).all()})
 
@@ -1443,7 +1438,13 @@ def lids():
     n1 /= np.maximum(np.linalg.norm(n1, axis=1, keepdims=True), 1e-9)
     row = C[T].min(1)
     lash = (row >= ns - 2) | (row == ns - 3)                      # the edge itself and the line that shows when the eye is shut
-    uv = np.where(np.repeat(lash, 3)[:, None], LASH, spot('head', (0.0, 1.1670, 0.1380))).astype(F32)
+    skin = {}
+    for s in (1, -1):                                             # the lid goes on in the colour of the skin beside and above the eye, column by column
+        for k in range(na):
+            a = np.radians(-82 + 164 * (k + 0.5) / na)
+            skin[s, k] = spot('head', EYE * [s, 1, 1] + EYE_R * [1.32 * np.sin(a), 1.32 * np.cos(a), 0.45])
+    own = np.array([skin[1 if t < len(T) // 2 else -1, (t % (len(T) // 2)) // 2 % na] for t in range(len(T))])
+    uv = np.where(np.repeat(lash, 3)[:, None], LASH, np.repeat(own, 3, axis=0)).astype(F32)
     return V0.astype(F32), V1.astype(F32), n.astype(F32), n1.astype(F32), T, uv
 
 
@@ -1559,10 +1560,11 @@ if os.path.exists(TOUCH) and '--plain' not in sys.argv:
     for n, q in json.load(open(TOUCH)).items():
         for p in parts:
             if p.name == n:
-                p.paint = touched(p.paint, q['at'], q['r'], q.get('lines', ()))
+                p.light = touches(q['at'], q['r'], q.get('lines', ()))                      # a layer of its own: the texture of the model holds no light
 if '--shape' in sys.argv:
     save_shape(out.replace('.glb', '_shape.npz'), parts, weights, [j['nodes'][k]['name'] for k in j['skins'][0]['joints']])
-tex = bake(parts, size, tint=(0.46, 0.30, 0.25), strength=1.0, fill=tuple(HAIR_D))
+tex, key = bake(parts, size, tint=(0.46, 0.30, 0.25), strength=1.0, fill=tuple(HAIR_D), layer=True)
+open(out.replace('.glb', '_key.png'), 'wb').write(png_bytes(key))                                    # the light of the key picture, only for that stance and that hour
 # a free corner of the atlas becomes the colour of the lashes
 used = np.zeros((size, size), bool)
 for p in parts:
