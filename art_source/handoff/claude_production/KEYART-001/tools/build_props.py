@@ -1,11 +1,17 @@
 """Camp props after the painting. Run: python3 build_props.py <out folder> <tent|bench|boulder|logs|stones|can|daisies> ..."""
 import sys, time, os
+from PIL import Image, ImageDraw, ImageFilter
 from clay import *
 from foliage import *
 
 OUT = sys.argv[1]
 t0 = time.time()
 A3 = lambda *a: np.array(a, F32)
+
+
+def unit3(v):
+    v = np.asarray(v, F32)
+    return v / np.linalg.norm(v)
 
 
 def mix(c, d, k):
@@ -457,83 +463,95 @@ def bench():
 
 
 # ---------------------------------------------------------------- boulder
+class Front:
+    """A drawing on the front of a round prop. Points are in the painting's enlarged crop (7 pixels to one painted pixel), seen at the scene's 38 degrees.
+    The back shows the same drawing mirrored."""
+    U0, W0, PX = 815.0, 749.0, 1505.0
+
+    def __init__(self, polys, soft):
+        im = Image.new('L', (400, 320), 0)
+        for q in polys:
+            ImageDraw.Draw(im).polygon([(x / 4, y / 4) for x, y in q], fill=255)
+        self.soft = soft
+        self.a = np.asarray(im.filter(ImageFilter.GaussianBlur(soft / 4))).astype(F32) / 255
+
+    @classmethod
+    def at(cls, P):
+        s = np.where(P[:, 2] >= 0, 1.0, -1.0)
+        return cls.U0 + s * P[:, 0] * cls.PX, cls.W0 - (P[:, 1] * 0.788 - np.abs(P[:, 2]) * 0.616) * cls.PX
+
+    def __call__(self, P, wob=0.0):
+        """Distance to the edge in metres, positive inside the drawing."""
+        u, w = self.at(P)
+        u, w = np.clip(u / 4 + wob, 0, 398.9), np.clip(w / 4 + wob, 0, 318.9)
+        i, j = w.astype(int), u.astype(int)
+        f, g = w - i, u - j
+        v = (self.a[i, j] * (1 - g) + self.a[i, j + 1] * g) * (1 - f) + (self.a[i + 1, j] * (1 - g) + self.a[i + 1, j + 1] * g) * f
+        return (v - 0.5) * self.soft * 2.5 / self.PX
+
+
 def boulder():
-    C, R = A3(0, 0.235, 0), A3(0.50, 0.40, 0.44)
-    rg = np.random.default_rng(23)
-    cuts = []
-    for k in range(17):
-        n = rg.normal(size=3)
-        n[1] = abs(n[1]) * 0.75
-        n /= np.linalg.norm(n)
-        cuts.append((n.astype(F32), float(rg.uniform(0.86, 0.95))))
+    C, R = A3(0, 0.130, 0), A3(0.415, 0.325, 0.350)
+    cuts = [(unit3(n), o) for n, o in (((-0.62, 0.42, 0.66), 0.90), ((0.02, 0.60, 0.80), 0.93), ((0.10, -0.02, 1.0), 0.90), ((0.72, 0.22, 0.66), 0.92), ((0.92, 0.45, -0.1), 0.92),
+                                       ((-0.95, 0.10, 0.12), 0.93), ((0.1, 0.95, 0.2), 0.95), ((-0.55, 0.55, -0.6), 0.91), ((0.5, 0.5, -0.7), 0.91), ((0.0, 0.0, -1.0), 0.90), ((-0.36, -0.25, 0.90), 0.92))]
+    cap = Front([[(200, 0), (200, 440), (300, 440), (330, 520), (368, 585), (405, 530), (455, 432), (520, 402), (590, 440), (625, 482), (720, 492), (765, 560), (800, 575), (850, 540), (925, 590), (1000, 632), (1040, 560),
+                  (1072, 492), (1130, 545), (1195, 468), (1240, 452), (1310, 500), (1345, 480), (1500, 470), (1500, 0)],
+                 [(700, 520), (560, 672), (440, 722), (370, 800), (315, 905), (300, 1180), (560, 1180), (590, 960), (640, 835), (735, 720), (765, 600), (800, 540)],
+                 [(1055, 730), (1100, 690), (1142, 760), (1155, 850), (1205, 855), (1285, 760), (1330, 740), (1350, 800), (1500, 820), (1500, 1180), (1010, 1180), (1005, 960), (1060, 850)]], 15)
+    light = Front([[(735, 690), (790, 600), (850, 540), (930, 580), (1015, 640), (960, 700), (885, 765), (842, 835), (800, 780), (765, 745)], [(200, 480), (330, 500), (520, 380), (640, 470), (740, 500), (600, 590), (430, 640), (330, 700), (270, 800), (190, 800)]], 22)
 
     def rock(P):
         q = (P - C) / R
         d = np.linalg.norm(q, axis=1) - 1
         for n, o in cuts:
-            d = smax(d, q @ n - o, 0.055)
-        d = d * 0.40
-        d = d + 0.007 * noise(P, 7.0, 3) + 0.0035 * noise(P, 19.0, 4)
-        crack = np.abs(noise(P * A3(3.2, 4.2, 3.2), 1.0, 9))
-        return d + 0.010 * step(0.035, 0.0, crack)
+            d = smax(d, q @ n - o, 0.040)
+        d = d * 0.34 + 0.004 * noise(P, 9.0, 3) + 0.0016 * noise(P, 24.0, 4)
+        return d - 0.012 * step(-0.004, 0.010, light(P))                      # the lit faces stand a little proud of the darker ones
 
     def moss_field(P):
-        """More than 0 where moss grows: the crown, a slanting run down the front left, patches near the foot."""
-        q = (P - C) / R
-        lob = 0.34 * noise(P, 5.6, 14) + 0.18 * noise(P, 12.0, 15)
-        ang = np.arctan2(q[:, 2], q[:, 0])
-        zig = np.abs((ang * 3.5 / np.pi + 0.35 * noise(P, 3.0, 17)) % 1 * 2 - 1) - 0.5        # the moss edge runs in teeth down the stone's faces
-        crown = (q[:, 1] - 0.50) * 1.7 + 0.8 * lob + 0.62 * zig * step(0.95, 0.55, q[:, 1]) - 0.12 * q[:, 0]
-        a, b = A3(0.10, 0.62, 0.62), A3(-0.42, -0.52, 0.86)
-        t = np.clip(((q - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
-        run = 0.20 - np.linalg.norm(q - a - t[:, None] * (b - a), axis=1) + 0.55 * lob
-        a2, b2 = A3(0.62, 0.30, 0.50), A3(0.74, -0.60, 0.40)
-        t2 = np.clip(((q - a2) @ (b2 - a2)) / ((b2 - a2) @ (b2 - a2)), 0, 1)
-        run2 = 0.10 - np.linalg.norm(q - a2 - t2[:, None] * (b2 - a2), axis=1) + 0.6 * lob
-        a3, b3 = A3(-0.7, 0.45, -0.4), A3(-0.8, -0.5, -0.5)
-        t3 = np.clip(((q - a3) @ (b3 - a3)) / ((b3 - a3) @ (b3 - a3)), 0, 1)
-        run3 = 0.18 - np.linalg.norm(q - a3 - t3[:, None] * (b3 - a3), axis=1) + 0.6 * lob
-        foot = (-0.42 - q[:, 1]) * 0.8 + 0.9 * lob - 0.06
-        return np.maximum.reduce([crown, run, run2, run3, foot])
+        return cap(P, 1.4 * noise(P, 26.0, 15)) + 0.006 * noise(P, 34.0, 16)
 
     def moss(P):
         m = moss_field(P)
-        up = 0.030 * step(-0.05, 0.22, m)
-        d = rock(P) - up + 0.004 * noise(P, 30.0, 6) + 0.0022 * noise(P, 62.0, 7)
-        return smax(d, -m * 0.10, 0.012)
+        d = rock(P) - 0.026 * step(-0.006, 0.026, m) + 0.0040 * noise(P, 26.0, 6) + 0.0026 * noise(P, 60.0, 7)
+        return smax(d, -m * 0.55, 0.010)
 
     def rock_paint(P, N):
-        c = flat(P, '9a9089') * (1 + 0.13 * fbm(P, 5.0, 3, 2) + 0.07 * fbm(P, 24.0, 2, 3))[:, None]
-        c = mix(c, '726a66', 0.65 * step(0.1, -0.5, N[:, 1]))
-        c = mix(c, 'c9bfb2', 0.55 * step(0.30, 0.90, N[:, 1] + 0.3 * noise(P, 9.0, 5)))
-        c = mix(c, '4e4744', 0.7 * step(0.05, 0.0, np.abs(noise(P * A3(3.2, 4.2, 3.2), 1.0, 9))))
-        return mix(c, '6d6b3d', 0.40 * step(-0.18, 0.0, moss_field(P)))
+        u, w = Front.at(P)
+        c = flat(P, '968b83') * (1 + 0.10 * fbm(P, 6.0, 3, 2) + 0.06 * fbm(P, 28.0, 2, 3))[:, None]
+        c = mix(c, 'cbbcae', 0.85 * step(-0.004, 0.012, light(P)))
+        c = mix(c, '6d6157', 0.80 * step(700, 1020, w + 40 * noise(P, 7.0, 5)))
+        c = mix(c, '877f86', 0.55 * step(1020, 1250, u) * step(900, 700, w))
+        return mix(c, '655f3c', 0.45 * step(-0.012, 0.0, moss_field(P)))
 
     def moss_paint(P, N):
         t = 0.5 + 0.5 * N[:, 1]
-        c = flat(P, '66701d')
-        c = mix(c, '3c4a14', 0.85 * step(0.62, 0.22, t))
-        c = mix(c, '989333', 0.70 * step(0.55, 0.98, t + 0.30 * noise(P, 11.0, 8)))
-        c = mix(c, '4c5a19', 0.60 * step(0.05, 0.55, fbm(P, 26.0, 2, 19)))
-        c = mix(c, 'bdb048', 0.45 * step(0.15, 0.6, fbm(P, 40.0, 2, 9)) * step(0.6, 0.9, t))
-        return c * (1 + 0.24 * fbm(P, 46.0, 2, 10))[:, None]
+        u, w = Front.at(P)
+        c = flat(P, '7d7f22')
+        c = mix(c, '5c6a18', 0.75 * step(560, 900, w))
+        c = mix(c, '3f4d14', 0.70 * step(0.55, 0.15, t))
+        c = mix(c, 'b5a838', 0.80 * step(0.62, 1.0, t + 0.20 * noise(P, 11.0, 8)) * step(620, 300, w))
+        c = mix(c, '6a7a26', 0.45 * step(950, 1300, u))
+        c = mix(c, '59631a', 0.40 * step(0.10, 0.55, fbm(P, 30.0, 2, 19)))
+        return c * (1 + 0.20 * fbm(P, 52.0, 2, 10))[:, None]
     lo, hi = C - R * 1.12 - 0.02, C + R * 1.12 + 0.03
     lo[1] = -0.05
-    parts = [Part('rock', rock, lo, hi, 0.0165, 2600, rock_paint, texel=0.9, keep=lambda V: V[:, 1] > -0.03),
-             Part('moss', moss, lo, hi, 0.0120, 6500, moss_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03)]
+    parts = [Part('rock', rock, lo, hi, 0.0140, 2800, rock_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03),
+             Part('moss', moss, lo, hi, 0.0105, 6800, moss_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03),
+             Part('chip', lambda P: ellipsoid(P, A3(0.150, 0.402, 0.150), (0.034, 0.018, 0.024), rot(24, 0, -16)), A3(0.10, 0.36, 0.10), A3(0.20, 0.44, 0.20), 0.007, 120, lambda P, N: flat(P, 'cfc6b8'))]
     build(parts, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s boulder', s))
-    # tufts at the foot
+    # tufts at the foot: a high one on the left, a small bright one in front, low ones around
     B = Bunch()
     rng = np.random.default_rng(3)
     bl = petal(na=4, m=2, dome=0.35, bend=0.35, tip=0.85, belly=0.35)
-    for a0, n, s in ((150, 9, 0.16), (205, 7, 0.13), (95, 7, 0.12), (40, 9, 0.15), (330, 7, 0.13), (265, 6, 0.12)):
+    for a0, n, s, out in ((172, 12, 0.150, 1.02), (150, 8, 0.100, 1.05), (74, 8, 0.075, 1.12), (112, 7, 0.070, 1.06), (30, 9, 0.105, 1.04), (330, 7, 0.12, 1.0), (265, 7, 0.11, 1.0), (215, 7, 0.12, 1.0)):
         a = np.radians(a0)
-        c = A3(np.cos(a) * R[0] * 0.96, 0.0, np.sin(a) * R[2] * 0.96)
+        c = A3(np.cos(a) * R[0] * out, 0.0, np.sin(a) * R[2] * out)
         for i in range(n):
             w = i * 2.4
-            d = np.array([np.cos(a) * 0.5 + 0.5 * np.cos(w), 0.95, np.sin(a) * 0.5 + 0.5 * np.sin(w)])
+            d = np.array([np.cos(a) * 0.5 + 0.6 * np.cos(w), 0.95, np.sin(a) * 0.5 + 0.6 * np.sin(w)])
             l = s * (1 + 0.2 * rng.normal())
-            B.leaf(bl, c + 0.02 * np.array([np.cos(w), 0, np.sin(w)]), frame(d, (np.cos(a), 0.3, np.sin(a))), (l, l * 0.24, l * 0.24), 0.45 + 0.35 * bl[3] + 0.08 * rng.normal(), mix_n=0)
+            B.leaf(bl, c + 0.02 * np.array([np.cos(w), 0, np.sin(w)]), frame(d, (np.cos(a), 0.3, np.sin(a))), (l, l * 0.26, l * 0.24), 0.45 + 0.35 * bl[3] + 0.08 * rng.normal(), mix_n=0)
     finish('boulder', parts, 1024, reach=0.16, B=B, pal=LEAF, rough=0.95, tint=(0.42, 0.38, 0.36), n=24)
 
 

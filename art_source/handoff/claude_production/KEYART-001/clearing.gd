@@ -94,6 +94,12 @@ func _place(it: Dictionary) -> void:
 	add_child(n)
 	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if it.has("tone"):                                     # a tree further back in the wood, darker as a whole
+		for m in n.find_children("*", "MeshInstance3D", true, false):
+			for i in m.mesh.get_surface_count():
+				var mt: BaseMaterial3D = m.mesh.surface_get_material(i).duplicate()
+				mt.albedo_color = mt.albedo_color * Color(it.tone[0], it.tone[1], it.tone[2])
+				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.layers = 3
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer

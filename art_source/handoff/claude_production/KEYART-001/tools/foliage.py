@@ -310,6 +310,33 @@ PLUMP, PLUMP3 = oval(4, 0.17, 0.09), oval(4, 0.15, 0.10, 0.02)
 POSY = ((6, 1.70, 2.46, 0.37, 0.88, -0.24, PLUMP), (8, 1.16, 2.06, 0.31, 0.95, -0.13, PLUMP), (8, 0.60, 1.52, 0.27, 1.00, 0.03, PLUMP), (6, 0.05, 0.94, 0.235, 1.06, 0.19, PLUMP3))
 
 
+def sky(V, N, T, cell=0.05, reach=0.9, n=30, lift=1.7, ground=True):
+    """How much open sky each vertex sees, 0 to 1, with the whole plant in the way: rays through a grid of small boxes."""
+    P = np.concatenate([V, V[T].mean(1), (V[T[:, 0]] + V[T[:, 1]]) / 2, (V[T[:, 1]] + V[T[:, 2]]) / 2, (V[T[:, 2]] + V[T[:, 0]]) / 2])
+    lo = P.min(0) - 2 * cell
+    dims = np.ceil((P.max(0) - lo) / cell).astype(int) + 3
+    occ = np.zeros(dims, bool)
+    occ[tuple(((P - lo) / cell).astype(int).T)] = True
+    y = 1 - (np.arange(n) + 0.5) / n * 1.05                       # directions from straight up to just under the horizon
+    a = np.arange(n) * 2.39996
+    D = np.stack([np.sqrt(np.maximum(1 - y * y, 0)) * np.cos(a), y, np.sqrt(np.maximum(1 - y * y, 0)) * np.sin(a)], 1)
+    see = np.zeros(len(V))
+    total = 0.0
+    S0 = V + N * cell * lift
+    for d in D:
+        free = np.ones(len(V))
+        for k in range(1, int(reach / cell) + 1):
+            q = ((S0 + d * cell * k - lo) / cell).astype(int)
+            ok = ((q >= 0) & (q < dims)).all(1)
+            hit = np.zeros(len(V), bool)
+            hit[ok] = occ[tuple(q[ok].T)]
+            free = np.where(hit, np.minimum(free, (k * cell / reach) ** 1.5), free)
+        w = 0.35 + 0.65 * d[1]
+        see += w * free
+        total += w
+    return see / total
+
+
 def posy(B, c, nrm, s, rng, shade, soft, rings=POSY, tilt=0.55, own=0.56, crown=None, far=0.45, hide=None):
     """The painted twig end at its true size: a small ball of plump oval leaves. crown: centre of the whole tree, so one side of the crown turns away from the sun.
     hide: centres and radii (one row of three each) of neighbouring balls; a leaf that lies wholly inside one of them is left out."""

@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 PPM = 192.0
 cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
 LEAN = dict(oak=21, oak_low=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
-H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.66, tent=1.36)
+H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
 items = []
 
 
@@ -111,32 +111,33 @@ put('bronkings', 1424, 681, top=403, yaw=14, anim='idle',
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1104, 536, scale=1.07, yaw=-40, squash=[1.0, 1.10, 0.76])
-put('boulder', 1312, 692, scale=1.14, yaw=0, squash=[1.0, 1.06, 0.86])
+put('boulder', 1316, 693, scale=1.13, yaw=0)
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=0)
 put('oak', 1490, 352, top=-85, yaw=178)
 put('oak_low', 768, 238, scale=0.86, yaw=70)
-put('oak', 100, 1205, top=630, yaw=250)
+put('oak', 100, 1205, top=630, yaw=250, tone=[0.60, 0.76, 0.66])
 put('oak_low', 425, 150, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)
 put('pine', 975, 240, top=-160, yaw=40)
-put('pine', 2030, 950, top=280, yaw=70)
-put('pine', 1840, 330, top=-170, yaw=120)
-put('pine', 415, 1310, top=1000, yaw=90, dim=False)
+put('pine', 2008, 950, top=278, yaw=70)
+put('pine', 1776, 352, top=-160, yaw=120, tone=[0.42, 0.50, 0.62])
+put('pine', 415, 1310, top=1000, yaw=90, dim=False, tone=[0.50, 0.68, 0.80])
 put('pine', 1330, 1105, top=858, yaw=200)
-put('pine', 1960, 1310, top=800, yaw=20)
+put('pine', 1960, 1310, top=800, yaw=20, tone=[0.75, 0.88, 0.85])
 put('birch', 1625, 1232, top=690, yaw=0)
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
 put('berry_bush', 643, 890, scale=0.92, yaw=130)
 put('berry_bush', 1752, 655, scale=0.62, yaw=200)
 put('flower_mound', 505, 1030, scale=1.02, yaw=0)
-put('mound_a', 30, 620, scale=1.10, yaw=30)
+put('mound_a', 22, 640, scale=1.15, yaw=30, tone=[0.95, 0.98, 0.9])
+put('mound_lime', -60, 560, scale=1.1, yaw=70)
 put('mound_b', 300, 600, scale=0.70, yaw=80)
 put('mound_lime', 1880, 1235, scale=1.35, yaw=160)
 put('mound_lime', 1735, 1290, scale=1.10, yaw=60)
-put('mound_dark', 1548, 1185, scale=0.85, yaw=220)
-put('mound_dark', 1462, 905, scale=1.05, yaw=20)
+put('mound_dark', 1548, 1185, scale=0.85, yaw=220, tone=[0.75, 0.75, 0.55])
+put('mound_dark', 1462, 905, scale=1.05, yaw=20, tone=[0.62, 0.74, 0.78])
 put('mound_b', 1360, 300, scale=0.72, yaw=0)
 put('mound_a', 1215, 1275, scale=0.80, yaw=100)
 put('mound_a', 640, 1300, scale=0.90, yaw=10)
@@ -149,11 +150,10 @@ put('mound_a', 660, 90, scale=0.9, yaw=30)
 put('log_a', 582, 690, scale=1.0)
 put('log_b', 1183, 880, scale=0.95)
 put('log_c', 1030, 962, scale=0.98)
-put('stone_a', 1215, 782, scale=1.08, yaw=20)
-put('stone_c', 1168, 800, scale=1.0, yaw=60)
+put('stone_a', 1213, 790, scale=1.08, yaw=20)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
-put('stone_c', 1250, 745, scale=1.2, yaw=130)
-put('stone_c', 1395, 742, scale=0.9, yaw=210)
+put('stone_c', 1249, 722, scale=0.95, yaw=130)
+put('stone_c', 1305, 737, scale=1.0, yaw=210)
 # flowers
 for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (472, 240, 'Blush', 1.4), (1292, 245, 'Cream', 1.5), (1205, 290, 'Gold', 1.6), (1552, 420, 'Gold', 1.7), (1600, 455, 'Cream', 1.4),
                          (372, 600, 'Gold', 1.4), (352, 532, 'Blue', 1.5), (1040, 1050, 'Cream', 1.4), (455, 1000, 'Blush', 1.4), (700, 1010, 'Cream', 1.2), (1500, 1000, 'Cream', 1.1), (1400, 370, 'Gold', 1.3),
@@ -163,14 +163,14 @@ for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (47
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
 for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
-                     (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-120, 760, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
+                     (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)), dim=py < 300 or px > 1800)
 for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1050, 110, 'mound_dark', 0.8), (1420, 60, 'mound_a', 1.2), (1700, 300, 'mound_dark', 1.0), (2020, 520, 'mound_b', 1.1),
                      (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (1880, 860, 'mound_b', 0.9), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
 # small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
-edge = np.array([(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 700), (1420, 745), (1330, 790), (1330, 850), (1240, 900), (1130, 925), (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)], float)
+edge = np.array([(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925), (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)], float)
 kinds = [('understory_us001', 'US001_Fan', 0.75), ('understory_us001', 'US001_Skirt', 0.8), ('understory_us001', 'US001_Bank', 0.7), ('wildflowers_wf001', 'WF001_Gold', 0.8), ('wildflowers_wf001', 'WF001_Cream', 0.8), ('wildflowers_wf001', 'WF001_Blush', 0.9), ('herbs_hb001', 'HB001_A', 0.55), ('herbs_hb001', 'HB001_C', 0.55), ('wildflowers_wf001', 'WF001_Gold', 0.6)]
 rs = np.random.default_rng(41)
 made, seen = 0, []
@@ -192,11 +192,11 @@ while made < 120:
 
 # crowns outside the picture that only throw shade: picture position of the middle of the shadow, size
 shade = []
-for px, py, s, h in [(120, 420, 1.0, 0), (700, 250, 0.8, 0), (2010, 830, 1.0, 0), (190, 900, 0.9, 0), (360, 720, 0.6, 0), (1900, 420, 0.8, 0), (1840, 330, 1.25, 2.0), (1840, 330, 1.2, 0.9)]:    # h: height of the middle, for shading a tree and not the ground
+for px, py, s, h in [(120, 420, 1.0, 0), (700, 250, 0.8, 0), (2010, 830, 1.0, 0), (190, 900, 0.9, 0), (360, 720, 0.6, 0), (1900, 420, 0.8, 0), (1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: height of the middle, for shading a tree and not the ground
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
-poly = [(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 700), (1420, 745), (1330, 790), (1330, 850), (1240, 900), (1130, 925),
+poly = [(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925),
         (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)]
 g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
