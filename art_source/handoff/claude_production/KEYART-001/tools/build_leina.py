@@ -201,7 +201,7 @@ def head_f(P):
     d = smin(d, ellipsoid(M, (0, 1.2170, 0.1575), (0.0172, 0.0150, 0.0168)), 0.014)
     ym, full = smile(P[:, 0])
     s, front = d, P[:, 2] > 0.05
-    end = 0.018 * step(0.75, 0.0, full)
+    end = 0.020 * step(0.95, 0.20, full)
     low = np.hypot((P[:, 1] - ym + 0.0080) * 0.62, s + 0.002) - 0.0066 * full + end
     d = smin(d, np.where(front, low, 1), 0.014)                                                  # a soft lower lip; the line of the mouth is paint
     return smin(d, ear_f(M), 0.012)
@@ -225,6 +225,10 @@ def throat_f(P):
     return smax(d, np.maximum(0.935 - P[:, 1], np.abs(P[:, 0]) - 0.100), 0.010)
 
 
+FRECKLES = [(-0.0420, 1.2070, 0.0017), (-0.0525, 1.2015, 0.0014), (-0.0590, 1.2095, 0.0018), (-0.0700, 1.2040, 0.0013),
+            (0.0400, 1.2055, 0.0014), (0.0500, 1.2090, 0.0018), (0.0575, 1.2010, 0.0014), (0.0685, 1.2070, 0.0016)]
+
+
 def head_paint(P, N):
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.016 * fbm(P, 24, 2, 3)[:, None])
@@ -244,8 +248,10 @@ def head_paint(P, N):
     line = np.exp(-(v / (0.0012 + 0.0011 * full)) ** 2) * step(MW + 0.005, MW - 0.006, M[:, 0])
     c = mix(c, hexc('8a3320'), 0.86 * front * line)
     c = mix(c, hexc('b4532f'), 0.40 * gauss(M, (MW + 0.003, 1.1920, 0.120), (0.006, 0.008, 0.03)))
-    fr = step(0.30, 0.55, noise(P * np.array([150, 150, 60], F32), 1.0, 77)) * gauss(M, (0.052, 1.2060, 0.150), (0.046, 0.016, 0.05))
-    return mix(c, hexc('c4683a'), 0.42 * fr)                                                     # a few freckles
+    fr = np.zeros(len(P), F32)
+    for fx, fy, r in FRECKLES:
+        fr = np.maximum(fr, step(r + 0.0007, r - 0.0007, np.hypot(P[:, 0] - fx, P[:, 1] - fy)) * (P[:, 2] > 0.05))
+    return mix(c, hexc('bd6236'), 0.36 * fr)
 
 
 def hp(az, el, lift=0.0):
@@ -319,7 +325,7 @@ FRINGE = [
     Lock(on((10, 50, .015), (22, 41, .020), (36, 28, .020), (48, 14, .014)), [.010, .017, .016, .004], T_, outward, 14, 10),
     # thin loose strands in front of the ears
     Lock(on((-66, 8, .014), ([-0.1430, 1.215, 0.0680],), ([-0.1500, 1.155, 0.0640],), ([-0.1340, 1.100, 0.0600],), ([-0.1470, 1.052, 0.0620],), ([-0.1420, 1.030, 0.0640],)), [.009, .012, .010, .009, .006, .002], [.006, .008, .007, .003], outward, 16, 8),
-    Lock(on((70, 12, .016), ([0.1520, 1.262, 0.0560],), ([0.1600, 1.226, 0.0520],), ([0.1760, 1.212, 0.0540],), ([0.1880, 1.222, 0.0560],)), [.012, .015, .012, .007, .002], [.007, .009, .007, .003], outward, 14, 9),
+    Lock(on((70, 12, .016), ([0.1470, 1.255, 0.0680],), ([0.1535, 1.215, 0.0680],), ([0.1480, 1.176, 0.0660],), ([0.1570, 1.146, 0.0680],)), [.011, .013, .011, .008, .003], [.007, .009, .007, .004], outward, 14, 9),
 ]
 
 
@@ -443,13 +449,13 @@ def shirt_f(P):
     along = (M - SL_B.astype(F32)) @ SL_D.astype(F32)
     d = smin(d, cone(M, SL_A, SL_B + SL_D * 0.03, 0.0470, 0.0565), 0.045) + folds(P) * step(1.035, 0.985, P[:, 1])
     d = smax(d, np.where(M[:, 0] > 0.15, along, -1), 0.006)
-    d = smax(d, -cone(M, SL_B - SL_D * 0.02, SL_B + SL_D * 0.08, 0.0455, 0.0480), 0.005)
+    d = smax(d, -cone(M, SL_B + SL_D * 0.020, SL_B + SL_D * 0.08, 0.0430, 0.0475), 0.005)           # hollow only as deep as one can look in
     d = smin(d, ring(M, SL_B - SL_D * 0.007, SL_D, 0.0515, 0.0068, 1.7), 0.005)                    # hem of the sleeve
     d = smin(d, cone(M, (0, 0.990, -0.010), (0, 1.048, -0.010), 0.0730, 0.0600), 0.030)
     up = (P[:, 1] - neckline(P)) * 0.75
     s = d
     d = smax(d, up, 0.005)
-    d = smin(d, smax(np.hypot(up + 0.002, s - 0.0005) - 0.0072, np.abs(M[:, 0]) - 0.11, 0.01), 0.005)
+    d = smin(d, smax(np.hypot(up + 0.002, s - 0.0005) - 0.0072, np.abs(M[:, 0]) - 0.074, 0.012), 0.005)
     return smax(d, 0.715 - P[:, 1], 0.01)
 
 
@@ -555,12 +561,25 @@ def patch_d(P):
     return np.hypot(P[:, 0] - PATCH[0], (P[:, 1] - PATCH[1]) * 0.95) - 0.0330 - 0.003 * np.sin(np.arctan2(P[:, 1] - PATCH[1], P[:, 0] - PATCH[0]) * 4 + 0.6)
 
 
+TOE = rot(0, 14, 0)
+FS = np.array([0.860, 0.850, 0.850], F32)
+
+
+def foot(P):
+    return local(mirror(P), (0.1105, 0, -0.004), TOE) / FS
+
+
+def shaft_q(q):
+    return cone(q, (0, 0.262, -0.012), (0, 0.105, -0.008), 0.0720, 0.0700)
+
+
 def dung_f(P):
     y = P[:, 1]
     low = step(0.360, 0.235, y)
     d = legs(P) + folds(P, 0.0048, 0.0026) * step(0.66, 0.52, y)
     d = d - 0.0040 * low * np.sin((y - 0.17) * 2 * np.pi / 0.040 + 2.2 * noise(P * np.array([9, 4, 9], F32), 1.0, 33))
-    d = smax(d, 0.203 - y, 0.034)                                                                 # the trousers bulge over the boots
+    d = smin(d, np.where(y < 0.42, shaft_q(foot(P)) * float(FS.min()) - 0.0110, 1.0), 0.020)      # room for the boot all around
+    d = smax(d, 0.203 - y, 0.030)                                                                 # the trousers bulge over the boots
     rg = bib_region(P)
     s = torso(P)
     up = smax(s - 0.0125 - 0.0030 * step(-0.0130, -0.0110, rg) * 0 - 0.0040 * step(-0.012, -0.008, rg), rg, 0.007)
@@ -804,16 +823,8 @@ def herbs_paint(P, N):
 
 
 # ---- boots
-TOE = rot(0, 14, 0)
-FS = np.array([0.860, 0.850, 0.850], F32)
-
-
-def foot(P):
-    return local(mirror(P), (0.1105, 0, -0.004), TOE) / FS
-
-
 def boot_q(q):
-    d = cone(q, (0, 0.262, -0.012), (0, 0.105, -0.008), 0.0720, 0.0700)
+    d = smax(shaft_q(q), np.hypot(q[:, 0], q[:, 2] + 0.012) - lerp(0.0760, 0.0500, step(0.222, 0.246, q[:, 1])), 0.004)      # narrow where it is inside the trousers
     d = smin(d, ellipsoid(q, (0.004, 0.082, 0.070), (0.074, 0.066, 0.118)), 0.035)
     d = smin(d, ellipsoid(q, (0.006, 0.079, 0.128), (0.080, 0.062, 0.076)), 0.03)
     d = smin(d, ellipsoid(q, (0, 0.066, -0.036), (0.068, 0.062, 0.064)), 0.03)

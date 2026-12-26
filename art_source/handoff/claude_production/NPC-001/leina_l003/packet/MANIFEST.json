@@ -1,0 +1,221 @@
+{
+ "id": "NPC-001 Leina L003",
+ "file": "leina_l003_game.glb",
+ "bytes": 4716912,
+ "sha256": "6a6c33821e1c3ab93fbbbf3502abdd4a83e030f3cd65ceaceac2ac14d406d82b",
+ "triangles": 53821,
+ "parts": {
+  "leina_skinned_character": {
+   "triangles": 53341,
+   "vertices": 42784,
+   "low": [
+    -0.2693,
+    -0.0,
+    -0.4691
+   ],
+   "high": [
+    0.2696,
+    1.5118,
+    0.1752
+   ],
+   "materials": [
+    "Leina_painted",
+    "Leina_eyes",
+    "Leina_metal"
+   ],
+   "blend_shapes": []
+  },
+  "leina_lids": {
+   "triangles": 480,
+   "vertices": 320,
+   "low": [
+    -0.0914,
+    1.2657,
+    0.1193
+   ],
+   "high": [
+    0.0914,
+    1.2937,
+    0.1377
+   ],
+   "materials": [
+    "Leina_lids"
+   ],
+   "blend_shapes": [
+    "blink"
+   ]
+  }
+ },
+ "other_nodes": [
+  "jaw",
+  "pony_tip",
+  "pony_base",
+  "head",
+  "hand_l_socket",
+  "hand_l",
+  "forearm_l",
+  "upper_arm_l",
+  "hand_r_socket",
+  "hand_r",
+  "forearm_r",
+  "upper_arm_r",
+  "chest",
+  "spine",
+  "foot_l",
+  "shin_l",
+  "thigh_l",
+  "foot_r",
+  "shin_r",
+  "thigh_r",
+  "hips",
+  "root",
+  "leina_rig",
+  "leina"
+ ],
+ "joints": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "head",
+  "jaw",
+  "pony_base",
+  "pony_tip",
+  "upper_arm_l",
+  "forearm_l",
+  "hand_l",
+  "upper_arm_r",
+  "forearm_r",
+  "hand_r",
+  "thigh_l",
+  "shin_l",
+  "foot_l",
+  "thigh_r",
+  "shin_r",
+  "foot_r"
+ ],
+ "actions": {
+  "idle": {
+   "channels": 60,
+   "seconds": 3.0
+  },
+  "talk": {
+   "channels": 60,
+   "seconds": 2.0
+  }
+ },
+ "pictures": [
+  {
+   "name": "leina_basecolor",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1984370,
+   "sha256": "df5bd91863d8476aca11eb0a1398529b98892955b37de3556179ca36e8214c5d"
+  }
+ ],
+ "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
+ "modelled_parts": {
+  "head": 7585,
+  "eyes": 1097,
+  "brows": 519,
+  "hair": 4573,
+  "fringe": 4796,
+  "ponytail": 6720,
+  "shirt": 4292,
+  "sleeves": 1500,
+  "wrists": 420,
+  "gloves": 4188,
+  "dungarees": 6340,
+  "straps": 1176,
+  "buckles": 618,
+  "belt": 888,
+  "pouches": 1367,
+  "bag": 1477,
+  "bag_things": 616,
+  "pocket": 737,
+  "herbs": 846,
+  "boots": 2698,
+  "soles": 888,
+  "lids": 480
+ },
+ "rig_against_original": {
+  "original": "leina_original_rig.glb",
+  "original_sha256": "32fe4f8ed7944d603cc0b550d7339fe5802409305a46ccd5e983b7e81a189011",
+  "joint_names_and_order": true,
+  "nodes_kept": true,
+  "parents": true,
+  "rest_transforms_same_numbers": true,
+  "rest_transforms_largest_difference": 0.0,
+  "inverse_bind_matrices_same_bytes": true,
+  "inverse_bind_matrices_sha256": "aea8bf68860f9c07cb07c04bcd1ceb64744a5e3460f57033d5367dfe7a61aa2f",
+  "actions": {
+   "idle": {
+    "channels": 60,
+    "same_channels": true,
+    "same_bytes": true
+   },
+   "talk": {
+    "channels": 60,
+    "same_channels": true,
+    "same_bytes": true
+   }
+  },
+  "extra_actions": [],
+  "sockets": {
+   "hand_l_socket": {
+    "parent": "hand_l",
+    "same": true
+   },
+   "hand_r_socket": {
+    "parent": "hand_r",
+    "same": true
+   }
+  },
+  "everything_the_same": true
+ },
+ "imported_again": {
+  "program": "3.6.23",
+  "bones": 20,
+  "actions": [
+   "idle_leina_rig",
+   "talk_leina_rig"
+  ],
+  "parts": {
+   "leina_skinned_character": {
+    "triangles": 53341,
+    "vertices": 42784,
+    "low": [
+     -0.2693,
+     -0.0,
+     -0.4691
+    ],
+    "high": [
+     0.2696,
+     1.5118,
+     0.1752
+    ],
+    "blend_shapes": []
+   },
+   "leina_lids": {
+    "triangles": 480,
+    "vertices": 320,
+    "low": [
+     -0.0914,
+     1.2657,
+     0.1193
+    ],
+    "high": [
+     0.0914,
+     1.2937,
+     0.1377
+    ],
+    "blend_shapes": [
+     "blink"
+    ]
+   }
+  }
+ }
+}

@@ -36,8 +36,8 @@ python3 build_bronkings.py bronkings_original_rig.glb bronkings_b002_game.glb
 - `packet/bronkings_b002_game.glb`: 3,816,808 bytes, sha256 `00fbafaf0ab99c965b5bf5610144588883018a75f797ff999691674678c234c6`.
 - 50,707 triangles: `bronkings_skinned_character` 50,227, `bronkings_lids` 480 with the blend shape `blink`.
 - One base colour picture of 2048 x 2048 (PNG, 1.4 MB). No normal map, roughness is one number per material.
-- 19 modelled body parts and the lids are listed by name in `packet/MANIFEST.json` with their triangles. The builder stops when a
-  part is missing, listed twice or empty, and `packet.py check` refuses a file that no longer matches.
+- 19 modelled body parts and the lids are listed by name in `packet/MANIFEST.json` with their triangles. `packet.py write`
+  stops when a part is listed twice, is empty, or when the sum differs from the file. `packet.py check` refuses a file that no longer matches.
 - Metres, +Y up, +Z towards the front, origin on the ground between the feet. Height 1.747 m.
 
 ```bash
@@ -74,7 +74,9 @@ The picture beside the painting is not in the repository, because the painting s
 - The rig's arms are shorter than the painted ones. In the painted stance the fists and the hammer sit higher than painted.
 - The mouth does not open. The original rig has a `jaw` bone and `talk` moves it, the closed lips move a little with it.
 - The brows, apron tools and pouch have no bones of their own and move with the head, the hips and the chest.
-- At the shoulders 22 faces on each side are stretched when the arm hangs down. I did not see a hole or a crease there in the views above.
+- At the shoulders 22 faces on each side have corners whose arm weights differ by more than 0.45, so they stretch when an arm is lifted far. I did not
+  see a hole or a crease there in the views above.
+- 3 of 24,452 vertices of the body, all on the boots, look the wrong way in a crease. The check for that was written on 26 December after this file was built.
 - The blink needs code that drives the blend shape. `KEYART-001/viewer.gd` and `gameplay/GAME-008/demo/actor.gd` show how.
 - Frame rate on the PC is not measured.
 

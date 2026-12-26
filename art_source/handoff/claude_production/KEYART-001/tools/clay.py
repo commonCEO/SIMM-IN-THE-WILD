@@ -329,6 +329,46 @@ def tidy(p):
     return n
 
 
+def turned(p):
+    """Used vertices whose triangles look the other way than the surface: a thin wall was pushed through."""
+    A = p.V[p.T]
+    f = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0])
+    n = np.zeros((len(p.V), 3))
+    for k in range(3):
+        np.add.at(n, p.T[:, k], f)
+    used = np.unique(p.T)
+    return used[(n[used] * p.N[used]).sum(1) < 0.10 * np.linalg.norm(n[used], axis=1)]
+
+
+def mend(p, far=0.0006):
+    """Vertices that did not reach the surface (they hang in a crease between two shapes) or went through a thin wall start again from their neighbours."""
+    used = np.unique(p.T)
+    bad = np.union1d(used[~(np.abs(p.f(p.V[used])) < far)], turned(p))
+    for v in bad:
+        ring1 = np.setdiff1d(p.T[(p.T == v).any(1)], bad)
+        if not len(ring1):
+            continue
+        A = p.V[ring1]
+        m = A.mean(0)
+        c = settle(p.f, np.concatenate([m[None], (A + m) / 2, (A + p.V[v]) / 2, A * 0.8 + m * 0.2]).astype(F32), p.h, 8)
+        e = np.abs(p.f(c))
+        n = normals(p.f, c, p.h * 0.35)
+        e = np.where((n * p.N[ring1].mean(0)).sum(1) > 0.2, e, 1)
+        w = np.linalg.norm(c - m, axis=1) + np.where(e < far, 0, 1)
+        k = int(np.nanargmin(w))
+        if e[k] < far:
+            p.V[v] = c[k]
+            p.N[v] = n[k]
+        else:                                                     # no place for it: it joins the nearest neighbour
+            j = ring1[np.argmin(np.linalg.norm(A - p.V[v], axis=1))]
+            p.T[p.T == v] = j
+            ok = (p.T[:, 0] != p.T[:, 1]) & (p.T[:, 1] != p.T[:, 2]) & (p.T[:, 2] != p.T[:, 0])
+            if p.UV is not None:
+                p.UV = p.UV.reshape(-1, 3, 2)[ok].reshape(-1, 2)
+            p.T = p.T[ok]
+    return len(bad)
+
+
 def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004, max_angle=66.0, clean=False):
     """Mesh every part, drop faces buried in other parts, thin and unwrap in Blender, settle again."""
     few = len(parts) < 3
@@ -380,12 +420,25 @@ def build(parts, atlas=2048, hide_depth=0.006, uv=True, log=print, margin=0.004,
         p.V, p.N = V, N
     if clean:
         log(f'{sum(tidy(p) for p in parts)} slivers and turned triangles collapsed')
+        for turn in range(4):
+            n = {p.name: mend(p) for p in parts}
+            if not any(n.values()):
+                break
+            log('  mended vertices: ' + ', '.join(f'{k} {v}' for k, v in n.items() if v))
+            for p in parts:
+                if n[p.name]:
+                    tidy(p)
     for p in parts:                                               # vertices that did not reach the surface mark a broken place
-        e = np.abs(p.f(p.V))
+        e = np.zeros(len(p.V), F32)
+        used = np.unique(p.T)
+        e[used] = np.abs(p.f(p.V[used]))
         b = np.flatnonzero(~(e < 0.0008))
         if len(b):
             k = b[np.argmax(np.nan_to_num(e[b], nan=9))]
             log(f'  {p.name}: {len(b)} of {len(p.V)} vertices more than 0.8 mm off, worst {e[k] * 1000:.1f} mm at {np.round(p.V[k], 3).tolist()}')
+        b = turned(p)
+        if len(b):
+            log(f'  {p.name}: {len(b)} vertices with the surface turned over, first at {np.round(p.V[b[0]], 3).tolist()}')
     if uv:
         uv_check(parts, atlas, log)
     log(f'{len(parts)} parts, {sum(len(p.T) for p in parts)} triangles')

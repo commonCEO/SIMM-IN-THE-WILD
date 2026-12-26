@@ -45,7 +45,8 @@ Godot 4.7.2 Forward+ with a software Vulkan driver on Linux, made by `../../KEYA
 
 - The walk of the original rig never lifts a foot. The prototype adds a small hop in code (`gameplay/GAME-008/demo/actor.gd`). The action
   itself is unchanged.
-- 13.6 MB, mostly pictures.
+- 13.6 MB, mostly pictures. 4,262,270 bytes of that are the old PNG colour picture of G002, which stays unused beside the new JPEG of 839,492 bytes,
+  because the data block of G002 was kept as it was. It can be taken out in the next version.
 - The cheeks keep the strong red of G002.
 - The blink needs code that drives the blend shape, see `gameplay/GAME-008/demo/actor.gd`.
 - Frame rate on the PC is not measured.
