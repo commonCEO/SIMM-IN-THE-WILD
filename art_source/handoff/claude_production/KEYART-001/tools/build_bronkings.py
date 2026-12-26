@@ -166,6 +166,7 @@ def head_paint(P, N):
     M = mirror(P)
     c = col(P, SKIN) * (1 + 0.016 * fbm(P, 22, 2, 3)[:, None])
     c = shaded(c, N, 0.95, lerp(np.array([0.88, 0.70, 0.92], F32), np.array([0.98, 0.92, 1.40], F32), step(1.590, 1.690, P[:, 1])[:, None]))      # the crown stays light and pink
+    c = mix(c, hexc('dc9468'), 0.55 * step(0.0, -0.7, N[:, 2]))                                        # the back of the head, which the painting does not show, keeps the plain skin
     c = mix(c, hexc('fbcf9c'), 0.62 * step(0.15, 0.90, N @ SUN) * step(1.46, 1.58, P[:, 1]))              # pale forehead and temple in the light
     c = mix(c, hexc('e08a4e'), 0.40 * step(1.50, 1.41, P[:, 1]))                                    # warmer towards the jaw
     c = mix(c, hexc('cc5c46'), 0.55 * step(-0.01, 0.07, P[:, 0]) * gauss(P, (0.095, 1.500, 0.095), (0.050, 0.046, 0.080)))      # the far cheek is pink

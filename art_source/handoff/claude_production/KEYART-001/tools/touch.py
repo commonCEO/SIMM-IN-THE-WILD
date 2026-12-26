@@ -20,6 +20,7 @@ from clay import srgb_to_linear                                                 
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
 SKIP = ('eyes', 'lids')
+HUE = dict(head=0.20, hair=0.20, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, band=0.13, pocket=0.18, straps=0.20)      # how far the hue may move; 0.26 for all others
 ONE = ('brows', 'soles', 'buckles')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
 
@@ -157,7 +158,7 @@ def main():
         new = np.stack([parts[0] + parts[1], parts[0] - parts[1] - parts[2], parts[0] + parts[2]], 1)
         amp = amp + new
         light = amp.mean(1, keepdims=True)                                       # broad light and shade may differ a lot, hue only a little
-        amp = np.clip(light, -0.95, 0.95) + np.clip(amp - light, -0.30, 0.30)
+        amp = np.clip(light, -0.95, 0.95) + np.clip(amp - light, -HUE.get(n, 0.26), HUE.get(n, 0.26))
         table[n] = dict(r=r, at=np.round(np.concatenate([c, amp], 1), 3).tolist())
         d = np.abs(ref[m] - mine[m]).mean() * 255
         print(f'{n:14s} {int(m.sum()):5d} px, {len(c):2d} spots, mean difference now {d:5.1f} of 255, colour painted {(ref[m].mean(0) * 255).astype(int).tolist()} mine {(mine[m].mean(0) * 255).astype(int).tolist()}')
