@@ -47,7 +47,26 @@ python3 build_simm_e002.py ../../ART-005/image_to_3d_g001/packet_g002/simm_g002_
 python3 packet.py check simm_e002_game.glb MANIFEST.json
 ```
 
-The builder stops if one array of the body mesh, the skin or an action differs from G002.
+The builder stops if one array of the body mesh, the skin or an action differs from G002. It writes the light picture beside the
+model when `KEYART-001/tools/touch_simm.json` is there.
+
+## The light picture is optional (added on 27 December, about 08:55 UTC)
+
+`packet/simm_e002_game_key.png` has the same layout as the colour picture. It holds only how much lighter or darker the key art paints each
+place in this one stance: natural logarithm of the factor plus 1.7, divided by 3.1. `KEYART-001/layer.gdshader` lays it over the figure in that
+scene. The model is the same file as before and does not know the light picture. The game should not use it: it is right for one stance and one
+direction of the sun. `MANIFEST.json` lists the file under `extra_files`, and `packet.py check` refuses a packet in which it is missing or different.
+
+Mean colour difference from the key art in the KEYART-001 scene, camera of the painting, on a scale of 0 to 255:
+
+| | without the light picture | with it |
+|---|---|---|
+| Inside the painted outlines of the parts, borders left out (10,094 pixels) | 19.9 | 5.8 |
+| All pixels of the figure (20,363) | 22.6 | 11.9 |
+
+Simm is wider in this scene than in the painting. For the comparison the painting is bent over the figure through 148 pairs of places
+(`KEYART-001/tools/strokes_simm.json`), so that sleeve is compared with sleeve and hair with hair. The second row also counts the soft
+borders between the parts, where nothing was measured.
 
 ## Eyes and brows as the measure for the other two
 
@@ -69,6 +88,7 @@ Simm's own brows rise outwards from the camera of the game. The fringe covers mo
 - `packet/simm_e002_game.glb`: 9,537,068 bytes, sha256 `295b7860d720a8c7a6fdd9a000659dbed7bbd26087e08344402bcdc8c295f8b8`.
 - 50,748 triangles in three named meshes, listed in `packet/MANIFEST.json`. `packet.py check` refuses a file with a missing, double or changed part.
 - Metres, +Y up, +Z towards the front, origin on the ground between the feet. Height 1.400 m.
+- `packet/simm_e002_game_key.png`: 1,623,178 bytes, sha256 `a15dfb7fa699e9d2f5493fdd955d6794f5e583aeacb2d8d0da083c45646372fc`.
 - Compared with G002 (sha256 `3c0bf7e7271550257babbc873b19bad76b55f2ecfe099950d7e3cac73eb26fad`): everything the contract protects is the same.
 
 ## Review pictures

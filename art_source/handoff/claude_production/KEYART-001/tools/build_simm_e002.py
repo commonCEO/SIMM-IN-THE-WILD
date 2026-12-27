@@ -1,7 +1,9 @@
 """Simm E002: the eyes and the blink of E001, and the colours of the painting. Only the colour picture of G002 changes: every texel is
 multiplied by a factor that depends on its material (told apart by colour and by its place on the body at rest) and on whether it lies on
 a ridge or in a groove. No direction of light is painted in, because Simm walks and turns. Mesh, rig, weights and actions stay byte for byte.
-Run: python3 build_simm_e002.py <simm_g002_game.glb> <out.glb>"""
+Run: python3 build_simm_e002.py <simm_g002_game.glb> <out.glb> [--shape]
+Beside the GLB it writes <out>_key.png, the light of the key picture as a layer of its own, if touch_simm.json is there. --shape: the mesh as arrays for touch.py."""
+import os
 import sys
 import io
 from PIL import Image
@@ -174,3 +176,50 @@ for i, k in same:
     assert accessor(j, b, i).tobytes() == accessor(j2, b2, k).tobytes(), ('changed', i)
 assert [{k: v for k, v in n0.items() if k != 'children'} for n0 in j['nodes']] == [{k: v for k, v in n1.items() if k != 'children'} for n1 in j2['nodes'][:len(j['nodes'])]], 'a node changed'
 print('simm e002:', n, 'triangles added,', len(same), 'arrays of G002 compared and equal,', len(b2), 'bytes')
+
+# The light of the key picture, for the still stance of that picture only, as Leina and Bronkings have it: touch.py measures it in the painting for each
+# material. It is a picture beside the model. Neither the GLB nor its textures know it.
+PART = dict(head=face, hands=hand, jacket=coat, hair=hair, trousers=legs, cuffs=cuff, straps=strap, boots=boot, shirt=vest, pack=pack)
+
+
+def give(where, to, *of):
+    """For this light only: what the colours of G002 mistook for another material (folds of the sleeves, neck, gaps between the fingers) belongs to the part it lies on."""
+    for n_ in of or [n_ for n_ in PART if n_ != to]:
+        q_ = PART[n_] * where
+        PART[n_], PART[to] = PART[n_] - q_, PART[to] + q_
+
+
+SIDE, UP, FRONT = np.abs(P[..., 0]), P[..., 1], P[..., 2]                                            # metres at rest
+give((SIDE > 0.19) & (UP > 0.515) & (UP < 0.80), 'jacket')
+give((SIDE > 0.165) & (UP > 0.34) & (UP < 0.515), 'hands', 'head', 'straps', 'pack', 'boots', 'shirt', 'cuffs', 'hair')
+give((SIDE < 0.085) & (UP > 0.785) & (UP < 0.885) & (FRONT > -0.02), 'head', 'shirt')
+give((SIDE < 0.16) & (UP > 0.83) & (UP < 0.93), 'jacket', 'pack', 'straps')
+give(UP > 0.87, 'head', 'hands')
+give((UP > 0.232) & (UP < 0.40), 'trousers', 'cuffs')
+give((SIDE < 0.10) & (UP > 0.40) & (UP < 0.80) & (FRONT > 0), 'shirt', 'boots')
+give((UP > 0.60) & (UP < 0.85) & (FRONT < -0.10), 'pack', 'boots')
+PART['hands'] = PART['hands'] + np.clip(1 - sum(PART.values()), 0, 1) * ((SIDE > 0.185) & (UP > 0.34) & (UP < 0.515))     # the inner sides of the fingers had no part
+SUM = sum(PART.values())                                                                             # every place takes the light once, also where two materials meet
+PART = {n: m / np.where(SUM > 0.05, SUM, 1) for n, m in PART.items()}
+if '--shape' in sys.argv:
+    size = im.shape[0]
+    at = np.clip((U * size).astype(int), 0, size - 1)
+    own = np.argmax(np.stack([m[at[:, 1], at[:, 0]] for m in PART.values()], 1), 1)
+    w, sure = weld(V), np.where(on[at[:, 1], at[:, 0]], 1.0, 0.01)                                      # a corner beside its island shows no colour of its own
+    for _ in range(4):                                                                               # single specks of another colour belong to what lies round them
+        near = np.zeros((w.max() + 1, len(PART)))
+        for q in ((0, 1), (1, 2), (2, 0), (0, 0)):
+            for r0, r1_ in (q, q[::-1]):
+                np.add.at(near, (w[T[:, r0]], own[T[:, r1_]]), sure[T[:, r1_]])
+        own, sure = np.argmax(near, 1)[w], np.ones(len(V))
+    np.savez(sys.argv[2].replace('.glb', '_shape.npz'), V=V, T=T, part=own, names=np.array(list(PART)), J=accessor(j, b, prim['attributes']['JOINTS_0']),
+             W=accessor(j, b, prim['attributes']['WEIGHTS_0']), bones=np.array(joints))
+TOUCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'touch_simm.json')
+if os.path.exists(TOUCH):
+    key = np.zeros(im.shape, F32)
+    for name, q in json.load(open(TOUCH)).items():
+        k = on & (PART[name] > 0.01)
+        key[k] += PART[name][k][:, None] * touches(q['at'], q['r'], q.get('lines', ()))(P[k], pic[k])
+    print('light picture:', int((key[on] > 1.4).any(1).sum()), 'and', int((key[on] < -1.7).any(1).sum()), 'texels of', int(on.sum()), 'beyond its range')
+    key = dilate((np.clip(key, -1.7, 1.4) + 1.7) / 3.1, on.copy(), 12)
+    open(sys.argv[2].replace('.glb', '_key.png'), 'wb').write(png_bytes(key))

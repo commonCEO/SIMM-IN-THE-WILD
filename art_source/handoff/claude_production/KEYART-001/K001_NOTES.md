@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, about 07:55 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, about 08:55 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -19,7 +19,7 @@ GODOT=/path/to/godot ./prepare.sh
 ```
 
 `prepare.sh` copies what lives in other packets of this repository and then imports the project: Simm (ART-005 E002),
-Leina (NPC-001 L004) and Bronkings (NPC-001 B003) with their two light pictures, the understory plants (ENV-009 US001) and
+Leina (NPC-001 L004) and Bronkings (NPC-001 B003), each with a light picture, the understory plants (ENV-009 US001) and
 the earth picture (ENV-006 GS001). Everything else is in `assets/`. `clearing.tscn` is the main scene.
 
 ```bash
@@ -38,8 +38,8 @@ GODOT=/path/to/godot ./shot.sh out.png 2048x1270 --wait=6
 | `--set=shadow:0` | no cast shadows |
 | `--set=ids:1` | every model in one flat colour of its own, for `tools/lightfit.py` |
 
-`view.sh` shows single models. `--people=1` gives them the light of the people, `--key=1` adds the light layer (it needs
-`--people=1`), `--clay=1` shows the bare shape and `--blend=blink` shuts the eyes.
+`view.sh` shows single models. `--people=1` gives them the light of the people, `--key=1` adds the light layer of Leina or
+Bronkings (it needs `--people=1`), `--clay=1` shows the bare shape and `--blend=blink` shuts the eyes.
 
 ## What is in it now
 
@@ -129,7 +129,20 @@ measured part. The table belongs to this scene. The models and their textures do
 at another place needs new numbers. `layout.py --plain` leaves the table out.
 
 **Light layer of the people**. The colour textures of the characters hold no direction of light. What the painting shows as
-light on Leina and Bronkings is measured into `<name>_key.png` (`tools/touch.py`) and only this scene uses it.
+light on them is measured into `<name>_key.png` (`tools/touch.py`) and only this scene uses it. For Leina and Bronkings the
+shader of the people multiplies it. Simm keeps the material of the file, so `layer.gdshader` lays it over the drawn figure.
+
+Simm is wider in the scene than in the painting. `tools/strokes_simm.json` therefore holds the painted outlines of hair, face,
+jacket and the other parts, and 148 pairs of places that belong together, such as the same corner of a sleeve in the painting
+and in the scene. `touch.py` bends the painting over the figure through these pairs and then compares part with part. Only
+the measured numbers are kept (`tools/touch_simm.json`). What lies outside the outlines takes the light of the nearest places.
+`build_simm_e002.py` bakes the numbers into the light picture. It gives folds of the sleeves, the neck and the gaps between
+the fingers to the part they lie on, because their colours look like other materials.
+
+Inside the outlines (10,094 pixels, borders left out) the mean colour difference fell from 19.9 to 5.8 of 255: hair from 24.7
+to 5.8, jacket from 25.2 to 7.7, face from 14.2 to 3.7, hands from 14.1 to 6.4, boots from 14.5 to 5.6, trousers from 6.0 to
+2.2. The backpack shows only 48 pixels there and went from 15.9 to 11.8. Over all 20,363 pixels of the figure the difference
+fell from 22.6 to 11.9. If a light picture is missing in `assets/`, the scene still runs and writes a warning.
 
 **Poses** (`tools/posefit.py`, `poses.json`). The poses of the people are fitted to places measured in the painting. The rigs are
 not changed. Simm followed as the last one: 24 places moved from 10.6 to 3.2 pixels away on average, the eyes to less than 1
@@ -137,20 +150,21 @@ pixel. The figure is set 2.6 cm lower along the line of sight, so that the boots
 (GAME-008) keeps Simm's calmer stance, because Simm turns every way there.
 
 **Simm's shade.** In the painting it starts at both boots and runs down to the right, longer than the sun of this scene throws
-it. It is laid on the ground as five soft patches. `tools/shadefit.py` gave the start values, the rest was set by hand. At 19
-places it differs from the painted colour by 8.7 of 255 on average. The sun throws no second shade of this figure here.
+it. It is laid on the ground as ten soft patches. `tools/shadefit.py` gave the start values, the rest was set by hand. At 19
+places it differed from the painted colour by 8.7 of 255 on average. Four of the patches lie right at the soles and came last:
+at 21 places around the boots the difference fell from 18.1 to 6.9. The sun throws no second shade of this figure here.
 
 **Instruments** (`ui/`). Level box, hearts, sun and tool bar are drawn by code with pictures photographed from the item models.
 `hudtest.tscn` draws the same instruments over any picture. Fonts: Outfit (SIL OFL) and DejaVu Serif Bold.
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v8.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v9.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
 | whole picture | 110.5 / 57.4 | 110.2 / 57.7 |
-| clearing in the middle | 169.2 / 46.5 | 170.7 / 45.2 |
+| clearing in the middle | 169.2 / 46.5 | 170.8 / 44.9 |
 | top | 91.5 / 54.6 | 90.1 / 53.6 |
 | left | 100.6 / 52.6 | 101.6 / 51.0 |
 | right | 106.3 / 53.8 | 108.4 / 56.0 |
@@ -183,7 +197,8 @@ Mean colour of the crowns in 23 boxes on their leaves (red, green, blue), measur
 | 04:43 UTC (`review/clearing_v5.png`) | 2136 | |
 | 05:37 UTC (`review/clearing_v6.png`) | 1877 | soft light over each plant |
 | 07:10 UTC (`review/clearing_v7.png`) | 1607 | four measured oaks, new pines, birch, bushes, flower bed and tent, light fitted again |
-| this one (`review/clearing_v8.png`) | 1605 | Simm's stance and shade as painted |
+| 07:52 UTC (`review/clearing_v8.png`) | 1605 | Simm's stance and shade as painted |
+| this one (`review/clearing_v9.png`) | 1592 | painted light on Simm, darker shade right at the soles |
 
 In 28 boxes that lie on single sides of plants the mean brightness is off by 5.3 of 255 on average, before by 8.0 and by 12.3.
 
@@ -254,7 +269,7 @@ PC's graphics card.
   `NPC-001/bronkings_b003`).
 - Simm's head is about 15 percent wider than the painted one. Face and skull are held on Codex's word, so only the user or
   Codex can reopen them. Eyes, mouth and chin sit where they are painted, the tips of the hair stand up to 12 pixels too far
-  out. The hair is darker and has no painted shine, and less of the backpack shows.
+  out. The hair lies in fewer and broader locks than painted, and less of the backpack shows.
 - Forest outside the painted picture (behind, left and right) uses the same models at places I chose. The painting says
   nothing about it.
 - The scene is crisper than the painting. Detail of 1.5 pixels is 2 to 4 times as strong in most parts, detail of 6 pixels

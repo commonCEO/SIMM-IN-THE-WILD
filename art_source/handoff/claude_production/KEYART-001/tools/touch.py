@@ -10,7 +10,9 @@ count little. The result is a short table of places and factors (natural logarit
 its own painted texture with it. A second run adds what is still missing to the same spots.
 
 Brush strokes: strokes_<who>.json next to this file holds, for each part, lines traced by eye on the painting: [half width in its pixels,
-[[x, y], ...]]. The entry _hidden holds outlines of things that stand in front of the figure in the painting. The strokes are laid on the model here, and how much lighter, darker or warmer a stroke has to be is measured in the same way."""
+[[x, y], ...]]. The entry _hidden holds outlines of things that stand in front of the figure in the painting. The entry _only holds, for a part, outlines of the
+same part in the painting: outside of them it is not compared, and what lies there takes the light of the nearest spots. The entry _pairs holds, for a group of parts, pairs of places
+[x and y in the scene, x and y in the painting] that show the same thing. The painting is bent over the figure through them, for a figure whose shape differs from the painted one. The strokes are laid on the model here, and how much lighter, darker or warmer a stroke has to be is measured in the same way."""
 import json
 import os
 import sys
@@ -22,9 +24,10 @@ from clay import srgb_to_linear, stroke                                         
 
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
+FINE = dict(simm=dict(hair=(0.040, 0.037), jacket=(0.036, 0.034), hands=(0.030, 0.028), straps=(0.036, 0.034), pack=(0.036, 0.034), boots=(0.045, 0.042), trousers=(0.045, 0.042), shirt=(0.045, 0.042), cuffs=(0.036, 0.034)))   # the same for one person only
 SKIP = ('eyes', 'lids', 'fringe', 'pouch_studs')
-HUE = dict(head=0.20, hair=0.24, front_hair=0.24, ponytail=0.24, fringe=0.24, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, pocket=0.18, lip=0.16, straps=0.10, shirt=0.18)      # how far the hue may move; 0.26 for all others
-PINK = dict(bronkings=dict(head=(0.16, 0.16)))                                    # skin: how far green may fall below and blue rise above the light of a spot
+HUE = dict(jacket=0.42, head=0.20, hair=0.24, front_hair=0.24, ponytail=0.24, fringe=0.24, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, pocket=0.18, lip=0.16, straps=0.10, shirt=0.18)      # how far the hue may move; 0.26 for all others
+PINK = dict(bronkings=dict(head=(0.16, 0.16)), simm=dict(head=(0.10, 0.16), hands=(0.10, 0.16)))                                    # skin: how far green may fall below and blue rise above the light of a spot
 ONE = ('brows', 'soles', 'buckles', 'studs', 'fringe')                                            # parts that take one colour
 FAR = ('head', 'arm_l', 'arm_r')                                                # skin beside a bright ground: a wider border is left out
 
@@ -97,11 +100,35 @@ def grow(m, n):
     return m
 
 
-def spots(P, gap):
+def bend(pairs, at, stiff=6.0):
+    """Places in the painting for places in the scene: a thin plate through the pairs, slightly smoothed."""
+    s, q = np.asarray(pairs, float)[:, :2], np.asarray(pairs, float)[:, 2:]
+    n = len(s)
+
+    def u(a, b):
+        r = ((a[:, None] - b[None]) ** 2).sum(2)
+        return r * np.log(np.maximum(r, 1e-9)) / 2
+    A = np.zeros((n + 3, n + 3))
+    A[:n, :n], A[:n, n:] = u(s, s) + stiff * np.eye(n), np.c_[np.ones(n), s]
+    A[n:, :n] = A[:n, n:].T
+    k = np.linalg.solve(A, np.r_[q - s, np.zeros((3, 2))])
+    return np.concatenate([p + u(p, s) @ k[:n] + np.c_[np.ones(len(p)), p] @ k[n:] for p in np.array_split(at, len(at) // 40000 + 1)])
+
+
+def sample(im, xy):
+    """A picture read between its pixels (centres at .5)."""
+    h, w = im.shape[:2]
+    x, y = np.clip(xy[:, 0] - 0.5, 0, w - 1.001), np.clip(xy[:, 1] - 0.5, 0, h - 1.001)
+    i, j = x.astype(int), y.astype(int)
+    fx, fy = ((x - i), (y - j)) if im.ndim == 2 else ((x - i)[:, None], (y - j)[:, None])
+    return (im[j, i] * (1 - fx) + im[j, i + 1] * fx) * (1 - fy) + (im[j + 1, i] * (1 - fx) + im[j + 1, i + 1] * fx) * fy
+
+
+def spots(P, gap, most=60):
     """Places that lie at least gap apart, chosen from P one after the other, always the one farthest from the others."""
     i = [int(np.argmin(np.linalg.norm(P - P.mean(0), axis=1)))]
     d = np.linalg.norm(P - P[i[0]], axis=1)
-    while d.max() > gap and len(i) < 60:
+    while d.max() > gap and len(i) < most:
         i.append(int(d.argmax()))
         d = np.minimum(d, np.linalg.norm(P - P[i[-1]], axis=1))
     return P[i]
@@ -127,20 +154,49 @@ def main():
     to = C - W[T].mean(1)
     face = (fn * to).sum(1) / np.maximum(np.linalg.norm(fn, axis=1) * np.linalg.norm(to, axis=1), 1e-12)
     face = np.where(tid >= 0, np.abs(face[np.maximum(tid, 0)]), 0)                      # 1: seen from the front, 0: from the side
-    a, b = srgb_to_linear(ref), srgb_to_linear(mine)
-    want = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.1, 1.1)
-    a = srgb_to_linear(np.asarray(Image.open(painting).convert('RGB').crop((x0, y0, x0 + w, y0 + h)), float) / 255)
-    b = srgb_to_linear(np.asarray(im.filter(ImageFilter.GaussianBlur(0.75 * zoom)).resize((w, h), Image.BOX), float) / 255)
-    sharp = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.6, 1.6)                       # the same with the small strokes still in it
     traced = os.path.join(HERE, f'strokes_{who}.json')
     traced = json.load(open(traced)) if os.path.exists(traced) else {}
+    whole_painting = Image.open(painting).convert('RGB')
+    plain = np.asarray(whole_painting.crop((x0, y0, x0 + w, y0 + h)), float) / 255
+    group, over, bent4, pairs_of = {}, {}, {}, traced.pop('_pairs', {})
+    for key, pairs in pairs_of.items():                             # the painting bent over the figure
+        g = np.stack(np.meshgrid(np.arange(w) + x0 + 0.5, np.arange(h) + y0 + 0.5), 2).reshape(-1, 2)
+        over[key] = bend(pairs, g)
+        for n in key.split():
+            group[n] = key
+        here = np.isin(pid, [names.index(n) for n in key.split() if n in names])
+        soft, hard = np.asarray(whole_painting.filter(ImageFilter.GaussianBlur(1.0)), float) / 255, np.asarray(whole_painting, float) / 255
+        ref, plain = (np.where(here[..., None], sample(v, over[key]).reshape(h, w, 3), old_) for v, old_ in ((soft, ref), (hard, plain)))
+    for a in sys.argv[8:]:
+        if a.startswith('--bent='):                                                # to check the pairs by eye: the painting as it is compared, beside the scene
+            Image.fromarray((np.concatenate([np.where(pid[..., None] >= 0, plain, plain * 0.5 + 0.5), mine], 1) * 255).round().astype(np.uint8)).resize((w * 8, h * 4), Image.LANCZOS).save(a[7:])
+    a, b = srgb_to_linear(ref), srgb_to_linear(mine)
+    want = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.1, 1.1)
+    a = srgb_to_linear(plain)
+    b = srgb_to_linear(np.asarray(im.filter(ImageFilter.GaussianBlur(0.75 * zoom)).resize((w, h), Image.BOX), float) / 255)
+    sharp = np.clip(np.log(a + 0.006) - np.log(b + 0.006), -1.6, 1.6)                       # the same with the small strokes still in it
     if traced:
         t4, b4 = raster((xy - [x0, y0]) * 4, z, T, w * 4, h * 4)
         own4 = np.where(t4 >= 0, owner[T[np.maximum(t4, 0), 0]], -1)
     for px in traced.pop('_hidden', []):                                           # what the painting hides behind something else is not compared
         im_ = Image.new('L', (w, h), 0)
         ImageDraw.Draw(im_).polygon([(x - x0, y - y0) for x, y in px], fill=1)
-        pid = np.where(np.asarray(im_) > 0, -1, pid)
+        covered = np.asarray(im_) > 0
+        for n, key in group.items():
+            if n in names:
+                covered = covered | ((pid == names.index(n)) & (sample(np.asarray(im_, float), over[key] - [x0, y0]).reshape(h, w) > 0.5))
+        pid = np.where(covered, -1, pid)
+    only = {}
+    for n, outlines in traced.pop('_only', {}).items():
+        im_ = Image.new('L', (w * 4, h * 4), 0)
+        for px in outlines:
+            ImageDraw.Draw(im_).polygon([((x - x0) * 4, (y - y0) * 4) for x, y in px], fill=255)
+        only[n] = np.asarray(im_.resize((w, h), Image.BOX)) > 128
+        for _ in range(2):                                                       # the painted outline is soft: its border holds some of the ground
+            less = ~grow(~only[n], 1)
+            only[n] = less if less.sum() > 0.55 * only[n].sum() else only[n]
+        if n in group:
+            only[n] = sample(only[n].astype(float), over[group[n]] - [x0, y0]).reshape(h, w) > 0.5
     edge = np.zeros(pid.shape, bool)
     edge[1:] |= pid[1:] != pid[:-1]
     edge[:-1] |= pid[1:] != pid[:-1]
@@ -156,13 +212,19 @@ def main():
                 break
         if m.sum() < 6:
             continue
+        whole = P[m]
+        if n in only:
+            if (m & only[n]).sum() < 12:
+                print('   nothing of', n, 'lies where the painting has it')
+                continue
+            m = m & only[n]
         p, t = P[m], want[m]
-        gap, r = SPOT.get(n, WIDE)
+        gap, r = FINE.get(who, {}).get(n) or SPOT.get(n, WIDE)
         old = table.get(n)
         if old:
             c, r, amp = np.array(old['at'])[:, :3], old['r'], np.array(old['at'])[:, 3:]
         else:
-            c = spots(p, gap) if m.sum() > 60 and n not in ONE else p.mean(0)[None]
+            c = spots(whole, gap, 200 if who in FINE else 60) if m.sum() > (24 if n in FINE.get(who, {}) else 60) and n not in ONE else p.mean(0)[None]
             if len(c) == 1:
                 r = 0.5                                                          # a small part takes one colour
             amp = np.zeros((len(c), 3))
@@ -185,7 +247,7 @@ def main():
         if n in PINK.get(who, {}):
             tint[:, 1] = np.maximum(tint[:, 1], -PINK[who][n][0])
             tint[:, 2] = np.minimum(tint[:, 2], PINK[who][n][1])
-        seen = (G * face[m][:, None]).sum(0) / np.maximum(G.sum(0), 1e-6)         # what the painting hardly shows keeps the plain colour of the part
+        seen = (G * face[m][:, None]).sum(0) / np.maximum(G.sum(0), 1e-6) if n not in only else np.ones(len(c))         # what the painting hardly shows keeps the plain colour of the part
         seen = np.clip((seen - 0.30) / 0.30, 0, 1)[:, None]
         seen = seen * seen * (3 - 2 * seen) if len(c) > 1 else np.ones_like(seen)
         amp = np.clip(light, -1.5, 1.1) * (0.4 + 0.6 * seen) + tint * seen
@@ -199,6 +261,13 @@ def main():
                 g = np.concatenate([a_ + (b_ - a_) * np.linspace(0, 1, 9)[:-1, None] for a_, b_ in zip(u[:-1], u[1:])] + [u[-1:]])
                 j = np.clip(((g - [x0, y0]) * 4).astype(int), 0, [w * 4 - 1, h * 4 - 1])
                 ok = own4[j[:, 1], j[:, 0]] == i
+                if n in group:                                                     # the place of the scene that shows this place of the painting
+                    y_, x_ = np.nonzero(own4 == i)
+                    if n not in bent4:
+                        bent4[n] = bend(pairs_of[group[n]], np.stack([x_ / 4 + x0 + 0.125, y_ / 4 + y0 + 0.125], 1))
+                    far = ((bent4[n][:, None] - g[None]) ** 2).sum(2)
+                    k_, ok = far.argmin(0), far.min(0) < 1.0
+                    j = np.stack([x_[k_], y_[k_]], 1)
                 j = j[ok]
                 if ok.sum() < 3:
                     print('   a stroke misses', n, px)
@@ -207,7 +276,7 @@ def main():
                 q = (npz['V'][T[t4[j[:, 1], j[:, 0]]]] * b4[j[:, 1], j[:, 0]][..., None]).sum(1)
                 size = np.linalg.norm(W[T[t4[j[:, 1], j[:, 0]], 0]].mean(0) - C)
                 lines.append((half * size / focal / scale, q[np.unique(np.linspace(0, len(q) - 1, 7).round().astype(int))]))
-            inside = (pid == i) & ~grow(edge, 0)
+            inside = (pid == i) & ~grow(edge, 0) & only.get(n, True)
             q, goal = P[inside], sharp[inside] - np.exp(-((P[inside][:, None] - c[None]) ** 2).sum(2) / (2 * r * r)) @ (amp - (np.array(old['at'])[:, 3:] if old else 0))
             B = np.stack([stroke(q.astype(np.float32), o[0], o[1]) if o else np.zeros(len(q)) for o in lines], 1)
             v = np.linalg.solve(B.T @ B + 1.2 * np.eye(len(lines)), B.T @ goal)

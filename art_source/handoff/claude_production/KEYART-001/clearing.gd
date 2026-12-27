@@ -137,6 +137,16 @@ func _place(it: Dictionary) -> void:
 	if it.has("anim"):
 		var key := "res://assets/%s_key.png" % it.asset
 		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
+		if it.asset in ["simm", "leina", "bronkings"] and not ResourceLoader.exists(key): push_warning("no light picture for %s, run prepare.sh" % it.asset)
+		if it.asset == "simm" and P.get("key", 1.0) > 0.0 and ResourceLoader.exists(key):      # Simm keeps the material of the file, so the light layer lies over it
+			var body := n.find_child("SIMM_G001_BODY", true, false) as MeshInstance3D
+			var over := ShaderMaterial.new()
+			over.shader = load("res://layer.gdshader")
+			var lit: Image = (load(key) as Texture2D).get_image()
+			lit.generate_mipmaps()
+			over.set_shader_parameter("lit", ImageTexture.create_from_image(lit))
+			over.set_shader_parameter("light_on", float(P.get("key", 1.0)))
+			body.material_overlay = over
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)

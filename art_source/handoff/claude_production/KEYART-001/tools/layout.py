@@ -141,6 +141,7 @@ if os.path.exists('poses.json'):
 if not GAME:
     COOL, NEAR = [0.02, 0.29, 0.6], [0.11, 0.21, 0.36]      # the grade of the picture weakens a shade most in red; right under the soles the shade is warmer
     next(i for i in items if i['asset'] == 'simm').update(dim=False, blot=[0.01, 0.01, 0.0], soles=soles(
+        (889, 789, 13, 8, -10, 0.60, NEAR), (904, 784.5, 15, 5, -20, 0.68, NEAR), (929, 791.5, 21, 5, -3, 0.58, NEAR), (957, 789, 23, 9.5, -8, 0.48, COOL),          # right at the soles
         (871.1, 801.6, 26.7, 6, -3, 0.81, NEAR), (898, 794, 29, 12, -4, 0.66, NEAR), (918, 803, 60, 17, -10, 0.58, NEAR), (940, 791, 44, 16, 4, 0.42, NEAR), (962, 802, 82, 30, -22, 0.33, COOL), (1063.9, 820.6, 102.7, 39, -17.7, 0.50, COOL)))
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)

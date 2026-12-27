@@ -113,11 +113,11 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:55 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 08:55 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
-  this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
+  this round), Bronkings 10.0 (19.6), Simm 11.9 (22.6, with the painting bent over the wider figure). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-40 in
   `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, every model of the key art scene in its version of 07:10 UTC
@@ -134,8 +134,10 @@ GAME-008. It was waiting for these characters and has them now.
   plants the brightness is off by 5.3 of 255 on average, in the version of 05:40 UTC by 8.0. All 27 models gave the same files
   when they were built a second time. Since about 07:55 UTC Simm has the painted stance, gaze and shade in this scene: 24
   measured places are 3.2 pixels off on average, before 10.6. Only bone turns of the still picture changed. Simm's model,
-  rig, rest pose, actions and face are the same files as before, and GAME-008 keeps its calmer stance. The picture is
-  `review/clearing_v8.png`.
+  rig, rest pose, actions and face are the same files as before, and GAME-008 keeps its calmer stance. Since about 08:55 UTC
+  Simm also has the painted light, as Leina and Bronkings have it: `packet/simm_e002_game_key.png` in ART-005 lies beside the
+  model and only this scene uses it (`layer.gdshader`). Inside the painted outlines Simm's colour is 5.8 of 255 off on
+  average, before 19.9. The picture is `review/clearing_v9.png`.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

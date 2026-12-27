@@ -169,6 +169,13 @@
    "sha256": "37d43d79ab4f1478f7945e3fbcdddb6f6d901218e4ee540d88fff83287e5104f"
   }
  ],
+ "extra_files": [
+  {
+   "name": "simm_e002_game_key.png",
+   "bytes": 1623178,
+   "sha256": "a15dfb7fa699e9d2f5493fdd955d6794f5e583aeacb2d8d0da083c45646372fc"
+  }
+ ],
  "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
  "rig_against_original": {
   "original": "simm_g002.glb",
