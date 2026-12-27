@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, 07:11 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, about 07:55 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -132,19 +132,25 @@ at another place needs new numbers. `layout.py --plain` leaves the table out.
 light on Leina and Bronkings is measured into `<name>_key.png` (`tools/touch.py`) and only this scene uses it.
 
 **Poses** (`tools/posefit.py`, `poses.json`). The poses of the people are fitted to places measured in the painting. The rigs are
-not changed.
+not changed. Simm followed as the last one: 24 places moved from 10.6 to 3.2 pixels away on average, the eyes to less than 1
+pixel. The figure is set 2.6 cm lower along the line of sight, so that the boots meet the ground. The playable scene
+(GAME-008) keeps Simm's calmer stance, because Simm turns every way there.
+
+**Simm's shade.** In the painting it starts at both boots and runs down to the right, longer than the sun of this scene throws
+it. It is laid on the ground as five soft patches. `tools/shadefit.py` gave the start values, the rest was set by hand. At 19
+places it differs from the painted colour by 8.7 of 255 on average. The sun throws no second shade of this figure here.
 
 **Instruments** (`ui/`). Level box, hearts, sun and tool bar are drawn by code with pictures photographed from the item models.
 `hudtest.tscn` draws the same instruments over any picture. Fonts: Outfit (SIL OFL) and DejaVu Serif Bold.
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v7.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v8.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
-| whole picture | 110.5 / 57.4 | 110.1 / 57.7 |
-| clearing in the middle | 169.2 / 46.5 | 169.8 / 45.4 |
+| whole picture | 110.5 / 57.4 | 110.2 / 57.7 |
+| clearing in the middle | 169.2 / 46.5 | 170.7 / 45.2 |
 | top | 91.5 / 54.6 | 90.1 / 53.6 |
 | left | 100.6 / 52.6 | 101.6 / 51.0 |
 | right | 106.3 / 53.8 | 108.4 / 56.0 |
@@ -176,7 +182,8 @@ Mean colour of the crowns in 23 boxes on their leaves (red, green, blue), measur
 |---|---|---|
 | 04:43 UTC (`review/clearing_v5.png`) | 2136 | |
 | 05:37 UTC (`review/clearing_v6.png`) | 1877 | soft light over each plant |
-| this one (`review/clearing_v7.png`) | 1607 | four measured oaks, new pines, birch, bushes, flower bed and tent, light fitted again |
+| 07:10 UTC (`review/clearing_v7.png`) | 1607 | four measured oaks, new pines, birch, bushes, flower bed and tent, light fitted again |
+| this one (`review/clearing_v8.png`) | 1605 | Simm's stance and shade as painted |
 
 In 28 boxes that lie on single sides of plants the mean brightness is off by 5.3 of 255 on average, before by 8.0 and by 12.3.
 
@@ -245,6 +252,9 @@ PC's graphics card.
 
 - The small differences of the people are listed in their own packets (`ART-005/simm_colours_e002`, `NPC-001/leina_l004`,
   `NPC-001/bronkings_b003`).
+- Simm's head is about 15 percent wider than the painted one. Face and skull are held on Codex's word, so only the user or
+  Codex can reopen them. Eyes, mouth and chin sit where they are painted, the tips of the hair stand up to 12 pixels too far
+  out. The hair is darker and has no painted shine, and less of the backpack shows.
 - Forest outside the painted picture (behind, left and right) uses the same models at places I chose. The painting says
   nothing about it.
 - The scene is crisper than the painting. Detail of 1.5 pixels is 2 to 4 times as strong in most parts, detail of 6 pixels

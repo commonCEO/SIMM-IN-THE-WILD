@@ -16,7 +16,18 @@ HA = HA / np.linalg.norm(HA)
 HR, HC = np.stack([HD, HA, np.cross(HA, HD)], 1), np.array([0.3127, 0.7365, 0.0275]) + HD * 0.395
 # Leina's feet and head are not free here: after the fit they were turned about their joints (degrees in the rest pose: foot_l 10.5, 21.0, -1.2; foot_r 2.1, 0.3, -6.5;
 # head 0, 2.6, 0) until the outline of the boots and of the face met the painting. poses.json holds these turns; a new fit keeps them.
+# Simm's head is larger than the painted one and stays as it is, so eyes, mouth and chin count and the tips of the hair hardly do. down: metres by which the
+# figure is set lower along the line of sight after the fit, so that the soles meet the ground.
 MARKS = dict(
+    simm=dict(keep=[], down=0.026, free='hips spine chest head thigh_l shin_l foot_l thigh_r shin_r foot_r upper_arm_l forearm_l upper_arm_r forearm_r'.split(), marks=[
+        ('head', (-0.0782, 1.0415, 0.1703), (889.5, 597.2), 5), ('head', (0.0762, 1.0419, 0.1709), (912.5, 593.3), 5), ('head', (0, 0.945, 0.205), (903.5, 614.5), 2),
+        ('head', (0, 0.877, 0.156), (901.7, 627.5), 2), ('head', (0.0673, 1.4, 0.0235), (900.9, 531.9), 0.5), ('head', (-0.3034, 1.1743, -0.0858), (836.6, 572.5), 0.3),
+        ('head', (0.3045, 1.2026, 0.086), (941.7, 562.2), 0.3), ('head', (-0.24, 1.0, 0.0), (856.1, 603.3), 0.3), ('chest', (-0.0605, 0.7326, 0.1431), (895.8, 656.0), 1),
+        ('spine', (-0.0757, 0.42, 0.178), (893.8, 712.5), 1.5), ('spine', (0.0757, 0.42, 0.178), (916.0, 706.6), 1.5), ('spine', (-0.17, 0.42, 0.05), (873.7, 710.9), 1),
+        ('upper_arm_l', (-0.17, 0.86, 0.0), (869.8, 629.5), 0.7), ('forearm_l', (-0.2425, 0.4627, 0.02), (851.8, 703.0), 1.5), ('forearm_r', (0.2404, 0.463, 0.02), (933.1, 688.9), 1.5),
+        ('hand_l', (-0.236, 0.418, 0.053), (857.4, 712.7), 0.7), ('hand_r', (0.237, 0.419, 0.051), (935.4, 703.9), 0.7), ('shin_l', (-0.1135, 0.225, -0.012), (866.5, 748.4), 2),
+        ('shin_r', (0.1135, 0.225, -0.012), (908.7, 740.0), 2), ('thigh_l', (-0.11, 0.33, 0.03), (873.2, 730.9), 1), ('thigh_r', (0.11, 0.33, 0.03), (911.3, 725.3), 1),
+        ('foot_l', (-0.1602, 0.0136, 0.1844), (877.1, 799.0), 2.5), ('foot_r', (0.1541, 0.0142, 0.1847), (937.8, 788.8), 2.5), ('foot_r', (0.1615, 0.005, -0.0885), (909.0, 775.3), 2)]),
     leina=dict(keep=['hand_r'], free='hips spine chest thigh_l shin_l thigh_r shin_r upper_arm_l forearm_l hand_l upper_arm_r forearm_r hand_r'.split(), marks=[
         ('head', (-0.0565, 1.2600, 0.1450), (733.6, 203.4), 3), ('head', (0.0565, 1.2600, 0.1450), (756, 200.7), 3), ('head', (0, 1.4350, 0.0000), (735, 160), 1),
         ('chest', (-0.1820, 1.0185, 0), (702.5, 250.5), 1.5), ('chest', (0.1820, 1.0185, 0), (767, 247.5), 1.5), ('chest', (0, 0.9400, 0.1050), (742.5, 262.5), 1),
@@ -169,8 +180,11 @@ def main(who, idle, glb, show):
     if not show:
         P = HERE + '/poses.json'
         J = json.load(open(P)) if os.path.exists(P) else {}
-        J[who] = dict(pos=[round(item['pos'][0] + float(v[-2]), 4), 0.0, round(item['pos'][2] + float(v[-1]), 4)], turn=turns)
+        at = np.array(item['pos'], float) + [v[-2], 0, v[-1]]
+        at = at + (at - C) * spec.get('down', 0) / (C - at)[1]
+        J[who] = dict(pos=[round(float(q), 4) for q in at], turn=turns)
         open(P, 'w').write('{\n' + ',\n'.join(f'"{k}": {{"pos": {json.dumps(q["pos"])}, "turn": [\n  ' + ',\n  '.join(json.dumps(t) for t in q['turn']) + ']}' for k, q in J.items()) + '\n}\n')
 
 
-main(sys.argv[1], sys.argv[2], sys.argv[3], '--show' in sys.argv)
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2], sys.argv[3], '--show' in sys.argv)

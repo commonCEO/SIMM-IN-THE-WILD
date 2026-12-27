@@ -132,9 +132,16 @@ put('bronkings', 1424, 681, top=403, yaw=22, anim='idle', soles=soles((1461, 691
 # where posefit.py has fitted a person to places measured in the painting, that pose and that place on the ground hold
 if os.path.exists('poses.json'):
     for who, q in json.load(open('poses.json')).items():
+        if GAME and who == 'simm':
+            continue                           # in the game Simm turns every way and keeps the calm stance from above
         for it in items:
             if it['asset'] == who:
                 it.update(pos=q['pos'], turn=q['turn'])
+# Simm's shade as painted: it starts at both boots and runs down to the right. Start values from shadefit.py, then set by hand; the sun throws no shade of this figure here
+if not GAME:
+    COOL, NEAR = [0.02, 0.29, 0.6], [0.11, 0.21, 0.36]      # the grade of the picture weakens a shade most in red; right under the soles the shade is warmer
+    next(i for i in items if i['asset'] == 'simm').update(dim=False, blot=[0.01, 0.01, 0.0], soles=soles(
+        (871.1, 801.6, 26.7, 6, -3, 0.81, NEAR), (898, 794, 29, 12, -4, 0.66, NEAR), (918, 803, 60, 17, -10, 0.58, NEAR), (940, 791, 44, 16, 4, 0.42, NEAR), (962, 802, 82, 30, -22, 0.33, COOL), (1063.9, 820.6, 102.7, 39, -17.7, 0.50, COOL)))
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1106.8, 557.7, scale=1.07, yaw=-41.1, squash=[1.0, 1.093, 0.724])    # fitted to the painted corners

@@ -113,7 +113,7 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:30 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:55 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
@@ -132,7 +132,10 @@ GAME-008. It was waiting for these characters and has them now.
   that was measured in the painting (`tools/lightfit.py`, `tools/light.json`, `plant.gdshader`). It is data of this scene, the
   GLB files work without it. The mean colour of the whole picture is 116, 114, 55 (painting 116, 115, 55). In 28 boxes on
   plants the brightness is off by 5.3 of 255 on average, in the version of 05:40 UTC by 8.0. All 27 models gave the same files
-  when they were built a second time. The picture is `review/clearing_v7.png`.
+  when they were built a second time. Since about 07:55 UTC Simm has the painted stance, gaze and shade in this scene: 24
+  measured places are 3.2 pixels off on average, before 10.6. Only bone turns of the still picture changed. Simm's model,
+  rig, rest pose, actions and face are the same files as before, and GAME-008 keeps its calmer stance. The picture is
+  `review/clearing_v8.png`.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
