@@ -46,87 +46,421 @@ if want('mound_lime'):
     mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6)
 
 
-def berry(name, seed, size=1.0):
-    """Dome of small oval leaves with long pointed ones at the rim, big blueberries on every side, twigs at the foot."""
-    rng = np.random.default_rng(seed)
-    B = Bunch()
-    tip = petal(na=5, m=2, dome=0.40, bend=0.30, tip=0.80, belly=0.42)
-    rnd = petal(na=4, m=2, dome=0.45, bend=0.40, tip=0.30, belly=0.48)
-    C, R = np.array([0, 0.33, 0]) * size, np.array([0.35, 0.33, 0.35]) * size
-    core(B, C, 0.262 * size, 0.0, squash=(1.10, 1.0, 1.10))
-    # berries first, leaves keep clear of them
-    bs = []
-    for i in range(4000):
-        if len(bs) >= 19:
-            break
-        y = rng.uniform(-0.40, 0.92)
-        a = rng.uniform(0, 6.283)
-        q = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
-        r = rng.uniform(0.044, 0.060) * size
-        c = C + q * R * 1.04
-        if c[1] > r * 1.2 and all(np.linalg.norm(c - b) > (r + s) * (1.05 if i % 5 == 0 else 1.9) for b, s in bs):
-            bs.append((c, r))
-    fl = []
-    for i in range(4000):
-        if len(fl) >= 5:
-            break
-        y = rng.uniform(0.1, 0.90)
-        a = rng.uniform(0, 6.283)
-        q = np.array([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)])
-        c = C + q * R * 1.12
-        if all(np.linalg.norm(c - b) > s + 0.022 * size for b, s in bs) and all(np.linalg.norm(c - b) > 0.09 * size for b, _ in fl):
-            fl.append((c, q))
+# ---- the blueberry bush. Its leaves, berries and blossoms stand where the painting shows them, read off at its three places there:
+# millimetres right of and above the foot, in the plane of the picture. Leaf: base right, up, tip right, up, width, painted brightness 0 to 100
+BUSH_LEAVES = ((
+    (-79, 554, -208, 610, 42, 88), (-125, 508, -203, 559, 42, 89), (-180, 457, -231, 513, 42, 93), (-23, 453, -32, 628, 51, 76), (-14, 379, -37, 536, 55, 32), (23, 420, 14, 577, 55, 74),
+    (74, 490, 125, 656, 69, 77), (92, 503, 5, 573, 51, 66), (115, 485, 166, 550, 42, 48), (134, 457, 208, 527, 37, 54), (180, 406, 268, 531, 51, 82), (249, 393, 282, 508, 46, 67),
+    (268, 365, 351, 439, 51, 104), (277, 420, 351, 480, 32, 79), (296, 323, 388, 383, 46, 43), (282, 300, 388, 323, 42, 38), (333, 273, 453, 217, 42, 101), (360, 236, 416, 102, 74, 36),
+    (314, 115, 393, 32, 60, 42), (-222, 416, -319, 503, 42, 104), (-296, 383, -328, 503, 32, 76), (-259, 379, -420, 374, 37, 73), (-296, 342, -406, 346, 28, 71), (-305, 296, -448, 282, 65, 66),
+    (-351, 231, -462, 203, 37, 75), (-360, 185, -467, 148, 32, 75), (-342, 143, -420, 115, 37, 61), (-305, 115, -365, -18, 69, 51), (-356, 106, -402, 28, 42, 88), (-309, -42, -448, -74, 46, 82),
+    (-254, -74, -333, -106, 37, 76), (-217, -102, -254, -148, 32, 75), (-157, 370, -259, 333, 46, 95), (-176, 300, -106, 388, 69, 47), (42, 259, 14, 406, 139, 70), (-157, 300, -189, 180, 74, 100),
+    (69, 277, 55, 185, 55, 33), (148, 273, 120, 157, 65, 51), (143, 268, 208, 226, 60, 69), (212, 268, 319, 259, 60, 57), (-162, 152, -79, 97, 60, 25), (55, 166, -42, 115, 51, 46),
+    (268, 199, 342, 152, 60, 64), (-236, 115, -277, -9, 69, 104), (-37, 97, -42, -42, 106, 37), (231, 88, 305, 42, 69, 56), (286, 9, 393, -55, 69, 42), (-120, -69, -189, -162, 65, 104),
+    (-9, -92, -69, -199, 83, 81), (5, -88, -106, -55, 42, 40), (-148, -46, -208, -69, 32, 32), (120, -111, 208, -115, 51, 57), (162, -148, 125, -180, 28, 62), (162, 411, 106, 374, 42, 82),
+    (-222, 115, -162, 42, 55, 14), (-134, 65, -171, -18, 51, 19), (65, -139, 65, -236, 46, 112)), (
+    (-135, 400, -168, 562, 108, 96), (-216, 357, -205, 508, 54, 69), (22, 362, 38, 573, 70, 73), (-11, 341, -16, 514, 49, 57), (205, 422, 216, 654, 81, 59), (254, 443, 259, 632, 38, 33),
+    (178, 351, 368, 378, 76, 54), (-314, 357, -362, 422, 38, 104), (-216, 308, -422, 314, 59, 53), (-189, 395, -324, 341, 59, 46), (-368, 205, -470, 162, 38, 65), (-362, 119, -438, 103, 49, 70),
+    (324, 227, 427, 184, 76, 58), (308, 157, 416, 108, 65, 45), (286, 86, 378, 70, 54, 44), (-108, 330, -259, 281, 70, 71), (-151, 259, -222, 151, 81, 96), (70, 341, -27, 254, 70, 70),
+    (108, 114, 92, 254, 146, 40), (297, 243, 205, 216, 65, 68), (-335, 59, -422, -32, 92, 65), (-211, 59, -292, -49, 81, 85), (-178, 108, -86, 54, 65, 46), (38, 124, -32, 81, 54, 38),
+    (-38, 54, -43, -81, 81, 43), (-324, -54, -395, -124, 59, 79), (-324, -70, -238, -97, 43, 37), (-238, -97, -314, -151, 49, 85), (-119, -114, -227, -200, 54, 104), (-27, -119, -54, -249, 76, 104),
+    (97, -130, 195, -232, 59, 59), (205, 32, 303, -22, 70, 59)))
+BUSH_BERRIES = (                                                                    # middle right, up, radius, how deep (1 on the outside)
+    ((-141, 434, 48, 0.72), (79, 462, 39, 0.72), (178, 328, 45, 0.78), (-72, 226, 69, 0.72), (-337, 212, 54, 0.78), (-249, 185, 41, 0.80), (-286, 262, 36, 0.78), (81, 79, 55, 0.76), (222, 157, 37, 0.78), (233, -9, 37, 0.78)),
+    ((-141, 395, 50, 0.72), (178, 297, 51, 0.78), (-57, 189, 70, 0.72), (-326, 165, 50, 0.78), (-263, 186, 38, 0.80), (-296, 92, 38, 0.78), (84, 49, 50, 0.76), (200, 92, 42, 0.78), (227, -70, 42, 0.78)),
+    ((-139, 157, 53, 0.76), (-43, 322, 48, 0.76), (52, 357, 40, 0.74), (14, 252, 36, 0.78)))
+BUSH_BLOOMS = (((-72, 306, 0.95), (23, 328, 0.98), (-291, 312, 0.93)), ((-81, 270, 0.95), (-303, 236, 0.93), (114, 378, 0.93)), ((95, 300, 0.93),))
+BUSH_TWIGS = (                                                                      # stem, left arm, right arm
+    (((65, -150), (51, -50)), ((51, -50), (22, 0), (8, 20)), ((51, -50), (100, -18), (140, 22))),
+    (((49, -172), (44, -104)), ((44, -104), (-30, -96), (-80, -74)), ((44, -104), (90, -82), (140, -30))))
+BUSH_SIDES = ((11.8, 32.2, -6.1), (238.0, 33.8, -4.2), (145.5, 29.3, 7.2))          # how each side is seen in the painting: turn, height and roll in degrees
+BUSH_C, BUSH_UP, BUSH_LOW = np.array([0, 0.275, 0]), np.array([0.455, 0.42, 0.455]), np.array([0.455, 0.85, 0.455])     # the dome: rounded above, steep below
 
-    def shade_of(y, extra=0.0):
-        return 0.08 + 0.52 * (0.5 + 0.5 * y) ** 1.5 + extra
-    n = 330                                             # small oval leaves, facing out, hanging a little
-    for i in range(n):
-        y = 1 - (i + 0.5) / n * 1.62
-        a = i * 2.39996 + 0.3 * rng.normal()
-        q = np.array([np.sqrt(max(0, 1 - y * y)) * np.cos(a), y, np.sqrt(max(0, 1 - y * y)) * np.sin(a)])
-        o = np.array([q[0], 0, q[2]])
-        o = o / max(np.linalg.norm(o), 1e-3)
-        t = np.cross(q, rng.normal(size=3))
-        d = np.array([0, -0.75, 0]) * (1 - max(y, 0) * 0.6) + o * (0.35 + 0.5 * max(y, 0)) + 0.55 * t / np.linalg.norm(t)
-        s = 0.098 * size * (1 + 0.18 * rng.normal())
-        p = C + q * R * (0.84 + 0.13 * rng.random())
-        d = d / np.linalg.norm(d)
-        if p[1] < 0.03:
+
+def bush_view(side):
+    """Right, up and towards the eye for one side, in the space of the bush."""
+    a, e, r = np.radians(side)
+    V = np.array([np.sin(a) * np.cos(e), np.sin(e), np.cos(a) * np.cos(e)])
+    X = np.array([np.cos(a), 0, -np.sin(a)])
+    Y = np.cross(V, X)
+    return np.stack([np.cos(r) * X + np.sin(r) * Y, np.cos(r) * Y - np.sin(r) * X, V])
+
+
+def bush_seat(side, u, w, level, rim=0.0, low=-0.035):
+    """The point on the dome of this level behind a place in the picture of one side. rim 1: in the plane of the outline instead, upright above the middle. low: not deeper than this."""
+    E = bush_view(side)
+    P, V = (u * E[0] + w * E[1]) / 1000, E[2]
+    for R in (BUSH_UP, BUSH_LOW):
+        p, v = (P - BUSH_C) / R, V / R
+        a, b, c = v @ v, p @ v, p @ p - level ** 2
+        s = (-b + np.sqrt(max(0, b * b - a * c))) / a
+        if (P + s * V)[1] >= BUSH_C[1]:
+            break
+    mid = max((BUSH_C - P) @ V, -(P[0] * V[0] + P[2] * V[2]) / (V[0] ** 2 + V[2] ** 2)) if P @ E[1] > BUSH_C @ E[1] else (BUSH_C - P) @ V
+    return P + max(s + (mid - s) * rim, (low - P[1]) / V[1]) * V
+
+
+def bush_level(P):
+    """Level of a point: 1 on the dome, less inside."""
+    q = P - BUSH_C
+    return np.linalg.norm(q / np.where(q[..., 1:2] > 0, BUSH_UP, BUSH_LOW), axis=-1)
+
+
+def blade(na=6, m=4, belly=0.46, point=0.30, dome=0.60, arch=0.20, closed=False):
+    """Plump oval leaf with a small tip and a softly raised middle, length and width 1 along +Y, upper side +Z, base and tip on the axis. closed: with a flat under side.
+    Returns points, triangles, normals, along 0 to 1, rim 0 to 1."""
+    s = (1 - np.cos(np.pi * np.arange(na + 1) / na)) / 2
+    x = np.clip((s - belly) / (1 - belly), 0, 1)
+    prof = np.where(s < belly, np.sqrt(np.clip(1 - ((belly - s) / belly) ** 2, 0, 1)), (1 - point) * np.sqrt(np.clip(1 - x * x, 0, 1)) + point * (1 - x ** 1.8))
+    us = np.sin((np.arange(m + 1) / m - 0.5) * np.pi)
+    V, al, rim = [[0, 0, 0]], [0.0], [0.0]
+    for i in range(1, na):
+        for u in us:
+            V.append([u * 0.5 * prof[i], s[i], 0.5 * (dome * prof[i] * (1 - 1.1 * u * u) + arch * 4 * s[i] * (1 - s[i]))])
+            al.append(s[i])
+            rim.append(abs(u))
+    V.append([0, 1, 0])
+    al.append(1.0)
+    rim.append(1.0)
+    c, e = m + 1, 1 + (na - 1) * (m + 1)
+    T = []
+    for k in range(m):
+        T.append([0, 2 + k, 1 + k])
+        T.append([e, e - c + k, e - c + k + 1])
+        for i in range(na - 2):
+            p = 1 + i * c + k
+            T += [[p, p + 1, p + c], [p + 1, p + c + 1, p + c]]
+    V, T, al, rim = np.array(V, float), np.array(T), np.array(al), np.array(rim)
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    T[fn[:, 2] < 0] = T[fn[:, 2] < 0][:, ::-1]
+    if closed:
+        k = np.concatenate([[0], np.ravel([(1 + i * c, i * c + c) for i in range(na - 1)]), [e]])
+        j = np.arange(1, 2 * na - 3, 2)
+        U = np.concatenate([[[0, 1, 2]], np.stack([j, j + 2, j + 1], 1), np.stack([j + 1, j + 2, j + 3], 1), [[2 * na - 3, 2 * na - 1, 2 * na - 2]]])
+        V, T, al, rim = np.concatenate([V, V[k]]), np.concatenate([T, U + len(V)]), np.concatenate([al, al[k]]), np.concatenate([rim, rim[k] * 0.4])
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    n = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(n, T[:, k], fn)
+    return V, T, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9), al, rim
+
+
+# broad plump oval, smaller plump oval, longer and pointed, all closed; simple ones for the second and the third layer
+BLADES = dict(broad=blade(8, 4, closed=True), oval=blade(7, 3, closed=True), long=blade(7, 3, point=0.72, dome=0.55, arch=0.35, closed=True), under=blade(6, 3), deep=blade(4, 2))
+
+
+def bush_frame(a, b):
+    """Across, along and upper side of a leaf from a to b: turned out of the bush, a leaf that points straight out is turned to the sky."""
+    d, m = (b - a) / np.linalg.norm(b - a), ((a + b) / 2 - BUSH_C) * [1, 0.7, 1]
+    o = m / max(np.linalg.norm(m), 1e-6)
+    k = step(0.75, 0.95, abs(d @ o))
+    return frame(d, o * (1 - k) + np.array([0, 1, 0]) * k + [0, 0.02, 0])
+
+
+def bush_leaf(kind, a, b, wide, light, own=0.50, up=0.55):
+    """One leaf from base a to tip b. light 0 to 1: its place in the palette. Returns points, normals, triangles, palette places."""
+    V, T, N, al, rim = BLADES[kind]
+    F, l = bush_frame(a, b), np.linalg.norm(b - a)
+    s = np.array([wide, l, wide])
+    P = (V * s) @ F.T + a
+    n = (N / s) @ F.T
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    q = P - BUSH_C + [0, 0.25, 0]
+    n = own * n + (1 - own) * (q / np.linalg.norm(q, axis=1, keepdims=True) * (1 - up) + [0, up, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    v = light + 0.05 * rim ** 2 - 0.14 * np.clip(0.40 - al, 0, 1) / 0.40
+    return P, n, T, np.stack([0.03 + 0.94 * np.clip(al ** 1.2 + 0.22 * rim ** 2 * (0.3 + 0.7 * al), 0, 1), v], 1)
+
+
+def bush_sheet(a, b, wide):
+    """A leaf in short: base, along, across, height of its raised middle."""
+    F = bush_frame(a, b)
+    return np.stack([a, b - a, F[:, 0] * wide, F[:, 2] * wide * 0.30])
+
+
+def bush_dots(K):
+    """27 points on a leaf."""
+    t, s = [x.reshape(-1, 1) for x in np.meshgrid([0.06, 0.16, 0.28, 0.40, 0.52, 0.64, 0.76, 0.86, 0.95], [-0.70, 0, 0.70], indexing='ij')]
+    r = np.sqrt(4 * t * (1 - t))
+    return K[0] + t * K[1] + s * r / 2 * K[2] + r * (1 - s * s) * K[3]
+
+
+def bush_over(K, E, Q):
+    """How far leaves lie in front of points in a view (right, up, towards the eye), less than 0 behind them, nan beside them. One row per leaf."""
+    k, q = K @ E.T, (Q @ E.T)[None]
+    A, D, X, Z = (k[:, i, None] for i in range(4))
+    for _ in range(2):                                                              # once more with the raised middle
+        d = q - A - (0 if _ == 0 else r * (1 - s * s) * 1.0)[..., None] * Z if _ else q - A
+        det = D[..., 0] * X[..., 1] - D[..., 1] * X[..., 0]
+        det = np.where(np.abs(det) < 1e-6, 1e-6, det)
+        t = (d[..., 0] * X[..., 1] - d[..., 1] * X[..., 0]) / det
+        r = np.sqrt(np.clip(4 * t * (1 - t), 1e-6, 1))
+        s = np.clip(2 * (D[..., 0] * d[..., 1] - D[..., 1] * d[..., 0]) / det / r, -9, 9)
+    z = A[..., 2] + t * D[..., 2] + s * r / 2 * X[..., 2] + r * (1 - s * s) * Z[..., 2] - q[..., 2]
+    return np.where((t > 0) & (t < 1) & (np.abs(s) < 1), z, np.nan)
+
+
+def bush_plan(rng):
+    """Where everything stands, in metres: leaves (name, blade, base, tip, width, light), berries (middle, radius), blossoms (place, direction), twigs (points, radii).
+    Everything is laid down one after the other, and no leaf may hide more than a little of what the painting shows from the side it belongs to."""
+    views = [bush_view(s) for s in BUSH_SIDES]
+    of = [k for k, t in enumerate(BUSH_BERRIES) for _ in t]
+    berries = [(bush_seat(s, u, w, q), r / 1000) for s, t in zip(BUSH_SIDES, BUSH_BERRIES) for u, w, r, q in t]
+    blooms = [(p, (p - BUSH_C) / np.linalg.norm(p - BUSH_C)) for s, t in zip(BUSH_SIDES, BUSH_BLOOMS) for p in [bush_seat(s, u, w, q) for u, w, q in t]]
+    twigs = []
+    for side, rows, flip in ((BUSH_SIDES[0], BUSH_TWIGS[0], 1), (BUSH_SIDES[1], BUSH_TWIGS[1], 1), (BUSH_SIDES[2], BUSH_TWIGS[0], -1)):
+        for r, pts in zip(((0.026, 0.022), (0.017, 0.013, 0.010), (0.018, 0.015, 0.011)), rows):
+            twigs.append(([bush_seat(side, flip * u, w, 0.72, 0.0, -0.03) for u, w in pts], list(r[:len(pts)])))
+    C, Rb = np.array([c for c, r in berries]), np.array([r for c, r in berries])
+    leaves, sheets = [], np.zeros((0, 4, 3))
+    # what the painting shows of each side, as points: place, thing, hidden or not; for every thing the share that may be hidden
+    seen, limit, fruit = [[np.zeros((0, 3)), np.zeros(0, int), np.zeros(0, bool)] for _ in views], [], []
+
+    def show(S, v, may):
+        P, who, gone = seen[v]
+        limit.append(may)
+        now = (bush_over(sheets, views[v], S) > 0.004).any(0) if len(sheets) else np.zeros(len(S), bool)
+        seen[v] = [np.concatenate([P, S]), np.concatenate([who, np.full(len(S), len(limit) - 1)]), np.concatenate([gone, now])]
+
+    def hides(K, more=1.0):
+        """What a new leaf would hide: worst case above the allowed share (0 or less if all is well), and how much fruit of the wrong side it hides."""
+        bad, wrong = -1.0, 0.0
+        for v, E in enumerate(views):
+            P, who, gone = seen[v]
+            h = bush_over(K[None], E, P)[0] > 0.004
+            if h.any():
+                n, old, new = (np.bincount(who, w, len(limit)) for w in (np.ones(len(who)), gone, gone | h))
+                n = np.maximum(n, 1)
+                bad = max(bad, np.where(new > old, np.maximum((new / n) - np.array(limit), (new - old) / n - more), -1).max())
+            if v < 2:
+                P, gone = fruit[v]
+                wrong += ((bush_over(K[None], E, P)[0] > 0.004) & ~gone).sum() / 24
+        return bad, wrong
+
+    def hidden(K, E):
+        """Share of a new leaf that lies behind others in a view, and whether it runs through one."""
+        S = bush_dots(K)
+        z = bush_over(sheets, E, S) if len(sheets) else np.full((1, len(S)), np.nan)
+        q, c = S @ E.T, C @ E.T
+        ball = (np.hypot(q[:, None, 0] - c[None, :, 0], q[:, None, 1] - c[None, :, 1]) < Rb) & (q[:, None, 2] < c[None, :, 2])
+        return ((z > 0.004).any(0) | ball.any(1)).mean(), int((((z > 0.006).sum(1) > 1) & ((z < -0.006).sum(1) > 1)).sum())
+
+    def cuts(K, gap=0.004):
+        """Does a leaf run through a berry?"""
+        return (np.linalg.norm(bush_dots(K)[:, None] - C[None], axis=2) < Rb + gap).any()
+
+    def add(name, kind, a, b, wide, light, v=-1, may=0.35):
+        nonlocal sheets
+        if kind == 'oval' and wide > 0.088:
+            kind = 'broad'
+        K = bush_sheet(a, b, wide)
+        for w, E in enumerate(views):
+            seen[w][2] |= bush_over(K[None], E, seen[w][0])[0] > 0.004
+            if w < 2:
+                fruit[w][1] |= bush_over(K[None], E, fruit[w][0])[0] > 0.004
+        leaves.append((name, kind, a, b, wide, light))
+        sheets = np.concatenate([sheets, K[None]])
+        if v >= 0:
+            show(bush_dots(K), v, may)
+
+    def close(p, far, sort='ABCPRFW'):
+        return any(np.linalg.norm(p - (q[2] + q[3]) / 2) < far for q in leaves if q[0][0] in sort)
+    # berries, blossoms and twigs come first
+    k = np.arange(120) + 0.5
+    ball = np.stack([np.sqrt(1 - (1 - k / 60) ** 2) * np.cos(k * 2.39996), 1 - k / 60, np.sqrt(1 - (1 - k / 60) ** 2) * np.sin(k * 2.39996)], 1)
+    for (c, r), v in zip(berries, of):
+        show(c + ball[ball @ views[v][2] > 0.05] * r, v, 0.42)
+    bloom_of = [k for k, t in enumerate(BUSH_BLOOMS) for _ in t]
+    for (p, q), v in zip(blooms, bloom_of):
+        show(p + ball[ball @ views[v][2] > 0.2] * 0.024, v, 0.15)
+    for i, (pts, r) in enumerate(twigs):
+        show(np.concatenate([a + (b - a) * np.linspace(0, 1, 5)[:, None] for a, b in zip(pts[:-1], pts[1:])]), i // 3, 0.40)
+    for w in (0, 1):
+        P = np.concatenate([c + ball[ball @ views[w][2] > 0.05][::2] * r for (c, r), v in list(zip(berries, of)) + [((p, 0.024), v) for (p, q), v in zip(blooms, bloom_of)] if v != w])
+        fruit.append([P, np.zeros(len(P), bool)])
+    # outline of the painted bush in both big pictures: distance from its middle for 36 directions
+    edge = []
+    for s, t in zip(BUSH_SIDES, BUSH_LEAVES):
+        q = np.array([(tu, tw - 200) for bu, bw, tu, tw, *_ in t], float)
+        r, f = np.hypot(q[:, 0], q[:, 1]) / 1000, np.degrees(np.arctan2(q[:, 1], q[:, 0]))
+        edge.append(np.array([max([0.36] + [x for x, y in zip(r, f) if abs((y - 10 * i + 180) % 360 - 180) < 14]) for i in range(36)]))
+
+    def out(p):
+        """How far a point stands out of the painted outline, the worse of both big pictures."""
+        q = [(p @ views[k][0], p @ views[k][1] - 0.2) for k in (0, 1)]
+        return max(np.hypot(x, y) - edge[k][int(round(np.degrees(np.arctan2(y, x)) / 10)) % 36] for k, (x, y) in enumerate(q))
+
+    def front(p):
+        """1 where a place looks straight at one of the big pictures."""
+        n = (p - BUSH_C) / (np.where(p[1] > BUSH_C[1], BUSH_UP, BUSH_LOW) ** 2)
+        return max(n / np.linalg.norm(n) @ views[k][2] for k in (0, 1))
+    # leaves read off the painting, the biggest first; the third side takes the face of the first one turned round
+    todo = [(k, i, f) for k, (t, f) in enumerate(((BUSH_LEAVES[0], 1), (BUSH_LEAVES[1], 1), (BUSH_LEAVES[0], -1))) for i in range(len(t))]
+    todo.sort(key=lambda q: (q[0] == 2, -BUSH_LEAVES[q[0] % 2][q[1]][4]))
+    for k, i, flip in todo:
+        bu, bw, tu, tw, wide, light = BUSH_LEAVES[k % 2][i]
+        s, bu, tu = BUSH_SIDES[k], bu * flip, tu * flip
+        j = rng.normal(size=3)
+        z0 = float(step(0.80, 0.97, bush_level(bush_seat(s, tu, tw, 0.5, 1.0))))         # near the outline a leaf lies in its plane
+        if k == 2 and z0 > 0.5:
             continue
-        B.leaf(rnd, p - d * s * 0.45, frame(d, q), (s, s * 0.74, s * 0.80), shade_of(y, 0.09 * rng.normal()) - 0.20 + 0.30 * rnd[3], soft=C, mix_n=0.42)
-    m = 84                                              # long pointed leaves standing out of the dome
-    for i in range(m):
-        y = 0.96 - (i + 0.5) / m * 1.25
-        a = i * 2.39996 + 1.0 + 0.3 * rng.normal()
-        q = np.array([np.sqrt(max(0, 1 - y * y)) * np.cos(a), y, np.sqrt(max(0, 1 - y * y)) * np.sin(a)])
-        d = q + np.array([0, 0.35 + 0.35 * max(y, 0), 0]) + 0.16 * rng.normal(size=3)
-        s = (0.130 + 0.050 * max(y, 0)) * size * (1 + 0.14 * rng.normal())
-        p = C + q * R * 0.80
-        B.leaf(tip, p, frame(d, q + [0, 0.5, 0]), (s, s * 0.50, s * 0.52), shade_of(y, 0.06 + 0.07 * rng.normal()) - 0.26 + 0.36 * tip[3], soft=C, mix_n=0.35)
-    LPAL = palette([(0.0, '0a1507', '101e09', '182a0c'), (0.25, '1a3010', '274213', '385617'), (0.50, '385618', '526f1d', '708a25'), (0.72, '6a8322', '91a02c', 'b2b839'), (0.88, '9ea632', 'c2c343', 'dcd65a'), (1.0, 'cdc848', 'e6de64', 'f7ef98')], seed=9)
+        flat = np.hypot(tu - bu, tw - bw) / 1000
+        long = z0 > 0.5 and tw > 330                                                # the fringe on top: longer, pointed, standing up
+        wide = wide / 1000 * 1.18 if long else max(wide / 1000 * 1.12, min(0.74 * flat, 0.085)) if wide < 100 else wide / 1000
+        best = None
+        for z in (z0, z0 - 0.3, z0 + 0.3, z0 - 0.6, z0 + 0.6, z0 - 0.9):
+            for top in (1.0, 1.08, 0.92):
+                if not 0 <= z <= 1.6:
+                    continue
+                a = bush_seat(s, bu, bw, top - np.clip(1.0 * flat, 0.08, 0.18), z, 0.02)
+                b = bush_seat(s, tu, tw, top + 0.02 * j[0], z)
+                b[1] = min(b[1], 0.78)
+                K = bush_sheet(a, b, wide)
+                bad, wrong = hides(K, 0.28)
+                own, through = hidden(K, views[k])
+                far = max(out(p) for p in bush_dots(K)[1::3])
+                if k == 2 and (front((a + b) / 2) > 0.65 or far > 0.03) or bush_level((a + b) / 2) < 0.80 and not long:
+                    continue
+                score = own + 0.10 * abs(z - z0) + 1.0 * abs(top - 1) - 0.25 * wrong + 3 * max(0, bad) + 0.12 * through + 8 * max(0, far - 0.015) + cuts(K)
+                if bad < (0.12 if k < 2 else 0.0) and own < 0.55 and (best is None or score < best[0]):
+                    best = score, a, b
+        if best:
+            add(f'{"ABC"[k]}{i}', 'long' if long else 'oval', best[1], best[2], wide, 0.12 + 0.62 * light / 100 + 0.02 * j[1], k)
+    # one to three small leaves over the rim of every berry
+    for i, ((c, r), v) in enumerate(zip(berries, of)):
+        for turn in range(3):
+            P, who, gone = seen[v]
+            if gone[who == i].mean() > (0.24 if r > 0.06 else 0.20):
+                break
+            best, E = None, views[v]
+            for f in np.radians([-75, -105, -45, -135, -15, 195, 165, 15]):
+                o = np.cos(f) * E[0] + np.sin(f) * E[1]
+                x = np.cross(E[2], o)
+                x = x * (1 if x[1] < 0 else -1) + 0.25 * o
+                m = c + o * (r + 0.006) + E[2] * r * 0.6
+                l = 0.046 + 0.006 * rng.random()
+                a, b = m - x * l - E[2] * 0.012, m + x * l + E[2] * 0.012
+                K = bush_sheet(a, b, 0.072)
+                bad, wrong = hides(K)
+                own, through = hidden(K, E)
+                if bad <= 0.0 and b[1] > -0.03 and not cuts(K, 0.0):
+                    now = (gone | (bush_over(K[None], E, P)[0] > 0.004))[who == i].mean()
+                    score = abs(now - 0.30) + 0.5 * own + 0.15 * through - 0.05 * wrong
+                    if best is None or score < best[0]:
+                        best = score, a, b
+            if best is None:
+                break
+            add(f'P{i}{turn}', 'oval', best[1], best[2], 0.072, 0.40 + 0.05 * rng.normal(), v)
+    # berries that show at the wrong side get a leaf in front
+    for i, ((c, r), v) in enumerate(zip(berries, of)):
+        for w in (0, 1):
+            E = views[w]
+            q = c + ball[ball @ E[2] > 0.05] * r
+            if w == v or (bush_over(sheets, E, q) > 0.004).any(0).mean() > 0.75:
+                continue
+            for f in np.radians([-80, 90, -40, -120, 45, 135, 0, 180]):
+                o = np.cos(f) * E[0] + np.sin(f) * E[1]
+                m = c + E[2] * (r + 0.010)
+                a, b = m - o * 0.060 - E[2] * 0.02, m + o * 0.060 + E[2] * 0.01
+                K = bush_sheet(a, b, 0.095)
+                if hides(K)[0] <= 0.0 and b[1] > -0.03 and not cuts(K, -0.004) and max(bush_level(a), bush_level(b)) < 1.12 and hidden(K, E)[1] < 2:
+                    add(f'W{i}{w}', 'oval', a, b, 0.095, 0.36 + 0.05 * rng.normal())
+                    break
+    # small light leaves all the way round at the foot, then the sides that the painting does not show, then a pointed fringe on top
+    for sort, kind, n, y0, r0, y1, r1, wide, light, face in (
+            ('F', 'oval', 24, 0.085, 0.335, -0.020, 0.415, 0.088, 0.66, 0.95), ('F', 'oval', 22, 0.150, 0.350, 0.055, 0.445, 0.090, 0.56, 0.80),
+            ('R', 'oval', 19, 0.250, 0.370, 0.150, 0.460, 0.092, 0.42, 0.62), ('R', 'oval', 18, 0.350, 0.350, 0.270, 0.455, 0.092, 0.42, 0.62), ('R', 'oval', 15, 0.450, 0.285, 0.390, 0.410, 0.092, 0.44, 0.62),
+            ('R', 'long', 12, 0.510, 0.230, 0.550, 0.370, 0.078, 0.46, 0.75), ('R', 'long', 9, 0.560, 0.130, 0.680, 0.225, 0.072, 0.48, 0.90), ('R', 'long', 4, 0.580, 0.030, 0.745, 0.060, 0.070, 0.48, 1.0)):
+        for k in range(n):
+            for turn in range(4):
+                t = 2 * np.pi * (k + 0.5 * (n % 2) + 0.35 * rng.uniform(-1, 1)) / n
+                o, g = np.array([np.sin(t), 0, np.cos(t)]), 1 + 0.05 * rng.normal(size=3)
+                a, b = o * r0 + [0, y0, 0], o * r1 * min(g[0], 1.03) + [0, y1 + 0.02 * rng.normal() * (y1 > 0), 0]
+                b = b + np.cross(o, [0, 1, 0]) * 0.03 * rng.normal()
+                for _ in range(4):                                                  # not beyond the painted outline
+                    if out(b) > 0.012:
+                        b = a + (b - a) * 0.93
+                K = bush_sheet(a, b, wide * g[2])
+                if out(b) > 0.035 or front((a + b) / 2) > face or cuts(K) or close((a + b) / 2, 0.058) or hides(K, 0.12)[0] > 0:
+                    continue
+                add(f'{sort}{len(leaves)}', kind, a, b, wide * g[2], light + 0.05 * rng.normal())
+                break
+    # second layer: smaller darker leaves behind the gaps, third layer: the dark inside, down to the ground
+    for sort, kind, n, level, l, wide, light in (('U', 'under', 130, 0.83, 0.105, 0.084, 0.15), ('D', 'deep', 90, 0.66, 0.140, 0.115, 0.06)):
+        for i in range(n):
+            y = 1 - (i + 0.5) / n * 1.42
+            t = i * 2.39996 + 0.25 * rng.normal()
+            q = np.array([np.sqrt(1 - y * y) * np.cos(t), y, np.sqrt(1 - y * y) * np.sin(t)])
+            m = BUSH_C + q * np.where(y > 0, BUSH_UP, BUSH_LOW * [1, 0.60, 1]) * level
+            m[1] = max(m[1], 0.035)
+            d = -np.array([0, 1, 0]) + 0.35 * q * [1, 0, 1] + 0.45 * rng.normal(size=3)
+            d = d - 0.85 * q * (d @ q)                                              # nearly along the shell
+            d = d / np.linalg.norm(d) * l * (1 + 0.10 * rng.normal())
+            a, b = m - d / 2, m + d / 2
+            b[1] = max(b[1], -0.035)
+            K = bush_sheet(a, b, wide)
+            if sort == 'U' and (cuts(K, -0.008) or hides(K, 0.10)[0] > 0 or close(m, 0.030)):
+                continue
+            leaves.append((f'{sort}{i}', kind, a, b, wide, light + 0.05 * rng.random()))
+    for i in range(18):                                                             # dark leaves on the ground
+        t = 2 * np.pi * (i + 0.3 * rng.normal()) / 18
+        o = np.array([np.sin(t), 0, np.cos(t)])
+        a, b = o * 0.21 + [0, 0.09, 0], o * (0.36 + 0.02 * rng.normal()) - [0, 0.035, 0]
+        if hides(bush_sheet(a, b, 0.13), 0.25)[0] > 0:
+            a, b = o * 0.17 + [0, 0.05, 0], o * 0.27 - [0, 0.035, 0]
+        leaves.append((f'G{i}', 'deep', a, b, 0.13, 0.06 + 0.04 * rng.random()))
+    return leaves, berries, blooms, twigs
+
+
+def bush_shade(P, E, K, reach=0.085, wide=0.018):
+    """Soft contact shade 0 to 1 at points from the leaves K that lie over them in the direction E[2]."""
+    s = 0
+    for f in range(5):
+        o = 0 if f == 4 else wide * (np.cos(f * np.pi / 2 + 0.6) * E[0] + np.sin(f * np.pi / 2 + 0.6) * E[1])
+        z = bush_over(K, E, P + o)
+        s = s + np.nanmax(np.where(z > 0.004, 1 - z / reach, 0), 0).clip(0, 1) / 5
+    return s
+
+
+def berry(name, seed, size=1.0):
+    """Broad low dome of plump leaves in three layers with dark gaps between, long pointed ones all around the rim, bunches of blueberries inside the leaves on every side, forked twigs at the foot."""
+    leaves, bs, fl, arms = bush_plan(np.random.default_rng(seed))
+    bs, fl = [(c * size, r * size) for c, r in bs], [(c * size, q) for c, q in fl]
+    arms = [([p * size for p in pts], [x * size for x in r]) for pts, r in arms]
+    B = Bunch()
+    # the dark inside
+    k = 10
+    ring = [(-0.05, 0.20), (0.10, 0.235), (0.28, 0.25), (0.44, 0.21), (0.54, 0.11)]
+    V = np.array([[r * np.cos(2 * np.pi * (j + 0.5 * i) / k), y, r * np.sin(2 * np.pi * (j + 0.5 * i) / k)] for i, (y, r) in enumerate(ring) for j in range(k)] + [[0, 0.58, 0]])
+    T = [[i * k + j, (i + 1) * k + j, i * k + (j + 1) % k] for i in range(4) for j in range(k)] + [[i * k + (j + 1) % k, (i + 1) * k + j, (i + 1) * k + (j + 1) % k] for i in range(4) for j in range(k)] + [[4 * k + j, 5 * k, 4 * k + (j + 1) % k] for j in range(k)]
+    T = np.array(T)
+    N = (V - [0, 0.1, 0]) / np.linalg.norm(V - [0, 0.1, 0], axis=1, keepdims=True)
+    f = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    T[(f * N[T].mean(1)).sum(1) < 0] = T[(f * N[T].mean(1)).sum(1) < 0][:, ::-1]
+    B.add(V * size, N, T, np.repeat([[0.3, 0.07]], len(V), 0))
+    K = np.array([bush_sheet(a, b, wide) for _, _, a, b, wide, _ in leaves])
+    for i, (what, kind, a, b, wide, light) in enumerate(leaves):
+        P, n, T, uv = bush_leaf(kind, a, b, wide, light)
+        E = bush_frame(a, b).T
+        uv[:, 1] = np.clip(uv[:, 1] * (1 - 0.45 * bush_shade(P, E, np.delete(K, i, 0))), 0.02, 0.98)
+        B.add(P * size, n, T, uv)
+    LPAL = palette([(0.0, '0a0f03', '101604', '18200a'), (0.25, '1c2406', '303c0a', '525c12'), (0.50, '3c4a0a', '687610', 'acaa2c'), (0.75, '747e10', 'aaac1e', 'd4cc42'), (1.0, '9a7a0a', 'c89e14', 'e8c840')], seed=9)
 
     def berries_f(P):
         d = np.full(len(P), 9.0, F32)
         for c, r in bs:
-            o = c - C
-            o = o / np.linalg.norm(o) + [0, 0.25, 0]
-            o /= np.linalg.norm(o)
-            e = sphere(P, c, r)
-            e = smax(e, -sphere(P, c + o * r * 1.02, r * 0.30), r * 0.25)
-            d = np.minimum(d, e)
+            d = np.minimum(d, sphere(P, c, r))
         return d
 
     def berries_p(P, N):
         k = np.argmin(np.stack([np.linalg.norm(P - c, axis=1) - r for c, r in bs]), 0)
         c = np.array([b[0] for b in bs], F32)[k]
-        o = c - C
-        o = o / np.linalg.norm(o, axis=1, keepdims=True) + np.array([0, 0.25, 0], F32)
-        o /= np.linalg.norm(o, axis=1, keepdims=True)
-        e = ((P - c) * o).sum(1) / np.array([b[1] for b in bs], F32)[k]
-        t = step(-0.7, 0.9, N[:, 1])[:, None]
-        col_ = hexc('0e1f4c') * (1 - t) + hexc('2c5caa') * t
-        t = step(0.93, 0.97, e)[:, None]
-        return col_ * (1 - t) + hexc('12224a') * t
+        n, o = (P - c) / np.linalg.norm(P - c, axis=1, keepdims=True), c * [1, 0, 1]
+        o = o / np.linalg.norm(o, axis=1, keepdims=True)
+        t = (n * (0.42 * o + np.array([0, 0.79, 0]) - 0.45 * np.stack([o[:, 2], o[:, 1], -o[:, 0]], 1))).sum(1)             # highlight at the upper left as one looks at it from outside
+        t = np.degrees(np.arccos(np.clip(t, -1, 1)))
+        tone = np.array([hexc(h) for h in ('f4f8fc', 'dfeaf8', '8cb6ea', '4a7ed0', '2a56aa', '193a80', '122a62', '0e1f4c')])
+        return np.stack([np.interp(t, (0, 9, 19, 33, 54, 80, 108, 180), tone[:, k]) for k in range(3)], 1)
 
     def flowers_f(P):
         d = np.full(len(P), 9.0, F32)
@@ -135,36 +469,41 @@ def berry(name, seed, size=1.0):
             for k in range(5):
                 a = k * 2 * np.pi / 5
                 o = np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]
-                d = np.minimum(d, ellipsoid(P, c + o * 0.019 * size, np.array([0.0155, 0.0075, 0.0155]) * size, A))
-            d = np.minimum(d, sphere(P, c + A[:, 1] * 0.004 * size, 0.0110 * size))
+                d = np.minimum(d, ellipsoid(P, c + o * 0.016 * size, np.array([0.0145, 0.0085, 0.0145]) * size, A))
+            d = np.minimum(d, sphere(P, c + A[:, 1] * 0.004 * size, 0.0100 * size))
         return d
 
     def flowers_p(P, N):
         k = np.argmin(np.stack([np.linalg.norm(P - c, axis=1) for c, q in fl]), 0)
         r = np.linalg.norm(P - np.array([f[0] for f in fl], F32)[k], axis=1)
-        t = step(0.0135 * size, 0.0115 * size, r)[:, None]
-        return hexc('fbf6ea') * (1 - t) + hexc('f0b93a') * t
+        t = step(0.0125 * size, 0.0105 * size, r)[:, None]
+        return hexc('fbf8ee') * (1 - t) + hexc('f0cf6a') * t
 
     def twigs_f(P):
-        d = cone(P, (0, -0.01, 0), (0, 0.10 * size, 0), 0.030 * size, 0.022 * size)
-        for k in range(8):
-            a = k * 0.7854 + 0.2
-            c, s = np.cos(a) * size, np.sin(a) * size
-            d = smin(d, tube(P, [(0.01 * c, 0.03, 0.01 * s), (0.10 * c, 0.085 * size, 0.10 * s), (0.235 * c, 0.19 * size, 0.235 * s)], [0.020 * size, 0.016 * size, 0.010 * size]), 0.02)
+        d = np.full(len(P), 9.0, F32)
+        for pts, r in arms:
+            d = smin(d, tube(P, pts, r, 0.01 * size), 0.012 * size)
         return d
-    lo, hi = C - R * 1.35, C + R * 1.35
-    parts = [Part('berries', berries_f, lo, hi, 0.0095 * size, 4300, berries_p, texel=1.0),
-             Part('flowers', flowers_f, lo, hi, 0.0052 * size, 1500, flowers_p, texel=1.0),
-             Part('twigs', twigs_f, (-0.3 * size, -0.01, -0.3 * size), (0.3 * size, 0.27 * size, 0.3 * size), 0.009 * size, 700, lambda P, N: np.repeat(hexc('7a4a26')[None], len(P), 0) * (1 + 0.15 * noise(P, 30.0, 2))[:, None], texel=0.6)]
+    lo, hi = np.array([-0.5, -0.06, -0.5]) * size, np.array([0.5, 0.78, 0.5]) * size
+    parts = [Part('berries', berries_f, lo, hi, 0.0095 * size, 3300, berries_p, texel=1.0),
+             Part('flowers', flowers_f, lo, hi, 0.0052 * size, 800, flowers_p, texel=1.0),
+             Part('twigs', twigs_f, lo, hi, 0.009 * size, 500, lambda P, N: np.repeat(hexc('623c18')[None], len(P), 0) * (1 + 0.15 * noise(P, 30.0, 2))[:, None], texel=0.6)]
 
     def make():
         build(parts, hide_depth=None)
         shade(parts, union(parts), reach=0.05, n=12, steps=3)
         for p in parts[1:]:
             p.ao = 0.7 + 0.3 * p.ao
-    cached(section(__file__, 'def berry(', '# end berry') + name + str(seed) + str(size), parts, make)
+    cached(section(__file__, 'def berry(', '# end berry') + repr([np.round(q, 5).tolist() for w in (bs, fl, arms) for r in w for q in r]) + name, parts, make)
+    for p in parts:                                                                 # the leaves over a berry shade it
+        for m, r in bs if p.name == 'berries' else []:
+            k, o = np.linalg.norm(p.V - m, axis=1) < r * 1.05, m / size - BUSH_C
+            p.ao[k] *= 1 - 0.70 * bush_shade(p.V[k] / size, frame((0, 1, 0), o / np.linalg.norm(o)).T, K, 0.07)
+    for p in parts[:-1]:                                                            # softer light on berries and blossoms: they look a little more to the sky
+        p.N = p.N * 0.7 + np.array([0, 0.3, 0], F32)
+        p.N /= np.linalg.norm(p.N, axis=1, keepdims=True)
     nt, V = save_plant(os.path.join(out, name + '.glb'), name, B, LPAL, parts, wood_size=512, wood_tint=(0.5, 0.5, 0.6))
-    print(f'{time.time() - t0:5.1f}s', name, nt, 'triangles', np.round(V.max(0) - V.min(0), 2), len(bs), 'berries')
+    print(f'{time.time() - t0:5.1f}s', name, nt, 'triangles', len(B.arrays()[2]), 'in leaves', np.round(V.max(0) - V.min(0), 2), 'lowest', round(float(V[:, 1].min()), 3), 'with', ', '.join(p.name for p in parts))
 # end berry
 
 
