@@ -141,7 +141,7 @@ godot --headless --path . --script res://tests/run_play.gd
 ```
 
 - `run_tests.gd`: 48 tests, 7599 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7583 checks and print what was not compared.
-- `run_play.gd`: 38 tests, 883 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_play.gd`: 39 tests, 894 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:

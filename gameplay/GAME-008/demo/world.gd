@@ -33,6 +33,7 @@ var clock := 0.0
 var _count := 0
 var _rings := []
 var _spot: MeshInstance3D
+var _low := PackedVector3Array()         # the rings in which the grass lies low now
 var _flies := []
 var _tool: Node3D
 var held := ""                           # which tool that is
@@ -365,6 +366,7 @@ func show_ghost(id: String, at: Vector2, turn: int, ok: bool) -> void:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var half: Vector2 = Yard.PIECE.get(id, Vector2(0.24, 0.24))
 	_lay(_spot, at, maxf(half.x, half.y) + 0.28, Color("9ee86a") if ok else Color("ff7a4a"))
+	_press_grass()
 
 
 func hide_ghost() -> void:
@@ -372,6 +374,7 @@ func hide_ghost() -> void:
 	ghost = null
 	ghost_id = ""
 	_spot.visible = false
+	_press_grass()
 
 
 func bed(key: String, crop: String, p: float) -> void:
@@ -440,6 +443,21 @@ func rings(list: Array) -> void:
 	for i in _rings.size():
 		if i < list.size(): _lay(_rings[i], list[i].at, list[i].r, Color(Color("ffdc7a"), maxf(0.34, 1.0 - 0.17 * i)))
 		else: _rings[i].visible = false
+	_press_grass()
+
+
+func _press_grass() -> void:
+	# blades inside a ring lie low: a tip that pokes through the light would be a dark speck in it
+	var now := PackedVector3Array()
+	for m: MeshInstance3D in _rings + [_spot]:
+		if m.visible: now.append(Vector3(m.position.x, m.position.z, m.scale.x))
+	if now == _low: return
+	_low = now
+	var all := now.duplicate()
+	all.resize(10)
+	for mat: ShaderMaterial in grass_mats:
+		mat.set_shader_parameter("lit", all)
+		mat.set_shader_parameter("lit_count", now.size())
 
 
 func hold_tool(id: String) -> void:

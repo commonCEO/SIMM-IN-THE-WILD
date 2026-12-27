@@ -33,6 +33,7 @@ const TESTS := [
 	"test_cards_wait_for_their_turn",
 	"test_night",
 	"test_light_goes_on_while_building",
+	"test_grass_lies_low_in_a_ring",
 	"test_free_hands",
 	"test_signs_leave_faces_free", "test_signs_can_be_read", "test_signs_in_three_sizes",
 	"test_signs_can_be_hit_with_the_mouse",
@@ -924,6 +925,32 @@ func test_light_goes_on_while_building() -> bool:
 	m.c.s.time = 10.0
 	run(0.2)
 	same([m.mode, m.world.night], ["build", 0.0], "building by day, by daylight")
+	return true
+
+
+func test_grass_lies_low_in_a_ring() -> bool:
+	# a blade that pokes through a ring of light is a dark speck in it. So both kinds of grass know every ring that can be seen
+	var seen := func() -> Array:
+		return (m.world._rings + [m.world._spot]).filter(func(r): return r.visible).map(func(r): return Vector3(r.position.x, r.position.z, r.scale.x))
+	var known := func(k: int) -> Array:
+		var mat: ShaderMaterial = m.world.grass_mats[k]
+		var n = mat.get_shader_parameter("lit_count")
+		return Array(mat.get_shader_parameter("lit")).slice(0, n) if n else []
+	same(m.world.grass_mats.size(), 2, "low and tall grass")
+	run(0.2)
+	check(seen.call().size() >= 3, "rings under what the first goal needs")
+	for k in 2: same(known.call(k), seen.call(), "the grass knows these rings")
+	m.c.add("wood", 5)
+	m.c.add("stone", 4)
+	m._begin_build("fire", false)
+	run(0.2)
+	same(seen.call().size(), 1, "one ring under a thing that is being placed")
+	for k in 2: same(known.call(k), seen.call(), "the grass knows this ring")
+	m._leave_build()
+	m._open_bag("")
+	run(0.2)
+	for k in 2: same(known.call(k), [], "no ring while a window is open, so the grass stands up")
+	m.win.close()
 	return true
 
 
