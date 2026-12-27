@@ -279,6 +279,10 @@ for ti, (y, ring) in enumerate(tiers):
         if q and (np.abs(SEEN - q[:2]) < [48, 40]).all(1).any():
             continue
         az = (turn + np.degrees(yaw) + 180) % 360 - 180                                 # as seen in the painting
+        if len(TRACED.D) > 12 and abs(az) < 100:                                       # this side of the tree is traced as a whole
+            continue
+        if len(TRACED.D) > 12:                                                         # behind the traced boughs
+            reach = 0.70 * reach
         kind = LETTER[k] + ('_s' if 60 < abs(az) < 120 else '_f')
         n = turn_no[kind] = turn_no.get(kind, -1) + 1
         a = np.radians(turn)

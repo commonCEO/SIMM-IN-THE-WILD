@@ -139,14 +139,11 @@ if os.path.exists('poses.json'):
                 it.update(pos=q['pos'], turn=q['turn'])
                 if 'shift' in q:                # Simm's shoulders as painted, and the backpack as full as painted (build_simm_pack.py): only here, the model stays as it is
                     it.update(shift=q['shift'], hold=[['spine', 'simm_pack', [0, 0, 0], 'with', 1.0]])
-# Simm's shade as painted: it starts at both boots and runs down to the right. Start values from shadefit.py, then set by hand; the sun throws no shade of this figure here
+# the shades of the three people as painted are in shade.json (shadetable.py); the sun throws no shade of Simm here
 if not GAME:
-    COOL, NEAR = [0.02, 0.29, 0.6], [0.11, 0.21, 0.36]      # the grade of the picture weakens a shade most in red; right under the soles the shade is warmer
-    next(i for i in items if i['asset'] == 'simm').update(dim=False, blot=[0.01, 0.01, 0.0], soles=soles(
-        (889, 789, 13, 8, -10, 0.60, NEAR), (904, 784.5, 15, 5, -20, 0.68, NEAR), (929, 791.5, 21, 5, -3, 0.58, NEAR), (957, 789, 23, 9.5, -8, 0.48, COOL),          # right at the soles
-        (871.1, 801.6, 26.7, 6, -3, 0.81, NEAR), (898, 794, 29, 12, -4, 0.66, NEAR), (918, 803, 60, 17, -10, 0.58, NEAR), (940, 791, 44, 16, 4, 0.42, NEAR), (962, 802, 82, 30, -22, 0.33, COOL), (1063.9, 820.6, 102.7, 39, -17.7, 0.50, COOL)))
-    for i in items:                            # the shades of Leina and Bronkings are in shade.json
-        if i['asset'] in ('leina', 'bronkings'):
+    next(i for i in items if i['asset'] == 'simm').update(dim=False)
+    for i in items:
+        if i['asset'] in ('simm', 'leina', 'bronkings'):
             i.pop('soles', None), i.pop('blot', None)
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
@@ -210,6 +207,12 @@ put('stone_a', 1213, 790, scale=1.08, yaw=20)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
 put('stone_c', 1248, 717.5, scale=0.90, yaw=130, tone=[1.0, 0.90, 0.80])
 put('stone_c', 1304, 731.5, scale=0.98, yaw=210, tone=[1.12, 0.96, 0.82])
+if not GAME:                                   # the painted shade of these is in shade.json, or the sun of the scene throws it: a dark patch on top would draw rings around the blades of grass
+    for i in items:
+        if i['asset'] in ('stone_a', 'log_b', 'log_c'):
+            i.pop('blot', None)
+    TWIG = [0.16, 0.30, 0.34]                    # thin shade below the branch on the slabs, set off from the wood. It is entered at the small stone, because a branch lays only its own picture
+    next(i for i in items if i['asset'] == 'stone_a').update(blot=[0.01, 0.01, 0.0], soles=soles((1145, 901, 24, 5, 12, 0.95, TWIG), (1173, 893.5, 24, 6, 16, 1.0, TWIG), (1190, 889, 14, 5, -10, 0.70, TWIG), (1239, 878.5, 14, 4, -4, 0.80, TWIG), (1216, 886.5, 22, 4, 14, 0.75, TWIG), (1221, 902, 13, 4, -8, 0.75, TWIG), (1191, 863, 9, 3, 40, 0.5, TWIG)))
 # meadow flowers: every group is modelled for its painted place (GROUPS in build_posies.py), so it stands at the foot written there with scale 1 and turn 0. Behind the name: soft dark patches where the painting has a dark foot
 GLOW = [(240, 1046, 13, 10, [2.6, 1.5, 1.6]), (226, 1064, 18, 12, [1.9, 1.8, 1.5]), (207, 1077, 12, 14, [1.7, 1.25, 1.3]), (250, 1062, 9, 16, [0.75, 0.62, 0.70]), (280, 1085, 10, 9, [2.0, 1.35, 1.8])]      # blurred blossoms in the lawn under the oak in front: patches that lighten it
 for px, py, part, *dark in [
@@ -295,8 +298,8 @@ for px, py, s, h in [(1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: hei
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
-poly = [(706, 540), (704, 507), (722, 474), (757, 445), (788, 412), (815, 389), (870, 377), (940, 380), (1005, 381), (1060, 370), (1150, 367), (1230, 379), (1306, 396), (1346, 439), (1418, 508), (1520, 556), (1544, 640), (1549, 684), (1522, 704), (1474, 714), (1430, 714), (1398, 706),
-        (1342, 728), (1318, 752), (1321, 785), (1327, 813), (1316, 847), (1274, 882), (1216, 908), (1150, 929), (1060, 927), (985, 923), (918, 951), (878, 960), (800, 945), (740, 938), (734, 925), (778, 910), (803, 893), (777, 876), (726, 874), (690, 838),
+poly = [(706, 540), (704, 507), (722, 474), (757, 445), (788, 412), (815, 389), (870, 377), (940, 380), (1005, 381), (1060, 370), (1150, 367), (1230, 379), (1262, 382), (1306, 392), (1309, 424), (1338, 434), (1372, 448), (1400, 476), (1420, 508), (1520, 556), (1544, 640), (1549, 684), (1522, 704), (1474, 714), (1430, 714), (1398, 706),
+        (1342, 728), (1318, 752), (1321, 785), (1322, 813), (1312, 838), (1286, 860), (1256, 874), (1240, 892), (1206, 912), (1150, 929), (1060, 927), (985, 923), (918, 951), (878, 960), (800, 945), (740, 938), (734, 925), (778, 910), (803, 893), (777, 876), (726, 874), (690, 838),
         (640, 798), (588, 743), (531, 694), (561, 656), (600, 634), (690, 630), (735, 590)]
 g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
@@ -323,7 +326,15 @@ def noise(cells, seed):
     return np.asarray(n).astype(float) / 255 - 0.5
 
 
+xs = (np.arange(N) + 0.5) / N - 0.5
+wx, wz = np.meshgrid(xs * SPAN + c0[0], xs * SPAN + c0[1])
 e = m + 0.42 * noise(56, 1) + 0.34 * noise(150, 2) + 0.30 * noise(380, 3) + 0.22 * noise(820, 4)      # the grass wears off in patches, no hard line
+# tongues and islands of thin grass on the earth, as painted: middle, half width, half height in pixels of the painting, how dense
+ISLES = [(1268, 402, 26, 11, 0.62), (1292, 413, 18, 10, 0.66), (1206, 806, 12, 5, 0.75), (1299, 843, 22, 5, 0.70), (1262, 866, 26, 5, 0.45), (782, 893, 30, 5, 0.70), (752, 880, 26, 7, 0.60), (770, 876, 30, 4, 0.45), (989, 874, 10, 3, 0.45), (1001, 881, 7, 2.5, 0.45), (1238, 716, 16, 5, 0.5), (1318, 772, 14, 9, 0.4), (560, 690, 20, 8, 0.3)]
+for px, py, w, h, k in ISLES:
+    q = cam.ground(px, py)
+    a = float(np.linalg.norm(cam.ground(px + 1, py) - q))
+    e -= k * np.exp(-(((wx - q[0]) / (w * a)) ** 2 + ((wz - q[2]) / (h * a / math.sin(math.radians(38)))) ** 2) ** 1.5)
 soil = np.clip((e - 0.5) / 0.42 + 0.5, 0, 1)
 soil = soil * soil * (3 - 2 * soil)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
@@ -332,8 +343,6 @@ macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
 tg = np.array(json.load(open('tone_game.json' if GAME else 'tone.json'))) / 100
 sg = np.array(json.load(open('sand_game.json' if GAME else 'sand.json'))) / 100                                                          # the same for the bare earth: 1 is the colour of the earth picture
 ROWS, COLS = tg.shape
-xs = (np.arange(N) + 0.5) / N - 0.5
-wx, wz = np.meshgrid(xs * SPAN + c0[0], xs * SPAN + c0[1])
 pic = np.array([[cam.project([x, 0.0, z]) for x in wx[0, 8::16]] for z in wz[8::16, 0]])                 # picture position of a net on the ground, in the middle of its squares
 gx, gy = np.clip(pic[..., 0] / 2048 * COLS - 0.5, 0, COLS - 1.001), np.clip(pic[..., 1] / 1270 * ROWS - 0.5, 0, ROWS - 1.001)
 ix, iy = gx.astype(int), gy.astype(int)
@@ -357,7 +366,8 @@ if not GAME and os.path.exists('shade.json'):                                   
         c0_, r0_, c1_, r1_ = [v // 8 for v in q['box']]
         lg = np.array(q['light']) / 100
         ry, rx = np.arange(r1_ - r0_), np.arange(c1_ - c0_)
-        edge = np.clip((np.minimum(np.minimum(ry, ry[::-1])[:, None], np.minimum(rx, rx[::-1])[None]) + 0.5) / 2.5, 0, 1)                 # it fades out at the rim of its field
+        up, down, left, right = ry + 99 * (r0_ == 0), ry[::-1] + 99 * (r1_ >= 159), rx + 99 * (c0_ == 0), rx[::-1] + 99 * (c1_ >= 256)
+        edge = np.clip((np.minimum(np.minimum(up, down)[:, None], np.minimum(left, right)[None]) + 0.5) / 2.5, 0, 1)                 # it fades out at the rim of its field, but not at the border of the picture
         new = edge > own[r0_:r1_, c0_:c1_]
         sh[r0_:r1_, c0_:c1_][new] = np.stack([lg + np.array(q['red']) / 100, lg, lg + np.array(q['blue']) / 100], 2)[new]
         own[r0_:r1_, c0_:c1_] = np.maximum(own[r0_:r1_, c0_:c1_], edge)
@@ -395,7 +405,8 @@ for i in items:
 # the closed dark space under the bench has straight edges: corners read off the painting
 im = Image.new('L', (N, N), 0)
 ImageDraw.Draw(im).polygon([tuple(((cam.ground(*q)[[0, 2]] - c0) / SPAN + 0.5) * N) for q in ((1003, 531), (1012, 566), (1062, 584), (1088, 596), (1136, 607), (1202, 604), (1238, 573), (1226, 538), (1200, 518), (1085, 495))], fill=255)
-light *= 1 - 0.86 * np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.035))).astype(np.float32) / 255
+if GAME:                                     # in the painted scene shade.json has it, field by field
+    light *= 1 - 0.86 * np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.035))).astype(np.float32) / 255
 light = np.clip(light + 0.06 * (1 - light) * (noise(150, 9) * 4), 0, 1)
 rgba = np.stack([soil, soft, macro, light], 2)
 Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.0)).save(OUT + 'assets/ground_mask.png')
@@ -407,13 +418,14 @@ if os.path.exists('light.json') and '--plain' not in sys.argv:
         if new:
             i['bark'] = [round(a * b / c, 3) for a, b, c in zip(i.get('tone', [1, 1, 1]), i.get('bark', [1, 1, 1]), new['tone'])]
             i.update(new)
-# The seams of the paving. Each one that the painting shows runs through two measured pixels; depth: how many of 255 it is darker than the slab beside it, divided by 20
+# The seams of the paving. Each one that the painting shows runs through two measured pixels; depth: how many of 255 it is darker than the slab beside it where it is deepest, divided by 17.
+# How deep each piece of a seam is and how light each slab, says ground.gdshader (PIECE_X, PIECE_Z, SLAB)
 seam_x = []
-for (px0, py0), (px1, py1), far, near in (((677, 701), (674, 767), 0.15, 0.50), ((761, 510), (749, 840), 0.40, 0.70), ((848, 600), (837, 860), 0.20, 1.00), ((920, 480), (916, 860), 0.03, 0.05),
-                                          ((990, 600), (983, 850), 0.15, 0.30), ((1067, 611), (1066, 875), 0.70, 0.75), ((1162, 633), (1165, 880), 0.75, 0.40)):
+for (px0, py0), (px1, py1), far, near in (((677, 701), (674, 767), 0.41, 0.41), ((761, 510), (749, 840), 1.09, 1.09), ((848, 600), (837, 860), 1.00, 1.00), ((920, 480), (916, 860), 0.35, 0.35),
+                                          ((990, 600), (983, 850), 0.27, 0.27), ((1067, 611), (1066, 875), 1.00, 1.00), ((1162, 633), (1165, 880), 1.08, 1.08)):
     a, b = cam.ground(px0, py0), cam.ground(px1, py1)
     m = (b[0] - a[0]) / (b[2] - a[2])
     seam_x.append([round(float(v), 4) for v in (a[0] - m * a[2], m, far, near)])
-seam_z = [[round(float(cam.ground(1000, y)[2]), 4), left, right] for y, left, right in ((476, 0.0, 0.0), (548.5, 0.75, 0.60), (620.3, 0.70, 0.70), (699.3, 0.90, 0.80), (784, 0.85, 0.70), (866.5, 0.55, 0.52), (935, 0.40, 0.70))]
+seam_z = [[round(float(cam.ground(1000, y)[2]), 4), d, d] for y, d in ((467.5, 0.29), (548.5, 0.88), (620.3, 0.99), (699.3, 1.06), (784, 1.24), (866.5, 1.00), (935, 0.71))]
 json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN, seam_x=seam_x, seam_z=seam_z), items=items, shade=shade), open(OUT + 'layout.json', 'w'), indent=1)
 print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'seams', seam_x, seam_z)

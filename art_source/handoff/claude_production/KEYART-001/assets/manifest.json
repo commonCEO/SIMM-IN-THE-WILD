@@ -116,11 +116,11 @@
   "pine": {
    "build": "build_pine.py ../assets/pine.glb 5",
    "times_in_the_scene": 10,
-   "triangles": 38658,
+   "triangles": 106757,
    "parts": {
     "pine": {
-     "triangles": 38658,
-     "points": 20890,
+     "triangles": 106757,
+     "points": 57819,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -129,26 +129,26 @@
     }
    },
    "low": [
-    -1.1647,
+    -1.1663,
     -0.05,
-    -1.0733
+    -0.7573
    ],
    "high": [
-    0.9644,
-    3.1743,
-    1.0739
+    0.9646,
+    3.1638,
+    1.0751
    ],
-   "bytes": 961532,
-   "sha256": "f04b4bf36bfa13375f0f33ced74d57a94cdf523dad9f78bf0d8475e086ab1714"
+   "bytes": 2551860,
+   "sha256": "d5f616e37ff4b14b510255ea54d6cbca2ffaf2a690358d433ec0525c37909f39"
   },
   "pine_tall": {
    "build": "build_pine.py ../assets/pine_tall.glb 5 tall 70",
    "times_in_the_scene": 1,
-   "triangles": 51923,
+   "triangles": 93538,
    "parts": {
     "pine": {
-     "triangles": 51923,
-     "points": 27536,
+     "triangles": 93538,
+     "points": 50653,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -157,26 +157,26 @@
     }
    },
    "low": [
-    -1.399,
+    -1.3588,
     -0.05,
-    -1.3005
+    -1.3574
    ],
    "high": [
-    1.1495,
-    3.3214,
-    1.2618
+    0.8,
+    3.3142,
+    0.6927
    ],
-   "bytes": 1253800,
-   "sha256": "2fa6724db36228580be7d48271007656f7d45431bb71a875b014857070cf7dc3"
+   "bytes": 2243232,
+   "sha256": "151f75e27342d5909c661c0a3a25ead3358ce268aab42b410bc708eafb2ccf3f"
   },
   "pine_front": {
    "build": "build_pine.py ../assets/pine_front.glb 5 front",
    "times_in_the_scene": 1,
-   "triangles": 37326,
+   "triangles": 76925,
    "parts": {
     "pine": {
-     "triangles": 37326,
-     "points": 20138,
+     "triangles": 76925,
+     "points": 41837,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -185,26 +185,26 @@
     }
    },
    "low": [
-    -1.2521,
+    -1.2889,
     -0.05,
-    -1.1716
+    -0.8282
    ],
    "high": [
-    1.1659,
-    3.2121,
-    1.237
+    1.218,
+    3.1916,
+    1.1962
    ],
-   "bytes": 931164,
-   "sha256": "62fe69c124f09e885278e1d9cc014da39fb0c919d7438464da11a330a715caf0"
+   "bytes": 1863132,
+   "sha256": "eb7b582ac0583d1fdaa3b7d84096ac06d32545238ee5cbd78e4162623e940aec"
   },
   "pine_right": {
    "build": "build_pine.py ../assets/pine_right.glb 5 right",
    "times_in_the_scene": 1,
-   "triangles": 30142,
+   "triangles": 58906,
    "parts": {
     "pine": {
-     "triangles": 30142,
-     "points": 15796,
+     "triangles": 58906,
+     "points": 31849,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -213,26 +213,26 @@
     }
    },
    "low": [
-    -1.3714,
+    -1.308,
     -0.05,
-    -1.2365
+    -0.8688
    ],
    "high": [
-    1.2472,
-    3.1779,
-    0.951
+    0.7187,
+    3.1941,
+    1.326
    ],
-   "bytes": 749400,
-   "sha256": "f1c07978c1383ace23134436703bd2cedf4578bfa1adb564980919fa2a571cb2"
+   "bytes": 1435684,
+   "sha256": "2bc76e8d0c244ac1295d92f786c084302f61801695f4ea72a494c68bc55127e7"
   },
   "pine_leina": {
    "build": "build_pine.py ../assets/pine_leina.glb 5 leina",
    "times_in_the_scene": 1,
-   "triangles": 37851,
+   "triangles": 62041,
    "parts": {
     "pine": {
-     "triangles": 37851,
-     "points": 19875,
+     "triangles": 62041,
+     "points": 33579,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -241,26 +241,26 @@
     }
    },
    "low": [
-    -1.2415,
+    -1.3013,
     -0.05,
-    -1.206
+    -0.8474
    ],
    "high": [
-    1.3855,
+    1.435,
     3.1761,
-    1.0891
+    1.3014
    ],
-   "bytes": 924652,
-   "sha256": "fd3af93a4fd56ece800d8f24de08c0838cdfd47cb6a66be8ee7da57bf8bccb54"
+   "bytes": 1508324,
+   "sha256": "fe37662f7a592c9957fb9748dada21fbb2bd04c86b2a74d1c1b881eff975c825"
   },
   "pine_back": {
    "build": "build_pine.py ../assets/pine_back.glb 5 back",
    "times_in_the_scene": 1,
-   "triangles": 39582,
+   "triangles": 57866,
    "parts": {
     "pine": {
-     "triangles": 39582,
-     "points": 21342,
+     "triangles": 57866,
+     "points": 31275,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -269,26 +269,26 @@
     }
    },
    "low": [
-    -1.0047,
+    -1.0417,
     -0.05,
-    -0.9185
+    -0.6488
    ],
    "high": [
-    0.9044,
+    0.9453,
     3.1761,
-    0.8906
+    0.9392
    ],
-   "bytes": 981544,
-   "sha256": "6b2e0edb99903ba8efdc60526788efa1a654bedb82c190e93e5ed1abc821522d"
+   "bytes": 1409104,
+   "sha256": "29fae0e8ebf35a5119f958e98d3ff41f816f13ab3e93b7c7ba04a6f969eb995f"
   },
   "pine_left": {
    "build": "build_pine.py ../assets/pine_left.glb 5 left",
    "times_in_the_scene": 1,
-   "triangles": 26336,
+   "triangles": 41955,
    "parts": {
     "pine": {
-     "triangles": 26336,
-     "points": 14141,
+     "triangles": 41955,
+     "points": 22870,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -297,17 +297,17 @@
     }
    },
    "low": [
-    -1.0209,
+    -0.9851,
     -0.05,
-    -1.0003
+    -0.7098
    ],
    "high": [
-    1.0928,
-    3.1778,
-    0.9188
+    1.0953,
+    3.1716,
+    0.9743
    ],
-   "bytes": 671632,
-   "sha256": "3bf5e2e2633a9e04945456e20857fb9b26b6b35842be304d3a697e561043ccb7"
+   "bytes": 1044676,
+   "sha256": "e074437d1e7cbe1a057910c683ace238a6fb6d7d8ac6891244ba53894806ffe4"
   },
   "birch": {
    "build": "build_birch.py ../assets/birch.glb 8",

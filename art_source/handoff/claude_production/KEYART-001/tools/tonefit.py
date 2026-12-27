@@ -60,6 +60,13 @@ if CALM:
     ok &= np.asarray(Image.fromarray((lit * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(15))) > 127
 for x0, y0, x1, y1 in HUD:
     ok[y0:y1, x0:x1] = False
+# where the painted shade holds, shadetable.py corrects the colour: the two may not answer the same fault twice
+own = np.zeros(ok.shape, bool)
+if '--game' not in sys.argv and '--all' not in sys.argv:
+    s = np.asarray(Image.open(BASE + 'assets/ground_shade.png'))[..., 3]
+    own = s[np.clip(v / n * s.shape[0], 0, s.shape[0] - 1).astype(int), np.clip(u / n * s.shape[1], 0, s.shape[1] - 1).astype(int)] > 60
+    if not HUE:
+        ok &= ~own
 want = np.log(light(load(painting, SOFT)) + 0.004) - np.log(light(load(scene, SOFT)) + 0.004)
 T = json.load(open(table))
 T = {k: np.array(v) / 100 for k, v in T.items()} if HUE else np.array(T) / 100
@@ -86,9 +93,10 @@ for r in range(R):
 unit = len(yy) / N
 
 
-def fit(w):
+def fit(w, count=None):
     """The table that says at every place what w says there, as far as the neighbouring fields allow."""
-    k = np.ones(len(w))
+    count = np.ones(len(w)) if count is None else count + 1e-3
+    k = count
     for _ in range(6):                                                   # flowers, stones and fallen leaves are outliers and count little
         A = np.zeros((N, N))
         y0 = np.zeros(N)
@@ -97,7 +105,7 @@ def fit(w):
             for d in range(4):
                 np.add.at(A, (idx[:, e], idx[:, d]), k * wt[:, e] * wt[:, d])
         z = np.linalg.solve(A + unit * (0.25 * near + 0.02 * np.eye(N)), y0)
-        k = 1 / np.maximum(1, np.abs((z[idx] * wt).sum(1) - w) / 0.15)
+        k = count / np.maximum(1, np.abs((z[idx] * wt).sum(1) - w) / 0.15)
     return z.reshape(R, C)
 
 
@@ -107,14 +115,14 @@ if HUE:
     out = []
     for name, ch, step in (('red', 0, 1.5), ('blue', 2, 0.9)):           # the grade of the picture passes on about half of a change of red and all of one of blue
         w = np.clip(d[yy, xx, ch] - d[yy, xx, 1], -0.8, 0.8)
-        T[name] = np.clip(T[name] + step * fit(w), -0.5, 0.5)
+        T[name] = np.clip(T[name] + step * fit(w, 1.0 - own[yy, xx]), -0.5, 0.5)
         out.append('%s %+.3f, spread %.3f' % (name, w.mean(), np.sqrt((w ** 2).mean())))
     fine = [np.abs(np.log(load(p, 1.5) @ [0.3, 0.59, 0.11] + 0.03) - np.log(load(p, 3) @ [0.3, 0.59, 0.11] + 0.03))[yy, xx] for p in (painting, scene)]
     fine = [np.minimum(v, 3 * np.median(v)) for v in fine]               # grain of 2 to 3 pixels without flowers
     much = [np.bincount(idx.ravel(), (wt * v[:, None]).ravel(), N).reshape(R, C) for v in (*fine, np.ones(len(yy)))]
     much = [sum(np.roll(np.pad(v, 1), (dy, dx), (0, 1)) * g for dy, dx, g in ((0, 0, 4), (0, 1, 1), (0, -1, 1), (1, 0, 1), (-1, 0, 1)))[1:-1, 1:-1] for v in much]
     ratio = np.where(much[2] > 0.2 * unit, much[0] / np.maximum(much[1], 1e-9), 1)
-    T['calm'] = 1 - np.clip((1 - T['calm']) * np.clip(ratio, 0.4, 1.6), 0.15, 1)
+    T['calm'] = 1 - np.clip((1 - T['calm']) * np.clip(ratio, 0.3, 1.7), 0.02, 1)
     out.append('grain painted %.4f mine %.4f, %d fields calmer than the turf picture' % (fine[0].mean(), fine[1].mean(), (T['calm'] > 0.05).sum()))
     print(f'{len(yy)} places, hue painted over mine:', '; '.join(out))
     if '--show' not in sys.argv:
