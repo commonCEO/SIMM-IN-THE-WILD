@@ -141,7 +141,7 @@ Controller, Estonian, 1920 x 1080. Counted by one rule for both: words, numbers 
 |---|---|---|
 | Smallest letters | 8 px | 26.4 px |
 | Fullest page I measured | 133 (building) | 48 (chest, in English, with a full bag) |
-| Smallest thing to press | 16 px | 78 px |
+| Smallest thing to press | 16 px | 78 px, also where only the mouse can press |
 | First pickaxe with everything in the bag | 10 presses, 5 for someone who knows the way | 4 presses |
 
 A scripted player in the prototype gets from the title to Leina's carrots with 39 presses in 60 seconds, pauses for reading included. A child will need longer.

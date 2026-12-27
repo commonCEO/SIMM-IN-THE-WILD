@@ -93,7 +93,7 @@ func later() -> void:
 	m.c.s.xp = 60
 	m.c.s.day = 4
 	m.last_day = 4
-	for id in ["ranger", "miner"]: m.c.friend(id).met = 1
+	for id in ["ranger", "miner"]: m.c._friend(id).met = 1
 
 
 func views(id: String) -> void:
@@ -214,7 +214,12 @@ func views(id: String) -> void:
 		"oak": simm(Vector2(-3.0, -3.1), Vector2(-2.0, -2.0))
 		"front": simm(Vector2(0.2, 1.55), Vector2(0.2, 3.0))
 		"title": m._title(true)
-		"pause", "help", "settings": m.win.show_page(id)
+		"plant":
+			stand("garden", Vector2(-0.5, 0.25))
+			simm(Vector2(0.2, 0.25), Vector2(-0.5, 0.25))
+			m.step(0.02)
+			m._use(m.c.s.placed[0].key)
+		"pause", "help", "settings", "new": m.win.show_page(id)
 	for i in 40: m.step(1.0 / 60)
 
 

@@ -45,15 +45,17 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 1. **The split is confirmed.** Claude keeps the source models of Leina and Bronkings, the KEYART-001 scene and gameplay
    on this branch. Codex does the Windows integration, the Godot comparisons and the regression tests. Claude does not
    touch `godot/`, `src/`, saves or Codex's files.
-2. **I see no overlap.** The packets below are the source of the characters. `KEYART-001/assets/` and
-   `gameplay/GAME-008/assets/` hold copies with the same hashes.
+2. **I see no overlap.** The packets below are the source of the characters. `gameplay/GAME-008/assets/`
+   holds copies, and `gameplay/GAME-008/fixtures/manifest.json` names the hash and the version of each.
+   `KEYART-001/assets/` gets Simm, Leina and Bronkings from the packets when `prepare.sh` runs; git does not hold
+   them, and Nups is not part of that scene.
 3. **Rigged candidates.** Every file holds the rest pose, the skin and the actions. All packets are complete.
 
    | Character | File under `art_source/handoff/claude_production/` | sha256 | Bones | Actions | Takes the place of |
    |---|---|---|---|---|---|
-   | Leina L004 | `NPC-001/leina_l004/packet/leina_l004_game.glb` | `373c70d9a12cda2c` | 20 | idle, talk | L003 |
+   | Leina L004 | `NPC-001/leina_l004/packet/leina_l004_game.glb` | `cbd08ef518dd5861` | 20 | idle, talk | L003 |
    | Bronkings B003 | `NPC-001/bronkings_b003/packet/bronkings_b003_game.glb` | `fc2d3b1222512092` | 18 | idle, talk | B002 |
-   | Simm E002 | `ART-005/simm_colours_e002/packet/simm_e002_game.glb` | `f2e9df5145f058ac` | 17 | gather, idle, walk | E001, only if the user wants the new colours |
+   | Simm E002 | `ART-005/simm_colours_e002/packet/simm_e002_game.glb` | `295b7860d720a8c7` | 17 | gather, idle, walk | E001, only if the user wants the new colours |
    | Nups N001 | `NPC-001/nups_n001/packet/nups_n001_game.glb` | `79770def36d22915` | none | none | nothing, 8 rigid parts |
 
 4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
@@ -73,8 +75,8 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
    | Pupil as a share of the visible eye, from the front | 42 percent | 50 percent | 49 percent |
    | Width of one eye against the width of the face at eye height, read off the picture | 17 percent | 17 percent | 19 percent |
    | Middle of the pupil away from the middle of the eye, from the front (0 looks straight ahead) | 7 percent of the eye | 5 percent of the eye | 8 percent of the eye |
-   | Outer end of a brow against its inner end, from the front, in percent of its width | between 1 percent lower and 4 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
-   | The same from 39.8 degrees above | 12 to 22 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
+   | Outer end of a brow against its inner end, from the front, in percent of its width | between 2 percent lower and 7 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
+   | The same from 39.8 degrees above | 13 to 19 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
    | Smile at rest | closed, corners up | closed, corners up | closed, corners up |
 
    Eyes, lids, smile and the way the hair is built follow Simm. Head shape, age, brows, freckles and hair colour follow
@@ -117,9 +119,10 @@ GAME-008. It was waiting for these characters and has them now.
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.5 (24.0 at the start of
   this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
-- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-34 in
-  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, trees, boulder, ground and light. 41 tests with 7,166
-  checks and 30 tests with 446 checks, 0 failed, on Linux without a window (00:40 UTC on 27 Dec).
+- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-38 in
+  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, trees, boulder, ground and light. The faults that an
+  independent check found in it are repaired. 47 tests with 7,594 checks and 38 tests with 883 checks, 0 failed, on
+  Linux without a window (03:15 UTC on 27 Dec).
 - **KEYART-001, the painted clearing in Godot.** DOING. The people are done, the scene round goes on: birch, bushes, stones,
   flower mound, tent vines and flowers. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png` still describe
   the state of 25 Dec.

@@ -35,7 +35,10 @@ const TESTS := [
 	"test_wishes_can_be_met_here",
 	"test_nups",
 	"test_levels_and_skills",
+	"test_points_and_slabs_match_browser",
 	"test_food_and_night",
+	"test_refusals_say_why",
+	"test_questions_change_nothing",
 	"test_texts",
 	"test_pages_can_be_read",
 	"test_pages_stay_inside_and_do_not_overlap",
@@ -55,6 +58,9 @@ const TESTS := [
 	"test_yard_building",
 	"test_yard_preview_starts_on_free_ground",
 	"test_yard_mined_boulder",
+	"test_yard_only_pebbles_lie_at_a_foot",
+	"test_yard_stepping_aside",
+	"test_manifest_names_every_file",
 ]
 
 
@@ -136,13 +142,17 @@ func test_data_comes_from_browser_0_6() -> bool:
 func test_numbers_stand_in_the_source() -> bool:
 	# Numbers that live inside functions of game.js were copied by hand. This reads the lines they came from.
 	var p := _source("src/game.js")
-	if not FileAccess.file_exists(p): return true
+	if not FileAccess.file_exists(p):
+		print("  note: src/ is not beside this project, so no number was compared with the browser's source")
+		return true
 	var t := FileAccess.get_file_as_string(p)
 	for a in ["const n=(r.type==='wood'?5:r.type==='stone'?4:3)+(state.skills.gather||0)", "r.type==='wood'?1080:360", "['berries','herbs','cactus'].includes(r.type)?3:1+(state.skills.gather||0)",
-			"state.time>55||state.day>1", "addOrDrop('star',6);gainXP(state,35)", "state.worldAge+=360-state.time;state.day++;state.time=0;"]:
+			"state.time>55||state.day>1", "addOrDrop('star',6);gainXP(state,35)", "state.worldAge+=360-state.time;state.day++;state.time=0;",
+			"if(craftItem(state,r,cost)){gainXP(state,8)", "}gainXP(state,5);burst(loc.cx,loc.cy", "if(wasNight&&state.time<300){zombies.length=0;state.nightsSurvived=(state.nightsSurvived||0)+1;gainXP(state,20)"]:
 		check(t.contains(a), "game.js has: " + a)
 	var m := FileAccess.get_file_as_string(_source("src/model.js"))
-	for a in ["(s.worldAge-bed.planted)/crops[bed.crop].duration", "s.harvested++;gainXP(s,10)", "s.npcQuests[npc.id]=true;gainXP(s,35)"]:
+	for a in ["(s.worldAge-bed.planted)/crops[bed.crop].duration", "s.harvested++;gainXP(s,10)", "s.npcQuests[npc.id]=true;gainXP(s,35)", "while(s.xp>=s.level*35){s.xp-=s.level*35;s.level++;s.points++;}",
+			"(recipe.quantity||1)*(recipe.id==='slab'&&s.skills.mason?2:1)"]:
 		check(m.contains(a), "model.js has: " + a)
 	return true
 
@@ -279,7 +289,7 @@ func test_goals_to_leinas_carrots() -> bool:
 	check(c.harvest_bed(c.beds()[0]).ok, "harvest")
 	same([c.goal().step, c.wanted()], ["bring", {"leina": true}], "to Leina")
 	c.greet("ranger")
-	same(c.grant("ranger").reward, {"herbs": 4.0, "wood": 8.0}, "her thanks from 0.6")
+	same(c.grant("ranger").reward, {"herbs": 4.0, "wood": 8.0}, "the thanks of Leina from 0.6")
 	all.call()
 	same(seen, ["pickaxe", "fire", "rest", "torch", "garden", "leina", ""], "the way through the prototype")
 	return true
@@ -474,7 +484,7 @@ func test_friends_only_grow() -> bool:
 	var p: float = d.friend("ranger").petals
 	for i in 30: d.rest()
 	same(d.friend("ranger").petals, p, "staying away for thirty days costs nothing")
-	check(d.greet("ranger").first, "and she is glad to see Simm")
+	check(d.greet("ranger").first, "and Leina is glad to see Simm")
 	check(not d.greet("ranger").first, "a second hello on the same day counts once")
 	return true
 
@@ -539,6 +549,40 @@ func test_levels_and_skills() -> bool:
 	return true
 
 
+func test_points_and_slabs_match_browser() -> bool:
+	# 8 points for making (game.js:269), 5 for building (454), 20 for a night that was lived through awake (508), none for sleeping (808)
+	var c = camp({"wood": 9, "stone": 5, "herbs": 1})
+	c.make("fiber", [])
+	same(c.s.xp, 8, "making")
+	check(c.place("fire", Vector2.ZERO).ok, "a fire")
+	same(c.s.xp, 13, "building")
+	check(c.lift(0) and c.put_down(Vector2(1, 0), 0), "moved")
+	same(c.s.xp, 13, "moving gives nothing")
+	c.s.time = 359.0
+	check(not c.advance(0.5), "the night is not over yet")
+	same([c.s.day, c.s.xp], [1, 13], "so nothing changes")
+	check(not c.advance(1.0), "dawn, and the level is not full")
+	same([c.s.day, c.s.xp, c.s.level], [2, 33, 1], "dawn for somebody who is awake")
+	c.s.time = 359.5
+	check(c.advance(1.0), "the next dawn fills it")
+	same([c.s.day, c.s.xp, c.s.level, c.s.points], [3, 18, 2, 1], "level two and a star")
+	c.rest()
+	same([c.s.day, c.s.xp], [4, 18], "sleeping gives rest, not points")
+	# the skill mason gives two slabs for the same stone (model.js:85 and 140)
+	var d = camp({"stone": 4})
+	same([d.make("slab", ["furnace"]).n, d.have("slab"), d.have("stone")], [1, 1, 2], "one slab without the skill")
+	d.s.skills = {"craft": 1, "mason": 1}
+	same([d.make("slab", ["furnace"]).n, d.have("slab"), d.have("stone")], [2, 3, 0], "two with it")
+	same(d.quantity("fiber"), 3, "nothing else gets more")
+	var w = window(d, ["furnace"])
+	w.ui.sel = "slab"
+	w.open_bag("slab")
+	w._focus("recipe:slab")
+	check(w.list.any(func(e): return e.k == "text" and e.t == c.recipe_name("slab") + " \u00d72"), "the page shows the two")
+	w.free()
+	return true
+
+
 func test_food_and_night() -> bool:
 	var c = camp({"berries": 2, "bakedPotato": 1})
 	c.s.food = 50.0
@@ -555,6 +599,140 @@ func test_food_and_night() -> bool:
 	c.s.food = 3.0
 	c.rest()
 	same([c.s.food, c.s.time, c.sky().sky], [25.0, 0.0, "day"], "the morning helps a hungry player")
+	return true
+
+
+func test_refusals_say_why() -> bool:
+	# Every action that is refused answers {ok: false, why} and nothing else, and leaves the whole state as it was
+	var full := func(items := {}) -> RefCounted:
+		var f = camp(items)
+		f.s.slots = f.used()
+		return f
+	var apart = camp({"wood": 5, "stone": 4})
+	apart.place("fire", Vector2.ZERO)
+	apart.lift(0)
+	apart.s.slots = 1
+	var bed = _with_bed()
+	bed.plant(0, "carrot")
+	var ripe = _with_bed()
+	ripe.plant(0, "carrot")
+	ripe.advance(200.0)
+	ripe.add("stone", 1)
+	ripe.s.slots = 1
+	var picked = camp()
+	picked.take("herb_0", "herb")
+	var helped = camp({"carrot": 6})
+	helped.give("ranger")
+	var alone = camp()
+	alone.greet("ranger")
+	alone.s.helped["ranger"] = true
+	var small = camp()
+	small.greet("ranger")
+	small.rest()
+	small.greet("ranger")
+	for k in small.wish("ranger").need: small.add(k, int(small.wish("ranger").need[k]) + 1)
+	small.s.slots = small.used()
+	var nups = camp()
+	nups.s.nups.come = true
+	nups.greet_nups()
+	var guest = full.call({"wood": 1})
+	guest.s.nups.come = true
+	var owner_ = camp()
+	owner_.s.tools.append("pickaxe")
+	var well = camp({"berries": 1})
+	for e in [
+			["make: no material", camp(), func(c): return c.make("torch", ["bench"]), "missing"],
+			["make: away from the bench", camp({"wood": 9, "fiber": 9}), func(c): return c.make("torch", []), "bench"],
+			["make: no fire", camp({"meat": 1}), func(c): return c.make("roast", ["bench"]), "fire"],
+			["make: it is there", owner_, func(c): return c.make("pickaxe", ["bench"]), "have"],
+			["make: the simple tool comes first", camp(), func(c): return c.make("copperPickaxe", ["bench"]), "basic"],
+			["make: a thing that is built", camp({"wood": 9, "stone": 9}), func(c): return c.make("fire", ["bench"]), "build"],
+			["make: full bag", full.call({"stone": 5}), func(c): return c.make("slab", ["furnace"]), "full"],
+			["place: a thing that is made", camp({"wood": 9, "fiber": 9}), func(c): return c.place("torch", Vector2.ZERO), "make"],
+			["place: no material", camp(), func(c): return c.place("fire", Vector2.ZERO), "missing"],
+			["place: a part has to be made first", camp({"wood": 6, "herbs": 1}), func(c): return c.place("chest", Vector2.ZERO), "missing"],
+			["take apart: nothing is lifted", camp(), func(c): return c.take_apart(), "nothing"],
+			["take apart: full bag", apart, func(c): return c.take_apart(), "full"],
+			["eat: nothing to eat", camp(), func(c): return c.eat(), "no_food"],
+			["eat: that is no food", camp({"wood": 1}), func(c): return c.eat("wood"), "no_food"],
+			["eat: not hungry", well, func(c): return c.eat(), "not_hungry"],
+			["take: it is gone", picked, func(c): return c.take("herb_0", "herb"), "gone"],
+			["take: full bag", full.call({"stone": 1}), func(c): return c.take("herb_0", "herb"), "full"],
+			["harvest: it still grows", bed, func(c): return c.harvest_bed(0), "growing"],
+			["harvest: an empty bed", _with_bed(), func(c): return c.harvest_bed(0), "growing"],
+			["harvest: full bag", ripe, func(c): return c.harvest_bed(0), "full"],
+			["give: no carrots", camp(), func(c): return c.give("ranger"), "missing"],
+			["give: done already", helped, func(c): return c.give("ranger"), "given"],
+			["give: full bag", full.call({"carrot": 4, "stone": 1}), func(c): return c.give("ranger"), "full"],
+			["give: one of two thanks would fit", full.call({"carrot": 3, "stone": 1}), func(c): return c.give("ranger"), "full"],
+			["grant: no carrots", camp(), func(c): return c.grant("ranger"), "missing"],
+			["grant: no wish is open", alone, func(c): return c.grant("ranger"), "nothing"],
+			["grant: full bag", small, func(c): return c.grant("ranger"), "full"],
+			["greet Nups: not here yet", camp(), func(c): return c.greet_nups(), "gone"],
+			["greet Nups: friends already", nups, func(c): return c.greet_nups(), "given"],
+			["greet Nups: full bag", guest, func(c): return c.greet_nups(), "full"]]:
+		var before := str(e[1].s)
+		same(e[2].call(e[1]), {"ok": false, "why": e[3]}, e[0])
+		same(str(e[1].s), before, e[0] + ", nothing changed")
+	return true
+
+
+func test_questions_change_nothing() -> bool:
+	# A page or a sign may ask as often as it likes: a new adventure, a day with small wishes, and a camp with a bed and a chest
+	var first = camp()
+	var later = _with_chest({"wood": 2, "stone": 30, "herbs": 2}, {"wood": 9, "carrot": 1})
+	for id in ["pickaxe", "torch"]: later.s.tools.append(id)
+	for id in ["fire", "rest"]: later.s.done[id] = true
+	later.s.helped["ranger"] = true
+	later.add("wood", 2)
+	later.s.placed.append({"id": "garden", "at": Vector2(2, 0), "turn": 0, "day": 1, "paid": {"wood": 4, "stone": 1}, "crop": "carrot", "planted": 0.0})
+	later.rest()
+	var full = camp({"stone": 60})
+	full.s.slots = 3
+	var asked := 0
+	for c in [first, later, full]:
+		var before := str(c.s)
+		for places in [[], ["bench"], ["bench", "fire", "furnace", "water"]]:
+			for id in c.by_id:
+				c.status(id, places)
+				asked += 1
+			for f in ["now", "tools", "food", "home", "light", "all"]: c.book(f, places)
+		for id in c.by_id:
+			c.need(id)
+			c.missing(id)
+			c.raw_need(id)
+			c.known(id)
+			c.owned(id)
+			c.quantity(id)
+		for id in c.data.items:
+			c.have(id)
+			c.fits(id, 7)
+			c.used_for(id)
+		for id in ["ranger", "miner"]:
+			c.friend(id)
+			c.wish(id)
+			c.line(id)
+			c.can_give(id)
+			c.can_grant(id)
+		for k in c.data.skills: c.can_learn(k.id)
+		for i in c.s.placed.size():
+			c.can_lift(i)
+			c.progress(i)
+			c.chest_stacks(i)
+		c.used()
+		c.stacks()
+		c.goal()
+		c.wanted()
+		c.sky()
+		c.food_in_bag()
+		c.hidden_count()
+		same(str(c.s), before, "nothing changed")
+	check(asked > 100, "asked %d times" % asked)
+	same(later.goal().id, "talk", "the second adventure is the one in which the goal is a person")
+	same(first.friend("miner"), {"petals": 0.0, "met": 0, "day": 0, "wish": 0, "helped": 0}, "a person whom Simm has not met")
+	check(first.s.friends.is_empty(), "is not stored")
+	first.greet("miner")
+	same([first.s.friends.keys(), first.friend("miner").met], [["miner"], 1], "a greeting is")
 	return true
 
 
@@ -602,7 +780,7 @@ func _pages(run: Callable) -> void:
 					c.s.slots = 40
 					c.s.tools.append_array(["pickaxe", "torch"])
 					c.s.food = 40.0
-					c.friend("ranger").petals = 2.5
+					c._friend("ranger").petals = 2.5
 				var w = window(c, ["bench", "fire"], pad)
 				w.ui.card = {"sign": "sun", "title": c.say("c_morning"), "sub": c.say("day", "3"), "stop": true, "tiles": [{"pic": "carrot", "sign": "news"}, {"pic": "berries", "n": 3, "face": "face_leina"}, {"pic": "leaf", "sign": "sprout"}, {"pic": "garden", "sign": "tick"}, {"pic": "torch", "sign": "tick"}, {"pic": "fire", "sign": "tick"}, {"pic": "chest", "sign": "tick"}]}
 				w.ui.saved = state == "rich"
@@ -673,16 +851,19 @@ func test_pages_can_be_read() -> bool:
 
 
 func test_pages_stay_inside_and_do_not_overlap() -> bool:
+	# What the focus can stand on and what only the mouse can press, such as the line at the lower edge. 91.8 units are 78 px at 1920 x 1080.
 	var bad := {}
-	var small := [9999.0]
+	var small := {"area": 9999.0, "click": 9999.0}
 	_pages(func(w, name):
-		var a: Array = w.areas()
+		var a: Array = w.list.filter(func(e): return e.k in ["area", "click"])
 		var page := Rect2(0, 0, 2048, 1270)
 		for i in a.size():
 			if not page.encloses(a[i].r): bad["%s leaves the screen" % a[i].id] = name
-			small[0] = minf(small[0], minf(a[i].r.size.x, a[i].r.size.y))
+			var least := minf(a[i].r.size.x, a[i].r.size.y)
+			small[a[i].k] = minf(small[a[i].k], least)
+			if least < 91.8: bad["%s is only %.1f units large" % [a[i].id, least]] = name
 			for j in range(i + 1, a.size()):
-				if a[i].r.grow(-2).intersects(a[j].r.grow(-2)): bad["%s lies on %s" % [a[i].id, a[j].id]] = name
+				if a[i].id != a[j].id and a[i].r.grow(-2).intersects(a[j].r.grow(-2)): bad["%s lies on %s" % [a[i].id, a[j].id]] = name
 		for e in w.list:
 			if e.k == "text":
 				var tw := Kit.width(e.t, e.s, e.w)
@@ -690,8 +871,9 @@ func test_pages_stay_inside_and_do_not_overlap() -> bool:
 				if x < 0 or x + tw > 2048 or e.at.y < 10 or e.at.y > 1260: bad["'%s' leaves the screen" % e.t] = name)
 	for b in bad: check(false, b + " (first on %s)" % bad[b])
 	check(bad.is_empty(), "all things are inside")
-	print("  smallest thing to press %.0f units (%.0f px at 1080p)" % [small[0], small[0] * 0.8504])
-	check(small[0] >= 90.0, "nothing to press is smaller than 90 units")
+	for k in small:
+		print("  smallest thing to press, %s: %.1f units (%.1f px at 1080p)" % [{"area": "with the focus on it", "click": "with the mouse alone"}[k], small[k], small[k] * 0.8504])
+		check(small[k] < 9999.0, "things of the kind %s were measured" % k)
 	return true
 
 
@@ -1095,12 +1277,12 @@ func test_yard_preview_starts_on_free_ground() -> bool:
 				for k in 12:
 					if room.call(facing.rotated(k * TAU / 12)): least = minf(least, absf(rad_to_deg(facing.angle_to(facing.rotated(k * TAU / 12)))))
 				if least == 999.0:
-					same(way, facing, "%s at the %s: no room anywhere, Simm stays as he is" % [id, key])
+					same(way, facing, "%s at the %s: no room anywhere, Simm does not turn" % [id, key])
 					continue
 				if not room.call(way) or absf(absf(rad_to_deg(facing.angle_to(way))) - least) > 0.1: check(false, "%s at the %s: starts at %.0f degrees, room at %.0f" % [id, key, rad_to_deg(facing.angle_to(way)), least])
 				turned += 1 if least > 0.0 else 0
 	check(turned >= 30, "cases in which Simm turns to free ground (%d)" % turned)
-	same(y.clear_way("fire", Vector2(9, 9), Vector2.DOWN, 0, _all), Vector2.DOWN, "nothing fits outside: his own direction")
+	same(y.clear_way("fire", Vector2(9, 9), Vector2.DOWN, 0, _all), Vector2.DOWN, "nothing fits outside: Simm does not turn")
 	return true
 
 
@@ -1112,4 +1294,71 @@ func test_yard_mined_boulder() -> bool:
 	same([y.free_at(at), y.fits("fire", at, 0, _all)], [true, false], "mined: Simm can walk there, nothing can be built there")
 	y.open("boulder", false)
 	check(not y.free_at(at) and y.free_at(y.push(at)), "back again: whoever stands there is put beside it")
+	return true
+
+
+func test_yard_only_pebbles_lie_at_a_foot() -> bool:
+	# The rule that brings a small thing at the foot of a big one into reach is made for the pebbles around the boulder.
+	# A plant that grows inside a big thing is scenery: nobody picks it through the wall of the tent.
+	var y = _yard()
+	var foot: Array = y.things.keys().filter(func(k): return y.things[k].get("foot", false))
+	check(foot.size() >= 1, "small things at the foot of a big one (%d)" % foot.size())
+	for key in foot: same(y.things[key].kind, "pebble", key)
+	for e in [["herbs_hb001", false], ["log_a", false], ["stone_a", true]]:
+		var z = Yard.new({"items": [{"asset": "tent", "pos": [-1.74, 0.0, -1.65], "yaw": -29.0, "scale": 0.98}, {"asset": e[0], "pos": [-2.016, 0.0, -1.323], "yaw": 0.0, "scale": 1.0}]})
+		check(Yard.distance(z.solids.tent, Vector2(-2.016, -1.323)) < -0.10, "it lies inside the tent")
+		same(z.things.has(e[0] + "_1"), e[1], "%s inside the tent can be chosen" % e[0])
+	return true
+
+
+func test_yard_stepping_aside() -> bool:
+	# A lifted thing goes back to its place while somebody stands there: they end on free ground, also between other things
+	var y = _yard()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	var tried := 0
+	var narrow := 0
+	for i in 1200:
+		var id: String = ["chest", "bed", "garden", "fire", "furnace", "table", "wall"][i % 7]
+		var at := Vector2(rng.randi_range(-11, 16), rng.randi_range(-18, 5)) * Yard.GRID
+		var turn := rng.randi() % 8
+		if not y.fits(id, at, turn, _all): continue
+		y.add_piece("it", id, at, turn)
+		for k in 3:
+			var other: String = ["chest", "wall", "table", "garden"][rng.randi() % 4]
+			var q: Vector2 = at + Vector2(rng.randi_range(-4, 4), rng.randi_range(-4, 4)) * Yard.GRID
+			var how := rng.randi() % 8
+			if y.fits(other, q, how, _all): y.add_piece("other_%d" % k, other, q, how)
+		var o: Dictionary = y.solids["it"]
+		var p: Vector2 = at + Yard._turned(Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * o.half, o.turn)
+		y.take_solid("it")
+		var free: bool = y.free_at(p)
+		y.put_solid("it", o)
+		if free:
+			tried += 1
+			if y._in_something(y.push(p), Yard.BODY): narrow += 1
+			for body in [Yard.BODY, 0.13]:
+				var q: Vector2 = y.step_aside("it", p, _all, body)
+				if y._in_something(q, body) or y.clamp_in(q).distance_to(q) > 0.001: check(false, "%s at %s turned %d: from %s to %s" % [id, at, turn, p, q])
+				if q.distance_to(p) > 1.6: check(false, "%s at %s: %.2f m is too far" % [id, at, q.distance_to(p)])
+			var far: Vector2 = y.push(p + Vector2.RIGHT.rotated(rng.randf() * TAU) * 1.5)
+			if y.free_at(far) and y.step_aside("it", far, _all).distance_to(far) > 0.001: check(false, "%s at %s: somebody at %s is not in the way and still has to go" % [id, at, far])
+		for key in ["it", "other_0", "other_1", "other_2"]:
+			if y.things.has(key): y.remove_piece(key)
+	check(tried >= 200, "tried %d times" % tried)
+	check(narrow >= 5, "times when the shortest way ends in a neighbour (%d)" % narrow)
+	print("  stepping aside: %d places tried, in %d the shortest way ends in a neighbour" % [tried, narrow])
+	return true
+
+
+func test_manifest_names_every_file() -> bool:
+	# The manifest says where each model and picture comes from. After a file was replaced run python3 fixtures/build_manifest.py
+	var known := {}
+	for e in JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/manifest.json")).files:
+		known[e.file] = true
+		same([e.has("origin") != e.has("made_by"), FileAccess.get_sha256("res://" + e.file)], [true, e.sha256], "%s: one origin, and the file is the one in the manifest" % e.file)
+	for dir in ["assets", "items", "icons"]:
+		for f in DirAccess.get_files_at("res://" + dir):
+			if f.ends_with(".glb") or (dir == "icons" and f.ends_with(".png")): check(known.has(dir + "/" + f), "%s/%s is in the manifest" % [dir, f])
+	check(known.size() > 100, "files in the manifest (%d)" % known.size())
 	return true

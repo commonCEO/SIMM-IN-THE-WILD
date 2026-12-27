@@ -43,6 +43,15 @@ func u() -> float:
 	return minf(size.x / 2048.0, size.y / 1270.0) * scale_ui
 
 
+func touch(id: String) -> Rect2:
+	# Where a click counts for this sign. The words in a speech bubble are drawn 50 units high, too low for a child's hand on
+	# the mouse, so the place that counts is larger than the drawing.
+	var r: Rect2 = rects.get(id, Rect2())
+	if not r.has_area(): return r
+	var more := (Vector2.ONE * Kit.PRESS * u() - r.size).max(Vector2.ZERO) / 2
+	return r.grow_individual(more.x, more.y, more.x, more.y)
+
+
 func _process(d: float) -> void:
 	t += d
 	_dt = d

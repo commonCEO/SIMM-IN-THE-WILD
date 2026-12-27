@@ -110,13 +110,14 @@ static func bounce(p := {}) -> DirectionalLight3D:
 	return s
 
 static func people(root: Node, p := {}, light: Texture2D = null) -> void:
-	# Painted light for skin, hair and cloth. Eyes, metal and things that glow keep the materials of the file.
+	# Painted light for skin, hair, cloth and what the people carry. Eyes and things that glow keep the materials of the file.
+	# So does Simm: that file has its own pictures for metal and roughness, and the lids must look like the skin round them.
 	# light: the light of the key picture as a layer of its own (assets/<name>_key.png), only for the stance of that picture
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 3
 		for i in m.mesh.get_surface_count():
 			var b := m.mesh.surface_get_material(i) as BaseMaterial3D
-			if b == null or b.albedo_texture == null or b.metallic > 0.3 or b.emission_enabled or "eye" in b.resource_name.to_lower(): continue
+			if b == null or b.albedo_texture == null or b.metallic > 0.3 or b.emission_enabled or b.resource_name == "simm_lids" or "eye" in b.resource_name.to_lower(): continue
 			var s := ShaderMaterial.new()
 			s.shader = load("res://people.gdshader")
 			s.set_shader_parameter("paint", b.albedo_texture)

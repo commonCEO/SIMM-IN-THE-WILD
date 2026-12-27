@@ -24,7 +24,7 @@ var home := {}                           # key -> the transform it belongs to
 var other := {}                          # key -> what is seen when it was used: stump, picked bush, rubble
 var beds := {}                           # key -> what is drawn in the raised bed
 var lights := []                         # [light, energy, kind]
-var fx := []                             # small movements: {t, d, f(p), end}
+var fx := []                             # small movements: {t, d, f(p), end, key of the thing that moves or ""}
 var ghost: Node3D
 var ghost_id := ""
 var night := 0.0
@@ -103,7 +103,7 @@ func _veil_of(it: Dictionary, n: Node3D) -> void:
 
 
 func hidden(v: Dictionary, p: Vector2) -> float:
-	# how much of Simm this tree covers, 0 to 1: eight points of his body against the outline of the crown
+	# how much of Simm this tree covers, 0 to 1: eight points of the body against the outline of the crown
 	var o: Vector3 = v.n.position
 	var c: Array = CROWN[v.asset]
 	if o.z + 0.55 * c[0] * v.s < p.y: return 0.0
@@ -124,7 +124,7 @@ func hidden(v: Dictionary, p: Vector2) -> float:
 
 
 func _see(dt: float) -> void:
-	# a tree that covers a good part of him turns half open
+	# a tree that covers a good part of Simm turns half open
 	var p := Vector2(people.simm.position.x, people.simm.position.z)
 	for v in _veils:
 		var to := 0.36 if v.n.visible and hidden(v, p) >= (0.25 if v.a < 1.0 else 0.37) else 1.0
@@ -200,15 +200,21 @@ func face_rect(id: String) -> Rect2:
 
 
 # ---------------------------------------------------------------- using things
-func _add(d: float, f: Callable, end := Callable()) -> void:
-	fx.append({"t": 0.0, "d": d, "f": f, "end": end})
+func _add(d: float, f: Callable, end := Callable(), key := "") -> void:
+	fx.append({"t": 0.0, "d": d, "f": f, "end": end, "key": key})
+
+
+func _still(key: String) -> void:
+	# This thing is taken away or set back: its movements end here, or they would go on with a thing that is no longer there.
+	# The chips have no key. They run to their end, where their pieces are freed.
+	fx = fx.filter(func(e): return e.key != key)
 
 
 func shake(key: String, power := 1.0) -> void:
 	var n: Node3D = nodes[key]
 	var b: Transform3D = home[key]
 	_add(0.34, func(p: float) -> void:
-		n.transform = Transform3D(Basis(Vector3.FORWARD, 0.045 * power * sin(p * 26.0) * (1.0 - p)) * b.basis, b.origin))
+		n.transform = Transform3D(Basis(Vector3.FORWARD, 0.045 * power * sin(p * 26.0) * (1.0 - p)) * b.basis, b.origin), Callable(), key)
 
 
 func chips(at: Vector3, color: Color, n := 8, up := 1.6, small := 0.05) -> void:
@@ -253,7 +259,7 @@ func used(key: String, from: Vector2) -> void:
 				chips(Vector3(t.at.x + way.x * 1.2, 0.35, t.at.y + way.y * 1.2), Color("7da32e"), 22, 1.8, 0.09)
 				_add(0.25, func(p: float) -> void: n.scale = b.basis.get_scale() * maxf(0.02, 1.0 - p), func() -> void:
 					n.visible = false
-					n.transform = b))
+					n.transform = b, key), key)
 		"boulder":
 			n.visible = false
 			yard.open(key, true)
@@ -266,7 +272,7 @@ func used(key: String, from: Vector2) -> void:
 				n.transform = Transform3D(b.basis * Basis.from_scale(Vector3.ONE * maxf(0.03, 1.0 - p * p)), b.origin + Vector3(0, 0.55 * p, 0)),
 			func() -> void:
 				n.visible = false
-				n.transform = b)
+				n.transform = b, key)
 
 
 func _swap(key: String, to: String, s: float) -> void:
@@ -274,7 +280,8 @@ func _swap(key: String, to: String, s: float) -> void:
 		var o := Node3D.new()
 		var b: Transform3D = home[key]
 		if to == "rubble":
-			for q in [["stone_b", Vector3(-0.22, 0, 0.05), 1.0], ["stone_a", Vector3(0.18, 0, 0.12), 1.05], ["stone_b", Vector3(0.05, 0, -0.16), 0.8], ["stone_c", Vector3(0.36, 0, -0.08), 1.2]]:
+			# all four stay clear of the boots of Bronkings, who turns to Simm on the spot
+			for q in [["stone_b", Vector3(-0.22, 0, 0.05), 1.0], ["stone_a", Vector3(0.06, 0, 0.08), 0.9], ["stone_b", Vector3(0.05, 0, -0.34), 0.8], ["stone_c", Vector3(-0.16, 0, -0.24), 1.2]]:
 				var r: Node3D = (load("res://assets/%s.glb" % q[0]) as PackedScene).instantiate()
 				r.position = q[1]
 				r.rotation.y = q[1].x * 9.0
@@ -291,6 +298,7 @@ func _swap(key: String, to: String, s: float) -> void:
 
 func back(key: String) -> void:
 	# it has grown back
+	_still(key)
 	nodes[key].visible = true
 	nodes[key].transform = home[key]
 	yard.open(key, false)
@@ -319,7 +327,7 @@ func add_piece(key: String, id: String, at: Vector2, turn: int) -> void:
 	var b: Transform3D = home[key]
 	_add(0.28, func(p: float) -> void:
 		var k := 1.0 + 0.16 * sin(p * PI) * (1.0 - p)
-		o.transform = Transform3D(b.basis * Basis.from_scale(Vector3(2.0 - k, k, 2.0 - k)), b.origin))
+		o.transform = Transform3D(b.basis * Basis.from_scale(Vector3(2.0 - k, k, 2.0 - k)), b.origin), Callable(), key)
 
 
 func _stand(_id: String, at: Vector2, turn: int) -> Transform3D:
@@ -327,6 +335,7 @@ func _stand(_id: String, at: Vector2, turn: int) -> Transform3D:
 
 
 func remove_piece(key: String) -> void:
+	_still(key)
 	lights = lights.filter(func(l): return l[3] != key)
 	nodes[key].queue_free()
 	nodes.erase(key)
@@ -471,7 +480,7 @@ func step(dt: float) -> void:
 	for a in people.values(): a.step(dt)
 	if nups.visible: nups.step(dt)
 	_see(dt)
-	# the soft foreground of the painting begins in front of Simm, wherever he walks
+	# the soft foreground of the painting begins in front of Simm at every place
 	var near: float = -(cam.global_transform.affine_inverse() * people.simm.head()).z
 	cam.attributes.dof_blur_near_distance = minf(L.camera.focus - 1.35, near - 0.10)
 	for e in fx.duplicate():

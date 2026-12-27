@@ -131,7 +131,7 @@ func _foot(list: Array, x := 1024.0) -> void:
 		x += glyph(f[0], Vector2(x, 1209), 48) + 14
 		text(f[1], Vector2(x, 1209), BODY, Kit.TEXT, 0, 600, 700, Color("111b16"))
 		x += Kit.width(f[1], BODY, 700) + 40
-		click("key:" + f[0], Rect2(a - 10, 1176, x - a - 20, 66))
+		click("key:" + f[0], Rect2(a - 10, 1209 - Kit.PRESS / 2, x - a - 20, Kit.PRESS))
 
 
 # ---------------------------------------------------------------- bag and making in one window

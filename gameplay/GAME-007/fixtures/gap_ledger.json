@@ -1,5 +1,5 @@
 {
- "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, in the tenth slice for G4-18, G4-19, G4B-16 and G6-112, in the eleventh slice for G7-16, G7-29, G7-42, G7-54 and G7-70, and in the twelfth slice for G6-66 and G6-77.",
+ "about": "GAME-007 sixth slice: the gap ledger. Every row of gameplay/COVERAGE.md whose status is not a plain pass, a pass with a method note or a proposal not built, split into the parts it leaves open, each with one kind. Written by hand from the rows themselves; run_tests.gd checks it against COVERAGE.md. Updated in the seventh slice for G7-29, G7-64 and G7-70, in the eighth slice for G7-70, in the ninth slice for G4-21, G5-38, G5B-28, G5C-44, G6-105 and G7-54, in the tenth slice for G4-18, G4-19, G4B-16 and G6-112, in the eleventh slice for G7-16, G7-29, G7-42, G7-54 and G7-70, in the twelfth slice for G6-66 and G6-77, and with GAME-008 for G8-31.",
  "kinds": {
   "rows": "covered by the named rows, each of which passes",
   "here": "closed in this slice by the named test in GAME-007",
@@ -21,12 +21,12 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 569,
+  "rows_in_coverage": 607,
   "by_status": {
-   "pass": 318,
+   "pass": 355,
    "method": 110,
    "proposal": 77,
-   "qualified": 64
+   "qualified": 65
   },
   "parts_by_kind": {
    "rows": 153,
@@ -36,7 +36,7 @@
    "family": 4,
    "design": 6,
    "measure": 1,
-   "limit": 22,
+   "limit": 23,
    "open": 1
   }
  },
@@ -1914,6 +1914,17 @@
      "rows": [
       "G7-105"
      ]
+    }
+   ]
+  },
+  {
+   "id": "G8-31",
+   "status": "not built",
+   "parts": [
+    {
+     "part": "the 0.6 rules this prototype leaves out",
+     "kind": "limit",
+     "note": "left out on purpose, the row names them; the rules themselves are in GAME-004B to GAME-007"
     }
    ]
   }

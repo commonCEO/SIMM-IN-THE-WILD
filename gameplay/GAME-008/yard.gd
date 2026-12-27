@@ -1,12 +1,12 @@
 extends RefCounted
-# The clearing as plain numbers: where Simm can walk, what is in front of him, how to get there and where something fits.
+# The clearing as plain numbers: where Simm can walk, what is in front of Simm, how to get there and where something fits.
 # No nodes and no input, so tests can run it. Metres; x to the right, y of a Vector2 is the scene's z, towards the player.
 # Places come from layout.json, the measured layout of the approved painting.
 
 const BODY := 0.20                 # Simm's own radius
 const REACH := 0.62                # from Simm's middle to the surface of a thing
 const TURN := deg_to_rad(45.0)     # one step when a built thing is turned
-const FOOT := 0.22                 # a loose thing at the foot of a big one counts as this much nearer for Simm standing right at it, or the big one would always win
+const FOOT := 0.22                 # a pebble at the foot of a big thing counts as this much nearer for Simm standing right at it, or the big one would always win
 const GRID := 0.25                 # built things snap to this grid, so beds and walls line up without care
 
 # Simm's middle stays inside this line. It follows the painting: not under the front trees and not behind the hotbar.
@@ -56,8 +56,9 @@ func _init(layout: Dictionary) -> void:
 			# a turn to the left seen from above: x towards the player's right, z towards the player
 			solids[key] = {"at": at + _turned(o, turn), "half": s.half * float(it.scale), "r": s.r * float(it.scale), "turn": turn}
 		if KIND.has(it.asset): things[key] = {"kind": KIND[it.asset], "at": at, "i": i}
+	# only pebbles: a plant that grows inside a big thing stays scenery
 	for key in things:
-		if not solids.has(key): things[key]["foot"] = solids.values().any(func(o): return distance(o, things[key].at) < 0.10)
+		if things[key].kind == "pebble": things[key]["foot"] = solids.values().any(func(o): return distance(o, things[key].at) < 0.10)
 	# a thing that cannot be reached from the walkable ground is only scenery
 	for key in things.keys():
 		var p := clamp_in(things[key].at)
@@ -146,10 +147,22 @@ func walk(p: Vector2, way: Vector2) -> Vector2:
 
 
 func free_at(p: Vector2, body := BODY) -> bool:
-	if not inside(p): return false
+	return inside(p) and not _in_something(p, body)
+
+
+func _in_something(p: Vector2, body: float) -> bool:
 	for k in solids:
-		if not solids[k].get("flat", false) and not solids[k].get("open", false) and distance(solids[k], p) < body - 0.001: return false
-	return true
+		if not solids[k].get("flat", false) and not solids[k].get("open", false) and distance(solids[k], p) < body - 0.001: return true
+	return false
+
+
+func step_aside(key: String, p: Vector2, there: Callable, body := BODY) -> Vector2:
+	# Where somebody goes who stood on the place of a thing that is set back. The shortest way out, or, when that ends in a
+	# neighbour, the nearest place from which the thing can be used. Whoever is not in the way stays.
+	var q := push(p, body)
+	if not _in_something(q, body): return q
+	var beside := stand(key, p, there)
+	return beside if beside != Vector2.INF else q
 
 
 func open(key: String, on: bool) -> void:
@@ -286,7 +299,7 @@ static func piece(id: String, at: Vector2, turn: int) -> Dictionary:
 
 
 func in_front(id: String, p: Vector2, facing: Vector2, turn: int) -> Vector2:
-	# The place in front of Simm on the grid, far enough that he never stands inside the thing
+	# The place in front of Simm on the grid, far enough that Simm never stands inside the thing
 	var o := piece(id, Vector2.ZERO, turn)
 	for d in [0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05, 1.15, 1.25, 1.35]:
 		o.at = (p + facing * d).snapped(Vector2(GRID, GRID))
@@ -295,7 +308,7 @@ func in_front(id: String, p: Vector2, facing: Vector2, turn: int) -> Vector2:
 
 
 func clear_way(id: String, p: Vector2, facing: Vector2, turn: int, there: Callable, body := []) -> Vector2:
-	# The direction nearest to Simm's own in which the thing fits, so that the preview starts on free ground. His own if there is none
+	# The direction nearest to Simm's own in which the thing fits, so that the preview starts on free ground. Simm's own if there is none
 	for k in 12:
 		var way := facing.rotated(deg_to_rad(30.0) * ceilf(k / 2.0) * (1.0 if k % 2 == 1 else -1.0))
 		if fits(id, in_front(id, p, way, turn), turn, there, body): return way

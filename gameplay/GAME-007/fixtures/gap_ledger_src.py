@@ -215,3 +215,4 @@ E['G7-70']=[('a screen reader', PC, 'no screen reader was run; Codex or the fami
             ('a menu that opens again at a remembered scroll above 0', R, ['G7-81']),
             ("Godot's own translation system", PC, "Codex's port"),
             ('a GAME-007 demo scene', R, ['G7-105'])]
+E['G8-31']=[('the 0.6 rules this prototype leaves out', LIM, 'left out on purpose, the row names them; the rules themselves are in GAME-004B to GAME-007')]

@@ -13,6 +13,7 @@ const SHAPES := [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1024, 768),
 const TESTS := [
 	"test_whole_way_by_controller",
 	"test_title_hides_nobody", "test_simm_stays_in_the_picture",
+	"test_people_stand_as_in_the_painting",
 	"test_first_pickaxe_by_mouse_alone",
 	"test_keyboard",
 	"test_mouse_on_the_ground",
@@ -22,13 +23,19 @@ const TESTS := [
 	"test_heads_go_up_in_a_talk",
 	"test_flowers_leave_the_smile_free",
 	"test_preview_starts_on_free_ground",
+	"test_a_row_waits_for_simm",
 	"test_build_lift_and_take_apart",
+	"test_put_back_where_somebody_stands",
+	"test_movements_end_with_their_thing",
+	"test_rubble_leaves_the_boots_free",
 	"test_chest_bed_and_furnace",
 	"test_tapping_a_all_the_time", "test_windows_stop_the_clearing",
+	"test_cards_wait_for_their_turn",
 	"test_night",
 	"test_light_goes_on_while_building",
 	"test_free_hands",
 	"test_signs_leave_faces_free", "test_signs_can_be_read", "test_signs_in_three_sizes",
+	"test_signs_can_be_hit_with_the_mouse",
 	"test_trees_open_for_simm",
 	"test_the_corner_turns_clear",
 	"test_nups_is_never_in_the_way",
@@ -36,6 +43,7 @@ const TESTS := [
 	"test_goals_page_starts_at_the_next_step",
 	"test_new_adventure",
 	"test_new_adventure_while_the_star_falls",
+	"test_a_talk_ends_with_its_adventure",
 	"test_english",
 ]
 
@@ -134,6 +142,30 @@ func click(at: Vector2, button := MOUSE_BUTTON_LEFT, wait := 0.1) -> void:
 	run(wait)
 
 
+func lean(way: Vector2) -> void:
+	# the left stick
+	for q in [[JOY_AXIS_LEFT_X, way.x], [JOY_AXIS_LEFT_Y, way.y]]:
+		var e := InputEventJoypadMotion.new()
+		e.axis = q[0]
+		e.axis_value = q[1]
+		send(e)
+
+
+func walk_to(to: Vector2, limit := 3.0) -> void:
+	for i in int(limit * 30.0):
+		if m.pos.distance_to(to) < 0.05: break
+		lean((to - m.pos).normalized())
+		m.step(1.0 / 30)
+	lean(Vector2.ZERO)
+
+
+func lose_focus() -> void:
+	# another window comes to the front. The scene listens to this only when no test steps it
+	m.manual = false
+	m._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	m.manual = true
+
+
 func run(seconds: float) -> void:
 	for i in ceili(seconds * 30.0): m.step(1.0 / 30)
 
@@ -213,7 +245,7 @@ func test_title_hides_nobody() -> bool:
 
 
 func test_simm_stays_in_the_picture() -> bool:
-	# Wherever he can walk, in every window: the feet and the whole head can be seen
+	# Wherever Simm can walk, in every window: the feet and the whole head can be seen
 	fresh()
 	for s in SHAPES + [Vector2i(1440, 900), Vector2i(3840, 1080)]:
 		root.size = s
@@ -227,6 +259,33 @@ func test_simm_stays_in_the_picture() -> bool:
 					if not Rect2(Vector2.ZERO, Vector2(s)).has_point(q): out.append([p, q])
 		check(out.is_empty(), "Simm stays in the picture in %s (%s)" % [s, out.slice(0, 2)])
 	root.size = Vector2i(1920, 1080)
+	fresh()
+	return true
+
+
+func test_people_stand_as_in_the_painting() -> bool:
+	# Leina and Bronkings turn to Simm who comes near. On the title, and while Simm is far away, they stand as layout.json has them
+	var yaw := {}
+	for it in JSON.parse_string(FileAccess.get_file_as_string("res://layout.json")).items:
+		if it.asset in ["leina", "bronkings"]: yaw[it.asset] = float(it.yaw)
+	var off := func(id: String) -> float: return absf(rad_to_deg(angle_difference(m.world.people[id].yaw, deg_to_rad(yaw[id]))))
+	same(yaw.size(), 2, "both are in the layout")
+	for id in yaw:
+		for title in [true, false]:
+			fresh()
+			var least := 40.0                    # the free place beside the person that turns them most
+			for i in 16:
+				var way := Vector2.RIGHT.rotated(i * TAU / 16)
+				var turn: float = absf(rad_to_deg(angle_difference(atan2(way.x, way.y), deg_to_rad(yaw[id]))))
+				if turn < least or not m.world.yard.free_at(m.world.yard.things[id].at + way * 0.62): continue
+				least = turn
+				m.pos = m.world.yard.things[id].at + way * 0.62
+			run(1.0)
+			check(off.call(id) > 30.0, "%s turns to Simm (%.0f degrees)" % [id, off.call(id)])
+			if title: m._title(false)
+			else: m.pos = Vector2(-2.0, 0.4)
+			run(1.5)
+			for q in yaw: check(off.call(q) < 0.5, "%s, %s: %.1f degrees away from the layout" % [q, "on the title" if title else "Simm is far away", off.call(q)])
 	fresh()
 	return true
 
@@ -448,6 +507,200 @@ func test_preview_starts_on_free_ground() -> bool:
 	return true
 
 
+func test_a_row_waits_for_simm() -> bool:
+	# Walls, windows and floors: the preview stays after each piece, on the piece that was just built. The next place is free
+	# when Simm has walked on, and a press before that costs nothing.
+	m.c.add("wood", 8)
+	m.pos = Vector2(0.4, -0.3)
+	m.world.people.simm.want = 0.0
+	m._begin_build("wall", false)
+	run(0.1)
+	same([m.mode, m.building.ok], ["build", true], "the first piece starts on free ground")
+	tap(JOY_BUTTON_A)
+	same([m.mode, m.c.s.placed.size(), m.building.ok], ["build", 1, false], "built, and the preview waits")
+	tap(JOY_BUTTON_A)
+	same([m.c.s.placed.size(), m.c.have("wood"), m.hud.v.rows[-1].text], [1, 6, m.c.say("no_room")], "a second press says that there is no room")
+	lean(Vector2.RIGHT)
+	until(func(): return m.building.ok, 3.0)
+	lean(Vector2.ZERO)
+	same(m.building.ok, true, "some steps on there is room again")
+	tap(JOY_BUTTON_A)
+	same([m.c.s.placed.size(), m.c.have("wood")], [2, 4], "the second wall")
+	tap(JOY_BUTTON_B)
+	same(m.mode, "play", "B ends the row")
+	return true
+
+
+func test_put_back_where_somebody_stands() -> bool:
+	# Lifted, a walk onto its old place, B: nobody ends inside the thing, and the next step is a step and not a jump
+	var at := Vector2(0.25, -0.5)
+	for id in ["chest", "bed", "garden", "fire"]:
+		for d in 8:
+			fresh()
+			var it := built(id, at)
+			beside(it)
+			tap(JOY_BUTTON_X)
+			same([m.mode, m.building.get("lifted", false)], ["build", true], "%s: lifted" % id)
+			walk_to(at)
+			check(m.pos.distance_to(at) < 0.06, "%s: Simm stands on its place" % id)
+			if d % 2:
+				m.c.s.nups = {"come": true, "friend": true, "pets": 0, "day": 1}
+				m.world.nups.visible = true
+				m.world.nups.at = at + Vector2(0.10, 0.05)
+			tap(JOY_BUTTON_B, 0.0)
+			same([m.mode, m.c.s.placed[0].at], ["play", at], "%s: back on its place" % id)
+			check(m.world.yard.free_at(m.pos), "%s: Simm is beside it (%s)" % [id, m.pos])
+			if d % 2: check(not m.world.yard._in_something(m.world.nups.at, 0.13), "%s: Nups is beside it (%s)" % [id, m.world.nups.at])
+			var from: Vector2 = m.pos
+			lean(Vector2.RIGHT.rotated(d * TAU / 8))
+			m.step(1.0 / 30)
+			lean(Vector2.ZERO)
+			check(m.pos.distance_to(from) < 0.08, "%s: the next step is %.2f m long" % [id, m.pos.distance_to(from)])
+	return true
+
+
+func test_movements_end_with_their_thing() -> bool:
+	# A thing that was just put down, shaken or picked still moves for a moment. When it is lifted, or set back for a new day or
+	# a new adventure, that movement ends with it. The runner counts every logged error.
+	for steps in [1, 3, 6]:
+		fresh()
+		beside(built("chest", Vector2(0.25, -0.5)))
+		tap(JOY_BUTTON_X, 0.1)
+		tap(JOY_BUTTON_A, 0.0)
+		same([m.mode, m.c.s.placed.size()], ["play", 1], "put down")
+		for i in steps: m.step(1.0 / 30)
+		tap(JOY_BUTTON_X, 0.5)
+		same([m.mode, m.c.s.placed.size()], ["build", 0], "and lifted again %d steps later" % steps)
+		tap(JOY_BUTTON_B)
+	fresh()
+	beside(built("chest", Vector2(0.25, -0.5)))
+	run(0.5)
+	tap(JOY_BUTTON_A, 0.0)
+	same(m.win.ui.page, "chest", "opened")
+	tap(JOY_BUTTON_B, 0.05)
+	tap(JOY_BUTTON_X, 0.5)
+	same(m.mode, "build", "closed and lifted at once")
+	tap(JOY_BUTTON_B)
+	# whole again, in the place of the layout, and there for the next press
+	var stands := func(id: String, when: String) -> void:
+		var n: Node3D = m.world.nodes[id]
+		same([n.visible, n.transform.is_equal_approx(m.world.home[id]), m._there(id)], [true, true, true], "%s: %s" % [id, when])
+	var stone := the("stone_b")
+	var oak := the("oak")
+	for wait in [0.03, 0.10, 0.17]:
+		fresh()
+		beside(stone)
+		tap(JOY_BUTTON_A, 0.0)
+		until(func(): return m.c.have("stone") > 0, 1.0)
+		run(wait)
+		m._again()
+		run(1.0)
+		stands.call(stone, "a new adventure %.2f s after it was picked" % wait)
+	for wait in [0.3, 0.8, 1.1]:
+		fresh()
+		m.c.take(oak, "tree")
+		m.world.used(oak, m.pos)
+		run(wait)
+		m._again()
+		run(2.0)
+		stands.call(oak, "a new adventure %.1f s after it began to fall" % wait)
+	fresh()
+	beside(stone)
+	m.c.s.time = m.c.data.day_length - 0.30
+	tap(JOY_BUTTON_A, 0.0)
+	until(func(): return m.c.have("stone") > 0, 1.0)
+	same(m.c.s.day, 1, "picked in the last moment of the day")
+	run(1.0)
+	same(m.c.s.day, 2, "the next day")
+	stands.call(stone, "back at dawn")
+	return true
+
+
+func test_rubble_leaves_the_boots_free() -> bool:
+	# Bronkings turns to Simm on the spot. No stone that is left of the boulder may stick in a boot then, whatever the turn.
+	m.world.used("boulder", m.pos)
+	var who = m.world.people.bronkings
+	var legs: Dictionary = await _legs(who)
+	same(legs.ankles.map(func(p): return _inside(legs, p)), [true, true], "both ankles are inside the boots, so the count works")
+	var stones: Array = m.world.other["boulder"].get_children()
+	same(stones.size(), 4, "stones")
+	var least := INF
+	for i in stones.size():
+		var points := {}
+		for n in stones[i].find_children("*", "MeshInstance3D", true, false):
+			for p in n.mesh.get_faces(): points[n.global_transform * p] = true
+		for p in points: least = minf(least, Vector2(p.x - who.position.x, p.z - who.position.z).length())
+		for turn in range(0, 360, 5):
+			who.want = deg_to_rad(turn)
+			who.yaw = who.want
+			who.step(0.0)
+			var into: Transform3D = who.global_transform.affine_inverse()
+			var n := 0
+			for p in points: n += 1 if _inside(legs, into * p) else 0
+			if n: check(false, "stone %d: %d points are in the boots when Bronkings looks to %d degrees" % [i, n, turn])
+	print("  the rubble begins %.2f m from the middle of Bronkings" % least)
+	return true
+
+
+const CELL := 0.02
+
+func _legs(who: Node3D) -> Dictionary:
+	# The legs of a person as they are drawn: triangles in the person's own space, sorted into squares of 2 cm on the ground.
+	# The painted stance is added in the last moment before the picture and taken back after it, so the bones are read in between.
+	var sk: Skeleton3D = who.rig.get_skeleton()
+	var pose := []
+	var read := func() -> void:
+		pose.clear()
+		for i in sk.get_bone_count(): pose.append(sk.get_bone_global_pose(i))
+	sk.skeleton_updated.connect(read)
+	m.step(1.0 / 30)
+	await draw()
+	sk.skeleton_updated.disconnect(read)
+	var into: Transform3D = who.global_transform.affine_inverse() * sk.global_transform
+	var out := {"cells": {}, "ankles": []}
+	for id in ["foot_l", "foot_r"]: out.ankles.append((into * pose[sk.find_bone(id)] as Transform3D).origin)
+	for n in who.model.find_children("*", "MeshInstance3D", true, false):
+		if n.skin == null: continue
+		var bones := []
+		for b in n.skin.get_bind_count():
+			var i: int = n.skin.get_bind_bone(b)
+			bones.append(into * pose[i if i >= 0 else sk.find_bone(n.skin.get_bind_name(b))] * n.skin.get_bind_pose(b))
+		for s in n.mesh.get_surface_count():
+			var a: Array = n.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var list: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var which: PackedInt32Array = a[Mesh.ARRAY_BONES]
+			var much: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+			var per := which.size() / v.size()
+			for i in range(0, list.size(), 3):
+				if v[list[i]].y > 0.6: continue
+				var t := []
+				for k in 3:
+					var j := list[i + k]
+					var q := Vector3.ZERO
+					for e in range(j * per, j * per + per): if much[e] > 0.0: q += much[e] * (bones[which[e]] * v[j])
+					t.append(q)
+				var low := Vector2i(floori(minf(t[0].x, minf(t[1].x, t[2].x)) / CELL), floori(minf(t[0].z, minf(t[1].z, t[2].z)) / CELL))
+				var top := Vector2i(floori(maxf(t[0].x, maxf(t[1].x, t[2].x)) / CELL), floori(maxf(t[0].z, maxf(t[1].z, t[2].z)) / CELL))
+				for x in range(low.x, top.x + 1):
+					for z in range(low.y, top.y + 1):
+						if not out.cells.has(Vector2i(x, z)): out.cells[Vector2i(x, z)] = []
+						out.cells[Vector2i(x, z)].append(t)
+	return out
+
+
+func _inside(legs: Dictionary, p: Vector3) -> bool:
+	# a line straight down from a point inside a closed body leaves it once more often than it enters it
+	var n := 0
+	for t in legs.cells.get(Vector2i(floori(p.x / CELL), floori(p.z / CELL)), []):
+		var d: float = (t[1].z - t[2].z) * (t[0].x - t[2].x) + (t[2].x - t[1].x) * (t[0].z - t[2].z)
+		if absf(d) < 1e-12: continue
+		var u: float = ((t[1].z - t[2].z) * (p.x - t[2].x) + (t[2].x - t[1].x) * (p.z - t[2].z)) / d
+		var w: float = ((t[2].z - t[0].z) * (p.x - t[2].x) + (t[0].x - t[2].x) * (p.z - t[2].z)) / d
+		if u >= 0.0 and w >= 0.0 and u + w <= 1.0 and u * t[0].y + w * t[1].y + (1.0 - u - w) * t[2].y < p.y: n += 1 if d > 0.0 else -1
+	return n != 0
+
+
 func test_build_lift_and_take_apart() -> bool:
 	m.c.add("wood", 5)
 	m.c.add("stone", 4)
@@ -576,6 +829,55 @@ func test_tapping_a_all_the_time() -> bool:
 	return true
 
 
+func test_cards_wait_for_their_turn() -> bool:
+	# The card about a new friend, and the one of the morning, are shown when no other page is open. None is lost, none comes twice.
+	for b in [JOY_BUTTON_START, JOY_BUTTON_BACK, JOY_BUTTON_B]:
+		fresh()
+		thanks_of_leina()
+		tap(b)
+		if b != JOY_BUTTON_B:
+			same(m.win.ui.page, {JOY_BUTTON_START: "pause", JOY_BUTTON_BACK: "bag"}[b], "the page that was asked for opens first")
+			run(2.0)
+			tap(JOY_BUTTON_B)
+		same([m.win.ui.page, m.win.ui.card.get("title", "")], ["card", m.c.say("c_leina")], "then the card about the new friend")
+		run(0.7)
+		tap(JOY_BUTTON_A)
+		run(1.0)
+		same([m.win.is_open(), m.cards.size()], [false, 0], "once")
+	# the window of the game goes behind another one while the night turns to morning
+	fresh()
+	beside("tent")
+	tap(JOY_BUTTON_A)
+	until(func(): return m.c.s.day == 2)
+	lose_focus()
+	same([m.win.ui.page, m.fade.p > 0.0], ["pause", true], "the pause page comes before the morning is there")
+	run(2.0)
+	same([m.win.ui.page, m.fade.p], ["pause", 0.0], "and stays")
+	tap(JOY_BUTTON_B)
+	same([m.win.ui.page, m.win.ui.card.get("title", "")], ["card", m.c.say("c_morning")], "the morning card comes after it")
+	run(0.7)
+	tap(JOY_BUTTON_A)
+	# two at once come one after the other
+	for title in ["one", "two"]: m._card({"pic": "wood", "title": title})
+	var seen := []
+	for i in 2:
+		run(0.7)
+		seen.append(m.win.ui.card.title if m.win.ui.page == "card" else "")
+		tap(JOY_BUTTON_A)
+	same([seen, m.win.is_open()], [["one", "two"], false], "two cards")
+	return true
+
+
+func thanks_of_leina() -> void:
+	# up to the moment in which Leina says thanks for the carrots
+	m.c.add("carrot", 3)
+	beside("leina")
+	tap(JOY_BUTTON_A, 0.4)
+	if m.talk.get("step", "") == "line": tap(JOY_BUTTON_A, 0.4)
+	tap(JOY_BUTTON_A, 0.4)
+	same([m.talk.get("step", ""), m.talk.get("friend", false)], ["thanks", true], "Leina says thanks")
+
+
 func test_windows_stop_the_clearing() -> bool:
 	run(1.0)
 	var time: float = m.c.s.time
@@ -599,9 +901,12 @@ func test_night() -> bool:
 	check(m.world.sun.light_energy < energy * 0.5 and m.world.night > 0.9, "the light is low and blue")
 	check(m.world._flies.any(func(f): return f[0].visible), "fireflies")
 	var hearts: float = m.c.s.health
+	m.banners.clear()
 	m.c.s.time = m.c.data.day_length - 0.5
+	m.c.s.xp = 20
 	run(1.5)
 	same([m.c.s.day, m.c.s.health], [2, hearts], "who stays up sees the next morning, nobody is hurt")
+	same([m.c.s.level, m.c.s.xp, m.banners.map(func(b): return b.title)], [2, 5, [m.c.say("c_level"), m.c.say("day", "2")]], "and gets 20 points: a new level is announced, then the day")
 	beside("tent")
 	tap(JOY_BUTTON_A, 1.5)
 	same([m.c.s.day, m.win.ui.page], [3, "card"], "sleeping leads to the morning card")
@@ -815,6 +1120,70 @@ func test_signs_in_three_sizes() -> bool:
 	return true
 
 
+func test_signs_can_be_hit_with_the_mouse() -> bool:
+	# Everything on the play screen that a click is meant for is at least 78 px large at 1920 x 1080, also where the drawing is
+	# smaller: the answers in a speech bubble, the sign at a thing, the line while building.
+	var least := {}
+	var drawn := {}
+	for what in ["walk", "thing", "talk", "build", "lifted"]:
+		fresh()
+		match what:
+			"thing": beside(built("fire", Vector2(0.25, -0.5)))
+			"talk":
+				m.c.add("carrot", 3)
+				beside("leina")
+				m._talk("leina")
+				run(0.4)
+				if m.talk.step == "line": m._talk_on()
+			"build":
+				for id in ["wood", "stone"]: m.c.add(id, 5)
+				m._begin_build("fire", false)
+			"lifted": m._lift(built("fire", Vector2(0.25, -0.5)))
+		run(0.5)
+		await draw()
+		var signs: Array = m.hud.rects.keys().filter(func(id): return id.begins_with("act_") or id.begins_with("tool") or id in ["also", "prompt", "bag", "goal", "level"])
+		for id in signs:
+			var r: Rect2 = m.hud.touch(id)
+			var here: String = "%s, %s" % [id.trim_suffix(id.right(1)) if id.begins_with("tool") else id, what]
+			least[here] = minf(least.get(here, INF), minf(r.size.x, r.size.y))
+			drawn[here] = minf(drawn.get(here, INF), minf(m.hud.rects[id].size.x, m.hud.rects[id].size.y))
+			check(r.grow(0.01).encloses(m.hud.rects[id]), "%s: what is drawn can be pressed" % here)
+			for other in signs:
+				if other != id and not (id in ["also", "prompt"] and other in ["also", "prompt"]) and r.intersects(m.hud.touch(other)): check(false, "%s and %s share a place" % [here, other])
+	for here in least: check(least[here] >= 78.0, "%s: %.1f px" % [here, least[here]])
+	for here in ["act_a, talk", "act_b, talk", "act_a, build", "act_y, lifted", "also, thing", "prompt, thing", "bag, walk", "goal, walk", "level, walk", "tool, walk"]: check(least.has(here), here + " was measured")
+	print("  smallest sign to click %.1f px at 1080p, the smallest drawing %.1f px" % [least.values().min(), drawn.values().min()])
+	# clicks just outside the drawing count
+	for answer in ["act_b", "act_a"]:
+		fresh()
+		m.c.add("carrot", 3)
+		beside("leina")
+		m._talk("leina")
+		run(0.4)
+		if m.talk.step == "line": m._talk_on()
+		run(0.5)
+		m.hud._seat = {}
+		await draw()
+		var r: Rect2 = m.hud.touch(answer)
+		var spot := Vector2(r.get_center().x, r.position.y + 2)
+		check(not (m.hud.rects[answer] as Rect2).has_point(spot), "the place is above the word")
+		click(spot, MOUSE_BUTTON_LEFT, 0.1)
+		if answer == "act_b": same([m.talk.is_empty(), m.c.have("carrot")], [true, 3], "a click there says: later")
+		else: same([m.talk.get("step", ""), m.c.have("carrot")], ["thanks", 0], "and there: give")
+	fresh()
+	for id in ["pause", "settings", "chest", "bag"]:
+		if id == "chest":
+			var it := built("chest", Vector2(0.25, -0.5))
+			m.win.open_chest(m._placed(it))
+		else: m.win.show_page(id)
+		var foot: Array = m.win.list.filter(func(e): return e.k == "click" and e.id == "key:b")
+		same(foot.size(), 1, "%s has a way back at the lower edge" % id)
+		click(m.win.offset() + Vector2(foot[0].r.get_center().x, 1166.0) * m.win.u())
+		same(m.win.ui.page, "pause" if id == "settings" else "", "%s: a click above the word goes back" % id)
+		if m.win.is_open(): m.win.close()
+	return true
+
+
 func fresh_signs() -> void:
 	m._close_talk()
 	if m.mode == "build": m._leave_build()
@@ -893,8 +1262,8 @@ func test_goal_panel_tells_the_truth() -> bool:
 	for g in ["pickaxe", "fire", "rest", "torch", "garden", "leina", "slept"]: m.c.s.done[g] = true
 	m.c.s.tools.append_array(["pickaxe", "torch"])
 	m.c.s.helped["ranger"] = true
-	m.c.friend("ranger").met = 1
-	m.c.friend("ranger").day = 1
+	m.c._friend("ranger").met = 1
+	m.c._friend("ranger").day = 1
 	m.c.s.day = 2
 	m.last_day = 2
 	run(2.5)
@@ -953,6 +1322,29 @@ func test_new_adventure_while_the_star_falls() -> bool:
 	m._again()
 	run(3.0)
 	same([m.world.nups.visible, m.c.s.nups.come], [false, false], "Nups does not land in the new adventure")
+	return true
+
+
+func test_a_talk_ends_with_its_adventure() -> bool:
+	# Another window comes to the front while Leina says thanks. The talk waits behind the pause page and goes on after it.
+	# A new adventure that starts from that page knows nothing of it: no talk, and no card about a friend.
+	thanks_of_leina()
+	lose_focus()
+	same([m.win.ui.page, m.talk.step], ["pause", "thanks"], "the pause page, and the talk waits")
+	tap(JOY_BUTTON_A)
+	same([m.win.is_open(), m.talk.get("step", "")], [false, "thanks"], "the talk goes on")
+	lose_focus()
+	for i in 3: tap(JOY_BUTTON_DPAD_DOWN)
+	tap(JOY_BUTTON_A)
+	tap(JOY_BUTTON_DPAD_DOWN)
+	same([m.win.ui.page, m.win.ui.focus], ["new", "start_over"], "the question before a new adventure")
+	tap(JOY_BUTTON_A, 0.0)
+	var cards := 0
+	for i in 60:
+		m.step(1.0 / 30)
+		if m.win.is_open(): cards += 1
+	same([m.talk, m.cards, cards, m.c.s.helped], [{}, [], 0, {}], "the new adventure starts without a talk and without a card")
+	check(m.world.people.leina.lift < 0.01 and m.world.people.simm.lift < 0.01, "and nobody stands there as in a talk")
 	return true
 
 

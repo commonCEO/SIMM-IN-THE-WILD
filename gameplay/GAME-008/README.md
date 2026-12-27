@@ -2,9 +2,9 @@
 
 A Godot 4 project in which a player walks through the key art's clearing as Simm, gathers, makes, builds, sleeps, meets Nups, and helps Leina and Bronkings. It exists to try the interface proposals of the UX review (`coordination/claude_ux_review.md`) and the findings of the Stardew Valley research (`coordination/claude_stardew_research.md`) in a game that runs, not only on paper.
 
-Written by Claude (production session) on 25 December 2026 for the user's requests of that day: parity with the key art, everything that is missing, an interface a PEGI 7 player understands, and what Stardew Valley players love. Codex was not available until 27 December, so nothing in this folder has been reviewed by Codex. It is not part of the PC build, and it is not a release.
+Written by Claude (production session) on 25 December 2026 for the user's requests of that day: parity with the key art, everything that is missing, an interface a PEGI 7 player understands, and what Stardew Valley players love. Codex wrote about the characters and the division of work on 26 December (392c36d, answered in `coordination/claude_production.md`). It has not reviewed anything in this folder. This prototype is not part of the PC build, and it is not a release.
 
-On 27 December 2026 the people, the trees, the boulder, the ground and the light were replaced by the newer ones of the key art scene (`art_source/handoff/claude_production/KEYART-001`). The tests were run and the pictures were made again after that.
+On 27 December 2026 the people, the trees, the boulder, the ground and the light were replaced by the newer ones of the key art scene (`art_source/handoff/claude_production/KEYART-001`). The tests were run and the pictures were made again after that. On the same day an independent check found faults in the rules, the scene and the documents. They were repaired, and the tests were extended and run again.
 
 ## Start it
 
@@ -56,7 +56,8 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 | `ui/pages.gd`, `ui/window.gd` | The pages (bag, goals, skills, map, chest, planting, cards, pause, settings, help) and how the focus moves | Yes, as a proposal |
 | `ui/hud.gd` | What stands on the screen while playing: level, hearts, goal, signs, speech, tools | Yes, as a proposal |
 | `demo/` | The playable scene, its sounds, Nups, a robot player and the tools that make pictures and films | No |
-| `assets/`, `items/`, `icons/` | Copies of the models and pictures from KEYART-001, NPC-001 and ART-005 | Through their own packets |
+| `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 17 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), `berry_bush_bare` by `KEYART-001/tools/build_bare_bush.py`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 17 files need a packet first |
+| `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 158 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
 | `tests/run_tests.gd` | Rules, ground and pages without a scene | Yes, with what it tests |
 | `tests/run_play.gd` | The scene played by controller, keyboard and mouse events | No |
 | `fixtures/ux_route.cjs`, `.json` | The measured route through browser 0.6 that the review compares with | No |
@@ -66,15 +67,28 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 ## `camp.gd`: inputs and outputs
 
 - The object is made with `Camp.new()`. It reads the three JSON files and starts a new adventure. `fresh()` starts another one. The state is the dictionary `s`, in memory only.
-- Questions change nothing: `have(id)`, `used()`, `fits(id, n)`, `need(recipe)`, `status(recipe, places)`, `book(filter, places)`, `goal()`, `wish(person)`, `sky()`.
+- Questions change nothing: `have(id)`, `used()`, `fits(id, n)`, `need(recipe)`, `status(recipe, places)`, `book(filter, places)`, `goal()`, `wanted()`, `friend(person)`, `wish(person)`, `can_give(person)`, `can_grant(person)`, `line(person)`, `sky()`. `friend(person)` answers with zeros for a person whom Simm has not met, and stores nothing.
 - `status(recipe, places)` answers `{act, why, step, lack}`. `act` is `make`, `build`, `step` (a missing part can be made right now) or `none`. `why` names the first reason: `have`, `basic`, `missing`, `full`, or the place that is missing. `places` is the list of work places in reach: `bench`, `fire`, `furnace`, `water`.
-- Actions return a dictionary with `ok` and, when refused, `why`: `make`, `place`, `eat`, `take`, `harvest_bed`, `give`, `grant`, `take_apart`. An action that is refused leaves the bag and the chests as they were.
-- Time: `advance(seconds)` while playing, `rest()` for sleeping. `rest()` returns what the morning card shows.
+- Actions return a dictionary with `ok` and, when refused, `why`: `make`, `place`, `eat`, `take`, `harvest_bed`, `give`, `grant`, `greet_nups`, `take_apart`. An action that is refused leaves the whole state as it was. The reasons besides those of `status()`:
+
+  | `why` | Given by | Meaning |
+  |---|---|---|
+  | `build` | `make` | The thing is built with `place` |
+  | `make` | `place` | The thing is made with `make` |
+  | `missing` | `place`, `give`, `grant` | Material is missing. `place` does not make a missing part first |
+  | `full` | `make`, `take`, `harvest_bed`, `give`, `grant`, `greet_nups`, `take_apart` | The bag has no room for what comes back |
+  | `nothing` | `take_apart`, `grant` | Nothing is lifted, or the person has no wish now |
+  | `given` | `give`, `greet_nups` | It was done before |
+  | `gone` | `take`, `greet_nups` | The thing was picked already, or Nups has not come yet |
+  | `growing` | `harvest_bed` | The plant is not ripe, or the bed is empty |
+  | `no_food`, `not_hungry` | `eat` | Nothing in the bag can be eaten, or the food bar and the hearts are full |
+
+- Time: `advance(seconds)` while playing, `rest()` for sleeping. `advance()` gives 20 XP at dawn and returns true when they fill a level. `rest()` returns what the morning card shows.
 - `options` switches two proposals off: `auto_tool` and `discover`.
 
 ## Rules: from browser 0.6, and changed
 
-From browser 0.6 without a change: the start state, all costs and amounts, stacks of 20, 20 slots, the day of 360 seconds with night at 300, hunger, food values, XP and levels, the 13 skills, growing times and harvests, the requests and thanks of Leina and Bronkings, the time when Nups comes and its six pieces of star metal. `test_numbers_stand_in_the_source` compares them with `src/`.
+From browser 0.6 without a change: the start state, all costs and amounts, stacks of 20, 20 slots, the day of 360 seconds with night at 300, hunger, food values, XP and levels, the 13 skills, growing times and harvests, the requests and thanks of Leina and Bronkings, the time when Nups comes and its six pieces of star metal. XP is 8 for making, 5 for building and 20 for a night that Simm was awake, and the skill `mason` doubles the slabs, as in 0.6. Two tests compare with `src/`: `test_data_comes_from_browser_0_6` compares the hashes of `src/model.js` and `src/i18n.js` with those of the export, and `test_numbers_stand_in_the_source` looks for 14 lines with numbers in `src/game.js` and `src/model.js`. Both need `src/` in the place it has in the repository. Without it they print a note and compare nothing.
 
 Changed. Each of these is a proposal for the user and Codex:
 
@@ -84,7 +98,7 @@ Changed. Each of these is a proposal for the user and Codex:
 | One press makes the missing part when everything for it is there | The player finds and makes the part first |
 | A recipe appears when all its materials have been in the bag once, or when a goal asks for it (`discover`) | All recipes are shown from the start |
 | Any built thing can be lifted, turned, moved and taken apart, with all material back | Walls can be broken, half the wood comes back |
-| The preview of a new thing starts on free ground: Simm turns to the nearest side on which it fits | The preview starts 48 px in front of Simm, free or not |
+| The preview of a new thing starts on free ground: Simm turns to the nearest side on which it fits. In a row of walls, windows or floors this holds for the first piece. After it the preview waits on the piece that was just built until Simm walks on | The preview starts 48 px in front of Simm, free or not |
 | A pebble at the foot of the boulder can be taken while Simm stands right at it. Everywhere else the boulder is chosen | Distance, aim and tool decide (G4B-04) |
 | Whole stacks move between bag and chest. A chest has 20 slots | A moves one thing, X moves up to 20. No limit |
 | The bench, building and wishes use every chest of the clearing | Making uses chests within 120 units. Gifts come from the bag |
@@ -93,14 +107,18 @@ Changed. Each of these is a proposal for the user and Codex:
 | The morning card shows what grew, what is ripe, what came back and a friend's gift | A toast says "HEA HOMMIK!" |
 | Friends have a flower with five petals, a new line each day and a small wish each day | One request per person |
 | Nups can be petted | B lets Nups wait or follow. This is left out here |
+| Dusk: from second 255 on the sun sinks, and the sign "Läheb pimedaks" comes once | Dark at once at second 300, no sign before it |
+| One goal at a time, with a picture for each thing that is still missing | Eight steps, each with a full sentence |
+| Holding A goes on with the work until the thing is taken | One press for each hit |
+| With a full bag the thing stays where it is | The thing is taken, and what it gives lies on the ground for 600 seconds (`game.js:345`) |
 
 Friends' wishes follow the days of the game, never the real calendar, and nothing is lost by ignoring them. The reason is PEGI's change of 2026. It is explained in the UX review.
 
-Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire and lamps only give light.
+Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire is the place to cook and gives light. It needs no fuel and keeps nothing away; in 0.6 a burning fire scares animals and monsters (`game.js:469`). Lamps only give light. Seven of the 13 skills can be learned but change nothing here, because their part of the game is left out: `quickdraw`, `smelter`, `angler`, `star`, `frost`, `leap` and `helper`.
 
 ## People and light
 
-- The textures of Simm, Leina and Bronkings hold no light. `people.gdshader` gives skin, hair and cloth a soft border between light and shade. Eyes, metal and glowing things keep the materials of their files (`look.gd`, `people()`).
+- The textures of Simm, Leina and Bronkings hold no light. `people.gdshader` gives Leina, Bronkings and the things that people carry a soft border between light and shade, their metal included. Only eyes, glowing things, and Simm with the lids keep the materials of their files (`look.gd`, `people()`).
 - Two lights without shadows reach only the people: one on the face, one from the ground. Their colours follow the hour. At night the face keeps the colour of skin.
 - The light of the torch stands 0.8 m above its flame and 0.6 m towards the camera. Light from below made Simm's face look scary.
 - The camera looks down on everybody. A person who talks lifts the head: Bronkings 7 degrees, Leina 5, Simm 6 (`demo/actor.gd`, `LIFT`). The bone `head` is turned after the action of the file has been played. Leina also lowers the hand with the flowers, or they hide the smile (`LOWER`). The files are not changed.
@@ -122,8 +140,8 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 41 tests, 7166 checks, 0 failed.
-- `run_play.gd`: 30 tests, 446 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_tests.gd`: 47 tests, 7594 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7578 checks and print what was not compared.
+- `run_play.gd`: 38 tests, 883 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:
@@ -133,8 +151,8 @@ Measured by the tests, for every page in both languages, with three different ba
 | Smallest text, letters on button pictures included | 31 units, 26.4 px at 1920 x 1080 | Xbox guideline 101: 26 px on a console |
 | Lowest contrast of text | 5.2 to 1 | Xbox guideline 102: 4.5 to 1 |
 | Words, numbers and button letters on the fullest page | 48 (chest, English, full bag) | 133 on the building page of browser 0.6 |
-| The same while playing | 9 in the first second, at most 23 in any of nine situations, both languages, both devices | 93 in the first second of browser 0.6 |
-| Smallest thing to press | 92 units, 78 px at 1920 x 1080 | 16 px (volume) in browser 0.6 |
+| The same while playing | 9 in the first second with a controller in Estonian, as browser 0.6 was measured, and up to 16 with another device or language; at most 23 in any of nine situations | 93 in the first second of browser 0.6 |
+| Smallest thing to press, with the focus on it or with the mouse alone, on the pages and on the play screen | 92 units, 78 px at 1920 x 1080. The place that counts can be larger than the drawing: the answers in a speech bubble are drawn 42 px high | 16 px (volume) in browser 0.6 |
 | First pickaxe, at the bench with everything in the bag | 4 presses | 10 presses on the measured route in browser 0.6, 5 on the shortest one |
 | Everything reachable with four directions | yes | |
 | A sign over the face it belongs to | 0 percent | |
@@ -143,7 +161,7 @@ Pictures were rendered with Forward+ on a software Vulkan driver (llvmpipe). Col
 
 ## Pictures and films
 
-`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` has every page, `play_signs.jpg` fifteen moments in the clearing.
+`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` shows every page except the title, which is in `play_title.jpg`. `play_signs.jpg` shows fifteen moments in the clearing. `play_build.jpg` and two parts of `play_pages.jpg` (planting, and the question before a new adventure) were made after the repairs of 27 December. The other pictures of the clearing are older: in them Leina and Bronkings are turned by up to eight degrees more or less than now, and the stones that are left of the boulder lie in other places.
 
 ```bash
 demo/film.sh 1920x1080 --view=camp,night --out=/tmp/pictures
@@ -153,7 +171,7 @@ demo/film.sh 1920x1080 --view=camp,night --out=/tmp/pictures
 demo/film.sh 1280x720 --film=/tmp/film --from=0 --to=63 --fps=20
 ```
 
-`demo/film.sh` needs Xvfb and a Vulkan driver. `GODOT` names the program. A robot plays the film (`demo/robot.gd`). `--view` shows one prepared situation. Such a situation is set up directly in the state, but every built piece stands where the game allows it.
+`demo/film.sh` needs Xvfb and a Vulkan driver, and it makes the folders. `GODOT` names the program. `LIMIT` is the time in seconds after which the script stops Godot and says so: 600, and 6000 for `--film`. The film above has 1,261 pictures. One picture took 3.06 and 3.54 seconds in two earlier films on four cores with the software driver, so the whole film takes 64 to 74 minutes there. The script takes this software driver (llvmpipe) unless `VK_ICD_FILENAMES` names another one. On a PC with a graphics card set it to the file of that card's driver. A robot plays the film (`demo/robot.gd`). `--view` shows one prepared situation. Such a situation is set up directly in the state, but every built piece stands where the game allows it.
 
 ## Limits
 
@@ -166,4 +184,7 @@ demo/film.sh 1280x720 --film=/tmp/film --from=0 --to=63 --fps=20
 
 ## Rollback
 
-Delete `gameplay/GAME-008/` and the GAME-008 section of `gameplay/COVERAGE.md`. Nothing outside this folder refers to it.
+1. Move `fixtures/ux_route.cjs`, `fixtures/ux_route.json`, `evidence/browser_*.jpg` and `research/` to `coordination/`, and correct the links in `claude_ux_review.md` and `claude_stardew_research.md` there. These measurements exist only here.
+2. Delete `gameplay/GAME-008/` and the GAME-008 section of `gameplay/COVERAGE.md`.
+3. Remove the entry G8-31 from `gameplay/GAME-007/fixtures/gap_ledger_src.py` and run `build_gap_ledger.py` there again, or the tests of GAME-007 fail.
+4. These files mention GAME-008 and need a look: `coordination/claude_deliveries.md`, `claude_production.md`, `claude_stardew_research.md` and `claude_ux_review.md`, and under `art_source/handoff/claude_production/` the notes `E001_NOTES.md`, `E002_NOTES.md`, `B002_NOTES.md`, `B003_NOTES.md`, `L003_NOTES.md`, `L004_NOTES.md` and `N001_NOTES.md`.

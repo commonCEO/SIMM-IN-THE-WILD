@@ -16,6 +16,7 @@ const DEAD := 0.22                       # stick play that is ignored while walk
 const STICK := 0.40                      # as in the GDD: a menu step needs this much
 const FIRST := 0.26                      # as in the GDD: the first repeat of a held direction
 const NEXT := 0.085                      # and every repeat after it
+const NUPS := 0.13                       # the radius of Nups on the ground
 const LOOSE := ["branch", "pebble", "herb", "bush"]
 const WORK := ["tree", "boulder"]
 const PEOPLE := {"leina": "ranger", "bronkings": "miner"}
@@ -47,8 +48,8 @@ var walked := 0.0
 var target := ""
 var busy := {}                           # {kind, key, t, d, at, hit}: what Simm's hands are doing
 var hits := {}                           # key -> hits so far
-var route := PackedVector2Array()        # where the mouse sent him
-var errand := ""                         # what he will do there
+var route := PackedVector2Array()        # where the mouse sent Simm
+var errand := ""                         # what to do there
 var press := false                       # the mouse button is held on the ground
 var talk := {}                           # {id, step, say}
 var building := {}                       # {id, turn, at, ok, lifted}
@@ -248,7 +249,7 @@ func _mouse(e: InputEventMouseButton) -> void:
 func _click(at: Vector2) -> void:
 	# first the signs on the screen, then the world
 	for id in hud.rects:
-		if not (hud.rects[id] as Rect2).has_point(at): continue
+		if not hud.touch(id).has_point(at): continue
 		if id.begins_with("act_"):
 			_button(id.substr(4), true)
 			keys.erase(id.substr(4))
@@ -266,8 +267,8 @@ func _click(at: Vector2) -> void:
 			"level":
 				sounds.play("open")
 				return win.show_page("skills")
-	if (hud.rects.get("prompt", Rect2()) as Rect2).has_point(at) and target != "": return _use(target)
-	if hud.rects.has("bubble") and (hud.rects.bubble as Rect2).has_point(at): return
+	if hud.touch("prompt").has_point(at) and target != "": return _use(target)
+	if hud.touch("bubble").has_point(at): return
 	if mode == "build": return _put()
 	_close_talk()
 	press = true
@@ -310,6 +311,8 @@ func step(dt: float) -> void:
 			var f: Callable = fade.then
 			fade.then = Callable()
 			f.call()
+	# the only place that opens a card, so none gets lost behind another page
+	if cards.size() and mode == "play" and not win.is_open() and fade.p == 0.0: _next_card()
 	if win.is_open():
 		win.step(dt)
 		_menu_sticks(dt)
@@ -654,9 +657,7 @@ func _did(what: String, arg: String) -> void:
 		"go_on", "play":
 			sounds.play("open")
 			if mode == "title": _begin()
-		"ok":
-			sounds.play("close")
-			_next_card()
+		"ok": sounds.play("close")
 		"stop":
 			cards.clear()
 			_title(true)
@@ -691,6 +692,7 @@ func _again() -> void:
 	hits.clear()
 	banners.clear()
 	cards.clear()
+	talk = {}                            # without _close_talk(), which would keep the card of a friend for later
 	busy = {}
 	star = {}
 	goal_seen = ""
@@ -701,12 +703,11 @@ func _again() -> void:
 
 
 func _card(d: Dictionary) -> void:
+	# It waits until no page is open and nothing fades: step() shows it
 	cards.append(d)
-	if not win.is_open() and fade.p == 0.0: _next_card()
 
 
 func _next_card() -> void:
-	if cards.is_empty(): return
 	_free_keys()
 	win.ui.places = []
 	win.open_card(cards.pop_front())
@@ -776,6 +777,9 @@ func _leave_build() -> void:
 		var p: Dictionary = c.s.carry
 		c.put_back()
 		world.add_piece(p.key, p.id, p.at, p.turn)
+		# whoever stands on its place steps aside
+		pos = world.yard.step_aside(p.key, pos, _there)
+		if world.nups.visible: world.nups.at = world.yard.step_aside(p.key, world.nups.at, _there, NUPS)
 	building = {}
 	world.hide_ghost()
 	mode = "play"
@@ -832,7 +836,7 @@ func _plant(crop: String) -> void:
 
 # ================================================================ day, night and sleep
 func _time(dt: float) -> void:
-	c.advance(dt)
+	if c.advance(dt): _level_up()
 	var sky: String = c.sky().sky
 	if sky != last_sky:
 		if sky == "dusk": _banner({"sign": "moon", "title": c.say("dusk"), "sub": c.say("g_rest")})
@@ -932,13 +936,13 @@ func _spark(id: String, kind: String) -> void:
 
 
 func _friends(dt: float) -> void:
-	# they look at Simm when he is near, and go back to what they were doing
+	# they look at Simm who comes near, and go back to what they were doing
 	for id in PEOPLE:
 		var a = world.people[id]
 		var at: Vector2 = world.yard.things[id].at
 		var near := at.distance_to(pos) < 1.9 and mode != "title"
 		if near: a.face(pos - at)
-		else: a.want = deg_to_rad({"leina": 22.0, "bronkings": 14.0}[id])
+		else: a.want = a.rest
 		a.speaks = talk.get("id", "") == id
 		a.play("talk" if a.speaks and talk.get("age", 0.0) < 1.6 else "idle")
 	if not talk.is_empty():
@@ -951,7 +955,7 @@ func _friends(dt: float) -> void:
 
 
 func _falling() -> void:
-	# a falling star comes down on free ground near Simm, never on him
+	# a falling star comes down on free ground near Simm, never on Simm
 	var best := Vector2(0.3, -1.4)
 	var d := INF
 	for i in 16:
@@ -1000,9 +1004,9 @@ func _nups(dt: float) -> void:
 	# it follows with a little distance and hops, and stands aside when Simm walks into it
 	if way.length() > 1.15 or (n.moving and way.length() > 0.85):
 		n.moving = true
-		n.at = world.yard.push(n.at + way.normalized() * dt * minf(2.3, 0.9 + way.length()), 0.13)
-		if way.length() > 4.0: n.at = world.yard.push(pos - way.normalized() * 1.2, 0.13)
-	elif way.length() < 0.42: n.at = world.yard.push(n.at - way.normalized() * dt * 1.6, 0.13)
+		n.at = world.yard.push(n.at + way.normalized() * dt * minf(2.3, 0.9 + way.length()), NUPS)
+		if way.length() > 4.0: n.at = world.yard.push(pos - way.normalized() * 1.2, NUPS)
+	elif way.length() < 0.42: n.at = world.yard.push(n.at - (way.normalized() if way != Vector2.ZERO else Vector2.UP) * dt * 1.6, NUPS)
 	var me := world.yard.push(pos) as Vector2
 	if me != pos: pos = me
 

@@ -128,16 +128,18 @@ func _out_of(box: Dictionary, id: String, n: int) -> void:
 	if box[id] <= 0: box.erase(id)
 
 
-func _keep() -> Array:
+func _keep() -> Dictionary:
 	# a picture of the bag and the chests, for an exchange that may fail half way
-	return _boxes().map(func(b): return b.duplicate())
+	return {"boxes": _boxes().map(func(b): return b.duplicate()), "seen": s.seen.duplicate(), "new": s.new.duplicate()}
 
 
-func _undo(old: Array) -> void:
+func _undo(old: Dictionary) -> void:
 	var now := _boxes()
 	for i in now.size():
 		now[i].clear()
-		now[i].merge(old[i])
+		now[i].merge(old.boxes[i])
+	s.seen = old.seen
+	s.new = old.new
 
 
 func chest_stacks(i: int) -> Array:
@@ -186,7 +188,8 @@ func output(id: String) -> String:
 
 
 func quantity(id: String) -> int:
-	return int(by_id[id].get("quantity", 1))
+	# The skill mason doubles the slabs (model.js:85 and 140)
+	return int(by_id[id].get("quantity", 1)) * (2 if id == "slab" and int(s.skills.get("mason", 0)) else 1)
 
 
 func owned(id: String) -> bool:
@@ -273,7 +276,7 @@ func make(id: String, places: Array) -> Dictionary:
 	# Makes the thing, or its missing part first. Returns {ok, id, n, level_up}. Building is done by place().
 	var st := status(id, places)
 	if st.act == "step": return make(st.step, places)
-	if st.act != "make": return {"ok": false, "why": st.why}
+	if st.act != "make": return {"ok": false, "why": "build" if st.act == "build" else st.why}
 	var r: Dictionary = by_id[id]
 	_pay(cost(id))
 	var out := output(id)
@@ -287,13 +290,16 @@ func make(id: String, places: Array) -> Dictionary:
 
 
 func place(id: String, at: Vector2, turn := 0) -> Dictionary:
-	if status(id, []).act != "build": return {"ok": false}
+	# Builds the thing. The missing part is not made on the way, so it is refused like any other missing material.
+	if not by_id[id].get("build", false): return {"ok": false, "why": "make"}
+	var st := status(id, [])
+	if st.act != "build": return {"ok": false, "why": "missing" if st.act == "step" else st.why}
 	var paid := cost(id)
 	_pay(paid)
 	s.placed.append({"id": id, "at": at, "turn": turn, "day": s.day, "paid": paid})
 	if id == "chest": s.placed[-1]["items"] = {}
 	_made(id)
-	return {"ok": true, "id": id, "level_up": gain(8)}
+	return {"ok": true, "id": id, "level_up": gain(5)}
 
 
 # ---------------------------------------------------------------- PROPOSAL: a built thing can be lifted, moved and taken apart
@@ -325,7 +331,7 @@ func put_back() -> bool:
 
 func take_apart() -> Dictionary:
 	# All materials come back, and what lay in a chest, or nothing happens when the bag is too full
-	if s.carry.is_empty(): return {"ok": false}
+	if s.carry.is_empty(): return {"ok": false, "why": "nothing"}
 	var old := _keep()
 	var paid: Dictionary = s.carry.paid.duplicate()
 	for k in s.carry.get("items", {}): paid[k] = int(paid.get(k, 0)) + int(s.carry.items[k])
@@ -513,13 +519,18 @@ func eat(id := "") -> Dictionary:
 	return {"ok": true, "id": f}
 
 
-func advance(dt: float) -> void:
+func advance(dt: float) -> bool:
+	# Time while the player is awake. A dawn that comes in this way gives 20 XP (game.js:508), sleeping gives none.
+	# Returns true when that fills a level.
+	var up := false
 	s.time += dt
 	s.age += dt
 	s.food = maxf(0.0, s.food - dt * data.hunger_per_second)
 	while s.time >= data.day_length:
 		s.time -= data.day_length
 		s.day += 1
+		up = gain(20) or up
+	return up
 
 
 func sky() -> Dictionary:
@@ -645,7 +656,7 @@ func can_give(id: String) -> bool:
 
 
 func give(id: String) -> Dictionary:
-	if not can_give(id): return {"ok": false}
+	if not can_give(id): return {"ok": false, "why": "given" if s.helped.get(id, false) else "missing"}
 	var p := person(id)
 	var old := _keep()
 	_pay(p.request)
@@ -662,18 +673,26 @@ func give(id: String) -> Dictionary:
 # ---------------------------------------------------------------- PROPOSAL: friends (data/friends.json)
 # A flower with five petals per person. It only ever grows: nothing is lost by staying away or by ignoring a wish.
 # Days are the days of the game, never the real calendar.
+const STRANGER := {"petals": 0.0, "met": 0, "day": 0, "wish": 0, "helped": 0}
+
 func friend(id: String) -> Dictionary:
-	if not s.friends.has(id): s.friends[id] = {"petals": 0.0, "met": 0, "day": 0, "wish": 0, "helped": 0}
+	# A question: it stores nothing. What it returns for somebody whom Simm has not met is read only.
+	return s.friends.get(id, STRANGER)
+
+
+func _friend(id: String) -> Dictionary:
+	# the stored entry, for greet(), grant() and _petal(), which change it
+	if not s.friends.has(id): s.friends[id] = STRANGER.duplicate()
 	return s.friends[id]
 
 
 func _petal(id: String, n: float) -> void:
-	friend(id).petals = minf(float(friends.petals), friend(id).petals + n)
+	_friend(id).petals = minf(float(friends.petals), _friend(id).petals + n)
 
 
 func greet(id: String) -> Dictionary:
 	# Talking. The first time on each day makes the flower grow a little.
-	var f := friend(id)
+	var f := _friend(id)
 	var first: bool = int(f.day) != s.day
 	if first:
 		if int(f.met) == 0: f.met = s.day
@@ -715,7 +734,7 @@ func can_grant(id: String) -> bool:
 
 func grant(id: String) -> Dictionary:
 	var w := wish(id)
-	if not can_grant(id): return {"ok": false, "why": "missing"}
+	if not can_grant(id): return {"ok": false, "why": "nothing" if w.is_empty() else "missing"}
 	if w.kind == "big":
 		var r := give(id)
 		if r.ok: r["kind"] = "big"
@@ -726,8 +745,8 @@ func grant(id: String) -> Dictionary:
 		if not add(k, int(w.give[k])):
 			_undo(old)
 			return {"ok": false, "why": "full"}
-	friend(id).wish = s.day
-	friend(id).helped = s.day
+	_friend(id).wish = s.day
+	_friend(id).helped = s.day
 	_petal(id, 1.0)
 	return {"ok": true, "kind": "small", "reward": w.give, "level_up": gain(10)}
 
@@ -742,7 +761,7 @@ func nups_comes() -> bool:
 
 func greet_nups() -> Dictionary:
 	# game.js:391: six star metal and 35 XP for the first hello
-	if not s.nups.come or s.nups.friend: return {"ok": false}
+	if not s.nups.come or s.nups.friend: return {"ok": false, "why": "given" if s.nups.friend else "gone"}
 	if not add("star", 6): return {"ok": false, "why": "full"}
 	s.nups.friend = true
 	return {"ok": true, "id": "star", "n": 6, "level_up": gain(35)}

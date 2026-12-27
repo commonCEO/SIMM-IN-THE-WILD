@@ -20,6 +20,7 @@ var size := 1.0
 var lean := 19.0
 var yaw := 0.0                           # where the person looks now, radians, 0 is towards the player
 var want := 0.0                          # where the person turns to
+var rest := 0.0                          # the direction of the layout: where the person looks when nobody is near
 var act := ""
 var speed := 1.0
 var shut := 0.0                          # 0 open, 1 closed; the blink adds to it
@@ -64,6 +65,7 @@ func setup(it: Dictionary, seed_: int) -> void:
 	size = it.scale
 	lean = it.get("lean", 0.0)
 	yaw = deg_to_rad(it.yaw)
+	rest = yaw
 	want = yaw
 	position = Vector3(it.pos[0], it.pos[1], it.pos[2])
 	model = (load("res://assets/%s.glb" % it.asset) as PackedScene).instantiate()
@@ -126,7 +128,7 @@ func bone(name_: String) -> int:
 func step(dt: float) -> void:
 	yaw = lerp_angle(yaw, want, 1.0 - exp(-14.0 * dt))
 	player.advance(dt * speed)
-	# In the walk action both feet stay at the ground, also the one that comes forward, so they slide. It is played as a light run:
+	# In the walk action the foot that comes forward drags 9 to 18 mm inside the ground until it passes the other one. It is played as a light run:
 	# the knee of the leg that comes forward bends, and the body leaves the ground a little while the legs are apart.
 	var up := 0.0
 	rig.gait = []

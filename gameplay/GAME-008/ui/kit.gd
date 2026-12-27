@@ -20,6 +20,7 @@ const SUN := Color("ffb62e")
 const PAD_COLOR := {"a": Color("6fb23c"), "b": Color("d8503f"), "x": Color("3f86d0"), "y": Color("e0ac2b")}
 const KEYS := {"a": "E", "b": "Esc", "x": "", "y": "B", "lb": "1", "rb": "6", "view": "I", "menu": "Esc", "rt": "", "lt": "R", "ls": "WASD"}
 
+const PRESS := 92.0           # the smallest place to press, 78 px at 1920 x 1080. The drawing on it may be smaller
 const LETTER := 0.65          # height of the letters in a button picture, as a part of the picture: 48 units give 31, the smallest text allowed
 
 static var listen := false     # the tests switch this on and read in `heard` what was written, and how large
