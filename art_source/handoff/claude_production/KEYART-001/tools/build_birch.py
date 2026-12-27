@@ -118,6 +118,7 @@ def wood_paint(P, N):
     c = c * (1 - 0.24 * step(0.56, 0.32, h))[:, None]
     foot = 0.86 * step(0.34, 0.10, h)[:, None]                                              # grey at the ground
     c = c * (1 - foot) + hexc('5d6070') * foot
+    c = c * np.interp(Y, [800, 870, 930, 970, 1120, 1190], [0.74, 0.83, 0.86, 0.93, 0.92, 1.0])[:, None]      # the branches lie in the shade of the crown
     g = (0.30 * step(0.1, -0.7, N[:, 1]))[:, None]
     return c * (1 - g) + hexc('b9a78c') * g
 

@@ -12,7 +12,7 @@ var grass_mats := []               # the low and the tall blades
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
-const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "birch"]
+const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "pine_tall", "birch"]
 var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
 var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 

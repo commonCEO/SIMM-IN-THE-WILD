@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 00:45 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 07:20 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -113,10 +113,10 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 05:00 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:20 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
-  as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.5 (24.0 at the start of
+  as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
   this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-39 in
@@ -126,11 +126,13 @@ GAME-008. It was waiting for these characters and has them now.
   27 Dec).
 - **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
   bushes, flower bed, tent, workbench, boulder, branches, stones, flowers, turf and light are new since 25 Dec.
-  `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. Since 27 Dec, about 05:40
-  UTC, the leaves of 22 plants get a soft light that was measured in the painting (`tools/lightfit.py`, `tools/light.json`,
-  `plant.gdshader`). It is data of this scene. The GLB files are unchanged and work without it. The picture is
-  `review/clearing_v6.png`. Being remodelled now: the oak at the smith and the oak in front, the berry bushes, the flower
-  bed and the tent.
+  `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. The newest version is of 27
+  Dec, about 07:20 UTC: each of the four large oaks is measured on its own, the pine at the right edge has its missing tier of
+  branches, and birch, berry bushes, lime bushes, flower bed and tent are remodelled. The leaves of 35 plants get a soft light
+  that was measured in the painting (`tools/lightfit.py`, `tools/light.json`, `plant.gdshader`). It is data of this scene, the
+  GLB files work without it. The mean colour of the whole picture is 116, 114, 55 (painting 116, 115, 55). In 28 boxes on
+  plants the brightness is off by 5.3 of 255 on average, in the version of 05:40 UTC by 8.0. All 27 models gave the same files
+  when they were built a second time. The picture is `review/clearing_v7.png`.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -146,8 +148,9 @@ GAME-008. It was waiting for these characters and has them now.
 
 1. Two values from K001_NOTES that are easy to try and to undo: the sun's gloss (`light_specular`) from 1.0 to 0.12, and
    a wrapper that leans upright models back by 19 to 21 degrees. The new trees, bushes, tent, workbench and boulder lie as
-   single GLB files in `KEYART-001/assets/`. The crowns of the oaks, the boulder and the ivy on the tent have light from the
-   upper left in their colours, so they fit a sun from there. The others have only soft shade between their parts.
+   single GLB files in `KEYART-001/assets/`. The crowns of the oaks, the boulder, the moss of the flower bed and the
+   ivy on the tent have light from the upper left in their colours, so they fit a sun from there. The upper branches of the
+   birch are darker, as in the shade of the crown. The others have only soft shade between their parts.
 2. The order for the PC version in the UX review.
 3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec. The packet of B003 is complete.
 4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.

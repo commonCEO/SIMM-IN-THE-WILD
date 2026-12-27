@@ -12,7 +12,7 @@ from PIL import Image
 from campose import Cam
 
 cam = Cam(pitch=38.0, fov=22.0, ppm=192.0)
-PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'birch', 'berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'flower_mound')
+PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'birch', 'berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'flower_mound')
 SLOPES = ('right', 'up', 'wide', 'high', 'cross_')
 lin = lambda v: np.where(v <= 0.04045, v / 12.92, ((np.maximum(v, 0) + 0.055) / 1.055) ** 2.4)
 rgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - 0.055)
@@ -60,7 +60,8 @@ def main():
     n = np.round((ids[..., 0] - 8) / 16) + 16 * np.round((ids[..., 1] - 8) / 16)
     R, G, B = (np.asarray(paint.resize((1024, 635), Image.BOX)).astype(float)[..., c] for c in range(3))
     # what the painting shows between the branches of a tree is not the tree: grass (as much red as green) in a conifer, dark conifers in the yellow birch
-    other = dict(pine=(R > 0.885 * G) & (G > 45), birch=(G > 1.16 * R) & (B > 0.50 * G))
+    grass = (R > 0.885 * G) & (G > 45)
+    other = dict(pine=grass, pine_tall=grass, birch=(G > 1.16 * R) & (B > 0.50 * G))
     good = (np.abs(ids[..., 0] - 8 - 16 * np.round((ids[..., 0] - 8) / 16)) < 3) & (np.abs(ids[..., 1] - 8 - 16 * np.round((ids[..., 1] - 8) / 16)) < 3)
     leaf = np.abs(ids[..., 2] - 208) < 4
     out, F = {}, 8
@@ -82,7 +83,7 @@ def main():
         mine = good & (n == i + 1) & ~hud
         note = ''
         m = mine & leaf
-        m = shrink(m, 2 if it['asset'] == 'pine' else 6 if m.sum() > 12000 else 4 if m.sum() > 5000 else 2)            # the inside only: at the edge the painting may show something else
+        m = shrink(m, 1 if it['asset'] == 'mound_dark' else 2 if it['asset'][:4] == 'pine' else 6 if m.sum() > 12000 else 4 if m.sum() > 5000 else 2)            # the inside only: at the edge the painting may show something else
         if it['asset'] in other:
             m = m & ~other[it['asset']]
         rows = []
@@ -100,11 +101,11 @@ def main():
             s = np.array([surface(u, v, r[:, c], q[:, 2]) for c in range(3)])
             tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 6))
             for a, name in enumerate(SLOPES):
-                most = 1.5 if it['asset'] == 'pine' else 0.9
+                most = 1.5 if it['asset'][:4] == 'pine' else 0.9
                 g[name] = np.clip(g[name] + step * s[:, a + 1], -most, most)
             g['span'] = [round(float(x), 3) for x in (*np.percentile(u, [3, 97]), *np.percentile(v, [3, 97]))]
             note = '%d fields, gain %s, green slopes %s' % (len(q), np.exp(s[:, 0]).round(2), s[1, 1:].round(2))
-        elif (m := shrink(mine & leaf, 2)).sum() >= 40:                                  # little to see of it: only its brightness and a little of its colour
+        elif (m := shrink(mine & leaf, 1 if it['asset'] == 'mound_dark' else 2)).sum() >= 40:                                  # little to see of it: only its brightness and a little of its colour
             r = np.log((P[m].mean(0) + 0.004) / (S[m].mean(0) + 0.004))
             r = np.clip(r.mean() + np.clip(r - r.mean(), -0.25, 0.25), -1.0, 1.0)
             tone = rgb(np.clip(lin(tone) * np.exp(step * r), 0.02, 6))

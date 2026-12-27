@@ -7,6 +7,7 @@ from foliage import *
 
 out = sys.argv[1]
 seed = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+tall = 'tall' in sys.argv[3:]                       # one more tier near the ground: the pine at the right edge of the painting
 t0 = time.time()
 rng = np.random.default_rng(seed)
 
@@ -247,6 +248,8 @@ tiers = [
     (2.290, [(-84, 0.925, 0, 0), (-7, 0.79, 0.12, 0), (30, 0.88, -0.02, 2), (87, 0.905, 0, 0), (148, 0.89, 0.07, 0), (209, 0.94, 0, 0)]),
     (1.935, [(-86, 1.150, 0, 0), (-19, 1.00, 0.14, 0), (36, 1.11, -0.02, 2), (88, 1.130, 0, 0), (151, 1.14, 0.08, 0), (204, 1.215, 0, 0)]),
     (1.350, [(-74, 1.040, 0, 2), (-8, 0.92, 0.13, 1), (41, 1.03, -0.02, 3), (90, 1.00, 0.02, 2), (146, 1.01, 0.08, 1), (211, 1.08, 0, 2)])]
+if tall:
+    tiers.append((0.80, [(-80, 1.17, 0, 2), (-16, 1.02, 0.12, 1), (36, 1.12, -0.02, 3), (94, 1.08, 0.02, 2), (152, 1.10, 0.08, 1), (216, 1.16, 0, 2)]))
 
 
 def put(p, base_, turn, pitch, roll, s, depth, top):
@@ -278,7 +281,7 @@ for ti, (y, ring) in enumerate(tiers):
     for k, (turn, reach, lift, pitch) in enumerate(ring):
         pick = TOPS if ti == 0 or reach < 0.5 else MIDS if ti == 1 else SIDES if abs(abs(turn) - 90) < 35 else BIGS
         a = np.radians(turn)
-        put(HANDS[pick[(k + 2 * ti) % len(pick)]], np.array([np.sin(a) * 0.02, y + lift, np.cos(a) * 0.02]), turn + 1.5 * rng.normal(), pitch + 1.0 * rng.normal(), 3 * rng.normal(), reach * (1 + 0.010 * rng.normal()), y / H, (0.17, 0.17, 0.05, 0.02, 0)[ti])
+        put(HANDS[pick[(k + 2 * ti) % len(pick)]], np.array([np.sin(a) * 0.02, y + lift, np.cos(a) * 0.02]), turn + 1.5 * rng.normal(), pitch + 1.0 * rng.normal(), 3 * rng.normal(), reach * (1 + 0.010 * rng.normal()), y / H, (0.17, 0.17, 0.05, 0.02, 0, 0)[ti])
 
 # inside
 # A plain dark cone under every tier closes the tree. In front of its hem hangs a third row of dark blunt fingers.
@@ -316,7 +319,7 @@ for ti, (y, ring) in enumerate(tiers):
     mean = float(np.mean([q[1] for q in ring]))
     cloak(y - 0.01, mean * (1.0 if ti else 0.8))
     if ti:
-        V, N, T, al, ac, _ = fringe((10, 13, 15, 16)[ti - 1], y + mean * spine(0.28) - 0.04, 0.27 * mean, 0.56 * mean, (0.30, 0.30, 0.29, 0.22)[ti - 1] * mean, (0.046, 0.057, 0.063, 0.059)[ti - 1], 0.9 * ti)
+        V, N, T, al, ac, _ = fringe((10, 13, 15, 16, 16)[ti - 1], y + mean * spine(0.28) - 0.04, 0.27 * mean, 0.56 * mean, (0.30, 0.30, 0.29, 0.22, 0.22)[ti - 1] * mean, (0.046, 0.057, 0.063, 0.059, 0.059)[ti - 1], 0.9 * ti)
         B.add(V, unit(0.35 * N + 0.65 * unit(unit(V * [1, 0, 1]) + [0, 0.35, 0])), T, np.stack([0.05 + 0.4 * np.clip(al, 0, 1), (0.05 + 0.10 * step(0.40, 1.0, al)) * (1 - 0.35 * ac ** 2)], 1))
 m = 10                                                                # a dark stem around the trunk between the cloaks
 a = np.arange(m) * 2 * np.pi / m
