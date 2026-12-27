@@ -23,7 +23,7 @@ def picture(size=256, iris='2c170d', glow='7d481f', white='fdf3e2', skin=(0.9, 0
     c = mix(c, hexc(iris), step(wide + 0.030, wide - 0.015, r))
     c = mix(c, hexc(glow), step(wide - 0.10, wide - 0.32, r) * step(0.25, -0.60, y))
     c = mix(c, hexc('0f0705'), step(pupil, pupil - 0.05, r))
-    c = mix(c, hexc('ffffff'), step(0.215, 0.175, np.hypot((X + 0.27) * 1.0, (y - 0.33) * 0.95)))
+    c = mix(c, hexc('ffffff'), step(0.258, 0.214, np.hypot(X + 0.28, (y - 0.33) * 0.92)))
     c = mix(c, hexc('f3cfa2'), 0.85 * step(0.115, 0.075, np.hypot(X - 0.26, y + 0.33)))
     im[:, :size] = c
     im[:size // 2, size:] = skin

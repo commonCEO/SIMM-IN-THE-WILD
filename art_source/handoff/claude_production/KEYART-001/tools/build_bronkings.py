@@ -425,8 +425,9 @@ def lace_lines():
             out_.append(([on(x, y + 0.004 * np.cos(x / w * 1.5), 0.0030) for x in np.linspace(-w, w, 7)], 0.0058))
         k = on(0.004, 0.1900, 0.0060)
         for e in (-1, 1):
-            out_.append(([k, on(0.004 + e * 0.0190, 0.2030, 0.0100), on(0.004 + e * 0.0330, 0.1960, 0.0085), on(0.004 + e * 0.0220, 0.1850, 0.0060), k], 0.0050))      # the loops of the bow
-            out_.append(([k, on(0.004 + e * 0.0110, 0.1780, 0.0055), on(0.004 + e * 0.0160, 0.1670, 0.0050)], 0.0044))
+            out_.append(([k, on(0.004 + e * 0.0160, 0.1965, 0.0085), on(0.004 + e * 0.0300, 0.1990, 0.0085)], [0.0040, 0.0088, 0.0076]))      # the loops of the bow, closed drops
+            out_.append(([k, on(0.004 + e * 0.0120, 0.1800, 0.0055), on(0.004 + e * 0.0190, 0.1690, 0.0050)], 0.0044))
+        out_.append(([k, k], 0.0072))                                                                 # the knot
     return out_
 
 
@@ -439,7 +440,7 @@ def laces_f(P):
         LACES = lace_lines()
     d = None
     for pts, r in LACES:
-        e = tube(P, pts, [r] * len(pts), 0.002)
+        e = tube(P, pts, r if isinstance(r, list) else [r] * len(pts), 0.002) if len(pts) > 2 else np.linalg.norm(P - np.asarray(pts[0], F32), axis=1) - r
         d = e if d is None else np.minimum(d, e)
     return d
 
@@ -1033,7 +1034,7 @@ parts = [
     Part('trousers', hips_f, (-0.29, 0.185, -0.22), (0.29, 0.92, 0.22), 0.0070 * Q, 3300, hips_paint, texel=0.85),
     Part('boots', boot_f, (-0.34, 0.00, -0.16), (0.34, 0.30, 0.28), 0.0055 * Q, 3600, boot_paint),
     Part('soles', sole_f, (-0.34, -0.01, -0.18), (0.34, 0.05, 0.30), 0.0045 * Q, 1500, sole_paint, texel=0.8),
-    Part('laces', laces_f, (-0.30, 0.10, 0.00), (0.30, 0.24, 0.26), 0.0026 * Q, 900, flat('6c4520'), texel=0.8),
+    Part('laces', laces_f, (-0.30, 0.10, 0.00), (0.30, 0.24, 0.26), 0.0021 * Q, 2000, flat('6c4520'), texel=0.8),
     Part('apron', leather_f, (-0.38, 0.37, -0.26), (0.38, 1.24, 0.33), 0.0056 * Q, 6900, leather_paint, texel=1.25),
     Part('straps', straps_f, (-0.23, 0.80, -0.27), (0.23, 1.42, 0.27), 0.0052 * Q, 1700, straps_paint),
     Part('buckles', buckles_f, (-0.20, 1.12, 0.10), (0.20, 1.20, 0.28), 0.0028 * Q, 560, buckles_paint, mat='steel'),

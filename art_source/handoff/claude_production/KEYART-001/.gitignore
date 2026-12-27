@@ -8,6 +8,8 @@ __pycache__/
 assets/*_*_*.png
 assets/simm.glb
 assets/leina.glb
+assets/bronkings.glb
+assets/*_key.png
 assets/wildflowers_wf001.glb
 assets/understory_us001.glb
 assets/herbs_hb001.glb

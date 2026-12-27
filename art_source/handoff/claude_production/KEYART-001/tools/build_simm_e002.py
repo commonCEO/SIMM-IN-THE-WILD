@@ -88,7 +88,52 @@ for name, (m, k, r) in TONE.items():
 out += lin * np.maximum(left, 0)[..., None]
 cap = boot * step(0.30, 0.75, M[..., 1]) * step(0.02, 0.10, z) * step(0.045, 0.060, y)               # worn, lighter leather on top of the toes
 out *= 1 + 1.6 * cap[..., None]
-pic = dilate(linear_to_srgb(np.clip(out, 0, 1)).astype(F32), on.copy(), 12)
+pic = linear_to_srgb(np.clip(out, 0, 1)).astype(F32)
+
+
+# The face is cleaned in a picture of it from the front, 0.5 mm a cell: the colour noise of the generator goes, and brows, forehead lock and
+# mouth get clean edges. Only colours change, the shape is that of G002.
+def cells(Q):
+    return np.clip(((1.160 - Q[..., 1]) / 0.0005).astype(int), 0, 599), np.clip(((Q[..., 0] + 0.170) / 0.0005).astype(int), 0, 679)
+
+
+def front(sel, val, s):
+    """The values of the chosen texels, smoothed over s metres in the picture from the front, read back for every texel, and how many there are."""
+    A, r = np.zeros((600, 680, val.shape[-1] + 1)), int(3 * s / 0.0005)
+    np.add.at(A, cells(P[sel]), np.concatenate([val[sel], np.ones((int(sel.sum()), 1), F32)], 1))
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) * 0.0005 / s) ** 2)
+    for ax in (0, 1):
+        A = sum(w * np.roll(A, o, ax) for o, w in zip(range(-r, r + 1), k))
+    return (A[..., :-1] / np.maximum(A[..., -1:], 1e-9))[cells(P)].astype(F32), A[..., -1][cells(P)]
+
+
+ahead = on & (z > 0.10) & (M[..., 2] > 0.05) & (y > 0.885) & (y < 1.145) & (np.abs(x) < 0.160)
+light = pic.max(-1)
+groove = 0.9377 + 8.0 * x * x                                                                        # the deepest line of the mouth; the ridge of the lower lip lies 5.5 mm below
+mouth = ahead & (np.abs(x) < 0.047) & (np.abs(y - groove + 0.002) < 0.0085)
+clean = ahead & (light > 0.66) & (face > 0.9) & ~mouth
+C = np.stack([x ** p * (y - 1.09) ** q for p in range(5) for q in range(5 - p)], -1)                    # the forehead without brows and hair
+k = clean & (y > 1.052) & (z < 0.206)
+for _ in range(4):
+    high = z - C @ np.linalg.lstsq(C[k][::7], z[k][::7], rcond=None)[0]
+    k &= np.abs(high) < 0.0016
+box = on & (z > 0.10) & (M[..., 2] > -0.75) & (y > 1.066) & (y < 1.132) & (np.abs(x) > 0.034) & (np.abs(x) < 0.150)
+brow = box & (light < 0.36) & (high > 0.002) & (high < 0.010)
+even, some = front(clean, pic, 0.0022)
+rim = box & ~brow & (front(brow, pic, 0.0020)[1] > 0.10) & (y < 1.108 + 1.85 * (x + 0.125))              # round the brows, not at the edge of the hair at the temple:
+stands = np.where(some > 0.10, step(0.0002, 0.0016, high), high > 0.0009)[rim][:, None]                # brown where it stands out of the forehead, skin where it does not
+tip = ahead & (high > 0.004) & (y > 1.095) & (x > 0.010) & (x < 0.036) & (light > 0.36)                 # the tip of the lock had the colour of the skin
+calm = 0.75 * step(0.66, 0.74, light) * clean * step(0.10, 0.12, z) * step(0.05, 0.35, M[..., 2]) * step(0.885, 0.90, y) * step(0.160, 0.150, np.abs(x))
+pic = lerp(pic, even, calm[..., None])
+pic[rim] = lerp(even[rim], np.median(pic[brow], axis=0), stands)
+pic[tip] = np.median(pic[ahead & (high > 0.012) & (y > 1.095) & (np.abs(x) < 0.04) & (light < 0.36)], axis=0)
+pic[mouth] = front(clean, pic, 0.0050)[0][mouth]
+thin = 0.45 + 0.55 * np.clip(1 - (x / 0.0385) ** 2, 0, 1) ** 0.6                                        # the smile: the groove and the upper side of the lower lip, round ends
+line = np.hypot(np.maximum(np.abs(x) - 0.0365, 0), y - groove + 0.0021 * thin) - 0.0029 * thin
+ends = np.hypot(np.abs(x) - 0.0372, y - 0.9490) - 0.0021
+pic = lerp(pic, np.asarray(hexc('461608'), F32), (0.92 * ahead * step(0.0011, -0.0009, np.minimum(line, ends)))[..., None])
+print('face cleaned:', *(f'{n} {int(m.sum())}' for n, m in dict(forehead=k, brow=brow, rim=rim, tip=tip).items()), 'texels')
+pic = dilate(pic, on.copy(), 12)
 g.j['images'][tex]['bufferView'], g.j['images'][tex]['mimeType'] = g.view(png_bytes(pic, 94)), 'image/jpeg'
 
 specs = [dict(c=(-0.0785, 1.0415, 0.1712), n=(-0.31, 0.05, 0.95), shift=0.004, a=0.0300, b=0.0385, h=0.0200, sink=0.0125, rest=0.965),
@@ -111,7 +156,7 @@ def around(Q):
 
 
 LID = np.median(pic[on & (face > 0.9) & ring(P, 1.12, 1.45)], axis=0)                               # the lids wear the skin that lies round the eyes
-n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=0.95, pupil=0.58, skin=tuple(LID)), around=around)
+n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=1.04, pupil=0.58, skin=tuple(LID)), around=around)
 print('lids', np.round(LID, 3).tolist())
 repack(g)                                                                                             # leaves out the old colour picture
 g.save(sys.argv[2])

@@ -1,0 +1,265 @@
+{
+ "id": "NPC-001 Leina L004",
+ "file": "leina_l004_game.glb",
+ "bytes": 5266580,
+ "sha256": "373c70d9a12cda2cf3b3c9f682ba20ab59b1b87485c02183b56bfd74e949c06d",
+ "triangles": 66496,
+ "parts": {
+  "leina_skinned_character": {
+   "triangles": 64520,
+   "vertices": 51095,
+   "low": [
+    -0.2606,
+    0.0,
+    -0.4621
+   ],
+   "high": [
+    0.2727,
+    1.5199,
+    0.1827
+   ],
+   "materials": [
+    "Leina_painted",
+    "Leina_metal"
+   ],
+   "blend_shapes": []
+  },
+  "leina_eyes": {
+   "triangles": 1496,
+   "vertices": 794,
+   "low": [
+    -0.0805,
+    1.2105,
+    0.1163
+   ],
+   "high": [
+    0.0805,
+    1.2848,
+    0.1403
+   ],
+   "materials": [
+    "leina_eyes"
+   ],
+   "blend_shapes": []
+  },
+  "leina_lids": {
+   "triangles": 480,
+   "vertices": 576,
+   "low": [
+    -0.0786,
+    1.2564,
+    0.117
+   ],
+   "high": [
+    0.0786,
+    1.2835,
+    0.1303
+   ],
+   "materials": [
+    "Leina_lids"
+   ],
+   "blend_shapes": [
+    "blink"
+   ]
+  }
+ },
+ "other_nodes": [
+  "jaw",
+  "pony_tip",
+  "pony_base",
+  "head",
+  "hand_l_socket",
+  "hand_l",
+  "forearm_l",
+  "upper_arm_l",
+  "hand_r_socket",
+  "hand_r",
+  "forearm_r",
+  "upper_arm_r",
+  "chest",
+  "spine",
+  "foot_l",
+  "shin_l",
+  "thigh_l",
+  "foot_r",
+  "shin_r",
+  "thigh_r",
+  "hips",
+  "root",
+  "leina_rig",
+  "leina"
+ ],
+ "joints": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "head",
+  "jaw",
+  "pony_base",
+  "pony_tip",
+  "upper_arm_l",
+  "forearm_l",
+  "hand_l",
+  "upper_arm_r",
+  "forearm_r",
+  "hand_r",
+  "thigh_l",
+  "shin_l",
+  "foot_l",
+  "thigh_r",
+  "shin_r",
+  "foot_r"
+ ],
+ "actions": {
+  "idle": {
+   "channels": 60,
+   "seconds": 3.0
+  },
+  "talk": {
+   "channels": 60,
+   "seconds": 2.0
+  }
+ },
+ "pictures": [
+  {
+   "name": "leina_basecolor",
+   "type": "image/png",
+   "size": [
+    2048,
+    2048
+   ],
+   "bytes": 1940525,
+   "sha256": "82d6e10871a411d4ca84f48727fd56b481ef4bc00b2e9e39d5f24665f7ced542"
+  },
+  {
+   "name": "leina_eyes",
+   "type": "image/png",
+   "size": [
+    512,
+    256
+   ],
+   "bytes": 24308,
+   "sha256": "73e7084eea147f16a3b2ff5da11c10a48ec71ce9efbb0947d2892a3f5c57f165"
+  }
+ ],
+ "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
+ "modelled_parts": {
+  "head": 8793,
+  "brows": 892,
+  "hair": 4816,
+  "front_hair": 7168,
+  "fringe": 700,
+  "ponytail": 9058,
+  "shirt": 4135,
+  "sleeves": 1482,
+  "gloves": 5776,
+  "dungarees": 6374,
+  "straps": 1198,
+  "buckles": 898,
+  "belt": 882,
+  "pouches": 2655,
+  "pouch_studs": 420,
+  "bag": 1488,
+  "roll": 418,
+  "bag_things": 1487,
+  "pocket": 731,
+  "herbs": 1605,
+  "boots": 2682,
+  "soles": 862,
+  "eyes": 1496,
+  "lids": 480
+ },
+ "rig_against_original": {
+  "original": "leina_original_rig.glb",
+  "original_sha256": "32fe4f8ed7944d603cc0b550d7339fe5802409305a46ccd5e983b7e81a189011",
+  "joint_names_and_order": true,
+  "nodes_kept": true,
+  "parents": true,
+  "rest_transforms_same_numbers": true,
+  "rest_transforms_largest_difference": 0.0,
+  "inverse_bind_matrices_same_bytes": true,
+  "inverse_bind_matrices_sha256": "aea8bf68860f9c07cb07c04bcd1ceb64744a5e3460f57033d5367dfe7a61aa2f",
+  "actions": {
+   "idle": {
+    "channels": 60,
+    "same_channels": true,
+    "same_bytes": true
+   },
+   "talk": {
+    "channels": 60,
+    "same_channels": true,
+    "same_bytes": true
+   }
+  },
+  "extra_actions": [],
+  "sockets": {
+   "hand_l_socket": {
+    "parent": "hand_l",
+    "same": true
+   },
+   "hand_r_socket": {
+    "parent": "hand_r",
+    "same": true
+   }
+  },
+  "everything_the_same": true
+ },
+ "imported_again": {
+  "program": "3.6.23",
+  "bones": 20,
+  "actions": [
+   "idle_leina_rig",
+   "talk_leina_rig"
+  ],
+  "parts": {
+   "leina_skinned_character": {
+    "triangles": 64520,
+    "vertices": 51095,
+    "low": [
+     -0.2606,
+     -0.0,
+     -0.4621
+    ],
+    "high": [
+     0.2727,
+     1.5199,
+     0.1827
+    ],
+    "blend_shapes": []
+   },
+   "leina_eyes": {
+    "triangles": 1496,
+    "vertices": 794,
+    "low": [
+     -0.0805,
+     1.2105,
+     0.1163
+    ],
+    "high": [
+     0.0805,
+     1.2848,
+     0.1403
+    ],
+    "blend_shapes": []
+   },
+   "leina_lids": {
+    "triangles": 480,
+    "vertices": 576,
+    "low": [
+     -0.0786,
+     1.2564,
+     0.117
+    ],
+    "high": [
+     0.0786,
+     1.2835,
+     0.1303
+    ],
+    "blend_shapes": [
+     "blink"
+    ]
+   }
+  }
+ }
+}

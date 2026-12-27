@@ -161,15 +161,16 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 func _blot(n: Node3D, it: Dictionary) -> void:
 	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
 	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
-	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]))
+	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]), b[6] if b.size() > 6 else [])
 
-func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3) -> void:
+func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := []) -> void:
 	var m := MeshInstance3D.new()
 	var q := PlaneMesh.new()
 	q.size = Vector2(w, d) * 2.0
 	m.mesh = q
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://blot.gdshader")
+	if tint.size() == 3: mat.set_shader_parameter("tint", Vector3(tint[0], tint[1], tint[2]))
 	mat.set_shader_parameter("dark", dark)
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

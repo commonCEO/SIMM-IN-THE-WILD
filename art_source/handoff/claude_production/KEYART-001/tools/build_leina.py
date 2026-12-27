@@ -1055,7 +1055,7 @@ def buckles_f(P):
 
 def brass_paint(P, N):
     c = col(P, hexc('b98a58')) * (1 + 0.06 * fbm(P, 50, 2, 71)[:, None])
-    return c
+    return mix(c, hexc('8f6433'), step(0.036, 0.030, np.abs(local(P, *BUCK)[:, :2]).max(1)))                 # the buckle of the belt is darker brass
 
 
 BY = 0.7470
@@ -1141,8 +1141,8 @@ BUCK = stand(2, BY, 0.0135)
 def belt_buckle_f(P):
     """A square frame with a pin."""
     q = local(P, *BUCK)
-    d = smax(box(q, (0, 0, 0), (0.0245, 0.0235, 0.0046), 0.0040), -box(q, (0, 0, 0), (0.0150, 0.0140, 0.0200), 0.0035), 0.0020)
-    return np.minimum(d, box(q, (0.0050, 0, 0.0030), (0.0170, 0.0030, 0.0026), 0.0024))
+    d = smax(box(q, (0, 0, 0), (0.0215, 0.0208, 0.0046), 0.0040), -box(q, (0, 0, 0), (0.0128, 0.0120, 0.0200), 0.0035), 0.0020)
+    return np.minimum(d, box(q, (0.0045, 0, 0.0030), (0.0150, 0.0030, 0.0026), 0.0024))
 
 
 # ---- olive bag at the hip

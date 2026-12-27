@@ -39,12 +39,12 @@ def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw
 
 
 def soles(*patches):
-    """Dark patches under the feet, given on the painting: middle, half width, half height in its pixels, turn in degrees, strength."""
+    """Dark patches under the feet, given on the painting: middle, half width, half height in its pixels, turn in degrees, strength, colour of the full shade."""
     out = []
-    for px, py, w, h, turn, dark in patches:
+    for px, py, w, h, turn, dark, *tint in patches:
         g = cam.ground(px, py)
         m = float(np.linalg.norm(cam.ground(px + 1, py) - g))
-        out.append([round(float(v), 4) for v in (g[0], g[2], w * m, h * m / math.sin(math.radians(38)))] + [turn, dark])
+        out.append([round(float(v), 4) for v in (g[0], g[2], w * m, h * m / math.sin(math.radians(38)))] + [turn, dark] + tint)
     return out
 
 
@@ -121,7 +121,7 @@ put('leina', 737, 442.4, top=148, yaw=14, anim='idle', hold=[['hand_l', 'waterin
     + reach('l', (-0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(-0.25, -0.965, -0.02), fore=(-0.42, -0.90, 0.12), held=(0.99, 0, 0.14))
     + reach('r', (0.0428, -0.1797, 0), (0, -0.1307, 0.015), (0, 0, 1), (0, 1, 0), upper=(0.20, -0.98, 0.03), fore=(0.62, 0.22, 0.75), held=(0.05, 0.97, 0.20)))
 HD = unit([0.60, 0.12, -0.80])                 # hammer handle in the hanging right hand, from build_bronkings.py
-put('bronkings', 1424, 681, top=403, yaw=22, anim='idle', soles=soles((1461, 691, 34, 8, -9, 0.80), (1409, 699, 15, 6, 0, 0.75), (1492, 684, 14, 9, -10, 0.45)),
+put('bronkings', 1424, 681, top=403, yaw=22, anim='idle', soles=soles((1461, 691, 34, 8, -9, 0.80, [0.13, 0.17, 0.22]), (1409, 699, 15, 6, 0, 0.75, [0.13, 0.17, 0.22]), (1484, 690, 112, 21, 3, 0.85, [0.13, 0.17, 0.22])),
     turn=[['head', -2, -3, 3], ['upper_arm_l', -8, 0, -9], ['forearm_l', -4, 0, 2], ['thigh_r', 0, 0, 8], ['foot_r', 0, 16, -8]]
     + reach('r', (0.047, -0.215, 0), (0, -0.228, 0.027), HD, unit([0, 1, 0] - HD * HD[1]), upper=(0.10, -0.985, 0.14), fore=(0.530, -0.790, 0.310), held=(0.802, 0.326, -0.500), palm=(-0.436, 0.877, 0.189)))
 # where posefit.py has fitted a person to places measured in the painting, that pose and that place on the ground hold
