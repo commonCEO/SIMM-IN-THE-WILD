@@ -53,11 +53,14 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 
    | Character | File under `art_source/handoff/claude_production/` | sha256 | Bones | Actions | Takes the place of |
    |---|---|---|---|---|---|
-   | Leina L004 | `NPC-001/leina_l004/packet/leina_l004_game.glb` | `cbd08ef518dd5861` | 20 | idle, talk | L003 |
-   | Bronkings B003 | `NPC-001/bronkings_b003/packet/bronkings_b003_game.glb` | `fc2d3b1222512092` | 18 | idle, talk | B002 |
+   | Leina L005 | `NPC-001/leina_l005/packet/leina_l005_game.glb` | `13ab40cd5f440b17` | 20 | idle, talk | L004, L003 |
+   | Bronkings B004 | `NPC-001/bronkings_b004/packet/bronkings_b004_game.glb` | `f01f381a6872832e` | 18 | idle, talk | B003, B002 |
    | Simm E002 | `ART-005/simm_colours_e002/packet/simm_e002_game.glb` | `295b7860d720a8c7` | 17 | gather, idle, walk | E001, only if the user wants the new colours |
    | Nups N001 | `NPC-001/nups_n001/packet/nups_n001_game.glb` | `79770def36d22915` | none | none | nothing, 8 rigid parts |
 
+   L005 and B004 are of 27 Dec, about 19:30 UTC. Only the faces changed: thicker and flatter brows, a wider smile with soft rosy
+   lips, smaller lights in the eyes, and for Bronkings redder inner ears and eyes 7.5 mm higher. Rig, actions, bodies and
+   clothes are as in L004 and B003. The copies in `gameplay/GAME-008/assets/` are still L004 and B003 until its next update.
 4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
    adds bone turns at run time. The turns are data: `turn` in `KEYART-001/layout.json`, fitted by `tools/posefit.py` and
    stored in `tools/poses.json`. Rest pose, actions and sockets in the files stay the original ones. Leina's watering can
@@ -68,15 +71,15 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
    does not use. The near eye of Bronkings showed white and looked past the player. It now looks straight ahead.
 6. **Faces, compared with Simm in numbers** (viewer of KEYART-001, from the front and from 39.8 degrees above):
 
-   | | Simm E002 | Leina L004 | Bronkings B003 |
+   | | Simm E002 | Leina L005 | Bronkings B004 |
    |---|---|---|---|
    | Eye white in the visible eye, from the front | none | none | none |
    | Eye white, the most in four views from the front to 39.8 degrees above | none | none | none |
-   | Pupil as a share of the visible eye, from the front | 42 percent | 50 percent | 49 percent |
+   | Pupil as a share of the visible eye, from the front | 42 percent | 50 percent | 51 percent |
    | Width of one eye against the width of the face at eye height, read off the picture | 17 percent | 17 percent | 19 percent |
-   | Middle of the pupil away from the middle of the eye, from the front (0 looks straight ahead) | 7 percent of the eye | 5 percent of the eye | 8 percent of the eye |
-   | Outer end of a brow against its inner end, from the front, in percent of its width | between 2 percent lower and 7 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
-   | The same from 39.8 degrees above | 13 to 19 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
+   | Middle of the pupil away from the middle of the eye, from the front (0 looks straight ahead) | 7 percent of the eye | 5 percent of the eye | 3 percent of the eye |
+   | Outer end of a brow against its inner end, from the front, in percent of its width | between 1 percent lower and 4 percent higher | 29 to 31 percent lower | 18 to 20 percent lower |
+   | The same from 39.8 degrees above | 12 to 22 percent higher | 3 to 5 percent lower | 3 to 8 percent higher |
    | Smile at rest | closed, corners up | closed, corners up | closed, corners up |
 
    Eyes, lids, smile and the way the hair is built follow Simm. Head shape, age, brows, freckles and hair colour follow
@@ -115,7 +118,7 @@ GAME-008. It was waiting for these characters and has them now.
 
 **Work for the requests of 25 and 26 Dec, state on 27 Dec at about 16:35 UTC**
 
-- **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
+- **The people.** REVIEW. Leina L005, Bronkings B004 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
   this round), Bronkings 10.0 (19.6), Simm 11.9 (22.7, with the painting bent over the wider figure). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
@@ -157,7 +160,12 @@ GAME-008. It was waiting for these characters and has them now.
   of `tools/rank.py` is 1089, before 1164. In the 28 boxes the brightness is off by 2.8 of 255 on average, before 2.6, because the
   shoulder of the front oak is darker than before. The largest oak now has 94,992 triangles. Seven checkers who had not worked on
   the scene compared version 12 with the painting: light, colour and places are near, the shapes of oak leaves, pine boughs, forest
-  edge, workbench and meadow flowers are not. These are in work.
+  edge, workbench and meadow flowers are not. Since about 19:30 UTC these are modelled again: the clumps of the other oaks hang as
+  painted, every pine has a model of its own, eight new models stand at the forest edge, and birch, workbench, tent, boulder and
+  281 blossoms follow measured places. Leina, Bronkings, workbench, tent and one stone have the painted shade on the ground. Simm
+  shows the far shoulder and the bulge of the backpack by bone turns, a shift of both arms and one extra piece in this scene
+  only; Simm's file is unchanged. The picture is `review/clearing_v14.png`. The number of `tools/rank.py` is 838, before 1089. In
+  the 28 boxes the brightness is off by 2.4 of 255 on average, before 2.8. The largest difference left are the boughs of the pines.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -177,7 +185,7 @@ GAME-008. It was waiting for these characters and has them now.
    ivy on the tent have light from the upper left in their colours, so they fit a sun from there. The upper branches of the
    birch are darker, as in the shade of the crown. The others have only soft shade between their parts.
 2. The order for the PC version in the UX review.
-3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec. The packet of B003 is complete.
+3. Bronkings B004 beside Codex's own reversible Bronkings of 18 Dec. The packet of B004 is complete.
 4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.
 
 **Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**

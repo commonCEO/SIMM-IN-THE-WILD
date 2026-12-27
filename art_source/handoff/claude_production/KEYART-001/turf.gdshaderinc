@@ -6,6 +6,7 @@ uniform vec3 turf_tint = vec3(1.0);
 uniform float blotch = 1.0;
 uniform vec3 turf_mean = vec3(0.1950, 0.2386, 0.0528);      // average of the turf picture
 uniform sampler2D turf_hue : filter_linear, repeat_disable;      // red, blue: hue of the turf at this place against green, 0.5 = as in the turf picture. Green: how calm it is, 0 = every blade shows, 1 = smooth
+uniform sampler2D ground_shade : filter_linear, repeat_disable, hint_default_transparent;      // shade as painted: how much is left of red, green and blue (logarithm). Alpha 1: it holds here and the sun of the scene throws none
 float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
@@ -14,6 +15,8 @@ float vn(vec2 p) {
 }
 vec4 mask_at(vec2 p) { return texture(mask, (p - mask_center) / mask_span + 0.5); }      // earth, soft earth, how light the turf is, contact shade
 vec3 hue_at(vec2 p) { return textureLod(turf_hue, (p - mask_center) / mask_span + 0.5, 0.0).rgb; }
+vec4 shade_at(vec2 p) { return textureLod(ground_shade, (p - mask_center) / mask_span + 0.5, 0.0); }
+vec3 shade_dye(vec4 h) { return exp(h.a * (h.rgb * 3.6 - 3.2)); }
 vec3 turf_tone(vec2 p, vec4 mk) {
 	float k = mix(0.06, 1.46, mk.b);
 	vec3 t = turf_tint * k * mix(vec3(0.63, 1.07, 1.48), vec3(1.0), smoothstep(0.02, 0.42, mk.b));      // grass in the shade is cooler

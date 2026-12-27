@@ -14,7 +14,7 @@ var heads := []                    # the skeletons with a head, see _faces()
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
-const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "pine_tall", "pine_front", "pine_right", "birch"]
+const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "pine_tall", "pine_front", "pine_right", "pine_leina", "pine_back", "pine_left", "birch"]
 var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
 var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 
@@ -89,6 +89,7 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask", load(way % "assets/ground_mask.png"))
 	mat.set_shader_parameter("sand", load(way % "assets/sand_tone.png"))
 	mat.set_shader_parameter("turf_hue", load(way % "assets/turf_hue.png"))
+	if P.get("own_shade", 1.0) > 0.0 and ResourceLoader.exists(way % "assets/ground_shade.png"): mat.set_shader_parameter("ground_shade", load(way % "assets/ground_shade.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.945), P.get("sg", 0.685), P.get("sb", 0.68)))
@@ -210,12 +211,24 @@ func _pose(sk: Skeleton3D, it: Dictionary) -> void:
 		var p := sk.get_bone_parent(i)
 		var lp := (sk.get_bone_global_pose(p).affine_inverse() if p >= 0 else Transform3D()) * Transform3D(r * g.basis, g.origin)
 		sk.set_bone_pose_rotation(i, lp.basis.get_rotation_quaternion())
-	# Things in the hands hang straight: [bone, asset, offset in the rest pose that the bone carries along, turn, scale]
+	# A joint moved a little, in the character's own space: [bone, x, y, z] in metres
+	for t in it.get("shift", []):
+		var i := sk.find_bone(t[0])
+		if i < 0: continue
+		var p := sk.get_bone_parent(i)
+		var b := sk.get_bone_global_pose(p).basis if p >= 0 else Basis()
+		sk.set_bone_pose_position(i, sk.get_bone_pose_position(i) + b.inverse() * Vector3(t[1], t[2], t[3]))
+	# Things in the hands hang straight: [bone, asset, offset in the rest pose that the bone carries along, turn, scale]. "with" in place of the turn: a thing built in the rest pose
 	for h in it.get("hold", []):
 		var i := sk.find_bone(h[0])
 		var rest := sk.get_bone_global_rest(i)
 		var pos := sk.get_bone_global_pose(i) * (rest.affine_inverse() * (rest.origin + Vector3(h[2][0], h[2][1], h[2][2])))
 		var o: Node3D = (load("res://assets/%s.glb" % h[1]) as PackedScene).instantiate()
+		if h[3] is String:                       # "with": built in the rest pose of the rig, it turns with the bone
+			o.transform = sk.get_bone_global_pose(i) * rest.affine_inverse()
+			Look.people(o, P)
+			sk.add_child(o)
+			continue
 		o.position = pos
 		o.rotation_degrees = Vector3(h[3][0], h[3][1], h[3][2])
 		o.scale = Vector3.ONE * h[4]
@@ -303,7 +316,7 @@ func _grass() -> void:
 		mi.multimesh = mm
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://grass.gdshader")
-		for k in ["mask", "mask_center", "mask_span", "turf_tint", "turf_hue"]:
+		for k in ["mask", "mask_center", "mask_span", "turf_tint", "turf_hue", "ground_shade"]:
 			mat.set_shader_parameter(k, turf_mat.get_shader_parameter(k))
 		mi.material_override = mat
 		grass_mats.append(mat)
@@ -319,6 +332,7 @@ func _overlay() -> void:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://overlay.gdshader")
 	m.set_shader_parameter("soft", float(P.get("soft", 1.25)))
+	m.set_shader_parameter("face_soft", float(P.get("face_soft", 0.65)))
 	r.material = m
 	finish = m
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE

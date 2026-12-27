@@ -16,6 +16,7 @@ uniform float relief = 1.0;
 uniform float turf_size = 0.56;       // repeats per metre
 uniform float turf_relief = 0.24;     // how much the dabs of the turf picture bend the normal
 varying vec3 wp;
+varying float own;                     // 1 = the painted shade holds here
 float bumps(vec2 p) { return 0.55 * vn(p * 11.0) + 0.30 * vn(p * 23.0 + 7.0) + 0.15 * vn(p * 47.0 + 3.0); }
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
@@ -49,7 +50,9 @@ void fragment() {
 	s *= exp(-2.5 * tile_line * vec3(0.80, 0.56, 0.47) * max(line.x, line.y) * inside);      // the film curve weakens red most, so a grey seam needs a red-poor dye
 	s *= 1.0 + tile_tone * (h2(id + 3.0) - 0.5) * 2.0 * inside + 0.10 * (vn(wp.xz * 1.7 + 5.0) - 0.5);
 	s = mix(s * vec3(0.83, 0.85, 0.71), s, smoothstep(0.35, 0.95, mk.g));                 // damp and dark towards the grass
-	ALBEDO = mix(t, s, m) * mix(vec3(0.30, 0.27, 0.24), vec3(1.0), mk.a);
+	vec4 sh = shade_at(wp.xz);
+	own = sh.a;
+	ALBEDO = mix(t, s, m) * mix(vec3(0.30, 0.27, 0.24), vec3(1.0), mk.a) * shade_dye(sh);
 	float d = max(0.006, max(px.x, px.y));
 	vec2 slope = vec2(bumps(wp.xz + vec2(d, 0.0)) - bumps(wp.xz - vec2(d, 0.0)), bumps(wp.xz + vec2(0.0, d)) - bumps(wp.xz - vec2(0.0, d))) / (2.0 * d) * 0.010 * relief;
 	slope += sign(sd) * (1.0 - smoothstep(vec2(0.0), vec2(0.024), e)) * 0.12 * deep * inside * relief;      // the edges of the slabs are rounded off
@@ -58,4 +61,10 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(-slope.x, 1.0, -slope.y, 0.0)).xyz);
 	ROUGHNESS = 0.97;
 	SPECULAR = 0.15;
+}
+void light() {                         // the usual light of a rough surface (Burley), only that a shadow does not count where the painted shade holds
+	float nl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0), nv = clamp(dot(NORMAL, VIEW), 0.0, 1.0), lh = clamp(dot(LIGHT, normalize(VIEW + LIGHT)), 0.0, 1.0);
+	float f = 2.0 * lh * lh * ROUGHNESS - 0.5;
+	float a = LIGHT_IS_DIRECTIONAL ? mix(ATTENUATION, 1.0, own) : ATTENUATION;
+	DIFFUSE_LIGHT += LIGHT_COLOR / PI * nl * (1.0 + f * pow(1.0 - nv, 5.0)) * (1.0 + f * pow(1.0 - nl, 5.0)) * a;
 }

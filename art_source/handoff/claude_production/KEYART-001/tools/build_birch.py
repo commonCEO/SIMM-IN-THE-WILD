@@ -15,6 +15,10 @@ t0 = time.time()
 rng = np.random.default_rng(seed)
 
 
+def unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+
+
 # wood
 # the painting as the scene shows it: camera, place, size and lean of the tree, in the numbers of layout.json
 EYE, FOOT, SIZE, LEAN, DOWN, FAR = np.array([0.68229, 11.11135, 12.91062]), np.array([3.3732, 0.0, 3.0304]), 0.8548, np.radians(19.0), np.radians(38.0), 635.0 / np.tan(np.radians(11.0))
@@ -40,39 +44,38 @@ def pic(X, Y, z=0.0):
 
 
 # (points, radii), first the two trunks
-A = [pic(660, 1710, 0.03), pic(667, 1560, 0.04), pic(658, 1440, 0.04), pic(624, 1270, 0.03), pic(608, 1150, 0.03), pic(594, 900, 0.02), pic(607, 760, 0.01), pic(618, 675, 0.0), pic(599, 570, 0.0), pic(566, 480, 0.0), pic(548, 410, 0.0)]
+A = [pic(660, 1710, 0.03), pic(667, 1560, 0.04), pic(658, 1440, 0.04), pic(624, 1270, 0.03), pic(608, 1150, 0.03), pic(594, 900, 0.02), pic(607, 760, 0.01), pic(612, 717, 0.0)]
 C = [pic(818, 1710, 0.00), pic(823, 1570, 0.00), pic(828, 1470, 0.00), pic(849, 1310, -0.01), pic(886, 1150, -0.02), pic(908, 940, 0.0), pic(914, 760, 0.0), pic(905, 680, 0.0)]
-left = [(A, [0.100, 0.100, 0.102, 0.094, 0.086, 0.059, 0.042, 0.027, 0.022, 0.019, 0.013])]
-right = [(C, [0.112, 0.126, 0.152, 0.127, 0.118, 0.094, 0.073, 0.056])]
-
-
-def limb(tree, *pts, r=0.045, end=0.40):
-    n = len(pts) - 1
-    tree.append(([np.asarray(p, float) for p in pts], [0.66 * r * (1 - (1 - end) * i / n) for i in range(n + 1)]))    # 0.66: measured again in the sharp picture
-
-
-limb(left, pic(570, 1060, 0.03), pic(500, 955, 0.10), pic(400, 880, 0.16), pic(306, 806, 0.20), pic(262, 768, 0.20), r=0.043, end=0.26)                 # left trunk, low left with a fork
-limb(left, pic(425, 900, 0.15), pic(368, 895, 0.18), pic(312, 884, 0.20), pic(262, 868, 0.20), r=0.021)
-limb(left, pic(500, 955, 0.10), pic(488, 905, 0.12), pic(484, 865, 0.12), r=0.022)
-limb(left, pic(585, 830, 0.02), pic(540, 745, 0.08), pic(470, 695, 0.14), pic(420, 640, 0.16), r=0.040)
-limb(left, pic(625, 1040, 0.03), pic(668, 960, 0.08), pic(716, 872, 0.12), r=0.036)
-limb(left, pic(620, 690, 0.01), pic(652, 645, 0.05), pic(654, 595, 0.06), pic(660, 535, 0.05), r=0.021, end=0.6)
-limb(left, pic(585, 560, 0.0), pic(515, 470, 0.04), pic(420, 400, 0.08), r=0.026)
-limb(left, pic(613, 735, -0.01), pic(612, 640, -0.12), pic(580, 540, -0.26), pic(480, 520, -0.36), r=0.028)
-limb(right, pic(870, 1080, 0.02), pic(824, 950, 0.08), pic(782, 872, 0.12), r=0.036)                                        # right trunk
-limb(right, pic(945, 960, 0.02), pic(1020, 860, 0.08), pic(1085, 815, 0.12), pic(1214, 764, 0.18), pic(1268, 742, 0.18), r=0.056, end=0.32)
-limb(right, pic(1060, 832, 0.11), pic(1108, 750, 0.14), pic(1150, 670, 0.16), pic(1172, 622, 0.16), r=0.032)
-limb(right, pic(905, 740, 0.0), pic(862, 620, 0.04), pic(818, 510, 0.06), pic(800, 400, 0.04), r=0.054, end=0.34)
-limb(right, pic(885, 660, 0.02), pic(888, 540, 0.04), pic(888, 360, 0.04), pic(870, 250, 0.03), r=0.042)
-limb(right, pic(890, 500, 0.04), pic(930, 400, 0.06), pic(990, 320, 0.08), r=0.034)
-limb(right, pic(925, 740, 0.0), pic(970, 620, 0.02), pic(1020, 510, 0.04), pic(1070, 400, 0.04), pic(1090, 260, 0.02), r=0.056, end=0.30)
-limb(right, pic(985, 605, 0.03), pic(1050, 580, 0.04), pic(1100, 566, 0.02), pic(1150, 540, -0.05), r=0.028)
-limb(right, pic(925, 740, 0.0), pic(975, 610, -0.16), pic(1040, 500, -0.32), pic(1110, 470, -0.42), r=0.044)
-limb(right, pic(905, 720, 0.0), pic(880, 560, -0.20), pic(900, 380, -0.36), r=0.040)
+left = [(A, [0.100, 0.100, 0.102, 0.094, 0.086, 0.059, 0.042, 0.030], 0.02)]
+right = [(C, [0.112, 0.126, 0.152, 0.127, 0.118, 0.094, 0.073, 0.056], 0.02)]
+# all branches and the bark, measured in the painting: birch_wood.json. A branch is thick at its root and runs out into a fine tip inside the leaves
+WOOD = json.loads((Path(__file__).resolve().parent / 'birch_wood.json').read_text())
+PX, twigs, LINES = 1 / 198.0, [], []                                                          # metres on the tree for a pixel of the painting
+for tree, z, rows in WOOD['limbs']:
+    q = np.array(rows, float)
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))])
+    pts, rad = [spot(x, y, np.interp(t / s[-1], [0, 0.5, 1], z)) for (x, y), t in zip(q[:, :2], s)], q[:, 2] * PX
+    n = int((q[:, 2] >= 3.4).sum())                                                           # so many points are thick enough for the coarse grid of the trunks
+    if n > 1:
+        end = min(n, len(q) - 1)
+        (left, right)[tree].append((pts[:end + 1], [*rad[:end], 0.6 * rad[end]], 0.006))
+    k = max(n - 2, 0)                                                                         # the fine rest begins inside the thick part
+    twigs.append((pts[k:], [*(rad[k:n] * np.linspace(0.70, 1.0, max(n - k, 1))[:n - k]), *rad[max(n, k):]], 0.003))
+    LINES.append((np.array(pts), rad, q[:, 3:]))
 
 
 # small roots: the foot of the trunk, its radius and the directions of the roots (90 is to the front, none into the gap between the trunks)
 ROOTS = [(A[0], 0.096, (66, 134, 190, 250)), (C[0], 0.110, (-70, -10, 42, 116))]
+
+
+def near_tube(P, pts, rad, k, reach=0.14):
+    """A branch, measured only where it is close: far away the answer is just far."""
+    lo, hi = np.min(pts, 0) - reach, np.max(pts, 0) + reach
+    m = np.flatnonzero(((P > lo) & (P < hi)).all(1))
+    d = np.full(len(P), 1.0, F32)
+    if len(m):
+        d[m] = tube(P[m], pts, rad, k)
+    return d
 
 
 def wood_f(P):
@@ -80,8 +83,8 @@ def wood_f(P):
     d = None
     for tree, (at, rad_, way) in zip((left, right), ROOTS):
         e = np.full(len(P), 9.0, F32)
-        for pts, rad in tree:
-            e = smin(e, tube(P, pts, rad, 0.02), 0.026)
+        for pts, rad, k in tree:
+            e = smin(e, tube(P, pts, rad, k) if k > 0.01 else near_tube(P, pts, rad, k), 0.026 if k > 0.01 else 0.018)
         for w in np.radians(way):
             o = np.array([np.cos(w), 0, np.sin(w)])
             f = np.array([at[0], 0, at[2]])
@@ -91,44 +94,74 @@ def wood_f(P):
     return d + 0.003 * noise(P * np.array([10, 4, 10], F32), 1.0, 3)
 
 
-# bark marks of the front: place in the picture, half width, half height, strength if not full; the back gets its own from noise
-MARKS = [(652, 1196, 26, 11), (586, 1270, 20, 10), (612, 1342, 28, 13), (690, 1400, 18, 6, 0.5), (645, 1508, 26, 7, 0.6), (566, 1146, 14, 8), (612, 1010, 16, 5), (590, 930, 12, 5),
-         (905, 1250, 40, 16), (850, 1406, 26, 11), (880, 1482, 24, 13), (800, 1530, 20, 10, 0.75), (965, 1002, 22, 12), (936, 1106, 18, 10), (926, 838, 20, 10), (872, 1056, 16, 7), (850, 1100, 12, 9), (790, 1320, 14, 9, 0.75), (748, 1480, 10, 14, 0.7), (847, 1278, 12, 10, 0.35), (900, 1340, 14, 5), (870, 900, 14, 5), (905, 720, 15, 5)]
+def twig_f(P):
+    """The fine ends of the branches."""
+    d = np.full(len(P), 1.0, F32)
+    for pts, rad, k in twigs:
+        d = smin(d, near_tube(P, pts, rad, k), 0.004)
+    return d
+
+
+def bark(P, X, Y):
+    """The bark of the trunk a point belongs to, as painted, and how surely the point belongs to a trunk and not to a branch."""
+    side = []
+    for a in WOOD['axis']:
+        a = np.array(a)[::-1]
+        side.append(np.abs(X - np.interp(Y, a[:, 1], a[:, 0])) / np.interp(Y, a[:, 1], a[:, 2]))
+    t = (side[1] < side[0]).astype(int)
+    G = np.array([[[int(r[i:i + 2], 16) for i in range(0, len(r), 2)] for r in b] for b in WOOD['bark']], float).reshape(2, len(WOOD['bark'][0]), -1, 3) / 255
+    x, y = np.clip((X - WOOD['x']) / WOOD['cell'] - 0.5, 0, G.shape[2] - 1.001), np.clip((Y - WOOD['y']) / WOOD['cell'] - 0.5, 0, G.shape[1] - 1.001)
+    i, j = x.astype(int), y.astype(int)
+    x, y = (x - i)[:, None], (y - j)[:, None]
+    return (G[t, j, i] * (1 - x) + G[t, j, i + 1] * x) * (1 - y) + (G[t, j + 1, i] * (1 - x) + G[t, j + 1, i + 1] * x) * y
+
+
+def branch(P):
+    """The colour of the nearest branch at the nearest place of it, and how far outside of it a point lies."""
+    best, col = np.full(len(P), 9.0), np.zeros((len(P), 3))
+    for pts, rad, c in LINES:
+        for a, b, ra, rb, ca, cb in zip(pts[:-1], pts[1:], rad[:-1], rad[1:], c[:-1], c[1:]):
+            h = np.clip((P - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+            d = np.linalg.norm(P - a - h[:, None] * (b - a), axis=1) - (ra + (rb - ra) * h)
+            m = d < best
+            best[m], col[m] = d[m], (ca + (cb - ca) * h[m, None]) / 255
+    return col, best
+
+
+def on_trunk(P):
+    """How far outside of the two trunks a point lies."""
+    return np.minimum(*[tube(P.astype(F32), pts, rad, 0.02) for pts, rad, _ in (left[0], right[0])])
 
 
 def wood_paint(P, N):
     c = np.repeat(hexc('fad5c3')[None], len(P), 0) * (1 + 0.035 * fbm(P * np.array([6, 9, 6], F32), 2.0, 2, 5)[:, None])
     c = c * (1 - 0.10 * step(0.2, 0.7, fbm(P * np.array([5.0, 20.0, 5.0], F32), 1.0, 2, 8)))[:, None]
-    X, Y = seen(P)
-    X, Y = (X - 1390) * 3 + 5 * noise(P, 20.0, 41), (Y - 680) * 3 + 5 * noise(P, 20.0, 42)
-    k = np.zeros(len(P))
-    for mx, my, hw, hh, *dim in MARKS:
-        k = np.maximum(k, (dim or [1.0])[0] * step(1.0, 0.62, np.abs((X - mx) / (1.4 * hw)) ** 2.0 + np.abs((Y - my) / (1.55 * hh)) ** 1.6))
-    k = k * (N[:, 2] > -0.15) * step(0.034, 0.05, P[:, 1])
+    # the sides and the back, which the painting does not show: marks from noise
     q = P * np.array([8.0, 24.0, 8.0], F32)
-    back = step(0.44, 0.54, noise(q, 1.0, 21)) * step(0.0, 0.10, P[:, 1]) * step(-0.10, -0.35, N[:, 2])
     fine = 0.36 * step(0.42, 0.55, noise(P * np.array([14.0, 46.0, 14.0], F32), 1.0, 33))
-    k = np.maximum(np.maximum(k * 0.92, back * 0.85), fine) * (1 - 0.8 * step(868, 852, seen(P)[1]))      # no marks on the thin branches in the crown
-    k = np.clip(k, 0, 1)[:, None]
+    k = np.maximum(0.90 * step(0.40, 0.50, noise(q, 1.0, 21)) * step(0.0, 0.10, P[:, 1]), fine)[:, None]
     c = c * (1 - k) + hexc('2e1e15') * k
-    X, Y = seen(P)
-    gap = np.abs(X - np.interp(Y, [1150, 1170, 1190, 1210, 1240], [1632, 1634, 1637, 1637, 1636]))
-    half = np.interp(Y, [1140, 1160, 1180, 1220], [4, 7, 11, 16])
-    groove = step(1.0, 0.3, np.abs(X - np.interp(Y, [1205, 1240], [1603, 1607])) / np.interp(Y, [1205, 1235], [2, 6])) + step(1.0, 0.3, np.abs(X - np.interp(Y, [1200, 1230], [1667, 1683])) / np.interp(Y, [1200, 1230], [2, 7]))
     h = P[:, 1] + 0.34 * P[:, 2] + 0.03 * noise(P, 9.0, 2)                                  # height over the ground
-    near = np.maximum(0.85 * step(1.0, 0.3, gap / half), 0.34 * step(3.2, 0.6, gap / half)) * step(1136, 1166, Y)      # contact shade where the trunks stand close together
-    near = np.maximum(near, 0.60 * np.clip(groove, 0, 1) * step(0.28, 0.16, h))[:, None]
-    c = c * (1 - near) + hexc('665b54') * near
     c = c * (1 - 0.24 * step(0.56, 0.32, h))[:, None]
-    foot = 0.86 * step(0.34, 0.10, h)[:, None]                                              # grey at the ground
+    X, Y = seen(P)
+    c = c * np.interp(Y, [930, 970, 1010, 1060], [0.78, 0.82, 0.88, 0.92])[:, None]
+    # the front: the bark of the painting
+    e = unit(EYE_ON_TREE - P)
+    front = (step(-0.05, 0.30, (N * e).sum(1)) * step(1222, 1204, Y))[:, None]
+    c = c * (1 - front) + bark(P, X, Y) * front
+    # the branches
+    col, d = branch(P)
+    t = step(-0.008, 0.010, on_trunk(P) - d)[:, None]
+    c = c * (1 - t) + col * t
+    foot = 0.86 * step(0.30, 0.10, h)[:, None]                                              # grey at the ground
     c = c * (1 - foot) + hexc('5d6070') * foot
-    c = c * np.interp(Y, [800, 850, 870, 930, 970, 1010, 1060, 1120, 1190], [0.74, 0.74, 0.73, 0.78, 0.82, 0.88, 0.92, 0.92, 1.0])[:, None]      # the branches lie in the shade of the crown
-    c = c * (1 - 0.07 * step(1705, 1728, X) * step(1000, 980, Y))[:, None] * (1 + np.array([-0.022, 0.010, -0.010]) * step(1020, 960, Y)[:, None])
-    g = (0.30 * step(0.1, -0.7, N[:, 1]))[:, None]
-    return c * (1 - g) + hexc('b9a78c') * g
+    g = (0.22 * step(0.1, -0.7, N[:, 1]))[:, None]
+    return c * (1 - g) + hexc('b9a78c') * g * c.max(1, keepdims=True)
 
 
-wood = [Part('wood', wood_f, (-0.90, -0.10, -0.62), (1.05, 2.95, 0.50), 0.0125, 5400, wood_paint, keep=lambda V: V[:, 1] > -0.07)]
+EYE_ON_TREE = BACK.T @ (EYE - FOOT) / SIZE
+wood = [Part('wood', wood_f, (-0.90, -0.10, -0.62), (1.05, 2.95, 0.50), 0.0125, 3300, wood_paint, keep=lambda V: V[:, 1] > -0.07),
+        Part('twigs', twig_f, (-0.95, 0.95, -0.55), (1.05, 2.95, 0.40), 0.0045, 2300, wood_paint)]
 
 
 def make_wood():
@@ -136,7 +169,7 @@ def make_wood():
     shade(wood, union(wood), reach=0.20, n=16, steps=4, ground=0.0)
 
 
-cached(section(__file__, '# wood', '# leaves'), wood, make_wood)
+cached(section(__file__, '# wood', '# leaves') + json.dumps(WOOD['limbs']), wood, make_wood)
 
 # leaves
 # the clumps of the painting: top, half width and height of the dome in painted pixels, metres in front of the trunks, lowest end of its strands
@@ -144,6 +177,7 @@ CLUMPS = [
     # right tree, from the top
     (1720, 675, 31, 46, 0.06, 756), (1774, 679, 31, 52, -0.02, 752), (1664, 713, 28, 44, 0.10, 806), (1702, 733, 27, 40, 0.17, 808), (1750, 732, 28, 42, 0.24, 812), (1810, 731, 34, 48, 0.06, 818),
     (1783, 776, 30, 48, -0.10, 872), (1856, 818, 38, 50, 0.00, 902), (1806, 862, 35, 46, 0.18, 980), (1755, 880, 19, 22, 0.19, 925), (1727, 906, 15, 22, 0.15, 962), (1773, 952, 21, 34, 0.12, 1068), (1741, 964, 17, 22, -0.03, 997),
+    (1803, 940, 20, 34, -0.14, 1044),                                                         # the dark strand in the gap at its right
     (1724, 788, 26, 30, -0.30, 838), (1703, 838, 14, 20, -0.32, 876), (1672, 786, 17, 30, -0.15, 834),
     # left tree
     (1545, 723, 27, 42, 0.06, 786), (1582, 716, 37, 54, 0.00, 816), (1602, 768, 34, 44, -0.10, 846), (1496, 776, 37, 50, 0.10, 872), (1537, 776, 21, 38, 0.20, 850), (1559, 783, 17, 30, 0.14, 830), (1588, 803, 29, 34, 0.20, 866),
@@ -157,10 +191,6 @@ UP = np.array([0, 1.0, 0])
 RIGHT, HIGH, EYE_AT = np.array([1.0, 0, 0]), BACK.T @ OVER, BACK.T @ (EYE - FOOT) / SIZE     # the picture and the camera, seen from the tree
 HERE = Path(__file__).resolve().parent
 SEEN = np.array(json.loads((HERE / 'birch_leaves.json').read_text()))                        # the leaves of the painting, one by one (birchfit.py)
-
-
-def unit(v):
-    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 
 
 # the picture as a net of small squares, two to a painted pixel, to know what hides what
@@ -261,7 +291,9 @@ class Clump:
 
 
 FRONT = [Clump(*c) for c in CLUMPS]
-wood_net = cover(wood[0].V, wood[0].T)
+wood_net = None
+for p in wood:
+    wood_net = cover(p.V, p.T, wood_net)
 front_net = np.full(NZ, 99.0)                                                                 # the leaves of the painting
 rng = np.random.default_rng(seed + 50)
 HOME, TONES = [], []
@@ -509,7 +541,7 @@ def groups(Q, own, n, near):
 def hold(near=0.012):
     """No leaf floats. What does not hang together with the wood moves until it touches: leaves of the painting along the line of sight, so the painting stays as it is, the others straight to their neighbour."""
     global front_net
-    trunk = samples(wood[0].V.astype(float), wood[0].T)
+    trunk = np.concatenate([samples(p.V.astype(float), p.T) for p in wood])
     gone, moved, start = np.zeros(len(B.V), bool), 0, np.cumsum([0] + [len(v) for v in B.V])
     for turn in range(6):
         n = len(B.V)
@@ -563,7 +595,7 @@ def hold(near=0.012):
 
 OWN, OPEN = np.array(OWN), 10                                                                  # OPEN: the points round the edge of a leaf
 part = shown(B)
-keep = (OWN == 1) | (part >= np.where(OWN == 0, 0.02, 0.12))
+keep = (OWN == 1) | (part >= np.where(OWN == 0, 0.02, 0.15))
 print(len(part), 'pieces,', (~keep).sum(), 'of them hidden from every side')
 B, OWN = only(B, keep), OWN[keep]
 keep = hold()
@@ -582,12 +614,14 @@ for uv_, own in zip(B.UV, OWN):                                                 
     i += len(uv_)
 # across: olive green to gold, down: from the shade to the light
 pal = palette([(0.0, '121c06', '1a2006', '202106'), (0.25, '36460c', '464e0c', '54500c'), (0.50, '708418', '8c9016', 'a28c12'), (0.72, 'a0ae22', 'c8be22', 'deb81c'), (0.88, 'd6de34', 'f0e238', 'fcd42e'), (1.0, 'f9f688', 'fff484', 'ffe86c')])
-wood[0].N = unit(wood[0].N + 0.45 * UP).astype(F32)                                           # the bark takes some light from the sky, so the trunks are not flat
+for p in wood:
+    p.N = unit(p.N + 0.45 * UP).astype(F32)                                           # the bark takes some light from the sky, so the trunks are not flat
 nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024, apart=True)                    # the scene lights the trunks from the front left
 print(f'{time.time() - t0:5.1f}s', (OWN == 1).sum(), 'painted and', (OWN == 2).sum(), 'other leaves,', (OWN == 0).sum(), 'hearts,', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
 # what the picture shows where, for birchfit.py
 net, ids = np.full(NZ, 99.0), np.full(NZ, -1, np.int16)
-cover(wood[0].V, wood[0].T, net, ids, -2)
+for p in wood:
+    cover(p.V, p.T, net, ids, -2)
 i = j = 0
 for V_, T_, own in zip(B.V, B.T, OWN):
     cover(V_, T_ - i, net, ids, j if own == 1 else -3)

@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 PPM = 192.0
 cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
-LEAN = dict(berry_bush_b=8, berry_small=8, oak=21, oak_smith=21, oak_front=21, oak_low=21, pine=21, pine_tall=21, pine_front=21, pine_right=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, bush_left=6, bush_birch=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
-H0 = dict(berry_bush_b=0.66, berry_small=0.38, oak=3.20, oak_smith=3.20, oak_front=3.20, oak_low=2.75, pine=3.20, pine_tall=3.20, pine_front=3.20, pine_right=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
+LEAN = dict(edge_bush=6, edge_sapling=6, edge_shrub=6, edge_glade=6, edge_rock=0, edge_mound=6, edge_tuft=6, edge_flowers=6, berry_bush_b=8, berry_small=8, oak=21, oak_smith=21, oak_front=21, oak_low=21, pine=21, pine_tall=21, pine_front=21, pine_right=21, pine_leina=21, pine_back=21, pine_left=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, bush_left=6, bush_birch=6, bush_soft=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
+H0 = dict(edge_bush=1.30, edge_sapling=1.75, edge_shrub=0.50, edge_glade=0.66, edge_rock=0.60, edge_mound=0.22, edge_tuft=0.50, edge_flowers=0.25, berry_bush_b=0.66, berry_small=0.38, oak=3.20, oak_smith=3.20, oak_front=3.20, oak_low=2.75, pine=3.20, pine_tall=3.20, pine_front=3.20, pine_right=3.20, pine_leina=3.20, pine_back=3.20, pine_left=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
 items = []
 GAME = '--game' in sys.argv
 OUT = '../game/' if GAME else '../'
@@ -137,12 +137,17 @@ if os.path.exists('poses.json'):
         for it in items:
             if it['asset'] == who:
                 it.update(pos=q['pos'], turn=q['turn'])
+                if 'shift' in q:                # Simm's shoulders as painted, and the backpack as full as painted (build_simm_pack.py): only here, the model stays as it is
+                    it.update(shift=q['shift'], hold=[['spine', 'simm_pack', [0, 0, 0], 'with', 1.0]])
 # Simm's shade as painted: it starts at both boots and runs down to the right. Start values from shadefit.py, then set by hand; the sun throws no shade of this figure here
 if not GAME:
     COOL, NEAR = [0.02, 0.29, 0.6], [0.11, 0.21, 0.36]      # the grade of the picture weakens a shade most in red; right under the soles the shade is warmer
     next(i for i in items if i['asset'] == 'simm').update(dim=False, blot=[0.01, 0.01, 0.0], soles=soles(
         (889, 789, 13, 8, -10, 0.60, NEAR), (904, 784.5, 15, 5, -20, 0.68, NEAR), (929, 791.5, 21, 5, -3, 0.58, NEAR), (957, 789, 23, 9.5, -8, 0.48, COOL),          # right at the soles
         (871.1, 801.6, 26.7, 6, -3, 0.81, NEAR), (898, 794, 29, 12, -4, 0.66, NEAR), (918, 803, 60, 17, -10, 0.58, NEAR), (940, 791, 44, 16, 4, 0.42, NEAR), (962, 802, 82, 30, -22, 0.33, COOL), (1063.9, 820.6, 102.7, 39, -17.7, 0.50, COOL)))
+    for i in items:                            # the shades of Leina and Bronkings are in shade.json
+        if i['asset'] in ('leina', 'bronkings'):
+            i.pop('soles', None), i.pop('blot', None)
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1106.8, 557.7, scale=1.07, yaw=-41.1, squash=[1.0, 1.093, 0.724])    # fitted to the painted corners
@@ -153,13 +158,13 @@ put('oak_smith', 1468, 338, scale=0.8313, yaw=0, bark=[1.25, 1.28, 1.17], tone=[
 put('oak_low', 758, 236, scale=0.78, yaw=0, tone=[0.87, 0.89, 0.79], bark=[0.94, 0.92, 1.09])
 put('oak_front', 120, 1150, scale=0.78, yaw=0, tone=[0.77, 0.84, 0.85], bark=[1.42, 1.29, 1.29])    # this side has the painted outline
 put('oak_low', 432, 174, scale=0.80, yaw=40, tone=[0.53, 0.56, 0.42], bark=[1.55, 1.76, 2.22])
-put('pine', 1766, 590, top=85, yaw=0, tilt=1.9, bark=[1.06, 1.22, 1.10])
-put('pine', 971, 254, scale=0.86, yaw=0, squash=[1.0, 0.93, 1.0], tone=[0.84, 0.94, 0.98], bark=[1.10, 1.27, 1.20])
-put('pine_tall', 1988.3, 847.6, scale=0.916, yaw=70, tone=[1.08, 1.04, 0.98], bark=[0.50, 0.78, 0.88])
-put('pine', 1759.5, 388.5, scale=0.886, yaw=6, tone=[0.48, 0.55, 0.66])
-put('pine', 436, 1420, top=998, yaw=0, tone=[0.59, 0.69, 0.71])
-put('pine_front', 1322, 1312, scale=0.6686, yaw=0)
-put('pine_right', 1925, 1196, scale=0.6498, yaw=0)
+put('pine', 1784, 592, scale=0.9003, yaw=0, tilt=3.89, bark=[1.06, 1.22, 1.10])
+put('pine_leina', 971, 254, scale=0.700, yaw=0, bark=[1.10, 1.27, 1.20])
+put('pine_tall', 2023, 847.6, scale=0.916, yaw=70, bark=[0.50, 0.78, 0.88])
+put('pine_back', 1768, 388.5, scale=1.000, yaw=0, tilt=1.8, tone=[0.48, 0.55, 0.66])
+put('pine_left', 416, 1420, scale=0.6149, yaw=0, tilt=-2.64)
+put('pine_front', 1328, 1312, scale=0.6677, yaw=0, tilt=0.88)
+put('pine_right', 1932, 1196, scale=0.6531, yaw=0, tilt=0.58)
 put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
 # the shade that each bush throws on the ground, measured by shadefit.py: [x, z, half width, half depth, turn, strength, tint]
@@ -175,13 +180,27 @@ put('mound_b', 292, 616, scale=0.74, yaw=45, tone=[0.95, 1.00, 0.95])
 put('mound_lime', 1862, 1330, scale=1.0, yaw=0, tone=[1.20, 1.15, 1.05])
 put('mound_a', 1542, 1180, scale=0.65, yaw=0, tone=[1.10, 1.10, 1.00])
 put('bush_birch', 1590, 1070, scale=1.0, yaw=0, tone=[1.0, 1.0, 1.0])
-for px, py, sc, yaw in [(1500, 953, 1.0, 20), (1560, 985, 1.0, 310), (1668, 975, 1.1, 100)]:   # the dark leaves behind the birch
+put('bush_soft', 1478, 962, scale=1.0, yaw=0, tone=[1.0, 1.0, 1.0])
+for px, py, sc, yaw in [(1560, 985, 1.0, 310), (1668, 975, 1.1, 100)]:   # the dark leaves behind the birch
     put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.90, 0.92, 0.86])
 put('mound_b', 1378, 308, scale=1.04, yaw=0, tone=[1.15, 1.12, 1.00])
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
 put('mound_a', 60, 330, scale=1.0, yaw=0)
-put('flower_mound', 1222, 78, scale=0.74, yaw=200)
-put('flower_mound', 140, 165, scale=0.86, yaw=40)
+# the forest edge at the back (build_edge.py): every model has the painted outline from this side. dim=False: the painting has no shade below it
+put('edge_bush', 128, 168, scale=1.0)
+put('edge_sapling', 556, 170, scale=1.0, dim=False)
+put('edge_shrub', 556, 166, scale=1.0, dim=False)
+put('edge_shrub', 1106, 44, scale=1.0, tone=[1.00, 0.77, 0.77])                 # the dark forest behind the gap
+put('edge_shrub', 84, 56, scale=1.0, tone=[1.42, 1.20, 0.85])                   # and behind the bush in the corner
+put('edge_glade', 1205, 64, scale=1.0)
+put('edge_rock', 1238, 95, scale=1.0)
+put('edge_mound', 1206, 114, scale=1.0, dim=False)
+put('edge_mound', 372, 194, scale=1.0, yaw=40, tone=[1.07, 1.08, 0.96])         # pale and dark tuft at the foot of the back oak
+put('edge_mound', 432, 196, scale=0.7, yaw=200, tone=[0.49, 0.68, 0.69], dim=False)
+put('edge_tuft', 232, 1174, scale=1.0, dim=False)
+for px, py, part, sc, yaw, *tone in [(1184, 97, 'Coral', 1.0, 0), (1153, 115, 'Orange', 1.0, 0), (1109, 105, 'Pink', 1.0, 0), (83, 1238, 'Gold', 1.0, 0), (212, 1262, 'Beige', 1.0, 0), (268, 1254, 'Pale', 1.0, 0),
+                              (588, 1246, 'White', 1.0, 0), (20, 1250, 'Leaves', 1.0, 0), (22, 1138, 'Gold', 0.9, 0, [0.68, 0.90, 1.00]), (194, 1210, 'Leaves', 0.6, 30, [0.75, 0.81, 1.05])]:
+    put('edge_flowers', px, py, scale=sc, yaw=yaw, part='EDGE_' + part, dim=False, **({'tone': tone[0]} if tone else {}))
 put('mound_a', 660, 90, scale=0.9, yaw=30)
 # loose wood and stones
 put('log_a', 582, 690, scale=1.0)
@@ -191,18 +210,20 @@ put('stone_a', 1213, 790, scale=1.08, yaw=20)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
 put('stone_c', 1248, 717.5, scale=0.90, yaw=130, tone=[1.0, 0.90, 0.80])
 put('stone_c', 1304, 731.5, scale=0.98, yaw=210, tone=[1.12, 0.96, 0.82])
-# meadow flowers, bunch by bunch where the painting has them: foot in picture pixels, kind, size
-for px, py, part, sc in [
-        (548, 246, 'Pink', 2.0), (472, 286, 'Pink', 1.7), (452, 262, 'White', 1.3), (577, 326, 'Pink', 1.8), (515, 346, 'Gold', 1.5), (520, 352, 'White', 0.8), (640, 264, 'Gold', 1.3),                    # upper left, in the shade
-        (1000, 336, 'Sun', 1.35), (1050, 320, 'White', 1.35), (905, 324, 'Pink', 1.0), (1085, 270, 'Pink', 1.2), (1107, 302, 'Bell', 0.7), (1108, 312, 'Dots', 1.0),                                         # behind the bench
-        (1187, 320, 'Sun', 1.75), (1160, 306, 'Gold', 1.4), (1238, 312, 'Gold', 1.1), (1208, 342, 'Warm', 1.2), (1305, 264, 'Sun', 1.2), (1350, 372, 'Gold', 1.35), (1337, 377, 'White', 0.7), (1391, 387, 'Gold', 1.15), (1359, 424, 'Dots', 0.7),
-        (1550, 454, 'Sun', 2.0), (1500, 392, 'Warm', 0.9), (1489, 382, 'Gold', 0.8), (1481, 424, 'Dots', 0.6), (1583, 430, 'Gold', 1.0), (1607, 466, 'Gold', 0.75), (1572, 488, 'Dots', 0.8),                                                                    # behind the smith
-        (1657, 598, 'Dots', 1.35), (1626, 588, 'Dots', 1.0), (1648, 640, 'White', 0.55), (1650, 664, 'Warm', 0.9), (1566, 688, 'Dots', 0.9), (1645, 712, 'Gold', 0.6), (1622, 530, 'Warm', 0.7), (1795, 506, 'Gold', 0.9),
-        (362, 563, 'Bell', 1.5), (370, 620, 'Gold', 1.4), (363, 674, 'Warm', 1.35), (395, 674, 'Dots', 1.0), (320, 696, 'Warm', 1.1), (430, 662, 'Dots', 0.9), (322, 664, 'Bell', 0.5),      # beside the left oak
-        (512, 864, 'Pink', 0.75), (540, 862, 'Dots', 0.9), (525, 908, 'Dots', 1.2), (440, 919, 'Dots', 0.9), (235, 1062, 'Warm', 1.5), (280, 1088, 'Warm', 1.1),                                            # beside the berries and in front of the lower oak
-        (600, 950, 'White', 0.95), (658, 995, 'Pink', 1.10), (716, 1022, 'Pink', 1.25), (806, 994, 'Gold', 0.65), (915, 1022, 'Dots', 0.9), (880, 1056, 'White', 0.6), (1038, 1062, 'White', 1.25), (698, 1078, 'Warm', 1.0), (960, 1066, 'Warm', 0.8),      # in front
-        (1508, 1226, 'Gold', 1.5), (1530, 1232, 'Warm', 1.3), (1552, 1226, 'Gold', 1.0), (1572, 1256, 'White', 0.9), (1541, 1140, 'White', 1.0), (1960, 176, 'White', 1.5), (2010, 176, 'Pink', 1.9), (1985, 262, 'White', 1.3), (1975, 256, 'Gold', 1.0), (1575, 232, 'Pink', 1.2), (1603, 228, 'Sun', 1.0),                      # right
-        (930, 1190, 'Pink', 1.2), (820, 1130, 'Gold', 1.1), (260, 800, 'White', 1.1), (420, 380, 'Gold', 1.1)]:
+# meadow flowers: every group is modelled for its painted place (GROUPS in build_posies.py), so it stands at the foot written there with scale 1 and turn 0. Behind the name: soft dark patches where the painting has a dark foot
+GLOW = [(240, 1046, 13, 10, [2.6, 1.5, 1.6]), (226, 1064, 18, 12, [1.9, 1.8, 1.5]), (207, 1077, 12, 14, [1.7, 1.25, 1.3]), (250, 1062, 9, 16, [0.75, 0.62, 0.70]), (280, 1085, 10, 9, [2.0, 1.35, 1.8])]      # blurred blossoms in the lawn under the oak in front: patches that lighten it
+for px, py, part, *dark in [
+        (553, 224, 'RoseShade'), (474, 262, 'LilacShade'), (588, 312, 'CoralShade', (585, 311, 34, 9, 0, 0.45)), (521, 343, 'LimeCushion', (530, 342, 26, 6, 0, 0.40)), (636, 256, 'GoldShade'),        # upper left, in the shade
+        (905, 326, 'BandWest'), (1006, 333, 'GrassTuft', (1000, 336, 26, 7, 0, 0.60), (1030, 335, 24, 7, 0, 0.60)), (1052, 324, 'PeachBand'), (1106, 304, 'BandEast', (1090, 325, 18, 5, 0, 0.40)), (1092, 262, 'DuskBack'),      # behind the bench
+        (1204, 317, 'MainClump', (1205, 316, 16, 6, 0, 0.45)), (1253, 310, 'MainSide', (1246, 311, 26, 7, 0, 0.45)), (1232, 336, 'MainLow'), (1300, 264, 'RearGroup', (1310, 268, 32, 8, 0, 0.50)), (1344, 375, 'RootPeach', (1350, 378, 16, 5, 0, 0.45)), (1394, 387, 'RootGold'),
+        (1557, 451, 'SmithTuft', (1563, 447, 50, 15, -3, 0.80)), (1505, 392, 'SmithSide'), (1596, 388, 'SmithLeaf'), (1499, 472, 'SmithLow'),                               # beside the smith
+        (1602, 470, 'MeadowTop'), (1622, 531, 'MeadowOne'), (1646, 604, 'MeadowWhite'), (1682, 579, 'MeadowTwig'), (1656, 660, 'MeadowLow'), (1590, 704, 'BirchWhite'),                                 # in front of the pine
+        (660, 996, 'FrontRose'), (712, 1021, 'FrontPeach'), (672, 1024, 'BedSide'), (728, 929, 'PathCream'), (812, 991, 'StoneGold'), (917, 1022, 'FrontYellow'), (888, 1057, 'FrontCream'), (1042, 1054, 'FrontWhite'),      # in front
+        (515, 862, 'BerryRose'), (520, 910, 'BerryWhite'), (445, 919, 'BerryOne'), (598, 946, 'BerryCream'), (362, 556, 'BlueOak', (352, 556, 36, 9, 0, 0.40)), (372, 606, 'GoldOak'), (385, 660, 'LawnOak'), (322, 692, 'LawnRoot'), (312, 752, 'LawnGlow', (306, 747, 42, 26, 0, 0.8, [1.45, 1.42, 1.25])), (436, 478, 'LawnFar'),      # left
+        (210, 1250, 'OakLow', *((x, y, w, h, 0, 0.9, tint) for x, y, w, h, tint in GLOW)), (266, 1246, 'OakLowSide'), (1524, 1264, 'GoldPack'), (1568, 1254, 'PalePair'), (1986, 180, 'FarRight'), (1974, 266, 'FarRightLow'), (1590, 236, 'PineBack')]:
+    put('posies', px, py, scale=1.0, yaw=0, part='POSY_' + part, **(dict(blot=[0.01, 0.01, 0.0], soles=soles(*dark)) if dark else {}))
+# four bunches where the tool bar and the crowns hide the lawn of the painting
+for px, py, part, sc in [(930, 1190, 'Pink', 1.2), (820, 1130, 'Gold', 1.1), (260, 800, 'White', 1.1), (420, 380, 'Gold', 1.1)]:
     put('posies', px, py, scale=sc, yaw=(px * 7) % 360, part='POSY_' + part)
 # young leaves in the light in front of the birch
 for px, py, part, sc, yaw in [(1628, 1262, 'Fan', 0.62, 20), (1598, 1272, 'Skirt', 0.60, 140), (1690, 1258, 'Fan', 0.50, 250), (1562, 1268, 'Skirt', 0.55, 60)]:
@@ -219,11 +240,13 @@ for px, py, a, s in [(-60, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560,
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
                      (75, 464, 'mound_dark', 0.85), (30, 900, 'mound_a', 1.1), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
-    put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
+    yaw = float(rng.uniform(0, 360))
+    if (px, py) not in ((520, 60), (1100, -20)):                                  # build_edge.py has what the painting shows there
+        put(a, px, py, scale=s, yaw=yaw)
 
 # small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
 edge = np.array([(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925), (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)], float)
-kinds = [('understory_us001', 'US001_Fan', 0.50), ('understory_us001', 'US001_Skirt', 0.55), ('posies', 'POSY_Dots', 0.9), ('posies', 'POSY_Dots', 0.75), ('posies', 'POSY_Warm', 0.8), ('posies', 'POSY_Gold', 0.55), ('posies', 'POSY_White', 0.5)]
+kinds = [('understory_us001', 'US001_Fan', 0.50), ('understory_us001', 'US001_Skirt', 0.55)] + [None] * 5      # five of seven places stay empty: all blossoms stand at painted places now, see above
 rs = np.random.default_rng(41)
 made, seen = 0, []
 while made < 80:
@@ -239,14 +262,14 @@ while made < 80:
         continue
     seen.append((px, py))
     k = kinds[int(rs.integers(len(kinds)))]
-    size, turn = k[2] * rs.uniform(0.8, 1.25), float(rs.uniform(0, 360))
-    if min(math.hypot(px - x, py - y) for x, y in ((704, 336), (1824, 565), (1650, 920))) > 6:               # nothing grows out of Leina's bag, or in the dark between the pines and behind the birch
+    size, turn = (k[2] if k else 1.0) * rs.uniform(0.8, 1.25), float(rs.uniform(0, 360))
+    if k and min(math.hypot(px - x, py - y) for x, y in ((704, 336), (1824, 565), (1650, 920), (1047, 344), (1177, 328))) > 6:               # nothing grows out of Leina's bag, or in the dark between the pines and behind the birch
         put(k[0], px, py, scale=size, yaw=turn, part=k[1])
     made += 1
 
 if GAME:
     # herbs that can be picked: kind, place on the ground in metres, size, turn
-    ROOM = dict(berry_bush_b=0.48, berry_small=0.27, oak=0.60, oak_smith=0.60, oak_front=0.60, oak_low=0.60, pine=0.42, pine_tall=0.42, pine_front=0.42, pine_right=0.42, birch=0.50, berry_bush=0.48, flower_mound=0.72, tent=0.90, bench=0.80, boulder=0.66, mound_a=0.56, mound_b=0.42, mound_lime=0.85, mound_dark=0.54, bush_left=0.62, bush_birch=0.70)
+    ROOM = dict(edge_bush=0.42, edge_sapling=0.20, edge_shrub=0.60, edge_glade=0.52, edge_rock=0.24, edge_mound=0.24, edge_tuft=0.24, berry_bush_b=0.48, berry_small=0.27, oak=0.60, oak_smith=0.60, oak_front=0.60, oak_low=0.60, pine=0.42, pine_tall=0.42, pine_front=0.42, pine_right=0.42, pine_leina=0.42, pine_back=0.42, pine_left=0.42, birch=0.50, berry_bush=0.48, flower_mound=0.72, tent=0.90, bench=0.80, boulder=0.66, mound_a=0.56, mound_b=0.42, mound_lime=0.85, mound_dark=0.54, bush_soft=0.52, bush_left=0.62, bush_birch=0.70)
     big = [(i['pos'][0], i['pos'][2], ROOM[i['asset']] * i['scale']) for i in items if i['asset'] in ROOM]
     herbs = [h for h in (
         ('C', 5.04, -2.31, 0.59, 351), ('C', -3.88, -0.04, 0.66, 116), ('A', 3.26, 2.31, 0.66, 47), ('C', -1.66, 2.74, 0.62, 104), ('A', -3.68, 2.51, 0.58, 35),
@@ -261,7 +284,7 @@ if GAME:
         items.append(dict(asset='herbs_hb001', part='HB001_' + part, pos=[x, 0.0, z], yaw=turn, scale=size, lean=0))
     # trees at the edge whose shade would lie on a lawn that is bright in the painting
     for i in items:
-        if i['asset'] in ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'birch'):
+        if i['asset'] in ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'pine_leina', 'pine_back', 'pine_left', 'birch'):
             px, py = cam.project(i['pos'])[:2]
             if (py < 300 and i['pos'][2] > -7.0) or px < -100 or (px < 600 and py > 1250):
                 i['dim'] = False
@@ -272,9 +295,9 @@ for px, py, s, h in [(1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: hei
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
-poly = [(706, 540), (704, 507), (722, 474), (757, 445), (788, 412), (815, 389), (870, 377), (940, 380), (1005, 381), (1060, 370), (1150, 367), (1230, 379), (1306, 396), (1346, 439), (1418, 508), (1520, 556), (1541, 640), (1507, 694), (1440, 706), (1398, 702),
+poly = [(706, 540), (704, 507), (722, 474), (757, 445), (788, 412), (815, 389), (870, 377), (940, 380), (1005, 381), (1060, 370), (1150, 367), (1230, 379), (1306, 396), (1346, 439), (1418, 508), (1520, 556), (1544, 640), (1549, 684), (1522, 704), (1474, 714), (1430, 714), (1398, 706),
         (1342, 728), (1318, 752), (1321, 785), (1327, 813), (1316, 847), (1274, 882), (1216, 908), (1150, 929), (1060, 927), (985, 923), (918, 951), (878, 960), (800, 945), (740, 938), (734, 925), (778, 910), (803, 893), (777, 871), (735, 860), (718, 812),
-        (628, 794), (588, 743), (524, 692), (546, 654), (600, 634), (690, 630), (735, 590)]
+        (628, 794), (588, 743), (531, 694), (561, 656), (600, 634), (690, 630), (735, 590)]
 g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
 c0 = np.array([0.7, -1.2])
@@ -282,7 +305,7 @@ im = Image.new('L', (N, N), 0)
 dr = ImageDraw.Draw(im)
 dr.polygon([tuple(p) for p in ((g - c0) / SPAN + 0.5) * N], fill=255)
 # bare earth in front of the doorway, and no grass on the floor of the tent
-dr.polygon([tuple(((cam.ground(*q)[[0, 2]] - c0) / SPAN + 0.5) * N) for q in ((553, 585), (652, 585), (690, 634), (600, 664), (548, 660))], fill=255)
+dr.polygon([tuple(((cam.ground(*q)[[0, 2]] - c0) / SPAN + 0.5) * N) for q in ((562, 585), (652, 585), (690, 634), (600, 664), (563, 661))], fill=255)
 tent = next(i for i in items if i['asset'] == 'tent')
 ca, sa = math.cos(math.radians(tent['yaw'])) * tent['scale'], math.sin(math.radians(tent['yaw'])) * tent['scale']
 dr.polygon([tuple(((np.array([tent['pos'][0] + x * ca + z * sa, tent['pos'][2] - x * sa + z * ca]) - c0) / SPAN + 0.5) * N) for x, z in ((-0.62, -0.40), (0.62, -0.40), (0.62, 0.36), (-0.62, 0.36))], fill=255)
@@ -328,18 +351,34 @@ Image.fromarray((np.clip(spread(sg, 512) / 1.5, 0, 1) * 255 + 0.5).astype(np.uin
 hg = json.load(open('hue.json'))                                                                       # the hue of the turf against green, in logarithm, and how calm it is (tonefit.py --hue)
 hg = np.stack([spread(np.clip(v, 0, 1), 512) for v in (np.array(hg['red']) / 200 + 0.5, np.array(hg['calm']) / 100, np.array(hg['blue']) / 200 + 0.5)], 2)
 Image.fromarray((np.clip(hg, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGB').save(OUT + 'assets/turf_hue.png')
+if not GAME and os.path.exists('shade.json'):                                                           # the painted shade around a few things, in fields of 8 pixels (shadetable.py). In the game people walk, so there it is left out
+    sh, own = np.zeros((160, 256, 3)), np.zeros((160, 256))
+    for q in json.load(open('shade.json')).values():
+        c0_, r0_, c1_, r1_ = [v // 8 for v in q['box']]
+        lg = np.array(q['light']) / 100
+        ry, rx = np.arange(r1_ - r0_), np.arange(c1_ - c0_)
+        edge = np.clip((np.minimum(np.minimum(ry, ry[::-1])[:, None], np.minimum(rx, rx[::-1])[None]) + 0.5) / 2.5, 0, 1)                 # it fades out at the rim of its field
+        new = edge > own[r0_:r1_, c0_:c1_]
+        sh[r0_:r1_, c0_:c1_][new] = np.stack([lg + np.array(q['red']) / 100, lg, lg + np.array(q['blue']) / 100], 2)[new]
+        own[r0_:r1_, c0_:c1_] = np.maximum(own[r0_:r1_, c0_:c1_], edge)
+    big = [np.asarray(Image.fromarray(pic[..., k].astype(np.float32)).resize((1024, 1024), Image.BICUBIC)).astype(float) for k in (0, 1)]
+    ux, uy = np.clip(big[0] / 8 - 0.5, 0, 254.99), np.clip(big[1] / 8 - 0.5, 0, 158.99)
+    jx, jy = ux.astype(int), uy.astype(int)
+    kx, ky = ux - jx, uy - jy
+    at = lambda t: (t[jy, jx] * (1 - kx) + t[jy, jx + 1] * kx) * (1 - ky) + (t[jy + 1, jx] * (1 - kx) + t[jy + 1, jx + 1] * kx) * ky
+    Image.fromarray((np.clip(np.stack([(at(sh[..., k]) + 3.2) / 3.6 for k in range(3)] + [at(own)], 2), 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA').save(OUT + 'assets/ground_shade.png')
 macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 1.40, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 1.46
 # small plants that stand in the painted shade of the trees are darker and a little cooler; trees throw no shade on the clearing here (see tree_sun in look.gd)
 for i in items:
-    if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch') and 'tone' not in i:
+    if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch', 'bush_soft') and 'tone' not in i:
         px, py = cam.project(i['pos'])[:2]
         r, s = np.clip(py / 1270 * ROWS - 0.5, 0, ROWS - 1), np.clip(px / 2048 * COLS - 0.5, 0, COLS - 1)
         k = 1 - float(np.clip((tg[int(round(r)), int(round(s))] - 0.10) / 0.55, 0, 1))
         if k > 0.05:
             i['tone'] = [round(1 - 0.46 * k, 3), round(1 - 0.40 * k, 3), round(1 - 0.32 * k, 3)]
 # contact shade under everything that stays where it is: half width, half depth, strength
-FOOT = dict(oak=(0.72, 0.62, 0.62), oak_smith=(0.72, 0.62, 0.62), oak_front=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), pine_tall=(0.62, 0.52, 0.72), pine_front=(0.62, 0.52, 0.72), pine_right=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.78, 0.46, 0.97), berry_bush_b=(0.58, 0.44, 0.95), berry_small=(0.46, 0.30, 0.96), boulder=(0.60, 0.46, 0.66), tent=(0.80, 0.62, 0.62),
-            mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.95, 0.46, 0.45), bush_left=(0.62, 0.48, 0.55), bush_birch=(0.85, 0.24, 0.45), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
+FOOT = dict(edge_bush=(0.50, 0.36, 0.60), edge_sapling=(0.16, 0.12, 0.25), edge_shrub=(0.66, 0.30, 0.20), edge_glade=(0.56, 0.30, 0.60), edge_rock=(0.24, 0.20, 0.60), edge_mound=(0.24, 0.18, 0.30), edge_tuft=(0.30, 0.20, 0.30), edge_flowers=(0.12, 0.09, 0.25), oak=(0.72, 0.62, 0.62), oak_smith=(0.72, 0.62, 0.62), oak_front=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), pine_tall=(0.62, 0.52, 0.72), pine_front=(0.62, 0.52, 0.72), pine_right=(0.62, 0.52, 0.72), pine_leina=(0.62, 0.52, 0.72), pine_back=(0.62, 0.52, 0.72), pine_left=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.78, 0.46, 0.97), berry_bush_b=(0.58, 0.44, 0.95), berry_small=(0.46, 0.30, 0.96), boulder=(0.60, 0.46, 0.66), tent=(0.80, 0.62, 0.62),
+            mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.95, 0.46, 0.45), bush_left=(0.62, 0.48, 0.55), bush_birch=(0.85, 0.24, 0.45), bush_soft=(0.50, 0.38, 0.50), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
 light = np.ones((N, N), np.float32)
 for i in items:
     if i['asset'] in FOOT:

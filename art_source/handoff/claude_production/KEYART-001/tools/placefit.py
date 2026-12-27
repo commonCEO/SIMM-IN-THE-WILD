@@ -12,7 +12,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HUD = ((0, 0, 526, 146), (1884, 18, 2034, 154), (582, 1066, 1480, 1240))                    # the instruments of the painting
-TREES = dict(pine=(4.86, -1.72), pine_tall=(5.60, 0.45), pine_front=None, pine_right=None)  # the tree that is measured, by its place on the ground, where a model stands more than once
+TREES = dict(pine=(4.95, -1.70), pine_tall=None, pine_front=None, pine_right=None, pine_leina=None, pine_back=None, pine_left=None)  # the tree that is measured, by its place on the ground, where a model stands more than once
 CELL = 12
 GREY = np.array([0.30, 0.59, 0.11])
 

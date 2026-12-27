@@ -64,6 +64,10 @@ Mean colour difference from the key art in the KEYART-001 scene, camera of the p
 | Inside the painted outlines of the parts, borders left out (10,080 pixels) | 19.9 | 5.8 |
 | All pixels of the figure (20,363) | 22.7 | 11.9 |
 
+Measured again on 27 December, about 19:03 UTC, for the new stance of the arms in version 14 of the scene. The jacket is further off with it
+(14.9) and all pixels of the figure are 14.2 off, because the table of places that belong together still holds the sleeves of the old stance.
+The model is the same file.
+
 Simm is wider in this scene than in the painting. For the comparison the painting is bent over the figure through 148 pairs of places
 (`KEYART-001/tools/strokes_simm.json`), so that sleeve is compared with sleeve and hair with hair. The second row also counts the soft
 borders between the parts, where nothing was measured.
@@ -88,7 +92,7 @@ Simm's own brows rise outwards from the camera of the game. The fringe covers mo
 - `packet/simm_e002_game.glb`: 9,537,068 bytes, sha256 `295b7860d720a8c7a6fdd9a000659dbed7bbd26087e08344402bcdc8c295f8b8`.
 - 50,748 triangles in three named meshes, listed in `packet/MANIFEST.json`. `packet.py check` refuses a file with a missing, double or changed part.
 - Metres, +Y up, +Z towards the front, origin on the ground between the feet. Height 1.400 m.
-- `packet/simm_e002_game_key.png`: 1,608,993 bytes, sha256 `4890ce5cdb1f5a2c9d90580705b88ff2e6951361a3a0a6f9ef3de37342b39b2e`.
+- `packet/simm_e002_game_key.png`: 1,640,187 bytes, sha256 `77724fba84d33ac0b78554c5aa35e3ab2f9fd453482418ba11883186ba1d3bd3`.
 - Compared with G002 (sha256 `3c0bf7e7271550257babbc873b19bad76b55f2ecfe099950d7e3cac73eb26fad`): everything the contract protects is the same.
 
 ## Review pictures

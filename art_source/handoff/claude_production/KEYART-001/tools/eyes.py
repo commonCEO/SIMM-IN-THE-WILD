@@ -8,8 +8,8 @@ def unit(v):
     return v / np.linalg.norm(v)
 
 
-def picture(size=256, iris='2c170d', glow='7d481f', white='fdf3e2', skin=(0.9, 0.65, 0.5), lash='3a2114', gaze=0.0, wide=0.76, pupil=0.44):
-    """Left half: the eye seen from the front (disc). Right half: lid colour above, lash colour below."""
+def picture(size=256, iris='2c170d', glow='7d481f', white='fdf3e2', skin=(0.9, 0.65, 0.5), lash='3a2114', gaze=0.0, wide=0.76, pupil=0.44, spark=1.0, dim=1.0):
+    """Left half: the eye seen from the front (disc). Right half: lid colour above, lash colour below. spark: size of the two lights, dim: how strong they are."""
     y, x = np.mgrid[0:size, 0:size]
     x, y = (x + 0.5) / size * 2 - 1, 1 - (y + 0.5) / size * 2
     im = np.zeros((size, size * 2, 3))
@@ -23,8 +23,8 @@ def picture(size=256, iris='2c170d', glow='7d481f', white='fdf3e2', skin=(0.9, 0
     c = mix(c, hexc(iris), step(wide + 0.030, wide - 0.015, r))
     c = mix(c, hexc(glow), step(wide - 0.10, wide - 0.32, r) * step(0.25, -0.60, y))
     c = mix(c, hexc('0f0705'), step(pupil, pupil - 0.05, r))
-    c = mix(c, hexc('ffffff'), step(0.258, 0.214, np.hypot(X + 0.28, (y - 0.33) * 0.92)))
-    c = mix(c, hexc('f3cfa2'), 0.85 * step(0.115, 0.075, np.hypot(X - 0.26, y + 0.33)))
+    c = mix(c, hexc('ffffff'), dim * step(0.258, 0.214, np.hypot(X + 0.28, (y - 0.33) * 0.92) / spark))
+    c = mix(c, hexc('f3cfa2'), 0.85 * dim * step(0.115, 0.075, np.hypot(X - 0.26, y + 0.33) / spark))
     im[:, :size] = c
     im[:size // 2, size:] = skin
     im[size // 2:, size:] = hexc(lash)

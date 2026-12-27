@@ -1,0 +1,879 @@
+{
+"edge_bush": {
+"cell": 5,
+"light": [
+1.153,
+1.044,
+0.665
+],
+"pal": [
+0.1877,
+0.1601,
+-1.7864,
+-0.068,
+0.9668,
+1.703,
+0.2566,
+-3.7126,
+-0.6302
+],
+"u": [
+"bbbebkbrc0c9cjcsd2dbdkdte0e5e5e1dtdid1cebjam9x9raabecsdue3debyaa8v7z7i7g7p828c8f8b827t7q7u858i",
+"avayb4bdboc0cbcmcwd6didue5edefeae1drdbcib89o8d7z8ratdkfpgaf3cf9j7i6h646b717w8i8p8g7u7a72777n87",
+"abaeakaub8bnc1cdcncydcdseaeoetele7e0dwcxb38f5v53639kf1j3k4iacx7n5449484o6d879e9q977u6p656b717w",
+"9l9l9sa5anb7bpc2c9cicydkebf4fhf0e9drfhdrbf6t0g0g0g5njjr2r2r2cl0g0g0g26106tavd6drd6946t4k506g7p",
+"8o8k8p949tambcbqbpbpced2e2fsgtfre9drecfhd67e0g0g0g2rh8r2r2qhec3x0g0g0g101l5n6t6t4h3c0g103y657s",
+"7h75767n8l9taybhba9pc0c0clh8k4h0d6bfd6fhec7y0g0g0g0gd6mfpbmfewav683c1l0g101l0g0g0g0g0g0g406c8c",
+"635d545l6q8kakbhav9pd6clcld6mfmfd694bfecg2c04h0g0g10aag2htg2ewdrav7e685n5n4h2r100g0g0g0g107i9q",
+"4l3e2q34476c9yc0c0bfbfbfaaeclao6ew7yavg2jjkpidcl7y6t94d6ecclecewcldrd6ecclavav9p7y7e5n94c0bnc0",
+"39200g0g0g2697avc0d6drdrclgnkpn0h8c0gnnlr2r2qhorgnbfbfd6cld6clewfhh8h8h8g2fhfhfhecfhgngngng2dk",
+"2l0g0g0g264haaclfhecfhclclewmfork4iypwr2r2r2r2o6htc0avd6bfd6bfcldrewewclclclewecfhh8h8h8g2drdr",
+"3o2f0g265n7eavc0ewewh8ewdrhtn0pwo6pbr2r2r2r2mfiddr9pav94bfaa9494aabfc0c0949pavcldrecewdrdrd6dr",
+"5g4h4b3x6t9pbfclg2fhewecewgnpbr2r2r2nhmklun0g2bf7y6t8j7y949494947ybfaa949p8jaabfc0ecdrdrdrdrew",
+"776t6w82bfc0cldrdrd6fheweck4orr2r2r2n1khiwhjeias4h687yavaaaa8jbf9p9paa9pav9pbfc0clclewececewec",
+"8p8n90a0bed6d6drdrdrewewecidpwr2r2r2mdiwg7dnar833x68aabfav9paa94aa9pavc0cld6c0drd6cld6ecdrece1",
+"9v9zadb3c0csd6d6g2ewdrecdrhto6r2r2mzkch2dsa97b3c526t949paaavavavaa9pavavd6bfc0d6d6ececewdzdwdq",
+"araybabtcecydddwecclfhd6drgnluo6o6kbi2f9bt7o26525n9494aac0clbfbfbfavbfavclcldrdrecewfhe8dudldf",
+"bfbmbxcbcrd7dme0e8eaeccldrg2jjjjecgvg3duan7026526t8j94bfbfavc0avaaavavavbfc0drewfhewe9dwdkdcd6",
+"bxc3cdcpd2dfdse5efeoevfegngniyg28jehercxa5793x687y9p9pavbfavbfaaavbfavbfavclewdrdudydqdhd9d2cx",
+"c9cfcocyd9dldwe8ejewfegbidgniygn9pedecch9x7n5n7y7y9p9pav9pavaaavaaavavav9pbfceczd4d7d6d1cxctcp",
+"chcncvd3dddndxe7ehetf9fvgnh8kpjjfhg2enca9p7n688j8j94avbf9p9p949paaavavaaavavbmc7cicncpcocmckci",
+"clcqcxd5dddkdsdze5ebeheidrg2lumfluhyf6c6986x4h7e9paaaa949494949pavavc0c0avb5bfbsc2c8cccdcdcccb",
+"clcqcwd2d8dedjdldkdgd7cnaad6k4pwl9j1frcc8h5h2r688j8j7y8j8j6t949pavbfclc0avb5bcbkbsbyc2c4c5c5c5",
+"cicmcqcwd1d5d6d2csc8bgai7ed6kporr2kogue28k0g0g4h947y5n523x7o7y94avc0clavb6b6babgbmbqbubxbzbzc0",
+"cacdcgclcpcscrcibwar8y7m3x7eh8nlr2l7iilabf0g0g1l6t8j6t683x6t8f94bfbfbeb8b6b6b9bdbhblbpbrbtbubv",
+"bybzc1c5cacdccc0b69k6n0g3x8jh8lur2lkn0kpcl0g0g0g68av8j8j7y5n849hafawb1b2b2b4b6babdbhbkbnbpbqbr",
+"bhbfbgbkbqbwbxbnav9b702r9pewgnhtmfpwj8jjdr4h0g1l6tc0avbf94848h9da2aiaqavayb1b4b7bbbebhbjblbnbo",
+"axasaravb2bbbibgax9t8a68ewidgng2irjqhbexfh9p5n529pbf9u9m948u909g9xaaajaqauayb1b5b8bbbebgbibkbl",
+"aea6a5aaafanb1b9b5am9wa9d3f9fzgegxgtfcdjby9d7p8jaa9k9i9d98969b9m9xa8agamarawazb3b6b9bcbebgbibj",
+"9y9p9qa7a09yaeazbabcbcbxd7egf7fmfof7e3cob79p8p8n959a9c9c9c9e9j9r9za8afalaqauayb1b5b7babcbebgbh",
+"9p9h94bf9h969pajb8boc1ckdae0ejereoe6dcc9b4a39d94969b9e9g9i9l9q9wa2a9afalapataxb0b3b6b9bbbdbebg",
+"9l9h9p8j8j8e90a1b1bqc9cqd8dodze3dxdicuc1b7ag9w9l9i9i9k9m9p9s9wa1a6abagalapataxb0b3b5b8babcbdbf",
+"9i9e9p7y687g8g9nasbmc8cod2dddjdkded1cjbxbbaqaaa09u9s9t9u9w9ya1a5aaaeaiamaqataxb0b2b5b7b9bbbcbe",
+"9g988v7n5n6y879ianbic4ckcvd3d6d6d0cqcbbvbeayalaba5a2a1a1a2a4a7aaadahakaoarauaxb0b2b4b7b8babcbd",
+"9h948l7n6v7c8g9naobgc1cfcocucwcvcqchc6btbgb3atalafaba9a9a9aaacaeahakanaqasavayb0b2b4b6b8babbbc",
+"9n998t8a808b929zatbhbycacicncocncicbc3bsbib8azasamajagafafagahaiakanapasauawazb1b3b5b6b8babbbc",
+"9x9l9a918z979qaeb0bjbxc7cechcichcdc7c0bsbjbbb4ayatapamalakalalamaoaqasauawayb0b2b3b5b7b8b9bbbc"
+],
+"v": [
+"7u7t7t7u7w7y8185898f8m8w989k9xa7agarbcc7d7e5ewfefnfpfnfjf9ese3dbcmc2bpbhbbb5azauaqaoaoatazb7bd",
+"7i7g7g7h7j7l7o7q7u7y858e8q949g9n9j9ja7bfcweafeg2gagag8g8g2fhehdac8bhb2axatamaea7a3a0a1aaanb0b9",
+"7472727375787a7c7d7f7k7t858k8y908678849zc7ebfzgwh0gsgph1hcgqf4d8bkaga0a3a29r9d979593919laaatb6",
+"6q6n6m6n6q6u6w6x6w6v6x737e7u8d8k792i3t6e9vdcgei4hpgtgehpkajvgtdcab857a85857a6e6e6u7a6u969zapb5",
+"696463666a6g6j6k6g6b696d6k6y7m8b7v486e9ve8gtikj0ikh9gti4jvi4e8b69v909garc2b6ababb6ab90859yasb8",
+"5q5j5h5k5s61686a675z5j5j5j5j6e855z7ab6gejvkajvjfiki4i4jfjffyc29g9garcxfjgtgtfyfyfjdcar90ajb2be",
+"554v4r4v565l5y635z5z5j5j5j5z6e7p8lb6gellmhllkqjviki4i4jfikf3b69gabdshpjfjfj0hpgefjdsb6abarbebn",
+"4l4740454j525p5z5z5z5z5z5z5z6u85abenjfm1m1mhmwllikgtgefyf3dcar9vbmf3j0ikhpgtf3dscxc2c2bmc2bybw",
+"423o3d3d3t4o5f5z5z5z5z5z5z5z7a90c2gtkqlll6mwp2ncikenchbmb6ab9v9garcxf3endcchc2bmbmbmc2cxcxchbw",
+"3r2x3d3d3t4o545j5j5z5z6e6e6u7p9vdsikm1m1l6m1o7mwhpcxab90908l90909garbmbmab9v9varb6bmchcxchc2b6",
+"433q3d3d3t4o545j5j5z5z6e6u7a90b6e8i4m1mhkqkqmhl6gec29g908l909g9g9g9vab9v9g909gabb6c2chchc2bmb6",
+"4m49423t484o545j5j5z6e6u7a8l9vbmcxf3g5hwinkal6jffjc29v9g9g9vababab9vabab9g90909varb6bmbmbmbmb6",
+"544t4l4i484o545j5z6e6e6u7p8lb6c2b6ard6f5ghhagzflenc2ab9g9vabb6ararararar9v9g909gabb6b6bmc2c2c2",
+"5l5c55504x4o545j5z6e6e6u7p90b6c29g85bjdcebeje3didsc2ab9vabb6bmc2bmbmb6arab9v9v9varc2chchcxcxc9",
+"615u5n5i5e5c545j5j5z6e6u7p90b6bm90aab9cccucmc8chchc2b6b6bmc2chchcxchbmb6arb6b6bmchcxdcdccocjcc",
+"6g6a64605x5t5t5y5j5z5z6u7p90b6bm9gagb5brbxbfabarbmbmc2chcxdcdsdsdsdcc2bmb6bmc2cxdse8e8d4cqcicd",
+"6u6p6l6h6f6d6d6e6f6l5z6u7p90arb6abajb0bfbfat9g9varbmchcxe8f3enf3f3e8dcchc2chcxdsenfjdqd5csckcf",
+"7773706y6w6w6x6z7275797m7a8l9vararalaxbab9al909gabb6chdcenfjf3f3ene8dscxcxcxdcendpdtdhd1crclcg",
+"7i7g7e7c7c7d7e7h7l7p7u7u6u859gabarakaxbcbdat9g9gabb6chdcenene8dsdsdsdsdcdcdcd7dfdddad4cxcqclch",
+"7t7r7q7p7q7r7t7w7z82837z7a8590ababafb1bnbubiarabarbmchdce8dsdccxcxdcdsdsdcdcdad7d5d2cyctcpclci",
+"8281808081828486888987827p858l9v9vadbdcbcrcmchbmb6bmchdsdscxchchcxdse8e8e8drdfd8d3czcvcrcoclci",
+"89888889898a8c8c8c8a86807p858l909palc4dledeedschbmbmc2chchchc2chdcenf3fjfje9dndbd3cycucrcoclcj",
+"8e8e8e8f8g8g8h8f8d87807r7a7a7p909gawdmg0ghikfydcbmb6b6arabb2bmcxdsf3fygteze9dpdcd3cycucqcnclcj",
+"8h8h8h8i8j8k8j8h8b817n7c6u7a7p90abbmf7l6jvj0h9enchar9v8l7p7aaychdsfjereyeke0dldad3cxctcqcnclcj",
+"8h8g8h8i8k8m8l8h897w7b6e6e6u7a8labcdgeh9gth9h9fjcxab907a5z5j9sc3d7dze4e4dydodfd7d1cwcscpcnclcj",
+"8c8b8b8e8i8l8m8j8a7w7f6u6u7a8590ardse9enenfygtfydcab8l6e547z9sbjcld7dgdjdiddd8d3cycucrcpcmckcj",
+"837y7y838b8j8m8l8e827q7p7p858l8la9c4dieee8fjgefydcb6af8z8b92abbec7cpd0d5d6d4d1cycvcscqcncmckci",
+"7q7g7e7m808e8n8o8k8b827x818c8r98a9bocydwefevf1fjdscibeaga0a8aubic1cfcpcucxcxcwcucscqcocmclcjci",
+"7d6v6o767t8e8p8t8r8m8h8f8i8s969qajbkckdddxe8edebdnctbxbaazb0babnc0cacicncqcrcrcqcpcocmclckcich",
+"796m5j6u868p8v8y8z8x8v8v90989ma4asbjcacxdddndqdmd9cqc6bqbibhblbtc1c8ceciclcncncncmcmclckcichcg",
+"7e706e859g979595959697999f9n9zafaybjc3clcyd5d8d5cxclc9bzbtbrbtbxc2c7cccfcicjckckckckcjcichcgcg",
+"7o7h7a90ab9o9f9b9c9e9h9l9q9ya9amb2bibycbclcscuctcochc9c3bzbxbyc0c3c7cacdcfchchcicicichchcgcgcf",
+"807x8598ara09m9g9h9k9o9t9za7ahasb4bhbtc4cccickckchcdc9c5c2c0c1c2c4c7c9cbcdcecfcgcgcgcgcfcfcfce",
+"8c8d8p9fa09w9n9k9l9p9ua0a6adamawb6bgbqbzc5cacdcdcccac7c5c3c2c2c3c5c7c8cacccdcecececfcececececd",
+"8n8q8y9b9l9n9m9m9p9u9za5abaiaqayb7bfbnbuc0c5c7c8c8c7c6c5c4c3c3c4c5c6c8c9cacbcccdcdcdcdcdcdcdcc",
+"8x8y939a9g9k9m9p9t9ya4a9afamatb0b7bfblbrbwc0c3c4c5c5c4c4c3c3c3c4c5c6c7c8c9cacbcbcccccccccccccc"
+],
+"x": 62,
+"y": -4
+},
+"edge_bush_paint": {
+"cell": 5,
+"light": [
+0.88,
+1.153,
+0.42
+],
+"pal": [
+0.6231,
+0.05,
+-0.6167,
+0.0,
+0.9854,
+1.1335,
+0.743,
+-2.4189,
+-0.9495,
+-0.33
+],
+"u": [
+"dfdad4cycsclcec7bzbtbmbhbcb8b5b3b2b1b2b3b5b8bcbg",
+"dgdbd6czcsclcdc5bxbpbibdb8b4b1azayaxaxazb1b4b8bd",
+"djddd7d0ctclccc3bubmbeb9b4b1azaxavatatavaxb1b5ba",
+"dldgdad2cuclcbc1brbibbb5b1azaxavataqaparauayb2b7",
+"dodjdcd5cwcmcbc0bpbfb6b1ayayayawasalalaoasavb0b5",
+"dsdndgd8czcoccbzbmbbb1awauaxb0b0avaaajaoarataxb3",
+"dwdrdldcd3crcdbzbkb6auaoaoaub3babfb0asaraqaravb1",
+"e1dxdqdid8cvcgbzbhb0alabaaajb0bjc0bhb0aqamanasaz",
+"e7e3dxdpded1ckc1bgata89s9l9racb3bgb6aoaeacagaoay",
+"ede9e4dxdnd9crc5bgan9u938i8a8j969o9p9l9m9ua6ajax",
+"ejehede7dxdjd0ccbiaj9g8b776d5z636j767v8k999wagay",
+"eoeoemeie9dwddcnbqak977m5y4h3l3e3q4p667n8u9raib2",
+"eueweweueoeddud4c4au9879512y1u1o1t2x53758q9vapbb",
+"eyf2f6f7f5ewegdrcqbe9p7j4y2g0g0g0g2d527f94aab4bp",
+"ezf7fefkfmfjf7ekdkc9an8n653k261l2r446h8ja0b0bpc6",
+"eyf8fkfvg5g8g2fjemddbyae8m6l56525o768ua8b8bxcfcr",
+"esf5fmg4gmgzh2gpfuemdbc6bdatad9k9oaeb8bycicwd6dd",
+"egevfhg9h2hsi7i3hbfzeidgcxcqclclcdclczdbdldsdwdy",
+"dwecf5g7hgimjjjtj7hlfne9dld6d6cld8dmdxe8egejekei",
+"d4dhehfyhpjil1lvlnjrgzf1e7drd6d6d6dredevf7f8f4ez",
+"c3c7dkfihskdmlo1ohmhiifxf2ecewecdrdrecfng0fvfnfe",
+"bbaaclewh8lao6pwr2o5jpgtg8h8htgnewewfhh8gtgfg1fq",
+"at9pc0fhjjmfpwr2p4najvhfgvhlkpiyh8h8ididhcgrgbfz",
+"a58jbffhjjn0mlnwnglrjhhqh7hoi6hohfiyidhqhcgvggg4",
+"9c7eaaeciyjakilblbkcixhrh9h9hdhahghuhthjh6gsggg6",
+"8t6894clfghdinjgjmj6idhmh6h1h1h1h5hbhch6gygogeg5",
+"9i97aockecg3hci4ifiahvheh2gwgugugwgzgzgvgqgjgbg4",
+"asavbocwe8figjh9hlhmhfh6gxgsgpgpgpgqgpgngjgdg8g2",
+"btbzcjddebf9g2goh0h4h2gxgsgoglgkgjgjgigggdg9g4fz"
+],
+"v": [
+"dcdbd9d7d4d0cwcqckccc4bvbmbdb6b1azazb1b6bbbibqbx",
+"dedcdad8d5d1cwcrcjcbc1bqbfb5axaraoapasaxb4bdbmbu",
+"dfdddcdad7d3cycsckcbbzbnb9axanahaeafajapayb8bibs",
+"dgdfdddbd9d5d0cucmcbbzbkb5aqaea7a6a8acaiasb4bgbs",
+"dhdgdfdddbd8d3cxcpcec1bkb2ala7a0a0a6a9aeapb3bgbt",
+"djdidhdgdedbd7d1ctcjc5bnb3aja39v9vaba8adapb4bjbw",
+"dkdkdjdidhdedbd6czcqcdbvbaama29q9g9wa5afatbabqc2",
+"dldldldldkdidfdcd6czcoc8bnaya89q9g9qa6amb4blbzcb",
+"dndndndndndmdkdided8d0cpc8bmava59ua3amb5bmc1cdcl",
+"dododpdpdpdpdpdndldided7cxckc1bhb5b9bmbzcbckcrcx",
+"dodpdqdrdsdsdtdtdsdrdpdmdidcd6d0cvcsctcwd0d3d6d8",
+"dpdqdrdtdudvdwdxdydzdzdxdudpdndpdqdqdodldkdjdidh",
+"dpdrdsdudvdxdze1e3e5e6e5e0dodgdqdxe1e3e1dydudrdo",
+"dpdrdtdvdxdze1e3e6eaedeee8drchdcdse7eeece7e2dxdt",
+"dodrdtdwdye0e3e5e9edejeneoelenfyf5euerelede6e0dv",
+"dndqdtdwdze2e4e6eaefenewf6ffg5j0glfkf2eqege8e1dw",
+"dmdpdtdxe1e3e5e7eaefepf2fkg7guh4gjfpf6erege6dzdu",
+"djdndsdye3e6e8e8e9edemf1fogfi4i4gbflf6eqece2dvdq",
+"dfdjdrdze6ebebe9e7e8eeesfhgtgefyflfrfceoe6dudndj",
+"d8dddne1ecejehece6e3e3e7eif3enenfjhpffehdsdhdddb",
+"czd2die3emeuepece2dydsdjd8cxchcxengefydpd2czd0d2",
+"cschdce8f3fjf3e8dsdwdld0c6ararb6cxe8dcc2c8cgcoct",
+"cnchcxe8f3f3endse0dwdhcsbyb3909vb6bmb6abbhc0cdcm",
+"ccc2che8f3f3eme9e2dvdfcsc2baarb1b49g8lanbabtc7ch",
+"bzb6c2dsf3elehe9e2dtdecvcabsbhbeb3aia9aqbcbsc5ce",
+"bub6bmcxdse6e7e4dydqddcycjc5bvbobfb5b1b7bkbvc5ce",
+"c1bxcacvdedrdxdxdtdnddd1cpcec5bybrblbjbmbtc1c8cf",
+"cdcdclcydadkdqdrdpdkdcd3cuclcdc7c1bxbwbxc1c6ccch",
+"cncoctd1dadhdldmdldhdcd5cxcqcjcecac7c5c6c8cccfcj"
+],
+"x": 80,
+"y": 30
+},
+"edge_flowers": {
+"EDGE_Beige beige": [
+0.582,
+0.726,
+1.03
+],
+"EDGE_Beige dark": [
+0.539,
+0.615,
+0.712
+],
+"EDGE_Beige green": [
+0.539,
+0.615,
+0.712
+],
+"EDGE_Beige heart": [
+0.451,
+0.615,
+0.821
+],
+"EDGE_Beige lime": [
+0.539,
+0.539,
+0.713
+],
+"EDGE_Beige moss": [
+0.701,
+0.72,
+0.928
+],
+"EDGE_Beige stem": [
+0.539,
+0.615,
+0.712
+],
+"EDGE_Beige white": [
+0.768,
+0.855,
+0.481
+],
+"EDGE_Coral coral": [
+0.732,
+0.642,
+1.121
+],
+"EDGE_Coral green": [
+0.419,
+0.431,
+0.386
+],
+"EDGE_Coral heart": [
+0.39,
+0.365,
+0.597
+],
+"EDGE_Coral pale": [
+0.295,
+0.305,
+0.295
+],
+"EDGE_Coral peach": [
+1.232,
+1.07,
+1.256
+],
+"EDGE_Coral pink": [
+0.121,
+0.151,
+0.22
+],
+"EDGE_Coral stem": [
+0.399,
+0.428,
+0.513
+],
+"EDGE_Gold gold": [
+0.312,
+0.451,
+0.258
+],
+"EDGE_Gold green": [
+0.591,
+0.566,
+0.749
+],
+"EDGE_Gold heart": [
+0.373,
+0.446,
+0.616
+],
+"EDGE_Gold lime": [
+0.378,
+0.453,
+0.5
+],
+"EDGE_Gold stem": [
+0.402,
+0.446,
+0.531
+],
+"EDGE_Leaves heart": [
+0.764,
+0.716,
+1.305
+],
+"EDGE_Leaves moss": [
+0.882,
+0.882,
+1.166
+],
+"EDGE_Leaves stem": [
+0.882,
+0.882,
+1.166
+],
+"EDGE_Orange beige": [
+0.791,
+0.725,
+0.715
+],
+"EDGE_Orange green": [
+1.056,
+1.048,
+0.862
+],
+"EDGE_Orange heart": [
+1.056,
+1.048,
+0.776
+],
+"EDGE_Orange lime": [
+1.056,
+1.048,
+0.862
+],
+"EDGE_Orange orange": [
+0.757,
+0.851,
+0.593
+],
+"EDGE_Orange peach": [
+1.973,
+1.864,
+1.194
+],
+"EDGE_Orange stem": [
+1.056,
+1.048,
+0.862
+],
+"EDGE_Pale dark": [
+0.278,
+0.295,
+0.368
+],
+"EDGE_Pale green": [
+0.372,
+0.404,
+0.492
+],
+"EDGE_Pale heart": [
+0.319,
+0.404,
+0.582
+],
+"EDGE_Pale mint": [
+0.523,
+0.553,
+0.692
+],
+"EDGE_Pale pale": [
+0.493,
+0.544,
+0.652
+],
+"EDGE_Pale stem": [
+0.372,
+0.404,
+0.492
+],
+"EDGE_Pale white": [
+0.233,
+0.311,
+0.424
+],
+"EDGE_Pink coral": [
+0.276,
+0.336,
+0.502
+],
+"EDGE_Pink dark": [
+0.618,
+0.559,
+0.467
+],
+"EDGE_Pink heart": [
+0.653,
+0.565,
+0.615
+],
+"EDGE_Pink peach": [
+0.569,
+0.699,
+1.038
+],
+"EDGE_Pink pink": [
+0.609,
+0.776,
+1.109
+],
+"EDGE_Pink stem": [
+0.653,
+0.565,
+0.615
+],
+"EDGE_White beige": [
+0.348,
+0.394,
+0.635
+],
+"EDGE_White green": [
+2.153,
+2.153,
+2.5
+],
+"EDGE_White heart": [
+0.573,
+0.604,
+1.044
+],
+"EDGE_White mint": [
+0.334,
+0.334,
+0.442
+],
+"EDGE_White pale": [
+0.95,
+0.95,
+0.819
+],
+"EDGE_White stem": [
+0.716,
+0.716,
+0.948
+],
+"EDGE_White white": [
+0.435,
+0.561,
+0.794
+]
+},
+"edge_glade": {
+"cell": 5,
+"light": [
+1.234,
+1.09,
+0.765
+],
+"pal": [
+-0.0811,
+0.0374,
+-2.4725,
+-0.12,
+0.5701,
+5.477,
+0.3106,
+-3.5566,
+-0.3566
+],
+"u": [
+"lkl8kskfk8k4k2jyjujqjlj9inhpgfeydgc2as9o9092a0bodnfjh5ifjejxjxjjj0if",
+"mhlvl0kek7k7k7k4k2k4k8k4jlijgweyd2be9u88706w87ardpg8i6jrl1lplhknjpiv",
+"o2msl2k0jxk6kck5k1kdkyl9l0jwhuf4coaw996q4g405l9me1hbjdl5n0o2nblpk9j6",
+"r2orkpidiyjjk4jjiyk4lun0nln0kpg2clavaa5n0g0g0g7yewjjkpmfpwr2oem7kgj7",
+"r2mfiyiyk4lun0lak4kpmfnln0lahtcl949p9p520g0g0g9ph8jjk4luo6r2nvlpk2iw",
+"o6kpjjiyluorpwnllalanlo6mfidd67e4h5n7v6k4r4s78ckidiyhtjjlulmlfk8j5ib",
+"lcjjiyk4n0pwpwnlkplan0o6lafh7y100g5x7k7t7l8eaqdtgnecdrewidibilidhyhi",
+"krk4k4lunlornlk4htiylamfk4dr520g0g5c7s8u9haic2d7d6bf9494dvfngdgpgsgo",
+"l3lulumfmfluiyewd6fhidjjiddr520g506r8m9sanblcictc0aa7e7yb4dbeofefsfy",
+"l8mfluluk4htdravaabfewgnhtgn9p8h818v9uaobfc7cydhecc09p8jagc9dneif1fc",
+"kylukpjjhtewc09p94aad6g2jjk4e8bqasaqb2bic1cndcedgnecbsakb1c6d8e0ejew",
+"k8k2jjidh8ecc0avavcuebfugzgzfbdhcgc2c1c8cicxdge6eidqcnbwbycid7dse9em",
+"jij7iyidh8fhdrd6d6djejfhg0fxf5e6dfczcscscwd4dedpdrdfcxclclcwdbdre4ef",
+"j1itijhygzfrendydse4erfbfkfhf2ehdydkdcd8d8dadedidhdcd4czd0d7dhdse3ec",
+"ipihi6hngxg3fbeselerf2fbfffcf2epebdzdrdldidhdididhdedbd9dbdgdndve3eb",
+"ifi7hwhggxgcfsfff8f8fcfffffcf4euekeae2dwdrdpdndmdkdjdhdhdjdndsdze5eb"
+],
+"v": [
+"9pafbqdef5gohridiniqipimihi9hyhnhfhah3gofzf1dzcvbsas9t8y887t7r7z8c8q",
+"7h8ba3cjf2h7ijj6jaj7j3j1iyioi6hphhhkhmhagifee3crbiad9883736i6l747q8a",
+"4l5j7vbcf4i4jqk5jxjljejgjljbidhfh7hsibi5h8fue9cnb89z8p775q4u5a6c787y",
+"171n3t90f3jvlll6kajfjfjvl6l6ikfyfjhpjfjfi4geenchar9g855z3t2i4j5y707s",
+"1n2i5zbmhpllmwmhkqjvjfjfjfjvj0hphpj0kajvi4fye8chb6ar9v7a543d4z65737s",
+"22487pdsikm1nrnrmhllkqjfhph9i4jfkal6j5ich2fedqccc2chbm8l6e66666s7e7y",
+"6w5j90dchpl6o7p2o7nrmwjffyf3gtjvm1jgiihdg1eectbzdcdcbm906u79787f7s86",
+"967a9vcxgejvncp2o7ncllhpdsche8i4kqiphnghf0daboavbmar9g7p7p7m7o7u838e",
+"ap9vbmdsfyhpkqm1kqikgedcar9vc2fjgzhbgnfle3c8ad918l7p6u5j6x7h7s818b8l",
+"bnbmcxe8f3fyi4ikgee8bm9v8l859vdif7fufnesdbbc957454544o4865767s858g8r",
+"byb6chdce8f3gefydsbm9g857a7aascqe8eweue4crat8h5z3d3d5f5r6d787u8a8m8x",
+"c7bzb6c2cxenfjenchdbc8b3aca9bectdueceadocgap8m6h58555u6g6z7k828h8t93",
+"cebuabb6che8f3dcbmdad6cjc1bycgd7dse2dydecday9a7r6s6j6s767l808e8q919b",
+"cnc7bycgdae4ege1dhdmdnddd3d1d8dkdudydsd9cfbba28x857s7r7y878h8s929b9j",
+"d0cucud5dne4ece9e3e1e0dudpdndpdudxdwdpd8ckboaq9v978t8o8p8t8z979e9m9t",
+"dddbdedldwe6ecedeceae8e5e2e0dze0e0dwdodacpc1baama19o9g9d9e9i9m9r9xa3"
+],
+"x": 1144,
+"y": -4
+},
+"edge_mound": {
+"cell": 4,
+"light": [
+1.4,
+1.4,
+1.076
+],
+"pal": [
+0.0941,
+0.1281,
+-1.6468,
+-0.12,
+0.9906,
+-0.914,
+0.3609,
+-4.4878,
+-1.2878
+],
+"u": [
+"ecebeae8e8ecenfcgihtidk4oro6lwjxhpg0",
+"emekeheeeae8edetfth8htidlapbqhk5hlfj",
+"f1ezeuepejeae4e8epfhg2g2idk4lulagleb",
+"fmfjfcf7f6epe2ecececewecdrd6ecewd2c4",
+"gdg7fzfmgng2ecdrd6d6d6bf9p68686t8n9g",
+"h8gnh8gnfhewdrclc0bfbfaa7e3c0g0g5c77",
+"gih8gnfhdrd6clavaaaaaa9p6t0g0g2u425p",
+"g6h8g2drclbfavaa9paaavaa6t0g0g0g2r4n",
+"fffde2c0avaaaa9p9pavavav7y1l0g0g2f48",
+"eee0d0bq9paa9paaavbfc0bf6w0g0g21324i",
+"dmd7chbkavapakasbfc0ay9w773y2w3b4656"
+],
+"v": [
+"bab8b5azaoa69g8d6w544o483t4o5j5x696h",
+"bhbibibfb6aqa2957t6e5z5j5454545w656d",
+"bnbqbtbvbrbeara296857p7a6e5z5z5z6269",
+"bnbsc0cacdc2bdab9v9v9g90857a5z5j5v64",
+"bhbmc0cicxchc2b6b6b6b6b69g7p5j4o5i5x",
+"b6b6bmchdcdcchc2bmc2c2bm9v6u4o3t565q",
+"bhb6bmchdse8dscxc2bmc2b6906e484q4x5h",
+"bnb6c2dcenfjencxbmarar9v855j3d2i4857",
+"bzc5cze8fjfyenchb6abab906u4o3d2i4253",
+"cccpdfecfygeenc2b6arab907e4o2x424l5d",
+"cjcwdfe4enehdhc6bmb6ab987p5x4y505e5v"
+],
+"x": 1170,
+"y": 78
+},
+"edge_rock_paint": {
+"cell": 4,
+"light": [
+1.4,
+1.4,
+0.751
+],
+"pal": [
+0.3062,
+-0.0263,
+0.3924,
+0.0,
+0.6587,
+5.0159,
+0.3306,
+-3.9941,
+-0.7941,
+0.0
+],
+"u": [
+"918s8i867s7e706m6b625v5p5g4v4c4d4n4z5n6a6o6y",
+"99908o8b7v7e6w6f605p5j5h5e4s2r2r3c3x5s6g6t72",
+"9j9a8y8j807f6s655l5750535f5k525n5n5n686u7378",
+"9x9o9c8v897i6p5u514e44494u686t7y8j7y7y7i7e7e",
+"ada69v9d8n7r6p5i4b392n2y265n7e8j9494947u7i7h",
+"axauaka39b896w5a3j270g0g10527e8j8j8j7y79787h",
+"bkbmbib4ac947i5i350g0g0g1l52686t6t68685n6y7j",
+"c9cicnchbsai8p6j440g0g264h5n685n52525n687j7x",
+"cudfdye5doceah8b6h52525n6t7e6t5n686t8jaa8t8k",
+"d8e4f5fsfnejcoai958j8j8j7y7y7y7yaaavavav9m92",
+"d3edfth8h8g4f5csbiecec9p94949pavavavava69r9d",
+"c2d4hth8htidide9ccd6d6c0aaaaavavavavavaa9v9k",
+"av9494h8h8hthtdpcdd6c0avavavavavavavaia99y9p",
+"axai949p949494btc2c0bfavavavavavavanaha9a19t",
+"b4asag9p94948jazc2c0bfavavavavavavaoaiaaa39x",
+"b7b0apaea8a7acbdckdrdrcld6bfavavauaqakada7a1",
+"b9b5azauasavb7bycxdxg2htdravavavavaramagaaa4",
+"bab8b6b4b5bbbocad6ekh8h8bfavavb0ayauaoaiada7",
+"bbbabababdbkbvcdd3e0efecavavb5b3b0awaqakafaa",
+"babbbcbebhbnbxcacqd5d7chavavb5b5b2axasamahac",
+"b9bbbcbebibnbvc4cdcjcgbybfb8b7b6b3ayasanaiad",
+"b8babcbebhbmbrbxc2c5c2bubkbebab7b3ayataoajae"
+],
+"v": [
+"dododpdqdrdudye4edeof3fkg2gfgffqexehejekeee2",
+"dtdtdsdsdtdudye4ecepf7ftgih0h9fjdsdcejeoehe2",
+"dzdydxdvdudvdxe2eaenf7g0h2huikh9fjene8eveke0",
+"e6e5e3e0dxdwdwdze5egezfyhbkajvikhpgefyfceidq",
+"ehegede8e2dydvdvdze6eifhh9j0jfj0j0i4h9fae0d5",
+"eveueqekebe2dvdsdsdvdsenfygthphphph9gedvcsc7",
+"fcfdfaf3eqeadxdqdodcdse8f3f3fjf3fjendcc2b9az",
+"fxg2g1fufeere4dqdpdse8enenendscxchbm9v8l989j",
+"glgugygugdfjeidrdme8e8f3endsc2ar907a5z547284",
+"h9hmhththdgjf8dvd8dsdse8e8cxar855j3t2x2i5j72",
+"hwiciiikhphdgdebcic2chcxcxbm905j2x1n1n40596j",
+"igiwjfj0iki4hpf0brabb6bmbmab7p3t1n17173n566a",
+"iqjfjfjfj0iki4f3az909g9vab9g7a3d1n1731425866",
+"ifivjfj0j0iki4er9z7a7p8l90906e3d1n343s4m5g67",
+"huibiiiki4hph9e08y5z6e6u7a6u542x1n3f4a505n69",
+"h5hjhrhthfgrfjcb835j5z5z5j482x22383t4k575s6b",
+"gdgmgrgng5f6dgan7t6a5j5j3t2i1n1n36424r5d5w6d",
+"fjfnflfaendibs9k7g5w54482i1n172n3f484w5h5z6e",
+"epeoehe1dac6an8v745o4i2x1n172c303r4g525l626h",
+"dydsdhczc8b69w8f6y5l4a3017172e3b424p595q666j",
+"d9d1coc5bfai9e876y5r4k3c2h2c2w3p4e4z5g5w6a6n",
+"cocfc1biaua19484726252473l3g3r4a4t5a5p636g6r"
+],
+"x": 1184,
+"y": 14
+},
+"edge_sapling": {
+"cell": 5,
+"light": [
+1.4,
+1.4,
+0.961
+],
+"pal": [
+-0.0419,
+0.2,
+-1.959,
+-0.12,
+0.9752,
+-1.4765,
+0.4332,
+-4.3054,
+-2.4692
+],
+"u": [
+"m9mbmdmfmkmsn3ngnto4oboeoeobo2non3m7l1jpiihrhihlhohnhkhkhphyi3i2hpgzfveecrb9aaa0a7",
+"mcmdmdmemimqn3nmo5olovp0p3p2owoknzmzldjchfgegcgvh8h3grgoh0hki1i9i0h8fwdxbh967w7w8l",
+"mhmkmemcmemnmxnooip5pgpoptpxpvpop9oam5iwfhdzeig2gxgbf7ewflgrhsififhog8dra0664k5d6x",
+"mkn0mfmfmfn0lunlorpwpwqhqhr2r2r2r2r2o6iyaa8jaaewh8ecaa9pbfecg2htidhth8ew8j0g0g3o5l",
+"m9mcn0mflalan0o6pwqhqhqhr2r2r2r2r2r2oriyc09pd6idk4iyg2fhh8idk4lumfk4htecaa100g304e",
+"ltlnlak4iylunlpwr2r2r2r2r2r2r2r2r2qhoriddrdrgnlanlmflalan0o6pbpbnlk4htfhav2r0g0g3d",
+"lhl7kjidiykporr2r2r2r2r2r2r2r2r2r2pbn0jjgnh8kpmfo6o6o6orpbqhr2r2nljjg2ewc04h0g0g3e",
+"lbl1kik4kkljn0orpboro6n0mfn0mflululajjh8g2idkplun0n0nlorpwr2r2pbidgnecewdr6t0g0g42",
+"l8l1ktkpkqkbhththth8h8g2fhewecewfhfhfhewecgnidiyk4lan0nlpbpwpwlagnewewfhfh9p1l5b6c",
+"l5l1kwkqkejjhpbfd6drc0av9p94aad6fhg2gnfhg2gnhtididk4lan0o6oro6k4h8gnhtiyiddr5n8d93",
+"l3kzktklk5jahog5g6g6fnf0ekeif4ewgniyhtjjiyhtididhtjjlanloro6nlmfjjk4lamfluiddbbkbh",
+"l0kvkqkhk2jfikhuhjhch1gogfgfglgyhthtjjjjk4jjjjj2jekfm1o6pwqhqhnllan0nlornlj2g8ebdi",
+"kwkskmkek2jmj4ipiei5hxhphjhhhihpi1idididiyjjjajejvkqm0n7nyo6nrmqmcorpwmolejjhgfxf0"
+],
+"v": [
+"6n6n6p6r6v70757a7f7i7l7m7m7l7j7f7a75727173767b7g7l7p7s7t7p7h776u6h645r5g544u4m4j4k",
+"6i6h6j6m6q6w72787f7l7o7p7p7p7o7i7b746y6x71777f7l7s7z878a877w7h716k635o5b4x4h454348",
+"6b696e6h6l6r6y737d7n7r7r7s7v7w7p7c716s6p6x787l7t808b8q928x8g7w7c6q645m594s413f3i3u",
+"675z6e6e6e6e6u6e6u7p7p7p7p858l857a6u6e5z6u7a8585858l9garab9g8l857a6e5j5j543d22333j",
+"6a665z5z6e6u6u7p858l857p7p85857p7a7a6u6e6u7a7p858l8l9vab9v90857a5z544o544o3t222v36",
+"6d675z5z6e6e7p909g908l857p7p7p7a7a7a6u6u6u6u7a7p858l90907p7a6u6e5j4o484o54482i1n2v",
+"6g6c685z5z6u85909g9085857p7a7a7a6u7a6u6e6e6e6e6u6u6u7a7a6e5j5454544o4o545j4o2x222z",
+"6l6j6g6g6q7c858585858585857p7p7p7a6u6u6u6e5z5z5z5j5j5z5z5j4o484o5j5j5z5z5z543d2239",
+"6r6q6q6u737e7a7a7a7a7a7p7p858l857a6u6e6e6e5z5z5z5j5j5j5z5j4o484o5j6e6u7a6u5j3t3y3y",
+"6v6w6y71777b7a6u6e6e7a7p7p85857a5z5j5j5z5z5z5z5z5z5z6e6e5j4o484o5j6e6u7a7a6e4o4s4o",
+"6z707275787a787371737c7j7m7l765z5j545j5j5z6e6e6e6e6e6u5z544o4848545z6e6e6u6u5q5a54",
+"71727476787a797877797d7f7f796u6b5j5z5z6e6e6u6u6g6b69615j4o483t48545j5z5z6e6a5y5l5e",
+"7374757778797a797a7a7b7b79736s6g6c6u7a7p7p7p6u6j6c665w5k564v4q4x5b5j5j5x64635x5p5j"
+],
+"x": 362,
+"y": -4
+},
+"edge_sapling_paint": {
+"cell": 4,
+"light": [
+0.445,
+0.539,
+0.319
+],
+"pal": [
+0.1379,
+0.05,
+-0.0683,
+0.12,
+0.999,
+-0.3018,
+0.5487,
+-4.1529,
+-2.0018
+],
+"u": [
+"o7o5nqncn3lnj5g9dlbxbjbsc5chcqcwd1",
+"pqplp1obormgjifhbo9k9vasbjc2cfcpcv",
+"r2r2qhqho6o6j8ed9w7e8sa3b3brc8cjcr",
+"pqr2r2orn0mfidda7e6t8k9vawbnc5chcp",
+"nvo5mxmflajjh8bf7e6t8ra0azboc5chco",
+"l6kvjzjjh8gnewav8j7e9dagbabvc9cjcp",
+"iuiehogkewecdrbf949pafb6bsc7cgcncr",
+"h2ghfie3c0cld6d6c0bubsc3cdckcocrct",
+"frf4e7cybfavd6ecewdqd7d0cycxcwcvcv",
+"ete9djcobwaaclewgnewe6doddd6d2cycw",
+"e5dod4chbn9pc0ewhtfkete3dmdbd4czcw",
+"dmd9ctccbvbpbfech8gnf5e7dndbd4czcu",
+"d7cvcjc6bsbeaaclfhgneqdxdhd8d1cwcs",
+"cuckc8bvbeap94avd6ewdsdgd8d2cyctcq",
+"cjc9bybkb2ab9494bfd6drd6d1cycvcrcn",
+"c8c0bpbdawab9q7yaac0d6cyd0czcvcqcl",
+"bzbrbib7atab9k7y94bfd6d8dcd6czcrck",
+"brbkbcb3arac9p8j94bfdrecdzdkd5ctci",
+"bkbdb6azaqaha6a39pc0ecgnepdzdccucf",
+"bcb6b0auapakahaf9pc0ewh8fbeidicrc9",
+"b4ayatanajagaeab9pbfecgnhtexdfcibz",
+"awaqakaea9a4a19y9paaclewgne4ctc1bj",
+"aoahaaa39v9n9f968p7e9pc0ewctc2beaz",
+"afa79z9q9f928l7v6j3c5294cldrbgaoae",
+"a79y9o9c8z8h7t6u5d3c1l5n94bfa79w9s",
+"9z9p9d908k7z7869513t103x7y9p9p9d9b",
+"9s9h948q887m6u5v4o350g3c7e94948x8x",
+"9l9a8x8i7z7d6m5n4f2v0g3c687y858e8j",
+"9h958s8c7u796j5o4n3j31264h6c7c7u86",
+"9d918o8a7t796m5w554f3z3z4u5v6u7g7w",
+"9a8z8n897t7c6t685o564w4y5e626q7b7r",
+"998y8n8a7w7h716l665u5n5p5y6e6v7c7q"
+],
+"v": [
+"77797b7974736x6h5w5h5h5s656g6r7077",
+"71747b7c6u766y69584h4r5d5x6c6p6z78",
+"6u6u7a7p7a7a6z604o3d4d565t6b6p707a",
+"726u7p7p7p7p6u5u3t3t4i585v6d6s747d",
+"7b7d7m7p85857a54483t4s5g626k6y797i",
+"7m7p7s7p85857a5z4o48595v6e6u777g7o",
+"7v7x81868l8l856u5z5j5z6g6v787i7q7w",
+"83858a8i9090907p6u6w6w767f7o7v8085",
+"8a8c8g8l8l909g9085807w7x8185888b8e",
+"8f8i8l8n8p8l9g90908s8o8m8l8l8l8m8n",
+"8l8n8p8s8s8l90909g9e9b96928z8x8x8w",
+"8r8t8v8y8z92909g9v9v9s9l9f9b989594",
+"8w8y9195999e9g9varara49u9o9j9g9d9b",
+"9194979b9g9m9vababara49y9u9q9n9j9g",
+"95989c9f9j9m9g9v9v9v9v9z9y9v9s9o9k",
+"999c9g9j9l9n9m9g9g9v9va3a3a19w9s9o",
+"9c9g9j9m9o9o9l909vababaeaba59z9u9p",
+"9f9i9m9p9r9s9q9g9varb6araha8a09u9q",
+"9i9l9o9s9w9za1a6abarb6arafa59y9s9o",
+"9j9n9q9v9za5adaob6b6b6aba39w9s9o9k",
+"9k9o9s9wa1a8aiawbmb6ar9v9g9l9k9h9f",
+"9l9o9s9wa1a8ahatb6b6ar9v909a9a9998",
+"9k9n9r9u9za4aaaianb6ab9g8l8w8x8z91",
+"9j9m9o9r9u9xa0a3a4ab9v9g8l858n8r8t",
+"9i9k9l9n9p9q9q9p9m9g9g9g908l8i8i8m",
+"9g9h9i9j9j9i9g9d98908l908l8l858a8g",
+"9e9f9f9e9d9b97918s8g858585857p848c",
+"9c9c9c9a9895908s8g7z7a7a7p7p7z848a",
+"9a9a999794908u8m8b7x7j6u7a7r7y858a",
+"98989694918x8r8k8a7z7n7g7k7s80868b",
+"979694928z8v8q8k8c847w7s7t7x83888c",
+"959493918y8u8q8k8f8984818183878a8e"
+],
+"x": 500,
+"y": 44
+},
+"edge_shrub": {
+"cell": 5,
+"light": [
+1.4,
+1.4,
+1.4
+],
+"pal": [
+-0.1165,
+0.1278,
+-0.5258,
+0.0971,
+0.9993,
+-0.2481,
+0.4183,
+-5.3867,
+-3.1932
+],
+"u": [
+"cxcyd0d4dadme4evfifjfff0etfdgui5iliqiqibgleod7c9bzc8cqd8dkdlded0cmc8bwbnbhbdbab9b9",
+"cucucvcxd2dee1eyh8gnh8fheif8h9k4kpkplaluh4ezcwbfbcc3d5e2elele4dgctc9btbibbb7b5b5b5",
+"cqcpcocncpcydnewfhfhdrc0doepgihtiykpiyidiyh8bo9oadc4e0fogkg9f7e1d0c7bobbb4b1b0b1b2",
+"cmckchccc8c6cgdrdrdrecd6cle7fngnfhidiyh8ecav9p689pcmfhidk3ivgoend3c1bdb1avauavayb0",
+"cicgcac1bqbfavaaaac0bfcld6eef1ecgnh8gnfhc0946852aaechtnlr2l9i9f1cwbmaxamakanasawb0",
+"cfcdc6brbaavaa9pavc0ewhtgnf5ewfbh8htewav7e3c1l3x7yclgnk4orr2irejc4ata8a3a9ajatb0b3",
+"cbccc7boaaaa9paa9pc0driyhtfsezf1h8fhd65n3x1l103c689pbffhh8lafqcman9m9a9ia1amb3bbbc",
+"c4cacdc6avavc0aa949pc0gnidhtf1ecg2ewaa2r260g106894bfav949pc0bb9u8m80848wa1b5bvc1bu",
+"buc6cibfdrecdrd6aa9pavc0ecfheldec9av6t1l100g3c7ycldr9p526t687g6w67606n8bajcjdndgcm",
+"b7clclewewh8htgnecc08javech8edctau947e2r0g0g2r9ph8idd66t2r104b3z3j3k4o7sbuf9h4fodf",
+"9g8jclecgnjjk4k4htclclc0clewe9cyar8j7e3x3c3x52avk4n0g26t100g0g100g0g0g7efhkpo6gudg",
+"7a4h7ebffhidk4kpiyewc0avclewgndibmajav7e685n7ed6kporh84h0g0g0g0g0g0g0g52d6gniyecc3",
+"5p0g1l6tc0gnidk4idewclbfclececdacbc9ewecaaaacldrlaorht9p260g0g0g100g0g267ybfclag9x",
+"694g0g2r94d6ewhtgnewdrd6d6drdrcicbcvg2ewclc094fhmfo6labf5n3x3x2r261l0g1l527y686t8b",
+"7a510g0g5n94ecjjidecd6aaaac0cl94bvcec0d6aa7e9pd6kpnlnlhtc0avaaaa68261l1l3c6868527z",
+"8m766h8c8jc0htkplag2d6avcldrcl9pbubzbrav947y9pecjjqhqhn0kpidh8g2cl6t6t7e6t8j6t6t98",
+"a59wafc1drfhiymflaewcldrc0ecclbfaaaaaa9p949p94g2lur2r2r2r2qhorluewavbfavclclcld6bw",
+"bgbocgdrewg2idkpiyh8fhecgnewecdrdrdrd69pavd6d6h8n0r2r2r2r2r2r2orhtc0bfdrewg2h8hte6",
+"cccqdeebf6ghidhtk4g2fhfhh8gng2hth8g2ewclececfhkpormdmzn6n3n9r2qhgnaac0ecgniyjjg1ej",
+"cydbdvekfdgeh7hfhdgggng2iyfhiykplulaiyg2efekfui4k2kdkmkskvlaltk9gmdtdqfhiyghgffiea",
+"dcdoe4eofafxgeglghg7g3g6gigdh1hri2hognfjevexfqgyi1imiwj2j4j6iyhvg2elebf1fwfmf6emdx"
+],
+"v": [
+"3v3t3r3o3l3h3c3733312y2y33352w2n2m2q2t2w323a3j3s40464a4c4d4d4d4e4e4f4f4g4g4h4h4h4h",
+"3v3t3r3o3k3g39342x2x2i2i31352s22222i2i2i2x323e3r42494d4e4d4d4d4e4f4f4g4g4h4h4h4i4i",
+"3v3t3r3o3k3f382x2x2x2x2x36382x2i2i2i2x2x2i2i3b3s454e4h4f4d4c4d4e4f4g4g4h4h4i4i4i4i",
+"3w3t3r3o3l3g3b2x2x2x2x2x2x3e342i2x2x2x2x2x2x2x3t4c4o4o4f48484b4d4f4g4h4h4i4i4j4j4j",
+"3w3u3r3o3k3h3d3d3d3d3t3t3t3s3f2x2x3d3d2x2x2x3d484o5454483t43484c4f4g4h4i4i4j4j4k4k",
+"3y3v3r3n3j3d3d3d3d3t48484o493u3i3d3d3d3d3d3t484o54544o483t3t464c4f4h4h4i4j4k4l4l4l",
+"403x3t3m3d3d3d3d3t4854545j4p4a3x3t3t3d3t3t484o545j5j5448483t4a4f4g4h4i4j4l4m4n4n4m",
+"42403w3p3d3d3d3t484o545454544n48483t3t48484o54545j5j544o4o4o4j4i4h4h4i4l4n4p4q4p4o",
+"4645413t3d3d3t484o4o4o5454544u4g4848484o4o54545j5z5z5j544o544o4j4g4h4j4n4s4w4x4u4q",
+"4a48483t3t3t484o4o4o54545454544q4e48484o54545j5z6e6e5j4o4o544m4f4e4h4k4r505759514s",
+"4f4o484848484o4o4o54545j5z6e5o544j48484o4o4o545z6e5z5448484o4o48484o4o545j5z5z534p",
+"4h4o4o4o4o4o4o4o4o545j5z6e6u7a5j4p4e484o4o4o4o545j544o483t4848484848484o4o54544n4h",
+"4g4o4o4o4o4o4o48484o545j5z6e6u5g4r4e48484o483t484848483t3t4848483t3t3t3t3t3t3t4145",
+"4a4b48484848483t3t3t484o545j5j544o4c4848483t3t3d3d3t3t48484848483t3d3d2x2x2x3d3d40",
+"44413t3t3t3t3d2x2x3d3t4o545454544k48483t3t3t3d3d3d3t3t484o4o4o483t3d2x2x2x2x3d3t4b",
+"3y3v3r3i2x2x2i2i2i2x3t4o4o4o4o4o493z3u3d3d3d3d3d3t3t484o545j5j4o3t3d2x2x3d3t4o5450",
+"3u3q3i342i2i22222i3d484o544o4o483t3d3d3d3d3d3t3t484o545j5z6e6e5j4o3t3d3t48545z6e5v",
+"3r3m3d2z2i2i2i2i2x3d48544o4o483t3d3d3d3t3t3t484o545j5z6e6u7a7a6u5j4o4o545z6u7p856m",
+"3p3k3d332v2s2i2x2x3t4o544o483t3d3t484848484o54545j555d5p626m8l856u5z5z6u7p85907b6n",
+"3p3l3f3934312z353f3x484o48483d3d4854544o4c4f4m4t4z50565g5s6a6s6n665w6a858l7c7d6z6g",
+"3q3n3j3f3c3a3b3f3o3z484c4a453x3w464g4j4g4e4f4j4o4s4w52595i5t61615x5w6b6y776y6q6h66"
+],
+"x": 462,
+"y": 74
+},
+"edge_tuft": {
+"cell": 5,
+"light": [
+1.264,
+1.177,
+0.718
+],
+"pal": [
+-0.1461,
+0.0668,
+-0.6512,
+0.1147,
+0.993,
+-0.7898,
+0.6991,
+-5.0293,
+-2.288
+],
+"u": [
+"978r8a7u7k7n868z9nahbdced1cucec4bpb9asac9x9i948s8i89817v",
+"9a8o7x746h6f778j94avc3dmevdtc0cbbybhazah9z9i928o8c837v7p",
+"9k8s7o6a4y4e5h7d94avewewjjfhd6c0c4bob8apa39h8y8i857v7n7h",
+"a49a7t5j3k103c527yaaewiyjjg2drclc9c2bwb8aa9g8t8b7w7l7d77",
+"b3aj935u0g0g2r4h689pd6g2gnewd6d6cid9dnc8ah9e8n817l7a726w",
+"chcocia73c2r3c4h4h6t94bfc0bfc0clech8idcpad998f7p776v6o6j",
+"e0f4gpjjbf5n4h3c3c52687e8j949p9pbfd6ewb7a39f8b776m6c6765",
+"fah5k0qhk4c06t4h3x3x4h687y7e6t686t8jaabfbfav7t6a5v5r5p5o",
+"g1i6lfr2pwiybf7e5n525n6t6t683x2r3x526t949p946t5254535356",
+"g6i1kgmir2pwiyd69p8j7y7e6852261l2r2r527y947e523c454a4e4l",
+"fxhcj0ktmir2qhkpgndrav7y6t522r1l1l26527y9p6t3c1l313b3j3y",
+"figkhsj5ksmir2r2n0iydraa6t4h2r100g265294945n260g1z202j3a",
+"ezftgqhriykfljleqhmfh8c0946t2r1010104h7y7y3c0g0g0g0g1x2w",
+"egf3frghh9i1ijizj9hfiyecc08j5226102r4h6t68260g0g1026292x",
+"dxeeevfdftg6gegfg2faegcdakcl9p6t523c5268523c1026262d2p38",
+"dfdre3edemerereke4decgb4a09e8lbf946t686t5n4h3c3c31313a3n",
+"cyd6dddkdndndjd8crc3b9aa9e8p8c8c7t948j8j7y6t5n4f3x3t3w43",
+"cicncrcucucrclc9btb7ai9r908f7z7q7l7p7l7vaa9p6k5c4q4h4f4j",
+"c3c6c8c9c7c2bubjb4ala09d8s897u7j7e7c7c7o867w6w5v5a4z4w4w"
+],
+"v": [
+"4r4r4s4u505c5x6t7o89827l736m6a6h6r6z737574726z6w6t6q6o6l",
+"4l4k4j4j4m4v5h6o859v8x83796l5j6g6v767c7e7c78736z6v6s6p6m",
+"4g4d4a47474a4o5n6e9gc28i7p6e5z6e747j7s7s7m7f78726y6u6q6n",
+"4a46413v3u3t3t48548lb6ab7a6e6u857t898l8e7z7l7c75706v6r6o",
+"46403t3m3d3t3t3t4o6u90856e5z7a9g8o9ka49c8b7q7e77716x6s6o",
+"443x3p3g2x2x3d3d485j6u6e5j5j6u90abc2dc9v8c7p7f79746z6t6p",
+"433y3q3d2x2x2x3d3t48545j54545z7a90abbm93827m7f7d79726v6p",
+"454241483d2x2x2x3d3t4o5454545j6e859g9v90857p7h7o7i766v6o",
+"47464b54483d2x2x3d3t484o54545j6e7p8l857a6u6u7p8l7r776u6l",
+"48474a4b4o3d2x2x3d3t484o54545j6e7a7p6u5z5z6e7p907p726o6h",
+"494746443y3t2x2x3d3t484o54545j6e6u6e5j5j5j6e7p8l776o6f6b",
+"4b4845413v3o3d3d3t484o4o5j5z5z6e5z544o4o545z6e6u6f676564",
+"4d4a47443z3u3s404o4o4o545j5z6e5z544o484848545j5z5z5z5z5z",
+"4f4d4b484544454b4k4s545j5z6e5z5j5448483t3t484o5j5z5z5w5w",
+"4i4g4f4d4c4c4e4j4p4x555f5q5z5j5j5j5j4o3t3t3t4o545z5s5s5s",
+"4l4k4j4i4i4j4l4p4u51585f5n5r5t6e6e6e5j4848484o545e5l5n5p",
+"4o4n4n4n4n4o4r4u4z54595f5k5o5s5x606u5j4o4o4o5452595f5j5m",
+"4r4q4q4r4r4t4v4y52565a5f5i5m5p5r5u5u5e5154545053575c5g5j",
+"4t4t4t4u4v4w4y5154575b5e5h5k5l5n5m5j5c5552525255585c5f5i"
+],
+"x": 164,
+"y": 1086
+}
+}

@@ -109,15 +109,15 @@ def bigp(f):
     return lambda P, N: f(hs(P), N)
 
 
-EYE_AT, EYE_HALF = (0.0605, 1.5655), (0.0250, 0.0318)      # where the eyes sit and how far their visible edge runs from there
-MW, MX = 0.0630, 0.0030            # half width of the smile and how far it is drawn to the far cheek
+EYE_AT, EYE_HALF = (0.0605, 1.5730), (0.0250, 0.0318)      # where the eyes sit and how far their visible edge runs from there
+MW, MX = 0.0745, 0.0010            # half width of the smile and how far it is drawn to the far cheek
 GAPE = [0.0058, 0.0125, 0.0004]    # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
 
 
 def smile(x):
     """Height of the line between the lips, how full the lips are there, and the cosine of its slope."""
     u = np.abs(x - MX) / MW
-    return 1.4630 + 0.0275 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.055 * np.minimum(u, 1.2) / MW) ** 2)
+    return 1.4600 + 0.0310 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1)), 1 / np.sqrt(1 + (0.062 * np.minimum(u, 1.2) / MW) ** 2)
 
 
 def gape(x):
@@ -216,13 +216,16 @@ def head_paint(P, N):
     c = mix(c, hexc('c45c3f'), 0.46 * gauss(M, (0.0, 1.5200, 0.182), (0.030, 0.022, 0.030)))        # nose
     E = ears(P)
     e = ear_f(E)
-    inner = step(0.0290, 0.0060, np.linalg.norm(local(E, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
-    c = mix(c, hexc('ba4f31'), 0.74 * inner * step(0.138, 0.150, E[:, 0]))
+    inner = step(0.0330, 0.0130, np.linalg.norm(local(E, EAR_B - [0.004, 0.003, 0.006], EAR_R) * np.array([0.8, 0.66, 1.0], F32), axis=1))
+    c = mix(c, hexc('ad3009'), 0.95 * inner * step(0.138, 0.150, E[:, 0]))
     c = mix(c, hexc('c77151'), 0.40 * step(0.016, 0.006, e) * step(0.140, 0.156, E[:, 0]))
     ym, full, cs = smile(P[:, 0])
     v, front, u = (P[:, 1] - ym) * cs, step(0.05, 0.08, P[:, 2]), np.abs(P[:, 0] - MX) / MW
     a = gape(P[:, 0])[0]
     lip = np.abs(v) - a                                                                            # distance from the edge of the lips
+    corner = np.hypot(np.abs(P[:, 0] - MX) - MW, P[:, 1] - smile(np.array([MX + MW]))[0][0])
+    c = mix(c, hexc('8a3829'), 0.66 * front * np.exp(-(np.maximum(lip - 0.0025, 0) / (0.0055 + 0.0060 * full)) ** 2) * step(1.12, 0.86, u))                      # broad rosy lips with a soft edge
+    c = mix(c, hexc('9a3413'), 0.46 * front * np.exp(-(corner / 0.0105) ** 2))                                                                                  # redder where the smile meets the cheeks
     c = mix(c, hexc('ae4e37'), 0.28 * front * step(-0.0010, 0.0020, -(v + a)) * step(0.0150, 0.0060, -(v + a)) * step(0.80, 0.40, u))      # lower lip
     c = mix(c, hexc('8c3c26'), 0.40 * front * np.exp(-(np.maximum(lip, 0) / 0.0026) ** 2) * step(MW + 0.004, MW - 0.010, np.abs(P[:, 0] - MX)))
     deep = -head_f(P, True)
@@ -230,8 +233,8 @@ def head_paint(P, N):
     c = mix(c, hexc('b8503f'), 0.85 * front * step(0.0050, 0.0080, deep) * step(-0.0026, -0.0040, v) * step(0.62, 0.40, u))      # tongue
     line, w = shut(P[:, 1] - ym, a / cs, np.minimum(a, GAPE[2]) / cs) * cs, 0.0014 * full ** 0.6 + 0.0014
     ends = np.hypot(np.abs(P[:, 0] - MX) - MW + 0.0010, P[:, 1] - smile(np.array([MX + MW]))[0][0])
-    c = mix(c, hexc('5a2013'), 0.92 * front * step(0.0046, 0.0026, ends) * step(0.0060, 0.0045, deep))                             # round ends
-    return mix(c, hexc('5a2013'), 0.92 * front * step(w + 0.0012, w - 0.0008, line) * step(1.03, 0.97, u) * step(0.0060, 0.0045, deep))      # the smile, drawn where the lips meet
+    c = mix(c, hexc('682618'), 0.92 * front * step(0.0046, 0.0026, ends) * step(0.0060, 0.0045, deep))                             # round ends
+    return mix(c, hexc('682618'), 0.92 * front * step(w + 0.0012, w - 0.0008, line) * step(1.03, 0.97, u) * step(0.0060, 0.0045, deep))      # the smile, drawn where the lips meet
 
 
 # ================================================================ clothes
@@ -984,8 +987,8 @@ def snap(p):
 
 
 BROWS = [smooth_line([snap([q]) for q in line], 11) for line in (
-    [(-0.0400, 1.6365, 0.1440), (-0.0550, 1.6420, 0.1393), (-0.0710, 1.6405, 0.1331), (-0.0855, 1.6300, 0.1269), (-0.0970, 1.6130, 0.1160)],
-    [(0.0420, 1.6365, 0.1490), (0.0570, 1.6420, 0.1435), (0.0730, 1.6405, 0.1391), (0.0875, 1.6300, 0.1319), (0.0990, 1.6130, 0.1230)])]                       # near and far, as in the painting, a little higher at the inner ends
+    [(-0.0400, 1.6370, 0.1440), (-0.0550, 1.6410, 0.1393), (-0.0710, 1.6395, 0.1331), (-0.0855, 1.6310, 0.1269), (-0.0960, 1.6180, 0.1170)],
+    [(0.0420, 1.6370, 0.1490), (0.0570, 1.6410, 0.1435), (0.0730, 1.6395, 0.1391), (0.0875, 1.6310, 0.1319), (0.0980, 1.6180, 0.1240)])]                       # near and far, as in the painting, a little higher at the inner ends
 
 
 def brow_line(P):
@@ -998,7 +1001,7 @@ def brow_f(P):
     r, t = brow_line(P)
     s = head_f(P)
     side = np.sqrt(np.maximum(r ** 2 - s ** 2, 0))
-    return (np.hypot(side, s * 2.5) - np.interp(t, [0, 0.15, 0.40, 0.75, 1], [0.0110, 0.0124, 0.0116, 0.0090, 0.0050])) * 0.60
+    return (np.hypot(side, s * 2.5) - np.interp(t, [0, 0.15, 0.40, 0.75, 1], [0.0150, 0.0170, 0.0163, 0.0130, 0.0080])) * 0.60
 
 
 def brow_paint(P, N):
@@ -1015,7 +1018,7 @@ class Eyes:
     """Two domes on the face, made like Simm's: the iris fills the whole eye, the same lights in both, both look straight ahead."""
     name = 'eyes'
     specs = [eyes.seat(big(face_f), *world([k * EYE_AT[0], EYE_AT[1], 0])[:2], *(np.array(EYE_HALF) * HS[:2]), rest=0.965, na=44, nr=9) for k in (-1, 1)]
-    picture = eyes.picture(wide=1.04, pupil=0.52, iris='34180c', glow='8a4c26')
+    picture = eyes.picture(wide=1.04, pupil=0.52, iris='34180c', glow='8a4c26', spark=0.62, dim=0.70)
     V, N, T, UV = eyes.domes(specs)
 
 

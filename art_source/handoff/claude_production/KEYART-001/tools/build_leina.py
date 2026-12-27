@@ -177,14 +177,14 @@ def streaks(X, Y, I, shade=1.0):
 # ================================================================ head
 HC = np.array([0.0, 1.262, -0.005])
 EYE_AT, EYE_HALF = (0.0565, 1.2510), (0.0225, 0.0275)                  # middle and half size of the visible eye
-MW, MOUTH_Y = 0.0450, 1.1555                                           # half width of the smile
+MW, MOUTH_Y = 0.0525, 1.1610                                           # half width of the smile
 JAW = np.array([1.2235, 0.0200, 0.1200, 0.0867, 0.1243])               # lower face: y, z, half width, half height, half depth
 CHIN = np.array([1.1343, 0.0787, 0.0663, 0.0373, 0.0631])
 
 
 def smile(x):
     u = np.abs(x) / MW
-    return MOUTH_Y + 0.0175 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1))
+    return MOUTH_Y + 0.0190 * np.minimum(u, 1.2) ** 2.0, np.sqrt(np.clip(1 - u ** 2, 0, 1))
 
 
 GAPE = [0.0050, 0.0105, 0.0004]                                        # the mouth is modelled open and closed afterwards: half height and depth as modelled, half height at rest
@@ -348,15 +348,16 @@ def head_paint(P, N):
     v, front, u = P[:, 1] - ym, step(0.06, 0.09, P[:, 2]), np.abs(P[:, 0]) / MW
     a = gape(P[:, 0])[0]
     lip = np.abs(v) - a
+    c = mix(c, hexc('9c4425'), 0.80 * front * np.exp(-(np.maximum(lip - 0.0014, 0) / (0.0040 + 0.0046 * full)) ** 2) * step(1.12, 0.84, u))                      # rosy lips with a soft edge
     c = mix(c, hexc('b65138'), 0.30 * front * step(-0.0010, 0.0016, -(v + a)) * step(0.0120, 0.0045, -(v + a)) * step(0.85, 0.40, u))      # lower lip
     c = mix(c, hexc('913c29'), 0.40 * front * np.exp(-(np.maximum(lip, 0) / 0.0022) ** 2) * step(MW + 0.003, MW - 0.008, np.abs(P[:, 0])))
     deep = -face_f(P, True)
     c = mix(c, hexc('521a14'), front * step(0.0026, 0.0050, deep) * step(0.0004, -0.0010, lip) * step(0.99, 0.80, u))
     c = mix(c, hexc('c0594a'), 0.85 * front * step(0.0045, 0.0070, deep) * step(-0.0024, -0.0036, v) * step(0.62, 0.40, u))      # tongue
     line, w = shut(P[:, 1] - ym, a, np.minimum(a, GAPE[2])), 0.0011 * full ** 0.6 + 0.0009
-    c = mix(c, hexc('5e2216'), 0.92 * front * step(w + 0.0012, w - 0.0006, line) * step(1.03, 0.97, u) * step(0.0055, 0.0040, deep))      # the smile, drawn where the lips meet
+    c = mix(c, hexc('6e2a18'), 0.86 * front * step(w + 0.0014, w - 0.0008, line) * step(1.03, 0.97, u) * step(0.0055, 0.0040, deep))      # the smile, drawn where the lips meet
     ends = np.hypot(np.abs(P[:, 0]) - MW + 0.0008, P[:, 1] - smile(np.array([MW]))[0][0])
-    c = mix(c, hexc('5e2216'), 0.92 * front * step(0.0034, 0.0018, ends) * step(0.0055, 0.0040, deep))                             # round ends
+    c = mix(c, hexc('6e2a18'), 0.86 * front * step(0.0036, 0.0016, ends) * step(0.0055, 0.0040, deep))                             # round ends
     fr = np.zeros(len(P), F32)
     for k, (fx, fy, r) in enumerate(FRECKLES):
         for s in (-1, 1):
@@ -1380,7 +1381,7 @@ BROWS = [smooth_line([on_head(x, y, 0.0002) for x, y in line], 9) for line in (
 
 
 def brow_f(P):
-    r = np.interp(np.linspace(0, 1, 9), [0, 0.30, 0.7, 1], [0.0040, 0.0064, 0.0056, 0.0022])
+    r = np.interp(np.linspace(0, 1, 9), [0, 0.30, 0.7, 1], [0.0056, 0.0084, 0.0074, 0.0034])
     return np.minimum(tube(P, BROWS[0], r, 0.003), tube(P, BROWS[1], r, 0.003))
 
 
@@ -1388,7 +1389,7 @@ class Eyes:
     """Two domes on the face, made like Simm's: the iris fills the whole eye, the same lights in both, both look straight ahead."""
     name = 'eyes'
     specs = [eyes.seat(face_only, k * EYE_AT[0], EYE_AT[1], *EYE_HALF, rest=0.965, na=44, nr=9) for k in (-1, 1)]
-    picture = eyes.picture(wide=1.04, pupil=0.54, iris='2c140b', glow='7a4222')
+    picture = eyes.picture(wide=1.04, pupil=0.54, iris='2c140b', glow='7a4222', spark=0.62, dim=0.70)
     V, N, T, UV = eyes.domes(specs)
 
 
@@ -1408,7 +1409,7 @@ tlo = tuple(np.minimum(tlo, (-0.14, 0.93, -0.50)))
 thi = tuple(np.maximum(thi, (0.12, 1.53, -0.105)))
 parts = [
     Part('head', lambda P: smin(head_f(P), throat_f(P), 0.022), (-0.200, 0.925, -0.180), (0.200, 1.440, 0.200), 0.0032 * Q, 8800, head_paint, texel=2.0, care=lips, group=mouth),
-    Part('brows', brow_f, (-0.110, 1.265, 0.05), (0.110, 1.345, 0.175), 0.0022 * Q, 900, flat('4a2214'), texel=1.0),
+    Part('brows', brow_f, (-0.110, 1.265, 0.05), (0.110, 1.345, 0.175), 0.0022 * Q, 900, flat('5e2c17'), texel=1.0),
     Part('hair', cap_f, (-0.190, 0.985, -0.215), (0.210, 1.485, 0.150), 0.0044 * Q, 4900, cap_paint, texel=1.3, group=cap_group),
     Part('front_hair', front_f, (-0.200, 1.120, -0.140), (0.215, 1.490, 0.200), 0.0033 * Q, 7600, front_paint, texel=1.8, group=front_group),
     Part('fringe', fringe_f, flo, fhi, 0.0030 * Q, 700, fringe_paint, texel=1.6, loose=True, group=nearest(FRINGE)),

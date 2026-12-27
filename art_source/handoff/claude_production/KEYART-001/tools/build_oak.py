@@ -1,6 +1,6 @@
 """Oak after the painting: a thick soft trunk on plump roots, two low arms, and a wide closed dome of round leaf balls that overlap each other.
 Run: python3 build_oak.py <out.glb> seed which. which: left, low (behind the red-haired girl), smith or front. Each of the four has tables of its own, measured in the painting for the side that it shows.
-A leaf ball is one soft solid (sculpt.py): a smooth dark ball out of which plump leaves grow. How far the light reaches down every ball, how dark and how warm its other side is, stands in leaf_tones.json (measured by ballfit.py)."""
+A clump is one soft solid (sculpt.py): a smooth dark dome from whose top broad leaves hang down in rows. How light and how yellow every clump and its leaves are stands in leaf_tones.json and leaf_light.json (measured by leaffit.py)."""
 import sys, time
 from clay import *
 from foliage import *
@@ -491,9 +491,39 @@ def trunk_paint(P, N):
 
 
 # leaves
+# Every clump is a smooth dark ball with real leaves that grow from one root near its top and hang over it in layers, like the cloths of an umbrella (hung): small ones around the root, broad ones below.
+# bloom sets a clump into the crown. A leaf lies in the light or in the shade as a whole; how far it does so comes from its place, and for a leaf that the painting shows from leaf_light.json,
+# which leaffit.py measures. leaf_tones.json (ballfit.py) holds the tones of each clump. Who changes the layers below numbers the leaves anew: then delete leaf_light.json, build, draw and fit again.
+# painted clumps of which place or radius were measured once more for the hanging leaves: number in SEEN, middle and radius in pixels
+PLACE = {'left': {0: (210, 166, 36), 1: (268, 157, 28), 3: (298, 188, 44), 4: (123, 194, 38), 6: (184, 217, 31), 7: (223, 211, 33), 9: (139, 213, 31), 12: (62, 222, 20), 15: (50, 293, 43), 16: (389, 250, 46), 22: (443, 342, 46), 24: (157, 369, 31), 25: (212, 366, 34), 27: (127, 413, 42), 31: (133, 462, 42)},
+         'front': {9: (316, 814, 40), 22: (350, 980, 29)}, 'low': {12: (777, 58, 26)}}.get(which, {})
+# so far (metres of the model) a clump moves along the line of sight towards the viewer until it touches its neighbours: its place in the picture stays, and none hangs free
+NEAR = {'left': {24: -0.14, 25: -0.14}, 'smith': {12: 0.12}, 'front': {26: 0.22, 27: 0.15}, 'low': {12: 0.10}}[which]
+MID, RAD = MID.copy(), RAD.copy()
+RAD[:len(SEEN)] *= 1.03 / GROW                                                  # the leaves reach as far as the painted ones, the clumps overlap a little
+for n, (px, py, rp) in PLACE.items():
+    k = SEEN[n][3]
+    for _ in range(3):
+        RAD[n] = 1.03 * rp / pixel(MID[n])[1][0]
+        MID[n] = dome(px, py, RAD[n], k)
+for n, v in NEAR.items():
+    way = EYE_AT - MID[n]
+    MID[n], RAD[n] = MID[n] + unit(way) * v, RAD[n] * (1 - v / np.linalg.norm(way))
+# a clump that the painting does not show stays inside the painted outline of the crown: it gets a little smaller and moves in
+for n in range(len(SEEN), len(MID)):
+    was = RAD[n]
+    for _ in range(6):
+        q, m = pixel(MID[n])[0][0], pixel(MID[n])[1][0]
+        d = np.linalg.norm(RIM - q, axis=1)
+        j, inside = d.argmin(), tuple(np.round(q).astype(int)) in INSET
+        over = 1.08 * RAD[n] * m + 3 - (d[j] if inside else -d[j])
+        if over < 0.5:
+            break
+        RAD[n] = max(RAD[n] - 0.5 * over / m, 0.72 * was)
+        q = q + (q - RIM[j]) / max(d[j], 1) * (1 if inside else -1) * 0.5 * over
+        MID[n] = EYE_AT + unit(ray(*q)) * np.linalg.norm(MID[n] - EYE_AT)
 B = Bunch()
 CROWN = DOME[0] - [0, 0.45, -0.1]
-TOP = MID[:, 1].max()
 
 
 def open_to(P, own):
@@ -533,97 +563,240 @@ UPW = np.array([0.0, 1.0, 0.0])
 FAR, UP = 0.26, 0.04                                                 # normals: share of the whole crown (balls on the far side of the sun stay dark at every turn), a little more light from above
 
 
+def hung(k, layers, along, around, body, lean, ball=2):
+    """One clump of leaves as the painting has them, radius 1: a smooth dark ball, and leaves that all grow from one root (+Y) and hang over it in layers like the cloths of an umbrella.
+    layers: the ways of the leaves in degrees around the root (0 straight down, 90 to the side, 180 over the top to the back), where they begin and end (angle from the root), half the width of a leaf,
+    how high its back stands at the root and at the tip, how much it gives to its weight. The upper layers are small, the lower ones broad. lean: angle between +Y and the true upright (+Z hangs down).
+    Points, the way they look, triangles, leaf, place along the leaf, how open a point lies, middle of each leaf."""
+    r = np.random.default_rng(900 + k)
+    down, ways = np.array([0.0, -np.cos(lean), np.sin(lean)]), []
+    for turns, a0, a1, wide, low, high, hang in layers:
+        for q in turns:
+            az, pol, run = np.radians(q + 0.20 * 360 / max(len(turns), 5) * r.uniform(-1, 1)), max(a0 + 0.06 * r.normal(), 0.01), (a1 - a0) * (1 + 0.20 * r.uniform(-1, 1))
+            e = np.array([np.sin(pol) * np.sin(az), np.cos(pol), np.sin(pol) * np.cos(az)])
+            give, L, turn = hang if hang >= 1 else hang * step(-0.98, -0.20, np.cos(az)), [e], 0.34 * r.uniform(-1, 1)             # a leaf that goes over the top to the back keeps its way, only the bud lies across the root
+            for _ in range(8):
+                t, g = unit(e * e[1] - UPW), unit(down - e * (down @ e))
+                e = unit(e + unit((1 - give) * t + give * g + turn * np.cross(e, t)) * run / 8)
+                L.append(e)
+            L = np.array(L)
+            ways.append((L, unit(np.gradient(L, axis=0)), wide * (1 + 0.16 * r.uniform(-1, 1)), low, high * (1 + 0.012 * r.normal()), run))
+
+    def at(w, x):                                                            # middle line and its direction
+        s = np.clip(x, 0, 1) * 8
+        i = np.minimum(s.astype(int), 7)
+        f = (s - i)[..., None]
+        m = unit(w[0][i] * (1 - f) + w[0][i + 1] * f)
+        t = w[1][i] * (1 - f) + w[1][i + 1] * f
+        return m, unit(t - m * (t * m).sum(-1, keepdims=True))
+
+    def broad(w, x):                                                         # half the width along the leaf: narrow at the root, a soft point at the tip
+        s = np.sqrt(np.maximum(4 * x * (1 - x), 0))
+        return w[2] * s ** lerp(0.72, 1.45, step(0.35, 1.0, x))
+
+    def thick(w):
+        return w[2] * lerp(0.72, 0.42, np.clip((w[2] - 0.13) / 0.16, 0, 1))
+
+    def back(w, x):
+        return lerp(w[3], w[4], x ** 0.8) - 0.045 * step(0.70, 1.0, x)
+
+    def skin(w, a, b):
+        x = 0.5 * (1 - np.cos(a))
+        m, t = at(w, x)
+        q, h = broad(w, x) * np.sin(b), thick(w)
+        rad = back(w, x) - h + h * np.sin(np.clip(a, 0, np.pi)) ** 0.6 * np.cos(b) - 0.55 * q * q / w[2]
+        return unit(m + np.cross(m, t) * q[..., None]) * rad[..., None]
+
+    def away(P, own):                                                        # about how far a point lies from the nearest other leaf or the ball
+        d = np.where(own < 0, 9.0, np.linalg.norm(P, axis=1) - body)
+        R = np.linalg.norm(P, axis=1)
+        E = P / R[:, None]
+        for j, w in enumerate(ways):
+            m = np.flatnonzero((own != j) & (E @ w[0][4] > np.cos(0.55 * w[5] + 0.75)))
+            A, D = w[0][:-1], w[0][1:] - w[0][:-1]
+            q = E[m][:, None] - A[None]
+            f = np.clip((q * D).sum(2) / (D * D).sum(1), 0, 1)
+            o = q - f[..., None] * D
+            l = np.linalg.norm(o, axis=2)
+            i = l.argmin(1)
+            y, x, h = l[np.arange(len(m)), i], (i + f[np.arange(len(m)), i]) / 8, thick(w)
+            half = np.maximum(broad(w, np.clip(x, 0.06, 0.94)), 0.03)
+            u, v = y / half, (R[m] - (back(w, x) - h - 0.55 * np.minimum(y, half) ** 2 / w[2])) / h
+            v = np.where(v < 0, 0.35 * v, v)                                 # below its edge a leaf goes on for a while
+            k0, k1 = np.sqrt(u * u + v * v), np.sqrt((u / half) ** 2 + (v / h) ** 2)
+            d[m] = np.minimum(d[m], k0 * (k0 - 1) / np.maximum(k1, 1e-6))
+        return d
+
+    V, T = ico(ball)
+    Vs, Ns, Ts, own, up, n = [V * body], [V], [T], [np.full(len(V), -1)], [np.zeros(len(V))], len(V)
+    for j, w in enumerate(ways):
+        al, ar = (along, around) if j < len(ways) - sum(len(q[0]) for q in layers[-3:]) else (max(along - 1, 3), max(around - 2, 3))
+        a, b = np.meshgrid(np.linspace(0, np.pi, al + 1), np.radians(np.linspace(-108, 108, ar + 1)), indexing='ij')
+        P, a_ = skin(w, a, b), np.clip(a, 0.16, np.pi - 0.16)
+        N = unit(np.cross(skin(w, a_ + 0.02, b) - skin(w, a_ - 0.02, b), skin(w, a_, b + 0.03) - skin(w, a_, b - 0.03)))
+        N *= np.sign((N * P).sum(-1)[al // 2, ar // 2])
+        g = np.arange((al + 1) * (ar + 1)).reshape(al + 1, ar + 1)
+        F = np.concatenate([np.stack([g[1:-1, :-1], g[1:-1, 1:], g[2:, 1:]], -1).reshape(-1, 3), np.stack([g[:-2, :-1], g[1:-1, 1:], g[1:-1, :-1]], -1).reshape(-1, 3)])
+        P, N = P.reshape(-1, 3), N.reshape(-1, 3)
+        if (np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]) * N[F].mean(1)).sum() < 0:
+            F = F[:, ::-1]
+        Vs.append(P); Ns.append(N); Ts.append(F + n); own.append(np.full(len(P), j)); up.append(0.5 * (1 - np.cos(a)).ravel())
+        n += len(P)
+    V, N, T, own, up = map(np.concatenate, (Vs, Ns, Ts, own, up))
+    gone = away(V, own) < -0.025
+    free = np.mean([np.clip(away(V + N * q, own) / q, 0, 1) for q in (0.04, 0.09, 0.17)], 0)
+    p = Dome()
+    p.V, p.N, p.T, p.lobe, p.along, p.open, p.mid = V, N, T[~gone[T].all(1)], own, up, free, np.array([w[0][5] for w in ways])
+    near = np.argmax(V[own < 0] @ p.mid.T, 1)
+    p.lobe = np.where(own < 0, 0, own)
+    p.lobe[own < 0], p.leaf = near, (own >= 0).astype(float)                 # the ball takes the number of the leaf that lies nearest
+    return p
+
+
+class Dome:
+    pass
+
+
+def under(i):
+    """How much of the sky straight above a clump the other clumps take, 0 to 1."""
+    d = MID - MID[i]
+    return min(((d[:, 1] > 0.5 * RAD[i]) * np.clip(1.6 - 1.2 * np.hypot(d[:, 0], d[:, 2]) / RAD, 0, 1)).max(), 1)
+
+
 def bloom(i):
-    """One painted leaf ball: a smooth dark ball out of which plump leaves grow, the light cap at its upper left."""
-    c, s, far = MID[i], RAD[i], i >= len(BALLS)
+    """One painted clump of leaves. Its root lies where the painting shows it, the light on its upper left."""
+    c, s, shows = MID[i], RAD[i], i < len(SEEN)
     o = (c - DOME[0]) / DOME[1]
     a = np.arctan2(o[0], o[2]) if np.hypot(o[0], o[2]) > 0.15 else 0.0
-    b = 0.0 if i < len(SEEN) and c[2] > -0.44 or abs(a) < 1.6 else np.pi * np.sign(a)
-    left, high, rim = LIGHT if i < len(SEEN) else (0.55, 0.60, 0.20)
-    way = b + 0.25 * np.clip(a - b, -1.6, 1.6) - left if i < len(SEEN) else a - left      # the others look outwards, so there is no seam around the tree
+    b = 0.0 if shows and c[2] > -0.44 or abs(a) < 1.6 else np.pi * np.sign(a)
+    left, high, rim = LIGHT if shows else (0.55, 0.60, 0.20)
+    way = b + 0.25 * np.clip(a - b, -1.6, 1.6) - left if shows else a - left      # the others look outwards, so there is no seam around the tree
     sun = unit(0.80 * np.array([np.sin(way), 0, np.cos(way)]) + high * UPW)
     out_ = np.array([np.sin(way + left), 0, np.cos(way + left)])
-    eye = unit(EYE_AT - c) if i < len(SEEN) else unit(out_ + 0.30 * UPW)                                 # a rosette the painting shows looks at the viewer, the others look outwards
+    eye = unit(EYE_AT - c) if shows else unit(out_ + 0.30 * UPW)             # a clump that the painting shows hangs towards the viewer, the others hang outwards
     right = unit(np.cross(UPW, eye))
-    u0, v0 = np.array(STAR) + [0.16, 0.12] * rng.uniform(-1, 1, 2)                                       # where its middle lies in the round outline, in radii to the right and up
-    ax = right * u0 + np.cross(eye, right) * v0 + eye * (1 - u0 * u0 - v0 * v0) ** 0.5
+    u0, v0 = np.array(STAR) + [0.14, 0.08] * rng.uniform(-1, 1, 2)
+    if i in ROOT:                                                            # measured in the painting
+        px, py, rp = (*pixel(c)[0][0], pixel(c)[1][0] * s)
+        u0, v0 = np.clip((ROOT[i][0] - px) / rp, -0.6, 0.6), np.clip((py - ROOT[i][1]) / rp, 0.15, 0.80)
+    ax = right * u0 + np.cross(eye, right) * v0 + eye * max(1 - u0 * u0 - v0 * v0, 0.01) ** 0.5
+    ax = unit(ax)
     sq = 1 + [0.04, 0.05, 0.04] * np.clip(rng.normal(size=3), -1.5, 1.5)
-    lit, deep = TONE[i]
+    lit = min(TONE[i][0], 1.15)
+    shut_in = under(i)                                                          # below the crown a clump gets no light, but where the painting shows light on it
+    lit = lit if shows else lerp(lit, 1.15, shut_in)
+    dark = lambda v, least: lerp(max(lit, least), 1.15, shut_in * step(0.05, 0.45, -(v @ eye)))
+    deep = min(TONE[i][1], lerp(0.70, 0.40, step(0.3, 1.0, lit)))                # a clump without light is dark
     side = -(c[0] - DOME[0][0]) * (1 if np.cos(way) > 0 else -1)
     warm = 0.36 * np.clip(0.40 + 0.55 * (c[1] - DOME[0][1]) + 0.30 * side, 0, 1)
     if i < len(HUE) and HUE[i] is not None:
         warm = HUE[i]
     peak = PEAK[i] if i < len(PEAK) and PEAK[i] is not None else 0.7 if which == 'front' else 0.9
     WARM[i], TOPS[i] = float(warm), float(peak)
-    p = (FINE if i < len(SEEN) else COARSE)[int(BIG[i])][rng.integers(8)]
+    p = (FINE if shows else COARSE)[int(BIG[i])][rng.integers(8)]
     Z = unit(-UPW + ax * ax[1])                                                 # the way a leaf hangs
     X = np.cross(ax, Z)
-    z, flip = 0.30 * rng.uniform(-1, 1), rng.choice([-1, 1])                    # turned a little about its axis and one half of them mirrored
+    z, flip = 0.12 * rng.uniform(-1, 1), rng.choice([-1, 1])                    # turned a little about its root and one half of them mirrored
     R = np.stack([flip * (np.cos(z) * X + np.sin(z) * Z), ax, np.cos(z) * Z - np.sin(z) * X], 1)
-    Q, N = p.V @ R.T, p.N @ R.T
-    P, d = c + Q * s * sq, unit(Q)
-    mid = unit(np.array([q.pts[3] for q in p.lobes])) @ R.T
-    leaf = step(0.10, 0.02, p.near[:, 0])                                       # 1 on a leaf, 0 on the smooth ball between them
-    luck = np.clip(rng.normal(size=len(p.lobes)), -1.6, 1.6)[p.lobe]
-    odd = (LUCK if LUCK < 0.6 else LUCK * np.clip(1.25 - 0.62 * lit, 0.25, 1)) * luck                    # single leaves in the light, few of them on a ball in the shade
+    Q, N, leaf = p.V @ R.T, p.N @ R.T, p.leaf
+    P, d, mid = c + (Q + STRETCH * (Q @ right)[:, None] * right) * s * SIZE * sq, unit(Q), p.mid @ R.T
+    chance = np.clip(np.append(rng.normal(size=len(p.mid) - LAST), np.zeros(LAST)), -1.6, 1.6)
+    luck = chance[p.lobe]
     w = d @ sun
-    m = 0.65 * (mid[p.lobe] * sun).sum(1) + 0.35 * (mid[p.lobe] @ ax)                                    # the inner leaves of a rosette stand highest and catch the light first
-    on = lerp(0, 0.5 + 0.5 * np.tanh(1.5 * (STEP * (m - lit) / 0.62 + odd + 0.10)), leaf)      # 1 on a leaf in the light, 0 on one in the shade: that one is only part of the smooth ball
-    seen_ = np.maximum(on, 0.65 * step(-0.10, 0.75, w))                         # how clearly a leaf stands out: all over the upper left of a ball, hardly at its lower right
-    one = STEP * (0.70 * m + 0.30 * w - lit) / 0.62 + (0.40 * luck if LUCK < 0.6 else 0.85 * odd) + 0.45 * (p.along - 0.45)            # a leaf is lit as a whole or not at all
-    rest = np.minimum(0.8 * STEP * (w - lit) / 0.62 - GAP, 0.35)                                         # the ball between the leaves is one step darker
-    key = lerp(rest, one, leaf) - 0.30 + lerp(0.25, 0.80, seen_) * ((N - d) @ sun)      # each leaf has a light upper left and a darker lower right
+    m = 0.70 * mid @ sun + 0.30 * mid @ ax                                      # the leaves next to the root stand highest and catch the light first
+    base = STEP * (m - dark(mid, -9)) / 0.62 + LUCK * chance                              # how far each leaf lies in the light: above 0 it is a light one
+    GUESS.append(base)
+    if shows and str(i) in LEAFLIGHT:                                           # leaves that the painting shows have a number of their own
+        for j, v in LEAFLIGHT[str(i)].items():
+            if int(j) < len(base):
+                base[int(j)] = v
+    USED.append(base)
+    on = lerp(0, 0.5 + 0.5 * np.tanh(1.5 * (base[p.lobe] + 0.10)), leaf)        # 1 on a leaf in the light, 0 on one in the shade: that one is only part of the smooth body
+    seen_ = np.maximum(on, CLEAR * step(-0.10, 0.75, w))                        # how clearly a leaf stands out: at the upper left of a clump, hardly at its lower right
+    one = base[p.lobe] + ROUNDED * STEP * (w - (mid @ sun)[p.lobe]) / 0.62 + 0.75 * (p.along - 0.50)            # a leaf is lit as a whole or not at all
+    rest = np.minimum(0.8 * STEP * (w - dark(d, 0.35)) / 0.62 - GAP, 0.35)                                         # the ball between the leaves is one step darker
+    key = lerp(rest, one, leaf) - 0.30 + lerp(0.20, 0.80, seen_) * ((N - d) @ sun)      # each leaf has a light upper left and a darker lower right
     crest = lerp(1, step(0.30, 0.92, (N * d).sum(1)), leaf)                     # 1 on the back of a leaf, 0 down at its edges
     u, v = glow((0.60 if which == 'front' else 0.85) * key, 0.12 * leaf * (p.along - 0.4), warm, deep, peak)
-    shut = np.clip((1 - p.open) * 1.7 - 0.10, 0, 1)
+    shut = np.where(leaf > 0, np.clip((1 - p.open) * 1.5 - 0.10, 0, 1), 0.35 if which == 'front' else 0.60)
     lit_ = np.clip((u - warm) / max(1 - warm, 0.2), 0, 1)
     free = (0.50 + 0.50 * step(-0.75, 0.35, w)) * (1 - rim * step(0.70, 1.0, np.sqrt(np.clip(1 - (d @ eye) ** 2, 0, 1))))      # darker at the lower right and towards the outline
     if i < len(BALLS):
-        free = free * (1 - 0.82 * dim(P, d, i))                                 # and where the next balls stand close
+        free = free * (1 - 0.82 * dim(P, d, i))                                 # and where the next clumps stand close
     u = u - np.maximum(u - 0.32, 0) * (1 - free) * (1 - lit_)                   # the deeper the shade, the greener
-    v = v * free * (1 - lerp(CREASE[0], CREASE[1], np.maximum(seen_, lit_)) * shut) * (1 + 0.05 * luck) * lerp(lerp(0.88, 0.68, seen_), 1.0, crest)
+    v = v * free * (1 - lerp(CREASE[0], CREASE[1], np.maximum(seen_, lit_)) * shut) * (1 + 0.04 * luck) * lerp(lerp(0.94, 0.70, seen_), 1.0, crest)
     v = v * lerp(1.0, 0.84, lit_) + (0.12 if which == 'front' else 0.24) * min(peak, 1) * lit_ * leaf * step(0.90, 1.0, unit(N + 0.35 * UPW) @ unit(sun + 0.5 * d.mean(0) + 0.35 * UPW))      # the white spot where a leaf shines
     own = lerp(OWN2[0], OWN2[1], np.maximum(seen_, 0.6 * lit_))[:, None]
     n = unit(own * N + (1 - own) * ((1 - FAR) * d + FAR * unit(P - CROWN)) + [0, UP, 0])
     T = p.T[:, ::int(flip)]
-    M = P[T].mean(1) + unit(N[T].mean(1)) * 0.01
-    T = T[(open_to(M, i) > (0.03 if i < len(SEEN) else 0.06)) | (shown(M, i) > 0)]
+    keep, small = np.zeros(len(P), bool), np.flatnonzero(p.leaf == 0)
+    for q, t in ((small, None), (np.flatnonzero((p.leaf > 0) & (np.abs(p.along - 0.62) < 0.36))[::2], p.lobe)):       # a leaf stays whole or goes: no torn edges
+        M = P[q] + n[q] * 0.01
+        ok = (open_to(M, i) > (0.03 if shows else 0.07)) | (shown(M, i) > 0)
+        if t is None:
+            keep[q[ok]] = True
+        else:
+            keep |= (p.leaf > 0) & np.isin(t, np.unique(t[q[ok]]))
+    T = T[keep[T].any(1)]
     if not len(T):
         return
     k = np.unique(T)
     m = np.zeros(len(P), int)
     m[k] = np.arange(len(k))
     B.add(P[k], n[k], m[T], np.stack([np.clip(u[k], 0.02, 0.98), np.clip(v[k], 0.02, 0.98)], 1))
+    OWNER.append(np.stack([np.full(len(T), i), np.where(p.leaf[T[:, 0]] > 0, p.lobe[T[:, 0]], -1)], 1))
 
 
+OWNER, GUESS, USED = [], [], []                                                 # clump and leaf of every triangle, for leaffit.py
+LEAFLIGHT = json.load(open('leaf_light.json')).get(which, {}) if os.path.exists('leaf_light.json') else {}      # measured by leaffit.py
 WARM, TOPS = {}, {}
-OWN2 = 0.15, 0.50                                                               # how much the shape of a leaf in the shade and of one in the light shades it, the rest is the ball and the crown as a whole
-CREASE = {'front': (0.20, 0.32)}.get(which, (0.26, 0.38))                                                             # how dark the grooves between leaves in the shade and between leaves in the light are
-GAP = {'front': 0.80}.get(which, 0.80)                                                                      # how much darker the ball between the leaves is
-STEP = {'front': 3.2}.get(which, 3.4)                                                                      # how hard the step from leaves in the light to leaves in the shade is
-LUCK = {'front': 1.0}.get(which, 0.55)                                         # how much one leaf of a ball differs from the next in the light it gets
+OWN2 = {'front': (0.05, 0.40)}.get(which, (0.07, 0.50))                                                               # how much the shape of a leaf in the shade and of one in the light shades it, the rest is the ball and the crown as a whole
+CREASE = {'front': (0.12, 0.30)}.get(which, (0.16, 0.42))                                                           # how dark the grooves between leaves in the shade and between leaves in the light are
+CLEAR = 0.50                                                                    # how clearly the leaves in the shade stand out at the upper left of a clump
+GAP = {'left': 0.60, 'front': 0.25}.get(which, 0.45)                                                                      # how much darker the ball between the leaves is
+ROUNDED = 0.60 if which == 'front' else 0.25                                     # how much the light on a leaf follows the round of its clump
+STEP = 3.4                                                                      # how hard the step from leaves in the light to leaves in the shade is
+LUCK = 0.40                                                                     # how much one leaf of a clump differs from the next in the light it gets
 LIGHT = {'left': (0.32, 0.48, 0.40), 'smith': (0.72, 0.60, 0.15), 'front': (0.48, 0.60, 0.20), 'low': (0.55, 0.60, 0.25)}[which]      # where the light comes from, measured over all painted balls: how far from the left, how far from above, and how dark the outline of a ball is
-STAR = {'front': (-0.05, 0.66)}.get(which, (0.0, 0.27))                         # middle of a painted rosette, in radii to the right of and above the middle of its outline. The balls of the front oak are seen from their side: their leaves hang down from the top
-# rings of a rosette: number of leaves, where they begin and end (angle from its middle), half the width of a leaf, how high its back stands at the root and at the tip.
-# A painted leaf is 12 to 18 pixels wide in small and in large balls: the large ones have more of them.
-SMALL = ((4, 0.04, 0.50, 0.154, 1.06, 1.17), (7, 0.34, 0.92, 0.166, 1.00, 1.16), (9, 0.74, 1.36, 0.176, 0.94, 1.13), (10, 1.16, 1.78, 0.184, 0.89, 1.08), (9, 1.58, 2.14, 0.190, 0.86, 1.03), (6, 1.96, 2.44, 0.195, 0.83, 0.99))
-LARGE = ((5, 0.03, 0.39, 0.123, 1.04, 1.14), (8, 0.27, 0.72, 0.132, 1.00, 1.13), (11, 0.58, 1.08, 0.141, 0.95, 1.11), (12, 0.93, 1.44, 0.149, 0.91, 1.08), (12, 1.28, 1.80, 0.156, 0.88, 1.05), (11, 1.63, 2.12, 0.162, 0.85, 1.01), (8, 1.97, 2.42, 0.167, 0.83, 0.98))
-BROAD = ((4, 0.04, 0.54, 0.158, 1.06, 1.17), (7, 0.36, 1.02, 0.170, 0.99, 1.16), (8, 0.80, 1.48, 0.182, 0.93, 1.13), (9, 1.26, 1.92, 0.192, 0.88, 1.08), (8, 1.68, 2.28, 0.198, 0.85, 1.02), (5, 2.04, 2.52, 0.200, 0.83, 0.98))
-CAP = ((4, 0.04, 0.52, 0.175, 1.04, 1.15), (6, 0.36, 0.96, 0.190, 1.00, 1.14), (8, 0.80, 1.42, 0.200, 0.95, 1.11), (9, 1.24, 1.86, 0.205, 0.91, 1.07), (9, 1.68, 2.24, 0.208, 0.88, 1.03), (6, 2.06, 2.54, 0.210, 0.84, 0.98))
-SOFT = 0.02
-if which == 'front':                                                            # out of focus in the painting: round balls, their leaves melt into each other
-    SMALL = LARGE = CAP
-    SOFT = 0.035
-BIG = pixel(MID)[1] * RAD / GROW > 41
+STAR = (-0.08, 0.50)                                                            # root of the leaves of a clump, in radii to the right of and above the middle of its outline: the mean of the painted ones
+# and where the painting shows it, in pixels, by the number of the painted ball
+ROOT = {'left': {0: (209, 147), 1: (268, 141), 2: (248, 222), 3: (284, 152), 4: (122, 171), 6: (186, 197), 7: (216, 189), 8: (268, 203), 9: (136, 193), 10: (95, 206), 11: (34, 220), 13: (158, 250), 14: (222, 262), 15: (42, 268), 16: (397, 226), 18: (91, 312),
+                 19: (304, 292), 20: (366, 294), 21: (350, 329), 22: (450, 300), 23: (23, 350), 24: (160, 355), 25: (206, 347), 26: (262, 368), 27: (140, 392), 28: (200, 406), 29: (411, 383), 31: (116, 449)},
+        'smith': {2: (1290, 69), 3: (1352, 38), 4: (1392, 22), 5: (1432, 31), 6: (1265, 89), 7: (1362, 80), 8: (1302, 115), 9: (1268, 148), 10: (1398, 84), 11: (1463, 116), 13: (1500, 83), 14: (1524, 106), 15: (1567, 30), 17: (1655, 14), 18: (1620, 104), 19: (1672, 80)},
+        'low': {0: (592, 29), 1: (630, 12), 2: (680, 32), 3: (643, 70), 4: (703, 47), 6: (768, 6), 7: (805, 15), 12: (777, 42)}}.get(which, {})
+# the layers of a clump, see hung(). A painted leaf is 20 to 26 pixels wide and 30 to 46 long, those next to the root 10 to 13 and 14 to 20: in a small clump they take more of its width.
+BUD = lambda wide, run: ((180,), 0.42 * run, 1.42 * run, wide, 1.09, 1.14, 1.0)      # one small leaf lies over the root
+if which == 'left':
+    SMALL = (BUD(0.155, 0.44), ((-88, -20, 48), 0.02, 0.48, 0.170, 1.08, 1.16, 0.15), ((-126, -70, -12, 46, 108), 0.16, 0.90, 0.268, 1.02, 1.15, 0.32), ((-150, -96, -42, 12, 66, 122), 0.46, 1.36, 0.355, 0.96, 1.11, 0.42),
+             ((-78, -26, 26, 78), 1.02, 1.86, 0.380, 0.91, 1.06, 0.45), ((-100, -48, 0, 48, 100), 1.58, 2.38, 0.360, 0.87, 1.00, 0.4))
+    LARGE = (BUD(0.135, 0.38), ((-100, -38, 18, 74), 0.02, 0.40, 0.145, 1.09, 1.16, 0.15), ((-128, -76, -24, 28, 80, 126), 0.14, 0.82, 0.225, 1.03, 1.15, 0.32), ((-152, -104, -54, -6, 44, 92, 138), 0.42, 1.24, 0.312, 0.97, 1.11, 0.42),
+             ((-90, -44, 0, 44, 90), 0.94, 1.76, 0.340, 0.91, 1.06, 0.45), ((-108, -64, -20, 24, 68, 110), 1.52, 2.34, 0.330, 0.87, 1.00, 0.4))
+if which == 'smith':                                                            # its painted leaves are smaller, 11 to 14 pixels wide, there are more of them, and the ones in the shade are long ribs
+    SMALL = (BUD(0.150, 0.42), ((-94, -26, 42), 0.02, 0.46, 0.150, 1.07, 1.13, 0.15), ((-132, -80, -28, 24, 76, 124), 0.18, 0.84, 0.192, 1.02, 1.12, 0.32), ((-154, -108, -62, -16, 30, 76, 122), 0.46, 1.34, 0.225, 0.98, 1.10, 0.42),
+             ((-112, -70, -28, 14, 56, 98), 0.90, 1.92, 0.240, 0.92, 1.06, 0.45), ((-104, -62, -20, 22, 64, 106), 1.50, 2.38, 0.285, 0.87, 1.01, 0.4))
+    LARGE = (BUD(0.120, 0.36), ((-108, -48, 12, 72), 0.02, 0.36, 0.118, 1.08, 1.13, 0.15), ((-138, -92, -46, 0, 46, 92, 134), 0.18, 0.72, 0.147, 1.03, 1.12, 0.32), ((-156, -118, -80, -42, -4, 34, 72, 110, 146), 0.44, 1.22, 0.178, 0.99, 1.10, 0.42),
+             ((-120, -86, -52, -18, 16, 50, 84, 118), 0.82, 1.92, 0.190, 0.93, 1.06, 0.45), ((-104, -62, -20, 22, 64, 106), 1.50, 2.40, 0.265, 0.87, 1.01, 0.4))
+if which == 'low':                                                              # small leaves like eggs, 13 to 18 pixels wide in the painting
+    SMALL = (BUD(0.150, 0.42), ((-90, -20, 50), 0.02, 0.45, 0.145, 1.06, 1.12, 0.15), ((-130, -76, -22, 32, 86), 0.18, 0.84, 0.215, 1.02, 1.11, 0.32), ((-155, -108, -61, -14, 33, 80, 127), 0.50, 1.20, 0.250, 0.98, 1.09, 0.42),
+             ((-90, -45, 0, 45, 90), 0.94, 1.66, 0.275, 0.93, 1.06, 0.45), ((-100, -60, -20, 20, 60, 100), 1.42, 2.20, 0.280, 0.88, 1.02, 0.45), ((-50, 0, 50), 1.95, 2.60, 0.320, 0.86, 0.98, 0.4))
+    LARGE = (BUD(0.150, 0.40), ((-100, -20, 60), 0.02, 0.44, 0.150, 1.06, 1.12, 0.15), ((-140, -88, -36, 16, 68, 120), 0.22, 0.80, 0.205, 1.02, 1.11, 0.32), ((-158, -114, -70, -26, 18, 62, 106, 146), 0.58, 1.18, 0.225, 0.98, 1.09, 0.42),
+             ((-92, -46, 0, 46, 92), 0.98, 1.62, 0.250, 0.93, 1.06, 0.45), ((-100, -60, -20, 20, 60, 100), 1.36, 2.04, 0.255, 0.90, 1.03, 0.45), ((-80, -40, 0, 40, 80), 1.74, 2.42, 0.270, 0.87, 1.00, 0.4))
+if which == 'front':                                                            # out of focus: round lumps at the root, soft ribs below
+    SMALL = LARGE = (BUD(0.215, 0.52), ((-95, -20, 55), 0.06, 0.58, 0.215, 1.05, 1.11, 0.15), ((-130, -76, -22, 32, 86), 0.30, 1.02, 0.250, 1.01, 1.10, 0.32), ((-155, -108, -61, -14, 33, 80, 127), 0.64, 1.44, 0.270, 0.97, 1.08, 0.42),
+                     ((-90, -45, 0, 45, 90), 1.12, 1.92, 0.290, 0.92, 1.05, 0.45), ((-100, -60, -20, 20, 60, 100), 1.62, 2.40, 0.300, 0.87, 1.00, 0.4))
+SMALL, LARGE = (q[:2] + (((126, -160), 0.04, 0.58, 1.15 * q[1][3], 1.03, 1.08, 0.0),) + q[2:] + (((180, 140, -140), 0.42, 1.42, 0.350, 0.95, 1.05, 0.0), ((158, -158, 119, -119), 1.24, 2.14, 0.360, 0.96, 1.05, 0.0), ((180, 118, -118), 1.90, 2.86, 0.430, 0.97, 1.05, 0.0)) for q in (SMALL, LARGE))      # and the back
+LAST = 3                                                                        # so many leaves stand in the last layer
+SIZE, STRETCH = 0.965, 0.10                                                        # the leaves reach a little beyond the ball: so much of its radius, that the outline lies where it is painted, and a painted clump is wider than high
+BIG = (pixel(MID)[1] * RAD / 1.03 > {'low': 34}.get(which, 40)) & ((which == 'left') | (np.arange(len(MID)) < len(SEEN)))
 
 
-def rosettes(name, tris, *mesh):
-    return [eggs(str((r, HANG, SOFT) if SOFT != 0.02 else (r, HANG)) + name, [leaf_ball(f'{name}{k}', k, tris, r, 0.86, SOFT, lean=1.0, hang=HANG) for k in range(8)], *mesh, 0.3, 0.80, sum(q[0] for q in r[:3])) for r in (SMALL, LARGE)]
+def domes(first, *mesh):
+    """Eight clumps of each size."""
+    return [[hung(first + 10 * j + k, r, *mesh, 0.86, 0.80) for k in range(8)] for j, r in enumerate((SMALL, LARGE))]
 
 
-HANG = 0.16                                                                     # how much a leaf gives to its weight
-FINE = rosettes('fine', 1500, 5, 6, 2)
-COARSE = rosettes('coarse', 520, 4, 4, 1)
+FINE = domes(0, *{'left': (7, 6), 'smith': (6, 5)}.get(which, (6, 4)))
+COARSE = domes(40, *((4, 3) if which == 'low' else (4, 4)))
 
 
 def glow(key, ridge, warm, deep, peak):
@@ -643,6 +816,9 @@ for i in range(len(MID)):
     bloom(i)
 at, big = pixel(MID[:len(SEEN)])                                                # where the painting shows the balls, for ballfit.py
 far = EYE.depth(MID[:len(SEEN)] * size @ TILT.T + GROUND)
-json.dump([[round(float(v), 4) for v in (*at[i], big[i] * RAD[i] / GROW, far[i], *TONE[i], WARM[i], TOPS[i])] for i in range(len(SEEN))], open('../cache/balls_%s.json' % which, 'w'))
+json.dump([[round(float(v), 4) for v in (*at[i], big[i] * RAD[i] / 1.03, far[i], *TONE[i], WARM[i], TOPS[i])] for i in range(len(SEEN))], open('../cache/balls_%s.json' % which, 'w'))
+V, _, T, _ = B.arrays()                                                          # and the leaves in the picture, for leaffit.py
+q, far = pixel(V)[0], EYE.depth(V * size @ TILT.T + GROUND)
+np.savez('../cache/leaves_%s.npz' % which, at=np.column_stack([q, far]).astype(F32), T=T[-sum(map(len, OWNER)):], own=np.concatenate(OWNER), guess=np.array([(i, j, v, w) for i in range(len(SEEN)) for j, (v, w) in enumerate(zip(GUESS[i], USED[i]))]))
 nt, V = save_plant(out, 'oak' if which in ('left', 'low') else 'oak_' + which, B, palette(TINTS), wood)
 print(f'{time.time() - t0:5.1f}s', len(BALLS), '+', len(INNER), 'balls,', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
