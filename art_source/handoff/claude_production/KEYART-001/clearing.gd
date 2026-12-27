@@ -113,6 +113,7 @@ func _place(it: Dictionary) -> void:
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
 	if it.has("blot"): _blot(n, it)
 	if apart and it.asset in TREES: Look.tree(n)
+	elif it.asset == "bench": Look.crafted(n)
 	elif not it.get("dim", true):                       # a thing whose shade the painting does not have
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if P.get("bare", 0.0) == 2.0 and it.asset in TREES:

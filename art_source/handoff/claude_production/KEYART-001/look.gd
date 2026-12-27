@@ -61,6 +61,7 @@ static func environment(p := {}) -> Environment:
 	return e
 
 const TREES := 8      # render layer of the trees
+const CRAFTED := 16   # render layer of built things that get the soft light of the people from the front left
 const ALL := 0xFFFFF
 
 # The trees have a sun of their own, the same in every way: they shade themselves and each other, but not the clearing.
@@ -103,9 +104,13 @@ static func face(p := {}) -> DirectionalLight3D:
 	s.light_energy = p.get("face_energy", 1.8)
 	s.name = "face"
 	s.light_specular = 0.0
-	s.light_cull_mask = 2
+	s.light_cull_mask = 2 | CRAFTED
 	s.shadow_enabled = false
 	return s
+
+# The painting lights the left sides of the workbench as strongly as the people. The right sides stay in the shade.
+static func crafted(n: Node) -> void:
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false): m.layers = 1 | CRAFTED
 
 static func fill(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()

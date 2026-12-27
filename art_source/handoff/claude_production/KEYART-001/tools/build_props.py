@@ -701,7 +701,9 @@ def tent():
 
 # ---------------------------------------------------------------- bench
 def bench():
-    LX, LZ, TOP, TH = 0.50, 0.41, 0.50, 0.125             # half length, half depth, height of the top, slab thickness
+    # corners, tools and their places are read off the painting; layout.py sets the same place, turn and flattening that were fitted with them
+    LX, LZ, TOP, TH = 0.491, 0.402, 0.527, 0.135          # half length, half depth, height of the top, slab thickness
+    SEAMS = (-0.100, 0.258)
     parts = []
 
     def add(name, f, lo, hi, h, tris, paint, texel=1.0):
@@ -709,106 +711,105 @@ def bench():
     wood = lambda ax, seed, b='c97142', d='8a4420', l='e89e66', a=0.45: (lambda P, N: grain(P, b, d, l, ax, seed, 0.8, a))
 
     def slab(P):
-        d = box(P, (0, TOP - TH / 2, 0), (LX, TH / 2, LZ), 0.022)
-        for z in (-0.145, 0.130):
+        d = box(P, (0, TOP - TH / 2, 0), (LX, TH / 2, LZ), 0.024)
+        for z in SEAMS:
             d = smax(d, -box(P, (0, TOP + 0.006, z), (LX + 0.1, 0.012, 0.0035), 0.002), 0.006)
-        d = smax(d, -box(P, (0.20, TOP + 0.004, 0.0), (0.003, 0.009, 0.130), 0.001), 0.004)
         return d + 0.0035 * noise(P * A3(3, 8, 8), 1.0, 3)
 
     def slab_paint(P, N):
-        k = np.where(P[:, 2] < -0.145, 1, np.where(P[:, 2] < 0.130, 2, 3))
-        c = grain(P + (k * 3.7)[:, None], 'd07c49', '9c5629', 'eaa870', 0, 11, 0.8, 0.40)
-        seam = np.minimum(np.abs(P[:, 2] + 0.145), np.abs(P[:, 2] - 0.130))
-        c = mix(c, '6b3a1a', 0.75 * step(0.010, 0.003, seam) * step(0.2, 0.6, np.abs(N[:, 1]) + np.abs(N[:, 0])))
+        k = np.where(P[:, 2] < SEAMS[0], 1, np.where(P[:, 2] < SEAMS[1], 2, 3))
+        up = step(0.35, 0.80, N[:, 1])
+        c = mix(grain(P + (k * 3.7)[:, None], 'a75025', '773414', 'bc6835', 0, 11, 0.8, 0.40), grain(P + (k * 3.7)[:, None], 'd6713f', 'b25526', 'e58b55', 0, 11, 0.8, 0.34), up)
+        seam = np.minimum(np.abs(P[:, 2] - SEAMS[0]), np.abs(P[:, 2] - SEAMS[1]))
+        c = mix(c, '6d3416', 0.70 * step(0.010, 0.003, seam) * step(0.2, 0.6, np.abs(N[:, 1]) + np.abs(N[:, 0])))
         edge = step(0.35, 0.10, np.abs(N).max(1) - 0.62)
-        c = mix(c, 'f0b47e', 0.55 * edge)
+        c = mix(c, 'f0aa72', 0.55 * edge)
         end = step(0.8, 0.95, np.abs(N[:, 0]))
         r = np.hypot((P[:, 1] - TOP + 0.05) * 1.0, (P[:, 2] - np.round(P[:, 2] / 0.27) * 0.27))
-        return mix(c, 'a9662f', 0.35 * end * (0.5 + 0.5 * np.sin(r * 190)))
+        return mix(c, '7d431c', 0.30 * end * (0.5 + 0.5 * np.sin(r * 190)))
     add('slab', slab, (-LX - 0.02, TOP - TH - 0.02, -LZ - 0.02), (LX + 0.02, TOP + 0.02, LZ + 0.02), 0.0125, 1500, slab_paint, 1.0)
-    lx, lz, lw = LX - 0.105, LZ - 0.100, 0.074
+    lx, lz, lw = 0.387, 0.279, 0.071
     for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
         def leg(P, sx=sx, sz=sz):
-            d = box(P, (sx * lx, (TOP - TH) / 2, sz * lz), (lw, (TOP - TH) / 2 + 0.01, lw), 0.014)
-            for q in (0.13, 0.285):
-                d = smax(d, -cyl(P, (sx * lx, q, sz * (lz + lw + 0.02)), (sx * lx, q, sz * (lz + lw - 0.012)), 0.0125), 0.004)
+            d = box(P, (sx * lx, (TOP - TH) / 2, sz * lz), (lw, (TOP - TH) / 2 + 0.01, lw), 0.016)
+            d = smax(d, -cyl(P, (sx * lx, 0.19, sz * (lz + lw + 0.02)), (sx * lx, 0.19, sz * (lz + lw - 0.012)), 0.0150), 0.005)
             return d + 0.003 * noise(P * A3(9, 3, 9), 1.0, 7)
 
         def leg_paint(P, N, sx=sx, sz=sz, i=i):
-            c = grain(P + i * 2.3, 'c06c3a', '84401e', 'e29a60', 1, 21 + i, 0.8, 0.45)
-            for q in (0.13, 0.285):
-                r = np.hypot(P[:, 0] - sx * lx, P[:, 1] - q)
-                c = mix(c, '4d2a13', step(0.017, 0.012, r) * step(0.5, 0.8, np.abs(N[:, 2]) + 0.5 * (np.abs(P[:, 2]) < lz + lw - 0.004)))
-            return mix(c, 'ecae7c', 0.45 * step(0.35, 0.10, np.abs(N).max(1) - 0.62))
+            c = grain(P + i * 2.3, 'a5562f', '703118', 'c0764e', 1, 21 + i, 0.8, 0.42)
+            r = np.hypot(P[:, 0] - sx * lx, P[:, 1] - 0.19)
+            c = mix(c, '6b3514', step(0.021, 0.014, r) * step(0.5, 0.8, np.abs(N[:, 2]) + 0.5 * (np.abs(P[:, 2]) < lz + lw - 0.004)))
+            return mix(c, 'd99465', 0.45 * step(0.35, 0.10, np.abs(N).max(1) - 0.62))
         add(f'leg{i}', leg, (sx * lx - 0.10, -0.01, sz * lz - 0.10), (sx * lx + 0.10, TOP - TH + 0.03, sz * lz + 0.10), 0.0115, 420, leg_paint, 0.9)
-    for i, (a, b) in enumerate((((-lx, 0.17, lz), (lx, 0.17, lz)), ((-lx, 0.17, -lz), (lx, 0.17, -lz)), ((lx, 0.20, -lz), (lx, 0.20, lz)), ((-lx, 0.20, -lz), (-lx, 0.20, lz)))):
+    for i, (a, b) in enumerate((((-lx, 0.212, lz), (lx, 0.212, lz)), ((-lx, 0.212, -lz), (lx, 0.212, -lz)), ((lx, 0.137, -lz), (lx, 0.137, lz)), ((-lx, 0.137, -lz), (-lx, 0.137, lz)))):
         a, b = np.array(a), np.array(b)
-        hf = np.abs(b - a) / 2 + np.array([0.0, 0.036, 0.0]) + np.where(np.abs(b - a) < 1e-6, 0.024, 0) * np.array([1, 0, 1])
-        add(f'rail{i}', lambda P, c=(a + b) / 2, hf=hf: box(P, c, hf, 0.010), (a + b) / 2 - hf - 0.02, (a + b) / 2 + hf + 0.02, 0.011, 160, wood(0 if i < 2 else 2, 31 + i, 'b06c34', '7a421c', 'd69a5c'), 0.6)
-
-    def shelf(P):
-        return box(P, (0, 0.105, 0), (lx, 0.016, lz - 0.02), 0.006)
-    add('shelf', shelf, (-lx - 0.02, 0.07, -lz), (lx + 0.02, 0.14, lz), 0.012, 220, wood(0, 41, '9a5c2e', '6b3a1a', 'be8248'), 0.4)
+        hf = np.abs(b - a) / 2 + np.array([0.0, 0.040, 0.0]) + np.where(np.abs(b - a) < 1e-6, 0.026, 0) * np.array([1, 0, 1])
+        add(f'rail{i}', lambda P, c=(a + b) / 2, hf=hf: box(P, c, hf, 0.012), (a + b) / 2 - hf - 0.02, (a + b) / 2 + hf + 0.02, 0.011, 180, wood(0, 31 + i, '66391f', '40210f', '86512f') if i < 2 else wood(2, 31 + i, 'a5602f', '703a18', 'c08450'), 0.6)
     T = TOP
 
-    # crate with a mug and a stone, rolls of wood beside it (back right corner)
-    cx, cz = 0.300, -0.225
+    # crate with a mug and a stone, three rolls of wood beside it (back of the top)
+    cx, cz, hx, hz = 0.140, -0.306, 0.152, 0.084
 
     def crate(P):
-        d = box(P, (cx, T + 0.085, cz), (0.128, 0.088, 0.115), 0.010)
-        d = smax(d, -box(P, (cx, T + 0.125, cz), (0.106, 0.092, 0.093), 0.006), 0.006)
-        for x in (-0.0425, 0.0425):
-            d = smax(d, -box(P, (cx + x, T + 0.085, cz + 0.12), (0.002, 0.1, 0.009)), 0.003)
-        return d
-    add('crate', crate, (cx - 0.15, T - 0.01, cz - 0.14), (cx + 0.15, T + 0.19, cz + 0.14), 0.0090, 620, wood(0, 51, 'c07a3e', '87491f', 'e8af70'), 0.9)
+        d = box(P, (cx, T + 0.070, cz), (hx, 0.075, hz), 0.012)
+        return smax(d, -box(P, (cx, T + 0.120, cz), (hx - 0.018, 0.100, hz - 0.018), 0.006), 0.007)
+
+    def crate_paint(P, N):
+        c = grain(P, 'a65e36', '76391a', 'cc8a54', 0, 51, 0.8, 0.42)
+        inside = np.maximum(np.abs(P[:, 0] - cx) - hx + 0.022, np.abs(P[:, 2] - cz) - hz + 0.022)
+        c = mix(c, '5a3015', 0.8 * step(0.004, -0.004, inside) * step(T + 0.135, T + 0.09, P[:, 1]))
+        return mix(c, 'eab077', 0.70 * step(T + 0.128, T + 0.141, P[:, 1]))
+    add('crate', crate, (cx - hx - 0.02, T - 0.02, cz - hz - 0.02), (cx + hx + 0.02, T + 0.17, cz + hz + 0.02), 0.0090, 620, crate_paint, 0.9)
+    mx, mz, mr = 0.070, -0.306, 0.069
 
     def mug(P):
-        c = (cx + 0.045, 0, cz - 0.040)
-        d = cyl(P, (c[0], T + 0.02, c[2]), (c[0], T + 0.315, c[2]), 0.064, 0.008)
-        d = smin(d, ring(P, (c[0], T + 0.312, c[2]), (0, 1, 0), 0.062, 0.0125), 0.006)
-        d = smin(d, ring(P, (c[0], T + 0.235, c[2]), (0, 1, 0), 0.064, 0.0065), 0.004)
-        return smax(d, -cyl(P, (c[0], T + 0.16, c[2]), (c[0], T + 0.36, c[2]), 0.051, 0.004), 0.004)
+        d = cyl(P, (mx, T + 0.02, mz), (mx, T + 0.312, mz), mr, 0.008)
+        d = smin(d, ring(P, (mx, T + 0.308, mz), (0, 1, 0), mr + 0.009, 0.0175), 0.014)
+        d = smin(d, ring(P, (mx, T + 0.225, mz), (0, 1, 0), mr, 0.0075), 0.005)
+        return smax(d, -cyl(P, (mx, T + 0.15, mz), (mx, T + 0.36, mz), mr - 0.013, 0.004), 0.005)
 
-    def steel(P, N, a='8d918f', d='55595a', l='cfd2cd', seed=3):
+    def steel(P, N, a='8d8a88', d='55504c', l='cfccc8', seed=3):
         c = flat(P, a)
-        c = mix(c, d, 0.7 * step(0.2, -0.7, N[:, 1]))
-        c = mix(c, l, 0.65 * step(0.25, 0.95, N[:, 1]))
+        c = mix(c, d, 0.75 * step(0.15, -0.6, N[:, 1]))
+        c = mix(c, l, 0.80 * step(0.35, 0.95, N[:, 1]))
         return c * (1 + 0.08 * fbm(P, 22.0, 2, seed))[:, None]
 
     def mug_paint(P, N):
-        c = steel(P, N, '9a9d99', '63676a', 'dcdedA', 4)
-        r = np.hypot(P[:, 0] - cx - 0.045, P[:, 2] - cz + 0.040)
-        return mix(c, '2b2f33', step(0.056, 0.049, r) * step(T + 0.315, T + 0.29, P[:, 1]))
-    add('mug', mug, (cx - 0.05, T + 0.01, cz - 0.14), (cx + 0.13, T + 0.34, cz + 0.05), 0.0080, 760, mug_paint, 0.9)
+        c = steel(P, N, '857a72', '554b44', 'e6ded6', 4)
+        r = np.hypot(P[:, 0] - mx, P[:, 2] - mz)
+        c = mix(c, 'efe9dc', 0.6 * step(T + 0.298, T + 0.312, P[:, 1]))
+        return mix(c, '35342f', step(mr - 0.004, mr - 0.013, r) * step(T + 0.318, T + 0.292, P[:, 1]))
+    add('mug', mug, (mx - 0.11, T + 0.01, mz - 0.11), (mx + 0.11, T + 0.345, mz + 0.11), 0.0080, 860, mug_paint, 0.9)
 
     def stone(P):
-        d = ellipsoid(P, (cx - 0.015, T + 0.165, cz + 0.055), (0.052, 0.062, 0.044))
+        d = ellipsoid(P, (0.196, T + 0.165, -0.268), (0.060, 0.082, 0.048))
         return d + 0.006 * noise(P, 14.0, 5)
-    add('stone', stone, (cx - 0.09, T + 0.08, cz - 0.01), (cx + 0.06, T + 0.25, cz + 0.12), 0.0085, 260, lambda P, N: steel(P, N, '8f918c', '5f625f', 'bfc0b8', 6), 0.6)
-    for i, (x, z, r, hh, tx) in enumerate(((0.128, -0.265, 0.036, 0.185, -0.03), (0.080, -0.215, 0.034, 0.165, -0.05), (0.140, -0.180, 0.031, 0.200, 0.03))):
+    add('stone', stone, (0.12, T + 0.06, -0.34), (0.27, T + 0.27, -0.20), 0.0085, 320, lambda P, N: steel(P, N, '70645b', '372e28', 'd2c5ba', 6), 0.7)
+    for i, (x, z, r, hh, tx) in enumerate(((-0.186, -0.313, 0.040, 0.158, 0.006), (-0.115, -0.285, 0.038, 0.185, 0.047), (-0.053, -0.347, 0.037, 0.205, 0.010))):
         def log_(P, x=x, z=z, r=r, hh=hh, tx=tx):
-            return cyl(P, (x, T - 0.005, z), (x + tx, T + hh, z), r, 0.010) + 0.002 * noise(P * A3(30, 6, 30), 1.0, 3)
+            return cyl(P, (x, T - 0.005, z), (x + tx, T + hh, z), r, 0.012) + 0.002 * noise(P * A3(30, 6, 30), 1.0, 3)
 
         def log_paint(P, N, i=i):
-            c = grain(P + i, 'a9642f', '6f3b18', 'd08e50', 1, 61 + i, 1.1, 0.55)
-            return mix(c, 'e3b074', step(0.75, 0.92, N[:, 1]))
-        add(f'roll{i}', log_, (x - 0.10, T - 0.02, z - 0.06), (x + 0.10, T + hh + 0.03, z + 0.06), 0.0085, 260, log_paint, 0.7)
+            c = grain(P + i, 'b26528', '703812', 'd88d40', 1, 61 + i, 1.1, 0.50)
+            return mix(c, 'f0b660', step(0.75, 0.92, N[:, 1]))
+        add(f'roll{i}', log_, (min(x, x + tx) - 0.06, T - 0.02, z - 0.06), (max(x, x + tx) + 0.06, T + hh + 0.03, z + 0.06), 0.0085, 280, log_paint, 0.7)
 
-    # hammer lying on the top
-    ha, hb = np.array([-0.250, T + 0.034, 0.120]), np.array([-0.020, T + 0.044, -0.125])
+    # hammer lying across the top
+    ha, hb = np.array([-0.158, T + 0.034, 0.232]), np.array([-0.180, T + 0.040, -0.088])
     hd = (hb - ha) / np.linalg.norm(hb - ha)
     hs_ = np.cross(hd, [0, 1, 0])
 
     def ham_h(P):
-        return tube(P, [ha, (ha + hb) / 2, hb], [0.0320, 0.0275, 0.0250], 0.0)
+        return tube(P, [ha, (ha + hb) / 2, hb], [0.0340, 0.0300, 0.0270], 0.0)
 
     def ham_s(P):
         R = np.stack([hs_, [0, 1, 0], hd], 1)
-        d = box(P, hb + hd * 0.006 + [0, 0.010, 0], (0.108, 0.043, 0.042), 0.014, R)
-        q = local(P, hb + hd * 0.006 + [0, 0.010, 0], R)
-        return smin(d, box(q, (0.094, 0, 0), (0.030, 0.048, 0.047), 0.013), 0.008)
-    add('hammer_handle', ham_h, np.minimum(ha, hb) - 0.04, np.maximum(ha, hb) + 0.04, 0.0080, 260, wood(0, 71, '96532a', '5f3016', 'c07c44'), 0.7)
-    add('hammer_head', ham_s, hb - 0.17, hb + 0.17, 0.0085, 380, lambda P, N: steel(P, N, '666b70', '363a3e', 'c2c7c8', 8), 0.8)
+        q = local(P, hb + hd * 0.004 + [0, 0.006, 0], R)
+        d = box(q, (0, 0, 0), (0.100, 0.034, 0.034), 0.016)
+        d = smin(d, box(q, (0.078, 0, 0), (0.034, 0.041, 0.041), 0.017), 0.012)
+        return smin(d, ellipsoid(q, (-0.084, 0, 0), (0.036, 0.037, 0.037)), 0.012)
+    add('hammer_handle', ham_h, np.minimum(ha, hb) - 0.05, np.maximum(ha, hb) + 0.05, 0.0080, 300, wood(2, 71, 'a65c34', '5f2f16', 'cc8450'), 0.8)
+    add('hammer_head', ham_s, hb - 0.17, hb + 0.17, 0.0085, 460, lambda P, N: steel(P, N, '80736b', '3d342f', 'f2e8e0', 8), 0.9)
 
     # ore lumps, parchment, cloth, spanner, vise
     def ore(c, r, seed):
@@ -820,32 +821,30 @@ def bench():
             for k in range(9):
                 n = np.random.default_rng(seed + k).normal(size=3)
                 n /= np.linalg.norm(n)
-                d = smax(d, (q @ n.astype(F32)) - r * 0.74, r * 0.16)
+                d = smax(d, (q @ n.astype(F32)) - r * 0.80, r * 0.20)
             return d * 0.8
         return f
-    for i, (c, r) in enumerate((((-0.345, T + 0.026, 0.055), 0.046), ((0.185, T + 0.030, 0.205), 0.042), ((0.225, T + 0.024, 0.170), 0.026))):
-        add(f'ore{i}', ore(c, r, 5 * i + 1), np.array(c) - r * 1.4, np.array(c) + r * 1.4, 0.0075, 240, lambda P, N, i=i: steel(P, N, '4c5157', '2a2d32', '8c9296', 9 + i), 0.6)
+    for i, (c, r) in enumerate((((-0.301, T + 0.036, 0.252), 0.059), ((0.303, T + 0.040, 0.108), 0.050), ((0.248, T + 0.032, 0.142), 0.042))):
+        add(f'ore{i}', ore(c, r, 5 * i + 1), np.array(c) - r * 1.4, np.array(c) + r * 1.4, 0.0080, 260, lambda P, N, i=i: steel(P, N, '4e4a54', '231f22', 'bdb6bc', 9 + i), 0.7)
 
     def parch(P):
-        R = rot(0, 24, 0)
-        q = local(P, (0.165, T + 0.0055, 0.200), R)
-        d = box(q, (0, 0, 0), (0.145, 0.0060, 0.105), 0.003)
-        return d + 0.006 * noise(q * A3(9, 0, 9), 1.0, 4) * step(0.09, 0.14, np.abs(q[:, 0]))
+        q = P - A3(0.205, T + 0.0065, 0.078)
+        w = 0.170 + 0.060 * q[:, 2]
+        d = box(q * np.stack([0.170 / w, w * 0 + 1, w * 0 + 1], 1), (0, 0, 0), (0.170, 0.0065, 0.166), 0.003)
+        return d + 0.003 * noise(q * A3(7, 0, 7), 1.0, 4) * step(0.12, 0.17, np.abs(q[:, 0]))
 
     def parch_paint(P, N):
-        q = local(P, (0.165, T, 0.200), rot(0, 24, 0))
-        c = flat(P, 'efd9a4') * (1 + 0.05 * fbm(P, 16.0, 2, 8))[:, None]
-        e = np.maximum(np.abs(q[:, 0]) - 0.125, np.abs(q[:, 2]) - 0.085)
-        c = mix(c, 'c79f60', 0.6 * step(-0.005, 0.02, e))
-        ln = step(0.0035, 0.0015, np.abs(((q[:, 2] + 0.2) % 0.034) - 0.017)) * (np.abs(q[:, 0]) < 0.10) * (noise(q, 30.0, 3) > -0.35)
-        return mix(c, 'a07b48', 0.55 * ln)
-    add('parchment', parch, (-0.02, T - 0.006, 0.05), (0.35, T + 0.020, 0.35), 0.0062, 260, parch_paint, 0.9)
+        q = P - A3(0.205, T, 0.078)
+        c = flat(P, 'f2c790') * (1 + 0.04 * fbm(P, 16.0, 2, 8))[:, None]
+        e = np.maximum(np.abs(q[:, 0]) - 0.150, np.abs(q[:, 2]) - 0.146)
+        return mix(c, 'c78e50', 0.6 * step(-0.004, 0.018, e))
+    add('parchment', parch, (0.01, T - 0.008, -0.11), (0.40, T + 0.022, 0.27), 0.0066, 300, parch_paint, 0.9)
 
     def cloth(P):
-        # lies on the top near the front edge and hangs over it
-        x = P[:, 0] + 0.215
-        w = 0.0085 * np.sin(x * 62 + 0.4)
-        pts = [(T + 0.006, LZ - 0.150), (T + 0.010, LZ - 0.02), (T - 0.012, LZ + 0.014), (T - 0.13, LZ + 0.024), (T - 0.265, LZ + 0.028)]
+        # a small piece lies on the top, the rest hangs over the edge down to the height of the rails
+        x = P[:, 0] + 0.010 - 0.090 * (P[:, 1] - T) * step(T, T - 0.05, P[:, 1])
+        w = 0.0100 * np.sin(x * 74 + 0.4) + 0.0040 * np.sin(x * 143 + 2.0)
+        pts = [(T + 0.007, LZ - 0.034), (T + 0.011, LZ - 0.010), (T - 0.010, LZ + 0.018), (T - 0.13, LZ + 0.026), (T - 0.38, LZ + 0.030)]
         d = np.full(len(P), 9.0, F32)
         for (y0, z0), (y1, z1) in zip(pts[:-1], pts[1:]):
             a, b = np.array([y0, z0]), np.array([y1, z1])
@@ -853,43 +852,50 @@ def bench():
             q = q - np.stack([w * 0, w], 1) * step(T, T - 0.08, P[:, 1])[:, None]
             t = np.clip(q @ (b - a) / ((b - a) @ (b - a)), 0, 1)
             d = np.minimum(d, np.linalg.norm(q - t[:, None] * (b - a), axis=1))
-        hem = 0.012 * np.sin(x * 90) + 0.010 * np.sin(x * 41 + 1)
-        e = np.maximum(np.abs(x) - 0.066 - 0.010 * noise(P, 9.0, 4), (T - 0.235 + hem) - P[:, 1])
-        return smax(d - 0.0072, e, 0.004)
+        s = (T - P[:, 1]) / 0.35
+        left = -0.090 - 0.030 * np.exp(-((s - 0.66) / 0.13) ** 2) - 0.016 * np.exp(-((s - 0.36) / 0.09) ** 2) - 0.004 * np.sin(s * 30)
+        hem = 0.020 * np.sin(x * 55 + 1.2) + 0.010 * np.sin(x * 120)
+        e = np.maximum(np.maximum(left - x, x - 0.094), (T - 0.335 + 0.10 * x + hem) - P[:, 1])
+        return smax(d - 0.0078, e, 0.004)
 
     def cloth_paint(P, N):
-        c = flat(P, 'f3dfb4') * (1 + 0.04 * fbm(P, 14.0, 2, 3))[:, None]
-        x = P[:, 0] + 0.215
-        c = mix(c, 'c9a873', 0.55 * step(0.2, 1.0, -np.sin(x * 62 + 0.4)) * step(T, T - 0.05, P[:, 1]))
-        return mix(c, 'd6b680', 0.6 * step(T - 0.17, T - 0.25, P[:, 1]))
-    add('cloth', cloth, (-0.32, T - 0.27, LZ - 0.17), (-0.11, T + 0.03, LZ + 0.06), 0.0062, 900, cloth_paint, 1.0)
+        c = flat(P, 'fbd49c') * (1 + 0.03 * fbm(P, 14.0, 2, 3))[:, None]
+        x = P[:, 0] + 0.010 - 0.090 * (P[:, 1] - T) * step(T, T - 0.05, P[:, 1])
+        c = mix(c, 'da9a5e', 0.60 * step(0.1, 1.0, -np.sin(x * 74 + 0.4)) * step(T, T - 0.05, P[:, 1]))
+        return mix(c, 'd29656', 0.55 * step(T - 0.20, T - 0.33, P[:, 1]))
+    add('cloth', cloth, (-0.20, T - 0.40, LZ - 0.08), (0.12, T + 0.035, LZ + 0.065), 0.0066, 1100, cloth_paint, 1.0)
 
     def spanner(P):
-        x0, z0 = 0.045, LZ + 0.024
-        d = tube(P, [(x0, T - 0.075, z0), (x0, T - 0.235, z0 + 0.004)], [0.0115, 0.0135], 0)
-        for y, r in ((T - 0.055, 0.034), (T - 0.258, 0.027)):
-            e = cyl(P, (x0, y, z0 - 0.010), (x0, y, z0 + 0.012), r, 0.005)
-            e = smax(e, -cyl(P, (x0, y, z0 - 0.05), (x0, y, z0 + 0.05), r * 0.50), 0.004)
-            if y > T - 0.1:
-                e = smax(e, -box(P, (x0 + 0.012, y + 0.032, z0), (0.013, 0.032, 0.05)), 0.004)
-            d = smin(d, e, 0.008)
-        return d
-    add('spanner', spanner, (0.0, T - 0.30, LZ + 0.0), (0.09, T - 0.01, LZ + 0.05), 0.0060, 620, lambda P, N: steel(P, N, '7b8081', '474b4d', 'c9ccc6', 12), 0.9)
+        z0 = LZ + 0.026
+        d = tube(P, [(0.219, 0.420, z0), (0.200, 0.300, z0 + 0.004), (0.183, 0.185, z0 + 0.004)], [0.0165, 0.0150, 0.0175], 0)
+        e = cyl(P, (0.180, 0.152, z0 - 0.012), (0.180, 0.152, z0 + 0.018), 0.036, 0.007)
+        d = smin(d, smax(e, -cyl(P, (0.180, 0.152, z0 - 0.05), (0.180, 0.152, z0 + 0.05), 0.0150), 0.004), 0.010)
+        jaw = tube(P, [(0.219, 0.400, z0), (0.226, 0.505, z0 + 0.002), (0.226, T + 0.016, LZ - 0.004), (0.216, T + 0.014, LZ - 0.090)], [0.0220, 0.0260, 0.0200, 0.0165], 0)
+        d = smin(d, jaw, 0.008)
+        return smin(d, ellipsoid(P, (0.206, 0.368, z0 + 0.004), (0.026, 0.018, 0.016)), 0.006)
+
+    def spanner_paint(P, N):
+        c = steel(P, N, '7f6c55', '4c3e2c', 'cdbd9c', 12)
+        return mix(c, steel(P, N, '443429', '211812', 'c6b8a8', 13), step(0.375, 0.405, P[:, 1]))
+    add('spanner', spanner, (0.12, 0.09, LZ - 0.13), (0.28, T + 0.05, LZ + 0.07), 0.0068, 760, spanner_paint, 0.9)
 
     def vise(P):
-        x0 = LX + 0.018
-        d = box(P, (x0, T - 0.060, 0.045), (0.022, 0.085, 0.105), 0.010)
-        d = np.minimum(d, box(P, (LX - 0.035, T + 0.008, 0.045), (0.060, 0.011, 0.100), 0.006))
-        d = smin(d, box(P, (x0 + 0.045, T - 0.085, 0.045), (0.020, 0.052, 0.070), 0.010), 0.006)
-        d = np.minimum(d, cyl(P, (x0, T - 0.100, 0.045), (x0 + 0.115, T - 0.100, 0.045), 0.0145, 0.004))
-        r = ring(P, (x0 + 0.095, T - 0.135, 0.045), (1, 0, 0), 0.047, 0.0125)
-        return np.minimum(d, r)
+        x0 = LX + 0.024
+        d = box(P, (x0, T - 0.066, 0.004), (0.026, 0.062, 0.144), 0.016)
+        d = smin(d, box(P, (x0 + 0.004, T - 0.140, 0.046), (0.026, 0.092, 0.082), 0.024), 0.016)
+        d = smin(d, box(P, (x0 - 0.004, T - 0.120, -0.205), (0.022, 0.115, 0.066), 0.020), 0.020)
+        d = smin(d, box(P, (LX - 0.022, T + 0.006, -0.146), (0.062, 0.011, 0.020), 0.006), 0.006)
+        x1 = x0 + 0.050
+        hook = tube(P, [(x1 - 0.026, 0.400, -0.166), (x1, 0.408, -0.122), (x1, 0.378, -0.086), (x1, 0.300, -0.083), (x1 - 0.004, 0.226, -0.090)], [0.0150, 0.0165, 0.0165, 0.0155, 0.0140], 0)
+        d = smin(d, hook, 0.004)
+        return smin(d, tube(P, [(x1 - 0.026, 0.398, -0.226), (x1 - 0.018, 0.345, -0.242), (x1 - 0.022, 0.280, -0.250)], [0.0125, 0.0135, 0.0120], 0), 0.004)
 
     def vise_paint(P, N):
-        c = steel(P, N, '55585a', '2e3132', 'a8aca9', 14)
-        b = np.minimum(np.hypot(P[:, 1] - T + 0.010, P[:, 2] - 0.120), np.hypot(P[:, 1] - T + 0.010, P[:, 2] + 0.030))
-        return mix(c, 'd0d3ce', step(0.014, 0.010, b))
-    add('vise', vise, (LX - 0.11, T - 0.21, -0.08), (LX + 0.15, T + 0.03, 0.17), 0.0078, 1100, vise_paint, 1.0)
+        c = steel(P, N, '96735f', '4a3428', 'dccabb', 14)
+        hook = (P[:, 0] > LX + 0.056) & (P[:, 2] < -0.062)
+        c = mix(c, steel(P, N, 'b3a698', '7a6d60', 'e6dccf', 15), 1.0 * hook)
+        return mix(c, 'e2d6c8', 0.85 * step(T - 0.026, T - 0.010, P[:, 1]) * (P[:, 2] > -0.11) * step(0.30, 0.70, N[:, 1]))
+    add('vise', vise, (LX - 0.12, 0.19, -0.30), (LX + 0.11, T + 0.04, 0.17), 0.0080, 1400, vise_paint, 1.0)
     build(parts, hide_depth=0.005, log=lambda s: print(f'{time.time() - t0:5.1f}s bench', s))
     finish('bench', parts, 1024, reach=0.12, rough=0.78, tint=(0.46, 0.30, 0.22))
 
