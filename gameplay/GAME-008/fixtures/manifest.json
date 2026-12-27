@@ -1,6 +1,6 @@
 {
 "about": "Models and pictures of GAME-008. origin: the equal file in the repository at the commit named here at the top; an entry with its own commit: the original has changed since that one. made_by: made for this prototype, no packet holds it. Written by fixtures/build_manifest.py.",
-"commit": "053e512",
+"commit": "5948de5",
 "count": {"copies": 170, "copies_of_an_earlier_version": 0, "made_for_this_prototype": 18},
 "files": [
 {"file": "assets/bed_empty.glb", "sha256": "27e42bfa8f2818dba2e969a5efd8cda880ee3864eb93e98b3acedfa22c1dd111", "made_by": "art_source/handoff/claude_production/KEYART-001/tools/build_crops.py"},
