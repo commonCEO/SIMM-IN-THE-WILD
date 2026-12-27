@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, about 16:35 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, 17:22 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -46,10 +46,10 @@ Bronkings (it needs `--people=1`), `--clay=1` shows the bare shape and `--blend=
 
 | Model | File in `assets/` | Triangles | Width x height x depth in m | Times in the scene |
 |---|---|---|---|---|
-| Oak at the left | `oak` | 87,492 | 3.65 x 3.17 x 2.85 | 4 |
-| Oak at the smith | `oak_smith` | 74,538 | 3.65 x 3.30 x 3.11 | 1 |
-| Oak behind Leina | `oak_low` | 37,752 | 2.54 x 3.07 x 2.45 | 8 |
-| Oak in front | `oak_front` | 70,564 | 3.48 x 3.07 x 2.88 | 1 |
+| Oak at the left | `oak` | 94,992 | 3.65 x 3.17 x 2.85 | 4 |
+| Oak at the smith | `oak_smith` | 82,037 | 3.65 x 3.30 x 3.02 | 1 |
+| Oak behind Leina | `oak_low` | 45,251 | 2.54 x 3.07 x 2.45 | 8 |
+| Oak in front | `oak_front` | 74,892 | 3.42 x 3.07 x 2.86 | 1 |
 | Pine | `pine` | 55,190 | 2.32 x 3.23 x 2.14 | 13 |
 | Pine at the right edge | `pine_tall` | 68,406 | 2.33 x 3.24 x 2.12 | 1 |
 | Pine in front | `pine_front` | 65,844 | 2.43 x 3.23 x 2.09 | 1 |
@@ -93,15 +93,17 @@ inside. `save_plant(..., apart=True)` writes wood and leaves as two nodes, so th
 
 **Soft foliage** (`tools/sculpt.py`). Oaks and pines have solid plump leaves and needles instead of thin shells. A branch of a
 pine is one body: round needles and the skin between them, melted together like clay, meshed from the formula of the shape and
-thinned. A leaf ball of an oak is a smooth ball with 45 leaves set into it, 67 on the large balls and 41 broader ones on the oak
-in front, which the painting shows out of focus. Every leaf is a smooth oval with a soft point. The leaves lie in rings like a
-rosette, and the middle of the rosette looks at the camera from a little above, as painted. What lies deep inside the
-neighbours is left out. Every point knows how open it lies, so the grooves can be darker.
+thinned. A leaf ball of an oak is a smooth ball with 45 leaves set into it, 67 on the large balls. Every leaf is a smooth oval with
+a soft point. The leaves lie in rings like a rosette, and the middle of the rosette looks at the camera from a little above. On the
+oak in front the rosette has its middle at the top of the ball and 42 broader leaves hang down from it, as painted. What lies
+deep inside the neighbours is left out. Every point knows how open it lies, so the grooves can be darker.
 
 **Oaks** (`tools/build_oak.py`). The four oaks of the painting have different builds, so each has a model of its own: `left`,
 `smith`, `low` (behind Leina) and `front`. For each one the script holds a list of the round leaf balls the painting shows:
 place and radius in pixels and how far in front of or behind the trunk. Trunk, arms and roots are measured the same way, and so
-are the gaps where the painting lets the ground through. What the painting cannot show, the sides and the back, is filled with
+are the gaps where the painting lets the ground through. The trunks are closed columns, and the roots leave them close to the
+ground. Their bark was measured with `tools/trunkfit.py`: about 200 colours per tree (48 at the one behind Leina), each a soft
+patch 12 to 14 pixels from the next, and the builder adds the grain. What the painting cannot show, the sides and the back, is filled with
 balls of the same kind. A fifth oak at the top left uses the model of the one behind Leina.
 
 In the painting a leaf is either in the light and yellow, or in the shade and part of a calm dark green ball. The builder
@@ -154,10 +156,13 @@ overlapping dabs that repeats every 2 m, with a second picture for its slopes. 1
 colour from the same place of the ground. The earth has slabs with worn seams. The 14 painted seams have their measured place,
 slant and depth (`seam_x` and `seam_z` in `layout.json`), beyond the picture the slabs go on evenly.
 
-**Brightness of the ground** (`tools/tonefit.py`, `tone.json`, `sand.json`). Two tables of 40 by 26 fields say how light turf
-and earth are in each part of the picture. The script compares a render with the painting where both show free ground and
-corrects the tables. They hold brightness, no colour and no picture. The tables carry the pools of shade below the trees,
-because the painting has no outlines of crowns on the ground.
+**Brightness and hue of the ground** (`tools/tonefit.py`, `tone.json`, `sand.json`, `hue.json`). Tables of 40 by 26 fields say how
+light turf and earth are in each part of the picture, how red and how blue the turf is there against its green, and how calm it
+is, that is how much of the single blades shows. The script compares a render with the painting where both show free ground and
+corrects the tables. A field is 51 by 49 pixels, so the tables hold no picture. They carry the pools of shade below the trees,
+because the painting has no outlines of crowns on the ground. `layout.py` lays hue and calm on the ground as
+`assets/turf_hue.png`, a soft picture of 512 pixels for the whole clearing. The shades below the three berry bushes were
+measured with `tools/shadefit.py`.
 
 `layout.py --game` writes the same places for the playable prototype (`gameplay/GAME-008`) into `game/`. There the trees
 throw real shadows, so it has gentle tables of its own (`tone_game.json`, `sand_game.json`). Only outside the ground a player
@@ -218,16 +223,16 @@ at 21 places around the boots the difference fell from 18.1 to 6.9. The sun thro
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v12.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v13.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
-| whole picture | 110.5 / 57.4 | 109.9 / 57.7 |
-| clearing in the middle | 169.2 / 46.5 | 170.4 / 44.3 |
-| top | 91.5 / 54.6 | 90.0 / 55.7 |
-| left | 100.6 / 52.6 | 102.5 / 53.0 |
-| right | 106.3 / 53.8 | 105.7 / 51.6 |
-| bottom | 95.1 / 52.5 | 91.4 / 53.2 |
+| whole picture | 110.5 / 57.4 | 109.7 / 57.7 |
+| clearing in the middle | 169.2 / 46.5 | 170.4 / 44.4 |
+| top | 91.5 / 54.6 | 89.8 / 55.8 |
+| left | 100.6 / 52.6 | 101.8 / 52.7 |
+| right | 106.3 / 53.8 | 105.8 / 51.5 |
+| bottom | 95.1 / 52.5 | 91.5 / 53.2 |
 
 Mean colour: painting 116, 115, 55; scene 115, 114, 55.
 
@@ -263,13 +268,21 @@ with blur:
 | 09:00 UTC (`review/clearing_v9.png`) | 1592 | painted light on Simm, darker shade right at the soles |
 | 12:10 UTC (`review/clearing_v10.png`) | 1395 | oaks and pines modelled again with plump leaves and needles, light on their trunks |
 | 13:36 UTC (`review/clearing_v11.png`) | 1371 | leaves of the oaks as rosettes that look at the camera, edges as soft as painted, dark rim spares bright leaves |
-| this one (`review/clearing_v12.png`) | 1164 | birch, berry bushes, soft bushes, flower bed, two pines and the fallen branches modelled again, light of the pines measured place by place, painted seams of the slabs |
+| 16:37 UTC (`review/clearing_v12.png`) | 1164 | birch, berry bushes, soft bushes, flower bed, two pines and the fallen branches modelled again, light of the pines measured place by place, painted seams of the slabs |
+| this one (`review/clearing_v13.png`) | 1089 | trunks of the four oaks and crown of the front one modelled again, hue and calm of the turf, shades below the berry bushes |
 
-In 28 boxes that lie on single sides of plants the mean brightness is off by 2.6 of 255 on average (v11: 3.1, v10: 4.6, v9: 5.3,
-v6: 8.0, v5: 12.3).
+In 28 boxes that lie on single sides of plants the mean brightness is off by 2.8 of 255 on average (v12: 2.6, v11: 3.1, v10: 4.6,
+v9: 5.3, v6: 8.0, v5: 12.3). It rose because the yellow shoulder of the front oak is darker than before (176, painted 186) and the
+lowest left part of the left oak lighter (106, painted 98).
 
-The painted turf, sorted by brightness into eight steps, has 0.93 to 1.10 times the light of the scene in each colour. In the
-shade the blue of the scene is too strong at the left (painted 0.82 times of it) and at the top (0.86).
+The painted turf, sorted by brightness into eight steps, has 1.00 to 1.11 times the light of the scene in each colour. Its hue is off
+by 2 percent at most, in the second darkest step by 5 percent in the blue. At the upper left the blue of the scene is 5 percent
+too strong.
+
+Seven checkers who had not worked on the scene compared version 12 with the painting on 27 December. They found light, colour and
+places near and the shapes not: leaf clumps of three oaks that look at the viewer like flowers instead of hanging, boughs of the
+pines like combs, missing plants at the forest edge, a light workbench with little iron, thin flowers, and shadows at the wrong
+place below Leina, Bronkings and the workbench. The next versions follow that list.
 
 These numbers say that light and colour are near. They do not say that the shapes are the same.
 
@@ -352,7 +365,8 @@ PC's graphics card.
   the far one at the top left is turned. The upper branches of the birch are darker, as in the shade of the crown. The leaves
   of the pines, the birch, the bushes, the berry bushes and the flower bed carry the light that the painting shows at their place,
   on the side that looks at the viewer. Seen from behind they are lit evenly.
-- All oaks: single leaves are more sharply cut than painted when seen close up. The hollows between the balls are lighter than
+- Oak at the left, at the smith and behind Leina: their leaf clumps look at the viewer like rosettes. In the painting broad leaves
+  hang down from the top of each clump. This is the next thing I change. Single leaves are more sharply cut than painted when seen close up. The hollows between the balls are lighter than
   the almost black green of the painting. Which leaf of a ball is lit is chance, only how many are lit was measured. The lit
   leaves of the oak at the smith are about 8 of 255 brighter than painted.
 - Oak at the smith: its arms meet the leaves at a visible edge at (1333, 150) and (1590, 168).
@@ -367,8 +381,7 @@ PC's graphics card.
 - Tent: the edges of the ivy leaves are crisper. Three leaves at (643, 497) and (628, 434) are lighter and yellower. The tuft
   at the front foot (613, 622) reads as single leaves. The lit side of the front pole is 15 to 20 percent darker than painted.
 - Berry bushes: the leaves in the lower half of the small one are rounder than the fine strokes of the painting. The crown of the
-  one in front is a closed row, the painting shows separate spires. Berries are cleaner and rounder. The painted shade below the
-  bushes falls to the lower right and is darker: 61 against 103 of 255 at (505, 880), 37 against 59 at (1795, 672).
+  one in front is a closed row, the painting shows separate spires. Berries are cleaner and rounder.
 - Flower bed: the blossoms are more clearly drawn than the painted dabs. The plant below them at (460, 1010) is about 20 of 255
   too light, the pale stone at (511, 1027) 12 too dark. The far copy at (1222, 78) is lighter and yellower than the painted thing
   there.
@@ -377,8 +390,12 @@ PC's graphics card.
   painting has a faint seam and a lighter slab to the right of the workbench (1230 to 1311, 466 to 540), here there is none.
 - Bushes: the yellow tips of the bush at the left edge run together. The meadow behind it is too dark (43, 59, 24 at (60, 512),
   painted 80, 92, 28). The bush to the right of the left oak has its gold mainly at the upper right.
-- Trunks of the oaks: the roots stand apart like legs up to half the height of the trunk. In the painting the trunks are closed
-  columns with rough bark, and the roots leave them close to the ground. This is the next thing I change.
+- Trunks of the oaks: the grooves of the bark are softer than painted. Left oak: the end of the left root is a few pixels shorter
+  and higher, from other sides it is almost white in the sun. Oak at the smith: left root 4 to 5 pixels too high, from above its
+  two front roots look long. Oak in front: left root about 7 pixels too high and a little lighter, the fork is greyer in the
+  painting.
+- Oak in front: its shoulder at the upper left stands about 20 pixels too high and is less yellow than painted. Balls at (208, 784),
+  (190, 800) and (6, 806) are too light, at (352, 846) and (170, 702) too dark.
 - Flowers stand bunch by bunch where the painting has them, but single blossoms differ in number and turn.
 - Slot 5 of the tool bar: the painting shows a leaf. The playable prototype (GAME-008) has the torch there.
 - The frame rate on the PC has not been measured.

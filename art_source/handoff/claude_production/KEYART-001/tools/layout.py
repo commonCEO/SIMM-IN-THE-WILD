@@ -162,9 +162,11 @@ put('pine_front', 1322, 1312, scale=0.6686, yaw=0)
 put('pine_right', 1925, 1196, scale=0.6498, yaw=0)
 put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
-put('berry_bush', 452, 822, scale=1.10, yaw=0)
-put('berry_bush_b', 643, 890, scale=0.92, yaw=0)
-put('berry_small', 1752, 655, scale=1.0, yaw=0)
+# the shade that each bush throws on the ground, measured by shadefit.py: [x, z, half width, half depth, turn, strength, tint]
+SH, SH2 = [0.23, 0.48, 0.72], [0.19, 0.52, 0.67]
+put('berry_bush', 452, 822, scale=1.10, yaw=0, blot=[0.01, 0.01, 0.0], soles=[[-2.164, 0.473, 0.615, 0.299, -28, 0.88, SH], [-1.493, 0.483, 0.538, 0.388, 56, 0.47, SH]])
+put('berry_bush_b', 643, 890, scale=0.92, yaw=0, blot=[0.01, 0.01, 0.0], soles=[[-1.148, 0.944, 0.463, 0.306, 6, 0.76, SH]])
+put('berry_small', 1752, 655, scale=1.0, yaw=0, blot=[0.01, 0.01, 0.0], soles=[[4.577, -0.666, 0.620, 0.256, -1, 0.78, SH2], [4.672, -0.964, 0.393, 0.203, -3, 0.95, SH2]])
 put('flower_mound', 505, 1030, scale=1.02, yaw=0)
 put('bush_left', 10, 632, scale=1.0, yaw=0, tone=[1.45, 1.40, 1.30])
 put('mound_b', 118, 553, scale=0.28, yaw=270, squash=[1.0, 1.7, 1.0], tone=[0.88, 0.87, 1.00])   # the small dark shrub with yellow specks behind it
@@ -323,6 +325,9 @@ def spread(t, n):
 
 tone = spread(tg, N)
 Image.fromarray((np.clip(spread(sg, 512) / 1.5, 0, 1) * 255 + 0.5).astype(np.uint8)).save(OUT + 'assets/sand_tone.png')
+hg = json.load(open('hue.json'))                                                                       # the hue of the turf against green, in logarithm, and how calm it is (tonefit.py --hue)
+hg = np.stack([spread(np.clip(v, 0, 1), 512) for v in (np.array(hg['red']) / 200 + 0.5, np.array(hg['calm']) / 100, np.array(hg['blue']) / 200 + 0.5)], 2)
+Image.fromarray((np.clip(hg, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGB').save(OUT + 'assets/turf_hue.png')
 macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 1.40, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 1.46
 # small plants that stand in the painted shade of the trees are darker and a little cooler; trees throw no shade on the clearing here (see tree_sun in look.gd)
 for i in items:

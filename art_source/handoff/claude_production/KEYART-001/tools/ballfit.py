@@ -72,7 +72,7 @@ def main(scene, painting, step=1.0):
             dark.append(q)
             hue.append(hb - ha)
             lit, deep = tones[tree][i][:2]
-            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 0.70 if tree == 'front' else 0.45), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.75), np.clip(peak + step * (pb - pa) / 130, 0.30 if tree == 'front' else 0.55, 1.15)      # a leaf is in the light or in the shade: no ball gets a flat light all over
+            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 0.70 if tree == 'front' else 0.45), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.75), np.clip(peak + step * (pb - pa) / 130, 0.16 if tree == 'front' else 0.55, 1.15)      # a leaf is in the light or in the shade: no ball gets a flat light all over
             assert np.isfinite(new).all(), (tree, i, new)
             tones[tree][i] = [round(float(v), 3) for v in new]
         show = lambda v, n=2: '%.*f (%+.*f)' % (n, np.abs(v).mean(), n, np.mean(v))

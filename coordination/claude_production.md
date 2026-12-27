@@ -147,12 +147,17 @@ GAME-008. It was waiting for these characters and has them now.
   the camera, as painted, edges are as soft as painted except in the faces, and the dark rim of the picture spares bright
   leaves (`overlay.gdshader`). The picture is `review/clearing_v11.png`. In the 28 boxes the brightness is off by 3.1 of 255
   on average, before 4.6. The number of `tools/rank.py` is 1371, before 1395. The largest oak has
-  87,492 triangles, on 26 Dec it had 45,531. The frame rate on the PC is not measured. Since about 16:35 UTC the birch, the
+  87,492 triangles at that time, on 26 Dec it had 45,531. The frame rate on the PC is not measured. Since about 16:35 UTC the birch, the
   three berry bushes, the soft bushes, the flower bed, two of the pines and the fallen branches are modelled again from
   places measured in the painting, the light of the pines is measured place by place, and the slabs of the ground have the
   painted seams. The picture is `review/clearing_v12.png`. The number of `tools/rank.py` is 1164, before 1371. In the 28 boxes the
   brightness is off by 2.6 of 255 on average, before 3.1. Each berry bush has its own model now, and its own model without
-  berries. The trunks of the oaks are the next clear difference and in work.
+  berries. Since about 17:25 UTC the trunks of the four oaks are closed columns with the measured bark, the crown of the front oak
+  has broad leaves that hang down, and the turf has the painted hue and calm. The picture is `review/clearing_v13.png`. The number
+  of `tools/rank.py` is 1089, before 1164. In the 28 boxes the brightness is off by 2.8 of 255 on average, before 2.6, because the
+  shoulder of the front oak is darker than before. The largest oak now has 94,992 triangles. Seven checkers who had not worked on
+  the scene compared version 12 with the painting: light, colour and places are near, the shapes of oak leaves, pine boughs, forest
+  edge, workbench and meadow flowers are not. These are in work.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

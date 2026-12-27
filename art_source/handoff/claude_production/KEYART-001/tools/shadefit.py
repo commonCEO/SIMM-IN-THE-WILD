@@ -1,83 +1,71 @@
-"""Fits soft shade patches (soles in layout.py) to the shade that the painting shows at the feet of a person.
-
-    python3 shadefit.py scene.png painting.png x0,y0,x1,y1 "x,y x,y ...;x,y x,y ..." "px,py,w,h,turn,dark;..." [r,g,b]
-
-scene.png: the part x0,y0,x1,y1 of the scene without any shade of this person. Second list: outlines of things that are left out. Third list: patches to
-start with. It compares painting and scene on the ground and prints the patches and the colour of the full shade. r,g,b: how
-strongly the grade of the picture shows a shade in each colour, measured with one drawn patch (1 = as on the ground)."""
+#!/usr/bin/env python3
+"""shadefit.py scene.png mask.png painting.png [name ...] : the shade that a bush throws on the ground, as a few soft ovals.
+Compares painting and scene where the ground is visible around each bush (mask.png shows everything that stands in magenta) and looks for the ovals
+(place, half sizes, turn, strength) that bring the scene closest. Prints entries for "soles" in layout.py: [x, z, half width, half depth, turn, strength, tint]."""
 import sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 from campose import Cam
 
+BOX = dict(two_bushes=(340, 740, 800, 960, 4), berry_small=(1660, 600, 1850, 710, 2))          # the first field holds berry_bush and berry_bush_b, whose shades meet
+WEAK = np.array([0.54, 0.78, 1.08])              # how much of a factor on the ground is left after the colour grade of the picture (in logarithm; red, green, blue)
 cam = Cam(pitch=38.0, fov=22.0, ppm=192.0)
-scene, painting, box, out, start = sys.argv[1:6]
-gamma = np.array([float(q) for q in sys.argv[6].split(',')]) if len(sys.argv) > 6 else np.ones(3)
-x0, y0, x1, y1 = map(int, box.split(','))
-size = (x1 - x0, y1 - y0)
-soft = lambda im: (np.asarray(im.filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255) ** 2.2
-a = soft(Image.open(painting).convert('RGB').crop((x0, y0, x1, y1)))
-b = soft(Image.open(scene).convert('RGB').resize(size, Image.LANCZOS))
-m = Image.new('L', size, 255)
-for p in out.split(';'):
-    ImageDraw.Draw(m).polygon([(float(q.split(',')[0]) - x0, float(q.split(',')[1]) - y0) for q in p.split()], fill=0)
-ys, xs = np.nonzero(np.asarray(m) > 0)
-keep = (xs % 2 == 0) & (ys % 2 == 0)
-ys, xs = ys[keep], xs[keep]
-aim = np.log((a / b)[ys, xs])
-# each pixel's place on the ground
-r = np.stack([cam.F + (x + x0 + 0.5 - 1024) / cam.s * cam.R - (y + y0 + 0.5 - 635) / cam.s * cam.U for x, y in zip(xs, ys)])
-G = (cam.C + r * (-cam.C[1] / r[:, 1])[:, None])[:, [0, 2]]
-mpp = lambda px, py: float(np.linalg.norm(cam.ground(px + 1, py) - cam.ground(px, py)))
-v = np.array([[float(q) for q in p.split(',')] for p in start.split(';')])
-n = len(v)
-scale = np.array([4, 4, 4, 4, 6, 0.1])                              # size of a step for each kind of number
+pic = lambda p, m='RGB': np.asarray(Image.open(p).convert(m).resize((2048, 1270), Image.LANCZOS if m == 'RGB' else Image.NEAREST)).astype(float)
 
 
-def shade(v, tint, bright):
-    k = np.ones((len(G), 3))
-    for px, py, w, h, turn, dark in v:
-        g = cam.ground(px, py)
-        t = np.radians(turn)
-        d = G - g[[0, 2]]
-        u = d[:, 0] * np.cos(t) - d[:, 1] * np.sin(t)
-        z = d[:, 0] * np.sin(t) + d[:, 1] * np.cos(t)
-        s = mpp(px, py)
-        q = np.clip((np.hypot(u / (w * s), z / (h * s / np.sin(np.radians(38)))) - 0.35) / 0.65, 0, 1)
-        k *= 1 - (dark * (1 - q * q * (3 - 2 * q)))[:, None] * (1 - tint)
-    return np.log(k) * gamma + bright
+def blur(a, w, s):
+    """Mean of a with the weights w in a soft window of s pixels."""
+    r = int(3 * s); g = np.exp(-0.5 * (np.arange(-r, r + 1) / s) ** 2); g /= g.sum()
+    f = lambda q: np.apply_along_axis(np.convolve, 1, np.apply_along_axis(np.convolve, 0, q, g, 'same'), g, 'same')
+    d = f(w) + 1e-6
+    return np.stack([f(a[..., i] * w) / d for i in range(3)], 2), d
 
 
-def unpack(p):
-    w = v0 + p[:6 * n].reshape(n, 6) * scale
-    w[:, 2:4] = np.maximum(w[:, 2:4], 3)
-    w[:, 5] = np.clip(w[:, 5], 0.05, 0.95)
-    return w, np.clip(np.array([0.13, 0.17, 0.22]) + p[6 * n:6 * n + 3] * 0.1, 0.02, 0.6), p[6 * n + 3:] * 0.05
+def cover(p, X, Z):
+    x, z, a, b, t, s = p
+    c, n = np.cos(np.radians(t)), np.sin(np.radians(t))
+    u, v = ((X - x) * c - (Z - z) * n) / a, ((X - x) * n + (Z - z) * c) / b
+    k = np.clip((np.hypot(u, v) - 0.35) / 0.65, 0, 1)
+    return s * (1 - k * k * (3 - 2 * k))
 
 
-def res(p):
-    e = (shade(*unpack(p)) - aim)
-    e = np.sign(e) * np.minimum(np.abs(e), 0.25)                    # joints and stains count little
-    return np.concatenate([e.ravel(), p * 0.6])
+def main():
+    scene, mask, paint = [pic(p) for p in sys.argv[1:4]]
+    names = sys.argv[4:] or list(BOX)
+    free = 1.0 - ((mask[..., 0] > 200) & (mask[..., 2] > 200) & (mask[..., 1] < 60))
+    for name in names:
+        x0, y0, x1, y1, n = BOX[name]
+        P, S, W = paint[y0:y1, x0:x1], scene[y0:y1, x0:x1], free[y0:y1, x0:x1]
+        light = lambda q: q.max(2) - q.min(2) < 70                                                         # the white and pink dots of the flowers do not count
+        W = W * ~(light(P) & (P.mean(2) > 150)) * ~(light(S) & (S.mean(2) > 150))
+        p, d = blur(P, W, 4.0); s, _ = blur(S, W, 4.0)
+        ok = (d > 0.45) & (W > 0)
+        ys, xs = np.nonzero(ok); pick = np.arange(0, len(ys), 5); ys, xs = ys[pick], xs[pick]
+        want = np.log((p[ys, xs] + 3) / (s[ys, xs] + 3))
+        G = np.array([cam.ground(x + x0, y + y0) for x, y in zip(xs, ys)]); X, Z = G[:, 0], G[:, 2]
+        rng = np.random.default_rng(3)
+        tint = np.exp(np.log(np.array([0.30, 0.42, 0.50])) / 1.0)
+
+        def miss(q, tn):
+            k = np.zeros(len(X))
+            for o in q: k = 1 - (1 - k) * (1 - cover(o, X, Z))
+            got = WEAK * np.log(1 + (tn - 1) * k[:, None])
+            return float((np.clip(want, -1.6, 0.05) - got).__pow__(2).mean()), got
+        lo, hi = np.array([X.min(), Z.min(), 0.10, 0.06, -60, 0.0]), np.array([X.max(), Z.max(), 0.62, 0.40, 60, 0.95])
+        best, val = None, 9e9
+        for start in range(12 * n):
+            q = [lo + (hi - lo) * rng.random(6) for _ in range(n)]; tn = tint.copy(); v = miss(q, tn)[0]; step = 0.25
+            for it in range(500 * n):
+                r = [np.clip(o + rng.normal(size=6) * step * (hi - lo) * (rng.random(6) < 0.5), lo, hi) for o in q]
+                t2 = np.clip(tn * np.exp(rng.normal(size=3) * step * 0.4), 0.06, 0.95)
+                w = miss(r, t2)[0]
+                if w < v: q, tn, v = r, t2, w
+                elif it % 60 == 59: step = max(step * 0.72, 0.008)
+            if v < val: best, val, bt = q, v, tn
+        base = float((np.clip(want, -1.6, 0.05) ** 2).mean())
+        print('%s: %d points, mean square of the logarithm %.4f, with %d ovals %.4f; light painted %s scene %s' % (name, len(X), base, n, val, np.round(p[ys, xs].mean(0)), np.round(s[ys, xs].mean(0))))
+        best = sorted(best, key=lambda o: o[0])
+        print('   soles=[%s]' % ', '.join('[%.3f, %.3f, %.3f, %.3f, %.0f, %.2f, [%s]]' % (*o, ', '.join('%.2f' % c for c in bt)) for o in best))
 
 
-v0 = v.copy()
-p = np.zeros(6 * n + 6)
-r0 = res(p)
-lam = 1.0
-print('before', round(float(np.abs(r0[:len(G) * 3]).mean()), 4), 'without shade', round(float(np.abs(aim).mean()), 4), 'places', len(G))
-for _ in range(40):
-    J = np.stack([(res(p + 1e-3 * e) - r0) / 1e-3 for e in np.eye(len(p))], 1)
-    d = np.linalg.solve(J.T @ J + lam * np.eye(len(p)), -J.T @ r0)
-    r1 = res(p + d)
-    if r1 @ r1 < r0 @ r0:
-        done = r0 @ r0 - r1 @ r1 < 1e-4
-        p, r0, lam = p + d, r1, lam / 3
-        if done:
-            break
-    else:
-        lam *= 4
-w, tint, bright = unpack(p)
-print('after', round(float(np.abs(r0[:len(G) * 3]).mean()), 4), 'ground brighter by', np.exp(bright).round(3).tolist())
-t = [round(float(q), 2) for q in tint]
-print('soles(' + ', '.join('(%g, %g, %g, %g, %g, %.2f, %s)' % (*[round(float(q), 1) for q in k[:5]], k[5], t) for k in w) + ')')
+main()

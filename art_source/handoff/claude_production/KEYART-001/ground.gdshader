@@ -23,7 +23,8 @@ void fragment() {
 	float m = mk.r;
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
 	s *= pow(vec3(texture(sand, (wp.xz - mask_center) / mask_span + 0.5).r * 1.5), vec3(1.18, 1.0, 0.76));      // the painting keeps one hue in light and shade, and the film curve would not
-	vec3 t = texture(turf, wp.xz * turf_size).rgb * turf_tone(wp.xz, mk);
+	float calm = hue_at(wp.xz).g;
+	vec3 t = mix(texture(turf, wp.xz * turf_size).rgb, turf_mean, calm) * turf_tone(wp.xz, mk);
 	vec2 w2 = wp.xz + 0.006 * (vec2(vn(wp.xz * 9.0), vn(wp.xz * 9.0 + 31.0)) - 0.5);      // laid by hand: the seams are not quite straight
 	vec2 id = vec2(0.0), sd = vec2(100.0), deep = vec2(0.0);                             // number of the slab, metres to the nearest seam (with sign), its depth
 	vec2 half_ = smoothstep(vec2(-0.35), vec2(0.35), vec2(wp.z - seam_mid.x, wp.x - seam_mid.y));
@@ -53,7 +54,7 @@ void fragment() {
 	vec2 slope = vec2(bumps(wp.xz + vec2(d, 0.0)) - bumps(wp.xz - vec2(d, 0.0)), bumps(wp.xz + vec2(0.0, d)) - bumps(wp.xz - vec2(0.0, d))) / (2.0 * d) * 0.010 * relief;
 	slope += sign(sd) * (1.0 - smoothstep(vec2(0.0), vec2(0.024), e)) * 0.12 * deep * inside * relief;      // the edges of the slabs are rounded off
 	vec3 n = texture(turf_n, wp.xz * turf_size).xyz * 2.0 - 1.0;
-	slope = mix(-n.xy * vec2(1.0, -1.0) * turf_relief, slope, m);
+	slope = mix(-n.xy * vec2(1.0, -1.0) * turf_relief * (1.0 - calm), slope, m);
 	NORMAL = normalize((VIEW_MATRIX * vec4(-slope.x, 1.0, -slope.y, 0.0)).xyz);
 	ROUGHNESS = 0.97;
 	SPECULAR = 0.15;

@@ -88,6 +88,7 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("turf_n", load("res://assets/turf_normal.png"))
 	mat.set_shader_parameter("mask", load(way % "assets/ground_mask.png"))
 	mat.set_shader_parameter("sand", load(way % "assets/sand_tone.png"))
+	mat.set_shader_parameter("turf_hue", load(way % "assets/turf_hue.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.945), P.get("sg", 0.685), P.get("sb", 0.68)))
@@ -302,7 +303,7 @@ func _grass() -> void:
 		mi.multimesh = mm
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://grass.gdshader")
-		for k in ["mask", "mask_center", "mask_span", "turf_tint"]:
+		for k in ["mask", "mask_center", "mask_span", "turf_tint", "turf_hue"]:
 			mat.set_shader_parameter(k, turf_mat.get_shader_parameter(k))
 		mi.material_override = mat
 		grass_mats.append(mat)
