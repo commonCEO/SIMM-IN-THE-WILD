@@ -10,7 +10,7 @@ PACKETS = 'art_source/handoff/claude_production/'
 KEYART = PACKETS + 'KEYART-001/'
 MADE = {KEYART + 'tools/build_crops.py': ['assets/%s.glb' % n for n in ['bed_empty', 'sprout', 'stump', 'carrot_2', 'carrot_3', 'potato_2', 'potato_3', 'berries_2', 'berries_3', 'herbs_2', 'herbs_3', 'magicFlower_2', 'magicFlower_3']],
         KEYART + 'tools/build_bare_bush.py': ['assets/berry_bush_bare.glb'],
-        KEYART + 'tools/layout.py': ['assets/ground_mask.png', 'assets/sand_tone.png'],
+        KEYART + 'tools/layout.py': ['assets/ground_mask.png', 'assets/sand_tone.png', 'assets/turf_hue.png'],
         KEYART + 'icons.gd': ['icons/face_%s.png' % n for n in ['simm', 'leina', 'bronkings']]}
 KINDS = {'assets': ('.glb', '.png'), 'items': ('.glb',), 'icons': ('.png',)}
 

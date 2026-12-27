@@ -1321,7 +1321,7 @@ The steps were played in browser 0.6 in headless Chromium 158 with a synthetic p
 
 ## GAME-008: the clearing, playable, with the new interface (a test bed for the UX review and the Stardew Valley research of 25 December 2026)
 
-Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (48 tests, 7605 checks) and `tests/run_play.gd` (40 tests, 904 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2, in a copy with `src/` in its place. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
+Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (48 tests, 7649 checks) and `tests/run_play.gd` (40 tests, 904 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2, in a copy with `src/` in its place. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
 
 Rows with "proposal" in the rule are not browser 0.6. They wait for the user's and Codex's decision. PC column: the PC version was not seen here, so every row is unknown.
 

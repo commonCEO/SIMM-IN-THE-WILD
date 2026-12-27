@@ -90,7 +90,7 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.62, 1.09, 3.05, false], "oak_low": [1.58, 1.17, 3.05, false], "birch": [1.20, 1.30, 3.13, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.00, 0.12, 3.2, true], "pine_front": [1.05, 0.73, 3.2, true], "pine_right": [1.24, 0.86, 3.2, true]}
+const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.62, 1.09, 3.05, false], "oak_low": [1.58, 1.17, 3.05, false], "birch": [1.20, 1.30, 3.13, false], "pine": [1.10, 0.60, 3.2, true], "pine_tall": [1.02, 0.10, 3.35, true], "pine_leina": [1.15, 0.70, 3.2, true], "pine_back": [0.96, 0.60, 3.2, true], "pine_left": [1.00, 0.70, 3.2, true], "pine_front": [1.16, 0.45, 3.2, true], "pine_right": [1.24, 0.86, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
@@ -305,6 +305,7 @@ func _swap(key: String, to: String, s: float) -> void:
 			o.transform = b if to != "stump" else Transform3D(Basis.from_scale(Vector3.ONE * s), b.origin)
 			if to.ends_with("_bare"): _tint(o, L["items"][yard.things[key].i])             # the same leaves in the same light
 		add_child(o)
+		if to.ends_with("_bare") and L["items"][yard.things[key].i].has("blot"): _blot(o, L["items"][yard.things[key].i])             # and the same soft dark patch on the ground
 		other[key] = o
 	other[key].visible = true
 

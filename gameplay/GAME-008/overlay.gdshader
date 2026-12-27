@@ -4,12 +4,13 @@ uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
 uniform float amount = 0.34;
 uniform float soft = 1.25;	// radius of the softness (one sigma) in pixels of a picture that is 2048 wide
 uniform vec3 faces[4];	// middle (x, y) and radius, all as parts of the width of the picture: eyes stay dark and clear there
+uniform float face_soft = 0.3;	// how much of the softness a face gets
 uniform int face_count = 0;
 
 vec3 seen(vec2 uv, vec2 px) {
 	float s = soft / (2048.0 * px.x);
 	vec2 here = vec2(uv.x, uv.y * px.x / px.y);
-	for (int i = 0; i < face_count; i++) s *= mix(0.3, 1.0, smoothstep(0.75 * faces[i].z, 1.35 * faces[i].z, distance(here, faces[i].xy)));
+	for (int i = 0; i < face_count; i++) s *= mix(face_soft, 1.0, smoothstep(0.75 * faces[i].z, 1.35 * faces[i].z, distance(here, faces[i].xy)));
 	if (s < 0.3) return textureLod(screen, uv, 0.0).rgb;	// too little to be seen, and the weights below would run out of digits
 	vec4 w = exp(-vec4(1.0, 4.0, 9.0, 16.0) / (2.0 * s * s));
 	float near = w.x + w.y, far = w.z + w.w;	// two neighbours in one look, between the two
