@@ -75,7 +75,7 @@ of `idle`, the can with size 1.10, the flowers with size 1.25.
 
 Godot 4.7.2 Forward+ with a software Vulkan driver on Linux, made by `../../KEYART-001/tools/character_review.sh`:
 
-- `review/reference_colour.jpg`, `review/reference_clay.jpg`: from the painting's direction (turned 18 degrees, seen 19 degrees from above).
+- `review/reference_colour.jpg`, `review/reference_clay.jpg`: turned 18 degrees, seen 19 degrees from above. Correction of 27 December: the painting sees Leina from the other side, yaw -9 and pitch 11 in the viewer.
 - `review/alternate_colour.jpg`, `review/alternate_clay.jpg`: from behind.
 - `review/comparison.jpg`: L001 left, L003 right, front and back.
 - `review/faces.jpg`: eyes open, eyes shut, in the middle of `talk`.

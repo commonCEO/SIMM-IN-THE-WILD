@@ -1,8 +1,12 @@
-# ART-005 Simm E002: colours of the key art on top of the eyes of E001 (Claude, 26 Dec 2026)
+# ART-005 Simm E002: colours of the key art on top of the eyes of E001 (Claude, 26 Dec 2026, corrected 27 Dec 2026)
 
 Review candidate. Seen in Godot 4.7.2 on this Linux machine only, not on the PC, not accepted by anyone. G002, the runtime files and the save are
 untouched. Codex's note `392c36d` names Simm as the style reference for the other faces. E002 changes no shape of Simm. If the user prefers the
 colours of G002 or E001, those files stay valid and nothing else has to change.
+
+Corrected on 27 December after an independent check of the packet: the shut lids showed as pale ovals. In the file only the normals of the blend shape
+`blink` are new. The other 331 arrays and pictures are the same bytes as before, so the open face is unchanged. In KEYART-001 the lids now keep the
+material of the file, like the body.
 
 ## What is different from G002
 
@@ -11,7 +15,7 @@ colours of G002 or E001, those files stay valid and nothing else has to change.
 | Body mesh `SIMM_G001_BODY` | 49,968 triangles | the same bytes |
 | Joints, rest pose, inverse binds, socket, `gather`, `idle`, `walk` | 17 joints, 51 channels per action | the same bytes, 313 arrays compared |
 | Eyes | painted on the face | two domes over the painted eyes, `simm_eyes`, 396 triangles, bound to `head`, as in E001. New: the iris fills the visible eye, and the large light in it is wider |
-| Lids | none | `simm_lids`, 384 triangles, bound to `head`, blend shape `blink`. New against E001: a wider line of lashes, and the shut lid takes the light of the skin around it, so that it no longer reads as a pale disc. |
+| Lids | none | `simm_lids`, 384 triangles, bound to `head`, blend shape `blink`. New against E001: a wider line of lashes, and the shut lid has the colour and at its rim the normals of the skin beside it (measured below). |
 | Colour picture | PNG of G002 | the same picture, every texel multiplied by the factor of its material, and the face cleaned (see below), JPEG quality 94 |
 | File | 12,647,952 bytes | 9,537,068 bytes, the old picture is no longer inside |
 
@@ -26,10 +30,20 @@ colours of G002 or E001, those files stay valid and nothing else has to change.
 - The face is cleaned in a view of it from the front. Three quarters of the colour noise of the generator is gone from the skin. The sides of the
   brows and the tip of one lock on the forehead had the colour of the skin and are brown now. The smile is a dark line on the groove and on the upper
   side of the lower lip, with round ends. From the camera of the game the old red line was hardly visible.
-- The lids take the median colour of the new skin in a ring round both eyes.
+- The lids take the median colour of the new skin in a ring round both eyes. When shut, their normals at the rim are those of the skin beside it, and
+  further in the mean of all sides, so that the light meets lid and skin in the same way.
+- Brightness of the shut lids against the skin beside them, measured in `review/faces.jpg` in linear light (1.00 is equal; left and right eye in the
+  picture):
+
+| | before 27 December | now |
+|---|---|---|
+| Whole lid, from the front | 1.20 and 1.33 | 0.99 and 0.99 |
+| Step at the upper rim, from the front | 1.46 and 1.54 | 1.07 and 1.08 |
+| Whole lid, from 39.8 degrees above | 1.10 and 1.30 | 0.95 and 0.98 |
+| Step at the upper rim, from 39.8 degrees above, where the fringe leaves the rim free | 1.20 and 1.55 | 0.94 and 1.08 |
 
 ```bash
-python3 build_simm_e002.py simm_g002_game.glb simm_e002_game.glb
+python3 build_simm_e002.py ../../ART-005/image_to_3d_g001/packet_g002/simm_g002_game.glb simm_e002_game.glb
 python3 packet.py check simm_e002_game.glb MANIFEST.json
 ```
 
@@ -44,15 +58,15 @@ The builder stops if one array of the body mesh, the skin or an action differs f
 | Pupil as a share of the visible eye, from the front | 42 percent | 50 percent | 49 percent |
 | Width of one eye against the width of the face at eye height, read off the picture | 17 percent | 17 percent | 19 percent |
 | Middle of the pupil away from the middle of the eye, from the front (0 looks straight ahead) | 7 percent of the eye | 5 percent of the eye | 8 percent of the eye |
-| Outer end of a brow against its inner end, from the front, in percent of its width | between 1 percent lower and 4 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
-| The same from 39.8 degrees above | 12 to 22 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
+| Outer end of a brow against its inner end, from the front, in percent of its width | between 2 percent lower and 7 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
+| The same from 39.8 degrees above | 13 to 19 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
 | Smile at rest | closed, corners up | closed, corners up | closed, corners up |
 
 Simm's own brows rise outwards from the camera of the game. The fringe covers most of them there. I did not change them, because the shape is frozen.
 
 ## Numbers (triangles and bounds are the same after a fresh import in Blender 3.6.23)
 
-- `packet/simm_e002_game.glb`: 9,537,068 bytes, sha256 `f2e9df5145f058acdb43acfa132afc117a3db173d526a809525be6e132b64069`.
+- `packet/simm_e002_game.glb`: 9,537,068 bytes, sha256 `295b7860d720a8c7a6fdd9a000659dbed7bbd26087e08344402bcdc8c295f8b8`.
 - 50,748 triangles in three named meshes, listed in `packet/MANIFEST.json`. `packet.py check` refuses a file with a missing, double or changed part.
 - Metres, +Y up, +Z towards the front, origin on the ground between the feet. Height 1.400 m.
 - Compared with G002 (sha256 `3c0bf7e7271550257babbc873b19bad76b55f2ecfe099950d7e3cac73eb26fad`): everything the contract protects is the same.
@@ -60,9 +74,11 @@ Simm's own brows rise outwards from the camera of the game. The fringe covers mo
 ## Review pictures
 
 Godot 4.7.2 Forward+ with a software Vulkan driver on Linux, made by `../../KEYART-001/tools/character_review.sh`. Colour pictures use the light
-and the shader for people of KEYART-001 (`--people=1`), clay pictures do not.
+for people of KEYART-001 (`--people=1`), clay pictures do not. Body, lids and eyes of Simm keep the materials of the file; the shader for people
+(`people.gdshader`) is on Leina and Bronkings only.
 
-- `review/reference_colour.jpg`, `review/reference_clay.jpg`: from the painting's direction (turned 42 degrees, seen 19 degrees from above).
+- `review/reference_colour.jpg`, `review/reference_clay.jpg`: from the painting's direction, yaw -40 and pitch 18 in the viewer.
+  Calculated from `KEYART-001/layout.json`, the camera of the scene sees the face of Simm from -39.5 and 18.5.
 - `review/alternate_colour.jpg`, `review/alternate_clay.jpg`: from behind.
 - `review/comparison.jpg`: G002 left, E002 right, front and back.
 - `review/faces.jpg`: columns eyes open, eyes shut, `walk`; rows from the front, from the side, from 39.8 degrees above.
@@ -72,7 +88,8 @@ and the shader for people of KEYART-001 (`--people=1`), clay pictures do not.
 - The painted head is about 12 percent smaller than Simm's and sits higher. The shape is frozen, so this stays.
 - A faint vertical crease of the mesh runs down the middle of the face. It comes from G002.
 - One texel on the face is about 1 mm wide. Very close up the lower edge of the smile shows small steps.
-- The walk of the original rig never lifts a foot. The prototype adds a small hop in code (`gameplay/GAME-008/demo/actor.gd`).
+- In the walk of the original rig the foot that comes forward drags 9 to 18 mm inside the ground until it passes the other foot, then rises up to
+  30 mm in front. The standing foot sinks up to 18 mm. The prototype adds a small hop in code (`gameplay/GAME-008/demo/actor.gd`).
 - The blink needs code that drives the blend shape, see `gameplay/GAME-008/demo/actor.gd`.
 - Frame rate on the PC is not measured.
 

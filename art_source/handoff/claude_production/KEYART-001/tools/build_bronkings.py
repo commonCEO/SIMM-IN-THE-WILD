@@ -13,6 +13,7 @@ import eyes
 src, out = sys.argv[1], sys.argv[2]
 QUICK = '--quick' in sys.argv
 Q = 1.35 if QUICK else 1.0
+CONTACT = 1.0            # soft dark painted where one thing lies on another: behind the tools, below the pocket, under the folded edge of the pocket, in the gap of the left thumb. 0 leaves it out; Part.strength does the same for the baked occlusion
 t0 = time.time()
 
 # rig points in rest pose (metres)
@@ -522,8 +523,8 @@ def apron_paint(P, N):
     c = col(P, LEATHER) * (1 + 0.13 * fbm(P, 9, 3, 43)[:, None] + 0.05 * fbm(P, 60, 2, 44)[:, None])
     c = mix(c, LEATHER_L, 0.40 * step(0.98, 1.20, y))
     c = mix(c, hexc('532c13'), 0.45 * step(0.56, 0.45, y))
-    c = mix(c, LEATHER_D, 0.40 * gauss(P * [1, 1, 0], (TX, 0.940, 0), (0.048, 0.085, 1)))               # behind the tools
-    c = mix(c, LEATHER_D, 0.40 * gauss(P * [1, 1, 0], (PX + 0.010, PY - PH - 0.012, 0), (0.105, 0.030, 1)))      # below the pocket
+    c = mix(c, LEATHER_D, 0.40 * CONTACT * gauss(P * [1, 1, 0], (TX, 0.940, 0), (0.048, 0.085, 1)))     # behind the tools
+    c = mix(c, LEATHER_D, 0.40 * CONTACT * gauss(P * [1, 1, 0], (PX + 0.010, PY - PH - 0.012, 0), (0.105, 0.030, 1)))      # below the pocket
     c = mix(c, hexc('6e3c1e'), 0.45 * step(-0.011, -0.002, r))
     s = P[:, 0] + y
     st = step(0.0030, 0.0014, np.abs(r + 0.0195)) * dash(np.where(np.abs(N[:, 0]) > 0.85, y, s), 0.0150, 0.55)
@@ -674,7 +675,7 @@ def pocket_paint(P, N):
     q = pocket_q(P)
     c = col(P, TAN) * (1 + 0.10 * fbm(P, 12, 3, 61)[:, None])
     c = mix(c, hexc('5f2a10'), 0.40 * gauss(q * [1, 1, 0], (0, 0, 0), (0.075, 0.080, 1)))               # rubbed lighter in the middle
-    c = mix(c, hexc('260e05'), 0.40 * step(PH - 0.034, PH - 0.016, q[:, 1]))                         # under the roll
+    c = mix(c, hexc('260e05'), 0.40 * CONTACT * step(PH - 0.034, PH - 0.016, q[:, 1]))               # under the roll
     r = rounded(q[:, 0], q[:, 1], PW, PH, 0.036)
     return mix(c, hexc('8a5830'), 0.22 * step(0.0028, 0.0013, np.abs(r + 0.0150)) * dash(q[:, 0] + q[:, 1], 0.0150, 0.55))
 
@@ -915,7 +916,7 @@ def arm_paint(P, N):
     c = col(P, SKIN) * (1 + 0.014 * fbm(P, 20, 2, 91)[:, None])
     c = mix(c, hexc('bc6243'), 0.42 * step(0.84, 0.70, P[:, 1]))
     c = mix(c, hexc('8a3c22'), 0.42 * np.where(P[:, 0] < 0, creases(open_tubes(open_frame(P)), 0.0070) * step(-0.022, -0.040, open_frame(P)[:, 1] - OPEN_C[1]), creases(grip_tubes(P), 0.0085)))
-    return mix(c, hexc('772e18'), 0.45 * gauss(P, THUMB_GAP, (0.014, 0.034, 0.024)))                   # the gap between thumb and fingers
+    return mix(c, hexc('772e18'), 0.45 * CONTACT * gauss(P, THUMB_GAP, (0.014, 0.034, 0.024)))         # the gap between thumb and fingers
 
 
 HA = HV                           # long axis of the hammer head, upright across the handle

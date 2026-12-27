@@ -1,8 +1,8 @@
 {
  "id": "NPC-001 Leina L004",
  "file": "leina_l004_game.glb",
- "bytes": 5266580,
- "sha256": "373c70d9a12cda2cf3b3c9f682ba20ab59b1b87485c02183b56bfd74e949c06d",
+ "bytes": 5265552,
+ "sha256": "cbd08ef518dd58619b21374fe3f9b9d34ae661786cf47f83a4b3e1b897460414",
  "triangles": 66496,
  "parts": {
   "leina_skinned_character": {
@@ -129,8 +129,8 @@
     2048,
     2048
    ],
-   "bytes": 1940525,
-   "sha256": "82d6e10871a411d4ca84f48727fd56b481ef4bc00b2e9e39d5f24665f7ced542"
+   "bytes": 1939497,
+   "sha256": "f4b6479b2c7926572e09d6eb2e4191ba83ef8d8ab757d30341dec5799d611851"
   },
   {
    "name": "leina_eyes",
@@ -141,6 +141,13 @@
    ],
    "bytes": 24308,
    "sha256": "73e7084eea147f16a3b2ff5da11c10a48ec71ce9efbb0947d2892a3f5c57f165"
+  }
+ ],
+ "extra_files": [
+  {
+   "name": "leina_l004_game_key.png",
+   "bytes": 1410492,
+   "sha256": "1502696e4590e02532c5d7602d88e0f4861fe063d7986c672b136f8c673a05ac"
   }
  ],
  "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",

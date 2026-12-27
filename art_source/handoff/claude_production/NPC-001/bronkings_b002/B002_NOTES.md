@@ -62,7 +62,7 @@ ordering the bytes, so I compared the action data itself.
 
 Godot 4.7.2 Forward+ with a software Vulkan driver on Linux, made by `../../KEYART-001/tools/character_review.sh`:
 
-- `review/reference_colour.jpg`, `review/reference_clay.jpg`: from the painting's direction (turned 14 degrees, seen 19 degrees from above).
+- `review/reference_colour.jpg`, `review/reference_clay.jpg`: turned 14 degrees, seen 19 degrees from above. Correction of 27 December: the painting sees Bronkings from the other side, yaw -29 and pitch 16 in the viewer.
 - `review/alternate_colour.jpg`, `review/alternate_clay.jpg`: from behind.
 - `review/comparison.jpg`: B001 left, B002 right, front and back.
 - `review/faces.jpg`: eyes open, eyes shut, in the middle of `talk`.

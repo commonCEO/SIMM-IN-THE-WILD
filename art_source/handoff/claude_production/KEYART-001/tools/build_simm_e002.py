@@ -148,15 +148,16 @@ def ring(Q, lo, hi):
 
 
 def around(Q):
-    """Normals of the skin next to these points: the mean over 12 mm, without the painted eye itself."""
-    k = np.flatnonzero(ring(V, 1.10, 1.75))
-    w = np.exp(-(((np.asarray(Q, F32)[:, None] - V[k][None]) ** 2).sum(2)) / 0.012 ** 2) + 1e-12
-    m = w @ N[k]
+    """Normals for the points of the shut lids: where a lid leaves the skin that of the skin beside it, further in the mean of all sides. So no rim shows, wherever the light comes from."""
+    k = np.flatnonzero((on & (face > 0.9) & ring(P, 0.95, 1.50)).ravel())[::7]
+    p, m = P.reshape(-1, 3)[k], M.reshape(-1, 3)[k]
+    w = 1 / (((np.asarray(Q, F32)[:, None] - p[None]) ** 2).sum(2) + 0.002 ** 2) ** 2
+    m = w @ (m / np.linalg.norm(m, axis=1, keepdims=True))
     return m / np.linalg.norm(m, axis=1, keepdims=True)
 
 
 LID = np.median(pic[on & (face > 0.9) & ring(P, 1.12, 1.45)], axis=0)                               # the lids wear the skin that lies round the eyes
-n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=1.04, pupil=0.58, skin=tuple(LID)), around=around)
+n = eyes.add(g, specs, joints.index('head'), 0, parent, 'simm', eyes.picture(wide=1.04, pupil=0.58, skin=tuple(LID)), around=around, bulge=0.0)
 print('lids', np.round(LID, 3).tolist())
 repack(g)                                                                                             # leaves out the old colour picture
 g.save(sys.argv[2])

@@ -686,7 +686,8 @@ def dilate(img, mask, px=10):
 
 def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.3), layer=False):
     """Paint every texel from its 3D point, darken by the baked occlusion towards a warm tint. sRGB 0..1.
-    With layer=True also the light layer: the logarithm of Part.light for every texel, stored as KEY says."""
+    With layer=True also the light layer: the logarithm of Part.light for every texel, stored as KEY says.
+    Part.scene = (paint, occlusion): what the part has in the key picture only. The colour does not get it, the light layer gets the factor between the two."""
     img = np.zeros((size, size, 3), F32)
     key = np.full((size, size, 3), KEY[0] / KEY[1], F32)
     mask = np.zeros((size, size), bool)
@@ -713,6 +714,10 @@ def bake(parts, size, tint=(0.62, 0.45, 0.40), strength=0.85, fill=(0.5, 0.4, 0.
         if ao is not None:
             ao = (ao[tri] * w[:, :, 0]).sum(1)[:, None]
             c = c * lerp(np.asarray(tint, F32)[None], 1.0, 1 - st * (1 - ao))
+        if l is not None and getattr(parts[i], 'scene', None):
+            own, ao = parts[i].scene
+            s = np.clip(own(P.astype(F32), N.astype(F32)), 0, 1) * lerp(np.asarray(tint, F32)[None], 1.0, 1 - st * (1 - (ao[tri] * w[:, :, 0]).sum(1)[:, None]))
+            l = np.clip(l + np.log(np.maximum(srgb_to_linear(s), 1e-4) / np.maximum(srgb_to_linear(c), 1e-4)) / KEY[1], 0, 1)
         return yy, xx, c.astype(F32), full, l
     done = pmap(one, len(parts))
     for yy, xx, c, n, l in done:

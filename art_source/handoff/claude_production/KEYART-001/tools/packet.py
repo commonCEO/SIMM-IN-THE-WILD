@@ -1,12 +1,13 @@
 """Manifest of a GLB packet, and a check that refuses a file which no longer matches it.
 
 Write: python3 packet.py write model.glb manifest.json --id "NPC-001 Bronkings B001" [--rig original.glb] [--parts parts.json]
-Check: python3 packet.py check model.glb manifest.json     (exit 1 when a named part is missing, double, empty or changed)
+Check: python3 packet.py check model.glb manifest.json     (exit 1 when a named part is missing, double, empty or changed, or a file that belongs to the model)
 
 --rig    compares joints, rest transforms, inverse bind matrices, actions and sockets with the original file, value by value and byte by byte
 --parts  the builder's own list of modelled parts; stops when a part is listed twice, is empty, or when the sum differs from the file
 Counts and bounds are read from the file and again from a fresh import in Blender (BLENDER names the program).
 Bounds are metres in glTF axes: +Y up, +Z towards the front. For skinned meshes they are the rest shape.
+extra_files: what lies beside model.glb and belongs to it. That is model_key.png, the light of the key picture (viewer.gd finds it by this name).
 """
 import argparse
 import hashlib
@@ -121,6 +122,17 @@ def read(path):
                 other_nodes=other, joints=joints[0] if joints else [], actions=acts, pictures=pics)
 
 
+def beside(path, more=()):
+    """The files that lie beside the model and belong to it, see extra_files above; more: names to look for as well."""
+    d, k = os.path.dirname(path), os.path.splitext(os.path.basename(path))[0] + '_key.png'
+    r = {}
+    for n in dict.fromkeys([k, *more]):
+        if os.path.exists(os.path.join(d, n)):
+            raw = open(os.path.join(d, n), 'rb').read()
+            r[n] = dict(name=n, bytes=len(raw), sha256=sha(raw))
+    return r
+
+
 def rig(path):
     j, b = read_glb(path)
     names = [n.get('name', '') for n in j['nodes']]
@@ -233,15 +245,27 @@ def main():
             for f in ('triangles', 'vertices', 'low', 'high', 'materials', 'blend_shapes'):
                 if now['parts'][k][f] != old['parts'][k][f]:
                     stop(f'part changed: {k}, {f} is {now["parts"][k][f]}, the manifest says {old["parts"][k][f]}')
-        extra = sorted(set(now['parts']) - set(old['parts']))
-        if extra:
-            stop(f'part not in the manifest: {", ".join(extra)}')
+        more = sorted(set(now['parts']) - set(old['parts']))
+        if more:
+            stop(f'part not in the manifest: {", ".join(more)}')
         for f in ('other_nodes', 'joints', 'actions', 'pictures', 'bytes', 'sha256'):
             if now[f] != old[f]:
                 stop(f'{f} differ from the manifest')
-        print(f'OK: {now["file"]}, {len(now["parts"])} parts, {now["triangles"]} triangles, sha256 {now["sha256"][:12]}')
+        told = {e['name']: e for e in old.get('extra_files', [])}
+        here = beside(a.model, told)
+        for k, e in told.items():
+            if k not in here:
+                stop(f'file missing beside the model: {k}')
+            if here[k] != e:
+                stop(f'file changed: {k} has {here[k]["bytes"]} bytes, sha256 {here[k]["sha256"][:12]}, the manifest says {e["bytes"]} bytes, {e["sha256"][:12]}')
+        if set(here) - set(told):
+            stop(f'file not in the manifest: {", ".join(sorted(set(here) - set(told)))}')
+        print(f'OK: {now["file"]}, {len(now["parts"])} parts, {now["triangles"]} triangles, sha256 {now["sha256"][:12]}', *(f'and {k}, sha256 {e["sha256"][:12]}' for k, e in here.items()))
         return
     m = dict(id=a.id, **now)
+    extra = beside(a.model)
+    if extra:
+        m['extra_files'] = list(extra.values())
     m['axes'] = 'metres, +Y up, +Z towards the front, origin on the ground between the feet'
     if a.parts:
         m['modelled_parts'] = modelled(a.parts, now['triangles'])

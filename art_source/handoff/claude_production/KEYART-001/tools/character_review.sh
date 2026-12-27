@@ -1,6 +1,7 @@
 #!/bin/bash
 # Review pictures of a character. usage: character_review.sh model.glb out-folder yaw pitch size zoom:height [old.glb]
-# reference = the direction from which the approved painting sees the figure, alternate = from behind; both in colour and in clay.
+# reference = from yaw and pitch, alternate = from behind; both in colour and in clay. The yaw turns the camera round the figure, while layout.json
+# turns the figure, so the sign is the other one. The painting sees Bronkings from -29 16, Leina from -9 11 and Simm from -40 18.
 # faces = eyes open, eyes shut and in the middle of talking, from the front, from the side and from the camera of the game (39.8 degrees
 # down); zoom:height is where the head is. TALK names another moment for the third column, for a figure without the action talk.
 # comparison = the older version at the left, the new one at the right, from the front and from behind. GODOT names the program.

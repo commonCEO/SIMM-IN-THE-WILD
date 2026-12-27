@@ -161,11 +161,12 @@ def domes(specs):
     return join([shell(s) for s in specs])
 
 
-def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None, around=None):
+def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None, around=None, bulge=0.22):
     """Adds <name>_eyes and <name>_lids to the open file g, both bound to one joint of its skin (or to a list of (joint, weight)).
     lids: None paints the lids in the skin colour of the picture; (material, place, lash) takes them from the figure's own picture:
     place(eye, direction) is the texel of the skin beside that eye (0 is up, positive to the viewer's right), lash the texel of the lash line.
-    around(points): the normals of the skin next to these points. A shut lid takes most of its light from them, so that it reads as skin and not as a disc."""
+    around(points): the normals of the skin next to these points. A shut lid takes most of its light from them, so that it reads as skin and not as a disc;
+    bulge: the share of its own round form."""
     from clay import png_bytes
     L = [shell(s) for s in specs]
     for s, d in zip(specs, L):
@@ -180,7 +181,7 @@ def put(g, specs, joint, skin, parent, name, tex, mirror_gaze=True, lids=None, a
             q[5][:] = np.where(q[5][:, 1:] > 0.5, lids[2], np.repeat(own, 3, axis=0))
     if around is not None:
         for q in Q:
-            m = 0.22 * q[3] + 0.78 * np.asarray(around(q[1]), F32)
+            m = bulge * q[3] + (1 - bulge) * np.asarray(around(q[1]), F32)
             q[3][:] = m / np.linalg.norm(m, axis=1, keepdims=True)
     K = join(Q)
     ti = g.image(png_bytes(tex), name + '_eyes')

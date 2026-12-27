@@ -139,6 +139,13 @@
    "sha256": "b62d8e8ad5e75d56d463955ef7384a5e0e68cd34cbf4040eb277b8a8fb35e276"
   }
  ],
+ "extra_files": [
+  {
+   "name": "bronkings_b003_game_key.png",
+   "bytes": 1175443,
+   "sha256": "c46b3d84b3403924bab124488a151da2e9e2b81f5ab7e1e4f12794b0389f4375"
+  }
+ ],
  "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",
  "modelled_parts": {
   "head": 12362,

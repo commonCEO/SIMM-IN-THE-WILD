@@ -14,6 +14,7 @@ from clay import *
 src, out = sys.argv[1], sys.argv[2]
 QUICK = '--quick' in sys.argv
 Q = 1.35 if QUICK else 1.0
+CONTACT = 1.0            # soft dark painted where one thing lies on another: the stem in the raised glove, under the flaps of the small bags, under the roll on the olive bag. 0 leaves it out; Part.strength does the same for the baked occlusion
 t0 = time.time()
 
 # rig points in rest pose (metres)
@@ -865,7 +866,7 @@ def glove_paint(P, N):
     a = mix(a, CUFF * n, step(0.0535, 0.0565, v))
     a = mix(a, hexc('7a5a2a'), 0.45 * step(0.0020, 0.0006, np.abs(v - 0.0520)))
     b = mix(g, hexc('7e3f16'), 0.55 * creases(far_tubes(qf)))
-    b = mix(b, hexc('8a3f1a'), 0.55 * step(0.0010, 0.0060, far_outer(qf)) * step(-0.0300, -0.0180, qf[:, 2]) * step(-0.004, 0.016, qf[:, 1]))
+    b = mix(b, hexc('8a3f1a'), 0.55 * CONTACT * step(0.0010, 0.0060, far_outer(qf)) * step(-0.0300, -0.0180, qf[:, 2]) * step(-0.004, 0.016, qf[:, 1]))
     e = qf[:, 0] + 0.42 * qf[:, 1] + 0.0300
     k = step(0.0020, -0.0020, e) * step(0.0020, 0.0050, far_outer(qf))                             # the cuff ends at the hand, never on a finger
     b = mix(b, CUFF * n, k)
@@ -891,6 +892,17 @@ def hollow(P):
     t = P[:, 0] - crease_x(y)
     k = step(0.566, 0.510, y)
     return step(-0.0060, 0.0050, t) * np.exp(-(np.maximum(t - 0.0015 - 0.0055 * k, 0) / (0.0060 + 0.0130 * k)) ** 2) * step(0.566, 0.528, y)
+
+
+def both_legs(V, ao):
+    """Occlusion of the trousers for their colour: beside the gap between the legs the far leg takes that of the near leg at the same height and distance, where its own is deeper."""
+    t, y = V[:, 0] - crease_x(V[:, 1]), V[:, 1]
+    w = step(0.0, 0.004, t) * step(0.062, 0.046, t) * step(0.40, 0.43, y) * step(0.600, 0.570, y) * step(-0.01, 0.02, V[:, 2])
+    far, near = np.flatnonzero(w > 0), np.flatnonzero((t <= 0) & (t > -0.080) & (y > 0.38) & (y < 0.62) & (V[:, 2] > 0))
+    k = np.exp(-((t[far, None] + t[near]) ** 2 + (y[far, None] - y[near]) ** 2) / (2 * 0.004 ** 2)) + 1e-9
+    out = ao.copy()
+    out[far] = lerp(ao[far], np.maximum(ao[far], k @ ao[near] / k.sum(1)), w[far])
+    return out
 
 
 def legs(P):
@@ -993,6 +1005,11 @@ def dung_f(P):
     return d - np.where(P[:, 2] > 0.02, 0.0030 * step(0.0015, -0.0015, pt), 0)
 
 
+def dung_scene(P, N):
+    """The trousers as the key picture has them: with the soft shade that falls on one leg only. That is light, so it goes into the light layer and not into the colour."""
+    return mix(dung_paint(P, N), hexc('6e2410'), 0.75 * hollow(P) * step(0.40, 0.43, P[:, 1]) * step(-0.05, 0.0, P[:, 2]))
+
+
 def dung_paint(P, N):
     x, y, z = P.T
     front = z > 0
@@ -1010,7 +1027,6 @@ def dung_paint(P, N):
     seam = np.abs(np.arctan2(z - 0.004, M[:, 0] - ax))                                             # seam down the outside of the leg
     c = mix(c, CORAL_D, 0.55 * step(0.030, 0.012, seam) * step(0.70, 0.66, y))
     c = mix(c, CORAL_D, 0.35 * step(0.0030, 0.0010, np.abs(x - 0.010)) * step(0.60, 0.62, y) * step(0.70, 0.68, y) * front)
-    c = mix(c, hexc('6e2410'), 0.75 * hollow(P) * step(0.40, 0.43, y) * step(-0.05, 0.0, z))
     c = mix(c, CORAL_D, 0.18 * step(0.420, 0.210, y))                                                # dusty towards the hem
     q = local(P, PQ_C, PQ_R)
     pt = patch_d(P)
@@ -1121,7 +1137,7 @@ def pouches_paint(P, N):
         q = pouch_q(P[m], o, R, s_, w_, T)
         h = mix(col(P[m], k), np.minimum(k * 1.45, 1), 0.32 * step(0.0060, 0.0170, q[:, 1]))
         h = mix(h, k * 0.50, 0.35 * step(-0.012, -0.027, q[:, 1]))
-        if st: h = mix(h, k * 0.42, 0.60 * step(0.0036, 0.0006, np.abs(q[:, 1] - 0.0032)) * step(0.0225, 0.0170, np.abs(q[:, 0])))
+        if st: h = mix(h, k * 0.42, 0.60 * CONTACT * step(0.0036, 0.0006, np.abs(q[:, 1] - 0.0032)) * step(0.0225, 0.0170, np.abs(q[:, 0])))
         c[m] = h
     c = mix(c, hexc('1c1408'), 0.55 * step(0.0040, 0.0004, two[1] - two[0]))
     return c * (1 + 0.07 * fbm(P, 60, 2, 61)[:, None])
@@ -1199,7 +1215,7 @@ def bag_paint(P, N):
     c = mix(c, hexc('a3a234'), 0.24 * face * step(0.0020, 0.0006, vein) * step(-0.0015, -0.0030, leaf) * (np.abs(v) < 0.030))
     c = mix(c, hexc('c9c06a'), 0.55 * face * step(0.0018, 0.0008, np.abs(np.abs(u) - 0.0555)) * dash(q[:, 1], 0.0120, 0.55) * step(0.068, 0.064, q[:, 1]))
     c = mix(c, hexc('2e2c0c'), 0.6 * step(0.078, 0.084, q[:, 1]))
-    c = mix(c, hexc('241a0a'), 0.75 * step(0.0110, 0.0010, bag_roll(q)))                          # the shade of the handle that lies on the edge
+    c = mix(c, hexc('241a0a'), 0.75 * CONTACT * step(0.0110, 0.0010, bag_roll(q)))                # the shade of the handle that lies on the edge
     return np.where(((np.abs(q[:, 0]) < 0.0485) & (np.abs(q[:, 2]) < 0.0165) & (q[:, 1] > 0.082))[:, None], hexc('2a1c0c'), c)
 
 
@@ -1429,6 +1445,8 @@ shade(parts, F, reach=0.15, n=14 if QUICK else 26, steps=5, ground=0.0, fine=0.0
 for p in parts:
     if p.name == 'head':
         p.ao = p.ao * (1 - inside(p.fine.V))                                                    # the paint of the mouth already says how deep it is
+    if p.name == 'dungarees':
+        p.deep, p.ao = p.ao, both_legs(p.fine.V, p.ao)                                          # the model turns, so its colour has no darker leg; the scene of the key picture keeps it
     p.strength = 0.55 if p.name in ('head', 'brows', 'hair', 'front_hair', 'fringe') else 0.70 if p.name == 'ponytail' else 1.0                                  # cloth and hair take the deep warm shade of the painting, skin a light one
 print(f'{time.time() - t0:5.1f}s occlusion', {p.name: int((~np.isfinite(p.ao)).sum()) for p in parts if not np.isfinite(p.ao).all()})
 
@@ -1561,6 +1579,9 @@ if os.path.exists(TOUCH) and '--plain' not in sys.argv:
         for p in parts:
             if p.name == n:
                 p.light = touches(q['at'], q['r'], q.get('lines', ()))                      # a layer of its own: the texture of the model holds no light
+    for p in parts:
+        if p.name == 'dungarees':
+            p.scene = dung_scene, p.deep
 if '--shape' in sys.argv:
     save_shape(out.replace('.glb', '_shape.npz'), parts + [Eyes], weights, [j['nodes'][k]['name'] for k in j['skins'][0]['joints']])
 tex, key = bake(parts, size, tint=(0.46, 0.30, 0.25), strength=1.0, fill=tuple(HAIR_D), layer=True)
