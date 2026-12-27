@@ -25,7 +25,7 @@ from clay import srgb_to_linear, stroke                                         
 SPOT = dict(head=(0.036, 0.034), hair=(0.045, 0.042), front_hair=(0.036, 0.034), ponytail=(0.045, 0.042))                           # spacing of the spots and their radius, metres
 WIDE = (0.056, 0.050)
 FINE = dict(simm=dict(hair=(0.040, 0.037), jacket=(0.036, 0.034), hands=(0.030, 0.028), straps=(0.036, 0.034), pack=(0.036, 0.034), boots=(0.045, 0.042), trousers=(0.045, 0.042), shirt=(0.045, 0.042), cuffs=(0.036, 0.034)))   # the same for one person only
-SKIP = ('eyes', 'lids', 'fringe', 'pouch_studs')
+SKIP = ('eyes', 'lids', 'fringe', 'pouch_studs', 'hood')
 HUE = dict(jacket=0.42, head=0.20, hair=0.24, front_hair=0.24, ponytail=0.24, fringe=0.24, dungarees=0.12, bag=0.13, belt=0.13, pouches=0.13, trousers=0.08, boots=0.10, soles=0.08, apron=0.13, pocket=0.18, lip=0.16, straps=0.10, shirt=0.18)      # how far the hue may move; 0.26 for all others
 PINK = dict(bronkings=dict(head=(0.16, 0.16)), simm=dict(head=(0.10, 0.16), hands=(0.10, 0.16)))                                    # skin: how far green may fall below and blue rise above the light of a spot
 ONE = ('brows', 'soles', 'buckles', 'studs', 'fringe')                                            # parts that take one colour

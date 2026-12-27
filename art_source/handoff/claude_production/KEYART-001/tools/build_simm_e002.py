@@ -179,7 +179,7 @@ print('simm e002:', n, 'triangles added,', len(same), 'arrays of G002 compared a
 
 # The light of the key picture, for the still stance of that picture only, as Leina and Bronkings have it: touch.py measures it in the painting for each
 # material. It is a picture beside the model. Neither the GLB nor its textures know it.
-PART = dict(head=face, hands=hand, jacket=coat, hair=hair, trousers=legs, cuffs=cuff, straps=strap, boots=boot, shirt=vest, pack=pack)
+PART = dict(head=face, hands=hand, jacket=coat, hair=hair, trousers=legs, cuffs=cuff, straps=strap, boots=boot, shirt=vest, pack=pack, hood=np.zeros_like(coat))
 
 
 def give(where, to, *of):
@@ -194,6 +194,7 @@ give((SIDE > 0.19) & (UP > 0.515) & (UP < 0.80), 'jacket')
 give((SIDE > 0.165) & (UP > 0.34) & (UP < 0.515), 'hands', 'head', 'straps', 'pack', 'boots', 'shirt', 'cuffs', 'hair')
 give((SIDE < 0.085) & (UP > 0.785) & (UP < 0.885) & (FRONT > -0.02), 'head', 'shirt')
 give((SIDE < 0.16) & (UP > 0.83) & (UP < 0.93), 'jacket', 'pack', 'straps')
+give((UP > 0.84) & (UP < 0.93) & (np.hypot(P[..., 0], FRONT + 0.04) < 0.12), 'hood', 'jacket', 'pack', 'straps')           # the inside of the hood lies in the shade of the head
 give(UP > 0.87, 'head', 'hands')
 give((UP > 0.232) & (UP < 0.40), 'trousers', 'cuffs')
 give((SIDE < 0.10) & (UP > 0.40) & (UP < 0.80) & (FRONT > 0), 'shirt', 'boots')
@@ -216,10 +217,10 @@ if '--shape' in sys.argv:
              W=accessor(j, b, prim['attributes']['WEIGHTS_0']), bones=np.array(joints))
 TOUCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'touch_simm.json')
 if os.path.exists(TOUCH):
-    key = np.zeros(im.shape, F32)
+    key = PART['hood'][..., None] * np.full(3, -0.4, F32)                                             # set by hand: the painting shows hair where this model shows the inside of the hood
     for name, q in json.load(open(TOUCH)).items():
         k = on & (PART[name] > 0.01)
         key[k] += PART[name][k][:, None] * touches(q['at'], q['r'], q.get('lines', ()))(P[k], pic[k])
-    print('light picture:', int((key[on] > 1.4).any(1).sum()), 'and', int((key[on] < -1.7).any(1).sum()), 'texels of', int(on.sum()), 'beyond its range')
+    print('light picture:', int((key[on] > 1.393).any(1).sum()), 'and', int((key[on] < -1.693).any(1).sum()), 'texels of', int(on.sum()), 'at the ends of its range')
     key = dilate((np.clip(key, -1.7, 1.4) + 1.7) / 3.1, on.copy(), 12)
     open(sys.argv[2].replace('.glb', '_key.png'), 'wb').write(png_bytes(key))

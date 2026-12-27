@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, about 08:55 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, about 09:00 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -137,12 +137,13 @@ jacket and the other parts, and 148 pairs of places that belong together, such a
 and in the scene. `touch.py` bends the painting over the figure through these pairs and then compares part with part. Only
 the measured numbers are kept (`tools/touch_simm.json`). What lies outside the outlines takes the light of the nearest places.
 `build_simm_e002.py` bakes the numbers into the light picture. It gives folds of the sleeves, the neck and the gaps between
-the fingers to the part they lie on, because their colours look like other materials.
+the fingers to the part they lie on, because their colours look like other materials. The inside of the hood is darkened by
+hand (0.67 times the light), because the painting shows hair at that place.
 
-Inside the outlines (10,094 pixels, borders left out) the mean colour difference fell from 19.9 to 5.8 of 255: hair from 24.7
-to 5.8, jacket from 25.2 to 7.7, face from 14.2 to 3.7, hands from 14.1 to 6.4, boots from 14.5 to 5.6, trousers from 6.0 to
+Inside the outlines (10,080 pixels, borders left out) the mean colour difference fell from 19.9 to 5.8 of 255: hair from 24.7
+to 5.8, jacket from 25.1 to 7.6, face from 14.2 to 3.7, hands from 14.1 to 6.4, boots from 14.5 to 5.6, trousers from 6.0 to
 2.2. The backpack shows only 48 pixels there and went from 15.9 to 11.8. Over all 20,363 pixels of the figure the difference
-fell from 22.6 to 11.9. If a light picture is missing in `assets/`, the scene still runs and writes a warning.
+fell from 22.7 to 11.9. If a light picture is missing in `assets/`, the scene still runs and writes a warning.
 
 **Poses** (`tools/posefit.py`, `poses.json`). The poses of the people are fitted to places measured in the painting. The rigs are
 not changed. Simm followed as the last one: 24 places moved from 10.6 to 3.2 pixels away on average, the eyes to less than 1
@@ -164,7 +165,7 @@ Average brightness and its spread (0 to 255) in `review/clearing_v9.png`:
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
 | whole picture | 110.5 / 57.4 | 110.2 / 57.7 |
-| clearing in the middle | 169.2 / 46.5 | 170.8 / 44.9 |
+| clearing in the middle | 169.2 / 46.5 | 170.8 / 45.0 |
 | top | 91.5 / 54.6 | 90.1 / 53.6 |
 | left | 100.6 / 52.6 | 101.6 / 51.0 |
 | right | 106.3 / 53.8 | 108.4 / 56.0 |
