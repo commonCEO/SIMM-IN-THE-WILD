@@ -69,11 +69,12 @@ static func sun(p := {}) -> DirectionalLight3D:
 	s.light_angular_distance = p.get("soft", 0.0)
 	s.shadow_enabled = true
 	s.shadow_blur = p.get("blur", 2.2)
-	s.shadow_bias = p.get("bias", 0.1)
-	s.shadow_normal_bias = p.get("nbias", 2.0)
+	s.shadow_bias = p.get("bias", 0.03)
+	s.shadow_normal_bias = p.get("nbias", 0.7)      # more than this and stones and branches lose their shade
 	s.shadow_opacity = p.get("shadow", 0.92)
 	s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	s.directional_shadow_max_distance = p.get("shadow_far", 30.0)
+	s.directional_shadow_max_distance = p.get("shadow_far", 25.5)      # the upper edge of the picture is 24.5 m away
+	s.directional_shadow_fade_start = 1.0
 	return s
 
 static func face(p := {}) -> DirectionalLight3D:
@@ -110,13 +111,14 @@ static func bounce(p := {}) -> DirectionalLight3D:
 	return s
 
 static func people(root: Node, p := {}, light: Texture2D = null) -> void:
-	# Painted light for skin, hair and cloth. Eyes, metal and things that glow keep the materials of the file.
+	# Painted light for skin, hair, cloth and what the people carry. Eyes and things that glow keep the materials of the file.
+	# So does Simm: that file has its own pictures for metal and roughness, and the lids must look like the skin round them.
 	# light: the light of the key picture as a layer of its own (assets/<name>_key.png), only for the stance of that picture
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 3
 		for i in m.mesh.get_surface_count():
 			var b := m.mesh.surface_get_material(i) as BaseMaterial3D
-			if b == null or b.albedo_texture == null or b.metallic > 0.3 or b.emission_enabled or "eye" in b.resource_name.to_lower(): continue
+			if b == null or b.albedo_texture == null or b.metallic > 0.3 or b.emission_enabled or b.resource_name == "simm_lids" or "eye" in b.resource_name.to_lower(): continue
 			var s := ShaderMaterial.new()
 			s.shader = load("res://people.gdshader")
 			s.set_shader_parameter("paint", b.albedo_texture)

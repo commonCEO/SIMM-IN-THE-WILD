@@ -74,8 +74,11 @@ func _load(p: String) -> Node3D:
 	return d.generate_scene(s)
 
 func _key(p: String) -> Texture2D:
-	# --key=1: the light of the key picture on top of the plain texture, from <model>_key.png
+	# --key=1 together with --people=1: the light of the key picture on top of the plain texture, from <model>_key.png
 	var im := Image.load_from_file(p.replace(".glb", "_key.png"))
+	if im == null:
+		push_error("no light picture beside %s" % p)
+		return null
 	im.generate_mipmaps()
 	return ImageTexture.create_from_image(im)
 

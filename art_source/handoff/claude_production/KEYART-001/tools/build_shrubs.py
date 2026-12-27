@@ -1,11 +1,17 @@
 """Leaf mounds for the forest edge and the blueberry bush, after the painting.
-Run: python3 build_shrubs.py <out folder>"""
+Run: python3 build_shrubs.py <out folder> [names]"""
 import sys, time, os
 from clay import *
 from foliage import *
 
 out = sys.argv[1]
 t0 = time.time()
+
+
+def want(name):
+    return len(sys.argv) < 3 or name in sys.argv[2:]
+
+
 GREEN = palette([(0.0, '0c2418', '12301d', '183a20'), (0.25, '1a4423', '245628', '316a2c'), (0.50, '2f6a2a', '44822c', '5f9a32'), (0.72, '5a8f2c', '80a934', 'a3c03c'), (0.88, '86a832', 'abc03c', 'c9d04a'), (1.0, 'b4c040', 'd2d252', 'e8e070')])
 LIME = palette([(0.0, '1c3312', '274216', '33521a'), (0.25, '3c5f1c', '547822', '6d8f28'), (0.50, '6c8a24', '8da42d', 'aab835'), (0.72, 'a0ac30', 'c2c43e', 'd9d250'), (0.88, 'bfbf3a', 'd8d04e', 'e8df6a'), (1.0, 'd8d250', 'eae270', 'f8f09c')], seed=5)
 LF = petal(na=5, m=2, dome=0.60, bend=0.58, tip=0.30, belly=0.50)
@@ -30,10 +36,14 @@ def mound(name, spec, pal, seed, s=0.122, gap=0.190):
 
 
 DARK = palette([(0.0, '07150f', '0c2017', '11291d'), (0.25, '10301f', '173f29', '215234'), (0.50, '1e4a30', '2b623c', '3f7d49'), (0.72, '35713f', '4d8d4b', '6ba657'), (0.88, '568e4a', '74a655', '95bd66'), (1.0, '7fa656', 'a0c069', 'c0d684')], seed=7)
-mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8)
-mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3)
-mound('mound_b', [((0, 0.18, 0), 0.25), ((0.28, 0.13, 0.03), 0.19), ((-0.05, 0.11, 0.23), 0.17)], GREEN, 4)
-mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6)
+if want('mound_dark'):
+    mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8)
+if want('mound_a'):
+    mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3)
+if want('mound_b'):
+    mound('mound_b', [((0, 0.18, 0), 0.25), ((0.28, 0.13, 0.03), 0.19), ((-0.05, 0.11, 0.23), 0.17)], GREEN, 4)
+if want('mound_lime'):
+    mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6)
 
 
 def berry(name, seed, size=1.0):
@@ -158,4 +168,5 @@ def berry(name, seed, size=1.0):
 # end berry
 
 
-berry('berry_bush', 21)
+if want('berry_bush'):
+    berry('berry_bush', 21)

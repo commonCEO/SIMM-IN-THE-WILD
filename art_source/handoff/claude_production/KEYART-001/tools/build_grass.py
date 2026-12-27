@@ -1,4 +1,4 @@
-"""Two small grass pieces for scattering: a tuft and a wide fringe piece. Blades are flat strips with a lighter tip."""
+"""Two small grass pieces for scattering: a low tuft and a taller one. Blades are broad flat strips with a round tip, the same shape as the dabs of the turf picture."""
 import sys, os
 from clay import *
 from foliage import *
@@ -17,7 +17,7 @@ def tuft(name, n, spread, h, w, seed, lean):
         L = h * (1 + 0.28 * rng.normal())
         le = lean * (0.5 + r / spread) * (1 + 0.3 * rng.normal())
         k = len(V)
-        for f, wf in ((0, 1.0), (0.55, 0.85), (1.0, 0.0)):
+        for f, wf in ((0, 0.55), (0.50, 1.0), (0.84, 0.74), (1.0, 0.0)):
             c = b + np.array([0, L * f, 0]) + o * le * L * f ** 2
             if wf > 0:
                 V += [c - s * w * wf / 2, c + s * w * wf / 2]
@@ -28,7 +28,7 @@ def tuft(name, n, spread, h, w, seed, lean):
                 V += [c]
                 UV += [[0.5, 1.0]]
                 N += [np.array([0, 1, 0]) * 0.86 + o * 0.35]
-        T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4]]
+        T += [[k, k + 1, k + 2], [k + 1, k + 3, k + 2], [k + 2, k + 3, k + 4], [k + 3, k + 5, k + 4], [k + 4, k + 5, k + 6]]
     V, N, T, UV = np.array(V, F32), np.array(N), np.array(T), np.array(UV, F32)
     N = (N / np.linalg.norm(N, axis=1, keepdims=True)).astype(F32)
     g = Glb()
@@ -38,5 +38,5 @@ def tuft(name, n, spread, h, w, seed, lean):
     print(name, len(T))
 
 
-tuft('grass_tuft', 9, 0.034, 0.034, 0.0125, 1, 0.70)
-tuft('grass_tall', 11, 0.036, 0.070, 0.0135, 2, 0.60)
+tuft('grass_tuft', 6, 0.042, 0.048, 0.0215, 1, 0.75)
+tuft('grass_tall', 8, 0.040, 0.082, 0.0220, 2, 0.60)

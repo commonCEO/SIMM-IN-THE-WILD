@@ -1060,272 +1060,812 @@
    ]
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Pink",
    "pos": [
-    -2.4005,
+    -2.4203,
     0.0,
-    -5.9517
+    -5.4296
    ],
-   "yaw": 320,
-   "scale": 1.5,
+   "yaw": 236,
+   "scale": 2.0,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_Pink",
    "pos": [
-    -2.1196,
+    -2.8504,
     0.0,
-    -4.867
-   ],
-   "yaw": 135,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -2.9257,
-    0.0,
-    -5.5048
-   ],
-   "yaw": 64,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    2.4299,
-    0.0,
-    -5.4421
-   ],
-   "yaw": 44,
-   "scale": 1.5,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    1.8385,
-    0.0,
-    -4.891
-   ],
-   "yaw": 155,
-   "scale": 1.6,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    3.8676,
-    0.0,
-    -3.418
+    -4.9391
    ],
    "yaw": 64,
    "scale": 1.7,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
-    4.1059,
+    -3.0187,
     0.0,
-    -3.049
+    -5.2313
    ],
-   "yaw": 40,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -2.9699,
-    -0.0,
-    -1.6297
-   ],
-   "yaw": 84,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blue",
-   "pos": [
-    -3.1864,
-    0.0,
-    -2.2744
-   ],
-   "yaw": 304,
-   "scale": 1.5,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    0.7583,
-    0.0,
-    1.8919
-   ],
-   "yaw": 80,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -2.0679,
-    0.0,
-    1.5543
-   ],
-   "yaw": 305,
-   "scale": 1.4,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -0.8784,
-    0.0,
-    1.6227
-   ],
-   "yaw": 220,
-   "scale": 1.2,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    2.983,
-    0.0,
-    1.5543
-   ],
-   "yaw": 60,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    3.0002,
-    0.0,
-    -3.9647
-   ],
-   "yaw": 80,
+   "yaw": 284,
    "scale": 1.3,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Pink",
    "pos": [
-    7.1005,
+    -2.1274,
     0.0,
-    -6.3867
+    -4.466
    ],
-   "yaw": 145,
+   "yaw": 79,
    "scale": 1.8,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
-    7.5109,
+    -2.4888,
     0.0,
-    -6.5483
+    -4.2357
    ],
-   "yaw": 170,
+   "yaw": 5,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    -2.4494,
+    0.0,
+    -4.1675
+   ],
+   "yaw": 40,
+   "scale": 0.8,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    -1.8,
+    0.0,
+    -5.2067
+   ],
+   "yaw": 160,
+   "scale": 1.3,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Sun",
+   "pos": [
+    0.5321,
+    -0.0,
+    -4.3504
+   ],
+   "yaw": 160,
+   "scale": 1.35,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    0.8462,
+    0.0,
+    -4.5359
+   ],
+   "yaw": 150,
+   "scale": 1.35,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    -0.0664,
+    0.0,
+    -4.4893
+   ],
+   "yaw": 215,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    1.0755,
+    0.0,
+    -5.1331
+   ],
+   "yaw": 35,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Bell",
+   "pos": [
+    1.2096,
+    0.0,
+    -4.7478
+   ],
+   "yaw": 189,
+   "scale": 0.7,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    1.2136,
+    0.0,
+    -4.6296
+   ],
+   "yaw": 196,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Sun",
+   "pos": [
+    1.7096,
+    0.0,
+    -4.5359
+   ],
+   "yaw": 29,
+   "scale": 1.75,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    1.5448,
+    0.0,
+    -4.7004
+   ],
+   "yaw": 200,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    2.0359,
+    0.0,
+    -4.6296
+   ],
+   "yaw": 26,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    1.8307,
+    0.0,
+    -4.2815
+   ],
+   "yaw": 176,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Sun",
+   "pos": [
+    2.4988,
+    0.0,
+    -5.2067
+   ],
+   "yaw": 135,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    2.4979,
+    0.0,
+    -3.6666
+   ],
+   "yaw": 254,
+   "scale": 0.8,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    2.4332,
+    0.0,
+    -3.6121
+   ],
+   "yaw": 184,
+   "scale": 0.7,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    2.8392,
+    0.0,
+    -3.5255
+   ],
+   "yaw": 300,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    2.7737,
+    0.0,
+    -3.6121
+   ],
+   "yaw": 216,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Sun",
+   "pos": [
+    3.8101,
+    0.0,
+    -3.0594
+   ],
+   "yaw": 50,
+   "scale": 2.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    3.3861,
+    0.0,
+    -3.7103
+   ],
+   "yaw": 189,
+   "scale": 0.8,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    3.4286,
+    0.0,
+    -3.3753
+   ],
+   "yaw": 280,
+   "scale": 0.7,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    4.0783,
+    0.0,
+    -2.9353
+   ],
+   "yaw": 26,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    3.8948,
+    -0.0,
+    -2.711
+   ],
+   "yaw": 204,
+   "scale": 0.8,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    4.2308,
+    0.0,
+    -1.6482
+   ],
+   "yaw": 79,
+   "scale": 1.35,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    4.0705,
+    0.0,
+    -1.7409
+   ],
+   "yaw": 222,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    4.1229,
+    0.0,
+    -1.2665
+   ],
+   "yaw": 16,
+   "scale": 0.55,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    4.1019,
+    0.0,
+    -1.054
+   ],
+   "yaw": 30,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    3.6157,
+    0.0,
+    -0.8453
+   ],
+   "yaw": 162,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    4.0126,
+    0.0,
+    -0.6405
+   ],
+   "yaw": 355,
+   "scale": 0.6,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    4.1278,
+    -0.0,
+    -2.2939
+   ],
+   "yaw": 194,
+   "scale": 0.7,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    5.1685,
+    0.0,
+    -2.5305
+   ],
+   "yaw": 325,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Bell",
+   "pos": [
+    -3.0812,
+    0.0,
+    -1.9761
+   ],
+   "yaw": 14,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    -2.9522,
+    0.0,
+    -1.4467
+   ],
+   "yaw": 70,
+   "scale": 1.4,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    -2.9145,
+    0.0,
+    -0.9666
+   ],
+   "yaw": 21,
+   "scale": 1.35,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    -2.7404,
+    0.0,
+    -0.9666
+   ],
+   "yaw": 245,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    -3.1163,
+    0.0,
+    -0.7767
+   ],
+   "yaw": 80,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    -2.565,
+    0.0,
+    -1.0715
+   ],
+   "yaw": 130,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Bell",
+   "pos": [
+    -3.1524,
+    0.0,
+    -1.054
+   ],
+   "yaw": 94,
+   "scale": 0.5,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    -4.3788,
+    0.0,
+    -1.4648
+   ],
+   "yaw": 78,
    "scale": 1.7,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    -4.571,
+    0.0,
+    -2.2355
+   ],
+   "yaw": 50,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    -1.9134,
+    0.0,
+    0.5745
+   ],
+   "yaw": 344,
+   "scale": 0.75,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    -1.7732,
+    0.0,
+    0.5594
+   ],
+   "yaw": 180,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    -1.8081,
+    0.0,
+    0.9018
+   ],
+   "yaw": 75,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    -2.221,
+    0.0,
+    0.982
+   ],
+   "yaw": 200,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    -3.0519,
+    0.0,
+    1.9713
+   ],
+   "yaw": 205,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    -2.8085,
+    0.0,
+    2.141
+   ],
+   "yaw": 160,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    -1.437,
+    0.0,
+    1.2545
+   ],
+   "yaw": 184,
+   "scale": 0.85,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    -1.0939,
+    0.0,
+    1.6364
+   ],
+   "yaw": 265,
+   "scale": 1.15,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    -0.8074,
+    0.0,
+    1.7985
+   ],
+   "yaw": 304,
+   "scale": 1.25,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    -0.3736,
+    0.0,
+    1.513
+   ],
+   "yaw": 242,
+   "scale": 0.65,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Dots",
+   "pos": [
+    0.1594,
+    0.0,
+    1.7042
+   ],
+   "yaw": 285,
+   "scale": 0.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    -0.0006,
+    0.0,
+    1.9317
+   ],
+   "yaw": 40,
+   "scale": 0.6,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    0.7486,
+    0.0,
+    1.9713
+   ],
+   "yaw": 66,
+   "scale": 1.25,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    -0.8524,
+    0.0,
+    2.0761
+   ],
+   "yaw": 206,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Warm",
+   "pos": [
+    0.3798,
+    0.0,
+    1.9976
+   ],
+   "yaw": 240,
+   "scale": 0.8,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    2.9514,
+    0.0,
+    2.8157
+   ],
+   "yaw": 235,
+   "scale": 1.6,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    3.1021,
+    0.0,
+    2.8759
+   ],
+   "yaw": 120,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    6.9872,
+    0.0,
+    -6.3332
+   ],
+   "yaw": 40,
+   "scale": 1.5,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    7.324,
+    0.0,
+    -6.3332
+   ],
+   "yaw": 30,
+   "scale": 1.9,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     6.9002,
     0.0,
     -5.2313
    ],
    "yaw": 215,
-   "scale": 1.4,
+   "scale": 1.3,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
-    5.7338,
+    6.8524,
     0.0,
-    -2.5903
+    -5.3053
    ],
-   "yaw": 270,
-   "scale": 1.2,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -0.2648,
-    0.0,
-    2.3459
-   ],
-   "yaw": 340,
-   "scale": 1.2,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -3.2822,
-    0.0,
-    0.0795
-   ],
-   "yaw": 20,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -3.8664,
-    0.0,
-    -0.4894
-   ],
-   "yaw": 110,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    4.2431,
-    0.0,
-    -0.5731
-   ],
-   "yaw": 310,
+   "yaw": 145,
    "scale": 1.0,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Pink",
+   "pos": [
+    4.2971,
+    0.0,
+    -5.6056
+   ],
+   "yaw": 225,
+   "scale": 1.2,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Sun",
+   "pos": [
+    4.4879,
+    0.0,
+    -5.6564
+   ],
+   "yaw": 61,
+   "scale": 1.0,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Pink",
    "pos": [
     0.2557,
     0.0,
@@ -1336,122 +1876,38 @@
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Gold",
+   "pos": [
+    -0.2617,
+    0.0,
+    2.4091
+   ],
+   "yaw": 340,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_White",
+   "pos": [
+    -3.2822,
+    0.0,
+    0.0795
+   ],
+   "yaw": 20,
+   "scale": 1.1,
+   "lean": 0
+  },
+  {
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -3.025,
     0.0,
     -3.8535
    ],
    "yaw": 60,
-   "scale": 1.2,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -0.0992,
-    0.0,
-    -4.5359
-   ],
-   "yaw": 180,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    1.0946,
-    0.0,
-    -4.3044
-   ],
-   "yaw": 70,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -2.466,
-    0.0,
-    -4.3044
-   ],
-   "yaw": 40,
-   "scale": 1.2,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -3.0709,
-    0.0,
-    -0.8281
-   ],
-   "yaw": 150,
-   "scale": 1.0,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -1.8765,
-    0.0,
-    0.5442
-   ],
-   "yaw": 40,
-   "scale": 1.0,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    4.3023,
-    0.0,
-    -2.0046
-   ],
-   "yaw": 100,
-   "scale": 1.0,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    2.8297,
-    0.0,
-    0.6947
-   ],
-   "yaw": 70,
-   "scale": 1.0,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -1.0244,
-    0.0,
-    2.1539
-   ],
-   "yaw": 300,
-   "scale": 1.1,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -3.1423,
-    0.0,
-    1.6227
-   ],
-   "yaw": 170,
    "scale": 1.1,
    "lean": 0
   },
@@ -1860,19 +2316,19 @@
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     5.2591,
     0.0,
     1.6233
    ],
    "yaw": 125.92182119924644,
-   "scale": 0.8275,
+   "scale": 0.6501,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     5.0391,
     0.0,
@@ -1883,8 +2339,8 @@
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -3.8767,
     0.0,
@@ -1895,15 +2351,15 @@
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     3.2611,
     0.0,
     2.3147
    ],
    "yaw": 46.77330872741162,
-   "scale": 0.6599,
+   "scale": 0.9598,
    "lean": 0
   },
   {
@@ -1915,12 +2371,12 @@
     -1.9534
    ],
    "yaw": 18.96777010700788,
-   "scale": 0.8454,
+   "scale": 0.5636,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -1.6639,
     0.0,
@@ -1931,8 +2387,8 @@
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -3.6831,
     0.0,
@@ -1943,56 +2399,56 @@
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     2.7492,
     0.0,
     0.7516
    ],
    "yaw": 208.92839391482377,
-   "scale": 0.8836,
+   "scale": 0.7854,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     -5.0406,
     0.0,
     -4.856
    ],
    "yaw": 312.0759856221374,
-   "scale": 0.5559,
+   "scale": 0.8085,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     0.8369,
     0.0,
     1.188
    ],
    "yaw": 347.8409256151251,
-   "scale": 1.0255,
+   "scale": 0.9116,
    "lean": 0
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     -2.0097,
     0.0,
     1.7697
    ],
    "yaw": 268.58420148417275,
-   "scale": 0.869,
+   "scale": 0.6828,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -2.3716,
     0.0,
@@ -2003,56 +2459,56 @@
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -0.1933,
     0.0,
     1.4245
    ],
    "yaw": 354.5799830813612,
-   "scale": 1.1072,
+   "scale": 0.9227,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -2.5332,
     0.0,
     2.8771
    ],
    "yaw": 78.70477539000018,
-   "scale": 0.8043,
+   "scale": 0.9048,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     -2.8956,
     -0.0,
     -0.0735
    ],
    "yaw": 262.0347641345245,
-   "scale": 0.5331,
+   "scale": 0.4442,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     3.457,
     0.0,
     2.0275
    ],
    "yaw": 149.02555559871175,
-   "scale": 0.6332,
+   "scale": 0.921,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -2.2755,
     0.0,
@@ -2064,14 +2520,14 @@
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     -4.967,
     0.0,
     -2.6111
    ],
    "yaw": 68.27963197881347,
-   "scale": 0.6385,
+   "scale": 0.5016,
    "lean": 0
   },
   {
@@ -2083,31 +2539,31 @@
     0.4207
    ],
    "yaw": 175.88261261054078,
-   "scale": 0.879,
+   "scale": 0.586,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     5.2566,
     0.0,
     2.1899
    ],
    "yaw": 235.6885649700782,
-   "scale": 0.6267,
+   "scale": 0.9116,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     2.8047,
     0.0,
     -3.4827
    ],
    "yaw": 197.85783246534314,
-   "scale": 1.0902,
+   "scale": 0.9691,
    "lean": 0
   },
   {
@@ -2119,55 +2575,55 @@
     3.1132
    ],
    "yaw": 83.2917662964806,
-   "scale": 0.8638,
+   "scale": 0.5939,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -4.6437,
     0.0,
     -0.2456
    ],
    "yaw": 75.66096839256804,
-   "scale": 0.6617,
+   "scale": 0.6204,
    "lean": 0
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     -4.1714,
     0.0,
     0.607
    ],
    "yaw": 152.65136173325695,
-   "scale": 0.7684,
+   "scale": 0.6038,
    "lean": 0
   },
   {
-   "asset": "understory_us001",
-   "part": "US001_Bank",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -5.5911,
     0.0,
     -3.4624
    ],
    "yaw": 198.4469225061617,
-   "scale": 0.6811,
+   "scale": 0.8757,
    "lean": 0
   },
   {
-   "asset": "understory_us001",
-   "part": "US001_Bank",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -1.5551,
     0.0,
     1.4286
    ],
    "yaw": 252.19549420835713,
-   "scale": 0.7951,
+   "scale": 1.0223,
    "lean": 0
   },
   {
@@ -2179,7 +2635,7 @@
     -0.4649
    ],
    "yaw": 312.4615666721207,
-   "scale": 0.8462,
+   "scale": 0.5641,
    "lean": 0
   },
   {
@@ -2191,19 +2647,19 @@
     -3.1992
    ],
    "yaw": 322.7664142874285,
-   "scale": 0.6325,
+   "scale": 0.4217,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     5.2179,
     0.0,
     0.3519
    ],
    "yaw": 248.6897432682454,
-   "scale": 0.5977,
+   "scale": 0.4981,
    "lean": 0
   },
   {
@@ -2215,43 +2671,43 @@
     -4.2561
    ],
    "yaw": 328.1653523908605,
-   "scale": 0.766,
+   "scale": 0.5107,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -2.0269,
     0.0,
     2.2878
    ],
    "yaw": 127.58832684842336,
-   "scale": 0.7925,
+   "scale": 0.743,
    "lean": 0
   },
   {
-   "asset": "understory_us001",
-   "part": "US001_Bank",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -2.4906,
     0.0,
     -0.1358
    ],
    "yaw": 121.43494940668785,
-   "scale": 0.7142,
+   "scale": 0.9183,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     2.9407,
     0.0,
     -3.9622
    ],
    "yaw": 217.6713204854374,
-   "scale": 0.6462,
+   "scale": 0.94,
    "lean": 0
   },
   {
@@ -2263,7 +2719,7 @@
     -0.9378
    ],
    "yaw": 48.72478689304534,
-   "scale": 0.853,
+   "scale": 0.5687,
    "lean": 0
   },
   {
@@ -2275,19 +2731,19 @@
     -1.3941
    ],
    "yaw": 340.05309552022123,
-   "scale": 0.8903,
+   "scale": 0.6121,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     4.7877,
     0.0,
     2.832
    ],
    "yaw": 10.125186908056296,
-   "scale": 0.9516,
+   "scale": 0.8459,
    "lean": 0
   },
   {
@@ -2299,24 +2755,24 @@
     3.1064
    ],
    "yaw": 320.06795532249004,
-   "scale": 0.8161,
+   "scale": 0.5441,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     2.9599,
     0.0,
     -0.188
    ],
    "yaw": 148.74454739591096,
-   "scale": 0.6298,
+   "scale": 0.9161,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -1.9518,
     -0.0,
@@ -2328,26 +2784,26 @@
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     1.6419,
     0.0,
     -4.4428
    ],
    "yaw": 72.64214874011826,
-   "scale": 0.5879,
+   "scale": 0.4619,
    "lean": 0
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     4.5201,
     0.0,
     -1.5266
    ],
    "yaw": 210.2392477226666,
-   "scale": 0.6449,
+   "scale": 0.5067,
    "lean": 0
   },
   {
@@ -2359,67 +2815,67 @@
     0.957
    ],
    "yaw": 162.12288075265536,
-   "scale": 0.9922,
+   "scale": 0.6822,
    "lean": 0
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Skirt",
+   "part": "US001_Fan",
    "pos": [
     4.0531,
     0.0,
     1.9296
    ],
    "yaw": 144.2747143339578,
-   "scale": 0.64,
+   "scale": 0.4,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     7.0665,
     0.0,
     -4.2112
    ],
    "yaw": 326.5014304018951,
-   "scale": 1.0801,
+   "scale": 0.9601,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     4.3328,
     0.0,
     -4.1306
    ],
    "yaw": 335.7267943535365,
-   "scale": 0.9762,
+   "scale": 0.8677,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     5.2038,
     0.0,
     3.0034
    ],
    "yaw": 34.36687574814436,
-   "scale": 0.7114,
+   "scale": 0.5928,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     2.4794,
     0.0,
     3.1987
    ],
    "yaw": 345.23280317187914,
-   "scale": 0.891,
+   "scale": 1.0023,
    "lean": 0
   },
   {
@@ -2431,43 +2887,43 @@
     -4.4279
    ],
    "yaw": 157.0531207140919,
-   "scale": 0.9377,
+   "scale": 0.6447,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     -1.8135,
     0.0,
     -3.4047
    ],
    "yaw": 271.2667520608449,
-   "scale": 0.7438,
+   "scale": 0.6199,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     3.3123,
     0.0,
     -0.5606
    ],
    "yaw": 326.48204210794466,
-   "scale": 0.5942,
+   "scale": 0.8643,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -3.7123,
     0.0,
     2.183
    ],
    "yaw": 87.2335361425971,
-   "scale": 0.9751,
+   "scale": 1.097,
    "lean": 0
   },
   {
@@ -2479,12 +2935,12 @@
     1.1195
    ],
    "yaw": 43.14712141029427,
-   "scale": 0.7486,
+   "scale": 0.4991,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     5.8297,
     0.0,
@@ -2496,31 +2952,31 @@
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     -5.0282,
     0.0,
     -3.3026
    ],
    "yaw": 218.14956787561516,
-   "scale": 0.6124,
+   "scale": 0.4812,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -0.7544,
     0.0,
     -5.9398
    ],
    "yaw": 297.8817079741411,
-   "scale": 0.7589,
+   "scale": 0.8538,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -2.4043,
     0.0,
@@ -2539,7 +2995,7 @@
     -6.6162
    ],
    "yaw": 122.24381516135186,
-   "scale": 0.8243,
+   "scale": 0.5495,
    "lean": 0
   },
   {
@@ -2551,36 +3007,36 @@
     2.0609
    ],
    "yaw": 215.3089803399024,
-   "scale": 0.8844,
+   "scale": 0.608,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     -2.1705,
     0.0,
     2.912
    ],
    "yaw": 90.13466790635138,
-   "scale": 0.8655,
+   "scale": 0.7693,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     3.1211,
     0.0,
     1.7295
    ],
    "yaw": 137.07380587414013,
-   "scale": 0.4933,
+   "scale": 0.4485,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     6.0826,
     0.0,
@@ -2591,27 +3047,27 @@
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     1.6224,
     0.0,
     1.8189
    ],
    "yaw": 1.3430645424352017,
-   "scale": 0.6697,
+   "scale": 0.9741,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     3.3184,
     0.0,
     -3.7752
    ],
    "yaw": 284.2432413416325,
-   "scale": 0.5685,
+   "scale": 0.4737,
    "lean": 0
   },
   {
@@ -2623,19 +3079,19 @@
     -2.5992
    ],
    "yaw": 256.1871903924771,
-   "scale": 0.6517,
+   "scale": 0.4344,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     3.3584,
     0.0,
     3.1536
    ],
    "yaw": 195.82768533701955,
-   "scale": 0.8884,
+   "scale": 0.7897,
    "lean": 0
   },
   {
@@ -2647,24 +3103,24 @@
     -0.7614
    ],
    "yaw": 3.2064482112339077,
-   "scale": 0.908,
+   "scale": 0.6243,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -1.7403,
     0.0,
     -4.1043
    ],
    "yaw": 348.96268791748133,
-   "scale": 0.8321,
+   "scale": 0.7801,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     2.4415,
     0.0,
@@ -2675,8 +3131,8 @@
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
+   "asset": "posies",
+   "part": "POSY_Gold",
    "pos": [
     -5.6893,
     -0.0,
@@ -2688,26 +3144,26 @@
   },
   {
    "asset": "understory_us001",
-   "part": "US001_Bank",
+   "part": "US001_Skirt",
    "pos": [
     -3.0072,
     0.0,
     2.6637
    ],
    "yaw": 34.73088305736222,
-   "scale": 0.7221,
+   "scale": 0.5674,
    "lean": 0
   },
   {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
+   "asset": "posies",
+   "part": "POSY_Warm",
    "pos": [
     -2.0159,
     0.0,
     -1.3232
    ],
    "yaw": 84.66806210633871,
-   "scale": 0.6615,
+   "scale": 0.9622,
    "lean": 0
   },
   {
@@ -2719,19 +3175,19 @@
     3.0245
    ],
    "yaw": 228.41639818674338,
-   "scale": 0.7933,
+   "scale": 0.5454,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_Dots",
    "pos": [
     -3.8949,
     0.0,
     2.9741
    ],
    "yaw": 267.76533784478636,
-   "scale": 0.9516,
+   "scale": 1.0706,
    "lean": 0
   },
   {
@@ -2743,7 +3199,7 @@
     -5.0095
    ],
    "yaw": 356.3742536819603,
-   "scale": 0.8572,
+   "scale": 0.5893,
    "lean": 0
   },
   {
@@ -2755,19 +3211,19 @@
     2.4103
    ],
    "yaw": 215.83271871347955,
-   "scale": 0.7562,
+   "scale": 0.5041,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     0.8111,
     0.0,
     -6.1235
    ],
    "yaw": 213.2020259180077,
-   "scale": 0.6466,
+   "scale": 0.5389,
    "lean": 0
   },
   {
@@ -2779,7 +3235,7 @@
     0.989
    ],
    "yaw": 266.0056820611585,
-   "scale": 0.7375,
+   "scale": 0.4917,
    "lean": 0
   },
   {
@@ -2791,499 +3247,19 @@
     1.9817
    ],
    "yaw": 122.44225417874695,
-   "scale": 0.7407,
+   "scale": 0.5092,
    "lean": 0
   },
   {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
+   "asset": "posies",
+   "part": "POSY_White",
    "pos": [
     2.4316,
     0.0,
     -5.6869
    ],
    "yaw": 189.5977123163759,
-   "scale": 0.5661,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    4.7374,
-    0.0,
-    -0.5271
-   ],
-   "yaw": 281.7536879522271,
-   "scale": 0.6392,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    2.0672,
-    0.0,
-    -6.0391
-   ],
-   "yaw": 249.58288309628514,
-   "scale": 0.5762,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -4.5508,
-    0.0,
-    -4.1747
-   ],
-   "yaw": 350.6010730676522,
-   "scale": 0.8622,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    -3.363,
-    -0.0,
-    0.5741
-   ],
-   "yaw": 294.8737457838238,
-   "scale": 0.7064,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
-   "pos": [
-    -2.4075,
-    0.0,
-    -3.7357
-   ],
-   "yaw": 137.11390559970624,
-   "scale": 0.5503,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    4.2126,
-    0.0,
-    -1.0018
-   ],
-   "yaw": 123.63252489930053,
-   "scale": 0.6287,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    4.8573,
-    0.0,
-    -5.189
-   ],
-   "yaw": 319.8744500717667,
-   "scale": 0.7756,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    -5.4289,
-    0.0,
-    -5.3392
-   ],
-   "yaw": 43.83306168537811,
-   "scale": 0.5096,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    2.0528,
-    0.0,
-    0.8618
-   ],
-   "yaw": 95.07706625736832,
-   "scale": 0.669,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    6.6585,
-    0.0,
-    -3.6821
-   ],
-   "yaw": 84.22198770265462,
-   "scale": 1.0453,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Fan",
-   "pos": [
-    4.0513,
-    0.0,
-    1.1981
-   ],
-   "yaw": 53.20283897484097,
-   "scale": 0.846,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
-   "pos": [
-    4.595,
-    0.0,
-    2.5957
-   ],
-   "yaw": 94.80976216846639,
-   "scale": 0.5607,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
-   "pos": [
-    -3.4031,
-    0.0,
-    -2.1577
-   ],
-   "yaw": 94.8499788388283,
-   "scale": 0.65,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -4.6053,
-    0.0,
-    -1.7563
-   ],
-   "yaw": 147.11625720837608,
-   "scale": 0.8466,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    -5.6594,
-    0.0,
-    -4.9814
-   ],
-   "yaw": 120.91781858826432,
-   "scale": 0.7814,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    5.1891,
-    0.0,
-    -6.3371
-   ],
-   "yaw": 38.710263864903006,
-   "scale": 1.0229,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    3.9517,
-    0.0,
-    -2.9959
-   ],
-   "yaw": 222.9602725742893,
-   "scale": 0.844,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    5.2454,
-    0.0,
-    0.8777
-   ],
-   "yaw": 288.17007502511757,
-   "scale": 0.5469,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -3.4816,
-    0.0,
-    3.2074
-   ],
-   "yaw": 145.37173361517168,
-   "scale": 0.8072,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -0.5701,
-    0.0,
-    2.5249
-   ],
-   "yaw": 134.25070128550027,
-   "scale": 0.798,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    1.756,
-    0.0,
-    2.1067
-   ],
-   "yaw": 242.06956822435978,
-   "scale": 0.7548,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
-   "pos": [
-    5.5321,
-    0.0,
-    -5.5082
-   ],
-   "yaw": 358.23766217845997,
-   "scale": 0.5681,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -5.3591,
-    0.0,
-    -4.4334
-   ],
-   "yaw": 328.157334947881,
-   "scale": 0.8881,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    -3.997,
-    0.0,
-    2.279
-   ],
-   "yaw": 345.7095652199882,
-   "scale": 0.9455,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    -3.5349,
-    0.0,
-    -3.9845
-   ],
-   "yaw": 90.37280600832732,
-   "scale": 0.7401,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    0.5944,
-    0.0,
-    2.2013
-   ],
-   "yaw": 22.674560662865353,
-   "scale": 0.4712,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    -3.0311,
-    0.0,
-    3.1628
-   ],
-   "yaw": 155.59498788348097,
-   "scale": 0.8883,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    0.2089,
-    0.0,
-    2.4983
-   ],
-   "yaw": 332.93060895268957,
-   "scale": 0.8874,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    6.727,
-    0.0,
-    -2.3716
-   ],
-   "yaw": 204.82323931099285,
-   "scale": 0.6742,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -4.3596,
-    0.0,
-    -3.4306
-   ],
-   "yaw": 17.215740571294518,
-   "scale": 0.9663,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    -1.1453,
-    0.0,
-    2.5344
-   ],
-   "yaw": 172.90576820175602,
-   "scale": 0.687,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_C",
-   "pos": [
-    -3.4312,
-    0.0,
-    1.1579
-   ],
-   "yaw": 5.033630137062648,
-   "scale": 0.4493,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Blush",
-   "pos": [
-    6.9015,
-    0.0,
-    -5.2471
-   ],
-   "yaw": 129.1978156658027,
-   "scale": 0.9076,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    1.6629,
-    0.0,
-    1.1582
-   ],
-   "yaw": 116.6178180913111,
-   "scale": 0.9931,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Gold",
-   "pos": [
-    2.523,
-    0.0,
-    2.0075
-   ],
-   "yaw": 219.2885002919518,
-   "scale": 0.9208,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    -1.5498,
-    0.0,
-    -1.9245
-   ],
-   "yaw": 160.96381160808892,
-   "scale": 0.667,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    -3.5016,
-    0.0,
-    -6.0513
-   ],
-   "yaw": 188.10692663228468,
-   "scale": 0.8115,
-   "lean": 0
-  },
-  {
-   "asset": "wildflowers_wf001",
-   "part": "WF001_Cream",
-   "pos": [
-    4.3107,
-    0.0,
-    -2.5799
-   ],
-   "yaw": 170.44313046741215,
-   "scale": 0.8354,
-   "lean": 0
-  },
-  {
-   "asset": "herbs_hb001",
-   "part": "HB001_A",
-   "pos": [
-    -0.0994,
-    0.0,
-    3.2059
-   ],
-   "yaw": 55.15103891478767,
-   "scale": 0.4665,
-   "lean": 0
-  },
-  {
-   "asset": "understory_us001",
-   "part": "US001_Skirt",
-   "pos": [
-    5.8078,
-    0.0,
-    0.6979
-   ],
-   "yaw": 178.6592695329652,
-   "scale": 0.9084,
+   "scale": 0.4717,
    "lean": 0
   }
  ],

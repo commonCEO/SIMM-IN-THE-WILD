@@ -1,0 +1,19 @@
+// Shared by the ground and by the blades that stand on it, so that both have the same colour at the same place.
+uniform sampler2D mask : filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec2 mask_center;
+uniform float mask_span = 16.0;
+uniform vec3 turf_tint = vec3(1.0);
+uniform float blotch = 1.0;
+float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+vec4 mask_at(vec2 p) { return texture(mask, (p - mask_center) / mask_span + 0.5); }      // earth, soft earth, how light the turf is, contact shade
+vec3 turf_tone(vec2 p, vec4 mk) {
+	vec3 t = turf_tint * mix(0.34, 1.42, mk.b) * mix(vec3(0.82, 1.00, 1.20), vec3(1.0), smoothstep(0.0, 0.32, mk.b));      // grass in the shade is cooler
+	float dry = 0.55 * vn(p * 2.3 + 3.0) + 0.45 * vn(p * 6.1 + 17.0);
+	t *= mix(vec3(1.0), mix(vec3(0.80, 0.91, 0.78), vec3(1.20, 1.07, 1.26), smoothstep(0.28, 0.72, dry)), blotch);      // green patches and dry patches
+	return t * mix(vec3(1.0), vec3(1.14, 1.03, 1.22), blotch * smoothstep(0.04, 0.45, mk.g));      // worn and dry beside the earth
+}

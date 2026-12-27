@@ -176,12 +176,19 @@ put('stone_a', 1213, 790, scale=1.08, yaw=20)
 put('stone_b', 803, 962, scale=1.05, yaw=0)
 put('stone_c', 1248, 717.5, scale=0.90, yaw=130, tone=[1.0, 0.90, 0.80])
 put('stone_c', 1304, 731.5, scale=0.98, yaw=210, tone=[1.12, 0.96, 0.82])
-# flowers
-for px, py, part, sc in [(560, 205, 'Blush', 1.5), (585, 292, 'Cream', 1.4), (472, 240, 'Blush', 1.4), (1292, 245, 'Cream', 1.5), (1205, 290, 'Gold', 1.6), (1552, 420, 'Gold', 1.7), (1600, 455, 'Cream', 1.4),
-                         (372, 600, 'Gold', 1.4), (352, 532, 'Blue', 1.5), (1040, 1050, 'Cream', 1.4), (455, 1000, 'Blush', 1.4), (700, 1010, 'Cream', 1.2), (1500, 1000, 'Cream', 1.1), (1400, 370, 'Gold', 1.3),
-                         (1975, 172, 'Blush', 1.8), (2030, 160, 'Blush', 1.7), (1985, 262, 'Cream', 1.4), (1890, 500, 'Gold', 1.2), (820, 1120, 'Gold', 1.2), (260, 800, 'Cream', 1.1), (170, 730, 'Gold', 1.1), (1690, 720, 'Gold', 1.0), (930, 1190, 'Blush', 1.2), (420, 380, 'Gold', 1.2),
-                         (900, 320, 'Gold', 1.1), (1090, 340, 'Cream', 1.1), (520, 340, 'Gold', 1.2), (330, 690, 'Gold', 1.0), (520, 860, 'Blush', 1.0), (1660, 560, 'Cream', 1.0), (1450, 880, 'Gold', 1.0), (660, 1090, 'Blush', 1.1), (230, 1010, 'Cream', 1.1)]:
-    put('wildflowers_wf001', px, py, scale=sc, yaw=(px * 7) % 360, part='WF001_' + part)
+# meadow flowers, bunch by bunch where the painting has them: foot in picture pixels, kind, size
+for px, py, part, sc in [
+        (548, 246, 'Pink', 2.0), (472, 286, 'Pink', 1.7), (452, 262, 'White', 1.3), (577, 326, 'Pink', 1.8), (515, 346, 'Gold', 1.5), (520, 352, 'White', 0.8), (640, 264, 'Gold', 1.3),                    # upper left, in the shade
+        (1000, 336, 'Sun', 1.35), (1050, 320, 'White', 1.35), (905, 324, 'Pink', 1.0), (1085, 270, 'Pink', 1.2), (1107, 302, 'Bell', 0.7), (1108, 312, 'Dots', 1.0),                                         # behind the bench
+        (1187, 320, 'Sun', 1.75), (1160, 306, 'Gold', 1.4), (1238, 312, 'Gold', 1.1), (1208, 342, 'Warm', 1.2), (1305, 264, 'Sun', 1.2), (1322, 397, 'White', 0.8), (1312, 402, 'Gold', 0.7), (1380, 410, 'Gold', 0.9), (1368, 402, 'Dots', 1.1),
+        (1550, 454, 'Sun', 2.0), (1467, 393, 'Gold', 0.8), (1480, 424, 'Warm', 0.7), (1598, 466, 'Dots', 1.1), (1572, 488, 'Dots', 0.8),                                                                    # behind the smith
+        (1657, 598, 'Dots', 1.35), (1626, 588, 'Dots', 1.0), (1648, 640, 'White', 0.55), (1650, 664, 'Warm', 0.9), (1566, 688, 'Dots', 0.9), (1645, 712, 'Gold', 0.6), (1622, 530, 'Warm', 0.7), (1795, 506, 'Gold', 0.9),
+        (362, 563, 'Bell', 1.5), (370, 620, 'Gold', 1.4), (363, 674, 'Warm', 1.35), (395, 674, 'Dots', 1.0), (320, 696, 'Warm', 1.1), (430, 662, 'Dots', 0.9), (322, 664, 'Bell', 0.5), (114, 618, 'Gold', 1.7), (110, 536, 'White', 1.1),      # beside the left oak
+        (512, 864, 'Pink', 0.75), (540, 862, 'Dots', 0.9), (525, 908, 'Dots', 1.2), (440, 919, 'Dots', 0.9), (235, 1062, 'Warm', 1.5), (280, 1088, 'Warm', 1.1),                                            # beside the berries and in front of the lower oak
+        (592, 957, 'White', 0.85), (655, 1012, 'Pink', 1.15), (712, 1036, 'Pink', 1.25), (806, 994, 'Gold', 0.65), (915, 1022, 'Dots', 0.9), (880, 1056, 'White', 0.6), (1038, 1062, 'White', 1.25), (698, 1078, 'Warm', 1.0), (960, 1066, 'Warm', 0.8),      # in front
+        (1525, 1196, 'Gold', 1.6), (1560, 1206, 'Gold', 1.2), (1960, 176, 'White', 1.5), (2010, 176, 'Pink', 1.9), (1985, 262, 'White', 1.3), (1975, 256, 'Gold', 1.0), (1575, 232, 'Pink', 1.2), (1603, 228, 'Sun', 1.0),                      # right
+        (930, 1190, 'Pink', 1.2), (820, 1130, 'Gold', 1.1), (260, 800, 'White', 1.1), (420, 380, 'Gold', 1.1)]:
+    put('posies', px, py, scale=sc, yaw=(px * 7) % 360, part='POSY_' + part)
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
 for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
@@ -193,10 +200,10 @@ for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2),
 
 # small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
 edge = np.array([(690, 470), (745, 405), (860, 383), (1010, 372), (1150, 378), (1300, 395), (1330, 455), (1400, 520), (1520, 560), (1545, 640), (1500, 688), (1407, 704), (1345, 730), (1318, 757), (1322, 790), (1310, 818), (1283, 845), (1240, 890), (1130, 925), (1010, 935), (890, 945), (800, 935), (760, 880), (720, 820), (640, 790), (590, 740), (545, 690), (600, 655), (690, 640), (740, 590), (735, 540)], float)
-kinds = [('understory_us001', 'US001_Fan', 0.75), ('understory_us001', 'US001_Skirt', 0.8), ('understory_us001', 'US001_Bank', 0.7), ('wildflowers_wf001', 'WF001_Gold', 0.8), ('wildflowers_wf001', 'WF001_Cream', 0.8), ('wildflowers_wf001', 'WF001_Blush', 0.9), ('herbs_hb001', 'HB001_A', 0.55), ('herbs_hb001', 'HB001_C', 0.55), ('wildflowers_wf001', 'WF001_Gold', 0.6)]
+kinds = [('understory_us001', 'US001_Fan', 0.50), ('understory_us001', 'US001_Skirt', 0.55), ('posies', 'POSY_Dots', 0.9), ('posies', 'POSY_Dots', 0.75), ('posies', 'POSY_Warm', 0.8), ('posies', 'POSY_Gold', 0.55), ('posies', 'POSY_White', 0.5)]
 rs = np.random.default_rng(41)
 made, seen = 0, []
-while made < 120:
+while made < 80:
     px, py = rs.uniform(-20, 2070), rs.uniform(150, 1270)
     a, b = edge, np.roll(edge, -1, 0)
     t = np.clip((([px, py] - a) * (b - a)).sum(1) / ((b - a) ** 2).sum(1), 0, 1)
@@ -236,8 +243,9 @@ def noise(cells, seed):
     return np.asarray(n).astype(float) / 255 - 0.5
 
 
-e = m + 0.42 * noise(56, 1) + 0.30 * noise(150, 2) + 0.16 * noise(380, 3)
-soil = np.clip((e - 0.5) / 0.17 + 0.5, 0, 1)
+e = m + 0.42 * noise(56, 1) + 0.34 * noise(150, 2) + 0.30 * noise(380, 3) + 0.22 * noise(820, 4)      # the grass wears off in patches, no hard line
+soil = np.clip((e - 0.5) / 0.42 + 0.5, 0, 1)
+soil = soil * soil * (3 - 2 * soil)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
 macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
 # how light the turf is, on a coarse table over the picture: read off the painting, then corrected by tonefit.py where the ground is visible

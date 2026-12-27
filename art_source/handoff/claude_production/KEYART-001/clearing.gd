@@ -7,6 +7,7 @@ var wait := 8
 var bones := ""
 var plain := false
 var L: Dictionary
+var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
@@ -45,7 +46,7 @@ func _camera(c: Dictionary) -> void:
 	cam.position = Vector3(c.pos[0], c.pos[1], c.pos[2])
 	cam.rotation_degrees = Vector3(-c.pitch, 0, 0)
 	cam.fov = c.fov
-	cam.near = 1.0
+	cam.near = 8.0             # nothing stands nearer; the shadow map then covers less empty air
 	cam.far = 60.0
 	if crop.size() == 4:
 		var h: float = 2.0 * cam.near * tan(deg_to_rad(c.fov) / 2.0)
@@ -72,16 +73,18 @@ func _ground(m: Dictionary) -> void:
 	mi.mesh = p
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://ground.gdshader")
-	for k in ["soil", "turf"]:
-		var f: String = {"soil": "gs001", "turf": "tu001"}[k]
-		mat.set_shader_parameter(k, load("res://assets/%s_basecolor.png" % f))
-		mat.set_shader_parameter(k + "_n", load("res://assets/%s_normal.png" % f))
+	mat.set_shader_parameter("soil", load("res://assets/gs001_basecolor.png"))
+	mat.set_shader_parameter("turf", load("res://assets/turf_basecolor.png"))
+	mat.set_shader_parameter("turf_n", load("res://assets/turf_normal.png"))
 	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.61), P.get("tb", 0.60)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.60), P.get("tb", 0.77)))
+	for k in ["tile_line", "tile_tone", "relief"]:
+		if P.has(k): mat.set_shader_parameter(k, P[k])
 	mi.material_override = mat
+	turf_mat = mat
 	add_child(mi)
 
 func _place(it: Dictionary) -> void:
@@ -189,7 +192,7 @@ func _grass() -> void:
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
-	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1700)), 0.42, 1.0]]:
+	for spec in [["grass_tuft", int(P.get("tufts", 11000))], ["grass_tall", int(P.get("talls", 1700))]]:
 		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
 		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 		var xf: Array[Transform3D] = []
@@ -201,13 +204,13 @@ func _grass() -> void:
 			var x := 0.58 + rng.randf_range(-half, half)
 			var k := _mask(x, z)
 			var near := 1.0 - absf(k.g - 0.30) / 0.30       # thicker along the edge of the clearing
-			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
+			if k.r > (rng.randf_range(0.20, 1.0) if tall else rng.randf_range(0.25, 0.92)): continue      # single tufts stand out into the sand
 			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
 			var s := rng.randf_range(0.75, 1.25)
-			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.88), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.85) if tall else P.get("gh", 0.55)), s * P.get("gw", 0.88)))
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.90), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.80) if tall else P.get("gh", 0.80)), s * P.get("gw", 0.90)))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07), 0, 1))
-			cl.append((base * Color(P.get("gr", 0.97), P.get("gg", 1.01), P.get("gb", 1.30)) * lerpf(0.55, 1.0, k.a)).srgb_to_linear())
+			var v: float = 1.0 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07)
+			cl.append(Color(P.get("gr", 1.0) * (v if v < 1.0 else 1.0 + (v - 1.0) * 1.25), P.get("gg", 1.0) * v, P.get("gb", 1.0) * (v if v < 1.0 else 1.0 + (v - 1.0) * 1.5)))      # light blades are a little drier
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
@@ -220,6 +223,8 @@ func _grass() -> void:
 		mi.multimesh = mm
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://grass.gdshader")
+		for k in ["mask", "mask_center", "mask_span", "turf_tint"]:
+			mat.set_shader_parameter(k, turf_mat.get_shader_parameter(k))
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
