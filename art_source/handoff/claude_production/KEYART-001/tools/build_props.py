@@ -1065,7 +1065,7 @@ def boulder():
     frond = petal(na=6, m=2, dome=0.22, bend=0.22, tip=0.75, belly=0.42)
     spot = lambda x, y: np.array([(x - cx) / D.k, 0.0, ground(x, y)]) if x > 9 else np.array([x, 0.0, y])          # by painting pixel, or by place where the painting does not show it
     # fans of upright fronds: place, leaves, length, width, tone, how far they fan out (degrees), turned towards (degrees, 0 is the viewer)
-    for x, y, n, s, wide, tone, fan, turn in ((1220, 705, 13, 0.215, 0.17, 0.72, 26, -8), (1213, 709, 11, 0.150, 0.20, 0.80, 38, -16), (1226, 713, 9, 0.095, 0.26, 0.66, 46, 0),
+    for x, y, n, s, wide, tone, fan, turn in ((1221, 703, 11, 0.200, 0.17, 0.30, 17, -4), (1216, 706, 11, 0.215, 0.17, 0.66, 17, -10), (1210, 709, 9, 0.140, 0.20, 0.36, 30, -18), (1209, 710, 9, 0.130, 0.22, 0.74, 32, -20), (1222, 713, 8, 0.085, 0.26, 0.40, 40, 0),
                                               (1272, 727, 11, 0.090, 0.30, 0.42, 40, 0), (1280, 729, 6, 0.055, 0.34, 0.36, 50, 10),
                                               (1321, 738, 11, 0.100, 0.30, 0.58, 40, 6), (1331, 741, 9, 0.066, 0.32, 0.44, 56, 24),
                                               (1378, 735, 8, 0.066, 0.26, 0.42, 56, 20), (1391, 729, 8, 0.060, 0.26, 0.38, 60, 30),
@@ -1079,332 +1079,368 @@ def boulder():
             d = np.sin(w) * side + np.cos(w) * np.array([0, 1.0, 0]) + lean * out
             l = s * (1 - 0.30 * abs(w) / np.radians(fan)) * (1 + 0.14 * rng.normal())
             q = c + 0.24 * s * (2 * (i + 0.5) / n - 1) * side + (0.10 * s * rng.normal() + 0.05 * s) * out - [0, 0.006, 0]
-            B.leaf(frond, q, frame(d, out * 0.9 + np.array([0, 0.45, 0]) + 0.15 * rng.normal(size=3)), (l, l * wide, l * wide), np.clip(tone - 0.42 + 0.46 * frond[3] + 0.06 * rng.normal(), 0.02, 0.98),
+            B.leaf(frond, q, frame(d, out * 0.9 + np.array([0, 0.45, 0]) + 0.15 * rng.normal(size=3)), (l, l * wide, l * wide), np.clip(tone - 0.60 + 0.68 * frond[3] + 0.06 * rng.normal(), 0.02, 0.98),
                    soft=c - np.array([-0.12, 0.60, -0.10]), mix_n=0.70)          # the sun stands behind on the left: their light comes from above, or they would lie in their own shade
     finish('boulder', parts, 1024, reach=0.16, B=B, pal=MOSSY, rough=0.95, tint=(0.42, 0.38, 0.36), strength=0.75, n=24)
 
 
-# ---------------------------------------------------------------- flower mound
-def scatter(f, lo, hi, gap, rng, ok, n=9000):
-    """Even places on the surface f = 0: points and normals, no two closer than gap."""
-    P = (np.asarray(lo) + (np.asarray(hi) - lo) * rng.random((n, 3))).astype(F32)
-    P = P[np.abs(f(P)) < 0.03]
-    P = settle(f, P, 0.01, 6)
-    P = P[np.abs(f(P)) < 0.001]
-    N = normals(f, P, 0.006)
-    m = ok(P, N)
-    P, N = P[m], N[m]
-    out = []
-    for i in range(len(P)):
-        if not out or ((P[out] - P[i]) ** 2).sum(1).min() > gap * gap:
-            out.append(i)
-    return P[out], N[out]
+# ---------------------------------------------------------------- flower bed
+class Bed:
+    """The flower bed at its place in the painting (the first put('flower_mound', ...) of layout.py: place, size, lean). Marks made on the picture become places of the model:
+    a mark is pixel x, pixel y and how far in front of the middle it lies (z, in metres of the model)."""
+
+    def __init__(self, pos=(-1.8007, 0.0, 1.7582), scale=1.02, lean=6.0):
+        a = np.radians(-lean)
+        self.R, self.pos, self.scale = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]), np.array(pos, float), scale
+        self.eye = (Drawing.CAM - self.pos) @ self.R / scale
+        self.per = np.stack([(self.pix(v) - self.pix(0 * v)) / 1e-3 for v in np.eye(3) * 1e-3], 1)                  # painting pixels per metre along the three axes
+
+    def pix(self, P):
+        w = self.pos + self.scale * np.asarray(P, float) @ self.R.T - Drawing.CAM
+        z = -(w @ Drawing.Z)
+        return np.stack([1024 + Drawing.F * (w @ Drawing.X) / z, 635 - Drawing.F * (w @ Drawing.Y) / z], -1)
+
+    def at(self, x, y, z):
+        d = (Drawing.X * (x - 1024) / Drawing.F - Drawing.Y * (y - 635) / Drawing.F - Drawing.Z) @ self.R
+        return self.eye + (z - self.eye[2]) / d[2] * d
+
+    def low(self, x, y, h):
+        """The place under the pixel that lies h metres above the lawn (the bed leans back, so the lawn falls away in front)."""
+        a, b = self.at(x, y, 0.0), self.at(x, y, 1.0)
+        s, k = np.tan(np.radians(6.0)), b - a
+        return a + (h - a[1] - s * a[2]) / (k[1] + s * k[2]) * k
+
+    def pad(self, x, y, a, b, z, c):
+        """An upright egg whose outline in the picture is a wide and b high (half sizes in pixels): middle and radii. c: half depth in metres."""
+        return self.at(x, y, z), np.array([a / self.per[0, 0], np.sqrt(max(b * b - (self.per[1, 2] * c) ** 2, (0.40 * b) ** 2)) / -self.per[1, 1], c])
+
+    def facing(self, x, y, z, turn=0.0):
+        """Frame that looks at the viewer: columns right, up and towards the eye, turned clockwise in the picture by so many degrees."""
+        v = unit3(self.eye - self.at(x, y, z))
+        r = unit3(np.cross([0, 1, 0], v))
+        t = np.radians(turn)
+        u = np.cross(v, r)
+        return np.stack([np.cos(t) * r - np.sin(t) * u, np.sin(t) * r + np.cos(t) * u, v], 1)
 
 
-def ramp(rows, t):
-    """Colour at the height t (0 to 1) of a row of colours: (height, hex)."""
-    x, c = np.array([r[0] for r in rows]), np.array([hexc(r[1]) for r in rows])
-    return np.stack([np.interp(t, x, c[:, k]) for k in range(3)], -1).astype(F32)
+BED = Bed()
+# cushions of moss, measured on the painting: family, middle (x, y), half sizes (a, b) in its pixels, how far in front the middle lies and half depth in metres
+CUSHIONS = [
+    # the lemon-yellow bank on the left, lump by lump down to the lawn
+    ('bank', 407, 956, 15, 12, -0.195, 0.075), ('bank', 394, 967, 13, 12.5, -0.155, 0.070), ('bank', 388, 985, 13, 13, -0.130, 0.068), ('bank', 380, 1002, 11, 11, -0.120, 0.058), ('bank', 394, 1004, 13, 11, -0.095, 0.060),
+    ('bank', 404, 980, 17, 17, -0.148, 0.066), ('bank', 418, 965, 16, 19, -0.165, 0.085), ('bank', 413, 994, 14, 15, -0.115, 0.068),
+    # the left dome with its olive skirt
+    ('left', 450, 956, 23, 22, -0.130, 0.115), ('left', 432, 958, 17, 22, -0.150, 0.100), ('skirt', 432, 981, 15, 20, -0.090, 0.065), ('skirt', 452, 970, 18, 11, -0.060, 0.060),
+    # the round one in the middle and its lower lip over the white blossom
+    ('middle', 487, 946, 20, 26, -0.170, 0.120), ('middle', 489, 966, 21, 12, -0.085, 0.065),
+    # the high dome behind
+    ('high', 514, 944, 32, 27, -0.215, 0.130), ('high', 546, 949, 27, 26, -0.200, 0.125), ('flank', 561, 960, 15, 22, -0.160, 0.095),
+    # the broad soft one that hangs down in front of it, and the green one beside it
+    ('lobe', 526, 970, 19, 22, -0.075, 0.080), ('lobe', 517, 973, 12, 18, -0.045, 0.070), ('lobe', 541, 976, 12, 18, -0.045, 0.070), ('lobe3', 562, 972, 13, 17, -0.075, 0.070),
+    # the cap of the right stone: small round ones along its edge, a flat one on top, a strip that hangs down at the right
+    ('cap', 538, 1004, 10, 9, 0.095, 0.045), ('cap', 552, 1009, 15, 12, 0.115, 0.055), ('cap', 570, 1012, 16, 12, 0.125, 0.055), ('cap', 585, 1013, 12, 11, 0.110, 0.055), ('crown', 565, 1003, 28, 11, 0.060, 0.070),
+    ('strip', 592, 1009, 10, 11, 0.075, 0.050), ('strip', 598, 1019, 9, 12, 0.078, 0.046), ('strip', 602, 1030, 8, 12, 0.085, 0.044), ('strip', 604, 1040, 7, 9, 0.092, 0.040),
+    # the soft heart of the plant under the blossoms; low and dark: round the left pale stone, at the foot of the plant and under the leaves in front
+    ('herb', 470, 1012, 13, 11, 0.045, 0.032), ('herb', 482, 1020, 13, 14, 0.050, 0.032), ('herb', 470, 1030, 11, 12, 0.080, 0.030), ('low', 444, 1043, 17, 9, 0.095, 0.050), ('low', 470, 1052, 11, 12, 0.130, 0.055)]
+# dark leafy ground under the leaves in front: family, middle (pixel x, y) on the lawn, half width in pixels, half depth and height in metres
+GROUND = [('shade', 482, 1064, 13, 0.050, 0.034), ('shade', 497, 1068, 13, 0.052, 0.042), ('shade', 512, 1068, 14, 0.050, 0.038), ('shade', 526, 1073, 13, 0.055, 0.046), ('shade', 541, 1071, 14, 0.060, 0.038), ('shade', 556, 1077, 14, 0.066, 0.046),
+          ('shade', 571, 1073, 14, 0.075, 0.050), ('shade', 586, 1078, 14, 0.066, 0.044), ('shade', 600, 1070, 13, 0.070, 0.044), ('shade', 614, 1064, 13, 0.070, 0.040), ('shade', 624, 1056, 13, 0.060, 0.040), ('shade', 627, 1043, 17, 0.090, 0.080),
+          ('shade', 503, 1056, 14, 0.055, 0.030), ('shade', 530, 1059, 15, 0.055, 0.034), ('shade', 556, 1063, 15, 0.060, 0.034), ('shade', 582, 1064, 15, 0.060, 0.034), ('shade', 604, 1057, 13, 0.055, 0.036), ('edge', 634, 1069, 11, 0.055, 0.034), ('edge', 641, 1081, 9, 0.045, 0.028)]
+# the back, which the painting does not show: middle and radii in metres
+BACK = [('back', (0.060, 0.260, -0.330), (0.190, 0.140, 0.120)), ('back2', (-0.130, 0.195, -0.310), (0.150, 0.130, 0.120)), ('back3', (0.220, 0.180, -0.330), (0.120, 0.130, 0.100)), ('back3', (-0.360, 0.150, -0.300), (0.140, 0.130, 0.110)),
+        ('back3', (-0.040, 0.085, -0.420), (0.150, 0.120, 0.080)), ('back2', (0.170, 0.070, -0.430), (0.110, 0.105, 0.070)), ('back', (-0.260, 0.055, -0.400), (0.130, 0.100, 0.070)), ('back3', (0.280, 0.045, -0.350), (0.080, 0.085, 0.070))]
+# colour of each family: in its shade, in the middle, in the light
+MOSS_TONES = dict(bank=('d6cf40', 'f6dc4a', 'fdf260'), left=('a1a337', 'b4bc48', 'd0cc36'), skirt=('868632', '989c3a', 'b2b05a'), middle=('a4a844', 'd0d048', 'f2cc4a'), high=('a8b044', 'c8c243', 'f0ca44'), flank=('8c8e4a', 'a6ae44', 'a4a844'),
+                  lobe=('858c34', 'a4a63a', 'c0aa42'), lobe3=('7c8444', '8c964a', '96a04c'), cap=('9a9e34', 'b2b52c', 'c8bc38'), crown=('86706a', '947c74', '948264'), strip=('727a30', '76842e', '869238'), low=('707c30', '90963a', '9a9a46'), shade=('2a3018', '363e20', '454e28'), edge=('48522a', '586432', '66723a'), herb=('46561e', '5a6e2a', '6c8034'),
+                  back=('767c34', 'a2a23c', 'c0b048'), back2=('6c7632', '92983a', 'aea844'), back3=('667238', '868e3e', '9ea04a'))
+# stones: middle (x, y), half sizes in pixels, place and half depth in metres, how square, turn in the picture, colour, in the light, in the shade
+STONES = [((508, 1003), (21, 27), -0.105, 0.095, 2.6, 14, '7d8f68', '90a169', '717d63'), ((446, 1000), (27, 22), -0.150, 0.080, 2.4, 0, '6d6a3e', '76704a', '595539'), ((573, 975), (14, 25), -0.200, 0.095, 2.6, 4, '747e55', '7e8a5a', '6a744f'),
+          ((573, 1035), (31, 35), 0.075, 0.120, 3.0, 0, '7c8878', '949c76', '868e80'), ((546, 1037), (14, 21), 0.090, 0.072, 2.6, -22, '7c6c62', '74665c', '6a6054'),
+          ((441, 1024), (17, 11), 0.050, 0.055, 2.3, 10, 'c4b66c', 'ccbc88', 'c8c060'), ((518, 1033), (15.5, 17.5), 0.100, 0.070, 2.1, 0, 'c8b27e', 'e2b896', 'c0ae50')]
+BACK_STONES = [((0.05, 0.16, -0.24), (0.27, 0.22, 0.16), 2.6, '747e60', '7e8a68', '6a7456'), ((0.18, 0.05, -0.47), (0.12, 0.10, 0.07), 2.5, '7c8674', '8c947e', '687060'), ((-0.33, 0.04, -0.43), (0.10, 0.08, 0.06), 2.4, '9a8c74', 'aa9c80', '7c745c')]
+# hollows between the cushions: middle, half sizes in pixels, how deep (metres), how dark
+HOLLOWS = [(463, 958, 8.5, 5.5, 0.046, 0.90), (501, 959, 6.0, 7.5, 0.024, 0.60), (593, 1018, 4.0, 5.5, 0.022, 0.85)]
+# the bunch: blossoms with their place in front of the stones: x, y, z, size in pixels, the way it looks, colour
+BUNCH = [(469, 988, 0.060, 9.8, (0.12, 0.85, 0.52), 'pink'), (458, 997, 0.080, 9.8, (-0.35, 0.88, 0.40), 'blush'), (472, 1002, 0.098, 6.0, (0.10, 0.70, 0.75), 'shell'),
+         (482, 980, 0.045, 8.8, (-0.32, 0.95, 0.22), 'white'), (495, 994, 0.070, 9.8, (0.12, 1.05, 0.06), 'rose')]
+# single flowers on the moss: x, y, size in pixels, colour
+SINGLE = [(421, 947, 7.0, 'cream'), (430, 940, 6.5, 'cream'), (425, 973, 9.5, 'snow'), (420, 984, 7.0, 'peach'), (446, 962, 7.5, 'cream'), (404, 951, 5.0, 'lemon'), (392, 962, 5.0, 'lemon'), (387, 982, 5.0, 'lemon'), (392, 1006, 4.0, 'gold'),
+          (513, 927, 8.5, 'apricot'), (503, 916, 5.5, 'peach'), (521, 934, 5.5, 'mauve'), (510, 938, 5.0, 'mauve'), (532, 956, 6.5, 'honey'), (566, 936, 5.0, 'lemon'), (582, 996, 6.0, 'orange'), (590, 1003, 4.0, 'honey')]
+# the violet flowers on the cap: x, y, size in pixels
+VIOLET = [(549, 994, 4.0), (556, 992, 3.6), (557, 997, 4.2), (564, 995, 4.2), (565, 1000, 4.2), (572, 997, 4.0), (573, 1003, 4.4), (580, 1002, 4.0), (582, 1007, 4.0), (571, 991, 3.4), (589, 1007, 3.4), (577, 995, 3.4), (587, 1002, 3.4), (563, 990, 3.2), (545, 995, 3.0), (551, 998, 3.2)]
+# flowers on the far side: place in metres from which they sink onto the moss, size in metres, colour
+FAR = [((0.00, 0.24, -0.58), 0.036, 'pink'), ((0.08, 0.20, -0.60), 0.030, 'white'), ((-0.20, 0.20, -0.56), 0.030, 'lemon'), ((0.28, 0.34, -0.42), 0.032, 'rose'), ((-0.42, 0.32, -0.38), 0.032, 'cream'), ((0.12, 0.28, -0.52), 0.028, 'peach'), ((-0.12, 0.30, -0.52), 0.028, 'white'), ((-0.32, 0.20, -0.50), 0.026, 'pink')]
+HUES = dict(apricot=('f4b898', 'dc907a'), blush=('dca898', 'c08078'), honey=('c8a068', '946c40'), snow=('fdf0dc', 'e8ccb0'), clay=('766450', '564432'), pink=('f4c4b4', 'dc9a90'), rose=('eccfc0', 'd6a896'), white=('fdf3e0', 'dccab0'), shell=('b2a67c', '887650'), cream=('fff2b4', 'e4cc7a'), lemon=('fdf08c', 'e4cc58'), gold=('e2cc3c', 'b49a24'), peach=('f2bc90', 'cc8c60'), mauve=('b88c74', '8c6858'), orange=('b4821a', '905c0e'), violet=('806868', '645252'))
 
 
-def near_two(P, C, n=4096):
-    """For every point: the nearest of the centres C, the distance to it and to the second nearest."""
-    i, a, b = np.empty(len(P), int), np.empty(len(P), F32), np.empty(len(P), F32)
-    cc = (C * C).sum(1)
-    for s in range(0, len(P), n):
-        q = P[s:s + n]
-        d = (q * q).sum(1)[:, None] + cc - 2 * q @ C.T
-        k = np.argpartition(d, 1, axis=1)[:, :2]
-        e = np.sqrt(np.maximum(np.take_along_axis(d, k, 1), 0))
-        f = np.argsort(e, 1)
-        k, e = np.take_along_axis(k, f, 1), np.take_along_axis(e, f, 1)
-        i[s:s + n], a[s:s + n], b[s:s + n] = k[:, 0], e[:, 0], e[:, 1]
-    return i, a, b
-
-
-def mound():
-    """An overgrown little hill as in the lower left of the painting: a big boulder under soft domes of moss that are made of many small pillows with dark hollows between them, a lower one with a bare mauve top to its right,
-    two flat grey-brown stones in front that sit half in the moss, a bank of moss on the left, a leafy plant whose stalks carry a bunch of round pale blossoms at the centre left and low blue-green plants at the lower right."""
-    rocks = [((0.05, 0.17, -0.15), (0.305, 0.270, 0.185)), ((0.335, 0.110, 0.12), (0.178, 0.145, 0.142)), ((0.082, 0.098, 0.135), (0.088, 0.050, 0.066)), ((-0.268, 0.092, 0.110), (0.104, 0.048, 0.072)),
-             ((0.17, 0.05, -0.32), (0.150, 0.110, 0.095)), ((-0.18, 0.04, -0.32), (0.110, 0.090, 0.080)),
-             ((0.325, 0.215, -0.085), (0.088, 0.150, 0.105))]                       # the last one looks out of the moss at the right
-    small_ones = (2, 3)
+def bed_solids():
+    """Moss, stones, flowers and stalks of the bed as distance functions with their paints."""
     rg = np.random.default_rng(5)
-    cuts = []
-    for i in range(len(rocks)):
-        c = []
-        for k in range(6 if i in small_ones else 9):
-            n = rg.normal(size=3)
-            n[1] = abs(n[1]) * 0.75
-            c.append(((n / np.linalg.norm(n)).astype(F32), float(rg.uniform(0.82, 0.96))))
-        cuts.append(c)
+    rocks = []
+    for (x, y), (a, b), z, c, m, turn, *tones in STONES:
+        rocks.append((*BED.pad(x, y, a, b, z, c), m, rot(0, 0, -turn), tones))
+    rocks += [(np.array(c), np.array(r), m, np.eye(3), tones) for c, r, m, *tones in BACK_STONES]
+    cuts = {0: [((0.72, 0.42, 0.55), 0.74), ((-0.45, 0.60, 0.66), 0.86)], 3: [((-0.05, 0.16, 0.98), 0.90), ((-0.74, 0.10, 0.66), 0.92), ((0.78, 0.16, 0.60), 0.92)], 4: [((0.55, 0.10, 0.83), 0.82), ((-0.60, 0.30, 0.74), 0.86)]}
+    cuts.update({5: [], 6: []})                                                                                 # the two pale ones are round
+    cuts = {i: [(unit3(n), o) for n, o in cuts[i]] if i in cuts else [(unit3([v[0], abs(v[1]) * 0.7, v[2]]), float(rg.uniform(0.88, 0.97))) for v in rg.normal(size=(5, 3))] for i in range(len(rocks))}
 
     def stone(P, i):
-        c, r = rocks[i]
-        q, m = (P - A3(*c)) / A3(*r), 2.3 if i in small_ones else 2.6
+        c, r, m, R, _ = rocks[i]
+        q = ((P - c.astype(F32)) @ R.astype(F32)) / r.astype(F32)
         e = (np.abs(q) ** m).sum(1) ** (1 / m) - 1
         for n, o in cuts[i]:
-            e = smax(e, q @ n - o, 0.07)
+            e = smax(e, q @ n - o, 0.10)
         return e * min(r)
 
     def rock(P):
-        d = stone(P, 0)
-        for i in range(1, len(rocks)):
-            d = np.minimum(d, stone(P, i))
-        return d + 0.004 * noise(P, 9.0, 3) + 0.007 * step(0.20, 0.24, P[:, 0]) * step(0.0, 0.04, P[:, 2]) * fbm(P, 13.0, 2, 21)
+        d = np.min([stone(P, i) for i in range(len(rocks))], 0)
+        soil = ellipsoid(P, A3(-0.01, -0.030, -0.09), A3(0.45, 0.055, 0.28))                                    # dark earth under all of it: what shows between the stones
+        return np.minimum(d + 0.0025 * noise(P, 11.0, 3), soil)
 
-    # domes of moss: centre and radii, the front ones measured from the painting
-    domes = [((-0.215, 0.335, -0.110), (0.102, 0.110, 0.100)), ((-0.225, 0.250, -0.075), (0.080, 0.085, 0.080)), ((-0.050, 0.365, -0.090), (0.118, 0.125, 0.112)), ((-0.040, 0.300, -0.030), (0.105, 0.085, 0.080)), ((0.060, 0.330, -0.050), (0.080, 0.085, 0.080)),
-             ((0.065, 0.385, -0.165), (0.135, 0.128, 0.125)), ((0.215, 0.310, -0.140), (0.165, 0.158, 0.145)), ((0.118, 0.365, -0.030), (0.078, 0.076, 0.070)), ((0.235, 0.265, -0.030), (0.098, 0.085, 0.080)),
-             ((0.140, 0.275, 0.010), (0.065, 0.060, 0.055)),
-             ((-0.110, 0.330, -0.215), (0.130, 0.125, 0.120)), ((0.070, 0.300, -0.255), (0.135, 0.125, 0.115)), ((0.225, 0.230, -0.240), (0.115, 0.110, 0.100)), ((-0.235, 0.200, -0.190), (0.110, 0.110, 0.110)),
-             ((0.175, 0.085, -0.350), (0.135, 0.130, 0.078)), ((-0.175, 0.080, -0.335), (0.125, 0.125, 0.085)), ((0.010, 0.080, -0.325), (0.120, 0.120, 0.080)), ((0.315, 0.070, -0.270), (0.090, 0.110, 0.080)), ((-0.300, 0.075, -0.290), (0.110, 0.115, 0.080)),
-             ((-0.115, 0.195, -0.325), (0.095, 0.085, 0.072)), ((-0.010, 0.180, -0.300), (0.100, 0.085, 0.070)), ((0.120, 0.170, -0.310), (0.080, 0.070, 0.060)),
-             # the strip down the right side of the right stone and the moss behind its bare top
-             ((0.455, 0.192, 0.095), (0.046, 0.046, 0.050)), ((0.480, 0.145, 0.138), (0.044, 0.050, 0.044)), ((0.486, 0.085, 0.160), (0.040, 0.050, 0.040)), ((0.410, 0.210, 0.015), (0.066, 0.060, 0.055)), ((0.310, 0.200, 0.005), (0.062, 0.060, 0.055)), ((0.480, 0.100, 0.050), (0.055, 0.060, 0.055)),
-             # the bank on the left, in soft clumps
-             ((-0.350, 0.240, -0.150), (0.100, 0.130, 0.110)), ((-0.448, 0.225, -0.170), (0.092, 0.110, 0.100)), ((-0.502, 0.140, -0.120), (0.086, 0.110, 0.100)), ((-0.402, 0.170, -0.072), (0.098, 0.115, 0.095)), ((-0.468, 0.070, -0.045), (0.088, 0.095, 0.088)), ((-0.378, 0.055, 0.005), (0.088, 0.088, 0.082)),
-             ((-0.430, 0.080, -0.230), (0.110, 0.110, 0.090)),
-             # low dark ground between the stones, and what runs down from the small left stone
-             ((-0.240, 0.090, -0.060), (0.110, 0.130, 0.075)), ((-0.020, 0.000, 0.100), (0.200, 0.075, 0.110)), ((-0.155, 0.010, 0.185), (0.085, 0.045, 0.060)), ((0.200, 0.000, 0.190), (0.120, 0.045, 0.080)),
-             # what the two flat stones sit in
-             ((0.080, 0.030, 0.135), (0.112, 0.070, 0.092)), ((-0.272, 0.028, 0.110), (0.128, 0.074, 0.092))]
-    lip = [((0.198, 0.228, 0.122), (0.050, 0.040, 0.050)), ((0.258, 0.236, 0.172), (0.058, 0.032, 0.046)), ((0.330, 0.234, 0.196), (0.058, 0.028, 0.040)), ((0.396, 0.222, 0.196), (0.046, 0.026, 0.036))]      # the soft front edge of the moss on the right stone
-    foot = A3(-0.078, 0.0, 0.140)                                       # here the plant with the bunch of flowers grows
-    bare = ((0.400, 0.275, -0.045), 0.088)                                # no moss here
-    holes = [((-0.172, 0.388, -0.024), 0.036), ((0.026, 0.424, 0.006), 0.029), ((0.000, 0.070, 0.225), 0.046)]
-    hollow = [((-0.250, 0.165, 0.020), 0.098), ((0.010, 0.040, 0.170), 0.095)]                     # deep shade: under the left dome, and between the flowers and the small right stone
-    cap = ((0.285, 0.165, 0.140), (0.150, 0.110, 0.140))                # how high the moss on the right stone counts
-    DC, DR = np.array([d[0] for d in domes + [cap]], F32), np.array([d[1] for d in domes + [cap]], F32)
+    fam = [k[0] for k in CUSHIONS] + [k[0] for k in BACK] + [k[0] for k in GROUND]
+    C, R = (np.array(v, F32) for v in zip(*([BED.pad(*k[1:]) for k in CUSHIONS] + [k[1:] for k in BACK] + [(BED.low(x, y, -0.006), (a / BED.per[0, 0], high, deep)) for _, x, y, a, deep, high in GROUND])))
+    names = list(MOSS_TONES)
+    own = np.array([names.index(k) for k in fam])
+    tones = np.array([[hexc(h) for h in MOSS_TONES[k]] for k in names], F32)
 
-    def tongue(P):
-        """How much further down than elsewhere the moss hangs over the right stone, in metres: uneven tongues."""
-        return 0.075 * np.exp(-((P[:, 0] - 0.205) / 0.060) ** 2) + 0.035 * np.exp(-((P[:, 0] - 0.320) / 0.050) ** 2) + 0.130 * np.exp(-((P[:, 0] - 0.445) / 0.065) ** 2) + 0.030 * noise(P * A3(1, 0.3, 1), 9.0, 15)
+    def eggs_(P):
+        """Distance to every cushion."""
+        q = (P[:, None] - C) / (R + 0.008)
+        k = np.linalg.norm(q, axis=2)
+        return k * (k - 1) / np.maximum(np.linalg.norm(q / (R + 0.008), axis=2), 1e-6)
 
-    def leafy(P):
-        d = np.full(len(P), 9.0, F32)
-        for c, r in domes:
-            d = smin(d, ellipsoid(P, A3(*c), A3(*r)), 0.040)
-        on = smax(stone(P, 1) - 0.020, 0.8 * ((P[:, 0] - 0.330) * 0.504 - (P[:, 2] - 0.020) * 0.863 + 0.010 * noise(P, 13.0, 9)), 0.030)
-        on = smax(on, 0.8 * (0.200 - tongue(P) - P[:, 1] + 0.012 * noise(P, 11.0, 8)), 0.030)
-        for c, r in lip:
-            on = smin(on, ellipsoid(P, A3(*c), A3(*r)), 0.035)
-        d = smin(d, on, 0.015)
-        d = smax(d, bare[1] - np.linalg.norm(P - A3(*bare[0]), axis=1), 0.030)
-        for c, r in holes:
-            d = smax(d, r - np.linalg.norm(P - A3(*c), axis=1), 0.024)
-        return d
+    def melt(d, k):
+        m = d.min(1, keepdims=True)
+        return m[:, 0] - k * np.log(np.exp(-(d - m) / k).sum(1))
+
+    def cushions(P):
+        out = np.empty(len(P), F32)
+        for s in range(0, len(P), 30000):
+            d = eggs_(P[s:s + 30000])
+            f = np.stack([melt(d[:, own == i], 0.0095 if names[i] in ('bank', 'cap') else 0.0160) for i in range(len(names)) if (own == i).any()], 1)          # the lumps of one cushion flow together, cushions stay apart by a soft furrow
+            out[s:s + 30000] = melt(f, 0.0080) + 0.0120
+        return out
+
+    # a hollow sits where the ray of its pixel meets the moss
+    dents = []
+    for x, y, a, b, deep, dark in HOLLOWS:
+        p = touch_down(cushions, x, y)
+        dents.append((p.astype(F32), A3(a / BED.per[0, 0], b / 190.0, deep), BED.facing(x, y, 0.0).astype(F32), dark))
 
     def moss(P):
-        k, a, b = near_two(P, PC)
-        dome = np.clip(1.08 - (a / PR[k]) ** 2, 0, 1) * (1 - 0.45 * np.exp(-(b - a) / 0.030))
-        return 0.88 * (leafy(P) + 0.006 - PH[k] * dome + 0.0060 * noise(P, 12.5, 6) + 0.0034 * noise(P, 38.0, 7) + 0.0016 * noise(P, 80.0, 17))
+        d = cushions(P)
+        for c, r, A, _ in dents:
+            d = smax(d, -ellipsoid(P, c, r, A), 0.036)
+        return d + 0.0022 * noise(P, 16.0, 6) + 0.0010 * noise(P, 41.0, 7)
 
-    # the pillows: even places on the soft hill, everyone with its own size and colour
-    rp = np.random.default_rng(12)
-    PC = scatter(leafy, A3(-0.66, -0.05, -0.48), A3(0.60, 0.56, 0.34), 0.060, rp, lambda P, N: rock(P) > -0.004, 40000)[0].astype(F32)
-    PC = PC[rp.random(len(PC)) > 0.45]                                              # uneven: here close together, there far apart and large
-    e = np.sort(np.linalg.norm(PC[:, None] - PC[None], axis=2), 1)[:, 1:5].mean(1)
-    PR, PT = np.clip(0.80 * e, 0.042, 0.100).astype(F32), rp.random(len(PC))
-    PH = np.clip(0.24 * PR, 0.008, 0.020) * rp.uniform(0.6, 1.2, len(PC)).astype(F32)
-
-    def depth(P, N):
-        """How far out of the hill a place lies: 1 on top of a dome, about 0.5 at its side, 0 in the gaps. The same number colours the moss and the leaves on it."""
-        q = (P[:, None] - DC) / DR
-        w = np.exp(-np.maximum(np.linalg.norm(q, axis=2) - 1, 0) / 0.12) + 1e-6
-        high = (w * q[:, :, 1]).sum(1) / w.sum(1)
-        M = P + N * 0.050
-        gap = np.clip(1 - np.maximum(np.minimum(leafy(M), rock(M)), 0) / 0.050, 0, 1)
-        under = step(0.10, -0.55, N[:, 1])
-        t = 0.64 + 0.32 * high - 0.55 * step(0.25, 0.90, gap) - 0.25 * under - 0.10 * noise(P, 12.5, 6)
-        return np.clip(t * (0.30 + 0.70 * step(0.02, 0.13, P[:, 1] + 0.30 * step(-0.30, -0.36, P[:, 0]))), 0, 1)     # near the ground between the stones it is dark
-
-    def edge(P):
-        """1 on the small cushion of moss at the front edge of the right stone, 0 elsewhere."""
-        return step(0.150, 0.180, P[:, 0]) * step(0.445, 0.415, P[:, 0]) * step(0.070, 0.095, P[:, 2]) * step(0.150, 0.180, P[:, 1])
-
-    def pit(P):
-        """1 in the hollows between the pillows, 0 on them."""
-        k, a, b = near_two(P, PC)
-        return np.maximum(1 - step(0.0, 0.026, b - a + 0.004 * noise(P, 60.0, 9)), 0.8 * step(0.80, 1.20, a / PR[k])), k
-
-    MOSS = [(0.0, '454920'), (0.22, '74742c'), (0.45, 'a39d3a'), (0.70, 'bdae42'), (1.0, 'd2bc4c')]
-
-    bloom = [((0.045, 0.510, -0.110), 0.085), ((0.172, 0.425, 0.000), 0.050), ((-0.352, 0.285, -0.030), 0.050), ((0.300, 0.262, 0.105), 0.085), ((0.375, 0.262, 0.100), 0.075)]
+    body = lambda P: np.minimum(moss(P), rock(P))
+    pink = [(touch_down(cushions, x, y), r / BED.per[0, 0], c) for x, y, r, c in ((512, 930, 17, 'e8a884'), (531, 955, 9, 'dca070'), (424, 976, 10, 'e8bc84'))]
+    lilac = touch_down(cushions, 567, 1002)
 
     def moss_paint(P, N):
-        t = depth(P, N)
-        e = A3(0, 0.007, 0)
-        t = t + 0.11 * np.clip(noise(P + e, 46.0, 7) - noise(P - e, 46.0, 7), -1, 1) - 0.09 * noise(P, 46.0, 7)         # every small tuft is a little lighter at its top
-        t = t - 0.13 * step(0.05, 0.50, fbm(P, 26.0, 2, 19)) + 0.10 * step(0.05, 0.50, fbm(P, 30.0, 2, 23)) * step(0.35, 0.7, t)
-        for q, r in holes:
-            t = t * (1 - 0.70 * step(1.5, 0.8, np.linalg.norm(P - A3(*q), axis=1) / r))
-        for q, r in hollow:
-            t = t * (1 - 0.85 * step(1.0, 0.45, np.linalg.norm(P - A3(*q), axis=1) / r))
-        g, k = pit(P)
-        t = np.clip(t + 0.18, 0, 1) * (1 - 0.16 * g) + 0.03 * (PT[k] - 0.5) + 0.07 * noise(P, 95.0, 8)
-        c = ramp(MOSS, t)
-        wander = 0.05 * noise(P, 7.0, 32)                                                                 # the colour changes slowly from place to place, not from pillow to pillow
-        x, y = P[:, 0] + wander, P[:, 1] + wander
-        c = mix(c, 'a3a83a', 0.60 * step(0.3, 0.6, t))                                                    # fresh yellow-green in the middle
-        c = mix(c, 'dcc95e', 0.75 * step(-0.17, -0.30, x) * step(0.17, 0.28, y) * step(0.35, 0.7, t))      # pale lemon at the upper left
-        c = mix(c, 'd3a53c', 0.75 * step(0.23, 0.09, np.linalg.norm(P - A3(0.070, 0.500, -0.110), axis=1) + wander) * step(0.35, 0.7, t))      # ochre around the bloom on top
-        c = mix(c, 'd3a53c', 0.45 * step(0.13, 0.05, np.linalg.norm(P - A3(0.172, 0.425, 0.000), axis=1) + wander) * step(0.35, 0.7, t))
-        c = mix(c, '6f7c2e', 0.70 * step(0.33, 0.17, y) * step(-0.36, -0.16, x) * step(0.1, 0.4, t))       # olive in the lower third
-        for q, w in bloom:                                                                              # lilac and pink bloom on the moss
-            c = mix(c, 'cf8f92' if q[0] < 0.2 else 'a87f8c', 0.80 * step(1.0, 0.35, np.linalg.norm(P - A3(*q), axis=1) / w + 0.35 * noise(P, 34.0, 41)) * (1 - 0.6 * g))
-        c = mix(c, 'c9bd3e', 0.55 * edge(P) * step(0.45, 0.7, t))
-        c = c * (1 - 0.30 * (edge(P) * (1 + 0.90 * step(0.175, 0.295, P[:, 0])))[:, None] * A3(0.184, 0.187, 0.230))      # the cushion on the right stone is darker and a little redder than the domes, most at its right end
-        fuzz = 0.55 * noise(P, 150.0, 10) + 0.45 * noise(P, 74.0, 11)                                       # the short soft pile of the moss: light tips, dark between
-        c = mix(c, 'd2c45a', 0.25 * step(0.12, 0.60, fuzz) * step(0.35, 0.75, t) * (1 - g))
-        return c * (1 + 0.17 * fuzz)[:, None]
+        c, t_ = np.empty((len(P), 3), F32), np.empty(len(P), F32)
+        sun = unit3((-0.42, 0.86, -0.28))
+        for s in range(0, len(P), 30000):
+            q = P[s:s + 30000]
+            d = eggs_(q)
+            near = np.sort(d, 1)[:, :2]
+            w = np.exp(-(d - near[:, :1]) / 0.0080)
+            w /= w.sum(1, keepdims=True)
+            h = (((q[:, None] - C) / np.maximum(R, 0.030)) @ sun).clip(-1, 1)                                      # every cushion goes from a light upper left to a shaded foot
+            t = 0.50 + 0.44 * h - 0.20 * np.exp(-(near[:, 1] - near[:, 0]) / 0.0100)[:, None]
+            t = np.clip(t + 0.05 * noise(q, 13.0, 6)[:, None], 0, 1)
+            lo, mid, hi = tones[own, 0], tones[own, 1], tones[own, 2]
+            k = t[:, :, None]
+            col = np.where(k < 0.5, lo + (mid - lo) * (2 * k), mid + (hi - mid) * (2 * k - 1))
+            c[s:s + 30000], t_[s:s + 30000] = (col * w[:, :, None]).sum(1), (t * w).sum(1)
+        for p, r, h in pink:
+            c = mix(c, h, 0.62 * step(1.0, 0.25, np.linalg.norm(P - p.astype(F32), axis=1) / r + 0.20 * noise(P, 26.0, 41)))
+        q = (P - lilac.astype(F32)) / A3(24 / 213.0, 0.05, 0.085)
+        c = mix(c, 'a8808a', 0.80 * step(1.1, 0.55, np.linalg.norm(q, axis=1) + 0.18 * noise(P, 24.0, 42)) * step(0.35, 0.8, N[:, 1]))
+        for p, r, A, dark in dents:
+            c = mix(c, '4a4a2a', dark * step(1.45, 0.30, np.linalg.norm(((P - p) @ A) / r, axis=1)))
+        fuzz = 0.6 * noise(P, 120.0, 10) + 0.4 * noise(P, 58.0, 11)                                               # the short soft pile: light tips, a little shade between
+        return c * (1 + 0.07 * fuzz)[:, None]
+
+    grey = np.array([[hexc(h) for h in r[4]] for r in rocks], F32)
 
     def rock_paint(P, N):
-        i = np.argmin(np.stack([stone(P, k) for k in range(len(rocks))]), 0)
-        grey = np.array([hexc(h) for h in ('838b90', '716c74', 'a08a74', '8a806a', '7d8386', '7d8386', '525c5a')], F32)[i]
-        c = grey * (1 + 0.10 * fbm(P, 6.0, 3, 2) + 0.05 * fbm(P, 24.0, 2, 3))[:, None]
-        pale = (i == 2) | (i == 3)
-        up_ = N[:, 1] + 0.22 * noise(P, 11.0, 5)
-        c = mix(c, '7a7060', 0.60 * (i == 1) * step(0.70, 0.88, up_))                                   # the bare mauve top
-        c = mix(c, 'cdb292', 0.45 * pale * step(0.45, 0.95, up_))                                        # the flat ones are lighter on top, with a breath of moss
-        c = mix(c, 'a39c44', 0.45 * pale * step(0.10, 0.45, noise(P, 17.0, 12)))
-        c = mix(c, '6e6c34', 0.70 * pale * step(0.085, 0.060, P[:, 1] + 0.02 * noise(P, 14.0, 13)))
-        return mix(c, '555c40', 0.45 * ~pale * step(0.06, 0.0, P[:, 1] + 0.02 * noise(P, 14.0, 14)))
-    lo, hi = A3(-0.66, -0.05, -0.48), A3(0.60, 0.56, 0.34)
-    parts = [Part('rock', rock, lo, hi, 0.0150, 1400, rock_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03),
-             Part('moss', moss, lo, hi, 0.0085, 13500, moss_paint, texel=1.0, keep=lambda V: V[:, 1] > -0.03)]
+        d = np.stack([stone(P, i) for i in range(len(rocks))], 1)
+        w = np.exp(-(d - d.min(1, keepdims=True)) / 0.003)
+        w /= w.sum(1, keepdims=True)
+        up = N @ unit3((-0.30, 0.75, 0.25))
+        t = step(-0.35, 0.95, up + 0.18 * noise(P, 12.0, 5))[:, None, None]
+        c = np.where(t < 0.5, grey[None, :, 2] + (grey[None, :, 0] - grey[None, :, 2]) * 2 * t, grey[None, :, 0] + (grey[None, :, 1] - grey[None, :, 0]) * (2 * t - 1))
+        c = (c * w[:, :, None]).sum(1) * (1 + 0.07 * fbm(P, 9.0, 3, 2) + 0.03 * noise(P, 46.0, 3))[:, None]
+        i = d.argmin(1)
+        c = mix(c, '86802c', 0.75 * (i == 6) * step(0.075, 0.045, P[:, 1] + 0.012 * noise(P, 14.0, 12)))           # moss creeps up the round pale stone
+        c = mix(c, '8e8a34', 0.70 * (i == 5) * step(0.070, 0.045, P[:, 1] + 0.012 * noise(P, 14.0, 13)))
+        soil = ellipsoid(P, A3(-0.01, -0.030, -0.09), A3(0.45, 0.055, 0.28))
+        return mix(c, '3c3620', step(0.006, 0.0, soil))
 
-    # flowers: centre, the way it looks, size, colour. First the bunch, then small ones here and there
-    fl = [((-0.158, 0.340, 0.116), (-0.35, 0.85, 0.40), 0.046, 'p'), ((-0.112, 0.322, 0.148), (-0.05, 0.75, 0.65), 0.044, 'p'), ((-0.086, 0.400, 0.082), (-0.20, 1.00, 0.20), 0.039, 'q'),
-          ((-0.046, 0.404, 0.108), (0.05, 0.95, 0.30), 0.045, 'w'), ((-0.012, 0.344, 0.146), (0.05, 0.80, 0.60), 0.038, 'q'), ((0.036, 0.350, 0.126), (0.30, 0.90, 0.30), 0.041, 'w'),
-          ((0.035, 0.520, -0.115), (0, 1, 0.5), 0.030, 'p'), ((0.080, 0.522, -0.135), (0.3, 1, 0.3), 0.028, 'o'), ((0.055, 0.497, -0.070), (0, 0.8, 0.7), 0.027, 'p'), ((0.000, 0.500, -0.165), (-0.4, 1, 0), 0.024, 'o'),
-          ((0.172, 0.430, -0.005), (0.4, 0.8, 0.6), 0.026, 'p'), ((0.395, 0.262, 0.105), (0.2, 1, 0.3), 0.028, 'g'), ((0.325, 0.262, 0.070), (0, 1, 0.2), 0.018, 'p'),
-          ((-0.345, 0.300, -0.040), (-0.2, 0.8, 0.6), 0.036, 'q'), ((-0.366, 0.250, -0.020), (-0.3, 0.6, 0.8), 0.032, 'p'), ((-0.350, 0.370, -0.150), (-0.2, 1, 0.4), 0.031, 'y'), ((-0.395, 0.345, -0.150), (-0.5, 0.9, 0.3), 0.028, 'y'),
-          ((-0.240, 0.370, -0.020), (-0.1, 0.8, 0.6), 0.031, 'c'), ((-0.010, 0.420, -0.345), (0, 0.8, -0.6), 0.030, 'p'), ((0.045, 0.385, -0.365), (0.2, 0.6, -0.8), 0.027, 'w'), ((-0.180, 0.400, -0.310), (-0.3, 0.8, -0.5), 0.026, 'y'),
-          ((0.300, 0.330, -0.290), (0.5, 0.8, -0.5), 0.028, 'q')]
-    low = [((0.196, 0.030, 0.428), (0.0, 0.9, 0.35), 0.030, 'b')]
-    body = lambda P: np.minimum(moss(P), rock(P))
-    fl = [(settle(body, A3(*c)[None], 0.01, 8)[0] + unit3(q).astype(F32) * 0.35 * s if i > 5 else A3(*c), np.array(q, float), s, k) for i, (c, q, s, k) in enumerate(fl)] + [(A3(*c), np.array(q, float), s, k) for c, q, s, k in low]
+    # flowers: middle, the way it looks, size, colour, rings of petals
+    fl = [(BED.at(x, y, z), np.array(q, float), s / BED.per[0, 0], h, 2) for x, y, z, s, q, h in BUNCH]
+    for x, y, s, h in SINGLE:
+        p = touch_down(body, x, y)
+        n = normals(body, p[None].astype(F32), 0.012)[0]
+        q = unit3(0.62 * n + 0.38 * unit3(BED.eye - p) + [0, 0.25, 0])
+        fl.append((p + 0.20 * s / BED.per[0, 0] * q, q, s / BED.per[0, 0], h, 1))
+    for c, s, h in FAR:
+        p = settle(body, np.array(c, F32)[None], 0.02, 40)[0]
+        q = unit3(normals(body, p[None], 0.012)[0] + [0, 0.35, 0])
+        fl.append((p + 0.20 * s * q, q, s, h, 1))
+    fl.append((BED.low(535, 1090, 0.030), np.array((-0.25, 0.90, 0.40)), 10.5 / BED.per[0, 0], 'clay', 1))
+    vi = []
+    for x, y, s in VIOLET:
+        p = touch_down(body, x, y)
+        q = unit3(normals(body, p[None].astype(F32), 0.012)[0] + [0, 0.4, 0.1])
+        vi.append((p + 0.12 * s / BED.per[0, 0] * q, q, 1.18 * s / BED.per[0, 0], 'violet', 0))
 
-    def petals(P):
+    def heads(P, some):
         d = np.full(len(P), 9.0, F32)
-        for c, q, s, k in fl:
-            A = frame(q, (0.3, 0, 1) if abs(unit3(q)[1]) > 0.9 else (0, 1, 0))
-            if s >= 0.037:                                                          # the big ones are soft round heads with shallow petals
-                q_ = P - c.astype(F32)
-                near = np.linalg.norm(q_, axis=1) < 1.6 * s
-                e, m = np.full(len(P), 9.0, F32), P[near]
-                h = ellipsoid(m, c + A[:, 1] * 0.10 * s, A3(0.78, 0.56, 0.78) * s, A)
-                for n, w, up, z, a0 in ((5, 0.66, 0.02, 0.40, 0.0), (5, 0.36, 0.34, 0.36, 0.63), (1, 0.0, 0.50, 0.30, 0.0)):
-                    for j in range(n):
-                        a = a0 + j * 2 * np.pi / n + c[0] * 40
-                        h = smin(h, sphere(m, c + ((np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]) * w + A[:, 1] * up) * s, z * s), 0.10 * s)
-                e[near] = h
-                d = np.minimum(d, np.where(near, e, np.linalg.norm(q_, axis=1) - 0.9 * s))
-                continue
-            for j in range(5):
-                a = j * 2 * np.pi / 5 + c[0] * 40
-                o = np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]
-                d = np.minimum(d, ellipsoid(P, c + (o * 0.56 + A[:, 1] * 0.10) * s, A3(0.47, 0.19, 0.47) * s, frame(A[:, 1] - 0.42 * o, A[:, 0] + 0.2 * A[:, 2])))
-            d = smin(d, sphere(P, c + A[:, 1] * 0.02 * s, 0.34 * s), 0.10 * s)
+        for j, (c, q, s, h, rings) in enumerate(some):
+            far = np.linalg.norm(P - np.asarray(c, F32), axis=1)
+            near = far < 1.7 * s
+            e, m = far - 0.9 * s, P[near]
+            if len(m):
+                A = frame(q, (0.3, 0, 1) if abs(unit3(q)[1]) > 0.9 else (0, 1, 0))
+                g = np.full(len(m), 9.0, F32)
+                for k, (n, w, up, r, flat_, cup) in enumerate(((6, 0.57, 0.06, 0.46, 0.18, 0.36), (5, 0.27, 0.22, 0.32, 0.17, 0.90)) if rings == 2 else ((5, 0.50, 0.06, 0.52, 0.18, 0.26),) if rings else ((4, 0.46, 0.10, 0.50, 0.30, 0.30),)):
+                    for i in range(n):
+                        a = j * 1.7 + 0.6 * k + i * 2 * np.pi / n
+                        o = np.cos(a) * A[:, 0] + np.sin(a) * A[:, 2]
+                        g = smin(g, ellipsoid(m, c + (o * w + A[:, 1] * up) * s, A3(r, flat_, r) * s, frame(A[:, 1] - cup * o, A[:, 0] + 0.2 * A[:, 2])), 0.09 * s)
+                g = smin(g, ellipsoid(m, c + A[:, 1] * (0.26 if rings == 2 else 0.12) * s, A3(0.17, 0.15, 0.17) * s if rings == 2 else A3(0.24, 0.17, 0.24) * s, A), 0.10 * s)
+                e = e.copy()
+                e[near] = g
+            d = np.minimum(d, e)
         return d
 
-    def pet_paint(P, N):
-        r = np.stack([np.linalg.norm(P - c, axis=1) / s for c, q, s, k in fl])
-        i = np.argmin(r, 0)
-        hue = dict(p='f6b4ae', q='f8d2c8', w='f7e9d8', o='f2ad80', g='eda32c', y='f6e58c', c='f8edbc', b='dfa98c')
-        c = np.array([hexc(hue[f[3]]) for f in fl], F32)[i]
-        up_ = np.array([unit3(f[1]) for f in fl], F32)[i]
-        h = ((P - np.array([f[0] for f in fl], F32)[i]) * up_).sum(1) / np.array([f[2] for f in fl], F32)[i]
-        big = np.array([f[2] >= 0.037 for f in fl])[i]
-        c = c * (1 - 0.08 * big * step(0.75, 0.35, r[i, np.arange(len(P))]) * step(0.55, 0.30, h))[:, None]             # soft shade between the petals
-        return mix(c, 'e6bd6c', 0.75 * ~big * step(0.42, 0.30, r[i, np.arange(len(P))]) * step(0.0, 0.12, h))
-    parts.append(Part('flowers', petals, lo, hi + A3(0.06, 0.06, 0.16), 0.0055, 4400, pet_paint, texel=1.0))
+    def head_paint(some):
+        M, S_, Q = np.array([f[0] for f in some], F32), np.array([f[2] for f in some], F32), np.array([unit3(f[1]) for f in some], F32)
+        hue = np.array([[hexc(v) for v in HUES[f[3]]] for f in some], F32)
+        eye = np.array([hexc('f6dc8c') if f[4] == 1 else hexc('f4dcc0') if f[4] == 2 else hexc('e8d078') for f in some], F32)
 
-    # buds of the bloom, sitting in the moss
-    rb = np.random.default_rng(3)
-    buds = []
-    for q, w, n in (((0.045, 0.510, -0.110), 0.032, 26), ((0.172, 0.425, 0.000), 0.020, 12), ((-0.352, 0.285, -0.030), 0.020, 9), ((0.300, 0.262, 0.105), 0.040, 70), ((0.375, 0.262, 0.100), 0.036, 60)):
-        Q = settle(body, (A3(*q) + w * rb.normal(size=(n, 3)) * [0.8, 0.3, 0.8]).astype(F32), 0.012, 14)
-        M = normals(body, Q, 0.01)
-        buds += [(a + 0.004 * b, float(rb.uniform(0.0070, 0.0120)), rb.random()) for a, b in zip(Q, M) if b[1] > 0.2 and abs(body(a[None])[0]) < 0.004]
-    BC, BS, BK = np.array([b[0] for b in buds], F32), np.array([b[1] for b in buds], F32), np.array([b[2] for b in buds])
+        def paint(P, N):
+            r = np.linalg.norm(P[:, None] - M, axis=2) / S_
+            i = r.argmin(1)
+            o = (P - M[i]) / S_[i][:, None]
+            h = (o * Q[i]).sum(1)
+            rho = np.linalg.norm(o - h[:, None] * Q[i], axis=1)
+            t = np.clip(0.56 + 0.40 * step(0.15, 0.80, rho) + 0.30 * (N * Q[i]).sum(1), 0, 1)                      # petals: light rim, a warm breath towards the heart
+            c = hue[i, 1] + (hue[i, 0] - hue[i, 1]) * t[:, None]
+            return mix(c, eye[i], 0.80 * step(0.25, 0.12, rho) * step(0.05, 0.20, h))
+        return paint
 
-    def buds_f(P):
-        d = np.full(len(P), 9.0, F32)
-        for c, w in zip(BC, BS):
-            d = np.minimum(d, sphere(P, c, w))
-        return d + 0.0012 * noise(P, 190.0, 4)
-
-    def buds_p(P, N):
-        k = near_two(P, BC)[0]
-        return mix(np.array([hexc(h) for h in ('e6aba6', 'd49cac', 'f2c4b6', 'b98aa6', 'c79bb0', 'a87f9c')], F32)[(BK[k] * 3).astype(int) + 3 * (BC[k][:, 0] > 0.23)], '8e6a66', 0.5 * step(0.2, -0.5, N[:, 1]))
-    parts.append(Part('buds', buds_f, lo, hi, 0.0042, 5000, buds_p, texel=0.7))
-
-    # the stalks of the plant: one to every blossom of the bunch
+    foot = BED.at(487, 1046, 0.115)
     stalks = []
-    for j, (c, q, w, k) in enumerate(fl[:6]):
-        e = np.asarray(c, float) - unit3(q) * 0.25 * w
-        g = np.array(foot) + [0.045 * np.cos(j * 2.4), 0.0, 0.026 * np.sin(j * 2.4)]
-        stalks.append([g, g + (e - g) * [0.35, 0.36, 0.35] + [0, 0.02, 0.012], g + (e - g) * [0.80, 0.74, 0.80], e])
-    parts.append(Part('stalks', lambda P: np.min([tube(P, q, (0.0085, 0.0080, 0.0070, 0.0070), 0.006) for q in stalks], 0), lo, hi, 0.0060, 900,
-                      lambda P, N: mix(flat(P, '6f8a35'), '3f5a22', step(0.20, 0.04, P[:, 1])), texel=0.6))
-    build(parts, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s mound', s))
+    for j, (c, q, s, h, rings) in enumerate(fl[:len(BUNCH)]):
+        e = np.asarray(c, float) - unit3(q) * 0.15 * s
+        g = foot + [0.030 * np.cos(j * 2.4), -0.02, 0.018 * np.sin(j * 2.4)]
+        stalks.append([g, g + (e - g) * [0.30, 0.36, 0.55] + [0, 0.02, 0.006], g + (e - g) * [0.80, 0.74, 0.90], e])
+    touch = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'touch_mound.json')                         # broad touches of colour measured on the painting, as on the boulder
+    touch = json.load(open(touch)) if os.path.exists(touch) and '--plain' not in sys.argv else {}
+    painted = lambda n, f: touched(f, touch[n]['at'], touch[n]['r']) if n in touch else f
+    which = lambda P: np.argmin([stone(P, i) for i in range(len(rocks))], 0)                                    # the stone a place belongs to
 
-    rng = np.random.default_rng(8)
+    def stones(P, N):
+        c, pale = rock_paint(P, N), which(P) == 6                                                               # the round pale stone has touches of its own, so that its light does not run onto its dark neighbour
+        for n, m in (('rock', ~pale), ('pale', pale)):
+            if n in touch and m.any():
+                c[m] = touched(lambda p, _: c[m], touch[n]['at'], touch[n]['r'])(P[m], N[m])
+        return c
+    return dict(moss=(moss, painted('moss', moss_paint)), rock=(rock, stones, which), flowers=(lambda P: heads(P, fl), head_paint(fl)), violets=(lambda P: heads(P, vi), head_paint(vi)),
+                stalks=(lambda P: np.min([tube(P, q, (0.0095, 0.0090, 0.0080, 0.0080), 0.006) for q in stalks], 0), lambda P, N: mix(flat(P, '6a8430'), '34481c', step(0.20, 0.05, P[:, 1]))))
+
+
+def bed_glow(name, N):
+    """Moss and petals let light through: their stored normals turn a part of the way towards the sky, so that the sides that face the viewer do not go black against the sun."""
+    k = dict(moss=0.40, flowers=0.35, violets=0.35).get(name, 0.0)
+    N = N * (1 - k) + k * unit3((-0.15, 0.95, 0.10))
+    return (N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)).astype(F32)
+
+
+def touch_down(f, x, y):
+    """The first place of the surface f = 0 that the viewer sees at the pixel x, y."""
+    a, b = BED.at(x, y, 0.60), BED.at(x, y, -0.60)
+    P = (a + (b - a) * np.linspace(0, 1, 1201)[:, None]).astype(F32)
+    d = f(P)
+    i = int(np.argmax(d < 0)) if (d < 0).any() else int(np.argmin(d))
+    return P[i].astype(float)
+
+
+# the large leaves in front: root and tip (pixel x, y, height above the lawn in metres), width in pixels, colour
+FRONT = [((528, 1049, 0.060), (497, 1057, 0.045), 14.5, '6d8f4c'), ((523, 1050, 0.060), (544, 1076, 0.040), 16.5, '31542b'), ((556, 1063, 0.030), (560, 1036, 0.150), 14.5, '6d8933'),
+         ((553, 1086, 0.032), (551, 1067, 0.062), 14.0, '5c8952'), ((561, 1099, 0.016), (556, 1081, 0.046), 13.0, '33482d'), ((569, 1078, 0.042), (566, 1062, 0.070), 12.5, '476d51'),
+         ((602, 1075, 0.040), (583, 1069, 0.058), 13.5, '315e4e'), ((628, 1062, 0.040), (600, 1058, 0.055), 14.0, '2f4e44'), ((607, 1087, 0.018), (594, 1084, 0.034), 11.0, '75874d'),
+         ((641, 1088, 0.000), (632, 1046, 0.200), 8.5, '5d774a'), ((642, 1088, 0.000), (649, 1052, 0.180), 7.5, '516039')]
+# small dark ones that cover the ground between them and grow to the right of the stones
+DARK = [((506, 1064, 0.050), (486, 1069, 0.036), 12.5, '2f390e'), ((522, 1068, 0.052), (505, 1078, 0.032), 13.0, '19240f'), ((540, 1074, 0.050), (522, 1082, 0.032), 12.5, '152715'),
+        ((572, 1070, 0.056), (563, 1093, 0.026), 13.0, '233428'), ((580, 1070, 0.058), (577, 1094, 0.028), 13.5, '243532'), ((589, 1072, 0.056), (596, 1093, 0.026), 13.0, '263e2f'),
+        ((598, 1070, 0.052), (613, 1084, 0.028), 13.0, '1d3124'), ((566, 1068, 0.054), (583, 1060, 0.066), 12.0, '202e25'), ((610, 1062, 0.048), (626, 1074, 0.028), 13.0, '243e31'),
+        ((627, 1036, 0.098), (621, 1053, 0.042), 14.0, '34482c'), ((630, 1036, 0.098), (638, 1052, 0.042), 14.0, '4b5d2f'), ((626, 1044, 0.074), (629, 1062, 0.020), 14.0, '314c2e'),
+        ((622, 1034, 0.098), (607, 1040, 0.048), 13.0, '3a4c2d'), ((632, 1034, 0.098), (649, 1041, 0.048), 13.5, '384a35'), ((624, 1032, 0.100), (611, 1015, 0.090), 13.5, '253422'),
+        ((627, 1032, 0.104), (628, 1016, 0.082), 13.0, '2d3d28'), ((630, 1033, 0.100), (643, 1023, 0.070), 13.0, '334732'), ((619, 1046, 0.060), (610, 1057, 0.024), 13.0, '2f3e25'),
+        ((637, 1046, 0.060), (650, 1055, 0.024), 13.0, '4a5f3c'), ((638, 1074, 0.036), (627, 1071, 0.030), 11.0, '263928'), ((640, 1084, 0.030), (651, 1080, 0.028), 10.5, '677241')]
+# the leafy plant under the blossoms: root and tip (pixel x, y, metres in front of the middle), width in pixels, colour
+UNDER = [((482, 1016, 0.085), (452, 1009, 0.100), 14.0, '556937'), ((485, 1034, 0.110), (457, 1027, 0.130), 11.5, '6f8342'), ((485, 1018, 0.085), (506, 1003, 0.080), 12.5, '4e5a3a'), ((482, 1026, 0.100), (476, 1001, 0.090), 17.0, '697932'),
+         ((486, 1030, 0.095), (492, 1006, 0.080), 13.5, '65752e'), ((474, 1022, 0.095), (461, 1002, 0.085), 12.0, '344f37'), ((480, 1028, 0.112), (494, 1068, 0.232), 9.0, '505d27'), ((464, 1036, 0.112), (477, 1065, 0.218), 9.5, '686819'),
+         ((484, 1036, 0.085), (500, 1022, 0.070), 11.0, '323823'), ((478, 1040, 0.095), (462, 1040, 0.120), 11.0, '3a4a1c'), ((480, 1044, 0.110), (482, 1022, 0.100), 14.0, '6d8431'),
+         ((478, 1034, 0.090), (464, 1016, 0.085), 15.0, '485f21'), ((488, 1028, 0.080), (482, 1006, 0.075), 15.0, '627630'), ((474, 1044, 0.112), (464, 1030, 0.118), 12.0, '6f7b31'), ((481, 1032, 0.112), (473, 1015, 0.118), 13.0, '80963b')]
+
+
+def bed_leaves():
+    """The leafy plant under the bunch and the large round leaves in front, one by one as painted (FRONT and UNDER), and their palette: a band for every leaf colour."""
     B = Bunch()
-    leaf_ = petal(na=6, m=3, dome=0.36, bend=0.62, tip=0.40, belly=0.42)
-    small, round_ = petal(na=6, m=3, dome=0.40, bend=0.40, tip=0.25), petal(na=6, m=3, dome=0.34, bend=0.36, tip=0.0, belly=0.54)
+    plump, small = leaf(na=9, nb=4, round_tip=0.95, width=1.0, thick=0.52, cup=0.08, bend=0.25, point=-0.42), leaf(na=7, nb=3, round_tip=0.95, width=1.0, thick=0.50, cup=0.08, bend=0.25, point=-0.42)
+    hues = []
 
-    def put(L, p, d, up, l, w, v, band, soft=None, own=1.0):
-        """One leaf from p along d. band: which colour family of the picture (0 moss, 1 green, 2 blue-green)."""
-        B.leaf(L, p, frame(d, up), (l, w, w), v - 0.06 + 0.10 * (L[3] - 0.5), soft=soft, mix_n=1 - own)
-        B.UV[-1][:, 0] = (band + 0.08 + 0.84 * L[3]) / 3
+    def band(h, t):
+        if h not in hues:
+            hues.append(h)                                                  # leaves of one colour share a band, so that the picture stays below 1024
+        B.UV[-1][:, 0] = hues.index(h) + 0.10 + 0.80 * t                    # divided by the number of bands at the end
 
-    # the leafy plant under the blossoms: leaves in turn along every stalk, large and hanging low down, smaller higher up
-    heart = np.array(foot) + [0, 0.10, -0.05]
-    for j, q in enumerate(stalks):
-        for k, f in enumerate(((0.16, 0.40, 0.54, 0.68, 0.82), (0.34, 0.48, 0.62, 0.76), (0.44, 0.57, 0.70, 0.82), (0.30, 0.46, 0.60, 0.72), (0.38, 0.52, 0.66, 0.80), (0.22, 0.44, 0.60, 0.76))[j]):
-            x = f * 3
-            i = min(int(x), 2)
-            s = q[i] + (q[i + 1] - q[i]) * (x - i)
-            a = j * 1.05 + k * 2.4 + 0.3 * rng.normal()
-            o = np.array([np.sin(a), 0, np.cos(a) + 0.35])
-            o = o / np.linalg.norm(o)
-            l = (0.128 - 0.052 * f) * (0.72 if f < 0.32 else 1.0) * (1 + 0.10 * rng.normal())
-            put(leaf_, s, o + [0, 0.35 - 0.95 * rng.random(), 0], [0, 1, 0] + 0.6 * o + 0.35 * rng.normal(size=3), l, l * 0.56, 0.08 + 0.32 * f + 0.05 * rng.normal(), 1, soft=heart, own=0.45)
-    # low plants at the lower right, every plant a loose ring of plump leaves from one foot: foot, leaves, length, width, light, family, how upright, first turn
-    for q, n, l, w, v, band, up, a0 in (((0.292, 0.0, 0.290), 6, 0.074, 0.048, 0.22, 1, 1.10, 0.2), ((0.262, 0.0, 0.372), 6, 0.062, 0.050, 0.36, 2, 0.45, 0.0),
-                                        ((0.385, 0.0, 0.345), 6, 0.062, 0.050, 0.18, 2, 0.45, 0.6), ((0.488, 0.0, 0.285), 6, 0.064, 0.050, 0.12, 2, 0.42, 0.9), ((0.335, 0.0, 0.395), 5, 0.052, 0.044, 0.28, 2, 0.50, 1.4)):
-        q = np.array(q)
+    def lay(a, b, wide, h, plump=plump):
+        w, l = wide / BED.per[0, 0], np.linalg.norm(b - a)
+        m = (a + b) / 2
+        n = 0.75 * unit3(BED.eye - m) + [0, 0.55, 0]
+        t = plump[3]
+        B.leaf(plump, a, frame(b - a, n), (l, w, w), 0.45 + 0.10 * t, soft=m - 0.05 * unit3(n), mix_n=0.45)
+        band(h, t)
+    for a, b, wide, h in FRONT:
+        lay(BED.low(*a), BED.low(*b), wide, h)
+    for a, b, wide, h in DARK:
+        lay(BED.low(*a), BED.low(*b), wide, h, small)
+    for a, b, wide, h in UNDER:
+        lay(BED.at(*a), BED.at(*b), wide, h)
+    # low plants on the far side
+    for q, turn, n in (((-0.12, -0.050, -0.485), 190, 7), ((0.07, -0.050, -0.520), 178, 6), ((-0.42, -0.050, -0.390), 222, 6), ((0.22, -0.050, -0.500), 160, 5)):
         for k in range(n):
-            a = a0 + 2 * np.pi * (k + 0.16 * rng.normal()) / n
-            o = np.array([np.sin(a), 0, np.cos(a)])
-            j = 1 + 0.12 * rng.normal()
-            put(round_, q + 0.006 * o, o + [0, up * (1 + 0.2 * rng.normal()), 0], [0, 1, 0] + 0.2 * o, l * j, w * j, v + 0.06 * rng.normal(), band, soft=q - [0, 0.08, 0], own=0.55)
-        if up > 1:                                                                  # and one that stands up in the middle
-            put(round_, q, (0.06, 1, 0.0), (0, 0.2, 1), l * 1.75, w * 1.20, 0.55, band, soft=q - [0, 0.05, 0.1], own=0.55)
-    # one arching stalk with paired mint-green leaves in front of the stones
-    arch = np.array([(0.030, 0.060, 0.235), (0.070, 0.098, 0.285), (0.130, 0.092, 0.325), (0.185, 0.052, 0.352), (0.215, 0.022, 0.362)])
-    stalk(B, arch, (0.007, 0.006, 0.005, 0.005, 0.004), 0.12, green=True)
-    for k, f in enumerate((0.8, 1.35, 1.9, 2.45, 3.0, 3.5)):
-        i = int(f)
-        p, d = arch[i] + (arch[i + 1] - arch[i]) * (f - i), unit3(arch[i + 1] - arch[i])
-        side = unit3(np.cross([0, 1, 0], d))
-        for g in (-1, 1):
-            l = (0.076 - 0.007 * k) * (1 + 0.06 * rng.normal())
-            put(round_, p, g * side + 0.55 * d + [0, 0.18, 0], [0, 1, 0] + 0.15 * g * side, l, l * 0.66, 0.42 + 0.05 * rng.normal(), 2, soft=p - [0, 0.08, 0], own=0.55)
-    put(round_, arch[-1], unit3(arch[-1] - arch[-2]) + [0, 0.1, 0], (0, 1, 0.2), 0.052, 0.036, 0.44, 2, own=0.55)
-    # a few leaves that run down from the small left stone
-    for i, (a, b, w, v) in enumerate((((-0.225, 0.110, 0.160), (-0.170, 0.065, 0.215), 0.042, 0.30), ((-0.190, 0.085, 0.185), (-0.130, 0.050, 0.235), 0.042, 0.32), ((-0.150, 0.065, 0.205), (-0.090, 0.040, 0.255), 0.042, 0.28), ((-0.110, 0.050, 0.220), (-0.045, 0.030, 0.262), 0.040, 0.24),
-                       ((-0.185, 0.045, 0.215), (-0.150, 0.025, 0.270), 0.040, 0.26), ((-0.345, 0.055, 0.110), (-0.400, 0.030, 0.155), 0.042, 0.44), ((-0.290, 0.020, 0.170), (-0.310, 0.020, 0.230), 0.040, 0.34), ((-0.060, 0.045, 0.215), (0.005, 0.030, 0.250), 0.038, 0.22))):
-        a, b = np.array(a), np.array(b)
-        put(small, a, b - a, (0, 0.85, 0.5 if a[2] > 0 else -0.5), np.linalg.norm(b - a), w, v, 0 if i in (5, 6) else 1, own=0.6)
-    pal = np.concatenate([palette(rows, w=64, seed=s, streak=0.015) for rows, s in (
-        ([(0.0, '343a1c', '3b4120', '434924'), (0.22, '5d6127', '666a2b', '6f7330'), (0.45, '8a8b33', '969738', 'a09f3d'), (0.70, 'a09c3a', 'aca83f', 'b6b045'), (1.0, 'a9a03f', 'b5ac45', 'beb44b')], 4),
-        ([(0.0, '2c431b', '324a1e', '385122'), (0.30, '476325', '4f6c29', '57752e'), (0.60, '5f7f31', '688937', '72933d'), (1.0, '7d9e43', '88a84a', '93b252')], 5),
-        ([(0.0, '223f2e', '284734', '2e4f3a'), (0.30, '355c42', '3d664a', '457052'), (0.60, '46754f', '4e7f57', '578960'), (1.0, '62935f', '6d9e69', '7aaa74')], 6))], 1)
-    finish('flower_mound', parts, 1024, reach=0.14, B=B, pal=pal, rough=0.95, tint=(0.38, 0.40, 0.32), n=24)
+            w = np.radians(turn + (k - (n - 1) / 2) * 32)
+            o = np.array([np.sin(w), 0.75 + 0.45 * (k % 2), np.cos(w)])
+            a = np.array(q)
+            B.leaf(small, a, frame(o, [0, 1, 0] + 0.6 * o), (0.150 - 0.020 * (k % 2), 0.074, 0.070), 0.45 + 0.10 * small[3], soft=a - [0, 0.06, 0], mix_n=0.45)
+            band(('5c7a38', '4e6c40', '748040')[k % 3], small[3])
+    n = len(hues)
+    for uv in B.UV:
+        uv[:, 0] /= n
+    lin = srgb_to_linear(np.array([hexc(h) for h in hues]))
+    down, along = np.interp(np.linspace(0, 1, 64), [0, 0.5, 1], [0.45, 1.0, 1.60]), np.interp(np.linspace(0, 1, 16), [0, 0.5, 1], [0.82, 1.0, 1.10])        # shade to light, root to tip
+    return B, np.clip(linear_to_srgb((lin[None, :, None] * down[:, None, None, None] * along[None, None, :, None]).reshape(64, -1, 3)), 0, 1)
+
+
+def mound():
+    """The flower bed in the lower left of the painting: a heap of dark and pale stones with soft cushions of yellow-green moss lying on them, dark hollows between, a bunch of large pale blossoms in front of the stones,
+    violet and orange flowers on the cap of the right stone and a few large round leaves at the foot. Everything stands where the painting has it (CUSHIONS, STONES, BUNCH and the other tables above)."""
+    solid = bed_solids()
+    lo, hi = A3(-0.68, -0.06, -0.5452), A3(0.72, 0.62, 0.36)
+    size = dict(rock=(0.0125, 3400, 1.0), moss=(0.0085, 12400, 1.0), flowers=(0.0052, 6400, 1.0), violets=(0.0040, 2900, 0.8), stalks=(0.0060, 700, 0.6))      # step of the grid, triangles, share of the picture
+    parts = [Part(n, solid[n][0], lo, hi + A3(0.04, 0.04, 0.14), h, tris, solid[n][1], texel=k, keep=(lambda V: V[:, 1] > -0.052) if n in ('rock', 'moss') else None) for n, (h, tris, k) in size.items()]
+    build(parts, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s mound', s))
+    for p in parts:
+        p.N = bed_glow(p.name, p.N)
+    B, pal = bed_leaves()
+    finish('flower_mound', parts, 1024, reach=0.14, B=B, pal=pal, rough=0.95, tint=(0.38, 0.36, 0.26), n=24)
 
 
 # ---------------------------------------------------------------- fallen branches
@@ -1451,6 +1487,24 @@ class Limb:
             best = np.minimum(best, np.linalg.norm(P - a - t[:, None] * e, axis=1) - self.r[k] - (self.r[k + 1] - self.r[k]) * t)
         return best
 
+    def tone(self, P, rows):
+        """Measured tones of the wood: one row per mark of the middle line, each with a colour factor for the upper, the middle and the lower side as the painting shows them."""
+        best, s, o = np.full(len(P), 9.0, F32), np.zeros(len(P), F32), np.zeros(len(P), F32)
+        up = Drawing.Y @ self.R
+        for k, (a, b) in enumerate(zip(self.C[:-1], self.C[1:])):
+            e = b - a
+            t = np.clip((P - a) @ e / float(e @ e), 0, 1)
+            q, r = P - a - t[:, None] * e, self.r[k] + (self.r[k + 1] - self.r[k]) * t
+            d = np.linalg.norm(q, axis=1) - r
+            m = d < best
+            best[m], s[m], o[m] = d[m], (k + t[m]) / 3, (q[m] @ up) / r[m]
+        rows, i = np.asarray(rows, float), np.clip(s, 0, len(rows) - 1)
+        j = np.minimum(i.astype(int), len(rows) - 2)
+        f = (i - j)[:, None, None]
+        q = rows[j] * (1 - f) + rows[j + 1] * f                                                           # points x three sides x three colours
+        w = np.clip(o / 0.55, -1, 1)[:, None]
+        return np.where(w > 0, q[:, 1] * (1 - w) + q[:, 0] * w, q[:, 1] * (1 + w) - q[:, 2] * w)
+
     def grain(self, P, fine, far, seed):
         """Streaks of bark that run along the arm: fine = how many around it, far = how short they are."""
         s, line = (P - self.C[0]) @ self.along, (self.C - self.C[0]) @ self.along
@@ -1482,7 +1536,24 @@ def logs():
     wood = {}
 
     def arm(at, marks, *cuts):
-        return Limb([(*at.at(x, y, h), r / at.k) for x, y, h, r in marks], cuts)
+        l = Limb([(*at.at(x, y, h), r / at.k) for x, y, h, r in marks], cuts)
+        l.R, l.line = at.R, bent([(x, y, r) for x, y, h, r in marks])
+        return l
+
+    def shade_picture(name, at, limbs, dx, dy, soft=7.0):
+        """The shade under a branch: its own shape, moved by dx, dy pixels of the painting, with a soft edge. 96 by 72 centimetres of ground, 5 millimetres a pixel."""
+        gx, gz = np.meshgrid((np.arange(192) + 0.5) * 0.005 - 0.48, (np.arange(144) + 0.5) * 0.005 - 0.36)
+        x, y = Drawing(at.pos, at.scale).at(np.stack([gx, 0 * gx, gz], -1).reshape(-1, 3) @ at.R.T)
+        d = np.full(len(x), 99.0)
+        for l in limbs:
+            for (ax, ay, ar), (bx, by, br) in zip(l.line[:-1], l.line[1:]):
+                ex, ey = bx - ax, by - ay
+                t = np.clip(((x - dx - ax) * ex + (y - dy - ay) * ey) / max(ex * ex + ey * ey, 1e-9), 0, 1)
+                d = np.minimum(d, np.hypot(x - dx - ax - t * ex, y - dy - ay - t * ey) - 0.8 * (ar + (br - ar) * t))
+        v = step(soft, -1.0, d).reshape(gx.shape)
+        v[[0, -1]] = 0
+        v[:, [0, -1]] = 0
+        Image.fromarray(np.uint8(np.round(255 * v))).save(os.path.join(OUT, name + '_shade.png'), optimize=True)
 
     def knot(at, x, y, h, r):
         return at.at(x, y, h), r / at.k
@@ -1502,6 +1573,9 @@ def logs():
                      arm(c, [(1034, 962.4, 0.046, 3.9), (1024, 960.0, 0.044, 3.9), (1014, 958.6, 0.042, 4.0), (1004, 957.8, 0.040, 4.4), (996, 958.1, 0.036, 4.5), (988, 960.8, 0.031, 4.1), (979, 963.4, 0.028, 4.2), (970.2, 966, 0.028, 4.5)], (1, (-0.76, 0.60, 0.25), 0.40)),
                      arm(c, [(998, 957.2, 0.038, 3.6), (991, 954.8, 0.042, 3.4), (984, 953.2, 0.046, 3.6)], (1, (-0.70, 0.67, 0.25), 0.40)),
                      arm(c, [(1053, 955, 0.050, 3.5), (1050.6, 947.8, 0.080, 3.0), (1049.1, 939, 0.125, 4.0), (1049.4, 933, 0.158, 4.0), (1050.7, 928, 0.184, 3.0)], (1, (0.10, 0.60, -0.80), 0.50))], [knot(c, 1057, 952.8, 0.054, 5.0), knot(c, 1021, 974.2, 0.050, 3.6), knot(c, 998, 956.4, 0.047, 3.7)], (1.16, 0.15, 'b98650')
+    tones = json.load(open('wood_tones.json')) if os.path.exists('wood_tones.json') else {}                 # fitted by woodfit.py
+    for name, at, dx, dy in (('log_a', a, 4, 5), ('log_b', b, 4, 5), ('log_c', c, 5, 8)):
+        shade_picture(name, at, wood[name][0], dx, dy)
     for i, (name, (limbs, knots, (light, side, sawn))) in enumerate(wood.items()):
 
         def f(P, limbs=limbs, knots=knots, i=i):
@@ -1513,7 +1587,7 @@ def logs():
                 d = smin(d, sphere(P, c, r), 0.012)
             return d + 0.0020 * noise(P, 17.0, 5 + i) + 0.0008 * noise(P, 50.0, 8 + i)
 
-        def paint(P, N, limbs=limbs, light=light, side=side, sawn=sawn, i=i):
+        def paint(P, N, limbs=limbs, light=light, side=side, sawn=sawn, i=i, own=tones.get(name)):
             k = np.stack([l.near(P) for l in limbs]).argmin(0)
             c = flat(P, '7b4629')
             for j, l in enumerate(limbs):
@@ -1533,6 +1607,10 @@ def logs():
                     face = flat(P, sawn) * (1 - 0.13 * step(0.25, 0.75, np.cos(d * 13.0)) * step(0.95, 0.80, d))[:, None]        # sawn wood with soft rings
                     c = mix(c, '5a3320', 0.70 * on)                                                             # its rim of bark
                     c = mix(c, face, on * step(0.92, 0.74, d))
+            for j, l in enumerate(limbs if own else ()):
+                m = np.flatnonzero(k == j)
+                if len(m):
+                    c[m] *= l.tone(P[m], own[j])
             return np.clip(c, 0, 1)
         q = np.concatenate([np.concatenate([l.C - l.r[:, None], l.C + l.r[:, None]]) for l in limbs])
         save_loose(name, [Part('wood', f, q.min(0) - 0.012, q.max(0) + 0.012, 0.0065, 1900, paint)], 512, (0.45, 0.30, 0.22), 0.06)

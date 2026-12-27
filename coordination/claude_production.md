@@ -113,7 +113,7 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 13:40 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 16:35 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
@@ -121,7 +121,8 @@ GAME-008. It was waiting for these characters and has them now.
   pictures switched on. Only the key art scene uses them.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-40 in
   `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, every model of the key art scene in its version of 07:10 UTC
-  and the soft light of the plants. The border of the walkable ground and the footprints were measured again. The faults that
+  and the soft light of the plants. Since about 14:00 UTC it has the oaks and pines of the scene's version of 13:40 UTC. The newer
+  plants of 16:35 UTC come next. The border of the walkable ground and the footprints were measured again. The faults that
   an independent check found in it are repaired. 48 tests with 7,605 checks and 40 tests with 904 checks, 0 failed, on Linux
   without a window (07:35 UTC on 27 Dec).
 - **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
@@ -145,7 +146,12 @@ GAME-008. It was waiting for these characters and has them now.
   the camera, as painted, edges are as soft as painted except in the faces, and the dark rim of the picture spares bright
   leaves (`overlay.gdshader`). The picture is `review/clearing_v11.png`. In the 28 boxes the brightness is off by 3.1 of 255
   on average, before 4.6. The number of `tools/rank.py` is 1371, before 1395. The largest oak has
-  87,492 triangles, on 26 Dec it had 45,531. The frame rate on the PC is not measured. GAME-008 still uses the older trees.
+  87,492 triangles, on 26 Dec it had 45,531. The frame rate on the PC is not measured. Since about 16:35 UTC the birch, the
+  three berry bushes, the soft bushes, the flower bed, two of the pines and the fallen branches are modelled again from
+  places measured in the painting, the light of the pines is measured place by place, and the slabs of the ground have the
+  painted seams. The picture is `review/clearing_v12.png`. The number of `tools/rank.py` is 1164, before 1371. In the 28 boxes the
+  brightness is off by 2.6 of 255 on average, before 3.1. Each berry bush has its own model now, and its own model without
+  berries. The trunks of the oaks are the next clear difference and in work.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

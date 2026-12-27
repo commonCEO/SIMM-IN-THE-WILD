@@ -1,6 +1,6 @@
 """Pine after the painting: a slim pointed cap and five tiers of separate branches. A branch hangs from the trunk like a mitten: a thick wrist, one smooth soft body,
 and at its rim plump round needles that lie side by side, with soft grooves between them and only their ends free. Dark inside, a free stout trunk on roots of its own.
-Run: python3 build_pine.py <out.glb> [seed] [tall] [turn]. tall: one more tier near the ground, for the pine at the right edge of the painting. turn: by how many degrees the scene turns the tree."""
+Run: python3 build_pine.py <out.glb> [seed] [tall|front|right] [turn]. tall: one more tier near the ground, for the pine at the right edge of the painting. front and right: the pines before the birch and at its right, every branch ends where the painting has it. turn: by how many degrees the scene turns the tree."""
 import sys, time
 from clay import *
 from foliage import *
@@ -9,6 +9,8 @@ from sculpt import *
 out = sys.argv[1]
 seed = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 yaw = np.radians(float(sys.argv[4])) if len(sys.argv) > 4 else 0.0                       # how far the scene turns this tree: its yellow-green side has to stay on the left
+right = 'right' in sys.argv[3:]                     # the pine right of the birch: broad soft branches, single bright needles in front
+front = right or 'front' in sys.argv[3:]            # the pine before the birch: slender, loose, with long single needles
 tall = 'tall' in sys.argv[3:]                       # one more tier near the ground: the pine at the right edge of the painting
 t0 = time.time()
 rng = np.random.default_rng(seed)
@@ -25,6 +27,16 @@ BIG = dict(main=(0.56, 0.950, 0.056, 0.170), pairs=((0.52, 0.852, 0.100, 0.036, 
 SIDE = dict(main=(0.60, 0.950, 0.055, 0.160), pairs=((0.57, 0.862, 0.096, 0.026, 0.047, 0.140), (0.45, 0.758, 0.168, 0.036, 0.050, 0.146), (0.32, 0.644, 0.220, 0.056, 0.050, 0.142), (0.20, 0.524, 0.246, 0.088, 0.048, 0.128), (0.09, 0.400, 0.248, 0.130, 0.045, 0.108)), wrist=0.110, odd=1.15, fill=1.08, way=(0.50, 0.54), hang=0.095)
 MID = dict(main=(0.54, 0.935, 0.074, 0.165), pairs=((0.47, 0.795, 0.144, 0.046, 0.064, 0.140), (0.29, 0.655, 0.230, 0.070, 0.066, 0.136), (0.13, 0.492, 0.262, 0.112, 0.061, 0.112)), wrist=0.105, odd=1.1, fill=1.08, way=(0.46, 0.62), hang=0.050)
 TOP = dict(main=(0.48, 0.905, 0.100, 0.205), pairs=((0.37, 0.735, 0.235, 0.040, 0.088, 0.160), (0.15, 0.490, 0.316, 0.085, 0.084, 0.120)), wrist=0.130, odd=1.0, fill=1.02, way=(0.48, 0.59), hang=0.030)
+LOOSE = dict(main=(0.36, 0.935, 0.080, 0.34), pairs=((0.28, 0.775, 0.150, 0.055, 0.070, 0.30), (0.10, 0.550, 0.225, 0.110, 0.066, 0.24)), wrist=0.115, odd=1.25, fill=0.92, way=(0.46, 0.62), hang=0.045, taper=[0.72, 1.12, 0.96, 0.46])
+TWIG = dict(main=(0.30, 0.930, 0.092, 0.42), pairs=((0.22, 0.700, 0.140, 0.075, 0.074, 0.30),), wrist=0.115, odd=1.25, fill=0.92, way=(0.46, 0.62), hang=0.045, taper=[0.72, 1.12, 0.96, 0.46])
+# FAR: many fine needles for the longest branches at the side. FAN, CLAW, TWIG, STUB: the branches in front, from the lowest tier up; the shorter the branch, the thicker its needles
+FAR = dict(main=(0.62, 0.955, 0.046, 0.150), pairs=((0.58, 0.880, 0.084, 0.024, 0.041, 0.130), (0.46, 0.790, 0.150, 0.040, 0.043, 0.135), (0.34, 0.685, 0.200, 0.062, 0.043, 0.130), (0.21, 0.565, 0.232, 0.094, 0.041, 0.120), (0.09, 0.430, 0.240, 0.135, 0.039, 0.100)), wrist=0.105, odd=1.25, fill=1.04, way=(0.50, 0.54), hang=0.075)
+if right:
+    round_ = [0.78, 1.06, 1.02, 0.84]
+    FAN = dict(main=(0.52, 0.945, 0.062, 0.21), pairs=((0.42, 0.825, 0.125, 0.045, 0.056, 0.20), (0.26, 0.665, 0.200, 0.095, 0.056, 0.18), (0.08, 0.480, 0.235, 0.150, 0.050, 0.15)), wrist=0.115, odd=1.3, fill=1.00, way=(0.46, 0.62), hang=0.045, taper=round_)
+    CLAW = dict(main=(0.46, 0.935, 0.090, 0.27), pairs=((0.34, 0.765, 0.160, 0.060, 0.076, 0.23), (0.12, 0.540, 0.225, 0.130, 0.070, 0.18)), wrist=0.120, odd=1.3, fill=0.98, way=(0.46, 0.62), hang=0.045, taper=round_)
+    TWIG = dict(main=(0.38, 0.920, 0.128, 0.34), pairs=((0.24, 0.700, 0.205, 0.085, 0.104, 0.26),), wrist=0.140, odd=1.2, fill=0.98, way=(0.46, 0.62), hang=0.045, taper=round_)
+    STUB = dict(main=(0.32, 0.860, 0.215, 0.34), pairs=((0.18, 0.560, 0.210, 0.130, 0.160, 0.20),), wrist=0.200, odd=1.0, fill=0.95, way=(0.46, 0.62), hang=0.030, taper=[0.72, 1.0, 1.0, 0.86])
 BACK = ((0.24, 0.55, 0.095, 0.016),)
 GLOW = (1.0, 0.84, 0.71, 0.61, 0.53, 0.46)
 
@@ -96,7 +108,7 @@ def spray(name, k, kind, tris):
         q = np.clip((x - b0) / (xe - b0), 0, 1)
         return np.array([x, float(sheet(x, 0.0)) - 0.020 * max(q - 0.4, 0) ** 2 / 0.36, zoff * q ** 2])
     us = np.array([0.02, 0.22, 0.42, 0.60, 0.76, 0.88, 1.0])
-    lobes = [Lobe([midm(u) for u in us], re * np.interp(us, [0, 0.42, 0.76, 1], [0.95, 1.0, 0.94, 1.02]), GLOW[0])]
+    lobes = [Lobe([midm(u) for u in us], re * np.interp(us, [0, 0.42, 0.76, 1], kind.get('taper', [0.95, 1.0, 0.94, 1.02])), GLOW[0])]
     web, sides = [], {}
     for side in (1, -1):
         F, uf = [], []
@@ -113,7 +125,7 @@ def spray(name, k, kind, tris):
             return np.array([q[0], sheet(q[0], q[1]) + (F[j][3] - pairs[j][3]) * u ** 2 - kind['hang'] * max(u - 0.5, 0) ** 2 / 0.25, q[1]])
         us = np.array([0.0, 0.25, 0.48, 0.68, 0.84, 1.0])
         for j, f in enumerate(F):
-            lobes.append(Lobe([mid(j, u) for u in us], f[4] * np.interp(us, [0, 0.4, 0.75, 1], [0.90, 0.98, 0.94, 1.02]), GLOW[j + 1] + some(0.09)))
+            lobes.append(Lobe([mid(j, u) for u in us], f[4] * np.interp(us, [0, 0.4, 0.75, 1], kind.get('taper', [0.90, 0.98, 0.94, 1.02])), GLOW[j + 1] + some(0.09)))
         # the skin between two fingers: it fills the groove as far as the notch, so the back of a branch is one soft body
         for j in range(-1, len(F) - 1):
             ua, ub, ra, rb = ((xe - 1.25 * free0) / xe, uf[0], re, F[0][4]) if j < 0 else (uf[j], uf[j + 1], F[j][4], F[j + 1][4])
@@ -171,6 +183,18 @@ SOFT = 0.022                                                        # how softly
 HANDS = [spray(f'big{k}', k, BIG, 1700) for k in range(3)] + [spray(f'side{k}', 30 + k, SIDE, 1900) for k in range(3)] + [spray(f'mid{k}', 10 + k, MID, 1300) for k in range(3)] + [spray(f'top{k}', 20 + k, TOP, 850) for k in range(2)]
 pieces(section(__file__, '# hands', '# tree'), HANDS)
 BIGS, SIDES, MIDS, TOPS = [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10]
+if right:
+    MORE = [('stub', STUB, 520, 2), ('twig', TWIG, 760, 3), ('claw', CLAW, 1050, 3), ('fan', FAN, 1250, 3), ('far', FAR, 1900, 3)]
+elif front:
+    GLOW = (1.0, 0.72, 0.55)
+    MORE = [('loose', LOOSE, 1200, 4), ('twig', TWIG, 760, 5)]
+OWN = {}
+if front:
+    LOOSES = [(name, spray(f"{'right_' if right else ''}{name}{k}", 50 + 10 * i + k, kind, tris)) for i, (name, kind, tris, n) in enumerate(MORE) for k in range(n)]
+    pieces(section(__file__, '# hands', '# tree') + repr((right, MORE)), [q for _, q in LOOSES])
+    for name, q in LOOSES:
+        OWN.setdefault(name, []).append(len(HANDS))
+        HANDS.append(q)
 
 # tree
 H = 3.20
@@ -187,6 +211,50 @@ if tall:                                            # seen from the left behind:
     for t, k, new in ((1, 0, (-102, 0.665, 0, 5)), (2, 0, (-98, 0.925, 0, 0)), (3, 4, (151, 0.93, -0.04, 0)), (4, 4, (146, 0.80, 0.02, 1)), (4, 5, (211, 1.20, -0.06, 2))):
         tiers[t][1][k] = new
     tiers.append((0.80, [(-80, 1.17, 0, 2), (-16, 1.02, 0.12, 1), (36, 1.12, -0.02, 3), (94, 1.08, 0.02, 2), (152, 1.10, 0.08, 1), (216, 1.16, 0, 2)]))
+
+if front:
+    from campose import Cam
+    # Measured in the painting, 2048 x 1270 pixels: where the end of a branch lies, and its direction (sides) or its reach (in front, second number of the pair). The rest is filled up at the back
+    FOOT, SIZE = ((1925, 1196), 0.6498) if right else ((1322, 1312), 0.6686)
+    EYE, LEAN = Cam(pitch=38.0, fov=22.0, ppm=192.0), np.radians(21.0)
+    TILT = np.array([[1, 0, 0], [0, np.cos(LEAN), np.sin(LEAN)], [0, -np.sin(LEAN), np.cos(LEAN)]])      # model to scene
+    EYE_AT = (EYE.C - EYE.ground(*FOOT)) @ TILT / SIZE
+
+    def aim(px, py, turn=None, reach=None, pitch=0.0):
+        """The ring entry (height at the trunk, direction, reach, slope) of the branch whose end the painting shows at this pixel."""
+        d = (EYE.F + (px - 1024) / EYE.s * EYE.R - (py - 635) / EYE.s * EYE.U) @ TILT
+        if reach is None:
+            n = np.array([np.cos(np.radians(turn)), 0, -np.sin(np.radians(turn))])
+            P = EYE_AT - d * (n @ EYE_AT) / (n @ d)
+        else:
+            a, b, c = d[0] ** 2 + d[2] ** 2, d[0] * EYE_AT[0] + d[2] * EYE_AT[2], EYE_AT[0] ** 2 + EYE_AT[2] ** 2 - reach ** 2
+            P = EYE_AT + d * (-b - np.sqrt(max(b * b - a * c, 0))) / a
+        q = np.radians(pitch)
+        x, y = np.cos(q) * 1.0 - np.sin(q) * 0.595, -np.sin(q) * 1.0 - np.cos(q) * 0.595
+        s = np.hypot(P[0], P[2]) / x
+        return float(P[1] - s * y), float(np.degrees(np.arctan2(P[0], P[2]))), float(s), pitch
+    top = EYE.project(EYE.ground(*FOOT) + SIZE * (TILT @ np.array([0, 3.18, 0])))
+    print('tip at', np.round(top))
+    SEEN = [[aim(1282, 931, -82), aim(1310, 939, None, 0.24, 6), aim(1329, 949, None, 0.27, 6), aim(1352, 945, None, 0.27, 4), aim(1391, 936, 84)],
+            [aim(1236, 981, -80), aim(1257, 996, -62), aim(1278, 1000, None, 0.46, 2), aim(1314, 990, None, 0.40, 2), aim(1334, 996, None, 0.42), aim(1366, 1011, None, 0.46, 2), aim(1431, 988, 82)],
+            [aim(1196, 1048, -80), aim(1206, 1064, -64), aim(1251, 1066, None, 0.72), aim(1277, 1069, None, 0.66), aim(1303, 1057, None, 0.60), aim(1339, 1085, None, 0.66), aim(1372, 1078, None, 0.64), aim(1412, 1082, None, 0.76), aim(1470, 1064, 82)],
+            [aim(1160, 1160, -80), aim(1196, 1178, None, 0.98), aim(1240, 1186, None, 0.90), aim(1290, 1194, None, 0.86), aim(1340, 1198, None, 0.84), aim(1392, 1194, None, 0.88), aim(1440, 1184, None, 0.94), aim(1503, 1168, 80)],
+            [aim(1138, 1247, -78), aim(1178, 1264, None, 1.16), aim(1228, 1266, None, 1.08), aim(1278, 1262, None, 0.98), aim(1366, 1262, None, 0.98), aim(1412, 1268, None, 1.06), aim(1462, 1266, None, 1.14), aim(1515, 1250, 78)]]
+    if right:
+        SEEN = [[aim(1888, 839, -82), aim(1930, 860, None, 0.29, 12), aim(1972, 873, None, 0.31, 14), aim(2031, 847, 84)],
+                [aim(1846, 914, -80), aim(1866, 934, -60), aim(1908, 938, None, 0.50, 20), aim(1962, 948, None, 0.46, 20), aim(2008, 938, None, 0.50, 20), aim(2050, 934, 58), aim(2084, 930, 82)],
+                [aim(1802, 993, -80), aim(1825, 1017, -62), aim(1868, 1031, None, 0.74, 18), aim(1921, 1043, None, 0.66, 20), aim(1972, 1034, None, 0.68, 20), aim(2022, 1030, None, 0.76, 18), aim(2070, 1030, 60), aim(2120, 1014, 82)],
+                [aim(1749, 1083, -80), aim(1784, 1112, -62), aim(1828, 1130, None, 1.00, 16), aim(1870, 1146, None, 0.90, 18), aim(1918, 1138, None, 0.86, 20), aim(1968, 1134, None, 0.86, 20), aim(2018, 1132, None, 0.92, 18), aim(2068, 1126, None, 1.02, 16), aim(2156, 1104, 82)]]
+    tiers = []
+    for row in SEEN:
+        y, r = np.mean([q[0] for q in (row[0], row[-1])]), np.mean([q[2] for q in (row[0], row[-1])])
+        if right:
+            edge, mid_ = (TOPS, MIDS, SIDES, OWN['far'])[len(tiers)], OWN[('stub', 'twig', 'claw', 'fan')[len(tiers)]]
+        else:
+            edge, mid_ = OWN['loose'], OWN['twig']
+        ring = [(q[1], q[2], q[0] - y, q[3], mid_ if 0 < i < len(row) - 1 and abs(q[1]) < (55 if right else 90) else edge) for i, q in enumerate(row)] + [(t, r * 0.96, dy, 0, edge) for t, dy in ((122, 0.03), (160, 0.0), (200, 0.03), (238, 0.0))]
+        tiers.append((float(y), ring))
+        print('tier', round(float(y), 2), ' '.join('%d:%.2f%+.2f' % (q[0], q[1], q[2]) for q in ring))
 
 
 def put(p, base_, turn, pitch, roll, s, depth, top):
@@ -208,7 +276,18 @@ def put(p, base_, turn, pitch, roll, s, depth, top):
     v = v * (1 - lerp(0.46, 0.72, end) * np.clip(deep * 1.15, 0, 1) ** 1.1)            # soft contact shade in the creases, deepest between the free ends
     v = v + 0.10 * fbm((V * 5.0).astype(F32), 1.0, 2, 11) * far       # brush strokes: lighter and darker places on the back
     tint = 0.22 * fbm((V * 3.4 + 7).astype(F32), 1.0, 2, 23)
-    B.add(V, N, p.T, np.stack([np.clip(0.05 + (0.30 + 0.42 * warm) * end + tint * far, 0, 1), np.clip(v, 0.02, 0.98)], 1))
+    u = 0.05 + (0.30 + 0.42 * warm) * end + tint * far
+    if front:                                                         # painted light on every needle: from the upper left, almost black at the root
+        lit = (p.N @ R.T) @ unit(np.array([-0.62, 0.60, 0.50]))
+        v = 0.03 + (0.20 * step(0.06, 0.38, r_) if right else 0.12 * step(0.15, 0.55, r_)) + 0.24 * g * step(0.40, 0.95, t) * step(0.25, 0.62, r_) + 0.34 * np.clip(lit, 0, 1) ** 1.4 * step(0.22, 0.72, r_)
+        v = v * (1 - 0.72 * np.clip(deep * 1.2, 0, 1)) * (1.04 - 0.14 * step(-0.35, 0.9, np.sin(a)))
+        u = 0.20 + 0.52 * warm * end + 0.18 * lit + tint * far
+        if right:                                                     # soft bundles: light on the back of the branch, blue-green ends, no black between the needles
+            back = np.clip(lit, 0, 1)
+            v = 0.07 + 0.25 * step(0.02, 0.26, r_) + 0.13 * g * step(0.35, 0.90, t) * step(0.25, 0.62, r_) + 0.40 * back ** 1.3 * step(0.08, 0.42, r_) * (1 - 0.35 * end)
+            v = v * (1 - 0.60 * np.clip(deep * 1.1, 0, 1)) * (1.04 - 0.14 * step(-0.35, 0.9, np.sin(a)))
+            u = 0.12 + 0.14 * warm * end + 0.62 * back * (1 - 0.55 * end) + tint * far
+    B.add(V, N, p.T, np.stack([np.clip(u, 0, 1), np.clip(v, 0.02, 0.98)], 1))
     V, N, T, at, ac, _ = p.low                                        # the second row: dark fingers that close the notches
     V, N = (V * s) @ R.T + base_, N @ R.T
     side = unit(0.6 * out_ + 0.4 * unit(V * [1, 0, 1]))
@@ -216,10 +295,10 @@ def put(p, base_, turn, pitch, roll, s, depth, top):
 
 
 for ti, (y, ring) in enumerate(tiers):
-    for k, (turn, reach, lift, pitch) in enumerate(ring):
-        pick = TOPS if ti == 0 or reach < 0.5 else MIDS if ti == 1 else SIDES if abs(abs((turn + np.degrees(yaw) + 180) % 360 - 180) - 90) < 35 else BIGS
+    for k, (turn, reach, lift, pitch, *own) in enumerate(ring):
+        pick = own[0] if own else TOPS if ti == 0 or reach < 0.5 else MIDS if ti == 1 else SIDES if abs(abs((turn + np.degrees(yaw) + 180) % 360 - 180) - 90) < 35 else BIGS
         a = np.radians(turn)
-        put(HANDS[pick[(k + 2 * ti) % len(pick)]], np.array([np.sin(a) * 0.02, y + lift, np.cos(a) * 0.02]), turn + 1.5 * rng.normal(), pitch + 1.0 * rng.normal(), 3 * rng.normal(), reach * (1 + 0.010 * rng.normal()), y / H, (0.17, 0.17, 0.05, 0.02, 0, 0)[ti])
+        put(HANDS[pick[(k + 2 * ti) % len(pick)]], np.array([np.sin(a) * 0.02, y + lift, np.cos(a) * 0.02]), turn + 1.5 * rng.normal(), pitch + 1.0 * rng.normal(), 3 * rng.normal(), reach * (1 + 0.010 * rng.normal()), y / H, 0.06 if front else (0.17, 0.17, 0.05, 0.02, 0, 0)[ti])
 
 # inside
 # A plain dark cone under every tier closes the tree. In front of its hem hangs a third row of dark blunt fingers.
@@ -278,17 +357,22 @@ def cap(k=7):
         a = 2 * np.pi * (i + 0.16 * r.uniform(-1, 1)) / k + 0.35
         d, ln, w = np.array([np.sin(a), 0, np.cos(a)]), (1.10, 0.70, 0.86, 0.72, 1.12, 0.66, 0.84)[i], 1 + 0.10 * r.uniform(-1, 1)
         lobes.append(Lobe([d * 0.004 + [0, 3.110, 0], d * 0.034 + [0, 3.045, 0], d * 0.064 + [0, 2.985, 0], d * (0.070 + 0.048 * ln) + [0, 2.985 - 0.062 * ln, 0]], np.array([0.024, 0.031, 0.034, 0.033]) * w, 1.0))
-    f = melt([lambda P: tube(P, [(0, 3.158, 0), (0, 3.06, 0), (0, 2.965, 0)], [0.022, 0.044, 0.076])] + [lambda P, q=q: q.far(P) for q in lobes], 0.020)
-    p = Part('cap', f, (-0.21, 2.83, -0.21), (0.21, 3.20, 0.21), 0.0075, 900, None, keep=lambda V: normals(f, V.astype(F32), 0.005)[:, 1] > -0.75)
+    if front:                                                           # a long slender hat
+        lobes = [Lobe([np.array(q.pts[1]) * [0.6, 0, 0.6] + [0, 3.04, 0], unit(q.pts[1] * [1, 0, 1]) * 0.064 + [0, 2.93, 0], unit(q.pts[1] * [1, 0, 1]) * 0.100 + [0, 2.845, 0], unit(q.pts[1] * [1, 0, 1]) * (0.110 + 0.026 * (q.pts[2][1] - q.pts[3][1]) / 0.06) + [0, 2.845 - 1.1 * (q.pts[2][1] - q.pts[3][1]), 0]], q.radii * [0.9, 1.1, 1.22, 1.15], 1.0) for q in lobes]
+    core = [(0, 3.158, 0), (0, 3.05, 0), (0, 2.94, 0), (0, 2.85, 0)] if front else [(0, 3.158, 0), (0, 3.06, 0), (0, 2.965, 0)]
+    f = melt([lambda P: tube(P, core, [0.020, 0.040, 0.074, 0.104] if front else [0.022, 0.044, 0.076])] + [lambda P, q=q: q.far(P) for q in lobes], 0.034 if front else 0.020)
+    p = Part('cap', f, (-0.27, 2.66, -0.27) if front else (-0.21, 2.83, -0.21), (0.27 if front else 0.21, 3.20, 0.27 if front else 0.21), 0.0075, 900, None, keep=lambda V: normals(f, V.astype(F32), 0.005)[:, 1] > -0.75)
     p.lobes = lobes
     return p
 
 
-CAP, = pieces(section(__file__, 'def cap(', '# trunk\n'), [cap()], (0.010, 0.024, 0.045))
+CAP, = pieces(section(__file__, 'def cap(', '# trunk\n') + ('right' if right else 'front' if front else ''), [cap()], (0.010, 0.024, 0.045))
 t = CAP.along
 v = (0.66 + 0.22 * step(0.30, 1.0, t) - 0.12 * step(0.1, -0.7, CAP.N[:, 1])) * (1 - 0.72 * np.clip((1 - CAP.open) * 1.15, 0, 1) ** 1.1)
+if front:
+    v = (0.22 + 0.62 * np.clip(CAP.N @ unit(np.array([-0.80, 0.30, 0.52])), 0, 1) ** 1.2) * (1 - 0.72 * np.clip((1 - CAP.open) * 1.15, 0, 1) ** 1.1)
 B.add(CAP.V, unit(0.62 * CAP.N + 0.38 * unit(unit(CAP.V * [1, 0, 1]) + [0, 0.45, 0])), CAP.T, np.stack([0.25 + 0.50 * t, v], 1))
-V, N, T, al, ac, _ = fringe(8, 2.985, 0.030, 0.112, 0.130, 0.030, 0.75)
+V, N, T, al, ac, _ = fringe(8, 2.90, 0.050, 0.150, 0.170, 0.036, 0.75) if front else fringe(8, 2.985, 0.030, 0.112, 0.130, 0.030, 0.75)
 B.add(V, unit(0.40 * N + 0.60 * unit(unit(V * [1, 0, 1]) + [0, 0.45, 0])), T, np.stack([0.2 + 0.6 * np.clip(al, 0, 1), (0.24 + 0.34 * step(0.35, 1.0, al)) * (1 - 0.35 * ac ** 2)], 1))
 
 # trunk
@@ -345,6 +429,10 @@ wood[0].ao = np.clip(0.55 + 0.45 * step(-0.02, 0.12, V[:, 1]), 0, 1).astype(F32)
 # colours
 # the paint that gives the painted colours in the light of the scene, on the sunny side as well as in the shade
 pal = palette([(0.00, '030b0a', '030b0a', '030b0a'), (0.12, '092223', '0a2321', '0b241f'), (0.24, '113233', '133431', '14352f'), (0.36, '1f4742', '22493f', '244a3c'), (0.48, '335e53', '37614f', '3b6349'), (0.62, '497862', '4e7c5f', '547f55'), (0.76, '63956f', '6a9a6a', '739d5d'), (0.90, '82b885', '8abe7f', '98c26c'), (1.00, '9ad396', 'a4da8f', 'b6de78')], seed=4)
+if front:                                                             # a warmer green than the pines at the back
+    pal = palette([(0.00, '030a05', '030a05', '030a05'), (0.12, '091f14', '0b2212', '102410'), (0.24, '11301f', '16331b', '1f3817'), (0.36, '1f4631', '294c29', '365221'), (0.48, '316041', '41693a', '557030'), (0.62, '477a50', '5b8548', '738c3c'), (0.76, '619562', '799f56', '94a84a'), (0.90, '7fae74', '99ba66', 'b6c45a'), (1.00, '94bf84', 'aecb76', 'cad468')])
+if right:                                                             # blue-green in the shade, yellow-green in the light
+    pal = palette([(0.00, '030b0a', '030b08', '030a05'), (0.12, '092223', '0a221a', '102410'), (0.24, '113233', '143326', '1f3817'), (0.36, '1f4742', '244b36', '365221'), (0.48, '335e53', '3a6447', '557030'), (0.62, '497862', '528250', '738c3c'), (0.76, '63956f', '6f9c5e', '94a84a'), (0.90, '82b885', '8fbc70', 'b6c45a'), (1.00, '9ad396', 'a6d27f', 'cad468')])
 Vw, Nw, Tw = np.concatenate(B.V), np.concatenate(B.N), np.concatenate(B.T)
 see = sky(Vw, Nw, Tw)
 print('open sky, tenths', np.round(np.percentile(see, [5, 25, 50, 75, 95]), 2))
@@ -353,5 +441,7 @@ for uv_ in B.UV:                                    # dark where the tier above 
     low_ = 0.40 + 0.22 * step(2.15, 2.70, Vw[i:i + len(uv_), 1])
     uv_[:, 1] = np.clip(uv_[:, 1] * (low_ + (1.06 - low_) * step(0.08, 0.66, see[i:i + len(uv_)])), 0.02, 0.98)
     i += len(uv_)
+import shown
+shown.lay('pine_right' if right else 'pine_front' if front else 'pine_tall' if tall else 'pine', B)              # the light that the painting shows on this tree
 nt, V = save_plant(out, 'pine', B, pal, wood, wood_size=512)
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

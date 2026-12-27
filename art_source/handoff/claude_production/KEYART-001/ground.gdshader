@@ -6,8 +6,10 @@ uniform sampler2D turf : source_color, filter_linear_mipmap_anisotropic, repeat_
 uniform sampler2D turf_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D sand : filter_linear, repeat_disable;       // how light the bare earth is, 1 = 170 of 255
 uniform vec3 soil_tint = vec3(1.0);
-uniform vec2 tile = vec2(0.425, 0.69);
-uniform vec2 tile_at = vec2(0.115, -0.055);
+uniform vec2 tile = vec2(0.425, 0.69);          // size of a slab where the painting shows none
+uniform vec4 seam_x[7];               // seams that run away from the viewer, as the painting has them: x at z = 0, change of x per metre of z, depth far away, depth near
+uniform vec3 seam_z[7];               // seams from left to right: z, depth on the left, depth on the right
+uniform vec2 seam_mid = vec2(-0.22, 0.25);      // z where the depth of the first ones changes, x where that of the others does
 uniform float tile_line = 0.40;       // how dark a seam is
 uniform float tile_tone = 0.075;       // how much one slab differs from the next
 uniform float relief = 1.0;
@@ -22,25 +24,34 @@ void fragment() {
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
 	s *= pow(vec3(texture(sand, (wp.xz - mask_center) / mask_span + 0.5).r * 1.5), vec3(1.18, 1.0, 0.76));      // the painting keeps one hue in light and shade, and the film curve would not
 	vec3 t = texture(turf, wp.xz * turf_size).rgb * turf_tone(wp.xz, mk);
-	vec2 w2 = wp.xz + 0.006 * (vec2(vn(wp.xz * 9.0), vn(wp.xz * 9.0 + 31.0)) - 0.5);      // laid by hand: slabs of uneven width, seams a little worn
-	w2 += 0.075 * (vec2(vn(vec2(wp.x * 1.3, 4.0)), vn(vec2(9.0, wp.z * 0.9))) - 0.5);
-	vec2 q = (w2 - tile_at) / tile;
-	vec2 id = floor(q), f = fract(q) - 0.5;
-	vec2 px = fwidth(wp.xz);
-	vec2 e = (0.5 - abs(f)) * tile;                  // metres to the nearest seam on either axis
-	float worn = mix(0.35, 1.0, smoothstep(0.30, 0.62, vn(wp.xz * 3.1 + 11.0)));          // here and there a seam has filled up
-	vec2 aa = max(vec2(0.0045), px);
-	vec2 line = 1.0 - smoothstep(vec2(0.0020), vec2(0.0060) + aa * 1.6, e);
-	line *= vec2(0.72 + 0.28 * cos(2.0944 * (floor(q.x + 0.5) - 2.0)), 0.88);      // every third seam away from the viewer is a deep one, the others are half filled
+	vec2 w2 = wp.xz + 0.006 * (vec2(vn(wp.xz * 9.0), vn(wp.xz * 9.0 + 31.0)) - 0.5);      // laid by hand: the seams are not quite straight
+	vec2 id = vec2(0.0), sd = vec2(100.0), deep = vec2(0.0);                             // number of the slab, metres to the nearest seam (with sign), its depth
+	vec2 half_ = smoothstep(vec2(-0.35), vec2(0.35), vec2(wp.z - seam_mid.x, wp.x - seam_mid.y));
+	for (int i = 0; i < 7; i++) {
+		vec2 d = w2 - vec2(seam_x[i].x + seam_x[i].y * w2.y, seam_z[i].x);
+		id += step(vec2(0.0), d);
+		if (abs(d.x) < abs(sd.x)) { sd.x = d.x; deep.x = mix(seam_x[i].z, seam_x[i].w, half_.x); }
+		if (abs(d.y) < abs(sd.y)) { sd.y = d.y; deep.y = mix(seam_z[i].y, seam_z[i].z, half_.y); }
+	}
+	for (int k = 0; k < 2; k++) {                                                         // beyond the last measured seam the slabs go on evenly
+		if ((id[k] < 0.5 || id[k] > 6.5) && abs(sd[k]) > 0.5 * tile[k]) {
+			float n = round(sd[k] / tile[k]);
+			id[k] += n;
+			sd[k] -= n * tile[k];
+			deep[k] = 0.40 + 0.20 * cos(2.0944 * n);
+		}
+	}
+	vec2 px = fwidth(wp.xz), e = abs(sd);
+	float worn = mix(0.70, 1.0, smoothstep(0.30, 0.62, vn(wp.xz * 3.1 + 11.0)));          // here and there a seam has filled up
+	vec2 line = (1.0 - smoothstep(vec2(0.003, 0.004), vec2(0.018, 0.027), e)) * deep;
 	float inside = smoothstep(0.30, 0.72, mk.g) * worn;
-	float seam = max(line.x, line.y) * inside;
-	s *= mix(vec3(1.0), vec3(0.60, 0.54, 0.46), tile_line * 2.0 * seam);
+	s *= exp(-2.5 * tile_line * vec3(0.80, 0.56, 0.47) * max(line.x, line.y) * inside);      // the film curve weakens red most, so a grey seam needs a red-poor dye
 	s *= 1.0 + tile_tone * (h2(id + 3.0) - 0.5) * 2.0 * inside + 0.10 * (vn(wp.xz * 1.7 + 5.0) - 0.5);
 	s = mix(s * vec3(0.83, 0.85, 0.71), s, smoothstep(0.35, 0.95, mk.g));                 // damp and dark towards the grass
 	ALBEDO = mix(t, s, m) * mix(vec3(0.30, 0.27, 0.24), vec3(1.0), mk.a);
 	float d = max(0.006, max(px.x, px.y));
 	vec2 slope = vec2(bumps(wp.xz + vec2(d, 0.0)) - bumps(wp.xz - vec2(d, 0.0)), bumps(wp.xz + vec2(0.0, d)) - bumps(wp.xz - vec2(0.0, d))) / (2.0 * d) * 0.010 * relief;
-	slope -= sign(f) * (1.0 - smoothstep(vec2(0.0), vec2(0.024), e)) * 0.30 * inside * relief;      // the edges of the slabs are rounded off
+	slope += sign(sd) * (1.0 - smoothstep(vec2(0.0), vec2(0.024), e)) * 0.12 * deep * inside * relief;      // the edges of the slabs are rounded off
 	vec3 n = texture(turf_n, wp.xz * turf_size).xyz * 2.0 - 1.0;
 	slope = mix(-n.xy * vec2(1.0, -1.0) * turf_relief, slope, m);
 	NORMAL = normalize((VIEW_MATRIX * vec4(-slope.x, 1.0, -slope.y, 0.0)).xyz);

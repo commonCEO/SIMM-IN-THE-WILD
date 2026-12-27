@@ -12,8 +12,8 @@ from PIL import Image
 from campose import Cam
 
 cam = Cam(pitch=38.0, fov=22.0, ppm=192.0)
-PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'birch', 'berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'flower_mound')
-WOODS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall')
+PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'birch', 'berry_bush', 'berry_bush_b', 'berry_small', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch', 'flower_mound')
+WOODS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right')
 SLOPES = ('right', 'up', 'wide', 'high', 'cross_')
 BALLS = ('oak', 'oak_smith')          # in these crowns every leaf ball has its own light and shade (ballfit.py): a steep slope over the whole tree would wash both out
 OAKS = ('oak', 'oak_smith', 'oak_front', 'oak_low')      # their gain follows the leaves in the light, because the shade of every ball has a number of its own
@@ -64,7 +64,7 @@ def main():
     R, G, B = (np.asarray(paint.resize((1024, 635), Image.BOX)).astype(float)[..., c] for c in range(3))
     # what the painting shows between the branches of a tree is not the tree: grass (as much red as green) in a conifer, dark conifers in the yellow birch, yellow birch leaves in the dark bushes
     grass = (R > 0.885 * G) & (G > 45)
-    other = dict(pine=grass, pine_tall=grass, birch=(G > 1.16 * R) & (B > 0.50 * G), mound_dark=(R > 0.80 * G) & (G > 50))
+    other = dict(pine=grass, pine_tall=grass, pine_front=grass, pine_right=grass, birch=(G > 1.16 * R) & (B > 0.50 * G), mound_dark=(R > 0.80 * G) & (G > 50))
     good = (np.abs(ids[..., 0] - 8 - 16 * np.round((ids[..., 0] - 8) / 16)) < 3) & (np.abs(ids[..., 1] - 8 - 16 * np.round((ids[..., 1] - 8) / 16)) < 3)
     leaf = np.abs(ids[..., 2] - 208) < 4
     trunk = np.abs(ids[..., 2] - 48) < 4

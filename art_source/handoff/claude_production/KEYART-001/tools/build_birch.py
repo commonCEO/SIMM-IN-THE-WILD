@@ -1,10 +1,13 @@
-"""Twin birch after the painting: two slender white trunks that stand close together, each on its own narrow dark foot, forked branches, and a loose crown of separate round bunches, like small clouds.
-Every bunch is a dome of round lumps: a soft body and small plump leaves all over it, bright on top, olive to dark green in the valleys and at the rim. From the rim hang twigs, soft tails of small leaves that run out to a thin point.
-Bunches, twigs, branches and bark marks sit where the painting shows them (tables FRONT, TWIGS and MARKS, in painted pixels); the bunches of BEHIND close the crown and make it round from the side and from the back.
+"""Twin birch after the painting: two slender white trunks that stand close together, each on its own narrow dark foot, forked branches, and a loose crown of separate round clumps from which short strands hang.
+The crown consists of single plump leaves. Every leaf that the painting shows is there, at its place, in its size, turned and lit as painted (birch_leaves.json, measured by birchfit.py). They lie like shingles
+on the clumps of the table CLUMPS, the lightest on top. All other leaves grow round the same clumps and round those of BEHIND, wherever the painted ones hide them: they close the crown from the sides and from behind.
+Branches and bark marks sit where the painting shows them, in painted pixels.
 Run: python3 build_birch.py <out.glb> [seed]"""
-import sys, time
+import json, sys, time
+from pathlib import Path
 from clay import *
 from foliage import *
+from sculpt import ico
 
 out = sys.argv[1]
 seed = int(sys.argv[2]) if len(sys.argv) > 2 else 8
@@ -37,9 +40,9 @@ def pic(X, Y, z=0.0):
 
 
 # (points, radii), first the two trunks
-A = [pic(660, 1710, 0.03), pic(667, 1560, 0.04), pic(658, 1440, 0.04), pic(624, 1270, 0.03), pic(608, 1150, 0.03), pic(594, 900, 0.02), pic(604, 740, 0.01), pic(618, 640, 0.0), pic(590, 530, 0.0), pic(556, 440, 0.0)]
+A = [pic(660, 1710, 0.03), pic(667, 1560, 0.04), pic(658, 1440, 0.04), pic(624, 1270, 0.03), pic(608, 1150, 0.03), pic(594, 900, 0.02), pic(607, 760, 0.01), pic(618, 675, 0.0), pic(599, 570, 0.0), pic(566, 480, 0.0), pic(548, 410, 0.0)]
 C = [pic(818, 1710, 0.00), pic(823, 1570, 0.00), pic(828, 1470, 0.00), pic(849, 1310, -0.01), pic(886, 1150, -0.02), pic(908, 940, 0.0), pic(914, 760, 0.0), pic(905, 680, 0.0)]
-left = [(A, [0.100, 0.100, 0.102, 0.094, 0.086, 0.066, 0.054, 0.040, 0.030, 0.018])]
+left = [(A, [0.100, 0.100, 0.102, 0.094, 0.086, 0.059, 0.042, 0.027, 0.022, 0.019, 0.013])]
 right = [(C, [0.112, 0.126, 0.152, 0.127, 0.118, 0.094, 0.073, 0.056])]
 
 
@@ -48,14 +51,14 @@ def limb(tree, *pts, r=0.045, end=0.40):
     tree.append(([np.asarray(p, float) for p in pts], [0.66 * r * (1 - (1 - end) * i / n) for i in range(n + 1)]))    # 0.66: measured again in the sharp picture
 
 
-limb(left, pic(570, 1060, 0.03), pic(500, 955, 0.10), pic(400, 880, 0.16), pic(306, 806, 0.20), pic(262, 768, 0.20), r=0.046, end=0.32)                 # left trunk, low left with a fork
-limb(left, pic(425, 900, 0.15), pic(368, 895, 0.18), pic(312, 884, 0.20), pic(262, 868, 0.20), r=0.026)
+limb(left, pic(570, 1060, 0.03), pic(500, 955, 0.10), pic(400, 880, 0.16), pic(306, 806, 0.20), pic(262, 768, 0.20), r=0.043, end=0.26)                 # left trunk, low left with a fork
+limb(left, pic(425, 900, 0.15), pic(368, 895, 0.18), pic(312, 884, 0.20), pic(262, 868, 0.20), r=0.021)
 limb(left, pic(500, 955, 0.10), pic(488, 905, 0.12), pic(484, 865, 0.12), r=0.022)
 limb(left, pic(585, 830, 0.02), pic(540, 745, 0.08), pic(470, 695, 0.14), pic(420, 640, 0.16), r=0.040)
 limb(left, pic(625, 1040, 0.03), pic(668, 960, 0.08), pic(716, 872, 0.12), r=0.036)
-limb(left, pic(612, 700, 0.01), pic(655, 640, 0.05), pic(668, 560, 0.06), pic(650, 480, 0.05), r=0.030)
-limb(left, pic(600, 560, 0.0), pic(520, 470, 0.04), pic(420, 400, 0.08), r=0.028)
-limb(left, pic(605, 740, 0.0), pic(612, 625, -0.14), pic(568, 540, -0.26), pic(480, 520, -0.36), r=0.036)
+limb(left, pic(620, 690, 0.01), pic(652, 645, 0.05), pic(654, 595, 0.06), pic(660, 535, 0.05), r=0.021, end=0.6)
+limb(left, pic(585, 560, 0.0), pic(515, 470, 0.04), pic(420, 400, 0.08), r=0.026)
+limb(left, pic(613, 735, -0.01), pic(612, 640, -0.12), pic(580, 540, -0.26), pic(480, 520, -0.36), r=0.028)
 limb(right, pic(870, 1080, 0.02), pic(824, 950, 0.08), pic(782, 872, 0.12), r=0.036)                                        # right trunk
 limb(right, pic(945, 960, 0.02), pic(1020, 860, 0.08), pic(1085, 815, 0.12), pic(1214, 764, 0.18), pic(1268, 742, 0.18), r=0.056, end=0.32)
 limb(right, pic(1060, 832, 0.11), pic(1108, 750, 0.14), pic(1150, 670, 0.16), pic(1172, 622, 0.16), r=0.032)
@@ -105,7 +108,8 @@ def wood_paint(P, N):
     q = P * np.array([8.0, 24.0, 8.0], F32)
     back = step(0.44, 0.54, noise(q, 1.0, 21)) * step(0.0, 0.10, P[:, 1]) * step(-0.10, -0.35, N[:, 2])
     fine = 0.36 * step(0.42, 0.55, noise(P * np.array([14.0, 46.0, 14.0], F32), 1.0, 33))
-    k = np.clip(np.maximum(np.maximum(k * 0.92, back * 0.85), fine), 0, 1)[:, None]
+    k = np.maximum(np.maximum(k * 0.92, back * 0.85), fine) * (1 - 0.8 * step(868, 852, seen(P)[1]))      # no marks on the thin branches in the crown
+    k = np.clip(k, 0, 1)[:, None]
     c = c * (1 - k) + hexc('2e1e15') * k
     X, Y = seen(P)
     gap = np.abs(X - np.interp(Y, [1150, 1170, 1190, 1210, 1240], [1632, 1634, 1637, 1637, 1636]))
@@ -118,7 +122,8 @@ def wood_paint(P, N):
     c = c * (1 - 0.24 * step(0.56, 0.32, h))[:, None]
     foot = 0.86 * step(0.34, 0.10, h)[:, None]                                              # grey at the ground
     c = c * (1 - foot) + hexc('5d6070') * foot
-    c = c * np.interp(Y, [800, 870, 930, 970, 1120, 1190], [0.74, 0.83, 0.86, 0.93, 0.92, 1.0])[:, None]      # the branches lie in the shade of the crown
+    c = c * np.interp(Y, [800, 850, 870, 930, 970, 1010, 1060, 1120, 1190], [0.74, 0.74, 0.73, 0.78, 0.82, 0.88, 0.92, 0.92, 1.0])[:, None]      # the branches lie in the shade of the crown
+    c = c * (1 - 0.07 * step(1705, 1728, X) * step(1000, 980, Y))[:, None] * (1 + np.array([-0.022, 0.010, -0.010]) * step(1020, 960, Y)[:, None])
     g = (0.30 * step(0.1, -0.7, N[:, 1]))[:, None]
     return c * (1 - g) + hexc('b9a78c') * g
 
@@ -134,272 +139,274 @@ def make_wood():
 cached(section(__file__, '# wood', '# leaves'), wood, make_wood)
 
 # leaves
+# the clumps of the painting: top, half width and height of the dome in painted pixels, metres in front of the trunks, lowest end of its strands
+CLUMPS = [
+    # right tree, from the top
+    (1720, 675, 31, 46, 0.06, 756), (1774, 679, 31, 52, -0.02, 752), (1664, 713, 28, 44, 0.10, 806), (1702, 733, 27, 40, 0.17, 808), (1750, 732, 28, 42, 0.24, 812), (1810, 731, 34, 48, 0.06, 818),
+    (1783, 776, 30, 48, -0.10, 872), (1856, 818, 38, 50, 0.00, 902), (1806, 862, 35, 46, 0.18, 980), (1755, 880, 19, 22, 0.19, 925), (1727, 906, 15, 22, 0.15, 962), (1773, 952, 21, 34, 0.12, 1068), (1741, 964, 17, 22, -0.03, 997),
+    (1724, 788, 26, 30, -0.30, 838), (1703, 838, 14, 20, -0.32, 876), (1672, 786, 17, 30, -0.15, 834),
+    # left tree
+    (1545, 723, 27, 42, 0.06, 786), (1582, 716, 37, 54, 0.00, 816), (1602, 768, 34, 44, -0.10, 846), (1496, 776, 37, 50, 0.10, 872), (1537, 776, 21, 38, 0.20, 850), (1559, 783, 17, 30, 0.14, 830), (1588, 803, 29, 34, 0.20, 866),
+    (1640, 788, 30, 56, 0.09, 930), (1452, 856, 46, 50, 0.15, 1030), (1487, 856, 20, 34, 0.22, 912), (1519, 861, 27, 44, 0.18, 956), (1553, 805, 27, 48, -0.08, 880), (1562, 848, 24, 42, -0.05, 930),
+    (1548, 956, 22, 26, 0.08, 992), (1524, 984, 26, 32, 0.14, 1090),
+    # between the trunks
+    (1637, 936, 36, 26, 0.09, 992), (1636, 966, 15, 22, 0.05, 1048),
+]
+# end of the clumps
 UP = np.array([0, 1.0, 0])
-MID = np.array([0.20, 2.20, -0.10])                                                        # middle of the crown
-B = Bunch()
+RIGHT, HIGH, EYE_AT = np.array([1.0, 0, 0]), BACK.T @ OVER, BACK.T @ (EYE - FOOT) / SIZE     # the picture and the camera, seen from the tree
+HERE = Path(__file__).resolve().parent
+SEEN = np.array(json.loads((HERE / 'birch_leaves.json').read_text()))                        # the leaves of the painting, one by one (birchfit.py)
 
 
 def unit(v):
-    return v / max(np.linalg.norm(v), 1e-9)
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 
 
-def unit_rows(V):
-    return V / np.maximum(np.linalg.norm(V, axis=1, keepdims=True), 1e-9)
+# the picture as a net of small squares, two to a painted pixel, to know what hides what
+NX, NY, NZ = 1390, 670, (440 * 2, 520 * 2)
 
 
-def fan(n, high=0.20, belly=0.0):
-    """One small plump leaf as a fan round its raised middle: along 0 (base) to 1 (tip), side -1 to 1, height, triangles. belly: how much wider it is towards its base."""
-    a = 2 * np.pi * np.arange(n) / n
-    al, sd = 0.5 + 0.5 * np.cos(a), np.sin(a)
-    return np.append(al, 0.46), np.append(sd * (1 + belly * (0.5 - al)), 0.0), np.append(np.zeros(n), high), np.array([[n, k, (k + 1) % n] for k in range(n)])
+def far(P):
+    """Metres from the camera into the picture."""
+    return (np.asarray(P, float) @ BACK.T * SIZE + FOOT - EYE) @ INTO
 
 
-ROUND, SMALL = fan(7), fan(6, 0.22, 0.35)
+def cells(P):
+    x, y = seen(P)
+    return np.clip(((y - NY) * 2).astype(int), 0, NZ[0] - 1), np.clip(((x - NX) * 2).astype(int), 0, NZ[1] - 1)
 
 
-def leaf(L, p, d, m, l, w, v, soft, near=None, own=0.10, far=0.04, up=0.10, bulge=0.9):
-    """One leaf from p along d, l long and w wide, its upper side towards m. v: 0 shade to 1 sun, a number or a function of the points. soft: middle of its bunch, near: middle of the small lump it sits on.
-    Its light is mixed from its own side, round like a cushion (own), the ball of its lump and of its bunch, the whole crown (far) and the sky (up)."""
-    al, sd, hi, T = L
-    F = frame(d, m)
-    P = p + np.outer(sd * w * 0.5, F[:, 0]) + np.outer(al * l, F[:, 1]) + np.outer(hi * w, F[:, 2])
-    fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
-    q = T if (fn @ F[:, 2]).sum() > 0 else T[:, ::-1]
-    N = F[:, 2] + bulge * np.outer(sd, F[:, 0]) + 1.7 * bulge * np.outer(al - 0.46, F[:, 1])
-    N /= np.linalg.norm(N, axis=1, keepdims=True)
-    o = P - soft
-    o[:, 1] = np.where(o[:, 1] < 0, 0.25 * o[:, 1], o[:, 1])                                # what hangs below its bunch is not turned to the ground
-    o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-9)
-    c = P - MID
-    c /= np.maximum(np.linalg.norm(c, axis=1, keepdims=True), 1e-9)
-    if near is not None:
-        e = P - near
-        o = 0.30 * o + 0.70 * e / np.maximum(np.linalg.norm(e, axis=1, keepdims=True), 1e-9)
-    N = own * N + (1 - own - far) * o + far * c + up * UP
-    N /= np.linalg.norm(N, axis=1, keepdims=True)
-    v = v(P) if callable(v) else v
-    B.add(P, N, q, np.stack([np.clip(0.06 + 0.90 * al, 0, 1), np.clip(v - 0.03 * np.abs(sd) - 0.06 * np.clip(0.4 - al, 0, 1) / 0.4, 0.02, 0.98)], 1))
-
-
-def body(surface, light, normal, n=14, m=6, deep=106.0):
-    """Soft body of a bunch: a dome that follows its lumps, just below the leaves, in the same light, so that no gap between the leaves shows the night. Open below."""
-    D = [[0, 1.0, 0]]
-    for i in range(1, m + 1):
-        f = np.radians(deep * i / m)
-        a = 2 * np.pi * (np.arange(n) + 0.5 * i) / n
-        D += [[np.sin(f) * np.cos(q), np.cos(f), np.sin(f) * np.sin(q)] for q in a]
-    T = [[0, 1 + (k + 1) % n, 1 + k] for k in range(n)]
-    for i in range(m - 1):
-        for k in range(n):
-            p, q = 1 + i * n + k, 1 + i * n + (k + 1) % n
-            T += [[p, q, p + n], [q, q + n, p + n]]
-    D, T = np.array(D), np.array(T)
-    fn = np.cross(D[T[:, 1]] - D[T[:, 0]], D[T[:, 2]] - D[T[:, 0]])
-    T = np.where(((fn * D[T].mean(1)).sum(1) < 0)[:, None], T[:, ::-1], T)
-    P = surface(D)
-    B.add(P, normal(P), T, np.stack([np.full(len(P), 0.45), np.clip(light(P) - 0.03, 0.02, 0.98)], 1))
-
-
-def tail(P, out, tone, low, soft, wide=0.112, s=0.070, gap=0.027, n=6):
-    """One hanging twig along the points P: a soft ribbon and on it three rows of small leaves, close together, that run out to a thin point. The leaves are s long at its start and half as long at its end.
-    tone: light at its start, low: at its end."""
-    S = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-    m0 = unit(out + 0.12 * UP)
-
-    def at(a):
-        q, e, f = (np.array([np.interp(o, S, P[:, i]) for i in range(3)]) for o in (a, a + 0.02, a - 0.02))
-        t = unit(e - f)
-        m = unit(m0 - t * (m0 @ t))
-        g = min(a / S[-1], 1.0)
-        return q, t, m, np.cross(t, m), g, 1 - 0.84 * g ** 1.7
-
-    V, N, v = [], [], []
-    for k in range(n):                                                                      # the ribbon, rounded forward
-        q, t, m, x, g, thin = at(S[-1] * (0.04 + 0.90 * k / (n - 1)))
-        for j in (-1, 0, 1):
-            V.append(q + x * j * 0.40 * wide * thin - m * (0.004 + 0.022 * abs(j) * thin))
-            o = V[-1] - soft
-            o[1] = max(o[1], 0.25 * o[1])
-            N.append(unit(0.62 * unit(m + 0.9 * j * x) + 0.30 * unit(o) + 0.10 * UP))
-            v.append(tone + (low - tone) * g - 0.07 - 0.05 * abs(j))
-    T = [[3 * k + i + a_, 3 * k + i + b_, 3 * k + i + c_] for k in range(n - 1) for i in (0, 1) for a_, b_, c_ in ((0, 1, 3), (1, 4, 3))]
-    V, N, T = np.array(V), np.array(N), np.array(T)
-    if (np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]) * N[T[:, 0]]).sum() < 0:
-        T = T[:, ::-1]
-    B.add(V, N, T, np.stack([np.full(len(V), 0.45), np.clip(v, 0.02, 0.98)], 1))
-    row, a, k, go = [], 0.0, 0, True
-    while go:
-        g = min(a / max(S[-1] - 0.5 * s, 1e-6), 1.0)
-        l = s * (1.0 - 0.45 * g) * (1 + 0.12 * rng.normal())
-        go = a + l < S[-1]
-        if not go:
-            a = max(S[-1] - l, 0.0)
-        q, t, m, x, _, thin = at(a)
-        row = row or list(rng.permutation(3) - 1)
-        j = row.pop() if go else 0
-        w = l * (0.82 - 0.18 * g)
-        roll, sw, z = np.radians(j * 34 + 10 * rng.normal()), np.radians(j * 13 * thin + 9 * rng.normal()), np.radians(11 + 7 * rng.normal())
-        n_ = m * np.cos(roll) + x * np.sin(roll)
-        d = (t * np.cos(sw) + x * np.sin(sw)) * np.cos(z) + n_ * np.sin(z)
-        leaf(SMALL, q + (x * j * 0.5 * max(wide - w, 0.0) - m * 0.014 * abs(j)) * thin, d, n_, l, w, tone + (low - tone) * g - 0.05 * abs(j) + 0.03 * rng.normal(), soft, q + d * l * 0.5 - m * 0.055 * thin)
-        a += gap * (1.0 - 0.36 * g) * rng.uniform(0.8, 1.2)
-        k += 1
-
-
-def smooth(P, n=14):
-    """A soft line through the given points."""
-    P = np.asarray(P, float)
-    k = np.linspace(0, len(P) - 1, n)
-    i = np.clip(k.astype(int), 0, len(P) - 2)
-    t = (k - i)[:, None]
-    Q = np.concatenate([[2 * P[0] - P[1]], P, [2 * P[-1] - P[-2]]])
-    a, b, c, d = Q[i], Q[i + 1], Q[i + 2], Q[i + 3]
-    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3)
-
-
-def bunch(x, y, w, h, z, ends, tone, low=None, deep=0.85, s=0.066, L=ROUND, gap=0.050, more=4, long=0.14, turn=np.pi, full=1.10, wide=0.112, lump=0.105, grid=(13, 5)):
-    """A loose round bunch like a small cloud. x, y: its top in the painting, w and h: half width and height of its dome, in painted pixels, with the leaves. z: metres in front of the trunks.
-    ends: where the painted twigs end. tone: light on top of the dome, low: light at the ends of the twigs. more: twigs added behind (turn pi) or all round (turn 2 pi). lump: distance of the round lumps the dome is made of."""
-    low = tone - 0.22 if low is None else low
-    dark = 0.06 + 0.26 * tone                                                               # between the lumps and at the rim of the dome
-    big = 0.66 * lump                                                                       # radius of a lump
-    r = np.maximum([w / 198.0 - 0.42 * big - 0.014, h / 186.0 - 0.30 * big - 0.010, deep * w / 198.0 - 0.42 * big - 0.010], 0.035)
-    top = spot(x, y, z) - UP * (0.42 * big + 0.014)
-    mid = top - UP * r[1]
-    soft = mid + UP * r[1] * 0.15
-    u, a = rng.random(3000), rng.random(3000) * 2 * np.pi
-    f = np.arccos(1 - u * full)                                                             # from the top to a little below the rim
-    D = np.stack([np.sin(f) * np.cos(a), np.cos(f), np.sin(f) * np.sin(a)], 1)
-    hub = []
-    for i in np.concatenate([[D[:60, 1].argmax()], np.nonzero(D[:, 1] > 0.02)[0]]):         # the lumps, the first one on top
-        if all(np.linalg.norm((D[i] - D[j]) * r) > lump * 0.92 for j in hub):
-            hub.append(i)
-    C = mid + D[hub] * r * (1 - 0.40 * big / np.linalg.norm(D[hub] * r, axis=1))[:, None]
-    R = big * rng.uniform(0.88, 1.14, len(hub))
-
-    def surface(D, sink=0.0):                                                               # the outermost lump in direction D
-        ray, floor = unit_rows(D * r), np.linalg.norm(D * r, axis=1) - 0.020
-        b = ray @ (mid - C).T
-        c = b * b - ((mid - C) ** 2).sum(1) + R ** 2
-        hit = np.where(c > 0, -b + np.sqrt(np.maximum(c, 0)), 0.0)
-        return mid + ray * (np.maximum(hit.max(1), floor) - sink)[:, None], np.where(hit.max(1) > floor, hit.argmax(1), -1)
-
-    def normal(P):
-        e = P[:, None] - C[None]
-        g = np.linalg.norm(e, axis=2)
-        k = np.exp(-(g / R - (g / R).min(1, keepdims=True)) * 7.0)
-        o = P - soft
-        o[:, 1] = np.where(o[:, 1] < 0, 0.25 * o[:, 1], o[:, 1])
-        return unit_rows(0.66 * unit_rows((e / g[:, :, None] * k[:, :, None]).sum(1)) + 0.26 * unit_rows(o) + 0.08 * UP)
-
-    Q, j_ = surface(D)
-    out_ = unit_rows(C - mid + 1e-6 * UP)
-
-    def light(P):                                                                           # bright on top of the lumps, dark in the valleys between them and at the rim of the dome
-        q = P[:, None] - C[None]
-        proud = ((q * out_).sum(2) / R - 0.30 * np.maximum(np.linalg.norm(q, axis=2) / R - 1.05, 0)).max(1)
-        v = tone * (0.58 + 0.42 * step(0.0, 0.75, (P[:, 1] - mid[1]) / (r[1] + 0.3 * big)))
-        return dark + (v - dark) * step(0.42, 0.98, proud)
-    body(lambda D: surface(D, 0.010)[0], light, normal, *grid)
-    put = np.zeros((0, 3))
-    for i in range(len(Q)):                                                                 # leaves all over the lumps, none closer than gap
-        g = gap * (1.0 if D[i, 2] > -0.3 or turn > 4 else 1.25)
-        if len(put) and ((put - Q[i]) ** 2).sum(1).min() < g * g:
+def cover(V, T, net=None, ids=None, tag=0):
+    """The nearest distance of a mesh in every square of the net, 99 where there is nothing. ids: gets the number tag where the mesh is in front."""
+    net = np.full(NZ, 99.0) if net is None else net
+    x, y = seen(V)
+    Q, d = np.stack([(x - NX) * 2 - 0.5, (y - NY) * 2 - 0.5], 1)[T], far(V)[T]
+    for q, e in zip(Q, d):
+        x0, y0 = np.maximum(np.ceil(q.min(0)).astype(int), 0)
+        x1, y1 = np.minimum(np.floor(q.max(0)).astype(int), (NZ[1] - 1, NZ[0] - 1))
+        if x1 < x0 or y1 < y0:
             continue
-        put = np.concatenate([put, Q[i:i + 1]])
-        ball = C[j_[i]] if j_[i] >= 0 else mid
-        n = unit(unit(Q[i] - ball) + 0.35 * unit(D[i] / r))
-        t = UP * -1.0 if n[1] < 0.96 else np.array([rng.normal(), 0, rng.normal()])
-        t = unit(t - n * (t @ n))
-        e = np.cross(t, n)
-        w_, z_, ro = np.radians(26 * rng.normal()), np.radians(rng.uniform(2, 20)), np.radians(8 * rng.normal())
-        n_ = unit(n * np.cos(ro) + e * np.sin(ro))
-        d = (t * np.cos(w_) + e * np.sin(w_)) * np.cos(z_) + n_ * np.sin(z_)
-        l = s * (1 + 0.12 * rng.normal())
-        jit = 0.012 * rng.normal()
-        leaf(L, Q[i] - d * l * 0.45, d, n_, l, l * 0.90, lambda P: light(P) + jit, soft, ball)
-    todo = []
-    for xe, ye in ends:
-        c = np.clip((xe - x) / w, -0.98, 0.98)
-        sn = np.sqrt(1 - c * c)
-        todo.append((np.arctan2(sn, c), spot(xe, ye, z + deep * w / 198.0 * sn * 0.85)))
-    for k in range(more):                                                                   # more of them behind
-        az = np.pi + turn * (k + 0.5 + 0.25 * rng.normal()) / more
-        todo.append((az, mid + [(r[0] + 0.03) * np.cos(az), -0.04 - long * rng.random() ** 1.5, (r[2] + 0.03) * np.sin(az)]))
-    for az, e in todo:
+        a = (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (q[1, 1] - q[0, 1])
+        if abs(a) < 1e-9:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        s = ((gx - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[2, 0] - q[0, 0]) * (gy - q[0, 1])) / a
+        t = ((q[1, 0] - q[0, 0]) * (gy - q[0, 1]) - (gx - q[0, 0]) * (q[1, 1] - q[0, 1])) / a
+        m = (s >= -1e-6) & (t >= -1e-6) & (s + t <= 1 + 1e-6)
+        part, z = net[y0:y1 + 1, x0:x1 + 1], e[0] + s * (e[1] - e[0]) + t * (e[2] - e[0])
+        m &= z < part
+        part[m] = z[m]
+        if ids is not None:
+            ids[y0:y1 + 1, x0:x1 + 1][m] = tag
+    return net
+
+
+def oval(n, high=0.34, point=0.30):
+    """One plump leaf: a smooth solid oval, open below. n points round its edge, half as many higher up and one on top. Returns along (0 root, 1 tip), side (-1 to 1), height, slope along and across, height of the light, triangles."""
+    a, b = 2 * np.pi * np.arange(n) / n, 2 * np.pi * (np.arange(n // 2) + 0.5) / (n // 2)
+    al, sd = np.concatenate([-np.cos(a), -0.62 * np.cos(b), [0.0]]), np.concatenate([np.sin(a), 0.62 * np.sin(b), [0.0]])
+    up = np.concatenate([np.zeros(n), np.full(n // 2, 0.76 * high), [high]])
+    lie = np.concatenate([np.full(n, 1.25), np.full(n // 2, 0.62), [0.0]])                                  # how far the surface is turned away from the top, radians
+    r = np.maximum(np.hypot(al, sd), 1e-9)
+    shape = 1 + 0.10 * al - point * step(0.35, 1.05, al) * 0.75                               # fuller below the middle, with a soft point
+    T = []
+    for j in range(n // 2):
+        a_, b_, c_, p, q = 2 * j, 2 * j + 1, (2 * j + 2) % n, n + j, n + (j + 1) % (n // 2)
+        T += [(a_, b_, p), (b_, q, p), (b_, c_, q)]
+    T += [(n + j, n + (j + 1) % (n // 2), n + n // 2) for j in range(n // 2)]
+    lit = np.concatenate([0.32 * (0.5 + 0.5 * al[:n]), 0.78 + 0.22 * al[n:-1] / 0.62, [0.95]])
+    return 0.5 + 0.5 * al, sd * shape, up, np.sin(lie) * al / r, np.sin(lie) * sd / r, np.cos(lie), lit, np.array(T)
+
+
+FINE, PLAIN = oval(12), oval(10)
+SUN = BACK.T @ np.array([-0.578, 0.731, -0.361])
+B, OWN = Bunch(), []                                                                          # OWN: which kind a piece is: 0 dark heart, 1 leaf of the painting, 2 other leaf
+
+
+def leaf(L, mid, d, m, l, w, hue, tone, depth, ball, kind, own=0.62, side=(0.0, 0.0)):
+    """A leaf with its middle at mid, its tip along d, its back towards m, l long and w wide. tone: its light, depth: how much darker its edge is. ball: the way its clump is turned there.
+    side: how much lighter it gets towards its tip and towards its left."""
+    al, sd, up, ga, gs, gm, lit, T = L
+    x = np.cross(d, m)
+    P = mid + np.outer((al - 0.5) * l, d) + np.outer(sd * w * 0.5, x) + np.outer(up * w - 0.10 * w, m) - np.outer(0.10 * l * (2 * al - 1) ** 2, m)
+    N = np.outer(ga, d) + np.outer(gs, x) + np.outer(gm, m)
+    fn = np.cross(P[T[0, 1]] - P[T[0, 0]], P[T[0, 2]] - P[T[0, 0]])
+    T = T if (fn @ m) > 0 else T[:, ::-1]
+    N = unit(own * N + (1 - own) * ball + 0.06 * UP + 0.55 * np.clip(tone - 0.35, 0, 0.8) * SUN)     # what is painted light turns to the sun
+    B.add(P, N, T, np.stack([np.clip(hue + 0.05 * (al - 0.5), 0.02, 0.98), tone - depth * (1 - lit) + side[0] * (2 * al - 1) + side[1] * sd], 1))
+    OWN.append(kind)
+
+
+class Clump:
+    """A round clump: a dome from which strands hang."""
+
+    def __init__(self, x, y, w, h, z, end):
+        self.x, self.y, self.w, self.h, self.z, self.end = x, y, w, h, z, end
+        self.r = np.array([w / 198.0, h / 186.0, 0.85 * w / 198.0])
+        self.mid = spot(x, y, z) - UP * self.r[1]
+
+    def at(self, x, y):
+        """Depth of its surface at a pixel of the painting, or how far outside the pixel lies (negative)."""
+        u, v = (x - self.x) / self.w, (y - self.y - self.h) / self.h
+        s = 1 - u * u - min(v, 0) ** 2
+        low = max(y - self.end - 2, 0) / 12
+        return (np.sqrt(s) if s > 0 and low == 0 else -np.sqrt(max(-s, 0)) - low), self.z + self.r[2] * np.sqrt(max(s, 0))
+
+    def normal(self, P):
+        o = (P - self.mid) / self.r ** 2
+        if o[1] < 0:
+            o[1] = 0.12 * o[1]
+        return unit(o)
+
+
+FRONT = [Clump(*c) for c in CLUMPS]
+wood_net = cover(wood[0].V, wood[0].T)
+front_net = np.full(NZ, 99.0)                                                                 # the leaves of the painting
+rng = np.random.default_rng(seed + 50)
+HOME, TONES = [], []
+
+
+def clump_at(x, y):
+    """The clump that the painting shows at this pixel: the foremost one that covers it, else the nearest."""
+    q = [c.at(x, y) for c in FRONT]
+    inside = [i for i, (s, z) in enumerate(q) if s > 0]
+    i = max(inside, key=lambda i: q[i][1]) if inside else max(range(len(q)), key=lambda i: q[i][0])
+    return i, q[i][1]
+
+
+def painted_leaf(row):
+    """A leaf at the place, in the size and turned as the painting shows it, on the skin of its clump."""
+    x, y, th, l, w, clear, behind, hue, tone, tip, left = row
+    luck = np.random.default_rng([seed, int(x * 10), int(y * 10)])                            # its own small chance, so nothing changes when another leaf goes
+    i, z = clump_at(x, y)
+    c = FRONT[i]
+    z += 0.016 * min(clear / 0.08, 1) - 0.010 + 0.004 * luck.normal()                          # what stands out clearly lies on top
+    th = np.radians(th)
+    t = np.cos(th) * RIGHT - np.sin(th) * HIGH
+    X, Y = np.meshgrid(np.linspace(-0.45, 0.45, 5), np.linspace(-0.45, 0.45, 5))
+    gx, gy = x + X.ravel() * l * np.cos(th) - Y.ravel() * w * np.sin(th), y + X.ravel() * l * np.sin(th) + Y.ravel() * w * np.cos(th)
+    near = wood_net[np.clip(((gy - NY) * 2).astype(int), 0, NZ[0] - 1), np.clip(((gx - NX) * 2).astype(int), 0, NZ[1] - 1)]
+    P = spot(x, y, z)
+    if (near < 90).any():                                                                     # beside a branch: behind it where the painting shows the wood, else before it
+        d = far(P)
+        d = max(d, near.min() + 0.075) if behind else min(d, near.min() - 0.035)
+        v = unit(P - EYE_AT)
+        P = EYE_AT + v * d / (v @ BACK.T * SIZE @ INTO)
+    e = unit(EYE_AT - P)
+    n = c.normal(P)
+    a = np.clip(np.radians(17) + 0.55 * np.arctan2(-(n @ t), max(n @ e, 0.2)), np.radians(8), np.radians(48))      # the tip comes towards the viewer, so the leaf covers the root of the next one
+    d, m = np.cos(a) * t + np.sin(a) * e, np.cos(a) * e - np.sin(a) * t
+    s = np.cross(d, m)
+    b = np.clip(0.55 * np.arctan2(n @ s, max(n @ m, 0.2)), -0.65, 0.65)                         # and it rolls with the side of the clump
+    b += np.radians(7) * np.clip(luck.normal(), -2, 2)
+    m = unit(np.cos(b) * m + np.sin(b) * s)
+    k = 1.0 / 198 * far(P) / far(spot(1640, 850, 0))
+    big = (1.0 + 0.10 * min(clear / 0.08, 1)) * luck.uniform(0.95, 1.05)
+    L, W = 1.12 * big * l * k / np.cos(a), 1.07 * big * w * k / np.cos(b)
+    n0 = len(B.V)
+    leaf(FINE, P - d * 0.04 * L, d, m, L, W, hue, tone, 0.17 if clear > 0.03 else 0.14, unit(n + 0.35 * e), 1, side=(tip, left))
+    cover(B.V[n0], B.T[n0] - B.n + len(B.V[n0]), front_net)
+    HOME.append(i)
+    TONES.append((hue, tone))
+
+
+for row in SEEN:
+    painted_leaf(row)
+HOME, TONES = np.array(HOME), np.array(TONES)
+ends = np.concatenate(B.V)
+print(len(SEEN), 'leaves of the painting')
+
+
+def hidden(P, slack=0.0):
+    """True when none of the points may be seen in the painting: each lies behind a leaf that the painting shows, and none before wood that it shows."""
+    i, j = cells(P)
+    d = far(P)
+    return (d > front_net[i, j] + slack).all(-1) and not ((wood_net[i, j] < 90) & (d < wood_net[i, j]) & (front_net[i, j] > 90)).any()
+
+
+def grown(c, tone, hue, size=1.12, gap=0.94):
+    """The other leaves of a clump, all round it: like shingles over the dome and down its strands, the way of the painted ones. Returns how far the ones at the sides had to move inwards (1: not at all)."""
+    l0, w0, r = 0.080 * size, 0.055 * size, c.r
+    girth = 2 * np.pi * np.sqrt((r[0] ** 2 + r[2] ** 2) / 2)
+    drop = max((c.end - c.y - c.h) / 186.0, 0.05)
+    k = max(int(girth / 0.125), 3)
+    strands = [(2 * np.pi * (i + 0.5 * rng.random()) / k, drop * rng.uniform(0.35, 1.0), rng.uniform(0.052, 0.075)) for i in range(k)]
+    new, put = [], np.zeros((0, 3))
+    for _ in range(2600):
+        az = rng.random() * 2 * np.pi
+        s = rng.random() * (np.pi / 2 * r[1] + drop)                                          # the way down from the top over the dome and along a strand
         o = np.array([np.cos(az), 0, np.sin(az)])
-        fs = np.radians(np.linspace(rng.uniform(44, 62), 90, 6))[:, None]
-        start = mid + (o * np.sin(fs) + UP * np.cos(fs)) * (r + 0.50 * big)
-        start = start[start[:, 1] > e[1] + 0.05]
-        if len(start) == 0:
-            continue
-        v = np.linspace(0, 1, 7)[1:, None]
-        P = np.concatenate([start, start[-1] + (e - start[-1]) * v + 0.014 * rng.normal(size=3) * [1, 0, 1] * np.sin(np.pi * v)])
-        tail(P, o, 0.86 * tone + 0.03 * rng.normal(), low + 0.03 * rng.normal(), soft, wide * (1 + 0.12 * rng.normal()))
+        if s < np.pi / 2 * r[1]:
+            f = s / r[1]
+            if rng.random() > np.sin(f) + 0.12:
+                continue
+            P, t, side = c.mid + (o * np.sin(f) + UP * np.cos(f)) * r, unit((o * np.cos(f) - UP * np.sin(f)) * r), 0.0
+            g = 0.0
+        else:
+            q = s - np.pi / 2 * r[1]
+            best = None
+            for a, L, wide in strands:
+                x = (np.mod(az - a + np.pi, 2 * np.pi) - np.pi) * girth / 2 / np.pi
+                h = wide * (1 - 0.75 * (q / L) ** 1.5) if q < L else 0
+                if abs(x) < h and (best is None or abs(x) < abs(best[0])):
+                    best = (x, h, q / L)
+            if best is None:
+                continue
+            side, g = best[0] / best[1], best[2]
+            P, t = c.mid + o * r - UP * q, -UP
+        l, w = l0 * (1 - 0.16 * g) * rng.uniform(0.92, 1.10), w0 * (1 - 0.12 * g)
+        if len(put):
+            e = put - P
+            along = e @ t
+            across = np.sqrt(np.maximum((e ** 2).sum(1) - along ** 2, 0))
+            if ((along / (0.62 * l * gap)) ** 2 + (across / (0.80 * w * gap)) ** 2).min() < 1:
+                continue
+        put = np.concatenate([put, P[None]])
+        new.append((P, t, o, side, g, l, w))
+    near = 1.0
+    for P, t, o, side, g, l, w in new:
+        n = c.normal(P)
+        x = np.cross(t, n)
+        y = np.radians(24 * rng.normal() + 16 * side)
+        d = np.cos(y) * t + np.sin(y) * x
+        a = np.radians(14 + 5 * rng.normal())
+        d, m = np.cos(a) * d + np.sin(a) * n, np.cos(a) * n - np.sin(a) * d
+        z = np.radians(9 * rng.normal())
+        m = unit(np.cos(z) * m + np.sin(z) * np.cross(d, m))
+        e = np.array([P, P + d * 0.5 * l, P - d * 0.45 * l, P + x * 0.5 * w, P - x * 0.5 * w, P + d * 0.3 * l + x * 0.35 * w, P + d * 0.3 * l - x * 0.35 * w]) + n * 0.012
+        for k in np.arange(1.0, 0.44, -0.06):                                                 # the painting must not show it: at the sides it moves inwards until the painted leaves cover it
+            go = np.array([(k - 1) * (P[0] - c.mid[0]), 0, 0])
+            if hidden(e + go):
+                leaf(PLAIN, P + go, d, m, l, w, hue + 0.05 * rng.normal(), tone + 0.05 * rng.normal() + 0.10 * n[1] - 0.10 * g, 0.18, n, 2)
+                near = min(near, k)
+                break
+    return near
 
 
-# the bunches of the painting: top, half width, height of the dome, depth, ends of the twigs, light on top and at the ends
-FRONT = [
-    # right tree, from the top
-    (1722, 680, 32, 46, 0.06, ((1695, 730), (1710, 746), (1730, 742), (1748, 738)), 1.00, 0.86),
-    (1772, 684, 31, 54, -0.02, ((1752, 742), (1775, 752), (1792, 742), (1800, 726)), 0.48, 0.86),
-    (1664, 712, 27, 44, 0.10, ((1627, 790), (1642, 772), (1652, 804), (1665, 790)), 0.85, 0.86),
-    (1685, 735, 16, 32, 0.20, ((1674, 770), (1681, 788), (1692, 776)), 1.00, 0.65),
-    (1706, 742, 20, 36, 0.14, ((1697, 808), (1711, 794), (1721, 786)), 0.86, 0.86),
-    (1748, 733, 27, 40, 0.24, ((1727, 772), (1740, 788), (1753, 811), (1765, 786)), 1.00, 0.28),
-    (1811, 733, 33, 48, 0.06, ((1784, 790), (1803, 824), (1822, 807), (1839, 800)), 0.45, 0.69),
-    (1783, 775, 29, 48, -0.10, ((1762, 850), (1778, 872), (1796, 872), (1810, 850)), 0.60, 0.80),
-    (1856, 818, 38, 52, 0.00, ((1828, 900), (1845, 910), (1862, 900), (1880, 894), (1890, 880)), 0.46, 0.61),
-    (1808, 862, 33, 48, 0.18, ((1790, 925), (1800, 955), (1812, 972), (1822, 988), (1836, 975), (1848, 980), (1855, 960)), 0.58, 0.46),
-    (1773, 953, 21, 36, 0.12, ((1757, 1030), (1765, 1070), (1776, 1062), (1788, 1034), (1793, 1008)), 0.38, 0.48),
-    (1744, 958, 17, 28, -0.03, ((1734, 998), (1751, 1002)), 0.34, 0.58),
-    (1724, 788, 26, 30, -0.30, ((1706, 832), (1722, 836), (1738, 832)), 0.96, 0.86),
-    (1703, 840, 13, 20, -0.32, ((1698, 870), (1708, 868)), 1.00, 0.55),
-    (1672, 786, 16, 30, -0.15, ((1664, 828), (1676, 832)), 0.38, 0.86),
-    # left tree
-    (1545, 723, 26, 42, 0.06, ((1523, 770), (1537, 774), (1553, 786)), 0.92, 0.86),
-    (1582, 716, 36, 56, 0.00, ((1566, 786), (1578, 804), (1591, 818), (1606, 812), (1617, 790)), 0.50, 0.86),
-    (1602, 768, 34, 44, -0.10, ((1580, 840), (1600, 846), (1624, 840)), 1.00, 0.86),
-    (1496, 776, 36, 50, 0.10, ((1464, 846), (1479, 858), (1495, 870), (1507, 868), (1522, 852)), 0.94, 0.86),
-    (1537, 776, 19, 38, 0.20, ((1526, 822), (1531, 846), (1543, 830)), 1.00, 0.86),
-    (1559, 783, 17, 30, 0.14, ((1549, 822), (1562, 826), (1572, 818)), 1.00, 0.86),
-    (1588, 803, 28, 34, 0.20, ((1566, 840), (1577, 838), (1594, 858), (1606, 854), (1617, 866)), 0.87, 0.79),
-    (1640, 788, 30, 58, 0.09, ((1619, 890), (1626, 905), (1634, 930), (1648, 918), (1657, 892)), 0.42, 0.54),
-    (1452, 856, 45, 52, 0.15, ((1410, 928), (1426, 972), (1433, 944), (1437, 1002), (1447, 1028), (1465, 962), (1478, 1014), (1489, 988)), 0.97, 0.77),
-    (1487, 856, 20, 34, 0.22, ((1480, 900), (1494, 910)), 0.96, 0.86),
-    (1519, 861, 26, 46, 0.18, ((1503, 916), (1518, 934), (1535, 950), (1544, 956)), 1.00, 0.60),
-    (1553, 805, 27, 48, -0.08, ((1540, 868), (1556, 876), (1568, 880)), 0.74, 0.86),
-    (1562, 848, 24, 42, -0.05, ((1545, 930), (1560, 915), (1574, 905)), 0.62, 0.86),
-    (1548, 956, 20, 26, 0.08, ((1530, 988), (1550, 990), (1567, 992)), 0.50, 0.80),
-    (1524, 984, 23, 34, 0.14, ((1501, 1020), (1509, 1070), (1520, 1090), (1537, 1040), (1546, 1064)), 0.62, 0.54),
-    # the small one between the trunks
-    (1637, 938, 35, 25, 0.09, ((1601, 988), (1609, 980), (1672, 986), (1664, 978)), 0.81, 0.53, 0.85, 0.064, ROUND, 0.050, 4, 0.10, np.pi, 0.80, 0.105, 0.100, (14, 4, 70.0)),
-]
-for q in FRONT:
-    bunch(*q)
-# bunches behind them: top in the painting, half width, height, depth, light. The first ones close the crown between the front bunches, the others make it round and full from the side and from behind
-BEHIND = [
-    (1745, 712, 40, 56, -0.16, 0.72, 0.60), (1700, 728, 34, 46, -0.12, 0.70, 0.60), (1800, 752, 40, 60, -0.18, 0.72, 0.60), (1828, 836, 38, 54, -0.14, 0.68, 0.59),
-    (1562, 745, 36, 50, -0.14, 0.72, 0.60), (1520, 806, 38, 52, -0.10, 0.72, 0.60), (1492, 878, 40, 50, -0.06, 0.67, 0.60),
-    (1735, 700, 48, 60, -0.44, 0.60, 0.44), (1790, 764, 46, 60, -0.44, 0.72, 0.60), (1665, 745, 40, 54, -0.42, 0.72, 0.60), (1850, 850, 42, 56, -0.36, 0.60, 0.60),
-    (1770, 826, 42, 52, -0.42, 0.41, 0.60), (1692, 772, 34, 42, -0.38, 0.48, 0.40), (1560, 745, 46, 56, -0.42, 0.58, 0.44), (1500, 797, 40, 52, -0.36, 0.72, 0.60),
-    (1536, 838, 44, 52, -0.38, 0.50, 0.40), (1640, 800, 34, 50, -0.32, 0.48, 0.38), (1800, 890, 40, 50, -0.30, 0.36, 0.60),
-]
-for x, y, w, h, z, tone, low in BEHIND:
-    bunch(x, y, w, h, z, (), tone, low, deep=1.0, s=0.078, L=SMALL, gap=0.064, more=6, long=0.12, turn=2 * np.pi, lump=0.120, grid=(10, 5))
-# single twigs of the painting: points with their depth, light at the start and at the end
-TWIGS = [
-    (((1796, 862, 0.22), (1774, 876, 0.22), (1754, 892, 0.20), (1738, 916, 0.17), (1722, 956, 0.14)), 0.44, 0.83),
-    (((1788, 874, 0.16), (1764, 884, 0.14), (1745, 902, 0.12), (1729, 930, 0.12), (1714, 960, 0.10)), 0.82, 0.67),
-    (((1612, 858, 0.10), (1604, 872, 0.12), (1602, 894, 0.12)), 0.34, 0.86),
-    # the tassel between the trunks, behind the two branches
-    (((1630, 962, 0.04), (1628, 990, 0.04), (1630, 1022, 0.05)), 0.38, 0.59),
-    (((1637, 962, 0.04), (1637, 1000, 0.06), (1635, 1050, 0.06)), 0.40, 0.55),
-    (((1645, 962, 0.04), (1646, 990, 0.04), (1642, 1022, 0.05)), 0.36, 0.42),
-]
-for P, tone, low in TWIGS:
-    Q = smooth([spot(*q) for q in P])
-    tail(Q, np.array([0, 0.2, 1.0]), tone, low, Q.mean(0) - [0, 0.06, 0.10], 0.115)
+def heart(c, near, size=0.66):
+    """The dark middle of a clump, so that nobody looks through it between two leaves."""
+    V, T = ico(1)
+    for k in (1.0, 0.86, 0.72, 0.58):
+        P = c.mid + [0, 0.04 * c.r[1], 0] + V * c.r * [0.3 + 0.7 * near, 0.86, 1] * size * k
+        P[:, 1] = np.maximum(P[:, 1], c.mid[1] - 0.35 * c.r[1])
+        if all(hidden(p[None]) for p in P):
+            B.add(P, V, T, np.stack([np.full(len(V), 0.35), np.full(len(V), 0.24)], 1))
+            OWN.append(0)
+            return
+
+
+# clumps that the painting hides: top in painted pixels, half width, height, depth, lowest end. They close the crown and make it round from the sides and from behind
+BEHIND = [(1745, 712, 40, 56, -0.16, 800), (1700, 728, 34, 46, -0.12, 800), (1800, 752, 40, 60, -0.18, 850), (1828, 836, 38, 54, -0.14, 930), (1562, 745, 36, 50, -0.14, 830), (1520, 806, 38, 52, -0.10, 890), (1492, 878, 40, 50, -0.06, 960),
+          (1735, 700, 48, 60, -0.44, 800), (1790, 764, 46, 60, -0.44, 870), (1665, 745, 40, 54, -0.42, 840), (1850, 850, 42, 56, -0.36, 950), (1770, 826, 42, 52, -0.42, 920), (1692, 772, 34, 42, -0.38, 860), (1560, 745, 46, 56, -0.42, 840),
+          (1500, 797, 40, 52, -0.36, 890), (1536, 838, 44, 52, -0.38, 930), (1640, 800, 34, 50, -0.32, 890), (1800, 890, 40, 50, -0.30, 980)]
+for i, c in enumerate(FRONT):
+    m = HOME == i
+    hue, tone = TONES[m].mean(0) if m.sum() > 3 else TONES.mean(0)
+    heart(c, grown(c, 0.5 * tone + 0.25, 0.5 * hue + 0.31, 1.20))
+for q in BEHIND:
+    c = Clump(*q)
+    heart(c, grown(c, 0.53, 0.62, 1.32))
 
 
 def shown(B, cell=0.014, slack=0.014):
@@ -411,7 +418,7 @@ def shown(B, cell=0.014, slack=0.014):
     own = np.tile(own, 4)
     n = np.bincount(own)
     best = np.zeros(len(n))
-    for pitch in np.radians([10, 24, 42]):
+    for pitch in np.radians([12, 26, 42]):
         for yaw in np.arange(16) * np.pi / 8 + pitch:
             d = np.array([np.sin(yaw) * np.cos(pitch), np.sin(pitch), np.cos(yaw) * np.cos(pitch)])
             x = unit(np.cross(UP, d))
@@ -433,18 +440,158 @@ def only(B, keep):
     return C
 
 
+def free(V, N, T, cell=0.016, reach=0.15, n=26):
+    """How open every point lies, 0 to 1: lines through a fine grid of the leaves close to it."""
+    A = V[T]
+    P = np.concatenate([V, A.mean(1), (A[:, 0] + A[:, 1]) / 2, (A[:, 1] + A[:, 2]) / 2, (A[:, 2] + A[:, 0]) / 2])
+    lo = P.min(0) - 14 * cell
+    dims = np.ceil((P.max(0) - lo) / cell).astype(int) + 14
+    occ = np.zeros(dims, bool)
+    occ[tuple(((P - lo) / cell).astype(int).T)] = True
+    q = np.arange(n) + 0.5
+    f, a = np.arccos(1 - 2 * q / n), q * 2.399963
+    D = np.stack([np.sin(f) * np.cos(a), np.cos(f), np.sin(f) * np.sin(a)], 1)
+    see, total = np.zeros(len(V)), np.zeros(len(V))
+    S0 = V + N * cell * 1.8
+    for d in D:
+        w = np.maximum(N @ d + 0.15, 0) * (1 + 0.4 * d[1])
+        go = np.ones(len(V))
+        for k in range(1, int(reach / cell) + 1):
+            i = ((S0 + d * cell * k - lo) / cell).astype(int)
+            go = np.where(occ[tuple(i.T)], np.minimum(go, (k * cell / reach) ** 0.8), go)
+        see += w * go
+        total += w
+    return see / np.maximum(total, 1e-6)
+
+
+def samples(V, T):
+    """Points all over a mesh: its corners, the middles of its triangles and of their sides."""
+    A = V[T]
+    return np.concatenate([V, A.mean(1), (A[:, 0] + A[:, 1]) / 2, (A[:, 1] + A[:, 2]) / 2, (A[:, 2] + A[:, 0]) / 2])
+
+
+def groups(Q, own, n, near):
+    """Joins all pieces that come closer to each other than near. Q: points, own: the piece of every point. Returns the group of every piece."""
+    c = np.floor((Q - Q.min(0)) / near).astype(np.int64) + 2
+    size = c.max(0) + 3
+    key = (c[:, 0] * size[1] + c[:, 1]) * size[2] + c[:, 2]
+    order = np.argsort(key, kind='stable')
+    cell, first, count = np.unique(key[order], return_index=True, return_counts=True)
+    pairs = []
+    for dx, dy, dz in [(x, y, z) for x in (0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) >= (0, 0, 0)]:
+        to = cell + (dx * size[1] + dy) * size[2] + dz
+        j = np.minimum(np.searchsorted(cell, to), len(cell) - 1)
+        a = np.nonzero(cell[j] == to)[0]
+        b = j[a]
+        many = count[a] * count[b]
+        i = np.repeat(np.arange(len(a)), many)
+        k = np.arange(many.sum()) - np.repeat(np.cumsum(many) - many, many)
+        u, v = order[first[a][i] + k // count[b][i]], order[first[b][i] + k % count[b][i]]
+        m = own[u] != own[v]
+        u, v = u[m], v[m]
+        m = ((Q[u] - Q[v]) ** 2).sum(1) < near * near
+        pairs.append(np.unique(own[u[m]] * n + own[v[m]]))
+    to = np.arange(n)
+
+    def root(i):
+        while to[i] != i:
+            to[i] = to[to[i]]
+            i = to[i]
+        return i
+
+    for q in np.unique(np.concatenate(pairs)):
+        a, b = root(q // n), root(q % n)
+        if a != b:
+            to[a] = b
+    return np.array([root(i) for i in range(n)])
+
+
+def hold(near=0.012):
+    """No leaf floats. What does not hang together with the wood moves until it touches: leaves of the painting along the line of sight, so the painting stays as it is, the others straight to their neighbour."""
+    global front_net
+    trunk = samples(wood[0].V.astype(float), wood[0].T)
+    gone, moved, start = np.zeros(len(B.V), bool), 0, np.cumsum([0] + [len(v) for v in B.V])
+    for turn in range(6):
+        n = len(B.V)
+        P = [samples(v, t - o) for v, t, o in zip(B.V, B.T, start)]
+        own = np.concatenate([np.repeat(np.arange(n), [len(q) for q in P]), np.full(len(trunk), n)])
+        Q = np.concatenate(P + [trunk])
+        alive = np.append(~gone, True)[own]
+        g = groups(Q[alive], own[alive], n + 1, near)
+        fast = np.unique(g[:n][~gone & (g[:n] != g[n])])
+        if not len(fast):
+            break
+        base = Q[alive & (g[own] == g[n])]
+        bx, by = seen(base)
+        for f in fast:
+            who = np.nonzero((g[:n] == f) & ~gone)[0]
+            q = np.concatenate([P[i] for i in who])
+            if (OWN[who] == 1).any():
+                x, y = seen(q)
+                o = base[(bx > x.min() - 6) & (bx < x.max() + 6) & (by > y.min() - 6) & (by < y.max() + 6)]
+                away = np.linalg.norm(q.mean(0) - EYE_AT)
+                best = None
+                for t in sorted(np.arange(-0.40, 0.405, 0.01), key=abs):
+                    if len(o) and ((((EYE_AT + (q - EYE_AT) * (1 + t / away))[:, None] - o[None]) ** 2).sum(-1).min() < (0.6 * near) ** 2):
+                        best = 1 + t / away
+                        break
+                if best is not None:
+                    for i in who:
+                        B.V[i] = EYE_AT + (B.V[i] - EYE_AT) * best
+                    moved += len(who)
+                    continue
+            close = base[np.linalg.norm(base - q.mean(0), axis=1) < 0.30]
+            if not len(close):
+                gone[who] = True
+                continue
+            d = ((q[:, None] - close[None]) ** 2).sum(-1)
+            a, b = np.unravel_index(d.argmin(), d.shape)
+            o = close[b] - q[a]
+            o = o * max(1 - 0.5 * near / np.linalg.norm(o), 0)
+            if (OWN[who] == 1).any() or all(hidden(B.V[i][:OPEN] + o) for i in who):
+                for i in who:
+                    B.V[i] = B.V[i] + o
+                moved += len(who)
+            else:
+                gone[who] = True
+        front_net = np.full(NZ, 99.0)
+        for i in np.nonzero(OWN == 1)[0]:
+            cover(B.V[i], B.T[i] - start[i], front_net)
+    print(moved, 'leaves moved until they touch the tree,', int(gone.sum()), 'went')
+    return ~gone
+
+
+OWN, OPEN = np.array(OWN), 10                                                                  # OPEN: the points round the edge of a leaf
 part = shown(B)
-ball = np.array([len(uv) > 20 for uv in B.UV])
-print(len(part) - ball.sum(), 'leaves,', (part[~ball] < 0.10).sum(), 'of them hidden from every side')
-B = only(B, ball | (part >= 0.10))
+keep = (OWN == 1) | (part >= np.where(OWN == 0, 0.02, 0.12))
+print(len(part), 'pieces,', (~keep).sum(), 'of them hidden from every side')
+B, OWN = only(B, keep), OWN[keep]
+keep = hold()
+B, OWN = only(B, keep), OWN[keep]
 Vw, Nw, Tw = np.concatenate(B.V), np.concatenate(B.N), np.concatenate(B.T)
-see = sky(Vw, Nw, Tw, cell=0.045, reach=0.7)
-i = 0
-for uv_ in B.UV:                                            # dark inside, between and under the bunches
-    s_ = see[i:i + len(uv_)]
-    uv_[:, 1] = np.clip(uv_[:, 1] * (0.62 + 0.42 * step(0.08, 0.60, s_)), 0.02, 0.98)
+see, deep = free(Vw, Nw, Tw), sky(Vw, Nw, Tw, cell=0.045, reach=0.7)
+i, share = 0, []
+for uv_, own in zip(B.UV, OWN):                                                               # dark in the gaps between the leaves and deep inside
+    s_, d_ = see[i:i + len(uv_)], deep[i:i + len(uv_)]
+    f = (0.52 + 0.48 * step(0.08, 0.70, s_)) * (0.85 + 0.15 * step(0.05, 0.45, d_))
+    if own == 1:
+        q = np.where(FINE[6] > 0.5, 1.0, 0.4)
+        a = (q * f).sum() / q.sum()
+        share.append((a, a * SEEN[len(share), 8] - (q * f * uv_[:, 1]).sum() / q.sum()))       # its mean light is this part of the number in the table, less the second
+    uv_[:, 1] = np.clip(uv_[:, 1] * f, 0.02, 0.99)
     i += len(uv_)
-pal = palette([(0.0, '1e290b', '28350e', '323f10'), (0.25, '4c5610', '626a14', '787c18'), (0.50, '8c8a18', 'b0a81e', 'cabc26'), (0.72, 'baae22', 'dccb2c', 'eeda3c'), (0.88, 'dcc832', 'f2de48', 'faea64'), (1.0, 'eedc52', 'f9ec72', 'fdf49a')])
-wood[0].N = unit_rows(wood[0].N + 0.45 * UP).astype(F32)                                    # the bark takes some light from the sky, so the trunks are not flat
-nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024, apart=True)                   # the scene lights the trunks from the front left
-print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
+# across: olive green to gold, down: from the shade to the light
+pal = palette([(0.0, '121c06', '1a2006', '202106'), (0.25, '36460c', '464e0c', '54500c'), (0.50, '708418', '8c9016', 'a28c12'), (0.72, 'a0ae22', 'c8be22', 'deb81c'), (0.88, 'd6de34', 'f0e238', 'fcd42e'), (1.0, 'f9f688', 'fff484', 'ffe86c')])
+wood[0].N = unit(wood[0].N + 0.45 * UP).astype(F32)                                           # the bark takes some light from the sky, so the trunks are not flat
+nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024, apart=True)                    # the scene lights the trunks from the front left
+print(f'{time.time() - t0:5.1f}s', (OWN == 1).sum(), 'painted and', (OWN == 2).sum(), 'other leaves,', (OWN == 0).sum(), 'hearts,', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
+# what the picture shows where, for birchfit.py
+net, ids = np.full(NZ, 99.0), np.full(NZ, -1, np.int16)
+cover(wood[0].V, wood[0].T, net, ids, -2)
+i = j = 0
+for V_, T_, own in zip(B.V, B.T, OWN):
+    cover(V_, T_ - i, net, ids, j if own == 1 else -3)
+    i, j = i + len(V_), j + (own == 1)
+(HERE.parent / 'cache').mkdir(exist_ok=True)
+np.savez_compressed(HERE.parent / 'cache' / 'birch_net.npz', ids=ids, wood=wood_net < 90, back=np.array(share), pal=np.round(pal * 255).astype(np.uint8))
+print('seen in the picture: %d places of painted leaves, %d of others' % ((ids >= 0).sum(), (ids == -3).sum()))

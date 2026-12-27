@@ -6,6 +6,7 @@ out/
 shots/
 __pycache__/
 assets/*_*_*.png
+!assets/log_?_shade.png
 assets/simm.glb
 assets/leina.glb
 assets/bronkings.glb

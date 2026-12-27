@@ -14,8 +14,8 @@ import sys
 import numpy as np
 
 BUILD = dict(oak='build_oak.py ../assets/oak.glb 11 left', oak_low='build_oak.py ../assets/oak_low.glb 23 low', oak_smith='build_oak.py ../assets/oak_smith.glb 31 smith', oak_front='build_oak.py ../assets/oak_front.glb 37 front',
-             pine='build_pine.py ../assets/pine.glb 5', pine_tall='build_pine.py ../assets/pine_tall.glb 5 tall 70', birch='build_birch.py ../assets/birch.glb 8',
-             **{n: f'build_shrubs.py ../assets {n}' for n in ('berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark')},
+             pine='build_pine.py ../assets/pine.glb 5', pine_tall='build_pine.py ../assets/pine_tall.glb 5 tall 70', pine_front='build_pine.py ../assets/pine_front.glb 5 front', pine_right='build_pine.py ../assets/pine_right.glb 5 right', birch='build_birch.py ../assets/birch.glb 8',
+             **{n: f'build_shrubs.py ../assets {n}' for n in ('berry_bush', 'berry_bush_b', 'berry_small', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch')},
              **{n: f'build_props.py ../assets {k}' for n, k in dict(flower_mound='mound', tent='tent', bench='bench', boulder='boulder', watering_can='can', daisies='daisies', log_a='logs', log_b='logs', log_c='logs',
                                                                     stone_a='stones', stone_b='stones', stone_c='stones').items()},
              posies='build_posies.py ../assets', grass_tuft='build_grass.py ../assets', grass_tall='build_grass.py ../assets')

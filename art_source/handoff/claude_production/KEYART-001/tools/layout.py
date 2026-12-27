@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 PPM = 192.0
 cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
-LEAN = dict(oak=21, oak_smith=21, oak_front=21, oak_low=21, pine=21, pine_tall=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
-H0 = dict(oak=3.20, oak_smith=3.20, oak_front=3.20, oak_low=2.75, pine=3.20, pine_tall=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
+LEAN = dict(berry_bush_b=8, berry_small=8, oak=21, oak_smith=21, oak_front=21, oak_low=21, pine=21, pine_tall=21, pine_front=21, pine_right=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, bush_left=6, bush_birch=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
+H0 = dict(berry_bush_b=0.66, berry_small=0.38, oak=3.20, oak_smith=3.20, oak_front=3.20, oak_low=2.75, pine=3.20, pine_tall=3.20, pine_front=3.20, pine_right=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
 items = []
 GAME = '--game' in sys.argv
 OUT = '../game/' if GAME else '../'
@@ -23,7 +23,7 @@ def tip(g, h, lean):
 
 
 # contact shade of loose things: half width, half depth, strength (they take it with them when they are picked up)
-BLOT = dict(stone_a=(0.28, 0.22, 0.85), stone_b=(0.36, 0.27, 0.85), stone_c=(0.13, 0.11, 0.80), log_a=(0.42, 0.19, 0.72), log_b=(0.42, 0.23, 0.72), log_c=(0.44, 0.25, 0.72), simm=(0.30, 0.22, 0.60), leina=(0.28, 0.20, 0.60), bronkings=(0.36, 0.25, 0.60))
+BLOT = dict(stone_a=(0.28, 0.22, 0.85), stone_b=(0.36, 0.27, 0.85), stone_c=(0.13, 0.11, 0.80), log_a=(0.36, 0.13, 0.42), log_b=(0.38, 0.16, 0.38), log_c=(0.40, 0.18, 0.42), simm=(0.30, 0.22, 0.60), leina=(0.28, 0.20, 0.60), bronkings=(0.36, 0.25, 0.60))
 
 
 def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw):
@@ -146,7 +146,7 @@ if not GAME:
 # props
 put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1106.8, 557.7, scale=1.07, yaw=-41.1, squash=[1.0, 1.093, 0.724])    # fitted to the painted corners
-put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 0.75), (1318, 732, 44, 8, 0, 0.85), (1382, 726, 24, 10, -28, 0.80)))
+put('boulder', 1316, 693, scale=1.13, yaw=0, blot=[0.01, 0.01, 0.0], soles=soles((1262, 721, 30, 9, 22, 0.95, [0.09, 0.22, 0.16]), (1318, 733, 46, 8, 0, 0.92, [0.09, 0.22, 0.16]), (1378, 727, 32, 11, -24, 0.95, [0.09, 0.22, 0.16]), (1232, 709, 14, 6, 30, 0.90, [0.09, 0.22, 0.16])))
 # trees seen in the painting
 put('oak', 227, 628, scale=0.8876, yaw=0, bark=[1.23, 1.26, 1.15])
 put('oak_smith', 1468, 338, scale=0.8313, yaw=0, bark=[1.25, 1.28, 1.17], tone=[1.12, 1.08, 1.05])
@@ -158,25 +158,24 @@ put('pine', 971, 254, scale=0.86, yaw=0, squash=[1.0, 0.93, 1.0], tone=[0.84, 0.
 put('pine_tall', 1988.3, 847.6, scale=0.916, yaw=70, tone=[1.08, 1.04, 0.98], bark=[0.50, 0.78, 0.88])
 put('pine', 1759.5, 388.5, scale=0.886, yaw=6, tone=[0.48, 0.55, 0.66])
 put('pine', 436, 1420, top=998, yaw=0, tone=[0.59, 0.69, 0.71])
-put('pine_tall', 1324, 1262, scale=0.69, yaw=70, squash=[1.0, 0.87, 1.0], tone=[1.02, 0.90, 0.62])
-put('pine', 1927.9, 1188, scale=0.732, yaw=20, squash=[1.10, 0.87, 1.10], tone=[0.90, 0.91, 0.82])
+put('pine_front', 1322, 1312, scale=0.6686, yaw=0)
+put('pine_right', 1925, 1196, scale=0.6498, yaw=0)
 put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
-put('berry_bush', 643, 890, scale=0.92, yaw=130)
-put('berry_bush', 1752, 655, scale=0.62, yaw=200, squash=[1.0, 0.80, 1.0])
+put('berry_bush_b', 643, 890, scale=0.92, yaw=0)
+put('berry_small', 1752, 655, scale=1.0, yaw=0)
 put('flower_mound', 505, 1030, scale=1.02, yaw=0)
-put('mound_a', -6, 622, scale=1.15, yaw=30, tone=[0.93, 0.92, 0.95])
-put('mound_lime', -84, 594, scale=1.1, yaw=70)
-put('mound_b', 292, 616, scale=0.74, yaw=80, tone=[0.66, 0.80, 0.90])
-put('mound_lime', 1812, 1306, scale=1.28, yaw=95, tone=[1.16, 1.12, 1.04])
-put('mound_lime', 1762, 1376, scale=1.00, yaw=60, tone=[1.12, 1.08, 1.0])
-put('mound_lime', 2032, 1345, scale=1.60, yaw=250, tone=[1.12, 1.10, 1.0])
-put('mound_a', 1540, 1200, scale=0.60, yaw=220, tone=[0.72, 0.80, 0.80])
-put('mound_dark', 1500, 953, scale=1.0, yaw=20, tone=[0.85, 0.90, 0.62])
-for px, py, sc, yaw in [(1512, 1072, 0.95, 140), (1610, 1064, 1.15, 250), (1722, 1088, 1.10, 40), (1560, 985, 1.10, 310), (1668, 975, 1.10, 100)]:          # the dark leaves behind the birch
-    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.74, 0.72, 0.46])
-put('mound_b', 1378, 308, scale=1.04, yaw=0, tone=[1.08, 1.05, 0.56])
+put('bush_left', 10, 632, scale=1.0, yaw=0, tone=[1.45, 1.40, 1.30])
+put('mound_b', 118, 553, scale=0.28, yaw=270, squash=[1.0, 1.7, 1.0], tone=[0.88, 0.87, 1.00])   # the small dark shrub with yellow specks behind it
+put('mound_b', 123, 599, scale=0.20, yaw=0, squash=[1.0, 1.7, 1.0], tone=[1.45, 1.40, 1.20])   # the yellow tuft in front of that
+put('mound_b', 292, 616, scale=0.74, yaw=45, tone=[0.95, 1.00, 0.95])
+put('mound_lime', 1862, 1330, scale=1.0, yaw=0, tone=[1.20, 1.15, 1.05])
+put('mound_a', 1542, 1180, scale=0.65, yaw=0, tone=[1.10, 1.10, 1.00])
+put('bush_birch', 1590, 1070, scale=1.0, yaw=0, tone=[1.0, 1.0, 1.0])
+for px, py, sc, yaw in [(1500, 953, 1.0, 20), (1560, 985, 1.0, 310), (1668, 975, 1.1, 100)]:   # the dark leaves behind the birch
+    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.90, 0.92, 0.86])
+put('mound_b', 1378, 308, scale=1.04, yaw=0, tone=[1.15, 1.12, 1.00])
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
 put('mound_a', 60, 330, scale=1.0, yaw=0)
 put('flower_mound', 1222, 78, scale=0.74, yaw=200)
@@ -197,7 +196,7 @@ for px, py, part, sc in [
         (1187, 320, 'Sun', 1.75), (1160, 306, 'Gold', 1.4), (1238, 312, 'Gold', 1.1), (1208, 342, 'Warm', 1.2), (1305, 264, 'Sun', 1.2), (1350, 372, 'Gold', 1.35), (1337, 377, 'White', 0.7), (1391, 387, 'Gold', 1.15), (1359, 424, 'Dots', 0.7),
         (1550, 454, 'Sun', 2.0), (1500, 392, 'Warm', 0.9), (1489, 382, 'Gold', 0.8), (1481, 424, 'Dots', 0.6), (1583, 430, 'Gold', 1.0), (1607, 466, 'Gold', 0.75), (1572, 488, 'Dots', 0.8),                                                                    # behind the smith
         (1657, 598, 'Dots', 1.35), (1626, 588, 'Dots', 1.0), (1648, 640, 'White', 0.55), (1650, 664, 'Warm', 0.9), (1566, 688, 'Dots', 0.9), (1645, 712, 'Gold', 0.6), (1622, 530, 'Warm', 0.7), (1795, 506, 'Gold', 0.9),
-        (362, 563, 'Bell', 1.5), (370, 620, 'Gold', 1.4), (363, 674, 'Warm', 1.35), (395, 674, 'Dots', 1.0), (320, 696, 'Warm', 1.1), (430, 662, 'Dots', 0.9), (322, 664, 'Bell', 0.5), (114, 618, 'Gold', 1.7), (110, 536, 'White', 1.1),      # beside the left oak
+        (362, 563, 'Bell', 1.5), (370, 620, 'Gold', 1.4), (363, 674, 'Warm', 1.35), (395, 674, 'Dots', 1.0), (320, 696, 'Warm', 1.1), (430, 662, 'Dots', 0.9), (322, 664, 'Bell', 0.5),      # beside the left oak
         (512, 864, 'Pink', 0.75), (540, 862, 'Dots', 0.9), (525, 908, 'Dots', 1.2), (440, 919, 'Dots', 0.9), (235, 1062, 'Warm', 1.5), (280, 1088, 'Warm', 1.1),                                            # beside the berries and in front of the lower oak
         (600, 950, 'White', 0.95), (658, 995, 'Pink', 1.10), (716, 1022, 'Pink', 1.25), (806, 994, 'Gold', 0.65), (915, 1022, 'Dots', 0.9), (880, 1056, 'White', 0.6), (1038, 1062, 'White', 1.25), (698, 1078, 'Warm', 1.0), (960, 1066, 'Warm', 0.8),      # in front
         (1508, 1226, 'Gold', 1.5), (1530, 1232, 'Warm', 1.3), (1552, 1226, 'Gold', 1.0), (1572, 1256, 'White', 0.9), (1541, 1140, 'White', 1.0), (1960, 176, 'White', 1.5), (2010, 176, 'Pink', 1.9), (1985, 262, 'White', 1.3), (1975, 256, 'Gold', 1.0), (1575, 232, 'Pink', 1.2), (1603, 228, 'Sun', 1.0),                      # right
@@ -217,7 +216,7 @@ for px, py, a, s in [(-60, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560,
                      (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2310, 1190, 'pine', 1.15)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
-                     (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
+                     (75, 464, 'mound_dark', 0.85), (30, 900, 'mound_a', 1.1), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
 # small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
@@ -245,7 +244,7 @@ while made < 80:
 
 if GAME:
     # herbs that can be picked: kind, place on the ground in metres, size, turn
-    ROOM = dict(oak=0.60, oak_smith=0.60, oak_front=0.60, oak_low=0.60, pine=0.42, pine_tall=0.42, birch=0.50, berry_bush=0.48, flower_mound=0.72, tent=0.90, bench=0.80, boulder=0.66, mound_a=0.56, mound_b=0.42, mound_lime=0.54, mound_dark=0.54)
+    ROOM = dict(berry_bush_b=0.48, berry_small=0.27, oak=0.60, oak_smith=0.60, oak_front=0.60, oak_low=0.60, pine=0.42, pine_tall=0.42, pine_front=0.42, pine_right=0.42, birch=0.50, berry_bush=0.48, flower_mound=0.72, tent=0.90, bench=0.80, boulder=0.66, mound_a=0.56, mound_b=0.42, mound_lime=0.85, mound_dark=0.54, bush_left=0.62, bush_birch=0.70)
     big = [(i['pos'][0], i['pos'][2], ROOM[i['asset']] * i['scale']) for i in items if i['asset'] in ROOM]
     herbs = [h for h in (
         ('C', 5.04, -2.31, 0.59, 351), ('C', -3.88, -0.04, 0.66, 116), ('A', 3.26, 2.31, 0.66, 47), ('C', -1.66, 2.74, 0.62, 104), ('A', -3.68, 2.51, 0.58, 35),
@@ -260,7 +259,7 @@ if GAME:
         items.append(dict(asset='herbs_hb001', part='HB001_' + part, pos=[x, 0.0, z], yaw=turn, scale=size, lean=0))
     # trees at the edge whose shade would lie on a lawn that is bright in the painting
     for i in items:
-        if i['asset'] in ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'birch'):
+        if i['asset'] in ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'birch'):
             px, py = cam.project(i['pos'])[:2]
             if (py < 300 and i['pos'][2] > -7.0) or px < -100 or (px < 600 and py > 1250):
                 i['dim'] = False
@@ -327,15 +326,15 @@ Image.fromarray((np.clip(spread(sg, 512) / 1.5, 0, 1) * 255 + 0.5).astype(np.uin
 macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 1.40, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 1.46
 # small plants that stand in the painted shade of the trees are darker and a little cooler; trees throw no shade on the clearing here (see tree_sun in look.gd)
 for i in items:
-    if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark') and 'tone' not in i:
+    if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch') and 'tone' not in i:
         px, py = cam.project(i['pos'])[:2]
         r, s = np.clip(py / 1270 * ROWS - 0.5, 0, ROWS - 1), np.clip(px / 2048 * COLS - 0.5, 0, COLS - 1)
         k = 1 - float(np.clip((tg[int(round(r)), int(round(s))] - 0.10) / 0.55, 0, 1))
         if k > 0.05:
             i['tone'] = [round(1 - 0.46 * k, 3), round(1 - 0.40 * k, 3), round(1 - 0.32 * k, 3)]
 # contact shade under everything that stays where it is: half width, half depth, strength
-FOOT = dict(oak=(0.72, 0.62, 0.62), oak_smith=(0.72, 0.62, 0.62), oak_front=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), pine_tall=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.44, 0.36, 0.66), boulder=(0.60, 0.46, 0.66), tent=(0.80, 0.62, 0.62),
-            mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.52, 0.44, 0.45), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
+FOOT = dict(oak=(0.72, 0.62, 0.62), oak_smith=(0.72, 0.62, 0.62), oak_front=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), pine_tall=(0.62, 0.52, 0.72), pine_front=(0.62, 0.52, 0.72), pine_right=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.78, 0.46, 0.97), berry_bush_b=(0.58, 0.44, 0.95), berry_small=(0.46, 0.30, 0.96), boulder=(0.60, 0.46, 0.66), tent=(0.80, 0.62, 0.62),
+            mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.95, 0.46, 0.45), bush_left=(0.62, 0.48, 0.55), bush_birch=(0.85, 0.24, 0.45), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
 light = np.ones((N, N), np.float32)
 for i in items:
     if i['asset'] in FOOT:
@@ -364,5 +363,13 @@ if os.path.exists('light.json') and '--plain' not in sys.argv:
         if new:
             i['bark'] = [round(a * b / c, 3) for a, b, c in zip(i.get('tone', [1, 1, 1]), i.get('bark', [1, 1, 1]), new['tone'])]
             i.update(new)
-json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open(OUT + 'layout.json', 'w'), indent=1)
-print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'tile x', [round(float(cam.ground(x, 620)[0]), 3) for x in (757, 843, 920)], 'z', [round(float(cam.ground(1000, y)[2]), 3) for y in (620, 700, 783)])
+# The seams of the paving. Each one that the painting shows runs through two measured pixels; depth: how many of 255 it is darker than the slab beside it, divided by 20
+seam_x = []
+for (px0, py0), (px1, py1), far, near in (((677, 701), (674, 767), 0.15, 0.50), ((761, 510), (749, 840), 0.40, 1.60), ((848, 600), (837, 860), 0.20, 1.00), ((920, 480), (916, 860), 0.03, 0.05),
+                                          ((990, 600), (983, 850), 0.15, 0.30), ((1067, 611), (1066, 875), 0.70, 0.75), ((1162, 633), (1165, 880), 0.75, 0.40)):
+    a, b = cam.ground(px0, py0), cam.ground(px1, py1)
+    m = (b[0] - a[0]) / (b[2] - a[2])
+    seam_x.append([round(float(v), 4) for v in (a[0] - m * a[2], m, far, near)])
+seam_z = [[round(float(cam.ground(1000, y)[2]), 4), left, right] for y, left, right in ((476, 0.0, 0.0), (548.5, 0.75, 0.60), (620.3, 0.70, 0.70), (699.3, 0.90, 0.80), (784, 0.85, 0.70), (866.5, 0.55, 0.52), (935, 0.40, 0.70))]
+json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN, seam_x=seam_x, seam_z=seam_z), items=items, shade=shade), open(OUT + 'layout.json', 'w'), indent=1)
+print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'seams', seam_x, seam_z)
