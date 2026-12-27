@@ -20,6 +20,7 @@ const TESTS := [
 	"test_marks_hold_still_and_come_first",
 	"test_nothing_else_hurts",
 	"test_touching_does_not_hurt",
+	"test_reach_from_the_body",
 	"test_knocks_count",
 	"test_bow_and_tools",
 	"test_stage_is_kept",
@@ -436,6 +437,26 @@ func test_knocks_count() -> bool:
 	return true
 
 
+func test_reach_from_the_body() -> bool:
+	for d in [36.0, 45.0, 55.0, 65.0, 71.0, 74.0, 90.0]:
+		for turn in 8:
+			for by_key in [false, true]:
+				var pl := awake()
+				pl.w.boss.mode = "tired"
+				pl.w.boss.d = 9.0
+				var way := Vector2.RIGHT.rotated(turn * PI / 4)
+				pl.w.state.player.x = pl.w.boss.x + way.x * d
+				pl.w.state.player.y = pl.w.boss.y + way.y * d
+				pl.frame([])
+				pl.w.aim = {"x": way.x, "y": way.y}                       # looking away from Lavatron
+				if by_key: Combat.key_down(pl.w, "Space")
+				pl.frame([] if by_key else [2])
+				run(pl, 0.1)
+				check((pl.w.boss.hp < 60.0) == (d < 72.0), "a swing from %d away, direction %d, key %s" % [d, turn, by_key])
+				check(pl.w.state.health == 5, "standing near does not hurt (%d, %d, %s)" % [d, turn, by_key])
+	return true
+
+
 func test_bow_and_tools() -> bool:
 	for tool in 5:
 		var pl := awake(56.5, 14.4)
@@ -446,6 +467,19 @@ func test_bow_and_tools() -> bool:
 		pl.frame([2])
 		run(pl, 0.5)
 		check(pl.w.boss.hp < 60.0, "%s reaches Lavatron" % Combat.TOOLS[tool])
+	for x in [-40.0, -30.0, 0.0, 30.0, 40.0]:                 # past the middle, straight up
+		var side := awake(56.5, 17.0)
+		side.w.state.player.x += x
+		side.w.state.tools = Combat.TOOLS.duplicate()
+		side.w.tool = 3
+		side.w.aim = {"x": 0.0, "y": -1.0}
+		side.w.boss.d = 9.0
+		Combat.key_down(side.w, "Space")
+		run(side, 1.3)
+		side.w.aim = {"x": 0.0, "y": -1.0}
+		Combat.key_up(side.w, "Space")
+		run(side, 0.8)
+		check(side.w.boss.hp < 60.0, "an arrow %d beside the middle lands on the body" % x)
 	var far := awake(56.5, 16.8)
 	far.w.state.tools = Combat.TOOLS.duplicate()
 	far.w.tool = 3

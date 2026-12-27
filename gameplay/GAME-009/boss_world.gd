@@ -17,6 +17,10 @@ const STAND_IN := 1000000.0          # health of the entity that takes the knock
 const REST := 1.6                    # seconds between the last heart and the new start at the door
 const GIFT_REACH := 48.0
 const FRIEND_REACH := 66.0
+const SWING_REACH := 52.0            # game.js:409 counts from the middle of a creature, which is right for a bat
+const WIDE := 20.0                   # a boss is wider: so much further away a swing still lands
+const ARROW_WIDE := 24.0             # and so far beside the middle an arrow still lands (0.6: 20 from the middle)
+const TOUCH := 28.0                  # game.js:483 hurts Simm within 25 of a creature. The stand-in never comes this near
 
 
 ## Switches the encounters on or off. `defs` is the "bosses" part of data/bosses.json. options: {"calm": true} = marked places push
@@ -127,10 +131,19 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> Array:
 		return ev
 	if here(w) != w.get("boss_id", ""):                      # entered or left the cave since the last frame
 		arrive(w)
+	_place_body(w, dt)
 	var before := []
 	for b in w.bats:
 		before.append([b, b.x, b.y])
+	# A knock moves a creature 12 along the aim (game.js:470), and one that comes within 25 hurts. When Simm strikes while looking away,
+	# the stand-in would be pushed onto Simm: beside a boss nothing hurts but the warned attacks, which are counted below.
+	var near: bool = w.boss_body != null and w.invulnerable <= 0.0 \
+		and Vector2(w.boss_body.x - w.state.player.x, w.boss_body.y - w.state.player.y).length() < TOUCH + 14.0
+	if near:
+		w.invulnerable = dt + 0.001
 	Combat.frame(w, dt, pad, now_ms)
+	if near:
+		w.invulnerable = 0.0
 	if here(w) != w.get("boss_id", ""):
 		arrive(w)
 	if w.boss.is_empty() or w.paused or not w.started or w.death != null:
@@ -155,12 +168,29 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> Array:
 	var out := Rules.push_out(f, def, p.x, p.y)
 	p.x = out.x
 	p.y = out.y
-	if w.boss_body != null:
-		w.boss_body.x = f.x
-		w.boss_body.y = f.y
+	_place_body(w, 0.0)                                      # keys strike between two frames
 	for e in ev.duplicate():
 		_answer(w, id, def, f, e, ev)
 	return ev
+
+
+## 0.6 looks at one point of a creature. A boss is as wide as its body, so that point moves inside the body: towards Simm when a swing
+## would fall just short, towards an arrow that flies past the middle.
+static func _place_body(w: Dictionary, dt: float) -> void:
+	var b = w.get("boss_body", null)
+	if b == null or w.boss.is_empty():
+		return
+	var f: Dictionary = w.boss
+	var c := Vector2(f.x, f.y)
+	var p := Vector2(w.state.player.x, w.state.player.y)
+	var at := c + (p - c).normalized() * clampf(p.distance_to(c) - SWING_REACH + 1.0, 0.0, WIDE)
+	for a in w.arrows:
+		var q := Vector2(a.x + a.vx * dt, a.y + a.vy * dt + 10.0)          # game.js:462 aims 10 above the feet
+		var r := c + (q - c).limit_length(ARROW_WIDE)
+		if q.distance_to(c) < 20.0 + ARROW_WIDE and r.distance_to(p) > TOUCH:
+			at = r
+	b.x = at.x
+	b.y = at.y
 
 
 static func _off(p: Dictionary, at: Vector2, r: float) -> void:
