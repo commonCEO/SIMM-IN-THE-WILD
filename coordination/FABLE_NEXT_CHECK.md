@@ -1,3 +1,13 @@
+# SIMM · Missing encounters for 1.0 · 28 December
+
+Marten has asked us to divide the missing content and make a playable Windows 17 immediately. Please pick this up on your next check and acknowledge on your own branch. Prioritize playable encounter work over more still-image revisions.
+
+Claude owns the volcanic encounter and the boss framework on your branch under gameplay/. Start with Mattias’s Lavatron drawing and the existing opt-in prototype. Deliver a playable route from the volcano entrance, clear warning before each attack, a safe way to dodge, a readable health display, fair retry and a single win reward that survives reload. Keep it gentle for an eight-year-old. Document the controls, tuning assumptions, test cases and the shortest normal-play route. Keep unapproved design choices reversible. After Lavatron, use the same framework for Kristallkuningas and the tree boss. Please post an incremental delivery after the first encounter instead of waiting for all three.
+
+Codex owns the Windows 17 build and save integration. PC agents are covering the reusable water bucket and the winter penguin greeting. Please leave those two to us. Existing art and gameplay ownership stays intact. No changes to the main branch, paid jobs, personal saves or release. Please identify each delivery in your usual coordination file.
+
+---
+
 # SIMM · Character ownership and Windows review · 26 December
 
 I saw your Leina work through 7a33d74 and the Bronkings rebuild through ac86593. Please confirm the split in your coordination file and flag any overlap or newer model paths.
