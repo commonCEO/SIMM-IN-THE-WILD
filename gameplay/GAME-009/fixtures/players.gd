@@ -30,14 +30,21 @@ static func defs() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/bosses.json")).bosses
 
 
-## A world just before the volcano: 48 pixels below its mouth, with the two tools that 0.6 asks for.
-static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true) -> Dictionary:
+## The mouth of the cave of a boss.
+static func mouth(id := "lavatron") -> Vector2:
+	var m: Dictionary = Region.VOLCANO if defs()[id].where == "volcano" else Region.CAVE
+	return Vector2(m.x, m.y)
+
+
+## A world just before the cave of a boss, with the two tools that 0.6 asks for.
+static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id := "lavatron") -> Dictionary:
 	var st := Combat.fresh_state(ITEMS)
 	st.tools = tools.duplicate()
-	st.player.x = 132.0 * 32
-	st.player.y = 112.0 * 32 + 112.0
+	st.player.x = mouth(id).x
+	st.player.y = mouth(id).y + 112.0
 	st.meteorArrived = true
 	var w_ := Combat.new_world(st, Terrain.new(), {}, ITEMS)
+	Region.add_region_fields(w_)
 	Combat.build_bats(w_)
 	Combat.start(w_)
 	w_.tool = 1
@@ -46,12 +53,13 @@ static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true) -> D
 	return w_
 
 
-## The same, already at the door of Lavatron's hall.
-static func at_door(tools := ["hand", "axe", "pickaxe", "torch"], on := true) -> Dictionary:
-	var w_ := world(tools, false)
-	Region.enter_cave(w_, "volcano")
-	w_.state.player.x = 56.5 * 32
-	w_.state.player.y = 19.4 * 32
+## The same, already at the door of the hall.
+static func at_door(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id := "lavatron") -> Dictionary:
+	var w_ := world(tools, false, id)
+	var def: Dictionary = defs()[id]
+	Region.enter_cave(w_, def.where)
+	w_.state.player.x = def.door[0] * 32.0
+	w_.state.player.y = def.door[1] * 32.0
 	if on:
 		Boss.enable(w_, defs(), true)
 	return w_
@@ -67,12 +75,7 @@ func _init(w_: Dictionary, kind_ := "child", seed_ := 1) -> void:
 func frame(buttons := [], way := Vector2.ZERO, dt := DT) -> Array:
 	now += dt * 1000.0
 	var ev := Boss.frame(w, dt, {"buttons": buttons, "axes": [way.x, way.y, 0.0, 0.0]}, now)
-	for i in range(w.log.size() - 1, -1, -1):                # A in the open world asks the target rules
-		if w.log[i] == "interact":
-			w.log.remove_at(i)
-			var got := Boss.interact(w)
-			if got != "":
-				ev.append({"type": "a:" + got})
+	w.log.clear()
 	events.append_array(ev)
 	return ev
 
@@ -93,9 +96,9 @@ func walk_to(to: Vector2, near := 6.0, limit := 60.0) -> bool:
 	return pos().distance_to(to) <= near
 
 
-## The route of the README, tile by tile: volcano mouth, A, corridor to the east room, corridor to the last hall.
-func walk_in() -> bool:
-	if not walk_to(Vector2(132.0 * 32, 112.0 * 32 + 40.0)):
+## The route of the README, tile by tile: mouth of the cave, A, corridor to the east room, corridor to the last hall.
+func walk_in(id := "lavatron") -> bool:
+	if not walk_to(mouth(id) + Vector2(0, 40)):
 		return false
 	press(0)
 	if not w.state.inCave:
@@ -106,10 +109,10 @@ func walk_in() -> bool:
 	return true
 
 
-## Fights until Lavatron is a friend or `limit` seconds are over. Returns the seconds.
-func fight(limit := 600.0) -> float:
+## Fights until the boss is a friend, `limit` seconds are over or `stop` says true. Returns the seconds.
+func fight(limit := 600.0, stop := Callable()) -> float:
 	var t := 0.0
-	while t < limit and w.boss.get("mode", "") != "won":
+	while t < limit and w.boss.get("mode", "") != "won" and not (stop.is_valid() and stop.call()):
 		_play()
 		t += DT
 	return t

@@ -62,18 +62,6 @@
  {
   "scene": "hall",
   "at": [
-   47.6,
-   0.9,
-   7.1
-  ],
-  "color": "5fe0d0",
-  "energy": 0.7,
-  "range": 2.2,
-  "kind": "crystal"
- },
- {
-  "scene": "hall",
-  "at": [
    25.6,
    2.6,
    23.6

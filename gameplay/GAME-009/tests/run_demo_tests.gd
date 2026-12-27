@@ -8,6 +8,7 @@ const Main := preload("res://demo/main.tscn")
 const Rules := preload("res://boss_rules.gd")
 const Boss := preload("res://boss_world.gd")
 const Combat := preload("res://combat_rules.gd")
+const Region := preload("res://region_rules.gd")
 const Players := preload("res://fixtures/players.gd")
 
 const TESTS := [
@@ -15,6 +16,12 @@ const TESTS := [
 	"test_route_by_pad",
 	"test_route_by_keyboard",
 	"test_marks_are_where_the_rules_are",
+	"test_many_marks_and_a_row",
+	"test_the_arrow_from_every_room",
+	"test_goals_after_the_present",
+	"test_goal_with_a_full_bag",
+	"test_hearts_lost_to_something_else",
+	"test_words_after_lost_tries",
 	"test_signs_do_not_cover_each_other",
 	"test_mouse",
 	"test_pause_sheet",
@@ -136,11 +143,12 @@ func test_texts() -> bool:
 	var r := RegEx.create_from_string("say\\(\"([a-z_]+)\"\\)")
 	var used := {}
 	for x in r.search_all(src): used[x.get_string(1)] = true
-	for a in m.w.boss_defs.lavatron.attacks: used["warn_" + a] = true
-	for g in m.w.boss_defs.lavatron.gift.items: used[g] = true
+	for b in m.stage.scenes.keys().filter(func(x): return Players.defs().has(x)):
+		for a in Players.defs()[b].attacks: check(m.texts.has("%s/warn_%s" % [b, a]), "warning of %s in words" % a)
+		for g in Players.defs()[b].gift.items: used[g] = true
 	for t in Combat.TOOLS: used["rod_name" if t == "rod" else t] = true
 	for id in used:
-		check(m.texts.has(id), "text for %s" % id)
+		check(m.texts.has(id) or m.stage.scenes.keys().all(func(b): return m.texts.has(b + "/" + id)), "text for %s" % id)
 	for id in m.texts:
 		for l in ["et", "en"]:
 			check(m.texts[id].get(l, "") != "", "%s in %s" % [id, l])
@@ -156,7 +164,8 @@ func _route(keys: bool) -> bool:
 	check(m.hud.v.goal.text == m.say("goal_enter"), "goal: go in")
 	check(m.hud.v.arrow != null, "an arrow shows the entrance")
 	check(h.walk_in(), "the way to the hall can be walked")
-	check(m.stage.place == "hall", "the hall is drawn")
+	check(m.hud.v.goal.text == m.say("goal_cool"), "at the door of the hall: cool it down")
+	check(m.stage.place == m.stage.scene.hall, "the hall is drawn")
 	check(m.pad_on != keys, "the signs belong to the device in the hands")
 	var seen := {}
 	var t := 0.0
@@ -167,7 +176,7 @@ func _route(keys: bool) -> bool:
 		if m.w.boss.mode == "tired": check(m.hud.v.prompt != null and m.hud.v.prompt.key == "x", "tired: the sign shows the button")
 		if m.w.boss.mode in ["warn", "strike", "tired"]: check(m.bar.v.on, "the bar is there in the fight")
 	check(m.w.boss.mode == "won", "Lavatron has cooled down")
-	for id in ["goal_find", "goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(id)), "the sign '%s' was shown" % id)
+	for id in ["goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(id)), "the sign '%s' was shown" % id)
 	check(seen.keys().any(func(x): return x in [m.say("warn_slam"), m.say("warn_spin")]), "the first warnings are said in words")
 	for i in 30: h.frame()
 	check(not m.bar.v.on, "no bar over a friend")
@@ -219,6 +228,158 @@ func test_marks_are_where_the_rules_are() -> bool:
 	return true
 
 
+## More places than Lavatron uses, and places that strike one after the other: every one is shown for as long as it can hurt.
+func test_many_marks_and_a_row() -> bool:
+	for kind in ["drops", "row"]:
+		var m = await scene()
+		m.new_start(true)
+		var d: Dictionary = m.w.boss_defs.lavatron.duplicate(true)
+		d.attacks.drops = {"shape": "drops", "n": 6, "r": 24, "near": 40, "far": 170, "gap": 14, "warn": 1.5, "strike": 0.25, "hearts": 1} if kind == "drops" else \
+			{"shape": "row", "n": 9, "first": 40, "r": 16, "gap": 30, "step": 0.12, "warn": 1.5, "strike": 0.25, "hearts": 1}
+		d.stages[0].pattern = ["drops"]
+		check(Rules.check(d).is_empty(), "the changed record is a good one: %s" % [Rules.check(d)])
+		m.w.boss_defs.lavatron = d
+		var h := Hands.new(m)
+		m.w.state.player.x = 51.0 * 32
+		m.w.state.player.y = 13.5 * 32
+		m.w.boss.mode = "pause"
+		m.w.boss.d = 0.05
+		var most := 0
+		var jumped := 0
+		var free: int = m.stage._pool.size()
+		for i in 200:
+			m.w.invulnerable = 1.0
+			h.frame()
+			var got: Dictionary = Rules.marks(m.w.boss)
+			most = maxi(most, got.shapes.size())
+			var shown: Array = m.stage._marks.filter(func(n): return n.visible)
+			var can: int = got.shapes.filter(func(s): return not got.strike or got.t < float(s.get("after", 0.0)) + 0.24).size()
+			if got.shapes.size(): check(shown.size() >= can and shown.size() <= got.shapes.size(), "%s: %d places shown, %d can still hurt" % [kind, shown.size(), can])
+			jumped = maxi(jumped, free - m.stage._pool.size())
+		check(most == 6 if kind == "drops" else most > 3, "%s: %d places at once" % [kind, most])
+		check(jumped > 20, "stones jump up in %s (%d)" % [kind, jumped])
+		m.queue_free()
+		await process_frame
+	return true
+
+
+## Simm stands anywhere in the cave and only follows the arrow.
+func test_the_arrow_from_every_room() -> bool:
+	var m = await scene()
+	for tile in [[32, 24], [28.5, 19.5], [15, 29], [10, 34], [18, 48], [12, 53], [46, 47], [40, 53], [45, 41], [57, 28], [64, 33], [50.5, 24], [33, 47], [16.5, 38], [23, 28]]:
+		m.new_start(true)
+		var h := Hands.new(m, "child", 1)
+		m.w.bats.clear()
+		m.w.bats.append(m.w.boss_body)
+		m.w.state.player.x = tile[0] * 32.0
+		m.w.state.player.y = tile[1] * 32.0
+		h.frame()
+		var t := 0.0
+		while t < 60.0 and not Boss._facing(m.w):
+			m.w.invulnerable = 1.0
+			var to: Vector2 = m._next(h.pos(), Vector2(m.w.boss.x, m.w.boss.y))
+			check(m.hud.v.arrow != null or m.hud.v.prompt != null, "an arrow is there at %s" % [h.pos() / 32.0])
+			h.frame([], (to - h.pos()).normalized())
+			t += h.DT
+		check(Boss._facing(m.w), "from %s the arrow leads to the hall (%.1f s, stopped at %s)" % [tile, t, h.pos() / 32.0])
+	return true
+
+
+func test_goals_after_the_present() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m, "quick", 1)
+	h.fight(120.0)
+	for i in 300: h.frame()
+	h.walk_to(Rules.gift_at(m.w.boss_defs.lavatron, m.w.boss), 40.0, 10.0)
+	h.press(0)
+	h.walk_to(Vector2(56.5, 17.0) * 32.0)
+	check(m.hud.v.goal.text == m.say("goal_done"), "a friend")
+	check(m.hud.v.arrow != null, "the arrow leads out")
+	var t := 0.0
+	while t < 40.0 and h.pos().distance_to(Vector2(32, 29) * 32.0) > 30.0:
+		m.w.invulnerable = 1.0
+		h.frame([], (m._next(h.pos(), Vector2(32, 29) * 32.0) - h.pos()).normalized())
+		t += h.DT
+	h.press(0)
+	check(not m.w.state.inCave, "out by the arrow after %.0f s" % t)
+	h.frame()
+	check(m.hud.v.goal.text == m.say("goal_done") and m.hud.v.arrow == null, "outside nothing sends Simm in again")
+	return true
+
+
+func test_goal_with_a_full_bag() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m, "quick", 1)
+	h.fight(120.0)
+	for i in 300: h.frame()
+	var n := 0
+	while Combat.add_item(m.w.state, "wood", 1) and n < 9999: n += 1
+	h.walk_to(Rules.gift_at(m.w.boss_defs.lavatron, m.w.boss), 40.0, 10.0)
+	h.press(0)
+	check(m.hud.v.rows.any(func(r): return r.text == m.say("full")), "the bag is full")
+	for i in 400: h.frame()
+	check(m.hud.v.goal.text == m.say("goal_room"), "the goal goes on saying so: %s" % m.hud.v.goal.text)
+	Region.exit_cave(m.w)
+	h.frame()
+	check(m.hud.v.goal.text == m.say("goal_room"), "outside too")
+	m.w.state.inventory.wood = 1
+	h.walk_to(Players.mouth() + Vector2(150, 170))
+	check(m.hud.v.goal.text == m.say("goal_gift") and m.hud.v.arrow != null, "with room in the bag the way back is shown")
+	return true
+
+
+func test_hearts_lost_to_something_else() -> bool:
+	var m = await scene()
+	var h := Hands.new(m)
+	h.walk_in()
+	h.walk_to(Vector2(50.5, 28.4) * 32.0)
+	m.w.invulnerable = 0.0
+	Combat.damage_player(m.w, 0)
+	m.w.bats.append({"x": h.pos().x + 6.0, "y": h.pos().y, "hp": 4.0, "phase": 0.0, "hit": 0, "caveKind": "volcano"})
+	m.w.invulnerable = 0.0
+	var before: float = m.w.state.health
+	for i in 40: h.frame()
+	check(m.w.state.health < before, "a bat bites")
+	check(m.hud.v.rows.any(func(r): return r.text == m.say("bite")), "and it is said")
+	m.w.invulnerable = 0.0
+	m.w.state.health = 1
+	var t := 0.0
+	while m.w.death == null and t < 20.0:
+		h.frame()
+		t += h.DT
+	check(m.w.death != null and m.hud.v.banner != null and m.hud.v.banner.title == m.say("camp"), "the last heart outside the hall: a friendly line")
+	for i in 600: h.frame()
+	check(m.w.death == null and m.w.state.health > 0, "and it goes on")
+	return true
+
+
+func test_words_after_lost_tries() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m)
+	var said := []
+	for n in 5:
+		m.w.state.player.x = 56.5 * 32
+		m.w.state.player.y = 15.0 * 32
+		m.w.state.health = 1
+		m.w.boss.mode = "pause"
+		m.w.boss.d = 0.05
+		var t := 0.0
+		while not m.events.any(func(e): return e.type == "again") and t < 20.0:
+			m.w.invulnerable = 0.0 if m.w.boss_rest == null else m.w.invulnerable
+			h.frame()
+			t += h.DT
+			if m.w.boss_rest != null and not m.w.boss_rest.moved: check(m.hud.v.hearts == 0.0, "the hearts are empty until it is dark")
+		said.append(m.hud.v.banner.sub)
+		h.frame()
+		check(m.hud.v.hearts == 5.0, "all hearts are back")
+	check(said[0] == m.say("again_sub") and said[2] == m.say("again_sub"), "longer warnings are named while they grow")
+	check(said[3] == m.say("again_calm") and said[4] == m.say("again_calm"), "then the calm fight: %s" % [said])
+	return true
+
+
 func _inside(r: Rect2, all: Rect2, what: String) -> void:
 	if r.has_area(): check(all.grow(1.0).encloses(r), "%s is inside the window: %s in %s" % [what, r, all])
 
@@ -245,9 +406,9 @@ func test_signs_do_not_cover_each_other() -> bool:
 					if (q[id] as Rect2).has_area(): got[id] = true
 				if m.bar.rect.has_area(): got.boss_bar = true
 				for id in ["prompt", "goal", "banner", "hearts"]: _inside(q.get(id, Rect2()), all, id + " " + what)
-				if m.hud.v.prompt != null and m.hud.v.prompt.key == "x" and m.bar.rect.has_area():
+				if m.hud.v.prompt != null and m.bar.rect.has_area():
 					var over: Rect2 = m.bar.rect.intersection(q.get("prompt", Rect2()))
-					check(over.get_area() < 0.04 * m.bar.rect.get_area(), "the button does not hide the bar, %s: %s" % [what, over])
+					check(over.get_area() < 0.04 * m.bar.rect.get_area(), "the sign does not hide the bar, %s: %s, %s" % [what, over, m.hud.v.prompt.text])
 				if m.bar.rect.has_area(): check(not m.bar.rect.intersects(q.get("goal", Rect2())), "the bar leaves the goal free, " + what)
 			for id in ["boss_bar", "prompt", "goal", "banner", "hearts"]: check(got.has(id), "%s was drawn at all" % id)
 			m.queue_free()
@@ -430,14 +591,14 @@ func test_in_and_out() -> bool:
 	for turn in 3:
 		h.walk_to(Vector2(m.Region.VOLCANO.x, m.Region.VOLCANO.y + 40.0))
 		h.press(0)
-		check(m.w.state.inCave and m.stage.place == "hall", "in, %d" % turn)
+		check(m.w.state.inCave and m.stage.place == m.stage.scene.hall, "in, %d" % turn)
 		for i in 40: h.frame()
 		check(m.hud.v.prompt != null and m.hud.v.prompt.text == m.say("leave") or h.walk_to(Vector2(32, 28.4) * 32.0), "the way out is near")
 		h.walk_to(Vector2(32.0 * 32, 29.3 * 32), 8.0, 5.0)
 		h.frame()
 		check(m.hud.v.prompt != null and m.hud.v.prompt.text == m.say("leave"), "the sign at the way out")
 		h.press(0)
-		check(not m.w.state.inCave and m.stage.place == "entrance", "out, %d" % turn)
+		check(not m.w.state.inCave and m.stage.place == m.stage.scene.entrance, "out, %d" % turn)
 		for i in 40: h.frame()
 	for i in 600: h.frame([], Vector2(1, 1))
 	check(absf(h.pos().x - m.Region.VOLCANO.x) < 216.0, "the demo has edges")

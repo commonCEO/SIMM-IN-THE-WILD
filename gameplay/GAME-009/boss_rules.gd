@@ -1,4 +1,3 @@
-class_name BossRules
 extends RefCounted
 ## GAME-009: the rules of a boss encounter for children. Pure: no nodes, no files, no clock, no save.
 ##
@@ -11,7 +10,7 @@ extends RefCounted
 ## - Nothing hurts without a warning. The place that will be hit is fixed when the warning begins and does not follow Simm.
 ## - Never more than one attack at a time. Touching a boss does not hurt, it only stands in the way.
 ## - The boss hurts only inside its hall. Walking out is always possible and ends the attack.
-## - When Simm runs out of hearts nothing is lost, and what was reached (a new stage) stays reached.
+## - Nothing is lost when Simm runs out of hearts, walks out or stops for today: the boss stays as tired as it was.
 ##
 ## Units are those of browser 0.6: pixels, 32 to a tile, x to the right, y towards the viewer, seconds.
 
@@ -20,11 +19,57 @@ const DONE := ["cool", "won"]
 const DEAF := ["sleep", "wake", "turn", "cool", "won"]     # a knock does not count in these
 
 
+# ------------------------------------------------------------------------------------------------ the data record
+
+const WHERE := ["volcano", "forest", "outside"]          # the two caves of browser 0.6 and the open land
+const NEEDS := {"ringSimm": ["r"], "ringSelf": ["r"], "strip": ["w"], "fan": ["n", "spread", "w"], "row": ["n", "first", "r", "gap"],
+	"drops": ["n", "r", "near", "far", "gap"]}
+
+
+## What is wrong with a boss record, in words. Empty = it can be played. enable() leaves out a record with mistakes.
+static func check(def: Dictionary) -> Array:
+	var bad := []
+	for k in ["name", "where", "hall", "home", "door", "leash", "health", "body", "speed", "keepOff", "wakeRange", "nearRange", "calmAfter",
+			"wake", "pause", "tired", "turn", "cool", "knock", "help", "attacks", "stages", "gift"]:
+		if not def.has(k):
+			bad.append("no " + k)
+	if not bad.is_empty():
+		return bad
+	if not def.where in WHERE:
+		bad.append("where is %s, not one of %s" % [def.where, WHERE])
+	if not hall(def).has_point(place(def.home)):
+		bad.append("home is not in the hall")
+	if hall(def).has_point(place(def.door)):
+		bad.append("the door is in the hall")
+	for n in def.attacks:
+		var a: Dictionary = def.attacks[n]
+		if not NEEDS.has(a.get("shape", "")):
+			bad.append("attack %s: unknown shape %s" % [n, a.get("shape", "")])
+			continue
+		for k in NEEDS[a.shape] + ["warn", "strike"]:
+			if not a.has(k):
+				bad.append("attack %s: no %s" % [n, k])
+	var full := 2.0
+	for s in def.stages:
+		if float(s.from) >= full or float(s.from) <= 0.0 or (full == 2.0 and float(s.from) != 1.0):
+			bad.append("the stages do not go down from 1")
+		full = float(s.from)
+		if s.pattern.is_empty():
+			bad.append("a stage without an attack")
+		for e in s.pattern:
+			for n in ([e.near, e.far] if e is Dictionary else [e]):
+				if not def.attacks.has(n):
+					bad.append("no attack called " + str(n))
+	if def.stages.is_empty():
+		bad.append("no stage")
+	return bad
+
+
 # ------------------------------------------------------------------------------------------------ the saved record
 
 ## What the save keeps for one boss. A missing or damaged record becomes a fresh one.
 static func record(saved) -> Dictionary:
-	var r := {"won": false, "gift": "none", "tries": 0, "stage": 0, "day": 0, "at": []}
+	var r := {"won": false, "gift": "none", "tries": 0, "stage": 0, "left": 1.0, "day": 0, "at": []}
 	if not saved is Dictionary:
 		return r
 	var won = saved.get("won", false)
@@ -32,6 +77,8 @@ static func record(saved) -> Dictionary:
 	r.tries = _count(saved.get("tries", 0))
 	r.stage = _count(saved.get("stage", 0))
 	r.day = _count(saved.get("day", 0))
+	var left = saved.get("left", 1.0)                      # the part of its health that is left
+	r.left = clampf(float(left), 0.0, 1.0) if _number(left) and float(left) > 0.0 else 1.0
 	if r.won:                                              # won, and no gift noted: it still waits, it is never lost
 		r.gift = "taken" if str(saved.get("gift", "")) == "taken" else "waiting"
 	var at = saved.get("at", [])
@@ -55,14 +102,17 @@ static func open(def: Dictionary, rec: Dictionary, seed_ := 1) -> Dictionary:
 	var stage := clampi(int(rec.stage), 0, def.stages.size() - 1)
 	var home := place(def.home)
 	var f := {"mode": "sleep", "t": 0.0, "d": 0.0, "x": home.x, "y": home.y, "face": PI / 2, "stage": stage, "step": 0,
-		"hp": _hp(def, stage), "max": float(def.health), "attack": "", "shapes": [], "struck": false, "away": 0.0,
+		"hp": maxf(1.0, minf(_hp(def, stage), roundf(float(def.health) * rec.left))), "max": float(def.health), "attack": "", "shapes": [], "struck": false, "away": 0.0,
 		"tries": int(rec.tries), "seed": seed_ & 0x7fffffff}
 	if rec.won:
 		f.mode = "won"
 		f.hp = 0.0
-		if rec.at.size() == 2:
-			f.x = rec.at[0]
-			f.y = rec.at[1]
+		if rec.at.size() == 2:                              # where it sat down. A damaged place, or one in a hall that was moved since, is brought back
+			f.x = clampf(rec.at[0], place(def.leash).x, def.leash[2] * TILE)
+			f.y = clampf(rec.at[1], place(def.leash).y, def.leash[3] * TILE)
+	else:
+		while f.stage + 1 < def.stages.size() and f.hp <= _hp(def, f.stage + 1):
+			f.stage += 1
 	return f
 
 
@@ -103,7 +153,7 @@ static func tick(f: Dictionary, def: Dictionary, dt: float, simm: Dictionary) ->
 		return ev
 	if not f.mode in DONE:
 		f.away = 0.0 if here else f.away + dt
-		if f.away > float(def.calmAfter):
+		if f.away > float(def.calmAfter) * patience(def, f.tries):
 			calm(f, def)
 			ev.append({"type": "calm"})
 			return ev
@@ -121,10 +171,13 @@ static func tick(f: Dictionary, def: Dictionary, dt: float, simm: Dictionary) ->
 		"warn":
 			if f.t >= f.d:
 				f.struck = false
-				_go(f, "strike", def.attacks[f.attack].strike)
+				var last := 0.0
+				for s in f.shapes:
+					last = maxf(last, float(s.get("after", 0.0)))
+				_go(f, "strike", float(def.attacks[f.attack].strike) + last)
 				ev.append({"type": "strike", "attack": f.attack})
 		"strike":
-			if not f.struck and here and hit_by(f, simm.x, simm.y):
+			if not f.struck and here and _struck_now(f, def, simm.x, simm.y):
 				f.struck = true
 				ev.append({"type": "hurt", "attack": f.attack, "hearts": int(def.attacks[f.attack].get("hearts", 1))})
 			if f.t >= f.d:
@@ -178,13 +231,12 @@ static func knock(f: Dictionary, def: Dictionary, power: float) -> Array:
 	return ev
 
 
-## Simm left the hall or ran out of hearts: the boss goes back to sleep in the middle, with the health of the stage it had reached.
+## Simm left the hall or ran out of hearts: the boss goes back to the middle and falls asleep, as tired as it was.
 static func calm(f: Dictionary, def: Dictionary) -> void:
 	var home := place(def.home)
 	f.x = home.x
 	f.y = home.y
 	f.face = PI / 2
-	f.hp = _hp(def, f.stage)
 	f.step = 0
 	f.shapes = []
 	f.attack = ""
@@ -237,11 +289,18 @@ static func _warn(f: Dictionary, def: Dictionary, simm: Dictionary) -> void:
 		"ringSelf":                                        # round the boss: walk away
 			f.shapes.append({"kind": "circle", "x": at.x, "y": at.y, "r": float(a.r)})
 		"strip":                                           # a straight strip from the boss over Simm to the wall: step aside
-			var way := (p - at).normalized() if p.distance_to(at) > 1.0 else Vector2(0, 1)
-			var end := at
-			while room.has_point(end + way * 4.0):
-				end += way * 4.0
-			f.shapes.append({"kind": "strip", "x": at.x, "y": at.y, "x2": end.x, "y2": end.y, "w": float(a.w)})
+			f.shapes.append(_strip(at, _way(at, p), room, float(a.w)))
+		"fan":                                             # several strips, the middle one over Simm: step between two of them
+			for i in int(a.n):
+				f.shapes.append(_strip(at, _way(at, p).rotated(deg_to_rad((i - (int(a.n) - 1) / 2.0) * float(a.spread))), room, float(a.w)))
+		"row":                                             # round places one behind the other, from the boss over Simm: step aside or between
+			var far := float(a.first)
+			while f.shapes.size() < int(a.n):
+				var q := at + _way(at, p) * far
+				if not room.has_point(q):
+					break
+				f.shapes.append({"kind": "circle", "x": q.x, "y": q.y, "r": float(a.r), "after": f.shapes.size() * float(a.get("step", 0.0))})
+				far += 2.0 * float(a.r) + float(a.gap)
 		"drops":                                           # several round places with room between them, one of them under Simm
 			f.shapes.append({"kind": "circle", "x": p.x, "y": p.y, "r": float(a.r)})
 			var tries := 0
@@ -261,10 +320,34 @@ static func _warn(f: Dictionary, def: Dictionary, simm: Dictionary) -> void:
 	_go(f, "warn", float(a.warn) * patience(def, f.tries))
 
 
-## Would this place be hit now?
+static func _way(at: Vector2, p: Vector2) -> Vector2:
+	return (p - at).normalized() if p.distance_to(at) > 1.0 else Vector2(0, 1)
+
+
+static func _strip(at: Vector2, way: Vector2, room: Rect2, w: float) -> Dictionary:
+	var end := at
+	while room.has_point(end + way * 4.0):
+		end += way * 4.0
+	return {"kind": "strip", "x": at.x, "y": at.y, "x2": end.x, "y2": end.y, "w": w}
+
+
+## Is this place inside one of the marked shapes?
 static func hit_by(f: Dictionary, x: float, y: float) -> bool:
 	for s in f.shapes:
 		if inside(s, x, y):
+			return true
+	return false
+
+
+## The shapes of a "row" strike one after another: each from its own `after` on, for as long as the attack strikes.
+static func strikes(s: Dictionary, t: float, strike: float) -> bool:
+	var after := float(s.get("after", 0.0))
+	return t >= after and t <= after + strike
+
+
+static func _struck_now(f: Dictionary, def: Dictionary, x: float, y: float) -> bool:
+	for s in f.shapes:
+		if strikes(s, f.t, float(def.attacks[f.attack].strike)) and inside(s, x, y):
 			return true
 	return false
 
@@ -279,11 +362,13 @@ static func inside(s: Dictionary, x: float, y: float) -> bool:
 
 
 ## What a screen has to show on the floor: the shapes, how far the warning has come (0 to 1), and whether it strikes now.
-## Draw them `drawnLarger` pixels larger than they are: a foot on the painted edge is safe.
+## Draw them `drawnLarger` pixels larger than they are: a foot on the painted edge is safe. A shape with `after` strikes so many
+## seconds after the strike began (`t`), until then it stays a warning.
 static func marks(f: Dictionary) -> Dictionary:
 	if f.shapes.is_empty() or not f.mode in ["warn", "strike"]:
-		return {"shapes": [], "p": 0.0, "strike": false}
-	return {"shapes": f.shapes, "p": 1.0 if f.mode == "strike" else clampf(f.t / maxf(0.01, f.d), 0.0, 1.0), "strike": f.mode == "strike"}
+		return {"shapes": [], "p": 0.0, "strike": false, "t": 0.0}
+	return {"shapes": f.shapes, "p": 1.0 if f.mode == "strike" else clampf(f.t / maxf(0.01, f.d), 0.0, 1.0), "strike": f.mode == "strike",
+		"t": f.t if f.mode == "strike" else 0.0}
 
 
 ## A boss is solid. Where Simm stands after bumping into it.

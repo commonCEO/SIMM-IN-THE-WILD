@@ -1,7 +1,8 @@
 extends Node3D
-## GAME-009 demo: from the volcano entrance to Lavatron's present, with keyboard, mouse or controller.
+## GAME-009 demo: from the entrance of the cave to the present of the boss, with keyboard, mouse or controller.
 ## The rules are boss_rules.gd, boss_world.gd and the unchanged modules of GAME-006. This file passes the buttons on and says what the
 ## signs show. Test keys: F5 new start, F6 to the door of the hall, F7 one knock before the end, F9 save and load, F10 encounter off or on.
+## --boss=<name in data/bosses.json> after a lone -- on the command line chooses the boss; F8 goes to the next one that has a scene.
 
 const Combat := preload("res://combat_rules.gd")
 const Region := preload("res://region_rules.gd")
@@ -21,9 +22,10 @@ const BUTTONS := {JOY_BUTTON_A: 0, JOY_BUTTON_B: 1, JOY_BUTTON_X: 2, JOY_BUTTON_
 	JOY_BUTTON_DPAD_UP: 12, JOY_BUTTON_DPAD_DOWN: 13, JOY_BUTTON_DPAD_LEFT: 14, JOY_BUTTON_DPAD_RIGHT: 15}
 const TRIGGERS := {JOY_AXIS_TRIGGER_RIGHT: 7}
 const STICKS := {JOY_AXIS_LEFT_X: 0, JOY_AXIS_LEFT_Y: 1, JOY_AXIS_RIGHT_X: 2, JOY_AXIS_RIGHT_Y: 3}
-const WAY := [[32.0, 28.4], [50.5, 28.4], [56.5, 26.0], [56.5, 17.4]]        # the way to the hall, in tiles
+const TILE := 32.0
 const SEEN_ENOUGH := 2                                                       # so often each warning is explained in words
 
+var id := "lavatron"                     # the boss of this scene
 var w: Dictionary
 var stage: Stage
 var hud: Hud
@@ -48,9 +50,13 @@ var _bag_was := 0
 var _fade := 0.0
 var _in := false
 var _steps := 0.0
+var _far := {}                           # tile -> tiles to walk from there to the place the arrow leads to
+var _far_to := Vector2i(-1, -1)
 
 
 func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--boss="): id = a.trim_prefix("--boss=")
 	texts = JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json"))
 	stage = Stage.new()
 	add_child(stage)
@@ -72,12 +78,16 @@ func _ready() -> void:
 	new_start(false)
 
 
-func say(id: String) -> String:
-	return texts[id][lang] if texts.has(id) else id
+## A text. What is said about one boss has its name in front: "lavatron/wakes".
+func say(what: String) -> String:
+	for t in [id + "/" + what, what]:
+		if texts.has(t): return texts[t][lang]
+	return what
 
 
 func new_start(at_door: bool) -> void:
-	w = Players.at_door(["hand", "axe", "pickaxe", "bow", "torch"], false) if at_door else Players.world(["hand", "axe", "pickaxe", "bow", "torch"], false)
+	w = Players.at_door(["hand", "axe", "pickaxe", "bow", "torch"], false, id) if at_door else Players.world(["hand", "axe", "pickaxe", "bow", "torch"], false, id)
+	stage.set_scene(id)
 	Boss.enable(w, Players.defs(), on, {"calm": calm})
 	w.log.clear()
 	w.input_mode = "pad"
@@ -115,7 +125,7 @@ func use(ev: InputEvent) -> bool:
 				KEY_ESCAPE: _menu("go_on")
 			return true
 		if not KEYS.has(code): return false
-		if ev.pressed: Combat.key_down(w, KEYS[code], ev.echo)
+		if ev.pressed: Boss.key_down(w, KEYS[code], ev.echo)
 		else: Combat.key_up(w, KEYS[code])
 		return true
 	if ev is InputEventJoypadButton and BUTTONS.has(ev.button_index):
@@ -158,6 +168,10 @@ func _test_key(code: int) -> void:
 		KEY_F6: new_start(true)
 		KEY_F7:
 			if not w.boss.is_empty() and not w.boss.mode in Rules.DONE: w.boss.hp = 1.0
+		KEY_F8:
+			var all := stage.scenes.keys().filter(func(b): return w.boss_defs.has(b) or Players.defs().has(b))
+			id = all[(all.find(id) + 1) % all.size()]
+			new_start(false)
 		KEY_F9:
 			Combat.save(w)
 			Combat.reload_page(w)
@@ -172,8 +186,8 @@ func _test_key(code: int) -> void:
 			Boss.enable(w, Players.defs(), on, {"calm": calm})
 
 
-func _menu(id: String) -> void:
-	match id:
+func _menu(row: String) -> void:
+	match row:
 		"go_on":
 			Combat.close_modal(w)
 			pause.visible = false
@@ -205,11 +219,11 @@ func tick(dt: float) -> void:
 		if _buttons[b]: held.append(b)
 	var was_swing: float = w.state.player.get("swing", 0.0)
 	var was_door: bool = w.state.inCave
+	var had := float(w.state.health)
+	var well: bool = w.death == null
 	events = Boss.frame(w, dt, {"buttons": held, "axes": _axes.duplicate()} if pad_on else null, _now)
 	w.state.time = minf(w.state.time, 120.0)               # the demo stays in the day of the entrance, night belongs to other modules
 	if not w.state.inCave: _fence()
-	for l in w.log.duplicate():
-		if str(l) == "interact": _interact()
 	w.log.clear()
 	if w.state.player.get("swing", 0.0) > was_swing: _swung()
 	if w.paused and not pause.visible:
@@ -218,36 +232,44 @@ func tick(dt: float) -> void:
 	if was_door != w.state.inCave:
 		_fade = 1.0
 		sounds.play("open")
-		if w.state.inCave: _row("torch", say("cave"))
+		if w.state.inCave: _row("sun", say("cave"))
 	for e in events: _event(e)
+	if well and w.death != null:                            # 0.6 itself: the last heart outside the hall
+		_banner("heart", say("camp"), say("camp_sub"), 5.0)
+		sounds.play("lift")
+	elif w.state.health < had and not events.any(func(e): return e.type in ["hurt", "fall"]):
+		sounds.play("ouch")
+		_row("roast" if w.state.hunger <= 0.0 else "heart", say("hungry" if w.state.hunger <= 0.0 else "bite"), false, true)
 	if not w.paused:
 		stage.hold(Combat.tool_id(w))
 		stage.show_world(w, dt)
 	_signs(dt)
 
 
-## The demo has only a small piece of ground before the volcano.
+## The demo has only a small piece of ground before the cave.
 func _fence() -> void:
 	var p: Dictionary = w.state.player
-	p.x = clampf(p.x, Region.VOLCANO.x - 215.0, Region.VOLCANO.x + 215.0)
-	p.y = clampf(p.y, Region.VOLCANO.y + 10.0, Region.VOLCANO.y + 190.0)
+	var m := Players.mouth(id)
+	p.x = clampf(p.x, m.x - 215.0, m.x + 215.0)
+	p.y = clampf(p.y, m.y + 10.0, m.y + 190.0)
 
 
-func _interact() -> void:
-	match Boss.interact(w):
+## A or E beside the boss: the present or a friendly word.
+func _used(what: String) -> void:
+	match what:
 		"gift":
 			var d: Dictionary = w.boss_defs[w.boss_id]
-			for id in d.gift.items:
-				_row(id, "%s +%d" % [say(id), d.gift.items[id]], true)
-				for i in int(d.gift.items[id]):
-					hud.v.flying.append({"pic": id, "from": stage.screen(stage._gift.position + Vector3(0, 0.8, 0)), "p": -0.15 * hud.v.flying.size()})
+			for thing in d.gift.items:
+				_row(thing, "%s +%d" % [say(thing), d.gift.items[thing]], true)
+				for i in int(d.gift.items[thing]):
+					hud.v.flying.append({"pic": thing, "from": stage.screen(stage._gift.position + Vector3(0, 0.8, 0)), "p": -0.15 * hud.v.flying.size()})
 			stage.boss.gives()
 			_banner("star", say("got"), "")
 			sounds.play("star")
 		"full":
 			_row("bag", say("full"), false, true)
 			sounds.play("no")
-		"friend":
+		"greet":
 			stage.boss.knocked()
 			for i in 3: hud.v.sparks.append({"at": stage.screen(stage.boss.top()), "p": -0.12 * i, "kind": "heart", "dx": -40.0 + 40.0 * i})
 			sounds.play("purr")
@@ -284,8 +306,10 @@ func _event(e: Dictionary) -> void:
 		"won":
 			_banner("star", say("won"), say("won_sub"))
 			sounds.play("level")
-		"again":
-			_banner("heart", say("again"), say("again_sub"))
+		"calm": _row("heart", say("sleeps"))
+		"gift", "full", "greet": _used(e.type)
+		"again":                                            # the warnings grow three times; from then on the calm fight is named
+			_banner("heart", say("again"), say("again_calm" if w.boss.tries > 3 and not calm else "again_sub"), 4.6)
 			_told = {}
 			sounds.play("lift")
 
@@ -312,6 +336,7 @@ func _signs(dt: float) -> void:
 	v.level = int(st.level)
 	v.xp = clampf(float(st.xp) / (float(st.level) * 35.0), 0.0, 0.99)
 	v.hearts = float(st.health)
+	if w.get("boss_rest", null) != null and not w.boss_rest.moved: v.hearts = 0.0      # filled again in the dark
 	v.max_hearts = Combat.max_health(st)
 	v.food = float(st.hunger)
 	v.food_show = move_toward(v.food_show, 1.0 if st.hunger < 40.0 else 0.0, dt * 3.0)
@@ -333,10 +358,15 @@ func _signs(dt: float) -> void:
 	v.fade = _fade
 	if rest != null: v.fade = clampf(rest.t / 0.45, 0.0, 1.0) if not rest.moved else clampf((Boss.REST - rest.t) / 0.5, 0.0, 1.0)
 	# goal
-	var rec := Boss.record(w, w.boss_id) if not f.is_empty() else {}
-	var goal := "goal_enter" if not st.inCave else "goal_find" if f.is_empty() or (f.mode == "sleep" and not bar.v.on) else "goal_cool"
-	if f.get("mode", "") in Rules.DONE: goal = "goal_done" if rec.gift == "taken" else "goal_gift"
-	v.goal = {"pic": {"goal_enter": "torch", "goal_find": "torch", "goal_gift": "star", "goal_done": "heart"}.get(goal, "axe"), "text": say(goal), "need": [],
+	var rec := Boss.record(w, id)
+	var trial := {"inventory": st.inventory.duplicate(true), "bagSlots": st.get("bagSlots", 20)}
+	var full := not Rules.take(rec.duplicate(true), Players.defs()[id] if w.boss_defs.is_empty() else w.boss_defs[id],
+		func(thing: String, n: int) -> bool: return Combat.add_item(trial, thing, n))
+	var goal := "goal_enter" if not st.inCave else "goal_find"
+	if rec.gift == "taken": goal = "goal_done"
+	elif rec.gift == "waiting": goal = "goal_room" if full else "goal_gift"
+	elif not f.is_empty() and st.inCave and (rec.tries > 0 or rec.left < 1.0 or f.mode != "sleep" or Boss._facing(w)): goal = "goal_cool"
+	v.goal = {"pic": {"goal_enter": "torch", "goal_find": "torch", "goal_gift": "star", "goal_done": "heart", "goal_room": "bag"}.get(goal, "axe"), "text": say(goal), "need": [],
 		"done": 1.0 if goal == "goal_done" else 0.0}
 	if not on and st.inCave: v.goal = null
 	# banner, rows, flying things
@@ -359,10 +389,11 @@ func _signs(dt: float) -> void:
 	if not f.is_empty():
 		var b := stage.screen(stage.boss.head())
 		v.heads.boss = Rect2(b - Vector2(75, 75) * k, Vector2(150, 150) * k)
+		if bar.rect.has_area(): v.heads.bar = bar.rect
 	_prompt(v, f)
 	_arrow(v, f)
 	var d: Dictionary = w.boss_defs[w.boss_id] if not f.is_empty() else {}
-	bar.v.on = not f.is_empty() and not f.mode in Rules.DONE and stage.place == "hall" and (f.mode != "sleep" or Rules.in_hall(d, st.player.x, st.player.y)) and rest == null
+	bar.v.on = not f.is_empty() and not f.mode in Rules.DONE and st.inCave and (f.mode != "sleep" or Rules.in_hall(d, st.player.x, st.player.y)) and rest == null
 	if not f.is_empty():
 		bar.v.name = d.name[lang]
 		bar.v.hp = f.hp
@@ -392,26 +423,80 @@ func _prompt(v: Dictionary, f: Dictionary) -> void:
 		else: v.prompt = {"at": stage.screen(stage.boss.global_position + Vector3(0, 1.70, 0)), "key": "x", "text": say("now"), "who": "thing"}
 		return
 	var r := Region.get_target(w)
-	if r.get("kind", "") in ["volcano", "exit"]:
-		v.prompt = {"at": stage.screen(Stage.at(r.x, r.y, 1.3 if r.kind == "exit" else 2.0)), "key": "a", "text": say("enter" if r.kind == "volcano" else "leave"), "who": "thing"}
+	if r.get("kind", "") in ["volcano", "cave", "exit"]:
+		v.prompt = {"at": stage.screen(Stage.at(r.x, r.y, 1.3 if r.kind == "exit" else 2.0)), "key": "a", "text": say("leave" if r.kind == "exit" else "enter"), "who": "thing"}
 
 
-## The bouncing arrow: the next corner of the way to Lavatron, then the present.
+## The bouncing arrow. In the cave it shows the next corner of the shortest way: to the boss, then to the present, then out.
 func _arrow(v: Dictionary, f: Dictionary) -> void:
 	v.arrow = null
-	if w.paused or not on or v.prompt != null: return
-	var to = null
-	if not w.state.inCave: to = Stage.at(Region.VOLCANO.x, Region.VOLCANO.y, 2.0)
+	if w.paused or not on or v.prompt != null or w.get("boss_rest", null) != null: return
+	var rec := Boss.record(w, id)
+	var p := Vector2(w.state.player.x, w.state.player.y)
+	var to: Vector2
+	var up := 1.3
+	if not w.state.inCave:
+		if rec.gift == "taken": return
+		to = Players.mouth(id)
+		up = 2.0
 	elif f.is_empty(): return
-	elif f.mode == "won":
-		if Boss.record(w, w.boss_id).gift != "waiting": return
-		var g := Rules.gift_at(w.boss_defs[w.boss_id], f)
-		to = Stage.at(g.x, g.y, 1.3)
-	elif f.mode == "sleep":
-		var p := Vector2(w.state.player.x, w.state.player.y) / 32.0
-		if p.y < 21.0 and p.x > 49.0: return
-		var i := 3 if p.x > 55.0 and p.x < 58.5 and p.y < 27.5 else 2 if p.x > 49.0 else 1
-		to = Stage.at(WAY[i][0] * 32.0, WAY[i][1] * 32.0, 0.3)
-	if to == null: return
+	elif rec.gift == "taken": to = Vector2(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y)
+	elif f.mode == "won": to = Rules.gift_at(w.boss_defs[id], f)
+	elif f.mode == "sleep" and not bar.v.on: to = Vector2(f.x, f.y)
+	else: return
+	if w.state.inCave:
+		var q := _next(p, to)
+		if q != to: up = 0.3
+		to = q
 	var k := hud.u()
-	v.arrow = stage.screen(to).clamp(Vector2(120, 330) * k, hud.size - Vector2(120, 260) * k)
+	v.arrow = stage.screen(Stage.at(to.x, to.y, up)).clamp(Vector2(120, 330) * k, hud.size - Vector2(120, 260) * k)
+
+
+## The farthest place on the shortest way to `to` that Simm can walk to in a straight line and that is in the window. `to` itself when it is near.
+func _next(p: Vector2, to: Vector2) -> Vector2:
+	var goal := Vector2i((to / TILE).floor())
+	if goal != _far_to: _measure(goal)
+	var c := Vector2i((p / TILE).floor())
+	var best := p
+	for i in 14:
+		if c == goal: return to
+		var least: float = _far.get(c, INF)
+		var n := c
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if _far.get(c + d, INF) < least:
+				least = _far[c + d]
+				n = c + d
+		if n == c: break
+		c = n
+		var q := (Vector2(c) + Vector2(0.5, 0.5)) * TILE
+		if absf(q.x - p.x) > 5.5 * TILE or absf(q.y - p.y) > 3.6 * TILE or (i > 0 and not _straight(p, q)): break
+		best = q
+	return best
+
+
+## With a little air on both sides, so that Simm does not catch on a corner.
+func _straight(a: Vector2, b: Vector2) -> bool:
+	var n := ceili(a.distance_to(b) / 6.0)
+	var side := (b - a).normalized().orthogonal() * 8.0
+	for i in range(1, n + 1):
+		for o: Vector2 in [Vector2.ZERO, side, -side]:
+			var q := a.lerp(b, float(i) / n) + o
+			if Combat.blocked(w, q.x, q.y): return false
+	return true
+
+
+## How far it is from every tile of the cave to `goal`.
+func _measure(goal: Vector2i) -> void:
+	_far_to = goal
+	_far = {goal: 0}
+	var list := [goal]
+	var i := 0
+	while i < list.size():
+		var c: Vector2i = list[i]
+		i += 1
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if _far.has(n) or n.x < 0 or n.y < 0 or n.x > 90 or n.y > 90: continue
+			if Combat.blocked(w, (n.x + 0.5) * TILE, (n.y + 0.5) * TILE): continue
+			_far[n] = _far[c] + 1
+			list.append(n)

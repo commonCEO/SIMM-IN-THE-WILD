@@ -1,0 +1,22 @@
+{
+ "note": "What the demo shows for each boss of bosses.json. hall, entrance, model: files in assets/. mouth: the tile of the entrance outside. tall, top, top_asleep: metres. bits: the colours of what falls and jumps up.",
+ "scenes": {
+  "lavatron": {
+   "hall": "hall",
+   "entrance": "entrance",
+   "mouth": [
+    132,
+    112
+   ],
+   "model": "lavatron",
+   "tall": 2.4,
+   "top": 2.55,
+   "top_asleep": 2.05,
+   "bits": [
+    "ff8a2a",
+    "8a6f60"
+   ],
+   "glow": "ff5a10"
+  }
+ }
+}

@@ -1,4 +1,3 @@
-class_name Look
 # Light, air and colour shared by the key art scene and the asset viewer.
 
 static func sky() -> Sky:

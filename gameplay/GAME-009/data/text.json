@@ -1,13 +1,13 @@
 {
-"goal_enter": {
+"lavatron/goal_enter": {
 "et": "Mine vulkaani",
 "en": "Go into the volcano"
 },
-"goal_find": {
+"lavatron/goal_find": {
 "et": "Leia Lavatroni saal",
 "en": "Find Lavatron's hall"
 },
-"goal_cool": {
+"lavatron/goal_cool": {
 "et": "Jahuta Lavatron maha",
 "en": "Cool Lavatron down"
 },
@@ -15,7 +15,7 @@
 "et": "V\u00f5ta kingitus",
 "en": "Take the present"
 },
-"goal_done": {
+"lavatron/goal_done": {
 "et": "Lavatron on sinu s\u00f5ber",
 "en": "Lavatron is your friend"
 },
@@ -31,39 +31,39 @@
 "et": "V\u00f5ta kingitus",
 "en": "Take the present"
 },
-"friend": {
+"lavatron/friend": {
 "et": "Tere, Lavatron!",
 "en": "Hello, Lavatron!"
 },
-"sleeps": {
-"et": "Lavatron magab",
-"en": "Lavatron is asleep"
+"lavatron/sleeps": {
+"et": "Lavatron j\u00e4i magama.",
+"en": "Lavatron fell asleep."
 },
-"wakes": {
+"lavatron/wakes": {
 "et": "Lavatron \u00e4rkas!",
 "en": "Lavatron woke up!"
 },
-"wakes_sub": {
+"lavatron/wakes_sub": {
 "et": "Astu punasest kohast eemale. L\u00f6\u00f6, kui ta puhkab.",
 "en": "Step out of the red places. Hit when it rests."
 },
-"warn_slam": {
+"lavatron/warn_slam": {
 "et": "Punane ring! Astu eemale.",
 "en": "Red ring! Step away."
 },
-"warn_spin": {
+"lavatron/warn_spin": {
 "et": "Suur ring! Mine kaugemale.",
 "en": "Big ring! Walk further away."
 },
-"warn_line": {
+"lavatron/warn_line": {
 "et": "Punane riba! Astu k\u00f5rvale.",
 "en": "Red strip! Step to the side."
 },
-"warn_drops": {
+"lavatron/warn_drops": {
 "et": "Tilgad kukuvad! Seisa ringide vahel.",
 "en": "Drops are falling! Stand between the rings."
 },
-"now": {
+"lavatron/now": {
 "et": "Lavatron puhkab! L\u00f6\u00f6",
 "en": "Lavatron rests! Hit"
 },
@@ -72,26 +72,26 @@
 "en": "Half way there!"
 },
 "half_sub": {
-"et": "See j\u00e4\u00e4b alles, kui pead uuesti alustama.",
-"en": "You keep this if you have to start again."
+"et": "N\u00fc\u00fcd tulevad uued m\u00e4rgid.",
+"en": "Now there are new marks."
 },
 "again": {
 "et": "Proovi uuesti!",
 "en": "Try again!"
 },
-"again_sub": {
+"lavatron/again_sub": {
 "et": "Midagi ei kadunud. N\u00fc\u00fcd hoiatab Lavatron kauem.",
 "en": "Nothing was lost. Lavatron now warns you longer."
 },
-"won": {
+"lavatron/won": {
 "et": "Lavatron jahtus maha!",
 "en": "Lavatron has cooled down!"
 },
-"won_sub": {
+"lavatron/won_sub": {
 "et": "Ta tahab sulle midagi anda.",
 "en": "It wants to give you something."
 },
-"got": {
+"lavatron/got": {
 "et": "Kingitus Lavatronilt!",
 "en": "A present from Lavatron!"
 },
@@ -99,21 +99,13 @@
 "et": "Seljakott on t\u00e4is. Kingitus ootab.",
 "en": "Your backpack is full. The present will wait."
 },
-"hello": {
-"et": "Lavatron r\u00f5\u00f5mustab.",
-"en": "Lavatron is happy."
-},
-"tools": {
-"et": "Vulkaani jaoks on vaja kirkat ja t\u00f5rvikut.",
-"en": "You need a pickaxe and a torch for the volcano."
-},
 "rod": {
 "et": "\u00d5ngega ei saa l\u00fc\u00fca. Vali kirves.",
 "en": "The fishing rod cannot hit. Choose the axe."
 },
 "cave": {
-"et": "Tule valgus juhatab v\u00e4lja.",
-"en": "The light shows the way out."
+"et": "Hele valgus n\u00e4itab teed v\u00e4lja.",
+"en": "The bright light shows the way out."
 },
 "star": {
 "et": "T\u00e4hemetall",
@@ -135,7 +127,7 @@
 "et": "Rahulik v\u00f5itlus",
 "en": "Calm fight"
 },
-"calm_sub": {
+"lavatron/calm_sub": {
 "et": "Tuli ei v\u00f5ta s\u00fcdameid.",
 "en": "The fire takes no hearts."
 },
@@ -182,5 +174,29 @@
 "rod_name": {
 "et": "\u00d5ng",
 "en": "Fishing rod"
+},
+"again_calm": {
+"et": "Men\u00fc\u00fcs saad valida rahuliku v\u00f5itluse.",
+"en": "You can choose a calm fight in the menu."
+},
+"goal_room": {
+"et": "Tee seljakotti ruumi",
+"en": "Make room in your backpack"
+},
+"bite": {
+"et": "Ai! Astu eemale.",
+"en": "Ouch! Step away."
+},
+"hungry": {
+"et": "Simmil on k\u00f5ht t\u00fchi. S\u00f6\u00f6 midagi.",
+"en": "Simm is hungry. Eat something."
+},
+"camp": {
+"et": "Puhka ja proovi uuesti!",
+"en": "Rest and try again!"
+},
+"camp_sub": {
+"et": "Simm on j\u00e4lle terve.",
+"en": "Simm is well again."
 }
 }

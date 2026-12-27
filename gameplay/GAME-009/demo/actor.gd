@@ -4,6 +4,7 @@ extends Node3D
 # a swing of the arm.
 # Nothing in the model, its rig or its actions is changed: turns are added after the action, every frame.
 
+const Look := preload("res://look.gd")
 const BEAT := 0.4                        # seconds from one step of the walk action to the next
 const HOP := 0.045                       # metres; see step()
 const LIFT := {"bronkings": 7.0, "leina": 5.0, "simm": 6.0}      # degrees; the camera looks down on everybody, so a speaker lifts the head

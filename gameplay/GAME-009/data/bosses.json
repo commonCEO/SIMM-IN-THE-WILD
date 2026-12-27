@@ -7,7 +7,7 @@
     "et": "Lavatron",
     "en": "Lavatron"
    },
-   "caveKind": "volcano",
+   "where": "volcano",
    "hall": [
     49,
     8,
@@ -40,13 +40,31 @@
      16,
      3,
      9
+    ],
+    [
+     27,
+     18,
+     11,
+     13
+    ],
+    [
+     36,
+     27,
+     15,
+     3
+    ],
+    [
+     49,
+     23,
+     16,
+     11
     ]
    ],
    "rims": [
     [
      51,
      9,
-     28
+     36
     ]
    ],
    "health": 60,
@@ -55,7 +73,7 @@
    "keepOff": 84,
    "wakeRange": 125,
    "nearRange": 112,
-   "calmAfter": 1.5,
+   "calmAfter": 3.0,
    "drawnLarger": 8,
    "wake": 2.0,
    "pause": 0.8,

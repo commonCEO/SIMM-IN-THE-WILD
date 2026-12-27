@@ -38,6 +38,21 @@ const TESTS := [
 	"test_the_route_by_keyboard",
 	"test_players_of_three_kinds",
 	"test_a_second_boss",
+	"test_fan_and_row",
+	"test_a_row_strikes_one_after_another",
+	"test_mistakes_in_the_data_are_named",
+	"test_the_world_goes_on",
+	"test_the_present_by_controller_and_by_key",
+	"test_another_save_during_the_rest",
+	"test_bats_are_neither_lost_nor_doubled",
+	"test_two_bosses_in_one_cave",
+	"test_a_boss_outside",
+	"test_running_out_of_the_door_still_wins",
+	"test_a_save_in_the_middle",
+	"test_hunger_waits_in_the_hall",
+	"test_the_pool_does_not_burn",
+	"test_a_thing_beside_the_friend",
+	"test_no_bats_on_the_way",
 	"test_same_seed_same_fight",
 ]
 
@@ -82,6 +97,10 @@ func check(ok: bool, what: String) -> void:
 
 func lava() -> Dictionary:
 	return P.defs().lavatron
+
+
+func second() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/second_boss.json")).bosses.pebble
 
 
 func awake(x := 56.5, y := 15.4) -> P:
@@ -145,12 +164,13 @@ func test_borrowed_modules_unchanged() -> bool:
 
 func test_data_is_complete() -> bool:
 	var defs := P.defs()
-	check(defs.keys() == ["lavatron"], "Lavatron is the only boss so far")
+	check(defs.has("lavatron"), "Lavatron is in the data")
 	var t := Terrain.new()
 	var w := P.at_door()
 	for id in defs:
 		var d: Dictionary = defs[id]
 		var room := Rules.hall(d)
+		check(Rules.check(d).is_empty(), id + ": %s" % [Rules.check(d)])
 		check(room.has_point(Rules.place(d.home)), id + ": home in the hall")
 		check(not room.has_point(Rules.place(d.door)), id + ": the door is outside the hall")
 		for c in [[d.leash[0], d.leash[1]], [d.leash[2], d.leash[3]]]:
@@ -166,7 +186,7 @@ func test_data_is_complete() -> bool:
 					check(d.attacks.has(n), id + ": attack " + str(n))
 		for n in d.attacks:
 			var a: Dictionary = d.attacks[n]
-			check(a.shape in ["ringSimm", "ringSelf", "strip", "drops"], id + ": shape of " + n)
+			check(a.shape in ["ringSimm", "ringSelf", "strip", "fan", "row", "drops"], id + ": shape of " + n)
 			check(a.warn >= 1.5 and a.strike <= 0.4 and a.hearts == 1, id + ": " + n + " warns long, strikes short, costs one heart")
 			if a.shape == "drops":
 				check(a.near > 2 * a.r + a.gap and a.gap >= 2 * d.drawnLarger + 8, id + ": room between the drops, also as drawn")
@@ -190,7 +210,7 @@ func _wander(w: Dictionary, frames: int, seed_: int, use_boss: bool) -> Array:
 		if use_boss:
 			Boss.frame(w, P.DT, pad, i * 16.0)
 		else:
-			Combat.frame(w, P.DT, pad, i * 16.0)
+			Region.frame(w, P.DT, pad, i * 16.0)
 		if i % 60 == 0:
 			out.append([w.state.player.x, w.state.player.y, w.state.health, w.state.hunger, w.bats.size(), w.seed])
 	out.append(JSON.stringify(w.state, "", true, true))
@@ -222,9 +242,9 @@ func test_on_changes_nothing_elsewhere() -> bool:
 
 
 func test_damaged_saves() -> bool:
-	for bad in [null, 5, "x", [], {}, {"won": "yes", "gift": 3, "tries": "many", "stage": null}, {"tries": NAN, "stage": INF, "at": [1]}, {"stage": 99, "tries": -4}]:
+	for bad in [null, 5, "x", [], {}, {"won": "yes", "gift": 3, "tries": "many", "stage": null}, {"tries": NAN, "stage": INF, "at": [1]}, {"stage": 99, "tries": -4}, {"left": -3}, {"left": "x"}]:
 		var r := Rules.record(bad)
-		check(r.keys() == ["won", "gift", "tries", "stage", "day", "at"] and not r.won and r.gift == "none" and r.tries >= 0, "a fresh record from " + str(bad))
+		check(r.keys() == ["won", "gift", "tries", "stage", "left", "day", "at"] and not r.won and r.gift == "none" and r.tries >= 0, "a fresh record from " + str(bad))
 		var f := Rules.open(lava(), r)
 		check(f.mode == "sleep" and f.hp > 0.0, "the fight opens from " + str(bad))
 	check(Rules.record({"won": true, "gift": "none"}).gift == "waiting", "won without a gift: it still waits")
@@ -234,6 +254,12 @@ func test_damaged_saves() -> bool:
 	w.state.bosses = "broken"
 	Boss.enable(w, P.defs(), true)
 	check(w.boss.mode == "sleep", "a broken list of bosses")
+	for at in [[0, 0], [99999, 5], [-3, 400], [1600, 100], [1e300, 1], [1808, 700], []]:      # a friend whose place is damaged or lies in a hall that was moved
+		var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], false))
+		pl.w.state.bosses = {"lavatron": {"won": true, "gift": "waiting", "at": at}}
+		Boss.enable(pl.w, P.defs())
+		pl.walk_to(Rules.gift_at(lava(), pl.w.boss), 20.0, 8.0)
+		check(types(pl.press(0)) == ["gift"], "the present can be reached from %s" % [at])
 	return true
 
 
@@ -242,9 +268,16 @@ func test_damaged_saves() -> bool:
 ## The time that is left to think: for every attack, for Lavatron at the middle and at the four ends of its walk, for every place of
 ## the hall where Simm can stand, the warning minus the shortest walk (around walls and Lavatron) out of the painted marks.
 func test_every_mark_can_be_left_in_time() -> bool:
-	var d := lava()
+	_time_left("lavatron", lava())
+	_time_left("pebble", second())
+	return true
+
+
+## For every place of the hall and every attack: the warning minus the walk out of the marks as they are drawn, at 105 px/s.
+func _time_left(id: String, d: Dictionary) -> void:
 	var t := Terrain.new()
 	var w := P.at_door()
+	w.state.caveKind = d.where
 	var room := Rules.hall(d)
 	var grown := float(d.drawnLarger)
 	var worst := {}
@@ -260,7 +293,7 @@ func test_every_mark_can_be_left_in_time() -> bool:
 					ok = ok and q.distance_to(Vector2(r[0], r[1]) * 32.0) >= r[2]
 				if ok:
 					free[Vector2i(i, j)] = q
-		check(free.size() > 700, "the hall is measured (%d places)" % free.size())
+		check(free.size() > 700, "%s: the hall is measured (%d places)" % [id, free.size()])
 		for name in d.attacks:
 			for cell in free:
 				if (cell.x + cell.y) % 3 or not room.has_point(free[cell]):
@@ -283,9 +316,8 @@ func test_every_mark_can_be_left_in_time() -> bool:
 				if left < worst.get(name, INF):
 					worst[name] = left
 	for name in d.attacks:
-		check(worst.has(name) and worst[name] >= 0.8, "%s leaves %.2f s to think" % [name, worst.get(name, -1.0)])
-	print("    seconds to think, worst place: ", worst.keys().map(func(k): return "%s %.2f" % [k, worst[k]]))
-	return true
+		check(worst.has(name) and worst[name] >= 0.8, "%s: %s leaves %.2f s to think" % [id, name, worst.get(name, -1.0)])
+	print("    %s, seconds to think in the worst place: " % id, ", ".join(worst.keys().map(func(k): return "%s %.2f" % [k, worst[k]])))
 
 
 func _way_out(free: Dictionary, shapes: Array, from: Vector2i) -> float:
@@ -521,7 +553,7 @@ func test_running_out_of_hearts() -> bool:
 	var drops: int = w.state.drops.size()
 	w.state.health = 1
 	check(until(pl, "fall"), "the last heart")
-	check(w.death == null and w.state.health == 1, "0.6's way back to the camp does not start")
+	check(w.death == null and w.state.health == 5, "0.6's way back to the camp does not start")
 	var seen := false
 	for i in 240:
 		var t := types(pl.frame([2, 0], Vector2(1, 0)))
@@ -533,7 +565,7 @@ func test_running_out_of_hearts() -> bool:
 	check(pl.pos().distance_to(door) < 1.0, "at the door of the hall")
 	check(w.state.health == 5 and w.state.day == 4 and w.state.inCave, "all hearts, same day, still in the volcano")
 	check(bag(w) == bag_was and w.state.xp == 12 and w.state.drops.size() == drops, "nothing lost")
-	check(w.boss.mode == "sleep" and w.boss.hp == 60.0, "Lavatron sleeps again")
+	check(w.boss.mode == "sleep" and w.boss.hp == 60.0, "Lavatron sleeps again, untouched as it was")
 	check(w.state.bosses.lavatron.tries == 1, "one try noted")
 	check(run(pl, 4.0).is_empty(), "nothing happens until Simm walks in again")
 	check(pl.walk_to(Rules.place([56.5, 15.0])) and w.boss.mode != "sleep", "walking in wakes it")
@@ -568,9 +600,9 @@ func test_walking_out_ends_it() -> bool:
 	pl.w.boss.hp = 12.0
 	check(until(pl, "warn"), "a warning")
 	check(pl.walk_to(Rules.place([56.5, 20.5])), "out by the door during a warning")
-	var ev := run(pl, 3.0)
+	var ev := run(pl, 5.0)
 	check(types(ev).has("calm") and not types(ev).has("hurt"), "it calms down: %s" % [types(ev)])
-	check(pl.w.boss.mode == "sleep" and pl.w.boss.hp == 30.0, "and sleeps with the health of its stage")
+	check(pl.w.boss.mode == "sleep" and pl.w.boss.hp == 12.0, "and sleeps, as tired as it was")
 	check(pl.w.state.health == 5, "all hearts")
 	check(pl.walk_to(Vector2(pl.w.boss.x, pl.w.boss.y + 60)), "back in")
 	check(pl.w.boss.mode != "sleep", "awake again")
@@ -610,7 +642,7 @@ func test_the_win_and_one_gift() -> bool:
 	var at := Rules.gift_at(lava(), w.boss)
 	check(pl.walk_to(at, 20.0), "to the gift")
 	check(Boss.target(w).get("kind", "") == "gift", "A means the gift")
-	check(types(pl.press(0)) == ["a:gift"], "taken")
+	check(types(pl.press(0)) == ["gift"], "taken")
 	check(bag(w) == {"star": 2, "crystal": 1}, "what the data says: %s" % bag(w))
 	check(w.state.level * 1000 + w.state.xp > 1000 + xp, "experience")
 	var had := [bag(w), w.state.xp, w.state.level]
@@ -631,14 +663,14 @@ func test_full_bag_waits() -> bool:
 		w.state.inventory.wood = (3 - slots) * int(Combat.STACK_SIZE)
 		var was := bag(w)
 		var xp: float = w.state.xp
-		check(types(pl.press(0)) == ["a:full"], "full with %d free places" % slots)
+		check(types(pl.press(0)) == ["full"], "full with %d free places" % slots)
 		check(bag(w) == was and w.state.xp == xp and Boss.record(w, "lavatron").gift == "waiting", "all or nothing with %d free places" % slots)
 	reload(w)
 	check(Boss.record(w, "lavatron").gift == "waiting" and w.boss.mode == "won", "it waits over a reload")
 	w.state.inventory.wood = 0
 	w.started = true
 	pl.walk_to(Rules.gift_at(lava(), w.boss), 20.0)
-	check(types(pl.press(0)) == ["a:gift"] and bag(w) == {"star": 2, "crystal": 1}, "with room it is taken")
+	check(types(pl.press(0)) == ["gift"] and bag(w) == {"star": 2, "crystal": 1}, "with room it is taken")
 	return true
 
 
@@ -660,12 +692,12 @@ func test_reload_at_every_step() -> bool:
 	check(bag(w).is_empty(), "nothing given yet")
 	check(pl.pos().distance_to(Vector2(w.boss.x, w.boss.y)) < 60.0, "Simm stays where the save has it")
 	pl.walk_to(Rules.gift_at(lava(), w.boss), 20.0)
-	check(types(pl.press(0)) == ["a:gift"], "taken")
+	check(types(pl.press(0)) == ["gift"], "taken")
 	for i in 3:
 		reload(w)
 		w.started = true
 		check(bag(w) == {"star": 2, "crystal": 1}, "still in the bag after reload %d" % i)
-		check(types(pl.press(0)) != ["a:gift"] and bag(w) == {"star": 2, "crystal": 1}, "not given twice")
+		check(types(pl.press(0)) != ["gift"] and bag(w) == {"star": 2, "crystal": 1}, "not given twice")
 	Region.exit_cave(w)
 	pl.frame()
 	check(w.boss.is_empty() and w.boss_id == "", "outside there is no boss")
@@ -683,8 +715,8 @@ func test_friend_stays() -> bool:
 	var at := Vector2(pl.w.boss.x, pl.w.boss.y)
 	pl.walk_to(Rules.gift_at(lava(), pl.w.boss), 20.0)
 	pl.press(0)
-	pl.walk_to(at + Vector2(-44, 0), 4.0)
-	check(Boss.target(pl.w).get("kind", "") == "friend" and types(pl.press(0)) == ["a:friend"], "A greets the friend")
+	pl.walk_to(at + Vector2(48, 0), 4.0)
+	check(Boss.target(pl.w).get("kind", "") == "friend" and types(pl.press(0)) == ["greet"], "A greets the friend")
 	for i in 20:
 		pl.frame([2])
 		run(pl, 0.4)
@@ -712,7 +744,9 @@ func test_calm_switch() -> bool:
 func test_switching_off_again() -> bool:
 	var plain := P.at_door(["hand", "axe", "pickaxe", "torch"], false)
 	var w := P.at_door()
-	check(w.bats.size() == plain.bats.size() - 1, "two bats of the hall away, one body in their place")
+	var d := lava()
+	var away: int = plain.bats.filter(func(b): return Combat._entity_cave_kind(b) == "volcano" and Boss._quiet(d, b.x, b.y)).size()
+	check(away >= 2 and w.bats.size() == plain.bats.size() - away + 1, "%d bats of the way and the hall are elsewhere, one body in their place" % away)
 	Boss.enable(w, P.defs(), false)
 	check(w.bats.size() == plain.bats.size() and w.bats.all(func(b): return not b.has("boss")), "switched off: the bats are back, the body is gone")
 	Boss.enable(w, P.defs(), true)
@@ -766,7 +800,7 @@ func test_the_route_by_keyboard() -> bool:
 	pl.walk_to(Rules.gift_at(lava(), w.boss), 20.0)
 	w.log.clear()
 	Combat.key_down(w, "KeyE")
-	check(w.log.has("interact") and Boss.interact(w) == "gift", "E takes the gift")
+	check(w.log.has("interact") and Boss.use(w) == "gift", "E takes the gift")
 	return true
 
 
@@ -793,21 +827,326 @@ func test_players_of_three_kinds() -> bool:
 
 
 func test_a_second_boss() -> bool:
-	var defs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://fixtures/second_boss.json")).bosses
+	var defs := {"pebble": second()}
 	defs.merge(P.defs())
 	var w := P.world(["hand", "axe", "pickaxe", "torch"], false)
 	Region.enter_cave(w, "cave")
 	w.state.player.x = 45.5 * 32
 	w.state.player.y = 38.5 * 32
 	Boss.enable(w, defs, true)
-	check(w.boss_id == "pebble" and w.boss.max == 9.0, "the other cave has the other boss")
+	check(w.boss_id == "pebble" and w.boss.max == 24.0, "the other cave has the other boss")
 	var pl := P.new(w, "child", 2)
 	pl.fight(120.0)
 	check(w.boss.mode == "won", "the same rules carry a boss with three stages")
+	var used := {}
+	for e in pl.events:
+		if e.type == "warn": used[e.attack] = true
+	check(used.size() == 4, "all four attacks were seen: %s" % [used.keys()])
 	pl.walk_to(Rules.gift_at(defs.pebble, w.boss), 20.0)
 	pl.press(0)
 	check(bag(w).get("stone", 0) == 5, "its own gift")
 	check(Boss.record(w, "pebble").gift == "taken" and not Boss.record(w, "lavatron").won, "each has its own record")
+	return true
+
+
+func test_fan_and_row() -> bool:
+	var d := second()
+	var c := Rules.place(d.home)
+	var simm := {"x": c.x + 60.0, "y": c.y + 110.0}
+	for name in ["fan", "row"]:
+		var one := d.duplicate()
+		one.stages = [{"from": 1.0, "pattern": [name]}]
+		var f := Rules.open(one, Rules.record(null))
+		Rules._warn(f, one, simm)
+		check(Rules.hit_by(f, simm.x, simm.y) or name == "row", name + " aims at Simm")
+		if name == "fan":
+			check(f.shapes.size() == 3, "three strips")
+			var way := Vector2(simm.x - c.x, simm.y - c.y).rotated(deg_to_rad(18.0))
+			check(not Rules.hit_by(f, c.x + way.x, c.y + way.y), "between two strips it is safe")
+		else:
+			check(f.shapes.size() >= 3, "%d round places" % f.shapes.size())
+			for i in range(1, f.shapes.size()):
+				var a: Dictionary = f.shapes[i - 1]
+				var b: Dictionary = f.shapes[i]
+				check(not Rules.hit_by(f, (a.x + b.x) / 2.0, (a.y + b.y) / 2.0), "between two places it is safe")
+				check(Rules.hall(one).has_point(Vector2(b.x, b.y)), "inside the hall")
+	return true
+
+
+func test_a_row_strikes_one_after_another() -> bool:
+	var d := second()
+	d.stages = [{"from": 1.0, "pattern": ["row"]}]
+	var c := Rules.place(d.home)
+	var simm := {"x": c.x, "y": c.y + 100.0}
+	var f := Rules.open(d, Rules.record(null))
+	Rules._warn(f, d, simm)
+	var shapes: Array = f.shapes.duplicate(true)
+	check(shapes.size() >= 2 and shapes[0].after == 0.0 and shapes[1].after > 0.0, "each a little later")
+	for k in shapes.size():
+		var g := f.duplicate(true)
+		var at := {"x": shapes[k].x, "y": shapes[k].y}
+		var hurt := -1.0
+		var t := 0.0
+		while g.mode in ["warn", "strike"]:
+			for e in Rules.tick(g, d, P.DT, at):
+				if e.type == "strike": t = 0.0
+				if e.type == "hurt":
+					check(hurt < 0.0, "one heart for the whole row")
+					hurt = t
+			t += P.DT
+		check(absf(hurt - shapes[k].after) < 0.05, "place %d strikes at %.2f s (%.2f)" % [k, shapes[k].after, hurt])
+	return true
+
+
+func test_mistakes_in_the_data_are_named() -> bool:
+	var good := second()
+	check(Rules.check(good).is_empty(), "the test stone is fine")
+	for how in [func(d): d.where = "moon", func(d): d.erase("gift"), func(d): d.attacks.rain.shape = "wave", func(d): d.attacks.rain.erase("gap"),
+			func(d): d.stages[1].pattern = ["storm"], func(d): d.stages[1].from = 1.5, func(d): d.stages = [], func(d): d.home = [0, 0], func(d): d.door = d.home]:
+		var d := good.duplicate(true)
+		how.call(d)
+		check(Rules.check(d).size() == 1, "one mistake named: %s" % [Rules.check(d)])
+		var w := P.world(["hand", "axe", "pickaxe", "torch"], false)
+		Boss.enable(w, {"pebble": d, "lavatron": lava()})
+		check(w.boss_defs.keys() == ["lavatron"], "left out, the other one stays")
+	return true
+
+
+## A game that is built on GAME-006 keeps everything that Region.frame does.
+func test_the_world_goes_on() -> bool:
+	for on in [false, true]:
+		var w := P.world(["hand", "axe", "pickaxe", "torch", "rod"], false)
+		var plain := P.world(["hand", "axe", "pickaxe", "torch", "rod"], false)
+		Boss.enable(w, P.defs(), on)
+		for one in [w, plain]:                               # a cast that is out, as region_rules.gd writes it
+			one.fishing = {"time": 0.0, "bite": 2.0, "origin": {"x": one.state.player.x, "y": one.state.player.y}}
+		for i in 240:
+			Boss.frame(w, P.DT, {"buttons": [], "axes": [0.0, 0.0, 0.0, 0.0]}, i * 16.0)
+			Region.frame(plain, P.DT, {"buttons": [], "axes": [0.0, 0.0, 0.0, 0.0]}, i * 16.0)
+		check(str(w.fishing) == str(plain.fishing), "fishing goes on, switched %s: %s" % ["on" if on else "off", w.fishing])
+	var own := P.at_door()
+	var seen := []
+	for i in 5:
+		Boss.frame(own, P.DT, {"buttons": [], "axes": [0.0, 0.0, 0.0, 0.0]}, i * 16.0, func(w, dt, pad, now):
+			seen.append(now)
+			Region.frame(w, dt, pad, now))
+	check(seen.size() == 5, "the game's own frame is used")
+	return true
+
+
+func test_the_present_by_controller_and_by_key() -> bool:
+	for by in ["pad", "held", "key"]:
+		var pl := P.new(P.at_door(), "quick", 1)
+		pl.fight(120.0)
+		pl.walk_to(Rules.gift_at(lava(), pl.w.boss), 20.0)
+		var had: float = pl.w.state.player.get("jump", 0.0)
+		var got := []
+		if by == "key":
+			Boss.key_down(pl.w, "KeyE")
+			got = types(pl.frame())
+		else:
+			for i in (30 if by == "held" else 1): got.append_array(types(pl.frame([0])))
+			got.append_array(types(pl.frame()))
+		check(got == ["gift"] and bag(pl.w) == {"star": 2, "crystal": 1}, "%s: taken once (%s)" % [by, got])
+		check(pl.w.state.player.get("jump", 0.0) == had, by + ": Simm does not jump as well")
+	return true
+
+
+func test_another_save_during_the_rest() -> bool:
+	var friend := P.new(P.at_door(), "quick", 1)
+	friend.fight(120.0)
+	var won: String = friend.w.stored
+	var out := P.world(["hand", "axe", "pickaxe", "torch"], true)
+	Combat.save(out)
+	for kind in ["won", "outside"]:
+		var pl := P.new(P.at_door(), "child", 1)
+		pl.w.state.health = 1
+		pl.fight(60.0, func(): return pl.w.boss_rest != null)
+		check(pl.w.boss_rest != null, "Simm has no hearts left")
+		pl.w.stored = won if kind == "won" else out.stored
+		Combat.reload_page(pl.w)
+		for i in 180: pl.frame()
+		check(pl.w.boss_rest == null, kind + ": the rest is over")
+		if kind == "won":
+			check(pl.w.boss.mode == "won" and pl.w.boss_body == null, "the friend stays a friend")
+		else:
+			check(pl.w.boss_id == "" and not pl.w.state.inCave, "outside there is no boss")
+	return true
+
+
+func test_bats_are_neither_lost_nor_doubled() -> bool:
+	var plain := P.at_door(["hand", "axe", "pickaxe", "torch"], false)
+	Combat.reload_page(plain)
+	var n: int = plain.bats.size()
+	var w := P.at_door()
+	for i in 4:
+		Combat.save(w)
+		Combat.reload_page(w)
+		if i % 2: Boss.enable(w, P.defs())
+		Boss.frame(w, P.DT, null, i * 16.0)
+	Boss.enable(w, P.defs(), false)
+	check(w.bats.size() == n, "%d bats, 0.6 has %d" % [w.bats.size(), n])
+	Boss.enable(w, P.defs())
+	Boss.enable(w, P.defs(), false)
+	check(w.bats.size() == n, "also without a load")
+	return true
+
+
+func test_two_bosses_in_one_cave() -> bool:
+	var d := second()
+	d.where = "volcano"
+	d.door = [45.5, 38.5]
+	var defs := P.defs()
+	defs.pebble = d
+	var w := P.at_door()
+	Boss.enable(w, defs)
+	check(w.boss_id == "lavatron", "at Lavatron's door it is Lavatron")
+	w.state.player.x = 45.5 * 32
+	w.state.player.y = 38.5 * 32
+	Boss.frame(w, P.DT, null, 16.0)
+	check(w.boss_id == "pebble", "at the other door it is the other one")
+	check(w.bats.filter(func(b): return b.has("boss")).size() == 1, "one stand-in only")
+	return true
+
+
+## Flat ground without trees or water, for a boss of the open land.
+class Meadow extends "res://fixtures/real_terrain.gd":
+	func water(_x: float, _y: float) -> bool: return false
+	func blocked(_w, _x: float, _y: float, _boat := false, _cave := false) -> bool: return false
+
+
+## A boss of the open land: the same fight, with swings and with arrows, by day and into the night.
+func test_a_boss_outside() -> bool:
+	for tool in ["axe", "bow"]:
+		var d := second()
+		var w := P.world(["hand", "axe", "pickaxe", "torch", "bow"], false)
+		var p := Vector2(w.state.player.x, w.state.player.y) / 32.0
+		d.where = "outside"
+		d.hall = [p.x - 7, p.y + 2, 14, 12]
+		d.home = [p.x, p.y + 8]
+		d.leash = [p.x - 1, p.y + 7, p.x + 1, p.y + 9]
+		d.quiet = [d.hall]
+		d.door = [p.x, p.y + 1]
+		w.terrain = Meadow.new()
+		w.state.time = 296.0
+		var animals: int = w.animals.size()
+		Boss.enable(w, {"pebble": d})
+		check(w.boss_id == "pebble", "there")
+		var pl := P.new(w, "child", 3)
+		if tool == "bow":
+			w.state.inventory.arrow = 99
+			Combat.select_tool(w, Combat.TOOLS.find("bow"))
+		pl.fight(200.0)
+		check(w.boss.mode == "won", "%s: won outside (%s, %.0f)" % [tool, w.boss.mode, w.boss.hp])
+		check(w.state.time > 300.0, "it became night on the way")
+		check(w.zombies.all(func(z): return not Rules.in_hall(d, z.x, z.y)), "the night stays out of the hall")
+		check(w.animals.size() == animals and not w.stored.contains("\"boss\":"), "no stand-in in the save")
+		w.state.player.y -= 1200.0
+		pl.frame()
+		check(w.boss_id == "", "far away there is no boss")
+	return true
+
+
+## The child runs straight away from Lavatron at every mark, which is out of the door. The longer warnings after a lost try make the run longer.
+func test_running_out_of_the_door_still_wins() -> bool:
+	for tries in [0, 1, 3]:
+		var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], false))
+		pl.w.state.bosses = {"lavatron": {"tries": tries}}
+		Boss.enable(pl.w, P.defs())
+		var t := 0.0
+		var slept := 0
+		var least: float = pl.w.boss.hp
+		while t < 240.0 and pl.w.boss.mode != "won":
+			t += P.DT
+			var f: Dictionary = pl.w.boss
+			var way := Vector2(f.x, f.y) - pl.pos()
+			var ev := []
+			if (f.mode == "warn" and f.t > 0.7) or f.mode == "strike": ev = pl.frame([], (Vector2(56.5, 24.0) * 32 - pl.pos()).normalized())
+			elif way.length() > 48.0: ev = pl.frame([], way.normalized())
+			else: ev = pl.frame([2] if int(t * 60.0) % 24 == 0 else [])
+			slept += types(ev).count("calm")
+			check(f.hp <= least, "Lavatron does not recover")
+			least = f.hp
+		check(pl.w.boss.mode == "won", "%d lost tries: won after %.0f s, asleep %d times in between" % [tries, t, slept])
+		print("    %d lost tries: %.0f s, asleep %d times" % [tries, t, slept])
+	return true
+
+
+func test_a_save_in_the_middle() -> bool:
+	var pl := awake()
+	pl.fight(60.0, func(): return pl.w.boss.hp <= 41.0)
+	var hp: float = pl.w.boss.hp
+	Combat.save(pl.w)
+	reload(pl.w)
+	check(pl.w.boss.mode == "sleep" and absf(pl.w.boss.hp - hp) <= 1.0, "as tired as before: %.0f, %.0f" % [hp, pl.w.boss.hp])
+	return true
+
+
+func test_hunger_waits_in_the_hall() -> bool:
+	var pl := P.new(P.at_door())
+	pl.w.state.hunger = 0
+	check(not types(run(pl, 40.0)).has("fall") and pl.w.state.health == 5, "at the door hunger takes no heart")
+	# Whatever takes the last heart in the hall: nothing is lost.
+	pl.walk_to(Rules.place([56.5, 15.0]))
+	pl.w.state.day = 3
+	pl.w.state.health = 1
+	var own := func(w, dt, pad, now):
+		Region.frame(w, dt, pad, now)
+		if w.state.health == 1:
+			w.invulnerable = 0.0
+			Combat.damage_player(w, 1)
+	var ev := Boss.frame(pl.w, P.DT, null, 99999.0, own)
+	check(types(ev).has("fall") and pl.w.death == null, "the last heart in the hall is a new start: %s" % [types(ev)])
+	run(pl, 2.0)
+	check(pl.w.state.day == 3 and pl.w.state.inCave and pl.w.state.health == 5 and pl.w.state.hunger >= 39.0, "same day, same place, all hearts, not starving")
+	return true
+
+
+## The pool burns within 24 of its middle. Its rim keeps Simm out, also with a slow computer and the speed potion.
+func test_the_pool_does_not_burn() -> bool:
+	var pool := Vector2(51, 9) * 32.0
+	for dt in [1.0 / 60.0, 1.0 / 30.0, 0.05]:
+		for fast in [0, 60]:
+			for i in 24:
+				var from := pool + Vector2.from_angle(TAU * i / 24.0) * 70.0
+				var w := P.at_door()
+				if w.terrain.blocked(w, from.x, from.y, false, true): continue
+				w.state.player.x = from.x
+				w.state.player.y = from.y
+				w.state.effects.speed = fast
+				w.boss.mode = "sleep"
+				for k in int(2.0 / dt):
+					var way := (pool - Vector2(w.state.player.x, w.state.player.y)).normalized()
+					Boss.frame(w, dt, {"buttons": [], "axes": [way.x, way.y, 0.0, 0.0]}, k * dt * 1000.0)
+				check(w.state.health == 5, "from %d degrees, %.3f s, speed %d" % [i * 15, dt, fast])
+	return true
+
+
+func test_a_thing_beside_the_friend() -> bool:
+	var pl := awake(56.5, 14.4)
+	pl.w.boss.x += 40.0
+	beaten(pl)
+	until(pl, "friend")
+	pl.walk_to(Rules.gift_at(lava(), pl.w.boss), 20.0)
+	pl.press(0)
+	pl.walk_to(Vector2(pl.w.boss.x + 48.0, pl.w.boss.y), 4.0)
+	pl.w.state.drops.append({"id": "wood", "amount": 1, "x": pl.pos().x + 8.0, "y": pl.pos().y, "inCave": true, "caveKind": "volcano", "room": null})
+	var wood: int = pl.w.state.inventory.wood
+	check(Boss.target(pl.w).is_empty(), "a thing that lies there goes before the greeting")
+	pl.press(0)
+	check(pl.w.state.inventory.wood == wood + 1, "A picks it up")
+	check(types(pl.press(0)) == ["greet"], "then A greets")
+	return true
+
+
+func test_no_bats_on_the_way() -> bool:
+	var pl := P.new(P.world())
+	check(pl.walk_in(), "at the hall")
+	check(pl.w.state.health == 5, "no bite on the way")
+	var still := P.new(P.world(["hand", "axe", "pickaxe", "torch"]))
+	Region.enter_cave(still.w, "volcano")
+	run(still, 40.0)
+	check(still.w.state.health == 5 and still.w.state.inCave, "a child who only looks around at the entrance is left alone")
 	return true
 
 

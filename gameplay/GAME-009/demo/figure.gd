@@ -1,5 +1,6 @@
 extends Node3D
-## The figure of Lavatron. Reads the state of boss_rules.gd and shows it: clip, face, heat. Decides nothing.
+## The figure of a boss. Reads the state of boss_rules.gd and shows it: clip, face, glow. Decides nothing.
+## Every model has the clips sleep, wake, idle, walk, tired, cool, sit, give, hurt and for each attack <name>_warn and <name>_hit, and the same face parts.
 
 const STRIKE_EARLY := 0.12      # the blades meet the floor this long after the start of a *_hit clip: it starts that much before the strike
 const FACES := {                # eyes, brows, mouth
@@ -25,14 +26,16 @@ var _blink := 3.0
 var _t := 0.0
 var _bones: Skeleton3D
 var _head := 0
+var look := {}
 
 
-func _ready() -> void:
-	name = "lavatron"
-	model = (load("res://assets/lavatron.glb") as PackedScene).instantiate()
+func setup(look_: Dictionary) -> void:
+	look = look_
+	name = look.model
+	model = (load("res://assets/%s.glb" % look.model) as PackedScene).instantiate()
 	add_child(model)
 	skin = ShaderMaterial.new()
-	skin.shader = load("res://lavatron.gdshader")
+	skin.shader = load("res://figure.gdshader")
 	for m: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 3
 		var b := m.mesh.surface_get_material(0) as BaseMaterial3D
@@ -42,8 +45,9 @@ func _ready() -> void:
 			if str(m.name).begins_with(kind + "_"):
 				if not parts.has(kind): parts[kind] = {}
 				parts[kind][str(m.name).trim_prefix(kind + "_")] = m
-	skin.set_shader_parameter("cold", load("res://assets/lavatron_cool.png"))
-	skin.set_shader_parameter("glow", load("res://assets/lavatron_glow.png"))
+	skin.set_shader_parameter("cold", load("res://assets/%s_cool.png" % look.model))
+	skin.set_shader_parameter("glow", load("res://assets/%s_glow.png" % look.model))
+	skin.set_shader_parameter("tall", float(look.tall))
 	_bones = model.find_child("Skeleton3D", true, false)
 	_head = _bones.find_bone("head")
 	player = model.find_child("AnimationPlayer", true, false)
@@ -54,13 +58,14 @@ func _ready() -> void:
 
 
 func _play(id: String, speed := 1.0, blend := -1.0) -> void:
+	if not player.has_animation(id): id = "idle"            # a new attack in the data has no clip yet
 	clip = id
 	player.play(id, blend, speed)
 	if player.get_animation(id).loop_mode == Animation.LOOP_NONE: player.seek(0.0)
 
 
 func _length(id: String) -> float:
-	return player.get_animation(id).length
+	return player.get_animation(id if player.has_animation(id) else "idle").length
 
 
 func _face(id: String) -> void:
@@ -165,4 +170,4 @@ func head() -> Vector3:
 
 ## Where the bar hangs.
 func top() -> Vector3:
-	return global_position + Vector3(0, 2.05 if mode == "sleep" else 2.55, 0)
+	return global_position + Vector3(0, look.top_asleep if mode == "sleep" else look.top, 0)
