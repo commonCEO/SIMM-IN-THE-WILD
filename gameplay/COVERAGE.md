@@ -1321,7 +1321,7 @@ The steps were played in browser 0.6 in headless Chromium 158 with a synthetic p
 
 ## GAME-008: the clearing, playable, with the new interface (a test bed for the UX review and the Stardew Valley research of 25 December 2026)
 
-Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (48 tests, 7599 checks) and `tests/run_play.gd` (39 tests, 894 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2, in a copy with `src/` in its place. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
+Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (48 tests, 7605 checks) and `tests/run_play.gd` (40 tests, 904 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2, in a copy with `src/` in its place. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
 
 Rows with "proposal" in the rule are not browser 0.6. They wait for the user's and Codex's decision. PC column: the PC version was not seen here, so every row is unknown.
 
@@ -1366,6 +1366,7 @@ Rows with "proposal" in the rule are not browser 0.6. They wait for the user's a
 | G8-37 | What overlaps in time loses nothing: a card waits until no page is open and nothing fades, a talk ends with its adventure, and a movement ends with the thing that moves | none, own scene | `test_cards_wait_for_their_turn`, `test_a_talk_ends_with_its_adventure`, `test_movements_end_with_their_thing` | pass | unknown |
 | G8-38 | Every model and picture of the prototype has its origin and its sha256 in a list | `gameplay/GAME-008/fixtures/manifest.json` | `test_manifest_names_every_file` | pass | unknown |
 | G8-39 | Proposal: a ring of light lies under what the next goal needs and under a thing that is being placed. The grass in a ring lies low, so that no blade pokes through the light | none in 0.6 | `test_grass_lies_low_in_a_ring` | pass | unknown |
+| G8-40 | Proposal: every plant has a soft light of its own that was measured in the painting, as data of the scene. A bush keeps it when its berries are picked, and a tree that turns half open does so with its leaves and its wood | none in 0.6 | `test_a_picked_bush_keeps_its_light`, `test_trees_open_for_simm` | pass | unknown |
 
 ### Player path: from the title to Leina's carrots by controller (GAME-008)
 

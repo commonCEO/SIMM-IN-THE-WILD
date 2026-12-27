@@ -37,7 +37,7 @@ const TESTS := [
 	"test_free_hands",
 	"test_signs_leave_faces_free", "test_signs_can_be_read", "test_signs_in_three_sizes",
 	"test_signs_can_be_hit_with_the_mouse",
-	"test_trees_open_for_simm",
+	"test_trees_open_for_simm", "test_a_picked_bush_keeps_its_light",
 	"test_the_corner_turns_clear",
 	"test_nups_is_never_in_the_way",
 	"test_goal_panel_tells_the_truth",
@@ -195,7 +195,7 @@ func fresh() -> void:
 	run(0.1)
 
 
-const PLACES := {"stone_b": Vector2(-0.40, 1.29), "berry_bush": Vector2(-1.23, 0.77), "oak": Vector2(3.58, -4.17), "log_b": Vector2(1.48, 0.69), "log_c": Vector2(0.71, 1.29)}
+const PLACES := {"stone_b": Vector2(-0.40, 1.29), "berry_bush": Vector2(-1.23, 0.77), "oak_smith": Vector2(3.44, -4.17), "log_b": Vector2(1.48, 0.69), "log_c": Vector2(0.71, 1.29)}
 
 func the(asset: String) -> String:
 	# the key of the thing that a test means
@@ -412,15 +412,15 @@ func test_mouse_on_the_ground() -> bool:
 
 func test_holding_a() -> bool:
 	# one long press is enough for a tree
-	beside(the("oak"))
+	beside(the("oak_smith"))
 	pad(JOY_BUTTON_A)
 	until(func(): return m.c.have("wood") > 0, 6.0)
 	pad(JOY_BUTTON_A, false)
 	same(m.c.have("wood"), 5, "a tree gives 5 wood after 3 hits of one long press")
-	same(m._there(the("oak")), false, "the tree is down")
-	check(m.world.other[the("oak")].visible, "a stump is left")
+	same(m._there(the("oak_smith")), false, "the tree is down")
+	check(m.world.other[the("oak_smith")].visible, "a stump is left")
 	run(1.4)
-	check(not m.world.nodes[the("oak")].visible, "the tree is gone after its fall")
+	check(not m.world.nodes[the("oak_smith")].visible, "the tree is gone after its fall")
 	return true
 
 
@@ -587,7 +587,7 @@ func test_movements_end_with_their_thing() -> bool:
 		var n: Node3D = m.world.nodes[id]
 		same([n.visible, n.transform.is_equal_approx(m.world.home[id]), m._there(id)], [true, true, true], "%s: %s" % [id, when])
 	var stone := the("stone_b")
-	var oak := the("oak")
+	var oak := the("oak_smith")
 	for wait in [0.03, 0.10, 0.17]:
 		fresh()
 		beside(stone)
@@ -1225,9 +1225,36 @@ func test_trees_open_for_simm() -> bool:
 	m.pos = Vector2(-3.0, -3.1)
 	run(1.0)
 	check(oak.a < 0.5, "the oak turns half open when Simm is behind it (%.2f)" % oak.a)
+	var way: float = oak.n.position.distance_to(m.world.cam.position)
+	check(oak.mats.all(func(q): return _far(q) > 1.5 * way), "wood and leaves are drawn half open")
 	m.pos = Vector2(0.3, -0.5)
 	run(1.0)
 	same(oak.a, 1.0, "and closes again")
+	check(oak.mats.all(func(q): return _far(q) < 0.1), "wood and leaves are drawn closed")
+	return true
+
+
+func _far(q: Material) -> float:
+	return q.get_shader_parameter("fade_far") if q is ShaderMaterial else q.distance_fade_max_distance
+
+
+func _leaf(n: Node3D) -> Material:
+	for q in n.find_children("*", "MeshInstance3D", true, false):
+		for i in q.mesh.get_surface_count():
+			var own: Material = q.get_surface_override_material(i)
+			if own and own.resource_name.ends_with("_leaves"): return own
+	return null
+
+
+func test_a_picked_bush_keeps_its_light() -> bool:
+	# plants have the soft light of the painting. A picked bush is another model: it must not change its colour
+	var id := the("berry_bush")
+	m.world._swap(id, "berry_bush_bare", 1.0)
+	var full := _leaf(m.world.nodes[id])
+	var bare := _leaf(m.world.other[id])
+	check(full is ShaderMaterial and bare is ShaderMaterial, "both have the soft light")
+	for k in ["tone", "right", "up", "middle", "span"]: same(bare.get_shader_parameter(k), full.get_shader_parameter(k), "the same " + k)
+	m.world.other[id].visible = false
 	return true
 
 
@@ -1324,7 +1351,7 @@ func test_goals_page_starts_at_the_next_step() -> bool:
 
 
 func test_new_adventure() -> bool:
-	for id in [the("log_b"), the("oak")]:
+	for id in [the("log_b"), the("oak_smith")]:
 		m.c.take(id, m.world.yard.things[id].kind)
 		m.world.used(id, Vector2.ZERO)
 	run(1.5)
@@ -1338,7 +1365,7 @@ func test_new_adventure() -> bool:
 	m._again()
 	run(0.3)
 	same([m.c.s.bag.size(), m.c.s.placed.size(), m.c.s.day, m.world.yard.things.size()], [0, 0, 1, things - 1], "bag, buildings and day start over")
-	same([m.world.nodes[the("log_b")].visible, m.world.nodes[the("oak")].visible, m.world.other[the("oak")].visible], [true, true, false], "branch and tree stand again, no stump")
+	same([m.world.nodes[the("log_b")].visible, m.world.nodes[the("oak_smith")].visible, m.world.other[the("oak_smith")].visible], [true, true, false], "branch and tree stand again, no stump")
 	same(m.c.goal_id(), "pickaxe", "the first goal is back")
 	return true
 
@@ -1381,7 +1408,7 @@ func test_english() -> bool:
 	var words := JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json")) as Dictionary
 	var en := {}
 	for k in words: en[words[k].en] = true
-	for id in [the("log_b"), "boulder", "bench", "tent", "leina", the("berry_bush"), the("oak")]:
+	for id in [the("log_b"), "boulder", "bench", "tent", "leina", the("berry_bush"), the("oak_smith")]:
 		beside(id)
 		check(m.hud.v.prompt != null and en.has(m.hud.v.prompt.text), "%s: the sign is English (%s)" % [id, m.hud.v.prompt.text if m.hud.v.prompt else ""])
 	check((m.hud.v.goal.text as String).begins_with("Make"), "the goal is English (%s)" % m.hud.v.goal.text)

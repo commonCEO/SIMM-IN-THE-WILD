@@ -89,7 +89,7 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.63, 1.30, 3.2, false], "oak_low": [1.62, 1.01, 2.7, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true]}
+const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.53, 1.10, 3.1, false], "oak_low": [1.20, 1.00, 2.8, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.15, 0.2, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
@@ -97,13 +97,20 @@ func _veil_of(it: Dictionary, n: Node3D) -> void:
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		for i in m.mesh.get_surface_count():
 			var own: Material = m.get_surface_override_material(i)         # a tree further back in the wood has a darker tone
-			var mat := (own if own else m.mesh.surface_get_material(i)).duplicate() as BaseMaterial3D
-			mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_OBJECT_DITHER
-			mat.distance_fade_min_distance = 0.0
-			mat.distance_fade_max_distance = 0.01
+			var mat: Material = (own if own else m.mesh.surface_get_material(i)).duplicate()
+			if mat is ShaderMaterial: mat.shader = load("res://veil.gdshader")         # the same picture, but it can turn half open
+			else:
+				mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_OBJECT_DITHER
+				mat.distance_fade_min_distance = 0.0
+			_fade(mat, 0.01)
 			m.set_surface_override_material(i, mat)
 			mats.append(mat)
 	_veils.append({"asset": it.asset, "n": n, "s": float(it.scale), "mats": mats, "a": 1.0})
+
+
+func _fade(mat: Material, far: float) -> void:
+	if mat is ShaderMaterial: mat.set_shader_parameter("fade_far", far)
+	else: mat.distance_fade_max_distance = far
 
 
 func hidden(v: Dictionary, p: Vector2) -> float:
@@ -134,7 +141,7 @@ func _see(dt: float) -> void:
 		var to := 0.36 if v.n.visible and hidden(v, p) >= (0.25 if v.a < 1.0 else 0.37) else 1.0
 		if v.a == to: continue
 		v.a = move_toward(v.a, to, dt * 2.6)
-		for m in v.mats: m.distance_fade_max_distance = 0.01 if v.a >= 1.0 else v.n.position.distance_to(cam.position) / v.a
+		for m in v.mats: _fade(m, 0.01 if v.a >= 1.0 else v.n.position.distance_to(cam.position) / v.a)
 
 
 func _frame() -> void:
@@ -295,6 +302,7 @@ func _swap(key: String, to: String, s: float) -> void:
 		else:
 			o.add_child((load("res://assets/%s.glb" % to) as PackedScene).instantiate())
 			o.transform = b if to != "stump" else Transform3D(Basis.from_scale(Vector3.ONE * s), b.origin)
+			if to == "berry_bush_bare": _tint(o, L["items"][yard.things[key].i])          # the same leaves in the same light
 		add_child(o)
 		other[key] = o
 	other[key].visible = true

@@ -4,7 +4,7 @@ A Godot 4 project in which a player walks through the key art's clearing as Simm
 
 Written by Claude (production session) on 25 December 2026 for the user's requests of that day: parity with the key art, everything that is missing, an interface a PEGI 7 player understands, and what Stardew Valley players love. Codex wrote about the characters and the division of work on 26 December (392c36d, answered in `coordination/claude_production.md`). It has not reviewed anything in this folder. This prototype is not part of the PC build, and it is not a release.
 
-On 27 December 2026 an independent check found faults in the rules, the scene and the documents. They were repaired, and the tests were extended. On the same day everything that stands in the clearing was replaced by the newer models of the key art scene (`art_source/handoff/claude_production/KEYART-001`): the people, all trees and bushes, the tent, the workbench, the boulder, branches, stones and flowers, with their places, the ground and the light. The new tent and trees take up other ground, so the border of the walkable ground and the footprints in `yard.gd` were measured again. All tests were run and all pictures and the map were made again after that.
+On 27 December 2026 an independent check found faults in the rules, the scene and the documents. They were repaired, and the tests were extended. On the same day everything that stands in the clearing was replaced by the newer models of the key art scene (`art_source/handoff/claude_production/KEYART-001`): the people, all trees and bushes, the tent, the workbench, the boulder, branches, stones and flowers, with their places, the ground and the light. The new tent and trees take up other ground, so the border of the walkable ground and the footprints in `yard.gd` were measured again. Later on that day the oaks, the pine at the right edge, the birch, the berry bushes, the flower bed and the tent were replaced once more by the final models of that scene, and the plants got its soft light. All tests were run and all pictures and the map were made again after that.
 
 ## Start it
 
@@ -57,7 +57,7 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 | `ui/hud.gd` | What stands on the screen while playing: level, hearts, goal, signs, speech, tools | Yes, as a proposal |
 | `demo/` | The playable scene, its sounds, Nups, a robot player and the tools that make pictures and films | No |
 | `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 19 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), `berry_bush_bare` by `KEYART-001/tools/build_bare_bush.py`, the ground mask and the light of the earth by `KEYART-001/tools/layout.py --game`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 19 files need a packet first |
-| `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 158 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
+| `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 161 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
 | `tests/run_tests.gd` | Rules, ground and pages without a scene | Yes, with what it tests |
 | `tests/run_play.gd` | The scene played by controller, keyboard and mouse events | No |
 | `fixtures/ux_route.cjs`, `.json` | The measured route through browser 0.6 that the review compares with | No |
@@ -116,13 +116,15 @@ Friends' wishes follow the days of the game, never the real calendar, and nothin
 
 Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire is the place to cook and gives light. It needs no fuel and keeps nothing away; in 0.6 a burning fire scares animals and monsters (`game.js:469`). Lamps only give light. Seven of the 13 skills can be learned but change nothing here, because their part of the game is left out: `quickdraw`, `smelter`, `angler`, `star`, `frost`, `leap` and `helper`.
 
-## People and light
+## People, plants and light
 
 - The textures of Simm, Leina and Bronkings hold no light. `people.gdshader` gives Leina, Bronkings and the things that people carry a soft border between light and shade, their metal included. Only eyes, glowing things, and Simm with the lids keep the materials of their files (`look.gd`, `people()`).
 - Two lights without shadows reach only the people: one on the face, one from the ground. Their colours follow the hour. At night the face keeps the colour of skin.
 - The light of the torch stands 0.8 m above its flame and 0.6 m towards the camera. Light from below made Simm's face look scary.
 - The camera looks down on everybody. A person who talks lifts the head: Bronkings 7 degrees, Leina 5, Simm 6 (`demo/actor.gd`, `LIFT`). The bone `head` is turned after the action of the file has been played. Leina also lowers the hand with the flowers, or they hide the smile (`LOWER`). The files are not changed.
 - A soft dark patch on the ground follows every person.
+- The leaves of 35 plants get a factor for each colour that changes smoothly over the plant (`plant.gdshaderinc`; the numbers are the `light` entries of `layout.json`). They were measured in the painting and belong to these places. The models hold none of it. A bush keeps this light when its berries are picked.
+- The 9 trees around the walkable ground turn half open when they cover a good part of Simm (`veil.gdshader` for the leaves, the distance fade of the material for the wood). The outlines of their crowns are in `demo/world.gd`, `CROWN`. The oak at the left does it at the most places. On a net of 10 cm, 3,206 places are free to walk on. At none of them does a plant that stays closed cover three or more of the eight points of Simm's body that `hidden()` looks at.
 
 ## What was run
 
@@ -140,8 +142,8 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 48 tests, 7599 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7583 checks and print what was not compared.
-- `run_play.gd`: 39 tests, 894 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_tests.gd`: 48 tests, 7605 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7589 checks and print what was not compared.
+- `run_play.gd`: 40 tests, 904 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:

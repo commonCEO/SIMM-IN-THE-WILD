@@ -27,6 +27,7 @@ func _place(it: Dictionary) -> void:
 	var flat := it.duplicate()
 	flat["lean"] = 0.0
 	flat["squash"] = [1.0, 1.0, 1.0]
+	flat.erase("light")                  # the soft light of the plants was measured for the slanted camera
 	super(flat)
 
 

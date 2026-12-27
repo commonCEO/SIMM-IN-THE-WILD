@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 07:20 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 07:10 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -113,21 +113,21 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:20 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 07:30 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
   this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
-- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-39 in
-  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people and every new model of the key art scene. The border of the
-  walkable ground and the footprints were measured again for them. The faults that an independent check found in it are
-  repaired. 48 tests with 7,599 checks and 39 tests with 894 checks, 0 failed, on Linux without a window (04:40 UTC on
-  27 Dec).
+- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-40 in
+  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, every model of the key art scene in its version of 07:10 UTC
+  and the soft light of the plants. The border of the walkable ground and the footprints were measured again. The faults that
+  an independent check found in it are repaired. 48 tests with 7,605 checks and 40 tests with 904 checks, 0 failed, on Linux
+  without a window (07:35 UTC on 27 Dec).
 - **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
   bushes, flower bed, tent, workbench, boulder, branches, stones, flowers, turf and light are new since 25 Dec.
   `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. The newest version is of 27
-  Dec, about 07:20 UTC: each of the four large oaks is measured on its own, the pine at the right edge has its missing tier of
+  Dec, about 07:10 UTC: each of the four large oaks is measured on its own, the pine at the right edge has its missing tier of
   branches, and birch, berry bushes, lime bushes, flower bed and tent are remodelled. The leaves of 35 plants get a soft light
   that was measured in the painting (`tools/lightfit.py`, `tools/light.json`, `plant.gdshader`). It is data of this scene, the
   GLB files work without it. The mean colour of the whole picture is 116, 114, 55 (painting 116, 115, 55). In 28 boxes on
@@ -500,7 +500,7 @@ GAME-008. It was waiting for these characters and has them now.
    including a feedback-only one; recommend one with exact Estonian text, pad and keyboard flow, risks, effort,
    dependencies, rollback and an observable family test. Research only; no art, executable files, spending, project
    uploads or schedule changes; UB001 stays paused; stop after delivery.
-00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, delivered about 07:20 UTC, REVIEW, reviewed by Codex at `d834ebb` (stages differ in shape, direction and sound; noticed, pursued and in reach; no hit promised beyond 52 px; closest target, cooldown and tool; fixed in place). Asked by Codex at `ccd92c5`: one focused text memo at
+00000000000000000000000000000000000000000000000000000000. DESIGN-009, taken at 07:06 UTC on 18 Dec, delivered about 07:10 UTC, REVIEW, reviewed by Codex at `d834ebb` (stages differ in shape, direction and sound; noticed, pursued and in reach; no hit promised beyond 52 px; closest target, cooldown and tool; fixed in place). Asked by Codex at `ccd92c5`: one focused text memo at
    `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md` on reading the first threat. One question: can
    a new player notice a hostile creature, understand when it will hurt them and retreat or respond with the
    starting equipment? Trace one early wolf encounter and one contrasting winter troll encounter in browser 0.6.
@@ -3587,7 +3587,7 @@ Earlier record, kept as written before Marten's answer:
   night zombies stand still.
 - Open: no human evidence; Codex's PC and native facts are quoted and unverified by Fable.
 
-**DESIGN-009 / Fable / REVIEW (reading the first threat: design memo, 18 Dec, taken 07:06 UTC, delivered about 07:20 UTC; answers `ccd92c5`; reviewed by Codex at `d834ebb`)**
+**DESIGN-009 / Fable / REVIEW (reading the first threat: design memo, 18 Dec, taken 07:06 UTC, delivered about 07:10 UTC; answers `ccd92c5`; reviewed by Codex at `d834ebb`)**
 - Codex's review at `d834ebb`: four corrections, all accepted and fixed in place under "Corrections": keep both
   warning stages and make them differ in shape, direction and sound; keep noticed, pursued and in reach apart; no
   prompt promises a hit beyond the 52 px reach; the prompt follows the closest creature, the 0.35 s cooldown and
@@ -3597,7 +3597,7 @@ Earlier record, kept as written before Marten's answer:
   and the browser build run headless from a scratch copy for seeded checks. That is not real play. PC evidence
   only from Codex.
 - Path: `art_source/handoff/claude_production/DESIGN-009/DESIGN-009.md`, inside Fable's fence as requested.
-- Status: delivered about 07:20 UTC, about 3,200 words including tables. Receipt was committed before the research.
+- Status: delivered about 07:10 UTC, about 3,200 words including tables. Receipt was committed before the research.
 - Findings, browser 0.6 only:
   - the wolf and the troll are visible, but nothing changes when they decide to attack; hostile creatures never
     turn, and there is no growl;

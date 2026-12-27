@@ -20,13 +20,13 @@ const SOLID := {
 	"boulder": {"half": Vector2(0.12, 0.0), "r": 0.42},
 	"berry_bush": {"half": Vector2.ZERO, "r": 0.36},
 	"flower_mound": {"half": Vector2(0.27, 0.12), "r": 0.26, "off": Vector2(0.0, 0.02)},
-	"oak": {"half": Vector2.ZERO, "r": 0.44}, "oak_low": {"half": Vector2.ZERO, "r": 0.44}, "birch": {"half": Vector2(0.2, 0.0), "r": 0.22}, "pine": {"half": Vector2.ZERO, "r": 0.28},
+	"oak": {"half": Vector2.ZERO, "r": 0.44}, "oak_smith": {"half": Vector2.ZERO, "r": 0.44}, "oak_front": {"half": Vector2.ZERO, "r": 0.44}, "oak_low": {"half": Vector2.ZERO, "r": 0.44}, "birch": {"half": Vector2(0.2, 0.0), "r": 0.22}, "pine": {"half": Vector2.ZERO, "r": 0.28}, "pine_tall": {"half": Vector2.ZERO, "r": 0.28},
 	"mound_a": {"half": Vector2(0.18, 0.10), "r": 0.36}, "mound_b": {"half": Vector2(0.12, 0.0), "r": 0.26}, "mound_lime": {"half": Vector2(0.22, 0.05), "r": 0.30}, "mound_dark": {"half": Vector2(0.22, 0.05), "r": 0.30},
 	"leina": {"half": Vector2.ZERO, "r": 0.24}, "bronkings": {"half": Vector2.ZERO, "r": 0.27},
 }
 const KIND := {
 	"log_a": "branch", "log_b": "branch", "log_c": "branch", "stone_a": "pebble", "stone_b": "pebble", "stone_c": "pebble", "herbs_hb001": "herb", "berry_bush": "bush",
-	"oak": "tree", "oak_low": "tree", "birch": "tree", "pine": "tree", "boulder": "boulder", "bench": "bench", "tent": "tent", "leina": "leina", "bronkings": "bronkings",
+	"oak": "tree", "oak_smith": "tree", "oak_front": "tree", "oak_low": "tree", "birch": "tree", "pine": "tree", "pine_tall": "tree", "boulder": "boulder", "bench": "bench", "tent": "tent", "leina": "leina", "bronkings": "bronkings",
 }
 # Footprints of what a player can build, half sizes in metres, front towards the player
 const PIECE := {
