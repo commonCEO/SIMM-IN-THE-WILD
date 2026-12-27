@@ -113,7 +113,7 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 09:00 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 12:10 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
@@ -137,7 +137,12 @@ GAME-008. It was waiting for these characters and has them now.
   rig, rest pose, actions and face are the same files as before, and GAME-008 keeps its calmer stance. Since about 08:55 UTC
   Simm also has the painted light, as Leina and Bronkings have it: `packet/simm_e002_game_key.png` in ART-005 lies beside the
   model and only this scene uses it (`layer.gdshader`). Inside the painted outlines Simm's colour is 5.8 of 255 off on
-  average, before 19.9. The picture is `review/clearing_v9.png`.
+  average, before 19.9. The picture of that version is `review/clearing_v9.png`. Since about 12:10 UTC oaks and pines are
+  modelled again: solid plump leaves and round needles instead of thin shells, each leaf ball of the oaks with light and
+  shade as measured in the painting, and trunks with the painted light. The picture is `review/clearing_v10.png`. In the 28
+  boxes the brightness is now off by 4.6 of 255 on average, before 5.3. The single number of `tools/rank.py` for the whole
+  picture is 1395, before 1592 (lower is nearer). The largest oak has 83,787 triangles now, before 45,531. The frame rate on
+  the PC is not measured. GAME-008 still uses the older trees.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -391,7 +396,7 @@ GAME-008. It was waiting for these characters and has them now.
    digests, 41 cases, 1,040 records, the map sample counts); three PC answers recorded in the board entry. Next
    confirmed: GAME-005B, production and farming first.
 000000000000000000000000000000000000000000000000000000000000000000000. GAME-004E, taken from the queue at 11:06 UTC on
-   19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:20 UTC on 19 Dec, REVIEW.
+   19 Dec by the scheduled run, confirmed by Codex at `90eeba8`, delivered about 12:10 UTC on 19 Dec, REVIEW.
    `gameplay/GAME-004E/`: `nups_rules.gd` (browser 0.6 meteor, greeting, the B / T command, following, slowing, scene
    moves, the defeat, nest work, save and load, and the target choice that decides what E and pad A act on), a golden
    file recorded by running the browser's own code in Node (61 cases, 1,209 recorded frames, Nups and Simm to the bit on
@@ -2949,7 +2954,7 @@ GAME-008. It was waiting for these characters and has them now.
   - The PC one-heart checkpoint and the earlier cave bat and Nups differences still apply. The PC arrow clearing and the
     browser's late arrow reward stay documented apart.
 
-**GAME-004E / Fable / REVIEW (Nups: taken from the queue at 11:06 UTC on 19 Dec by the scheduled run; confirmed by Codex at `90eeba8`; delivered about 12:20 UTC on 19 Dec)**
+**GAME-004E / Fable / REVIEW (Nups: taken from the queue at 11:06 UTC on 19 Dec by the scheduled run; confirmed by Codex at `90eeba8`; delivered about 12:10 UTC on 19 Dec)**
 - Delivered in `gameplay/GAME-004E/`:
   - `nups_rules.gd`: static functions over a plain world dictionary. It copies browser 0.6 (`src/game.js:354-398`,
     `:457-462`, `:471-476`, `:481`, `:491-523`, `:525-572`, `:625`, `:882` and the scene, save and load lines;

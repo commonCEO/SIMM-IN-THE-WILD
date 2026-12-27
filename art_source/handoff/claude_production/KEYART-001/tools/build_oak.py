@@ -211,7 +211,8 @@ if which != 'left':                                                         # th
 DARK = fill(ALL, 500, 0.72, 0.28, 0.26, lambda p, g: (1.40, 0.18), rs, -0.50)
 BALLS, INNER, TONE = tuple(b[:4] for b in ALL), tuple(b[:4] for b in DARK), [b[4:] for b in ALL + DARK]
 HUE = [f[2] if len(f) > 2 else None for f in FIT or []]                      # how warm the shade of a ball is, where it was measured
-TINTS = [(0.0, '0d160a', '1c210a', '22230c'), (0.25, '2b4a28', '4f6d2b', '76863e'), (0.5, '305a35', '5f7d30', 'c9c832'), (0.75, '457a48', '8ca63c', 'f0e545'), (1.0, '6e9a58', 'b4c04a', 'fdf9c0')]
+PEAK = [f[3] if len(f) > 3 else None for f in FIT or []]                     # how bright its lit leaves are
+TINTS = [(0.0, '0d160a', '1c210a', '22230c'), (0.25, '2b4a2c', '4f6d30', '76863e'), (0.5, '305a3b', '5f7d36', 'c9c832'), (0.75, '457a48', '8ca63c', 'f0e545'), (1.0, '6e9a58', 'b4c04a', 'fdf9c0')]
 
 def grown():
     """The wood as the painting shows it: limbs as pixel, depth, radius in pixels, roots by the pixels of their tips, and more of both at the back."""
@@ -429,7 +430,8 @@ def bloom(i):
     warm = 0.36 * np.clip(0.40 + 0.55 * (c[1] - DOME[0][1]) + 0.30 * side, 0, 1)
     if i < len(HUE) and HUE[i] is not None:
         warm = HUE[i]
-    WARM[i] = float(warm)
+    peak = PEAK[i] if i < len(PEAK) and PEAK[i] is not None else 0.7 if which == 'front' else 0.9
+    WARM[i], TOPS[i] = float(warm), float(peak)
     p = (FINE if i < len(SEEN) else COARSE)[rng.integers(len(FINE))]
     Z = np.cos(lean) * to - np.sin(lean) * UPW
     X = np.cross(ax, Z)
@@ -442,16 +444,19 @@ def bloom(i):
     luck = np.clip(rng.normal(size=len(p.lobes)), -1.6, 1.6)[p.lobe]
     w = d @ sun
     m = (mid[p.lobe] * sun).sum(1)
-    one = 2.0 * (0.80 * m + 0.20 * w - lit) / 0.62 + 0.34 * luck + 0.45 * (p.along - 0.45)            # a leaf is lit as a whole or not at all
-    rest = 1.6 * (w - lit) / 0.62 - 0.95                                        # the ball between the leaves is one step darker
-    key = lerp(rest, one, leaf) - 0.30 + 0.80 * ((N - d) @ sun)                 # each leaf has a light upper left and a darker lower right
+    on = lerp(0, 0.5 + 0.5 * np.tanh(1.5 * (STEP * (m - lit) / 0.62 + 0.45 * luck + 0.10)), leaf)      # 1 on a leaf in the light, 0 on one in the shade: that one is only part of the smooth ball
+    seen_ = np.maximum(on, 0.80 * step(-0.10, 0.65, w))                         # how clearly a leaf stands out: all over the upper left of a ball, hardly at its lower right
+    one = STEP * (0.80 * m + 0.20 * w - lit) / 0.62 + 0.45 * luck + 0.45 * (p.along - 0.45)            # a leaf is lit as a whole or not at all
+    rest = np.minimum(0.8 * STEP * (w - lit) / 0.62 - GAP, 0.35)                                         # the ball between the leaves is one step darker
+    key = lerp(rest, one, leaf) - 0.30 + lerp(0.25, 0.80, seen_) * ((N - d) @ sun)      # each leaf has a light upper left and a darker lower right
     crest = lerp(1, step(0.30, 0.92, (N * d).sum(1)), leaf)                     # 1 on the back of a leaf, 0 down at its edges
-    u, v = glow((0.60 if which == 'front' else 0.85) * key, 0.12 * leaf * (p.along - 0.4), warm, deep)
+    u, v = glow((0.60 if which == 'front' else 0.85) * key, 0.12 * leaf * (p.along - 0.4), warm, deep, peak)
     shut = np.clip((1 - p.open) * 1.7 - 0.10, 0, 1)
-    lit_ = np.clip((u - warm) / (1 - warm), 0, 1)
-    v = v * (0.50 + 0.50 * step(-0.75, 0.35, w)) * (1 - lerp(0.88, 0.62, lit_) * shut) * (1 + 0.04 * luck) * lerp(0.50, 1.0, crest)
-    v = v * lerp(1.0, 0.74, lit_) + (0.12 if which == 'front' else 0.27) * lit_ * leaf * step(0.78, 1.0, unit(N + 0.35 * UPW) @ unit(sun + 0.5 * d.mean(0) + 0.35 * UPW))      # the white spot where a leaf shines
-    n = unit(OWN2 * N + (1 - OWN2) * ((1 - FAR) * d + FAR * unit(P - CROWN)) + [0, UP, 0])
+    lit_ = np.clip((u - warm) / max(1 - warm, 0.2), 0, 1)
+    v = v * (0.50 + 0.50 * step(-0.75, 0.35, w)) * (1 - lerp(CREASE[0], CREASE[1], np.maximum(seen_, lit_)) * shut) * (1 + 0.05 * luck) * lerp(lerp(0.86, 0.50, seen_), 1.0, crest)
+    v = v * lerp(1.0, 0.80, lit_) + (0.12 if which == 'front' else 0.32) * min(peak, 1) * lit_ * leaf * step(0.78, 1.0, unit(N + 0.35 * UPW) @ unit(sun + 0.5 * d.mean(0) + 0.35 * UPW))      # the white spot where a leaf shines
+    own = lerp(OWN2[0], OWN2[1], np.maximum(seen_, 0.6 * lit_))[:, None]
+    n = unit(own * N + (1 - own) * ((1 - FAR) * d + FAR * unit(P - CROWN)) + [0, UP, 0])
     if i < len(BALLS):
         v = v * (1 - 0.82 * dim(P, d, i))
     T = p.T[:, ::int(flip)]
@@ -465,22 +470,27 @@ def bloom(i):
     B.add(P[k], n[k], m[T], np.stack([np.clip(u[k], 0.02, 0.98), np.clip(v[k], 0.02, 0.98)], 1))
 
 
-WARM = {}
-OWN2 = 0.62                                                                     # how much the shape of a leaf shades it, the rest is the ball and the crown as a whole
+WARM, TOPS = {}, {}
+OWN2 = 0.15, 0.62                                                               # how much the shape of a leaf in the shade and of one in the light shades it, the rest is the ball and the crown as a whole
+CREASE = 0.30, 0.62                                                             # how dark the grooves between leaves in the shade and between leaves in the light are
+GAP = 0.80                                                                      # how much darker the ball between the leaves is
+STEP = 3.6                                                                      # how hard the step from leaves in the light to leaves in the shade is
 LEAN_ = 0.58
 if which == 'front':                                                            # out of focus in the painting: broad soft leaves
     RINGS, SOFT = ((3, 0.02, 0.62, 0.205, 1.03, 1.13), (6, 0.36, 1.16, 0.225, 0.93, 1.11), (7, 0.86, 1.72, 0.245, 0.87, 1.07), (7, 1.42, 2.26, 0.255, 0.84, 1.01)), 0.030
 else:
-    RINGS, SOFT = ((3, 0.02, 0.60, 0.160, 1.06, 1.16), (6, 0.30, 1.08, 0.176, 0.96, 1.15), (8, 0.74, 1.58, 0.194, 0.89, 1.12), (8, 1.26, 2.10, 0.212, 0.85, 1.07), (6, 1.76, 2.46, 0.222, 0.83, 0.99)), 0.010
-FINE = eggs(str((RINGS, SOFT)) + 'fine', [leaf_ball(f'f{k}', k, 1500, RINGS, 0.86, SOFT) for k in range(8)], 6, 8 if which == 'front' else 6, 2)
-COARSE = eggs(str((RINGS, SOFT)) + 'coarse', [leaf_ball(f'c{k}', k, 520, RINGS, 0.86, SOFT) for k in range(8)], 5, 4, 1)
+    RINGS, SOFT = ((4, 0.02, 0.52, 0.140, 1.05, 1.15), (7, 0.28, 0.94, 0.152, 0.97, 1.14), (9, 0.66, 1.36, 0.166, 0.91, 1.12), (10, 1.08, 1.78, 0.178, 0.87, 1.08), (9, 1.50, 2.14, 0.188, 0.85, 1.03), (6, 1.90, 2.46, 0.200, 0.83, 0.99)), 0.010
+FINE = eggs(str((RINGS, SOFT)) + 'fine', [leaf_ball(f'f{k}', k, 1500, RINGS, 0.86, SOFT) for k in range(8)], *((6, 8) if which == 'front' else (5, 6)), 2)
+COARSE = eggs(str((RINGS, SOFT)) + 'coarse', [leaf_ball(f'c{k}', k, 520, RINGS, 0.86, SOFT) for k in range(8)], 4, 4, 1)
 
 
-def glow(key, ridge, warm, deep):
-    """Tone and openness of a leaf from how far it is turned to the light: either lit or not, with few in between, lighter towards its tip and along its middle. warm: tone of the leaves without light, deep: how open, that is how light, they are. Lit leaves are always bright."""
+def glow(key, ridge, warm, deep, peak):
+    """Tone and openness of a leaf from how far it is turned to the light: either lit or not, with few in between, lighter towards its tip and along its middle.
+    warm: tone of the leaves without light, deep: how open, that is how light, they are, peak: how bright the ones in the light are."""
     g = 0.5 + 0.5 * np.tanh(1.5 * key)
-    u = warm + (1 - warm) * g
-    return u + ridge * (0.4 + u), deep + (1 - deep) * g
+    u, v = max(warm, lerp(0.45, 1.0, peak)), max(deep, lerp(0.40, 1.0, peak))
+    u = warm + (u - warm) * g
+    return u + ridge * (0.4 + u), deep + (v - deep) * g
 
 
 V, T = ico(2)
@@ -491,6 +501,6 @@ for i in range(len(MID)):
     bloom(i)
 at, big = pixel(MID[:len(SEEN)])                                                # where the painting shows the balls, for ballfit.py
 far = EYE.depth(MID[:len(SEEN)] * size @ TILT.T + GROUND)
-json.dump([[round(float(v), 4) for v in (*at[i], big[i] * RAD[i] / GROW, far[i], *TONE[i], WARM[i])] for i in range(len(SEEN))], open('../cache/balls_%s.json' % which, 'w'))
+json.dump([[round(float(v), 4) for v in (*at[i], big[i] * RAD[i] / GROW, far[i], *TONE[i], WARM[i], TOPS[i])] for i in range(len(SEEN))], open('../cache/balls_%s.json' % which, 'w'))
 nt, V = save_plant(out, 'oak' if which in ('left', 'low') else 'oak_' + which, B, palette(TINTS), wood)
 print(f'{time.time() - t0:5.1f}s', len(BALLS), '+', len(INNER), 'balls,', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
