@@ -41,6 +41,7 @@ def finish(name, parts, size=1024, reach=0.10, B=None, pal=None, extra=(), tint=
 
 
 LEAF = palette([(0.0, '14300f', '1c4014', '275018'), (0.25, '2b5a18', '3a711e', '4f8626'), (0.50, '4a7f22', '66992b', '84ae33'), (0.72, '7da32e', 'a0ba38', 'bfce45'), (0.88, 'aabb3b', 'c8d04b', 'dfde62'), (1.0, 'cdd24e', 'e5e36a', 'f5f0a0')], seed=2)
+MOSSY = palette([(0.0, '262a0b', '33380f', '454916'), (0.25, '444712', '5a5c1a', '76752a'), (0.50, '66661c', '7f7d26', '9c9838'), (0.72, '8f8b2c', 'aaa43a', 'c4bc50'), (0.88, 'aea43e', 'c8bb52', 'dccd70'), (1.0, 'c4b654', 'dccb6e', 'efe0a0')], seed=2)      # dry yellow-green tufts
 
 
 # ---------------------------------------------------------------- tent
@@ -541,10 +542,12 @@ def boulder():
         d = smax(d, ((P[:, 2] - 0.216) * 0.9277 - (P[:, 0] + 0.074) * 0.3733 - 0.32 * P[:, 1]) / 1.05, 0.045)       # two pebbles lie in front of it on the ground, at its left foot
         return (d - 0.0050 * step(-0.012, 0.014, D.dist(light_, x, y)) * step(-0.1, 0.1, t)).astype(F32)           # the lit faces stand a little proud of the darker ones
 
+    ground = lambda x, y: np.linalg.solve(np.array([[D.Y @ [0, 0, 1], 0], [0, 1]]), [(cy - y) / D.k + C @ D.Y, 0])[0]                                  # how far in front a painted pixel of the ground lies
+
     def moss_field(P):
         x, y, a, b, t = place(P)
         w = 0.6 * noise(P, 26.0, 15)
-        front = D.dist(moss_, x + w, y + 0.8 * w) + 0.0035 * noise(P, 34.0, 16)
+        front = D.dist(moss_, x + w, y + 0.8 * w) + 0.0062 * noise(P, 34.0, 16) + 0.0030 * noise(P, 62.0, 18)
         back = 0.8 * (P[:, 1] - 0.215) + 0.035 * noise(P, 7.0, 21) + 0.010 * noise(P, 24.0, 22)
         return lerp(back, front, step(-0.30, -0.02, t))
 
@@ -558,7 +561,8 @@ def boulder():
         c = flat(P, '867c77') * (1 + 0.08 * fbm(P, 6.0, 3, 2) + 0.05 * fbm(P, 28.0, 2, 3))[:, None]
         c = mix(c, 'b9ab9e', 0.85 * step(-0.010, 0.014, D.dist(light_, x, y)) * step(-0.1, 0.1, t))
         c = mix(c, 'd3c0aa', 0.60 * step(1262, 1236, x) * step(700, 660, y))
-        c = mix(c, '5f554d', 0.70 * step(690, 728, y + 5 * noise(P, 7.0, 5)))
+        c = mix(c, '7a6b58', 0.62 * step(694, 730, y + 5 * noise(P, 7.0, 5)))
+        c = mix(c, 'a8946f', 0.55 * step(1300, 1236, x) * step(668, 706, y + 4 * noise(P, 9.0, 25)))                     # dust of the sand on the left foot
         c = mix(c, '6c6569', 0.70 * step(1335, 1372, x))
         return mix(c, '5c5a24', 0.60 * step(-0.016, 0.001, moss_field(P)))
 
@@ -568,7 +572,7 @@ def boulder():
         c = flat(P, '86851f')
         c = mix(c, 'bdb03a', 0.75 * step(1345, 1250, x + 0.9 * (y - 620)) * step(690, 640, y))              # light at the top on the left
         c = mix(c, '5c6a1a', 0.70 * step(1335, 1385, x))                                                 # the far side lies in the shade
-        c = mix(c, '6a7016', 0.60 * step(655, 690, y))
+        c = mix(c, '8c8b22', 0.60 * step(655, 690, y))
         c = mix(c, '3f4d12', 0.60 * step(0.50, 0.15, up))
         c = mix(c, '5d6816', 0.38 * step(0.05, 0.50, fbm(P, 26.0, 2, 19)))                                      # soft dabs
         c = mix(c, 'c9bc48', 0.30 * step(0.10, 0.55, fbm(P, 30.0, 2, 23)) * step(700, 630, y))
@@ -587,20 +591,29 @@ def boulder():
     if '--shape' in sys.argv:
         n = [len(p.V) for p in parts]
         save_shape(os.path.join(OUT, 'boulder_shape.npz'), parts, lambda p: (np.zeros((len(p.V), 4), int), np.tile([1.0, 0, 0, 0], (len(p.V), 1))), ['root'])
-    # soft grass at the foot: a high tuft on the left, small ones in front and on the right
+    # soft plants at the foot. Their upper sides face the viewer, so that no leaf shows a dark back
     B = Bunch()
     rng = np.random.default_rng(3)
-    bl = petal(na=5, m=2, dome=0.25, bend=0.30, tip=0.95, belly=0.30)
-    ground = lambda x, y: np.linalg.solve(np.array([[D.Y @ [0, 0, 1], 0], [0, 1]]), [(cy - y) / D.k + C @ D.Y, 0])[0]
-    for x, y, n, s, wide, tone, spread in ((1222, 709, 20, 0.170, 0.11, 0.86, 0.36), (1217, 711, 12, 0.110, 0.13, 0.80, 0.62), (1229, 714, 9, 0.085, 0.14, 0.70, 0.6), (1273, 728, 10, 0.085, 0.17, 0.66, 0.40), (1326, 741, 13, 0.090, 0.22, 0.62, 0.50), (1398, 712, 7, 0.080, 0.13, 0.42, 0.6),
-                                           (1375, 731, 8, 0.075, 0.13, 0.45, 0.6), (-0.26, -0.200, 9, 0.105, 0.13, 0.55, 0.5), (0.06, -0.262, 8, 0.095, 0.13, 0.45, 0.6), (-0.375, 0.02, 8, 0.10, 0.13, 0.60, 0.5)):
-        c = np.array([(x - cx) / D.k, 0.0, ground(x, y)]) if x > 9 else np.array([x, 0.0, y])               # by painting pixel, or by place where the painting does not show it
+    frond = petal(na=6, m=2, dome=0.22, bend=0.22, tip=0.75, belly=0.42)
+    spot = lambda x, y: np.array([(x - cx) / D.k, 0.0, ground(x, y)]) if x > 9 else np.array([x, 0.0, y])          # by painting pixel, or by place where the painting does not show it
+    # fans of upright fronds: place, leaves, length, width, tone, how far they fan out (degrees), turned towards (degrees, 0 is the viewer)
+    for x, y, n, s, wide, tone, fan, turn in ((1220, 705, 13, 0.215, 0.17, 0.72, 26, -8), (1213, 709, 11, 0.150, 0.20, 0.80, 38, -16), (1226, 713, 9, 0.095, 0.26, 0.66, 46, 0),
+                                              (1272, 727, 11, 0.090, 0.30, 0.42, 40, 0), (1280, 729, 6, 0.055, 0.34, 0.36, 50, 10),
+                                              (1321, 738, 11, 0.100, 0.30, 0.58, 40, 6), (1331, 741, 9, 0.066, 0.32, 0.44, 56, 24),
+                                              (1378, 735, 8, 0.066, 0.26, 0.42, 56, 20), (1391, 729, 8, 0.060, 0.26, 0.38, 60, 30),
+                                              (-0.26, -0.205, 12, 0.110, 0.24, 0.48, 70, 200), (0.06, -0.268, 11, 0.095, 0.24, 0.42, 70, 180), (0.33, -0.150, 9, 0.085, 0.24, 0.40, 70, 130)):
+        c = spot(x, y)
+        T_ = np.radians(turn)
+        out, side = np.array([np.sin(T_), 0, np.cos(T_)]), np.array([np.cos(T_), 0, -np.sin(T_)])
         for i in range(n):
-            w = i * 2.4 + 0.5 * rng.normal()
-            d = np.array([spread * np.cos(w), 1.0, spread * np.sin(w)])
-            l = s * (0.95 + 0.22 * rng.normal())
-            B.leaf(bl, c + 0.016 * np.sqrt(i) * np.array([np.cos(w), 0, 0.7 * np.sin(w)]) - [0, 0.004, 0], frame(d, (np.cos(w), 0.3, np.sin(w))), (l, l * wide, l * wide), np.clip(tone - 0.22 + 0.34 * bl[3] + 0.07 * rng.normal(), 0.02, 0.98), mix_n=0.6)
-    finish('boulder', parts, 1024, reach=0.16, B=B, pal=LEAF, rough=0.95, tint=(0.42, 0.38, 0.36), strength=0.75, n=24)
+            w = np.radians(fan) * (2 * (i + 0.5) / n - 1 + 0.10 * rng.normal())
+            lean = 0.06 + 0.42 * rng.random()
+            d = np.sin(w) * side + np.cos(w) * np.array([0, 1.0, 0]) + lean * out
+            l = s * (1 - 0.30 * abs(w) / np.radians(fan)) * (1 + 0.14 * rng.normal())
+            q = c + 0.24 * s * (2 * (i + 0.5) / n - 1) * side + (0.10 * s * rng.normal() + 0.05 * s) * out - [0, 0.006, 0]
+            B.leaf(frond, q, frame(d, out * 0.9 + np.array([0, 0.45, 0]) + 0.15 * rng.normal(size=3)), (l, l * wide, l * wide), np.clip(tone - 0.42 + 0.46 * frond[3] + 0.06 * rng.normal(), 0.02, 0.98),
+                   soft=c - np.array([-0.12, 0.60, -0.10]), mix_n=0.70)          # the sun stands behind on the left: their light comes from above, or they would lie in their own shade
+    finish('boulder', parts, 1024, reach=0.16, B=B, pal=MOSSY, rough=0.95, tint=(0.42, 0.38, 0.36), strength=0.75, n=24)
 
 
 # ---------------------------------------------------------------- flower mound

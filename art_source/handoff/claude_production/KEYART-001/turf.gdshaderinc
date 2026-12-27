@@ -12,7 +12,7 @@ float vn(vec2 p) {
 }
 vec4 mask_at(vec2 p) { return texture(mask, (p - mask_center) / mask_span + 0.5); }      // earth, soft earth, how light the turf is, contact shade
 vec3 turf_tone(vec2 p, vec4 mk) {
-	vec3 t = turf_tint * mix(0.34, 1.42, mk.b) * mix(vec3(0.82, 1.00, 1.20), vec3(1.0), smoothstep(0.0, 0.32, mk.b));      // grass in the shade is cooler
+	vec3 t = turf_tint * mix(0.06, 1.46, mk.b) * mix(vec3(0.52, 1.09, 2.10), vec3(1.0), smoothstep(0.02, 0.42, mk.b));      // grass in the shade is cooler
 	float dry = 0.55 * vn(p * 2.3 + 3.0) + 0.45 * vn(p * 6.1 + 17.0);
 	t *= mix(vec3(1.0), mix(vec3(0.80, 0.91, 0.78), vec3(1.20, 1.07, 1.26), smoothstep(0.28, 0.72, dry)), blotch);      // green patches and dry patches
 	return t * mix(vec3(1.0), vec3(1.14, 1.03, 1.22), blotch * smoothstep(0.04, 0.45, mk.g));      // worn and dry beside the earth

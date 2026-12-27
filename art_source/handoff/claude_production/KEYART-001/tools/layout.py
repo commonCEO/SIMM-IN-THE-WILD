@@ -1,6 +1,8 @@
 """Places everything where the painting shows it. Writes layout.json (world metres) and the ground mask.
-Upright things lean back from the camera (degrees), so they are seen from the side while the floor is seen from above, as painted."""
-import json, math, os
+Upright things lean back from the camera (degrees), so they are seen from the side while the floor is seen from above, as painted.
+--game: the same places for the playable scene (GAME-008), written to game/. There the trees throw their own shade, because they can be felled; the
+light table is gentle and has its own files; herbs to pick stand where they always did in the game."""
+import json, math, os, sys
 import numpy as np
 from campose import Cam
 from PIL import Image, ImageDraw, ImageFilter
@@ -10,6 +12,9 @@ cam = Cam(pitch=38.0, fov=22.0, ppm=PPM)
 LEAN = dict(oak=21, oak_low=21, pine=21, birch=19, simm=19, leina=20, bronkings=19, berry_bush=8, mound_a=6, mound_b=6, mound_lime=6, mound_dark=6, flower_mound=6, tent=6, bench=0, boulder=0)
 H0 = dict(oak=3.20, oak_low=2.75, pine=3.20, birch=3.02, simm=1.40, leina=1.50, bronkings=1.75, berry_bush=0.66, bench=0.50, boulder=0.46, tent=1.36)
 items = []
+GAME = '--game' in sys.argv
+OUT = '../game/' if GAME else '../'
+os.makedirs(OUT + 'assets', exist_ok=True)
 
 
 def tip(g, h, lean):
@@ -18,7 +23,7 @@ def tip(g, h, lean):
 
 
 # contact shade of loose things: half width, half depth, strength (they take it with them when they are picked up)
-BLOT = dict(stone_a=(0.26, 0.20, 0.75), stone_b=(0.33, 0.25, 0.75), stone_c=(0.12, 0.10, 0.70), log_a=(0.38, 0.16, 0.55), log_b=(0.38, 0.20, 0.55), log_c=(0.40, 0.22, 0.55), simm=(0.30, 0.22, 0.60), leina=(0.28, 0.20, 0.60), bronkings=(0.36, 0.25, 0.60))
+BLOT = dict(stone_a=(0.28, 0.22, 0.85), stone_b=(0.36, 0.27, 0.85), stone_c=(0.13, 0.11, 0.80), log_a=(0.42, 0.19, 0.72), log_b=(0.42, 0.23, 0.72), log_c=(0.44, 0.25, 0.72), simm=(0.30, 0.22, 0.60), leina=(0.28, 0.20, 0.60), bronkings=(0.36, 0.25, 0.60))
 
 
 def put(asset, px, py, top=None, yaw=0.0, scale=None, part=None, lean=None, **kw):
@@ -137,16 +142,16 @@ put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 
 # trees seen in the painting
 put('oak', 235, 645, top=128, yaw=0)
 put('oak', 1490, 352, top=-85, yaw=178)
-put('oak_low', 768, 238, scale=0.86, yaw=70, dim=False, bark=[0.66, 0.63, 0.66])      # the painting has a bright strip of grass where its shade would fall
+put('oak_low', 768, 238, scale=0.86, yaw=70)
 put('oak', 100, 1205, top=630, yaw=250, tone=[0.60, 0.76, 0.66])
-put('oak_low', 425, 150, scale=0.90, yaw=310)
+put('oak_low', 430, 170, scale=0.90, yaw=310)
 put('pine', 1785, 590, top=85, yaw=0)
-put('pine', 975, 240, top=-160, yaw=40, dim=False)
+put('pine', 975, 240, top=-160, yaw=40)
 put('pine', 2008, 950, top=278, yaw=70)
-put('pine', 1776, 352, top=-160, yaw=120, tone=[0.42, 0.50, 0.62])
-put('pine', 415, 1310, top=1000, yaw=90, dim=False, tone=[0.50, 0.68, 0.80])
-put('pine', 1330, 1105, top=858, yaw=200)
-put('pine', 1960, 1310, top=800, yaw=20, tone=[0.75, 0.88, 0.85])
+put('pine', 1768, 384, top=-95, yaw=120, tone=[0.55, 0.62, 0.64])
+put('pine', 415, 1310, top=1000, yaw=90, tone=[0.50, 0.68, 0.80])
+put('pine', 1322, 1305, top=858, yaw=200)
+put('pine', 1958, 1195, top=765, yaw=20, tone=[0.75, 0.88, 0.85])
 put('birch', 1625, 1232, top=690, yaw=0)
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
@@ -158,14 +163,14 @@ put('mound_lime', -60, 560, scale=1.1, yaw=70)
 put('mound_b', 300, 600, scale=0.70, yaw=80)
 put('mound_lime', 1880, 1235, scale=1.35, yaw=160)
 put('mound_lime', 1735, 1290, scale=1.10, yaw=60)
+put('mound_lime', 2015, 1290, scale=1.25, yaw=250)
 put('mound_dark', 1548, 1185, scale=0.85, yaw=220, tone=[0.75, 0.75, 0.55])
 put('mound_dark', 1462, 905, scale=1.05, yaw=20, tone=[0.62, 0.74, 0.78])
+for px, py, sc, yaw in [(1512, 1072, 0.95, 140), (1610, 1064, 1.15, 250), (1722, 1088, 1.10, 40), (1560, 985, 1.10, 310), (1668, 975, 1.10, 100)]:          # the dark leaves behind the birch
+    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.50, 0.66, 0.74])
 put('mound_b', 1360, 300, scale=0.72, yaw=0)
-put('mound_a', 1215, 1275, scale=0.80, yaw=100)
-put('mound_a', 640, 1300, scale=0.90, yaw=10)
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
 put('mound_a', 60, 330, scale=1.0, yaw=0)
-put('mound_a', 150, 130, scale=1.4, yaw=90)
 put('mound_lime', 1210, 40, scale=1.2, yaw=200)
 put('mound_a', 660, 90, scale=0.9, yaw=30)
 # loose wood and stones
@@ -191,10 +196,10 @@ for px, py, part, sc in [
     put('posies', px, py, scale=sc, yaw=(px * 7) % 360, part='POSY_' + part)
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
-for px, py, a, s in [(-60, 330, 'pine', 1.15), (120, 40, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
+for px, py, a, s in [(-60, 330, 'pine', 1.15), (140, 160, 'oak', 1.0), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
                      (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
-    put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)), dim=py < 300 or px > 1800)
-for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1050, 110, 'mound_dark', 0.8), (1420, 60, 'mound_a', 1.2), (1700, 300, 'mound_dark', 1.0), (2020, 520, 'mound_b', 1.1),
+    put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
+for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1050, 110, 'mound_dark', 0.8), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
                      (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (1880, 860, 'mound_b', 0.9), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
@@ -221,9 +226,31 @@ while made < 80:
         put(k[0], px, py, scale=size, yaw=turn, part=k[1])
     made += 1
 
+if GAME:
+    # herbs that can be picked: kind, place on the ground in metres, size, turn
+    ROOM = dict(oak=0.60, oak_low=0.60, pine=0.42, birch=0.50, berry_bush=0.48, flower_mound=0.72, tent=0.90, bench=0.80, boulder=0.66, mound_a=0.56, mound_b=0.42, mound_lime=0.54, mound_dark=0.54)
+    big = [(i['pos'][0], i['pos'][2], ROOM[i['asset']] * i['scale']) for i in items if i['asset'] in ROOM]
+    herbs = [h for h in (
+        ('C', 5.04, -2.31, 0.59, 351), ('C', -3.88, -0.04, 0.66, 116), ('A', 3.26, 2.31, 0.66, 47), ('C', -1.66, 2.74, 0.62, 104), ('A', -3.68, 2.51, 0.58, 35),
+        ('A', -5.04, -4.86, 0.56, 312), ('C', -2.37, 2.24, 0.63, 50), ('A', 3.46, 2.03, 0.63, 149), ('C', -2.28, -2.37, 0.66, 286), ('A', 5.26, 2.19, 0.63, 236),
+        ('A', 2.94, -3.96, 0.65, 218), ('A', 2.96, -0.19, 0.63, 149), ('C', -1.95, 0.7, 0.61, 11), ('A', 3.31, -0.56, 0.59, 326), ('C', 5.83, -1.03, 0.63, 50),
+        ('A', -2.4, -2.85, 0.5, 164), ('C', 3.12, 1.73, 0.49, 137), ('A', 6.08, -1.88, 0.59, 218), ('A', 1.62, 1.82, 0.67, 1), ('A', 2.44, 2.81, 0.61, 8),
+        ('C', -5.69, -4.22, 0.52, 61), ('A', -2.02, -1.32, 0.66, 85), ('C', -2.41, -3.74, 0.55, 137), ('A', 4.21, -1.0, 0.63, 124), ('A', -5.43, -5.34, 0.51, 44),
+        ('C', 4.59, 2.6, 0.56, 95), ('C', -3.4, -2.16, 0.65, 95), ('A', 5.25, 0.88, 0.55, 288), ('C', 5.53, -5.51, 0.57, 358), ('A', 0.59, 2.2, 0.47, 23),
+        ('A', 6.73, -2.37, 0.67, 205), ('C', -3.43, 1.16, 0.45, 5), ('A', -0.1, 3.21, 0.47, 55),) if all(math.hypot(h[1] - x, h[2] - z) > r for x, z, r in big)]
+    items = [i for i in items if i['asset'] not in ('posies', 'understory_us001') or all(math.hypot(h[1] - i['pos'][0], h[2] - i['pos'][2]) > 0.24 for h in herbs)]
+    for part, x, z, size, turn in herbs:
+        items.append(dict(asset='herbs_hb001', part='HB001_' + part, pos=[x, 0.0, z], yaw=turn, scale=size, lean=0))
+    # trees at the edge whose shade would lie on a lawn that is bright in the painting
+    for i in items:
+        if i['asset'] in ('oak', 'oak_low', 'pine', 'birch'):
+            px, py = cam.project(i['pos'])[:2]
+            if (py < 300 and i['pos'][2] > -7.0) or px < -100 or (px < 600 and py > 1250):
+                i['dim'] = False
+
 # crowns outside the picture that only throw shade: picture position of the middle of the shadow, size
 shade = []
-for px, py, s, h in [(120, 420, 1.0, 0), (700, 250, 0.8, 0), (880, 205, 0.75, 0), (990, 215, 0.55, 0), (2010, 830, 1.0, 0), (190, 900, 0.9, 0), (360, 720, 0.6, 0), (1900, 420, 0.8, 0), (1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: height of the middle, for shading a tree and not the ground
+for px, py, s, h in [(1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: height of the middle; above 0 it shades trees, at 0 the ground
     g = cam.ground(px, py)
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
@@ -235,6 +262,11 @@ c0 = np.array([0.7, -1.2])
 im = Image.new('L', (N, N), 0)
 ImageDraw.Draw(im).polygon([tuple(p) for p in ((g - c0) / SPAN + 0.5) * N], fill=255)
 m = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.13))).astype(float) / 255
+
+
+# nothing else grows where the flower mound stands
+near = lambda i: 395 < cam.project(i['pos'])[0] < 690 and 900 < cam.project(i['pos'])[1] < 1100
+items = [i for i in items if not (i['asset'] in ('posies', 'understory_us001') and near(i))]
 
 
 def noise(cells, seed):
@@ -249,19 +281,36 @@ soil = soil * soil * (3 - 2 * soil)
 soft = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.36))).astype(float) / 255
 macro = 0.16 * (0.9 * noise(18, 5) + 0.7 * noise(50, 6)) * 2
 # how light the turf is, on a coarse table over the picture: read off the painting, then corrected by tonefit.py where the ground is visible
-tg = np.array(json.load(open('tone.json'))) / 100
+tg = np.array(json.load(open('tone_game.json' if GAME else 'tone.json'))) / 100
+sg = np.array(json.load(open('sand_game.json' if GAME else 'sand.json'))) / 100                                                          # the same for the bare earth: 1 is the colour of the earth picture
 ROWS, COLS = tg.shape
 xs = (np.arange(N) + 0.5) / N - 0.5
 wx, wz = np.meshgrid(xs * SPAN + c0[0], xs * SPAN + c0[1])
-pic = np.array([[cam.project([x, 0.0, z]) for x in wx[0, ::64]] for z in wz[::64, 0]])                   # picture position of a coarse net on the ground
+pic = np.array([[cam.project([x, 0.0, z]) for x in wx[0, 8::16]] for z in wz[8::16, 0]])                 # picture position of a net on the ground, in the middle of its squares
 gx, gy = np.clip(pic[..., 0] / 2048 * COLS - 0.5, 0, COLS - 1.001), np.clip(pic[..., 1] / 1270 * ROWS - 0.5, 0, ROWS - 1.001)
 ix, iy = gx.astype(int), gy.astype(int)
 fx, fy = gx - ix, gy - iy
-tone = (tg[iy, ix] * (1 - fx) + tg[iy, ix + 1] * fx) * (1 - fy) + (tg[iy + 1, ix] * (1 - fx) + tg[iy + 1, ix + 1] * fx) * fy
-tone = np.asarray(Image.fromarray(tone.astype(np.float32)).resize((N, N), Image.BICUBIC)).astype(float)
-macro = np.clip((tone - 0.30) / 1.10 + macro, 0, 1)
+
+
+def spread(t, n):
+    """The table over the picture, laid on the ground."""
+    a = (t[iy, ix] * (1 - fx) + t[iy, ix + 1] * fx) * (1 - fy) + (t[iy + 1, ix] * (1 - fx) + t[iy + 1, ix + 1] * fx) * fy
+    return np.asarray(Image.fromarray(a.astype(np.float32)).resize((n, n), Image.BICUBIC)).astype(float)
+
+
+tone = spread(tg, N)
+Image.fromarray((np.clip(spread(sg, 512) / 1.5, 0, 1) * 255 + 0.5).astype(np.uint8)).save(OUT + 'assets/sand_tone.png')
+macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 1.40, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 1.46
+# small plants that stand in the painted shade of the trees are darker and a little cooler; trees throw no shade on the clearing here (see tree_sun in look.gd)
+for i in items:
+    if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark') and 'tone' not in i:
+        px, py = cam.project(i['pos'])[:2]
+        r, s = np.clip(py / 1270 * ROWS - 0.5, 0, ROWS - 1), np.clip(px / 2048 * COLS - 0.5, 0, COLS - 1)
+        k = 1 - float(np.clip((tg[int(round(r)), int(round(s))] - 0.10) / 0.55, 0, 1))
+        if k > 0.05:
+            i['tone'] = [round(1 - 0.46 * k, 3), round(1 - 0.40 * k, 3), round(1 - 0.32 * k, 3)]
 # contact shade under everything that stays where it is: half width, half depth, strength
-FOOT = dict(oak=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.44, 0.36, 0.66), boulder=(0.60, 0.46, 0.66), bench=(0.72, 0.52, 0.42), tent=(0.80, 0.62, 0.62),
+FOOT = dict(oak=(0.72, 0.62, 0.62), oak_low=(0.66, 0.58, 0.62), pine=(0.62, 0.52, 0.72), birch=(0.52, 0.40, 0.60), berry_bush=(0.44, 0.36, 0.66), boulder=(0.60, 0.46, 0.66), tent=(0.80, 0.62, 0.62),
             mound_a=(0.52, 0.46, 0.55), mound_b=(0.44, 0.38, 0.55), mound_lime=(0.52, 0.44, 0.45), mound_dark=(0.50, 0.44, 0.60), flower_mound=(0.62, 0.50, 0.55))
 light = np.ones((N, N), np.float32)
 for i in items:
@@ -276,8 +325,12 @@ for i in items:
         y0, y1, x0, x1 = max(v - w, 0), min(v + w, N), max(u - w, 0), min(u + w, N)
         d2 = ((wx[y0:y1, x0:x1] - x) / a) ** 2 + ((wz[y0:y1, x0:x1] - z) / b) ** 2
         light[y0:y1, x0:x1] *= 1 - k * np.exp(-1.6 * d2 ** 1.3)
+# the closed dark space under the bench has straight edges: corners read off the painting
+im = Image.new('L', (N, N), 0)
+ImageDraw.Draw(im).polygon([tuple(((cam.ground(*q)[[0, 2]] - c0) / SPAN + 0.5) * N) for q in ((1003, 531), (1012, 566), (1062, 584), (1088, 596), (1136, 607), (1202, 604), (1238, 573), (1226, 538), (1200, 518), (1085, 495))], fill=255)
+light *= 1 - 0.86 * np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.035))).astype(np.float32) / 255
 light = np.clip(light + 0.06 * (1 - light) * (noise(150, 9) * 4), 0, 1)
 rgba = np.stack([soil, soft, macro, light], 2)
-Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.0)).save('../assets/ground_mask.png')
-json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open('../layout.json', 'w'), indent=1)
+Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.0)).save(OUT + 'assets/ground_mask.png')
+json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open(OUT + 'layout.json', 'w'), indent=1)
 print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'tile x', [round(float(cam.ground(x, 620)[0]), 3) for x in (757, 843, 920)], 'z', [round(float(cam.ground(1000, y)[2]), 3) for y in (620, 700, 783)])

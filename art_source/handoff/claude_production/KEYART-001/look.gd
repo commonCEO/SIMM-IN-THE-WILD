@@ -60,6 +60,22 @@ static func environment(p := {}) -> Environment:
 	e.adjustment_saturation = p.get("saturation", 1.06)
 	return e
 
+const TREES := 8      # render layer of the trees
+const ALL := 0xFFFFF
+
+# The trees have a sun of their own, the same in every way: they shade themselves and each other, but not the clearing.
+# How light the ground below them is comes from the table of the ground (tools/tone.json), because the painting has soft pools of shade there and no outlines of crowns.
+static func tree_sun(p := {}) -> DirectionalLight3D:
+	var s := sun(p)
+	s.name = "tree_sun"
+	s.shadow_opacity = p.get("tree_shadow", 0.92)
+	s.light_cull_mask = TREES
+	s.shadow_caster_mask = TREES
+	return s
+
+static func tree(n: Node) -> void:
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false): m.layers = TREES
+
 static func sun(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
 	s.rotation_degrees = Vector3(-p.get("elev", 47.0), p.get("yaw", -122.0), 0)
@@ -71,10 +87,12 @@ static func sun(p := {}) -> DirectionalLight3D:
 	s.shadow_blur = p.get("blur", 2.2)
 	s.shadow_bias = p.get("bias", 0.03)
 	s.shadow_normal_bias = p.get("nbias", 0.7)      # more than this and stones and branches lose their shade
-	s.shadow_opacity = p.get("shadow", 0.92)
+	s.shadow_opacity = p.get("shadow", 0.86)
 	s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	s.directional_shadow_max_distance = p.get("shadow_far", 25.5)      # the upper edge of the picture is 24.5 m away
 	s.directional_shadow_fade_start = 1.0
+	s.light_cull_mask = ALL & ~TREES
+	s.shadow_caster_mask = ALL & ~TREES
 	return s
 
 static func face(p := {}) -> DirectionalLight3D:

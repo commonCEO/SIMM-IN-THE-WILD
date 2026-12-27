@@ -11,6 +11,9 @@ var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
+const TREES := ["oak", "oak_low", "pine", "birch"]
+var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
+var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -23,19 +26,22 @@ func _ready() -> void:
 			for kv in a.substr(6).split(","):
 				var p := kv.split(":")
 				P[p[0]] = float(p[1]) if p[1].is_valid_float() else p[1]
-	L = JSON.parse_string(FileAccess.get_file_as_string("res://layout.json"))
+	if P.get("game", 0.0) > 0.0: way = "res://game/%s"
+	apart = P.get("apart", 1.0) > 0.0
+	L = JSON.parse_string(FileAccess.get_file_as_string(way % "layout.json"))
 	_camera(L.camera)
 	var we := WorldEnvironment.new()
 	we.environment = Look.environment(P)
 	add_child(we)
 	var sun := Look.sun(P)
 	add_child(sun)
+	if apart: add_child(Look.tree_sun(P))
 	add_child(Look.fill(P))
 	add_child(Look.face(P))
 	add_child(Look.bounce(P))
 	_ground(L.mask)
 	for it in L["items"]:
-		if P.get("only", it.asset) == it.asset: _place(it)
+		if P.get("only", it.asset) == it.asset and not (P.get("bare", 0.0) == 1.0 and it.asset in TREES): _place(it)      # bare:1 draws the clearing without its trees, bare:2 only with their shade, for tonefit.py
 	for s in L["shade"]: _shade(s, sun)
 	_grass()
 	if not plain: _overlay()
@@ -76,7 +82,8 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("soil", load("res://assets/gs001_basecolor.png"))
 	mat.set_shader_parameter("turf", load("res://assets/turf_basecolor.png"))
 	mat.set_shader_parameter("turf_n", load("res://assets/turf_normal.png"))
-	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
+	mat.set_shader_parameter("mask", load(way % "assets/ground_mask.png"))
+	mat.set_shader_parameter("sand", load(way % "assets/sand_tone.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
@@ -105,8 +112,12 @@ func _place(it: Dictionary) -> void:
 		flat.albedo_color = Color.MAGENTA
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
 	if it.has("blot"): _blot(n, it)
-	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
+	if apart and it.asset in TREES: Look.tree(n)
+	elif not it.get("dim", true):                       # a thing whose shade the painting does not have
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if P.get("bare", 0.0) == 2.0 and it.asset in TREES:
+		n.visible = it.get("dim", true)
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	if it.has("tone") or it.has("bark"):                   # tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown
 		var one := [1.0, 1.0, 1.0]
 		for m in n.find_children("*", "MeshInstance3D", true, false):
@@ -159,11 +170,13 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 	n.position = Vector3(s[0], s[3], s[1]) + d * ((7.0 if s[3] == 0.0 else 4.0) / d.y) - Vector3(0, 2.4 * s[2], 0)
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if apart and s[3] > 0.0: Look.tree(n)
 	add_child(n)
 
 func _blot(n: Node3D, it: Dictionary) -> void:
 	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
-	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+	var off := Vector2(0.02, 0.01) if it.has("soles") else Vector2(0.045, 0.028)      # a loose thing has its shade on the side away from the sun
+	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + off.x, 0.010, it.pos[2] + off.y))
 	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]), b[6] if b.size() > 6 else [])
 
 func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := []) -> void:
@@ -188,7 +201,7 @@ func _mask(x: float, z: float) -> Color:
 	return maskimg.get_pixel(int(u.x * maskimg.get_width()), int(u.y * maskimg.get_height()))
 
 func _grass() -> void:
-	maskimg = (load("res://assets/ground_mask.png") as Texture2D).get_image()
+	maskimg = (load(way % "assets/ground_mask.png") as Texture2D).get_image()
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77

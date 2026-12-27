@@ -4,6 +4,7 @@ shader_type spatial;
 uniform sampler2D soil : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D turf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D turf_n : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand : filter_linear, repeat_disable;       // how light the bare earth is, 1 = 170 of 255
 uniform vec3 soil_tint = vec3(1.0);
 uniform vec2 tile = vec2(0.425, 0.69);
 uniform vec2 tile_at = vec2(0.115, -0.055);
@@ -19,6 +20,7 @@ void fragment() {
 	vec4 mk = mask_at(wp.xz);
 	float m = mk.r;
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
+	s *= pow(vec3(texture(sand, (wp.xz - mask_center) / mask_span + 0.5).r * 1.5), vec3(0.82, 1.0, 1.28));      // darker earth is browner
 	vec3 t = texture(turf, wp.xz * turf_size).rgb * turf_tone(wp.xz, mk);
 	vec2 w2 = wp.xz + 0.006 * (vec2(vn(wp.xz * 9.0), vn(wp.xz * 9.0 + 31.0)) - 0.5);      // laid by hand: slabs of uneven width, seams a little worn
 	w2 += 0.075 * (vec2(vn(vec2(wp.x * 1.3, 4.0)), vn(vec2(9.0, wp.z * 0.9))) - 0.5);
@@ -29,6 +31,7 @@ void fragment() {
 	float worn = mix(0.35, 1.0, smoothstep(0.30, 0.62, vn(wp.xz * 3.1 + 11.0)));          // here and there a seam has filled up
 	vec2 aa = max(vec2(0.0045), px);
 	vec2 line = 1.0 - smoothstep(vec2(0.0020), vec2(0.0060) + aa * 1.6, e);
+	line *= vec2(0.72 + 0.28 * cos(2.0944 * (floor(q.x + 0.5) - 2.0)), 0.88);      // every third seam away from the viewer is a deep one, the others are half filled
 	float inside = smoothstep(0.30, 0.72, mk.g) * worn;
 	float seam = max(line.x, line.y) * inside;
 	s *= mix(vec3(1.0), vec3(0.60, 0.54, 0.46), tile_line * 2.0 * seam);

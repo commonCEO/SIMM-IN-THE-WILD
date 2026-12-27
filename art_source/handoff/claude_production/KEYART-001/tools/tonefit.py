@@ -1,5 +1,8 @@
-"""How light the turf has to be so that the picture gets the brightness of the painting, on a coarse table of 40 by 26 fields.
-usage: tonefit.py scene.png mask.png painting.png tone.json [--show]
+"""How light the ground has to be so that the picture gets the brightness of the painting, on a coarse table of 40 by 26 fields.
+usage: tonefit.py scene.png mask.png painting.png table.json [--sand] [--calm=calm.png[,shaded.png]] [--game] [--within=lowest,highest] [--show]
+table.json is tone.json for the turf and, with --sand, sand.json for the bare earth. calm.png is the same scene without cast shadows (shadow:0):
+where the two pictures differ, a person or a thing throws its shade, and the place does not count. shaded.png stands in for scene.png in that comparison.
+--game fits the table of the playable scene, whose layout and ground mask lie in game/; --within keeps a table gentle.
 scene.png and mask.png come from shot.sh (--plain --set=hud:0 and --set=hud:0,mask:1). Only places count where the mask shows ground and the ground
 mask shows turf. The table holds brightness only, no colour and no picture. Run layout.py afterwards, render again, repeat two or three times."""
 import json
@@ -9,6 +12,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 scene, mask, painting, table = sys.argv[1:5]
+SAND = '--sand' in sys.argv
+CALM = [a[7:].split(',') for a in sys.argv if a.startswith('--calm=')]
+WITHIN = [[float(v) for v in a[9:].split(',')] for a in sys.argv if a.startswith('--within=')]
+BASE = '../game/' if '--game' in sys.argv else '../'
 W, H = 2048, 1270
 SOFT = 9                                                                 # pixels over which both pictures are smoothed
 HUD = [(600, 1070, 1475, 1245), (0, 0, 520, 145), (1875, 15, 2048, 160)]     # tool bar, hearts and sun of the painting: no ground there
@@ -27,7 +34,7 @@ def light(c):
 m = load(mask)
 free = ~((m[..., 0] > 0.5) & (m[..., 1] < 0.25) & (m[..., 2] > 0.5))
 free = np.asarray(Image.fromarray((free * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 127
-L = json.load(open('../layout.json'))
+L = json.load(open(BASE + 'layout.json'))
 c = L['camera']
 f = H / 2 / math.tan(math.radians(c['fov']) / 2)
 t = math.radians(c['pitch'])
@@ -36,12 +43,15 @@ down = f * math.sin(t) - y * math.cos(t)                                  # the 
 ahead = f * math.cos(t) + y * math.sin(t)
 far = c['pos'][1] / np.maximum(down, 1e-6)
 gx, gz = c['pos'][0] + x * far, c['pos'][2] - ahead * far
-g = np.asarray(Image.open('../assets/ground_mask.png')).astype(float) / 255
+g = np.asarray(Image.open(BASE + 'assets/ground_mask.png')).astype(float) / 255
 n, (cx, cz), span = g.shape[0], L['mask']['center'], L['mask']['span']
 u, v = ((gx - cx) / span + 0.5) * n, ((gz - cz) / span + 0.5) * n
 ok = free & (u >= 0) & (v >= 0) & (u < n) & (v < n) & (down > 0)
 g = g[np.clip(v, 0, n - 1).astype(int), np.clip(u, 0, n - 1).astype(int)]
-ok &= (g[..., 0] < 0.05) & (g[..., 3] > 0.93)
+ok &= (g[..., 0] > 0.95) & (g[..., 3] > 0.93) if SAND else (g[..., 0] < 0.05) & (g[..., 3] > 0.93)
+if CALM:
+    lit = light(load(CALM[0][1] if len(CALM[0]) > 1 else scene, 2)) > 0.93 * light(load(CALM[0][0], 2))
+    ok &= np.asarray(Image.fromarray((lit * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(15))) > 127
 for x0, y0, x1, y1 in HUD:
     ok[y0:y1, x0:x1] = False
 want = np.log(light(load(painting, SOFT)) + 0.004) - np.log(light(load(scene, SOFT)) + 0.004)
@@ -78,7 +88,12 @@ for _ in range(6):                                                       # flowe
             np.add.at(A, (idx[:, e], idx[:, d]), k * wt[:, e] * wt[:, d])
     z = np.linalg.solve(A + unit * (0.25 * near + 0.02 * np.eye(N)), y0)
     k = 1 / np.maximum(1, np.abs((z[idx] * wt).sum(1) - w) / 0.15)
-new = np.clip(T + 1.10 * np.clip(0.55 * z.reshape(R, C), -0.30, 0.30), 0.05, 1.45)
+if SAND:
+    new = np.clip(T * np.exp(1.5 * np.clip(z.reshape(R, C), -0.25, 0.25)), 0.35, 1.45)      # bright earth is pressed together by the film curve: half of a change arrives
+else:
+    new = np.clip(T * np.exp(0.8 * np.clip(z.reshape(R, C), -0.8, 0.8)), 0.06, 1.45)
+if WITHIN:
+    new = np.clip(new, *WITHIN[0])
 print(f'{len(yy)} places, brightness painted over mine: mean of the logarithm {w.mean():+.3f}, spread {np.sqrt((w ** 2).mean()):.3f}, largest change of the table {np.abs(new - T).max():.2f}')
 if '--show' not in sys.argv:
     json.dump(np.round(new * 100, 1).tolist(), open(table, 'w'), separators=(',', ':'))
