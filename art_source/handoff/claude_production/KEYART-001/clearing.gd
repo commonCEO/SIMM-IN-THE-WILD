@@ -12,7 +12,7 @@ var grass_mats := []               # the low and the tall blades
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
-const TREES := ["oak", "oak_low", "pine", "birch"]
+const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "birch"]
 var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
 var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 
@@ -133,20 +133,7 @@ func _place(it: Dictionary) -> void:
 	if P.get("bare", 0.0) == 2.0 and it.asset in TREES:
 		n.visible = it.get("dim", true)
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	if it.has("tone") or it.has("bark"):                   # tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown
-		var one := [1.0, 1.0, 1.0]
-		for m in n.find_children("*", "MeshInstance3D", true, false):
-			for i in m.mesh.get_surface_count():
-				var mt := m.mesh.surface_get_material(i) as BaseMaterial3D
-				if mt == null: continue                    # the dark patch below a loose thing
-				mt = mt.duplicate()
-				var t: Array = it.get("tone", one)
-				var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
-				if it.has("light"):
-					m.set_surface_override_material(i, _lit(mt, it, Vector3(t[0] * w[0], t[1] * w[1], t[2] * w[2])))
-					continue
-				mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
-				m.set_surface_override_material(i, mt)
+	_tint(n, it)
 	if it.has("anim"):
 		var key := "res://assets/%s_key.png" % it.asset
 		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
@@ -157,6 +144,23 @@ func _place(it: Dictionary) -> void:
 			ap.pause()
 		var sk := n.find_child("Skeleton3D", true, false) as Skeleton3D
 		if sk: _pose(sk, it)
+
+func _tint(n: Node3D, it: Dictionary) -> void:
+	# tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown. light: the soft light over the leaves
+	if not it.has("tone") and not it.has("bark"): return
+	var one := [1.0, 1.0, 1.0]
+	for m in n.find_children("*", "MeshInstance3D", true, false):
+		for i in m.mesh.get_surface_count():
+			var mt := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if mt == null: continue                        # the dark patch below a loose thing
+			var t: Array = it.get("tone", one)
+			var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
+			if it.has("light"):
+				m.set_surface_override_material(i, _lit(mt, it, Vector3(t[0] * w[0], t[1] * w[1], t[2] * w[2])))
+				continue
+			mt = mt.duplicate()
+			mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
+			m.set_surface_override_material(i, mt)
 
 func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
 	# light: the soft light over the leaves of this plant, measured by tools/lightfit.py. The wood has only its tint

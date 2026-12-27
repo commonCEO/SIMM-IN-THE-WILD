@@ -18,8 +18,8 @@ rng = np.random.default_rng(seed)
 # finger, radius, free length. wrist: radius of the thick stem at the trunk. odd: how much the fingers differ. stubs: short ones that lie in the notches. nc: quads across a finger.
 # Under every notch hangs a dark finger of the second row, so the hem of a spray is closed.
 # BIG: a pointed spray, its middle finger hangs lowest (in front). SIDE: fingers that hang in a row (left and right). GLOW: how fresh the fingers are, from the middle one outwards
-BIG = dict(main=(0.66, 0.940, 0.068, 0.160), pairs=((0.58, 0.820, 0.114, 0.060, 0.047, 0.105), (0.45, 0.695, 0.190, 0.098, 0.050, 0.100), (0.30, 0.555, 0.236, 0.140, 0.050, 0.090), (0.14, 0.415, 0.244, 0.188, 0.046, 0.075)), wrist=0.080, odd=1.3, stubs=1, nc=(8, 8, 6, 6, 6))
-SIDE = dict(main=(0.66, 0.940, 0.068, 0.150), pairs=((0.58, 0.836, 0.118, 0.030, 0.047, 0.105), (0.45, 0.710, 0.198, 0.036, 0.050, 0.104), (0.30, 0.568, 0.242, 0.062, 0.050, 0.094), (0.14, 0.420, 0.246, 0.112, 0.046, 0.075)), wrist=0.080, odd=1.3, stubs=1, nc=(8, 8, 6, 6, 6))
+BIG = dict(main=(0.66, 0.940, 0.068, 0.160), pairs=((0.58, 0.820, 0.114, 0.060, 0.047, 0.105), (0.45, 0.695, 0.190, 0.098, 0.050, 0.100), (0.30, 0.555, 0.236, 0.140, 0.050, 0.090), (0.14, 0.415, 0.244, 0.188, 0.046, 0.075)), wrist=0.080, odd=1.3, stubs=0, nc=(8, 8, 6, 6, 6))
+SIDE = dict(main=(0.66, 0.940, 0.068, 0.150), pairs=((0.58, 0.836, 0.118, 0.030, 0.047, 0.105), (0.45, 0.710, 0.198, 0.036, 0.050, 0.104), (0.30, 0.568, 0.242, 0.062, 0.050, 0.094), (0.14, 0.420, 0.246, 0.112, 0.046, 0.075)), wrist=0.080, odd=1.3, stubs=0, nc=(8, 8, 6, 6, 6))
 MID = dict(main=(0.62, 0.930, 0.078, 0.160), pairs=((0.54, 0.800, 0.138, 0.046, 0.064, 0.105), (0.41, 0.670, 0.220, 0.068, 0.067, 0.105), (0.25, 0.515, 0.256, 0.108, 0.064, 0.095)), wrist=0.100, odd=1.1, stubs=0, nc=(8, 6, 6, 6))
 TOP = dict(main=(0.52, 0.900, 0.110, 0.200), pairs=((0.42, 0.725, 0.235, 0.040, 0.095, 0.150), (0.20, 0.490, 0.315, 0.085, 0.092, 0.125)), wrist=0.130, odd=1.0, stubs=0, nc=(8, 6, 6))
 GLOW = (1.0, 0.80, 0.62, 0.52, 0.46)
@@ -73,8 +73,8 @@ class Weave:
 
 ROWS = np.array([0.0, 0.40, 0.68, 0.86, 1.0])        # rows of the body, from the spine to the notch between two fingers
 RING = {8: np.radians([-180, -118, -76, -38, 0, 38, 76, 118, 180]), 6: np.radians([-180, -106, -52, 0, 52, 106, 180]), 4: np.radians([-125, -58, 0, 58, 125])}
-ENDS = ((0.45, 0.97, 0.0), (1.0, 0.90, 0.0), (1.0, 0.71, 0.56), (1.0, 0.37, 0.83))     # rings of the free finger: share of the free length, width, how far round the end
-ROUND = ((0.45, 0.98, 0.0), (1.0, 0.94, 0.0), (1.0, 0.82, 0.45), (1.0, 0.58, 0.74), (1.0, 0.28, 0.90))     # the same for the main finger
+ENDS = ((0.45, 0.92, 0.0), (1.0, 0.74, 0.0), (1.0, 0.58, 0.50), (1.0, 0.31, 0.80))     # rings of the free finger: share of the free length, width, how far round the end
+ROUND = ((0.45, 0.94, 0.0), (1.0, 0.82, 0.0), (1.0, 0.71, 0.42), (1.0, 0.50, 0.72), (1.0, 0.24, 0.90))     # the same for the main finger
 
 
 class Mitten:
@@ -116,6 +116,10 @@ class Mitten:
         xs = b0 + (notch - b0) * ROWS
         first = {}
 
+        def ridge(x):
+            """Half width of the ridge that runs along the whole spine into the main finger; the side fingers grow out of its flanks."""
+            return float(np.interp(x, [0, 0.25, b0, notch], [0.50, 0.70, 0.90, 0.94])) * re
+
         def row(top, e, along, t, keys, nc):
             """One row of the body across a finger: flat on the body, nearly half a tube at the notch."""
             pm, out_ = np.radians(lerp(20, 82, step(0.35, 1.0, t))), []
@@ -153,7 +157,7 @@ class Mitten:
 
             def mid(j, u):
                 """Middle line of a side finger: it leaves the spine at a narrow angle, turns outwards and hangs at its end."""
-                A, C = np.array([F[j][0], 0.0]), np.array([F[j][1], F[j][2]])
+                A, C = np.array([F[j][0], side * ridge(F[j][0])]), np.array([F[j][1], F[j][2]])
                 M = A + (C - A) * [0.55, 0.42]
                 q = (1 - u) ** 2 * A + 2 * u * (1 - u) * M + u * u * C
                 return np.array([q[0], sheet(q[0], q[1]) + (F[j][3] - pairs[j][3]) * u ** 2 - 0.024 * max(u - 0.5, 0) ** 2 / 0.25, q[1]])
@@ -162,11 +166,11 @@ class Mitten:
                 """The groove between finger j and the next one towards the trunk; -1: between the main finger and the first. It opens only in the outer third."""
                 if j < 0:
                     q = mid(0, lerp(0, uf[0] + 0.05, t))
-                    x, z, rr = lerp(xs[0] + (xs[-1] - xs[0]) * t, q[0] + 0.03, t * 0.5), q[2] * re / (re + F[0][4]), (re + F[0][4]) / 2
+                    x, z, rr = lerp(xs[0] + (xs[-1] - xs[0]) * t, q[0] + 0.03, t * 0.5), side * ridge(xs[0] + (xs[-1] - xs[0]) * t), (re + F[0][4]) / 2
                 else:
                     q = (mid(j, uf[j] * t) + mid(j + 1, uf[j + 1] * t)) / 2
                     x, z, rr = q[0], q[2], (F[j][4] + F[j + 1][4]) / 2
-                return np.array([x, sheet(x, z) + lerp(thick(x), rr, t) - 0.95 * rr * step(0.38, 1.05, t), z])
+                return np.array([x, sheet(x, z) + lerp(thick(x), rr, t) - 0.95 * rr * step(0.45, 1.05, t), z])
 
             def rear(t):
                 """The free edge of the last finger towards the trunk, bent under."""
@@ -179,7 +183,7 @@ class Mitten:
                 for k, t in enumerate(ROWS):
                     if k == 0:
                         xx = [lerp(F[j][0], stations[j] if c < nc / 2 else stations[j + 1], abs(c / nc * 2 - 1)) for c in range(nc + 1)]
-                        rows.append([W.pt([x, sheet(x, 0.0) + thick(x), 0], 0.0, abs(c / nc * 2 - 1), ('s', round(float(x), 5))) for c, x in enumerate(xx)])
+                        rows.append([W.pt([x, sheet(x, ridge(x)) + 0.80 * thick(x), side * ridge(x)], 0.0, abs(c / nc * 2 - 1), ('s', side, round(float(x), 5))) for c, x in enumerate(xx)])
                         continue
                     u = uf[j] * t
                     a = unit(mid(j, u + 0.03) - mid(j, u - 0.03 if u > 0.03 else 0))
@@ -200,8 +204,11 @@ class Mitten:
                 rad = (big + F[j + 1][4]) / 2 * 0.92
                 e = unit(cut(j, 1.0) - cut(j, 0.80))
                 lows.append((cut(j, 0.62) + [0, -1.05 * rad, 0], cut(j, 1.0) + [0, -1.22 * rad, 0], cut(j, 1.0) + e * free * (0.70 + some(0.12)) + [0, -1.10 * rad, 0], rad))
-        rows = [[W.key[('s', round(float(b0), 5))]]]
+        rows = []
         W.g = GLOW[0]
+        for x in sorted(k[2] for k in W.key if k[0] == 's' and k[1] == 1):                              # the ridge along the spine
+            keys = ('s', 1, x), ('s', -1, x)
+            rows.append(row(np.array([x, float(sheet(x, 0.0)) + 1.12 * thick(x), 0.0]), [W.P[W.key[k]] for k in keys], 0.45 * x / b0, 0.0, keys, ncs[0]))
         for k, t in enumerate(ROWS[1:], 1):
             rows.append(row(midm(xs[k]) + [0, thick(xs[k]), 0], (first[1][k], first[-1][k]), 0.45 + 0.25 * t, t, (('g', 1, -1, k), ('g', -1, -1, k)), ncs[0]))
         tip = ends(lambda u: midm(u * xe), notch / xe, re, lambda s: lerp(0.70, 1.0, s), ROUND, RING[ncs[0]])
@@ -249,22 +256,22 @@ def put(p, base_, turn, pitch, roll, s, depth, top):
     a = np.radians(turn)
     out_ = np.array([np.sin(a), 0, np.cos(a)])                        # the whole spray looks away from the trunk: so the tree has a sunny and a shady side
     side = unit(0.6 * out_ + 0.4 * unit(V * [1, 0, 1]))
-    own = (0.20 + 0.45 * step(0.35, 0.85, p.t))[:, None]
+    own = (0.42 + 0.38 * step(0.20, 0.70, p.t))[:, None]
     N = unit(own * N + (1 - own) * unit(side + [0, 0.55, 0]))
     far = step(0.12, 0.80, np.hypot(p.V[:, 0], p.V[:, 2]))            # wrists stay dark, the body is one smooth middle green
     r_ = np.hypot(p.V[:, 0], p.V[:, 2])
-    glow = p.g * (0.10 * step(0.45, 0.78, p.t) + 0.32 * step(0.74, 0.97, p.t)) - 0.12 * step(1.01, 1.10, p.t)  # bright only towards the end of a finger; the round end turns away again
+    glow = p.g * (0.22 * step(0.20, 0.70, p.t) + 0.16 * step(0.62, 0.97, p.t)) - 0.10 * step(1.01, 1.10, p.t)  # bright only towards the end of a finger; the round end turns away again
     base = 0.11 + 0.02 * depth + 0.02 * rng.normal() + top * (1 - 0.4 * far)
     bud = p.g > 1.4
     warm = 0.5 + 0.5 * np.cos(a + 1.05)                               # only the hue: the fingers on the left end in yellow-green, on the right in blue-green, as painted
     v = base + 0.09 * step(0.10, 0.40, r_) + 0.27 * step(0.30, 0.74, r_) + glow * (1 - 0.45 * p.a ** 1.5)
-    v = v * (1 - 0.50 * p.a ** 1.7 * step(0.12, 0.62, p.t))          # grooves: dark at the rim, they fade out towards the body
+    v = v * (1 - 0.52 * p.a ** 1.5 * step(0.20, 0.75, p.t))          # grooves: dark at the rim, they fade out towards the body
     v = np.where(bud, base + 0.20 + 0.28 * step(0.45, 0.90, p.t) * (1 - 0.35 * p.a ** 2), v)
     B.add(V, N, p.T, np.stack([np.where(bud, 0.55 + 0.35 * step(0.45, 0.90, p.t), np.clip(0.05 + (0.42 + 0.40 * warm) * p.t, 0, 1)), np.clip(v, 0.02, 0.98)], 1))
     V, N, T, at, ac, _ = p.low                                        # the second row: dark fingers that close the notches
     V, N = (V * s) @ R.T + base_, N @ R.T
     side = unit(0.6 * out_ + 0.4 * unit(V * [1, 0, 1]))
-    B.add(V, unit(0.35 * N + 0.65 * unit(side + [0, 0.35, 0])), T, np.stack([0.05 + 0.5 * np.clip(at, 0, 1), np.clip((0.08 + 0.16 * step(0.45, 1.0, at)) * (1 - 0.4 * ac ** 2), 0.02, 0.98)], 1))
+    B.add(V, unit(0.35 * N + 0.65 * unit(side + [0, 0.35, 0])), T, np.stack([0.05 + 0.5 * np.clip(at, 0, 1), np.clip((0.07 + 0.11 * step(0.45, 1.0, at)) * (1 - 0.4 * ac ** 2), 0.02, 0.98)], 1))
 
 
 for ti, (y, ring) in enumerate(tiers):
@@ -309,8 +316,8 @@ for ti, (y, ring) in enumerate(tiers):
     mean = float(np.mean([q[1] for q in ring]))
     cloak(y - 0.01, mean * (1.0 if ti else 0.8))
     if ti:
-        V, N, T, al, ac, _ = fringe((8, 10, 12, 13)[ti - 1], y + mean * spine(0.28) - 0.04, 0.27 * mean, 0.56 * mean, (0.30, 0.30, 0.29, 0.22)[ti - 1] * mean, (0.055, 0.070, 0.078, 0.072)[ti - 1], 0.9 * ti)
-        B.add(V, unit(0.35 * N + 0.65 * unit(unit(V * [1, 0, 1]) + [0, 0.35, 0])), T, np.stack([0.05 + 0.4 * np.clip(al, 0, 1), (0.07 + 0.17 * step(0.40, 1.0, al)) * (1 - 0.35 * ac ** 2)], 1))
+        V, N, T, al, ac, _ = fringe((10, 13, 15, 16)[ti - 1], y + mean * spine(0.28) - 0.04, 0.27 * mean, 0.56 * mean, (0.30, 0.30, 0.29, 0.22)[ti - 1] * mean, (0.046, 0.057, 0.063, 0.059)[ti - 1], 0.9 * ti)
+        B.add(V, unit(0.35 * N + 0.65 * unit(unit(V * [1, 0, 1]) + [0, 0.35, 0])), T, np.stack([0.05 + 0.4 * np.clip(al, 0, 1), (0.05 + 0.10 * step(0.40, 1.0, al)) * (1 - 0.35 * ac ** 2)], 1))
 m = 10                                                                # a dark stem around the trunk between the cloaks
 a = np.arange(m) * 2 * np.pi / m
 prof = [(0.03, 2.94), (0.10, 2.40), (0.17, 1.70), (0.19, 1.05), (0.13, 0.98)]
@@ -421,7 +428,7 @@ wood[0].ao = np.clip(0.55 + 0.45 * step(-0.02, 0.12, V[:, 1]), 0, 1).astype(F32)
 
 # colours
 # the paint that gives the painted colours in the light of the scene, on the sunny side as well as in the shade
-pal = palette([(0.00, '030b0a', '030b0a', '030b0a'), (0.12, '092223', '0a2321', '0b241f'), (0.24, '113233', '133431', '14352f'), (0.36, '1f4742', '22493f', '244a3c'), (0.48, '335e53', '37614f', '3b6349'), (0.62, '4d7e68', '548263', '5d8558'), (0.76, '6c9c76', '75a170', '84a45e'), (0.90, '88b885', '94be7f', 'acc266'), (1.00, 'a2d396', 'b0da8f', 'd0de6e')], seed=4)
+pal = palette([(0.00, '030b0a', '030b0a', '030b0a'), (0.12, '092223', '0a2321', '0b241f'), (0.24, '113233', '133431', '14352f'), (0.36, '1f4742', '22493f', '244a3c'), (0.48, '335e53', '37614f', '3b6349'), (0.62, '4d7e68', '528264', '58855a'), (0.76, '689c76', '6fa170', '78a462'), (0.90, '82b885', '8abe7f', '98c26c'), (1.00, '9ad396', 'a4da8f', 'b6de78')], seed=4)
 Vw, Nw, Tw = np.concatenate(B.V), np.concatenate(B.N), np.concatenate(B.T)
 see = sky(Vw, Nw, Tw)
 print('open sky, tenths', np.round(np.percentile(see, [5, 25, 50, 75, 95]), 2))

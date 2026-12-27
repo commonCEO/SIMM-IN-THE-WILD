@@ -5,14 +5,14 @@ scene.png: the finished look (shot.sh out.png 2048x1270 --set=hud:0), ids.png: t
 For each plant the picture is cut into small fields. In each field that the plant fills, its mean colour is compared with the painting in linear light. A
 smooth surface of the second degree through the logarithms of these ratios gives, for red, green and blue, one gain and five slopes. Only these numbers
 are kept, and the measured part of the plant (span): beyond it the light does not grow any further. No pixel of the painting is stored. The wood is not
-touched. From an empty table three rounds of drawing and fitting are enough: after that the picture as a whole does not come closer."""
+touched. A plant of which little can be seen gets only a gain. From an empty table three rounds of drawing and fitting are enough: after that the picture as a whole does not come closer."""
 import json, os, sys
 import numpy as np
 from PIL import Image
 from campose import Cam
 
 cam = Cam(pitch=38.0, fov=22.0, ppm=192.0)
-PLANTS = ('oak', 'oak_low', 'pine', 'birch', 'berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'flower_mound')
+PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'birch', 'berry_bush', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'flower_mound')
 SLOPES = ('right', 'up', 'wide', 'high', 'cross_')
 lin = lambda v: np.where(v <= 0.04045, v / 12.92, ((np.maximum(v, 0) + 0.055) / 1.055) ** 2.4)
 rgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - 0.055)
@@ -55,9 +55,12 @@ def main():
     size = json.load(open('../assets/manifest.json'))['models']
     old = json.load(open('light.json')) if os.path.exists('light.json') else {}
     hud = np.zeros(ids.shape[:2], bool)
-    for x0, y0, x1, y1 in ((5, 2, 258, 68), (842, 8, 992, 72), (296, 538, 734, 616)):
+    for x0, y0, x1, y1 in ((5, 2, 258, 68), (947, 14, 1012, 72), (296, 538, 734, 616)):
         hud[y0:y1, x0:x1] = True
     n = np.round((ids[..., 0] - 8) / 16) + 16 * np.round((ids[..., 1] - 8) / 16)
+    R, G, B = (np.asarray(paint.resize((1024, 635), Image.BOX)).astype(float)[..., c] for c in range(3))
+    # what the painting shows between the branches of a tree is not the tree: grass (as much red as green) in a conifer, dark conifers in the yellow birch
+    other = dict(pine=(R > 0.885 * G) & (G > 45), birch=(G > 1.16 * R) & (B > 0.50 * G))
     good = (np.abs(ids[..., 0] - 8 - 16 * np.round((ids[..., 0] - 8) / 16)) < 3) & (np.abs(ids[..., 1] - 8 - 16 * np.round((ids[..., 1] - 8) / 16)) < 3)
     leaf = np.abs(ids[..., 2] - 208) < 4
     out, F = {}, 8
@@ -79,7 +82,9 @@ def main():
         mine = good & (n == i + 1) & ~hud
         note = ''
         m = mine & leaf
-        m = shrink(m, 6 if m.sum() > 12000 else 4 if m.sum() > 5000 else 2)            # the inside only: at the edge the painting may show something else
+        m = shrink(m, 2 if it['asset'] == 'pine' else 6 if m.sum() > 12000 else 4 if m.sum() > 5000 else 2)            # the inside only: at the edge the painting may show something else
+        if it['asset'] in other:
+            m = m & ~other[it['asset']]
         rows = []
         if m.sum() >= 700:
             for y in range(int(yy[m].min()) // F * F, 635, F):
@@ -95,9 +100,15 @@ def main():
             s = np.array([surface(u, v, r[:, c], q[:, 2]) for c in range(3)])
             tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 6))
             for a, name in enumerate(SLOPES):
-                g[name] = np.clip(g[name] + step * s[:, a + 1], -0.9, 0.9)
+                most = 1.5 if it['asset'] == 'pine' else 0.9
+                g[name] = np.clip(g[name] + step * s[:, a + 1], -most, most)
             g['span'] = [round(float(x), 3) for x in (*np.percentile(u, [3, 97]), *np.percentile(v, [3, 97]))]
             note = '%d fields, gain %s, green slopes %s' % (len(q), np.exp(s[:, 0]).round(2), s[1, 1:].round(2))
+        elif (m := shrink(mine & leaf, 2)).sum() >= 40:                                  # little to see of it: only its brightness and a little of its colour
+            r = np.log((P[m].mean(0) + 0.004) / (S[m].mean(0) + 0.004))
+            r = np.clip(r.mean() + np.clip(r - r.mean(), -0.25, 0.25), -1.0, 1.0)
+            tone = rgb(np.clip(lin(tone) * np.exp(step * r), 0.02, 6))
+            note = '%d pixels, gain %s' % (m.sum(), np.exp(r).round(2))
         if note or was:
             out[k] = dict(tone=[round(float(v), 3) for v in tone], light=dict(height=round(mid[1] - it['pos'][1], 3), unit=round(wide, 3), **{a: [round(float(v), 3) for v in g[a]] for a in g}))
             if note:

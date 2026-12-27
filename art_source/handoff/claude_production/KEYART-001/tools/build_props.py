@@ -45,9 +45,9 @@ MOSSY = palette([(0.0, '262a0b', '33380f', '454916'), (0.25, '444712', '5a5c1a',
 
 
 # ---------------------------------------------------------------- leaves and cloth for the tent
-IVY = ((0.0, '2a2e10'), (0.15, '3e4414'), (0.35, '68691a'), (0.55, '999420'), (0.72, 'c0b634'), (0.86, 'dace4c'), (1.0, 'fae46a'))
-STEMS = ((0.0, '2c2210'), (0.5, '6a5428'), (1.0, 'a08c50')), ((0.0, '363a0c'), (0.5, '6e7010'), (1.0, 'aaa62c'))                            # brown and green
-IVY_TONES = np.array([0.24, 0.42, 0.60, 0.80])
+IVY = (('44480d', '636512', '82831e'), ('5e650e', '92930f', 'aeab26'), ('666a10', '96941a', 'b6b030'), ('8a8a1e', 'b2aa2c', 'd4c248'))            # deep green to yellow-green: rim, middle, light of the leaf
+STEMS = ((0.0, '2c1c0e'), (0.5, '74502a'), (1.0, 'ae8450')), ((0.0, '363a0c'), (0.5, '6e7010'), (1.0, 'aaa62c'))                            # brown and green
+IVY_TONES = np.array([0.15, 0.40, 0.65, 0.90])
 
 
 BLOOM = palette([(0.0, 'e9c9a0', 'f7ece0', 'fffaf2'), (0.42, 'e9c9a0', 'f7ece0', 'fffaf2'), (0.52, 'c8647c', 'e79aa8', 'f4bcc2'), (0.80, 'c8647c', 'e79aa8', 'f4bcc2'), (0.90, 'c98a24', 'e8b440', 'f2ca62'), (1.0, 'c98a24', 'e8b440', 'f2ca62')], seed=5, streak=0.0)
@@ -106,7 +106,7 @@ def patch(top, low, left, right):
 
 
 def drape(fn, nu, nv, thick, middle, box, lining, up=(0, 0, 0), low=(0, 0, 0), below=(-1, 0, 0), soft=0.0):
-    """A cloth: fn(u, v) gives its points. The outside (away from middle) is fine and lies in the part box of the picture, the inside is coarse and dark (part lining).
+    """A cloth: fn(u, v) gives its points. The outside (away from middle) lies in the part box of the picture, the inside is dark (part lining).
     up is added to the stored normals of the outside, which turn towards the sky and the sun: the soft light that thin cloth lets through. low is added only further down (below: from which v to which it sets in, and how much later at u = 1).
     soft: how much of the folds is taken out of the stored normals."""
     def side(a, b, s):
@@ -125,7 +125,7 @@ def drape(fn, nu, nv, thick, middle, box, lining, up=(0, 0, 0), low=(0, 0, 0), b
             T = T[:, ::-1]
         return P + n * s * thick / 2, n * s, T, u, v, i, P, n
     V, N, T, u, v, i, P, n = side(nu, nv, 1)
-    W, M, Q, a, b = side(max(nu // 2, 1), max(nv // 2, 1), -1)[:5]
+    W, M, Q, a, b = side(nu, max(nv // 2, 1), -1)[:5]
     place = lambda k, u, v: np.stack([k[0] + (k[2] - k[0]) * u, k[1] + (k[3] - k[1]) * v], 1)
     rim = np.concatenate([i[:, 0], i[-1, 1:], i[::-1, -1][1:], i[0, ::-1][1:]])
     o = np.concatenate([P[rim] + n[rim] * thick / 2, P[rim] - n[rim] * thick / 2])
@@ -152,41 +152,41 @@ def shades(ramp, t):
 
 
 def ivy_picture():
-    """The ivy: one row of leaves for each tone, four turns of the light in each row (from the tip, from the side, from the stalk), and two ramps for the stems in the lowest strip."""
+    """The ivy: one row of leaves for each tone, in each row two round leaves and two pointed ones, and two ramps for the stems in the lowest strip."""
     y, x = np.meshgrid((np.arange(120) + 0.5) / 120 * 1.12 - 0.06, ((np.arange(128) + 0.5) / 128 - 0.5) * 1.12, indexing='ij')
     X, Y = 2 * x, 2 * y - 1
-    r = np.hypot(X, Y)
     pic = np.zeros((512, 512, 3))
-    for i, tone in enumerate(IVY_TONES):
+    for i, ramp in enumerate(IVY):
         for j in range(4):
-            a = np.radians(22.5 + 45 * j)
-            s = X * np.sin(a) + Y * np.cos(a)                                          # towards the light
-            t = tone + 0.34 * step(-1.0, 0.9, s) - 0.18 - (0.10 - 0.09 * s) * step(0.78, 1.02, r)
-            t += 0.09 * np.exp(-(X / 0.05) ** 2) * step(1.0, 0.2, Y) - 0.07 * np.exp(-((X + 0.13) / 0.08) ** 2)        # a soft vein in the fold
-            for k in (-0.55, -0.15, 0.25):
-                t += 0.035 * np.exp(-((Y - k - 0.75 * np.abs(X)) / 0.05) ** 2) * step(0.95, 0.5, r)
-            t += 0.05 * noise(np.stack([X.ravel() * 2.2, Y.ravel() * 2.2, np.full(X.size, 4.0 * i + j)], 1), 1.0, 41).reshape(X.shape) - 0.10 * step(-0.55, -1.0, Y)
-            pic[120 * i:120 * i + 120, 128 * j:128 * j + 128] = shades(IVY, t)
+            r = np.hypot(X * (1.0 if j < 2 else 1.25), Y)
+            t = 0.56 - 0.16 * step(0.80, 1.05, r) + 0.08 * Y                                    # one flat tone, hardly deeper at the rim, a little lighter to the tip
+            t += (0.34 if j < 2 else 0.24) * np.exp(-(X / 0.06) ** 2) * step(0.95, 0.3, Y)               # the pale middle vein
+            for k in (-0.60, -0.20, 0.20) if j < 2 else (-0.65, -0.35, -0.05, 0.25):
+                t += (0.05 if j < 2 else 0.09) * np.exp(-((Y - k - 0.80 * np.abs(X)) / 0.06) ** 2) * step(0.95, 0.5, r)
+            t += 0.16 * noise(np.stack([X.ravel() * 1.6, Y.ravel() * 1.6, np.full(X.size, 4.0 * i + j)], 1), 1.0, 41).reshape(X.shape) - 0.25 * step(-0.70, -1.05, Y)
+            pic[120 * i:120 * i + 120, 128 * j:128 * j + 128] = shades(tuple(zip((0.0, 0.5, 1.0), ramp)), t)
     for j, ramp in enumerate(STEMS):
         pic[480:, 256 * j:256 * j + 256] = shades(ramp, np.linspace(0, 1, 256))
     return np.clip(pic, 0, 1)
 
 
-def ivy_leaf(n=12, dome=0.13, bend=0.20, crease=0.05):
-    """A round, plump leaf along +Y from 0 to 1, top side +Z: a rim of n points with a small notch at the stalk and a soft tip, an inner ring and a middle."""
+def ivy_leaf(pointed=False, n=26, dome=0.022, bend=0.09):
+    """A flat, soft leaf along +Y from 0 to 1 and 1 wide, top side +Z: round with a small notch at the stalk, or an oval with a soft point. Three rings and a middle."""
     a = np.arange(n) * 2 * np.pi / n
-    x, y = 0.5 * np.sin(a) * (1 + 0.10 * np.cos(a)), 0.5 - 0.5 * np.cos(a)
-    y[0], y[n // 2] = 0.08, 1.06
-    m = n // 2
-    b = np.arange(m) * 2 * np.pi / m
-    V = np.concatenate([np.stack([x, y, np.full(n, -dome * 0.5)], 1), np.stack([0.30 * np.sin(b), 0.5 - 0.30 * np.cos(b), dome * 0.5 - crease * (np.abs(np.sin(b)) < 0.1)], 1), [[0, 0.52, dome * 0.7 - crease]]])
-    V[:, 2] -= bend * 0.5 * V[:, 1] ** 2
-    T = []
-    for k in range(m):
-        i, j, l = 2 * k, (2 * k + 1) % n, (2 * k + 2) % n
-        p, q = n + k, n + (k + 1) % m
-        T += [[i, j, p], [j, q, p], [j, l, q], [p, q, n + m]]
-    T = np.array(T)
+    if pointed:
+        y = 0.5 - 0.5 * np.cos(a)
+        x = 0.5 * np.sin(a) * (1 - 0.32 * y ** 2) * 1.12
+    else:
+        x, y = 0.52 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.88 * (1 - 0.13 * np.cos(a)), 0.5 - 0.5 * np.cos(a)
+        y = y + 0.07 * np.exp(-(np.minimum(a, 2 * np.pi - a) / 0.30) ** 2) + 0.030 * np.exp(-((a - np.pi) / 0.30) ** 2)
+    rim = np.stack([x, y], 1)
+    rings = [(rim - [0, 0.5]) * k + [0, 0.5] for k in (1.0, 0.84, 0.48)]
+    V = np.concatenate([np.concatenate([q, np.full((n, 1), h * dome)], 1) for q, h in zip(rings, (-0.75, 0.0, 0.8))] + [[[0, 0.5, dome]]])
+    V[:, 2] += -bend * V[:, 1] ** 2 - (0.35 if pointed else 1.3) * dome * np.exp(-(V[:, 0] / 0.10) ** 2)
+    i = np.arange(n)
+    j = (i + 1) % n
+    T = [np.stack([i + n * k, j + n * k, j + n * k + n], 1) for k in (0, 1)] + [np.stack([i + n * k, j + n * k + n, i + n * k + n], 1) for k in (0, 1)] + [np.stack([i + 2 * n, j + 2 * n, np.full(n, 3 * n)], 1)]
+    T = np.concatenate(T)
     f = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
     T[f[:, 2] < 0] = T[f[:, 2] < 0][:, ::-1]
     f = np.where(f[:, 2:] < 0, -f, f)
@@ -257,6 +257,16 @@ class Sight:
         return d / np.linalg.norm(d)
 
 
+def even(q, keep=0.25):
+    """A calmer line through the pixels q: mostly a soft cubic curve, with a part of the traced bends. The ends stay."""
+    q = np.asarray(q, float)
+    t = np.concatenate([[0], np.cumsum(np.linalg.norm(q[1:] - q[:-1], axis=1))])
+    t /= t[-1]
+    f = np.stack([np.polyval(np.polyfit(t, q[:, k], 3), t) for k in (0, 1)], 1)
+    f += (q[0] - f[0]) * (1 - t)[:, None] + (q[-1] - f[-1]) * t[:, None]
+    return f * (1 - keep) + q * keep
+
+
 class Stick:
     """A rough branch along the points pts: soft bark, cut ends, knots (share of the length, turn in degrees, size), stubs of twigs (share, direction, length, radius).
     cloth: the direction in which the canvas touches it (dark there, lighter on the open side). along: rows of (share of the length, how much light), the soft patches of shade on it."""
@@ -300,7 +310,7 @@ class Stick:
         if near.any():
             s, a, r = self.local(P[near])
             d = d.copy()
-            d[near] += 0.0030 * noise(self.bark(s, a, 1.3, 9.0), 1.0, self.seed) + 0.0016 * noise(self.bark(s, a, 2.6, 14.0), 1.0, self.seed + 1)
+            d[near] += 0.0010 * noise(self.bark(s, a, 1.3, 9.0), 1.0, self.seed) + 0.0008 * noise(self.bark(s, a, 2.6, 14.0), 1.0, self.seed + 1)
         for c, k in self.knots:
             d = smin(d, ellipsoid(P, c, (k, k * 1.25, k)), 0.5 * k)
         for c, e, l, r in self.stubs:
@@ -313,10 +323,10 @@ class Stick:
         s, a, r = self.local(P)
         base, dark, light = self.tone
         c = flat(P, base)
-        c = mix(c, light, 0.55 * step(-0.05, 0.60, fbm(self.bark(s, a, 0.9, 5.0), 1.0, 2, self.seed + 3)))
-        c = mix(c, dark, 0.55 * step(0.0, 0.60, fbm(self.bark(s, a, 1.4, 4.0), 1.0, 2, self.seed + 5)))
-        c = mix(c, dark, 0.50 * step(0.10, 0.62, fbm(self.bark(s, a, 4.2, 5.5), 1.0, 2, self.seed + 7)))         # long streaks of the bark
-        c = mix(c, light, 0.40 * step(0.18, 0.65, fbm(self.bark(s, a, 4.8, 6.5), 1.0, 2, self.seed + 9)))
+        c = mix(c, light, 0.34 * step(-0.05, 0.60, fbm(self.bark(s, a, 0.9, 5.0), 1.0, 2, self.seed + 3)))
+        c = mix(c, dark, 0.38 * step(0.0, 0.60, fbm(self.bark(s, a, 1.4, 4.0), 1.0, 2, self.seed + 5)))
+        c = mix(c, dark, 0.30 * step(0.10, 0.62, fbm(self.bark(s, a, 4.2, 5.5), 1.0, 2, self.seed + 7)))         # long streaks of the bark
+        c = mix(c, light, 0.16 * step(0.18, 0.65, fbm(self.bark(s, a, 4.8, 6.5), 1.0, 2, self.seed + 9)))
         for k, sz in self.knots:
             q = np.linalg.norm((P - k) * [1, 0.72, 1], axis=1) / sz
             c = mix(c, dark, 0.75 * step(1.75, 1.15, q) * step(0.55, 0.95, q))
@@ -324,7 +334,7 @@ class Stick:
         if self.cloth is not None:
             e = self.cloth - self.A[:, 1] * (self.cloth @ self.A[:, 1])
             k = N @ (e / np.linalg.norm(e))
-            c = mix(mix(c, light, 0.45 * step(0.0, 0.9, -k)), mix(c, dark, np.full(len(P), 0.75)), 0.85 * step(0.15, 0.95, k))
+            c = mix(mix(c, light, 0.35 * step(0.0, 0.9, -k)), mix(mix(c, dark, np.full(len(P), 0.80)), '4a1c10', np.full(len(P), 0.18)), 0.90 * step(-0.10, 0.70, k))
         for o in (self.p[0], self.p[-1]):                                                                 # the upper ends are bright
             if o[1] > 0.9:
                 c = mix(c, 'f8b478', 0.70 * step(0.075, 0.015, np.linalg.norm(P - o, axis=1)) * step(-0.5, 0.5, N[:, 1]))
@@ -335,7 +345,7 @@ class Stick:
             h = q @ e
             y = np.linalg.norm(q - h[:, None] * e, axis=1) / w
             m = step(0.45, 0.80, N @ e) * step(-0.9 * w, -0.45 * w, h) * (y < 1.4)
-            wood = mix(mix(flat(P, 'ffc48c'), 'e0a068', 0.40 * step(0.20, 0.06, np.abs(y - 0.45))), 'ffd8a4', 0.6 * step(0.75, 0.95, y))
+            wood = mix(mix(flat(P, 'b87850' if o[1] < 0.06 else 'ffcc98' if w > 0.02 else 'dea070'), 'e0a068', 0.40 * step(0.20, 0.06, np.abs(y - 0.45))), 'ffd8a4', 0.6 * step(0.75, 0.95, y))
             c = c * (1 - m[:, None]) + wood * m[:, None]
         return c
 
@@ -382,23 +392,24 @@ def tent():
     fl, fr, br, bl = S.ground((428.5, 590.5), 0.028), S.ground((655, 649.5), 0.040), S.ground((739.5, 605), 0.030), np.array([-0.78, 0.0, -0.45])
     apF, apB = S.on((534.5, 422), (0, 0, 0.28), (0, 0, 1)), S.on((582.5, 400), (0, 0, -0.20), (0, 0, 1))
     vF, vB = S.to(apF), S.to(apB)
-    q_fr = [(517, 390), (526, 409), (534.5, 422), (546, 441), (554.5, 461), (565, 481), (577, 503), (590.5, 533), (603.5, 560), (614, 580), (627, 601), (640, 622), (655, 649.5)]
+    q_fr = [(517, 390), (526, 409), (534.5, 422), (546, 441), (554.5, 461), (565, 481), (577, 503), (590.5, 533), (603.5, 560), (614, 580), (627, 601), (640, 622), (658, 653.5)]
     q_fl = [(547, 390), (543, 400), (539.5, 411), (534.5, 422), (527.5, 441), (518.5, 460), (507.5, 480), (496, 500), (484.6, 520), (473, 540), (458.5, 561), (446, 575.5), (428.5, 590.5)]
     q_br = [(566, 378), (572, 388), (582.5, 400), (593, 411), (601, 421), (614, 440), (627, 458), (640, 474), (652, 489), (661.5, 501), (670, 511), (679, 521), (688, 531), (697, 542), (704, 551), (710, 560), (717.5, 570), (725, 580), (731, 590), (739.5, 605)]
-    FR = Stick(S.line(q_fr, fr, apF - vF * 0.038), w(6.4, 7.0, 6.8, 6.6, 7.0, 7.2, 7.3, 7.7, 8.4, 8.2, 8.3, 7.9, 7.0), 11, ('d07846', '7c3e22', 'f49a60'), knots=((0.66, 90, 0.018), (0.30, 120, 0.014)), cloth=br - fr,
-               along=((0, 0.9), (0.04, 0.7), (0.12, 0.55), (0.20, 0.55), (0.28, 0.9), (0.36, 1.05), (0.44, 1.0), (0.52, 0.65), (0.60, 0.75), (0.68, 1.0), (0.76, 0.8), (0.84, 0.55), (0.92, 0.6), (1.0, 0.75)))
-    FL = Stick(S.line(q_fl, fl, apF + vF * 0.032), w(5.0, 4.7, 4.5, 4.5, 4.4, 4.4, 4.5, 4.3, 4.0, 3.8, 3.8, 4.2, 5.2), 12, ('d87a3e', '864422', 'f8a45e'), knots=((0.91, 60, 0.013), (0.45, 100, 0.009)), cloth=fr - fl, along=((0, 1), (0.17, 0.7), (0.27, 1), (0.70, 1), (0.80, 0.70), (0.90, 0.55), (1.0, 0.70)))
-    BR = Stick(S.line(q_br, br, apB + vB * 0.026), w(6.0, 5.2, 4.8, 4.6, 4.6, 4.6, 4.8, 5.0, 5.0, 5.0, 5.2, 5.0, 5.0, 5.4, 6.0, 5.6, 5.0, 4.9, 5.0, 5.6), 13, ('c87646', '743a22', 'ea9660'),
-               knots=((0.60, 20, 0.018), (0.80, 60, 0.022)), stubs=((0.545, (0.75, 0.10, -0.55), 0.075, 0.020),), cloth=fr - br, along=((0, 1), (0.05, 0.95), (0.14, 0.75), (0.22, 1.0), (0.30, 0.66), (0.40, 0.75), (0.50, 0.62), (0.60, 0.58), (0.72, 0.70), (0.82, 0.85), (0.90, 0.62), (1.0, 0.45)))
+    look = lambda x, y, z: np.array([x, y, z]) @ S.turn                                # a direction as the picture has it: right, up, towards the viewer
+    FR = Stick(S.line(even(q_fr, 0.12), fr, apF - vF * 0.038), w(*np.interp(np.linspace(0, 1, 13), (0, 0.4, 0.8, 1), (5.9, 5.8, 6.6, 6.4))), 11, ('dc7a46', '7c3420', 'f6a26a'), knots=((0.70, 95, 0.020), (0.33, 110, 0.013), (0.955, 80, 0.015)), stubs=((0.80, look(-0.9, 0.35, 0.45), 0.072, 0.0135), (0.915, look(-0.15, 0.95, 0.5), 0.068, 0.0130)), cloth=unit3(br - fr) + 0.30 * look(0.6, -0.6, 0.5),
+               along=((0, 1.1), (0.08, 0.85), (0.14, 0.7), (0.20, 1.0), (0.28, 1.6), (0.44, 1.65), (0.60, 1.55), (0.70, 1.45), (0.80, 1.4), (0.92, 1.25), (1.0, 0.9)))
+    FL = Stick(S.line(even(q_fl), fl, apF + vF * 0.032), w(*np.interp(np.linspace(0, 1, 13), (0, 0.5, 0.9, 1), (4.9, 4.3, 3.8, 5.0))), 12, ('ee9048', '8e4420', 'ffbc70'), knots=((0.91, 60, 0.013), (0.45, 100, 0.009)), stubs=((0.955, look(-0.35, 0.9, 0.3), 0.036, 0.011),), cloth=fr - fl, along=((0, 1), (0.17, 0.7), (0.27, 1), (0.70, 1), (0.80, 0.70), (0.90, 0.55), (1.0, 0.70)))
+    BR = Stick(S.line(even(q_br, 0.12), br, apB + vB * 0.026), w(*np.interp(np.linspace(0, 1, 20), (0, 0.15, 0.8, 1), (5.0, 4.1, 4.9, 5.2))), 13, ('d4865a', '743a24', 'f6a878'),
+               knots=((0.36, 70, 0.012), (0.80, 60, 0.016)), stubs=((0.545, look(0.95, 0.05, 0.25), 0.082, 0.0165), (0.655, look(0.35, 0.85, 0.35), 0.056, 0.011)), cloth=fr - br, along=((0, 1), (0.05, 0.95), (0.14, 0.75), (0.22, 1.0), (0.30, 0.66), (0.40, 0.75), (0.50, 0.62), (0.60, 0.58), (0.72, 0.70), (0.80, 1.25), (0.90, 0.8), (1.0, 0.40)))
     cB = apB - vB * 0.030
     BL = Stick([S.on((590.5, 381), cB, vB), cB, (cB + bl) / 2 + [-0.02, 0.015, -0.01], bl], w(6.2, 5.4, 5.6, 6.2), 14, ('b0643a', '64341e', 'd2864e'), knots=((0.55, 200, 0.018),))
     q_ri = [(514.5, 429), (525, 424), (538, 418), (550, 415), (560, 411.5), (570, 407), (582, 401.5)]
-    RI = Stick(S.line(q_ri, S.on(q_ri[0], (0, 0, 0.465), (0, 0, 1)), S.on(q_ri[-1], (0, 0, -0.275), (0, 0, 1))), w(6.0, 6.0, 5.8, 5.8, 5.9, 5.8, 5.6), 15, ('d88848', '8a4a24', 'f6b06a'), knots=((0.60, 90, 0.014),), cloth=np.array([0.2, -1.0, -0.2]))
+    RI = Stick(S.line(even(q_ri), S.on(q_ri[0], (0, 0, 0.465), (0, 0, 1)), S.on(q_ri[-1], (0, 0, -0.275), (0, 0, 1))), w(6.0, 6.0, 5.8, 5.8, 5.9, 5.8, 5.6), 15, ('d88848', '8a4a24', 'f6b06a'), knots=((0.60, 90, 0.014),), cloth=np.array([0.2, -1.0, -0.2]))
     nS = np.cross(apF - fr, br - fr)
     nS = nS / np.linalg.norm(nS) * np.sign(nS[0])                                    # out of the right side
     q_ra = [(735.5, 551.5), (722, 556), (708, 562), (695, 570.5), (680, 580), (660, 592), (640, 603.5), (629, 610)]
-    RA = Stick(S.line(q_ra, S.on(q_ra[0], br - nS * 0.072, nS), S.on(q_ra[-1], fr - nS * 0.082, nS)), w(6.0, 5.8, 5.8, 5.9, 6.0, 6.0, 5.8, 5.6), 16, ('b86c40', '743a22', 'de9058'), knots=((0.18, 30, 0.018),), along=((0, 1), (0.24, 0.85), (0.36, 0.34), (1, 0.24)))
-    parts = [FR.part('front_right', 900), FL.part('front_left', 700), BR.part('back_right', 860), BL.part('back_left', 420), RI.part('ridge', 420), RA.part('rail', 420)]
+    RA = Stick(S.line(even(q_ra), S.on(q_ra[0], br - nS * 0.072, nS), S.on(q_ra[-1], fr - nS * 0.082, nS)), w(6.0, 5.8, 5.8, 5.9, 6.0, 6.0, 5.8, 5.6), 16, ('b86c40', '743a22', 'de9058'), knots=((0.18, 30, 0.018),), along=((0, 1), (0.24, 0.85), (0.36, 0.34), (1, 0.24)))
+    parts = [FR.part('front_right', 1700), FL.part('front_left', 1400), BR.part('back_right', 1600), BL.part('back_left', 800), RI.part('ridge', 700), RA.part('rail', 600)]
     x = np.cross((0, 1, 0), vF)
     AF = np.stack([x / np.linalg.norm(x), (0, 1, 0), np.cross(x / np.linalg.norm(x), (0, 1, 0))], 1)
     for nm, c, half, rows, r, tris in (('rope_front', apF + [0, -0.022, 0], (0.058, 0.076), ((-0.026, 6, -10), (-0.005, -5, 6), (0.016, 4, -4)), 0.0112, 700),
@@ -417,31 +428,31 @@ def tent():
         return (a - n * deep).astype(F32), n.astype(F32)
     nF = np.cross(S.ground((556, 631), 0.01) - fl, apF - fl)
     nF = nF / np.linalg.norm(nF) * np.sign(nF[2])                                    # out of the front flap
-    walls = [out_of(fl, bl, apF, A3(-1, 0, 0), 0.050), out_of(bl, br, apB, A3(0, 0, -1), 0.035), out_of(fr, br, apF, nS, 0.10), out_of(S.ground((447, 585)), S.ground((508, 612.5)), apF, nF, 0.050)]
+    walls = [out_of(fl, bl, apF, A3(-1, 0, 0), 0.050), out_of(bl, br, apB, A3(0, 0, -1), 0.035), out_of(fr, br, apF, nS, 0.21), out_of(S.ground((447, 585)), S.ground((508, 612.5)), apF, nF, 0.050)]
 
     def floor(P):
         z = (P - fr) @ ahead
-        d = (P[:, 1] - 0.012 - 0.125 * step(-0.04, -0.60, z) - 0.008 * noise(P * A3(1, 0, 1), 6.0, 32)) * 0.9
+        d = (P[:, 1] - 0.012 - 0.175 * step(-0.04, -0.60, z) + 0.045 * step(-0.22, -0.03, z + 0.05 * noise(P * A3(1, 0, 1), 7.0, 38)) - 0.008 * noise(P * A3(1, 0, 1), 6.0, 32)) * 0.9
         for o, n in walls:
-            d = smax(d, (P - o) @ n, 0.03)
+            d = smax(d, (P - o) @ n + 0.02 * noise(P * A3(1, 0, 1), 9.0, 39), 0.03)
         return smax(d, z + 0.035 + 0.012 * np.sin(P[:, 0] * 31) + 0.010 * np.sin(P[:, 0] * 13 + 1), 0.012)
 
     def floor_paint(P, N):
         z = (P - fr) @ ahead
-        c = mix(flat(P, '43301b'), '54391f', step(-0.4, 0.7, noise(P, 6.0, 35)))
-        c = mix(c, '5c3c22', 0.7 * step(-0.35, -0.70, z))
-        c = mix(c, '7e6040', 0.9 * step(-0.22, -0.02, z + 0.02 * noise(P, 8.0, 36)))
-        c = mix(c, '26180b', 0.85 * step(-0.11, -0.03, (P - walls[1][0]) @ walls[1][1]))             # dark where it meets the back
-        return mix(c, '1c1107', 0.95 * step(-0.36, -0.28, (P - walls[0][0]) @ walls[0][1]))         # and further out at the left: close behind that cloth the scene lets the sun through
+        c = mix(flat(P, '4c3a12'), '5a4418', step(-0.4, 0.7, noise(P, 6.0, 35)))
+        c = mix(c, '6a4018', 0.6 * step(-0.35, -0.70, z))
+        c = mix(c, '4c3a20', 0.8 * step(-0.26, -0.14, z + 0.05 * noise(P, 7.0, 36)))
+        c = mix(c, '80643a', 0.55 * step(-0.18, -0.06, z + 0.05 * noise(P, 7.0, 36)))                  # it fades into the ground
+        return mix(c, '3a280e', 0.95 * step(-0.36, -0.28, (P - walls[0][0]) @ walls[0][1]))         # and further out at the left: close behind that cloth the scene lets the sun through
 
-    c = S.ground((547.5, 634.5), 0.0)
+    c = S.ground((549, 629.0), 0.0)
 
     def peg(P):
         return smax(cone(P, c - [0, 0.03, 0], c + [0.004, 0.060, 0.004], 0.030, 0.034), (P - (c + [0, 0.062, 0]).astype(F32)) @ A3(-0.15, 0.97, 0.18), 0.020) + 0.003 * noise(P, 30.0, 36)
 
     def peg_paint(P, N):
         return mix(mix(flat(P, 'c07f58'), 'e8ab84', step(0.3, 0.9, N[:, 1])), '80492e', 0.4 * step(0.1, 0.6, noise(P, 40.0, 37)))
-    parts += [Part('floor', floor, (-0.92, -0.05, -0.56), (0.80, 0.19, 0.44), 0.018, 420, floor_paint, texel=0.5),
+    parts += [Part('floor', floor, (-0.92, -0.05, -0.56), (0.80, 0.25, 0.44), 0.018, 420, floor_paint, texel=0.5),
               Part('peg', peg, c - 0.09, c + 0.13, 0.008, 130, peg_paint, texel=1.0)]
     FU = union(parts)
 
@@ -456,14 +467,19 @@ def tent():
     left = [(531, 436), (527.5, 441), (518.5, 460), (507.5, 480), (496, 500), (484.6, 520), (473, 540), (459, 560), (451.5, 573), (447, 585)]
     right = [(546, 436), (548.5, 450), (553, 466), (556.5, 482), (557.5, 505), (557.5, 530), (557, 550), (555.5, 575), (554, 598), (554.5, 612), (558, 632.5)]
     hem = [(447, 585), (455, 589), (462, 592), (480, 599.5), (497, 609), (508, 612.5), (522, 619), (538, 626.5), (548, 631), (558, 632.5)]
-    FLAP = [[(522, 458, 2.5, 0.2), (513, 478, 3.5, 0.7), (502, 500, 4.5, 1.0), (492, 520, 5.5, 1.0), (480, 540, 6, 0.9), (471, 553, 6, 0.4), (463, 566, 6, 0)],
-            [(526, 460, 2.2, -0.4), (518, 480, 2.6, -0.5), (509, 500, 3, -0.45), (501, 520, 3.5, -0.45), (490, 540, 4.5, -0.45), (478, 560, 6, -0.4), (466, 577, 8, -0.4)],
-            [(528, 468, 2.5, 0.5), (524, 480, 3.5, 0.9), (521, 490, 4, 1.0), (516, 500, 4.2, 1.0), (510, 510, 4.5, 0.85), (504, 520, 4.8, 0.75), (496, 540, 5.5, 0.65), (487, 558, 6, 0.4), (478, 575, 6, 0.15)],
-            [(521, 505, 6, 0.25), (516, 525, 8, 0.5), (512, 545, 8, 0.5), (505, 562, 8, 0.1)],
-            [(534, 468, 2.2, -0.7), (530, 495, 3, -0.8), (528, 515, 3.5, -0.8), (524, 540, 4.5, -0.85), (519, 560, 6, -0.75), (513, 580, 6, -0.35), (506.5, 594, 4, -0.5), (504, 606, 3, -0.9)],
-            [(540, 456, 2.2, 0.5), (540, 475, 3, 0.9), (538, 500, 4, 1.1), (536, 520, 4.5, 1.2), (534, 540, 5, 1.15), (533, 555, 5.5, 0.8), (533, 575, 8, 0.4), (535, 600, 9, 0.2)],
-            [(546, 455, 3, -0.5), (549, 480, 5, -0.55), (551, 510, 6, -0.5), (551, 540, 6, -0.45), (550, 570, 6, -0.2), (549, 600, 6, 0)],
-            [(470, 584, 2.5, -0.1), (469, 594, 2, -0.35)]]
+    FLAP = [[(525, 462, 2, 0.6), (518, 475, 2.3, 1), (511, 490, 2.7, 1), (503, 505, 3, 1), (493, 520, 3.3, 1), (482, 535, 3.7, 0.95), (470, 550, 4, 0.7), (461, 565, 4.3, 0.5), (456, 580, 4.7, 0.3), (455, 592, 5, 0.2)],
+            [(529, 462, 2, -0.8), (523, 475, 2.3, -0.8), (515, 490, 2.6, -0.7), (508, 505, 2.9, -0.7), (500, 520, 3.2, -0.8), (492, 535, 3.4, -0.9), (481, 550, 3.7, -1), (472, 565, 4, -0.9), (466, 580, 4.3, -0.8), (470, 592, 4.6, -1)],
+            [(533, 462, 2, 0.6), (528, 475, 2.3, 1), (522, 490, 2.7, 1.1), (513, 505, 3, 1), (505, 520, 3.3, 0.95), (498, 535, 3.7, 0.95), (490, 550, 4, 0.9), (482, 565, 4.3, 0.8), (473, 580, 4.7, 0.6), (478, 592, 5, 0.4), (482, 602, 5, 0.3)],
+            [(534, 462, 2, 0), (528, 475, 2.3, 0), (523, 490, 2.7, 0), (518, 505, 3, -0.5), (511, 520, 3.3, -0.5), (505, 535, 3.7, -0.5), (498, 550, 4, -0.5), (489, 565, 4.3, -0.45), (480, 580, 4.7, -0.4), (486, 592, 5, -0.4), (492, 607, 5, -0.4)],
+            [(534, 462, 2, 0), (531, 475, 2.4, 0), (526, 490, 2.8, 0.1), (523, 505, 3.2, 0.5), (518, 520, 3.6, 0.7), (513, 535, 4, 0.8), (506, 550, 4.4, 0.75), (502, 565, 4.8, 0.55), (496, 580, 5.2, 0.4), (497, 592, 5.6, 0.3), (498, 608, 5, 0.3)],
+            [(537, 462, 2, -0.8), (534, 475, 2.3, -1), (533, 490, 2.6, -1.1), (531, 505, 2.9, -1.1), (528, 520, 3.2, -1.2), (525, 535, 3.4, -1.2), (522, 550, 3.7, -1.2), (517, 565, 4, -1.1), (511, 580, 4.3, -0.9), (509, 592, 4.6, -0.9), (504, 606, 3.4, -1.2)],
+            [(541, 462, 2.2, 0.8), (539.5, 475, 2.6, 1), (539, 490, 3, 1.2), (538, 505, 3.5, 1.4), (536, 520, 3.9, 1.45), (535, 535, 4.3, 1.5), (533, 550, 4.7, 1.4), (533, 565, 5.2, 1.1), (531, 580, 5.6, 0.7), (529, 592, 6, 0.5), (526, 616, 5.4, 0.4)],
+            [(547, 462, 2.4, -0.8), (547, 475, 2.6, -0.8), (547.5, 490, 2.8, -0.7), (547.5, 505, 2.9, -0.7), (547, 520, 3.1, -0.7), (546.5, 535, 3.3, -0.7), (545, 550, 3.5, -0.6), (544, 565, 3.6, -0.6), (542, 580, 3.8, -0.5), (540, 592, 4, -0.6), (538, 622, 4, -0.7)],
+            [(552, 462, 2, 0.2), (552, 475, 2.2, 0.2), (552, 490, 2.4, 0.3), (552, 505, 2.7, 0.35), (553, 520, 2.9, 0.4), (552, 535, 3.1, 0.4), (551, 550, 3.3, 0.4), (550, 565, 3.6, 0.45), (549, 580, 3.8, 0.5), (547, 592, 4, 0.5), (547, 628, 4, 0.5)]]               # seven folds that fan out from the top: ridges and the valleys between them, bright and dark
+    SHARE = (0.80, 0.75, 0.90, 0.80, 1.1, 1.15, 1.25, 1.05, 0.9)                                # calm near the left pole, one broad bright fold
+    WIDE = (1.15, 1.25, 1.2, 1.2, 1.35, 1.45, 1.35, 1.25, 1.1)
+    FLAP = [[(x, y, k * b, a * c) for x, y, k, a in l] for l, b, c in zip(FLAP, WIDE, SHARE)]
+    TALL = [[(x, y, k * 1.05, a * k / 5.0) for x, y, k, a in l] for l in FLAP]                    # wide folds stand further out
     lay = lambda q: S.on(q, fl, nF)
     meet = lambda q, p: q + (p - q[-1]) * np.linspace(0, 1, len(q))[:, None] ** 2             # a line bent so that it ends at p
 
@@ -477,48 +493,55 @@ def tent():
     low = S.ground(hem, -0.012) * (1 - tied) + beside(hem, FL, 0.026) * tied
     flap = patch(lay([left[0], (538, 439), right[0]]), low, meet(beside(left, FL, 0.026), low[0]), meet(lay(right), low[-1]))
 
+    NICKS = ((0.095, 0.010, 0.010), (0.205, 0.016, 0.030), (0.205, 0.070, 0.018), (0.365, 0.012, 0.010), (0.525, 0.018, 0.045), (0.525, 0.090, 0.030), (0.700, 0.011, 0.012), (0.840, 0.014, 0.024))      # the worn hem, three long waves with a few notches: place, width, depth
+
     def flat_front(u, v):
-        return flap(u, v * (1 - 0.022 * np.exp(-((u - 0.187) / 0.016) ** 2) - 0.045 * np.exp(-((u - 0.515) / 0.020) ** 2)))
+        return flap(u, v * (1 - sum(d * np.exp(-((u - a) / b) ** 2) for a, b, d in NICKS)))
 
     def front(u, v):
         P = flat_front(u, v)
-        h = 0.030 * strokes(S.see(P), FLAP) * step(0.0, 0.10, u) * (1 - 0.6 * step(0.94, 1.0, u)) + 0.030 * np.sin(np.pi * u) * step(0.0, 0.5, v)
-        return P + nF * h[:, None] + np.array([0, 1.0, 0]) * ((0.005 * np.sin(u * 61) + 0.003 * np.sin(u * 113 + 1)) * step(0.93, 1.0, v))[:, None]
+        h = 0.030 * strokes(S.see(P), TALL) * step(0.0, 0.08, u) * (1 - 0.6 * step(0.96, 1.0, u)) * step(0.02, 0.25, v) + 0.026 * np.sin(np.pi * u) * step(0.0, 0.5, v) - 0.030 * step(0.20, 0.0, v)          # the top lies behind the poles
+        return P + nF * h[:, None] + np.array([0, 1.0, 0]) * ((0.0022 * np.sin(u * 47) + 0.0022 * np.sin(u * 131 + 1)) * step(0.90, 1.0, v))[:, None]
 
-    FLAP_LIGHT = ('llllllmmmnnmlkjiiiijjjiihhhh', 'klllmnnnoppmmljihhhfijiihhhh', 'kkkmomkklnnkmljhggigdfhhghhg', 'kkkprmkkmruqmjhffgknjdddefgg', 'kkltvpnptxwsqmigfgkssjdccdfg', 'kkmwwrpswvrrrqkgeeirxqhddccf', 'kknyvqpsuqoqtsmgeegpxulgedbc',
-                  'kkpwrmnsrnnqtsmgddfmwxqkhecc', 'jjookikomklnpnjecdglrurmjfdd', 'jjkhffikihijjhfccdhjlnnljged', 'jifdccfgfefffdcbbdfhhiihhgfe', 'jfbaabccccccbbbaacdeeeffeeee', 'jea99bbaaabbbbbaabccccccccdd', 'jidaabbabbbbbbaaaccccbbbbcdf')
+    FLAP_LIGHT = ('e8222224469abb', 'hc659fhcbcd978', 'wpjinsqkjlkfaa', 'wvrswvupmqolfg', 'wwuwwuuqlqsnie', 'wwuwusvrjotsle', 'wwrvsrsrilsunf', 'wqkrolnqiimrnf', 'nkhokfioigfnlg', 'bgekhdgmhedjge', '3ikfkigjhfdhba')           # the calm part of the light, the folds come on top
 
     def paint_front(P, u, v):
-        return chart(FLAP_LIGHT, u, v), 1, 1
+        k = strokes(S.see(P), FLAP)
+        return chart(FLAP_LIGHT, u, v) - 0.16 * step(0.55, 0.95, v) + 0.66 * np.clip(k, -1.2, 1.4) - 0.10 * step(-0.45, -1.0, k), 1 + 0.02 * step(0.5, 0.9, v), 1 + 0.18 * step(0.5, 0.9, v)
     # right side: under both right poles, from the ridge over the rail; three wide soft folds
-    q_low = [(628, 609), (640, 602), (650, 593.5), (665, 584), (680, 576), (695, 568), (706, 561)]
+    q_low = [(631, 607), (640, 602), (650, 593.5), (665, 584), (680, 576), (695, 568), (706, 561)]
     inner = nS * 0.024
     cut = lambda k, a, b, n=9: path(np.linspace(a, b, n), k.p)
-    r_l, r_r = cut(FR, 0.175, 0.875), cut(BR, 0.115, 0.79)
+    r_l, r_r = cut(FR, 0.175, 0.838), cut(BR, 0.115, 0.79)
     low = S.on(q_low, fr + nS * 0.006, nS)
     m = np.linspace(0, 1, len(low))[:, None]
     low = low + (r_l[-1] - low[0]) * (1 - m) + (r_r[-1] - low[-1]) * m
     top = [path(k, RI.p) - [0, 0.004, 0] for k in (0.27, 0.45, 0.65, 0.88)]
     roof = patch([r_l[0], *top, r_r[0]], low, r_l, r_r)
 
-    LONG = [[(560, 448, 3, -0.3), (578, 478, 4.5, -0.8), (602, 520, 5.5, -1.0), (628, 566, 6.5, -0.8), (645, 596, 7, -0.4)],                # the long folds, valleys and ridges
-            [(564, 446, 4, 0.4), (590, 480, 6, 0.8), (618, 522, 7, 1.0), (648, 570, 8, 0.8), (660, 588, 8, 0.4)],
-            [(572, 446, 3, -0.3), (602, 480, 4.5, -0.8), (636, 524, 5.5, -1.0), (668, 566, 6.5, -0.7), (678, 578, 6.5, -0.4)],
-            [(580, 446, 4, 0.3), (616, 482, 6, 0.7), (650, 524, 7, 0.9), (682, 562, 7, 0.5)],
-            [(590, 447, 3, -0.2), (628, 486, 5, -0.6), (664, 528, 5.5, -0.7), (694, 560, 5, -0.4)]]
+    LONG = [[(557, 440, 2, -0.3), (572, 466, 3.4, -0.9), (597, 511, 4.6, -1.0), (624, 560, 5.4, -0.9), (643, 596, 6, -0.7)],                # the long folds, valleys and ridges
+            [(560, 438, 2.4, 0.5), (580, 466, 4.6, 0.9), (609, 511, 6, 1.0), (640, 562, 7, 0.9), (656, 590, 7, 0.7)],
+            [(564, 436, 2, -0.4), (590, 466, 3.6, -0.9), (624, 511, 4.8, -1.0), (656, 560, 5.6, -0.9), (669, 584, 6, -0.7)],
+            [(569, 435, 2.6, 0.4), (602, 468, 4.6, 0.8), (637, 511, 6, 0.9), (669, 555, 6.6, 0.8), (682, 576, 6.6, 0.6)],
+            [(576, 434, 2.4, -0.4), (614, 470, 3.8, -0.8), (651, 513, 4.8, -0.9), (681, 552, 5.4, -0.8), (693, 569, 5.4, -0.6)],
+            [(584, 434, 2.6, 0.2), (626, 472, 4.4, 0.6), (664, 515, 5, 0.7), (692, 550, 5, 0.6), (701, 564, 5, 0.5)]]
 
     def side(u, v):
         P = roof(u, v)
-        return P - inner * step(0.0, 0.12, v)[:, None] + nS * (0.020 * strokes(S.see(P), LONG) * step(0, 0.3, v) * step(0.0, 0.10, u) * step(1.0, 0.92, u) - 0.030 * np.sin(np.pi * u) * np.sin(np.pi * v ** 0.8))[:, None]
+        return P - inner * step(0.0, 0.12, v)[:, None] + nS * (0.021 * strokes(S.see(P), LONG) * step(0, 0.25, v) * step(0.0, 0.10, u) * step(1.0, 0.92, u) - 0.026 * np.sin(np.pi * u) * np.sin(np.pi * v ** 0.8))[:, None] + np.array([0, 1.0, 0]) * ((0.010 * np.sin(u * 19 + 0.6) + 0.004 * np.sin(u * 41)) * step(0.80, 1.0, v) * step(0, 0.08, u) * step(1.0, 0.92, u))[:, None]
 
-    ROOF_LIGHT = ('mmmmmmmlhcdeghiiiiihhhgg', 'mmmmmmmkb99aaceghiihhhgg', 'mmmmmmmieddedcbbdhihhhgg', 'mmmmmmmjjkjhgfecbdhihhgg', 'mmmmmmmlmnnmkigeccfhhhgg', 'mmmmmmmnopppnkhfcbbadhgg',
-                  'mmmmmmotvvtrrplhecbbfhgg', 'mmmmmmpuxyxuutqligedefgg', 'nnnmmmnruvvtssqligfeddgg', 'nnnnmmnopqqrppolgdcfghgg', 'nnnnnmkkllnpnmmlhdbghhgg', 'nnnnnmkjjkmonmmljfdghhgg')
+    ROOF_LIGHT = ('nmea8fieafgf', 'ojjh89a9acgf', 'pmmmjhg98def', 'pqrqqplh8ec8', 'pwwuuuph88a8', 'pyyyyywl99c8', 'kipyyyyqfdec', 'ihhnssqkbcge', 'ddijilkgffff', 'aafedijgeeee')
+
+    ROOF_GREEN = ('vqmlmnm', 'xtnlnnn', 'uqkjmnn', 'rmgglnn', 'edcdknn', 'rjdejmn', 'qlijlmm', 'rollmmo')           # one even hue: it takes back the green that the grass and the sky give the middle
+    ROOF_BLUE = ('uvrpqsr', 'uvtprtt', 'uumksut', 'tpfeptt', 'rh99lst', 'umbakst', 'uqihnrt', 'uumomnt')
+    ON_CANVAS = ((597, 441, 14, 15), (607, 449, 16, 9), (610, 467, 14, 20), (643, 497, 17, 23), (665, 529, 17, 15), (681, 535, 13, 13), (687, 543, 13, 21), (590, 512, 17, 18), (609, 541, 20, 20), (626, 567, 14, 14), (632, 580, 17, 18))
 
     def paint_side(P, u, v):
         q = S.see(P)
         high = step(0.80, 0.50, v - 0.24 * u)                                                      # up there it gets less light
-        rosy = step(-10, 60, (q[:, 0] - 640) * 0.55 + (q[:, 1] - 545) * 0.85)
-        return chart(ROOF_LIGHT, u, v) + 0.30 * high, 1 - 0.06 * rosy - 0.045 * high, 1 + 0.03 * rosy - 0.085 * high
+        k = strokes(q, LONG)
+        under = sum(np.exp(-(((q[:, 0] - x - 2) / (0.62 * a)) ** 2 + ((q[:, 1] - y - 4) / (0.62 * b)) ** 2)) for x, y, a, b in ON_CANVAS)              # soft shade close under the ivy
+        return 0.55 * chart(ROOF_LIGHT, u, v) + 0.30 * high - 0.26 * step(0.60, 0.95, v) + 0.10 * step(0.65, 0.35, v) + 0.27 * np.clip(k, -1.2, 1.2) - 0.26 * np.clip(under, 0, 1), 1 + 0.15 * chart(ROOF_GREEN, u, v), 1 + 0.15 * chart(ROOF_BLUE, u, v) + 0.02 * step(0.35, 0.85, v)
     # left side and back, which the painting does not show
     l_l, l_r = cut(FL, 0.18, 0.995), cut(BL, 0.13, 1.0)
     nL = np.cross(apF - fl, bl - fl)
@@ -562,111 +585,114 @@ def tent():
     # one picture for all cloth: four outsides and a dark strip for every inside
     pic = np.zeros((1024, 1024, 3), F32)
     ramp = np.linspace(0, 1, 389)
-    pic[635:, 973:] = shades(((0.0, '38220f'), (0.35, '4a2e18'), (0.65, '5c3a22'), (1.0, '453220')), ramp)[:, None]
-    pic[635:, 1000:] = shades(((0.0, '3a2614'), (0.45, '4c331c'), (0.75, '785630'), (1.0, 'a98350')), ramp)[:, None]          # for the skirt: from the shade to the light of the ground
+    pic[635:, 973:] = shades(((0.0, '3c240c'), (0.5, '40270d'), (1.0, '301c08')), ramp)[:, None]
+    pic[635:, 1000:] = shades(((0.0, '3a2f08'), (0.50, '4a420c'), (0.75, '5e4e1a'), (1.0, '8a6c3e')), ramp)[:, None]          # for the skirt: from the shade to the light of the ground
     lining, earth = (0.955, 0.63, 0.972, 0.995), (0.982, 0.63, 0.997, 0.995)
-    SUNNY = ((-1.6, '2b231a'), (-1.0, '514636'), (-0.75, '665944'), (-0.5, '79664e'), (0.0, 'a58260'), (0.5, 'd4a476'), (1.0, 'fac88e'))
-    CALM = ((-1.6, '5c4637'), (-1.0, '99785c'), (-0.5, 'ce9e7b'), (0.0, 'fdbb90'), (0.5, 'ffc99c'), (1.0, 'ffd4a8'))
+    SUNNY = ((-1.6, '3f2c18'), (-1.0, '694c30'), (-0.75, '7a5a3a'), (-0.5, '886848'), (0.0, 'a58260'), (0.5, 'd4a476'), (1.0, 'fac88e'), (1.5, 'ffe2aa'))
+    CALM = ((-1.6, '8a654e'), (-1.0, 'b48a6c'), (-0.5, 'd8a684'), (0.0, 'fdbb90'), (0.5, 'ffc69c'), (1.0, 'ffcea8'), (1.5, 'ffdab8'))
     cloth = []
-    for fn, tone, cols, nu, nv, box_, sd, light in ((front, paint_front, SUNNY, 52, 13, (0, 0, 512, 635), 1, dict(up=UP * 0.35, soft=0.8)), (side, paint_side, CALM, 26, 12, (512, 0, 1024, 635), 2, dict(up=(0, 0.2, 0), low=UP, below=(0.50, 0.80, 0.24), soft=0.8)),
+    for fn, tone, cols, nu, nv, box_, sd, light in ((front, paint_front, SUNNY, 112, 16, (0, 0, 512, 635), 1, dict(up=UP * 0.35, soft=0.55)), (side, paint_side, CALM, 44, 14, (512, 0, 1024, 635), 2, dict(up=(0, 0.2, 0), low=UP, below=(0.50, 0.80, 0.24), soft=0.6)),
                                                     (left_side, plain(f_left), SUNNY, 16, 10, (0, 635, 512, 1024), 3, dict(up=(0, 0.25, 0))), (back, plain(f_back), SUNNY, 18, 8, (512, 635, 973, 1024), 4, dict(up=UP * 0.25, soft=0.3))):
         x0, y0, x1, y1 = box_
         pic[y0:y1, x0:x1] = canvas(fn, tone, cols, sd, x1 - x0, y1 - y0, 0.25 if sd < 3 else 0.7)
         cloth.append(drape(fn, nu, nv, 0.012, middle, ((x0 + 3) / 1024, (y0 + 3) / 1024, (x1 - 3) / 1024, (y1 - 3) / 1024), lining, **light))
     # a dark skirt from the rail to the ground, so that no light comes in below the canvas
-    k0 = path(np.linspace(0.93, 0.20, 6), RA.p) - nS * 0.020
-    k1 = np.stack([k0[:, 0], np.full(6, -0.05), k0[:, 2]], 1) + nS * [0.05, 0, 0.05]
-    cloth.append(drape(patch(k0, k1, [k0[0], k1[0]], [k0[-1], k1[-1]]), 5, 3, 0.010, middle, earth, lining))
+    k0 = path(np.linspace(0.93, 0.29, 15), RA.p) - nS * 0.020
+    k1 = np.stack([k0[:, 0], np.full(len(k0), -0.02), k0[:, 2]], 1) - nS * [1, 0, 1] * (0.045 + 0.022 * np.sin(np.arange(len(k0)) * 1.9))[:, None]
+    k1 += (k0[0] - k0[-1]) * [1, 0, 1] * (0.16 * np.linspace(0, 1, len(k0)) ** 3)[:, None]              # its end stays in front of the canvas at the back
+    cloth.append(drape(patch(k0, k1, [k0[0], k1[0]], [k0[-1], k1[-1]]), 14, 4, 0.010, middle, earth, lining))
     off = np.cumsum([0] + [len(k[0]) for k in cloth])
     CV, CN, CU = (np.concatenate([k[i] for k in cloth]) for i in (0, 1, 3))
     CT = np.concatenate([k[2] + o for k, o in zip(cloth, off)])
 
-    # ---- ivy: tight groups of small round leaves that overlap, traced from the painting
+    # ---- ivy: a few groups of flat round leaves with bare wood between them, traced leaf by leaf from the painting
     B, F = Bunch(), Bunch()
-    LV, LT, LN = ivy_leaf()
+    ROUND, POINTED = ivy_leaf(), ivy_leaf(True, dome=0.14, bend=0.24)
     rng = np.random.default_rng(4)
-    sun = np.array([-0.68, 0.73, -0.04])
 
-    def leaf(a, b, wide, tone, want, soft):
-        """One leaf, a little lighter on the side of the sun."""
+    def leaf(a, b, wide, tone, want, soft, pointed=False):
+        """One leaf from the stalk a to the tip b."""
+        LV, LT, LN = POINTED if pointed else ROUND
         l = np.linalg.norm(b - a)
-        R = frame(b - a, want + 0.22 * rng.normal(size=3))
+        R = frame(b - a, want)
         P = (LV * [wide, l, (wide + l) / 2]) @ R.T + a
         n = (LN / [wide, l, (wide + l) / 2]) @ R.T
         o = P - soft
-        n = 0.45 * n / np.linalg.norm(n, axis=1, keepdims=True) + 0.25 * R[:, 2] + 0.30 * o / np.linalg.norm(o, axis=1, keepdims=True)
-        i = np.argmin(np.abs(IVY_TONES - tone - 0.04 * rng.normal()))                 # which leaf of the picture: tone and turn of the light
-        x, y = sun @ R[:, 0], sun @ R[:, 1]
-        j = min(int(np.arctan2(abs(x), y) / (np.pi / 4)), 3)
-        B.add(P, n / np.linalg.norm(n, axis=1, keepdims=True), LT, np.stack([(j + 0.5 + LV[:, 0] / 1.12 * (1 if x > 0 else -1)) / 4, (i + (LV[:, 1] + 0.06) / 1.12) * 120 / 512], 1))
-    # middle and half size of each group (pixels of the painting), number of leaves, tone 0 shade to 1 light, length of a leaf in pixels
+        n = 0.30 * n / np.linalg.norm(n, axis=1, keepdims=True) + 0.50 * R[:, 2] + 0.20 * o / np.linalg.norm(o, axis=1, keepdims=True)
+        i, j = np.argmin(np.abs(IVY_TONES - tone)), 2 * pointed + rng.integers(2)
+        B.add(P, n / np.linalg.norm(n, axis=1, keepdims=True), LT, np.stack([(j + 0.5 + LV[:, 0] / 1.12) / 4, (i + (LV[:, 1] + 0.06) / 1.12) * 120 / 512], 1))
+    # for each pole the leaves of its groups: stalk end and tip in pixels of the painting, width in pixels, tone 0 deep to 1 light. The leaves of a group spread from one place on the wood or on a vine
     groups = {
-        'FR': [(563, 509, 9, 9, 6, 0.50, 12.5), (569, 524, 4, 6, 2, 0.46, 10), (589, 512, 12, 9, 6, 0.56, 12.5), (597, 529, 7, 7, 4, 0.30, 11), (609, 544, 11, 10, 6, 0.52, 13), (612, 557, 5, 5, 3, 0.24, 10),
-               (625, 568, 7, 7, 4, 0.32, 11), (631, 581, 9, 9, 6, 0.56, 12.5),
-               (620, 636, 9, 6, 5, 0.18, 12), (623, 625, 8, 8, 5, 0.24, 12), (607, 643, 7, 5, 5, 0.44, 12), (614, 612, 10, 8, 7, 0.42, 13), (619, 601, 5, 4, 3, 0.70, 9.5)],                   # the last five: the bunch at the foot
-        'BR': [(566, 422, 9, 6, 5, 0.62, 11.5), (582, 424, 9, 12, 6, 0.36, 12.5), (597, 441, 8, 8, 5, 0.26, 11.5), (607, 448, 8, 4, 4, 0.70, 10.5), (628, 437, 10, 8, 6, 0.76, 12), (621, 452, 6, 5, 3, 0.30, 10), (611, 467, 7, 10, 5, 0.54, 12),
-               (644, 463, 5, 5, 3, 0.62, 10), (651, 474, 8, 9, 5, 0.38, 12), (642, 497, 9, 10, 6, 0.48, 13), (660, 491, 6, 5, 3, 0.54, 10), (697, 511, 10, 7, 6, 0.68, 12), (685, 514, 5, 5, 3, 0.34, 10), (668, 528, 9, 7, 5, 0.32, 12), (679, 537, 6, 6, 3, 0.22, 10.5),
-               (704, 532, 11, 8, 6, 0.28, 13), (684, 548, 7, 9, 5, 0.44, 12), (694, 549, 5, 7, 3, 0.28, 10.5), (721, 566, 7, 5, 4, 0.36, 11), (733, 580, 7, 6, 5, 0.46, 11), (734, 592, 5, 5, 3, 0.28, 10)]}
-
-    def group(at, reach, x, y, rx, ry, n, tone, size):
-        """A tight group: the leaves lie over each other like a fan, tips outward and down, the first ones at the back and in the shade, the last ones in front and in the light. at(pixel, d) is the place d metres in front of the pole."""
-        view = S.to(at((x, y), 0.05))
-        side_, up_ = np.cross((0, 1, 0), view), np.array([0, 1.0, 0])
-        a0 = rng.random() * 6.28
-        for k in range(n):
-            a = a0 + 2.39996 * k + 0.25 * rng.normal()
-            o = np.array([np.cos(a), np.sin(a)]) * (0.25 if k == n - 1 else 1.20 if k % 3 == 0 else 0.75)
-            d = np.array([o[0] * 0.9 + 0.35 * rng.normal(), 0.55 * o[1] + 0.55])
-            d /= np.linalg.norm(d)
-            l = size * ((1.18 if k == n - 1 else 0.98) + 0.09 * rng.normal())
-            c, far = np.array([x, y]) + o * [rx, ry], reach * (0.45 + 0.55 * k / max(n - 1, 1))
-            p3, q3 = at(c - d * l / 2, far - 0.004), at(c + d * l / 2, far + 0.004)
-            leaf(p3, q3, l * 1.05 / 181.0, tone - 0.17 + 0.30 * k / max(n - 1, 1) + 0.08 * (-0.6 * o[0] - 0.8 * o[1]) + 0.04 * rng.normal(), view + 0.40 * up_ + 0.25 * (o[0] * side_ - o[1] * up_), at((x, y), 0.0) - view * 0.10)
-    for key, K in (('FR', FR), ('BR', BR)):
+        'RI': [((584, 408), (583, 437), 17, 0.15), ((586, 412), (593, 434), 12, 0.15), ((580, 411), (556, 420), 13, 0.65), ((581, 411), (568, 429), 14, 0.40)],
+        'BR': [((604, 445), (592, 435), 13, 0.15), ((607, 447), (597, 453), 10, 0.15), ((610, 449), (610, 478), 15.5, 0.40), ((619, 441), (632, 453), 13, 0.40), ((619, 444), (599, 449), 9.5, 0.90), ((617, 442), (637, 430), 14, 0.90),
+               ((645, 480), (657, 461), 14, 0.40), ((645, 480), (640, 463), 8, 0.90), ((652, 485), (641, 511), 18, 0.40),
+               ((689, 525), (717, 540), 18, 0.15), ((684, 527), (657, 530), 16, 0.15), ((688, 529), (674, 543), 14, 0.15), ((689, 530), (685, 556), 13.5, 0.15), ((683, 520), (708, 506), 14, 0.65),
+               ((722, 577), (728, 563), 9, 0.15), ((725, 581), (743, 578), 10, 0.40)],
+        'FR': [((577, 511), (555, 508), 17, 0.15), ((576, 512), (566, 531), 8.5, 0.65), ((582, 514), (601, 509), 18, 0.40), ((577, 509), (590, 523), 8.5, 0.90),
+               ((588, 521), (600, 538), 10, 0.15), ((598, 538), (621, 544), 20, 0.40),
+               ((614, 573), (629, 560), 13, 0.15), ((615, 574), (641, 583), 17, 0.65), ((620, 580), (631, 594), 12, 0.40)]}
+    # the looser tuft at the foot of the front pole, wider at the ground to the lower left: deep leaves behind, light ones in front
+    tuft = [((618, 616), (631, 600), 12, 0.15), ((622, 626), (637, 620), 11, 0.15), ((612, 622), (597, 630), 15, 0.15), ((621, 630), (634, 645), 13, 0.15), ((613, 638), (624, 655), 13, 0.15), ((611, 618), (607, 602), 14, 0.15), ((612, 630), (600, 640), 14, 0.15),
+            ((618, 616), (616, 598), 13, 0.40), ((614, 619), (594, 616), 14, 0.15), ((612, 640), (592, 639), 12, 0.40), ((613, 639), (609, 656), 12, 0.40), ((622, 628), (624, 645), 13, 0.40),
+            ((617, 617), (602, 606), 12, 0.40), ((622, 626), (613, 614), 11, 0.40), ((621, 628), (606, 630), 12, 0.40), ((612, 638), (595, 651), 13, 0.65)]
+    runners = {'RI': [[(584, 408), (587, 420), (593, 431)]], 'FR': [[(591, 532), (598, 537), (602, 541)]],
+               'BR': [[(593, 431), (598, 439), (604, 445), (609, 449)]]}                          # where the vine leaves the wood
+    for key, K in (('RI', RI), ('FR', FR), ('BR', BR)):
         a, b = K.p[0], K.p[-1]
         t, m = b - a, (a + b) / 2 - S.eye
         n = t * (m @ t) / (t @ t) - m
         n /= np.linalg.norm(n)                                                        # out of the plane in which the pole is seen
+        axis = path(np.linspace(0, 1, 240), K.p)
+        seen, thick = S.see(axis), np.interp(np.linspace(0, 1, 240), np.linspace(0, 1, len(K.r)), K.r)
 
         def at(q, d):
-            p = S.on(q, a + n * d, n)
-            return p if key == 'FR' else min((p, S.on(q, fr + nS * (d - 0.012), nS)), key=lambda k: np.linalg.norm(k - S.eye))           # not behind the canvas
-        for g_ in groups[key]:
-            group(at, 0.075, *g_)
-            p3 = at(g_[:2], 0.03)                                                     # its shoot leaves the pole a little lower and runs up to it
-            s = np.clip((p3 - a) @ t / (t @ t), 0, 1)
-            far = np.linalg.norm(p3 - a - t * s)
-            root = path(min(s + 0.6 * far / np.linalg.norm(t), 0.99), K.p)
-            root = root + (p3 - root) / np.linalg.norm(p3 - root) * 0.024
-            stalk(B, [root, (root + p3) / 2 + [0, 0.12 * far, 0], p3], np.array([0.0055, 0.0050, 0.0040]), 0.25, 4, True)
-    # what the painting does not show: groups on the far sides of the right poles
-    for K, rows in ((BR, ((0.16, -60, 1), (0.27, -20, 1), (0.38, -75, 1), (0.48, -35, 1), (0.60, -70, 1), (0.71, -25, 1), (0.82, -65, 1), (0.93, -40, 1))),):
-        for s, turn, _ in rows:
-            for k in range(3):
-                p3 = K.at(s + 0.018 * (k - 1), turn + 16 * (k - 1), 0.012)
-                out = p3 - path(s + 0.018 * (k - 1), K.p)
-                out /= np.linalg.norm(out)
-                along = (K.p[-1] - K.p[0]) / np.linalg.norm(K.p[-1] - K.p[0])
-                d = 0.55 * out + np.array([0, -0.45, 0]) + along * (0.75 * (k - 1)) + 0.15 * rng.normal(size=3)
-                l = (0.074, 0.064, 0.070)[k] * (1 + 0.08 * rng.normal())
-                leaf(p3, p3 + d / np.linalg.norm(d) * l, l * 0.92, (0.30, 0.52, 0.38)[k], out + [0, 0.8, 0], p3 - out * 0.10)
-    # the little bush between the right feet: stalk and tip, width, tone, heights over the ground
-    bush = [((668, 612), (661, 621), 12, 0.20, 0.06, 0.02), ((685, 612), (685, 627), 13, 0.20, 0.05, 0.015), ((706, 612), (706, 626), 13, 0.20, 0.05, 0.015), ((720, 604), (729, 612), 12, 0.22, 0.05, 0.015),
-            ((660, 604), (650, 616), 11, 0.44, 0.10, 0.05), ((664, 608), (653, 625), 12, 0.56, 0.10, 0.02), ((671, 605), (664, 618), 12, 0.38, 0.11, 0.06), ((678, 605), (675, 627), 15, 0.36, 0.12, 0.02), ((685, 603), (684, 618), 12, 0.48, 0.12, 0.06),
-            ((692, 605), (694, 624), 14, 0.44, 0.12, 0.02), ((699, 603), (705, 618), 12, 0.36, 0.11, 0.05), ((702, 603), (717, 620), 14, 0.50, 0.11, 0.03), ((708, 599), (725, 607), 14, 0.30, 0.11, 0.06),
-            ((702, 592), (723, 597), 15, 0.38, 0.13, 0.10), ((706, 588), (720, 586), 11, 0.26, 0.12, 0.13), ((694, 594), (706, 584), 12, 0.32, 0.11, 0.15), ((681, 597), (669, 590), 12, 0.26, 0.11, 0.13), ((672, 600), (660, 600), 11, 0.30, 0.10, 0.10),
-            ((684, 592), (678, 579), 10, 0.36, 0.12, 0.18), ((689, 597), (687, 574), 10, 0.76, 0.12, 0.21), ((693, 590), (699, 577), 9, 0.46, 0.12, 0.18)]
+            """A place d metres in front of the pole, or close over the canvas where that lies nearer to the viewer."""
+            q = np.asarray(q, float)
+            k = np.argmin(np.linalg.norm(seen - q, axis=1))
+            p = S.on(q, axis[k] + n * (thick[k] + d), n)
+            if key == 'FR' or np.linalg.norm(seen[k] - q) < 1.05 * thick[k] * 181:
+                return p
+            return min((p, S.on(q, fr + nS * (0.010 + d), nS)), key=lambda c: np.linalg.norm(c - S.eye))
+        for i, (p, q, wide, tone) in enumerate(groups[key] + (tuft if key == 'FR' else [])):
+            low = key == 'FR' and i >= len(groups[key])
+            e = np.subtract(q, p) / np.linalg.norm(np.subtract(q, p))
+            d = -0.012 + 0.0022 * (i - len(groups[key])) if low else 0.004 + 0.003 * (i % 4)
+            p3, q3 = at(p, d), at(q, d + 0.012)
+            view = S.to(p3)
+            leaf(p3, q3, wide * (1.04 if low else 1.10) / 181.0, tone, (view if key == 'FR' else 0.55 * view + 0.45 * nS) + look(0.16 * e[0], 0.16 - 0.10 * e[1], 0) * (1.2 if low else 1.0) + (look(0, -0.75, 0) if low and tone < 0.3 else 0) + 0.09 * rng.normal(size=3), p3 - view * 0.08)
+        for r in runners[key]:
+            stalk(B, np.array([at(k, -0.006) for k in path(np.linspace(0, 1, 16), r)]), 0.0065, 0.55, 6)
+        if key == 'FR':
+            for q in ((616, 619), (622, 628), (613, 637)):
+                p3 = at(q, 0.002)
+                stalk(B, [path(0.84, K.p), (path(0.84, K.p) + p3) / 2, p3], np.array([0.010, 0.009, 0.006]), 0.20, 5, True)
+    # what the painting does not show: uneven groups on the far side of the back pole, flat on the wood and the cloth
+    along = (BR.p[-1] - BR.p[0]) / np.linalg.norm(BR.p[-1] - BR.p[0])
+    for s_, turn, down, tone, size in ((0.17, -70, 0.6, 0.40, 0.105), (0.18, -90, -0.5, 0.15, 0.090), (0.185, -55, 0.1, 0.65, 0.085),
+                                       (0.40, -80, 0.2, 0.15, 0.110), (0.405, -60, 1.1, 0.40, 0.100),
+                                       (0.60, -65, -0.7, 0.15, 0.095), (0.61, -80, 0.3, 0.40, 0.115), (0.615, -90, 1.0, 0.15, 0.100), (0.60, -50, 0.8, 0.65, 0.080),
+                                       (0.79, -75, 0.5, 0.40, 0.095)):
+        p3 = BR.at(s_, turn, 0.002)
+        out = p3 - path(s_, BR.p)
+        out /= np.linalg.norm(out)
+        d = out + along * down + [0, 0.25, 0]
+        leaf(p3, p3 + d / np.linalg.norm(d) * size * 0.9, size * 0.92, tone, np.cross(along, out) * np.sign(np.cross(along, out)[1]) + 0.4 * out + 0.12 * rng.normal(size=3), p3 - out * 0.10)
+    # the rosette between the right feet: stalk and tip, width, tone, heights over the ground. Pointed leaves
+    bush = [((682, 602), (684, 612), 11, 0.15, 0.07, 0.04), ((698, 602), (702, 612), 11, 0.15, 0.07, 0.04), ((700, 588), (717, 585), 11, 0.15, 0.10, 0.10),
+            ((682, 594), (673, 581), 10, 0.15, 0.10, 0.15), ((694, 592), (700, 578), 10, 0.15, 0.10, 0.15),
+            ((668, 605), (653, 626), 13, 0.15, 0.12, 0.03), ((676, 604), (677.5, 629), 14.5, 0.15, 0.13, 0.03), ((692, 606), (695, 627), 14.5, 0.15, 0.13, 0.03), ((704, 604), (719, 623), 14, 0.15, 0.13, 0.03),
+            ((700, 591), (729, 600), 17, 0.15, 0.14, 0.09), ((688, 596), (687, 572), 10, 0.90, 0.13, 0.22)]
     for p, q, wide, tone, h0, h1 in bush:                                             # not behind the right side
         p3, q3 = (min(k, key=lambda m: np.linalg.norm(m - S.eye)) for k in ((S.ground(p, h0), S.on(p, fr + nS * 0.02, nS)), (S.ground(q, h1), S.on(q, fr + nS * 0.04, nS))))
-        leaf(p3, q3, wide / 181.0, tone - 0.03, S.to(p3) + [0, 0.45, 0], p3 - [0, 0.10, 0])
-    # vines around the poles
-    for K, t0_, t1_, turns, a0_ in ((FR, 0.92, 0.45, 1.1, 150), (BR, 0.98, 0.10, 3.4, 200)):
-        t = np.linspace(t0_, t1_, 34)
-        stalk(B, [K.at(k, a0_ + 360 * turns * i / 33, 0.003) for i, k in enumerate(t)], np.linspace(0.0075, 0.0045, 34), 0.36, 4)
+        leaf(p3, q3, wide / 181.0, tone, S.to(p3) + [0, 0.35, 0], p3 - [0, 0.10, 0], True)
+    # a thin brown vine around the poles
+    for K, t0_, t1_, turns, a0_ in ((FR, 0.79, 0.42, 2.3, 150), (BR, 0.90, 0.12, 4.6, 200)):
+        t = np.linspace(t0_, t1_, 60)
+        stalk(B, [K.at(k, a0_ + 360 * turns * i / 59, 0.001) for i, k in enumerate(t)], np.linspace(0.0085, 0.0065, 60), 0.62, 6)
     # flowers in the bush
     pet = petal(na=3, m=2, dome=0.30, bend=-0.10, tip=0.0, belly=0.62)
-    for p, h, size, tone in (((698.5, 585), 0.155, 0.030, 0.2), ((681, 591), 0.15, 0.024, 0.2), ((678.5, 599), 0.145, 0.032, 0.2), ((689, 604), 0.15, 0.034, 0.65), ((697, 596), 0.15, 0.022, 0.2), ((690, 596), 0.14, 0.024, 0.65), ((618.5, 602), 0.19, 0.022, 0.2)):
-        c = min((S.ground(p, h), S.on(p, fr + nS * 0.055, nS)), key=lambda m: np.linalg.norm(m - S.eye)) if p[0] > 645 else S.on(p, fr + S.to(fr) * 0.06, S.to(fr))
+    for p, h, size, tone in (((698.5, 585), 0.165, 0.034, 0.2), ((680.5, 590.5), 0.16, 0.028, 0.2), ((678.5, 599), 0.155, 0.035, 0.2), ((689, 603), 0.17, 0.040, 0.65), ((697, 596), 0.155, 0.025, 0.2)):
+        c = min((S.ground(p, h), S.on(p, fr + nS * 0.055, nS)), key=lambda m: np.linalg.norm(m - S.eye)) 
         A = frame(S.to(c) + [0, 0.5, 0] + 0.25 * rng.normal(size=3), (0.3, 0, 1))
         for k in range(5):
             a = k * 2 * np.pi / 5 + p[0]
@@ -678,6 +704,11 @@ def tent():
     g = Glb()
     prims, nt, allV = [], 0, []
     im = bake(parts, 1024, tint=(0.45, 0.32, 0.24), strength=0.9)
+    for q in parts:
+        if q.name == 'floor':                                                         # inside the tent no light of the sky lies on the floor
+            k = step(-0.06, -0.24, (q.V - fr) @ ahead)[:, None]
+            q.N = q.N * (1 - k) + np.array([0, -0.45, 0.9]) * k
+            q.N /= np.linalg.norm(q.N, axis=1, keepdims=True)
     m = g.material('tent_wood', tex=g.image(png_bytes(im), 'tent_wood'), rough=0.9)
     off = np.cumsum([0] + [len(q.V) for q in parts])
     prims.append(g.prim(np.concatenate([q.V for q in parts]), np.concatenate([q.N for q in parts]), np.concatenate([q.T + o for q, o in zip(parts, off)]), m, uv=np.concatenate([q.UV.reshape(-1, 2) for q in parts])))

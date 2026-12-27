@@ -40,12 +40,12 @@ def pic(X, Y, z=0.0):
 A = [pic(660, 1710, 0.03), pic(667, 1560, 0.04), pic(658, 1440, 0.04), pic(624, 1270, 0.03), pic(608, 1150, 0.03), pic(594, 900, 0.02), pic(604, 740, 0.01), pic(618, 640, 0.0), pic(590, 530, 0.0), pic(556, 440, 0.0)]
 C = [pic(818, 1710, 0.00), pic(823, 1570, 0.00), pic(828, 1470, 0.00), pic(849, 1310, -0.01), pic(886, 1150, -0.02), pic(908, 940, 0.0), pic(914, 760, 0.0), pic(905, 680, 0.0)]
 left = [(A, [0.100, 0.100, 0.102, 0.094, 0.086, 0.066, 0.054, 0.040, 0.030, 0.018])]
-right = [(C, [0.112, 0.126, 0.152, 0.127, 0.118, 0.104, 0.092, 0.070])]
+right = [(C, [0.112, 0.126, 0.152, 0.127, 0.118, 0.094, 0.073, 0.056])]
 
 
 def limb(tree, *pts, r=0.045, end=0.40):
     n = len(pts) - 1
-    tree.append(([np.asarray(p, float) for p in pts], [r * (1 - (1 - end) * i / n) for i in range(n + 1)]))
+    tree.append(([np.asarray(p, float) for p in pts], [0.66 * r * (1 - (1 - end) * i / n) for i in range(n + 1)]))    # 0.66: measured again in the sharp picture
 
 
 limb(left, pic(570, 1060, 0.03), pic(500, 955, 0.10), pic(400, 880, 0.16), pic(306, 806, 0.20), pic(262, 768, 0.20), r=0.046, end=0.32)                 # left trunk, low left with a fork
@@ -100,13 +100,13 @@ def wood_paint(P, N):
     X, Y = (X - 1390) * 3 + 5 * noise(P, 20.0, 41), (Y - 680) * 3 + 5 * noise(P, 20.0, 42)
     k = np.zeros(len(P))
     for mx, my, hw, hh, *dim in MARKS:
-        k = np.maximum(k, (dim or [1.0])[0] * step(1.0, 0.62, np.abs((X - mx) / (1.2 * hw)) ** 2.0 + np.abs((Y - my) / (1.3 * hh)) ** 1.6))
+        k = np.maximum(k, (dim or [1.0])[0] * step(1.0, 0.62, np.abs((X - mx) / (1.4 * hw)) ** 2.0 + np.abs((Y - my) / (1.55 * hh)) ** 1.6))
     k = k * (N[:, 2] > -0.15) * step(0.034, 0.05, P[:, 1])
     q = P * np.array([8.0, 24.0, 8.0], F32)
     back = step(0.44, 0.54, noise(q, 1.0, 21)) * step(0.0, 0.10, P[:, 1]) * step(-0.10, -0.35, N[:, 2])
     fine = 0.36 * step(0.42, 0.55, noise(P * np.array([14.0, 46.0, 14.0], F32), 1.0, 33))
     k = np.clip(np.maximum(np.maximum(k * 0.92, back * 0.85), fine), 0, 1)[:, None]
-    c = c * (1 - k) + hexc('3a261c') * k
+    c = c * (1 - k) + hexc('2e1e15') * k
     X, Y = seen(P)
     gap = np.abs(X - np.interp(Y, [1150, 1170, 1190, 1210, 1240], [1632, 1634, 1637, 1637, 1636]))
     half = np.interp(Y, [1140, 1160, 1180, 1220], [4, 7, 11, 16])
@@ -114,10 +114,10 @@ def wood_paint(P, N):
     h = P[:, 1] + 0.34 * P[:, 2] + 0.03 * noise(P, 9.0, 2)                                  # height over the ground
     near = np.maximum(0.85 * step(1.0, 0.3, gap / half), 0.34 * step(3.2, 0.6, gap / half)) * step(1136, 1166, Y)      # contact shade where the trunks stand close together
     near = np.maximum(near, 0.60 * np.clip(groove, 0, 1) * step(0.28, 0.16, h))[:, None]
-    c = c * (1 - near) + hexc('6b5644') * near
-    c = c * (1 - 0.35 * step(0.56, 0.32, h))[:, None]
-    foot = 0.82 * step(0.25, 0.07, h)[:, None]                                              # dark and earthy at the ground
-    c = c * (1 - foot) + hexc('5a4a3c') * foot
+    c = c * (1 - near) + hexc('665b54') * near
+    c = c * (1 - 0.24 * step(0.56, 0.32, h))[:, None]
+    foot = 0.86 * step(0.34, 0.10, h)[:, None]                                              # grey at the ground
+    c = c * (1 - foot) + hexc('5d6070') * foot
     g = (0.30 * step(0.1, -0.7, N[:, 1]))[:, None]
     return c * (1 - g) + hexc('b9a78c') * g
 

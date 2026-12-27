@@ -12,8 +12,8 @@ def want(name):
     return len(sys.argv) < 3 or name in sys.argv[2:]
 
 
-GREEN = palette([(0.00, '2c3b14', '2d3d15', '2f3f16'), (0.20, '3e4f22', '405223', '435525'), (0.35, '556a2f', '586e31', '5a7132'), (0.50, '73893f', '778d41', '7b9244'), (0.65, '92aa50', '97b053', '9cb556'), (0.80, 'b0c361', 'b6c964', 'bccf68'), (1.00, 'cdd174', 'd3d878', 'dadf7c')], streak=0.015)
-LIME = palette([(0.00, '49541e', '4c571f', '4f5a21'), (0.20, '545f23', '576224', '596626'), (0.35, '5e6826', '626c27', '656f29'), (0.50, '71782b', '757c2d', '79802f'), (0.65, '9a9c40', '9fa143', 'a4a645'), (0.80, 'bab64f', 'c0bc52', 'c6c254'), (1.00, 'cec76e', 'd4cd72', 'dbd475')], seed=5, streak=0.015)
+GREEN = palette([(0.00, '15240f', '162510', '182711'), (0.20, '2b471e', '2d4920', '304c22'), (0.35, '416429', '44672b', '476a2d'), (0.50, '5e8234', '628536', '668838'), (0.65, '86a03f', '8ba441', '90a743'), (0.80, 'bebe4d', 'c4c24f', 'cac652'), (1.00, 'e6d663', 'ecdb66', 'f1e06a')], streak=0.015)
+LIME = palette([(0.00, '232e0b', '25310c', '27330d'), (0.20, '434d13', '465115', '495417'), (0.35, '646a1c', '686f1e', '6c7320'), (0.50, '868427', '8a8929', '8e8d2b'), (0.65, 'a69d36', 'aba338', 'afa83a'), (0.80, 'c4b646', 'cabc48', 'cfc24b'), (1.00, 'dfcf5c', 'e5d560', 'ebdb64')], seed=5, streak=0.015)
 
 
 HEDGE = 14                                        # leaves of one bunch. build_bare_bush.py takes the lines above this one as its head
@@ -220,13 +220,13 @@ DARK = palette([(0.00, '19332e', '1b352f', '1c3731'), (0.20, '284239', '29443b',
 OLIVE = palette([(0.00, '080d06', '080e07', '090f07'), (0.20, '273106', '293307', '2a3507'), (0.40, '667118', '697519', '6d791a'), (0.60, '8a8a19', '8e8f1a', '93931b'), (0.80, 'b0a821', 'b6ae23', 'bbb324'), (1.00, 'c8bc34', 'cfc236', 'd5c838')], seed=9, streak=0.015)
 CALM = dict(own=0.24, crown=0.02, pillow=0.60)                                      # soft cushions; the light still runs over every bunch as a whole
 if want('mound_dark'):
-    mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8, r=0.083, gap=0.149, rim=9, n=14, dense=0.55, long=1.28, wide=1.20, own=0.16, crease=0.08, crown=0.0, round_=0.26, deep=0.50, lift=0.12, mixed=0.025, pillow=0.40)
+    mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8, r=0.118, gap=0.200, fat=1.05, rim=9, n=28, reach=1.95, dense=0.55, long=0.98, wide=0.86, spread=0.30, own=0.24, crease=0.06, crown=0.02, light=0.36, round_=0.42, deep=0.80, lift=0.14, mixed=0.04, pillow=0.50)
 if want('mound_a'):
-    mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3, r=0.090, gap=0.158, rim=10, long=1.42, wide=1.18, round_=0.28, crease=0.15, deep=0.62, lift=0.18, mixed=0.04, **CALM)
+    mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3, r=0.120, gap=0.204, fat=1.05, n=30, reach=1.95, long=0.98, wide=0.84, spread=0.30, light=0.27, round_=0.46, crease=0.08, deep=0.86, lift=0.14, mixed=0.05, own=0.26, crown=0.04, pillow=0.50)
 if want('mound_b'):
     feathery('mound_b', [((0, 0.17, 0), 0.24), ((0.235, 0.13, 0.03), 0.20), ((-0.195, 0.10, 0.06), 0.19), ((0.05, 0.10, 0.22), 0.18)], OLIVE, 4, gap=0.105, long=0.26, leaves=8, size=0.088, fat=0.865, light=0.51, lift=1.02, inner=0.92, heartv=0.14, dark=(0.12, 0.90, 1.32), vary=0.14, pillow=0.45)
 if want('mound_lime'):
-    mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6, fat=1.13, long=1.50, wide=1.22, round_=0.32, crease=0.12, deep=0.80, lift=0.20, mixed=0.05, **CALM)
+    mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6, r=0.116, gap=0.196, fat=1.05, n=30, reach=1.95, long=0.98, wide=0.84, spread=0.30, light=0.33, round_=0.46, crease=0.08, deep=0.90, lift=0.14, mixed=0.05, own=0.26, crown=0.02, pillow=0.50)
 
 
 # ---- the blueberry bush. Its leaves, berries and blossoms stand where the painting shows them, read off at its three places there:

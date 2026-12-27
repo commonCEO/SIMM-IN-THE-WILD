@@ -1,5 +1,6 @@
 """Oak after the painting: a thick soft trunk on plump roots, two low arms, and a wide closed dome of round leaf balls that overlap each other.
-Run: python3 build_oak.py <out.glb> [seed] [drop]. drop: metres the crown hangs lower, for the trees along the top of the picture.
+Run: python3 build_oak.py <out.glb> [seed] [drop] [which]. drop: metres the crown hangs lower, for the trees along the top of the picture.
+which: smith or front, the oak behind the smith and the one at the front left. Both have tables of their own, measured in the painting for the side that it shows.
 Every ball has its own place: the front (+Z) follows the oak at the left of the painting, the back the oak behind the smith, the left side the oak behind the red-haired girl."""
 import sys, time
 from clay import *
@@ -8,6 +9,7 @@ from foliage import *
 out = sys.argv[1]
 seed = int(sys.argv[2]) if len(sys.argv) > 2 else 11
 drop = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+which = sys.argv[4] if len(sys.argv) > 4 else ''
 t0 = time.time()
 rng = np.random.default_rng(seed)
 
@@ -38,10 +40,181 @@ INNER = ((1.04, 1.94, 0.37, 0.240), (-0.48, 1.78, 0.84, 0.240), (-0.38, 2.43, 0.
          (0.04, 1.83, 1.16, 0.250), (0.38, 1.87, 1.16, 0.250), (0.57, 1.88, -0.80, 0.240), (-0.40, 1.87, -0.80, 0.250), (-0.76, 1.98, -0.72, 0.230), (0.08, 1.98, -0.84, 0.220))
 if drop > 0:                                                                    # in front of the end of the left arm, which the lower crown would leave bare
     BALLS += ((-1.28, 1.69, 0.37, 0.265),)
-FLAT = 0.90                                                                     # a ball is a dome: so much of its width is its height
+if which:
+    # These two trees were measured in the painting, 2048 x 1270 pixels, for the side that it shows (+Z looks at the viewer, yaw 0). foot: where the tree stands, size: its scale in layout.py, lean: as there
+    from campose import Cam
+    from PIL import Image, ImageDraw
+    EYE = Cam(pitch=38.0, fov=22.0, ppm=192.0)
+    foot, size = {'low': ((758, 236), 0.78), 'left': ((227, 645), 0.8876), 'smith': ((1468, 352), 0.8313), 'front': ((120, 1176), 0.78)}[which]
+    GROUND, LEAN = EYE.ground(*foot), np.radians(21.0)
+    TILT = np.array([[1, 0, 0], [0, np.cos(LEAN), np.sin(LEAN)], [0, -np.sin(LEAN), np.cos(LEAN)]])      # model to scene
+    EYE_AT = (EYE.C - GROUND) @ TILT / size                                     # the camera, seen from the model
+
+    def ray(px, py):
+        """The line of sight through a pixel of the painting, in the space of the model."""
+        d = EYE.F + (px - 1024) / EYE.s * EYE.R - (py - 635) / EYE.s * EYE.U
+        return d @ TILT
+
+    def seen(px, py, z):
+        """The point of the model at the depth z that the painting shows at this pixel."""
+        d = ray(px, py)
+        return EYE_AT + d * (z - EYE_AT[2]) / d[2]
+
+    def floor(px, py):
+        d = ray(px, py)
+        return EYE_AT + d * (0.03 - EYE_AT[1]) / d[1]
+
+    def pixel(P):
+        """Where the scene shows points of the model, and how many pixels one unit of the model is long there."""
+        W = np.atleast_2d(P) * size @ TILT.T + GROUND
+        return EYE.project(W), EYE.s / EYE.depth(W) * size
+
+    # the painted balls: middle and radius in pixels, place between the front of the dome (1), its middle plane (0) and its back (-1; below -1.1: the depth itself less 1), how far down the light reaches (higher is less), how light the leaves without light are
+    SEEN = {'low': ((590, 55, 36, 0.60, 0.35, 0.95), (627, 32, 33, 0.80, 0.30, 0.95), (672, 47, 34, 1.00, 0.40, 0.85), (643, 90, 33, 0.90, 0.50, 0.75), (708, 70, 41, 1.05, 0.65, 0.55), (688, 2, 34, 0.90, 0.35, 0.90),
+                    (765, 28, 43, 0.95, 0.55, 0.65), (812, 37, 38, 0.60, 1.05, 0.45), (800, -6, 36, 0.60, 0.50, 0.75), (742, -18, 36, 0.80, 0.35, 0.90), (620, -12, 34, 0.50, 0.30, 0.95), (655, -25, 34, 0.60, 0.30, 0.95), (776, 47, 28, 1.05, 0.85, 0.45),
+                    (602, 62, 34, -1.35, 0.70, 0.60), (590, -8, 35, 10.08, 0.35, 0.92), (606, -42, 36, 10.05, 0.30, 0.95), (608, -26, 34, 10.38, 0.30, 0.95), (594, 14, 35, 9.80, 0.45, 0.85), (612, 12, 34, -1.62, 0.60, 0.70)),
+            'left': ((212, 160, 36, 0.45, 0.25, 0.95), (256, 163, 30, 0.42, 0.40, 0.90), (250, 238, 30, 0.72, 0.70, 0.60), (297, 172, 44, 0.55, 0.55, 0.80), (125, 186, 36, 0.45, 0.25, 0.95), (335, 206, 26, 0.35, 1.00, 0.60), (183, 214, 33, 0.75, 0.30, 0.95), (224, 208, 35, 0.70, 0.45, 0.80),
+                     (278, 232, 46, 0.85, 0.55, 0.72), (140, 214, 33, 0.70, 0.30, 0.95), (88, 228, 35, 0.65, 0.35, 0.90), (32, 238, 36, 0.65, 0.30, 0.95), (40, 206, 26, 0.35, 0.30, 0.95), (155, 270, 40, 1.00, 0.45, 0.72),
+                     (228, 274, 36, 1.00, 0.55, 0.62), (47, 288, 46, 0.90, 0.35, 0.85), (393, 247, 47, 0.55, 0.65, 0.60), (340, 242, 30, 0.45, 1.10, 0.50), (105, 333, 47, 0.95, 0.60, 0.55), (297, 305, 37, 0.80, 0.85, 0.50),
+                     (357, 300, 33, 0.75, 0.80, 0.55), (353, 346, 45, 0.85, 0.85, 0.42), (447, 340, 48, 0.40, 1.05, 0.42), (22, 371, 38, 0.95, 0.60, 0.60), (158, 366, 36, 1.15, 0.30, 0.85), (212, 364, 39, 1.12, 0.62, 0.60),
+                     (270, 399, 49, 1.05, 0.62, 0.48), (127, 408, 45, 1.20, 0.45, 0.70), (206, 427, 37, 1.25, 0.65, 0.55), (402, 405, 50, 0.55, 1.20, 0.30), (395, 435, 34, 0.35, 1.40, 0.15), (130, 463, 41, 1.15, 0.80, 0.45),
+                     (462, 388, 34, 0.25, 1.35, 0.22), (-30, 265, 44, 0.60, 0.30, 0.90), (-42, 330, 46, 0.70, 0.50, 0.70), (-38, 385, 42, 0.60, 0.70, 0.55),
+                     (170, 318, 26, -1.45, 1.40, 0.12), (256, 325, 26, -1.45, 1.40, 0.12), (300, 345, 26, -1.45, 1.40, 0.12), (366, 400, 28, -1.30, 1.40, 0.15)),
+            'smith': ((1325, 5, 32, 0.6, 0.30, 0.95), (1402, -8, 41, 0.6, 0.30, 0.95), (1285, 79, 34, 0.5, 0.25, 0.95), (1346, 58, 34, 0.7, 0.30, 0.90), (1386, 48, 33, 0.8, 0.35, 0.80), (1440, 59, 43, 1.0, 0.55, 0.62),
+                      (1261, 112, 32, 0.6, 0.30, 0.90), (1357, 102, 34, 1.0, 0.45, 0.62), (1304, 137, 32, 0.9, 0.50, 0.62), (1269, 167, 30, 0.7, 0.45, 0.60), (1398, 98, 25, 0.95, 0.95, 0.75), (1459, 135, 34, 1.15, 0.52, 0.72),
+                      (1449, 152, 30, 0.6, 1.30, 0.45), (1498, 98, 32, 1.0, 0.50, 0.75), (1531, 134, 48, 1.1, 0.80, 0.62), (1573, 50, 48, 0.9, 0.62, 0.60), (1490, 8, 36, 0.8, 0.75, 0.62), (1659, 40, 42, 0.5, 0.95, 0.60),
+                      (1626, 126, 52, 0.85, 0.85, 0.62), (1680, 110, 34, 0.35, 1.05, 0.62), (1687, 72, 29, 0.1, 1.10, 0.60), (1629, 167, 35, 0.55, 1.35, 0.25), (1655, 149, 30, 0.35, 1.30, 0.35), (1351, 172, 33, -1.28, 1.40, 0.18),
+                      (1296, 169, 27, 0.4, 1.10, 0.40), (1545, -8, 36, 0.4, 1.05, 0.55), (1610, -6, 36, 0.4, 1.05, 0.55), (1405, 140, 28, -1.40, 1.4, 0.20), (1443, 168, 25, -1.50, 1.4, 0.20), (1520, 165, 27, -1.55, 1.4, 0.20), (1562, 152, 30, -1.45, 1.4, 0.20), (1377, 146, 23, -1.45, 1.4, 0.15), (1474, 88, 26, 0.1, 1.4, 0.20), (1546, 88, 28, 0.2, 1.4, 0.20), (1580, 118, 28, 0.2, 1.4, 0.18), (1500, 35, 34, -0.1, 1.4, 0.18)),
+            'front': ((72, 691, 42, 0.7, 0.35, 0.95), (133, 669, 28, 0.4, 0.20, 1.00), (170, 702, 46, 0.7, 0.55, 0.85), (12, 696, 33, 0.7, 0.35, 0.95), (17, 748, 39, 0.95, 0.40, 0.85), (85, 745, 41, 0.95, 0.40, 0.80),
+                      (152, 760, 46, 1.0, 0.55, 0.75), (246, 750, 44, 0.7, 0.62, 0.75), (99, 812, 46, 1.1, 0.62, 0.62), (320, 811, 41, 0.6, 0.70, 0.70), (237, 832, 49, 1.05, 0.68, 0.62), (6, 806, 32, 1.0, 0.65, 0.60),
+                      (28, 866, 38, 1.05, 0.80, 0.55), (159, 876, 43, 1.1, 0.90, 0.60), (66, 918, 46, 1.1, 0.90, 0.50), (-8, 925, 40, 0.9, 1.05, 0.40), (357, 884, 44, 0.4, 0.92, 0.70), (309, 884, 29, 0.9, 1.05, 0.55),
+                      (257, 934, 42, 1.0, 0.98, 0.58), (339, 931, 41, 0.75, 0.86, 0.68), (316, 996, 37, 0.7, 1.15, 0.42), (274, 1000, 32, 0.5, 1.30, 0.28), (358, 982, 29, 0.4, 1.10, 0.50), (208, 784, 30, 0.6, 1.30, 0.35),
+                      (204, 880, 32, 0.6, 1.40, 0.22), (168, 826, 30, 0.6, 1.40, 0.22), (100, 872, 34, 0.45, 1.40, 0.15), (212, 925, 34, 0.35, 1.40, 0.15), (286, 776, 30, 0.4, 1.00, 0.60),
+                      (-42, 712, 40, 0.5, 0.40, 0.90), (-58, 775, 44, 0.7, 0.55, 0.75), (-48, 845, 44, 0.9, 0.70, 0.60), (-82, 905, 44, 0.6, 0.90, 0.50), (168, 955, 21, -1.42, 0.55, 0.85), (60, 973, 18, -1.38, 0.55, 0.85), (322, 814, 37, -1.50, 0.75, 0.60), (348, 876, 40, -1.50, 0.80, 0.55), (330, 928, 38, -1.46, 0.90, 0.45), (296, 850, 36, -1.46, 1.10, 0.40))}[which]
+    # outline of the crown, also where the picture ends, and the opening above the fork, where nothing may stand before the arms
+    EDGE = {'low': ((557, 50), (565, 30), (585, 10), (590, -20), (600, -50), (630, -80), (680, -105), (730, -105), (780, -90), (820, -60), (840, -30), (848, 10), (846, 45), (835, 70), (800, 78), (755, 74), (750, 95), (735, 108), (700, 106), (680, 108),
+                    (660, 118), (625, 120), (608, 95), (590, 92), (570, 75)),
+            'left': ((-10, 215), (10, 205), (35, 190), (60, 190), (80, 180), (85, 165), (110, 155), (150, 157), (170, 150), (185, 137), (215, 128), (240, 135), (270, 128), (300, 130), (320, 143), (345, 165), (350, 195), (375, 200), (405, 203),
+                     (425, 225), (443, 250), (442, 285), (455, 292), (475, 305), (490, 335), (493, 370), (487, 400), (470, 420), (450, 415), (448, 430), (440, 445), (425, 460), (405, 470), (380, 465), (360, 450), (352, 430), (350, 400), (345, 385),
+                     (325, 395), (318, 420), (305, 445), (280, 447), (255, 440), (240, 445), (225, 462), (205, 467), (180, 460), (175, 480), (150, 492), (125, 495), (100, 485), (90, 465), (88, 440), (80, 430), (75, 405), (55, 410), (20, 410), (-10, 405),
+                     (-60, 400), (-95, 370), (-105, 320), (-95, 265), (-60, 225)),
+            'smith': ((1300, 25), (1308, 46), (1275, 48), (1250, 65), (1245, 85), (1232, 110), (1236, 140), (1240, 170), (1262, 192), (1285, 197), (1312, 185), (1325, 202), (1350, 206), (1375, 198), (1400, 178), (1460, 196), (1560, 182), (1592, 182), (1612, 200),
+                      (1640, 202), (1660, 180), (1685, 172), (1692, 145), (1712, 118), (1712, 70), (1702, 30), (1690, -10), (1655, -58), (1590, -88), (1500, -100), (1410, -90), (1340, -55), (1300, -15)),
+            'front': ((0, 672), (40, 655), (70, 650), (100, 650), (125, 642), (150, 643), (165, 658), (190, 658), (205, 670), (215, 685), (218, 705), (235, 702), (262, 715), (275, 730), (285, 755), (310, 775), (340, 785), (358, 800), (362, 835), (385, 845), (400, 865), (402, 895),
+                      (395, 925), (380, 945), (380, 975), (352, 1015), (318, 1035), (265, 1036), (246, 995), (200, 962), (170, 930), (130, 930), (60, 975), (0, 985), (-60, 990), (-110, 985), (-150, 940), (-172, 880), (-160, 810), (-125, 750), (-80, 700), (-40, 676))}[which]
+    OPEN = {'low': ((750, 80), (845, 80), (840, 110), (755, 125), (690, 125), (680, 114), (742, 112)),
+            'left': (((165, 300), (262, 300), (265, 325), (315, 338), (300, 360), (250, 345), (235, 335), (165, 335)), ((318, 380), (350, 380), (350, 430), (318, 440)), ((57, 380), (80, 380), (82, 430), (57, 425))),
+            'smith': ((1340, 160), (1385, 120), (1425, 120), (1428, 168), (1470, 190), (1480, 160), (1495, 185), (1560, 184), (1610, 160), (1600, 190), (1540, 215), (1480, 230), (1420, 200)),
+            'front': ((-10, 975), (60, 968), (100, 945), (112, 885), (190, 900), (200, 950), (245, 970), (245, 1005), (60, 1010))}[which]
+    DOME = {'low': (seen(702, 0, -0.10), np.array([1.32, 0.98, 1.15])), 'left': (seen(205, 300, -0.10), np.array([1.78, 1.00, 1.32])), 'smith': (seen(1472, 48, -0.10), np.array([1.78, 1.04, 1.34])), 'front': (seen(114, 838, -0.10), np.array([1.70, 1.08, 1.32]))}[which]      # middle and half widths of the crown
+
+    GROW = 1.07 if which == 'smith' else 1.10                                   # the painted balls overlap
+
+    def dome(px, py, r, k):
+        """A ball that the painting shows at this pixel, laid on the dome of the crown."""
+        if k < -1.1:
+            return seen(px, py, k + 1)
+        if k > 5:                                                               # the depth itself and 10 more
+            return seen(px, py, k - 10)
+        A = DOME[1] - 0.8 * r
+        d = ray(px, py) / A
+        o = (EYE_AT - DOME[0]) / A
+        m = -(o @ d) / (d @ d)
+        h = (np.maximum(0, 1 - ((o + m * d) ** 2).sum()) / (d @ d)) ** 0.5
+        return EYE_AT + (m - k * h) * d * A
+
+    def shape(P):
+        im = Image.new('L', (900, 700))
+        ImageDraw.Draw(im).polygon([(x - X0, y - Y0) for x, y in P], fill=255)
+        return np.argwhere(np.asarray(im) > 0)[:, ::-1] + [X0, Y0]
+
+    X0, Y0 = foot[0] - 420, foot[1] - 620
+    IN, HOLE = shape(EDGE), (np.concatenate([shape(q) for q in OPEN]) if which == 'left' else shape(OPEN))[::7]
+    RIM = np.array([np.linspace(a, b, 12) for a, b in zip(EDGE, EDGE[1:] + EDGE[:1])]).reshape(-1, 2)
+    INSET = set(map(tuple, IN))
+
+    def fill(have, n, share, r, gap, tone, rs, low_end):
+        """More balls that close the crown where the painting does not show it: evenly spread over the dome, never outside the painted outline, never before a painted ball or the opening above the fork."""
+        have, shown = np.array(have), len(SEEN)
+        i = np.arange(n) + 0.5
+        y, a = 1 - 2 * i / n, i * 2.399963
+        D = np.stack([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)], 1)
+        P = DOME[0] + D * (DOME[1] - 0.8 * r) * share
+        q, m = pixel(P)
+        ok = (D[:, 1] > low_end) & np.array([tuple(np.round(v).astype(int)) in INSET for v in q]) & (np.linalg.norm(q[:, None] - RIM[None], axis=2).min(1) > 0.80 * r * m)
+        if share > 0.8:                                                          # behind the painted balls or beside them, and never far out on the painted side
+            Q, mq = pixel(have[:shown, :3])
+            before = (np.linalg.norm(q[:, None] - Q[None], axis=2) < 0.80 * (r * m[:, None] + have[None, :shown, 3] * mq)) & (EYE.depth(P * size @ TILT.T + GROUND)[:, None] < EYE.depth(have[:shown, :3] * size @ TILT.T + GROUND)[None] + 0.10)
+            off = q[:, 1] + r * m < 6 if which in ('smith', 'low') else q[:, 0] + r * m < 6
+            ok &= ~before.any(1) & ((D @ unit(EYE_AT - DOME[0]) < (0.45 if which == 'smith' else 0.62)) | off)
+        ok &= ~((np.linalg.norm(q[:, None] - HOLE[None], axis=2).min(1) < 1.05 * r * m) & (P[:, 2] > (-0.45 if which == 'smith' else -0.20)))
+        P, new = P[ok], []
+        near = np.linalg.norm(P[:, None] - have[None, :, :3], axis=2) - 0.75 * have[None, :, 3] if share > 0.8 else np.full((len(P), 1), 9.0)
+        near = near.min(1)
+        while len(P) and near.max() > gap:
+            k = int(near.argmax())
+            s = r * rs.uniform(0.86, 1.14)
+            new.append((*P[k], s, *tone(P[k], rs)))
+            near = np.minimum(near, np.linalg.norm(P - P[k], axis=1) - 0.75 * s)
+        return new
+
+    def unit(v):
+        return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+
+    rs = np.random.default_rng(seed + 100)
+    ALL = []
+    for px, py, rp, k, lit, deep in SEEN:
+        rp = rp * GROW
+        r = rp / pixel(DOME[0])[1][0]
+        for _ in range(3):
+            P = dome(px, py, r, k)
+            r = rp / pixel(P)[1][0]
+        ALL.append((*P, r, lit, deep))
+    shade_of = lambda p, g: (0.60 + 0.35 * np.clip((DOME[0][1] + 0.3 - p[1]) / 0.8, 0, 1) + 0.1 * g.uniform(-1, 1), 0.80 - 0.35 * np.clip((DOME[0][1] + 0.3 - p[1]) / 0.8, 0, 1))
+    big = 0.33 if which == 'smith' else 0.31
+    ALL += fill(ALL, 900, 1, big, 0.115, shade_of, rs, -0.62)
+    ALL += fill(ALL, 900, 0.86, big, 0.08, shade_of, rs, -0.55)                # the holes that are left, a little further in
+    ALL += fill(ALL, 1500, 0.92, 0.23, 0.10, shade_of, rs, -0.55)               # small ones near the outline
+    DARK = fill(ALL, 500, 0.72, 0.28, 0.26, lambda p, g: (1.40, 0.18), rs, -0.50)
+    BALLS, INNER, TONES = tuple(b[:4] for b in ALL), tuple(b[:4] for b in DARK), [b[4:] for b in ALL + DARK]
+    TINTS = [(0.0, '0d160a', '1c210a', '22230c'), (0.25, '2b4a28', '526d2b', '76863e'), (0.5, '2f5733', '5f7d30', 'dbdd40'), (0.75, '457748', '8ca63c', 'f7f767'), (1.0, '6e9a58', 'a4b345', 'f7f775')]
+
+    def grown():
+        """The wood as the painting shows it: limbs as pixel, depth, radius in pixels, roots by the pixels of their tips, and more of both at the back."""
+        LIMBS = {'low': (((775, 140, 0.03, 20), (790, 115, 0.06, 12), (806, 100, 0.08, 9.5), (822, 84, 0.08, 7.5), (828, 62, 0.0, 6), (818, 36, -0.05, 5)), ((763, 140, 0.0, 24), (763, 112, 0.0, 17), (764, 85, 0.0, 14.5), (765, 50, 0.0, 12), (765, 0, 0.0, 9)),
+                         ((750, 142, 0.02, 20), (728, 124, 0.05, 12), (703, 114, 0.08, 9.5), (676, 108, 0.10, 8), (645, 95, 0.14, 7), (610, 70, 0.20, 5.5)), ((757, 100, 0.10, 9), (735, 85, 0.35, 7.5), (712, 72, 0.70, 6))),
+                 'left': (((238, 505, 0.03, 30), (262, 481, 0.06, 20), (287, 466, 0.08, 15), (313, 453, 0.10, 12), (340, 441, 0.12, 10), (368, 429, 0.15, 8.5), (400, 412, 0.25, 7)), ((316, 449, 0.10, 9), (327, 426, 0.12, 8), (337, 404, 0.14, 7), (347, 383, 0.20, 6), (352, 350, 0.40, 5)),
+                          ((345, 384, 0.20, 6), (325, 386, 0.20, 5.5), (305, 394, 0.30, 5)), ((208, 505, 0.0, 36), (207, 470, 0.0, 26), (211, 430, 0.0, 22), (216, 390, 0.0, 20), (219, 350, 0.0, 19), (219, 325, 0.02, 18)),
+                          ((207, 335, 0.02, 11), (194, 318, 0.06, 9), (181, 300, 0.10, 8), (165, 265, 0.30, 6)), ((219, 330, 0.0, 13), (218, 305, 0.05, 10), (218, 260, 0.20, 7)), ((230, 335, 0.02, 11), (240, 315, 0.06, 9), (247, 298, 0.10, 8), (265, 255, 0.30, 6)),
+                          ((238, 480, 0.05, 14), (243, 450, 0.08, 12.5), (250, 420, 0.10, 11), (270, 380, 0.05, 10), (288, 352, 0.0, 9), (297, 330, 0.05, 7)),
+                          ((186, 505, 0.02, 30), (163, 489, 0.05, 20), (138, 470, 0.08, 14), (112, 452, 0.10, 11), (85, 439, 0.12, 9), (58, 430, 0.14, 8), (30, 421, 0.18, 6.5), (0, 405, 0.25, 6)),
+                          ((72, 434, 0.13, 8), (67, 415, 0.14, 7.5), (64, 395, 0.16, 7), (66, 375, 0.25, 6), (80, 345, 0.45, 5)), ((210, 446, 0.10, 12), (208, 436, 0.50, 9), (206, 420, 0.85, 8))),
+                 'smith': (((1480, 262, 0.04, 31), (1454, 214, 0.06, 20), (1427, 191, 0.06, 14.5), (1399, 175, 0.05, 11), (1372, 165, 0.03, 8.5), (1346, 157, 0.02, 7), (1326, 147, 0.10, 6)), ((1413, 183, 0.10, 10), (1401, 155, 0.10, 8.5), (1388, 128, 0.12, 7.5), (1372, 95, 0.25, 6)),
+                           ((1492, 262, 0.0, 36), (1490, 205, 0.0, 23), (1488, 170, 0.0, 19), (1491, 130, -0.03, 16), (1498, 60, -0.05, 12), (1500, 15, -0.05, 9)), ((1492, 140, -0.02, 13), (1525, 90, 0.10, 10), (1560, 50, 0.30, 7)), ((1492, 130, -0.05, 12), (1467, 85, -0.22, 9), (1440, 50, 0.05, 7)),
+                           ((1506, 262, 0.03, 30), (1531, 213, 0.05, 19), (1555, 193, 0.08, 14.5), (1582, 179, 0.10, 11.5), (1608, 166, 0.14, 9), (1640, 130, 0.25, 7)), ((1490, 215, -0.05, 12), (1487, 178, 0.10, 11), (1490, 140, 0.45, 7))),
+                 'front': (((98, 1066, 0.04, 34), (72, 1024, 0.07, 21), (46, 1004, 0.10, 15.5), (20, 993, 0.13, 12.5), (-6, 985, 0.16, 11), (-40, 965, 0.20, 9), (-80, 915, 0.30, 7)), ((114, 1066, 0.0, 44), (117, 1012, 0.0, 29), (122, 976, 0.0, 23), (141, 941, 0.02, 17), (165, 906, 0.05, 13), (190, 850, 0.15, 9)),
+                           ((114, 985, 0.0, 15), (117, 940, 0.0, 11), (119, 900, 0.0, 9), (110, 850, 0.10, 7)), ((132, 1066, 0.03, 32), (152, 1022, 0.05, 20), (179, 998, 0.08, 15), (210, 984, 0.07, 12.5), (243, 978, 0.05, 10), (280, 955, 0.0, 7)))}[which]
+        TIPS = {'low': ((692, 229, 0.05), (776, 254, 0.05), (716, 247, -0.05), (826, 226, -0.05)), 'left': ((126, 616, 0.05), (266, 682, 0.05), (152, 652, -0.05), (341, 641, -0.05)), 'smith': ((1350, 344, 0.05), (1552, 382, 0.05), (1413, 377, -0.05), (1620, 350, -0.05)), 'front': ((-2, 1155, 0.05), (151, 1228, 0.05), (6, 1216, -0.05), (257, 1190, -0.05))}[which]
+        out = []
+        for pts in LIMBS:
+            P = [seen(x, y, z) for x, y, z, _ in pts]
+            out.append((P, [r / pixel(p)[1][0] for p, (_, _, _, r) in zip(P, pts)]))
+        at = np.array([seen(*{'low': (763, 160), 'left': (214, 540), 'smith': (1493, 262), 'front': (113, 1066)}[which], 0)[0], 0, 0])
+        for pts, rad in (([(0.03, 0.72, -0.08), (0.04, 0.96, -0.14), (0.05, 1.32, -0.36), (0.16, 1.62, -0.62), (0.36, 1.95, -0.80)], [0.17, 0.150, 0.105, 0.075, 0.052]), ([(-0.03, 0.72, -0.08), (-0.04, 0.96, -0.14), (-0.05, 1.30, -0.36), (-0.16, 1.60, -0.62), (-0.40, 1.92, -0.78)], [0.17, 0.150, 0.105, 0.075, 0.055])):
+            out.append(([at + p for p in np.array(pts)], rad))
+        feet = []
+        for x, y, b in TIPS:
+            d = floor(x, y) - at
+            feet.append((np.arctan2(d[2], d[0]), np.hypot(d[0], d[2]) - 0.05, b, {'smith': 0.95, 'front': 0.86, 'left': 0.80, 'low': 0.74}[which], 0.5))
+        return out, feet + [(np.radians(248), 0.92, -0.07, 1.0, 0.6), (np.radians(295), 0.90, 0.08, 1.0, 0.7)], at, {'smith': (0.335, 0.335), 'front': (0.325, 0.320), 'left': (0.325, 0.318), 'low': (0.265, 0.255)}[which]
+FLAT = 0.98 if which else 0.90                                                                     # a ball is a dome: so much of its width is its height
 MID, RAD = np.array([low(b[:3]) for b in BALLS + INNER]), np.array([b[3] for b in BALLS + INNER])
 ROUND = np.array([1, 1 / FLAT, 1])                                              # stretched like this every dome is a ball
 HEART = low((0.0, 2.26, -0.34)), np.array([0.98, 0.52, 0.50])                   # the dark middle of the crown
+if which:
+    HEART = DOME[0] + [0, 0.10, -0.20], DOME[1] * [0.60, 0.46, 0.46]
+if which == 'left':                                                              # behind the opening above the fork, in which the painting shows the branches
+    HEART = DOME[0] + [0, 0.12, -0.52], DOME[1] * [0.60, 0.50, 0.30]
 
 # wood: limbs as (points, radii), roots as (angle, length, side bend, thickness, how high they leave the trunk). Trunk, arms and the branches in the opening were measured in the picture
 limbs = [([low(p) for p in pts], rad) for pts, rad in (
@@ -60,6 +233,9 @@ limbs = [([low(p) for p in pts], rad) for pts, rad in (
 roots = [(np.radians(a + 2 * rng.normal()), L * (1 + 0.02 * rng.normal()), b, w, up) for a, L, b, w, up in
          ((12, 0.80, -0.05, 0.90, 0.5), (62, 1.02, 0.07, 1.06, 0.4), (125, 0.82, -0.05, 1.02, 0.4), (184, 0.98, 0.06, 1.08, 1.0), (244, 0.94, -0.07, 1.00, 0.6), (305, 0.96, 0.08, 1.02, 0.7))]
 FOOT = np.array([-0.065, 0, 0])                                                 # the trunk stands a little left of the middle
+STEM = 0.318, 0.298
+if which:
+    limbs, roots, FOOT, STEM = grown()
 # long furrows as (angle around the trunk, upper end, lower end, width, strength). They stay at their angle, so they run straight down from the fork and out along the roots and never meet
 FURROWS = ((5, 0.98, -0.30, 0.017, 0.9), (24, 0.86, 0.02, 0.015, 0.7), (45, 1.02, 0.05, 0.018, 0.9), (57, 0.62, -0.50, 0.017, 0.8), (70, 0.80, -0.45, 0.018, 0.9), (93, 1.05, 0.15, 0.018, 1.0), (113, 0.78, -0.30, 0.018, 0.9), (131, 1.00, -0.35, 0.016, 0.8), (155, 0.85, 0.05, 0.019, 1.0),
            (178, 1.02, -0.35, 0.017, 0.9), (194, 0.72, -0.45, 0.017, 0.8), (216, 1.00, 0.08, 0.019, 1.0), (237, 0.76, -0.40, 0.017, 0.8), (252, 1.00, -0.35, 0.017, 0.9), (274, 1.04, 0.05, 0.019, 1.0), (298, 0.78, -0.45, 0.017, 0.8), (312, 1.00, -0.40, 0.018, 0.9), (338, 0.90, 0.06, 0.018, 0.9))
@@ -87,12 +263,12 @@ def furrows(P):
 
 
 def trunk_f(P):
-    d = cone(P * np.array([1, 1, 1.10], F32), FOOT + [0, 0.05, 0], FOOT + [0, 0.80, 0], 0.318, 0.298)
+    d = cone(P * np.array([1, 1, 1.10], F32), FOOT + [0, 0.05, 0], FOOT + [0, 0.80, 0], *STEM)
     for pts, rad in limbs:
         d = smin(d, tube(P, pts, rad, 0.04), 0.030)
     for a, L, b, w, up in roots:
         dr, side = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)])
-        pts = [dr * r + side * b * t * t + [0, y, 0] + FOOT * (1 - t) for r, y, t in ((0.200, 0.80, 0), (0.258, 0.50 + 0.06 * up, 0), (0.350, 0.265 + 0.10 * up, 0.1), (0.490, 0.120 + 0.09 * up, 0.4), (0.650, 0.050 + 0.04 * up, 0.75), (L, 0.004, 1.1))]
+        pts = [dr * r + side * b * t * t + [0, y, 0] + FOOT * (1 if which else 1 - t) for r, y, t in ((0.200, 0.80, 0), (0.258, 0.50 + 0.06 * up, 0), (0.350, 0.265 + 0.10 * up, 0.1), (0.490, 0.120 + 0.09 * up, 0.4), (0.650, 0.050 + 0.04 * up, 0.75), (L, 0.004, 1.1))]
         d = smin(d, tube(P, pts, np.array([0.085, 0.122, 0.142, 0.132, 0.106, 0.068]) * w, 0.03), 0.055)
     f, g, m = furrows(P)
     big = 1 - 0.6 * step(1.05, 1.40, P[:, 1] + 0.6 * drop)
@@ -109,10 +285,13 @@ def trunk_paint(P, N):
     warm = (step(0.45, 0.10, P[:, 1]) * step(0.0, 0.7, N[:, 1] + 0.3))[:, None] * 0.35
     c = c * (1 - warm) + hexc('a5795a') * warm
     c = c * (1 - 0.17 * f * (0.5 + 0.5 * low_) + 0.10 * g * low_)[:, None]
-    dark = (step(0.75, 1.10, P[:, 1] + 0.6 * drop) * 0.20 + step(0.42, 0.10, P[:, 1]) * step(0.44, 0.34, r) * 0.22)[:, None]
+    if which:                                                                   # many fine lines along the growth, soft like brush strokes
+        fine = noise(np.stack([11 * np.cos(a), 11 * np.sin(a), 0.9 * s], 1).astype(F32), 1.0, 41) + 0.6 * noise(np.stack([21 * np.cos(a), 21 * np.sin(a), 1.3 * s], 1).astype(F32), 1.0, 43)
+        c = c * (1 + 0.15 * low_ * np.clip(fine, -1, 1))[:, None]
+    dark = (step(0.75, 1.10, P[:, 1] + 0.6 * drop) * {'': 0.20, 'smith': 0.30, 'front': 0.42, 'left': 0.32, 'low': 0.42}[which] + step(0.42, 0.10, P[:, 1]) * step(0.44, 0.34, r) * 0.22)[:, None]
     c = c * (1 - dark)
     turn = np.abs(np.mod(a - roots[1][0] + np.pi, 2 * np.pi) - np.pi)
-    moss = (step(0.34, 0.20, turn) * step(0.30, 0.42, r) * step(1.02, 0.80, r) * step(0.10, 0.55, N[:, 1] + 0.35 * fbm(P, 5.0, 2, 13)) * step(0.60, 0.30, P[:, 1]))[:, None] * 0.75
+    moss = (step(0.34, 0.20, turn) * step(0.30, 0.42, r) * step(1.02, 0.80, r) * step(0.10, 0.55, N[:, 1] + 0.35 * fbm(P, 5.0, 2, 13)) * step(0.60, 0.30, P[:, 1]))[:, None] * (0.40 if which == 'front' else 0.75)
     c = c * (1 - moss) + hexc('67662a') * moss
     up = step(1.20, 1.85, P[:, 1] + drop)[:, None] * 0.50
     return c * (1 - up) + hexc('4d3019') * up
@@ -126,7 +305,7 @@ def region(P):
     return np.where((P[:, 1] < 0.50) & (r > 0.36), 1 + turn.argmin(0), np.where(P[:, 1] + 0.6 * drop > 1.12, 20 + limb, 0))
 
 
-wood = [Part('wood', trunk_f, (-1.50, -0.08, -1.20), (1.36, 2.76, 1.28), 0.0170, 8000, trunk_paint, keep=lambda V: V[:, 1] > -0.03, group=region)]
+wood = [Part('wood', trunk_f, (-1.90, -0.08, -1.35) if which else (-1.50, -0.08, -1.20), (1.90, 2.90, 1.45) if which else (1.36, 2.76, 1.28), 0.0170, 6000 if which else 8000, trunk_paint, keep=lambda V: V[:, 1] > -0.03, group=region)]
 
 
 def make_wood():
@@ -141,11 +320,11 @@ def make_wood():
     shade(wood, FA, reach=0.34, n=20, steps=5, ground=0.0)
 
 
-cached(section(__file__, '# crown', '# leaves') + f'{seed} {drop}', wood, make_wood)
+cached(section(__file__, '# crown', '# leaves') + f'{seed} {drop}' + which, wood, make_wood)
 
 # leaves
 B = Bunch()
-CROWN = low((0, 1.70, 0))
+CROWN = DOME[0] - [0, 0.45, -0.1] if which else low((0, 1.70, 0))
 TOP = MID[:, 1].max()
 
 
@@ -319,6 +498,72 @@ def pompon(i):
         put_leaf(P, T, unit(d - 0.35 * hang * al[:, None] * UPW), u, v, i)
 
 
+def tuft(i):
+    """A leaf ball of the two measured trees: rounder than the others. Its leaves are longer and lie close, they run from the light cap at the upper left down all sides, and only their tips stand off a little at the lower edge."""
+    c, s, far = MID[i], RAD[i], i >= len(BALLS)
+    o = (c - DOME[0]) / DOME[1]
+    a = np.arctan2(o[0], o[2]) if np.hypot(o[0], o[2]) > 0.15 else 0.0
+    b = 0.0 if i < len(SEEN) and c[2] > -0.44 or abs(a) < 1.6 else np.pi * np.sign(a)
+    way = b + 0.25 * np.clip(a - b, -1.6, 1.6) - 0.55
+    sun = unit(0.80 * np.array([np.sin(way), 0, np.cos(way)]) + 0.60 * UPW)
+    lean = np.radians(rng.uniform(26, 40))
+    turn = way + 0.35 * rng.uniform(-1, 1)
+    ax = np.cos(lean) * UPW + np.sin(lean) * np.array([np.sin(turn), 0, np.cos(turn)])
+    sq = 1 + [0.04, 0.05, 0.04] * np.clip(rng.normal(size=3), -1.5, 1.5)
+    lit, deep = TONE[i] + (np.array([0.05, 0.12]) if which == 'smith' else np.array([0.10, 0.16]))
+    deep = min(deep, 1.0)
+    side = -(c[0] - DOME[0][0]) * (1 if np.cos(way) > 0 else -1)
+    warm = 0.36 * np.clip(0.40 + 0.55 * (c[1] - DOME[0][1]) + 0.30 * side, 0, 1)
+    V, T = CORE
+    P = c + V * 0.80 * s * sq
+    put_leaf(P, T[open_to(c + unit(V[T].mean(1)) * s * sq * 0.92, i) > 0], V, warm + (0.55 - warm) * step(lit + 0.1, lit + 0.6, V @ sun), 0.12 + 0.45 * deep * step(-0.6, 0.8, V[:, 1]), i)
+    F = frame(ax, (0.3, 0, 1) if abs(ax[1]) > 0.95 else (0, 1, 0))
+    cz, az = np.cos(0.16), rng.random() * 6.28
+    while True:
+        pol = np.arccos(cz)
+        g = np.clip((pol - 0.20) / 0.80, 0, 1)
+        long = (1.00 if far else 0.47 + 0.30 * g) * (0.300 / s) ** 0.50
+        long = min(long * (1.0 if i < len(SEEN) else 1.12), 1.25)
+        slim = LONG + 0.15 * g
+        cz -= CLOSE * long * long / slim / (2 * np.pi)
+        if cz < np.cos(2.60):
+            break
+        big = 1 + 0.14 * rng.uniform(-1, 1)
+        az += 2.399963
+        p, turned = pol + 0.05 * rng.normal(), 0.16 * rng.normal()
+        e = np.cos(p) * ax + np.sin(p) * (np.cos(az + turned) * F[:, 0] + np.sin(az + turned) * F[:, 2])
+        psi = np.arccos(np.clip(e[1], -1, 1))
+        if psi > 2.35:
+            continue
+        t1 = unit(e * np.cos(p) - ax)
+        fall = 0.6 * step(1.0, 1.8, psi)                                        # lower down they hang
+        t1 = unit((1 - fall) * t1 - fall * UPW)
+        t1 = unit(t1 - e * (t1 @ e))
+        t2 = np.cross(e, t1)
+        a = 0.14 * rng.normal()
+        t1, t2 = np.cos(a) * t1 + np.sin(a) * t2, np.cos(a) * t2 - np.sin(a) * t1
+        o = open_to(c + e[None] * 0.96 * s * sq, i)[0]
+        al, sd, up, top, T = LEAF[4 if i >= len(SEEN) or o < 0.20 else 5 if o < 0.42 else 6]
+        x, y = (al - 0.46) * long * big, sd * long * big / slim / 2
+        h = np.maximum(np.hypot(x, y), 1e-6)
+        d = np.cos(h)[:, None] * e + (np.sin(h) / h)[:, None] * (x[:, None] * t1 + y[:, None] * t2)
+        rim = step(1.1, 1.9, psi)
+        r = 0.875 - 0.02 * p + (0.055 + 0.06 * rim) * (al - 0.5) + up * big + 0.50 * top * long * big / slim / 2 + 0.012 * rng.normal()
+        P = c + d * r[:, None] * s * sq
+        m = np.arange(2, len(P), 2)
+        if open_to(P[m] + d[m] * 0.01, i).mean() < (0.035 if i < len(SEEN) else 0.075):
+            continue
+        w = 0.65 * (d @ sun) + 0.35 * (e @ sun)
+        key = w / 0.62 + 0.80 * (al - 0.60) + 0.16 * np.clip(rng.normal(), -1.8, 1.8)
+        u, v = glow(0.56 * (key - lit / 0.62), 0.10 * (al - 0.55) + 0.05 * (1 - sd * sd), warm, deep)
+        crease = np.clip(1 - al / 0.60, 0, 1) ** 1.3
+        v = v * (0.97 + 0.05 * np.clip(rng.normal(), -2, 2) - 0.42 * crease - GROOVE * sd * sd * (1.25 - 0.8 * al)) * (0.50 + 0.50 * step(-0.75, 0.35, w))
+        put_leaf(P, T, d, u, v, i)
+
+
+LONG, CLOSE, GROOVE = 1.72, 0.64, 0.40                                          # tuft: how much longer than wide a leaf is, how much of its size it leaves open to the next, how dark its sides are
+
+
 def glow(key, ridge, warm, deep):
     """Tone and openness of a leaf from how far it is turned to the light: either lit or not, with few in between, lighter towards its tip and along its middle. warm: tone of the leaves without light, deep: how open, that is how light, they are. Lit leaves are always bright."""
     g = 0.5 + 0.5 * np.tanh(2.0 * key)
@@ -346,8 +591,12 @@ V, T = ico(2)
 P = HEART[0] + V * HEART[1]
 T = T[open_to(P[T].mean(1), None) > 0]
 B.add(P, V, T, np.stack([np.full(len(V), 0.10), np.full(len(V), 0.12)], 1))
+if which:
+    TONE = TONES
 for i in range(len(MID)):
-    pompon(i)
+    (tuft if which else pompon)(i)
 pal = palette([(0.0, '0d160a', '1c210a', '22230c'), (0.25, '314c27', '687730', '76863e'), (0.5, '385d37', '738636', 'dbdd40'), (0.75, '4d7a4f', '9eb141', 'f7f767'), (1.0, '6e9a58', 'a4b345', 'f7f775')])
-nt, V = save_plant(out, 'oak', B, pal, wood)
+if which:
+    pal = palette(TINTS)
+nt, V = save_plant(out, {'': 'oak', 'left': 'oak', 'low': 'oak'}.get(which, 'oak_' + which), B, pal, wood)
 print(f'{time.time() - t0:5.1f}s', len(BALLS), '+', len(INNER), 'balls,', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))
