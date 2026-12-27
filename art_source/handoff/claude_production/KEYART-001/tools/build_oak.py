@@ -46,7 +46,7 @@ SEEN = {'low': ((590, 55, 36, 0.60, 0.35, 0.95), (627, 32, 33, 0.80, 0.30, 0.95)
                 (765, 28, 43, 0.95, 0.55, 0.65), (812, 37, 38, 0.60, 1.05, 0.45), (800, -6, 36, 0.60, 0.50, 0.75), (742, -18, 36, 0.80, 0.35, 0.90), (620, -12, 34, 0.50, 0.30, 0.95), (655, -25, 34, 0.60, 0.30, 0.95), (776, 47, 28, 1.05, 0.85, 0.45),
                 (602, 62, 34, -1.35, 0.70, 0.60), (590, -8, 35, 10.08, 0.35, 0.92), (606, -42, 36, 10.05, 0.30, 0.95), (608, -26, 34, 10.38, 0.30, 0.95), (594, 14, 35, 9.80, 0.45, 0.85), (612, 12, 34, -1.62, 0.60, 0.70)),
         'left': ((212, 160, 36, 0.45, 0.25, 0.95), (256, 163, 30, 0.42, 0.40, 0.90), (250, 238, 30, 0.72, 0.70, 0.60), (297, 172, 44, 0.55, 0.55, 0.80), (125, 186, 36, 0.45, 0.25, 0.95), (335, 206, 26, 0.35, 1.00, 0.60), (183, 214, 33, 0.75, 0.30, 0.95), (224, 208, 35, 0.70, 0.45, 0.80),
-                 (278, 232, 46, 0.85, 0.55, 0.72), (140, 214, 33, 0.70, 0.30, 0.95), (88, 228, 35, 0.65, 0.35, 0.90), (32, 238, 36, 0.65, 0.30, 0.95), (40, 206, 26, 0.35, 0.30, 0.95), (155, 270, 40, 1.00, 0.45, 0.72),
+                 (278, 232, 46, 0.85, 0.55, 0.72), (140, 214, 33, 0.70, 0.30, 0.95), (88, 228, 35, 0.65, 0.35, 0.90), (28, 239, 31, 0.65, 0.30, 0.95), (58, 218, 18, 0.35, 0.30, 0.95), (155, 270, 40, 1.00, 0.45, 0.72),
                  (228, 274, 36, 1.00, 0.55, 0.62), (47, 288, 46, 0.90, 0.35, 0.85), (393, 247, 47, 0.55, 0.65, 0.60), (340, 242, 30, 0.45, 1.10, 0.50), (105, 333, 47, 0.95, 0.60, 0.55), (297, 305, 37, 0.80, 0.85, 0.50),
                  (357, 300, 33, 0.75, 0.80, 0.55), (353, 346, 45, 0.85, 0.85, 0.42), (447, 340, 48, 0.40, 1.05, 0.42), (22, 371, 38, 0.95, 0.60, 0.60), (158, 366, 36, 1.15, 0.30, 0.85), (212, 364, 39, 1.12, 0.62, 0.60),
                  (270, 399, 49, 1.05, 0.62, 0.48), (127, 408, 45, 1.20, 0.45, 0.70), (206, 427, 37, 1.25, 0.65, 0.55), (402, 405, 50, 0.55, 1.20, 0.30), (395, 435, 34, 0.35, 1.40, 0.15), (130, 463, 41, 1.15, 0.80, 0.45),
@@ -72,7 +72,7 @@ BACKED = {'left': (), 'low': (), 'smith': ((1288, 114, 34, -1.40), (1290, 146, 3
 # outline of the crown, also where the picture ends, and the opening above the fork, where nothing may stand before the arms
 EDGE = {'low': ((557, 50), (565, 30), (585, 10), (590, -20), (600, -50), (630, -80), (680, -105), (730, -105), (780, -90), (820, -60), (840, -30), (848, 10), (846, 45), (835, 70), (800, 78), (755, 74), (750, 95), (735, 108), (700, 106), (680, 108),
                 (660, 118), (625, 120), (608, 95), (590, 92), (570, 75)),
-        'left': ((-10, 215), (10, 205), (35, 190), (60, 190), (80, 180), (85, 165), (110, 155), (150, 157), (170, 150), (185, 137), (215, 128), (240, 135), (270, 128), (300, 130), (320, 143), (345, 165), (350, 195), (375, 200), (405, 203),
+        'left': ((-10, 235), (5, 226), (15, 214), (30, 207), (55, 204), (64, 196), (80, 188), (85, 165), (110, 155), (150, 157), (170, 150), (185, 137), (215, 128), (240, 135), (270, 128), (300, 130), (320, 143), (345, 165), (350, 195), (375, 200), (405, 203),
                  (425, 225), (443, 250), (442, 285), (455, 292), (475, 305), (490, 335), (493, 370), (487, 400), (470, 420), (450, 415), (448, 430), (440, 445), (425, 460), (405, 470), (380, 465), (360, 450), (352, 430), (350, 400), (345, 385),
                  (325, 395), (318, 420), (305, 445), (280, 447), (255, 440), (240, 445), (225, 462), (205, 467), (180, 460), (175, 480), (150, 492), (125, 495), (100, 485), (90, 465), (88, 440), (80, 430), (75, 405), (55, 410), (20, 410), (-10, 405),
                  (-60, 400), (-95, 370), (-105, 320), (-95, 265), (-60, 225)),
@@ -212,7 +212,16 @@ DARK = fill(ALL, 500, 0.72, 0.28, 0.26, lambda p, g: (1.40, 0.18), rs, -0.50)
 BALLS, INNER, TONE = tuple(b[:4] for b in ALL), tuple(b[:4] for b in DARK), [b[4:] for b in ALL + DARK]
 HUE = [f[2] if len(f) > 2 else None for f in FIT or []]                      # how warm the shade of a ball is, where it was measured
 PEAK = [f[3] if len(f) > 3 else None for f in FIT or []]                     # how bright its lit leaves are
-TINTS = [(0.0, '0d160a', '1c210a', '22230c'), (0.25, '2b4a2c', '4f6d30', '76863e'), (0.5, '305a3b', '5f7d36', 'c9c832'), (0.75, '457a48', '8ca63c', 'f0e545'), (1.0, '6e9a58', 'b4c04a', 'fdf9c0')]
+KNOWN = [i for i, f in enumerate(FIT or []) if len(f) > 3]
+if KNOWN:                                                                   # a ball that the painting hides gets the light of the four measured ones next to it
+    HUE, PEAK = HUE + [None] * (len(TONE) - len(HUE)), PEAK + [None] * (len(TONE) - len(PEAK))
+    for i, b in enumerate(ALL + DARK):
+        if i not in KNOWN:
+            d2 = ((np.array([ALL[k][:3] for k in KNOWN]) - b[:3]) ** 2).sum(1) + 0.02
+            near = np.argsort(d2)[:4]
+            lit, deep, HUE[i], PEAK[i] = (np.array([FIT[KNOWN[k]] for k in near]) * (1 / d2[near])[:, None]).sum(0) / (1 / d2[near]).sum()
+            TONE[i] = (1.40, 0.6 * deep) if i >= len(ALL) else (0.5 * lit + 0.5 * TONE[i][0], deep)
+TINTS = [(0.0, '081004', '101a04', '161c05'), (0.25, '274a26', '4d6e21', '768636'), (0.5, '2d5a33', '5d7f27', 'cdc62e'), (0.75, '457a48', '95a83a', 'f8e83c'), (1.0, '6e9a58', 'bcc44a', 'fff6a0')]
 
 def grown():
     """The wood as the painting shows it: limbs as pixel, depth, radius in pixels, roots by the pixels of their tips, and more of both at the back."""
@@ -418,12 +427,14 @@ def bloom(i):
     o = (c - DOME[0]) / DOME[1]
     a = np.arctan2(o[0], o[2]) if np.hypot(o[0], o[2]) > 0.15 else 0.0
     b = 0.0 if i < len(SEEN) and c[2] > -0.44 or abs(a) < 1.6 else np.pi * np.sign(a)
-    way = b + 0.25 * np.clip(a - b, -1.6, 1.6) - 0.55 if i < len(SEEN) else a - 0.55      # the others look outwards, so there is no seam around the tree
-    sun = unit(0.80 * np.array([np.sin(way), 0, np.cos(way)]) + 0.60 * UPW)
-    lean = LEAN_ + 0.10 * rng.uniform(-1, 1)
-    turn = way + 0.35 * rng.uniform(-1, 1)
-    to = np.array([np.sin(turn), 0, np.cos(turn)])
-    ax = np.cos(lean) * UPW + np.sin(lean) * to
+    left, high, rim = LIGHT if i < len(SEEN) else (0.55, 0.60, 0.20)
+    way = b + 0.25 * np.clip(a - b, -1.6, 1.6) - left if i < len(SEEN) else a - left      # the others look outwards, so there is no seam around the tree
+    sun = unit(0.80 * np.array([np.sin(way), 0, np.cos(way)]) + high * UPW)
+    out_ = np.array([np.sin(way + left), 0, np.cos(way + left)])
+    eye = unit(EYE_AT - c) if i < len(SEEN) else unit(out_ + 0.30 * UPW)                                 # a rosette the painting shows looks at the viewer, the others look outwards
+    right = unit(np.cross(UPW, eye))
+    u0, v0 = np.array(STAR) + [0.16, 0.12] * rng.uniform(-1, 1, 2)                                       # where its middle lies in the round outline, in radii to the right and up
+    ax = right * u0 + np.cross(eye, right) * v0 + eye * (1 - u0 * u0 - v0 * v0) ** 0.5
     sq = 1 + [0.04, 0.05, 0.04] * np.clip(rng.normal(size=3), -1.5, 1.5)
     lit, deep = TONE[i]
     side = -(c[0] - DOME[0][0]) * (1 if np.cos(way) > 0 else -1)
@@ -432,8 +443,8 @@ def bloom(i):
         warm = HUE[i]
     peak = PEAK[i] if i < len(PEAK) and PEAK[i] is not None else 0.7 if which == 'front' else 0.9
     WARM[i], TOPS[i] = float(warm), float(peak)
-    p = (FINE if i < len(SEEN) else COARSE)[rng.integers(len(FINE))]
-    Z = np.cos(lean) * to - np.sin(lean) * UPW
+    p = (FINE if i < len(SEEN) else COARSE)[int(BIG[i])][rng.integers(8)]
+    Z = unit(-UPW + ax * ax[1])                                                 # the way a leaf hangs
     X = np.cross(ax, Z)
     z, flip = 0.30 * rng.uniform(-1, 1), rng.choice([-1, 1])                    # turned a little about its axis and one half of them mirrored
     R = np.stack([flip * (np.cos(z) * X + np.sin(z) * Z), ax, np.cos(z) * Z - np.sin(z) * X], 1)
@@ -443,22 +454,24 @@ def bloom(i):
     leaf = step(0.10, 0.02, p.near[:, 0])                                       # 1 on a leaf, 0 on the smooth ball between them
     luck = np.clip(rng.normal(size=len(p.lobes)), -1.6, 1.6)[p.lobe]
     w = d @ sun
-    m = (mid[p.lobe] * sun).sum(1)
-    on = lerp(0, 0.5 + 0.5 * np.tanh(1.5 * (STEP * (m - lit) / 0.62 + 0.45 * luck + 0.10)), leaf)      # 1 on a leaf in the light, 0 on one in the shade: that one is only part of the smooth ball
-    seen_ = np.maximum(on, 0.80 * step(-0.10, 0.65, w))                         # how clearly a leaf stands out: all over the upper left of a ball, hardly at its lower right
-    one = STEP * (0.80 * m + 0.20 * w - lit) / 0.62 + 0.45 * luck + 0.45 * (p.along - 0.45)            # a leaf is lit as a whole or not at all
+    m = 0.65 * (mid[p.lobe] * sun).sum(1) + 0.35 * (mid[p.lobe] @ ax)                                    # the inner leaves of a rosette stand highest and catch the light first
+    on = lerp(0, 0.5 + 0.5 * np.tanh(1.5 * (STEP * (m - lit) / 0.62 + 0.55 * luck + 0.10)), leaf)      # 1 on a leaf in the light, 0 on one in the shade: that one is only part of the smooth ball
+    seen_ = np.maximum(on, 0.65 * step(-0.10, 0.75, w))                         # how clearly a leaf stands out: all over the upper left of a ball, hardly at its lower right
+    one = STEP * (0.70 * m + 0.30 * w - lit) / 0.62 + 0.40 * luck + 0.45 * (p.along - 0.45)            # a leaf is lit as a whole or not at all
     rest = np.minimum(0.8 * STEP * (w - lit) / 0.62 - GAP, 0.35)                                         # the ball between the leaves is one step darker
     key = lerp(rest, one, leaf) - 0.30 + lerp(0.25, 0.80, seen_) * ((N - d) @ sun)      # each leaf has a light upper left and a darker lower right
     crest = lerp(1, step(0.30, 0.92, (N * d).sum(1)), leaf)                     # 1 on the back of a leaf, 0 down at its edges
     u, v = glow((0.60 if which == 'front' else 0.85) * key, 0.12 * leaf * (p.along - 0.4), warm, deep, peak)
     shut = np.clip((1 - p.open) * 1.7 - 0.10, 0, 1)
     lit_ = np.clip((u - warm) / max(1 - warm, 0.2), 0, 1)
-    v = v * (0.50 + 0.50 * step(-0.75, 0.35, w)) * (1 - lerp(CREASE[0], CREASE[1], np.maximum(seen_, lit_)) * shut) * (1 + 0.05 * luck) * lerp(lerp(0.86, 0.50, seen_), 1.0, crest)
-    v = v * lerp(1.0, 0.80, lit_) + (0.12 if which == 'front' else 0.32) * min(peak, 1) * lit_ * leaf * step(0.78, 1.0, unit(N + 0.35 * UPW) @ unit(sun + 0.5 * d.mean(0) + 0.35 * UPW))      # the white spot where a leaf shines
+    free = (0.50 + 0.50 * step(-0.75, 0.35, w)) * (1 - rim * step(0.70, 1.0, np.sqrt(np.clip(1 - (d @ eye) ** 2, 0, 1))))      # darker at the lower right and towards the outline
+    if i < len(BALLS):
+        free = free * (1 - 0.82 * dim(P, d, i))                                 # and where the next balls stand close
+    u = u - np.maximum(u - 0.32, 0) * (1 - free) * (1 - lit_)                   # the deeper the shade, the greener
+    v = v * free * (1 - lerp(CREASE[0], CREASE[1], np.maximum(seen_, lit_)) * shut) * (1 + 0.05 * luck) * lerp(lerp(0.88, 0.68, seen_), 1.0, crest)
+    v = v * lerp(1.0, 0.84, lit_) + (0.12 if which == 'front' else 0.24) * min(peak, 1) * lit_ * leaf * step(0.90, 1.0, unit(N + 0.35 * UPW) @ unit(sun + 0.5 * d.mean(0) + 0.35 * UPW))      # the white spot where a leaf shines
     own = lerp(OWN2[0], OWN2[1], np.maximum(seen_, 0.6 * lit_))[:, None]
     n = unit(own * N + (1 - own) * ((1 - FAR) * d + FAR * unit(P - CROWN)) + [0, UP, 0])
-    if i < len(BALLS):
-        v = v * (1 - 0.82 * dim(P, d, i))
     T = p.T[:, ::int(flip)]
     M = P[T].mean(1) + unit(N[T].mean(1)) * 0.01
     T = T[(open_to(M, i) > (0.03 if i < len(SEEN) else 0.06)) | (shown(M, i) > 0)]
@@ -471,17 +484,30 @@ def bloom(i):
 
 
 WARM, TOPS = {}, {}
-OWN2 = 0.15, 0.62                                                               # how much the shape of a leaf in the shade and of one in the light shades it, the rest is the ball and the crown as a whole
-CREASE = 0.30, 0.62                                                             # how dark the grooves between leaves in the shade and between leaves in the light are
+OWN2 = 0.15, 0.50                                                               # how much the shape of a leaf in the shade and of one in the light shades it, the rest is the ball and the crown as a whole
+CREASE = 0.26, 0.38                                                             # how dark the grooves between leaves in the shade and between leaves in the light are
 GAP = 0.80                                                                      # how much darker the ball between the leaves is
-STEP = 3.6                                                                      # how hard the step from leaves in the light to leaves in the shade is
-LEAN_ = 0.58
-if which == 'front':                                                            # out of focus in the painting: broad soft leaves
-    RINGS, SOFT = ((3, 0.02, 0.62, 0.205, 1.03, 1.13), (6, 0.36, 1.16, 0.225, 0.93, 1.11), (7, 0.86, 1.72, 0.245, 0.87, 1.07), (7, 1.42, 2.26, 0.255, 0.84, 1.01)), 0.030
-else:
-    RINGS, SOFT = ((4, 0.02, 0.52, 0.140, 1.05, 1.15), (7, 0.28, 0.94, 0.152, 0.97, 1.14), (9, 0.66, 1.36, 0.166, 0.91, 1.12), (10, 1.08, 1.78, 0.178, 0.87, 1.08), (9, 1.50, 2.14, 0.188, 0.85, 1.03), (6, 1.90, 2.46, 0.200, 0.83, 0.99)), 0.010
-FINE = eggs(str((RINGS, SOFT)) + 'fine', [leaf_ball(f'f{k}', k, 1500, RINGS, 0.86, SOFT) for k in range(8)], *((6, 8) if which == 'front' else (5, 6)), 2)
-COARSE = eggs(str((RINGS, SOFT)) + 'coarse', [leaf_ball(f'c{k}', k, 520, RINGS, 0.86, SOFT) for k in range(8)], 4, 4, 1)
+STEP = 3.4                                                                      # how hard the step from leaves in the light to leaves in the shade is
+LIGHT = {'left': (0.32, 0.48, 0.40), 'smith': (0.72, 0.60, 0.15), 'front': (0.48, 0.60, 0.20), 'low': (0.55, 0.60, 0.25)}[which]      # where the light comes from, measured over all painted balls: how far from the left, how far from above, and how dark the outline of a ball is
+STAR = 0.0, 0.27                                                                # middle of a painted rosette, in radii to the right of and above the middle of its outline
+# rings of a rosette: number of leaves, where they begin and end (angle from its middle), half the width of a leaf, how high its back stands at the root and at the tip.
+# A painted leaf is 12 to 18 pixels wide in small and in large balls: the large ones have more of them.
+SMALL = ((4, 0.04, 0.50, 0.154, 1.06, 1.17), (7, 0.34, 0.92, 0.166, 1.00, 1.16), (9, 0.74, 1.36, 0.176, 0.94, 1.13), (10, 1.16, 1.78, 0.184, 0.89, 1.08), (9, 1.58, 2.14, 0.190, 0.86, 1.03), (6, 1.96, 2.44, 0.195, 0.83, 0.99))
+LARGE = ((5, 0.03, 0.39, 0.123, 1.04, 1.14), (8, 0.27, 0.72, 0.132, 1.00, 1.13), (11, 0.58, 1.08, 0.141, 0.95, 1.11), (12, 0.93, 1.44, 0.149, 0.91, 1.08), (12, 1.28, 1.80, 0.156, 0.88, 1.05), (11, 1.63, 2.12, 0.162, 0.85, 1.01), (8, 1.97, 2.42, 0.167, 0.83, 0.98))
+BROAD = ((4, 0.04, 0.54, 0.158, 1.06, 1.17), (7, 0.36, 1.02, 0.170, 0.99, 1.16), (8, 0.80, 1.48, 0.182, 0.93, 1.13), (9, 1.26, 1.92, 0.192, 0.88, 1.08), (8, 1.68, 2.28, 0.198, 0.85, 1.02), (5, 2.04, 2.52, 0.200, 0.83, 0.98))
+if which == 'front':                                                            # out of focus in the painting: broad leaves everywhere
+    SMALL = LARGE = BROAD
+SOFT = 0.02
+BIG = pixel(MID)[1] * RAD / GROW > 41
+
+
+def rosettes(name, tris, *mesh):
+    return [eggs(str((r, HANG)) + name, [leaf_ball(f'{name}{k}', k, tris, r, 0.86, SOFT, lean=1.0, hang=HANG) for k in range(8)], *mesh, 0.3, 0.80, sum(q[0] for q in r[:3])) for r in (SMALL, LARGE)]
+
+
+HANG = 0.16                                                                     # how much a leaf gives to its weight
+FINE = rosettes('fine', 1500, 5, 6, 2)
+COARSE = rosettes('coarse', 520, 4, 4, 1)
 
 
 def glow(key, ridge, warm, deep, peak):

@@ -113,7 +113,7 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 12:10 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 13:40 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.3 (24.0 at the start of
@@ -141,8 +141,11 @@ GAME-008. It was waiting for these characters and has them now.
   modelled again: solid plump leaves and round needles instead of thin shells, each leaf ball of the oaks with light and
   shade as measured in the painting, and trunks with the painted light. The picture is `review/clearing_v10.png`. In the 28
   boxes the brightness is now off by 4.6 of 255 on average, before 5.3. The single number of `tools/rank.py` for the whole
-  picture is 1395, before 1592 (lower is nearer). The largest oak has 83,787 triangles now, before 45,531. The frame rate on
-  the PC is not measured. GAME-008 still uses the older trees.
+  picture is 1395, before 1592 (lower is nearer). Since about 13:40 UTC the leaves of the oaks lie like rosettes that look at
+  the camera, as painted, edges are as soft as painted except in the faces, and the dark rim of the picture spares bright
+  leaves (`overlay.gdshader`). The picture is `review/clearing_v11.png`. In the 28 boxes the brightness is off by 3.1 of 255
+  on average, before 4.6. The number of `tools/rank.py` is 1371, before 1395. The largest oak has
+  87,492 triangles, on 26 Dec it had 45,531. The frame rate on the PC is not measured. GAME-008 still uses the older trees.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

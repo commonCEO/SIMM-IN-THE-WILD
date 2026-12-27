@@ -134,13 +134,13 @@ def ico(n):
 LOOK = np.array([[np.cos(e) * np.sin(a), np.sin(e), np.cos(e) * np.cos(a)] for e, n in ((-0.10, 16), (0.18, 20), (0.42, 20), (0.70, 14), (1.10, 8)) for a in 2 * np.pi * (np.arange(n) + 0.5 * (n % 4 == 0)) / n])
 
 
-def eggs(tag, parts, along=6, around=6, ball=2, reach=(0.04, 0.09, 0.16)):
+def eggs(tag, parts, along=6, around=6, ball=2, point=0.0, flat=0.86, first=999, reach=(0.04, 0.09, 0.16)):
     """Meshes leaf balls leaf by leaf: every leaf is a smooth egg of its own with its thick end at the tip, set into the ball. So its edge is clean and the line between two leaves is thin and dark.
-    along, around: quads of a leaf from the root to the tip and over its back. Measures the same numbers as pieces()."""
+    along, around: quads of a leaf from the root to the tip and over its back. point: 0 for a round thick end, 1 for an oval leaf with a soft point. flat: how high its back is against half its width. first: number of leaves with the full mesh, the ones after them have one quad less each way. Measures the same numbers as pieces()."""
     src = open(os.path.join(HERE, 'sculpt.py')).read()
-    th, ph = np.linspace(0, np.pi, along + 1), np.radians(np.linspace(-112, 112, around + 1))
 
-    def leaf(q):
+    def leaf(q, along, around):
+        th, ph = np.linspace(0, np.pi, along + 1), np.radians(np.linspace(-112, 112, around + 1))
         L = np.linalg.norm(q.pts, axis=1)
         e = q.pts / L[:, None]
         wide = q.radii.max()
@@ -157,9 +157,10 @@ def eggs(tag, parts, along=6, around=6, ball=2, reach=(0.04, 0.09, 0.16)):
         def skin(a, b):
             x = -far + (run + 2 * far) * 0.5 * (1 - np.cos(a))
             m, t, top = at(x)
-            w = wide * 1.06 * np.sin(a) * (0.80 + 0.26 * step(0.0, 0.8, a / np.pi) - 0.04 * step(0.8, 1.0, a / np.pi))
-            h = 0.86 * w
-            return m * (top - 0.86 * wide + (h - 0.35 * wide * (1 - np.sin(a))) * np.cos(b)) + np.cross(m, t) * w * np.sin(b)
+            k = a / np.pi
+            w = wide * 1.06 * np.sin(a) * lerp(0.80 + 0.26 * step(0.0, 0.8, k) - 0.04 * step(0.8, 1.0, k), (0.86 + 0.18 * step(0.0, 0.45, k)) * (1 - 0.40 * step(0.50, 0.95, k)), point)
+            h = flat * w
+            return m * (top - flat * wide + (h - 0.35 * wide * (1 - np.sin(a))) * np.cos(b)) + np.cross(m, t) * w * np.sin(b)
         V = np.array([[skin(a, b) for b in ph] for a in th])
         N = np.zeros_like(V)
         for i, a in enumerate(th):
@@ -179,7 +180,7 @@ def eggs(tag, parts, along=6, around=6, ball=2, reach=(0.04, 0.09, 0.16)):
         for p in parts:
             Vs, Ns, Ts, lobe, up, near, k = [], [], [], [], [], [], 0
             V, T = ico(ball)
-            for i, (v, n, t, a) in enumerate([(V * p.body, V, T, np.zeros(len(V)))] + [leaf(q) for q in p.lobes]):
+            for i, (v, n, t, a) in enumerate([(V * p.body, V, T, np.zeros(len(V)))] + [leaf(q, along - (k >= first), around - (k >= first)) for k, q in enumerate(p.lobes)]):
                 Vs.append(v); Ns.append(n); Ts.append(t + k); up.append(a)
                 lobe.append(np.full(len(v), i - 1)); near.append(np.full(len(v), 0.0 if i else 9.0))
                 k += len(v)
@@ -196,5 +197,5 @@ def eggs(tag, parts, along=6, around=6, ball=2, reach=(0.04, 0.09, 0.16)):
             p.open = np.mean([np.clip(others((V + N * r).astype(F32)).min(0) / r, 0, 1) for r in reach], 0)
             gone = d.min(0) < -0.050                                            # deep inside the others: nobody ever sees it
             p.V, p.N, p.T, p.lobe, p.along, p.near = V, N, T[~gone[T].all(1)], lobe, up, np.stack([near, near], 1)
-    cached(tag + str((along, around, ball)) + 'eggs' + src, parts, work)
+    cached(tag + str((along, around, ball, point, flat, first, reach)) + 'eggs' + src, parts, work)
     return parts

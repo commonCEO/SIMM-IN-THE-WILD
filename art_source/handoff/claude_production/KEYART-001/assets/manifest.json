@@ -4,11 +4,11 @@
   "oak": {
    "build": "build_oak.py ../assets/oak.glb 11 left",
    "times_in_the_scene": 4,
-   "triangles": 83787,
+   "triangles": 87492,
    "parts": {
     "oak": {
-     "triangles": 83787,
-     "points": 75559,
+     "triangles": 87492,
+     "points": 81538,
      "without_area": 0,
      "materials": [
       "oak_paint",
@@ -17,26 +17,26 @@
     }
    },
    "low": [
-    -1.8451,
+    -1.8683,
     -0.0302,
-    -1.4349
+    -1.4719
    ],
    "high": [
-    1.7664,
-    3.1452,
-    1.394
+    1.7817,
+    3.1421,
+    1.3791
    ],
-   "bytes": 3845088,
-   "sha256": "b4706f2d4d5e31ee67dac1aeeaadacd344d4e0430d2428a496d27dbec817dd74"
+   "bytes": 4081456,
+   "sha256": "cc845c4299dff8f636956444b6998d3f087d2015dea648ee124272e948c10c5a"
   },
   "oak_low": {
    "build": "build_oak.py ../assets/oak_low.glb 23 low",
    "times_in_the_scene": 8,
-   "triangles": 40194,
+   "triangles": 37752,
    "parts": {
     "oak": {
-     "triangles": 40194,
-     "points": 37598,
+     "triangles": 37752,
+     "points": 35855,
      "without_area": 0,
      "materials": [
       "oak_paint",
@@ -45,26 +45,26 @@
     }
    },
    "low": [
-    -1.6713,
+    -1.6767,
     -0.0299,
-    -1.3695
+    -1.3827
    ],
    "high": [
-    0.8434,
-    3.0055,
-    1.0465
+    0.8603,
+    3.0408,
+    1.0687
    ],
-   "bytes": 1878196,
-   "sha256": "c73c925bc78fcb313f913f73328f6379041e3d1d52f5871e4193890321ebcb0b"
+   "bytes": 1808264,
+   "sha256": "bfb17bb099d7d5e976ed5a7f70c4b9bf750c41c8558233f639700981498de17d"
   },
   "oak_smith": {
    "build": "build_oak.py ../assets/oak_smith.glb 31 smith",
    "times_in_the_scene": 1,
-   "triangles": 73443,
+   "triangles": 74538,
    "parts": {
     "oak_smith": {
-     "triangles": 73443,
-     "points": 68626,
+     "triangles": 74538,
+     "points": 71467,
      "without_area": 0,
      "materials": [
       "oak_smith_paint",
@@ -73,26 +73,26 @@
     }
    },
    "low": [
-    -1.8695,
+    -1.8396,
     -0.03,
-    -1.4521
+    -1.448
    ],
    "high": [
-    1.7698,
-    3.2994,
+    1.8109,
+    3.2732,
     1.6622
    ],
-   "bytes": 3091404,
-   "sha256": "29d2149804dd946b9c497dc952c92bd15c7e16cfe5d2f69051fb519871a722dd"
+   "bytes": 3600608,
+   "sha256": "a9639beded883c9cbcd081dac1f78858cc157d4e0bada9603032e3961b75f251"
   },
   "oak_front": {
    "build": "build_oak.py ../assets/oak_front.glb 37 front",
    "times_in_the_scene": 1,
-   "triangles": 61653,
+   "triangles": 70564,
    "parts": {
     "oak_front": {
-     "triangles": 61653,
-     "points": 53492,
+     "triangles": 70564,
+     "points": 66249,
      "without_area": 0,
      "materials": [
       "oak_front_paint",
@@ -101,17 +101,17 @@
     }
    },
    "low": [
-    -1.6585,
+    -1.6661,
     -0.03,
-    -1.4922
+    -1.499
    ],
    "high": [
-    1.7937,
-    3.0361,
-    1.3431
+    1.8111,
+    3.036,
+    1.3772
    ],
-   "bytes": 2517812,
-   "sha256": "0c16eb513998d6e7a4efd23ebdbe9f42e8832d8bd856d4582660ac364a659a1e"
+   "bytes": 2979996,
+   "sha256": "56eb1f4160af1078d16cff2b089cd799726971dd16798119c89b7b5f1e3474ed"
   },
   "pine": {
    "build": "build_pine.py ../assets/pine.glb 5",

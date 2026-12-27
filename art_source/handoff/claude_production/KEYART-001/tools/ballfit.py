@@ -1,6 +1,6 @@
 """ballfit.py scene.png painting.png [step]: four numbers for every leaf ball of the oaks, measured in the painting.
 
-scene.png: the scene without blur and without instruments (shot.sh out.png 2048x1270 --plain --set=hud:0). The builder leaves the places of the painted balls in cache/balls_<tree>.json.
+scene.png: the finished look without instruments (shot.sh out.png 2048x1270 --wait=6 --set=hud:0). The builder leaves the places of the painted balls in cache/balls_<tree>.json.
 Every ball is compared with the painting where nothing stands in front of it. The brightness half way between its dark and its light parts divides it into leaves in the light and leaves
 in the shade. The share of the light part moves the edge of the light, its brightest pixels move the brightness of the lit leaves, the mean of the dark part moves the shade, red over
 green in its darker pixels the hue of the shade. Writes leaf_tones.json, which build_oak.py reads.
@@ -28,15 +28,16 @@ def middle(rgb):
 
 
 def parts(rgb, T):
-    """Of the pixels of a ball: the share that is lighter than T, the mean of its lightest 15 percent, the mean of what is darker than T, and red over green in its darker part (logarithm)."""
+    """Of the pixels of a ball: the share that is lighter than T, the mean of its lightest 15 percent, the mean of the darker two thirds of what lies below T, and red over green there (logarithm)."""
     v = rgb @ GREY
-    q = np.percentile(v, [8, 42, 85])
-    low = rgb[(v >= q[0]) & (v <= q[1])].mean(0)                                # without the deepest gaps, and without the golden grooves between leaves in the light
-    return (v > T).mean(), v[v >= q[2]].mean(), v[v <= max(T, v.min() + 1)].mean(), np.log((low[0] + 6) / (low[1] + 6))
+    s = v[v <= max(T, v.min() + 1)]
+    q = np.percentile(s, [10, 66])                                              # without the deepest gaps, and without the soft borders of the leaves in the light
+    low = rgb[(v >= min(q[0], s.max())) & (v <= max(q[1], s.min()))].mean(0)
+    return (v > T).mean(), v[v >= np.percentile(v, 85)].mean(), low @ GREY, np.log((low[0] + 6) / (low[1] + 6))
 
 
 def main(scene, painting, step=1.0):
-    mine, want = look(scene, 1.6), look(painting, 0.8)
+    mine, want = look(scene, 1.2), look(painting, 0.5)                                # the painting is softer at its edges
     H, W = want.shape[:2]
     free = np.ones((H, W), bool)
     for x0, y0, x1, y1 in HUD:
@@ -71,7 +72,8 @@ def main(scene, painting, step=1.0):
             dark.append(q)
             hue.append(hb - ha)
             lit, deep = tones[tree][i][:2]
-            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 1.0), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.6), np.clip(peak + step * (pb - pa) / 130, 0.0, 1.15)
+            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 0.70 if tree == 'front' else 0.45), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.75), np.clip(peak + step * (pb - pa) / 130, 0.30 if tree == 'front' else 0.55, 1.15)      # a leaf is in the light or in the shade: no ball gets a flat light all over
+            assert np.isfinite(new).all(), (tree, i, new)
             tones[tree][i] = [round(float(v), 3) for v in new]
         show = lambda v, n=2: '%.*f (%+.*f)' % (n, np.abs(v).mean(), n, np.mean(v))
         print('%-6s %d of %d balls measured, lit share off by %s, lit leaves %s of 255, shade %s, its hue %s' % (tree, len(share), len(own), show(share), show(peaks, 1), show(dark), show(hue)))

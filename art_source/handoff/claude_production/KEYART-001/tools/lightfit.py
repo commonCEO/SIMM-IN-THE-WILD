@@ -16,6 +16,7 @@ PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'birc
 WOODS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall')
 SLOPES = ('right', 'up', 'wide', 'high', 'cross_')
 BALLS = ('oak', 'oak_smith')          # in these crowns every leaf ball has its own light and shade (ballfit.py): a steep slope over the whole tree would wash both out
+OAKS = ('oak', 'oak_smith', 'oak_front', 'oak_low')      # their gain follows the leaves in the light, because the shade of every ball has a number of its own
 lin = lambda v: np.where(v <= 0.04045, v / 12.92, ((np.maximum(v, 0) + 0.055) / 1.055) ** 2.4)
 rgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - 0.055)
 
@@ -103,7 +104,10 @@ def main():
             u, v = q[:, 0], q[:, 1]
             r = np.clip(np.log((q[:, 6:9] + 0.004) / (q[:, 3:6] + 0.004)), -1.3, 1.3)
             s = np.array([surface(u, v, r[:, c], q[:, 2]) for c in range(3)])
-            tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 6))
+            if it['asset'] in OAKS and m.sum() > 2000:
+                a, b = (x[m][np.argsort(x[m] @ [0.2126, 0.7152, 0.0722])][int(0.80 * m.sum()):int(0.97 * m.sum())].mean(0) for x in (S, P))
+                s[:, 0] = np.clip(np.log((b + 0.004) / (a + 0.004)), -0.5, 0.5)
+            tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 16))
             for a, name in enumerate(SLOPES):
                 most = 1.5 if it['asset'][:4] == 'pine' else 0.15 if it['asset'] in BALLS else 0.9
                 g[name] = np.clip(g[name] + step * s[:, a + 1], -most, most)
@@ -112,7 +116,7 @@ def main():
         elif (m := shrink(mine & leaf, 1 if it['asset'] == 'mound_dark' else 2) & ~other.get(it['asset'], hud)).sum() >= 40:                                  # little to see of it: only its brightness and a little of its colour
             r = np.log((P[m].mean(0) + 0.004) / (S[m].mean(0) + 0.004))
             r = np.clip(r.mean() + np.clip(r - r.mean(), -0.25, 0.25), -1.0, 1.0)
-            tone = rgb(np.clip(lin(tone) * np.exp(step * r), 0.02, 6))
+            tone = rgb(np.clip(lin(tone) * np.exp(step * r), 0.02, 16))
             note = '%d pixels, gain %s' % (m.sum(), np.exp(r).round(2))
         if note or was:
             out[k] = dict(tone=[round(float(v), 3) for v in tone], light=dict(height=round(mid[1] - it['pos'][1], 3), unit=round(wide, 3), **{a: [round(float(v), 3) for v in g[a]] for a in g}))
@@ -140,7 +144,7 @@ def main():
             r = np.clip(np.log((q[:, 6:9] + 0.004) / (q[:, 3:6] + 0.004)), -1.3, 1.3)
             s = np.array([surface(q[:, 0], q[:, 1], r[:, c], q[:, 2]) for c in range(3)])
             tone = np.array(old_.get('tone', [a * b for a, b in zip(it.get('tone', [1, 1, 1]), it.get('bark', [1, 1, 1]))]), float)
-            tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 6))
+            tone = rgb(np.clip(lin(tone) * np.exp(step * s[:, 0]), 0.02, 16))
             g = {name: np.clip(np.array(old_.get(name, [0, 0, 0]), float) + step * s[:, a + 1], -0.9, 0.9) for a, name in enumerate(SLOPES)}
             g['span'] = [float(x) for x in (*np.percentile(q[:, 0], [3, 97]), *np.percentile(q[:, 1], [3, 97]))]
             if k not in out:                               # its leaves lie outside the picture or behind the instruments

@@ -9,6 +9,7 @@ var plain := false
 var L: Dictionary
 var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var grass_mats := []               # the low and the tall blades
+var finish: ShaderMaterial         # the last touch over the drawn picture
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
@@ -301,10 +302,27 @@ func _overlay() -> void:
 	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://overlay.gdshader")
+	m.set_shader_parameter("soft", float(P.get("soft", 1.25)))
 	r.material = m
+	finish = m
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_child(r)
 	add_child(cl)
+
+func _faces() -> void:
+	# Tells the last touch where the faces are in the picture: eyes stay dark and clear there
+	var cam := get_viewport().get_camera_3d()
+	var wide := get_viewport().get_visible_rect().size.x
+	var at := PackedVector3Array()
+	for sk: Skeleton3D in find_children("*", "Skeleton3D", true, false):
+		var b := sk.find_bone("head")
+		if b < 0 or at.size() == 4: continue
+		var head := sk.global_transform * sk.get_bone_global_pose(b)
+		var face := head * Vector3(0, 0.19, 0.10)
+		var p := cam.unproject_position(face)
+		at.append(Vector3(p.x, p.y, p.distance_to(cam.unproject_position(face + cam.global_basis.x * 0.21))) / wide)
+	finish.set_shader_parameter("faces", at)
+	finish.set_shader_parameter("face_count", at.size())
 
 func _hud() -> void:
 	# The painted instruments. The same scene draws the playable HUD with other values
@@ -317,6 +335,7 @@ func _hud() -> void:
 
 func _process(_d: float) -> void:
 	frames += 1
+	if finish: _faces()
 	if shot != "" and frames == wait:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shot)
