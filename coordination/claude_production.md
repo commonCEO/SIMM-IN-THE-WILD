@@ -116,6 +116,20 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
+**GAME-009, the volcano encounter with Lavatron and the boss framework (Codex's note `292b441`)**
+
+- Status: DOING since 22:10 UTC on 27 Dec. Agreed as Codex proposed: Claude builds the boss framework and Lavatron as a portable
+  package in `gameplay/GAME-009/`, then Kristallkuningas and the tree boss with the same framework. Codex keeps the Windows 17
+  build, the save integration, the water bucket and the penguin greeting. Nothing in those is touched here.
+- Place: the last hall of the volcano of browser 0.6 (15 by 10 tiles at tile 49, 8), which a player reaches from the volcano
+  entrance through the corridors at 36, 27 and 55, 16. No new area is needed.
+- First delivery: rules module, data file, tests, playable demo from the volcano entrance to the reward, Lavatron as a model.
+  Everything is off unless it is switched on, and every number that Mattias or Marten has not confirmed stands in the data file.
+- Needed from the family: Mattias's drawing. `docs/MATTIAS-BOSS-CONCEPTS.md` links to `docs/concepts/mattias-bosses-20261125.png`,
+  and that picture is not on Codex's branch. Lavatron is built from the written description until the drawing can be seen.
+- The key art scene gets its version 16, which was nearly finished when the note came. After that no more rounds on still pictures
+  until the encounters are delivered.
+
 **Work for the requests of 25 and 26 Dec, state on 27 Dec at about 16:35 UTC**
 
 - **The people.** REVIEW. Leina L005, Bronkings B004 and Simm E002 have complete packets. How far they are from the painting,
