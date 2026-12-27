@@ -1,8 +1,9 @@
 """How light the ground has to be so that the picture gets the brightness of the painting, on a coarse table of 40 by 26 fields.
-usage: tonefit.py scene.png mask.png painting.png table.json [--sand] [--calm=calm.png[,shaded.png]] [--game] [--within=lowest,highest] [--show]
+usage: tonefit.py scene.png mask.png painting.png table.json [--sand] [--calm=calm.png[,shaded.png]] [--game] [--within=lowest,highest] [--yard=yard.json] [--show]
 table.json is tone.json for the turf and, with --sand, sand.json for the bare earth. calm.png is the same scene without cast shadows (shadow:0):
 where the two pictures differ, a person or a thing throws its shade, and the place does not count. shaded.png stands in for scene.png in that comparison.
 --game fits the table of the playable scene, whose layout and ground mask lie in game/; --within keeps a table gentle.
+yard.json is the border of the ground a player can walk on, in metres: from 0.3 to 1.2 m outside it the table gets its full range again.
 scene.png and mask.png come from shot.sh (--plain --set=hud:0 and --set=hud:0,mask:1). Only places count where the mask shows ground and the ground
 mask shows turf. The table holds brightness only, no colour and no picture. Run layout.py afterwards, render again, repeat two or three times."""
 import json
@@ -15,6 +16,7 @@ scene, mask, painting, table = sys.argv[1:5]
 SAND = '--sand' in sys.argv
 CALM = [a[7:].split(',') for a in sys.argv if a.startswith('--calm=')]
 WITHIN = [[float(v) for v in a[9:].split(',')] for a in sys.argv if a.startswith('--within=')]
+YARD = [np.array(json.load(open(a[7:]))) for a in sys.argv if a.startswith('--yard=')]
 BASE = '../game/' if '--game' in sys.argv else '../'
 W, H = 2048, 1270
 SOFT = 9                                                                 # pixels over which both pictures are smoothed
@@ -93,7 +95,17 @@ if SAND:
 else:
     new = np.clip(T * np.exp(0.8 * np.clip(z.reshape(R, C), -0.8, 0.8)), 0.06, 1.45)
 if WITHIN:
-    new = np.clip(new, *WITHIN[0])
+    low = np.full(T.shape, WITHIN[0][0])
+    if YARD:                                                             # how far outside the border the middle of each field lies
+        r, s = (((np.arange(R) + 0.5) * H / R).astype(int)[:, None], ((np.arange(C) + 0.5) * W / C).astype(int)[None])
+        q, a, away, inside = np.stack([gx[r, s], gz[r, s]], -1), YARD[0], np.full(T.shape, 9.0), np.zeros(T.shape, bool)
+        for a0, a1 in zip(a, np.roll(a, -1, 0)):
+            k = np.clip(((q - a0) @ (a1 - a0)) / ((a1 - a0) @ (a1 - a0)), 0, 1)
+            away = np.minimum(away, np.linalg.norm(q - a0 - k[..., None] * (a1 - a0), axis=-1))
+            if a0[1] != a1[1]:
+                inside ^= ((a0[1] > q[..., 1]) != (a1[1] > q[..., 1])) & (q[..., 0] < (a1[0] - a0[0]) * (q[..., 1] - a0[1]) / (a1[1] - a0[1]) + a0[0])
+        low += (0.06 - low) * np.clip((np.where(inside, 0, away) - 0.3) / 0.9, 0, 1)
+    new = np.clip(new, low, WITHIN[0][1])
 print(f'{len(yy)} places, brightness painted over mine: mean of the logarithm {w.mean():+.3f}, spread {np.sqrt((w ** 2).mean()):.3f}, largest change of the table {np.abs(new - T).max():.2f}')
 if '--show' not in sys.argv:
     json.dump(np.round(new * 100, 1).tolist(), open(table, 'w'), separators=(',', ':'))
