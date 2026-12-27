@@ -21,7 +21,7 @@ const SOLID := {
 	"berry_bush": {"half": Vector2.ZERO, "r": 0.36}, "berry_bush_b": {"half": Vector2.ZERO, "r": 0.36}, "berry_small": {"half": Vector2.ZERO, "r": 0.22},
 	"flower_mound": {"half": Vector2(0.27, 0.12), "r": 0.26, "off": Vector2(0.0, 0.02)},
 	"oak": {"half": Vector2.ZERO, "r": 0.44}, "oak_smith": {"half": Vector2.ZERO, "r": 0.44}, "oak_front": {"half": Vector2.ZERO, "r": 0.44}, "oak_low": {"half": Vector2.ZERO, "r": 0.44}, "birch": {"half": Vector2(0.2, 0.0), "r": 0.22}, "pine": {"half": Vector2.ZERO, "r": 0.28}, "pine_tall": {"half": Vector2.ZERO, "r": 0.28}, "pine_leina": {"half": Vector2.ZERO, "r": 0.28}, "pine_back": {"half": Vector2.ZERO, "r": 0.28}, "pine_left": {"half": Vector2.ZERO, "r": 0.28}, "pine_front": {"half": Vector2.ZERO, "r": 0.28}, "pine_right": {"half": Vector2.ZERO, "r": 0.28},
-	"mound_a": {"half": Vector2(0.18, 0.10), "r": 0.36}, "mound_b": {"half": Vector2(0.12, 0.0), "r": 0.26}, "mound_lime": {"half": Vector2(0.22, 0.05), "r": 0.30}, "mound_dark": {"half": Vector2(0.22, 0.05), "r": 0.30},
+	"mound_a": {"half": Vector2(0.18, 0.10), "r": 0.36}, "mound_b": {"half": Vector2(0.12, 0.0), "r": 0.26}, "bush_foot": {"half": Vector2(0.12, 0.0), "r": 0.26}, "bush_buds": {"half": Vector2(0.12, 0.0), "r": 0.26}, "mound_lime": {"half": Vector2(0.22, 0.05), "r": 0.30}, "mound_dark": {"half": Vector2(0.22, 0.05), "r": 0.30},
 	"leina": {"half": Vector2.ZERO, "r": 0.24}, "bronkings": {"half": Vector2.ZERO, "r": 0.27},
 }
 const KIND := {

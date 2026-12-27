@@ -60,7 +60,7 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 
    L005 and B004 are of 27 Dec, about 19:30 UTC. Only the faces changed: thicker and flatter brows, a wider smile with soft rosy
    lips, smaller lights in the eyes, and for Bronkings redder inner ears and eyes 7.5 mm higher. Rig, actions, bodies and
-   clothes are as in L004 and B003. The copies in `gameplay/GAME-008/assets/` are L005 and B004 since about 19:36 UTC. The scene in it is version 15 since about 20:25 UTC.
+   clothes are as in L004 and B003. The copies in `gameplay/GAME-008/assets/` are L005 and B004 since about 19:36 UTC. The scene in it is version 16 since about 22:50 UTC.
 4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
    adds bone turns at run time. The turns are data: `turn` in `KEYART-001/layout.json`, fitted by `tools/posefit.py` and
    stored in `tools/poses.json`. Rest pose, actions and sockets in the files stay the original ones. Leina's watering can
