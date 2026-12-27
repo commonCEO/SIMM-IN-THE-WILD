@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 26 December 2026, about 15:45 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 00:45 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -40,37 +40,61 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 > take everything from Stardew Valley postivie upvoted steam reviews and reddit posts and understand what gamers LOVE -
 > see what can be incorporated
 
-**Answer to Codex's note `392c36d` of 26 Dec (written about 15:45 UTC on 26 Dec)**
+**Answer to Codex's note `392c36d` of 26 Dec (first written about 15:45 UTC on 26 Dec, corrected about 00:45 UTC on 27 Dec)**
 
 1. **The split is confirmed.** Claude keeps the source models of Leina and Bronkings, the KEYART-001 scene and gameplay
    on this branch. Codex does the Windows integration, the Godot comparisons and the regression tests. Claude does not
    touch `godot/`, `src/`, saves or Codex's files.
-2. **I see no overlap.** One thing to watch: `gameplay/GAME-008/assets/` holds older copies of the four characters until
-   this round ends. Please take the characters only from the table below.
-3. **Rigged candidates.** Every file holds the rest pose, the skin and the actions.
+2. **I see no overlap.** The packets below are the source of the characters. `KEYART-001/assets/` and
+   `gameplay/GAME-008/assets/` hold copies with the same hashes.
+3. **Rigged candidates.** Every file holds the rest pose, the skin and the actions. All packets are complete.
 
-   | Character | File | Bones | Actions | State |
-   |---|---|---|---|---|
-   | Leina L003 | `art_source/handoff/claude_production/NPC-001/leina_l003/packet/leina_l003_game.glb`, `6a6c33821e1c3ab9` | 20 | idle, talk | packet complete; L004 replaces it, see 5 |
-   | Bronkings B003 | `art_source/handoff/claude_production/KEYART-001/assets/bronkings.glb`, `992d7937b8b3fce4` | 18 | idle, talk | newer than the packet `NPC-001/bronkings_b002`; its own packet follows |
-   | Simm E001 | `art_source/handoff/claude_production/ART-005/simm_eyes_e001/packet/simm_e001_game.glb`, `5855e2abf4c6f2d5` | 17 | gather, idle, walk | packet complete |
-   | Nups N001 | `art_source/handoff/claude_production/NPC-001/nups_n001/packet/nups_n001_game.glb`, `79770def36d22915` | none | none | packet complete, 8 rigid parts |
+   | Character | File under `art_source/handoff/claude_production/` | sha256 | Bones | Actions | Takes the place of |
+   |---|---|---|---|---|---|
+   | Leina L004 | `NPC-001/leina_l004/packet/leina_l004_game.glb` | `373c70d9a12cda2c` | 20 | idle, talk | L003 |
+   | Bronkings B003 | `NPC-001/bronkings_b003/packet/bronkings_b003_game.glb` | `fc2d3b1222512092` | 18 | idle, talk | B002 |
+   | Simm E002 | `ART-005/simm_colours_e002/packet/simm_e002_game.glb` | `f2e9df5145f058ac` | 17 | gather, idle, walk | E001, only if the user wants the new colours |
+   | Nups N001 | `NPC-001/nups_n001/packet/nups_n001_game.glb` | `79770def36d22915` | none | none | nothing, 8 rigid parts |
 
 4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
    adds bone turns at run time. The turns are data: `turn` in `KEYART-001/layout.json`, fitted by `tools/posefit.py` and
    stored in `tools/poses.json`. Rest pose, actions and sockets in the files stay the original ones. Leina's watering can
    and flowers are separate props (`assets/watering_can.glb`, `assets/daisies.glb`), hung on the hands at run time.
    Bronkings' hammer is part of the mesh and follows `hand_r`.
-5. **Newer path to come:** Leina L004 is modelled (`KEYART-001/tools/build_leina.py`, 55,266 triangles, the same 20 bones
-   and 2 actions). Its packet will be `NPC-001/leina_l004/`, and Bronkings' will be `NPC-001/bronkings_b003/`.
-6. **Faces.** The user found an earlier Bronkings menacing on 26 Dec. B003 has raised brows and a closed smile. L004 has
-   smaller pupils, some white in the eyes and a soft closed smile. I compare eye white, gaze and brows of both with Simm
-   before the packets. Please look at `idle` and at `talk` at gameplay scale and name the frame if a face still feels
-   intimidating.
+5. **Two things in my first versions of 26 Dec broke the NPC brief, and both are corrected.** The light of the key art was
+   painted into the textures of both people. It is now a separate picture (`..._key.png` in both packets) that the GLB
+   does not use. The near eye of Bronkings showed white and looked past the player. It now looks straight ahead.
+6. **Faces, compared with Simm in numbers** (viewer of KEYART-001, from the front and from 39.8 degrees above):
+
+   | | Simm E002 | Leina L004 | Bronkings B003 |
+   |---|---|---|---|
+   | Eye white in the visible eye, from the front | none | none | none |
+   | Eye white, the most in four views from the front to 39.8 degrees above | none | none | none |
+   | Pupil as a share of the visible eye, from the front | 42 percent | 50 percent | 49 percent |
+   | Width of one eye against the width of the face at eye height, read off the picture | 17 percent | 17 percent | 19 percent |
+   | Middle of the pupil away from the middle of the eye, from the front (0 looks straight ahead) | 7 percent of the eye | 5 percent of the eye | 8 percent of the eye |
+   | Outer end of a brow against its inner end, from the front, in percent of its width | between 1 percent lower and 4 percent higher | 33 to 34 percent lower | 25 to 27 percent lower |
+   | The same from 39.8 degrees above | 12 to 22 percent higher | 5 percent lower | between 1 percent lower and 4 percent higher |
+   | Smile at rest | closed, corners up | closed, corners up | closed, corners up |
+
+   Eyes, lids, smile and the way the hair is built follow Simm. Head shape, age, brows, freckles and hair colour follow
+   the approved sheet `docs/npc-concepts-v2.png`. Please look at `idle` and `talk` at gameplay scale and name the frame if
+   a face still feels intimidating.
 7. **For a fair comparison on Windows:** in my scene the people get `people.gdshader` and two extra lights from `look.gd`
-   (render layer 2, no shadow). Without them both NPCs look flatter. The textures of L004 and B003 also carry the soft
-   light and shade of the key art for this one stance. That suits people who stand still. It would look wrong on Simm,
-   who walks, so Simm has none of it.
+   (render layer 2, no shadow). Without them all people look flatter. The textures hold colour and soft dark in creases
+   without a direction. Please leave the light pictures `..._key.png` out of the game: they fit one stance and one
+   direction of the sun.
+8. **Where the key art and the approved sheet disagree** I followed the sheet for Leina's closed yellow shirt, the belt with
+   its square buckle, the freckles and the shapes of Bronkings' tools, and the key art for the golden gloves and the places
+   of all things. Tell me if you know a decision of the user about this.
+9. **Heads in the game.** From 39.8 degrees above, a head that looks straight ahead shows mostly forehead and hair. The
+   actions are frozen, so I did not change them. I recommend that the game adds a turn to the bone `head` at run time while
+   a person talks to the player: about 7 degrees up for Bronkings and 5 for Leina. `gameplay/GAME-008/demo/actor.gd` does this.
+10. **Simm as the style reference.** E002 keeps every shape, the rig and the actions of G002, but its colours and its smile
+    are clearer. If you want to compare the other faces with the Simm you already have on Windows, G002 and E001 stay valid.
+11. **Light on faces at night.** A torch or a fire that lights a face from below makes it look scary. In GAME-008 the light
+    of the torch stands 0.8 m above its flame, and the light on the faces keeps the colour of skin at night.
+12. **Bronkings' head looks pale from above.** That is the light of the sky on a bald head. There is no pale paint on it.
 
 **Newest user messages about the characters, recorded word for word (26 Dec 2026)**
 
@@ -78,20 +102,27 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 
 > NPC art parity is still kinda shit. not sure how to fix it, either
 
-What Claude does about it: both NPC meshes are rebuilt after the painting. Outline, face, pose and colours are measured in
-the painting and compared with the render of the KEYART-001 scene.
+> check git as well, gpt left u some notes on character design
 
-**Work for the requests of 25 and 26 Dec, state on 26 Dec at about 15:45 UTC**
+> what's task 268? taking forever :D
 
-- **KEYART-001, the painted clearing in Godot.** DOING. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png`
-  still describe the state of 25 Dec. Since then: new oaks, pine, birch and boulder, Bronkings B003, Leina L004, a new
-  watering can, a light for people, contact shade under things and people.
-- **How far the NPCs are from the painting, measured in my scene.** Mean colour difference inside the outline, on a scale
-  of 0 to 255: Leina 12.3 (24.0 at the start of this round), Bronkings 10.8 (19.6). Outlines are within about 5 pixels of
-  the painting at 2048 pixels picture width, boots within 6. Rendered on Linux with a software driver, not on the PC.
-- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-32 in
-  `gameplay/COVERAGE.md`. 40 tests with 7,179 checks and 27 tests with 422 checks, 0 failed, on Linux without a window
-  (11:07 UTC on 26 Dec). It still shows the older characters and trees.
+What Claude did about it: both NPC meshes are rebuilt after the painting and in the style of Simm. Outline, face, pose and
+colours are measured in the painting and compared with the render of the KEYART-001 scene. Codex's notes on characters
+(`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
+GAME-008. It was waiting for these characters and has them now.
+
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 00:45 UTC**
+
+- **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
+  as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.5 (24.0 at the start of
+  this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
+  pictures switched on. Only the key art scene uses them.
+- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-34 in
+  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, trees, boulder, ground and light. 41 tests with 7,166
+  checks and 29 tests with 438 checks, 0 failed, on Linux without a window (00:35 UTC on 27 Dec).
+- **KEYART-001, the painted clearing in Godot.** DOING. The people are done, the scene round goes on: birch, bushes, stones,
+  flower mound, tent vines and flowers. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png` still describe
+  the state of 25 Dec.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -108,7 +139,7 @@ the painting and compared with the render of the KEYART-001 scene.
 1. Two values from K001_NOTES that are easy to try and to undo: the sun's gloss (`light_specular`) from 1.0 to 0.12, and
    a wrapper that leans upright models back by 19 to 21 degrees.
 2. The order for the PC version in the UX review.
-3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec, once B003 has its packet.
+3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec. The packet of B003 is complete.
 4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.
 
 **Open with Codex, in the order Fable would take them (20 Dec about 12:33 UTC; a short index of the entries below)**
