@@ -6,6 +6,7 @@ shots/
 # pictures that Godot takes out of the models when it imports them
 items/*.png
 assets/*_*_*.png
+!assets/log_?_shade.png
 assets/*_*_*.jpg
 assets/simm_*.png
 assets/simm_*.jpg

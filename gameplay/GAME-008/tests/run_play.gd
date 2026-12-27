@@ -195,7 +195,7 @@ func fresh() -> void:
 	run(0.1)
 
 
-const PLACES := {"stone_b": Vector2(-0.40, 1.29), "berry_bush": Vector2(-1.23, 0.77), "oak_smith": Vector2(3.44, -4.17), "log_b": Vector2(1.48, 0.69), "log_c": Vector2(0.71, 1.29)}
+const PLACES := {"stone_b": Vector2(-0.40, 1.29), "berry_bush_b": Vector2(-1.23, 0.77), "oak_smith": Vector2(3.44, -4.17), "log_b": Vector2(1.48, 0.69), "log_c": Vector2(0.71, 1.29)}
 
 func the(asset: String) -> String:
 	# the key of the thing that a test means
@@ -396,7 +396,7 @@ func test_mouse_on_the_ground() -> bool:
 	click(m.world.screen(Vector3(to.x, 0, to.y)))
 	until(func(): return m.route.is_empty())
 	check(m.pos.distance_to(to) < 0.15, "Simm walks to the place that was clicked (%s)" % m.pos)
-	click(on_screen(the("berry_bush")))
+	click(on_screen(the("berry_bush_b")))
 	until(func(): return m.c.have("berries") > 0)
 	check(m.c.have("berries") >= 3, "a click on a bush goes there and picks the berries")
 	click(on_screen("tent"))
@@ -1248,8 +1248,8 @@ func _leaf(n: Node3D) -> Material:
 
 func test_a_picked_bush_keeps_its_light() -> bool:
 	# plants have the soft light of the painting. A picked bush is another model: it must not change its colour
-	var id := the("berry_bush")
-	m.world._swap(id, "berry_bush_bare", 1.0)
+	var id := the("berry_bush_b")
+	m.world._swap(id, "berry_bush_b_bare", 1.0)
 	var full := _leaf(m.world.nodes[id])
 	var bare := _leaf(m.world.other[id])
 	check(full is ShaderMaterial and bare is ShaderMaterial, "both have the soft light")
@@ -1408,7 +1408,7 @@ func test_english() -> bool:
 	var words := JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json")) as Dictionary
 	var en := {}
 	for k in words: en[words[k].en] = true
-	for id in [the("log_b"), "boulder", "bench", "tent", "leina", the("berry_bush"), the("oak_smith")]:
+	for id in [the("log_b"), "boulder", "bench", "tent", "leina", the("berry_bush_b"), the("oak_smith")]:
 		beside(id)
 		check(m.hud.v.prompt != null and en.has(m.hud.v.prompt.text), "%s: the sign is English (%s)" % [id, m.hud.v.prompt.text if m.hud.v.prompt else ""])
 	check((m.hud.v.goal.text as String).begins_with("Make"), "the goal is English (%s)" % m.hud.v.goal.text)

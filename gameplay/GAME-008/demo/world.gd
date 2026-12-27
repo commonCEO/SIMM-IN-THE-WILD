@@ -90,7 +90,7 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.62, 1.09, 3.05, false], "oak_low": [1.58, 1.17, 3.05, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.00, 0.12, 3.2, true]}
+const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.62, 1.09, 3.05, false], "oak_low": [1.58, 1.17, 3.05, false], "birch": [1.20, 1.30, 3.13, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.00, 0.12, 3.2, true], "pine_front": [1.05, 0.73, 3.2, true], "pine_right": [1.24, 0.86, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
@@ -278,7 +278,7 @@ func used(key: String, from: Vector2) -> void:
 			_swap(key, "rubble", 1.0)
 		"bush":
 			n.visible = false
-			_swap(key, "berry_bush_bare", 1.0)
+			_swap(key, L["items"][yard.things[key].i].asset + "_bare", 1.0)          # every bush has a picked twin: the same leaves without berries
 		_:
 			_add(0.20, func(p: float) -> void:
 				n.transform = Transform3D(b.basis * Basis.from_scale(Vector3.ONE * maxf(0.03, 1.0 - p * p)), b.origin + Vector3(0, 0.55 * p, 0)),
@@ -303,7 +303,7 @@ func _swap(key: String, to: String, s: float) -> void:
 		else:
 			o.add_child((load("res://assets/%s.glb" % to) as PackedScene).instantiate())
 			o.transform = b if to != "stump" else Transform3D(Basis.from_scale(Vector3.ONE * s), b.origin)
-			if to == "berry_bush_bare": _tint(o, L["items"][yard.things[key].i])          # the same leaves in the same light
+			if to.ends_with("_bare"): _tint(o, L["items"][yard.things[key].i])             # the same leaves in the same light
 		add_child(o)
 		other[key] = o
 	other[key].visible = true

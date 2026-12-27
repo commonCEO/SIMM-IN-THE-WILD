@@ -121,10 +121,11 @@ GAME-008. It was waiting for these characters and has them now.
   pictures switched on. Only the key art scene uses them.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-40 in
   `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, every model of the key art scene in its version of 07:10 UTC
-  and the soft light of the plants. Since about 14:00 UTC it has the oaks and pines of the scene's version of 13:40 UTC. The newer
-  plants of 16:35 UTC come next. The border of the walkable ground and the footprints were measured again. The faults that
+  and the soft light of the plants. Since about 14:00 UTC it has the oaks and pines of the scene's version of 13:40 UTC, since
+  about 16:45 UTC also the plants, the fallen branches and the seams of the ground of 16:35 UTC. The border of the walkable
+  ground and the footprints were measured again. The faults that
   an independent check found in it are repaired. 48 tests with 7,605 checks and 40 tests with 904 checks, 0 failed, on Linux
-  without a window (07:35 UTC on 27 Dec).
+  without a window (16:40 UTC on 27 Dec). The pictures in `evidence/` still show the older trees and bushes.
 - **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
   bushes, flower bed, tent, workbench, boulder, branches, stones, flowers, turf and light are new since 25 Dec.
   `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. The newest version is of 27

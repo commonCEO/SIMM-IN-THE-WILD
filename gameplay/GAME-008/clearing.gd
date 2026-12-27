@@ -14,7 +14,7 @@ var heads := []                    # the skeletons with a head, see _faces()
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
-const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "pine_tall", "birch"]
+const TREES := ["oak", "oak_smith", "oak_front", "oak_low", "pine", "pine_tall", "pine_front", "pine_right", "birch"]
 var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
 var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 
@@ -92,6 +92,12 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask_span", m.span)
 	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.945), P.get("sg", 0.685), P.get("sb", 0.68)))
 	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.60), P.get("tb", 0.81)))
+	var sx := PackedVector4Array()
+	var sz := PackedVector3Array()
+	for q in m.seam_x: sx.append(Vector4(q[0], q[1], q[2], q[3]))
+	for q in m.seam_z: sz.append(Vector3(q[0], q[1], q[2]))
+	mat.set_shader_parameter("seam_x", sx)
+	mat.set_shader_parameter("seam_z", sz)
 	for k in ["tile_line", "tile_tone", "relief"]:
 		if P.has(k): mat.set_shader_parameter(k, P[k])
 	mi.material_override = mat
@@ -228,11 +234,15 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 
 func _blot(n: Node3D, it: Dictionary) -> void:
 	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
+	var own := "res://assets/%s_shade.png" % it.asset
+	if ResourceLoader.exists(own):                         # a fallen branch: its shade has the shape of the branch. The picture covers 96 by 72 centimetres
+		_dark(n, 0.48 * it.scale, 0.36 * it.scale, P.get("wood_shade", 0.92), it.yaw, Vector3(it.pos[0], 0.010, it.pos[2]), [0.13, 0.12, 0.13], load(own))
+		return
 	var off := Vector2(0.02, 0.01) if it.has("soles") else Vector2(0.045, 0.028)      # a loose thing has its shade on the side away from the sun
-	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + off.x, 0.010, it.pos[2] + off.y))
+	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + off.x, 0.010, it.pos[2] + off.y), [] if it.has("soles") else [0.12, 0.20, 0.23])
 	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]), b[6] if b.size() > 6 else [])
 
-func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := []) -> void:
+func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := [], pic: Texture2D = null) -> void:
 	var m := MeshInstance3D.new()
 	var q := PlaneMesh.new()
 	q.size = Vector2(w, d) * 2.0
@@ -241,6 +251,9 @@ func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, 
 	mat.shader = load("res://blot.gdshader")
 	if tint.size() == 3: mat.set_shader_parameter("tint", Vector3(tint[0], tint[1], tint[2]))
 	mat.set_shader_parameter("dark", dark)
+	if pic:
+		mat.set_shader_parameter("pic", pic)
+		mat.set_shader_parameter("drawn", 1.0)
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(m)
