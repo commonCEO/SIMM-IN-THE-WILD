@@ -101,7 +101,7 @@ func set_scene(id: String) -> void:
 	boss = figures[id]
 	for f in figures: figures[f].visible = f == id
 	for i in _pool.size(): _pool[i].material_override = _glowing() if i % 2 else _clay(scene.bits[1])
-	for d in _drops: d.material_override = _glowing()
+	for d in _drops: _dress(d)
 	place = ""
 
 
@@ -117,9 +117,19 @@ func _mark() -> void:
 	q.visible = false
 	add_child(q)
 	_marks.append(q)
-	var d := _ball(0.30, _glowing() if scene else _clay("8a6f60"))
+	var d := _ball(0.30, _clay("8a6f60"))
+	if scene: _dress(d)
 	add_child(d)
 	_drops.append(d)
+
+
+## What falls from above: a glowing drop, or a blunt crystal.
+func _dress(d: MeshInstance3D) -> void:
+	d.material_override = _glowing()
+	var s: SphereMesh = d.mesh
+	s.radial_segments = 6 if scene.get("facets", false) else 16
+	s.rings = 1 if scene.get("facets", false) else 8
+	s.height = 0.95 if scene.get("facets", false) else 0.6
 
 
 func _place(id: String, outside: bool, p: Dictionary, lights: Array) -> Dictionary:

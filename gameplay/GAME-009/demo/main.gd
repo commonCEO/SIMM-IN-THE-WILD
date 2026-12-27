@@ -87,6 +87,7 @@ func say(what: String) -> String:
 
 func new_start(at_door: bool) -> void:
 	w = Players.at_door(["hand", "axe", "pickaxe", "bow", "torch"], false, id) if at_door else Players.world(["hand", "axe", "pickaxe", "bow", "torch"], false, id)
+	w.state.crystalFound = true                             # the crystal of 0.6 lies in the middle of both halls until it is taken once
 	stage.set_scene(id)
 	Boss.enable(w, Players.defs(), on, {"calm": calm})
 	w.log.clear()

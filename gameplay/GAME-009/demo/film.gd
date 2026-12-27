@@ -78,6 +78,10 @@ func _play() -> void:
 	print("pictures ", n, " ", m.w.boss.get("mode", ""))
 
 
+func _def() -> Dictionary:
+	return m.w.boss_defs[m.id]
+
+
 func _run(seconds: float) -> void:
 	for i in roundi(seconds * 60.0): m.tick(1.0 / 60.0)
 
@@ -89,7 +93,7 @@ func _hall(x: float, y: float, stage := 0, step := 0, hearts := 5) -> void:
 	m.w.state.health = hearts
 	m.w.boss.stage = stage
 	m.w.boss.step = step
-	m.w.boss.hp = 60.0 if stage == 0 else 30.0
+	m.w.boss.hp = _def().health * _def().stages[stage].from
 	m.w.boss.mode = "pause"
 	m.w.boss.t = 0.0
 	m.w.boss.d = 0.4
@@ -130,6 +134,30 @@ func _take(n: String) -> void:
 		"drops":
 			_hall(52.6, 15.0, 1, 1)
 			_run(1.72)
+		"spring":                                           # the four attacks of Kristallkuningas
+			_hall(53.2, 15.0)
+			_run(1.3)
+		"stomp":
+			_hall(57.6, 14.6, 0, 1)
+			_run(1.25)
+		"fan":
+			_hall(54.6, 15.4, 1, 0)
+			_run(1.4)
+		"rain":
+			_hall(53.4, 14.8, 2, 0)
+			_run(1.72)
+		"springs":
+			_hall(59.8, 15.0)
+			_run(1.0)
+			m.w.state.player.y -= 76.0
+			_until("strike")
+			_run(0.1)
+		"rains":
+			_hall(53.4, 14.8, 2, 0)
+			_run(1.0)
+			m.w.state.player.y -= 62.0
+			_until("strike")
+			_run(0.12)
 		"strike":
 			_hall(54.4, 14.6)
 			_run(1.0)
@@ -159,7 +187,7 @@ func _take(n: String) -> void:
 			m.w.invulnerable = 9.0
 			_until("tired")
 			m.w.invulnerable = 0.0
-			m.w.boss.hp = 41.0
+			m.w.boss.hp = _def().health * 0.68
 			_run(1.4)
 			_press(JOY_BUTTON_X)
 			_run(0.08)
@@ -167,7 +195,7 @@ func _take(n: String) -> void:
 			_hall(56.5, 14.4)
 			m.w.boss.mode = "tired"
 			m.w.boss.d = 4.0
-			m.w.boss.hp = 31.0
+			m.w.boss.hp = _def().health * _def().stages[1].from + 1.0
 			_run(0.4)
 			_press(JOY_BUTTON_X)
 			_run(0.7)

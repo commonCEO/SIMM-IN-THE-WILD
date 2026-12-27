@@ -23,6 +23,7 @@ const FRIEND_REACH := 66.0
 const SWING_REACH := 52.0            # game.js:410 counts from the middle of a creature, which is right for a bat
 const WIDE := 20.0                   # a boss is wider: so much further away a swing still lands
 const ARROW_WIDE := 24.0             # and so far beside the middle an arrow still lands (0.6: 20 from the middle)
+const OUT_OF_SIGHT := 320.0        # px: the window of the PC version shows about 200 px up and down
 const OUTSIDE_RANGE := 960.0         # a boss of the open land is there when its hall is nearer than this
 const TOUCH := 28.0                  # game.js:475 hurts Simm within 25 of a creature. The stand-in never comes this near
 
@@ -63,10 +64,29 @@ static func here(w: Dictionary) -> String:
 			continue
 		var room := Rules.hall(w.boss_defs[id])
 		var d := p.distance_to(p.clamp(room.position, room.end))
+		if not _appears(w, id, d):
+			continue
 		if d < least:
 			least = d
 			best = id
 	return best
+
+
+## A boss with "appears" comes only when that note is true in the save, such as "crystalFound": the first way to the crystal of 0.6 stays
+## as it was. When the note becomes true while Simm is there, the boss waits until the hall is out of sight and never pops up.
+static func _appears(w: Dictionary, id: String, far: float) -> bool:
+	var note: String = w.boss_defs[id].get("appears", "")
+	if note == "" or w.get("boss_id", "") == id:
+		return true
+	if not w.has("boss_waits"):
+		w.boss_waits = {}
+	if not bool(w.state.get(note, false)):
+		w.boss_waits[id] = true
+		return false
+	if w.boss_waits.has(id) and far <= OUT_OF_SIGHT:
+		return false
+	w.boss_waits.erase(id)
+	return true
 
 
 ## The list of 0.6 in which swings and arrows look: the bats of a cave, outside the creatures of the night, which are never saved.

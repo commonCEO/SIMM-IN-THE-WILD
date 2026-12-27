@@ -48,6 +48,7 @@ func setup(look_: Dictionary) -> void:
 	skin.set_shader_parameter("cold", load("res://assets/%s_cool.png" % look.model))
 	skin.set_shader_parameter("glow", load("res://assets/%s_glow.png" % look.model))
 	skin.set_shader_parameter("tall", float(look.tall))
+	skin.set_shader_parameter("crust", float(look.get("crust", 1.0)))
 	_bones = model.find_child("Skeleton3D", true, false)
 	_head = _bones.find_bone("head")
 	player = model.find_child("AnimationPlayer", true, false)

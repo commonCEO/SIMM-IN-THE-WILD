@@ -15,6 +15,8 @@ const TESTS := [
 	"test_texts",
 	"test_route_by_pad",
 	"test_route_by_keyboard",
+	"test_the_king_by_pad",
+	"test_the_king_by_keyboard",
 	"test_marks_are_where_the_rules_are",
 	"test_many_marks_and_a_row",
 	"test_the_arrow_from_every_room",
@@ -117,9 +119,10 @@ func check(ok: bool, what: String) -> void:
 	if not ok and failures.size() < 400: failures.append("%s: %s" % [current, what])
 
 
-func scene(size := Vector2i(1600, 900)):
+func scene(size := Vector2i(1600, 900), id := "lavatron"):
 	root.size = size
 	var m = Main.instantiate()
+	m.id = id
 	root.add_child(m)
 	await process_frame
 	m.auto = false
@@ -157,13 +160,14 @@ func test_texts() -> bool:
 
 
 ## From the first step to the present. What the signs say belongs to what happens.
-func _route(keys: bool) -> bool:
-	var m = await scene()
+func _route(keys: bool, id := "lavatron") -> bool:
+	var m = await scene(Vector2i(1600, 900), id)
+	var def: Dictionary = Players.defs()[id]
 	var h := Hands.new(m, "child", 3, keys)
 	h.frame()
 	check(m.hud.v.goal.text == m.say("goal_enter"), "goal: go in")
 	check(m.hud.v.arrow != null, "an arrow shows the entrance")
-	check(h.walk_in(), "the way to the hall can be walked")
+	check(h.walk_in(id), "the way to the hall can be walked")
 	check(m.hud.v.goal.text == m.say("goal_cool"), "at the door of the hall: cool it down")
 	check(m.stage.place == m.stage.scene.hall, "the hall is drawn")
 	check(m.pad_on != keys, "the signs belong to the device in the hands")
@@ -175,26 +179,26 @@ func _route(keys: bool) -> bool:
 		for x in texts_on(m): seen[x] = true
 		if m.w.boss.mode == "tired": check(m.hud.v.prompt != null and m.hud.v.prompt.key == "x", "tired: the sign shows the button")
 		if m.w.boss.mode in ["warn", "strike", "tired"]: check(m.bar.v.on, "the bar is there in the fight")
-	check(m.w.boss.mode == "won", "Lavatron has cooled down")
-	for id in ["goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(id)), "the sign '%s' was shown" % id)
-	check(seen.keys().any(func(x): return x in [m.say("warn_slam"), m.say("warn_spin")]), "the first warnings are said in words")
+	check(m.w.boss.mode == "won", "%s has calmed down" % id)
+	for x in ["goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(x)), "the sign '%s' was shown" % x)
+	check(seen.keys().any(func(x): return x in def.attacks.keys().map(func(a): return m.say("warn_" + a))), "the first warnings are said in words")
 	for i in 30: h.frame()
 	check(not m.bar.v.on, "no bar over a friend")
 	check(m.hud.v.goal.text == m.say("goal_gift"), "goal: the present")
-	var g: Vector2 = Rules.gift_at(m.w.boss_defs.lavatron, m.w.boss)
+	var g: Vector2 = Rules.gift_at(def, m.w.boss)
 	check(m.stage._gift.visible, "the present can be seen")
 	h.walk_to(g, 40.0, 10.0)
 	h.frame()
 	check(m.hud.v.prompt != null and m.hud.v.prompt.key == "a" and m.hud.v.prompt.text == m.say("gift"), "the present says A")
 	h.press(0)
-	check(int(m.w.state.inventory.get("star", 0)) == 2 and int(m.w.state.inventory.get("crystal", 0)) == 1, "two star metal and one crystal in the bag")
-	check(m.hud.v.rows.size() == 2 and m.hud.v.flying.size() == 3, "both things are shown on their way to the bag")
+	for x in def.gift.items: check(int(m.w.state.inventory.get(x, 0)) == int(def.gift.items[x]), "%s of the present is in the bag" % x)
+	check(m.hud.v.rows.size() == 2 and m.hud.v.flying.size() == def.gift.items.values().reduce(func(a, b): return a + b), "both things are shown on their way to the bag")
 	check(not m.stage._gift.visible, "the present is gone from the floor")
 	h.press(0)
 	for i in 60: h.press(0)
-	check(int(m.w.state.inventory.star) == 2, "there is no second present")
+	for x in def.gift.items: check(int(m.w.state.inventory[x]) == int(def.gift.items[x]), "there is no second present")
 	check(m.hud.v.goal.text == m.say("goal_done"), "goal: a friend")
-	print("    %s: %.0f s in the hall, hearts left %d" % ["keys" if keys else "pad", t, int(m.w.state.health)])
+	print("    %s, %s: %.0f s in the hall, hearts left %d" % [id, "keys" if keys else "pad", t, int(m.w.state.health)])
 	return true
 
 
@@ -206,8 +210,20 @@ func test_route_by_keyboard() -> bool:
 	return await _route(true)
 
 
+func test_the_king_by_pad() -> bool:
+	return await _route(false, "king")
+
+
+func test_the_king_by_keyboard() -> bool:
+	return await _route(true, "king")
+
+
 func test_marks_are_where_the_rules_are() -> bool:
-	var m = await scene()
+	return await _marks("lavatron") and await _marks("king")
+
+
+func _marks(id: String) -> bool:
+	var m = await scene(Vector2i(1600, 900), id)
 	m.new_start(true)
 	var h := Hands.new(m, "child", 5)
 	var t := 0.0
@@ -225,6 +241,8 @@ func test_marks_are_where_the_rules_are() -> bool:
 			var c: Vector3 = m.stage.at(s.x, s.y) if s.kind == "circle" else m.stage.at((s.x + s.x2) / 2.0, (s.y + s.y2) / 2.0)
 			check(Vector2(shown[i].position.x - c.x, shown[i].position.z - c.z).length() < 0.02, "the mark lies on its shape")
 	check(kinds.size() == 2, "rings and strips were seen")
+	m.queue_free()
+	await process_frame
 	return true
 
 
@@ -385,9 +403,13 @@ func _inside(r: Rect2, all: Rect2, what: String) -> void:
 
 
 func test_signs_do_not_cover_each_other() -> bool:
+	return await _signs("lavatron") and await _signs("king")
+
+
+func _signs(id: String) -> bool:
 	for size in [Vector2i(1600, 900), Vector2i(1280, 800), Vector2i(2560, 1080), Vector2i(1024, 768)]:
 		for lang in ["et", "en"]:
-			var m = await scene(size)
+			var m = await scene(size, id)
 			m.lang = lang
 			m.new_start(true)
 			var h := Hands.new(m, "beginner", 2)
@@ -400,17 +422,17 @@ func test_signs_do_not_cover_each_other() -> bool:
 				await process_frame
 				var all := Rect2(Vector2.ZERO, m.hud.size)
 				var q: Dictionary = m.hud.rects
-				var what := "%dx%d %s %s" % [size.x, size.y, lang, m.w.boss.mode]
+				var what := id + " %dx%d %s %s" % [size.x, size.y, lang, m.w.boss.mode]
 				_inside(m.bar.rect, all, "bar " + what)
-				for id in q:
-					if (q[id] as Rect2).has_area(): got[id] = true
+				for x in q:
+					if (q[x] as Rect2).has_area(): got[x] = true
 				if m.bar.rect.has_area(): got.boss_bar = true
-				for id in ["prompt", "goal", "banner", "hearts"]: _inside(q.get(id, Rect2()), all, id + " " + what)
+				for x in ["prompt", "goal", "banner", "hearts"]: _inside(q.get(x, Rect2()), all, x + " " + what)
 				if m.hud.v.prompt != null and m.bar.rect.has_area():
 					var over: Rect2 = m.bar.rect.intersection(q.get("prompt", Rect2()))
 					check(over.get_area() < 0.04 * m.bar.rect.get_area(), "the sign does not hide the bar, %s: %s, %s" % [what, over, m.hud.v.prompt.text])
 				if m.bar.rect.has_area(): check(not m.bar.rect.intersects(q.get("goal", Rect2())), "the bar leaves the goal free, " + what)
-			for id in ["boss_bar", "prompt", "goal", "banner", "hearts"]: check(got.has(id), "%s was drawn at all" % id)
+			for x in ["boss_bar", "prompt", "goal", "banner", "hearts"]: check(got.has(x), "%s was drawn at all" % x)
 			m.queue_free()
 			await process_frame
 	return true

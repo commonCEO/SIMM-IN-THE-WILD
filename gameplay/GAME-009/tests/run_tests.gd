@@ -48,6 +48,8 @@ const TESTS := [
 	"test_two_bosses_in_one_cave",
 	"test_a_boss_outside",
 	"test_running_out_of_the_door_still_wins",
+	"test_the_king_by_pad",
+	"test_the_king_comes_after_the_crystal",
 	"test_a_save_in_the_middle",
 	"test_hunger_waits_in_the_hall",
 	"test_the_pool_does_not_burn",
@@ -269,6 +271,7 @@ func test_damaged_saves() -> bool:
 ## the hall where Simm can stand, the warning minus the shortest walk (around walls and Lavatron) out of the painted marks.
 func test_every_mark_can_be_left_in_time() -> bool:
 	_time_left("lavatron", lava())
+	_time_left("king", P.defs().king)
 	_time_left("pebble", second())
 	return true
 
@@ -1044,6 +1047,68 @@ func test_a_boss_outside() -> bool:
 		w.state.player.y -= 1200.0
 		pl.frame()
 		check(w.boss_id == "", "far away there is no boss")
+	return true
+
+
+## Kristallkuningas: the whole way by controller, three kinds of players, the present, a reload.
+func test_the_king_by_pad() -> bool:
+	for kind in ["quick", "child", "beginner"]:
+		var secs := []
+		var lost := []
+		var again := 0
+		for seed_ in 8:
+			var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, "king") if seed_ else P.world(["hand", "axe", "pickaxe", "torch"], true, "king"), kind, seed_ + 1)
+			if seed_ == 0:
+				check(pl.walk_in("king"), "%s walks in" % kind)
+				check(pl.w.state.caveKind == "forest", "the forest mine")
+			check(pl.w.boss_id == "king" and pl.w.boss.mode == "sleep", "the king sleeps in the last hall")
+			var t := pl.fight(400.0)
+			check(pl.w.boss.mode == "won", "%s %d wins" % [kind, seed_])
+			secs.append(roundi(t))
+			var ev := types(pl.events)
+			lost.append(ev.count("hurt") + ev.count("fall"))
+			again += ev.count("again")
+			check(ev.count("stage") == 2, "two new stages")
+		print("    king, %s: seconds %s, hearts lost %s, new starts %d" % [kind, secs, lost, again])
+		check(again <= (0 if kind != "beginner" else 3), "%s needs few new starts (%d)" % [kind, again])
+	var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, "king"), "quick", 1)
+	pl.fight(200.0)
+	pl.walk_to(Rules.gift_at(pl.w.boss_defs.king, pl.w.boss) + Vector2(0, 12), 6.0, 10.0)
+	pl.press(0)
+	check(int(pl.w.state.inventory.get("crystal", 0)) == 3 and int(pl.w.state.inventory.get("star", 0)) == 1, "three crystals and a star metal")
+	Combat.reload_page(pl.w)
+	pl.w.started = true
+	pl.w.paused = false
+	pl.frame()
+	check(pl.w.boss.mode == "won" and Boss.record(pl.w, "king").gift == "taken", "a friend after a reload")
+	check(Boss.record(pl.w, "lavatron").won == false, "Lavatron knows nothing of it")
+	return true
+
+
+## The crystal of 0.6 lies where the king lives. The first way to it stays free; afterwards the king is there, but it never pops up in sight.
+func test_the_king_comes_after_the_crystal() -> bool:
+	var w := P.world(["hand", "axe", "pickaxe", "torch"], true, "king")
+	w.state.crystalFound = false
+	var pl := P.new(w, "quick", 1)
+	check(pl.walk_in("king"), "in")
+	check(w.boss_id == "", "nobody in the hall on the first visit")
+	pl.walk_to(Vector2(56.0, 13.2) * 32.0)
+	check(Region.get_target(w).get("id", "") == "crystal", "A means the crystal")
+	w.state.crystalFound = true                             # what GAME-003 does with it
+	for i in 30: pl.frame()
+	check(w.boss_id == "", "and nobody pops up beside Simm")
+	var seen := INF
+	for t in [[56.5, 19.4], [56.5, 26.0], [50.5, 28.4], [36.0, 28.4]]:
+		while pl.pos().distance_to(Vector2(t[0], t[1]) * 32.0) > 6.0:
+			pl.frame([], (Vector2(t[0], t[1]) * 32.0 - pl.pos()).normalized())
+			if w.boss_id != "" and seen == INF: seen = pl.pos().distance_to(Vector2(w.boss.x, w.boss.y))
+	check(seen < INF and seen > 320.0, "the king comes while the hall is out of sight (%.0f px)" % seen)
+	pl.walk_to(Vector2(56.5, 26.0) * 32.0)
+	pl.walk_to(Vector2(56.5, 19.4) * 32.0)
+	check(w.boss_id == "king", "and is there on the way back")
+	w.state.bosses = "broken"
+	pl.frame()
+	check(w.boss_id == "king", "a damaged save does not stop the frame")
 	return true
 
 

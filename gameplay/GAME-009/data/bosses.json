@@ -154,6 +154,172 @@
     "xp": 40,
     "ahead": 52
    }
+  },
+  "king": {
+   "name": {
+    "et": "Kristallkuningas",
+    "en": "Kristallkuningas"
+   },
+   "where": "forest",
+   "appears": "crystalFound",
+   "hall": [
+    49,
+    8,
+    15,
+    10
+   ],
+   "home": [
+    56.5,
+    12.9
+   ],
+   "door": [
+    56.5,
+    19.4
+   ],
+   "leash": [
+    53.6,
+    12.3,
+    59.4,
+    13.5
+   ],
+   "quiet": [
+    [
+     49,
+     8,
+     15,
+     10
+    ],
+    [
+     55,
+     16,
+     3,
+     9
+    ],
+    [
+     27,
+     18,
+     11,
+     13
+    ],
+    [
+     36,
+     27,
+     15,
+     3
+    ],
+    [
+     49,
+     23,
+     16,
+     11
+    ]
+   ],
+   "rims": [
+    [
+     51,
+     9,
+     36
+    ]
+   ],
+   "health": 72,
+   "body": 34,
+   "speed": 20,
+   "keepOff": 84,
+   "wakeRange": 125,
+   "nearRange": 112,
+   "calmAfter": 3.0,
+   "drawnLarger": 8,
+   "wake": 2.0,
+   "pause": 0.8,
+   "tired": 4.5,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "spring": {
+     "shape": "strip",
+     "w": 46,
+     "warn": 1.6,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "stomp": {
+     "shape": "ringSelf",
+     "r": 92,
+     "warn": 1.8,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "fan": {
+     "shape": "fan",
+     "n": 3,
+     "spread": 40,
+     "w": 44,
+     "warn": 1.9,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "rain": {
+     "shape": "drops",
+     "n": 5,
+     "r": 34,
+     "near": 96,
+     "far": 170,
+     "gap": 26,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "spring",
+      {
+       "near": "stomp",
+       "far": "spring"
+      }
+     ]
+    },
+    {
+     "from": 0.67,
+     "pattern": [
+      "fan",
+      {
+       "near": "stomp",
+       "far": "spring"
+      }
+     ]
+    },
+    {
+     "from": 0.34,
+     "pattern": [
+      "rain",
+      {
+       "near": "stomp",
+       "far": "fan"
+      },
+      "spring"
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "crystal": 3,
+     "star": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
   }
  }
 }

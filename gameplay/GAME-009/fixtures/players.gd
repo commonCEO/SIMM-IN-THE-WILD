@@ -43,6 +43,8 @@ static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id :
 	st.player.x = mouth(id).x
 	st.player.y = mouth(id).y + 112.0
 	st.meteorArrived = true
+	if defs()[id].has("appears"):
+		st[defs()[id].appears] = true
 	var w_ := Combat.new_world(st, Terrain.new(), {}, ITEMS)
 	Region.add_region_fields(w_)
 	Combat.build_bats(w_)

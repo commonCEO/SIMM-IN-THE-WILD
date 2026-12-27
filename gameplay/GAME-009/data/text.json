@@ -198,5 +198,81 @@
 "camp_sub": {
 "et": "Simm on j\u00e4lle terve.",
 "en": "Simm is well again."
+},
+"king/goal_enter": {
+"et": "Mine kristallikoopasse",
+"en": "Go into the crystal cave"
+},
+"king/goal_find": {
+"et": "Leia Kristallkuninga saal",
+"en": "Find the hall of Kristallkuningas"
+},
+"king/goal_cool": {
+"et": "Rahusta Kristallkuningas",
+"en": "Calm Kristallkuningas down"
+},
+"king/goal_done": {
+"et": "Kristallkuningas on sinu s\u00f5ber",
+"en": "Kristallkuningas is your friend"
+},
+"king/friend": {
+"et": "Tere, Kristallkuningas!",
+"en": "Hello, Kristallkuningas!"
+},
+"king/sleeps": {
+"et": "Kristallkuningas j\u00e4i magama.",
+"en": "Kristallkuningas fell asleep."
+},
+"king/wakes": {
+"et": "Kristallkuningas \u00e4rkas!",
+"en": "Kristallkuningas woke up!"
+},
+"king/wakes_sub": {
+"et": "Astu punasest kohast eemale. L\u00f6\u00f6, kui ta puhkab.",
+"en": "Step out of the red places. Hit when it rests."
+},
+"king/warn_spring": {
+"et": "Punane riba! Astu k\u00f5rvale.",
+"en": "Red strip! Step to the side."
+},
+"king/warn_stomp": {
+"et": "Suur ring! Mine kaugemale.",
+"en": "Big ring! Walk further away."
+},
+"king/warn_fan": {
+"et": "Kolm riba! Seisa nende vahel.",
+"en": "Three strips! Stand between them."
+},
+"king/warn_rain": {
+"et": "Kristallid kukuvad! Seisa ringide vahel.",
+"en": "Crystals are falling! Stand between the rings."
+},
+"king/now": {
+"et": "Kuningas puhkab! L\u00f6\u00f6",
+"en": "The king rests! Hit"
+},
+"king/half": {
+"et": "V\u00e4ga hea!",
+"en": "Very good!"
+},
+"king/again_sub": {
+"et": "Midagi ei kadunud. N\u00fc\u00fcd hoiatab kuningas kauem.",
+"en": "Nothing was lost. The king now warns you longer."
+},
+"king/won": {
+"et": "Kristallkuningas rahunes maha!",
+"en": "Kristallkuningas has calmed down!"
+},
+"king/won_sub": {
+"et": "Ta tahab sulle midagi anda.",
+"en": "It wants to give you something."
+},
+"king/got": {
+"et": "Kingitus Kristallkuningalt!",
+"en": "A present from Kristallkuningas!"
+},
+"king/calm_sub": {
+"et": "M\u00e4rgid p\u00f5randal ei v\u00f5ta s\u00fcdameid.",
+"en": "The marks on the floor take no hearts."
 }
 }

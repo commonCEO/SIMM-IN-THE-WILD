@@ -1,5 +1,5 @@
 {
- "note": "What the demo shows for each boss of bosses.json. hall, entrance, model: files in assets/. mouth: the tile of the entrance outside. tall, top, top_asleep: metres. bits: the colours of what falls and jumps up.",
+ "note": "What the demo shows for each boss of bosses.json. hall, entrance, model: files in assets/. mouth: the tile of the entrance outside. tall, top, top_asleep: metres. bits: the colours of what falls and jumps up. crust: 1 = the colours change through a dark crust. facets: what falls is a crystal, not a ball.",
  "scenes": {
   "lavatron": {
    "hall": "hall",
@@ -16,7 +16,28 @@
     "ff8a2a",
     "8a6f60"
    ],
-   "glow": "ff5a10"
+   "glow": "ff5a10",
+   "crust": 1.0,
+   "facets": false
+  },
+  "king": {
+   "hall": "hall_king",
+   "entrance": "entrance_king",
+   "mouth": [
+    65,
+    29
+   ],
+   "model": "king",
+   "tall": 2.65,
+   "top": 2.8,
+   "top_asleep": 2.0,
+   "bits": [
+    "c9a2f2",
+    "8fd3ee"
+   ],
+   "glow": "9a6cf0",
+   "crust": 0.0,
+   "facets": true
   }
  }
 }
