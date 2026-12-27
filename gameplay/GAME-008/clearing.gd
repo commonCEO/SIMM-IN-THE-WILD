@@ -4,6 +4,7 @@ extends Node3D
 var frames := 0
 var shot := ""
 var wait := 8
+var bones := ""
 var plain := false
 var L: Dictionary
 var maskimg: Image
@@ -15,6 +16,7 @@ func _ready() -> void:
 		if a.begins_with("--shot="): shot = a.substr(7)
 		if a.begins_with("--wait="): wait = int(a.substr(7))
 		if a == "--plain": plain = true
+		if a.begins_with("--bones="): bones = a.substr(8)
 		if a.begins_with("--crop="): crop = a.substr(7).split_floats(",")
 		if a.begins_with("--set="):
 			for kv in a.substr(6).split(","):
@@ -29,8 +31,10 @@ func _ready() -> void:
 	add_child(sun)
 	add_child(Look.fill(P))
 	add_child(Look.face(P))
+	add_child(Look.bounce(P))
 	_ground(L.mask)
-	for it in L["items"]: _place(it)
+	for it in L["items"]:
+		if P.get("only", it.asset) == it.asset: _place(it)
 	for s in L["shade"]: _shade(s, sun)
 	_grass()
 	if not plain: _overlay()
@@ -75,8 +79,8 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.90), P.get("sg", 0.70), P.get("sb", 0.60)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.64), P.get("tg", 0.60), P.get("tb", 0.42)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.61), P.get("tb", 0.60)))
 	mi.material_override = mat
 	add_child(mi)
 
@@ -92,10 +96,28 @@ func _place(it: Dictionary) -> void:
 	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
 	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
+	if P.has("mask"):                                      # a picture that shows where the ground is visible: everything that stands is plain magenta
+		var flat := StandardMaterial3D.new()
+		flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		flat.albedo_color = Color.MAGENTA
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
+	if it.has("blot"): _blot(n, it)
 	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if it.has("tone") or it.has("bark"):                   # tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown
+		var one := [1.0, 1.0, 1.0]
+		for m in n.find_children("*", "MeshInstance3D", true, false):
+			for i in m.mesh.get_surface_count():
+				var mt := m.mesh.surface_get_material(i) as BaseMaterial3D
+				if mt == null: continue                    # the dark patch below a loose thing
+				mt = mt.duplicate()
+				var t: Array = it.get("tone", one)
+				var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
+				mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
+				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
-		for m in n.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		var key := "res://assets/%s_key.png" % it.asset
+		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)
@@ -123,7 +145,7 @@ func _pose(sk: Skeleton3D, it: Dictionary) -> void:
 		o.position = pos
 		o.rotation_degrees = Vector3(h[3][0], h[3][1], h[3][2])
 		o.scale = Vector3.ONE * h[4]
-		for m in o.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+		Look.people(o, P)
 		sk.add_child(o)
 
 func _shade(s: Array, sun: DirectionalLight3D) -> void:
@@ -136,10 +158,30 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	add_child(n)
 
+func _blot(n: Node3D, it: Dictionary) -> void:
+	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
+	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]), b[6] if b.size() > 6 else [])
+
+func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := []) -> void:
+	var m := MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = Vector2(w, d) * 2.0
+	m.mesh = q
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://blot.gdshader")
+	if tint.size() == 3: mat.set_shader_parameter("tint", Vector3(tint[0], tint[1], tint[2]))
+	mat.set_shader_parameter("dark", dark)
+	m.material_override = mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(m)
+	m.top_level = true                                     # flat on the ground although the thing itself leans back; its place counts in the world only once it is in the tree
+	m.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(yaw)), at)
+
 func _mask(x: float, z: float) -> Color:
 	var c := Vector2(L.mask.center[0], L.mask.center[1])
 	var u := (Vector2(x, z) - c) / float(L.mask.span) + Vector2(0.5, 0.5)
-	if u.x < 0 or u.y < 0 or u.x >= 1 or u.y >= 1: return Color(0, 0, 0.5)
+	if u.x < 0 or u.y < 0 or u.x >= 1 or u.y >= 1: return Color(0, 0, 0.5, 1)
 	return maskimg.get_pixel(int(u.x * maskimg.get_width()), int(u.y * maskimg.get_height()))
 
 func _grass() -> void:
@@ -147,7 +189,7 @@ func _grass() -> void:
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
-	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1100)), 0.42, 1.0]]:
+	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1700)), 0.42, 1.0]]:
 		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
 		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 		var xf: Array[Transform3D] = []
@@ -162,10 +204,10 @@ func _grass() -> void:
 			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
 			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
 			var s := rng.randf_range(0.75, 1.25)
-			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.25), s))
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.88), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.85) if tall else P.get("gh", 0.55)), s * P.get("gw", 0.88)))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-0.14, 0.14), 0, 1))
-			cl.append((base * Color(P.get("gr", 1.0), P.get("gg", 1.0), P.get("gb", 0.92))).srgb_to_linear())
+			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07), 0, 1))
+			cl.append((base * Color(P.get("gr", 0.97), P.get("gg", 1.01), P.get("gb", 1.30)) * lerpf(0.55, 1.0, k.a)).srgb_to_linear())
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
@@ -209,4 +251,19 @@ func _process(_d: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shot)
 		print("saved ", shot)
+		if bones != "": _dump_bones()
 		get_tree().quit()
+
+func _dump_bones() -> void:
+	# For tracing: where every bone carries the points of the rest pose, in the world, one entry for each person
+	var out := {}
+	for sk: Skeleton3D in find_children("*", "Skeleton3D", true, false):
+		var o := sk.owner if sk.owner else sk.get_parent()
+		var d := {}
+		for i in sk.get_bone_count():
+			var m := sk.global_transform * sk.get_bone_global_pose(i) * sk.get_bone_global_rest(i).affine_inverse()
+			d[sk.get_bone_name(i)] = [m.basis.x.x, m.basis.y.x, m.basis.z.x, m.origin.x, m.basis.x.y, m.basis.y.y, m.basis.z.y, m.origin.y, m.basis.x.z, m.basis.y.z, m.basis.z.z, m.origin.z]
+		var w := sk.global_transform
+		d["_place"] = [w.basis.x.x, w.basis.y.x, w.basis.z.x, w.origin.x, w.basis.x.y, w.basis.y.y, w.basis.z.y, w.origin.y, w.basis.x.z, w.basis.y.z, w.basis.z.z, w.origin.z]
+		out[String(o.name)] = d
+	FileAccess.open(bones, FileAccess.WRITE).store_string(JSON.stringify(out))

@@ -18,7 +18,7 @@ const POSE := {
 }
 
 # Heads of the characters for the goals page and the map: [middle of the picture above the ground, height of the picture, turn]
-const FACE := {"simm": [1.115, 0.66, 16.0], "leina": [1.245, 0.70, 14.0], "bronkings": [1.515, 0.60, 12.0], "nups": [0.475, 0.50, 16.0]}
+const FACE := {"simm": [1.115, 0.66, 16.0], "leina": [1.225, 0.62, 10.0], "bronkings": [1.565, 0.58, 10.0], "nups": [0.475, 0.50, 16.0]}
 
 func _ready() -> void:
 	var o := {"in": "items", "out": "icons", "px": "512", "only": ""}
@@ -41,6 +41,7 @@ func _ready() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = e
 	vp.add_child(we)
+	var sun: DirectionalLight3D
 	for l in [[-38.0, -34.0, "fff1d6", 0.84], [-12.0, 55.0, "dfe8ff", 0.18], [-70.0, 170.0, "fff6e0", 0.35]]:
 		var s := DirectionalLight3D.new()
 		s.rotation_degrees = Vector3(l[0], l[1], 0)
@@ -48,6 +49,7 @@ func _ready() -> void:
 		s.light_energy = l[3]
 		s.light_specular = 0.6
 		vp.add_child(s)
+		if sun == null: sun = s
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.position = Vector3(0, 0, 10)
@@ -69,6 +71,9 @@ func _ready() -> void:
 		if FACE.has(n):
 			vp.add_child(node)
 			node.rotation_degrees.y = FACE[n][2]
+			if n != "nups": Look.people(node)
+			sun.light_energy = 0.84 if n == "nups" else 1.75          # the paint of the people is made for the sun of the key art
+			e.ambient_light_energy = 0.62 if n == "nups" else 0.80
 			var ap := node.find_child("AnimationPlayer", true, false) as AnimationPlayer
 			if ap:
 				ap.play("idle")

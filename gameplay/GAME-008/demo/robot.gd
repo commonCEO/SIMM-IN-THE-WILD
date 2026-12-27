@@ -1,6 +1,7 @@
 extends RefCounted
 # A player made of script. It holds a controller: every move and every press goes through the same input as a real one.
 # It follows what the screen shows: the rings under the things the goal needs, the prompt, the focus in a window.
+const OPEN := [Vector2(0.2, -1.0), Vector2(0.5, -0.2), Vector2(-0.3, -0.7)]
 var m                                    # main.gd
 var presses := 0
 var log_ := []                           # [seconds, what]
@@ -14,6 +15,7 @@ var goal := ""
 var greet_nups := true
 var press_for := {}                      # goal -> presses
 var _held := ""
+var _open := 0
 var _spot := {}
 var _going := ""
 var _read := ""                          # the words that were on the screen last
@@ -171,7 +173,7 @@ func _build() -> void:
 	if m.building.ok:
 		stick(Vector2.ZERO)
 		return press("a", 0.6)
-	go(Vector2(0.2, -1.0))
+	if go(OPEN[_open % OPEN.size()]): _open += 1       # the place in front is taken: some steps further the thing stands elsewhere
 
 
 func _play(g: Dictionary) -> void:

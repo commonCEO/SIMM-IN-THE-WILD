@@ -1,10 +1,12 @@
 extends Node3D
 # One person in the clearing: the untouched model with its own actions, leaned back as the painting draws people,
-# with a turn towards what matters, eyes that blink, things in the hands and, for Simm, a swing of the arm.
+# with a turn towards what matters, eyes that blink, a head that lifts while the person speaks, things in the hands and, for Simm,
+# a swing of the arm.
 # Nothing in the model, its rig or its actions is changed: turns are added after the action, every frame.
 
 const BEAT := 0.4                        # seconds from one step of the walk action to the next
 const HOP := 0.045                       # metres; see step()
+const LIFT := {"bronkings": 7.0, "leina": 5.0, "simm": 6.0}      # degrees; the camera looks down on everybody, so a speaker lifts the head
 
 signal landed                            # a foot meets the ground
 
@@ -20,6 +22,9 @@ var act := ""
 var speed := 1.0
 var shut := 0.0                          # 0 open, 1 closed; the blink adds to it
 var hop := 0.0
+var speaks := false                      # this person takes part in the talk that is on the screen
+var lift := 0.0                          # 0..1, how far the head is lifted
+var shade: MeshInstance3D                # the soft dark spot on the ground below the feet
 var _beat := 0
 var _blink := 2.0
 var _rng := RandomNumberGenerator.new()
@@ -30,6 +35,7 @@ class Rig extends SkeletonModifier3D:
 	var stance := 1.0
 	var bend := []                       # [bone, turn]: the swing or the reach of this moment
 	var gait := []                       # [bone, turn]: the knees while walking
+	var nod := []                        # [bone, turn]: the lifted head
 	var holds := []                      # {bone, node, rest, local, free}: free things hang straight, others follow the hand
 
 	func _process_modification() -> void:
@@ -37,6 +43,7 @@ class Rig extends SkeletonModifier3D:
 		for t in turns: _turn(sk, t[0], Quaternion.IDENTITY.slerp(t[1], stance))
 		for t in gait: _turn(sk, t[0], t[1])
 		for t in bend: _turn(sk, t[0], t[1])
+		for t in nod: _turn(sk, t[0], t[1])
 		for h in holds:
 			var g: Transform3D = sk.get_bone_global_pose(h.bone) * h.rest.affine_inverse()
 			h.node.transform = Transform3D(h.local.basis, g * h.local.origin) if h.free else g * h.local
@@ -58,8 +65,8 @@ func setup(it: Dictionary, seed_: int) -> void:
 	position = Vector3(it.pos[0], it.pos[1], it.pos[2])
 	model = (load("res://assets/%s.glb" % it.asset) as PackedScene).instantiate()
 	add_child(model)
+	Look.people(model)
 	for m in model.find_children("*", "MeshInstance3D", true, false):
-		m.layers = 3
 		var b: int = m.find_blend_shape_by_name("blink")
 		if b >= 0: lids.append([m, b])
 	player = model.find_child("AnimationPlayer", true, false)
@@ -84,7 +91,7 @@ func setup(it: Dictionary, seed_: int) -> void:
 func hold(bone: String, node: Node3D, local: Transform3D, hangs := false) -> void:
 	# local: where the thing is in the person's own space while the person stands in the rest pose
 	var sk := rig.get_skeleton()
-	for m in node.find_children("*", "MeshInstance3D", true, false): m.layers = 3
+	Look.people(node)
 	sk.add_child(node)
 	rig.holds.append({"bone": sk.find_bone(bone), "node": node, "rest": sk.get_bone_global_rest(sk.find_bone(bone)), "local": local, "free": hangs})
 
@@ -131,6 +138,8 @@ func step(dt: float) -> void:
 		if int(p) != _beat:
 			_beat = int(p)
 			landed.emit()
+	lift = lerpf(lift, 1.0 if speaks else 0.0, 1.0 - exp(-6.0 * dt))
+	rig.nod = [[bone("head"), Quaternion(Vector3.RIGHT, deg_to_rad(-LIFT.get(str(name), 0.0) * lift))]] if lift > 0.001 else []
 	hop = lerpf(hop, up, 1.0 - exp(-40.0 * dt))
 	model.position.y = hop
 	_blink -= dt
@@ -138,6 +147,7 @@ func step(dt: float) -> void:
 	var b := maxf(shut, clampf(1.0 - absf(_blink + 0.09) / 0.09, 0.0, 1.0))
 	for l in lids: l[0].set_blend_shape_value(l[1], b)
 	transform = Transform3D(Basis(Vector3.RIGHT, -deg_to_rad(lean)) * Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * size), position)
+	if shade and shade.is_inside_tree(): shade.global_transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(position.x + 0.02, 0.010, position.z + 0.01))
 
 
 func head() -> Vector3:

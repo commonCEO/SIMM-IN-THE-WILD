@@ -496,8 +496,8 @@ def boulder():
     """A low mossy boulder. Outline, moss and the light faces of the stone are lines traced by eye on the painting, in its pixels."""
     D = Drawing((2.2596, 0, -0.8024), 1.13)
     edge = np.array([(1234, 705), (1230.5, 690), (1229.5, 664), (1233, 652), (1240, 645), (1247, 633), (1255, 622), (1262, 615.5), (1270, 610.5), (1280, 605), (1290, 600), (1300, 596.5), (1310, 594), (1318, 593), (1330, 594), (1340, 596),
-                     (1350, 599.5), (1360, 604.5), (1367, 609), (1374, 616), (1380, 624), (1386, 634), (1391, 642), (1396, 651), (1400, 661), (1403, 673), (1404.5, 685), (1403, 698), (1397, 713), (1381, 727), (1355, 735), (1325, 738), (1295, 735),
-                     (1272, 726), (1255, 717), (1240, 710)], float)
+                     (1350, 599.5), (1360, 604.5), (1367, 609), (1374, 616), (1380, 624), (1386, 634), (1391, 642), (1396, 651), (1400, 661), (1403, 673), (1404.5, 685), (1402, 697), (1396, 709), (1381, 720), (1355, 727), (1325, 728), (1295, 725),
+                     (1272, 719), (1255, 711), (1240, 706)], float)
     moss_ = [[(1200, 560), (1200, 636), (1238, 640), (1246, 650), (1251, 657), (1254, 658.5), (1258, 653), (1262, 645), (1266, 637), (1271, 632.5), (1277, 634), (1282, 637), (1287, 642), (1294, 643), (1300, 641), (1305, 645), (1307, 650),
               (1298, 655), (1290, 661), (1280, 669), (1272, 675), (1262, 681), (1254, 688), (1248, 698), (1245, 707), (1246, 760), (1282, 760), (1282, 730), (1284, 712), (1288, 702), (1294, 692), (1300, 684), (1303, 676), (1304, 670), (1309, 663),
               (1314, 656), (1320, 654), (1326, 657), (1334, 661), (1342, 663.5), (1347, 660), (1350, 653), (1354, 648), (1359, 649), (1363, 651), (1368, 645), (1373, 640), (1378, 641), (1386, 646), (1394, 650), (1430, 650), (1430, 560)],
@@ -526,7 +526,7 @@ def boulder():
         x, y = D.at(P)
         u, v = (x - cx) / D.k, (cy - y) / D.k
         r = np.interp(np.arctan2(v, u), ang, rad)
-        t = (np.asarray(P, float) - C) @ D.Z - 0.155 - 0.14 * step(0.04, 0.38, u)              # it bulges towards the viewer, most on the right, where the smith's boot stands behind it
+        t = (np.asarray(P, float) - C) @ D.Z - 0.105 - 0.19 * step(-0.02, 0.38, u)              # it bulges towards the viewer, most on the right, where the smith's boot stands behind it
         return x, y, u / r, v / r, np.where(t > 0, t / 0.285, t / 0.21)
 
     def rock(P):
@@ -536,8 +536,9 @@ def boulder():
         w = q @ np.stack([D.X, D.Y, D.Z])
         for n, o in cuts:
             d = smax(d, w @ n - o, 0.060)
-        foot = smax(ellipsoid(P, (-0.055, -0.02, 0.055), (0.335, 0.375, 0.290)), (np.hypot(a, b) - 0.985) * 0.33, 0.04)      # it stands broad on the ground, behind what the painting shows
+        foot = smax(ellipsoid(P, (-0.055, -0.02, -0.050), (0.335, 0.375, 0.270)), (np.hypot(a, b) - 0.985) * 0.33, 0.04)      # it stands broad on the ground, behind what the painting shows
         d = smin(d * 0.33, foot.astype(F32), 0.070) + 0.0030 * noise(P, 9.0, 3) + 0.0012 * noise(P, 24.0, 4)
+        d = smax(d, ((P[:, 2] - 0.216) * 0.9277 - (P[:, 0] + 0.074) * 0.3733 - 0.32 * P[:, 1]) / 1.05, 0.045)       # two pebbles lie in front of it on the ground, at its left foot
         return (d - 0.0050 * step(-0.012, 0.014, D.dist(light_, x, y)) * step(-0.1, 0.1, t)).astype(F32)           # the lit faces stand a little proud of the darker ones
 
     def moss_field(P):

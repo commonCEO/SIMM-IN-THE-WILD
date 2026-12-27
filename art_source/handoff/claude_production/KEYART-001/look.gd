@@ -82,6 +82,7 @@ static func face(p := {}) -> DirectionalLight3D:
 	s.rotation_degrees = Vector3(-p.get("face_elev", 36.0), p.get("face_yaw", -60.0), 0)
 	s.light_color = Color(p.get("face", "fff0cc"))
 	s.light_energy = p.get("face_energy", 1.8)
+	s.name = "face"
 	s.light_specular = 0.0
 	s.light_cull_mask = 2
 	s.shadow_enabled = false
@@ -102,19 +103,20 @@ static func bounce(p := {}) -> DirectionalLight3D:
 	s.rotation_degrees = Vector3(p.get("bounce_elev", 10.0), p.get("bounce_yaw", 40.0), 0)
 	s.light_color = Color(p.get("bounce", "ffd9c4"))
 	s.light_energy = p.get("bounce_energy", 0.62)
+	s.name = "bounce"
 	s.light_specular = 0.0
 	s.light_cull_mask = 2
 	s.shadow_enabled = false
 	return s
 
 static func people(root: Node, p := {}, light: Texture2D = null) -> void:
-	# Painted light for skin, hair and cloth. Eyes and metal keep the materials of the file.
+	# Painted light for skin, hair and cloth. Eyes, metal and things that glow keep the materials of the file.
 	# light: the light of the key picture as a layer of its own (assets/<name>_key.png), only for the stance of that picture
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 3
 		for i in m.mesh.get_surface_count():
 			var b := m.mesh.surface_get_material(i) as BaseMaterial3D
-			if b == null or b.albedo_texture == null or b.metallic > 0.3 or "eye" in b.resource_name.to_lower(): continue
+			if b == null or b.albedo_texture == null or b.metallic > 0.3 or b.emission_enabled or "eye" in b.resource_name.to_lower(): continue
 			var s := ShaderMaterial.new()
 			s.shader = load("res://people.gdshader")
 			s.set_shader_parameter("paint", b.albedo_texture)

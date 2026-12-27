@@ -125,6 +125,7 @@ func views(id: String) -> void:
 			m.c.add("stone", 4)
 			simm(Vector2(0.3, -1.6), Vector2(1.1, -2.1))
 			m._begin_build("fire", false)
+			simm(Vector2(0.3, -1.6), Vector2(1.1, -2.1))          # turned back to the bench: no room
 		"lifted":
 			stand("fire", Vector2(0.25, -0.25))
 			simm(Vector2(0.95, -0.25), Vector2(0.25, -0.25))
@@ -205,9 +206,10 @@ func views(id: String) -> void:
 			later()
 			friend_nups(Vector2(-0.6, 0.35))
 			m.c.add("wood", 400)
-			simm(m.world.yard.stand("stone_c_44", Vector2(0.3, 0.3), m._there), m.world.yard.things["stone_c_44"].at)
+			var stone: String = m.world.yard.near("stone_c", Vector2(2.6, -0.4))
+			simm(m.world.yard.stand(stone, Vector2(0.3, 0.3), m._there), m.world.yard.things[stone].at)
 			m.step(0.02)
-			m._use("stone_c_44")
+			m._use(stone)
 			for i in 60: m.step(1.0 / 60)
 		"oak": simm(Vector2(-3.0, -3.1), Vector2(-2.0, -2.0))
 		"front": simm(Vector2(0.2, 1.55), Vector2(0.2, 3.0))

@@ -6,7 +6,7 @@ const Actor := preload("res://demo/actor.gd")
 const Nups := preload("res://demo/nups.gd")
 
 const ASPECT := 2048.0 / 1270.0
-const GLOW := {"fire": [0.42, 3.4, "ffa552"], "torch": [0.0, 1.5, "ffb060"], "yardLamp": [0.98, 2.2, "ffd890"], "deskLamp": [0.3, 1.4, "ffd890"], "wallLamp": [0.4, 1.4, "ffd890"], "crystalLamp": [0.4, 1.8, "b9a0ff"], "frostLamp": [0.4, 1.8, "a0e0ff"], "goldLamp": [0.4, 2.0, "ffe08a"], "beacon": [1.2, 3.2, "ffe9a0"], "furnace": [0.3, 1.2, "ff9040"]}
+const GLOW := {"fire": [0.80, 3.4, "ffa552"], "torch": [0.0, 1.5, "ffb060"], "yardLamp": [0.98, 2.2, "ffd890"], "deskLamp": [0.3, 1.4, "ffd890"], "wallLamp": [0.4, 1.4, "ffd890"], "crystalLamp": [0.4, 1.8, "b9a0ff"], "frostLamp": [0.4, 1.8, "a0e0ff"], "goldLamp": [0.4, 2.0, "ffe08a"], "beacon": [1.2, 3.2, "ffe9a0"], "furnace": [0.3, 1.2, "ff9040"]}
 const LAMP := 4                          # the layer of things that shine: they take no part in the shadows of their own light
 const PLANTS := [Vector2(-0.25, -0.14), Vector2(0.0, -0.14), Vector2(0.25, -0.14), Vector2(-0.25, 0.14), Vector2(0.0, 0.14), Vector2(0.25, 0.14)]
 
@@ -14,7 +14,8 @@ var yard
 var cam: Camera3D
 var sun: DirectionalLight3D
 var soft: DirectionalLight3D
-var near_light: DirectionalLight3D
+var near_light: DirectionalLight3D       # from the front, only on people
+var back_light: DirectionalLight3D       # from the ground, only on people
 var env: Environment
 var people := {}                         # simm, leina, bronkings
 var nups: Nups
@@ -50,7 +51,8 @@ func _ready() -> void:
 		if c is WorldEnvironment: env = c.environment
 		if c is DirectionalLight3D:
 			if c.shadow_enabled: sun = c
-			elif c.light_cull_mask == 2: near_light = c
+			elif c.name == &"face": near_light = c
+			elif c.name == &"bounce": back_light = c
 			else: soft = c
 	get_viewport().size_changed.connect(_frame)
 	_frame()
@@ -83,14 +85,15 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.45, 1.10, 3.2, false], "oak_low": [1.42, 0.72, 2.9, false], "birch": [1.18, 0.90, 3.0, false], "pine": [1.20, 0.35, 3.2, true]}
+const CROWN := {"oak": [1.51, 1.14, 3.2, false], "oak_low": [1.50, 0.81, 2.8, false], "birch": [1.31, 1.04, 3.0, false], "pine": [1.16, 0.68, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
 	var mats := []
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		for i in m.mesh.get_surface_count():
-			var mat := (m.mesh.surface_get_material(i) as BaseMaterial3D).duplicate() as BaseMaterial3D
+			var own: Material = m.get_surface_override_material(i)         # a tree further back in the wood has a darker tone
+			var mat := (own if own else m.mesh.surface_get_material(i)).duplicate() as BaseMaterial3D
 			mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_OBJECT_DITHER
 			mat.distance_fade_min_distance = 0.0
 			mat.distance_fade_max_distance = 0.01
@@ -145,6 +148,9 @@ func _place(it: Dictionary) -> void:
 		a.name = it.asset
 		add_child(a)
 		a.setup(it, i + 3)
+		if it.has("blot"):
+			_dark(a, it.blot[0], it.blot[1], it.blot[2], it.yaw, a.position)
+			a.shade = a.get_child(-1)
 		people[it.asset] = a
 		nodes[it.asset] = a
 		return
@@ -445,12 +451,14 @@ func set_hour(dusk: float, dark: float) -> void:
 	night = dark
 	var warm := dusk * (1.0 - dark)
 	sun.light_color = Color("ffdfae").lerp(Color("ff9850"), warm).lerp(Color("8fb2ff"), dark)
-	sun.light_energy = lerpf(lerpf(2.9, 2.5, warm), 0.85, dark)
-	sun.rotation_degrees.x = -lerpf(lerpf(40.0, 24.0, warm), 52.0, dark)
+	sun.light_energy = lerpf(lerpf(2.7, 2.4, warm), 0.85, dark)
+	sun.rotation_degrees.x = -lerpf(lerpf(47.0, 28.0, warm), 52.0, dark)
 	soft.light_color = Color("fff0d8").lerp(Color("7f9cff"), dark)
-	soft.light_energy = lerpf(0.22, 0.20, dark)
-	near_light.light_color = Color("ffd8b0").lerp(Color("a9bcff"), dark)
-	near_light.light_energy = lerpf(1.0, 0.72, dark)
+	soft.light_energy = lerpf(0.06, 0.20, dark)
+	near_light.light_color = Color("fff0cc").lerp(Color("dcd0e4"), dark)          # faces stay the colour of skin under the moon
+	near_light.light_energy = lerpf(1.8, 1.0, dark)
+	back_light.light_color = Color("ffd9c4").lerp(Color("7f9cff"), dark)
+	back_light.light_energy = lerpf(0.62, 0.35, dark)
 	nups.glow(dark)
 	env.ambient_light_energy = lerpf(0.34, 0.42, dark)
 	env.ambient_light_color = Color("5a78c8")
@@ -477,7 +485,7 @@ func step(dt: float) -> void:
 	for l in lights: l[0].light_energy = l[1] * (0.45 + 0.75 * night) * (flick if l[2] in ["fire", "furnace"] else 1.0)
 	if _torch.visible and _tool:
 		_torch.light_energy = GLOW.torch[1] * (0.25 + 1.5 * night) * flick
-		_torch.global_position = _tool.to_global(Vector3(0, 0.45, 0))
+		_torch.global_position = _tool.to_global(Vector3(0, 0.45, 0)) + Vector3(0, 0.80, 0.60)      # above the flame: from below a face looks scary
 	for f in _flies:
 		f[0].visible = night > 0.25
 		if f[0].visible:

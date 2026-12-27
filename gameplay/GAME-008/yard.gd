@@ -6,6 +6,7 @@ extends RefCounted
 const BODY := 0.20                 # Simm's own radius
 const REACH := 0.62                # from Simm's middle to the surface of a thing
 const TURN := deg_to_rad(45.0)     # one step when a built thing is turned
+const FOOT := 0.22                 # a loose thing at the foot of a big one counts as this much nearer for Simm standing right at it, or the big one would always win
 const GRID := 0.25                 # built things snap to this grid, so beds and walls line up without care
 
 # Simm's middle stays inside this line. It follows the painting: not under the front trees and not behind the hotbar.
@@ -55,12 +56,24 @@ func _init(layout: Dictionary) -> void:
 			# a turn to the left seen from above: x towards the player's right, z towards the player
 			solids[key] = {"at": at + _turned(o, turn), "half": s.half * float(it.scale), "r": s.r * float(it.scale), "turn": turn}
 		if KIND.has(it.asset): things[key] = {"kind": KIND[it.asset], "at": at, "i": i}
+	for key in things:
+		if not solids.has(key): things[key]["foot"] = solids.values().any(func(o): return distance(o, things[key].at) < 0.10)
 	# a thing that cannot be reached from the walkable ground is only scenery
 	for key in things.keys():
 		var p := clamp_in(things[key].at)
 		if gap(key, p) > REACH - 0.02: things.erase(key)
 	for key in things.keys():
 		if stand(key, Vector2.ZERO) == Vector2.INF: things.erase(key)
+
+
+func near(asset: String, at: Vector2) -> String:
+	# The key of the thing made from this model that lies nearest to a place. The number in a key is the place in layout.json
+	# and changes when the scene is laid out again, so tests and pictures ask here instead of writing the number down.
+	var best := ""
+	for key in things:
+		if not key.begins_with(asset + "_") or not key.trim_prefix(asset + "_").is_valid_int(): continue
+		if best == "" or things[key].at.distance_squared_to(at) < things[best].at.distance_squared_to(at): best = key
+	return best
 
 
 static func _turned(v: Vector2, a: float) -> Vector2:
@@ -212,6 +225,7 @@ func _score(key: String, p: Vector2, facing: Vector2) -> float:
 	if absf(at.x - p.x) > 2.0 or absf(at.y - p.y) > 2.0: return INF
 	var g := gap(key, p)
 	if g > REACH: return INF
+	if things[key].get("foot", false): g -= FOOT * clampf((0.45 - g) / 0.15, 0.0, 1.0)
 	var way := at - p
 	return g + 0.34 * (1.0 - facing.dot(way.normalized() if way.length() > 0.05 else facing))
 
@@ -278,6 +292,14 @@ func in_front(id: String, p: Vector2, facing: Vector2, turn: int) -> Vector2:
 		o.at = (p + facing * d).snapped(Vector2(GRID, GRID))
 		if distance(o, p) >= BODY + 0.03: return o.at
 	return o.at
+
+
+func clear_way(id: String, p: Vector2, facing: Vector2, turn: int, there: Callable, body := []) -> Vector2:
+	# The direction nearest to Simm's own in which the thing fits, so that the preview starts on free ground. His own if there is none
+	for k in 12:
+		var way := facing.rotated(deg_to_rad(30.0) * ceilf(k / 2.0) * (1.0 if k % 2 == 1 else -1.0))
+		if fits(id, in_front(id, p, way, turn), turn, there, body): return way
+	return facing
 
 
 func fits(id: String, at: Vector2, turn: int, there: Callable, body := []) -> bool:

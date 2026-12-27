@@ -4,6 +4,8 @@ A Godot 4 project in which a player walks through the key art's clearing as Simm
 
 Written by Claude (production session) on 25 December 2026 for the user's requests of that day: parity with the key art, everything that is missing, an interface a PEGI 7 player understands, and what Stardew Valley players love. Codex was not available until 27 December, so nothing in this folder has been reviewed by Codex. It is not part of the PC build, and it is not a release.
 
+On 27 December 2026 the people, the trees, the boulder, the ground and the light were replaced by the newer ones of the key art scene (`art_source/handoff/claude_production/KEYART-001`). The tests were run and the pictures were made again after that.
+
 ## Start it
 
 Open this folder in Godot 4.7 and press F5. The first start imports the models and takes about a minute.
@@ -39,7 +41,7 @@ Every sign on the screen shows the button of the device that was used last. The 
 5. From then on each day has a friend's small wish as its goal. The flower on the friend's card grows with every visit and every wish.
 6. Build what the camp needs. There are 23 pieces: floors, walls, a door, a roof, furniture, a chest, a furnace, lamps and more. Everything can be lifted, turned, moved or taken apart, and all of its material comes back.
 
-A scripted player with a controller needs 39 presses and 60 seconds from the title to Leina's carrots. It waits 0.9 to 1.6 seconds at every new page. A child will need longer.
+A scripted player with a controller needs 39 presses and 59 seconds from the title to Leina's carrots. It waits 0.9 to 1.6 seconds at every new page. A child will need longer.
 
 ## Files
 
@@ -82,6 +84,8 @@ Changed. Each of these is a proposal for the user and Codex:
 | One press makes the missing part when everything for it is there | The player finds and makes the part first |
 | A recipe appears when all its materials have been in the bag once, or when a goal asks for it (`discover`) | All recipes are shown from the start |
 | Any built thing can be lifted, turned, moved and taken apart, with all material back | Walls can be broken, half the wood comes back |
+| The preview of a new thing starts on free ground: Simm turns to the nearest side on which it fits | The preview starts 48 px in front of Simm, free or not |
+| A pebble at the foot of the boulder can be taken while Simm stands right at it. Everywhere else the boulder is chosen | Distance, aim and tool decide (G4B-04) |
 | Whole stacks move between bag and chest. A chest has 20 slots | A moves one thing, X moves up to 20. No limit |
 | The bench, building and wishes use every chest of the clearing | Making uses chests within 120 units. Gifts come from the bag |
 | What was picked is back in the morning: trees after three nights, the rest after one, the big stone too | Trees after 1080 seconds, pebbles after 720, branches, berries and herbs after 360, at any hour. A big stone never. A stump can be taken out for two wood; here it only stands there |
@@ -94,9 +98,17 @@ Friends' wishes follow the days of the game, never the real calendar, and nothin
 
 Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire and lamps only give light.
 
+## People and light
+
+- The textures of Simm, Leina and Bronkings hold no light. `people.gdshader` gives skin, hair and cloth a soft border between light and shade. Eyes, metal and glowing things keep the materials of their files (`look.gd`, `people()`).
+- Two lights without shadows reach only the people: one on the face, one from the ground. Their colours follow the hour. At night the face keeps the colour of skin.
+- The light of the torch stands 0.8 m above its flame and 0.6 m towards the camera. Light from below made Simm's face look scary.
+- The camera looks down on everybody. A person who talks lifts the head: Bronkings 7 degrees, Leina 5, Simm 6 (`demo/actor.gd`, `LIFT`). The bone `head` is turned after the action of the file has been played. The files are not changed.
+- A soft dark patch on the ground follows every person.
+
 ## What was run
 
-On Linux, headless, Godot 4.7.2, last run on 26 December 2026 with the models named under Limits 5:
+On Linux, headless, Godot 4.7.2, last run on 27 December 2026 with the models named under Limits 5:
 
 ```bash
 godot --headless --path . --import
@@ -110,8 +122,8 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 40 tests, 7179 checks, 0 failed.
-- `run_play.gd`: 27 tests, 422 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_tests.gd`: 41 tests, 7166 checks, 0 failed.
+- `run_play.gd`: 29 tests, 438 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:
@@ -149,7 +161,7 @@ demo/film.sh 1280x720 --film=/tmp/film --from=0 --to=63 --fps=20
 2. The sounds are made in code. Nobody has listened to them.
 3. One clearing. The map shows only this clearing, and all recipes that need other regions stay out of reach.
 4. The signs in the clearing were checked in windows of 1920 x 1080, 1280 x 720, 1024 x 768 and 2560 x 1080, the title and Simm's way to every edge also in 3840 x 1080. Behind the trees at the far left and right a window that wide shows only grass. Text grows and shrinks with the height of the window: 26.4 px at 1080 lines are 17.6 px at 720. The size in the settings makes the goal, the signs and the speech larger. The pages of the bag, the goals and the menus keep their size. Phones and touch are not covered.
-5. Simm, Leina, Bronkings and Nups use versions that Codex has not reviewed (`simm.glb` is E001, `leina.glb` is L003, `bronkings.glb` is B002, `nups.glb` is N001). Each has a packet under `art_source/handoff/claude_production/` (ART-005/simm_eyes_e001, NPC-001/leina_l003, NPC-001/bronkings_b002, NPC-001/nups_n001). The packets of the first three hold the comparison with the original rig; Nups has no rig.
+5. Simm, Leina, Bronkings and Nups use versions that Codex has not reviewed (`simm.glb` is E002, `leina.glb` is L004, `bronkings.glb` is B003, `nups.glb` is N001). Each has a packet under `art_source/handoff/claude_production/` (ART-005/simm_colours_e002, NPC-001/leina_l004, NPC-001/bronkings_b003, NPC-001/nups_n001). The packets of the first three hold the comparison with the original rig; Nups has no rig.
 6. The walk action has no lift of the foot. The scene bends the knee while the action plays (`demo/actor.gd`). A walk action with a lifted foot would be better.
 
 ## Rollback

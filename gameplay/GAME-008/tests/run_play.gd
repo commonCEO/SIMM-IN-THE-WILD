@@ -19,6 +19,8 @@ const TESTS := [
 	"test_holding_a",
 	"test_tools_choose_themselves",
 	"test_full_bag_loses_nothing",
+	"test_heads_go_up_in_a_talk",
+	"test_preview_starts_on_free_ground",
 	"test_build_lift_and_take_apart",
 	"test_chest_bed_and_furnace",
 	"test_tapping_a_all_the_time", "test_windows_stop_the_clearing",
@@ -159,6 +161,13 @@ func fresh() -> void:
 	run(0.1)
 
 
+const PLACES := {"stone_b": Vector2(-0.40, 1.29), "berry_bush": Vector2(-1.23, 0.77), "oak": Vector2(3.58, -4.17), "log_b": Vector2(1.48, 0.69), "log_c": Vector2(0.71, 1.29)}
+
+func the(asset: String) -> String:
+	# the key of the thing that a test means
+	return m.world.yard.near(asset, PLACES[asset])
+
+
 func beside(id: String) -> void:
 	# Simm stands where this thing can be used
 	m.pos = m.world.yard.stand(id, m.pos, m._there)
@@ -294,8 +303,8 @@ func test_keyboard() -> bool:
 	run(0.2)
 	check(m.pos.x > a.x + 0.4 and absf(m.pos.y - a.y) < 0.35, "D walks to the right (%s to %s)" % [a, m.pos])
 	same(m.pad, false, "keyboard signs")
-	beside("stone_b_42")
-	same([m.target, m.hud.v.prompt.key], ["stone_b_42", "a"], "the sign at the stone")
+	beside(the("stone_b"))
+	same([m.target, m.hud.v.prompt.key], [the("stone_b"), "a"], "the sign at the stone")
 	type_key(KEY_E, 0.7)
 	same(m.c.have("stone"), 1, "E takes the stone")
 	type_key(KEY_2)
@@ -326,7 +335,7 @@ func test_mouse_on_the_ground() -> bool:
 	click(m.world.screen(Vector3(to.x, 0, to.y)))
 	until(func(): return m.route.is_empty())
 	check(m.pos.distance_to(to) < 0.15, "Simm walks to the place that was clicked (%s)" % m.pos)
-	click(on_screen("berry_bush_20"))
+	click(on_screen(the("berry_bush")))
 	until(func(): return m.c.have("berries") > 0)
 	check(m.c.have("berries") >= 3, "a click on a bush goes there and picks the berries")
 	click(on_screen("tent"))
@@ -342,15 +351,15 @@ func test_mouse_on_the_ground() -> bool:
 
 func test_holding_a() -> bool:
 	# one long press is enough for a tree
-	beside("oak_7")
+	beside(the("oak"))
 	pad(JOY_BUTTON_A)
 	until(func(): return m.c.have("wood") > 0, 6.0)
 	pad(JOY_BUTTON_A, false)
 	same(m.c.have("wood"), 5, "a tree gives 5 wood after 3 hits of one long press")
-	same(m._there("oak_7"), false, "the tree is down")
-	check(m.world.other["oak_7"].visible, "a stump is left")
+	same(m._there(the("oak")), false, "the tree is down")
+	check(m.world.other[the("oak")].visible, "a stump is left")
 	run(1.4)
-	check(not m.world.nodes["oak_7"].visible, "the tree is gone after its fall")
+	check(not m.world.nodes[the("oak")].visible, "the tree is gone after its fall")
 	return true
 
 
@@ -370,10 +379,42 @@ func test_tools_choose_themselves() -> bool:
 
 func test_full_bag_loses_nothing() -> bool:
 	for i in m.c.s.slots: m.c.s.bag["x%d" % i] = 1
-	beside("log_b_38")
+	beside(the("log_b"))
 	tap(JOY_BUTTON_A, 0.7)
-	check(m._there("log_b_38"), "the branch still lies there")
+	check(m._there(the("log_b")), "the branch still lies there")
 	check(texts().has(m.c.say("use_chest")), "the screen says that the bag is full (%s)" % [texts()])
+	return true
+
+
+func test_heads_go_up_in_a_talk() -> bool:
+	# The camera looks down. A person who talks lifts the head by a few degrees, the actions of the file stay as they are
+	for id in ["bronkings", "leina"]:
+		var a = m.world.people[id]
+		beside(id)
+		run(0.5)
+		same(a.rig.nod, [], "%s: the head rests" % id)
+		m._talk(id)
+		run(1.2)
+		check(a.rig.nod.size() == 1 and a.rig.nod[0][0] == a.bone("head") and a.rig.nod[0][0] >= 0, "%s: the bone of the head turns" % id)
+		var up: float = rad_to_deg(asin((a.rig.nod[0][1] * Vector3(0, 0, 1)).y)) if a.rig.nod.size() else 0.0
+		check(up > 4.5 and up < 7.5, "%s: the face goes up by some degrees (%.1f)" % [id, up])
+		m._close_talk()
+		run(1.5)
+		same(a.rig.nod, [], "%s: and down again" % id)
+	return true
+
+
+func test_preview_starts_on_free_ground() -> bool:
+	# straight after making things at the bench: Simm turns away from it and the preview is green
+	m.c.add("wood", 5)
+	m.c.add("stone", 4)
+	beside("bench")
+	run(0.2)
+	m._begin_build("fire", false)
+	run(0.1)
+	same([m.mode, m.building.ok], ["build", true], "the fire starts on free ground")
+	tap(JOY_BUTTON_A)
+	same([m.mode, m.c.s.placed.size()], ["play", 1], "one press puts it there")
 	return true
 
 
@@ -800,7 +841,7 @@ func test_nups_is_never_in_the_way() -> bool:
 	tap(JOY_BUTTON_A, 0.2)
 	check(m.world.nups.joy > 0.0 or m.target != "nups", "Nups likes to be petted")
 	# it follows, and work beside it is still chosen first
-	for id in ["log_c_39", "stone_b_42"]:
+	for id in [the("log_c"), the("stone_b")]:
 		beside(id)
 		m.world.nups.at = m.world.yard.push(m.world.yard.things[id].at + Vector2(0.05, -0.05), 0.13)
 		m.step(0.02)
@@ -857,7 +898,7 @@ func test_goals_page_starts_at_the_next_step() -> bool:
 
 
 func test_new_adventure() -> bool:
-	for id in ["log_b_38", "oak_7"]:
+	for id in [the("log_b"), the("oak")]:
 		m.c.take(id, m.world.yard.things[id].kind)
 		m.world.used(id, Vector2.ZERO)
 	run(1.5)
@@ -871,7 +912,7 @@ func test_new_adventure() -> bool:
 	m._again()
 	run(0.3)
 	same([m.c.s.bag.size(), m.c.s.placed.size(), m.c.s.day, m.world.yard.things.size()], [0, 0, 1, things - 1], "bag, buildings and day start over")
-	same([m.world.nodes["log_b_38"].visible, m.world.nodes["oak_7"].visible, m.world.other["oak_7"].visible], [true, true, false], "branch and tree stand again, no stump")
+	same([m.world.nodes[the("log_b")].visible, m.world.nodes[the("oak")].visible, m.world.other[the("oak")].visible], [true, true, false], "branch and tree stand again, no stump")
 	same(m.c.goal_id(), "pickaxe", "the first goal is back")
 	return true
 
@@ -891,7 +932,7 @@ func test_english() -> bool:
 	var words := JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json")) as Dictionary
 	var en := {}
 	for k in words: en[words[k].en] = true
-	for id in ["log_b_38", "boulder", "bench", "tent", "leina", "berry_bush_20", "oak_7"]:
+	for id in [the("log_b"), "boulder", "bench", "tent", "leina", the("berry_bush"), the("oak")]:
 		beside(id)
 		check(m.hud.v.prompt != null and en.has(m.hud.v.prompt.text), "%s: the sign is English (%s)" % [id, m.hud.v.prompt.text if m.hud.v.prompt else ""])
 	check((m.hud.v.goal.text as String).begins_with("Make"), "the goal is English (%s)" % m.hud.v.goal.text)

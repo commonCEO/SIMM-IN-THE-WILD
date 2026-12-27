@@ -728,7 +728,13 @@ func _begin_build(id: String, lifted: bool, turn := 0) -> void:
 	mode = "build"
 	building = {"id": id, "turn": turn, "at": pos, "ok": false, "lifted": lifted}
 	_free_keys()
+	var simm = world.people.simm
+	simm.face(world.yard.clear_way(id, pos, Vector2(sin(simm.want), cos(simm.want)), turn, _there, _bodies()))
 	_ghost()
+
+
+func _bodies() -> Array:
+	return [pos, world.nups.at] if world.nups.visible else [pos]
 
 
 func _ghost() -> void:
@@ -741,9 +747,7 @@ func _ghost() -> void:
 			building.mouse = true
 			building.at = (pos + (m - pos).limit_length(1.9)).snapped(Vector2(Yard.GRID, Yard.GRID))
 		if not building.has("mouse_at"): building["mouse_at"] = m
-	var body := [pos]
-	if world.nups.visible: body.append(world.nups.at)
-	building.ok = world.yard.fits(building.id, building.at, building.turn, _there, body)
+	building.ok = world.yard.fits(building.id, building.at, building.turn, _there, _bodies())
 	world.show_ghost(building.id, building.at, building.turn, building.ok)
 
 
@@ -935,13 +939,15 @@ func _friends(dt: float) -> void:
 		var near := at.distance_to(pos) < 1.9 and mode != "title"
 		if near: a.face(pos - at)
 		else: a.want = deg_to_rad({"leina": 22.0, "bronkings": 14.0}[id])
-		a.play("talk" if talk.get("id", "") == id and talk.get("age", 0.0) < 1.6 else "idle")
+		a.speaks = talk.get("id", "") == id
+		a.play("talk" if a.speaks and talk.get("age", 0.0) < 1.6 else "idle")
 	if not talk.is_empty():
 		talk["age"] = talk.get("age", 0.0) + dt
 		talk.shown += dt
 	var s = world.people.simm
 	s.position = Vector3(pos.x, 0.0, pos.y)
-	if not talk.is_empty() and _way() == Vector2.ZERO: s.face(world.yard.things[talk.id].at - pos)
+	s.speaks = not talk.is_empty()
+	if s.speaks and _way() == Vector2.ZERO: s.face(world.yard.things[talk.id].at - pos)
 
 
 func _falling() -> void:

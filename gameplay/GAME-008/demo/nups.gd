@@ -28,7 +28,7 @@ func _init() -> void:
 	_rng.seed = 5
 	var m: Node3D = (load("res://assets/nups.glb") as PackedScene).instantiate()
 	add_child(m)
-	for q in m.find_children("*", "MeshInstance3D", true, false): q.layers = 3
+	Look.people(m)
 	body = m.find_child("body", true, false)
 	head = m.find_child("head", true, false)
 	for s in ["l", "r"]:

@@ -53,6 +53,7 @@ const TESTS := [
 	"test_yard_choice_does_not_flicker",
 	"test_yard_ways_for_the_mouse",
 	"test_yard_building",
+	"test_yard_preview_starts_on_free_ground",
 	"test_yard_mined_boulder",
 ]
 
@@ -1014,8 +1015,9 @@ func test_yard_choice_does_not_flicker() -> bool:
 			check(t1 > t2, "%s and %s: the choice holds a little (%.2f, %.2f)" % [a, b, t1, t2])
 	check(pairs >= 5, "pairs of neighbours tested (%d)" % pairs)
 	# a thing the goal needs wins against a neighbour that is a little nearer
-	var spot: Vector2 = y.things["log_a_37"].at + Vector2(0.18, -0.02)
-	same(y.pick(spot, Vector2(-1, -0.3).normalized(), _all, "tent", {}, {"log_a_37": true}), "log_a_37", "the branch that the goal needs, not the tent beside it")
+	var log_a: String = y.near("log_a", Vector2(-1.71, -0.83))
+	var spot: Vector2 = y.things[log_a].at + Vector2(0.18, -0.02)
+	same(y.pick(spot, Vector2(-1, -0.3).normalized(), _all, "tent", {}, {log_a: true}), log_a, "the branch that the goal needs, not the tent beside it")
 	return true
 
 
@@ -1075,6 +1077,30 @@ func test_yard_building() -> bool:
 	check(loose >= 2, "loose things tried (%d)" % loose)
 	var free := Vector2(0.25, 0.5)
 	same([y.fits("fire", free, 0, _all), y.fits("fire", free, 0, _all, [free + Vector2(0.3, 0)])], [true, false], "not on somebody's feet")
+	return true
+
+
+func test_yard_preview_starts_on_free_ground() -> bool:
+	var y = _yard()
+	var middle := Vector2(0.4, -0.3)
+	var turned := 0
+	for id in ["fire", "garden", "chest", "table", "bed", "yardLamp"]:
+		for key in ["bench", "tent", "boulder"]:
+			var p: Vector2 = y.stand(key, middle, _all)
+			for d in 12:
+				var facing := Vector2.RIGHT.rotated(d * TAU / 12)
+				var way: Vector2 = y.clear_way(id, p, facing, 0, _all)
+				var room := func(w: Vector2) -> bool: return y.fits(id, y.in_front(id, p, w, 0), 0, _all)
+				var least := 999.0
+				for k in 12:
+					if room.call(facing.rotated(k * TAU / 12)): least = minf(least, absf(rad_to_deg(facing.angle_to(facing.rotated(k * TAU / 12)))))
+				if least == 999.0:
+					same(way, facing, "%s at the %s: no room anywhere, Simm stays as he is" % [id, key])
+					continue
+				if not room.call(way) or absf(absf(rad_to_deg(facing.angle_to(way))) - least) > 0.1: check(false, "%s at the %s: starts at %.0f degrees, room at %.0f" % [id, key, rad_to_deg(facing.angle_to(way)), least])
+				turned += 1 if least > 0.0 else 0
+	check(turned >= 30, "cases in which Simm turns to free ground (%d)" % turned)
+	same(y.clear_way("fire", Vector2(9, 9), Vector2.DOWN, 0, _all), Vector2.DOWN, "nothing fits outside: his own direction")
 	return true
 
 
