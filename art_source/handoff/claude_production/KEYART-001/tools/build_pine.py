@@ -5,6 +5,7 @@ Run: python3 build_pine.py <out.glb> [seed] [tall|front|right|leina|back|left] [
 Without a name: the camp pine. tall: the pine at the right edge. front and right: the pines before the birch and at its right. leina: the one behind Leina. back: the one behind the
 camp pine. left: the one at the lower left. turn: by how many degrees the scene turns the tree. --show=picture.png: a quick drawing beside the painting, without the renderer."""
 import os, sys, time
+import traced
 from clay import *
 from foliage import *
 from sculpt import *
@@ -234,7 +235,7 @@ for ti, row in enumerate(HERE_['rows']):
         seen.append((*e, q[4], q[5] if len(q) > 5 else 0.80 if abs(q[2]) <= 60 and who not in ('front', 'right', 'left') else 1.0))
     ring = [(a, s, h - y, k, w) for h, a, s, k, w in seen]
     behind = dict(l='m', m='t' if who == 'front' else 'm', t='t')[row[0][4]]          # the side that the painting does not show: the same tree with simpler boughs
-    ring += [(az - np.degrees(yaw), r * f, dy, behind, 1.0) for az, f, dy in ((138, 0.93, 0.01), (181, 0.94, -0.03), (223, 0.96, 0.03))]
+    ring += [(az - np.degrees(yaw), r * f, dy, behind, 1.0) for az, f, dy in (((150, 0.84, 0.01), (181, 0.90, -0.03), (211, 0.78, 0.03)) if who == 'tall' else ((138, 0.93, 0.01), (181, 0.94, -0.03), (223, 0.96, 0.03)))]
     tiers.append((y, ring))
     print('tier %.2f reach %.2f' % (y, r), ' '.join('%d:%.2f%+.2f' % ((q[0] + np.degrees(yaw) + 180) % 360 - 180, q[1], q[2]) for q in ring))
 
@@ -268,9 +269,15 @@ def put(p, base_, turn, pitch, roll, s, depth, top, wide=1.0):
     B.add(V, N, p.T, np.stack([np.clip(u, 0, 1), np.clip(v, 0.02, 0.98)], 1))
 
 
+# boughs that the painting shows and that are traced lobe by lobe take the place of the ones above
+TRACED = traced.Tree(who, EYE, EYE_AT, BACKWARDS)
+MADE = TRACED.boughs(section(__file__, '# hands', '# tree'))
+SEEN = np.array([q for b in TRACED.D if b['tier'] > 0 for q in [b['spine'][-1]] + [v[2:4] for v in b['lobes']]] or [(-999, -999)], float)
 turn_no = {}
 for ti, (y, ring) in enumerate(tiers):
-    for turn, reach, lift, k, wide in ring:
+    for (turn, reach, lift, k, wide), q in zip(ring, list(HERE_['rows'][ti]) + [None] * 9):
+        if q and (np.abs(SEEN - q[:2]) < [48, 40]).all(1).any():
+            continue
         az = (turn + np.degrees(yaw) + 180) % 360 - 180                                 # as seen in the painting
         kind = LETTER[k] + ('_s' if 60 < abs(az) < 120 else '_f')
         n = turn_no[kind] = turn_no.get(kind, -1) + 1
@@ -347,11 +354,14 @@ def cap(hem, wide, cone_, k=7):
     return p
 
 
+HAT = not any(b['tier'] == 0 for b in TRACED.D)                       # a traced tip has its own hat; the plain one then stays inside, a little smaller
 CAP, = pieces(section(__file__, 'def cap(', '# trunk\n') + repr(HERE_['hat']), [cap(*HERE_['hat'])], (0.010, 0.024, 0.045))
 t, sy, sx = CAP.along, HERE_['hat'][0] / 0.29, HERE_['hat'][1] / 0.156
 v = (0.62 + 0.24 * step(0.30, 1.0, t) - 0.12 * step(0.1, -0.7, CAP.N[:, 1])) * (1 - 0.72 * np.clip((1 - CAP.open) * 1.15, 0, 1) ** 1.1)
 if front:
     v = (0.26 + 0.58 * np.clip(CAP.N @ unit(np.array([-0.80, 0.30, 0.52])), 0, 1) ** 1.2) * (1 - 0.72 * np.clip((1 - CAP.open) * 1.15, 0, 1) ** 1.1)
+if not HAT:
+    CAP.V = (CAP.V - [0, 3.16, 0]) * [0.72, 0.86, 0.72] + [0, 3.15, 0]
 B.add(CAP.V, unit(0.62 * CAP.N + 0.38 * unit(unit(CAP.V * [1, 0, 1]) + [0, 0.45, 0])), CAP.T, np.stack([0.25 + 0.50 * t, v], 1))
 V, N, T, al, ac = fringe(8, 3.178 - 0.193 * sy, 0.030 * sx, 0.106 * sx, 0.120 * sy, 0.030 * sx, 0.75)
 B.add(V, unit(0.40 * N + 0.60 * unit(unit(V * [1, 0, 1]) + [0, 0.45, 0])), T, np.stack([0.2 + 0.6 * np.clip(al, 0, 1), (0.16 + 0.28 * step(0.35, 1.0, al)) * (1 - 0.35 * ac ** 2)], 1))
@@ -418,11 +428,14 @@ if front:                                                             # a warmer
     pal = palette([(0.00, '030a05', '030a05', '030a05'), (0.12, '091f14', '0b2212', '102410'), (0.24, '11301f', '16331b', '1f3817'), (0.36, '1f4631', '294c29', '365221'), (0.48, '316041', '41693a', '557030'), (0.62, '477a50', '5b8548', '738c3c'), (0.76, '619562', '799f56', '94a84a'), (0.90, '7fae74', '99ba66', 'b6c45a'), (1.00, '94bf84', 'aecb76', 'cad468')])
 if right:                                                             # blue-green in the shade, yellow-green in the light
     pal = palette([(0.00, '030b0a', '030b08', '030a05'), (0.12, '092223', '0a221a', '102410'), (0.24, '113233', '143326', '1f3817'), (0.36, '1f4742', '244b36', '365221'), (0.48, '335e53', '3a6447', '557030'), (0.62, '497862', '528250', '738c3c'), (0.76, '63956f', '6f9c5e', '94a84a'), (0.90, '82b885', '8fbc70', 'b6c45a'), (1.00, '9ad396', 'a6d27f', 'cad468')])
+PLAIN = len(B.V)
+if MADE:
+    TRACED.lay(MADE, B, pal, who)
 Vw, Nw, Tw = np.concatenate(B.V), np.concatenate(B.N), np.concatenate(B.T)
 see = sky(Vw, Nw, Tw)
 print('open sky, tenths', np.round(np.percentile(see, [5, 25, 50, 75, 95]), 2))
 i = 0
-for uv_ in B.UV:                                    # dark where the tier above covers a bough
+for uv_ in B.UV[:PLAIN]:                            # dark where the tier above covers a bough; a traced one has its own measured colours
     low_ = 0.40 + 0.22 * step(2.15, 2.70, Vw[i:i + len(uv_), 1])
     uv_[:, 1] = np.clip(uv_[:, 1] * (low_ + (1.06 - low_) * step(0.08, 0.66, see[i:i + len(uv_)])), 0.02, 0.98)
     i += len(uv_)

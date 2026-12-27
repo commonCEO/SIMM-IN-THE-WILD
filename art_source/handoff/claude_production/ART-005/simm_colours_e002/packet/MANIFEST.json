@@ -172,8 +172,8 @@
  "extra_files": [
   {
    "name": "simm_e002_game_key.png",
-   "bytes": 1640187,
-   "sha256": "77724fba84d33ac0b78554c5aa35e3ab2f9fd453482418ba11883186ba1d3bd3"
+   "bytes": 1620598,
+   "sha256": "34e9b96536a00cbb265e3e46dce401e12ec5e7a3daccb93202343b62b08ac661"
   }
  ],
  "axes": "metres, +Y up, +Z towards the front, origin on the ground between the feet",

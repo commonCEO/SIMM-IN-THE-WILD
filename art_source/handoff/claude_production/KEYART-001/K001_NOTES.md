@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, about 19:30 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -50,12 +50,12 @@ Bronkings (it needs `--people=1`), `--clay=1` shows the bare shape and `--blend=
 | Oak at the smith | `oak_smith` | 83,017 | 3.60 x 3.23 x 2.99 | 1 |
 | Oak behind Leina | `oak_low` | 46,897 | 2.47 x 2.81 x 2.35 | 8 |
 | Oak in front | `oak_front` | 80,223 | 3.34 x 3.01 x 2.82 | 1 |
-| Pine | `pine` | 42,055 | 2.29 x 3.23 x 2.19 | 10 |
-| Pine at the right edge | `pine_tall` | 59,519 | 2.30 x 3.38 x 2.55 | 1 |
-| Pine in front | `pine_front` | 43,561 | 2.48 x 3.23 x 2.05 | 1 |
+| Pine | `pine` | 38,658 | 2.13 x 3.22 x 2.15 | 10 |
+| Pine at the right edge | `pine_tall` | 51,923 | 2.55 x 3.37 x 2.56 | 1 |
+| Pine in front | `pine_front` | 37,326 | 2.42 x 3.26 x 2.41 | 1 |
 | Pine at the lower right | `pine_right` | 30,142 | 2.62 x 3.23 x 2.19 | 1 |
 | Pine behind Leina | `pine_leina` | 37,851 | 2.63 x 3.23 x 2.30 | 1 |
-| Pine at the back | `pine_back` | 52,469 | 1.98 x 3.23 x 1.81 | 1 |
+| Pine at the back | `pine_back` | 39,582 | 1.91 x 3.23 x 1.81 | 1 |
 | Pine at the lower left | `pine_left` | 26,336 | 2.11 x 3.23 x 1.92 | 1 |
 | Twin birch | `birch` | 74,012 | 2.56 x 3.20 x 1.04 | 1 |
 | Berry bush at the left | `berry_bush` | 25,924 | 0.87 x 0.66 x 0.93 | 1 |
@@ -126,7 +126,11 @@ A clump that the painting hides gets the light of the measured clumps next to it
 **Pines** (`tools/build_pine.py`). Seven models, one for each pine of the painting: at the camp, behind Leina (`leina`), at the
 right edge (`tall`), at the back (`back`), at the lower left (`left`), in front (`front`) and at the lower right (`right`). The tips
 of the boughs were read off in the painting. Its last number says how far the scene turns that tree, so that the branches seen
-from the side are the ones drawn from the side. In the front pine and at the lower right the branches are broad soft bundles.
+from the side are the ones drawn from the side. At the lower right the branches are broad soft bundles.
+Since version 15 the pines at the camp, at the right edge, at the back and in front have their visible boughs traced finger by
+finger (`tools/pine_boughs.json`: middle line, width and the tips of the fingers in pixels of the painting). `tools/traced.py`
+turns them into bodies, hangs every finger over the one below it and measures one mean colour for each (`pine_tones.json`).
+Boughs that the painting hides, and all of them at the back, come from the older rule.
 
 **Birch** (`tools/build_birch.py`, `tools/birch_leaves.json`). 902 leaves stand at the places where the painting shows a leaf or a
 soft dab, each with its measured size, turn and colour. The colours of the bark and the thin branches are measured too
@@ -233,8 +237,8 @@ hand (0.67 times the light), because the painting shows hair at that place.
 Inside the outlines (10,080 pixels, borders left out) the mean colour difference fell from 19.9 to 5.8 of 255: hair from 24.7
 to 5.8, jacket from 25.1 to 7.6, face from 14.2 to 3.7, hands from 14.1 to 6.4, boots from 14.5 to 5.6, trousers from 6.0 to
 2.2. The backpack shows only 48 pixels there and went from 15.9 to 11.8. Over all 20,363 pixels of the figure the difference
-fell from 22.7 to 11.9. With the new stance of the arms (below) it is 14.2 and the jacket 14.9, because the pairs on
-the sleeves still belong to the old stance. If a light picture is missing in `assets/`, the scene still runs and writes a warning.
+fell from 22.7 to 11.9. Version 14 moved the arms (below). For version 15 the pairs on the sleeves moved with them
+(`tools/strokes_simm.json`) and the light was measured again: jacket 8.2, whole figure 12.8. If a light picture is missing in `assets/`, the scene still runs and writes a warning.
 
 **Poses** (`tools/posefit.py`, `poses.json`). The poses of the people are fitted to places measured in the painting. The rigs are
 not changed. Simm followed as the last one: 24 places moved from 10.6 to 3.2 pixels away on average, the eyes to less than 1
@@ -254,18 +258,18 @@ at 21 places around the boots the difference fell from 18.1 to 6.9. The sun thro
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v14.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v15.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
-| whole picture | 110.5 / 57.4 | 109.9 / 57.4 |
-| clearing in the middle | 169.2 / 46.5 | 168.9 / 46.1 |
-| top | 91.5 / 54.6 | 91.5 / 55.1 |
-| left | 100.6 / 52.6 | 100.9 / 52.1 |
-| right | 106.3 / 53.8 | 106.9 / 51.5 |
-| bottom | 95.1 / 52.5 | 91.4 / 53.2 |
+| whole picture | 110.5 / 57.4 | 110.6 / 57.6 |
+| clearing in the middle | 169.2 / 46.5 | 169.1 / 46.1 |
+| top | 91.5 / 54.6 | 91.9 / 55.0 |
+| left | 100.6 / 52.6 | 100.8 / 51.9 |
+| right | 106.3 / 53.8 | 107.0 / 53.5 |
+| bottom | 95.1 / 52.5 | 94.1 / 53.8 |
 
-Mean colour: painting 116, 115, 55; scene 115, 114, 55.
+Mean colour: painting 116, 115, 55; scene 116, 115, 56.
 
 Mean colour of the leaves of every tree (red, green, blue), over all pixels where the scene shows them, in the finished look
 with blur:
@@ -301,19 +305,19 @@ with blur:
 | 13:36 UTC (`review/clearing_v11.png`) | 1371 | leaves of the oaks as rosettes that look at the camera, edges as soft as painted, dark rim spares bright leaves |
 | 16:37 UTC (`review/clearing_v12.png`) | 1164 | birch, berry bushes, soft bushes, flower bed, two pines and the fallen branches modelled again, light of the pines measured place by place, painted seams of the slabs |
 | 17:22 UTC (`review/clearing_v13.png`) | 1089 | trunks of the four oaks and crown of the front one modelled again, hue and calm of the turf, shades below the berry bushes |
-| this one (`review/clearing_v14.png`) | 838 | crowns of the other oaks, seven pines, birch, flowers, forest edge, workbench, tent and boulder modelled again, painted shades of people and things, faces of Leina and Bronkings, stance and backpack of Simm |
+| 19:18 UTC (`review/clearing_v14.png`) | 838 | crowns of the other oaks, seven pines, birch, flowers, forest edge, workbench, tent and boulder modelled again, painted shades of people and things, faces of Leina and Bronkings, stance and backpack of Simm |
+| this one (`review/clearing_v15.png`) | 731 | boughs of four pines traced finger by finger, light on Simm for the new stance, ground fitted on the finished look with darkened corners, two trees moved out of the upper left corner |
 
-In 28 boxes that lie on single sides of plants the mean brightness is off by 2.4 of 255 on average (v13: 2.8, v12: 2.6, v11: 3.1,
+In 28 boxes that lie on single sides of plants the mean brightness is off by 1.7 of 255 on average (v14: 2.4, v13: 2.8, v12: 2.6, v11: 3.1,
 v10: 4.6, v9: 5.3, v6: 8.0, v5: 12.3).
 
-The painted turf, sorted by brightness into eight steps, has 1.00 to 1.11 times the light of the scene in each colour. Its hue is off
-by 2 percent at most, in the second darkest step by 5 percent in the blue. At the upper left the blue of the scene is 5 percent
-too strong.
+The painted turf, sorted by brightness into seven steps, has 0.96 to 1.03 times the light of the scene in each colour. The lawn at the
+lower left corner is still lighter than painted: (93, 81, 34) at (0 to 120, 1150 to 1260), painted (80, 71, 26).
 
 Seven checkers who had not worked on the scene compared version 12 with the painting on 27 December. They found light, colour and
 places near and the shapes not: leaf clumps of three oaks that look at the viewer like flowers instead of hanging, boughs of the
 pines like combs, missing plants at the forest edge, a light workbench with little iron, thin flowers, and shadows at the wrong
-place below Leina, Bronkings and the workbench. Versions 13 and 14 follow that list. Nobody else has compared version 14 yet.
+place below Leina, Bronkings and the workbench. Versions 13 to 15 follow that list. Nobody else has compared version 15 yet.
 
 These numbers say that light and colour are near. They do not say that the shapes are the same.
 
@@ -369,8 +373,8 @@ python3 scene_manifest.py ../assets ../layout.json ../assets/manifest.json
 ```
 
 All models of the scene, the three picked berry bushes, the shade pictures of the branches and both turf pictures were built again
-from an empty cache with these commands on 27 December for version 12 and gave the same files. For version 14 this run is not
-finished yet.
+from an empty cache with these commands on 27 December for version 14 and gave the same files (54 of 54). The four pines that version 15 changed
+were built once more in the same way and are the same too.
 `assets/manifest.json` lists parts, triangles, bounds, materials and sha256 of each, read back from the stored points. The
 script stops when a model is missing, when the scene asks for a model that is in no list, when a part name appears twice or
 when an index or a number is broken.
@@ -400,8 +404,8 @@ PC's graphics card.
   through some gaps.
 - Birch: the hanging strand at (1505 to 1530, 1010 to 1060) is too light. The bush behind it (`bush_soft`) is made for the view from the
   front.
-- Pines: boughs still read as fans with a common edge, the painting has finger bundles that overlap one by one. This is the largest
-  difference left. The part of the pine in front that the tool bar covers in the painting is my guess.
+- Pines: four have traced fingers now. Behind Leina, at the lower left and at the lower right the boughs still read as fans. A few
+  short boughs of the camp pine at its left, about (1650, 330), stick out like thumbs. The part of the pine in front that the tool bar covers in the painting is my guess.
 - Tent: the vine is thinner than painted along the back pole near the ridge, its larger leaves have cleaner edges, and the blossom in
   the rosette is paler. One fold at the left of the front canvas is too dark, the place below it too light.
 - Boulder: the moss on the sand at (1222 to 1262, 720 to 732) is one smooth mat, the painting has loose grass there. The moss at the left
@@ -411,10 +415,7 @@ PC's graphics card.
 - Flower bed: the blossoms are more clearly drawn than the painted dabs. The plant below them at (460, 1010) is about 20 of 255
   too light, the pale stone at (511, 1027) 12 too dark.
 - Workbench: the log beside the crate is too dark. The foot of the mug hangs 3 cm over the far edge, which shows only from behind.
-- Forest edge: at the upper left (0 to 125, 0 to 200) light branches of trees behind the border show where the painting has dark forest. The
-  ground at (1100 to 1150, 65 to 100) is grey-brown instead of yellow-green.
-- Lawn below the oak in front: (133, 126, 50), painted (151, 143, 58).
-- Earth: at the berry bush in front the bare earth of the painting begins right at the bush (about 735, 795 to 868), here there is some turf.
+- Lower left corner (0 to 120, 1150 to 1260): about 10 of 255 too light.
 - Branches and stones: the moss of `stone_a` is smoother than painted. The
   painting has a faint seam and a lighter slab to the right of the workbench (1230 to 1311, 466 to 540), here there is none.
 - Bushes: the yellow tips of the bush at the left edge run together. The meadow behind it is too dark (43, 59, 24 at (60, 512),

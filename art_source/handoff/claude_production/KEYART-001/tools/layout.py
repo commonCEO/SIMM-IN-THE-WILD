@@ -227,7 +227,7 @@ for px, py, part, sc in [(930, 1190, 'Pink', 1.2), (820, 1130, 'Gold', 1.1), (26
     put('posies', px, py, scale=sc, yaw=(px * 7) % 360, part='POSY_' + part)
 # young leaves in the light in front of the birch
 for px, py, part, sc, yaw in [(1628, 1262, 'Fan', 0.62, 20), (1598, 1272, 'Skirt', 0.60, 140), (1690, 1258, 'Fan', 0.50, 250), (1562, 1268, 'Skirt', 0.55, 60)]:
-    put('understory_us001', px, py, scale=sc, yaw=yaw, part='US001_' + part, tone=[1.20, 1.24, 0.60])
+    put('understory_us001', px, py, scale=sc, yaw=yaw, part='US001_' + part, tone=[0.92, 1.02, 0.56])
 # grass at the feet of the oaks and the camp pine: it hides where the trunk meets the turf between two roots
 for px, py, part, sc, yaw, tone in [(206, 664, 'Fan', 0.40, 10, 'dark'), (292, 654, 'Skirt', 0.42, 200, 'dull'), (186, 662, 'Skirt', 0.40, 90, 'dark'),
                                     (1490, 362, 'Fan', 0.50, 330, 'fresh'), (1472, 372, 'Skirt', 0.42, 60, 'dull'), (1402, 354, 'Skirt', 0.46, 150, 'dull'), (1560, 362, 'Skirt', 0.40, 20, 'dark'),
@@ -235,8 +235,8 @@ for px, py, part, sc, yaw, tone in [(206, 664, 'Fan', 0.40, 10, 'dark'), (292, 6
     put('understory_us001', px, py, scale=sc, yaw=yaw, part='US001_' + part, tone=dict(dark=[0.34, 0.44, 0.26], dull=[0.72, 0.82, 0.36], fresh=[1.05, 1.10, 0.45])[tone])
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
-for px, py, a, s in [(-60, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
-                     (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2310, 1190, 'pine', 1.15)]:
+for px, py, a, s in [(-215, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
+                     (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-330, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2310, 1190, 'pine', 1.15)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
                      (75, 464, 'mound_dark', 0.85), (30, 900, 'mound_a', 1.1), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
@@ -296,8 +296,8 @@ for px, py, s, h in [(1776, 352, 1.25, 2.0), (1776, 352, 1.2, 0.9)]:    # h: hei
     shade.append([round(float(g[0]), 3), round(float(g[2]) - 0.35 * h, 3), s, h])
 
 poly = [(706, 540), (704, 507), (722, 474), (757, 445), (788, 412), (815, 389), (870, 377), (940, 380), (1005, 381), (1060, 370), (1150, 367), (1230, 379), (1306, 396), (1346, 439), (1418, 508), (1520, 556), (1544, 640), (1549, 684), (1522, 704), (1474, 714), (1430, 714), (1398, 706),
-        (1342, 728), (1318, 752), (1321, 785), (1327, 813), (1316, 847), (1274, 882), (1216, 908), (1150, 929), (1060, 927), (985, 923), (918, 951), (878, 960), (800, 945), (740, 938), (734, 925), (778, 910), (803, 893), (777, 871), (735, 860), (718, 812),
-        (628, 794), (588, 743), (531, 694), (561, 656), (600, 634), (690, 630), (735, 590)]
+        (1342, 728), (1318, 752), (1321, 785), (1327, 813), (1316, 847), (1274, 882), (1216, 908), (1150, 929), (1060, 927), (985, 923), (918, 951), (878, 960), (800, 945), (740, 938), (734, 925), (778, 910), (803, 893), (777, 876), (726, 874), (690, 838),
+        (640, 798), (588, 743), (531, 694), (561, 656), (600, 634), (690, 630), (735, 590)]
 g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
 c0 = np.array([0.7, -1.2])
@@ -367,7 +367,7 @@ if not GAME and os.path.exists('shade.json'):                                   
     kx, ky = ux - jx, uy - jy
     at = lambda t: (t[jy, jx] * (1 - kx) + t[jy, jx + 1] * kx) * (1 - ky) + (t[jy + 1, jx] * (1 - kx) + t[jy + 1, jx + 1] * kx) * ky
     Image.fromarray((np.clip(np.stack([(at(sh[..., k]) + 3.2) / 3.6 for k in range(3)] + [at(own)], 2), 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA').save(OUT + 'assets/ground_shade.png')
-macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 1.40, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 1.46
+macro = np.clip((tone * (1 + 1.08 * macro) - 0.06) / 2.10, 0, 1)                                           # turf.gdshaderinc turns 0 to 1 into 0.06 to 2.16
 # small plants that stand in the painted shade of the trees are darker and a little cooler; trees throw no shade on the clearing here (see tree_sun in look.gd)
 for i in items:
     if i['asset'] in ('posies', 'understory_us001', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch', 'bush_soft') and 'tone' not in i:
@@ -409,7 +409,7 @@ if os.path.exists('light.json') and '--plain' not in sys.argv:
             i.update(new)
 # The seams of the paving. Each one that the painting shows runs through two measured pixels; depth: how many of 255 it is darker than the slab beside it, divided by 20
 seam_x = []
-for (px0, py0), (px1, py1), far, near in (((677, 701), (674, 767), 0.15, 0.50), ((761, 510), (749, 840), 0.40, 1.60), ((848, 600), (837, 860), 0.20, 1.00), ((920, 480), (916, 860), 0.03, 0.05),
+for (px0, py0), (px1, py1), far, near in (((677, 701), (674, 767), 0.15, 0.50), ((761, 510), (749, 840), 0.40, 0.70), ((848, 600), (837, 860), 0.20, 1.00), ((920, 480), (916, 860), 0.03, 0.05),
                                           ((990, 600), (983, 850), 0.15, 0.30), ((1067, 611), (1066, 875), 0.70, 0.75), ((1162, 633), (1165, 880), 0.75, 0.40)):
     a, b = cam.ground(px0, py0), cam.ground(px1, py1)
     m = (b[0] - a[0]) / (b[2] - a[2])

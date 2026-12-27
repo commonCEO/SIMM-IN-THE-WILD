@@ -64,9 +64,9 @@ Mean colour difference from the key art in the KEYART-001 scene, camera of the p
 | Inside the painted outlines of the parts, borders left out (10,080 pixels) | 19.9 | 5.8 |
 | All pixels of the figure (20,363) | 22.7 | 11.9 |
 
-Measured again on 27 December, about 19:03 UTC, for the new stance of the arms in version 14 of the scene. The jacket is further off with it
-(14.9) and all pixels of the figure are 14.2 off, because the table of places that belong together still holds the sleeves of the old stance.
-The model is the same file.
+The table is from the stance of 09:00 UTC. Version 14 of the scene moved the arms, and the light picture then still belonged to the old
+stance: the jacket was 14.9 off, all pixels of the figure 14.2. Since about 19:30 UTC the places that belong together follow the arms and
+the light picture is measured again. The jacket is 8.2 off with it, all pixels of the figure 12.8. The model is the same file.
 
 Simm is wider in this scene than in the painting. For the comparison the painting is bent over the figure through 148 pairs of places
 (`KEYART-001/tools/strokes_simm.json`), so that sleeve is compared with sleeve and hair with hair. The second row also counts the soft
@@ -92,7 +92,7 @@ Simm's own brows rise outwards from the camera of the game. The fringe covers mo
 - `packet/simm_e002_game.glb`: 9,537,068 bytes, sha256 `295b7860d720a8c7a6fdd9a000659dbed7bbd26087e08344402bcdc8c295f8b8`.
 - 50,748 triangles in three named meshes, listed in `packet/MANIFEST.json`. `packet.py check` refuses a file with a missing, double or changed part.
 - Metres, +Y up, +Z towards the front, origin on the ground between the feet. Height 1.400 m.
-- `packet/simm_e002_game_key.png`: 1,640,187 bytes, sha256 `77724fba84d33ac0b78554c5aa35e3ab2f9fd453482418ba11883186ba1d3bd3`.
+- `packet/simm_e002_game_key.png`: 1,620,598 bytes, sha256 `34e9b96536a00cbb265e3e46dce401e12ec5e7a3daccb93202343b62b08ac661`.
 - Compared with G002 (sha256 `3c0bf7e7271550257babbc873b19bad76b55f2ecfe099950d7e3cac73eb26fad`): everything the contract protects is the same.
 
 ## Review pictures

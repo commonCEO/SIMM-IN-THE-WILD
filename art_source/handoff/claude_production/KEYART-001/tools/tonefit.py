@@ -125,7 +125,7 @@ z = fit(w)
 if SAND:
     new = np.clip(T * np.exp(1.5 * np.clip(z, -0.25, 0.25)), 0.35, 1.45)      # bright earth is pressed together by the film curve: half of a change arrives
 else:
-    new = np.clip(T * np.exp(0.8 * np.clip(z, -0.8, 0.8)), 0.06, 1.45)
+    new = np.clip(T * np.exp(0.8 * np.clip(z, -0.8, 0.8)), 0.06, 2.15)
 if WITHIN:
     low = np.full(T.shape, WITHIN[0][0])
     if YARD:                                                             # how far outside the border the middle of each field lies

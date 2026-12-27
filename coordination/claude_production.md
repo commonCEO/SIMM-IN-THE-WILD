@@ -60,7 +60,7 @@ Bronkings B001, and GAME-008 (UX and UI review with a playable prototype).
 
    L005 and B004 are of 27 Dec, about 19:30 UTC. Only the faces changed: thicker and flatter brows, a wider smile with soft rosy
    lips, smaller lights in the eyes, and for Bronkings redder inner ears and eyes 7.5 mm higher. Rig, actions, bodies and
-   clothes are as in L004 and B003. The copies in `gameplay/GAME-008/assets/` are L005 and B004 since 19:40 UTC.
+   clothes are as in L004 and B003. The copies in `gameplay/GAME-008/assets/` are L005 and B004 since about 19:36 UTC.
 4. **There are no posed model files.** `KEYART-001/clearing.gd` loads the same rigged files, holds `idle` at 0.4 s and
    adds bone turns at run time. The turns are data: `turn` in `KEYART-001/layout.json`, fitted by `tools/posefit.py` and
    stored in `tools/poses.json`. Rest pose, actions and sockets in the files stay the original ones. Leina's watering can
@@ -165,7 +165,9 @@ GAME-008. It was waiting for these characters and has them now.
   281 blossoms follow measured places. Leina, Bronkings, workbench, tent and one stone have the painted shade on the ground. Simm
   shows the far shoulder and the bulge of the backpack by bone turns, a shift of both arms and one extra piece in this scene
   only; Simm's file is unchanged. The picture is `review/clearing_v14.png`. The number of `tools/rank.py` is 838, before 1089. In
-  the 28 boxes the brightness is off by 2.4 of 255 on average, before 2.8. The largest difference left are the boughs of the pines.
+  the 28 boxes the brightness is off by 2.4 of 255 on average, before 2.8. Since about 20:15 UTC the boughs of four pines are traced
+  finger by finger, the light on Simm follows the new stance, and the ground is fitted on the finished look: `review/clearing_v15.png`, 731,
+  in the 28 boxes 1.7. Behind Leina, at the lower left and at the lower right the boughs of the pines still read as fans.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
