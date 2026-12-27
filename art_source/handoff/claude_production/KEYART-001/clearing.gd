@@ -32,7 +32,7 @@ func _ready() -> void:
 	L = JSON.parse_string(FileAccess.get_file_as_string(way % "layout.json"))
 	_camera(L.camera)
 	var we := WorldEnvironment.new()
-	we.environment = Look.environment(P)
+	we.environment = Look.environment(P) if not P.has("ids") else Environment.new()
 	add_child(we)
 	var sun := Look.sun(P)
 	add_child(sun)
@@ -113,6 +113,17 @@ func _place(it: Dictionary) -> void:
 		flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		flat.albedo_color = Color.MAGENTA
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
+	if P.has("ids"):                                       # a picture that shows which model fills a pixel: red and green count the entry in the layout, blue parts wood from leaves
+		var k: int = L["items"].find(it) + 1
+		for m in n.find_children("*", "MeshInstance3D", true, false):
+			for i in m.mesh.get_surface_count():
+				var code := StandardMaterial3D.new()
+				code.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				code.cull_mode = BaseMaterial3D.CULL_DISABLED
+				var own: Material = m.mesh.surface_get_material(i)
+				code.albedo_color = Color8((k % 16) * 16 + 8, (k >> 4) * 16 + 8, 208 if own and own.resource_name.ends_with("_leaves") else 48)
+				m.set_surface_override_material(i, code)
+		return
 	if it.has("blot"): _blot(n, it)
 	if apart and it.asset in TREES: Look.tree(n)
 	elif it.asset == "bench": Look.crafted(n)
@@ -131,6 +142,9 @@ func _place(it: Dictionary) -> void:
 				mt = mt.duplicate()
 				var t: Array = it.get("tone", one)
 				var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
+				if it.has("light"):
+					m.set_surface_override_material(i, _lit(mt, it, Vector3(t[0] * w[0], t[1] * w[1], t[2] * w[2])))
+					continue
 				mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
 				m.set_surface_override_material(i, mt)
 	if it.has("anim"):
@@ -143,6 +157,24 @@ func _place(it: Dictionary) -> void:
 			ap.pause()
 		var sk := n.find_child("Skeleton3D", true, false) as Skeleton3D
 		if sk: _pose(sk, it)
+
+func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
+	# light: the soft light over the leaves of this plant, measured by tools/lightfit.py. The wood has only its tint
+	var s := ShaderMaterial.new()
+	s.shader = load("res://plant.gdshader")
+	s.resource_name = mt.resource_name
+	s.set_shader_parameter("albedo_tex", mt.albedo_texture)
+	s.set_shader_parameter("base", mt.albedo_color)
+	s.set_shader_parameter("rough", mt.roughness)
+	var c := Color(tone.x, tone.y, tone.z).srgb_to_linear()
+	s.set_shader_parameter("tone", Vector3(c.r, c.g, c.b))
+	if mt.resource_name.ends_with("_leaves"):
+		var g: Dictionary = it.light
+		for k in ["right", "up", "wide", "high", "cross_"]: s.set_shader_parameter(k, Vector3(g[k][0], g[k][1], g[k][2]))
+		s.set_shader_parameter("middle", Vector3(it.pos[0], it.pos[1] + g.height, it.pos[2]))
+		s.set_shader_parameter("unit", g.unit)
+		s.set_shader_parameter("span", Vector4(g.span[0], g.span[1], g.span[2], g.span[3]))
+	return s
 
 func _pose(sk: Skeleton3D, it: Dictionary) -> void:
 	# Extra turns on top of the untouched action, in the character's own space: [bone, x, y, z] in degrees or [bone, x, y, z, w] as a quaternion, parents first

@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026, 04:45 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, 05:40 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -36,6 +36,7 @@ GODOT=/path/to/godot ./shot.sh out.png 2048x1270 --wait=6
 | `--set=only:oak` | one kind of model only |
 | `--set=mask:1,tufts:0,talls:0` | everything that is not ground in one flat colour, for the measuring scripts. The log shows seven lines about a missing material in this mode. They are harmless |
 | `--set=shadow:0` | no cast shadows |
+| `--set=ids:1` | every model in one flat colour of its own, for `tools/lightfit.py` |
 
 `view.sh` shows single models. `--people=1` gives them the light of the people, `--key=1` adds the light layer (it needs
 `--people=1`), `--clay=1` shows the bare shape and `--blend=blink` shuts the eyes.
@@ -107,6 +108,14 @@ get two more lights without shadow, a warm one from the front and a weak one fro
 that face the viewer as bright. The trunks of the birch have a light of their own from the left (`_wood` nodes). It is not
 physical: in the painting only these trunks shine. The strength of the cast shadows is 0.68.
 
+**Soft light over each plant** (`plant.gdshader`, `tools/lightfit.py`, `tools/light.json`). In the painting every tree has a light
+of its own: one oak goes from yellow-green to a deep green, its neighbour hardly changes. The leaves of 22 plants therefore
+get a factor that changes smoothly over the width and the height of the plant. For each of the three colours it has one gain
+and five slopes. `lightfit.py` measures them: it compares a render with the painting in fields of 8 x 8 pixels at half size
+and stops at the border of what the painting shows of a plant. It takes no pixel over, only these 18 numbers and the
+measured part. The table belongs to this scene. The models and their textures do not know it, and wood is not touched. A tree
+at another place needs new numbers. `layout.py --plain` leaves the table out.
+
 **Light layer of the people**. The colour textures of the characters hold no direction of light. What the painting shows as
 light on Leina and Bronkings is measured into `<name>_key.png` (`tools/touch.py`) and only this scene uses it.
 
@@ -118,36 +127,40 @@ not changed.
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v5.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v6.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
-| whole picture | 110.5 / 57.4 | 108.3 / 56.0 |
-| clearing in the middle | 169.2 / 46.5 | 169.9 / 45.4 |
-| top | 91.5 / 54.6 | 86.7 / 48.7 |
-| left | 100.6 / 52.6 | 102.0 / 47.4 |
-| right | 106.3 / 53.8 | 106.8 / 52.8 |
-| bottom | 95.1 / 52.5 | 87.3 / 50.9 |
+| whole picture | 110.5 / 57.4 | 109.7 / 57.1 |
+| clearing in the middle | 169.2 / 46.5 | 169.8 / 45.5 |
+| top | 91.5 / 54.6 | 87.6 / 50.5 |
+| left | 100.6 / 52.6 | 100.8 / 50.0 |
+| right | 106.3 / 53.8 | 111.9 / 55.6 |
+| bottom | 95.1 / 52.5 | 90.6 / 52.6 |
 
-Mean colour: painting 116, 115, 55; scene 114, 112, 53.
+Mean colour: painting 116, 115, 55; scene 116, 113, 54.
 
-Mean colour of the crowns in 23 boxes on their leaves (red, green, blue), measured in the same scene without blur:
+Mean colour of the crowns in 23 boxes on their leaves (red, green, blue), measured in the finished look with blur:
 
 | Crown | Painting | Scene |
 |---|---|---|
-| Oak at the left | 125, 138, 47 | 121, 135, 49 |
-| Oak at the smith | 91, 109, 35 | 89, 109, 36 |
-| Oak behind Leina | 112, 125, 36 | 114, 128, 35 |
-| Oak in front | 91, 111, 39 | 89, 111, 36 |
-| Oak at the top left | 89, 95, 32 | 110, 115, 43 |
-| Pine at the camp | 54, 82, 51 | 56, 85, 55 |
-| Pine at the top | 40, 70, 45 | 38, 67, 44 |
-| Pine at the right edge | 71, 100, 58 | 68, 98, 58 |
-| Pine at the back | 49, 69, 40 | 50, 71, 35 |
-| Pine at the lower left | 34, 60, 37 | 36, 63, 38 |
-| Pine in front | 73, 94, 38 | 76, 98, 41 |
-| Pine at the lower right | 62, 88, 47 | 58, 87, 47 |
-| Birch | 155, 151, 37 | 153, 149, 38 |
+| Oak at the left | 125, 138, 47 | 117, 133, 48 |
+| Oak at the smith | 91, 109, 35 | 81, 99, 30 |
+| Oak behind Leina | 112, 125, 36 | 100, 111, 35 |
+| Oak in front | 91, 111, 39 | 90, 108, 40 |
+| Oak at the top left | 89, 95, 32 | 98, 100, 37 |
+| Pine at the camp | 54, 82, 51 | 52, 78, 49 |
+| Pine at the top | 40, 70, 45 | 39, 67, 43 |
+| Pine at the right edge | 71, 100, 58 | 75, 98, 57 |
+| Pine at the back | 49, 69, 40 | 46, 63, 30 |
+| Pine at the lower left | 34, 60, 37 | 39, 64, 35 |
+| Pine in front | 73, 94, 38 | 76, 89, 38 |
+| Pine at the lower right | 62, 88, 47 | 68, 95, 49 |
+| Birch | 155, 151, 37 | 167, 159, 44 |
+
+`tools/rank.py` gives one number for the whole picture (lower is nearer): 1877 for this version, 2136 for the version of 27
+December, 04:43 UTC, before the soft light. In 28 boxes that lie on single sides of plants the mean brightness is off by 8.0 of 255 on
+average, before by 12.3.
 
 The turf, sorted by brightness into eight steps, lies within 0.91 to 1.08 times the painted light in each colour. In the
 shade its blue is too strong at the left (painted 0.84 times of it) and at the top (0.88).
@@ -220,20 +233,24 @@ PC's graphics card.
   1960, 740 to 810) is too light. A light strip of grass at (1450 to 1520, 1090 to 1110) is covered by a bush.
 - Some models carry painted light in their colours, which Codex's brief for characters forbids and which I kept to trees and
   props: the crown of the oaks (yellow at the upper left, blue-green at the lower right), the boulder and the ivy on the tent.
-  A turned oak turns that light with it. The oaks at the smith and behind Leina are turned and show it. The leaves of all
+  A turned oak turns that light with it. The oaks at the smith and behind Leina are turned and show it. The soft light of the
+  scene hides a part of that. The leaves of all
   other plants are lighter on top of a bunch and darker between the bunches, without a side.
-- Left oak: its upper left is too dark (brightness 159, painted 175), its right side slightly too light. Lit leaves are
-  larger, flatter and more angular than painted when seen close up.
-- Oak at the smith: less contrast, the brightest leaves are missing. The fork shows two branches in a V at (1502, 206),
-  where the painting has one stem. The moss on its roots at (1453, 349) and (1529, 349) is missing. The trunk is narrower.
-- Oak behind Leina, the weakest match of the trees: its left end (560 to 600, 20 to 65) is dark blue-green and painted
-  yellow-green. Its trunk is about 85 pixels wide under the crown, painted 60 to 68.
-- Front oak: the crown hangs lower and hides the painted arms and the gaps at (167, 963) and (60, 982).
+- Left oak: its upper left is a little too dark (brightness 144, painted 156), the lowest leaves at the left too light (117,
+  painted 98). Lit leaves are larger, flatter and more angular than painted when seen close up.
+- Oak at the smith: its sides have the painted light now (129 at the left, painted 125; 59 at the right, painted 58), the middle
+  is too dark (95, painted 118). The shape is the largest difference among the trees: a closed umbrella of broad leaves, painted as
+  about 17 round balls with dark gaps and three visible arms. The fork shows two branches in a V at (1502, 206), where the
+  painting has one stem. The moss on its roots at (1453, 349) and (1529, 349) is missing. The trunk is narrower.
+- Oak behind Leina: its left end (560 to 600, 20 to 65) is still less yellow than painted. Its trunk is about 85 pixels wide
+  under the crown, painted 60 to 68.
+- Front oak: its upper left is too dark (160, painted 186). The crown hangs lower and hides the painted arms and the gaps at
+  (167, 963) and (60, 982).
 - Birch: the left trunk is one piece of 22 to 28 pixels at y 860 to 910, where the painting has a slim branch of 11 to 15.
   Pale branch ends show at (1567, 847), (1615, 870) and (1662, 835). 81 percent of the painted leaf area is covered. The right
   rim hangs 15 to 20 pixels too low.
-- Camp pine: its left side is darker than painted (99, painted 120), its right side lighter (72, painted 52), the lowest
-  tier darker (82, painted 100). The tips of the needles are a little paler and larger.
+- Camp pine: its left side is darker than painted (85, painted 100), its right side a little lighter (62, painted 56). Between
+  its tiers there are gaps where the painting has overlapping fans. The tips of the needles are paler and larger.
 - Tent: the right cloth is too dark in its brightest part (602 to 650, 500 to 564). The ivy groups are smaller and tighter.
   The floor in the doorway is lighter.
 - Berry bushes: the left one has a gap near (509, 777) and three extra berries at the top edge. The middle of the berries is

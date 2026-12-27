@@ -126,8 +126,11 @@ GAME-008. It was waiting for these characters and has them now.
   27 Dec).
 - **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
   bushes, flower bed, tent, workbench, boulder, branches, stones, flowers, turf and light are new since 25 Dec.
-  `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. The picture is
-  `review/clearing_v5.png`.
+  `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. Since 27 Dec, about 05:40
+  UTC, the leaves of 22 plants get a soft light that was measured in the painting (`tools/lightfit.py`, `tools/light.json`,
+  `plant.gdshader`). It is data of this scene. The GLB files are unchanged and work without it. The picture is
+  `review/clearing_v6.png`. Being remodelled now: the oak at the smith and the oak in front, the berry bushes, the flower
+  bed and the tent.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

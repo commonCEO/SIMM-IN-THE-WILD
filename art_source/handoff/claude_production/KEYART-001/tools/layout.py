@@ -143,7 +143,7 @@ put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 
 put('oak', 227, 645, top=128, yaw=0)
 put('oak', 1468, 352, top=-85, yaw=178, tone=[1.12, 1.08, 1.05])
 put('oak_low', 758, 236, scale=0.78, yaw=70, tone=[0.87, 0.89, 0.79], bark=[0.94, 0.92, 1.09])
-put('oak', 100, 1215, top=644, yaw=250, tone=[0.77, 0.84, 0.85], bark=[1.20, 1.07, 1.13])
+put('oak', 120, 1176, scale=0.78, yaw=338, tone=[0.77, 0.84, 0.85], bark=[1.20, 1.07, 1.13])    # this side has the painted outline
 put('oak_low', 430, 176, scale=0.62, yaw=310, tone=[0.53, 0.56, 0.42], bark=[1.64, 1.55, 2.07])
 put('pine', 1766, 590, top=85, yaw=0)
 put('pine', 983, 253, scale=0.86, yaw=140, tone=[0.84, 0.94, 0.98], bark=[1.28, 0.96, 0.83])
@@ -151,7 +151,7 @@ put('pine', 1988.3, 847.6, scale=0.916, yaw=70, tone=[1.08, 1.04, 0.98], bark=[0
 put('pine', 1759.5, 388.5, scale=0.886, yaw=120, tone=[0.48, 0.55, 0.66])
 put('pine', 408, 1420, top=998, yaw=90, tone=[0.59, 0.69, 0.71])
 put('pine', 1324, 1395, top=860, yaw=200, tone=[1.02, 0.90, 0.62])
-put('pine', 1927.9, 1262.8, scale=0.732, yaw=20, tone=[0.90, 0.91, 0.82])
+put('pine', 1927.9, 1188, scale=0.732, yaw=20, squash=[1.10, 0.87, 1.10], tone=[0.90, 0.91, 0.82])
 put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
@@ -161,13 +161,13 @@ put('flower_mound', 505, 1030, scale=1.02, yaw=0)
 put('mound_a', -6, 622, scale=1.15, yaw=30, tone=[0.93, 0.92, 0.95])
 put('mound_lime', -60, 560, scale=1.1, yaw=70)
 put('mound_b', 292, 616, scale=0.74, yaw=80, tone=[0.66, 0.80, 0.90])
-put('mound_lime', 1812, 1276, scale=1.10, yaw=160, tone=[1.16, 1.12, 1.04])
-put('mound_lime', 1735, 1335, scale=1.0, yaw=60, tone=[1.12, 1.08, 1.0])
-put('mound_lime', 2015, 1240, scale=1.10, yaw=250, tone=[1.0, 1.0, 1.0])
+put('mound_lime', 1800, 1303, scale=1.30, yaw=160, tone=[1.16, 1.12, 1.04])
+put('mound_lime', 1720, 1345, scale=1.10, yaw=60, tone=[1.12, 1.08, 1.0])
+put('mound_lime', 2032, 1345, scale=1.60, yaw=250, tone=[1.12, 1.10, 1.0])
 put('mound_b', 1535, 1196, scale=0.85, yaw=220, tone=[0.85, 0.90, 0.90])
 put('mound_dark', 1500, 953, scale=1.0, yaw=20, tone=[0.60, 0.74, 0.62])
 for px, py, sc, yaw in [(1512, 1072, 0.95, 140), (1610, 1064, 1.15, 250), (1722, 1088, 1.10, 40), (1560, 985, 1.10, 310), (1668, 975, 1.10, 100)]:          # the dark leaves behind the birch
-    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.55, 0.61, 0.54])
+    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.38, 0.44, 0.34])
 put('mound_b', 1374, 320, scale=0.88, yaw=0, tone=[1.08, 1.05, 0.56])
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
 put('mound_a', 60, 330, scale=1.0, yaw=0)
@@ -340,5 +340,13 @@ light *= 1 - 0.86 * np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.0
 light = np.clip(light + 0.06 * (1 - light) * (noise(150, 9) * 4), 0, 1)
 rgba = np.stack([soil, soft, macro, light], 2)
 Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.0)).save(OUT + 'assets/ground_mask.png')
+# the soft light over the leaves of each plant, measured by lightfit.py. The wood keeps the tint that it has above
+if os.path.exists('light.json') and '--plain' not in sys.argv and '--game' not in sys.argv:        # GAME-008 does not draw this light yet
+    lit = json.load(open('light.json'))
+    for i in items:
+        new = lit.get('%s %.2f %.2f' % (i['asset'], i['pos'][0], i['pos'][2]))
+        if new:
+            i['bark'] = [round(a * b / c, 3) for a, b, c in zip(i.get('tone', [1, 1, 1]), i.get('bark', [1, 1, 1]), new['tone'])]
+            i.update(new)
 json.dump(dict(camera=dict(pos=[float(v) for v in cam.C], pitch=cam.pitch, fov=cam.fov, focus=cam.D), mask=dict(center=c0.tolist(), span=SPAN), items=items, shade=shade), open(OUT + 'layout.json', 'w'), indent=1)
 print(len(items), 'items', [(i['asset'], i['scale']) for i in items[:6]], 'tile x', [round(float(cam.ground(x, 620)[0]), 3) for x in (757, 843, 920)], 'z', [round(float(cam.ground(1000, y)[2]), 3) for y in (620, 700, 783)])
