@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "note": "GAME-009. Every number here is a proposal until Mattias or Marten confirms it. Lengths: tiles for places (hall, home, door, leash, quiet), pixels of browser 0.6 for distances (32 to a tile), seconds for times.",
+ "bosses": {
+  "lavatron": {
+   "name": {
+    "et": "Lavatron",
+    "en": "Lavatron"
+   },
+   "caveKind": "volcano",
+   "hall": [
+    49,
+    8,
+    15,
+    10
+   ],
+   "home": [
+    56.5,
+    12.9
+   ],
+   "door": [
+    56.5,
+    19.4
+   ],
+   "leash": [
+    53.6,
+    12.3,
+    59.4,
+    13.5
+   ],
+   "quiet": [
+    [
+     49,
+     8,
+     15,
+     10
+    ],
+    [
+     55,
+     16,
+     3,
+     9
+    ]
+   ],
+   "rims": [
+    [
+     51,
+     9,
+     28
+    ]
+   ],
+   "health": 60,
+   "body": 34,
+   "speed": 24,
+   "keepOff": 84,
+   "wakeRange": 125,
+   "nearRange": 112,
+   "calmAfter": 1.5,
+   "drawnLarger": 8,
+   "wake": 2.0,
+   "pause": 0.8,
+   "tired": 4.5,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "slam": {
+     "shape": "ringSimm",
+     "r": 48,
+     "warn": 1.6,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "spin": {
+     "shape": "ringSelf",
+     "r": 92,
+     "warn": 1.8,
+     "strike": 0.35,
+     "hearts": 1
+    },
+    "line": {
+     "shape": "strip",
+     "w": 52,
+     "warn": 1.5,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "drops": {
+     "shape": "drops",
+     "n": 4,
+     "r": 38,
+     "near": 104,
+     "far": 160,
+     "gap": 26,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "slam",
+      {
+       "near": "spin",
+       "far": "slam"
+      }
+     ]
+    },
+    {
+     "from": 0.5,
+     "pattern": [
+      "line",
+      {
+       "near": "spin",
+       "far": "drops"
+      },
+      "slam"
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "star": 2,
+     "crystal": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
+  }
+ }
+}

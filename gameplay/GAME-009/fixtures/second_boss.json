@@ -1,0 +1,11 @@
+{"note": "Test data only, not a proposal for the game: a made-up boss in the other cave, to show that boss_rules.gd is not tied to Lavatron.",
+ "bosses": {"pebble": {
+  "name": {"et": "Proovikivi", "en": "Test stone"}, "caveKind": "forest",
+  "hall": [39, 40, 14, 14], "home": [46, 47], "door": [45.5, 38.5], "leash": [44, 45, 48, 49], "quiet": [], "rims": [],
+  "health": 9, "body": 30, "speed": 0, "keepOff": 60, "wakeRange": 200, "nearRange": 100, "calmAfter": 1.0, "drawnLarger": 8,
+  "wake": 1.0, "pause": 0.5, "tired": 3.0, "turn": 1.0, "cool": 1.0,
+  "knock": {"awake": 1, "tired": 1, "most": 2}, "help": {"step": 0.1, "most": 0.3},
+  "attacks": {"stamp": {"shape": "ringSimm", "r": 40, "warn": 2.0, "strike": 0.2, "hearts": 1},
+              "rain": {"shape": "drops", "n": 3, "r": 30, "near": 80, "far": 120, "gap": 30, "warn": 2.0, "strike": 0.2, "hearts": 1}},
+  "stages": [{"from": 1.0, "pattern": ["stamp"]}, {"from": 0.67, "pattern": ["rain", "stamp"]}, {"from": 0.34, "pattern": ["rain"]}],
+  "gift": {"items": {"stone": 5}, "xp": 5, "ahead": 45}}}}

@@ -1,0 +1,10 @@
+{
+ "note": "sha256 of the files taken unchanged from gameplay/GAME-006.",
+ "files": {
+  "combat_rules.gd": "e82d08f076c9e02ea3d85c864a705a45a0531bc65f1c9ad1b346e81566d689b8",
+  "region_rules.gd": "5a0fe113c86c6820f0e586ae2a9c2eb1946453e39d856bebb6a70a6329844724",
+  "step_policy.gd": "f8eda2c20d3fa8f651e574a0c3501903873ca4e2eea8c1216da5da91b4623968",
+  "target_policy.gd": "648fa93b83ca960ad57e6ab355de11963d5d156c3a0315a30591baeaa522dfa8",
+  "fixtures/real_terrain.gd": "4113744a66d949f26f1e55fbec51b293aeb87fd1513ce2957c43f6ffa8fd8137"
+ }
+}
