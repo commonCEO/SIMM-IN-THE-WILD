@@ -104,7 +104,7 @@ func _place(it: Dictionary) -> void:
 		for c in keep.get_parent().get_children():
 			if c != keep: c.queue_free()
 		keep.position = Vector3.ZERO
-	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0)))
+	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0))) * Basis(Vector3.BACK, deg_to_rad(it.get("tilt", 0.0)))      # tilt: the painter kept a trunk upright that perspective would lean outwards
 	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
 	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
@@ -166,14 +166,15 @@ func _tint(n: Node3D, it: Dictionary) -> void:
 			var t: Array = it.get("tone", one)
 			var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
 			if it.has("light"):
-				m.set_surface_override_material(i, _lit(mt, it, Vector3(t[0] * w[0], t[1] * w[1], t[2] * w[2])))
+				var own: Array = it.wood.tone if it.has("wood") and mt.resource_name.ends_with("_paint") else [t[0] * w[0], t[1] * w[1], t[2] * w[2]]
+				m.set_surface_override_material(i, _lit(mt, it, Vector3(own[0], own[1], own[2])))
 				continue
 			mt = mt.duplicate()
 			mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
 			m.set_surface_override_material(i, mt)
 
 func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
-	# light: the soft light over the leaves of this plant, measured by tools/lightfit.py. The wood has only its tint
+	# light: the soft light over the leaves of this plant, wood: the one over its trunk, both measured by tools/lightfit.py
 	var s := ShaderMaterial.new()
 	s.shader = load("res://plant.gdshader")
 	s.resource_name = mt.resource_name
@@ -182,8 +183,8 @@ func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
 	s.set_shader_parameter("rough", mt.roughness)
 	var c := Color(tone.x, tone.y, tone.z).srgb_to_linear()
 	s.set_shader_parameter("tone", Vector3(c.r, c.g, c.b))
-	if mt.resource_name.ends_with("_leaves"):
-		var g: Dictionary = it.light
+	if mt.resource_name.ends_with("_leaves") or it.has("wood") and mt.resource_name.ends_with("_paint"):
+		var g: Dictionary = it.light if mt.resource_name.ends_with("_leaves") else it.wood
 		for k in ["right", "up", "wide", "high", "cross_"]: s.set_shader_parameter(k, Vector3(g[k][0], g[k][1], g[k][2]))
 		s.set_shader_parameter("middle", Vector3(it.pos[0], it.pos[1] + g.height, it.pos[2]))
 		s.set_shader_parameter("unit", g.unit)

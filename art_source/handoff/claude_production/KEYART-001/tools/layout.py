@@ -148,17 +148,17 @@ put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1106.8, 557.7, scale=1.07, yaw=-41.1, squash=[1.0, 1.093, 0.724])    # fitted to the painted corners
 put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 0.75), (1318, 732, 44, 8, 0, 0.85), (1382, 726, 24, 10, -28, 0.80)))
 # trees seen in the painting
-put('oak', 227, 645, scale=0.8876, yaw=0, bark=[1.23, 1.26, 1.15])
-put('oak_smith', 1468, 352, scale=0.8313, yaw=0, bark=[1.25, 1.28, 1.17], tone=[1.12, 1.08, 1.05])
+put('oak', 227, 628, scale=0.8876, yaw=0, bark=[1.23, 1.26, 1.15])
+put('oak_smith', 1468, 338, scale=0.8313, yaw=0, bark=[1.25, 1.28, 1.17], tone=[1.12, 1.08, 1.05])
 put('oak_low', 758, 236, scale=0.78, yaw=0, tone=[0.87, 0.89, 0.79], bark=[0.94, 0.92, 1.09])
-put('oak_front', 120, 1176, scale=0.78, yaw=0, tone=[0.77, 0.84, 0.85], bark=[1.42, 1.29, 1.29])    # this side has the painted outline
+put('oak_front', 120, 1150, scale=0.78, yaw=0, tone=[0.77, 0.84, 0.85], bark=[1.42, 1.29, 1.29])    # this side has the painted outline
 put('oak_low', 432, 174, scale=0.80, yaw=40, tone=[0.53, 0.56, 0.42], bark=[1.55, 1.76, 2.22])
-put('pine', 1766, 590, top=85, yaw=0, bark=[1.06, 1.22, 1.10])
-put('pine', 983, 253, scale=0.86, yaw=140, tone=[0.84, 0.94, 0.98], bark=[1.10, 1.27, 1.20])
+put('pine', 1766, 590, top=85, yaw=0, tilt=1.9, bark=[1.06, 1.22, 1.10])
+put('pine', 971, 254, scale=0.86, yaw=0, squash=[1.0, 0.93, 1.0], tone=[0.84, 0.94, 0.98], bark=[1.10, 1.27, 1.20])
 put('pine_tall', 1988.3, 847.6, scale=0.916, yaw=70, tone=[1.08, 1.04, 0.98], bark=[0.50, 0.78, 0.88])
-put('pine', 1759.5, 388.5, scale=0.886, yaw=120, tone=[0.48, 0.55, 0.66])
-put('pine', 408, 1420, top=998, yaw=90, tone=[0.59, 0.69, 0.71])
-put('pine', 1324, 1395, top=860, yaw=200, tone=[1.02, 0.90, 0.62])
+put('pine', 1759.5, 388.5, scale=0.886, yaw=6, tone=[0.48, 0.55, 0.66])
+put('pine', 436, 1420, top=998, yaw=0, tone=[0.59, 0.69, 0.71])
+put('pine_tall', 1324, 1262, scale=0.69, yaw=70, squash=[1.0, 0.87, 1.0], tone=[1.02, 0.90, 0.62])
 put('pine', 1927.9, 1188, scale=0.732, yaw=20, squash=[1.10, 0.87, 1.10], tone=[0.90, 0.91, 0.82])
 put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
@@ -206,6 +206,11 @@ for px, py, part, sc in [
 # young leaves in the light in front of the birch
 for px, py, part, sc, yaw in [(1628, 1262, 'Fan', 0.62, 20), (1598, 1272, 'Skirt', 0.60, 140), (1690, 1258, 'Fan', 0.50, 250), (1562, 1268, 'Skirt', 0.55, 60)]:
     put('understory_us001', px, py, scale=sc, yaw=yaw, part='US001_' + part, tone=[1.20, 1.24, 0.60])
+# grass at the feet of the oaks and the camp pine: it hides where the trunk meets the turf between two roots
+for px, py, part, sc, yaw, tone in [(206, 664, 'Fan', 0.40, 10, 'dark'), (292, 654, 'Skirt', 0.42, 200, 'dull'), (186, 662, 'Skirt', 0.40, 90, 'dark'),
+                                    (1490, 362, 'Fan', 0.50, 330, 'fresh'), (1472, 372, 'Skirt', 0.42, 60, 'dull'), (1402, 354, 'Skirt', 0.46, 150, 'dull'), (1560, 362, 'Skirt', 0.40, 20, 'dark'),
+                                    (84, 1212, 'Skirt', 0.52, 40, 'dark'), (100, 1196, 'Fan', 0.52, 120, 'dark'), (192, 1204, 'Skirt', 0.60, 300, 'dark'), (1722, 588, 'Fan', 0.52, 15, 'dull'), (1836, 600, 'Skirt', 0.50, 260, 'dark')]:
+    put('understory_us001', px, py, scale=sc, yaw=yaw, part='US001_' + part, tone=dict(dark=[0.34, 0.44, 0.26], dull=[0.72, 0.82, 0.36], fresh=[1.05, 1.10, 0.45])[tone])
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
 for px, py, a, s in [(-60, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
@@ -234,7 +239,7 @@ while made < 80:
     seen.append((px, py))
     k = kinds[int(rs.integers(len(kinds)))]
     size, turn = k[2] * rs.uniform(0.8, 1.25), float(rs.uniform(0, 360))
-    if math.hypot(px - 704, py - 336) > 6:                                                                   # nothing grows out of Leina's bag
+    if min(math.hypot(px - x, py - y) for x, y in ((704, 336), (1824, 565), (1650, 920))) > 6:               # nothing grows out of Leina's bag, or in the dark between the pines and behind the birch
         put(k[0], px, py, scale=size, yaw=turn, part=k[1])
     made += 1
 

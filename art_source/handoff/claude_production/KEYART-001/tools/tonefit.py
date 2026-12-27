@@ -50,7 +50,9 @@ n, (cx, cz), span = g.shape[0], L['mask']['center'], L['mask']['span']
 u, v = ((gx - cx) / span + 0.5) * n, ((gz - cz) / span + 0.5) * n
 ok = free & (u >= 0) & (v >= 0) & (u < n) & (v < n) & (down > 0)
 g = g[np.clip(v, 0, n - 1).astype(int), np.clip(u, 0, n - 1).astype(int)]
-ok &= (g[..., 0] > 0.95) & (g[..., 3] > 0.93) if SAND else (g[..., 0] < 0.05) & (g[..., 3] > 0.93)
+q = load(painting, 3)
+near_tree = (g[..., 3] > 0.35) & (q[..., 0] > 0.62 * q[..., 1]) & (q[..., 2] < 0.64 * q[..., 1])           # in the shade at the foot of a plant only where the painting has the colours of grass and earth too
+ok &= (g[..., 0] > 0.95) & (g[..., 3] > 0.93) if SAND else (g[..., 0] < 0.05) & ((g[..., 3] > 0.93) | near_tree)
 if CALM:
     lit = light(load(CALM[0][1] if len(CALM[0]) > 1 else scene, 2)) > 0.93 * light(load(CALM[0][0], 2))
     ok &= np.asarray(Image.fromarray((lit * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(15))) > 127

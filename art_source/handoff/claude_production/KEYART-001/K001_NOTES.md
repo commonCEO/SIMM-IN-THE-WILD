@@ -1,5 +1,9 @@
 # KEYART-001: the painted clearing in Godot
 
+**Work in progress, 27 December, 11:40 UTC:** the oaks and the pines in `assets/` are newer than the picture
+`review/clearing_v9.png` and than the tables in this file. They were modelled again after the painting and are not finished.
+The next version of these notes comes with the finished scene.
+
 First saved 25 December 2026, last changed 27 December 2026, about 09:00 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is

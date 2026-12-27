@@ -2,13 +2,13 @@
  "note": "Read back from the GLB files. Metres, +Y up, front to +Z, ground at y = 0. The watering can and the daisies are held, their grip is at the origin. The grass is spread by clearing.gd and is not in the layout.",
  "models": {
   "oak": {
-   "build": "build_oak.py ../assets/oak.glb 11 0 left",
+   "build": "build_oak.py ../assets/oak.glb 11 left",
    "times_in_the_scene": 4,
-   "triangles": 45531,
+   "triangles": 73646,
    "parts": {
     "oak": {
-     "triangles": 45531,
-     "points": 40952,
+     "triangles": 73646,
+     "points": 63012,
      "without_area": 0,
      "materials": [
       "oak_paint",
@@ -17,26 +17,26 @@
     }
    },
    "low": [
-    -1.7965,
-    -0.03,
-    -1.3934
+    -1.8331,
+    -0.0302,
+    -1.4438
    ],
    "high": [
-    1.7457,
-    3.1907,
-    1.3784
+    1.7899,
+    3.1422,
+    1.3902
    ],
-   "bytes": 2024212,
-   "sha256": "6c2b176159f3f8d84ac28011cce13e81c49bab594787fdf3debab74335fdb851"
+   "bytes": 2916156,
+   "sha256": "f67ec519af0f4395c75f009fff963442f84ef5a6e6bde2b64786592032cf880b"
   },
   "oak_low": {
-   "build": "build_oak.py ../assets/oak_low.glb 23 0 low",
+   "build": "build_oak.py ../assets/oak_low.glb 23 low",
    "times_in_the_scene": 8,
-   "triangles": 27668,
+   "triangles": 35890,
    "parts": {
     "oak": {
-     "triangles": 27668,
-     "points": 25500,
+     "triangles": 35890,
+     "points": 31767,
      "without_area": 0,
      "materials": [
       "oak_paint",
@@ -45,26 +45,26 @@
     }
    },
    "low": [
-    -1.6563,
-    -0.03,
-    -1.3021
+    -1.6831,
+    -0.0299,
+    -1.3321
    ],
    "high": [
-    0.8307,
-    2.9816,
-    1.0263
+    0.8314,
+    3.0544,
+    1.073
    ],
-   "bytes": 1391104,
-   "sha256": "4575bc074adae653b54764c53c3febe9c4656cad7307b1fe729561e26de2c863"
+   "bytes": 1665916,
+   "sha256": "b2fe102e1d884ca710005ac1d2bdaab4490586f6d9f515aaf1dd165cec8863d4"
   },
   "oak_smith": {
-   "build": "build_oak.py ../assets/oak_smith.glb 31 0 smith",
+   "build": "build_oak.py ../assets/oak_smith.glb 31 smith",
    "times_in_the_scene": 1,
-   "triangles": 43446,
+   "triangles": 64923,
    "parts": {
     "oak_smith": {
-     "triangles": 43446,
-     "points": 40460,
+     "triangles": 64923,
+     "points": 57284,
      "without_area": 0,
      "materials": [
       "oak_smith_paint",
@@ -73,26 +73,26 @@
     }
    },
    "low": [
-    -1.8284,
-    -0.0301,
-    -1.4244
+    -1.8537,
+    -0.03,
+    -1.4396
    ],
    "high": [
-    1.7708,
-    3.3296,
-    1.2708
+    1.813,
+    3.3367,
+    1.6622
    ],
-   "bytes": 1991272,
-   "sha256": "1caaea0284d1b407d81cc55c2e04b0b07f9a7f7444660f340e6b44104c7368d7"
+   "bytes": 2677480,
+   "sha256": "52134164e68c3f2b579ffa0928fa3f924f8eb7e3943174407d1bb3a8d1fd8a6b"
   },
   "oak_front": {
-   "build": "build_oak.py ../assets/oak_front.glb 37 0 front",
+   "build": "build_oak.py ../assets/oak_front.glb 37 front",
    "times_in_the_scene": 1,
-   "triangles": 43029,
+   "triangles": 64488,
    "parts": {
     "oak_front": {
-     "triangles": 43029,
-     "points": 39618,
+     "triangles": 64488,
+     "points": 55455,
      "without_area": 0,
      "materials": [
       "oak_front_paint",
@@ -101,26 +101,26 @@
     }
    },
    "low": [
-    -1.5863,
+    -1.6616,
     -0.03,
-    -1.4359
+    -1.4938
    ],
    "high": [
-    1.7979,
-    3.1472,
-    1.3558
+    1.7937,
+    3.0361,
+    1.3431
    ],
-   "bytes": 1927156,
-   "sha256": "79e07c14ea6562794f9d54414147b882aae32c4bd06e4762e0ac7ac14955d452"
+   "bytes": 2597776,
+   "sha256": "fe177564aab1434bce107842eb57ab0a9e16c696749f8f0648d7e9889b16ae37"
   },
   "pine": {
    "build": "build_pine.py ../assets/pine.glb 5",
-   "times_in_the_scene": 15,
-   "triangles": 48018,
+   "times_in_the_scene": 14,
+   "triangles": 55190,
    "parts": {
     "pine": {
-     "triangles": 48018,
-     "points": 27850,
+     "triangles": 55190,
+     "points": 29460,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -129,26 +129,26 @@
     }
    },
    "low": [
-    -1.142,
+    -1.1468,
     -0.05,
-    -1.1511
+    -1.1562
    ],
    "high": [
-    1.1681,
-    3.175,
-    0.9509
+    1.1719,
+    3.18,
+    0.9814
    ],
-   "bytes": 1236820,
-   "sha256": "da216a061207ead9a463ec04d35eb6a56fc7ba4eb78aa3ae822519bfd372f00a"
+   "bytes": 1332656,
+   "sha256": "edcec99ef2d4e6024a07e0074fc83c10c99404335aead2d3315dccd014d39eaa"
   },
   "pine_tall": {
-   "build": "build_pine.py ../assets/pine_tall.glb 5 tall",
-   "times_in_the_scene": 1,
-   "triangles": 58938,
+   "build": "build_pine.py ../assets/pine_tall.glb 5 tall 70",
+   "times_in_the_scene": 2,
+   "triangles": 68406,
    "parts": {
     "pine": {
-     "triangles": 58938,
-     "points": 34176,
+     "triangles": 68406,
+     "points": 36497,
      "without_area": 0,
      "materials": [
       "pine_paint",
@@ -157,17 +157,17 @@
     }
    },
    "low": [
-    -1.1744,
-    -0.05,
-    -1.1511
+    -1.1613,
+    -0.064,
+    -1.1357
    ],
    "high": [
-    1.1681,
-    3.175,
-    0.9714
+    1.1686,
+    3.18,
+    0.9814
    ],
-   "bytes": 1504776,
-   "sha256": "db5e81c7ce39c9262792ecc13a8ce208b7d1e152390db13073a3736af0756868"
+   "bytes": 1637140,
+   "sha256": "2911fbbe7e439414ba19c05320e0e7afefd0901b41d68e950e150c56aa99716c"
   },
   "birch": {
    "build": "build_birch.py ../assets/birch.glb 8",
