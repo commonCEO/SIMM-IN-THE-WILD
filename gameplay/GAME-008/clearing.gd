@@ -9,6 +9,8 @@ var plain := false
 var L: Dictionary
 var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var grass_mats := []               # the low and the tall blades
+var finish: ShaderMaterial         # the last touch over the drawn picture
+var heads := []                    # the skeletons with a head, see _faces()
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
@@ -104,7 +106,7 @@ func _place(it: Dictionary) -> void:
 		for c in keep.get_parent().get_children():
 			if c != keep: c.queue_free()
 		keep.position = Vector3.ZERO
-	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0)))
+	var lean := Basis(Vector3.RIGHT, -deg_to_rad(it.get("lean", 0.0))) * Basis(Vector3.BACK, deg_to_rad(it.get("tilt", 0.0)))      # tilt: the painter kept a trunk upright that perspective would lean outwards
 	var q: Array = it.get("squash", [1.0, 1.0, 1.0])       # painted perspective of low props: flatter top, taller front, feet stay on the ground
 	n.transform = Transform3D(lean * Basis.from_scale(Vector3(q[0], q[1], q[2])) * Basis(Vector3.UP, deg_to_rad(it.yaw)) * Basis.from_scale(Vector3.ONE * it.scale), Vector3(it.pos[0], it.pos[1], it.pos[2]))
 	add_child(n)
@@ -137,6 +139,16 @@ func _place(it: Dictionary) -> void:
 	if it.has("anim"):
 		var key := "res://assets/%s_key.png" % it.asset
 		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
+		if it.asset in ["simm", "leina", "bronkings"] and P.get("key", 1.0) > 0.0 and not ResourceLoader.exists(key): push_warning("no light picture for %s, run prepare.sh" % it.asset)
+		if it.asset == "simm" and P.get("key", 1.0) > 0.0 and ResourceLoader.exists(key):      # Simm keeps the material of the file, so the light layer lies over it
+			var body := n.find_child("SIMM_G001_BODY", true, false) as MeshInstance3D
+			var over := ShaderMaterial.new()
+			over.shader = load("res://layer.gdshader")
+			var lit: Image = (load(key) as Texture2D).get_image()
+			lit.generate_mipmaps()
+			over.set_shader_parameter("lit", ImageTexture.create_from_image(lit))
+			over.set_shader_parameter("light_on", float(P.get("key", 1.0)))
+			body.material_overlay = over
 		var ap := n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if ap and ap.has_animation(it.anim):
 			ap.play(it.anim)
@@ -156,14 +168,15 @@ func _tint(n: Node3D, it: Dictionary) -> void:
 			var t: Array = it.get("tone", one)
 			var w: Array = it.get("bark", one) if mt.resource_name.ends_with("_paint") else one
 			if it.has("light"):
-				m.set_surface_override_material(i, _lit(mt, it, Vector3(t[0] * w[0], t[1] * w[1], t[2] * w[2])))
+				var own: Array = it.wood.tone if it.has("wood") and mt.resource_name.ends_with("_paint") else [t[0] * w[0], t[1] * w[1], t[2] * w[2]]
+				m.set_surface_override_material(i, _lit(mt, it, Vector3(own[0], own[1], own[2])))
 				continue
 			mt = mt.duplicate()
 			mt.albedo_color = mt.albedo_color * Color(t[0] * w[0], t[1] * w[1], t[2] * w[2])
 			m.set_surface_override_material(i, mt)
 
 func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
-	# light: the soft light over the leaves of this plant, measured by tools/lightfit.py. The wood has only its tint
+	# light: the soft light over the leaves of this plant, wood: the one over its trunk, both measured by tools/lightfit.py
 	var s := ShaderMaterial.new()
 	s.shader = load("res://plant.gdshader")
 	s.resource_name = mt.resource_name
@@ -172,8 +185,8 @@ func _lit(mt: BaseMaterial3D, it: Dictionary, tone: Vector3) -> ShaderMaterial:
 	s.set_shader_parameter("rough", mt.roughness)
 	var c := Color(tone.x, tone.y, tone.z).srgb_to_linear()
 	s.set_shader_parameter("tone", Vector3(c.r, c.g, c.b))
-	if mt.resource_name.ends_with("_leaves"):
-		var g: Dictionary = it.light
+	if mt.resource_name.ends_with("_leaves") or it.has("wood") and mt.resource_name.ends_with("_paint"):
+		var g: Dictionary = it.light if mt.resource_name.ends_with("_leaves") else it.wood
 		for k in ["right", "up", "wide", "high", "cross_"]: s.set_shader_parameter(k, Vector3(g[k][0], g[k][1], g[k][2]))
 		s.set_shader_parameter("middle", Vector3(it.pos[0], it.pos[1] + g.height, it.pos[2]))
 		s.set_shader_parameter("unit", g.unit)
@@ -286,14 +299,31 @@ func _grass() -> void:
 
 func _overlay() -> void:
 	var cl := CanvasLayer.new()
+	cl.layer = 0                       # below everything else that is drawn on the screen: words and signs stay sharp
 	var r := ColorRect.new()
 	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://overlay.gdshader")
+	m.set_shader_parameter("soft", float(P.get("soft", 1.25)))
 	r.material = m
+	finish = m
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cl.add_child(r)
 	add_child(cl)
+
+func _faces(more := []) -> void:
+	# Tells the last touch where the faces are in the picture: eyes stay dark and clear there. more: faces without a skeleton
+	if heads.is_empty(): heads = find_children("*", "Skeleton3D", true, false).filter(func(s: Skeleton3D) -> bool: return s.find_bone("head") >= 0)
+	var eye := get_viewport().get_camera_3d()
+	var wide := get_viewport().get_visible_rect().size.x
+	var at := more.duplicate()
+	for s: Skeleton3D in heads: at.append(s.global_transform * s.get_bone_global_pose(s.find_bone("head")) * Vector3(0, 0.19, 0.10))
+	var out := PackedVector3Array()
+	for a: Vector3 in at.slice(0, 4):
+		var p := eye.unproject_position(a)
+		out.append(Vector3(p.x, p.y, p.distance_to(eye.unproject_position(a + eye.global_basis.x * 0.21))) / wide)
+	finish.set_shader_parameter("faces", out)
+	finish.set_shader_parameter("face_count", out.size())
 
 func _hud() -> void:
 	# The painted instruments. The same scene draws the playable HUD with other values
@@ -306,6 +336,7 @@ func _hud() -> void:
 
 func _process(_d: float) -> void:
 	frames += 1
+	if finish: _faces()
 	if shot != "" and frames == wait:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(shot)

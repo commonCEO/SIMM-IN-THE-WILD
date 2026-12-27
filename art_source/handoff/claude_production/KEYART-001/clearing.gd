@@ -10,6 +10,7 @@ var L: Dictionary
 var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var grass_mats := []               # the low and the tall blades
 var finish: ShaderMaterial         # the last touch over the drawn picture
+var heads := []                    # the skeletons with a head, see _faces()
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
@@ -138,7 +139,7 @@ func _place(it: Dictionary) -> void:
 	if it.has("anim"):
 		var key := "res://assets/%s_key.png" % it.asset
 		if P.get("people", 1.0) > 0.0: Look.people(n, P, load(key) if ResourceLoader.exists(key) else null)
-		if it.asset in ["simm", "leina", "bronkings"] and not ResourceLoader.exists(key): push_warning("no light picture for %s, run prepare.sh" % it.asset)
+		if it.asset in ["simm", "leina", "bronkings"] and P.get("key", 1.0) > 0.0 and not ResourceLoader.exists(key): push_warning("no light picture for %s, run prepare.sh" % it.asset)
 		if it.asset == "simm" and P.get("key", 1.0) > 0.0 and ResourceLoader.exists(key):      # Simm keeps the material of the file, so the light layer lies over it
 			var body := n.find_child("SIMM_G001_BODY", true, false) as MeshInstance3D
 			var over := ShaderMaterial.new()
@@ -298,6 +299,7 @@ func _grass() -> void:
 
 func _overlay() -> void:
 	var cl := CanvasLayer.new()
+	cl.layer = 0                       # below everything else that is drawn on the screen: words and signs stay sharp
 	var r := ColorRect.new()
 	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var m := ShaderMaterial.new()
@@ -309,20 +311,19 @@ func _overlay() -> void:
 	cl.add_child(r)
 	add_child(cl)
 
-func _faces() -> void:
-	# Tells the last touch where the faces are in the picture: eyes stay dark and clear there
-	var cam := get_viewport().get_camera_3d()
+func _faces(more := []) -> void:
+	# Tells the last touch where the faces are in the picture: eyes stay dark and clear there. more: faces without a skeleton
+	if heads.is_empty(): heads = find_children("*", "Skeleton3D", true, false).filter(func(s: Skeleton3D) -> bool: return s.find_bone("head") >= 0)
+	var eye := get_viewport().get_camera_3d()
 	var wide := get_viewport().get_visible_rect().size.x
-	var at := PackedVector3Array()
-	for sk: Skeleton3D in find_children("*", "Skeleton3D", true, false):
-		var b := sk.find_bone("head")
-		if b < 0 or at.size() == 4: continue
-		var head := sk.global_transform * sk.get_bone_global_pose(b)
-		var face := head * Vector3(0, 0.19, 0.10)
-		var p := cam.unproject_position(face)
-		at.append(Vector3(p.x, p.y, p.distance_to(cam.unproject_position(face + cam.global_basis.x * 0.21))) / wide)
-	finish.set_shader_parameter("faces", at)
-	finish.set_shader_parameter("face_count", at.size())
+	var at := more.duplicate()
+	for s: Skeleton3D in heads: at.append(s.global_transform * s.get_bone_global_pose(s.find_bone("head")) * Vector3(0, 0.19, 0.10))
+	var out := PackedVector3Array()
+	for a: Vector3 in at.slice(0, 4):
+		var p := eye.unproject_position(a)
+		out.append(Vector3(p.x, p.y, p.distance_to(eye.unproject_position(a + eye.global_basis.x * 0.21))) / wide)
+	finish.set_shader_parameter("faces", out)
+	finish.set_shader_parameter("face_count", out.size())
 
 func _hud() -> void:
 	# The painted instruments. The same scene draws the playable HUD with other values

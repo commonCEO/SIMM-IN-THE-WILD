@@ -1,6 +1,6 @@
 // Leaves and wood with a tint. Over the leaves lies a soft light that changes evenly from left to right and from the foot to the top. Its few
 // numbers stand in layout.json. tools/lightfit.py measures them: the painter let every tree go from a light upper left to a dark lower right.
-uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;      // no repeat: at the edge of a leaf the place in the picture runs past its border, and the far side of the palette would show as bright specks
 uniform vec4 base : source_color = vec4(1.0);
 uniform float rough = 1.0;
 uniform vec3 tone = vec3(1.0);        // in linear light

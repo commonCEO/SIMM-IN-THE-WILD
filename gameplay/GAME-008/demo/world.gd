@@ -43,6 +43,7 @@ var _veils := []                         # trees that can stand between the came
 
 func _ready() -> void:
 	P["hud"] = 0.0
+	P["key"] = 0.0                       # the light layer of the people belongs to the stance of the key picture
 	P["apart"] = 0.0                     # a tree can be felled here, so it throws its own shade and takes it along
 	yard = Yard.new(JSON.parse_string(FileAccess.get_file_as_string("res://layout.json")))
 	super()
@@ -89,7 +90,7 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.53, 1.10, 3.1, false], "oak_low": [1.20, 1.00, 2.8, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.15, 0.2, 3.2, true]}
+const CROWN := {"oak": [1.66, 1.25, 3.15, false], "oak_smith": [1.68, 1.15, 3.27, false], "oak_front": [1.62, 1.09, 3.05, false], "oak_low": [1.58, 1.17, 3.05, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true], "pine_tall": [1.00, 0.12, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
@@ -511,6 +512,7 @@ func step(dt: float) -> void:
 	for a in people.values(): a.step(dt)
 	if nups.visible: nups.step(dt)
 	_see(dt)
+	if finish: _faces([nups.head.global_position] if nups.visible else [])
 	# the soft foreground of the painting begins in front of Simm at every place
 	var near: float = -(cam.global_transform.affine_inverse() * people.simm.head()).z
 	cam.attributes.dof_blur_near_distance = minf(L.camera.focus - 1.0, near - 0.10)
