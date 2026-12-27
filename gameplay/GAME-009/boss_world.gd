@@ -17,10 +17,10 @@ const STAND_IN := 1000000.0          # health of the entity that takes the knock
 const REST := 1.6                    # seconds between the last heart and the new start at the door
 const GIFT_REACH := 48.0
 const FRIEND_REACH := 66.0
-const SWING_REACH := 52.0            # game.js:409 counts from the middle of a creature, which is right for a bat
+const SWING_REACH := 52.0            # game.js:410 counts from the middle of a creature, which is right for a bat
 const WIDE := 20.0                   # a boss is wider: so much further away a swing still lands
 const ARROW_WIDE := 24.0             # and so far beside the middle an arrow still lands (0.6: 20 from the middle)
-const TOUCH := 28.0                  # game.js:483 hurts Simm within 25 of a creature. The stand-in never comes this near
+const TOUCH := 28.0                  # game.js:475 hurts Simm within 25 of a creature. The stand-in never comes this near
 
 
 ## Switches the encounters on or off. `defs` is the "bosses" part of data/bosses.json. options: {"calm": true} = marked places push
@@ -135,7 +135,7 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float) -> Array:
 	var before := []
 	for b in w.bats:
 		before.append([b, b.x, b.y])
-	# A knock moves a creature 12 along the aim (game.js:470), and one that comes within 25 hurts. When Simm strikes while looking away,
+	# A knock moves a creature 12 along the aim (game.js:415), and one that comes within 25 hurts (game.js:475). When Simm strikes while looking away,
 	# the stand-in would be pushed onto Simm: beside a boss nothing hurts but the warned attacks, which are counted below.
 	var near: bool = w.boss_body != null and w.invulnerable <= 0.0 \
 		and Vector2(w.boss_body.x - w.state.player.x, w.boss_body.y - w.state.player.y).length() < TOUCH + 14.0

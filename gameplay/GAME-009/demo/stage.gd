@@ -261,7 +261,8 @@ func _show_marks(w: Dictionary, f: Dictionary, dt: float) -> void:
 		var mat: ShaderMaterial = q.material_override
 		_drops[i].visible = false
 		if i >= m.shapes.size():
-			# after the strike the pale place fades
+			# after the strike, or when an attack was called off, a pale place fades: it no longer warns
+			mat.set_shader_parameter("hit", 1.0)
 			var left: float = mat.get_shader_parameter("seen") if mat.get_shader_parameter("seen") != null else 0.0
 			left = maxf(0.0, left - dt * 5.0)
 			mat.set_shader_parameter("seen", left)

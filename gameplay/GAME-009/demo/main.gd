@@ -379,8 +379,10 @@ func _prompt(v: Dictionary, f: Dictionary) -> void:
 	if w.paused or w.get("boss_rest", null) != null: return
 	var t := Boss.target(w)
 	if not t.is_empty():
-		v.prompt = {"at": stage.screen(Stage.at(t.x, t.y, 1.2)), "key": "a", "text": say(t.kind), "who": "boss" if t.kind == "friend" else "thing"}
-		if t.kind == "gift": v.prompt.pic = "star"
+		v.prompt = {"at": stage.screen(Stage.at(t.x, t.y, 1.2)), "key": "a", "text": say(t.kind), "who": "boss" if t.kind == "friend" else "gift"}
+		if t.kind == "gift":                                # beside the chest and its star, not over them
+			var q := hud.u()
+			v.heads.gift = Rect2(stage.screen(Stage.at(t.x, t.y, 1.25)) - Vector2(45, 0) * q, Vector2(90, 175) * q)
 		return
 	if not f.is_empty() and f.mode in ["warn"] and _word != "":
 		v.prompt = {"at": v.heads.simm.position, "key": "", "text": _word, "who": "simm"}

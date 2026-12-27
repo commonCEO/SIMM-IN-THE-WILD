@@ -1,0 +1,444 @@
+extends SceneTree
+## GAME-009 headless tests of the playable scene: everything goes through key, mouse and controller events, as from a real device.
+## From gameplay/GAME-009 run (after one `godot --headless --path . --import`):
+##   godot --headless --path . --script res://tests/run_demo_tests.gd [-- part of a test name]
+## Exit code 0 when every check passes. A test that stops on a script error counts as failed.
+
+const Main := preload("res://demo/main.tscn")
+const Rules := preload("res://boss_rules.gd")
+const Boss := preload("res://boss_world.gd")
+const Combat := preload("res://combat_rules.gd")
+const Players := preload("res://fixtures/players.gd")
+
+const TESTS := [
+	"test_texts",
+	"test_route_by_pad",
+	"test_route_by_keyboard",
+	"test_marks_are_where_the_rules_are",
+	"test_signs_do_not_cover_each_other",
+	"test_mouse",
+	"test_pause_sheet",
+	"test_calm_fight",
+	"test_new_start_after_the_last_heart",
+	"test_present_survives_a_reload",
+	"test_encounter_off",
+	"test_unplugged_pad",
+	"test_in_and_out",
+]
+
+var failures: Array[String] = []
+var checks := 0
+var current := ""
+
+
+## A test player whose presses become real events of this scene.
+class Hands extends "res://fixtures/players.gd":
+	var m
+	var keys := false
+	var _held := {}
+
+	func _init(m_, kind_ := "child", seed_ := 1, keys_ := false) -> void:
+		super(m_.w, kind_, seed_)
+		m = m_
+		keys = keys_
+
+	func _key(code: int, down: bool) -> void:
+		if _held.get(code, false) == down: return
+		_held[code] = down
+		var e := InputEventKey.new()
+		e.physical_keycode = code as Key
+		e.keycode = code as Key
+		e.pressed = down
+		m.use(e)
+
+	func _pad(b: int, down: bool) -> void:
+		if _held.get(b, false) == down: return
+		_held[b] = down
+		var e := InputEventJoypadButton.new()
+		e.button_index = b as JoyButton
+		e.pressed = down
+		m.use(e)
+
+	func frame(buttons := [], way := Vector2.ZERO, dt := DT) -> Array:
+		if keys:
+			_key(KEY_D, way.x > 0.38)
+			_key(KEY_A, way.x < -0.38)
+			_key(KEY_S, way.y > 0.38)
+			_key(KEY_W, way.y < -0.38)
+			_key(KEY_SPACE, 2 in buttons)
+			_key(KEY_E, 0 in buttons)
+			_key(KEY_ESCAPE, 9 in buttons)
+		else:
+			for a in [[JOY_AXIS_LEFT_X, way.x], [JOY_AXIS_LEFT_Y, way.y]]:
+				var e := InputEventJoypadMotion.new()
+				e.axis = a[0]
+				e.axis_value = a[1]
+				m.use(e)
+			for b in [[JOY_BUTTON_A, 0], [JOY_BUTTON_X, 2], [JOY_BUTTON_START, 9]]: _pad(b[0], b[1] in buttons)
+		m.tick(dt)
+		w = m.w
+		events.append_array(m.events)
+		return m.events
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var t0 := Time.get_ticks_msec()
+	var only := ""
+	for a in OS.get_cmdline_user_args(): only = a
+	var ran := 0
+	for t in TESTS:
+		if only != "" and not t.contains(only): continue
+		current = t
+		ran += 1
+		var n := failures.size()
+		var done = await call(t)
+		if not (done is bool and done): failures.append("%s: stopped before its end" % t)
+		print("PASS " if failures.size() == n else "FAIL ", t)
+		for c in root.get_children(): c.queue_free()
+		await process_frame
+	for f in failures.slice(0, 40): print("  FAILED ", f)
+	print("%d tests, %d checks, %d failures, %.1f s" % [ran, checks, failures.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+	quit(0 if failures.is_empty() and ran > 0 else 1)
+
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok and failures.size() < 400: failures.append("%s: %s" % [current, what])
+
+
+func scene(size := Vector2i(1600, 900)):
+	root.size = size
+	var m = Main.instantiate()
+	root.add_child(m)
+	await process_frame
+	m.auto = false
+	m.sounds.on = false
+	return m
+
+
+func texts_on(m) -> Array:
+	var out := [m.hud.v.goal.text if m.hud.v.goal != null else ""]
+	if m.hud.v.prompt != null: out.append(m.hud.v.prompt.text)
+	if m.hud.v.banner != null: out.append(m.hud.v.banner.title)
+	return out
+
+
+# ------------------------------------------------------------------------------------------------
+
+func test_texts() -> bool:
+	var m = await scene()
+	var src := ""
+	for f in ["demo/main.gd", "ui/boss_bar.gd", "ui/pause.gd"]: src += FileAccess.get_file_as_string("res://" + f)
+	var r := RegEx.create_from_string("say\\(\"([a-z_]+)\"\\)")
+	var used := {}
+	for x in r.search_all(src): used[x.get_string(1)] = true
+	for a in m.w.boss_defs.lavatron.attacks: used["warn_" + a] = true
+	for g in m.w.boss_defs.lavatron.gift.items: used[g] = true
+	for t in Combat.TOOLS: used["rod_name" if t == "rod" else t] = true
+	for id in used:
+		check(m.texts.has(id), "text for %s" % id)
+	for id in m.texts:
+		for l in ["et", "en"]:
+			check(m.texts[id].get(l, "") != "", "%s in %s" % [id, l])
+			check(m.texts[id][l].length() <= 60, "%s in %s is short" % [id, l])
+	return true
+
+
+## From the first step to the present. What the signs say belongs to what happens.
+func _route(keys: bool) -> bool:
+	var m = await scene()
+	var h := Hands.new(m, "child", 3, keys)
+	h.frame()
+	check(m.hud.v.goal.text == m.say("goal_enter"), "goal: go in")
+	check(m.hud.v.arrow != null, "an arrow shows the entrance")
+	check(h.walk_in(), "the way to the hall can be walked")
+	check(m.stage.place == "hall", "the hall is drawn")
+	check(m.pad_on != keys, "the signs belong to the device in the hands")
+	var seen := {}
+	var t := 0.0
+	while t < 200.0 and m.w.boss.mode != "won":
+		h._play()
+		t += h.DT
+		for x in texts_on(m): seen[x] = true
+		if m.w.boss.mode == "tired": check(m.hud.v.prompt != null and m.hud.v.prompt.key == "x", "tired: the sign shows the button")
+		if m.w.boss.mode in ["warn", "strike", "tired"]: check(m.bar.v.on, "the bar is there in the fight")
+	check(m.w.boss.mode == "won", "Lavatron has cooled down")
+	for id in ["goal_find", "goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(id)), "the sign '%s' was shown" % id)
+	check(seen.keys().any(func(x): return x in [m.say("warn_slam"), m.say("warn_spin")]), "the first warnings are said in words")
+	for i in 30: h.frame()
+	check(not m.bar.v.on, "no bar over a friend")
+	check(m.hud.v.goal.text == m.say("goal_gift"), "goal: the present")
+	var g: Vector2 = Rules.gift_at(m.w.boss_defs.lavatron, m.w.boss)
+	check(m.stage._gift.visible, "the present can be seen")
+	h.walk_to(g, 40.0, 10.0)
+	h.frame()
+	check(m.hud.v.prompt != null and m.hud.v.prompt.key == "a" and m.hud.v.prompt.text == m.say("gift"), "the present says A")
+	h.press(0)
+	check(int(m.w.state.inventory.get("star", 0)) == 2 and int(m.w.state.inventory.get("crystal", 0)) == 1, "two star metal and one crystal in the bag")
+	check(m.hud.v.rows.size() == 2 and m.hud.v.flying.size() == 3, "both things are shown on their way to the bag")
+	check(not m.stage._gift.visible, "the present is gone from the floor")
+	h.press(0)
+	for i in 60: h.press(0)
+	check(int(m.w.state.inventory.star) == 2, "there is no second present")
+	check(m.hud.v.goal.text == m.say("goal_done"), "goal: a friend")
+	print("    %s: %.0f s in the hall, hearts left %d" % ["keys" if keys else "pad", t, int(m.w.state.health)])
+	return true
+
+
+func test_route_by_pad() -> bool:
+	return await _route(false)
+
+
+func test_route_by_keyboard() -> bool:
+	return await _route(true)
+
+
+func test_marks_are_where_the_rules_are() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m, "child", 5)
+	var t := 0.0
+	var kinds := {}
+	while t < 120.0 and m.w.boss.mode != "won":
+		h._play()
+		t += h.DT
+		var want: Array = Rules.marks(m.w.boss).shapes
+		var shown: Array = m.stage._marks.filter(func(n): return n.visible and (m.w.boss.mode == "strike" or n.material_override.get_shader_parameter("hit") < 0.01))
+		check(shown.size() == want.size(), "%d marks for %d shapes" % [shown.size(), want.size()])
+		if shown.size() != want.size(): continue
+		for i in want.size():
+			var s: Dictionary = want[i]
+			kinds[s.kind] = true
+			var c: Vector3 = m.stage.at(s.x, s.y) if s.kind == "circle" else m.stage.at((s.x + s.x2) / 2.0, (s.y + s.y2) / 2.0)
+			check(Vector2(shown[i].position.x - c.x, shown[i].position.z - c.z).length() < 0.02, "the mark lies on its shape")
+	check(kinds.size() == 2, "rings and strips were seen")
+	return true
+
+
+func _inside(r: Rect2, all: Rect2, what: String) -> void:
+	if r.has_area(): check(all.grow(1.0).encloses(r), "%s is inside the window: %s in %s" % [what, r, all])
+
+
+func test_signs_do_not_cover_each_other() -> bool:
+	for size in [Vector2i(1600, 900), Vector2i(1280, 800), Vector2i(2560, 1080), Vector2i(1024, 768)]:
+		for lang in ["et", "en"]:
+			var m = await scene(size)
+			m.lang = lang
+			m.new_start(true)
+			var h := Hands.new(m, "beginner", 2)
+			var n := 0
+			var got := {}
+			while n < 2600 and m.w.boss.mode != "won":
+				h._play()
+				n += 1
+				if n % 13: continue
+				await process_frame
+				var all := Rect2(Vector2.ZERO, m.hud.size)
+				var q: Dictionary = m.hud.rects
+				var what := "%dx%d %s %s" % [size.x, size.y, lang, m.w.boss.mode]
+				_inside(m.bar.rect, all, "bar " + what)
+				for id in q:
+					if (q[id] as Rect2).has_area(): got[id] = true
+				if m.bar.rect.has_area(): got.boss_bar = true
+				for id in ["prompt", "goal", "banner", "hearts"]: _inside(q.get(id, Rect2()), all, id + " " + what)
+				if m.hud.v.prompt != null and m.hud.v.prompt.key == "x" and m.bar.rect.has_area():
+					var over: Rect2 = m.bar.rect.intersection(q.get("prompt", Rect2()))
+					check(over.get_area() < 0.04 * m.bar.rect.get_area(), "the button does not hide the bar, %s: %s" % [what, over])
+				if m.bar.rect.has_area(): check(not m.bar.rect.intersects(q.get("goal", Rect2())), "the bar leaves the goal free, " + what)
+			for id in ["boss_bar", "prompt", "goal", "banner", "hearts"]: check(got.has(id), "%s was drawn at all" % id)
+			m.queue_free()
+			await process_frame
+	return true
+
+
+func test_mouse() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m)
+	m.w.state.player.x = 1808.0
+	m.w.state.player.y = 470.0
+	m.w.boss.mode = "tired"
+	m.w.boss.d = 20.0
+	h.frame()
+	await process_frame
+	var hp: float = m.w.boss.hp
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = m.stage.screen(m.stage.at(m.w.boss.x, m.w.boss.y))
+	e.pressed = true
+	m.use(e)
+	m.tick(1.0 / 60.0)
+	check(m.w.boss.hp == hp - 2.0, "a click on Lavatron is a swing (%s)" % m.w.boss.hp)
+	e.pressed = false
+	m.use(e)
+	m.tick(0.5)
+	e.pressed = true
+	e.position = m.hud.touch("tool2").get_center()
+	m.use(e)
+	check(m.w.tool == 2, "a click on a tool takes it")
+	check(m.w.boss.hp == hp - 2.0, "and does not swing")
+	check(m.stage.floor_at(m.stage.screen(m.stage.at(1700.0, 400.0))).distance_to(Vector2(1700, 400)) < 0.5, "the pointer finds the floor")
+	return true
+
+
+func test_pause_sheet() -> bool:
+	for keys in [false, true]:
+		var m = await scene()
+		m.new_start(true)
+		var h := Hands.new(m, "child", 1, keys)
+		m.w.state.player.y = 470.0
+		m.w.boss.mode = "tired"
+		m.w.boss.d = 20.0
+		h.frame()
+		h.press(9)
+		check(m.pause.visible and m.w.paused, "the sheet is open")
+		var was: String = str(m.w.boss)
+		for i in 60: h.frame([], Vector2(1, 0))
+		check(str(m.w.boss) == was, "the world stands still")
+		var down := func():
+			if keys:
+				h._key(KEY_DOWN, true)
+				h._key(KEY_DOWN, false)
+			else:
+				h._pad(JOY_BUTTON_DPAD_DOWN, true)
+				h._pad(JOY_BUTTON_DPAD_DOWN, false)
+		down.call()
+		h.press(0)
+		check(m.calm and m.w.boss_options.calm, "calm fight is on")
+		check(m.pause.rows[1].value == m.say("on"), "and says so")
+		h.press(0)
+		check(not m.calm, "and off again")
+		down.call()
+		h.press(0)
+		check(m.lang == "en" and m.pause.rows[0].text == "Continue", "English")
+		down.call()
+		h.press(0)
+		check(m.sounds.on, "sound")
+		down.call()
+		check(m.pause.at == 0, "after the last row comes the first")
+		var hp: float = m.w.boss.hp
+		h.frame([0])
+		for i in 10: h.frame([0])
+		check(not m.pause.visible and not m.w.paused, "closed")
+		check(m.w.boss.hp == hp, "the press that closed the sheet does nothing else")
+		h.frame()
+		h.press(2)
+		check(m.w.boss.hp < hp, "the next press works again")
+		h.press(9)
+		h.press(9)
+		check(not m.w.paused, "the same button closes the sheet")
+		m.queue_free()
+		await process_frame
+	return true
+
+
+func test_calm_fight() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	m._menu("calm")
+	var h := Hands.new(m, "beginner", 4)
+	while m.w.boss.mode != "won" and h.now < 200000.0:
+		h.now += 16.7
+		m.w.invulnerable = 0.0
+		h._play()
+	check(m.w.boss.mode == "won", "a calm fight can be won")
+	check(m.w.state.health == 5, "and takes no heart")
+	return true
+
+
+func test_new_start_after_the_last_heart() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m)
+	m.w.state.player.y = 15.0 * 32
+	m.w.state.health = 1
+	m.w.boss.mode = "pause"
+	m.w.boss.d = 0.05
+	var types := []
+	var dark := 0.0
+	for i in 420:
+		h.frame()
+		types.append_array(m.events.map(func(e): return e.type))
+		dark = maxf(dark, m.hud.v.fade)
+	check("fall" in types and "again" in types, "the last heart leads to a new start")
+	check(dark > 0.95, "the picture fades in between")
+	check(m.w.state.health == 5 and m.w.death == null, "all hearts are back, no way to the camp")
+	check(h.pos().distance_to(Vector2(56.5, 19.4) * 32.0) < 2.0, "Simm stands at the door")
+	check(m.hud.v.fade == 0.0, "the picture is clear again")
+	check(m.hud.v.banner != null and m.hud.v.banner.title == m.say("again"), "and a friendly line")
+	check(m.stage.boss.mode == "sleep", "Lavatron sleeps")
+	return true
+
+
+func test_present_survives_a_reload() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m, "quick", 1)
+	h.fight(120.0)
+	for i in 300: h.frame()
+	m._test_key(KEY_F9)
+	h.w = m.w
+	h.frame()
+	check(m.w.boss.mode in Rules.DONE and Boss.record(m.w, "lavatron").gift == "waiting", "the present waits after a reload")
+	check(m.stage._gift.visible and m.stage.boss.cool > 0.99, "and Lavatron is drawn cooled down")
+	var g: Vector2 = Rules.gift_at(m.w.boss_defs.lavatron, m.w.boss)
+	h.walk_to(g, 40.0, 10.0)
+	h.press(0)
+	check(int(m.w.state.inventory.get("star", 0)) == 2, "it can be taken")
+	m._test_key(KEY_F9)
+	h.w = m.w
+	h.frame()
+	check(not m.stage._gift.visible, "and does not come back")
+	for i in 30: h.press(0)
+	check(int(m.w.state.inventory.star) == 2, "only once")
+	return true
+
+
+func test_encounter_off() -> bool:
+	var m = await scene()
+	m._test_key(KEY_F10)
+	var h := Hands.new(m)
+	check(h.walk_in(), "the volcano can be entered without the encounter")
+	h.walk_to(Vector2(56.5, 13.0) * 32.0, 6.0, 10.0)
+	for i in 120: h.frame()
+	check(m.w.boss.is_empty() and not m.stage.boss.visible and not m.bar.v.on, "no Lavatron, no bar")
+	check(m.hud.v.arrow == null, "no arrow")
+	check(not m.w.state.get("bosses", {}).has("lavatron"), "nothing in the save")
+	return true
+
+
+func test_unplugged_pad() -> bool:
+	var m = await scene()
+	m.new_start(true)
+	var h := Hands.new(m)
+	for i in 5: h.frame([], Vector2(1, 0))
+	var x: float = m.w.state.player.x
+	Input.joy_connection_changed.emit(0, false)
+	for i in 30: m.tick(1.0 / 60.0)
+	check(absf(m.w.state.player.x - x) < 0.01, "Simm does not walk on when the pad is unplugged")
+	check(not m.pad_on, "the signs change to the keyboard")
+	return true
+
+
+func test_in_and_out() -> bool:
+	var m = await scene()
+	var h := Hands.new(m)
+	for turn in 3:
+		h.walk_to(Vector2(m.Region.VOLCANO.x, m.Region.VOLCANO.y + 40.0))
+		h.press(0)
+		check(m.w.state.inCave and m.stage.place == "hall", "in, %d" % turn)
+		for i in 40: h.frame()
+		check(m.hud.v.prompt != null and m.hud.v.prompt.text == m.say("leave") or h.walk_to(Vector2(32, 28.4) * 32.0), "the way out is near")
+		h.walk_to(Vector2(32.0 * 32, 29.3 * 32), 8.0, 5.0)
+		h.frame()
+		check(m.hud.v.prompt != null and m.hud.v.prompt.text == m.say("leave"), "the sign at the way out")
+		h.press(0)
+		check(not m.w.state.inCave and m.stage.place == "entrance", "out, %d" % turn)
+		for i in 40: h.frame()
+	for i in 600: h.frame([], Vector2(1, 1))
+	check(absf(h.pos().x - m.Region.VOLCANO.x) < 216.0, "the demo has edges")
+	return true

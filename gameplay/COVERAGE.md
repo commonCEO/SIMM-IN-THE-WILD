@@ -1387,3 +1387,40 @@ The steps were played by the scripted player of `demo/robot.gd`, which sends con
   11. A at Leina: "Tere! Kas tood mulle kolm porgandit?" with 3/3 and the thanks in pictures. A: Leina says thanks, and a card says that Leina is a friend (G8-14).
 - Demo-only shortcuts: none on this path. The prepared pictures (`--view`) set the state directly.
 - Gaps: a child has not played it; Windows, the PC, a physical controller, sound and frame rate were not tried; the state is not saved to disk.
+
+## GAME-009: the volcano encounter with Lavatron and the rules for bosses (Codex's note `292b441`, 27 December 2026)
+
+Browser 0.6 has no boss, so there is nothing to compare the fight with. Every row that says "proposal" is a design choice that Marten or Mattias can turn down; the switch is off until a game turns it on. The world around it (walking, swinging, bow, bats, cave, bag, save) is the borrowed code of GAME-006, unchanged.
+
+| ID | Rule | Source | Test | Linux headless | PC |
+|---|---|---|---|---|---|
+| G9-01 | The borrowed modules of GAME-006 are byte-identical | `gameplay/GAME-006`, sha256 in `fixtures/borrowed.json` | `test_borrowed_modules_unchanged` | pass | unknown |
+| G9-02 | Switched off, the world runs frame by frame as without the package; switched on, nothing changes outside the volcano; switched off again, nothing is left behind | proposal | `test_off_by_default_changes_nothing`, `test_on_changes_nothing_elsewhere`, `test_switching_off_again`, scene: `test_encounter_off` | pass | unknown |
+| G9-03 | The place: the last hall of the volcano, 15 by 10 tiles at tile 49, 8, on foot from the entrance through the two corridors, with A or E | `src/model.js:243-247`; the place itself is a proposal | `test_the_route_by_pad`, `test_the_route_by_keyboard`, scene: `test_route_by_pad`, `test_route_by_keyboard`, `test_in_and_out` | pass | unknown |
+| G9-04 | Lavatron sleeps until Simm is near or hits it | proposal | `test_the_route_by_pad`, `test_marks_hold_still_and_come_first` | pass | unknown |
+| G9-05 | A mark on the floor before every attack, 1.5 to 2.0 s; it does not move; the strike counts only inside it | proposal | `test_marks_hold_still_and_come_first`, scene: `test_marks_are_where_the_rules_are` | pass | unknown |
+| G9-06 | From every place in the hall a mark can be left on foot in time, 0.9 s or more left to notice it | walking speed 105 px/s, `src/game.js` `update`; proposal | `test_every_mark_can_be_left_in_time` | pass | unknown |
+| G9-07 | Nothing else hurts: leaning on Lavatron, striking while looking away, the pool with its rim, creatures (they stay out of the hall and the corridor before it) | 0.6 hurts within 25 px of a creature, `src/game.js:475`, and within 24 px of a pool; proposal | `test_nothing_else_hurts`, `test_touching_does_not_hurt`, `test_reach_from_the_body` | pass | unknown |
+| G9-08 | One heart per attack, then two protected seconds | `src/game.js` `damagePlayer` | `test_marks_hold_still_and_come_first`, `test_players_of_three_kinds` | pass | unknown |
+| G9-09 | Every hitting tool of 0.6 reaches Lavatron: hand, axe, pickaxe, torch from 72 px, the bow from afar; the rod does not hit, and the scene says so | 0.6 counts 52 px from the middle, `src/game.js:410`; the wider body is a proposal | `test_reach_from_the_body`, `test_bow_and_tools`, `test_knocks_count`, scene: `test_mouse` | pass | unknown |
+| G9-10 | After its attacks Lavatron rests for 4.5 s and a knock counts double | proposal | `test_knocks_count` | pass | unknown |
+| G9-11 | At half health come two new attacks; this half is kept after a new start and a reload | proposal | `test_stage_is_kept`, `test_reload_at_every_step` | pass | unknown |
+| G9-12 | The last heart: Simm stands at the door with all hearts, no item, no day and no way is lost; every new start makes the warnings 20 percent longer, at most 60 percent | 0.6 sends Simm to the camp one day later, `src/game.js:470`; proposal | `test_running_out_of_hearts`, `test_warnings_get_longer`, scene: `test_new_start_after_the_last_heart` | pass | unknown |
+| G9-13 | Walking out of the hall ends the fight without a loss; the pause stops everything | proposal | `test_walking_out_ends_it`, `test_pause_stops_everything`, scene: `test_pause_sheet` | pass | unknown |
+| G9-14 | Calm fight: a switch, the fire takes no hearts | proposal | `test_calm_switch`, scene: `test_calm_fight`, `test_pause_sheet` | pass | unknown |
+| G9-15 | Lavatron cools down instead of dying, stays as a friend and never fights again | proposal | `test_the_win_and_one_gift`, `test_friend_stays` | pass | unknown |
+| G9-16 | One present: two star metal, one crystal, 40 XP, taken with A; it waits when the bag is full, survives a reload before and after it is taken, and never comes twice | proposal; items and XP of `src/model.js` | `test_the_win_and_one_gift`, `test_full_bag_waits`, `test_reload_at_every_step`, scene: `test_present_survives_a_reload` | pass | unknown |
+| G9-17 | A damaged record in the save is repaired field by field; a save without a record is a new start | proposal | `test_damaged_saves` | pass | unknown |
+| G9-18 | A second boss needs data only: other cave, hall and attacks | `fixtures/second_boss.json` | `test_a_second_boss`, `test_data_is_complete` | pass | unknown |
+| G9-19 | The same start gives the same fight | proposal | `test_same_seed_same_fight` | pass | unknown |
+| G9-20 | The green bar with the name and the half mark hangs over Lavatron, stays in the window and leaves the hearts, the goal and the button sign free, in both languages and four window sizes | Mattias's drawing as described in `docs/MATTIAS-BOSS-CONCEPTS.md`: a green life bar above | scene: `test_signs_do_not_cover_each_other`, `test_route_by_pad` | pass | unknown |
+| G9-21 | The scene says what to do: goal, arrow to the next corner, words for each new attack, the button when Lavatron rests | proposal | scene: `test_route_by_pad`, `test_route_by_keyboard`, `test_texts` | pass | unknown |
+| G9-22 | An unplugged controller stops Simm, and the signs change to the keyboard | proposal | scene: `test_unplugged_pad` | pass | unknown |
+
+### Player path: from the volcano entrance to Lavatron's present (GAME-009)
+
+- Provenance: `tests/run_tests.gd`, `test_the_route_by_pad` and `test_the_route_by_keyboard`, and the same way through real events in the scene, `tests/run_demo_tests.gd`, `test_route_by_pad` and `test_route_by_keyboard`. Linux headless Godot 4.7.2.
+- Steps: up to the entrance; A; down and right through the corridor at tile 36, 27 to the east room; up through the corridor at tile 55, 16; Lavatron wakes; out of every mark, X while it rests; at the half two new attacks; Lavatron cools down; A at the chest: two star metal, one crystal.
+- Time of the test player "child": 10 s of walking and 43 s of fight, 54 s in all.
+- Demo-only shortcuts: Simm starts with axe, pickaxe, bow and torch before the volcano. 0.6 needs the pickaxe and the torch to go in.
+- Gaps: a child has not played it; Windows, the PC, a physical controller, sound and frame rate were not tried.
