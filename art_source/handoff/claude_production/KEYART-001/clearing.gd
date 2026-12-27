@@ -62,12 +62,12 @@ func _camera(c: Dictionary) -> void:
 	if not plain:
 		var a := CameraAttributesPractical.new()
 		a.dof_blur_far_enabled = true
-		a.dof_blur_far_distance = c.focus + 3.0
-		a.dof_blur_far_transition = 5.5
+		a.dof_blur_far_distance = c.focus + P.get("far", 2.3)
+		a.dof_blur_far_transition = P.get("far_t", 3.4)
 		a.dof_blur_near_enabled = true
-		a.dof_blur_near_distance = c.focus - P.get("near", 1.35)
-		a.dof_blur_near_transition = 2.0
-		a.dof_blur_amount = P.get("dof", 0.065)
+		a.dof_blur_near_distance = c.focus - P.get("near", 1.0)
+		a.dof_blur_near_transition = P.get("near_t", 1.7)
+		a.dof_blur_amount = P.get("dof", 0.075)
 		cam.attributes = a
 	add_child(cam)
 	cam.current = true

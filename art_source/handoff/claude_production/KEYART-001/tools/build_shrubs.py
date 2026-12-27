@@ -12,38 +12,221 @@ def want(name):
     return len(sys.argv) < 3 or name in sys.argv[2:]
 
 
-GREEN = palette([(0.0, '0c2418', '12301d', '183a20'), (0.25, '1a4423', '245628', '316a2c'), (0.50, '2f6a2a', '44822c', '5f9a32'), (0.72, '5a8f2c', '80a934', 'a3c03c'), (0.88, '86a832', 'abc03c', 'c9d04a'), (1.0, 'b4c040', 'd2d252', 'e8e070')])
-LIME = palette([(0.0, '1c3312', '274216', '33521a'), (0.25, '3c5f1c', '547822', '6d8f28'), (0.50, '6c8a24', '8da42d', 'aab835'), (0.72, 'a0ac30', 'c2c43e', 'd9d250'), (0.88, 'bfbf3a', 'd8d04e', 'e8df6a'), (1.0, 'd8d250', 'eae270', 'f8f09c')], seed=5)
-LF = petal(na=5, m=2, dome=0.60, bend=0.58, tip=0.30, belly=0.50)
+GREEN = palette([(0.00, '2c3b14', '2d3d15', '2f3f16'), (0.20, '3e4f22', '405223', '435525'), (0.35, '556a2f', '586e31', '5a7132'), (0.50, '73893f', '778d41', '7b9244'), (0.65, '92aa50', '97b053', '9cb556'), (0.80, 'b0c361', 'b6c964', 'bccf68'), (1.00, 'cdd174', 'd3d878', 'dadf7c')], streak=0.015)
+LIME = palette([(0.00, '49541e', '4c571f', '4f5a21'), (0.20, '545f23', '576224', '596626'), (0.35, '5e6826', '626c27', '656f29'), (0.50, '71782b', '757c2d', '79802f'), (0.65, '9a9c40', '9fa143', 'a4a645'), (0.80, 'bab64f', 'c0bc52', 'c6c254'), (1.00, 'cec76e', 'd4cd72', 'dbd475')], seed=5, streak=0.015)
 
 
-HEDGE = ((8, 0.98, 1.95, 0.35, 0.94, -0.10, BIG), (7, 0.48, 1.32, 0.29, 1.00, 0.06, BIG), (5, 0.06, 0.74, 0.21, 1.04, 0.20, SMALL))
+HEDGE = 14                                        # leaves of one bunch. build_bare_bush.py takes the lines above this one as its head
 
 
-def mound(name, spec, pal, seed, s=0.122, gap=0.190):
-    """Rounded leafy mound for the forest edge, built from the same leaf umbrellas as the oak."""
+def unit(v):
+    return v / np.linalg.norm(v)
+
+
+def plump(n=9, belly=0.62, foot=-0.20, back=-0.02, top=0.13, tip=0.05, side=-0.06, dense=0.45):
+    """A round leaf as a flat little cushion that comes out from under the one before it: a rim of n points and a short ridge.
+    dense: how much closer the points stand at the round tip than at the foot, which nobody sees. Returns along (0 foot, 1 tip), side (-1 to 1), height, triangles."""
+    a = 2 * np.pi * np.arange(n) / n
+    a = a - dense * np.sin(a)
+    al = 0.5 + 0.5 * np.cos(a)
+    sd = np.sin(a) * np.where(al > belly, 1.0, 0.72 + 0.28 * al / belly)
+    up = np.interp(al, [0, 0.5, 1], [foot, side, tip])
+    al, sd, up = np.r_[al, 0.72, 0.34], np.r_[sd, 0.0, 0.0], np.r_[up, top, back]
+    mine = np.where(al[:n] > 0.53, n, n + 1)                                         # which end of the ridge a rim point belongs to
+    T = []
+    for i in range(n):
+        j = (i + 1) % n
+        T.append([i, j, mine[i]])
+        if mine[i] != mine[j]:
+            T.append([j, mine[j], mine[i]])
+    return al, sd, up, np.array(T)
+
+
+def bunch(B, L, c, axis, r, rng, tone, heart, n=HEDGE, reach=1.85, own=0.33, far=0.25, long=1.40, wide=1.28, spread=0.40, round_=0.24, crease=0.13, crown=0.05, pillow=0.0, hide=None):
+    """One rounded bunch: plump leaves in a spiral around the top of a ball, small and light in the middle, broad ones hanging over the side, laid over each other like tiles.
+    The light runs over the bunch as a whole: own = how much of the leaf's own face shows, far = how much of the whole shrub (heart = its middle).
+    pillow: how much the light rolls over every leaf from its middle to its rim, so that it looks like a soft cushion and not like a cut piece of paper.
+    hide: centres and radii of the neighbours; a leaf that lies wholly inside one of them is left out."""
+    al, sd, up, T = L
+    rim = np.r_[np.ones(len(al) - 2), 0, 0] * (0.45 + 0.85 * (1 - al))                     # soft contact shade: a leaf is lightest in its middle and darkest at its foot
+    core(B, c, 0.97 * r, tone - 0.06)
+    A = frame(axis, (0.3, 0, 1) if abs(axis[1]) > 0.95 else (0, 1, 0))
+    X, Y, Z = A[:, 0], A[:, 1], A[:, 2]
+    a0, q = rng.random() * 6.28, (1 + 0.07 * rng.normal(size=3)) * [1.03, 0.93, 1.03]
+    for k in range(n):
+        f = (k + 0.35) / n
+        pol, az = reach * f ** 0.62 * (1 + 0.05 * rng.normal()), a0 + k * 2.39996 + 0.16 * rng.normal()
+        o = np.cos(az) * X + np.sin(az) * Z
+        d0, t0 = np.cos(pol) * Y + np.sin(pol) * o, -np.sin(pol) * Y + np.cos(pol) * o
+        s0 = np.cross(t0, d0)
+        size = (0.68 + spread * f) * (1 + 0.08 * rng.normal())
+        D = d0 + np.outer((al - 0.46) * long * size, t0 + 0.12 * rng.normal() * s0) + np.outer(sd * 0.5 * wide * size, s0)
+        D /= np.linalg.norm(D, axis=1, keepdims=True)
+        P = c + D * ((1.07 - 0.11 * f + up * size) * r)[:, None] * q
+        if P[:, 1].max() < 0.02 or (hide is not None and ((((P[:, None] - hide[0][None]) / hide[1][None]) ** 2).sum(-1) < 1).all(0).any()):
+            continue
+        fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+        t = T
+        if (fn * D[T].mean(1)).sum() < 0:
+            t, fn = T[:, ::-1], -fn
+        N = np.zeros_like(P)
+        for e in range(3):
+            np.add.at(N, t[:, e], fn)
+        N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        w = P - heart
+        w /= np.maximum(np.linalg.norm(w, axis=1, keepdims=True), 1e-9)
+        N = own * N + (1 - own) * ((1 - far) * D + far * w) + pillow * (np.outer(2 * al - 1.2, t0) + np.outer(sd, s0))
+        N /= np.linalg.norm(N, axis=1, keepdims=True)
+        v = tone + round_ * (D @ Y) + crown * (k < 4) + 0.018 * rng.normal() - crease * rim
+        B.add(P, N, t, np.stack([np.clip(0.05 + 0.92 * al, 0, 1), np.clip(v, 0.02, 0.98)], 1))
+
+
+def seats(lobes, gap, r, rng, inside=0.35, close=0.80, bare=0.86, under=-0.55):
+    """Places for bunches, spread evenly over rounded lobes (centre, radii), none inside a neighbour, no bare patches: list of place and outward direction."""
+    out = []
+
+    def free(p, i):
+        return not any((((p - c2) / (r2 - inside * r)) ** 2).sum() < 1 for j, (c2, r2) in enumerate(lobes) if j != i)
+    for fill in (False, True):
+        for i, (c, R) in enumerate(lobes):
+            n = 700 if fill else int(4 * np.pi * (((R[0] * R[1]) ** 1.6 + (R[0] * R[2]) ** 1.6 + (R[1] * R[2]) ** 1.6) / 3) ** (1 / 1.6) / (gap * gap * 0.866))
+            k = np.arange(n)
+            y, a = 1 - (k + 0.5) / n * 2, k * 2.39996 + (0 if fill else rng.random() * 6.28)
+            q = np.stack([np.sqrt(1 - y * y) * np.cos(a), y, np.sqrt(1 - y * y) * np.sin(a)], 1)
+            P, N = c + q * R, q / R
+            N /= np.linalg.norm(N, axis=1, keepdims=True)
+            ok = [m for m in range(n) if N[m, 1] > under and P[m, 1] > 0.25 * r and free(P[m], i)]
+            if not fill:
+                for m in ok:
+                    if all(((P[m] - e[0]) ** 2).sum() > (close * gap) ** 2 for e in out):
+                        out.append((P[m], N[m]))
+            while fill and ok:
+                d = np.linalg.norm(P[ok][:, None] - np.array([e[0] for e in out])[None], axis=2).min(1)
+                m = int(d.argmax())
+                if d[m] < bare * gap:
+                    break
+                out.append((P[ok[m]], N[ok[m]]))
+    return out
+
+
+def dim(B, mid, size, lobes, deep=0.62):
+    """Soft shade between the bunches: every ball takes light from its neighbours, the more the closer it stands and the higher. No single leaf throws a shade."""
+    for V, N, uv, k in zip(B.V, B.N, B.UV, B.ball):
+        if k < 0:
+            continue
+        w = V - mid[k]
+        n = w / np.maximum(np.linalg.norm(w, axis=1, keepdims=True), 1e-9)
+        P = mid[k] + n * size[k]
+        u = np.delete(mid, k, 0)[None] - P[:, None]
+        far = np.maximum(np.linalg.norm(u, axis=2), 1e-6)
+        z = np.delete(size, k)[None]
+        cosine = (u * n[:, None]).sum(2) / far
+        occ = np.minimum((z / far) ** 2, 1.4) * np.clip((cosine + 0.35) / 1.35, 0, 1) * (0.55 + 0.45 * u[:, :, 1] / far)
+        near = step(0.02, 0.16, V[:, 1])                                             # and the ground takes some
+        see = np.exp(-1.15 * occ.sum(1)) * (0.72 + 0.28 * near)
+        uv[:, 1] = np.clip(uv[:, 1] * (1 - deep + deep * step(0.05, 0.80, see)), 0.02, 0.98)
+
+
+def mound(name, spec, pal, seed, r=0.082, gap=0.152, fat=1.12, tilt=0.60, vary=0.18, light=0.42, deep=0.72, rim=10, dense=0.45, lift=0.0, mixed=0.0, **kw):
+    """Rounded leafy shrub for the forest edge: many small round bunches on a few lobes, dark between them.
+    lift: how far the leaf tips stand off the ball (in radii), so that the outline stays leafy. mixed: how much one bunch differs from the next in tone."""
     rng = np.random.default_rng(seed)
-    lobes = [(np.array(c, float), np.array([r, r * 0.92, r]) * 1.10) for c, r in spec]
-    top = max(c[1] + r[1] for c, r in lobes)
-    B = Bunch()
-
-    def sun(p, nrm):
-        d = min((np.linalg.norm((p + nrm * 0.08 - c) / r) - 1) * r.min() for c, r in lobes)
-        return float(0.10 + 0.42 * (0.5 + 0.5 * nrm[1]) ** 1.5 + 0.30 * np.clip(p[1] / top, 0, 1) ** 1.2 - 0.26 * np.clip(0.07 - d, 0, 0.10) / 0.10)
-    n = lobed(B, LF, lobes, rng, gap, s, sun, draw=twig, poke=0.25, sink=1.0, inside=0.20, close=0.80, size_var=0.12, rings=HEDGE)
+    lobes = [(np.array(c, float), np.array([q, q * 0.92, q]) * fat) for c, q in spec]
+    heart = np.mean([c for c, _ in lobes], 0) * [1, 0.35, 1]
+    B, L = Bunch(), plump(rim, tip=0.05 + lift, top=0.13 + 0.55 * lift, side=-0.06 + 0.25 * lift, dense=dense)
+    B.ball = []                                                                      # which bunch every piece belongs to
+    for c, R in lobes:
+        core(B, c, 1.0, 0.04, squash=R - 0.62 * r)
+        B.ball.append(-1)
+    S = seats(lobes, gap, r, rng)
+    size = r * (1 + vary * np.clip(rng.normal(size=len(S)), -1.6, 1.2))
+    mid = np.array([p - n * z * (0.55 + 0.22 * g) for (p, n), z, g in zip(S, size, rng.normal(size=len(S)))])
+    for k, (p, n) in enumerate(S):
+        far = np.linalg.norm(mid - mid[k], axis=1)
+        near = np.flatnonzero((far < 2.6 * r) & (far > 0))
+        hide = (np.concatenate([mid[near], [c for c, _ in lobes]]), np.concatenate([np.repeat(0.90 * size[near][:, None], 3, 1), [R - 0.62 * r for _, R in lobes]]))
+        bunch(B, L, mid[k], n * tilt + [0, 0.70, 0], size[k], rng, light + mixed * rng.normal(), heart, hide=hide, **kw)
+        B.ball += [k] * (len(B.V) - len(B.ball))
+    dim(B, mid, size, lobes, deep)
     nt, V = save_plant(os.path.join(out, name + '.glb'), name, B, pal)
-    print(f'{time.time() - t0:5.1f}s', name, n, 'umbrellas', nt, 'triangles', np.round(V.max(0) - V.min(0), 2))
+    print(f'{time.time() - t0:5.1f}s', name, len(S), 'bunches', nt, 'triangles', np.round(V.max(0) - V.min(0), 3), 'low', round(float(V[:, 1].min()), 3))
 
 
-DARK = palette([(0.0, '07150f', '0c2017', '11291d'), (0.25, '10301f', '173f29', '215234'), (0.50, '1e4a30', '2b623c', '3f7d49'), (0.72, '35713f', '4d8d4b', '6ba657'), (0.88, '568e4a', '74a655', '95bd66'), (1.0, '7fa656', 'a0c069', 'c0d684')], seed=7)
+def feathery(name, spec, pal, seed, gap=0.112, long=0.31, leaves=10, size=0.108, slim=0.64, fat=0.90, own=0.25, light=0.52, lift=0.80, inner=0.80, heartv=0.10, dark=(0.25, 0.85, 1.45), vary=0.055, pillow=0.0):
+    """Loose bush: many arching sprigs with plump oval leaves to both sides and one at the tip. They point up and out with their tips lifted off, faces to the outside. Light at the tips, dark inside."""
+    rng = np.random.default_rng(seed)
+    lobes = [(np.array(c, float) * [1, 1.10, 1], np.array([q, q * 1.14, q]) * fat) for c, q in spec]
+    heart = np.mean([c for c, _ in lobes], 0) * [1, 0.35, 1]
+    B = Bunch()
+    al, sd, up, T = plump(10, belly=0.45, foot=-0.04, back=0.09, top=0.16, tip=-0.02, side=-0.03, dense=0.25)
+    for c, R in lobes:
+        core(B, c - [0, 0.02, 0], 1.0, heartv, squash=R * inner)
+        B.V[-1][:, 1] = np.maximum(B.V[-1][:, 1], -0.02)
+    stem = np.array([f for i in (0, 3) for k in range(3) for f in ([i + k, i + (k + 1) % 3, i + 3 + k], [i + (k + 1) % 3, i + 3 + (k + 1) % 3, i + 3 + k])])
+    sprigs = seats(lobes, gap, 0.08, rng, under=-0.35)
+    for p, n in sprigs:
+        n = unit(n + 0.35 * unit(p - heart))
+        any_ = rng.normal(size=3)
+        lay = 0.60 * unit(any_ - n * np.dot(any_, n)) - [0, 1.0, 0]
+        lay = unit(lay - n * np.dot(lay, n))                                         # the way the sprig lies on the bush: falling outwards
+        ax = unit(lay + lift * (1 + 0.25 * rng.normal()) * n + [0, 0.25 * max(n[1], 0), 0])
+        flip = 1 if rng.random() < 0.5 else -1
+        run = long * (1 + 0.14 * rng.normal())
+        while p[1] + run * (0.55 * ax[1] - 0.16 * n[1]) < 0.045:                     # a low sprig bends up: nothing lies flat on the ground
+            ax = unit(ax + [0, 0.12, 0])
+        face = unit(n - ax * np.dot(n, ax))
+        side, turn = np.cross(ax, face), flip
+        root = p - ax * run * 0.45 - n * 0.02
+        root[1] = max(root[1], 0.012)
+        tint = vary * rng.normal()
+        ring = np.array([np.cos(w) * side + np.sin(w) * face for w in (0.52, 2.62, 4.71)])          # a short soft stem in leaf colour under the leaves holds them together
+        S = np.concatenate([root + ax * run * f - n * run * 0.16 * f * abs(f) - 0.004 * face + z * ring for f, z in ((-0.15, 0.008), (0.45, 0.007), (0.97, 0.002))])
+        S[:, 1] = np.maximum(S[:, 1], 0.0)
+        B.add(S, np.tile(ring, (3, 1)), stem, np.tile([0.3, 0.8 * light], (9, 1)))
+        for j in range(leaves):
+            e = j == leaves - 1
+            f = (j + 0.8) / leaves
+            q = root + ax * run * f - n * run * 0.16 * f * f
+            a = 0.0 if e else (1.15 - 0.55 * f) * (1 + 0.12 * rng.normal())
+            s = 0 if e else (1 if (j % 2) else -1) * turn
+            d = unit(np.cos(a) * ax + np.sin(a) * s * side + 0.08 * rng.normal() * face)
+            z = unit(face + 0.16 * rng.normal(size=3) + 0.22 * s * side)
+            z = unit(z - d * np.dot(z, d))
+            w = np.cross(d, z)
+            ln = size * (0.80 + 0.28 * np.sin(np.pi * min(f, 1))) * (1 + 0.12 * rng.normal())
+            P = q - 0.022 * unit(ax + 0.6 * d) + np.outer(al * (ln + 0.022), d) + np.outer(sd * 0.5 * slim * ln, w) + np.outer((up - 0.16 * al ** 2) * ln, z)
+            P[:, 1] += np.clip(al, 0, 1) * max(0.0, ((0.004 - P[:, 1]) / np.maximum(al, 0.25)).max())             # its low leaves bend up too and keep their round shape
+            P[:, 1] = np.maximum(P[:, 1], 0.0)
+            fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+            t = T
+            if (fn @ z).sum() < 0:
+                t, fn = T[:, ::-1], -fn
+            N = np.zeros_like(P)
+            for i in range(3):
+                np.add.at(N, t[:, i], fn)
+            N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+            r = P - heart
+            r /= np.linalg.norm(r, axis=1, keepdims=True)
+            N = own * N + (1 - own) * (0.45 * z + 0.55 * r) + pillow * (np.outer(2 * al - 1, d) + np.outer(sd, w))
+            N /= np.linalg.norm(N, axis=1, keepdims=True)
+            deep = np.min([np.sqrt((((P - c) / R) ** 2).sum(1)) for c, R in lobes], 0)                # 0 in the middle of a lobe, 1 at its skin
+            v = (light + tint) * (dark[0] + (1 - dark[0]) * step(dark[1], dark[2], deep)) * (0.70 + 0.30 * step(0.0, 0.25, P[:, 1])) + 0.14 * (al - 0.5) + 0.02 * rng.normal()
+            B.add(P, N, t, np.stack([np.clip(0.05 + 0.92 * al, 0, 1), np.clip(v, 0.02, 0.98)], 1))
+    nt, V = save_plant(os.path.join(out, name + '.glb'), name, B, pal)
+    print(f'{time.time() - t0:5.1f}s', name, len(sprigs) * leaves, 'leaves', nt, 'triangles', np.round(V.max(0) - V.min(0), 3), 'low', round(float(V[:, 1].min()), 3))
+
+
+DARK = palette([(0.00, '19332e', '1b352f', '1c3731'), (0.20, '284239', '29443b', '2b473d'), (0.35, '365246', '385549', '3a584b'), (0.50, '4a6651', '4d6a54', '506d57'), (0.65, '607c5d', '648060', '678463'), (0.80, '738d64', '779267', '7b966b'), (1.00, '8da070', '91a573', '96aa77')], seed=7, streak=0.015)
+OLIVE = palette([(0.00, '080d06', '080e07', '090f07'), (0.20, '273106', '293307', '2a3507'), (0.40, '667118', '697519', '6d791a'), (0.60, '8a8a19', '8e8f1a', '93931b'), (0.80, 'b0a821', 'b6ae23', 'bbb324'), (1.00, 'c8bc34', 'cfc236', 'd5c838')], seed=9, streak=0.015)
+CALM = dict(own=0.24, crown=0.02, pillow=0.60)                                      # soft cushions; the light still runs over every bunch as a whole
 if want('mound_dark'):
-    mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8)
+    mound('mound_dark', [((0, 0.27, 0), 0.31), ((0.30, 0.19, 0.05), 0.24), ((-0.29, 0.18, 0.03), 0.23), ((0.04, 0.15, 0.27), 0.21)], DARK, 8, r=0.083, gap=0.149, rim=9, n=14, dense=0.55, long=1.28, wide=1.20, own=0.16, crease=0.08, crown=0.0, round_=0.26, deep=0.50, lift=0.12, mixed=0.025, pillow=0.40)
 if want('mound_a'):
-    mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3)
+    mound('mound_a', [((0, 0.24, 0), 0.30), ((0.36, 0.17, 0.06), 0.24), ((-0.34, 0.18, 0.05), 0.25), ((0.10, 0.14, 0.32), 0.22), ((-0.16, 0.16, -0.27), 0.23)], GREEN, 3, r=0.090, gap=0.158, rim=10, long=1.42, wide=1.18, round_=0.28, crease=0.15, deep=0.62, lift=0.18, mixed=0.04, **CALM)
 if want('mound_b'):
-    mound('mound_b', [((0, 0.18, 0), 0.25), ((0.28, 0.13, 0.03), 0.19), ((-0.05, 0.11, 0.23), 0.17)], GREEN, 4)
+    feathery('mound_b', [((0, 0.17, 0), 0.24), ((0.235, 0.13, 0.03), 0.20), ((-0.195, 0.10, 0.06), 0.19), ((0.05, 0.10, 0.22), 0.18)], OLIVE, 4, gap=0.105, long=0.26, leaves=8, size=0.088, fat=0.865, light=0.51, lift=1.02, inner=0.92, heartv=0.14, dark=(0.12, 0.90, 1.32), vary=0.14, pillow=0.45)
 if want('mound_lime'):
-    mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6)
+    mound('mound_lime', [((0, 0.22, 0), 0.27), ((0.33, 0.16, 0.05), 0.22), ((-0.31, 0.17, 0.02), 0.23), ((0.02, 0.13, 0.29), 0.20)], LIME, 6, fat=1.13, long=1.50, wide=1.22, round_=0.32, crease=0.12, deep=0.80, lift=0.20, mixed=0.05, **CALM)
 
 
 # ---- the blueberry bush. Its leaves, berries and blossoms stand where the painting shows them, read off at its three places there:

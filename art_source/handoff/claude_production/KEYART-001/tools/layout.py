@@ -140,38 +140,39 @@ put('tent', 592, 598, scale=0.98, yaw=-29)
 put('bench', 1106.8, 557.7, scale=1.07, yaw=-41.1, squash=[1.0, 1.093, 0.724])    # fitted to the painted corners
 put('boulder', 1316, 693, scale=1.13, yaw=0, soles=soles((1262, 720, 26, 8, 22, 0.75), (1318, 732, 44, 8, 0, 0.85), (1382, 726, 24, 10, -28, 0.80)))
 # trees seen in the painting
-put('oak', 235, 645, top=128, yaw=0)
-put('oak', 1490, 352, top=-85, yaw=178)
-put('oak_low', 768, 238, scale=0.86, yaw=70)
-put('oak', 100, 1205, top=630, yaw=250, tone=[0.60, 0.76, 0.66])
-put('oak_low', 430, 170, scale=0.90, yaw=310)
-put('pine', 1785, 590, top=85, yaw=0)
-put('pine', 979, 251.6, scale=0.744, yaw=140)
-put('pine', 1988.3, 847.6, scale=0.916, yaw=70)
-put('pine', 1759.5, 388.5, scale=0.886, yaw=120, tone=[0.55, 0.62, 0.64])
-put('pine', 415, 1310, top=1000, yaw=90, tone=[0.50, 0.68, 0.80])
-put('pine', 1324.6, 1274.9, scale=0.629, yaw=200)
-put('pine', 1927.9, 1262.8, scale=0.732, yaw=20, tone=[0.75, 0.88, 0.85])
-put('birch', 1625, 1232, top=690, yaw=0)
+put('oak', 227, 645, top=128, yaw=0)
+put('oak', 1468, 352, top=-85, yaw=178, tone=[1.12, 1.08, 1.05])
+put('oak_low', 758, 236, scale=0.78, yaw=70, tone=[0.87, 0.89, 0.79], bark=[0.94, 0.92, 1.09])
+put('oak', 100, 1215, top=644, yaw=250, tone=[0.77, 0.84, 0.85], bark=[1.20, 1.07, 1.13])
+put('oak_low', 430, 176, scale=0.62, yaw=310, tone=[0.53, 0.56, 0.42], bark=[1.64, 1.55, 2.07])
+put('pine', 1766, 590, top=85, yaw=0)
+put('pine', 983, 253, scale=0.86, yaw=140, tone=[0.84, 0.94, 0.98], bark=[1.28, 0.96, 0.83])
+put('pine', 1988.3, 847.6, scale=0.916, yaw=70, tone=[1.08, 1.04, 0.98])
+put('pine', 1759.5, 388.5, scale=0.886, yaw=120, tone=[0.48, 0.55, 0.66])
+put('pine', 408, 1420, top=998, yaw=90, tone=[0.59, 0.69, 0.71])
+put('pine', 1324, 1395, top=860, yaw=200, tone=[1.02, 0.90, 0.62])
+put('pine', 1927.9, 1262.8, scale=0.732, yaw=20, tone=[0.90, 0.91, 0.82])
+put('birch', 1625, 1232, top=690, yaw=0, bark=[0.86, 0.85, 0.88])
 # leaf mounds and berry bushes
 put('berry_bush', 452, 822, scale=1.10, yaw=0)
 put('berry_bush', 643, 890, scale=0.92, yaw=130)
 put('berry_bush', 1752, 655, scale=0.62, yaw=200, squash=[1.0, 0.80, 1.0])
 put('flower_mound', 505, 1030, scale=1.02, yaw=0)
-put('mound_a', 22, 640, scale=1.15, yaw=30, tone=[0.95, 0.98, 0.9])
+put('mound_a', -6, 622, scale=1.15, yaw=30, tone=[0.93, 0.92, 0.95])
 put('mound_lime', -60, 560, scale=1.1, yaw=70)
-put('mound_b', 300, 600, scale=0.70, yaw=80)
-put('mound_lime', 1880, 1235, scale=1.35, yaw=160)
-put('mound_lime', 1735, 1290, scale=1.10, yaw=60)
-put('mound_lime', 2015, 1290, scale=1.25, yaw=250)
-put('mound_dark', 1548, 1185, scale=0.85, yaw=220, tone=[0.75, 0.75, 0.55])
-put('mound_dark', 1462, 905, scale=1.05, yaw=20, tone=[0.62, 0.74, 0.78])
+put('mound_b', 292, 616, scale=0.74, yaw=80, tone=[0.66, 0.80, 0.90])
+put('mound_lime', 1812, 1262, scale=1.10, yaw=160, tone=[1.0, 1.0, 1.0])
+put('mound_lime', 1735, 1335, scale=1.0, yaw=60, tone=[1.0, 1.0, 1.0])
+put('mound_lime', 2015, 1240, scale=1.10, yaw=250, tone=[1.0, 1.0, 1.0])
+put('mound_b', 1535, 1196, scale=0.85, yaw=220, tone=[0.85, 0.90, 0.90])
+put('mound_dark', 1462, 905, scale=1.05, yaw=20, tone=[1.15, 0.95, 0.86])
 for px, py, sc, yaw in [(1512, 1072, 0.95, 140), (1610, 1064, 1.15, 250), (1722, 1088, 1.10, 40), (1560, 985, 1.10, 310), (1668, 975, 1.10, 100)]:          # the dark leaves behind the birch
-    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.50, 0.66, 0.74])
-put('mound_b', 1360, 300, scale=0.72, yaw=0)
+    put('mound_dark', px, py, scale=sc, yaw=yaw, tone=[0.69, 0.65, 0.52])
+put('mound_b', 1374, 320, scale=0.88, yaw=0, tone=[1.08, 1.05, 0.56])
 put('mound_b', 1960, 700, scale=0.9, yaw=60)
 put('mound_a', 60, 330, scale=1.0, yaw=0)
-put('mound_lime', 1210, 40, scale=1.2, yaw=200)
+put('flower_mound', 1222, 78, scale=0.74, yaw=200)
+put('flower_mound', 140, 165, scale=0.86, yaw=40)
 put('mound_a', 660, 90, scale=0.9, yaw=30)
 # loose wood and stones
 put('log_a', 582, 690, scale=1.0)
@@ -196,11 +197,11 @@ for px, py, part, sc in [
     put('posies', px, py, scale=sc, yaw=(px * 7) % 360, part='POSY_' + part)
 # forest behind, around and in front, outside the painted spots (picture position of the foot, size)
 rng = np.random.default_rng(12)
-for px, py, a, s in [(-60, 330, 'pine', 1.15), (140, 160, 'oak', 1.0), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
+for px, py, a, s in [(-60, 330, 'pine', 1.15), (270, -60, 'oak_low', 1.1), (560, -40, 'pine', 1.1), (620, -30, 'oak_low', 1.0), (930, -130, 'pine', 1.2), (1130, -20, 'oak_low', 1.0), (1330, -160, 'pine', 1.15), (1620, -40, 'pine', 1.15),
                      (1700, 170, 'oak_low', 1.05), (2260, 330, 'pine', 1.1), (2200, 620, 'pine', 1.1), (-260, 780, 'pine', 1.0), (-180, 520, 'oak', 1.0), (400, -260, 'oak_low', 1.1), (1500, -160, 'oak_low', 1.1), (1850, -200, 'oak', 1.1), (20, -180, 'oak', 1.1), (2230, 1190, 'pine', 1.15)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
-for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1050, 110, 'mound_dark', 0.8), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
-                     (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (1880, 860, 'mound_b', 0.9), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
+for px, py, a, s in [(330, 90, 'mound_dark', 1.0), (520, 60, 'mound_dark', 1.2), (860, 60, 'mound_dark', 1.0), (1420, 60, 'mound_a', 1.2), (2020, 520, 'mound_b', 1.1),
+                     (90, 480, 'mound_b', 1.1), (30, 900, 'mound_a', 1.1), (250, 330, 'mound_b', 0.8), (1100, -20, 'mound_a', 1.2), (760, 20, 'mound_a', 1.0)]:
     put(a, px, py, scale=s, yaw=float(rng.uniform(0, 360)))
 
 # small plants scattered over the turf, thicker towards the trees and along the edge of the bare earth
@@ -261,12 +262,18 @@ g = np.array([cam.ground(*p) for p in poly])[:, [0, 2]]
 SPAN, N = 18.0, 2048
 c0 = np.array([0.7, -1.2])
 im = Image.new('L', (N, N), 0)
-ImageDraw.Draw(im).polygon([tuple(p) for p in ((g - c0) / SPAN + 0.5) * N], fill=255)
+dr = ImageDraw.Draw(im)
+dr.polygon([tuple(p) for p in ((g - c0) / SPAN + 0.5) * N], fill=255)
+# bare earth in front of the doorway, and no grass on the floor of the tent
+dr.polygon([tuple(((cam.ground(*q)[[0, 2]] - c0) / SPAN + 0.5) * N) for q in ((553, 585), (652, 585), (690, 634), (600, 664), (548, 660))], fill=255)
+tent = next(i for i in items if i['asset'] == 'tent')
+ca, sa = math.cos(math.radians(tent['yaw'])) * tent['scale'], math.sin(math.radians(tent['yaw'])) * tent['scale']
+dr.polygon([tuple(((np.array([tent['pos'][0] + x * ca + z * sa, tent['pos'][2] - x * sa + z * ca]) - c0) / SPAN + 0.5) * N) for x, z in ((-0.62, -0.40), (0.62, -0.40), (0.62, 0.36), (-0.62, 0.36))], fill=255)
 m = np.asarray(im.filter(ImageFilter.GaussianBlur(N / SPAN * 0.13))).astype(float) / 255
 
 
 # nothing else grows where the flower mound stands
-near = lambda i: 395 < cam.project(i['pos'])[0] < 645 and 960 < cam.project(i['pos'])[1] < 1100
+near = lambda i: (395 < cam.project(i['pos'])[0] < 645 and 960 < cam.project(i['pos'])[1] < 1100) or (930 < cam.project(i['pos'])[0] < 1210 and cam.project(i['pos'])[1] > 1190)
 items = [i for i in items if not (i['asset'] in ('posies', 'understory_us001') and near(i))]
 
 
