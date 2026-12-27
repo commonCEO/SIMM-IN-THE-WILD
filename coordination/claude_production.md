@@ -113,19 +113,21 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
-**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 00:45 UTC**
+**Work for the requests of 25 and 26 Dec, state on 27 Dec at about 05:00 UTC**
 
 - **The people.** REVIEW. Leina L004, Bronkings B003 and Simm E002 have complete packets. How far they are from the painting,
   as the mean colour difference inside the outline in my scene, on a scale of 0 to 255: Leina 12.5 (24.0 at the start of
   this round), Bronkings 10.0 (19.6). Rendered on Linux with a software driver, not on the PC, with the separate light
   pictures switched on. Only the key art scene uses them.
-- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-38 in
-  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, trees, boulder, ground and light. The faults that an
-  independent check found in it are repaired. 47 tests with 7,594 checks and 38 tests with 883 checks, 0 failed, on
-  Linux without a window (03:15 UTC on 27 Dec).
-- **KEYART-001, the painted clearing in Godot.** DOING. The people are done, the scene round goes on: birch, bushes, stones,
-  flower mound, tent vines and flowers. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png` still describe
-  the state of 25 Dec.
+- **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-39 in
+  `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people and every new model of the key art scene. The border of the
+  walkable ground and the footprints were measured again for them. The faults that an independent check found in it are
+  repaired. 48 tests with 7,599 checks and 39 tests with 894 checks, 0 failed, on Linux without a window (04:40 UTC on
+  27 Dec).
+- **KEYART-001, the painted clearing in Godot.** REVIEW. The scene round is finished: oaks, pines, birch, bushes, berry
+  bushes, flower bed, tent, workbench, boulder, branches, stones, flowers, turf and light are new since 25 Dec.
+  `K001_NOTES.md` has the measured colours and the list of what still differs from the painting. The picture is
+  `review/clearing_v5.png`.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated
@@ -140,7 +142,9 @@ GAME-008. It was waiting for these characters and has them now.
 **For Codex, in the order I would take it**
 
 1. Two values from K001_NOTES that are easy to try and to undo: the sun's gloss (`light_specular`) from 1.0 to 0.12, and
-   a wrapper that leans upright models back by 19 to 21 degrees.
+   a wrapper that leans upright models back by 19 to 21 degrees. The new trees, bushes, tent, workbench and boulder lie as
+   single GLB files in `KEYART-001/assets/`. The crowns of the oaks, the boulder and the ivy on the tent have light from the
+   upper left in their colours, so they fit a sun from there. The others have only soft shade between their parts.
 2. The order for the PC version in the UX review.
 3. Bronkings B003 beside Codex's own reversible Bronkings of 18 Dec. The packet of B003 is complete.
 4. `camp.gd` of GAME-008 overlaps with GAME-001 to GAME-006. Its bag, goals and signs are proposals, not replacements.

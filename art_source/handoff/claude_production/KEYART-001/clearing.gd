@@ -8,6 +8,7 @@ var bones := ""
 var plain := false
 var L: Dictionary
 var turf_mat: ShaderMaterial       # the ground; the blades take its colours
+var grass_mats := []               # the low and the tall blades
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
@@ -242,6 +243,7 @@ func _grass() -> void:
 		for k in ["mask", "mask_center", "mask_span", "turf_tint"]:
 			mat.set_shader_parameter(k, turf_mat.get_shader_parameter(k))
 		mi.material_override = mat
+		grass_mats.append(mat)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 		src.free()

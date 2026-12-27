@@ -1,0 +1,720 @@
+{
+ "note": "Read back from the GLB files. Metres, +Y up, front to +Z, ground at y = 0. The watering can and the daisies are held, their grip is at the origin. The grass is spread by clearing.gd and is not in the layout.",
+ "models": {
+  "oak": {
+   "build": "build_oak.py ../assets/oak.glb 11",
+   "times_in_the_scene": 6,
+   "triangles": 47168,
+   "parts": {
+    "oak": {
+     "triangles": 47168,
+     "points": 40744,
+     "without_area": 0,
+     "materials": [
+      "oak_paint",
+      "oak_leaves"
+     ]
+    }
+   },
+   "low": [
+    -1.6937,
+    -0.03,
+    -1.554
+   ],
+   "high": [
+    1.7596,
+    3.1739,
+    1.8038
+   ],
+   "bytes": 2043272,
+   "sha256": "f31615b361ebbbda93ca66ae3c976097da008f84be79b31ebbe0ea33a4fed996"
+  },
+  "oak_low": {
+   "build": "build_oak.py ../assets/oak_low.glb 23 0.45",
+   "times_in_the_scene": 8,
+   "triangles": 45123,
+   "parts": {
+    "oak": {
+     "triangles": 45123,
+     "points": 39342,
+     "without_area": 0,
+     "materials": [
+      "oak_paint",
+      "oak_leaves"
+     ]
+    }
+   },
+   "low": [
+    -1.6853,
+    -0.0301,
+    -1.5048
+   ],
+   "high": [
+    1.7553,
+    2.7135,
+    1.5624
+   ],
+   "bytes": 1980428,
+   "sha256": "d752c19e859b431b0c53e6ec649e9df05a8d18aa4d3dcdef0e14c1129aadcbd7"
+  },
+  "pine": {
+   "build": "build_pine.py ../assets/pine.glb 5",
+   "times_in_the_scene": 16,
+   "triangles": 37878,
+   "parts": {
+    "pine": {
+     "triangles": 37878,
+     "points": 22680,
+     "without_area": 0,
+     "materials": [
+      "pine_paint",
+      "pine_leaves"
+     ]
+    }
+   },
+   "low": [
+    -1.1434,
+    -0.05,
+    -1.1525
+   ],
+   "high": [
+    1.1696,
+    3.175,
+    0.9555
+   ],
+   "bytes": 1010656,
+   "sha256": "aa107273ff99c6e6f0bd9c8b2143af61d928868c02e87e3598a5bf9329f1cd7c"
+  },
+  "birch": {
+   "build": "build_birch.py ../assets/birch.glb 8",
+   "times_in_the_scene": 1,
+   "triangles": 56537,
+   "parts": {
+    "birch_wood": {
+     "triangles": 5400,
+     "points": 4641,
+     "without_area": 0,
+     "materials": [
+      "birch_paint"
+     ]
+    },
+    "birch_leaves": {
+     "triangles": 51137,
+     "points": 54522,
+     "without_area": 0,
+     "materials": [
+      "birch_leaves"
+     ]
+    }
+   },
+   "low": [
+    -1.2493,
+    -0.0701,
+    -0.6997
+   ],
+   "high": [
+    1.3149,
+    3.1104,
+    0.3695
+   ],
+   "bytes": 2828024,
+   "sha256": "d10ead139fa652ce7108f4e0e300bb368fcb0409ebe4a5acb7ebbac896d34f3a"
+  },
+  "berry_bush": {
+   "build": "build_shrubs.py ../assets berry_bush",
+   "times_in_the_scene": 3,
+   "triangles": 15788,
+   "parts": {
+    "berry_bush": {
+     "triangles": 15788,
+     "points": 13474,
+     "without_area": 0,
+     "materials": [
+      "berry_bush_paint",
+      "berry_bush_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.456,
+    -0.05,
+    -0.487
+   ],
+   "high": [
+    0.491,
+    0.7429,
+    0.4764
+   ],
+   "bytes": 765304,
+   "sha256": "f0eeb82c7446e7e5e5f00334b4ca406fbc2a69b4629f28ad7b19b7199a40931d"
+  },
+  "mound_a": {
+   "build": "build_shrubs.py ../assets mound_a",
+   "times_in_the_scene": 7,
+   "triangles": 14164,
+   "parts": {
+    "mound_a": {
+     "triangles": 14164,
+     "points": 13476,
+     "without_area": 0,
+     "materials": [
+      "mound_a_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.6846,
+    -0.0396,
+    -0.5912
+   ],
+   "high": [
+    0.6867,
+    0.6067,
+    0.6333
+   ],
+   "bytes": 520680,
+   "sha256": "98264f38ff7b21564044d813f86f337e625ead9e787f1cb15bc0d4f49bf3ffd5"
+  },
+  "mound_b": {
+   "build": "build_shrubs.py ../assets mound_b",
+   "times_in_the_scene": 7,
+   "triangles": 7856,
+   "parts": {
+    "mound_b": {
+     "triangles": 7856,
+     "points": 7608,
+     "without_area": 0,
+     "materials": [
+      "mound_b_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.5027,
+    -0.02,
+    -0.3134
+   ],
+   "high": [
+    0.5244,
+    0.5286,
+    0.5175
+   ],
+   "bytes": 294624,
+   "sha256": "b5f4a938a066dd5062038441d493c025fb1cc3a177604bd31b7287b4b8abe128"
+  },
+  "mound_lime": {
+   "build": "build_shrubs.py ../assets mound_lime",
+   "times_in_the_scene": 4,
+   "triangles": 12424,
+   "parts": {
+    "mound_lime": {
+     "triangles": 12424,
+     "points": 11832,
+     "without_area": 0,
+     "materials": [
+      "mound_lime_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.6167,
+    -0.0412,
+    -0.3565
+   ],
+   "high": [
+    0.6321,
+    0.5431,
+    0.5638
+   ],
+   "bytes": 457824,
+   "sha256": "4d860d153b2af6369e48ee1116f3ee79875a32959c3147c192b14d1d4675f19b"
+  },
+  "mound_dark": {
+   "build": "build_shrubs.py ../assets mound_dark",
+   "times_in_the_scene": 9,
+   "triangles": 12389,
+   "parts": {
+    "mound_dark": {
+     "triangles": 12389,
+     "points": 11741,
+     "without_area": 0,
+     "materials": [
+      "mound_dark_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.6276,
+    -0.0149,
+    -0.4105
+   ],
+   "high": [
+    0.6274,
+    0.607,
+    0.5526
+   ],
+   "bytes": 454428,
+   "sha256": "6076a6dbddccee3fd45c156229a517b6a2e0e2870282e4730948d987993fd3a9"
+  },
+  "flower_mound": {
+   "build": "build_props.py ../assets mound",
+   "times_in_the_scene": 3,
+   "triangles": 15920,
+   "parts": {
+    "flower_mound": {
+     "triangles": 15920,
+     "points": 14626,
+     "without_area": 0,
+     "materials": [
+      "flower_mound_paint",
+      "flower_mound_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.5928,
+    -0.0301,
+    -0.4455
+   ],
+   "high": [
+    0.5853,
+    0.5404,
+    0.4723
+   ],
+   "bytes": 1394824,
+   "sha256": "79f452ff5b100da5b46d52cd225897d1c7634bf616e5e5a59d86842c7ba04bd2"
+  },
+  "tent": {
+   "build": "build_props.py ../assets tent",
+   "times_in_the_scene": 1,
+   "triangles": 15508,
+   "parts": {
+    "tent": {
+     "triangles": 15508,
+     "points": 12286,
+     "without_area": 0,
+     "materials": [
+      "tent_wood",
+      "tent_cloth",
+      "tent_leaves",
+      "tent_flowers"
+     ]
+    }
+   },
+   "low": [
+    -0.8477,
+    -0.0943,
+    -0.5134
+   ],
+   "high": [
+    0.8264,
+    1.4907,
+    0.4931
+   ],
+   "bytes": 1931544,
+   "sha256": "e97febf72aa6ca386085ae1557d560105ca98ad5b16be01154cb8c5a63b58e0e"
+  },
+  "bench": {
+   "build": "build_props.py ../assets bench",
+   "times_in_the_scene": 1,
+   "triangles": 11632,
+   "parts": {
+    "bench": {
+     "triangles": 11632,
+     "points": 9189,
+     "without_area": 0,
+     "materials": [
+      "bench_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.493,
+    -0.0103,
+    -0.4026
+   ],
+   "high": [
+    0.5815,
+    0.8525,
+    0.4557
+   ],
+   "bytes": 952836,
+   "sha256": "40f5d5dbda4a426b5cfe66cabf802eab9343a93e69d11def9c61c95629d9b516"
+  },
+  "boulder": {
+   "build": "build_props.py ../assets boulder",
+   "times_in_the_scene": 1,
+   "triangles": 13519,
+   "parts": {
+    "boulder": {
+     "triangles": 13519,
+     "points": 10173,
+     "without_area": 0,
+     "materials": [
+      "boulder_paint",
+      "boulder_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.6001,
+    -0.03,
+    -0.3189
+   ],
+   "high": [
+    0.4066,
+    0.5678,
+    0.4309
+   ],
+   "bytes": 1036592,
+   "sha256": "2610e9346c3c2c95119587d084d48cab0554fd601a8e767b3dec4c70c5e8c31a"
+  },
+  "watering_can": {
+   "build": "build_props.py ../assets can",
+   "times_in_the_scene": 0,
+   "triangles": 4000,
+   "parts": {
+    "watering_can": {
+     "triangles": 4000,
+     "points": 2828,
+     "without_area": 0,
+     "materials": [
+      "watering_can_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.1158,
+    -0.3649,
+    -0.0995
+   ],
+   "high": [
+    0.1927,
+    0.0094,
+    0.0995
+   ],
+   "bytes": 229744,
+   "sha256": "b6cbff9f3ac00ad8ddd18b4d53c1a9cae681371ecae5575c9e19c401931152de"
+  },
+  "daisies": {
+   "build": "build_props.py ../assets daisies",
+   "times_in_the_scene": 0,
+   "triangles": 5096,
+   "parts": {
+    "daisies": {
+     "triangles": 5096,
+     "points": 3970,
+     "without_area": 0,
+     "materials": [
+      "daisies_paint",
+      "daisies_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.0961,
+    -0.1504,
+    -0.0207
+   ],
+   "high": [
+    0.1172,
+    0.2973,
+    0.0598
+   ],
+   "bytes": 319392,
+   "sha256": "52d775df3faaac20d3b7627835302c791a93bb28f67f08a5c928250439680d17"
+  },
+  "log_a": {
+   "build": "build_props.py ../assets logs",
+   "times_in_the_scene": 1,
+   "triangles": 1900,
+   "parts": {
+    "log_a": {
+     "triangles": 1900,
+     "points": 1303,
+     "without_area": 0,
+     "materials": [
+      "log_a_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.1884,
+    -0.0014,
+    -0.0303
+   ],
+   "high": [
+    0.1869,
+    0.0886,
+    0.2759
+   ],
+   "bytes": 218156,
+   "sha256": "fb19fdb104ee73d82500884f3105c1af38addffa048b92d536dcb913d828e2e2"
+  },
+  "log_b": {
+   "build": "build_props.py ../assets logs",
+   "times_in_the_scene": 1,
+   "triangles": 1900,
+   "parts": {
+    "log_b": {
+     "triangles": 1900,
+     "points": 1456,
+     "without_area": 0,
+     "materials": [
+      "log_b_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.3344,
+    0.0012,
+    -0.0867
+   ],
+   "high": [
+    0.2901,
+    0.1311,
+    0.2222
+   ],
+   "bytes": 217348,
+   "sha256": "1736c4ee1ac41c3c1cf79467f39a0502dc736fe2febf24c34bf33f90b83d579d"
+  },
+  "log_c": {
+   "build": "build_props.py ../assets logs",
+   "times_in_the_scene": 1,
+   "triangles": 1898,
+   "parts": {
+    "log_c": {
+     "triangles": 1898,
+     "points": 1401,
+     "without_area": 0,
+     "materials": [
+      "log_c_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.3156,
+    0.0041,
+    -0.0716
+   ],
+   "high": [
+    0.2925,
+    0.198,
+    0.2714
+   ],
+   "bytes": 212880,
+   "sha256": "d1f04b7ef474ed6244bcfacbebf83bd68cc802a6d8786e9f2c8c8f4791be182a"
+  },
+  "stone_a": {
+   "build": "build_props.py ../assets stones",
+   "times_in_the_scene": 1,
+   "triangles": 1100,
+   "parts": {
+    "stone_a": {
+     "triangles": 1100,
+     "points": 831,
+     "without_area": 0,
+     "materials": [
+      "stone_a_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.1471,
+    -0.0229,
+    -0.1375
+   ],
+   "high": [
+    0.1718,
+    0.1514,
+    0.1077
+   ],
+   "bytes": 156812,
+   "sha256": "c86ef77910d805967fbb0820408d89992172fd99332905b569613231bae4b449"
+  },
+  "stone_b": {
+   "build": "build_props.py ../assets stones",
+   "times_in_the_scene": 1,
+   "triangles": 1060,
+   "parts": {
+    "stone_b": {
+     "triangles": 1060,
+     "points": 838,
+     "without_area": 0,
+     "materials": [
+      "stone_b_paint",
+      "stone_b_leaves"
+     ]
+    }
+   },
+   "low": [
+    -0.2095,
+    -0.0248,
+    -0.0777
+   ],
+   "high": [
+    0.2076,
+    0.1751,
+    0.216
+   ],
+   "bytes": 139476,
+   "sha256": "021f28cc86084053e8e0cac7f13d94f1c5ab88e235cc002426e4977a9e5db30f"
+  },
+  "stone_c": {
+   "build": "build_props.py ../assets stones",
+   "times_in_the_scene": 2,
+   "triangles": 400,
+   "parts": {
+    "stone_c": {
+     "triangles": 400,
+     "points": 275,
+     "without_area": 0,
+     "materials": [
+      "stone_c_paint"
+     ]
+    }
+   },
+   "low": [
+    -0.0671,
+    -0.0138,
+    -0.0524
+   ],
+   "high": [
+    0.0727,
+    0.0688,
+    0.0596
+   ],
+   "bytes": 45400,
+   "sha256": "230e496b6bc99c7d559ca0c7b4a780e853dc9d6b8d9298e22f8832f8404ab4b3"
+  },
+  "posies": {
+   "build": "build_posies.py ../assets",
+   "times_in_the_scene": 121,
+   "triangles": 3183,
+   "parts": {
+    "POSY_Sun": {
+     "triangles": 672,
+     "points": 752,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_Pink": {
+     "triangles": 558,
+     "points": 628,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_Bell": {
+     "triangles": 475,
+     "points": 430,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_Gold": {
+     "triangles": 508,
+     "points": 578,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_White": {
+     "triangles": 538,
+     "points": 608,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_Dots": {
+     "triangles": 216,
+     "points": 256,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    },
+    "POSY_Warm": {
+     "triangles": 216,
+     "points": 256,
+     "without_area": 0,
+     "materials": [
+      "posies"
+     ]
+    }
+   },
+   "low": [
+    -0.1216,
+    0.0,
+    -0.1243
+   ],
+   "high": [
+    0.1304,
+    0.2082,
+    0.1329
+   ],
+   "bytes": 138304,
+   "sha256": "9439ebd8bf450746a5c0d2ad589e170a00006c244971bfb9a06eacc8c3d3d390"
+  },
+  "grass_tuft": {
+   "build": "build_grass.py ../assets",
+   "times_in_the_scene": 0,
+   "triangles": 30,
+   "parts": {
+    "grass_tuft": {
+     "triangles": 30,
+     "points": 42,
+     "without_area": 0,
+     "materials": [
+      "grass"
+     ]
+    }
+   },
+   "low": [
+    -0.0503,
+    0.0,
+    -0.099
+   ],
+   "high": [
+    0.0321,
+    0.0615,
+    0.0593
+   ],
+   "bytes": 2696,
+   "sha256": "1f9b973b778833f807019b93b58034b061643f8dd196028a08c393b0f87bdbd0"
+  },
+  "grass_tall": {
+   "build": "build_grass.py ../assets",
+   "times_in_the_scene": 0,
+   "triangles": 40,
+   "parts": {
+    "grass_tall": {
+     "triangles": 40,
+     "points": 56,
+     "without_area": 0,
+     "materials": [
+      "grass"
+     ]
+    }
+   },
+   "low": [
+    -0.0819,
+    0.0,
+    -0.0797
+   ],
+   "high": [
+    0.0491,
+    0.0986,
+    0.0668
+   ],
+   "bytes": 3204,
+   "sha256": "6c72d0568647bf122c6a28dc917d4606c5504836a46dc5eb5fba14194bc0d718"
+  }
+ }
+}
