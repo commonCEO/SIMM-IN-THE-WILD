@@ -10,18 +10,18 @@ const FOOT := 0.22                 # a pebble at the foot of a big thing counts 
 const GRID := 0.25                 # built things snap to this grid, so beds and walls line up without care
 
 # Simm's middle stays inside this line. It follows the painting: not under the front trees and not behind the hotbar.
-const EDGE: Array[Vector2] = [Vector2(-3.05, -4.55), Vector2(-1.7, -4.95), Vector2(2.7, -4.95), Vector2(4.25, -3.2), Vector2(4.3, -0.75), Vector2(3.0, 0.05),
+const EDGE: Array[Vector2] = [Vector2(-3.05, -4.55), Vector2(-1.7, -4.95), Vector2(2.25, -4.95), Vector2(2.32, -4.45), Vector2(2.52, -4.05), Vector2(2.90, -3.72), Vector2(3.40, -3.53), Vector2(3.86, -3.69), Vector2(4.25, -3.2), Vector2(4.3, -0.75), Vector2(3.0, 0.05),
 	Vector2(2.15, 0.75), Vector2(1.65, 1.6), Vector2(-1.05, 1.6), Vector2(-2.6, 1.0), Vector2(-3.05, 0.55)]
 
 # What stands on the ground: half size of the footprint, rounding, own turn is added to the turn in the layout
 const SOLID := {
-	"tent": {"half": Vector2(0.52, 0.42), "r": 0.10, "off": Vector2(0.08, 0.02)},
-	"bench": {"half": Vector2(0.46, 0.30), "r": 0.08, "off": Vector2(0.05, 0.02)},
+	"tent": {"half": Vector2(0.66, 0.34), "r": 0.10},
+	"bench": {"half": Vector2(0.45, 0.23), "r": 0.08, "off": Vector2(0.05, 0.02)},
 	"boulder": {"half": Vector2(0.12, 0.0), "r": 0.42},
-	"berry_bush": {"half": Vector2.ZERO, "r": 0.34},
-	"flower_mound": {"half": Vector2(0.45, 0.06), "r": 0.26, "off": Vector2(0.0, 0.05)},
-	"oak": {"half": Vector2.ZERO, "r": 0.44}, "oak_low": {"half": Vector2.ZERO, "r": 0.44}, "birch": {"half": Vector2(0.2, 0.0), "r": 0.25}, "pine": {"half": Vector2.ZERO, "r": 0.30},
-	"mound_a": {"half": Vector2(0.28, 0.0), "r": 0.30}, "mound_b": {"half": Vector2(0.08, 0.0), "r": 0.24}, "mound_lime": {"half": Vector2(0.25, 0.0), "r": 0.28}, "mound_dark": {"half": Vector2(0.25, 0.0), "r": 0.28},
+	"berry_bush": {"half": Vector2.ZERO, "r": 0.36},
+	"flower_mound": {"half": Vector2(0.27, 0.12), "r": 0.26, "off": Vector2(0.0, 0.02)},
+	"oak": {"half": Vector2.ZERO, "r": 0.44}, "oak_low": {"half": Vector2.ZERO, "r": 0.44}, "birch": {"half": Vector2(0.2, 0.0), "r": 0.22}, "pine": {"half": Vector2.ZERO, "r": 0.28},
+	"mound_a": {"half": Vector2(0.18, 0.10), "r": 0.36}, "mound_b": {"half": Vector2(0.12, 0.0), "r": 0.26}, "mound_lime": {"half": Vector2(0.22, 0.05), "r": 0.30}, "mound_dark": {"half": Vector2(0.22, 0.05), "r": 0.30},
 	"leina": {"half": Vector2.ZERO, "r": 0.24}, "bronkings": {"half": Vector2.ZERO, "r": 0.27},
 }
 const KIND := {

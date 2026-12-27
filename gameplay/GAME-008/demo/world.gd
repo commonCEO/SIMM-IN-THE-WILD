@@ -16,6 +16,7 @@ var sun: DirectionalLight3D
 var soft: DirectionalLight3D
 var near_light: DirectionalLight3D       # from the front, only on people
 var back_light: DirectionalLight3D       # from the ground, only on people
+var trunk_light: DirectionalLight3D      # from the left, only on the pale trunks of the birch
 var env: Environment
 var people := {}                         # simm, leina, bronkings
 var nups: Nups
@@ -41,6 +42,7 @@ var _veils := []                         # trees that can stand between the came
 
 func _ready() -> void:
 	P["hud"] = 0.0
+	P["apart"] = 0.0                     # a tree can be felled here, so it throws its own shade and takes it along
 	yard = Yard.new(JSON.parse_string(FileAccess.get_file_as_string("res://layout.json")))
 	super()
 	set_process(false)
@@ -53,6 +55,7 @@ func _ready() -> void:
 			if c.shadow_enabled: sun = c
 			elif c.name == &"face": near_light = c
 			elif c.name == &"bounce": back_light = c
+			elif c.name == &"trunk": trunk_light = c
 			else: soft = c
 	get_viewport().size_changed.connect(_frame)
 	_frame()
@@ -85,7 +88,7 @@ func _process(_d: float) -> void:
 
 # ---------------------------------------------------------------- nobody gets lost behind a tree
 # Half width and height of the crown for a tree of scale 1, measured from the models: [half width, lowest leaves, top, pointed]
-const CROWN := {"oak": [1.51, 1.14, 3.2, false], "oak_low": [1.50, 0.81, 2.8, false], "birch": [1.31, 1.04, 3.0, false], "pine": [1.16, 0.68, 3.2, true]}
+const CROWN := {"oak": [1.63, 1.30, 3.2, false], "oak_low": [1.62, 1.01, 2.7, false], "birch": [1.23, 1.23, 3.1, false], "pine": [0.99, 0.69, 3.2, true]}
 
 func _veil_of(it: Dictionary, n: Node3D) -> void:
 	if not CROWN.has(it.asset) or it.pos[2] < -5.0 or absf(it.pos[0] - 0.7) > 4.6: return
@@ -468,6 +471,8 @@ func set_hour(dusk: float, dark: float) -> void:
 	near_light.light_energy = lerpf(1.8, 1.0, dark)
 	back_light.light_color = Color("ffd9c4").lerp(Color("7f9cff"), dark)
 	back_light.light_energy = lerpf(0.62, 0.35, dark)
+	trunk_light.light_color = Color("ffdfa4").lerp(Color("8fb2ff"), dark)
+	trunk_light.light_energy = lerpf(1.25, 0.30, dark)
 	nups.glow(dark)
 	env.ambient_light_energy = lerpf(0.34, 0.42, dark)
 	env.ambient_light_color = Color("5a78c8")
@@ -482,7 +487,7 @@ func step(dt: float) -> void:
 	_see(dt)
 	# the soft foreground of the painting begins in front of Simm at every place
 	var near: float = -(cam.global_transform.affine_inverse() * people.simm.head()).z
-	cam.attributes.dof_blur_near_distance = minf(L.camera.focus - 1.35, near - 0.10)
+	cam.attributes.dof_blur_near_distance = minf(L.camera.focus - 1.0, near - 0.10)
 	for e in fx.duplicate():
 		e.t += dt
 		var p := clampf(e.t / e.d, 0.0, 1.0)

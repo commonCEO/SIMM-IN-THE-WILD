@@ -55,6 +55,7 @@ const TESTS := [
 	"test_yard_everything_can_be_used",
 	"test_yard_choice_does_not_flicker",
 	"test_yard_ways_for_the_mouse",
+	"test_yard_free_ground_is_one_piece",
 	"test_yard_building",
 	"test_yard_preview_starts_on_free_ground",
 	"test_yard_mined_boulder",
@@ -1223,6 +1224,26 @@ func test_yard_ways_for_the_mouse() -> bool:
 	return true
 
 
+func test_yard_free_ground_is_one_piece() -> bool:
+	# After every change of the layout: Simm can get from every free place to every other one, and nothing lies out of reach behind a tree
+	const C := 0.10
+	var y = _yard()
+	var free := {}
+	for i in range(-34, 46):
+		for j in range(-52, 19):
+			if y.free_at(Vector2(i, j) * C): free[Vector2i(i, j)] = true
+	var all := free.size()
+	var todo := [Vector2i(7, -6)]
+	check(free.erase(todo[0]), "the middle of the clearing is free")
+	while todo.size():
+		var q: Vector2i = todo.pop_back()
+		for d in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+			if free.erase(q + d): todo.append(q + d)
+	check(all > 2500, "free places on a net of 10 cm (%d)" % all)
+	check(free.size() <= 6, "places cut off from the middle (%d): %s" % [free.size(), free.keys()])
+	return true
+
+
 func test_yard_building() -> bool:
 	var y = _yard()
 	var c = Camp.new()
@@ -1305,8 +1326,8 @@ func test_yard_only_pebbles_lie_at_a_foot() -> bool:
 	check(foot.size() >= 1, "small things at the foot of a big one (%d)" % foot.size())
 	for key in foot: same(y.things[key].kind, "pebble", key)
 	for e in [["herbs_hb001", false], ["log_a", false], ["stone_a", true]]:
-		var z = Yard.new({"items": [{"asset": "tent", "pos": [-1.74, 0.0, -1.65], "yaw": -29.0, "scale": 0.98}, {"asset": e[0], "pos": [-2.016, 0.0, -1.323], "yaw": 0.0, "scale": 1.0}]})
-		check(Yard.distance(z.solids.tent, Vector2(-2.016, -1.323)) < -0.10, "it lies inside the tent")
+		var z = Yard.new({"items": [{"asset": "tent", "pos": [-1.74, 0.0, -1.65], "yaw": -29.0, "scale": 0.98}, {"asset": e[0], "pos": [-2.182, 0.0, -1.575], "yaw": 0.0, "scale": 1.0}]})
+		check(Yard.distance(z.solids.tent, Vector2(-2.182, -1.575)) < -0.10, "it lies inside the tent")
 		same(z.things.has(e[0] + "_1"), e[1], "%s inside the tent can be chosen" % e[0])
 	return true
 

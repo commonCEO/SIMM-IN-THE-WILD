@@ -144,14 +144,14 @@ func views(id: String) -> void:
 			m._talk_on()
 		"garden":
 			later()
-			stand("garden", Vector2(-0.75, -0.75), 0, "carrot", 1.0)
+			stand("garden", Vector2(-0.5, -0.75), 0, "carrot", 1.0)
 			stand("garden", Vector2(0.75, -0.75), 0, "berries", 1.0)
-			stand("garden", Vector2(-0.75, 0.0), 0, "herbs", 0.7)
+			stand("garden", Vector2(-0.5, 0.0), 0, "herbs", 0.7)
 			stand("garden", Vector2(0.75, 0.0), 0, "magicFlower", 1.0)
 			stand("garden", Vector2(-0.25, 0.75), 0, "potato", 0.15)
 			stand("garden", Vector2(0.75, 0.75), 0, "berries", 0.5)
 			friend_nups(Vector2(1.5, 0.3))
-			simm(Vector2(0.0, -0.45), Vector2(-0.75, -0.75))
+			simm(Vector2(0.13, -0.45), Vector2(-0.5, -0.75))
 		"camp":
 			later()
 			stand("fire", Vector2(0.0, -1.0))

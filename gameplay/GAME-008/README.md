@@ -4,7 +4,7 @@ A Godot 4 project in which a player walks through the key art's clearing as Simm
 
 Written by Claude (production session) on 25 December 2026 for the user's requests of that day: parity with the key art, everything that is missing, an interface a PEGI 7 player understands, and what Stardew Valley players love. Codex wrote about the characters and the division of work on 26 December (392c36d, answered in `coordination/claude_production.md`). It has not reviewed anything in this folder. This prototype is not part of the PC build, and it is not a release.
 
-On 27 December 2026 the people, the trees, the boulder, the ground and the light were replaced by the newer ones of the key art scene (`art_source/handoff/claude_production/KEYART-001`). The tests were run and the pictures were made again after that. On the same day an independent check found faults in the rules, the scene and the documents. They were repaired, and the tests were extended and run again.
+On 27 December 2026 an independent check found faults in the rules, the scene and the documents. They were repaired, and the tests were extended. On the same day everything that stands in the clearing was replaced by the newer models of the key art scene (`art_source/handoff/claude_production/KEYART-001`): the people, all trees and bushes, the tent, the workbench, the boulder, branches, stones and flowers, with their places, the ground and the light. The new tent and trees take up other ground, so the border of the walkable ground and the footprints in `yard.gd` were measured again. All tests were run and all pictures and the map were made again after that.
 
 ## Start it
 
@@ -56,7 +56,7 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 | `ui/pages.gd`, `ui/window.gd` | The pages (bag, goals, skills, map, chest, planting, cards, pause, settings, help) and how the focus moves | Yes, as a proposal |
 | `ui/hud.gd` | What stands on the screen while playing: level, hearts, goal, signs, speech, tools | Yes, as a proposal |
 | `demo/` | The playable scene, its sounds, Nups, a robot player and the tools that make pictures and films | No |
-| `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 17 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), `berry_bush_bare` by `KEYART-001/tools/build_bare_bush.py`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 17 files need a packet first |
+| `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 19 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), `berry_bush_bare` by `KEYART-001/tools/build_bare_bush.py`, the ground mask and the light of the earth by `KEYART-001/tools/layout.py --game`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 19 files need a packet first |
 | `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 158 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
 | `tests/run_tests.gd` | Rules, ground and pages without a scene | Yes, with what it tests |
 | `tests/run_play.gd` | The scene played by controller, keyboard and mouse events | No |
@@ -140,7 +140,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 47 tests, 7594 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7578 checks and print what was not compared.
+- `run_tests.gd`: 48 tests, 7599 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7583 checks and print what was not compared.
 - `run_play.gd`: 38 tests, 883 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
@@ -161,7 +161,7 @@ Pictures were rendered with Forward+ on a software Vulkan driver (llvmpipe). Col
 
 ## Pictures and films
 
-`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` shows every page except the title, which is in `play_title.jpg`. `play_signs.jpg` shows fifteen moments in the clearing. `play_build.jpg` and two parts of `play_pages.jpg` (planting, and the question before a new adventure) were made after the repairs of 27 December. The other pictures of the clearing are older: in them Leina and Bronkings are turned by up to eight degrees more or less than now, and the stones that are left of the boulder lie in other places.
+`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` shows every page except the title, which is in `play_title.jpg`. `play_signs.jpg` shows fifteen moments in the clearing. All of them were made on 27 December with the scene as it is now.
 
 ```bash
 demo/film.sh 1920x1080 --view=camp,night --out=/tmp/pictures

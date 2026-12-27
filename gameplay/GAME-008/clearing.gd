@@ -7,9 +7,13 @@ var wait := 8
 var bones := ""
 var plain := false
 var L: Dictionary
+var turf_mat: ShaderMaterial       # the ground; the blades take its colours
 var maskimg: Image
 var P := {}
 var crop: PackedFloat64Array = []
+const TREES := ["oak", "oak_low", "pine", "birch"]
+var way := "res://%s"              # game:1 shows the places of the playable scene, which tools/layout.py --game writes to game/
+var apart := true                  # the trees have a sun of their own and throw no shade on the clearing. The playable scene switches this off, because a tree there can be felled
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -22,19 +26,23 @@ func _ready() -> void:
 			for kv in a.substr(6).split(","):
 				var p := kv.split(":")
 				P[p[0]] = float(p[1]) if p[1].is_valid_float() else p[1]
-	L = JSON.parse_string(FileAccess.get_file_as_string("res://layout.json"))
+	if P.get("game", 0.0) > 0.0: way = "res://game/%s"
+	apart = P.get("apart", 1.0) > 0.0
+	L = JSON.parse_string(FileAccess.get_file_as_string(way % "layout.json"))
 	_camera(L.camera)
 	var we := WorldEnvironment.new()
 	we.environment = Look.environment(P)
 	add_child(we)
 	var sun := Look.sun(P)
 	add_child(sun)
+	if apart: add_child(Look.tree_sun(P))
 	add_child(Look.fill(P))
 	add_child(Look.face(P))
+	add_child(Look.trunk(P))
 	add_child(Look.bounce(P))
 	_ground(L.mask)
 	for it in L["items"]:
-		if P.get("only", it.asset) == it.asset: _place(it)
+		if P.get("only", it.asset) == it.asset and not (P.get("bare", 0.0) == 1.0 and it.asset in TREES): _place(it)      # bare:1 draws the clearing without its trees, bare:2 only with their shade, for tonefit.py
 	for s in L["shade"]: _shade(s, sun)
 	_grass()
 	if not plain: _overlay()
@@ -45,7 +53,7 @@ func _camera(c: Dictionary) -> void:
 	cam.position = Vector3(c.pos[0], c.pos[1], c.pos[2])
 	cam.rotation_degrees = Vector3(-c.pitch, 0, 0)
 	cam.fov = c.fov
-	cam.near = 1.0
+	cam.near = 8.0             # nothing stands nearer; the shadow map then covers less empty air
 	cam.far = 60.0
 	if crop.size() == 4:
 		var h: float = 2.0 * cam.near * tan(deg_to_rad(c.fov) / 2.0)
@@ -55,12 +63,12 @@ func _camera(c: Dictionary) -> void:
 	if not plain:
 		var a := CameraAttributesPractical.new()
 		a.dof_blur_far_enabled = true
-		a.dof_blur_far_distance = c.focus + 3.0
-		a.dof_blur_far_transition = 5.5
+		a.dof_blur_far_distance = c.focus + P.get("far", 2.3)
+		a.dof_blur_far_transition = P.get("far_t", 3.4)
 		a.dof_blur_near_enabled = true
-		a.dof_blur_near_distance = c.focus - P.get("near", 1.35)
-		a.dof_blur_near_transition = 2.0
-		a.dof_blur_amount = P.get("dof", 0.065)
+		a.dof_blur_near_distance = c.focus - P.get("near", 1.0)
+		a.dof_blur_near_transition = P.get("near_t", 1.7)
+		a.dof_blur_amount = P.get("dof", 0.075)
 		cam.attributes = a
 	add_child(cam)
 	cam.current = true
@@ -72,16 +80,19 @@ func _ground(m: Dictionary) -> void:
 	mi.mesh = p
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://ground.gdshader")
-	for k in ["soil", "turf"]:
-		var f: String = {"soil": "gs001", "turf": "tu001"}[k]
-		mat.set_shader_parameter(k, load("res://assets/%s_basecolor.png" % f))
-		mat.set_shader_parameter(k + "_n", load("res://assets/%s_normal.png" % f))
-	mat.set_shader_parameter("mask", load("res://assets/ground_mask.png"))
+	mat.set_shader_parameter("soil", load("res://assets/gs001_basecolor.png"))
+	mat.set_shader_parameter("turf", load("res://assets/turf_basecolor.png"))
+	mat.set_shader_parameter("turf_n", load("res://assets/turf_normal.png"))
+	mat.set_shader_parameter("mask", load(way % "assets/ground_mask.png"))
+	mat.set_shader_parameter("sand", load(way % "assets/sand_tone.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.61), P.get("tb", 0.60)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.945), P.get("sg", 0.685), P.get("sb", 0.68)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.60), P.get("tb", 0.81)))
+	for k in ["tile_line", "tile_tone", "relief"]:
+		if P.has(k): mat.set_shader_parameter(k, P[k])
 	mi.material_override = mat
+	turf_mat = mat
 	add_child(mi)
 
 func _place(it: Dictionary) -> void:
@@ -102,8 +113,14 @@ func _place(it: Dictionary) -> void:
 		flat.albedo_color = Color.MAGENTA
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.material_override = flat
 	if it.has("blot"): _blot(n, it)
-	if not it.get("dim", true):                         # a tree at the front edge of the picture whose shade would cover the lawn
+	if apart and it.asset in TREES: Look.tree(n)
+	elif it.asset == "bench": Look.crafted(n)
+	elif not it.get("dim", true):                       # a thing whose shade the painting does not have
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for m: MeshInstance3D in n.find_children("*_wood", "MeshInstance3D", true, false): m.layers |= Look.WOOD      # the trunks of the birch
+	if P.get("bare", 0.0) == 2.0 and it.asset in TREES:
+		n.visible = it.get("dim", true)
+		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	if it.has("tone") or it.has("bark"):                   # tone: a tree further back in the wood, darker as a whole. bark: only its wood, in the shade of the crown
 		var one := [1.0, 1.0, 1.0]
 		for m in n.find_children("*", "MeshInstance3D", true, false):
@@ -156,11 +173,13 @@ func _shade(s: Array, sun: DirectionalLight3D) -> void:
 	n.position = Vector3(s[0], s[3], s[1]) + d * ((7.0 if s[3] == 0.0 else 4.0) / d.y) - Vector3(0, 2.4 * s[2], 0)
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if apart and s[3] > 0.0: Look.tree(n)
 	add_child(n)
 
 func _blot(n: Node3D, it: Dictionary) -> void:
 	# contact shade of a loose thing or a person: it lies on the ground and goes away with the thing. "soles": darker patches right under the feet, in the world: [x, z, half width, half depth, turn, strength]
-	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + 0.02, 0.010, it.pos[2] + 0.01))
+	var off := Vector2(0.02, 0.01) if it.has("soles") else Vector2(0.045, 0.028)      # a loose thing has its shade on the side away from the sun
+	_dark(n, it.blot[0], it.blot[1], it.blot[2], it.yaw, Vector3(it.pos[0] + off.x, 0.010, it.pos[2] + off.y))
 	for b in it.get("soles", []): _dark(n, b[2], b[3], b[5], b[4], Vector3(b[0], 0.012, b[1]), b[6] if b.size() > 6 else [])
 
 func _dark(n: Node3D, w: float, d: float, dark: float, yaw: float, at: Vector3, tint := []) -> void:
@@ -185,11 +204,11 @@ func _mask(x: float, z: float) -> Color:
 	return maskimg.get_pixel(int(u.x * maskimg.get_width()), int(u.y * maskimg.get_height()))
 
 func _grass() -> void:
-	maskimg = (load("res://assets/ground_mask.png") as Texture2D).get_image()
+	maskimg = (load(way % "assets/ground_mask.png") as Texture2D).get_image()
 	if maskimg.is_compressed(): maskimg.decompress()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 77
-	for spec in [["grass_tuft", int(P.get("tufts", 30000)), 0.35, 1.0], ["grass_tall", int(P.get("talls", 1700)), 0.42, 1.0]]:
+	for spec in [["grass_tuft", int(P.get("tufts", 11000))], ["grass_tall", int(P.get("talls", 1700))]]:
 		var src: Node3D = (load("res://assets/%s.glb" % spec[0]) as PackedScene).instantiate()
 		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
 		var xf: Array[Transform3D] = []
@@ -201,13 +220,13 @@ func _grass() -> void:
 			var x := 0.58 + rng.randf_range(-half, half)
 			var k := _mask(x, z)
 			var near := 1.0 - absf(k.g - 0.30) / 0.30       # thicker along the edge of the clearing
-			if k.r > spec[2] * rng.randf_range(0.6, 1.4): continue
+			if k.r > (rng.randf_range(0.20, 1.0) if tall else rng.randf_range(0.25, 0.92)): continue      # single tufts stand out into the sand
 			if tall and rng.randf() > 0.25 + 0.9 * maxf(near, 0.0): continue
 			var s := rng.randf_range(0.75, 1.25)
-			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.88), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.85) if tall else P.get("gh", 0.55)), s * P.get("gw", 0.88)))
+			var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s * P.get("gw", 0.90), s * rng.randf_range(0.8, 1.25) * (P.get("ght", 0.80) if tall else P.get("gh", 0.80)), s * P.get("gw", 0.90)))
 			xf.append(Transform3D(b, Vector3(x, 0, z)))
-			var base := Color(P.get("g0", "2f3a1c")).lerp(Color(P.get("g1", "bdaa42")), clampf(k.b * 0.95 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07), 0, 1))
-			cl.append((base * Color(P.get("gr", 0.97), P.get("gg", 1.01), P.get("gb", 1.30)) * lerpf(0.55, 1.0, k.a)).srgb_to_linear())
+			var v: float = 1.0 + rng.randf_range(-1.0, 1.0) * P.get("gv", 0.07)
+			cl.append(Color(P.get("gr", 1.0) * (v if v < 1.0 else 1.0 + (v - 1.0) * 1.25), P.get("gg", 1.0) * v, P.get("gb", 1.0) * (v if v < 1.0 else 1.0 + (v - 1.0) * 1.5)))      # light blades are a little drier
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
@@ -220,6 +239,8 @@ func _grass() -> void:
 		mi.multimesh = mm
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://grass.gdshader")
+		for k in ["mask", "mask_center", "mask_span", "turf_tint"]:
+			mat.set_shader_parameter(k, turf_mat.get_shader_parameter(k))
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
