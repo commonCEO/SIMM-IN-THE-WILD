@@ -18,8 +18,8 @@ vec3 hue_at(vec2 p) { return textureLod(turf_hue, (p - mask_center) / mask_span 
 vec4 shade_at(vec2 p) { return textureLod(ground_shade, (p - mask_center) / mask_span + 0.5, 0.0); }
 vec3 shade_dye(vec4 h) { return exp(h.a * (h.rgb * 3.6 - 3.2)); }
 vec3 turf_tone(vec2 p, vec4 mk) {
-	float k = mix(0.06, 1.46, mk.b);
-	vec3 t = turf_tint * k * mix(vec3(0.63, 1.07, 1.48), vec3(1.0), smoothstep(0.02, 0.42, mk.b));      // grass in the shade is cooler
+	float k = mix(0.06, 2.16, mk.b);
+	vec3 t = turf_tint * k * mix(vec3(0.63, 1.07, 1.48), vec3(1.0), smoothstep(0.0133, 0.28, mk.b));      // grass in the shade is cooler
 	t.b *= pow(max(k, 0.5), -0.32);      // the painting keeps one saturation in light and shade, the film curve would bleach the light
 	float dry = 0.55 * vn(p * 2.3 + 3.0) + 0.45 * vn(p * 6.1 + 17.0);
 	t *= mix(vec3(1.0), mix(vec3(0.80, 0.91, 0.86), vec3(1.20, 1.07, 1.02), smoothstep(0.28, 0.72, dry)), blotch);      // green patches and dry patches
