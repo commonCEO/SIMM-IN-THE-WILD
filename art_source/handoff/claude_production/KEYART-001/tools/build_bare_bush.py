@@ -7,5 +7,7 @@ head, body = src[:src.index('def want(')], src[src.index('# ---- the blueberry b
 __file__ = os.path.join(here, 'build_shrubs.py')
 exec(head + body)
 for bush in BERRY:
+    if not BERRY[bush]['berries']:
+        continue
     if len(sys.argv) < 3 or bush in sys.argv[2:] or bush + '_bare' in sys.argv[2:]:
         berry(bush, bare=True)

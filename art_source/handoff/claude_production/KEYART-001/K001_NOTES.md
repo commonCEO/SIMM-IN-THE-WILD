@@ -1,6 +1,6 @@
 # KEYART-001: the painted clearing in Godot
 
-First saved 25 December 2026, last changed 27 December 2026 UTC. Written by Claude. Not a parity claim and not a user approval.
+First saved 25 December 2026, last changed 27 December 2026, 22:25 UTC. Written by Claude. Not a parity claim and not a user approval.
 
 ## What this is
 
@@ -46,39 +46,42 @@ Bronkings (it needs `--people=1`), `--clay=1` shows the bare shape and `--blend=
 
 | Model | File in `assets/` | Triangles | Width x height x depth in m | Times in the scene |
 |---|---|---|---|---|
-| Oak at the left | `oak` | 89,314 | 3.57 x 3.11 x 2.68 | 4 |
-| Oak at the smith | `oak_smith` | 83,017 | 3.60 x 3.23 x 2.99 | 1 |
-| Oak behind Leina | `oak_low` | 46,897 | 2.47 x 2.81 x 2.35 | 8 |
-| Oak in front | `oak_front` | 80,223 | 3.34 x 3.01 x 2.82 | 1 |
-| Pine | `pine` | 38,658 | 2.13 x 3.22 x 2.15 | 10 |
-| Pine at the right edge | `pine_tall` | 51,923 | 2.55 x 3.37 x 2.56 | 1 |
-| Pine in front | `pine_front` | 37,326 | 2.42 x 3.26 x 2.41 | 1 |
-| Pine at the lower right | `pine_right` | 30,142 | 2.62 x 3.23 x 2.19 | 1 |
-| Pine behind Leina | `pine_leina` | 37,851 | 2.63 x 3.23 x 2.30 | 1 |
-| Pine at the back | `pine_back` | 39,582 | 1.91 x 3.23 x 1.81 | 1 |
-| Pine at the lower left | `pine_left` | 26,336 | 2.11 x 3.23 x 1.92 | 1 |
+| Oak at the left | `oak` | 90,025 | 3.58 x 3.36 x 2.68 | 4 |
+| Oak at the smith | `oak_smith` | 84,231 | 3.59 x 3.51 x 2.71 | 1 |
+| Oak behind Leina | `oak_low` | 48,648 | 2.46 x 2.97 x 2.32 | 8 |
+| Oak in front | `oak_front` | 81,292 | 3.34 x 3.29 x 2.82 | 1 |
+| Pine | `pine` | 106,757 | 2.13 x 3.21 x 1.83 | 10 |
+| Pine at the right edge | `pine_tall` | 93,538 | 2.16 x 3.36 x 2.05 | 1 |
+| Pine in front | `pine_front` | 76,925 | 2.51 x 3.24 x 2.02 | 1 |
+| Pine at the lower right | `pine_right` | 58,906 | 2.03 x 3.24 x 2.20 | 1 |
+| Pine behind Leina | `pine_leina` | 62,041 | 2.74 x 3.23 x 2.15 | 1 |
+| Pine at the back | `pine_back` | 57,866 | 1.99 x 3.23 x 1.59 | 1 |
+| Pine at the lower left | `pine_left` | 41,955 | 2.08 x 3.22 x 1.68 | 1 |
 | Twin birch | `birch` | 74,012 | 2.56 x 3.20 x 1.04 | 1 |
-| Berry bush at the left | `berry_bush` | 25,924 | 0.87 x 0.66 x 0.93 | 1 |
-| Berry bush in front | `berry_bush_b` | 25,772 | 0.87 x 0.64 x 0.93 | 1 |
-| Berry bush at the pine | `berry_small` | 11,449 | 0.60 x 0.39 x 0.52 | 1 |
+| Berry bush at the left | `berry_bush` | 25,655 | 0.90 x 0.66 x 0.93 | 1 |
+| Berry bush in front | `berry_bush_b` | 24,623 | 0.92 x 0.64 x 0.94 | 1 |
+| Berry bush at the pine | `berry_small` | 11,992 | 0.65 x 0.39 x 0.68 | 1 |
 | Bush at the left edge | `bush_left` | 9,483 | 1.42 x 0.79 x 1.13 | 1 |
 | Bush behind the birch | `bush_birch` | 7,689 | 1.91 x 0.38 x 1.40 | 1 |
-| Flower bed | `flower_mound` | 32,366 | 1.37 x 0.54 x 1.10 | 1 |
+| Flower bed | `flower_mound` | 34,100 | 1.52 x 0.53 x 1.10 | 1 |
 | Bush a | `mound_a` | 6,748 | 0.94 x 0.63 x 1.06 | 6 |
-| Bush b | `mound_b` | 8,391 | 1.03 x 0.47 x 0.96 | 7 |
+| Bush b | `mound_b` | 8,391 | 1.03 x 0.47 x 0.96 | 5 |
 | Lime bush | `mound_lime` | 15,854 | 1.99 x 1.04 x 1.46 | 1 |
-| Dark bush | `mound_dark` | 4,380 | 1.22 x 0.69 x 1.22 | 5 |
-| Tent | `tent` | 31,177 | 1.67 x 1.58 x 0.98 | 1 |
-| Workbench | `bench` | 26,187 | 1.06 x 0.85 x 0.91 | 1 |
-| Boulder | `boulder` | 28,783 | 0.91 x 0.60 x 0.79 | 1 |
+| Dark bush | `mound_dark` | 4,380 | 1.22 x 0.69 x 1.22 | 4 |
+| Tent | `tent` | 35,329 | 1.66 x 1.58 x 0.98 | 1 |
+| Workbench | `bench` | 25,884 | 1.06 x 0.84 x 0.90 | 1 |
+| Boulder | `boulder` | 31,207 | 0.93 x 0.60 x 0.79 | 1 |
 | Branch a | `log_a` | 1,900 | 0.38 x 0.09 x 0.31 | 1 |
 | Branch b | `log_b` | 1,900 | 0.62 x 0.13 x 0.31 | 1 |
 | Branch c | `log_c` | 1,898 | 0.61 x 0.19 x 0.34 | 1 |
 | Stone a | `stone_a` | 1,100 | 0.32 x 0.17 x 0.25 | 1 |
-| Stone b | `stone_b` | 1,060 | 0.42 x 0.20 x 0.29 | 1 |
+| Stone b | `stone_b` | 1,660 | 0.42 x 0.21 x 0.28 | 1 |
 | Pebble | `stone_c` | 400 | 0.14 x 0.08 x 0.11 | 2 |
 | Meadow flowers | `posies` | 59,689 | 58 pieces | 55 |
-| Round bush behind the birch | `bush_soft` | 7,665 | 1.05 x 0.77 x 1.04 | 1 |
+| Grass between the roots | `root_grass` | 96 | 0.14 x 0.11 x 0.18 | 49 |
+| Round bush behind the birch | `bush_soft` | 7,665 | 1.05 x 0.77 x 1.04 | 2 |
+| Bush at the right foot of the left oak | `bush_foot` | 2,940 | 0.93 x 0.67 x 1.18 | 1 |
+| Small bush with yellow buds | `bush_buds` | 4,316 | 0.91 x 0.67 x 1.11 | 1 |
 | Forest edge, bush | `edge_bush` | 15,799 | 1.85 x 1.52 x 1.33 | 1 |
 | Forest edge, young tree | `edge_sapling` | 9,278 | 1.12 x 1.84 x 1.16 | 1 |
 | Forest edge, shrub | `edge_shrub` | 10,114 | 1.28 x 0.56 x 0.83 | 3 |
@@ -88,7 +91,7 @@ Bronkings (it needs `--people=1`), `--clay=1` shows the bare shape and `--blend=
 | Forest edge, tufts | `edge_tuft` | 2,080 | 0.58 x 0.51 x 0.44 | 1 |
 | Forest edge, flowers | `edge_flowers` | 10,220 | 0.39 x 0.41 x 0.24 | 10 |
 | Bulge of the backpack | `simm_pack` | 2,600 | 0.32 x 0.31 x 0.23 | on the back |
-| Understory (ENV-009) | `understory_us001` | 11,776 | 1.10 x 0.29 x 0.63 | 38 |
+| Understory (ENV-009) | `understory_us001` | 11,776 | 1.10 x 0.29 x 0.63 | 31 |
 | Watering can | `watering_can` | 4,000 | 0.31 x 0.37 x 0.20 | in a hand |
 | Daisies | `daisies` | 5,096 | 0.21 x 0.45 x 0.08 | in a hand |
 
@@ -121,34 +124,41 @@ balls of the same kind. A fifth oak at the top left uses the model of the one be
 In the painting a leaf is either in the light and yellow, or in the shade and part of a calm dark green clump. The builder
 follows that: leaves on the side of the light stand out one by one, the others melt into the clump. The light of the single
 leaves was measured in the painting on the finished look (`tools/leaffit.py`, `tools/leaf_light.json`, `tools/leaf_tones.json`).
-A clump that the painting hides gets the light of the measured clumps next to it.
+A clump that the painting hides gets the light of the measured clumps next to it. Since version 16 the oak at the smith has shorter and wider
+leaves in staggered rows, and it, the left one and the one behind Leina are darker where nobody can look into the crown.
 
 **Pines** (`tools/build_pine.py`). Seven models, one for each pine of the painting: at the camp, behind Leina (`leina`), at the
 right edge (`tall`), at the back (`back`), at the lower left (`left`), in front (`front`) and at the lower right (`right`). The tips
 of the boughs were read off in the painting. Its last number says how far the scene turns that tree, so that the branches seen
-from the side are the ones drawn from the side. At the lower right the branches are broad soft bundles.
-Since version 15 the pines at the camp, at the right edge, at the back and in front have their visible boughs traced finger by
-finger (`tools/pine_boughs.json`: middle line, width and the tips of the fingers in pixels of the painting). `tools/traced.py`
-turns them into bodies, hangs every finger over the one below it and measures one mean colour for each (`pine_tones.json`).
-Boughs that the painting hides, and all of them at the back, come from the older rule.
+from the side are the ones drawn from the side.
+Since version 16 all seven have their visible boughs traced finger by finger (`tools/pine_boughs.json`: middle line, width and the
+tips of the fingers in pixels of the painting, read by eye and read again by a second person). `tools/traced.py` turns each bough
+into one closed fan. Up to the middle it is a sheet with soft furrows. Further out every finger is a round ridge as wide as the
+room between its neighbours, and the ends stand alone. Where two traced ends lie far apart, a smaller finger is put between them.
+The colour of a finger is measured at five places along it (`pine_tones.json`). Boughs at the back of the tree, which the painting
+hides, come from the older rule and are shorter.
 
 **Birch** (`tools/build_birch.py`, `tools/birch_leaves.json`). 902 leaves stand at the places where the painting shows a leaf or a
 soft dab, each with its measured size, turn and colour. The colours of the bark and the thin branches are measured too
 (`tools/birch_wood.json`). 2,235 more fill the sides and the back. The trunks have the painted
 width and the painted dark marks. `birchfit.py` measured the table. It is not needed to build the model.
 
-**Soft bushes** (`tools/build_shrubs.py`, `tools/bush_light.json`). Seven models of round leaf balls, made like the crowns of the oaks:
+**Soft bushes** (`tools/build_shrubs.py`, `tools/bush_light.json`). Seven of these models are made of round leaf balls, like the crowns of the oaks:
 the bush at the left edge, the two behind the birch and four kinds that stand more than once. The light that the painting shows
 on them is a small table, one pair of numbers for every 4 to 7 pixels: how light, how yellow.
 
 **Berry bushes** (same script). The painting shows three bushes from one side each, so each has its own model. Leaves, sprays,
-berries with their pale bloom, blossoms and twigs stand at their painted places. `build_bare_bush.py` builds the same three
+berries with their pale bloom, blossoms and twigs stand at their painted places. Since version 16 the small leaves between them stand there
+too: `tools/dabfit.py` looks for the light strokes of the painting and keeps for each one its place, its width, the light at stalk and
+tip and the hue (`tools/bush_dabs.json`, 618 leaves, and 429 darker ones behind them). Two loose bushes at the left oak, `bush_foot` and
+`bush_buds`, are made the same way. `build_bare_bush.py` builds the same three
 without berries, for the time after picking.
 
 **Flower bed** (`mound` in `tools/build_props.py`, `tools/touch_mound.json`). Moss, stones, leaves and blossoms at their painted places.
 
-**Tent and boulder** (same script, `tools/ivy_tent.json`, `tools/moss_boulder.json`). Leaves of the vine, moss, its frayed rim and the
-grey facets of the stone stand at their measured places.
+**Tent and boulder** (same script, `tools/ivy_tent.json`, `tools/moss_boulder.json`). Leaves of the vine, moss, its tufted rim and the
+grey facets of the stone stand at their measured places. The side canvas hangs in a curve with folds that run out from the ridge.
+`tools/propfit.py` compares the mean colour of every part with the painting and writes factors into the two tables.
 
 **Workbench** (same script). Dark iron at the edge, the crate, the mug, the cloth, the stones and the dark space below the top
 follow the painting piece by piece.
@@ -168,7 +178,8 @@ of numbers for every 12 pixels says how much lighter and how much yellower the p
 script made them. It is laid on the half of the tree that looks at the viewer and fades out towards the sides. Behind the tool
 bar and the other instruments nothing is measured and nothing is changed.
 
-**Feet of the trees.** The foot goes over into the dark grass between the roots, and 12 tufts grow there.
+**Feet of the trees** (`tools/build_rootgrass.py`). The foot goes over into the dark grass between the roots. 49 small tufts with round tips
+stand between the roots of the oaks, and both sides of their blades take the light from above.
 
 **Places** (`tools/layout.py`). Every item stands at the pixel where the painting has it. The size comes from the painted top.
 The script writes `layout.json` and the ground mask (red: earth, green: soft border, blue: how light the turf is, alpha:
@@ -180,7 +191,8 @@ the edge have a `tone` that was measured at their place, because their light in 
 **Ground** (`ground.gdshader`, `turf.gdshaderinc`, `tools/build_turf.py`). The turf is a painted picture of soft
 overlapping dabs that repeats every 2 m, with a second picture for its slopes. 11,000 low tufts and 1,700 tall ones take their
 colour from the same place of the ground. The earth has slabs with worn seams. The 14 painted seams have their measured place,
-slant and depth (`seam_x` and `seam_z` in `layout.json`), beyond the picture the slabs go on evenly.
+slant and depth (`seam_x` and `seam_z` in `layout.json`). How deep each piece of a seam is and how light each slab is, 72, 80 and 80 numbers, stands in
+`ground.gdshader`. Bare stone lies higher than the sand between it (alpha of `turf_basecolor.png`). Beyond the picture the slabs go on evenly.
 
 **Brightness and hue of the ground** (`tools/tonefit.py`, `tone.json`, `sand.json`, `hue.json`). Tables of 40 by 26 fields say how
 light turf and earth are in each part of the picture, how red and how blue the turf is there against its green, and how calm it
@@ -191,8 +203,9 @@ because the painting has no outlines of crowns on the ground. `layout.py` lays h
 measured with `tools/shadefit.py`.
 
 **Painted shades of people and things** (`tools/shadetable.py`, `tools/shade.json`, `assets/ground_shade.png`). The painting throws the shades
-of Leina, Bronkings, the workbench, the tent and one stone in other directions than one sun can. For these five the ground carries
-the measured shade, three numbers for every field of 8 pixels, and the sun's own shadow is left out there. The playable
+of Leina, Bronkings, Simm, the workbench, the tent and two stones in other directions than one sun can. For these the ground carries
+the measured shade, three numbers for every field of 8 pixels, and the sun's own shadow is left out there. Six more places have such a
+table: below the berry bushes, at one fallen branch, at the lower left corner, between the front roots, in the glade at the top and along the lower rim. The playable
 version does not use it.
 
 `layout.py --game` writes the same places for the playable prototype (`gameplay/GAME-008`) into `game/`. There the trees
@@ -249,48 +262,47 @@ unchanged. The playable scene
 (GAME-008) keeps Simm's calmer stance, because Simm turns every way there.
 
 **Simm's shade.** In the painting it starts at both boots and runs down to the right, longer than the sun of this scene throws
-it. It is laid on the ground as ten soft patches. `tools/shadefit.py` gave the start values, the rest was set by hand. At 19
-places it differed from the painted colour by 8.7 of 255 on average. Four of the patches lie right at the soles and came last:
-at 21 places around the boots the difference fell from 18.1 to 6.9. The sun throws no second shade of this figure here.
+it. Up to version 15 it was laid on the ground as ten soft patches. Now it is one shape in the measured table (below). In the middle of it, 12 pixels
+around (1000, 785), the painting has (196, 159, 103), version 15 had (213, 175, 119), this one has (198, 161, 106).
 
 **Instruments** (`ui/`). Level box, hearts, sun and tool bar are drawn by code with pictures photographed from the item models.
 `hudtest.tscn` draws the same instruments over any picture. Fonts: Outfit (SIL OFL) and DejaVu Serif Bold.
 
 ## How close it is, in numbers
 
-Average brightness and its spread (0 to 255) in `review/clearing_v15.png`:
+Average brightness and its spread (0 to 255) in `review/clearing_v16.png`:
 
 | Part | Painting, light / contrast | Scene, light / contrast |
 |---|---|---|
-| whole picture | 110.5 / 57.4 | 110.6 / 57.6 |
-| clearing in the middle | 169.2 / 46.5 | 169.1 / 46.1 |
-| top | 91.5 / 54.6 | 91.9 / 55.0 |
-| left | 100.6 / 52.6 | 100.8 / 51.9 |
-| right | 106.3 / 53.8 | 107.0 / 53.5 |
-| bottom | 95.1 / 52.5 | 94.1 / 53.8 |
+| whole picture | 110.5 / 57.4 | 110.0 / 57.9 |
+| clearing in the middle | 169.2 / 46.5 | 169.3 / 45.8 |
+| top | 91.5 / 54.6 | 90.7 / 55.9 |
+| left | 100.6 / 52.6 | 99.8 / 51.9 |
+| right | 106.3 / 53.8 | 106.3 / 53.2 |
+| bottom | 95.1 / 52.5 | 93.8 / 53.9 |
 
-Mean colour: painting 116, 115, 55; scene 116, 115, 56.
+Mean colour: painting 116, 115, 55; scene 115, 114, 55.
 
 Mean colour of the leaves of every tree (red, green, blue), over all pixels where the scene shows them, in the finished look
 with blur:
 
 | Leaves | Painting | Scene |
 |---|---|---|
-| Oak at the left | 118, 132, 46 | 121, 133, 51 |
-| Oak at the smith | 105, 120, 39 | 105, 123, 47 |
-| Oak behind Leina | 114, 126, 36 | 121, 136, 46 |
-| Oak in front | 94, 114, 42 | 98, 116, 42 |
-| Pine at the camp | 62, 91, 56 | 61, 92, 57 |
-| Pine at the top | 42, 70, 44 | 42, 70, 44 |
-| Pine at the right edge | 80, 107, 63 | 78, 109, 62 |
-| Pine at the back | 35, 56, 37 | 29, 51, 35 |
-| Pine at the lower left | 45, 68, 41 | 40, 66, 41 |
-| Pine in front | 80, 98, 43 | 72, 92, 40 |
-| Pine at the lower right | 66, 94, 51 | 65, 92, 50 |
-| Birch | 148, 145, 32 | 148, 145, 30 |
-| Berry bush at the left | 102, 110, 20 | 102, 110, 17 |
-| Berry bush in front | 105, 111, 31 | 106, 113, 29 |
-| Berry bush at the pine | 108, 119, 44 | 108, 119, 41 |
+| Oak at the left | 118, 132, 46 | 112, 127, 47 |
+| Oak at the smith | 103, 118, 39 | 100, 118, 43 |
+| Oak behind Leina | 113, 124, 36 | 110, 124, 43 |
+| Oak in front | 94, 114, 42 | 94, 112, 43 |
+| Pine at the camp | 65, 95, 60 | 64, 95, 59 |
+| Pine at the top | 43, 72, 46 | 44, 73, 48 |
+| Pine at the right edge | 84, 112, 66 | 82, 112, 65 |
+| Pine at the back | 30, 52, 37 | 29, 52, 38 |
+| Pine at the lower left | 38, 63, 40 | 38, 63, 40 |
+| Pine in front | 74, 94, 40 | 72, 93, 39 |
+| Pine at the lower right | 67, 95, 52 | 66, 95, 52 |
+| Birch | 148, 145, 32 | 149, 145, 30 |
+| Berry bush at the left | 102, 109, 20 | 103, 111, 17 |
+| Berry bush in front | 103, 109, 31 | 105, 112, 28 |
+| Berry bush at the pine | 106, 116, 42 | 109, 120, 36 |
 
 `tools/rank.py` gives one number for the whole picture (lower is nearer):
 
@@ -306,18 +318,23 @@ with blur:
 | 16:37 UTC (`review/clearing_v12.png`) | 1164 | birch, berry bushes, soft bushes, flower bed, two pines and the fallen branches modelled again, light of the pines measured place by place, painted seams of the slabs |
 | 17:22 UTC (`review/clearing_v13.png`) | 1089 | trunks of the four oaks and crown of the front one modelled again, hue and calm of the turf, shades below the berry bushes |
 | 19:18 UTC (`review/clearing_v14.png`) | 838 | crowns of the other oaks, seven pines, birch, flowers, forest edge, workbench, tent and boulder modelled again, painted shades of people and things, faces of Leina and Bronkings, stance and backpack of Simm |
-| this one (`review/clearing_v15.png`) | 731 | boughs of four pines traced finger by finger, light on Simm for the new stance, ground fitted on the finished look with darkened corners, two trees moved out of the upper left corner |
+| 20:11 UTC (`review/clearing_v15.png`) | 731 | boughs of four pines traced finger by finger, light on Simm for the new stance, ground fitted on the finished look with darkened corners, two trees moved out of the upper left corner |
+| this one (`review/clearing_v16.png`) | 605 | all seven pines traced finger by finger, bark and roots of the oaks, leaves of three oaks, ground, seams and Simm's shade, tent, boulder, workbench, berry bushes and flower bed |
 
-In 28 boxes that lie on single sides of plants the mean brightness is off by 1.7 of 255 on average (v14: 2.4, v13: 2.8, v12: 2.6, v11: 3.1,
+In 28 boxes that lie on single sides of plants the mean brightness is off by 2.1 of 255 on average (v15: 1.7, v14: 2.4, v13: 2.8, v12: 2.6, v11: 3.1,
 v10: 4.6, v9: 5.3, v6: 8.0, v5: 12.3).
 
-The painted turf, sorted by brightness into seven steps, has 0.96 to 1.03 times the light of the scene in each colour. The lawn at the
-lower left corner is still lighter than painted: (93, 81, 34) at (0 to 120, 1150 to 1260), painted (80, 71, 26).
+The lawn at the lower left corner, (0 to 120, 1150 to 1260), has (82, 74, 28) now, painted (80, 71, 26), version 15 (93, 81, 34).
 
 Seven checkers who had not worked on the scene compared version 12 with the painting on 27 December. They found light, colour and
 places near and the shapes not: leaf clumps of three oaks that look at the viewer like flowers instead of hanging, boughs of the
 pines like combs, missing plants at the forest edge, a light workbench with little iron, thin flowers, and shadows at the wrong
-place below Leina, Bronkings and the workbench. Versions 13 to 15 follow that list. Nobody else has compared version 15 yet.
+place below Leina, Bronkings and the workbench. Versions 13 to 15 follow that list.
+
+A second round of checkers compared version 15 tile by tile on 27 December, 20:15 UTC: 146 findings, of which a further checker
+confirmed 145 and set 26 aside as repeats. Mean colours were called almost right. At the top of the list stood the shapes of the
+trees (boughs of the pines like slabs, leaf balls of the oaks like ribbed pumpkins), then the broken shadow of Simm, the side canvas of
+the tent, smooth ground and grass, and trunks like clay. Version 16 follows that list. Nobody else has compared version 16 yet.
 
 These numbers say that light and colour are near. They do not say that the shapes are the same.
 
@@ -367,14 +384,13 @@ python3 build_pine.py ../assets/pine_left.glb 5 left && python3 build_edge.py ..
 python3 build_birch.py ../assets/birch.glb 8
 python3 build_shrubs.py ../assets && python3 build_bare_bush.py ../assets
 python3 build_props.py ../assets tent mound boulder bench can daisies logs stones
-python3 build_posies.py ../assets && python3 build_grass.py ../assets && python3 build_turf.py ../assets
+python3 build_posies.py ../assets && python3 build_rootgrass.py ../assets && python3 build_grass.py ../assets && python3 build_turf.py ../assets
 python3 layout.py && python3 layout.py --game
 python3 scene_manifest.py ../assets ../layout.json ../assets/manifest.json
 ```
 
 All models of the scene, the three picked berry bushes, the shade pictures of the branches and both turf pictures were built again
-from an empty cache with these commands on 27 December for version 14 and gave the same files (54 of 54). The four pines that version 15 changed
-were built once more in the same way and are the same too.
+from an empty cache with these commands on 27 December, 22:22 UTC. All 57 files were byte for byte the same as the ones in this folder.
 `assets/manifest.json` lists parts, triangles, bounds, materials and sha256 of each, read back from the stored points. The
 script stops when a model is missing, when the scene asks for a model that is in no list, when a part name appears twice or
 when an index or a number is broken.
@@ -399,31 +415,33 @@ PC's graphics card.
   the far one at the top left is turned. The upper branches of the birch are darker, as in the shade of the crown. The leaves
   of the pines, the birch, the bushes, the berry bushes and the flower bed carry the light that the painting shows at their place,
   on the side that looks at the viewer. Seen from behind they are lit evenly.
-- Oaks: the long ribs of the clumps at the smith look a little like a pumpkin close up. A few light leaves at (1503 to 1550, 100 to
-  135) are weaker than painted. The oak behind Leina is too light and too green on its right. From other sides the ground shows
-  through some gaps.
+- Oaks: at the left one the leaf balls still stand apart with dark gaps at the right, and the crown is about 5 of 255 too dark. At the smith the
+  fork is not dark enough, and the ball at (1531, 134) has too few yellow leaves. Behind Leina the bough at (660 to 735, 100 to 150) is bare.
+  The front one keeps the leaves of version 15: a refit with shorter leaves gave harder balls. From behind, two gaps go through its crown.
 - Birch: the hanging strand at (1505 to 1530, 1010 to 1060) is too light. The bush behind it (`bush_soft`) is made for the view from the
   front.
-- Pines: four have traced fingers now. Behind Leina, at the lower left and at the lower right the boughs still read as fans. A few
-  short boughs of the camp pine at its left, about (1650, 330), stick out like thumbs. The part of the pine in front that the tool bar covers in the painting is my guess.
-- Tent: the vine is thinner than painted along the back pole near the ridge, its larger leaves have cleaner edges, and the blossom in
-  the rosette is paler. One fold at the left of the front canvas is too dark, the place below it too light.
-- Boulder: the moss on the sand at (1222 to 1262, 720 to 732) is one smooth mat, the painting has loose grass there. The moss at the left
-  of the cap is smoother than painted.
-- Berry bushes: the leaves in the lower half of the small one are rounder than the fine strokes of the painting. The crown of the
-  one in front is a closed row, the painting shows separate spires. Berries are cleaner and rounder.
+- Pines: the boughs at the back follow the older rule and are plainer. The part of the pine in front that the tool bar covers in the
+  painting is my guess.
+- Tent: the green strips of the vine are a little too light and red, the canvas at (600 to 650, 480 to 540) about 7 of 255 too light, and
+  the leaf at (619, 441) too bright.
+- Boulder: the blades at (1225 to 1290, 722 to 736) read as single petals, the left foot at (1225, 722) is too light: (217, 176, 116), painted (199, 163, 84), and the
+  moss is smoother than painted. Its table has a pair of numbers for every 7 pixels.
+- Berry bushes: the edge at the upper right of the left one is too yellow and ragged, the top leaves of the one in front are too pale, the left
+  side of the small one is too closed. Berries are cleaner and rounder. From the side some leaves at the foot of the small one stand off.
 - Flower bed: the blossoms are more clearly drawn than the painted dabs. The plant below them at (460, 1010) is about 20 of 255
   too light, the pale stone at (511, 1027) 12 too dark.
-- Workbench: the log beside the crate is too dark. The foot of the mug hangs 3 cm over the far edge, which shows only from behind.
-- Lower left corner (0 to 120, 1150 to 1260): about 10 of 255 too light.
-- Branches and stones: the moss of `stone_a` is smoother than painted. The
-  painting has a faint seam and a lighter slab to the right of the workbench (1230 to 1311, 466 to 540), here there is none.
-- Bushes: the yellow tips of the bush at the left edge run together. The meadow behind it is too dark (43, 59, 24 at (60, 512),
-  painted 80, 92, 28). The bush to the right of the left oak has its gold mainly at the upper right.
-- Trunks of the oaks: the grooves of the bark are softer than painted. Left oak: the end of the left root is a few pixels shorter
-  and higher, from other sides it is almost white in the sun. Oak at the smith: left root 4 to 5 pixels too high, from above its
-  two front roots look long. Oak in front: left root about 7 pixels too high and a little lighter, the fork is greyer in the
-  painting.
+- Workbench: the wrench head is lumpy, the metal plate at the right end a little too brown. The foot of the mug hangs 3 cm over the far edge,
+  which shows only from behind.
+- Ground: some pieces of the seams are 4 to 8 of 255 off, the grass right of the boulder and at the lowest branch shows separate strokes where the
+  painting has soft smears, and the light spot at (1180, 180) is too dark.
+- Stones: the shade at the right of `stone_a` is too brown, the notch of `stone_b` is hard and its large face too yellow. The hollow below it at
+  (780 to 800, 966 to 988) is (101, 94, 47), painted (128, 120, 74).
+- Bushes: the yellow tips of the bush at the left edge run together. The dark bush behind it ends in a hard edge at about y 500 and covers
+  meadow that the painting shows: (37, 51, 12) at (60, 512), painted (79, 91, 30). The one at the
+  right foot of the left oak shows single leaves where the painting is a soft blur.
+- Trunks of the oaks: the front root of the left oak is wider and less pointed than painted. The left root of the oak at the smith is thicker and
+  paler. The far left root of the front oak is about 5 pixels too high. The far trunk behind the hearts has one broad foot, the painting two
+  slim roots. The back roots, seen only from behind, are thin and pointed.
 - Meadow flowers: the bunches in front are crisper than painted, the foot of the tuft to the right of Leina is too light. Two peach
   coloured spots on the ground at (415, 602) and (431, 627) are not painted.
 - Slot 5 of the tool bar: the painting shows a leaf. The playable prototype (GAME-008) has the torch there.

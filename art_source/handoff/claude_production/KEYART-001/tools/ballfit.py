@@ -33,7 +33,9 @@ def parts(rgb, T):
     s = v[v <= max(T, v.min() + 1)]
     q = np.percentile(s, [10, 66])                                              # without the deepest gaps, and without the soft borders of the leaves in the light
     low = rgb[(v >= min(q[0], s.max())) & (v <= max(q[1], s.min()))].mean(0)
-    return (v > T).mean(), v[v >= np.percentile(v, 85)].mean(), low @ GREY, np.log((low[0] + 6) / (low[1] + 6))
+    q = np.percentile(s, [45, 90])                                              # the hue is taken from the lighter leaves of the shade: the deepest gaps are brown and say nothing about the leaves
+    hue = rgb[(v >= min(q[0], s.max())) & (v <= max(q[1], s.min()))].mean(0)
+    return (v > T).mean(), v[v >= np.percentile(v, 85)].mean(), low @ GREY, np.log((hue[0] + 6) / (hue[1] + 6))
 
 
 def main(scene, painting, step=1.0):
@@ -72,7 +74,7 @@ def main(scene, painting, step=1.0):
             dark.append(q)
             hue.append(hb - ha)
             lit, deep = tones[tree][i][:2]
-            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 0.70 if tree == 'front' else 0.45), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.75), np.clip(peak + step * (pb - pa) / 130, 0.16 if tree == 'front' else 0.55, 1.15)      # a leaf is in the light or in the shade: no ball gets a flat light all over
+            new = np.clip(lit + 1.3 * step * (fa - fb), -0.3, 1.5), np.clip(deep * np.exp(1.5 * step * q), 0.03, 0.70 if tree == 'front' else 0.45), np.clip(warm + 1.2 * step * (hb - ha), 0.0, 0.75), np.clip(peak + step * (pb - pa) / 130, 0.45 if tree == 'front' else 0.55, 1.15)      # a leaf is in the light or in the shade: no ball gets a flat light all over
             assert np.isfinite(new).all(), (tree, i, new)
             tones[tree][i] = [round(float(v), 3) for v in new]
         show = lambda v, n=2: '%.*f (%+.*f)' % (n, np.abs(v).mean(), n, np.mean(v))

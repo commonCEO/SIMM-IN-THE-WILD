@@ -16,7 +16,7 @@ rgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) 
 
 def load(path, which):
     src = open(path).read()
-    part = src[:src.index('# the painted balls')] + 'def unit(v):\n    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)\n\n' + src[src.index('def grown():'):src.index('FLAT = 0.98')] + src[src.index('# wood: limbs'):src.index('def make_wood():')] + src[src.index('# paint of the wood\n'):src.index('# leaves\nB = Bunch()')]
+    part = src[:src.index('# the painted balls')] + 'def unit(v):\n    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)\n\n' + src[src.index('UP = np.array('):src.index('FLAT = 0.98')] + src[src.index('# wood: limbs'):src.index('def make_wood():')] + src[src.index('# paint of the wood\n'):src.index('# leaves\n')]
     old = sys.argv; sys.argv = ['x', '/dev/null', '1', which]
     g = {'__name__': 'x', '__file__': 'build_oak.py'}
     exec(compile(part, 'wood', 'exec'), g); sys.argv = old
@@ -30,7 +30,7 @@ def cast(g, B, st):
     f = g['trunk_f']; t = np.full(len(D), np.linalg.norm(E) - 2.4); live = np.arange(len(D)); hit = np.zeros(len(D), bool)
     for _ in range(110):
         P = (E + t[live, None] * D[live]).astype(np.float32)
-        low = P[:, 1] < -0.02
+        low = g['soil'](P) < 0
         v = np.where(low, 9.0, f(P))
         t[live] += np.clip(0.8 * np.where(low, 0, v), -0.01, 0.12)
         done = (np.abs(v) < 0.0012) & ~low
@@ -39,7 +39,7 @@ def cast(g, B, st):
         if not len(live): break
     P = (E + t[hit, None] * D[hit]).astype(np.float32)
     N = g['normals'](f, P, 0.004)
-    ao = g['occlusion'](f, P, N, reach=0.34, n=14, steps=4, ground=0.0)
+    ao = g['occlusion'](lambda Q: np.minimum(f(Q), g['soil'](Q)), P, N, reach=0.34, n=14, steps=4)
     return px.shape, hit, P, N, ao, np.stack([px.ravel(), py.ravel()], 1)[hit]
 
 
@@ -115,6 +115,10 @@ def picture():
 
 if mode == 'fit':
     goal, ok = grid(S + '/ref/painting.png', B, st, shape), brown(S + '/ref/painting.png', B, st, shape)
+    if which == 'left':                                                            # here the painting has leaves with their shade, and the scene bare wood
+        yy, xx = np.mgrid[:shape[0], :shape[1]] * st; w = np.exp(-(((xx + B[0] - 174) / 15) ** 2 + ((yy + B[1] - 484) / 18) ** 2) ** 2)[..., None]
+        goal = np.maximum(goal, w * lin(np.array([0.205, 0.135, 0.050])))
+    goal = np.maximum(goal, lin(np.array([0.150, 0.095, 0.040])))                             # the darkest places stay a warm brown, or they look like soot
     m = H * ok * (Q['seen'] if which == 'low' else 1)                                  # a figure stands before the low oak
     pl = next((a for a in sys.argv if a.startswith('--places')), None)
     r = g['WIDE'] / st * 0.42

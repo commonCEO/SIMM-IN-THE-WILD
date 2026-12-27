@@ -181,7 +181,9 @@ GAME-008. It was waiting for these characters and has them now.
   only; Simm's file is unchanged. The picture is `review/clearing_v14.png`. The number of `tools/rank.py` is 838, before 1089. In
   the 28 boxes the brightness is off by 2.4 of 255 on average, before 2.8. Since about 20:15 UTC the boughs of four pines are traced
   finger by finger, the light on Simm follows the new stance, and the ground is fitted on the finished look: `review/clearing_v15.png`, 731,
-  in the 28 boxes 1.7. Behind Leina, at the lower left and at the lower right the boughs of the pines still read as fans.
+  in the 28 boxes 1.7. Since about 22:25 UTC all seven pines are traced finger by finger, and the bark and the roots of the oaks, the leaves
+  of three oaks, ground, seams, Simm's shade, tent, boulder, workbench, berry bushes and flower bed are made again after 146 findings of
+  independent checkers: `review/clearing_v16.png`, 605, in the 28 boxes 2.1. Nobody else has compared version 16 with the painting yet.
 - **UX and UI review for PEGI 7:** done. `coordination/claude_ux_review.md`. It has 13 findings, an order for the PC
   version and a test with one child.
 - **Stardew Valley research:** done for Steam. `coordination/claude_stardew_research.md`. Reddit refused automated

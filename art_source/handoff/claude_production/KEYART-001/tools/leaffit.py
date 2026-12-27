@@ -61,6 +61,9 @@ def main(scene, painting, step=0.6, trees=('left', 'smith', 'front', 'low')):
         t = owners(z['at'].astype(float), z['T'])
         own = z['own'][np.maximum(t, 0)]
         code = np.where((t >= 0) & free & (own[..., 1] >= 0), own[..., 0] * 100 + own[..., 1], -1).ravel()
+        b = np.array(json.load(open(HERE + '/../cache/balls_%s.json' % tree)))[np.maximum(own[..., 0], 0) % 1000 * (own[..., 0] < len(json.load(open(HERE + '/../cache/balls_%s.json' % tree))))]
+        Y, X = np.mgrid[0:code.shape[0] // mine.shape[1], 0:mine.shape[1]]      # the soft outline of a clump mixes with what lies behind it: only its inner part is measured
+        code = np.where((np.hypot(X - b[..., 0], Y - b[..., 1]) < 0.92 * b[..., 2]).ravel(), code, -1)
         n = np.bincount(code + 1, minlength=20000)[1:]
         a, b = (np.bincount(code + 1, v.ravel(), minlength=20000)[1:] / np.maximum(n, 1) for v in (mine, want))
         for i in np.unique(z['guess'][:, 0].astype(int)):                         # a painted leaf seldom lies right under one of the model, the mean of the two is dull: so each leaf stands out from its clump a little more

@@ -12,7 +12,7 @@ from PIL import Image
 from campose import Cam
 
 cam = Cam(pitch=38.0, fov=22.0, ppm=192.0)
-PLANTS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'pine_leina', 'pine_back', 'pine_left', 'birch', 'berry_bush', 'berry_bush_b', 'berry_small', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch', 'bush_soft', 'flower_mound', 'edge_glade', 'edge_mound', 'edge_tuft')
+PLANTS = ('bush_foot', 'bush_buds', 'oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'pine_leina', 'pine_back', 'pine_left', 'birch', 'berry_bush', 'berry_bush_b', 'berry_small', 'mound_a', 'mound_b', 'mound_lime', 'mound_dark', 'bush_left', 'bush_birch', 'bush_soft', 'flower_mound', 'edge_glade', 'edge_mound', 'edge_tuft')
 WOODS = ('oak', 'oak_smith', 'oak_front', 'oak_low', 'pine', 'pine_tall', 'pine_front', 'pine_right', 'pine_leina', 'pine_back', 'pine_left')
 SLOPES = ('right', 'up', 'wide', 'high', 'cross_')
 BALLS = ('oak', 'oak_smith')          # in these crowns every leaf ball has its own light and shade (ballfit.py): a steep slope over the whole tree would wash both out

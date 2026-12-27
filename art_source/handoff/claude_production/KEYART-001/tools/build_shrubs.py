@@ -488,8 +488,11 @@ def berry_feather(lobes=4, belly=0.60, point=0.30, dome=0.36, fold=0.16, edge=0.
     return V, T, np.clip(V[:, 1], 0, 1), np.concatenate([np.ones(n), np.full(n, inner), [0.0]]), np.concatenate([dl, 0.4 * dl, [0.0]])
 
 
-BLADE = dict(heart=berry_blade(16, 0.36, 0.62, 0.10), drop=berry_blade(14, 0.36, 0.55), oval=berry_blade(14, 0.46, 0.30), round=berry_blade(16, 0.50, 0.10, dome=0.24, fold=0.06), long=berry_blade(12, 0.44, 0.80, dome=0.34, fold=0.22),
+BLADE = dict(dab=berry_blade(8, 0.46, 0.55, dome=0.34, fold=0.14, rings=(1.0, 0.55)), heart=berry_blade(16, 0.36, 0.62, 0.10), drop=berry_blade(14, 0.36, 0.55), oval=berry_blade(14, 0.46, 0.30), round=berry_blade(16, 0.50, 0.10, dome=0.24, fold=0.06), long=berry_blade(12, 0.44, 0.80, dome=0.34, fold=0.22),
              plume=berry_blade(12, 0.60, 0.30, dome=0.36, fold=0.18), leaflet=berry_blade(8, 0.55, 0.30, dome=0.36, fold=0.10, rings=(1.0, 0.60)), under=berry_blade(9, 0.46, 0.40, dome=0.26, rings=(1.0, 0.58)), small=berry_blade(8, 0.55, 0.30, dome=0.30, rings=(1.0,)), feather=berry_feather())
+
+
+GRAIN = ('heart', 'drop', 'oval', 'round', 'long', 'plume', 'feather', 'dab')
 
 
 class Leaves(Bunch):
@@ -512,7 +515,7 @@ class Leaves(Bunch):
         X = berry_unit(np.cross([0, 1, 0], E))
         return X, np.cross(E, X), E
 
-    def put(self, kind, a, b, wide, face, foot, tip, hue, own=0.45, rim=0.16, slope=0.07, up=0.72, bend=0.0):
+    def put(self, kind, a, b, wide, face, foot, tip, hue, own=0.40, rim=0.16, slope=0.07, up=0.72, bend=0.0):
         """One leaf from its stalk a to its tip b, upper side to face. foot, tip: its light in the palette at the stalk and at the tip, hue: its place across the palette. rim: how much lighter its edge is, most towards the
         painted light at the upper left; slope: how much the light falls over it. own: how much its own shape counts for the light of the scene, the rest is the roundness of the bush, turned to BERRY_SKY by up."""
         V, T, al, rg, dl = BLADE[kind]
@@ -526,12 +529,15 @@ class Leaves(Bunch):
         N = np.zeros_like(P)
         for k in range(3):
             np.add.at(N, T[:, k], fn)
+        own *= 0.75 if kind == 'dab' else 1.0
         N = berry_unit(own * berry_unit(N) + (1 - own) * ((1 - up) * self.sight.out(P) + up * BERRY_SKY))
         X, Y, E = self.eye((a + b) / 2)
         q = P - (a + b) / 2
         s = np.stack([q @ X, q @ Y], 1) @ [-0.62, 0.78] / (0.5 * max(wide, 0.6 * l))     # towards the painted light
         r = np.clip((rg - 0.72) / 0.28, 0, 1)
         v = foot + (tip - foot) * al + slope * np.clip(s, -1.2, 1.2) + rim * r * np.clip(0.55 + 0.55 * s, 0.10, 1.1) + dl
+        if kind in GRAIN and self.sight.size > 0.9:                                                         # no leaf of the painting is one even colour
+            v = v + 0.085 * noise(P.astype(F32), 46.0, 5) + 0.05 * noise(P.astype(F32), 90.0, 6)
         self.add(P, N, T, np.stack([np.full(len(P), np.clip(hue, 0.02, 0.98)), np.clip(v, 0.015, 0.985)], 1))
 
     def spray(self, a, b, wide, pairs, face, foot, tip, hue, arch=0.10, kind='leaflet', rng=None):
@@ -578,7 +584,7 @@ class Leaves(Bunch):
 # are small feathers. berries: middle x, y, radius, how far out, white powder, light, blue (0 slate, 100 royal blue), its light place (right, up, 100 at the rim); behind: which of them stand at the other side too.
 # flat: how many places on the dark body are tried for a small leaf that lies flat on it. blooms: small white blossoms: middle x, y, radius, how far out. stems: points x, y with the radius in pixels, how far out. edge: the painted outline; nothing of the other sides stands out of it.
 BERRY = dict(
-    berry_bush=dict(foot=(452, 822), size=1.1, seed=21, flat=0, dome=((0, 0.26, 0), (0.42, 0.36, 0.42), (0.42, 0.8, 0.42)),
+    berry_bush=dict(foot=(452, 822), size=1.1, seed=21, flat=0, drop=(3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 22, 55, 56, 57, 58, 59, 60, 61, 62), nospray=(0, 1), most=215, fills=165, least=1.0, dab=1.0, dome=((0, 0.26, 0), (0.42, 0.36, 0.42), (0.42, 0.8, 0.42)),
         leaves=[
             ('feather', 438.5, 705.8, 406.5, 689.8, 11.7, 104, 24, 96.6, 43.4), ('feather', 428.5, 713.8, 407.5, 702.8, 10.6, 101, 20.9, 92.8, 46.7),
             ('feather', 420.5, 724.8, 401.5, 712.8, 10.6, 100, 55.1, 58.7, 40.3), ('feather', 443.5, 728.8, 431.5, 702.8, 10.6, 98, 54.6, 20.2, 32.3),
@@ -657,7 +663,7 @@ BERRY = dict(
             (487.5, 863.75), (478.5, 863.75), (474.5, 874.75), (466.5, 876.75), (460.5, 868.75), (455.5, 860.75), (440.5, 867.75), (430.5, 862.75), (424.5, 859.75), (412.5, 860.75), (403.5, 857.75), (393.5, 850.75),
             (380.5, 848.75), (356.5, 843.75), (359.5, 830.75), (363.5, 815.75), (360.5, 800.75), (355.5, 791.75), (351.5, 780.75), (355.5, 769.75), (360.5, 755.75), (359.5, 738.75), (370.5, 735.75), (379.5, 728.75),
             (378.5, 711.75), (388.5, 711.75), (399.5, 717.75), (401.5, 711.75), (406.5, 705.75), (406.5, 697.75), (404.5, 689.75)]),
-    berry_bush_b=dict(foot=(643, 890), size=0.92, seed=34, flat=1000, dome=((-0.03, 0.26, 0), (0.42, 0.36, 0.42), (0.42, 0.8, 0.42)),
+    berry_bush_b=dict(foot=(643, 890), size=0.92, seed=34, flat=300, drop=(1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 15, 17, 18, 19, 20, 21, 24, 44, 45), nospray=(0, 1, 2, 3), most=205, fills=165, least=1.0, dab=1.0, dome=((-0.03, 0.26, 0), (0.42, 0.36, 0.42), (0.42, 0.8, 0.42)),
         leaves=[
             ('feather', 617.2, 816.2, 617.2, 787.2, 15.9, 102, 33.6, 65.6, 57.4), ('feather', 611.2, 807.2, 605.2, 789.2, 8.5, 104, 43.1, 73.7, 78.1),
             ('feather', 611.2, 820.2, 602.2, 798.2, 10.6, 101, 44.5, 45.5, 64.6), ('feather', 620.2, 807.2, 630.2, 792.2, 8.5, 104, 19.7, 80.7, 65), ('plume', 622.2, 816.2, 627.2, 800.2, 9, 99, 39.6, 25.4, 64.3),
@@ -718,12 +724,12 @@ BERRY = dict(
         stems=[(((652.25, 921.25, 3), (650.25, 912.25, 4.6), (652.25, 905.25, 4.2), (650.25, 895.25, 3)), 90), (((652.25, 910.25, 4), (640.25, 909.25, 3.4), (625.25, 908.25, 2.4), (618.25, 904.25, 1.6)), 92),
                (((652.25, 910.25, 3.6), (660.25, 904.25, 3), (668.25, 898.25, 2.4), (673.25, 890.25, 1.8)), 92)],
         edge=[
-            (605.25, 787.25), (618.25, 785.25), (629.25, 790.25), (637.25, 789.25), (642.25, 785.25), (650.25, 783.25), (660.25, 789.25), (664.25, 798.25), (672.25, 796.25), (674.25, 785.25), (682.25, 768.25),
+            (607.25, 789.25), (616.25, 786.25), (626.25, 791.25), (631.25, 803.25), (634.25, 813.25), (638.25, 803.25), (641.25, 789.25), (647.25, 783.25), (654.25, 785.25), (658.25, 797.25), (668.25, 803.25), (673.25, 798.25), (674.25, 785.25), (682.25, 768.25),
             (689.25, 767.25), (695.25, 773.25), (695.25, 798.25), (698.25, 804.25), (700.25, 815.25), (712.25, 818.25), (714.25, 824.25), (710.25, 835.25), (718.25, 843.25), (722.25, 853.25), (718.25, 863.25),
-            (716.25, 879.25), (708.25, 889.25), (700.25, 894.25), (696.25, 909.25), (688.25, 915.25), (682.25, 917.25), (683.25, 930.25), (678.25, 935.25), (666.25, 931.25), (656.25, 925.25), (650.25, 925.25),
+            (720.25, 877.25), (718.25, 889.25), (711.25, 899.25), (700.25, 906.25), (694.25, 912.25), (688.25, 915.25), (682.25, 917.25), (683.25, 930.25), (678.25, 935.25), (666.25, 931.25), (656.25, 925.25), (650.25, 925.25),
             (640.25, 937.25), (631.25, 939.25), (625.25, 929.25), (608.25, 930.25), (598.25, 928.25), (586.25, 923.25), (570.25, 917.25), (568.25, 901.25), (563.25, 891.25), (561.25, 873.25), (553.25, 864.25),
             (556.25, 857.25), (568.25, 849.25), (562.25, 835.25), (566.25, 827.25), (576.25, 825.25), (573.25, 811.25), (580.25, 812.25), (590.25, 816.25), (600.25, 813.25), (600.25, 796.25)]),
-    berry_small=dict(foot=(1752, 655), size=1, seed=47, flat=0, dome=((0, 0.13, 0), (0.23, 0.23, 0.22), (0.23, 0.4, 0.22)),
+    berry_small=dict(foot=(1752, 655), size=1, seed=47, flat=0, drop=(12, 13, 14, 15, 16, 17, 18), nospray=(0, 1, 2, 3), most=130, fills=90, least=0.9, dab=0.85, droop=0.5, dome=((0, 0.13, 0), (0.23, 0.23, 0.22), (0.23, 0.4, 0.22)),
         leaves=[
             ('plume', 1727.8, 608, 1706.8, 617, 8.5, 104, 33.9, 97, 72), ('plume', 1728.8, 613, 1719.8, 601, 7.5, 104, 24.2, 97, 84.7), ('oval', 1736.6, 609.5, 1736, 592.5, 11.5, 104, 74, 86, 20),
             ('plume', 1736.8, 617, 1720.8, 627, 10, 103, 56.6, 65.3, 18.7), ('oval', 1732.8, 610, 1726.8, 620, 9, 101, 26.9, 63.2, 54.3), ('oval', 1752.8, 608, 1746.8, 598, 10, 100, 46.2, 38, 39.8),
@@ -777,10 +783,10 @@ BERRY = dict(
             (1747.4, 669.8, -133, 13, 8.4, 3.9, 14.4), (1753.6, 674, 196, 10.3, 7.3, 8.3, 30.6), (1760.4, 671.6, 181, 8.8, 6.3, 1, 0), (1768.7, 672.5, 139, 11.7, 7.7, 1, 0), (1777.3, 671, 188, 10.4, 7.4, 22.4, 59.2),
             (1779.7, 665.9, 159, 10, 6.3, 1, 7.2), (1784.6, 664.2, 152, 13.5, 8.4, 1, 0)],
         berries=[
-            (1750.4, 616, 7.8, 103, 32, 112, 55, -30, 42), (1758.4, 618.4, 7.2, 102, 8, 102, 45, -30, 42), (1721.4, 633, 5.4, 104, 95, 130, 5, -30, 42), (1735.8, 637, 7.6, 103, 62, 105, 100, -30, 42),
+            (1745.8, 616.6, 4.8, 103, 40, 122, 50, -30, 42), (1750.6, 611.4, 4.9, 104, 25, 108, 60, -30, 42), (1757.0, 613.0, 4.8, 103, 0, 88, 60, -30, 42), (1751.4, 619.8, 5.0, 104, 20, 118, 55, -30, 42), (1758.2, 620.8, 4.8, 103, 10, 112, 50, -30, 42), (1762.2, 616.2, 4.2, 102, 0, 70, 50, -30, 42), (1721.4, 633, 5.4, 104, 95, 130, 5, -30, 42), (1735.8, 637, 7.6, 103, 62, 105, 100, -30, 42),
             (1774.2, 630.4, 6.9, 103, 95, 128, 100, -30, 42), (1787.4, 632.8, 7, 102, 0, 85, 100, -30, 42), (1779, 656, 5.6, 101, 0, 30, 0, -30, 42), (1796.6, 608, 5.4, 103, 25, 110, 3, -30, 42),
             (1766.4, 615, 4.2, 104, 25, 105, 2, -30, 42), (1779.2, 670.5, 3.4, 97, 0, 14, 8, -30, 42)],
-        behind=(0, 3, 5),
+        behind=(0, 3, 7, 9),
         blooms=[],
         stems=[],
         edge=[
@@ -788,6 +794,19 @@ BERRY = dict(
             (1784.75, 598), (1791.75, 599), (1801.75, 605), (1802.75, 615), (1803.75, 625), (1801.75, 641), (1800.75, 653), (1797.75, 665), (1790.75, 675), (1778.75, 681), (1762.75, 684), (1748.75, 684),
             (1735.75, 681), (1722.75, 679), (1709.75, 681), (1703.75, 669), (1694.75, 657), (1689.75, 646), (1690.75, 629), (1700.75, 619)]),
 )
+
+
+# The loose bushes under the oaks, made of the same small leaves, without berries: bush_foot at the right foot of the front oak, bush_buds the small one with yellow buds behind it.
+# Their leaves were found and measured on the painting by dabfit.py. most, fills: how many leaves of each layer, dab: how large, droop: how much they hang (light sides up when negative)
+LOOSE = dict(
+    bush_foot=dict(foot=(305, 602), size=0.52, seed=67, fit=True, flat=400, most=30, fills=36, least=0.4, dab=1.6, fall=16, dome=((0, 0.26, 0), (0.42, 0.42, 0.42), (0.42, 0.8, 0.42)), leaves=[], sprays=[], under=[], berries=[], behind=(), blooms=[], stems=[],
+        edge=[(262, 556), (274, 551), (286, 551), (291, 543), (299, 548), (308, 553), (320, 554), (323, 564), (331, 567), (336, 575), (341, 585), (345, 597), (343, 611), (337, 623), (326, 629), (306, 630), (284, 624), (268, 612), (262, 590)]),
+    bush_buds=dict(foot=(120, 553), size=0.40, seed=71, fit=True, flat=320, most=38, fills=50, least=0.4, dab=0.85, fall=14, dome=((0, 0.26, 0), (0.42, 0.40, 0.42), (0.42, 0.8, 0.42)), leaves=[], sprays=[], under=[], berries=[], behind=(), blooms=[], stems=[],
+        edge=[(89, 552), (91, 538), (98, 533), (102, 520), (108, 511), (115, 512), (119, 521), (128, 527), (136, 529), (143, 538), (149, 550), (148, 562), (138, 569), (120, 572), (102, 570), (91, 563)]),
+)
+# end loose
+BERRY.update(LOOSE)
+DABS = json.load(open('bush_dabs.json')) if os.path.exists('bush_dabs.json') else {}
 
 
 # across: 0 the cool green of the shaded side, 0.55 yellow green, 1 golden yellow. down: 0 the dark between the leaves to 1 the pale edge of a leaf in the light
@@ -798,6 +817,8 @@ BERRY_PALE = palette([(0.00, '070904', '0a0a04', '0e0904'), (0.12, '14210a', '1b
                       (0.93, 'd8e682', 'eae678', 'f8dd60'), (1.00, 'f0f4cc', 'f9f0ca', 'fbeac0')], seed=9, streak=0.01)
 # the small bush stands further back in the shade of the pine and is a little cooler
 BERRY_FINE = palette([(0.00, '070a05', '0a0a05', '0f0a05'), (0.12, '18270e', '1f2606', '2a2505'), (0.25, '2a3f1c', '363f0b', '484009'), (0.40, '43602f', '555e14', '6d5e10'), (0.55, '5d7d42', '707819', '917819'), (0.70, '7f9f5c', '949922', 'c4981c'), (0.85, 'adcc80', 'c8c83a', 'f0ce2c'), (1.00, 'e6f2cc', 'f3f3bc', 'f9ee94')], seed=9, streak=0.01)
+# the bush at the foot of the front oak lies in blue green shade
+BERRY_COOL = palette([(0.00, '070c0a', '0a0a05', '0f0a05'), (0.12, '122a20', '1b2607', '2a2505'), (0.25, '1f4434', '313f0b', '484009'), (0.40, '386048', '4e5e14', '6d5e10'), (0.55, '557d5c', '697819', '917819'), (0.70, '7f9f78', '909922', 'c4981c'), (0.85, 'adcc98', 'c0c83a', 'f0ce2c'), (1.00, 'e6f2cc', 'f3f3bc', 'f9ee94')], seed=9, streak=0.01)
 BERRY_TONE = (0.938, -0.465, 2.625)                                               # the tone curve of the scene, backwards
 
 
@@ -835,9 +856,9 @@ def berry_skin(n, c, bloom, light, blue, I, seen, ring=None, look=(-0.30, 0.42))
     return berry_unlit(C, n)
 
 
-def berry_body(I, k):
+def berry_body(I, k, body=(0.78, 0.84, 0.78), at=(0, -0.03, 0)):
     """Middle, size, light and half widths of the closed dark body inside the leaves."""
-    return I.mid - [0, 0.03 * k, 0], 1.0, 0.09, np.array([0.78, 0.84, 0.78]) * I.up
+    return I.mid + np.array(at) * k, 1.0, 0.09, np.array(body) * I.up
 
 
 def berry_plan(name, bare=False):
@@ -870,14 +891,28 @@ def berry_plan(name, bare=False):
         z = berry_unit(z + roll * np.cross(berry_unit(b - a), z))
         return a, b, across(b - a, z, w, m), z
     plan = []                                                                       # what, number, kind or pairs, stalk, tip, width, upper side, light at the stalk, at the tip, hue
+    small = DABS.get(name, {})
     for i, (kind, x0, y0, x1, y1, w, q, l0, l1, h) in enumerate(D['leaves']):
+        if i in D.get('drop', ()):
+            continue
+        l0, l1, h = small.get('light', {}).get('leaves', {}).get(str(i), (l0, l1, h))
+        q += 4 if small and kind in ('oval', 'heart', 'drop', 'round', 'long') else 1.5 if small else 0      # the large ones lie over the small ones
         a, b, w, z = seat(x0, y0, x1, y1, w * BERRY_TRIM, q / 100, 0.08, 0.5, 0.16 * np.sin(12.9 * x0 + 7.7 * y0))
         b = b + (a - b) * (1 - BERRY_TRIM) * 0.6
         plan.append(('leaf', i, kind, a, b, w, z, l0 / 100, l1 / 100, h / 100))
+    for i, (x0, y0, x1, y1, w, q, l0, l1, h) in enumerate(small.get('dabs', ())):   # the small leaves, one by one as painted
+        a, b, w, z = seat(x0, y0, x1, y1, w, q / 100, 0.07, 0.45, 0.30 * np.sin(12.9 * x0 + 7.7 * y0))
+        plan.append(('leaf', 300 + i, 'dab', a, b, w, z, l0 / 100, l1 / 100, h / 100))
+    for i, (x0, y0, x1, y1, w, q, l0, l1, h) in enumerate(small.get('fill', ())):
+        a, b, w, z = seat(x0, y0, x1, y1, w, q / 100, 0.06, 0.40, 0)
+        plan.append(('under', i, 'small', a, b, w, z, l0 / 100, l1 / 100, h / 100))
     for i, (x0, y0, x1, y1, w, n, q, l0, l1, h) in enumerate(D['sprays']):
+        if i in D.get('nospray', ()):
+            continue
+        l0, l1, h = small.get('light', {}).get('sprays', {}).get(str(i), (l0, l1, h))
         a, b, w, z = seat(x0, y0, x1, y1, w, q / 100, 0.14, 0.45, 0)
         plan.append(('spray', i, n, a, b, w, z, l0 / 100, l1 / 100, h / 100))
-    for i, (x, y, turn, l, w, l0, h) in enumerate(D['under']):                      # the second layer in the gaps
+    for i, (x, y, turn, l, w, l0, h) in enumerate(D['under'] if not small else ()):                      # the second layer in the gaps
         o = np.array([np.sin(np.radians(turn)), -np.cos(np.radians(turn))]) * l / 2
         a, b, w, z = seat(x - o[0], y - o[1], x + o[0], y + o[1], w, 0.88, 0.06, 0.3, 0)
         plan.append(('under', i, 3 if l >= 1.75 * D['under'][i][4] else 'under' if D['under'][i][4] > 8.5 else 'small', a, b, w, z, l0 / 100, l0 / 100, h / 100))
@@ -916,6 +951,36 @@ def berry_plan(name, bare=False):
         if len(i):
             free[i] = ~(I.level(P[i][:, None] + np.linspace(0.06, 1.3, 40)[:, None] * k * berry_unit(I.at - P[i])[:, None]) < 0.78).any(1)
         return free.mean() <= some and within(P, m)
+
+    def pull(P, c, m=3):
+        """How far each of these points has to come nearer to c (1: not at all) until the painter sees it inside the outline, m pixels from its edge. Only for the loose bushes: their outline is not as round as their dome."""
+        P = np.atleast_2d(P)
+        s = np.ones(len(P))
+        if D.get('fit'):
+            for f in np.linspace(1, 0.12, 45):
+                q = I.pixel(c + (P - c) * s[:, None])[0]
+                bad = ~np.all([berry_inside(D['edge'], q + o) for o in ((0, -m), (0, m), (-m, 0), (m, 0))], 0)
+                if not bad.any():
+                    break
+                s[bad] = f
+        return s
+
+    def dark():
+        """The closed dark body inside the leaves: points, normals, triangles, palette places. That of a loose bush is finer and pulled into the outline."""
+        o = Bunch()
+        mid, one, light, half = berry_body(I, k, *D.get('body', ()))
+        core(o, mid, one, light, half)
+        V, N, T, UV = o.V[0], o.N[0], o.T[0], o.UV[0]
+        if D.get('fit'):
+            for _ in range(2):
+                n, e = len(V), np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1)
+                e, j = np.unique(e, axis=0, return_inverse=True)
+                M = berry_unit(((V - mid) / half)[e].mean(1)) * half + mid
+                a, b, c = (j.ravel()[i * len(T):(i + 1) * len(T)] + n for i in range(3))
+                T = np.concatenate([np.stack(q, 1) for q in ((T[:, 0], a, c), (a, T[:, 1], b), (c, b, T[:, 2]), (a, b, c))])
+                V, N, UV = np.concatenate([V, M]), np.concatenate([N, berry_unit(N[e].mean(1))]), np.concatenate([UV, UV[e].mean(1)])
+            V = I.mid + (V - I.mid) * pull(I.mid + (V - I.mid) * 1.28, I.mid)[:, None]      # as far as the leaves around it, so that they stay outside of it
+        return V, N, T, UV
     disc = lambda c, r: c + r * np.concatenate([[[0, 0, 0]]] + [f * (np.cos(t) * X + np.sin(t) * Y)[None] for f in (0.5, 1.0) for t in np.arange(12) * np.pi / 6])
     for c, r, b, l, h, s, look in [berries[i] for i in D['behind']]:
         c = c * turn
@@ -940,9 +1005,13 @@ def berry_plan(name, bare=False):
         g = rng.uniform(-1, 1, 3)
         a, b, z = a * turn, b * turn, z * turn
         b = a + (b - a) * (1 + 0.08 * g[0]) + 0.10 * g[1] * np.cross(b - a, z)
+        c = (a + b) / 2
+        c = (c - I.mid) * (pull(np.stack([a, b, c]), I.mid).min() - 1)
+        a, b = a + c, b + c
         if b[1] > 0.0 and unseen(dots(a, b, w, z, 0.6), 0.02) and free(what, a, b, w, z):
             plan.append((what, i + 1000, kind, a, b, w, z, np.clip(l0, 0.12, 0.70) + 0.04 * g[2], np.clip(l1, 0.16, 0.74) + 0.04 * g[2], h))
-    # and where that leaves a gap, one more of the same leaves
+    # and where that leaves a gap, one more of the same leaves, larger where they are small ones
+    wide = 1.30 if small else 1.0
     for what, n, level in (('leaf', 204 if k > 0.7 else 170, 1.0), ('under', 230 if k > 0.7 else 60, 0.88)):
         like = [p for p in painted if (p[0] == 'under') == (what == 'under')]
         for i in range(n):
@@ -954,7 +1023,8 @@ def berry_plan(name, bare=False):
             j = min(range(len(like)), key=lambda j: abs((like[j][3][1] + like[j][4][1]) / 2 - m[1]) + 0.25 * k * rng.random())      # a leaf of about this height
             _, j, kind, a, b, w, z, l0, l1, h = like[j]
             d = np.array([0, 1.0, 0]) * step(0.20, 0.75, y) - np.array([0, 1.0, 0]) * step(0.35, -0.05, y) + 0.8 * o * [1, 0, 1] + 0.7 * g[0] * np.cross(o, [0, 1, 0])
-            d = berry_unit(d - 0.6 * o * (d @ o)) * np.linalg.norm(b - a) * (1 + 0.08 * g[1])
+            d = berry_unit(d - 0.6 * o * (d @ o)) * np.linalg.norm(b - a) * (1 + 0.08 * g[1]) * wide
+            w = w * wide
             down = berry_unit(np.array([0, -1.0, 0]) + 0.5 * g[0] * np.cross(o, [0, 1, 0]))
             down = berry_unit(down - o * (down @ o)) * np.linalg.norm(d)
             refused = 0                                                             # how many of the tries stood out of the outline: only then the last three, right on the dark body
@@ -963,6 +1033,7 @@ def berry_plan(name, bare=False):
                     break
                 c, v = I.mid + (m - I.mid) * q, d if q == 1.0 else down
                 z = berry_unit(I.out(m) + [0, 0.35 * (q == 1.0), 0])
+                c = I.mid + (c - I.mid) * pull(np.stack([c, c - v * 0.45 * f, c + v * 0.55 * f]), I.mid).min()
                 a, b = c - v * 0.45 * f - 0.05 * k * q ** 8 * z, c + v * 0.55 * f
                 b[1], a[1] = max(b[1], 0.012), max(a[1], 0.02)
                 P = dots(a, b, w * f, z, 0.6)
@@ -972,10 +1043,9 @@ def berry_plan(name, bare=False):
                     plan.append((what if kind.__class__ is str else 'spray', 2000 + i, kind, a, b, w * f, z, np.clip(l0, 0.12, 0.66) + 0.05 * g[2], np.clip(l1, 0.16, 0.70) + 0.05 * g[2], h))
                     break
     # where the outline is too close to the dark body for any of them, small ones lie flat on the body, their stalks in it
-    body, draw = Bunch(), np.random.default_rng(D['seed'] + 1)
-    core(body, *berry_body(I, k))
+    (bodyV, bodyN, bodyT, _), draw = dark(), np.random.default_rng(D['seed'] + 1)
     for i in range(D['flat']):
-        A, P, Q = body.V[0][body.T[0][i % 20]]
+        A, P, Q = bodyV[bodyT[i % len(bodyT)]]
         u, v = draw.random(2)
         c = A + (P - A) * min(u, 1 - v) + (Q - A) * min(v, 1 - u)
         z = berry_unit(np.cross(P - A, Q - A))
@@ -985,9 +1055,11 @@ def berry_plan(name, bare=False):
         _, _, _, _, _, _, _, l0, l1, h = like[min(range(len(like)), key=lambda j: abs((like[j][3][1] + like[j][4][1]) / 2 - c[1]) + 0.25 * k * draw.random())]
         if any(np.linalg.norm((p[3] + p[4]) / 2 - c) < 0.31 * (p[5] + np.linalg.norm(p[4] - p[3])) for p in plan):
             continue                                                                # a leaf lies over this place already
-        for f, m in ((0.115 * k, 1), (0.090 * k, 1), (0.080 * k, 0)):
+        away = D.get('fit') and z @ berry_unit(I.at - c) < -0.05                    # it lies on the far side of the closed body, which hides it from the painter
+        for f, m in ((0.19 * k, 1), (0.16 * k, 1), (0.13 * k, 0)) if away else ((0.115 * k, 1), (0.090 * k, 1), (0.080 * k, 0)):
             a, b, w = c - 0.5 * f * d - 0.010 * k * z, c + 0.5 * f * d + (0.008 + 0.012 * m) * k * z, 0.62 * f
-            if unseen(dots(a, b, w, z, 0.6), 0.02, m):
+            P = dots(a, b, w, z, 0.6)
+            if P[:, 1].min() > 0.0 and within(P, m) if away else unseen(P, 0.02, m):
                 plan.append(('under', 3000 + i, 'under', a, b, w, z, np.clip(l0, 0.20, 0.66), np.clip(l1, 0.24, 0.70), h))
                 break
     for what, i, kind, a, b, w, z, l0, l1, h in plan:
@@ -1011,12 +1083,15 @@ def berry_plan(name, bare=False):
         B.stalk(c, 0.007 * k, 0.34, None if q is None else q[0] + 0.5 * (c - q[0]))
     # the dark inside: a closed body down to the ground
     B.now = ('core', 0)
-    core(B, *berry_body(I, k))
+    B.add(*dark())
     B.UV[-1][:, 1] += 0.17 * step(0.0, -0.55, B.N[-1] @ E)                          # a lighter olive on the side the painter does not see, where the leaves stand less close
     B.V[-1][:, 1] = np.maximum(B.V[-1][:, 1], 0.0)
     n = 12
     j = np.arange(n)
     V = np.concatenate([np.stack([I.mid[0] + r * np.sin(j * np.pi / 6), np.full(n, y), r * np.cos(j * np.pi / 6)], 1) for y, r in ((0.0, 0.27 * k), (0.14 * k, 0.315 * k), (0.30 * k, 0.31 * k))])
+    if D.get('fit'):
+        c = I.mid * [1, 0, 1] + V * [0, 1, 0]
+        V = c + (V - c) * pull(c + (V - c) * 1.28, c)[:, None]
     T = np.concatenate([np.concatenate([np.stack([i * n + j, i * n + (j + 1) % n, i * n + n + j], 1), np.stack([i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j], 1)]) for i in (0, 1)])
     B.add(V, berry_unit((V - I.mid) * [1, 0, 1]), T, np.tile([0.3, 0.07], (len(V), 1)))
     return dict(B=B, I=I, berries=berries, blooms=blooms, stems=stems, plan=plan)
@@ -1066,10 +1141,10 @@ def berry(name, bare=False):
     def twigs_p(P, N):
         t = step(0.03 * k, 0.17 * k, P[:, 1])[:, None]
         s = step(-0.05 * k, 0.05 * k, P[:, 2])[:, None]                              # red brown at the foot, darker above and at the sunny back
-        return ((hexc('7c4c28') * (1 - s) + hexc('b8672e') * s) * (1 - t) + hexc('4e3e1a') * t) * (1 + 0.18 * noise(P, 30.0, 2))[:, None]
+        return ((hexc('8e4c22') * (1 - s) + hexc('c46a2a') * s) * (1 - t) + hexc('5a461c') * t) * (1 + 0.18 * noise(P, 30.0, 2))[:, None]
     lo, hi = np.array([-0.56, -0.05, -0.56]) * k, np.array([0.56, 0.80, 0.56]) * k
     parts = [Part('flowers', flowers_f, lo, hi, 0.0052, 150 * len(fl), flowers_p, texel=1.0)] * bool(fl) + [Part('twigs', twigs_f, lo, hi, 0.008, 420, twigs_p, texel=0.6)] * bool(arms)
-    if not bare:
+    if not bare and bs:
         parts = [Part('berries', berries_f, lo, hi, 0.0095 * max(k, 0.72), (210 if k > 0.7 else 138) * len(bs), berries_p, texel=1.0)] + parts
 
     def make():
@@ -1084,7 +1159,7 @@ def berry(name, bare=False):
             p.N = p.N * 0.7 + np.array([0, 0.3, 0], F32)
             p.N /= np.linalg.norm(p.N, axis=1, keepdims=True)
     full = name + '_bare' * bare
-    nt, V = save_plant(os.path.join(out, full + '.glb'), full, B, dict(berry_bush=BERRY_LEAF, berry_bush_b=BERRY_PALE, berry_small=BERRY_FINE)[name], parts, wood_size=512, wood_tint=(0.5, 0.5, 0.6))
+    nt, V = save_plant(os.path.join(out, full + '.glb'), full, B, dict(berry_bush_b=BERRY_PALE, berry_small=BERRY_FINE, bush_foot=BERRY_COOL, bush_buds=BERRY_FINE).get(name, BERRY_LEAF), parts, wood_size=512, wood_tint=(0.5, 0.5, 0.6))
     print(f'{time.time() - t0:5.1f}s', full, nt, 'triangles', len(B.arrays()[2]), 'in leaves', np.round(V.max(0) - V.min(0), 2), 'lowest', round(float(V[:, 1].min()), 3), 'with', ', '.join(p.name for p in parts))
 # end berry
 

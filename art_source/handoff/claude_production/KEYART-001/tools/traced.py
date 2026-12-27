@@ -136,7 +136,7 @@ class Tree:
                 c[1:-1] = 0.25 * c[:-2] + 0.5 * c[1:-1] + 0.25 * c[2:]
             axes.append(np.stack([np.interp(t, q, c[:, m]) for m in range(3)], 1))
             rads.append(np.interp(t, L.s, L.radii))
-        under = 1 - step(0.22, 0.74, t)                               # the roots of the fingers lie under the palm
+        under = 1 - step(0.34, 0.84, t)                               # the roots of the fingers lie under the palm
         hand = [0] + [int(np.sign(np.cross(np.r_[sp[min(int(np.argmin(((sp - q[:2]) ** 2).sum(1))) + 2, 24)] - sp[max(int(np.argmin(((sp - q[:2]) ** 2).sum(1))) - 2, 0)], 0], np.r_[q[2] - q[0], q[3] - q[1], 0])[2]) or 1) for q in b['lobes']]
         V, N, T, W, A, O, off = [], [], [], [], [], [], 0
         for k in range(len(lobes)):
@@ -154,8 +154,8 @@ class Tree:
                 a = a[np.arange(rows), c]
                 room[0] = np.where(a > 0, np.minimum(room[0], a / 2), room[0])
                 room[1] = np.where(a < 0, np.minimum(room[1], -a / 2), room[1])
-            grow = step(0.25, 0.85, t)                                # how far the groove has opened
-            far = step(0.50, 0.90, t)                                 # up to the middle the fan is one sheet, towards the ends the fingers stand alone
+            grow = step(0.40, 0.92, t)                                # how far the groove has opened
+            far = step(0.60, 0.94, t)                                 # up to the middle the fan is one sheet, towards the ends the fingers stand alone
             wide = [np.clip(1.12 * room[m], lerp(1.25, 0.60, grow) * r0, np.where(room[m] > 8, 1.10, lerp(2.7, 1.10, far)) * r0) for m in (0, 1)]
             for m in (0, 1):
                 for _ in range(3):
@@ -198,11 +198,11 @@ class Tree:
         a0 = np.arctan2(*(sp[-1] - o)[::-1])
         ang = [np.arctan2(*(L.pix[-1] - o)[::-1]) for L in lobes]
         order = np.argsort([(a - a0 + np.pi) % (2 * np.pi) for a in ang])
-        tt, across = np.linspace(0, 0.86, 8), np.linspace(0, 1, 5)
+        tt, across = np.linspace(0, 0.94, 8), np.linspace(0, 1, 5)
         for i, j in zip(order, order[1:]):
             q = [np.stack([np.interp(tt, t, axes[m][:, d]) for d in range(3)], 1) for m in (i, j)]
             rr = 0.5 * (np.interp(tt, t, rads[i]) + np.interp(tt, t, rads[j]))
-            P = lerp(q[0][:, None], q[1][:, None], across[None, :, None]) + up * (rr * lerp(0.66, -0.70, step(0.26, 0.86, tt)))[:, None, None]
+            P = lerp(q[0][:, None], q[1][:, None], across[None, :, None]) + up * (rr * lerp(0.66, -0.70, step(0.42, 0.95, tt)))[:, None, None]
             I = np.arange(40).reshape(8, 5)
             tr = np.concatenate([np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, :-1]], 2).reshape(-1, 3), np.stack([I[:-1, 1:], I[1:, 1:], I[1:, :-1]], 2).reshape(-1, 3)])
             P = P.reshape(-1, 3)
@@ -210,7 +210,7 @@ class Tree:
             if (fn @ up).sum() < 0:
                 tr = tr[:, ::-1]
             V.append(P); N.append(np.repeat(up[None], 40, 0)); T.append(tr + off); W.append(np.where(np.tile(across, 8) < 0.5, i, j)); A.append(np.repeat(tt, 5))
-            O.append(np.repeat(lerp(0.80, 0.25, step(0.25, 0.80, tt)), 5) - 0.30 * np.tile(np.sin(np.pi * across), 8) * np.repeat(step(0.0, 0.3, tt), 5))      # soft furrows
+            O.append(np.repeat(lerp(0.90, 0.30, step(0.42, 0.92, tt)), 5) - 0.24 * np.tile(np.sin(np.pi * across), 8) * np.repeat(step(0.0, 0.3, tt), 5))      # soft furrows
             off += 40
         p = Part(f'{self.who}{n}', None, (0, 0, 0), (1, 1, 1), 0.01, 0, None)
         p.V, p.N, p.T, p.lobe, p.along, p.open = np.concatenate(V).astype(F32), np.concatenate(N), np.concatenate(T), np.concatenate(W), np.concatenate(A), np.concatenate(O)
@@ -263,7 +263,7 @@ class Tree:
                 skip = L.s[1] if i == 0 and p.tier > 0 else getattr(L, 'skip', 0.0)         # the first piece of a lobe lies inside the bough or the tree
                 a = np.clip((a - skip) / (1 - skip), 0, 1)
                 uv[m] = np.stack([np.interp(a, ALONG, t[:, k]) for k in (0, 1)], 1)
-            uv[:, 1] *= 1 - 0.66 * step(0.28, 1.0, 1 - p.open)
+            uv[:, 1] *= 1 - 0.58 * step(0.28, 1.0, 1 - p.open)
             N = unit(0.80 * p.N + 0.20 * unit(p.away + [0, 0.55, 0]))
             bunch.add(p.V, N, p.T, np.clip(uv, 0.02, 0.98))
 
