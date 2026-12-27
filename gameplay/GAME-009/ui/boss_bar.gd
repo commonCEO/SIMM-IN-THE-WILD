@@ -1,8 +1,9 @@
 extends Control
-## The green bar above Lavatron, as in Mattias's drawing: name, bar, a mark where the next stage begins. It never leaves the window.
+## The green bar of a boss: name, bar, a mark where the next stage begins, and under it the words for a warning. It hangs at the top of the
+## window, as the bar of a boss does in Minecraft, so it never covers Simm, a face or a mark. When Simm comes under it, it lets see through.
 const Kit := preload("res://ui/kit.gd")
 
-var v := {"on": false, "name": "", "hp": 1.0, "max": 1.0, "marks": [], "at": Vector2.ZERO, "tired": false, "a": 0.0}
+var v := {"on": false, "name": "", "hp": 1.0, "max": 1.0, "marks": [], "words": "", "tired": false, "a": 0.0}
 var rect := Rect2()
 var quiet := false                        # a banner is on the screen
 var hud: Control                         # its places in the window are taken
@@ -10,6 +11,8 @@ var _calm := 1.0
 var _shown := 1.0                        # the pale end of the bar that follows more slowly
 var _bump := 0.0
 var _was := 1.0
+var _thin := 1.0
+var words := Rect2()                     # the place of the warning in words
 var _t := 0.0
 
 
@@ -26,23 +29,31 @@ func _process(dt: float) -> void:
 	if p < _was - 0.0001: _bump = 1.0
 	_was = p
 	_bump = move_toward(_bump, 0.0, dt * 5.0)
+	var simm: Rect2 = hud.v.heads.get("simm", Rect2()) if hud != null else Rect2()
+	_thin = move_toward(_thin, 0.35 if simm.has_area() and (rect.intersects(simm) or words.intersects(simm)) else 1.0, dt * 4.0)
 	_shown = p if p > _shown else move_toward(_shown, p, dt * 0.35)
 	queue_redraw()
 
 
 func _draw() -> void:
 	rect = Rect2()
+	words = Rect2()
 	if v.a * _calm <= 0.0: return
 	var k := minf(size.x / 2048.0, size.y / 1270.0)
-	var a: float = v.a * _calm
-	var s := Vector2(430, 104) * k
-	var m := 14.0 * k
-	var r := Rect2(v.at - Vector2(s.x / 2, s.y + 18 * k), s)
-	r.position = r.position.clamp(Vector2(m, m), (size - s - Vector2(m, 210 * k)).max(Vector2(m, m)))
+	var a: float = v.a * _calm * _thin
+	var s := Vector2(560, 104) * k
+	var r := Rect2(Vector2(size.x / 2 - s.x / 2, 20 * k), s)
 	for id in ["hearts", "goal", "sky"]:
 		var o: Rect2 = hud.rects.get(id, Rect2()) if hud != null else Rect2()
 		if o.has_area() and r.intersects(o): r.position.y = o.end.y + 12 * k
 	rect = r
+	if v.words != "":
+		var w := Kit.width(v.words, 40 * k, 700) + 56 * k
+		words = Rect2(Vector2(size.x / 2 - w / 2, r.end.y + 10 * k), Vector2(w, 66 * k))
+		var goal: Rect2 = hud.rects.get("goal", Rect2()) if hud != null else Rect2()
+		if goal.has_area() and words.intersects(goal.grow(8 * k)): words.position.x = goal.end.x + 12 * k      # long words in a small window: to the right
+		draw_style_box(Kit.box(Color(Kit.INK_DEEP, 0.92 * a), Color(Color("ffb35a"), a), 3.5 * k, 33 * k, 10 * k, Color(0, 0, 0, 0.3 * a)), words)
+		Kit.write(self, v.words, words.get_center(), 40 * k, Color(Kit.TEXT, a), 1, 700)
 	draw_style_box(Kit.box(Color(Kit.INK_DEEP, 0.90 * a), Color(Kit.CREAM, a), 3.5 * k, 30 * k, 12 * k, Color(0, 0, 0, 0.3 * a)), r)
 	Kit.write(self, v.name, Vector2(r.get_center().x, r.position.y + 30 * k), 38 * k, Color(Kit.TEXT, a), 1, 700)
 	var b := Rect2(r.position + Vector2(24, 56) * k, Vector2(s.x - 48 * k, 30 * k))

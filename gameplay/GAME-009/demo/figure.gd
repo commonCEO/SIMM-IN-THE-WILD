@@ -4,7 +4,7 @@ extends Node3D
 
 const STRIKE_EARLY := 0.12      # the blades meet the floor this long after the start of a *_hit clip: it starts that much before the strike
 const FACES := {                # eyes, brows, mouth
-	"sleep": ["closed", "soft", "round"], "wake": ["open", "soft", "round"], "awake": ["open", "grumpy", "jagged"],
+	"sleep": ["closed", "soft", "round"], "wake": ["open", "soft", "round"], "awake": ["open", "soft", "jagged"], "effort": ["open", "soft", "round"],
 	"tired": ["open", "soft", "round"], "ouch": ["closed", "soft", "round"], "yawn": ["closed", "soft", "round"], "friend": ["open", "soft", "smile"]}
 
 var model: Node3D
@@ -128,6 +128,7 @@ func show_state(f: Dictionary, dt: float) -> void:
 			if fresh: _play(f.attack + "_warn", _length(f.attack + "_warn") / maxf(0.1, f.d - STRIKE_EARLY), 0.12)
 			if not _struck and f.t >= f.d - STRIKE_EARLY: _hit(f.attack)
 			heat = 0.8 + 1.1 * clampf(f.t / f.d, 0.0, 1.0)
+			face = "effort"                                 # it takes a deep breath: something is coming, and nothing in the face threatens
 		"strike":
 			if not _struck: _hit(f.attack)
 			heat = 1.9

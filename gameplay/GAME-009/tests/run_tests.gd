@@ -48,6 +48,7 @@ const TESTS := [
 	"test_two_bosses_in_one_cave",
 	"test_a_boss_outside",
 	"test_running_out_of_the_door_still_wins",
+	"test_simm_stands_before_the_resting_face",
 	"test_the_king_by_pad",
 	"test_the_king_comes_after_the_crystal",
 	"test_a_save_in_the_middle",
@@ -415,7 +416,9 @@ func test_nothing_else_hurts() -> bool:
 				check(t.has("hurt") and pl.w.state.health == hearts - 1, "a heart went without a strike at %s" % pl.pos())
 				check(Rules.in_hall(lava(), pl.pos().x, pl.pos().y), "hurt outside the hall")
 			if t.has("hurt"):
-				check(Rules.hit_by(pl.w.boss, pl.pos().x, pl.pos().y) or pl.w.boss.shapes.is_empty(), "hurt inside a mark")
+				# Lavatron's body may have moved Simm by one step after the hit
+				var near := [Vector2.ZERO, Vector2(2, 0), Vector2(-2, 0), Vector2(0, 2), Vector2(0, -2)]
+				check(pl.w.boss.shapes.is_empty() or near.any(func(o): return Rules.hit_by(pl.w.boss, pl.pos().x + o.x, pl.pos().y + o.y)), "hurt inside a mark")
 			pl.w.state.health = 5
 	check(lost > 5, "the test saw Simm being hit (%d)" % lost)
 	return true
@@ -1050,6 +1053,31 @@ func test_a_boss_outside() -> bool:
 	return true
 
 
+## While it rests, its head hangs low in front. Simm stays before the face and still reaches it with a swing, from every side.
+func test_simm_stands_before_the_resting_face() -> bool:
+	for id in ["lavatron", "king"]:
+		for side in 12:
+			var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, id))
+			var f: Dictionary = pl.w.boss
+			var d := Vector2.from_angle(TAU * side / 12.0)
+			f.mode = "tired"
+			f.t = 0.0
+			f.d = 60.0
+			pl.w.state.player.x = f.x + d.x * 80.0
+			pl.w.state.player.y = f.y + d.y * 80.0
+			var was := pl.pos()
+			for i in 60:
+				pl.frame([], (Vector2(f.x, f.y) - pl.pos()).normalized())
+				check(pl.pos().distance_to(was) < 4.0, "%s: Simm is not pushed in a jump" % id)
+				was = pl.pos()
+			check(pl.pos().distance_to(Vector2(f.x, f.y)) >= float(pl.w.boss_defs[id].body) - 0.1, "%s stays solid" % id)
+			if side == 3: check(pl.pos().y - f.y > 48.0, "%s: before the face, not under it (%.0f px)" % [id, pl.pos().y - f.y])
+			var hp: float = f.hp
+			pl.press(2)
+			check(f.hp < hp, "%s: a swing from side %d lands" % [id, side])
+	return true
+
+
 ## Kristallkuningas: the whole way by controller, three kinds of players, the present, a reload.
 func test_the_king_by_pad() -> bool:
 	for kind in ["quick", "child", "beginner"]:
@@ -1127,7 +1155,7 @@ func test_running_out_of_the_door_still_wins() -> bool:
 			var way := Vector2(f.x, f.y) - pl.pos()
 			var ev := []
 			if (f.mode == "warn" and f.t > 0.7) or f.mode == "strike": ev = pl.frame([], (Vector2(56.5, 24.0) * 32 - pl.pos()).normalized())
-			elif way.length() > 48.0: ev = pl.frame([], way.normalized())
+			elif way.length() > 56.0: ev = pl.frame([], way.normalized())
 			else: ev = pl.frame([2] if int(t * 60.0) % 24 == 0 else [])
 			slept += types(ev).count("calm")
 			check(f.hp <= least, "Lavatron does not recover")

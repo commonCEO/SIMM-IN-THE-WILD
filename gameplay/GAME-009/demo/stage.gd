@@ -10,6 +10,7 @@ const Boss := preload("res://boss_world.gd")
 const PX := 0.025
 const TILT := 39.8                                     # the camera of the PC version
 const HIGH := 8.0                                      # metres from the lower to the upper edge of the window
+const WAVE := 0.30                                     # seconds that the wave from the boss needs to a single mark
 
 var cam := Camera3D.new()
 var simm: Actor
@@ -25,6 +26,8 @@ var _burst := 99                                       # how many places of this
 var place := ""
 var world_env := WorldEnvironment.new()
 var lava: ShaderMaterial
+var _sent := false                                      # the wave to a single mark is on its way
+var _through: ShaderMaterial
 var aim := Vector3.ZERO                                # what the camera looks at
 var _marks: Array = []
 var _bits: Array = []                                  # small things that fly: {n, v, life, all}
@@ -60,6 +63,7 @@ func _ready() -> void:
 	add_child(simm)
 	simm.setup({"asset": "simm", "scale": 1.0, "lean": 10.0, "yaw": 0.0, "pos": [0, 0, 0]}, 5)
 	var seen := ShaderMaterial.new()
+	_through = seen
 	seen.shader = load("res://seen.gdshader")
 	for m: MeshInstance3D in simm.find_children("*", "MeshInstance3D", true, false): m.material_overlay = seen
 	for i in 4: _mark()
@@ -222,6 +226,8 @@ func show_world(w: Dictionary, dt: float, jump := false) -> void:
 		jump = true
 	_show_simm(w, dt, jump)
 	var f: Dictionary = w.get("boss", {})
+	var off := simm.position - boss.position                # behind the boss Simm shines through; elsewhere only behind a wall
+	_through.set_shader_parameter("least", 0.42 if not f.is_empty() and absf(off.x) < 1.2 and off.z < -0.1 and off.z > -3.2 else 1.0)
 	boss.visible = not f.is_empty()
 	if boss.visible: boss.show_state(f, dt)
 	_show_marks(w, f, dt)
@@ -304,14 +310,18 @@ func _show_marks(w: Dictionary, f: Dictionary, dt: float) -> void:
 		while _burst < m.shapes.size() and m.t >= float(m.shapes[_burst].get("after", 0.0)):
 			_jump_up(m.shapes[_burst], m.shapes.size())
 			_burst += 1
+	if m.shapes.is_empty() or (not m.strike and f.t < 0.1): _sent = false
+	if m.shapes.size() == 1 and not m.strike and not _sent and f.d - f.t < WAVE and m.shapes[0].kind == "circle":
+		_sent = true                                        # what the boss does runs through the floor to the marked place
+		_run_to(Vector2(f.x, f.y), Vector2(m.shapes[0].x, m.shapes[0].y))
 	for i in _marks.size():
 		var q: MeshInstance3D = _marks[i]
 		var mat: ShaderMaterial = q.material_override
 		_drops[i].visible = false
 		var over: bool = i < m.shapes.size() and m.strike and m.t > float(m.shapes[i].get("after", 0.0)) + strike
 		if i >= m.shapes.size() or over:
-			# after the strike, or when an attack was called off, a pale place fades: it no longer warns
-			mat.set_shader_parameter("hit", 1.0)
+			# only after the strike, or when an attack was called off, a place turns pale and fades: it can no longer hurt
+			mat.set_shader_parameter("gone", 1.0)
 			var left: float = mat.get_shader_parameter("seen") if mat.get_shader_parameter("seen") != null else 0.0
 			left = maxf(0.0, left - dt * 5.0)
 			mat.set_shader_parameter("seen", left)
@@ -333,6 +343,7 @@ func _show_marks(w: Dictionary, f: Dictionary, dt: float) -> void:
 		mat.set_shader_parameter("reach", reach)
 		mat.set_shader_parameter("wide", wide)
 		mat.set_shader_parameter("p", m.p)
+		mat.set_shader_parameter("gone", 0.0)
 		mat.set_shader_parameter("hit", 1.0 if m.strike and m.t >= float(s.get("after", 0.0)) else 0.0)
 		mat.set_shader_parameter("seen", clampf(f.t / 0.12, 0.0, 1.0) if not m.strike else 1.0)
 		q.visible = true
@@ -349,14 +360,26 @@ func strike(_f: Dictionary) -> void:
 ## One place is hit: soft stones and warm drops jump up inside it. No flash of the whole window.
 func _jump_up(s: Dictionary, all: int) -> void:
 	var n := 9 if all > 1 else 22
+	var from_it: bool = Vector2(boss.position.x, boss.position.z).distance_to(Vector2(s.x, s.y) * PX) < 0.3
 	for i in n:
 		var t := float(i) / n
-		if s.kind == "circle":
+		if s.kind == "circle" and from_it:                      # round the boss: a wave that runs to the edge of the mark
+			var d := Vector2.from_angle(TAU * t)
+			_bit(at(s.x + d.x * s.r * 0.45, s.y + d.y * s.r * 0.45, 0.1), Vector3(d.x, 0.75, d.y) * float(s.r) * PX * 1.7, 0.42)
+		elif s.kind == "circle":
 			var d := Vector2.from_angle(TAU * t + 0.4)
 			_bit(at(s.x + d.x * s.r * 0.7, s.y + d.y * s.r * 0.7, 0.1), Vector3(d.x, 2.6 + (i % 3) * 0.5, d.y) * 1.1)
 		else:
 			var q := Vector2(s.x, s.y).lerp(Vector2(s.x2, s.y2), 0.12 + 0.88 * t)
-			_bit(at(q.x, q.y, 0.1), Vector3((i % 3 - 1) * 0.7, 2.6 + (i % 4) * 0.5, (i % 2) * 0.8 - 0.4))
+			_bit(at(q.x, q.y, 0.1), Vector3((i % 3 - 1) * 0.7, 2.6 + (i % 4) * 0.5, (i % 2) * 0.8 - 0.4), 0.75, 0.14 * t if all == 1 else 0.0)
+
+
+func _run_to(a: Vector2, b: Vector2) -> void:
+	var far := a.distance_to(b)
+	if far < 70.0: return
+	for i in 10:
+		var q := a.lerp(b, (34.0 + (far - 40.0) * i / 9.0) / far)
+		_bit(at(q.x + (i % 3 - 1) * 5.0, q.y, 0.06), Vector3((i % 2) * 0.6 - 0.3, 1.9, 0.0), 0.38, WAVE * i / 9.0)
 
 
 func knock(from: Vector2) -> void:
@@ -365,16 +388,19 @@ func knock(from: Vector2) -> void:
 	for i in 6: _bit(c, Vector3(cos(i * 1.05) * 1.4, 2.0 + (i % 2), sin(i * 1.05) * 1.4), 0.5)
 
 
-func _bit(p: Vector3, v: Vector3, life := 0.75) -> void:
+func _bit(p: Vector3, v: Vector3, life := 0.75, wait := 0.0) -> void:
 	if _pool.is_empty(): return
 	var n: MeshInstance3D = _pool.pop_back()
 	n.position = p
-	n.visible = true
-	_bits.append({"n": n, "v": v, "life": life, "all": life})
+	n.visible = wait <= 0.0
+	_bits.append({"n": n, "v": v, "life": life, "all": life, "wait": wait})
 
 
 func _show_bits(dt: float) -> void:
 	for b in _bits.duplicate():
+		b.wait -= dt
+		if b.wait > 0.0: continue
+		b.n.visible = true
 		b.life -= dt
 		b.v.y -= 9.0 * dt
 		b.n.position += b.v * dt
@@ -454,11 +480,17 @@ func _look(w: Dictionary, f: Dictionary, dt: float, jump: bool) -> void:
 	if place == scene.entrance: to = Vector3(lerpf(mouth.x, simm.position.x, 0.4), 0, clampf(simm.position.z - 0.4, mouth.z + 1.9, mouth.z + 3.4))
 	elif not f.is_empty():
 		var d: Dictionary = w.boss_defs[w.boss_id]
+		# In the hall the camera stands still: the whole floor, every mark and the boss are in the window, and Simm stays above the tool bar.
+		# A narrow window follows a little. In the corridor it goes over softly into the camera that follows Simm.
 		var room := Rules.hall(d)
-		if room.grow(40.0).has_point(Vector2(w.state.player.x, w.state.player.y)):
-			# in the hall the camera stands almost still, so that marks and boss stay in the window
+		var p := Vector2(w.state.player.x, w.state.player.y)
+		var far := p.distance_to(p.clamp(room.position, room.end)) / 32.0
+		if far < 6.0:
 			var c := room.get_center() * PX
-			to = Vector3(lerpf(c.x, simm.position.x, 0.18), 0, lerpf(c.y + 0.15, simm.position.z, 0.22))
+			var view := get_viewport().get_visible_rect().size
+			var spare := maxf(0.0, room.size.x * PX * 0.5 + 0.3 - HIGH * 0.5 * view.x / view.y)
+			var still := Vector3(clampf(simm.position.x, c.x - spare, c.x + spare), 0, maxf(c.y + 0.4, simm.position.z - 3.55))
+			to = still.lerp(to, smoothstep(2.5, 6.0, far))
 	aim = to if jump else aim.lerp(to, 1.0 - exp(-4.5 * dt))
 	var bump := Vector3(0, sin(_shake * 22.0) * 0.05 * _shake, 0)
 	cam.position = aim + cam.basis.z * 22.0 + Vector3(0, 0.45, 0) + bump

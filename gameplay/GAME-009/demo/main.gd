@@ -317,6 +317,7 @@ func _event(e: Dictionary) -> void:
 
 func _banner(pic: String, title: String, sub: String, seconds := 3.6) -> void:
 	hud.v.banner = {"title": title, "sub": sub, "a": 0.0}
+	if w.state.inCave: hud.v.banner.top = 20.0             # in the place of the bar, above the heads
 	if pic == "": hud.v.banner.sign = "news"
 	else: hud.v.banner.pic = pic
 	_banner_left = seconds
@@ -390,7 +391,7 @@ func _signs(dt: float) -> void:
 	if not f.is_empty():
 		var b := stage.screen(stage.boss.head())
 		v.heads.boss = Rect2(b - Vector2(75, 75) * k, Vector2(150, 150) * k)
-		if bar.rect.has_area(): v.heads.bar = bar.rect
+		if bar.rect.has_area(): v.heads.bar = bar.rect.merge(bar.words) if bar.words.has_area() else bar.rect
 	_prompt(v, f)
 	_arrow(v, f)
 	var d: Dictionary = w.boss_defs[w.boss_id] if not f.is_empty() else {}
@@ -401,7 +402,7 @@ func _signs(dt: float) -> void:
 		bar.v.max = f.max
 		bar.v.tired = f.mode == "tired"
 		bar.v.marks = d.stages.slice(1).map(func(s): return s.from)
-		bar.v.at = stage.screen(stage.boss.top())
+		bar.v.words = _word if f.mode == "warn" else ""
 	bar.quiet = v.banner != null                            # a banner hangs in the same place, one sign at a time
 	hud.queue_redraw()
 
@@ -416,9 +417,7 @@ func _prompt(v: Dictionary, f: Dictionary) -> void:
 			var q := hud.u()
 			v.heads.gift = Rect2(stage.screen(Stage.at(t.x, t.y, 1.25)) - Vector2(45, 0) * q, Vector2(90, 175) * q)
 		return
-	if not f.is_empty() and f.mode in ["warn"] and _word != "":
-		v.prompt = {"at": v.heads.simm.position, "key": "", "text": _word, "who": "simm"}
-		return
+	if not f.is_empty() and f.mode == "warn": return        # the words of a warning hang under the bar: nothing covers the marks
 	if not f.is_empty() and f.mode == "tired":
 		if Combat.tool_id(w) == "rod": v.prompt = {"at": v.heads.simm.position, "key": "", "text": say("rod"), "who": "simm"}
 		else: v.prompt = {"at": stage.screen(stage.boss.global_position + Vector3(0, 1.70, 0)), "key": "x", "text": say("now"), "who": "thing"}

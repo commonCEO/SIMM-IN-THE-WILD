@@ -375,6 +375,10 @@ static func marks(f: Dictionary) -> Dictionary:
 static func push_out(f: Dictionary, def: Dictionary, x: float, y: float) -> Vector2:
 	var p := Vector2(x, y)
 	var at := Vector2(f.x, f.y)
+	if f.mode == "tired" and def.has("lean"):                   # it rests with its head low in front: Simm stays before the face, not under it
+		var front := at + Vector2(0, float(def.lean) * clampf(f.t / 0.5, 0.0, 1.0))
+		if p.distance_to(front) < float(def.body):
+			p = front + ((p - front).normalized() if p.distance_to(front) > 0.01 else Vector2(0, 1)) * float(def.body)
 	var d := p.distance_to(at)
 	if d >= float(def.body):
 		return p

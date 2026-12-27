@@ -75,6 +75,7 @@
    "nearRange": 112,
    "calmAfter": 3.0,
    "drawnLarger": 8,
+   "lean": 16,
    "wake": 2.0,
    "pause": 0.8,
    "tired": 4.5,
@@ -99,7 +100,7 @@
     },
     "spin": {
      "shape": "ringSelf",
-     "r": 92,
+     "r": 80,
      "warn": 1.8,
      "strike": 0.35,
      "hearts": 1
@@ -229,6 +230,7 @@
    "nearRange": 112,
    "calmAfter": 3.0,
    "drawnLarger": 8,
+   "lean": 16,
    "wake": 2.0,
    "pause": 0.8,
    "tired": 4.5,
@@ -253,7 +255,7 @@
     },
     "stomp": {
      "shape": "ringSelf",
-     "r": 92,
+     "r": 84,
      "warn": 1.8,
      "strike": 0.3,
      "hearts": 1

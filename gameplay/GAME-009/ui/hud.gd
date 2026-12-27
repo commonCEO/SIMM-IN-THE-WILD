@@ -377,9 +377,10 @@ func _banner(k: float) -> void:
 	var tw := maxf(Kit.width(b.title, 50 * k, 700), Kit.width(sub, 36 * k, 600))
 	var w := tw + 196 * k
 	var h := (128.0 if sub != "" else 104.0) * k
-	var r := Rect2(Vector2(size.x / 2 - w / 2, (156.0 - 40.0 * (1.0 - a)) * k), Vector2(w, h))
+	var top: float = b.get("top", 156.0)
+	var r := Rect2(Vector2(size.x / 2 - w / 2, (top - minf(40.0, top - 14.0) * (1.0 - a)) * k), Vector2(w, h))
 	var g: Rect2 = rects.get("goal", Rect2())
-	if r.intersects(g): r.position.y += g.end.y + 16 * k - 156 * k      # large signs in a small window: under the goal
+	if r.intersects(g): r.position.y = g.end.y + 16 * k      # large signs in a small window: under the goal
 	rects["banner"] = r
 	draw_style_box(Kit.box(Color(Kit.INK_DEEP, 0.95 * a), Color(Kit.CREAM, a), 4 * k, 46 * k, 16 * k, Color(0, 0, 0, 0.35 * a)), r)
 	var c := Vector2(r.position.x + 82 * k, r.get_center().y)

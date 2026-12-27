@@ -24,6 +24,7 @@ const TESTS := [
 	"test_goal_with_a_full_bag",
 	"test_hearts_lost_to_something_else",
 	"test_words_after_lost_tries",
+	"test_the_whole_hall_is_in_the_window",
 	"test_signs_do_not_cover_each_other",
 	"test_mouse",
 	"test_pause_sheet",
@@ -134,6 +135,7 @@ func texts_on(m) -> Array:
 	var out := [m.hud.v.goal.text if m.hud.v.goal != null else ""]
 	if m.hud.v.prompt != null: out.append(m.hud.v.prompt.text)
 	if m.hud.v.banner != null: out.append(m.hud.v.banner.title)
+	out.append(m.bar.v.words)
 	return out
 
 
@@ -240,6 +242,8 @@ func _marks(id: String) -> bool:
 			kinds[s.kind] = true
 			var c: Vector3 = m.stage.at(s.x, s.y) if s.kind == "circle" else m.stage.at((s.x + s.x2) / 2.0, (s.y + s.y2) / 2.0)
 			check(Vector2(shown[i].position.x - c.x, shown[i].position.z - c.z).length() < 0.02, "the mark lies on its shape")
+			if m.w.boss.mode == "strike" and Rules.strikes(s, m.w.boss.t, float(m.w.boss_defs[id].attacks[m.w.boss.attack].strike)):
+				check(shown[i].material_override.get_shader_parameter("gone") < 0.01, "a place that can still hurt is not pale")
 	check(kinds.size() == 2, "rings and strips were seen")
 	m.queue_free()
 	await process_frame
@@ -402,6 +406,45 @@ func _inside(r: Rect2, all: Rect2, what: String) -> void:
 	if r.has_area(): check(all.grow(1.0).encloses(r), "%s is inside the window: %s in %s" % [what, r, all])
 
 
+## The camera stands still in the hall: the whole floor is in the window, and no sign lies over a mark, wherever Simm stands.
+func test_the_whole_hall_is_in_the_window() -> bool:
+	for id in ["lavatron", "king"]:
+		var m = await scene(Vector2i(1600, 900), id)
+		m.new_start(true)
+		var h := Hands.new(m, "child", 4)
+		var room := Rules.hall(m.w.boss_defs[id])
+		var free := Rect2(0, 0, 1600, 900 - 200 * m.hud.u())
+		var under := 0
+		var n := 0
+		for x in 5:
+			for y in 4:
+				m.w.boss = Rules.open(m.w.boss_defs[id], Boss.record(m.w, id), 3)
+				m.w.boss.mode = "pause"
+				m.w.boss.d = 0.05
+				m.w.boss.stage = m.w.boss_defs[id].stages.size() - 1
+				m.w.boss.step = (x + y) % 2 if id == "lavatron" else 0
+				m.w.state.player.x = room.position.x + 20.0 + (room.size.x - 40.0) * x / 4.0
+				m.w.state.player.y = room.position.y + 20.0 + (room.size.y - 40.0) * y / 3.0
+				m.w.invulnerable = 9.0
+				for i in 60: h.frame()
+				await process_frame
+				if x + y == 0:
+					for c: Vector2 in [room.position, room.end, Vector2(room.position.x, room.end.y), Vector2(room.end.x, room.position.y)]:
+						check(free.grow(12.0).has_point(m.stage.screen(m.stage.at(c.x, c.y))), "%s: corner %s of the hall is in the window" % [id, c / 32.0])
+				check(free.has_point(m.stage.screen(m.stage.simm.position)), "%s: Simm is in the window" % id)
+				check(m.w.boss.mode == "warn", "a mark is shown")
+				check(m.hud.v.prompt == null, "no sign over the floor while a warning runs")
+				for s in Rules.marks(m.w.boss).shapes:
+					if s.kind != "circle": continue
+					n += 1
+					var p: Vector2 = m.stage.screen(m.stage.at(s.x, s.y))
+					if m.bar.rect.has_point(p) or m.bar.words.has_point(p): under += 1
+		check(n > 20 and under == 0, "%s: the middle of no ring is under a sign (%d of %d)" % [id, under, n])
+		m.queue_free()
+		await process_frame
+	return true
+
+
 func test_signs_do_not_cover_each_other() -> bool:
 	return await _signs("lavatron") and await _signs("king")
 
@@ -431,8 +474,14 @@ func _signs(id: String) -> bool:
 				if m.hud.v.prompt != null and m.bar.rect.has_area():
 					var over: Rect2 = m.bar.rect.intersection(q.get("prompt", Rect2()))
 					check(over.get_area() < 0.04 * m.bar.rect.get_area(), "the sign does not hide the bar, %s: %s, %s" % [what, over, m.hud.v.prompt.text])
-				if m.bar.rect.has_area(): check(not m.bar.rect.intersects(q.get("goal", Rect2())), "the bar leaves the goal free, " + what)
-			for x in ["boss_bar", "prompt", "goal", "banner", "hearts"]: check(got.has(x), "%s was drawn at all" % x)
+				if m.bar.words.has_area():
+					got.words = true
+					_inside(m.bar.words, all, "words " + what)
+				for r: Rect2 in [m.bar.rect, m.bar.words]:
+					if not r.has_area(): continue
+					for x in ["goal", "hearts", "sky"]: check(not r.intersects(q.get(x, Rect2())), "bar and words leave the %s free, %s" % [x, what])
+					if m.hud.v.heads.has("boss") and size.x / float(size.y) > 1.5: check(not r.intersects(m.hud.v.heads.boss), "bar and words leave the face free, " + what)
+			for x in ["boss_bar", "words", "prompt", "goal", "banner", "hearts"]: check(got.has(x), "%s was drawn at all" % x)
 			m.queue_free()
 			await process_frame
 	return true
