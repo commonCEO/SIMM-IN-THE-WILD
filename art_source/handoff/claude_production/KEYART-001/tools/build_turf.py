@@ -10,7 +10,7 @@ MEAN = np.array([0.1950, 0.2386, 0.0528])  # linear average that the shaders and
 rng = np.random.default_rng(4)
 lin = lambda c: np.where(np.asarray(c, float) / 255 <= 0.04045, np.asarray(c, float) / 255 / 12.92, ((np.asarray(c, float) / 255 + 0.055) / 1.055) ** 2.4)
 srgb = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - 0.055)
-DEEP, DARK, MID, LIGHT, DRY = (lin(c) for c in ((98, 116, 40), (128, 140, 50), (164, 167, 66), (198, 192, 84), (214, 196, 98)))
+DEEP, DARK, MID, LIGHT, DRY = (lin(c) for c in ((98, 116, 40), (128, 140, 50), (164, 167, 66), (200, 193, 75), (214, 198, 83)))
 
 img = np.tile(DARK * 0.55 + MID * 0.45, (N, N, 1)); high = np.zeros((N, N))
 

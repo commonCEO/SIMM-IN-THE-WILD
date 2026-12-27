@@ -706,81 +706,281 @@ def mound():
 
 
 # ---------------------------------------------------------------- fallen branches
+class Spot:
+    """A loose thing at its place in the painting: turns marks made on the picture into places of the model.
+    A mark is (pixel x, pixel y, height above the ground in metres of the model)."""
+
+    def __init__(self, pos, yaw, scale):
+        self.pos, self.scale = np.array(pos, float), scale
+        a = np.radians(yaw)
+        self.R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+        self.k = Drawing.F / float((Drawing.CAM - self.pos) @ Drawing.Z) * scale              # painting pixels per metre of the model
+
+    def at(self, x, y, h):
+        d = Drawing.X * (x - 1024) / Drawing.F - Drawing.Y * (y - 635) / Drawing.F - Drawing.Z
+        w = Drawing.CAM + d * (h * self.scale - Drawing.CAM[1]) / d[1]
+        return (w - self.pos) @ self.R / self.scale
+
+
+def bent(rows, n=3):
+    """A soft curve through rows of numbers (place and radius), n steps between two of them."""
+    q = np.asarray(rows, float)
+    q = np.concatenate([[2 * q[0] - q[1]], q, [2 * q[-1] - q[-2]]])
+    t = np.linspace(0, 1, n, endpoint=False)[:, None]
+    out = [0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - 3 * c + d - a) * t ** 3) for a, b, c, d in zip(q[:-3], q[1:-2], q[2:-1], q[3:])]
+    return np.concatenate(out + [q[-2:-1]])
+
+
+class Limb:
+    """One arm of a branch: a round, slightly crooked stick along a curve. cuts: (which end, direction the sawn face looks, how much of the round end stays as a share of its radius)."""
+
+    def __init__(self, rows, cuts=()):
+        q = bent(rows)
+        self.C, self.r = q[:, :3].astype(F32), q[:, 3].astype(F32)
+        self.cuts = [(self.C[-1 if e else 0], unit3(n), float(self.r[-1 if e else 0]), k) for e, n, k in cuts]
+        self.along = unit3(self.C[-1] - self.C[0])
+
+    def near(self, P):
+        """Distance to the plain stick."""
+        best = np.full(len(P), 9.0, F32)
+        for k, (a, b) in enumerate(zip(self.C[:-1], self.C[1:])):
+            e = b - a
+            t = np.clip((P - a) @ e / float(e @ e), 0, 1)
+            best = np.minimum(best, np.linalg.norm(P - a - t[:, None] * e, axis=1) - self.r[k] - (self.r[k + 1] - self.r[k]) * t)
+        return best
+
+    def grain(self, P, fine, far, seed):
+        """Streaks of bark that run along the arm: fine = how many around it, far = how short they are."""
+        s, line = (P - self.C[0]) @ self.along, (self.C - self.C[0]) @ self.along
+        o = P - np.stack([np.interp(s, line, self.C[:, k]) for k in range(3)], 1)
+        o -= (o @ self.along)[:, None] * self.along
+        o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-6)
+        return fbm((o * fine + self.along * s[:, None] * far + 7.0 * self.C[-1, 0]).astype(F32), 1.0, 2, seed)
+
+    def __call__(self, P):
+        d = self.near(P)
+        for c, n, r, k in self.cuts:                                                                          # a cut belongs to its end only
+            d = smax(d, np.minimum((P - c) @ n - k * r, 2.6 * r - np.linalg.norm(P - c, axis=1)), 0.005)
+        return d
+
+
+MOSS = palette([(0.0, '4c4a14', '5f5c1a', '77721f'), (0.45, '8a842a', 'ab9f36', 'c4b342'), (0.75, 'b7a83c', 'd6c44c', 'e6d767'), (1.0, 'cfbd48', 'e8d65c', 'f6ea94')], w=64, h=64, seed=4)
+
+
+def save_loose(name, parts, size, tint, reach=0.08, B=None):
+    """Builds and writes a small thing that lies on the ground. It reaches a little into the ground, so the contact shade is counted from its lowest place: no dark line at the foot."""
+    build(parts, size, hide_depth=0.012, log=lambda s: print(f'{time.time() - t0:5.1f}s {name}', s))
+    shade(parts, union(parts), reach=reach, n=16, steps=4, ground=min(-0.012, min(float(p.V[:, 1].min()) for p in parts)))
+    nt, V = save_plant(os.path.join(OUT, name + '.glb'), name, B, MOSS, parts, wood_size=size, wood_tint=tint)
+    print(f'{time.time() - t0:5.1f}s {name} {nt} triangles, size', np.round(V.max(0) - V.min(0), 3), 'from', np.round(V.min(0), 3), 'to', np.round(V.max(0), 3))
+
+
 def logs():
-    sets = {
-        'log_a': [([(-0.17, 0.045, 0.05), (-0.02, 0.050, 0.0), (0.17, 0.060, -0.07)], [0.043, 0.042, 0.036]), ([(-0.02, 0.05, 0.0), (-0.05, 0.045, 0.10), (-0.085, 0.040, 0.165)], [0.034, 0.032, 0.030]), ([(-0.03, 0.055, 0.0), (-0.09, 0.075, -0.06)], [0.022, 0.017])],
-        'log_b': [([(-0.33, 0.035, 0.11), (-0.10, 0.045, 0.02), (0.12, 0.050, 0.00), (0.33, 0.060, -0.11)], [0.034, 0.034, 0.030, 0.027]), ([(0.02, 0.05, 0.01), (0.08, 0.085, -0.10), (0.125, 0.13, -0.19)], [0.026, 0.021, 0.018]), ([(0.10, 0.05, 0.0), (0.20, 0.040, 0.06), (0.30, 0.028, 0.09)], [0.024, 0.021, 0.020])],
-        'log_c': [([(-0.17, 0.034, 0.23), (-0.03, 0.045, 0.06), (0.13, 0.055, -0.03), (0.31, 0.050, -0.09)], [0.034, 0.034, 0.033, 0.030]), ([(0.00, 0.045, 0.04), (-0.18, 0.045, 0.01), (-0.34, 0.034, 0.04)], [0.028, 0.026, 0.023]), ([(-0.18, 0.045, 0.01), (-0.27, 0.060, -0.05)], [0.019, 0.016]), ([(0.10, 0.06, -0.02), (0.085, 0.13, -0.05), (0.095, 0.20, -0.06)], [0.020, 0.018, 0.015])]}
-    parts = []
-    names = list(sets)
-    for i, k in enumerate(names):
-        tubes = sets[k]
+    """Three fallen branches. Middle line, height above the ground and half width of every arm are traced by eye on the painting, in its pixels."""
+    wood = {}
 
-        def f(P, tubes=tubes, i=i):
+    def arm(at, marks, *cuts):
+        return Limb([(*at.at(x, y, h), r / at.k) for x, y, h, r in marks], cuts)
+
+    def knot(at, x, y, h, r):
+        return at.at(x, y, h), r / at.k
+    # name: arms, knots, (how light the bark is, its sides against the top, sawn wood). log_a lies in the shade of a tree and needs lighter colours
+    a = Spot((-1.7081, 0, -0.8281), 0, 1.0)
+    wood['log_a'] = [arm(a, [(550, 704.4, 0.039, 7.2), (557, 703, 0.038, 7.1), (566, 700.6, 0.036, 6.1), (575, 698.4, 0.036, 5.2), (583, 696, 0.038, 4.9), (592, 692, 0.042, 4.8), (602, 687.5, 0.045, 5.2), (611, 683.4, 0.047, 5.9)], (0, (-0.48, 0.84, 0.25), 0.50), (1, (0.90, 0.10, -0.42), 0.60)),
+                     arm(a, [(583, 697, 0.038, 4.5), (581.5, 701.5, 0.036, 4.8), (579, 707, 0.034, 5.5), (576, 713.6, 0.034, 6.4)], (1, (-0.74, -0.22, 0.64), 0.60)),
+                     arm(a, [(577, 697.6, 0.040, 3.2), (570, 694.2, 0.050, 2.7), (565, 691.8, 0.061, 2.6), (560, 689.4, 0.074, 2.8)], (1, (-0.80, 0.30, -0.52), 0.50))], [knot(a, 567, 698.6, 0.058, 2.6)], (1.34, -0.40, 'f0b77e')
+    b = Spot((1.4838, 0, 0.6947), 0, 0.95)
+    wood['log_b'] = [arm(b, [(1126.6, 899.5, 0.035, 6.0), (1135, 896.9, 0.034, 5.7), (1145, 893.4, 0.038, 5.5), (1156, 889.4, 0.043, 5.2), (1168, 886.2, 0.047, 5.0), (1180, 884.5, 0.047, 4.6), (1192, 882.6, 0.046, 4.0), (1204, 879.8, 0.044, 3.8), (1216, 875.4, 0.045, 4.3), (1224, 871.8, 0.048, 5.4), (1232.6, 868.9, 0.049, 5.7)], (0, (-0.62, 0.72, 0.30), 0.40), (1, (0.93, 0.15, -0.33), 0.70)),
+                     arm(b, [(1228.4, 868.8, 0.052, 4.6), (1228, 866.8, 0.064, 4.2), (1227.8, 865.8, 0.070, 4.0)], (1, (-0.05, 0.93, 0.36), 0.15)),
+                     arm(b, [(1168, 884.4, 0.047, 3.8), (1175.8, 877.6, 0.058, 3.4), (1183.2, 871.8, 0.073, 3.5), (1188.1, 865.6, 0.088, 3.8), (1191.6, 859.8, 0.103, 4.4), (1194.3, 855.6, 0.112, 4.0)], (1, (0.35, 0.55, -0.75), 0.50)),
+                     arm(b, [(1186, 884.4, 0.044, 3.8), (1193, 888.9, 0.038, 3.6), (1200, 891.9, 0.032, 3.8), (1207, 894.5, 0.030, 4.7), (1214, 896.4, 0.032, 5.7), (1220, 896.4, 0.030, 4.9)], (1, (0.92, 0.20, 0.10), 0.60)),
+                     arm(b, [(1214, 895.6, 0.036, 4.4), (1213.8, 893.8, 0.047, 3.7), (1213.6, 892.8, 0.053, 3.5)], (1, (-0.10, 0.92, 0.35), 0.20))], [knot(b, 1206.5, 892.8, 0.040, 3.9), knot(b, 1190.8, 861.4, 0.104, 4.4)], (0.98, 0.10, 'be8a55')
+    c = Spot((0.7117, 0, 1.2898), 0, 0.98)
+    wood['log_c'] = [arm(c, [(999.5, 991.4, 0.032, 5.9), (1008.4, 984.8, 0.034, 5.7), (1018.6, 977.3, 0.039, 5.3), (1027.4, 969.3, 0.044, 5.1), (1035.4, 962.6, 0.047, 5.3), (1044.5, 958.2, 0.048, 5.5), (1053.4, 955.4, 0.048, 5.2), (1062, 953.2, 0.048, 5.2), (1072, 951.8, 0.047, 6.5), (1082.8, 950.4, 0.047, 7.6)], (0, (-0.80, 0.50, 0.33), 0.50), (1, (0.92, 0.05, -0.38), 0.50)),
+                     arm(c, [(1034, 962.4, 0.046, 3.9), (1024, 960.0, 0.044, 3.9), (1014, 958.6, 0.042, 4.0), (1004, 957.8, 0.040, 4.4), (996, 958.1, 0.036, 4.5), (988, 960.8, 0.031, 4.1), (979, 963.4, 0.028, 4.2), (970.2, 966, 0.028, 4.5)], (1, (-0.76, 0.60, 0.25), 0.40)),
+                     arm(c, [(998, 957.2, 0.038, 3.6), (991, 954.8, 0.042, 3.4), (984, 953.2, 0.046, 3.6)], (1, (-0.70, 0.67, 0.25), 0.40)),
+                     arm(c, [(1053, 955, 0.050, 3.5), (1050.6, 947.8, 0.080, 3.0), (1049.1, 939, 0.125, 4.0), (1049.4, 933, 0.158, 4.0), (1050.7, 928, 0.184, 3.0)], (1, (0.10, 0.60, -0.80), 0.50))], [knot(c, 1057, 952.8, 0.054, 5.0), knot(c, 1021, 974.2, 0.050, 3.6), knot(c, 998, 956.4, 0.047, 3.7)], (1.16, 0.15, 'b98650')
+    for i, (name, (limbs, knots, (light, side, sawn))) in enumerate(wood.items()):
+
+        def f(P, limbs=limbs, knots=knots, i=i):
             d = None
-            for pts, r in tubes:
-                e = tube(P, pts, r, 0.015)
-                a, b = np.array(pts[-2], float), np.array(pts[-1], float)        # flat cut at the end
-                n = (b - a) / np.linalg.norm(b - a)
-                e = smax(e, (P - b.astype(F32)) @ n.astype(F32) - r[-1] * 0.25, 0.008)
-                d = e if d is None else smin(d, e, 0.018)
-            a, b = np.array(tubes[0][0][1], float), np.array(tubes[0][0][0], float)
-            n = (b - a) / np.linalg.norm(b - a)
-            d = smax(d, (P - b.astype(F32)) @ n.astype(F32) - tubes[0][1][0] * 0.25, 0.008)
-            return d + 0.0035 * noise(P * A3(18, 18, 18), 1.0, 5 + i)
+            for l in limbs:
+                e = l(P)
+                d = e if d is None else smin(d, e, 0.010)
+            for c, r in knots:
+                d = smin(d, sphere(P, c, r), 0.012)
+            return d + 0.0020 * noise(P, 17.0, 5 + i) + 0.0008 * noise(P, 50.0, 8 + i)
 
-        def paint(P, N, tubes=tubes, i=i):
-            c = grain(P[:, [1, 0, 2]], '8f5530', '57301a', 'bd7f49', 1, 3 + i, 0.8, 0.6)
-            c = mix(c, '6b3d20', 0.5 * step(0.0, -0.8, N[:, 1]))
-            for pts, r in tubes + [([tubes[0][0][1], tubes[0][0][0]], [0, tubes[0][1][0]])]:
-                a, b = np.array(pts[-2], float), np.array(pts[-1], float)
-                n = (b - a) / np.linalg.norm(b - a)
-                k_ = step(0.80, 0.93, N @ n.astype(F32)) * step(r[-1] * 1.6, r[-1] * 1.2, np.linalg.norm(P - b.astype(F32), axis=1))
-                c = mix(c, 'd9a468', k_)
-            return c
-        q = np.concatenate([np.array(p) for p, _ in tubes])
-        parts.append(Part(k, f, q.min(0) - 0.06, q.max(0) + 0.06, 0.0085, 1100, paint, texel=1.0))
-    build(parts, hide_depth=None)
-    for p in parts:
-        shade([p], p.f, reach=0.06, n=16, steps=4, ground=0.0)
-    for p in parts:
-        q = Part.__new__(Part)
-        q.__dict__.update(p.__dict__)
-        save_plant(os.path.join(OUT, p.name + '.glb'), p.name, None, None, [q], wood_size=512, wood_tint=(0.45, 0.30, 0.22))
-        print(f'{time.time() - t0:5.1f}s', p.name, len(p.T), 'triangles', np.round(p.V.max(0) - p.V.min(0), 2))
+        def paint(P, N, limbs=limbs, light=light, side=side, sawn=sawn, i=i):
+            k = np.stack([l.near(P) for l in limbs]).argmin(0)
+            c = flat(P, '7b4629')
+            for j, l in enumerate(limbs):
+                m = np.flatnonzero(k == j)
+                if len(m):
+                    w, t = l.grain(P[m], 2.2, 6.0, 3 + i), l.grain(P[m], 6.0, 14.0, 13 + i)
+                    q = mix(c[m], '4a2413', 0.70 * step(0.02, 0.45, w))
+                    c[m] = mix(q, 'a05f36', 0.60 * step(0.02, 0.45, -w)) * (1 + 0.18 * t)[:, None]
+            c = mix(c, 'b87d4b', 0.45 * step(0.72, 0.98, N[:, 1]))
+            c = mix(c, 'a4663a' if side > 0 else '3c1e10', abs(side) * step(0.50, -0.15, N[:, 1]))
+            c *= light
+            for l in limbs:
+                for p, n, r, h in l.cuts:
+                    v = P - p
+                    d = np.linalg.norm(v - (v @ n)[:, None] * n, axis=1) / (r * np.sqrt(1 - h * h))
+                    on = step(0.35, 0.75, N @ n) * step(-0.0065, -0.0030, v @ n - h * r) * step(1.25, 1.05, d)
+                    face = flat(P, sawn) * (1 - 0.13 * step(0.25, 0.75, np.cos(d * 13.0)) * step(0.95, 0.80, d))[:, None]        # sawn wood with soft rings
+                    c = mix(c, '5a3320', 0.70 * on)                                                             # its rim of bark
+                    c = mix(c, face, on * step(0.92, 0.74, d))
+            return np.clip(c, 0, 1)
+        q = np.concatenate([np.concatenate([l.C - l.r[:, None], l.C + l.r[:, None]]) for l in limbs])
+        save_loose(name, [Part('wood', f, q.min(0) - 0.012, q.max(0) + 0.012, 0.0065, 1900, paint)], 512, (0.45, 0.30, 0.22), 0.06)
 
 
 # ---------------------------------------------------------------- stones
+def rim(a, b):
+    """A face that is seen exactly from its side, so it draws the outline from pixel a to pixel b; the stone lies on the right of that way."""
+    x, y = b[0] - a[0], a[1] - b[1]
+    return -y * Drawing.X + x * Drawing.Y
+
+
+class Chunk:
+    """The large flat faces of a broken stone: direction, mark on the painting, colour. Directions count as seen in the painting (right, up, towards the viewer); without one the face goes through three marks.
+    A mark (x, y, None, i) lies where that pixel shows face number i, so two faces meet exactly at a crease of the painting."""
+
+    def __init__(self, spot, faces, k=0.0040):
+        self.spot, self.A, self.o, self.k = spot, [], [], k
+        for n, q, _ in faces:
+            if n is None:
+                p, u, v = [self.place(m) for m in q]
+                n = np.cross(u - p, v - p)
+                n = unit3(n if n[1] > 0 else -n)
+            else:
+                n, p = unit3(n) @ spot.R, self.place(q)
+            self.A.append(n)
+            self.o.append(float(n @ p))
+        self.A, self.o, self.colour = np.array(self.A, F32), np.array(self.o, F32), np.array([hexc(f[2]) for f in faces], F32)
+
+    def place(self, q):
+        if q[2] is not None:
+            return self.spot.at(*q)
+        p, e, n = self.spot.at(q[0], q[1], 0.0), self.spot.at(q[0], q[1], 0.1), self.A[q[3]]
+        return p + (e - p) * (self.o[q[3]] - n @ p) / (n @ (e - p))
+
+    def crack(self, P, a, b, i, seed, wide=0.0016):
+        """A fine crack on face i from pixel a to pixel b, thin at both ends."""
+        a, b = self.place((*a, None, i)), self.place((*b, None, i))
+        l = np.linalg.norm(b - a)
+        u, q = (b - a) / l, P - (a + b) / 2
+        d = np.abs(q @ np.cross(u, self.A[i]) + 0.0040 * noise(P, 38.0, seed) + 0.0014 * noise(P, 120.0, seed + 1))
+        w = wide * step(l * 0.55, l * 0.25, np.abs(q @ u))
+        return step(1.0, 0.3, d / np.maximum(w, 1e-5)) * step(0.4, 0.7, (P @ self.A.T - self.o)[:, i] / 0.01 + 1)
+
+    def __call__(self, P, use=None, k=None):
+        """Distance to the body between these faces, its edges softly worn; k: how round they are."""
+        i, k = slice(None) if use is None else list(use), k or self.k
+        v = (np.asarray(P, F32) @ self.A[i].T - self.o[i]) / k
+        m = v.max(1)
+        return (m + np.log(np.exp(np.maximum(v - m[:, None], -30)).sum(1))) * k
+
+    def paint(self, P, N):
+        """The colour of the face that a point lies on, soft over the edges."""
+        w = np.exp(-np.abs(P @ self.A.T - self.o) / 0.004 + 6 * (N @ self.A.T - 1))
+        return (w @ self.colour) / w.sum(1, keepdims=True)
+
+
+def worn(f, P, N, e=0.006):
+    """How much the surface bends: about 1 on a sharp edge, 0 on a face, below 0 in a groove."""
+    a = np.cross(N, np.where(np.abs(N[:, 1:2]) < 0.8, A3(0, 1, 0)[None], A3(1, 0, 0)[None]))
+    a /= np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-6)
+    b = np.cross(N, a)
+    return sum(f((P + s * e * t).astype(F32)) for t in (a, b) for s in (-1, 1)) / e - 4 * f(P) / e
+
+
+def cushion(lobes, colours, seed):
+    """Moss: a few soft lobes that melt into one pad, each with its colour."""
+    def f(P):
+        d = None
+        for c, r in lobes:
+            e = ellipsoid(P, c, r)
+            d = e if d is None else smin(d, e, 0.022)
+        return d + 0.0022 * noise(P, 40.0, seed) + 0.0008 * noise(P, 90.0, seed + 1)
+
+    def paint(P, N):
+        q = P[:, None] - np.array([c for c, _ in lobes], F32)[None]
+        w = np.exp(-(q ** 2).sum(2) / 0.0005)
+        c = (w @ np.array([hexc(h) for h in colours], F32)) / w.sum(1, keepdims=True)
+        c = c * (1 + 0.10 * step(0.40, 0.95, N[:, 1]) + 0.10 * fbm(P, 60.0, 2, seed + 3))[:, None]
+        c = mix(c, '8c8038', 0.65 * step(0.15, -0.50, N[:, 1]))
+        return mix(c, '93862f', 0.40 * step(0.15, 0.60, fbm(P, 60.0, 2, seed + 2)))
+    lo, hi = np.min([np.subtract(c, r) for c, r in lobes], 0) - 0.012, np.max([np.add(c, r) for c, r in lobes], 0) + 0.012
+    return f, lo, hi, paint
+
+
 def stones():
-    parts = []
-    for i, (r, seed) in enumerate((((0.165, 0.100, 0.125), 3), ((0.215, 0.125, 0.150), 8), ((0.075, 0.050, 0.062), 12))):
-        rg = np.random.default_rng(seed)
-        cuts = []
-        for k in range(12):
-            n = rg.normal(size=3)
-            n[1] = abs(n[1])
-            n /= np.linalg.norm(n)
-            cuts.append((n.astype(F32), float(rg.uniform(0.80, 0.92))))
+    def grey(rock, faces, high, moss, cracks, seed):
+        def paint(P, N):
+            c = faces.paint(P, N) * (1 + 0.10 * fbm(P, 9.0, 3, seed) + 0.06 * fbm(P, 42.0, 2, seed + 4))[:, None]
+            w = worn(rock, P, N)
+            c = c * (0.93 + 0.07 * step(0.35 * high, 0.75 * high, P[:, 1]))[:, None]
+            c = mix(c, 'f8f6ef', 0.75 * step(0.72 * high, high, P[:, 1]) * step(0.0, 0.6, N[:, 1]))
+            c = mix(c, 'efece4', 0.70 * step(0.22, 0.80, w) * step(0.30, 0.85, N[:, 1]))
+            c = mix(c, '6e6058', 0.50 * step(-0.15, -0.70, w))
+            for i, q in enumerate(cracks):
+                c = mix(c, '63564f', 0.62 * faces.crack(P, *q, seed + 20 + 2 * i))
+            if moss:
+                c = mix(c, '4f4335', 0.60 * step(0.012, 0.0, moss(P)))                                    # dark where the moss lies on it
+            return mix(c, '7d6a50', 0.50 * step(0.040, 0.0, P[:, 1]))
+        return paint
+    done = {}
+    # stone_a: a small mountain with a low ledge on its left; the front is broken off along both
+    a = Spot((1.6667, 0, 0.0), 20, 1.08)
+    p = (1212, 755.5, 0.162)
+    s = Chunk(a, [((-0.31, 0.78, 0.55), p, 'ccc3b9'), ((-0.10, 0.76, 0.64), p, 'b3abad'), ((0.20, 0.78, 0.60), (1216, 757, 0.158), 'a9a4a8'), (rim((1196.6, 766), (1212, 756.5)), (1204, 761.3, 0.135), 'ddd8cc'), (rim((1192.5, 774), (1196.6, 766)), (1194.5, 770, 0.10), 'd6cfc0'),
+                  (rim((1210, 756), (1217, 757)), (1213, 756, 0.158), 'd6d2c8'), (rim((1216, 757), (1243.5, 778)), (1230, 767.5, 0.09), 'b4aaa2'), ((0.72, 0.68, 0.14), (1232, 780, None, 2), 'a3928a'), ((-0.1, 0.40, -0.92), (1212, 757, 0.135), 'b4aaa0'),
+                  ((-0.30, 0.22, 0.93), (1208, 783.5, None, 1), 'c2a899'), ((0.55, 0.30, 0.78), (1226, 788, None, 2), 'b49c8e'), (rim((1244, 778), (1244, 790)), (1244, 784, 0.030), 'ae9c90'), (rim((1181, 790), (1181.8, 778)), (1181.3, 785, 0.030), 'cdbfae'), ((0, -1, 0), (1213, 790, -0.022), '7d6a50'),
+                  ((-0.12, 0.98, 0.16), (1187, 780.8, None, 9), 'dfd9cd'), ((0.80, 0.55, 0.24), (1192.5, 780, None, 9), 'c0b6ae'), (rim((1182, 775.5), (1192, 773)), (1187, 774, 0.050), 'dcd6ca')])
+    back = unit3((0, 0.16, -1.0))                                                                               # nobody sees the back in the picture: it ends the stone in time
+    rock = lambda P: smax(smax(smin(s(P, range(0, 9), 0.0045), s(P, (14, 15, 16), 0.0060), 0.005), s(P, range(9, 14), 0.0055), 0.012), P @ back - 0.1340, 0.012) + 0.0010 * noise(P, 17.0, 3)
+    f, lo, hi, paint = cushion([(a.at(x, y, h), (r, r, r)) for x, y, h, r in ((1225.3, 795.3, 0.023, 0.0265), (1230.3, 791.6, 0.029, 0.0260), (1235, 788.6, 0.034, 0.0255), (1239.3, 786, 0.036, 0.0245), (1234.5, 793.4, 0.015, 0.0250))],
+                               ('d8be50', 'cdb75c', 'd6c587', 'e0d3ae', 'b5a34f'), 6)
+    done['stone_a'] = [Part('rock', rock, (-0.20, -0.03, -0.15), (0.20, 0.18, 0.15), 0.0060, 640, grey(rock, s, 0.155, f, [((1199, 785.5), (1216, 788.5), 9), ((1201, 766), (1199.5, 777), 0), ((1204, 768), (1222, 776), 8)], 3)), Part('moss', f, lo, hi, 0.0050, 460, paint)]
+    # stone_b: a broad block with a light face to the left, a large one towards the viewer and a dark one to the right
+    b = Spot((-0.4, 0, 1.2898), 0, 1.05)
+    u, v = (762, 958.5, 0.072), (786, 966, 0.081)
+    t = Chunk(b, [(None, (u, v, (795, 935, 0.176)), 'e6d8bf'), (None, (v, (797, 934, 0.177), (811, 976.5, 0.056)), 'aea5a5'), ((0.45, 0.33, 0.83), (811, 976, None, 1), 'aa9a96'), ((-0.12, 0.16, 0.98), (811, 976.5, None, 1), 'a89284'), ((-0.58, 0.22, 0.785), (772, 962.0, None, 0), 'cfb3a6'),
+                  (rim((756, 976), (756.5, 960)), (756.5, 967, 0.045), 'cdbfae'), (rim((760.5, 955), (787, 936)), (774, 944.6, 0.110), 'd2c8b6'), (rim((792, 933.6), (810, 933.6)), (801, 933.6, 0.176), 'cfc8bb'), (rim((812, 935), (843, 957)), (828, 946.2, 0.110), 'b0a69e'), (rim((846.3, 962), (845.5, 980)), (846, 970, 0.045), 'a4948c'),
+                  ((-0.2, 0.40, -0.90), (798, 934, 0.120), 'b8aea4'), ((0, -1, 0), (800, 975, -0.024), '7d6a50')])
+    rear = unit3((0, 0.05, -1.0))
+    block = lambda P: smax(t(P), P @ rear - 0.0770, 0.012) + 0.0012 * noise(P, 14.0, 8)
+    cracks = [((820.5, 946.5), (829, 952.5), 1), ((829, 952.5), (833, 951.5), 1), ((776, 955), (783, 949), 0), ((790, 945), (806, 958), 10)]
+    B, rng, bl = Bunch(), np.random.default_rng(5), petal(na=4, m=2, width=1.0, dome=0.40, bend=0.45, tip=0.45, belly=0.55)
+    for x, y, h, lean, count, size in ((804, 987.7, 0.0, (-0.10, 1.0, 0.45), 15, 0.050), (821, 986.2, 0.0, (0.30, 1.0, 0.40), 15, 0.050)):         # two bright tufts at the foot
+        c, ax = b.at(x, y, h), unit3(lean)
+        F = frame(ax, (0, 0, 1))
+        for i in range(count):
+            w, o = i * 2.4 + 0.3 * rng.normal(), 0.92 * np.sqrt((i + 0.4) / count)                                # from the middle outwards
+            d = ax + o * (np.cos(w) * F[:, 0] + np.sin(w) * F[:, 2])
+            l = size * (1.08 - 0.30 * o + 0.08 * rng.normal())
+            B.leaf(bl, c - 0.012 * ax + 0.012 * o * (np.cos(w) * F[:, 0] + np.sin(w) * F[:, 2]), frame(d, ax - 0.4 * d), (l, l * 0.44, l * 0.44), np.clip(0.80 - 0.42 * o + 0.30 * bl[3] - 0.10 + 0.05 * rng.normal(), 0.02, 0.98), soft=c - 0.06 * ax, mix_n=0.75)
+    done['stone_b'] = [Part('rock', block, (-0.25, -0.03, -0.18), (0.25, 0.21, 0.20), 0.0070, 700, grey(block, t, 0.175, None, cracks, 8))], B
+    # stone_c: a smooth pebble, longer than wide: turned one way it looks flat, the other way it stands up
+    turn = rot(0, 30, 0)
 
-        def f(P, r=A3(*r), cuts=cuts, seed=seed):
-            q = (P - A3(0, r[1] * 0.62, 0)) / r
-            d = np.linalg.norm(q, axis=1) - 1
-            for n, o in cuts:
-                d = smax(d, q @ n - o, 0.07)
-            return d * float(r.min()) + 0.004 * noise(P, 12.0, seed)
+    def pebble(P):
+        d = ellipsoid(P, (0, 0.028, 0), (0.080, 0.0445, 0.0555), turn)
+        for m, o in (((0.55, 0.80, 0.25), 0.0445), ((-0.75, 0.45, 0.48), 0.0545), ((0.10, 0.55, -0.83), 0.0450)):               # water has worn it flat here and there
+            d = smax(d, (P - A3(0, 0.028, 0)) @ unit3(m) - o, 0.024)
+        return d + 0.0030 * noise(P, 13.0, 12)
 
-        def paint(P, N, seed=seed):
-            c = flat(P, 'a19a93') * (1 + 0.12 * fbm(P, 9.0, 3, seed))[:, None]
-            c = mix(c, '716a66', 0.6 * step(0.2, -0.5, N[:, 1]))
-            c = mix(c, 'd6cec2', 0.55 * step(0.35, 0.95, N[:, 1]))
-            return mix(c, '8a8a3c', 0.45 * step(0.05, 0.0, P[:, 1]) * step(-0.1, 0.3, noise(P, 9.0, seed + 1)))
-        hi = A3(*r) * 1.2
-        parts.append(Part(f'stone_{"abc"[i]}', f, (-hi[0], -0.03, -hi[2]), (hi[0], hi[1] * 1.6, hi[2]), 0.0085 if i < 2 else 0.005, (420, 480, 220)[i], paint, keep=lambda V: V[:, 1] > -0.02))
-    build(parts, hide_depth=0.5)
-    for p in parts:
-        shade([p], p.f, reach=0.08, n=16, steps=4, ground=0.0)
-        save_plant(os.path.join(OUT, p.name + '.glb'), p.name, None, None, [p], wood_size=256, wood_tint=(0.42, 0.38, 0.36))
-        print(f'{time.time() - t0:5.1f}s', p.name, len(p.T), 'triangles', np.round(p.V.max(0) - p.V.min(0), 2))
+    def pink(P, N):
+        c = flat(P, 'd9bdb2') * (1 + 0.10 * fbm(P, 20.0, 3, 12))[:, None]
+        c = mix(c, 'cfc4c4', 0.80 * step(0.40, 0.95, N[:, 1]))
+        c = mix(c, 'a07e72', 0.30 * step(0.25, 0.65, fbm(P, 60.0, 3, 31)))
+        return mix(c, '9a7a68', 0.45 * step(0.0, -0.7, N[:, 1]))
+    done['stone_c'] = [Part('rock', pebble, (-0.095, -0.03, -0.08), (0.095, 0.085, 0.08), 0.005, 400, pink)]
+    for name, parts in done.items():
+        parts, B = parts if isinstance(parts, tuple) else (parts, None)
+        save_loose(name, parts, 256 if name == 'stone_c' else 512, (0.42, 0.38, 0.36), B=B)
 
 
 # ---------------------------------------------------------------- watering can, origin at the grip, spout towards +X

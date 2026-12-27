@@ -86,8 +86,8 @@ func _ground(m: Dictionary) -> void:
 	mat.set_shader_parameter("sand", load(way % "assets/sand_tone.png"))
 	mat.set_shader_parameter("mask_center", Vector2(m.center[0], m.center[1]))
 	mat.set_shader_parameter("mask_span", m.span)
-	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.91), P.get("sg", 0.685), P.get("sb", 0.72)))
-	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.60), P.get("tb", 0.77)))
+	mat.set_shader_parameter("soil_tint", Vector3(P.get("sr", 0.945), P.get("sg", 0.685), P.get("sb", 0.68)))
+	mat.set_shader_parameter("turf_tint", Vector3(P.get("tr", 0.665), P.get("tg", 0.60), P.get("tb", 0.81)))
 	for k in ["tile_line", "tile_tone", "relief"]:
 		if P.has(k): mat.set_shader_parameter(k, P[k])
 	mi.material_override = mat

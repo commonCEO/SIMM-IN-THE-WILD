@@ -20,7 +20,7 @@ void fragment() {
 	vec4 mk = mask_at(wp.xz);
 	float m = mk.r;
 	vec3 s = texture(soil, wp.xz * 0.5).rgb * soil_tint;
-	s *= pow(vec3(texture(sand, (wp.xz - mask_center) / mask_span + 0.5).r * 1.5), vec3(0.82, 1.0, 1.28));      // darker earth is browner
+	s *= pow(vec3(texture(sand, (wp.xz - mask_center) / mask_span + 0.5).r * 1.5), vec3(1.18, 1.0, 0.76));      // the painting keeps one hue in light and shade, and the film curve would not
 	vec3 t = texture(turf, wp.xz * turf_size).rgb * turf_tone(wp.xz, mk);
 	vec2 w2 = wp.xz + 0.006 * (vec2(vn(wp.xz * 9.0), vn(wp.xz * 9.0 + 31.0)) - 0.5);      // laid by hand: slabs of uneven width, seams a little worn
 	w2 += 0.075 * (vec2(vn(vec2(wp.x * 1.3, 4.0)), vn(vec2(9.0, wp.z * 0.9))) - 0.5);
@@ -36,7 +36,7 @@ void fragment() {
 	float seam = max(line.x, line.y) * inside;
 	s *= mix(vec3(1.0), vec3(0.60, 0.54, 0.46), tile_line * 2.0 * seam);
 	s *= 1.0 + tile_tone * (h2(id + 3.0) - 0.5) * 2.0 * inside + 0.10 * (vn(wp.xz * 1.7 + 5.0) - 0.5);
-	s = mix(s * vec3(0.84, 0.83, 0.72), s, smoothstep(0.35, 0.95, mk.g));                 // damp and dark towards the grass
+	s = mix(s * vec3(0.83, 0.85, 0.71), s, smoothstep(0.35, 0.95, mk.g));                 // damp and dark towards the grass
 	ALBEDO = mix(t, s, m) * mix(vec3(0.30, 0.27, 0.24), vec3(1.0), mk.a);
 	float d = max(0.006, max(px.x, px.y));
 	vec2 slope = vec2(bumps(wp.xz + vec2(d, 0.0)) - bumps(wp.xz - vec2(d, 0.0)), bumps(wp.xz + vec2(0.0, d)) - bumps(wp.xz - vec2(0.0, d))) / (2.0 * d) * 0.010 * relief;
