@@ -445,5 +445,5 @@ for uv_ in B.UV:                                            # dark inside, betwe
     i += len(uv_)
 pal = palette([(0.0, '1e290b', '28350e', '323f10'), (0.25, '4c5610', '626a14', '787c18'), (0.50, '8c8a18', 'b0a81e', 'cabc26'), (0.72, 'baae22', 'dccb2c', 'eeda3c'), (0.88, 'dcc832', 'f2de48', 'faea64'), (1.0, 'eedc52', 'f9ec72', 'fdf49a')])
 wood[0].N = unit_rows(wood[0].N + 0.45 * UP).astype(F32)                                    # the bark takes some light from the sky, so the trunks are not flat
-nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024)
+nt, V = save_plant(out, 'birch', B, pal, wood, wood_size=1024, apart=True)                   # the scene lights the trunks from the front left
 print(f'{time.time() - t0:5.1f}s', nt, 'triangles, height', round(float(V[:, 1].max()), 2), 'width', np.round(V.max(0) - V.min(0), 2))

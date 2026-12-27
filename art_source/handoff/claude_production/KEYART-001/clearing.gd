@@ -38,6 +38,7 @@ func _ready() -> void:
 	if apart: add_child(Look.tree_sun(P))
 	add_child(Look.fill(P))
 	add_child(Look.face(P))
+	add_child(Look.trunk(P))
 	add_child(Look.bounce(P))
 	_ground(L.mask)
 	for it in L["items"]:
@@ -116,6 +117,7 @@ func _place(it: Dictionary) -> void:
 	elif it.asset == "bench": Look.crafted(n)
 	elif not it.get("dim", true):                       # a thing whose shade the painting does not have
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for m: MeshInstance3D in n.find_children("*_wood", "MeshInstance3D", true, false): m.layers |= Look.WOOD      # the trunks of the birch
 	if P.get("bare", 0.0) == 2.0 and it.asset in TREES:
 		n.visible = it.get("dim", true)
 		for m in n.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY

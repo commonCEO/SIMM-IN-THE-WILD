@@ -502,8 +502,8 @@ def core(B, c, r, shade=0.06, squash=(1, 1, 1), n=1):
     B.add(V * r * np.asarray(squash) + c, V, T, np.stack([np.full(12, 0.2), np.full(12, shade)], 1))
 
 
-def save_plant(path, name, B, pal, wood=None, wood_size=1024, wood_tint=(0.55, 0.42, 0.34), leaf_rough=0.95, wood_rough=0.95, strength=0.9, extra=()):
-    """Writes leaves (palette material), baked solid parts and extra patches (V, N, T, UV, image, roughness) into one GLB."""
+def save_plant(path, name, B, pal, wood=None, wood_size=1024, wood_tint=(0.55, 0.42, 0.34), leaf_rough=0.95, wood_rough=0.95, strength=0.9, extra=(), apart=False):
+    """Writes leaves (palette material), baked solid parts and extra patches (V, N, T, UV, image, roughness) into one GLB. apart: wood and leaves become two nodes."""
     g = Glb()
     prims, nt, allV = [], 0, []
     if wood:
@@ -526,7 +526,12 @@ def save_plant(path, name, B, pal, wood=None, wood_size=1024, wood_tint=(0.55, 0
         prims.append(g.prim(V, N, T, lm, uv=UV))
         nt += len(T)
         allV.append(V)
-    g.node(name, mesh=g.mesh(name, prims))
+    if apart:
+        root = g.node(name)
+        for part, p in zip(('wood', 'leaves'), prims, strict=True):
+            g.node(f'{name}_{part}', parent=root, mesh=g.mesh(f'{name}_{part}', [p]))
+    else:
+        g.node(name, mesh=g.mesh(name, prims))
     g.save(path)
     return nt, np.concatenate(allV)
 

@@ -62,6 +62,7 @@ static func environment(p := {}) -> Environment:
 
 const TREES := 8      # render layer of the trees
 const CRAFTED := 16   # render layer of built things that get the soft light of the people from the front left
+const WOOD := 32      # render layer of the pale trunks of the birch
 const ALL := 0xFFFFF
 
 # The trees have a sun of their own, the same in every way: they shade themselves and each other, but not the clearing.
@@ -111,6 +112,18 @@ static func face(p := {}) -> DirectionalLight3D:
 # The painting lights the left sides of the workbench as strongly as the people. The right sides stay in the shade.
 static func crafted(n: Node) -> void:
 	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false): m.layers = 1 | CRAFTED
+
+# The painted birch trunks are bright on the left edge and grey brown on the right, although their crown is above them.
+static func trunk(p := {}) -> DirectionalLight3D:
+	var s := DirectionalLight3D.new()
+	s.rotation_degrees = Vector3(-17.0, p.get("trunk_yaw", -96.0), 0)
+	s.light_color = Color(p.get("trunk", "ffdfa4"))
+	s.light_energy = p.get("trunk_energy", 1.25)
+	s.name = "trunk"
+	s.light_specular = 0.0
+	s.light_cull_mask = WOOD
+	s.shadow_enabled = false
+	return s
 
 static func fill(p := {}) -> DirectionalLight3D:
 	var s := DirectionalLight3D.new()
