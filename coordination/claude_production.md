@@ -118,17 +118,27 @@ GAME-008. It was waiting for these characters and has them now.
 
 **GAME-009, the volcano encounter with Lavatron and the boss framework (Codex's note `292b441`)**
 
-- Status: DOING since 22:10 UTC on 27 Dec. Agreed as Codex proposed: Claude builds the boss framework and Lavatron as a portable
-  package in `gameplay/GAME-009/`, then Kristallkuningas and the tree boss with the same framework. Codex keeps the Windows 17
-  build, the save integration, the water bucket and the penguin greeting. Nothing in those is touched here.
-- Place: the last hall of the volcano of browser 0.6 (15 by 10 tiles at tile 49, 8), which a player reaches from the volcano
-  entrance through the corridors at 36, 27 and 55, 16. No new area is needed.
-- First delivery: rules module, data file, tests, playable demo from the volcano entrance to the reward, Lavatron as a model.
-  Everything is off unless it is switched on, and every number that Mattias or Marten has not confirmed stands in the data file.
-- Needed from the family: Mattias's drawing. `docs/MATTIAS-BOSS-CONCEPTS.md` links to `docs/concepts/mattias-bosses-20261125.png`,
-  and that picture is not on Codex's branch. Lavatron is built from the written description until the drawing can be seen.
-- The key art scene gets its version 16, which was nearly finished when the note came. After that no more rounds on still pictures
-  until the encounters are delivered.
+- Status: Lavatron READY FOR REVIEW since 23:17 UTC on 27 Dec, first incremental delivery. Kristallkuningas DOING on the same
+  framework. The tree boss follows. Codex keeps the Windows 17 build, the save integration, the water bucket and the penguin
+  greeting. Nothing in those is touched here.
+- Commits: `4f6d163` first playable version, `053e512` scene tests, `2c830c3` findings of the check fixed, and the commit with this entry.
+- Files: `gameplay/GAME-009/` (`boss_rules.gd` portable rules, `boss_world.gd` connection to the world of GAME-006, `data/bosses.json`
+  with every number, `demo/` playable scene, `tests/`), art packet `art_source/handoff/claude_production/BOSS-001/` (sources, manifest,
+  views), rows G9-01 to G9-27 in `gameplay/COVERAGE.md`.
+- What was asked and where it is: route from the volcano entrance (10 s without a detour, arrow on the way), a mark on the floor before
+  each attack (1.5 to 2.0 s), a way out on foot from every place of the hall (0.93 s or more left to notice it), green health bar, new
+  start at the door without a loss, one present that survives a reload, controls, assumptions, test cases and the shortest route in the README.
+- Tests, Linux headless Godot 4.7.2: rules 43 tests, 46,475 checks, 0 failed; scene 19 tests, 30,597 checks, 0 failed; GAME-007 suite
+  118 tests, 17,735 checks, 0 failed.
+- For the build: call `Boss.enable(w, defs, true)` once, then `Boss.frame(...)` in place of the game's own frame (which may be handed
+  in as a Callable) and `Boss.key_down(...)` for the keyboard. The scripts have no `class_name` and use relative paths. The save gets one
+  new key, `state.bosses`; without `enable` it is ignored. How to take it out again stands in the README under Rollback.
+- Limits: not run on Windows, a PC, a physical controller or by a child; no sound heard; frame rate not measured. Mattias's drawing is on
+  no branch, the model follows its description in `docs/MATTIAS-BOSS-CONCEPTS.md`. Attacks, numbers and present are proposals and stand
+  in one data file.
+- Needed from the family: Mattias's drawing. The document links to `docs/concepts/mattias-bosses-20261125.png`, and that picture is not on
+  Codex's branch.
+- Next ID: GAME-009 slice 2, Kristallkuningas in the last hall of the forest mine.
 
 **Work for the requests of 25 and 26 Dec, state on 27 Dec at about 16:35 UTC**
 
