@@ -103,7 +103,7 @@ Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the 
 - The textures of Simm, Leina and Bronkings hold no light. `people.gdshader` gives skin, hair and cloth a soft border between light and shade. Eyes, metal and glowing things keep the materials of their files (`look.gd`, `people()`).
 - Two lights without shadows reach only the people: one on the face, one from the ground. Their colours follow the hour. At night the face keeps the colour of skin.
 - The light of the torch stands 0.8 m above its flame and 0.6 m towards the camera. Light from below made Simm's face look scary.
-- The camera looks down on everybody. A person who talks lifts the head: Bronkings 7 degrees, Leina 5, Simm 6 (`demo/actor.gd`, `LIFT`). The bone `head` is turned after the action of the file has been played. The files are not changed.
+- The camera looks down on everybody. A person who talks lifts the head: Bronkings 7 degrees, Leina 5, Simm 6 (`demo/actor.gd`, `LIFT`). The bone `head` is turned after the action of the file has been played. Leina also lowers the hand with the flowers, or they hide the smile (`LOWER`). The files are not changed.
 - A soft dark patch on the ground follows every person.
 
 ## What was run
@@ -123,7 +123,7 @@ godot --headless --path . --script res://tests/run_play.gd
 ```
 
 - `run_tests.gd`: 41 tests, 7166 checks, 0 failed.
-- `run_play.gd`: 29 tests, 438 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_play.gd`: 30 tests, 446 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:

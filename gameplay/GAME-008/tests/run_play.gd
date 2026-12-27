@@ -20,6 +20,7 @@ const TESTS := [
 	"test_tools_choose_themselves",
 	"test_full_bag_loses_nothing",
 	"test_heads_go_up_in_a_talk",
+	"test_flowers_leave_the_smile_free",
 	"test_preview_starts_on_free_ground",
 	"test_build_lift_and_take_apart",
 	"test_chest_bed_and_furnace",
@@ -401,6 +402,35 @@ func test_heads_go_up_in_a_talk() -> bool:
 		m._close_talk()
 		run(1.5)
 		same(a.rig.nod, [], "%s: and down again" % id)
+	return true
+
+
+func test_flowers_leave_the_smile_free() -> bool:
+	# Leina holds the flowers of the painting. In a talk the hand sinks, wherever Simm stands and Leina turns to
+	var a = m.world.people.leina
+	var flowers = a.rig.holds.filter(func(h): return h.bone == a.bone("hand_r"))[0].node
+	var tried := 0
+	for i in 8:
+		var q: Vector2 = m.world.yard.things.leina.at + Vector2.RIGHT.rotated(i * TAU / 8) * 0.62
+		if not m.world.yard.free_at(q): continue
+		m.pos = q
+		m._talk("leina")
+		run(1.5)
+		await draw()
+		if a.ahead().y < -0.3:                  # Leina's back is turned to the camera
+			m._close_talk()
+			continue
+		tried += 1
+		var r := Rect2()
+		for n in flowers.find_children("*", "MeshInstance3D", true, false):
+			for k in 8:
+				var p: Vector2 = m.world.screen(n.to_global(n.get_aabb().get_endpoint(k)))
+				r = r.expand(p) if r.has_area() or r.position != Vector2.ZERO else Rect2(p, Vector2.ZERO)
+		var mouth: Vector2 = m.world.screen(a.to_global(Vector3(0, 1.13, 0.12)))
+		check(r.has_area() and not r.grow(4).has_point(mouth), "Simm at %d: the flowers %s leave the mouth %s free" % [i, r, mouth])
+		m._close_talk()
+		run(1.0)
+	check(tried >= 3, "places tried (%d)" % tried)
 	return true
 
 

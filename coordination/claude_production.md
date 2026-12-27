@@ -119,7 +119,7 @@ GAME-008. It was waiting for these characters and has them now.
   pictures switched on. Only the key art scene uses them.
 - **GAME-008, the clearing as a playable prototype:** REVIEW. `gameplay/GAME-008/README.md`, rows G8-01 to G8-34 in
   `gameplay/COVERAGE.md`. Since 27 Dec it holds the new people, trees, boulder, ground and light. 41 tests with 7,166
-  checks and 29 tests with 438 checks, 0 failed, on Linux without a window (00:35 UTC on 27 Dec).
+  checks and 30 tests with 446 checks, 0 failed, on Linux without a window (00:40 UTC on 27 Dec).
 - **KEYART-001, the painted clearing in Godot.** DOING. The people are done, the scene round goes on: birch, bushes, stones,
   flower mound, tent vines and flowers. The notes `K001_NOTES.md` and the picture `review/clearing_v4.png` still describe
   the state of 25 Dec.

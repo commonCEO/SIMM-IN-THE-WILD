@@ -8,6 +8,8 @@ const BEAT := 0.4                        # seconds from one step of the walk act
 const HOP := 0.045                       # metres; see step()
 const LIFT := {"bronkings": 7.0, "leina": 5.0, "simm": 6.0}      # degrees; the camera looks down on everybody, so a speaker lifts the head
 
+const LOWER := {"leina": ["forearm_r", 0.5]}      # share of the painted stance that this arm gives up in a talk, or the flowers hide the smile
+
 signal landed                            # a foot meets the ground
 
 var model: Node3D
@@ -33,6 +35,7 @@ var _rng := RandomNumberGenerator.new()
 class Rig extends SkeletonModifier3D:
 	var turns := []                      # [bone, turn in the person's own space], the painted stance
 	var stance := 1.0
+	var low := {}                        # bone -> share of its painted turn that is taken back
 	var bend := []                       # [bone, turn]: the swing or the reach of this moment
 	var gait := []                       # [bone, turn]: the knees while walking
 	var nod := []                        # [bone, turn]: the lifted head
@@ -40,7 +43,7 @@ class Rig extends SkeletonModifier3D:
 
 	func _process_modification() -> void:
 		var sk := get_skeleton()
-		for t in turns: _turn(sk, t[0], Quaternion.IDENTITY.slerp(t[1], stance))
+		for t in turns: _turn(sk, t[0], Quaternion.IDENTITY.slerp(t[1], stance * (1.0 - low.get(t[0], 0.0))))
 		for t in gait: _turn(sk, t[0], t[1])
 		for t in bend: _turn(sk, t[0], t[1])
 		for t in nod: _turn(sk, t[0], t[1])
@@ -140,6 +143,7 @@ func step(dt: float) -> void:
 			landed.emit()
 	lift = lerpf(lift, 1.0 if speaks else 0.0, 1.0 - exp(-6.0 * dt))
 	rig.nod = [[bone("head"), Quaternion(Vector3.RIGHT, deg_to_rad(-LIFT.get(str(name), 0.0) * lift))]] if lift > 0.001 else []
+	if LOWER.has(str(name)): rig.low = {bone(LOWER[str(name)][0]): LOWER[str(name)][1] * lift}
 	hop = lerpf(hop, up, 1.0 - exp(-40.0 * dt))
 	model.position.y = hop
 	_blink -= dt

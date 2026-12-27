@@ -1321,7 +1321,7 @@ The steps were played in browser 0.6 in headless Chromium 158 with a synthetic p
 
 ## GAME-008: the clearing, playable, with the new interface (a test bed for the UX review and the Stardew Valley research of 25 December 2026)
 
-Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (41 tests, 7166 checks) and `tests/run_play.gd` (29 tests, 438 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
+Module: `gameplay/GAME-008/camp.gd` (rules), `yard.gd` (ground), `ui/` (pages and signs), `demo/` (the playable scene). Tests: `gameplay/GAME-008/tests/run_tests.gd` (41 tests, 7166 checks) and `tests/run_play.gd` (30 tests, 446 checks), last run on 27 December 2026 on Linux, headless, with Godot 4.7.2. Spec: the user's requests of 25 December 2026, `coordination/claude_ux_review.md` and `coordination/claude_stardew_research.md`. Browser evidence: `fixtures/ux_route.json` (browser 0.6 at 1920 x 1080 in headless Chromium 158 with a synthetic pad) and `data/game.json`, exported from `src/`.
 
 Rows with "proposal" in the rule are not browser 0.6. They wait for the user's and Codex's decision. PC column: Fable has not seen the PC, so every row is unknown.
 
@@ -1359,7 +1359,7 @@ Rows with "proposal" in the rule are not browser 0.6. They wait for the user's a
 | G8-30 | The whole way from the title to Leina's carrots by controller | the rows above | `test_whole_way_by_controller` | pass (39 presses, 59 s with pauses for reading) | unknown |
 | G8-32 | Proposal: the title shows the clearing with Simm, Leina and Bronkings, and no button lies on them; wherever Simm can walk, his feet and his whole head stay in the picture | 0.6 shows a card with Simm and Nups over the darkened world, and its camera follows Simm | `test_title_hides_nobody`, `test_simm_stays_in_the_picture` (windows from 4:3 to 32:9) | pass | unknown |
 | G8-33 | Proposal: the preview of a new thing starts on free ground. Simm turns to the nearest side on which it fits, in steps of 30 degrees; when nothing fits he stays as he is | 0.6 starts 48 px along the aim, free or not (G5C-23) | `test_yard_preview_starts_on_free_ground`, `test_preview_starts_on_free_ground` | pass | unknown |
-| G8-34 | Proposal: a person who talks lifts the head by a few degrees, because the camera looks down; the actions of the files stay as they are | none in 0.6 | `test_heads_go_up_in_a_talk` | pass (Bronkings 7, Leina 5 degrees) | unknown |
+| G8-34 | Proposal: a person who talks lifts the head by a few degrees, because the camera looks down, and Leina lowers the hand with the flowers, so that they leave the smile free; the actions of the files stay as they are | none in 0.6 | `test_heads_go_up_in_a_talk`, `test_flowers_leave_the_smile_free` | pass (Bronkings 7, Leina 5 degrees) | unknown |
 | G8-31 | Not modelled: monsters, damage and defeat, thirst, fuel, water, fishing and the bow in use, rooms, other regions, saving, B for Nups to wait or follow, taking out stumps, turning the camera | README, "Left out" | none | not built | unknown |
 
 ### Player path: from the title to Leina's carrots by controller (GAME-008)
