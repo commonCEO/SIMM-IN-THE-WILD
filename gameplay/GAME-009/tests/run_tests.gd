@@ -47,9 +47,11 @@ const TESTS := [
 	"test_bats_are_neither_lost_nor_doubled",
 	"test_two_bosses_in_one_cave",
 	"test_a_boss_outside",
+	"test_the_clearing_at_night",
 	"test_running_out_of_the_door_still_wins",
 	"test_simm_stands_before_the_resting_face",
 	"test_the_king_by_pad",
+	"test_the_tree_by_pad",
 	"test_the_king_comes_after_the_crystal",
 	"test_a_save_in_the_middle",
 	"test_hunger_waits_in_the_hall",
@@ -179,7 +181,7 @@ func test_data_is_complete() -> bool:
 		for c in [[d.leash[0], d.leash[1]], [d.leash[2], d.leash[3]]]:
 			check(room.grow(-float(d.body) - 60.0).has_point(Rules.place(c)), id + ": Simm fits between the boss and every wall")
 		var door := Rules.place(d.door)
-		check(not t.blocked(w, door.x, door.y, false, true), id + ": the door is free")
+		check(not t.blocked(w, door.x, door.y, false, d.where != "outside"), id + ": the door is free")
 		check(d.stages[0].from == 1.0, id + ": the first stage starts full")
 		for i in range(1, d.stages.size()):
 			check(d.stages[i].from < d.stages[i - 1].from and d.stages[i].from > 0, id + ": stages go down")
@@ -273,6 +275,7 @@ func test_damaged_saves() -> bool:
 func test_every_mark_can_be_left_in_time() -> bool:
 	_time_left("lavatron", lava())
 	_time_left("king", P.defs().king)
+	_time_left("tree", P.defs().tree)
 	_time_left("pebble", second())
 	return true
 
@@ -292,7 +295,7 @@ func _time_left(id: String, d: Dictionary) -> void:
 		for i in range(-1, int(room.size.x / STEP) + 1):
 			for j in range(0, int(room.size.y / STEP) + 6):
 				var q := room.position + Vector2(i + 0.5, j + 0.5) * STEP
-				var ok: bool = not t.blocked(w, q.x, q.y, false, true) and q.distance_to(boss) >= d.body
+				var ok: bool = not t.blocked(w, q.x, q.y, false, d.where != "outside") and q.distance_to(boss) >= d.body
 				for r in d.rims:
 					ok = ok and q.distance_to(Vector2(r[0], r[1]) * 32.0) >= r[2]
 				if ok:
@@ -915,6 +918,11 @@ func test_mistakes_in_the_data_are_named() -> bool:
 		var w := P.world(["hand", "axe", "pickaxe", "torch"], false)
 		Boss.enable(w, {"pebble": d, "lavatron": lava()})
 		check(w.boss_defs.keys() == ["lavatron"], "left out, the other one stays")
+	var odd := second()
+	odd.gift.items = {"stoen": 5}
+	var bag := P.world(["hand"], false)
+	Boss.enable(bag, {"pebble": odd, "lavatron": lava()})
+	check(bag.boss_defs.keys() == ["lavatron"], "a present that the bag does not know is a mistake")
 	return true
 
 
@@ -1021,6 +1029,32 @@ class Meadow extends "res://fixtures/real_terrain.gd":
 	func blocked(_w, _x: float, _y: float, _boat := false, _cave := false) -> bool: return false
 
 
+## The clearing at nightfall: what 0.6 sends in the dark stays out of it, and so does a wolf that follows Simm.
+func test_the_clearing_at_night() -> bool:
+	var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, "tree"), "child", 4)
+	var d: Dictionary = pl.w.boss_defs.tree
+	var zone := Rect2(d.quiet[0][0] * 32.0, d.quiet[0][1] * 32.0, d.quiet[0][2] * 32.0, d.quiet[0][3] * 32.0)
+	check(zone.encloses(Rules.hall(d).grow(48.0)) and zone.has_point(Rules.place(d.door)), "the quiet part is larger than the clearing")
+	var at := Vector2(zone.position.x - 14.0, Rules.place(d.door).y)      # beside the way in
+	var wolf := {"type": "wolf", "x": at.x, "y": at.y, "homeX": at.x, "homeY": at.y, "hp": 4, "dir": 0.0, "timer": 1.0, "step": 0.0}
+	pl.w.animals.append(wolf)
+	var chased := false
+	pl.w.state.time = 290.0
+	var seen := 0
+	var t := 0.0
+	while t < 200.0 and pl.w.boss.mode != "won":
+		pl._play()
+		t += pl.DT
+		chased = chased or wolf.get("chasing", false) == true
+		seen = maxi(seen, pl.w.zombies.filter(func(z): return not z.has("boss")).size())
+		for c in pl.w.zombies + pl.w.animals:
+			if not c.has("boss"): check(not zone.has_point(Vector2(c.x, c.y)), "%s stays out" % c.get("type", "a creature of the night"))
+	check(pl.w.state.time > 300.0 and seen > 0, "night came, %d creatures walk in the forest" % seen)
+	check(chased, "the wolf has seen Simm")
+	check(pl.w.boss.mode == "won", "the fight goes on as by day")
+	return true
+
+
 ## A boss of the open land: the same fight, with swings and with arrows, by day and into the night.
 func test_a_boss_outside() -> bool:
 	for tool in ["axe", "bow"]:
@@ -1055,7 +1089,7 @@ func test_a_boss_outside() -> bool:
 
 ## While it rests, its head hangs low in front. Simm stays before the face and still reaches it with a swing, from every side.
 func test_simm_stands_before_the_resting_face() -> bool:
-	for id in ["lavatron", "king"]:
+	for id in ["lavatron", "king", "tree"]:
 		for side in 12:
 			var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, id))
 			var f: Dictionary = pl.w.boss
@@ -1109,6 +1143,45 @@ func test_the_king_by_pad() -> bool:
 	pl.w.paused = false
 	pl.frame()
 	check(pl.w.boss.mode == "won" and Boss.record(pl.w, "king").gift == "taken", "a friend after a reload")
+	check(Boss.record(pl.w, "lavatron").won == false, "Lavatron knows nothing of it")
+	return true
+
+
+## The old tree: the whole way by controller, three kinds of players, the present, a reload.
+func test_the_tree_by_pad() -> bool:
+	for kind in ["quick", "child", "beginner"]:
+		var secs := []
+		var lost := []
+		var again := 0
+		var met := {}
+		for seed_ in 8:
+			var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, "tree") if seed_ else P.world(["hand", "axe", "pickaxe", "torch"], true, "tree"), kind, seed_ + 1)
+			if seed_ == 0:
+				check(pl.walk_in("tree"), "%s walks in" % kind)
+				check(not pl.w.state.inCave, "in the open")
+			check(pl.w.boss_id == "tree" and pl.w.boss.mode == "sleep", "the tree sleeps in the clearing")
+			var t := pl.fight(400.0)
+			check(pl.w.boss.mode == "won", "%s %d wins" % [kind, seed_])
+			secs.append(roundi(t))
+			var ev := types(pl.events)
+			lost.append(ev.count("hurt") + ev.count("fall"))
+			again += ev.count("again")
+			for e in pl.events:
+				if e.get("attack", "") != "": met[e.attack] = true
+			check(ev.count("stage") == 1, "one new stage")
+		print("    tree, %s: seconds %s, hearts lost %s, new starts %d" % [kind, secs, lost, again])
+		check(met.size() == 4, "%s meets all four attacks (%s)" % [kind, met.keys()])
+		check(again <= (0 if kind != "beginner" else 3), "%s needs few new starts (%d)" % [kind, again])
+	var pl := P.new(P.at_door(["hand", "axe", "pickaxe", "torch"], true, "tree"), "quick", 1)
+	pl.fight(200.0)
+	pl.walk_to(Rules.gift_at(pl.w.boss_defs.tree, pl.w.boss) + Vector2(0, 12), 6.0, 10.0)
+	pl.press(0)
+	check(int(pl.w.state.inventory.get("magicFlower", 0)) == 3 and int(pl.w.state.inventory.get("star", 0)) == 1, "three magic flowers and a star metal")
+	Combat.reload_page(pl.w)
+	pl.w.started = true
+	pl.w.paused = false
+	pl.frame()
+	check(pl.w.boss.mode == "won" and Boss.record(pl.w, "tree").gift == "taken", "a friend after a reload")
 	check(Boss.record(pl.w, "lavatron").won == false, "Lavatron knows nothing of it")
 	return true
 

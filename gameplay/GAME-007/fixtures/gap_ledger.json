@@ -21,9 +21,9 @@
   "proposal, opt-in"
  ],
  "counts": {
-  "rows_in_coverage": 642,
+  "rows_in_coverage": 648,
   "by_status": {
-   "pass": 390,
+   "pass": 396,
    "method": 110,
    "proposal": 77,
    "qualified": 65

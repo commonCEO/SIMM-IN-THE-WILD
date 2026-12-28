@@ -26,6 +26,7 @@ var _blink := 3.0
 var _t := 0.0
 var _bones: Skeleton3D
 var _head := 0
+var _blossoms: Node3D             # something that only the friend wears
 var look := {}
 
 
@@ -54,6 +55,7 @@ func setup(look_: Dictionary) -> void:
 	player = model.find_child("AnimationPlayer", true, false)
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	player.playback_default_blend_time = 0.18
+	_blossoms = model.find_child("blossoms", true, false)
 	for a in ["sleep", "idle", "walk", "tired", "sit"]:
 		player.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 
@@ -152,6 +154,8 @@ func show_state(f: Dictionary, dt: float) -> void:
 	_heat = lerpf(_heat, heat, 1.0 - exp(-6.0 * dt))
 	skin.set_shader_parameter("heat", _heat)
 	skin.set_shader_parameter("cool", cool)
+	if _blossoms:
+		_blossoms.visible = cool > 0.3
 	skin.set_shader_parameter("touched", _touched)
 	var s := 1.0 + 0.05 * _touched * sin(_touched * PI)
 	model.scale = Vector3(s, 2.0 - s, s)

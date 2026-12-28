@@ -17,6 +17,7 @@ var simm: Actor
 var boss: Figure                                       # the one of this scene
 var scenes: Dictionary                                 # data/scenes.json
 var scene := {}
+var _open := 0.0                                        # how far the flowers of a friend are out, 0 to 1
 var mouth := Vector3.ZERO                              # the entrance outside, in metres
 var figures := {}
 var places := {}                                       # file name -> {root, env, lamps}
@@ -97,7 +98,7 @@ func set_scene(id: String) -> void:
 	scene = scenes[id]
 	mouth = Vector3(scene.mouth[0] * 32 * PX, 0, scene.mouth[1] * 32 * PX)
 	for p in ["hall", "entrance"]:
-		if not places.has(scene[p]): places[scene[p]] = _place(scene[p], p == "entrance", _env[scene[p]], _lights)
+		if not places.has(scene[p]): places[scene[p]] = _built(scene[p]) if scene.has("builder") else _place(scene[p], p == "entrance", _env[scene[p]], _lights)
 	if not figures.has(id):
 		figures[id] = Figure.new()
 		add_child(figures[id])
@@ -127,13 +128,36 @@ func _mark() -> void:
 	_drops.append(d)
 
 
-## What falls from above: a glowing drop, or a blunt crystal.
+## What falls from above: a glowing drop, a blunt crystal or an acorn with its cap.
 func _dress(d: MeshInstance3D) -> void:
-	d.material_override = _glowing()
+	var kind: String = scene.get("falls", "drop")
+	d.material_override = _clay(scene.bits[1]) if kind == "acorn" else _glowing()
 	var s: SphereMesh = d.mesh
-	s.radial_segments = 6 if scene.get("facets", false) else 16
-	s.rings = 1 if scene.get("facets", false) else 8
-	s.height = 0.95 if scene.get("facets", false) else 0.6
+	s.radial_segments = 6 if kind == "crystal" else 16
+	s.rings = 1 if kind == "crystal" else 8
+	s.height = {"drop": 0.6, "crystal": 0.95, "acorn": 0.74}[kind]
+	if not d.has_node("cap"):
+		var cap := _ball(0.33, _clay("6b4a2c"))
+		cap.name = "cap"
+		cap.mesh.is_hemisphere = true
+		cap.mesh.height = 0.27
+		cap.position.y = 0.08
+		d.add_child(cap)
+		var stem := _ball(0.06, cap.material_override)
+		stem.mesh.height = 0.26
+		stem.position.y = 0.33
+		stem.visible = true
+		cap.add_child(stem)
+	d.get_node("cap").visible = kind == "acorn"
+
+
+## A place in the open, which a script of its own puts together. `bloom`: flowers that come when the boss is a friend.
+func _built(id: String) -> Dictionary:
+	var root := Node3D.new()
+	root.name = id
+	add_child(root)
+	var made: Dictionary = load(scene.builder).build(root)
+	return {"root": root, "env": made.env, "lamps": [], "bloom": made.bloom}
 
 
 func _place(id: String, outside: bool, p: Dictionary, lights: Array) -> Dictionary:
@@ -233,6 +257,7 @@ func show_world(w: Dictionary, dt: float, jump := false) -> void:
 	_show_marks(w, f, dt)
 	_show_bats(w, dt)
 	_show_gift(w, f)
+	_show_bloom(f, dt, jump)
 	_show_bits(dt)
 	_look(w, f, dt, jump)
 
@@ -465,6 +490,15 @@ func _bat() -> Node3D:
 	return n
 
 
+func _show_bloom(f: Dictionary, dt: float, jump: bool) -> void:
+	var bloom: Node3D = places[place].get("bloom", null)
+	if bloom == null: return
+	var full := 1.0 if not f.is_empty() and f.mode in ["cool", "won"] else 0.0
+	_open = full if jump else move_toward(_open, full, dt / 2.5)
+	bloom.visible = _open > 0.0
+	for n in bloom.get_children(): n.scale = Vector3.ONE * maxf(0.01, smoothstep(0.0, 1.0, _open))
+
+
 func _show_gift(w: Dictionary, f: Dictionary) -> void:
 	_gift.visible = not f.is_empty() and f.mode == "won" and Boss.record(w, w.boss_id).gift == "waiting"
 	if not _gift.visible: return
@@ -477,7 +511,7 @@ func _show_gift(w: Dictionary, f: Dictionary) -> void:
 
 func _look(w: Dictionary, f: Dictionary, dt: float, jump: bool) -> void:
 	var to := simm.position + Vector3(0, 0, -0.35)
-	if place == scene.entrance: to = Vector3(lerpf(mouth.x, simm.position.x, 0.4), 0, clampf(simm.position.z - 0.4, mouth.z + 1.9, mouth.z + 3.4))
+	if place == scene.entrance and place != scene.hall: to = Vector3(lerpf(mouth.x, simm.position.x, 0.4), 0, clampf(simm.position.z - 0.4, mouth.z + 1.9, mouth.z + 3.4))
 	elif not f.is_empty():
 		var d: Dictionary = w.boss_defs[w.boss_id]
 		# In the hall the camera stands still: the whole floor, every mark and the boss are in the window, and Simm stays above the tool bar.
@@ -488,9 +522,12 @@ func _look(w: Dictionary, f: Dictionary, dt: float, jump: bool) -> void:
 		if far < 6.0:
 			var c := room.get_center() * PX
 			var view := get_viewport().get_visible_rect().size
-			var spare := maxf(0.0, room.size.x * PX * 0.5 + 0.3 - HIGH * 0.5 * view.x / view.y)
+			var half := HIGH * 0.5 * view.x / view.y
+			var spare := maxf(0.0, room.size.x * PX * 0.5 + 0.3 - half)
 			var still := Vector3(clampf(simm.position.x, c.x - spare, c.x + spare), 0, maxf(c.y + 0.4, simm.position.z - 3.55))
-			to = still.lerp(to, smoothstep(2.5, 6.0, far))
+			# In the open the way comes from the side, so the camera goes over sooner, and Simm never leaves the window.
+			to = still.lerp(to, smoothstep(0.0, 4.5, far) if scene.get("outside", false) else smoothstep(2.5, 6.0, far))
+			to.x = clampf(to.x, simm.position.x - half + 1.1, simm.position.x + half - 1.1)
 	aim = to if jump else aim.lerp(to, 1.0 - exp(-4.5 * dt))
 	var bump := Vector3(0, sin(_shake * 22.0) * 0.05 * _shake, 0)
 	cam.position = aim + cam.basis.z * 22.0 + Vector3(0, 0.45, 0) + bump

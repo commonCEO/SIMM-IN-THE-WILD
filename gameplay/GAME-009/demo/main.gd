@@ -89,6 +89,7 @@ func new_start(at_door: bool) -> void:
 	w = Players.at_door(["hand", "axe", "pickaxe", "bow", "torch"], false, id) if at_door else Players.world(["hand", "axe", "pickaxe", "bow", "torch"], false, id)
 	w.state.crystalFound = true                             # the crystal of 0.6 lies in the middle of both halls until it is taken once
 	stage.set_scene(id)
+	_far_to = Vector2i(-1, -1)
 	Boss.enable(w, Players.defs(), on, {"calm": calm})
 	w.log.clear()
 	w.input_mode = "pad"
@@ -221,10 +222,11 @@ func tick(dt: float) -> void:
 	var was_swing: float = w.state.player.get("swing", 0.0)
 	var was_door: bool = w.state.inCave
 	var had := float(w.state.health)
+	var was := Vector2(w.state.player.x, w.state.player.y)
 	var well: bool = w.death == null
 	events = Boss.frame(w, dt, {"buttons": held, "axes": _axes.duplicate()} if pad_on else null, _now)
 	w.state.time = minf(w.state.time, 120.0)               # the demo stays in the day of the entrance, night belongs to other modules
-	if not w.state.inCave: _fence()
+	if not w.state.inCave: _fence(was)
 	w.log.clear()
 	if w.state.player.get("swing", 0.0) > was_swing: _swung()
 	if w.paused and not pause.visible:
@@ -247,9 +249,29 @@ func tick(dt: float) -> void:
 	_signs(dt)
 
 
-## The demo has only a small piece of ground before the cave.
-func _fence() -> void:
+## True where the boss lives: in its cave, or anywhere in the scene when it lives in the open.
+func _there() -> bool:
+	return w.state.inCave or stage.scene.get("outside", false)
+
+
+## The trees and bushes of a place in the open.
+func _free(x: float, y: float) -> bool:
+	for r in stage.scene.free:
+		if Rect2(r[0], r[1], r[2], r[3]).grow(0.01).has_point(Vector2(x, y) / TILE): return true
+	return false
+
+
+## The demo has only a small piece of ground before the cave, and in the open a way between bushes.
+func _fence(was: Vector2) -> void:
 	var p: Dictionary = w.state.player
+	if _there():
+		if _free(p.x, p.y): return
+		if _free(p.x, was.y): p.y = was.y
+		elif _free(was.x, p.y): p.x = was.x
+		else:
+			p.x = was.x
+			p.y = was.y
+		return
 	var m := Players.mouth(id)
 	p.x = clampf(p.x, m.x - 215.0, m.x + 215.0)
 	p.y = clampf(p.y, m.y + 10.0, m.y + 190.0)
@@ -317,7 +339,7 @@ func _event(e: Dictionary) -> void:
 
 func _banner(pic: String, title: String, sub: String, seconds := 3.6) -> void:
 	hud.v.banner = {"title": title, "sub": sub, "a": 0.0}
-	if w.state.inCave: hud.v.banner.top = 20.0             # in the place of the bar, above the heads
+	if _there(): hud.v.banner.top = 20.0             # in the place of the bar, above the heads
 	if pic == "": hud.v.banner.sign = "news"
 	else: hud.v.banner.pic = pic
 	_banner_left = seconds
@@ -364,13 +386,13 @@ func _signs(dt: float) -> void:
 	var trial := {"inventory": st.inventory.duplicate(true), "bagSlots": st.get("bagSlots", 20)}
 	var full := not Rules.take(rec.duplicate(true), Players.defs()[id] if w.boss_defs.is_empty() else w.boss_defs[id],
 		func(thing: String, n: int) -> bool: return Combat.add_item(trial, thing, n))
-	var goal := "goal_enter" if not st.inCave else "goal_find"
+	var goal := "goal_enter" if not _there() else "goal_find"
 	if rec.gift == "taken": goal = "goal_done"
 	elif rec.gift == "waiting": goal = "goal_room" if full else "goal_gift"
-	elif not f.is_empty() and st.inCave and (rec.tries > 0 or rec.left < 1.0 or f.mode != "sleep" or Boss._facing(w)): goal = "goal_cool"
+	elif not f.is_empty() and _there() and (rec.tries > 0 or rec.left < 1.0 or f.mode != "sleep" or Boss._facing(w)): goal = "goal_cool"
 	v.goal = {"pic": {"goal_enter": "torch", "goal_find": "torch", "goal_gift": "star", "goal_done": "heart", "goal_room": "bag"}.get(goal, "axe"), "text": say(goal), "need": [],
 		"done": 1.0 if goal == "goal_done" else 0.0}
-	if not on and st.inCave: v.goal = null
+	if not on and _there(): v.goal = null
 	# banner, rows, flying things
 	if v.banner != null:
 		_banner_left -= dt
@@ -395,7 +417,7 @@ func _signs(dt: float) -> void:
 	_prompt(v, f)
 	_arrow(v, f)
 	var d: Dictionary = w.boss_defs[w.boss_id] if not f.is_empty() else {}
-	bar.v.on = not f.is_empty() and not f.mode in Rules.DONE and st.inCave and (f.mode != "sleep" or Rules.in_hall(d, st.player.x, st.player.y)) and rest == null
+	bar.v.on = not f.is_empty() and not f.mode in Rules.DONE and _there() and (f.mode != "sleep" or Rules.in_hall(d, st.player.x, st.player.y)) and rest == null
 	if not f.is_empty():
 		bar.v.name = d.name[lang]
 		bar.v.hp = f.hp
@@ -435,16 +457,17 @@ func _arrow(v: Dictionary, f: Dictionary) -> void:
 	var p := Vector2(w.state.player.x, w.state.player.y)
 	var to: Vector2
 	var up := 1.3
-	if not w.state.inCave:
+	if not _there():
 		if rec.gift == "taken": return
 		to = Players.mouth(id)
 		up = 2.0
 	elif f.is_empty(): return
+	elif rec.gift == "taken" and not w.state.inCave: return
 	elif rec.gift == "taken": to = Vector2(Region.DUNGEON_SPAWN.x, Region.DUNGEON_SPAWN.y)
 	elif f.mode == "won": to = Rules.gift_at(w.boss_defs[id], f)
 	elif f.mode == "sleep" and not bar.v.on: to = Vector2(f.x, f.y)
 	else: return
-	if w.state.inCave:
+	if _there():
 		var q := _next(p, to)
 		if q != to: up = 0.3
 		to = q
@@ -481,11 +504,15 @@ func _straight(a: Vector2, b: Vector2) -> bool:
 	for i in range(1, n + 1):
 		for o: Vector2 in [Vector2.ZERO, side, -side]:
 			var q := a.lerp(b, float(i) / n) + o
-			if Combat.blocked(w, q.x, q.y): return false
+			if _shut(q): return false
 	return true
 
 
-## How far it is from every tile of the cave to `goal`.
+func _shut(q: Vector2) -> bool:
+	return Combat.blocked(w, q.x, q.y) or (not w.state.inCave and not _free(q.x, q.y))
+
+
+## How far it is from every tile of the place to `goal`.
 func _measure(goal: Vector2i) -> void:
 	_far_to = goal
 	_far = {goal: 0}
@@ -497,6 +524,6 @@ func _measure(goal: Vector2i) -> void:
 		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			var n: Vector2i = c + d
 			if _far.has(n) or n.x < 0 or n.y < 0 or n.x > 90 or n.y > 90: continue
-			if Combat.blocked(w, (n.x + 0.5) * TILE, (n.y + 0.5) * TILE): continue
+			if _shut((Vector2(n) + Vector2(0.5, 0.5)) * TILE): continue
 			_far[n] = _far[c] + 1
 			list.append(n)

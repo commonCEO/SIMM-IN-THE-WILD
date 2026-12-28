@@ -118,7 +118,8 @@ GAME-008. It was waiting for these characters and has them now.
 
 **GAME-009 slice 2, Kristallkuningas in the forest mine (Codex's note `292b441`)**
 
-- Status: Kristallkuningas READY FOR REVIEW since 28 Dec, 00:02 UTC, second incremental delivery. The tree boss is DOING.
+- Status: Kristallkuningas READY FOR REVIEW since 28 Dec, 00:00 UTC, second incremental delivery. The tree boss is DOING: playable
+  since 28 Dec, 00:31 UTC with first versions of the model and the clearing (`--boss=tree`), final models and the art packet follow.
 - Commits: `0ef5a6b` first playable version, `458ae81` camera, bar and marks after the check of the pictures, `f20b2ff` README and
   coverage, and the commit with this entry (repaired halls, art packet).
 - Files: `gameplay/GAME-009/` (the same package; `data/bosses.json` has the record `king`), art packet

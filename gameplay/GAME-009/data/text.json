@@ -274,5 +274,81 @@
 "king/calm_sub": {
 "et": "M\u00e4rgid p\u00f5randal ei v\u00f5ta s\u00fcdameid.",
 "en": "The marks on the floor take no hearts."
+},
+"tree/goal_find": {
+"et": "Leia vana puu metsalagendikul",
+"en": "Find the old tree in the clearing"
+},
+"tree/goal_cool": {
+"et": "Rahusta vana puu",
+"en": "Calm the old tree down"
+},
+"tree/goal_done": {
+"et": "Vana puu on sinu s\u00f5ber",
+"en": "The old tree is your friend"
+},
+"tree/friend": {
+"et": "Tere, vana puu!",
+"en": "Hello, old tree!"
+},
+"tree/sleeps": {
+"et": "Vana puu j\u00e4i magama.",
+"en": "The old tree fell asleep."
+},
+"tree/wakes": {
+"et": "Vana puu \u00e4rkas!",
+"en": "The old tree woke up!"
+},
+"tree/wakes_sub": {
+"et": "Astu punasest kohast eemale. L\u00f6\u00f6, kui ta puhkab.",
+"en": "Step out of the red places. Hit when it rests."
+},
+"tree/warn_roots": {
+"et": "Juured tulevad! Astu k\u00f5rvale.",
+"en": "Roots are coming! Step to the side."
+},
+"tree/warn_sweep": {
+"et": "Suur ring! Mine kaugemale.",
+"en": "Big ring! Walk further away."
+},
+"tree/warn_vine": {
+"et": "Pikk v\u00e4\u00e4t! Astu k\u00f5rvale.",
+"en": "Long vine! Step to the side."
+},
+"tree/warn_acorns": {
+"et": "T\u00f5rud kukuvad! Seisa ringide vahel.",
+"en": "Acorns are falling! Stand between the rings."
+},
+"tree/now": {
+"et": "Puu puhkab! L\u00f6\u00f6",
+"en": "The tree rests! Hit"
+},
+"tree/half": {
+"et": "Tubli! Pool on tehtud.",
+"en": "Well done! Halfway there."
+},
+"tree/again_sub": {
+"et": "Midagi ei kadunud. N\u00fc\u00fcd hoiatab puu kauem.",
+"en": "Nothing was lost. The tree now warns you longer."
+},
+"tree/won": {
+"et": "Vana puu rahunes maha!",
+"en": "The old tree has calmed down!"
+},
+"tree/won_sub": {
+"et": "Ta tahab sulle midagi anda.",
+"en": "It wants to give you something."
+},
+"tree/got": {
+"et": "Kingitus vanalt puult!",
+"en": "A present from the old tree!"
+},
+"tree/calm_sub": {
+"et": "M\u00e4rgid maas ei v\u00f5ta s\u00fcdameid.",
+"en": "The marks on the ground take no hearts."
+},
+"magicFlower": {
+"et": "V\u00f5lulill",
+"en": "Magic flower"
 }
 }

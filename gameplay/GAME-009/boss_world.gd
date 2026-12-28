@@ -35,6 +35,10 @@ static func enable(w: Dictionary, defs: Dictionary, on := true, options := {}) -
 	w.boss_defs = {}
 	for id in defs:
 		var bad := Rules.check(defs[id])
+		if bad.is_empty():                                   # a present that the bag does not know would look like a full bag for ever
+			for thing in defs[id].gift.items:
+				if not w.state.inventory.has(thing):
+					bad.append("the bag does not know the present %s" % thing)
 		if bad.is_empty():
 			w.boss_defs[id] = defs[id]
 		else:

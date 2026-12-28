@@ -8,8 +8,9 @@ const Rules := preload("res://boss_rules.gd")
 const Boss := preload("res://boss_world.gd")
 const Terrain := preload("res://fixtures/real_terrain.gd")
 
-const ITEMS := ["wood", "stone", "fiber", "berries", "herbs", "cloth", "bone", "ironOre", "copperOre", "iron", "copper", "gold", "star", "crystal",
-	"water", "salve", "bread", "fish", "pearl", "bucket"]
+const ITEMS := ["bone", "cloth", "fang", "fur", "frostShard", "trollMoss", "gold", "banana", "salve", "wood", "stone", "berries", "crystal",
+	"star", "herbs", "meat", "roast", "stew", "ironOre", "copperOre", "iron", "copper", "slab", "fish", "cookedFish", "carrot",
+	"potato", "magicFlower", "healPotion", "speedPotion", "peacePotion", "water", "pearl", "fiber", "sand", "glass", "bakedPotato"]      # model.js:5
 const DT := 1.0 / 60.0
 
 ## name: [seconds until a new mark is noticed, seconds between two taps, share of the marks that are overlooked, how close the walk is]
@@ -30,8 +31,15 @@ static func defs() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/bosses.json")).bosses
 
 
-## The mouth of the cave of a boss.
+static func scene(id: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/scenes.json")).scenes[id]
+
+
+## The mouth of the cave of a boss, or the first step of the way to a boss outside.
 static func mouth(id := "lavatron") -> Vector2:
+	if defs()[id].where == "outside":
+		var s: Array = scene(id).mouth
+		return Vector2(s[0], s[1]) * 32.0
 	var m: Dictionary = Region.VOLCANO if defs()[id].where == "volcano" else Region.CAVE
 	return Vector2(m.x, m.y)
 
@@ -41,7 +49,7 @@ static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id :
 	var st := Combat.fresh_state(ITEMS)
 	st.tools = tools.duplicate()
 	st.player.x = mouth(id).x
-	st.player.y = mouth(id).y + 112.0
+	st.player.y = mouth(id).y + (0.0 if defs()[id].where == "outside" else 112.0)
 	st.meteorArrived = true
 	if defs()[id].has("appears"):
 		st[defs()[id].appears] = true
@@ -59,7 +67,8 @@ static func world(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id :
 static func at_door(tools := ["hand", "axe", "pickaxe", "torch"], on := true, id := "lavatron") -> Dictionary:
 	var w_ := world(tools, false, id)
 	var def: Dictionary = defs()[id]
-	Region.enter_cave(w_, def.where)
+	if def.where != "outside":
+		Region.enter_cave(w_, def.where)
 	w_.state.player.x = def.door[0] * 32.0
 	w_.state.player.y = def.door[1] * 32.0
 	if on:
@@ -100,6 +109,8 @@ func walk_to(to: Vector2, near := 6.0, limit := 60.0) -> bool:
 
 ## The route of the README, tile by tile: mouth of the cave, A, corridor to the east room, corridor to the last hall.
 func walk_in(id := "lavatron") -> bool:
+	if w.boss_defs[id].where == "outside":
+		return scene(id).way.all(func(t): return walk_to(Vector2(t[0], t[1]) * 32.0))
 	if not walk_to(mouth(id) + Vector2(0, 40)):
 		return false
 	press(0)

@@ -1,6 +1,6 @@
-# GAME-009: the encounters with Lavatron and Kristallkuningas, and the rules for bosses
+# GAME-009: the encounters with Lavatron, Kristallkuningas and the old tree, and the rules for bosses
 
-Two playable routes, from the entrance to the present, built for an eight-year-old: Lavatron in the volcano and Kristallkuningas in the forest mine. Both come from Mattias's drawing. The rules know neither of them: a boss is a block of data, a model and its attacks. The third one of the drawing, the tree, follows.
+Three playable routes, from the entrance to the present, built for an eight-year-old: Lavatron in the volcano, Kristallkuningas in the forest mine and the old tree in a forest clearing. All three come from Mattias's drawing. The rules know none of them: a boss is a block of data, a model and its attacks.
 
 Everything is off until it is switched on. Every number is a proposal that stands in `data/bosses.json`; nobody in the family has confirmed the attacks, the present or the place yet.
 
@@ -23,7 +23,7 @@ godot --path .
 | Tool | LB, RB | 1 to 6, or a click on the tool |
 | Pause, calm fight, language, sound | Start | Esc |
 
-Test keys, not for a player: F5 new start, F6 to the door of the hall, F7 one knock before the end, F8 the next boss that has a scene, F9 save and load, F10 encounter off or on. `godot --path . -- --boss=king` starts with Kristallkuningas, without it Lavatron comes first.
+Test keys, not for a player: F5 new start, F6 to the door of the hall, F7 one knock before the end, F8 the next boss that has a scene, F9 save and load, F10 encounter off or on. `godot --path . -- --boss=king` starts with Kristallkuningas, `--boss=tree` with the old tree, without it Lavatron comes first.
 
 ## The shortest way to Lavatron
 
@@ -45,6 +45,15 @@ Test players walked this in 54 seconds from the entrance to the end of the fight
 4. The same rules as with Lavatron: step out of the marked place, then hit while it rests. The bar has two marks, at two thirds and at one third, and each brings a new attack.
 5. At the end it sits down, gets its light friend colours and gives a chest: three crystals and one star metal.
 
+## The shortest way to the old tree
+
+1. Start with `-- --boss=tree`, or press F8 twice. Simm stands on the forest path south of the camp, tile 31, 41 on the map of 0.6. Nothing has to be opened.
+2. The path leads south for seven tiles and then to the left past two stones with sleeping faces, into a round clearing (tiles 34 to 49, 46 to 56). The arrow shows the way.
+3. The tree sleeps on the slabs in the middle and wakes when Simm comes near. The same rules follow: step out of the marked place, then hit while it rests. The bar has one mark, at the half.
+4. At the end the bark turns light, the crown comes into blossom, flowers open in the whole clearing and the tree gives a chest: three magic flowers and one star metal.
+
+"Vana puu" (the old tree) describes it and is no name. The name in the drawing is hard to read, so the family has to say it. It stands in one place, `data/text.json`.
+
 ## The fight with Lavatron
 
 | Attack | Mark on the floor | Warning | How to get away | Seconds left in the worst place |
@@ -63,9 +72,18 @@ Test players walked this in 54 seconds from the entrance to the end of the fight
 | Fan, from two thirds | three strips | 1.9 s | stand between two strips | 1.28 |
 | Crystal rain, from one third | five rings | 2.0 s | stand between the rings | 1.50 |
 
+## The fight with the old tree
+
+| Attack | Mark on the floor | Warning | How to get away | Seconds left in the worst place |
+|---|---|---|---|---|
+| Roots: one place after the other | a row of rings from the tree towards Simm | 1.7 s | one step to the side | 1.24 |
+| Sweep, when Simm is near | one big ring around the tree | 1.9 s | walk away | 1.30 |
+| Vine from the staff, from the half | a strip through Simm to the edge | 1.7 s | one step to the side | 1.31 |
+| Acorns, from the half | four rings | 2.0 s | stand between the rings | 1.54 |
+
 "Seconds left" is the warning minus the time that the walk out of the mark takes at 0.6's walking speed, measured from every place of the hall that Simm can reach (`test_every_mark_can_be_left_in_time`).
 
-What protects a child, each with a test, for both bosses:
+What protects a child, each with a test, for all three:
 
 - No attack without its mark, and a mark never moves after it appeared.
 - Leaning on Lavatron does not hurt. The pool in the hall has a stone rim, walking against it does not burn.
@@ -74,12 +92,12 @@ What protects a child, each with a test, for both bosses:
 - Walking out of the hall ends the fight without a loss. After 3 seconds outside (longer after lost tries) Lavatron goes back to sleep.
 - Hunger waits while Simm is in the hall. If the last heart is lost there to anything, the same friendly new start follows.
 - "Rahulik võitlus" in the pause sheet: the fire takes no hearts at all.
-- No bat comes into the rooms of the way to the hall (start room, corridor, east room, corridor, hall). The other rooms keep theirs.
+- No bat comes into the rooms of the way to the hall (start room, corridor, east room, corridor, hall). The other rooms keep theirs. In the open the creatures of the night and the wolves of 0.6 stay at least two tiles away from the clearing.
 - When Simm stands behind the boss, a light shape of Simm shows through. While the boss rests with its head low, Simm stays before the face.
-- In the hall the camera stands still, so the whole floor, every mark and the boss are in the window. In a window narrower than 16 to 10 it follows a little.
+- In the hall the camera stands still, so the whole floor, every mark and the boss are in the window. In a window narrower than 16 to 10 it follows a little. On the way into the clearing it follows Simm.
 - The green bar and the words of a warning have a fixed place at the top, as in Minecraft. They never lie over the floor of the hall, and they turn pale if the head of Simm comes under them.
 - A mark stays warm orange as long as it can hurt and turns pale after that.
-- Lavatron does not die. It cools down.
+- No boss dies. Lavatron cools down, Kristallkuningas gets light colours, the tree comes into blossom.
 
 ## Files
 
@@ -97,6 +115,8 @@ What protects a child, each with a test, for both bosses:
 | `ui/hud.gd` | From GAME-008 with one more optional value: how far from the top a banner stands. |
 | `assets/lavatron.glb`, `assets/hall.glb`, `assets/entrance.glb` | New models, built with our own scripts. Sources, notes and views: `art_source/handoff/claude_production/BOSS-001/`. |
 | `assets/king.glb`, `assets/hall_king.glb`, `assets/entrance_king.glb` | The same for Kristallkuningas: `art_source/handoff/claude_production/BOSS-002/`. |
+| `assets/tree.glb`, `grove/` | The old tree and its clearing: `art_source/handoff/claude_production/BOSS-003/`. |
+| `assets/oak.glb` and the other plants, stones and ground pictures | Unchanged copies from GAME-008, used by `grove/grove.gd`. |
 | `data/lights.json`, `data/env.json` | Lamps and air of the places. |
 | `data/text.json` | All words in Estonian and English. |
 | `fixtures/players.gd` | Test players that press buttons by rule. |
@@ -148,23 +168,24 @@ Another boss: add a block to `data/bosses.json` with `where` (`volcano`, `forest
 
 | Number | Value | Reason |
 |---|---|---|
-| Health | Lavatron 60, Kristallkuningas 72 | a swing of a new Simm takes 1, while Lavatron rests 2; the combat skill, a better axe and a full bow draw raise it, at most to 3 and 6 |
-| Fight | Lavatron 33 to 50 seconds, Kristallkuningas 41 to 64 | long enough for each attack twice, short enough for a second try |
+| Health | Lavatron and the tree 60, Kristallkuningas 72 | a swing of a new Simm takes 1, while Lavatron rests 2; the combat skill, a better axe and a full bow draw raise it, at most to 3 and 6 |
+| Fight | Lavatron 33 to 50 seconds, Kristallkuningas 41 to 64, the tree 32 to 52 | long enough for each attack twice, short enough for a second try |
 | Warning | 1.5 to 2.0 seconds | 0.93 seconds or more to notice and decide, after the walk is taken off |
-| Rest | 4.5 seconds | four to eight swings, depending on the hands |
+| Rest | 4.5 seconds, the tree 4.8 | four to eight swings, depending on the hands |
 | Reach | swing 72 px from the middle of Lavatron, arrow 44 px | 0.6 counts 52 px from the middle of a creature, which is right for a bat. Lavatron is 34 px wide on each side |
 | Size of the marks | drawn 8 px larger than they count | a foot on the edge is safe |
-| Present | Lavatron 2 star metal and 1 crystal, Kristallkuningas 3 crystals and 1 star metal, 40 XP each | things that 0.6 already knows; both are rare there |
+| Present | Lavatron 2 star metal and 1 crystal, Kristallkuningas 3 crystals and 1 star metal, the tree 3 magic flowers and 1 star metal, 40 XP each | things that 0.6 already knows and that are rare there |
 
 ## What was run
 
-All of it on Linux, headless Godot 4.7.2, on 27 December 2026 after the last change to the rules:
+All of it on Linux, headless Godot 4.7.2, on 28 December 2026 after the last change to the rules:
 
-- `godot --headless --path . --script res://tests/run_tests.gd`: 46 tests, 48,083 checks, 0 failed. Rules, save, both bosses and the made-up one, the borrowed modules.
-- `godot --headless --path . --script res://tests/run_demo_tests.gd`: 22 tests, 60,283 checks, 0 failed. The real scene with synthetic controller, keyboard and mouse events, four window sizes, two languages.
+- `godot --headless --path . --script res://tests/run_tests.gd`: 48 tests, 53,123 checks, 0 failed. Rules, save, the three bosses and the made-up one, the borrowed modules.
+- `godot --headless --path . --script res://tests/run_demo_tests.gd`: 26 tests, 92,347 checks, 0 failed. The real scene with synthetic controller, keyboard and mouse events, four window sizes, two languages.
 - A test that stops on a script error counts as failed.
 - Test players in the hall, eight seeds each: quick 33 s and no heart lost, child 38 to 44 s and 0 to 2 hearts, beginner 48 to 50 s and 2 to 4 hearts, no new start. A player who runs out through the door at every mark wins too, in 49 to 142 s, because the knocks are kept.
 - The same players against Kristallkuningas: quick 41 s and no heart lost, child 43 to 48 s and 0 to 2 hearts, beginner 57 to 64 s and 2 to 7 hearts with one new start in eight fights.
+- And against the old tree: quick 32 s and no heart lost, child 36 to 40 s and 0 to 2 hearts, beginner 47 to 52 s and 2 to 6 hearts with one new start in eight fights.
 - Four independent checkers played and read an earlier state (`053e512`). Their findings are fixed and have a test each: fishing stopped inside the encounter, hunger took hearts in the hall, the bar filled up again when Simm left, bats on the way, a fifth mark that was not drawn, an arrow that led into a wall, goals after the present, loading another save in the dark moment. A fifth checker looked at the pictures: the bar covered Simm, a sign covered the gap between marks, marks turned pale while they still hurt. These are fixed with a test each in the state described here.
 - `demo/film.sh <folder>` draws the pictures of the scene (needs a Vulkan driver).
 
@@ -173,6 +194,7 @@ All of it on Linux, headless Godot 4.7.2, on 27 December 2026 after the last cha
 - Not played by a child, not run on Windows or a PC, no physical controller, no sound heard, frame rate on a PC not measured. The pictures come from Godot 4.7.2 Forward+ with a software driver on Linux.
 - Mattias's drawing itself was not seen: `docs/MATTIAS-BOSS-CONCEPTS.md` describes it, the picture is on no branch. The model follows the words.
 - How the weapon of Kristallkuningas works is not known: the words speak of a lilac weapon or mechanism with a joint like a chain link or a spring, and ask for Mattias's explanation. Here it is a staff with a big blunt crystal on a spring. One entry in `data/bosses.json` and two clips change when Mattias says otherwise.
+- The clearing of the old tree is a proposal. 18 trees and stones of 0.6 stand on it and have to go in a real build, as `clearNPCSpace` does round the villagers. Trees and bushes do not block Simm in 0.6, so there Simm can walk in from every side; the rules work either way. In the scene the bushes hold (`free` in `data/scenes.json`).
 - The words of 25 November say that the attacks, the health and the reward were left open. All of them here are proposals.
 - The scene shows only the piece of ground before the volcano and holds the time of day. The chests of the volcano, the other rooms' creatures' drops, the bag page and the build menu belong to other packages. Any menu button opens the pause sheet. The bats of the scene are a simple stand-in shape.
 - Save and load in the scene stay in memory.

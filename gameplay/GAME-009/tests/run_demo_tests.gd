@@ -17,6 +17,10 @@ const TESTS := [
 	"test_route_by_keyboard",
 	"test_the_king_by_pad",
 	"test_the_king_by_keyboard",
+	"test_the_tree_by_pad",
+	"test_the_tree_by_keyboard",
+	"test_the_bushes_hold",
+	"test_simm_is_in_the_window_on_the_way",
 	"test_marks_are_where_the_rules_are",
 	"test_many_marks_and_a_row",
 	"test_the_arrow_from_every_room",
@@ -167,7 +171,8 @@ func _route(keys: bool, id := "lavatron") -> bool:
 	var def: Dictionary = Players.defs()[id]
 	var h := Hands.new(m, "child", 3, keys)
 	h.frame()
-	check(m.hud.v.goal.text == m.say("goal_enter"), "goal: go in")
+	var open: bool = def.where == "outside"
+	check(m.hud.v.goal.text == m.say("goal_find" if open else "goal_enter"), "goal: go in")
 	check(m.hud.v.arrow != null, "an arrow shows the entrance")
 	check(h.walk_in(id), "the way to the hall can be walked")
 	check(m.hud.v.goal.text == m.say("goal_cool"), "at the door of the hall: cool it down")
@@ -185,6 +190,7 @@ func _route(keys: bool, id := "lavatron") -> bool:
 	for x in ["goal_cool", "wakes", "now", "half", "won"]: check(seen.has(m.say(x)), "the sign '%s' was shown" % x)
 	check(seen.keys().any(func(x): return x in def.attacks.keys().map(func(a): return m.say("warn_" + a))), "the first warnings are said in words")
 	for i in 30: h.frame()
+	if open: check(m.stage.places[m.stage.place].bloom.visible, "flowers come for the friend")
 	check(not m.bar.v.on, "no bar over a friend")
 	check(m.hud.v.goal.text == m.say("goal_gift"), "goal: the present")
 	var g: Vector2 = Rules.gift_at(def, m.w.boss)
@@ -220,33 +226,88 @@ func test_the_king_by_keyboard() -> bool:
 	return await _route(true, "king")
 
 
+func test_the_tree_by_pad() -> bool:
+	return await _route(false, "tree")
+
+
+func test_the_tree_by_keyboard() -> bool:
+	return await _route(true, "tree")
+
+
+## In the open the bushes are the walls: Simm slides along them, never stands in them and can walk everywhere else.
+func test_the_bushes_hold() -> bool:
+	var m = await scene(Vector2i(1600, 900), "tree")
+	var h := Hands.new(m, "child", 2)
+	var r := RandomNumberGenerator.new()
+	r.seed = 5
+	m.w.boss_options = {"calm": true}
+	var seen := {}
+	var way := Vector2.RIGHT
+	for i in 9000:
+		if i % 45 == 0: way = Vector2.from_angle(r.randf() * TAU)
+		h.frame([], way)
+		check(m._free(h.pos().x, h.pos().y), "Simm stands on free ground, %s" % (h.pos() / 32.0))
+		seen[Vector2i(h.pos() / 64.0)] = true
+	check(seen.size() > 20, "Simm gets around (%d places)" % seen.size())
+	for t in m.stage.scene.way: check(m._free(t[0] * 32.0, t[1] * 32.0), "the way is free")
+	check(m._free(Rules.place(m.w.boss_defs.tree.door).x, Rules.place(m.w.boss_defs.tree.door).y), "the new start is on free ground")
+	return true
+
+
+## In the open the way comes from the side: Simm is in the window at every step, and so are the first metres of the way.
+func test_simm_is_in_the_window_on_the_way() -> bool:
+	for size in [Vector2i(1600, 900), Vector2i(1024, 768)]:
+		var m = await scene(size, "tree")
+		m.new_start(false)
+		var h := Hands.new(m, "child", 2)
+		var least := 999.0
+		for t in m.stage.scene.way + [[36.0, 50.5]]:
+			var to := Vector2(t[0], t[1]) * 32.0
+			var n := 0
+			while h.pos().distance_to(to) > 6.0 and n < 600:
+				h.frame([], (to - h.pos()).normalized())
+				n += 1
+				var p: Vector2 = m.stage.screen(m.stage.simm.position)
+				var u: float = m.hud.u()
+				least = minf(least, minf(minf(p.x, size.x - p.x), minf(p.y, size.y - 110.0 * u - p.y)))
+				check(not Rect2(0, 0, 350 * u, 185 * u).has_point(p), "%s: no sign lies over Simm (%s)" % [size, p])
+			check(n < 600, "%s can be reached" % [t])
+		check(least > 40.0, "%s: Simm stays in the window (%.0f px from the edge)" % [size, least])
+		m.queue_free()
+		await process_frame
+	return true
+
+
 func test_marks_are_where_the_rules_are() -> bool:
-	return await _marks("lavatron") and await _marks("king")
+	return await _marks("lavatron") and await _marks("king") and await _marks("tree")
 
 
 func _marks(id: String) -> bool:
-	var m = await scene(Vector2i(1600, 900), id)
-	m.new_start(true)
-	var h := Hands.new(m, "child", 5)
-	var t := 0.0
 	var kinds := {}
-	while t < 120.0 and m.w.boss.mode != "won":
-		h._play()
-		t += h.DT
-		var want: Array = Rules.marks(m.w.boss).shapes
-		var shown: Array = m.stage._marks.filter(func(n): return n.visible and (m.w.boss.mode == "strike" or n.material_override.get_shader_parameter("hit") < 0.01))
-		check(shown.size() == want.size(), "%d marks for %d shapes" % [shown.size(), want.size()])
-		if shown.size() != want.size(): continue
-		for i in want.size():
-			var s: Dictionary = want[i]
-			kinds[s.kind] = true
-			var c: Vector3 = m.stage.at(s.x, s.y) if s.kind == "circle" else m.stage.at((s.x + s.x2) / 2.0, (s.y + s.y2) / 2.0)
-			check(Vector2(shown[i].position.x - c.x, shown[i].position.z - c.z).length() < 0.02, "the mark lies on its shape")
-			if m.w.boss.mode == "strike" and Rules.strikes(s, m.w.boss.t, float(m.w.boss_defs[id].attacks[m.w.boss.attack].strike)):
-				check(shown[i].material_override.get_shader_parameter("gone") < 0.01, "a place that can still hurt is not pale")
-	check(kinds.size() == 2, "rings and strips were seen")
-	m.queue_free()
-	await process_frame
+	for hands in 4:                                         # several players, so that every shape of the boss comes
+		if kinds.size() == 2: break
+		var m = await scene(Vector2i(1600, 900), id)
+		m.new_start(true)
+		var h := Hands.new(m, "child", 5 + hands)
+		var t := 0.0
+		while t < 120.0 and m.w.boss.mode != "won":
+			h._play()
+			t += h.DT
+			var want: Array = Rules.marks(m.w.boss).shapes
+			# a place that is over, or whose warning a swing has ended, is pale and fades: it does not count
+			var shown: Array = m.stage._marks.filter(func(n): return n.visible and (m.w.boss.mode == "strike" or n.material_override.get_shader_parameter("gone") < 0.5))
+			check(shown.size() == want.size(), "%d marks for %d shapes" % [shown.size(), want.size()])
+			if shown.size() != want.size(): continue
+			for i in want.size():
+				var s: Dictionary = want[i]
+				kinds[s.kind] = true
+				var c: Vector3 = m.stage.at(s.x, s.y) if s.kind == "circle" else m.stage.at((s.x + s.x2) / 2.0, (s.y + s.y2) / 2.0)
+				check(Vector2(shown[i].position.x - c.x, shown[i].position.z - c.z).length() < 0.02, "the mark lies on its shape")
+				if m.w.boss.mode == "strike" and Rules.strikes(s, m.w.boss.t, float(m.w.boss_defs[id].attacks[m.w.boss.attack].strike)):
+					check(shown[i].material_override.get_shader_parameter("gone") < 0.01, "a place that can still hurt is not pale")
+		m.queue_free()
+		await process_frame
+	check(kinds.size() == 2, "%s: rings and strips were seen" % id)
 	return true
 
 
@@ -408,7 +469,7 @@ func _inside(r: Rect2, all: Rect2, what: String) -> void:
 
 ## The camera stands still in the hall: the whole floor is in the window, and no sign lies over a mark, wherever Simm stands.
 func test_the_whole_hall_is_in_the_window() -> bool:
-	for id in ["lavatron", "king"]:
+	for id in ["lavatron", "king", "tree"]:
 		var m = await scene(Vector2i(1600, 900), id)
 		m.new_start(true)
 		var h := Hands.new(m, "child", 4)
@@ -422,7 +483,7 @@ func test_the_whole_hall_is_in_the_window() -> bool:
 				m.w.boss.mode = "pause"
 				m.w.boss.d = 0.05
 				m.w.boss.stage = m.w.boss_defs[id].stages.size() - 1
-				m.w.boss.step = (x + y) % 2 if id == "lavatron" else 0
+				m.w.boss.step = {"lavatron": (x + y) % 2, "king": 0, "tree": 1}[id]
 				m.w.state.player.x = room.position.x + 20.0 + (room.size.x - 40.0) * x / 4.0
 				m.w.state.player.y = room.position.y + 20.0 + (room.size.y - 40.0) * y / 3.0
 				m.w.invulnerable = 9.0
@@ -446,7 +507,7 @@ func test_the_whole_hall_is_in_the_window() -> bool:
 
 
 func test_signs_do_not_cover_each_other() -> bool:
-	return await _signs("lavatron") and await _signs("king")
+	return await _signs("lavatron") and await _signs("king") and await _signs("tree")
 
 
 func _signs(id: String) -> bool:

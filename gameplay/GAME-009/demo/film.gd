@@ -53,7 +53,7 @@ func _play() -> void:
 	m.new_start(false)
 	var h := Hands.new(m.w, "child", 3)
 	h.m = m
-	var way := [m.Players.mouth(m.id) + Vector2(0, 40), null, Vector2(32, 28.4) * 32, Vector2(50.5, 28.4) * 32, Vector2(56.5, 26) * 32, Vector2(56.5, 19.4) * 32]
+	var way: Array = m.stage.scene.way.map(func(t): return Vector2(t[0], t[1]) * 32.0) if m.stage.scene.has("way") else [m.Players.mouth(m.id) + Vector2(0, 40), null, Vector2(32, 28.4) * 32, Vector2(50.5, 28.4) * 32, Vector2(56.5, 26) * 32, Vector2(56.5, 19.4) * 32]
 	var n := 0
 	var still := 0.0
 	while h.step < play * 60.0:
@@ -88,8 +88,9 @@ func _run(seconds: float) -> void:
 
 func _hall(x: float, y: float, stage := 0, step := 0, hearts := 5) -> void:
 	m.new_start(true)
-	m.w.state.player.x = x * 32.0
-	m.w.state.player.y = y * 32.0
+	var room: Rect2 = m.Rules.hall(_def())                  # the places below are those of the last hall of both caves
+	m.w.state.player.x = room.position.x + (x - 49.0) * 32.0
+	m.w.state.player.y = room.position.y + (y - 8.0) * 32.0
 	m.w.state.health = hearts
 	m.w.boss.stage = stage
 	m.w.boss.step = step
@@ -120,7 +121,10 @@ func _take(n: String) -> void:
 			_run(1.2)
 		"sleep":
 			m.new_start(true)
-			m.w.state.player.y = 17.6 * 32.0
+			if _def().where == "outside":
+				m.w.state.player.x = (_def().hall[0] + 2.0) * 32.0
+				_run(0.2)
+			else: m.w.state.player.y = 17.6 * 32.0
 			_run(1.0)
 		"slam":
 			_hall(54.4, 14.6)
@@ -146,6 +150,38 @@ func _take(n: String) -> void:
 		"rain":
 			_hall(53.4, 14.8, 2, 0)
 			_run(1.72)
+		"roots":                                            # the four attacks of the old tree
+			_hall(54.0, 15.2)
+			_run(1.4)
+		"sweep":
+			_hall(57.6, 14.6, 0, 1)
+			_run(1.4)
+		"acorns":
+			_hall(53.4, 14.8, 1, 1)
+			_run(1.75)
+		"vine":
+			_hall(60.0, 15.6, 1, 0)
+			_run(1.3)
+		"vines":
+			_hall(60.0, 15.6, 1, 0)
+			_run(1.0)
+			m.w.state.player.y -= 76.0
+			_until("strike")
+			_run(0.1)
+		"rootsup":
+			_hall(54.0, 15.2)
+			_run(1.0)
+			m.w.state.player.x -= 40.0
+			m.w.state.player.y -= 56.0
+			_until("strike")
+			_run(0.2)
+		"path":
+			m.new_start(false)
+			m.w.state.player.y += 150.0
+			_run(1.5)
+		"gap":
+			m.new_start(true)
+			_run(1.2)
 		"springs":
 			_hall(59.8, 15.0)
 			_run(1.0)
@@ -176,7 +212,7 @@ func _take(n: String) -> void:
 		"out":
 			await _take_quiet("gift")
 			_press(JOY_BUTTON_A)
-			m.w.state.player.y = 21.0 * 32.0
+			if _def().where != "outside": m.w.state.player.y = 21.0 * 32.0
 			_run(4.5)
 		"hurt":
 			_hall(54.4, 14.6, 0, 0, 4)

@@ -1427,6 +1427,12 @@ Browser 0.6 has no boss, so there is nothing to compare the fight with. Every ro
 | G9-31 | The camera stands still in the hall: the whole floor and every mark are in the window, no sign lies over the middle of a mark | proposal | scene: `test_the_whole_hall_is_in_the_window` | pass | unknown |
 | G9-32 | A mark that can still hurt is never drawn pale | proposal | scene: `test_marks_are_where_the_rules_are` | pass | unknown |
 | G9-33 | While the boss rests with its head low, Simm stands before the face, is moved there softly, and a swing lands from every side | proposal | `test_simm_stands_before_the_resting_face` | pass | unknown |
+| G9-34 | The old tree: a clearing south of the camp (tiles 34 to 49, 46 to 56), on foot from the forest path to the present, with controller or keyboard | the free place in the map of 0.6, `src/model.js`; proposal; `docs/MATTIAS-BOSS-CONCEPTS.md` for the figure | `test_the_tree_by_pad`, scene: `test_the_tree_by_pad`, `test_the_tree_by_keyboard` | pass | unknown |
+| G9-35 | Its four attacks (row of roots, sweep, vine, acorns) can be left on foot in time, 1.2 s or more left to notice them, and a test player who stays near meets each of them | walking speed 105 px/s, `src/game.js` `update`; proposal | `test_every_mark_can_be_left_in_time`, `test_the_tree_by_pad`, scene: `test_marks_are_where_the_rules_are` | pass | unknown |
+| G9-36 | Creatures of the night and a wolf that follows Simm stay out of the clearing, the fight goes on after nightfall | `src/game.js:473` `spawnZombies`, `src/game.js:641` `updatePredator`; proposal | `test_the_clearing_at_night` | pass | unknown |
+| G9-37 | On the way in from the side Simm stays in the window and no sign lies over Simm, in two window sizes | proposal | scene: `test_simm_is_in_the_window_on_the_way` | pass | unknown |
+| G9-38 | In the scene the bushes round the clearing hold: Simm slides along them and never stands in them | proposal; 0.6 lets Simm walk through trees, `src/game.js:457` `blocked` | scene: `test_the_bushes_hold` | pass | unknown |
+| G9-39 | A record whose present the bag does not know is left out and named, so nobody waits for a present that cannot be taken | `src/model.js:5` for the names; proposal | `test_mistakes_in_the_data_are_named` | pass | unknown |
 
 ### Player path: from the volcano entrance to Lavatron's present (GAME-009)
 

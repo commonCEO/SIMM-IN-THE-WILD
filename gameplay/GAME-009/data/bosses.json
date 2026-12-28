@@ -322,6 +322,134 @@
     "xp": 40,
     "ahead": 52
    }
+  },
+  "tree": {
+   "name": {
+    "et": "Vana puu",
+    "en": "Old tree"
+   },
+   "where": "outside",
+   "hall": [
+    34,
+    46,
+    15,
+    10
+   ],
+   "home": [
+    41.5,
+    50.9
+   ],
+   "door": [
+    32.6,
+    50.5
+   ],
+   "leash": [
+    38.6,
+    50.3,
+    44.4,
+    51.5
+   ],
+   "quiet": [
+    [
+     30,
+     44,
+     21,
+     14
+    ]
+   ],
+   "rims": [],
+   "health": 60,
+   "body": 34,
+   "speed": 16,
+   "keepOff": 84,
+   "wakeRange": 105,
+   "nearRange": 112,
+   "calmAfter": 3.0,
+   "drawnLarger": 8,
+   "lean": 16,
+   "wake": 2.0,
+   "pause": 0.9,
+   "tired": 4.8,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "roots": {
+     "shape": "row",
+     "n": 5,
+     "first": 66,
+     "r": 32,
+     "gap": 8,
+     "step": 0.09,
+     "warn": 1.7,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "sweep": {
+     "shape": "ringSelf",
+     "r": 84,
+     "warn": 1.9,
+     "strike": 0.35,
+     "hearts": 1
+    },
+    "vine": {
+     "shape": "strip",
+     "w": 44,
+     "warn": 1.7,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "acorns": {
+     "shape": "drops",
+     "n": 4,
+     "r": 36,
+     "near": 104,
+     "far": 165,
+     "gap": 28,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "roots",
+      {
+       "near": "sweep",
+       "far": "roots"
+      }
+     ]
+    },
+    {
+     "from": 0.5,
+     "pattern": [
+      "vine",
+      "acorns",
+      {
+       "near": "sweep",
+       "far": "roots"
+      }
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "magicFlower": 3,
+     "star": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
   }
  }
 }
