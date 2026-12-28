@@ -28,6 +28,7 @@ var _bones: Skeleton3D
 var _head := 0
 var _blossoms: Node3D             # something that only the friend wears
 var look := {}
+var all_round := false              # the attack that runs has no direction
 
 
 func setup(look_: Dictionary) -> void:
@@ -104,6 +105,7 @@ func show_state(f: Dictionary, dt: float) -> void:
 	position = Vector3(f.x * 0.025, 0, f.y * 0.025)
 	var way := Vector2.from_angle(f.face)
 	if f.mode in ["sleep", "tired", "cool", "won"]: way = Vector2(way.x * 0.35, 1.0)      # resting, it shows its face to the player
+	elif f.mode in ["warn", "strike"] and all_round: way = Vector2(way.x * 0.55, maxf(0.6, way.y))      # and so it does when the attack has no direction: the warning is clearest from the front
 	rotation.y = lerp_angle(rotation.y, atan2(way.x, way.y), 1.0 - exp(-7.0 * dt))
 	var fresh: bool = f.mode != mode
 	mode = f.mode

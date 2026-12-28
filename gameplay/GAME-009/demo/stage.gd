@@ -253,7 +253,9 @@ func show_world(w: Dictionary, dt: float, jump := false) -> void:
 	var off := simm.position - boss.position                # behind the boss Simm shines through; elsewhere only behind a wall
 	_through.set_shader_parameter("least", 0.42 if not f.is_empty() and absf(off.x) < 1.2 and off.z < -0.1 and off.z > -3.2 else 1.0)
 	boss.visible = not f.is_empty()
-	if boss.visible: boss.show_state(f, dt)
+	if boss.visible:
+		boss.all_round = f.mode in ["warn", "strike"] and w.boss_defs[w.boss_id].attacks[f.attack].shape in ["ringSelf", "drops"]
+		boss.show_state(f, dt)
 	_show_marks(w, f, dt)
 	_show_bats(w, dt)
 	_show_gift(w, f)

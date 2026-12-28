@@ -12,6 +12,7 @@ const Region := preload("res://region_rules.gd")
 const Players := preload("res://fixtures/players.gd")
 
 const TESTS := [
+	"test_every_file_is_there",
 	"test_texts",
 	"test_route_by_pad",
 	"test_route_by_keyboard",
@@ -144,6 +145,23 @@ func texts_on(m) -> Array:
 
 
 # ------------------------------------------------------------------------------------------------
+
+## Every file that a script or a data file names is in the package. A missing picture is only a line in the log otherwise.
+func test_every_file_is_there() -> bool:
+	var r := RegEx.create_from_string("res://[A-Za-z0-9_/]+\\.(png|jpg|glb|gdshader|gd|json|ttf|tscn|wav|ogg)")
+	var n := 0
+	for dir in ["res://", "res://demo/", "res://ui/", "res://grove/", "res://data/"]:
+		for f in DirAccess.get_files_at(dir):
+			if not f.get_extension() in ["gd", "json", "gdshader", "tscn"]: continue
+			for hit in r.search_all(FileAccess.get_file_as_string(dir + f)):
+				n += 1
+				check(ResourceLoader.exists(hit.get_string()) or FileAccess.file_exists(hit.get_string()), "%s%s names %s" % [dir, f, hit.get_string()])
+	var scenes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/scenes.json")).scenes
+	for id in scenes:
+		for x in ["", "_cool", "_glow"]: check(ResourceLoader.exists("res://assets/%s%s" % [scenes[id].model, x + ".png" if x else ".glb"]), "%s%s" % [id, x])
+	check(n > 25, "%d names were read" % n)
+	return true
+
 
 func test_texts() -> bool:
 	var m = await scene()

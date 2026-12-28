@@ -9,3 +9,6 @@ assets/*_*.png
 assets/*_*.jpg
 !assets/*_cool.png
 !assets/*_glow.png
+!assets/gs001_basecolor.png
+!assets/turf_basecolor.png
+!assets/turf_normal.png

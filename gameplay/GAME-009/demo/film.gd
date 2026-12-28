@@ -153,6 +153,10 @@ func _take(n: String) -> void:
 		"roots":                                            # the four attacks of the old tree
 			_hall(54.0, 15.2)
 			_run(1.4)
+		"aside":                                            # Simm exactly to the right and to the left of the boss
+			_hall(60.2, 12.9, 0, 1)
+			m.w.state.player.y = m.w.boss.y
+			_run(1.4)
 		"sweep":
 			_hall(57.6, 14.6, 0, 1)
 			_run(1.4)
