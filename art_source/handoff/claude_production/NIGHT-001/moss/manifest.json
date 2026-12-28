@@ -1,0 +1,207 @@
+{
+ "file": "moss_m001.glb",
+ "sha256": "1bd304703ab29c56dc2cca814d76282af850dd8bae945be4b2cc25f2ce1bcd5f",
+ "bytes": 416708,
+ "triangles": 17996,
+ "triangles_shown_at_once": {
+  "top_curl": 12884,
+  "top_mushrooms": 13082,
+  "top_leaves": 12702,
+  "top_bell": 13490
+ },
+ "axes": "metres, Y up, +Z front, origin on the ground",
+ "images": 0,
+ "skins": 0,
+ "animations": 0,
+ "parts": {
+  "body": {
+   "triangles": 9862,
+   "vertices": 5279,
+   "min": [
+    -0.265,
+    0.0185,
+    -0.246
+   ],
+   "max": [
+    0.2633,
+    0.4877,
+    0.2507
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "eyes_open": {
+   "triangles": 1500,
+   "vertices": 754,
+   "min": [
+    -0.1126,
+    0.2944,
+    0.1397
+   ],
+   "max": [
+    0.1126,
+    0.378,
+    0.197
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "eyes_closed": {
+   "triangles": 420,
+   "vertices": 214,
+   "min": [
+    -0.114,
+    0.3006,
+    0.1551
+   ],
+   "max": [
+    0.1147,
+    0.3343,
+    0.1889
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "mouth_smile": {
+   "triangles": 252,
+   "vertices": 130,
+   "min": [
+    -0.0339,
+    0.26,
+    0.1941
+   ],
+   "max": [
+    0.034,
+    0.2883,
+    0.2117
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "mouth_round": {
+   "triangles": 260,
+   "vertices": 132,
+   "min": [
+    -0.0148,
+    0.2553,
+    0.1909
+   ],
+   "max": [
+    0.0148,
+    0.2904,
+    0.2096
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "top_curl": {
+   "triangles": 1270,
+   "vertices": 645,
+   "min": [
+    -0.0611,
+    0.3695,
+    -0.0308
+   ],
+   "max": [
+    0.1446,
+    0.7298,
+    0.0452
+   ],
+   "pivot": [
+    0.0,
+    0.4519999921321869,
+    0.012000000104308128
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "top_mushrooms": {
+   "triangles": 1468,
+   "vertices": 748,
+   "min": [
+    -0.1458,
+    0.3686,
+    -0.0559
+   ],
+   "max": [
+    0.1422,
+    0.6602,
+    0.1436
+   ],
+   "pivot": [
+    0.0,
+    0.4519999921321869,
+    0.012000000104308128
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "top_leaves": {
+   "triangles": 1088,
+   "vertices": 549,
+   "min": [
+    -0.1644,
+    0.3775,
+    -0.0126
+   ],
+   "max": [
+    0.1618,
+    0.6338,
+    0.0436
+   ],
+   "pivot": [
+    0.0,
+    0.4519999921321869,
+    0.012000000104308128
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  },
+  "top_bell": {
+   "triangles": 1876,
+   "vertices": 944,
+   "min": [
+    -0.1219,
+    0.3818,
+    -0.0447
+   ],
+   "max": [
+    0.213,
+    0.6861,
+    0.1555
+   ],
+   "pivot": [
+    0.0,
+    0.4519999921321869,
+    0.012000000104308128
+   ],
+   "open_edges": 0,
+   "edges_of_more_than_two": 0
+  }
+ }
+}
