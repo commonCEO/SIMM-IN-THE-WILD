@@ -148,7 +148,7 @@ func texts_on(m) -> Array:
 
 ## Every file that a script or a data file names is in the package. A missing picture is only a line in the log otherwise.
 func test_every_file_is_there() -> bool:
-	var r := RegEx.create_from_string("res://[A-Za-z0-9_/]+\\.(png|jpg|glb|gdshader|gd|json|ttf|tscn|wav|ogg)")
+	var r := RegEx.create_from_string("res://[A-Za-z0-9_/]+\\.(png|jpg|glb|gdshaderinc|gdshader|gd|json|ttf|tscn|wav|ogg)")
 	var n := 0
 	for dir in ["res://", "res://demo/", "res://ui/", "res://grove/", "res://data/"]:
 		for f in DirAccess.get_files_at(dir):
