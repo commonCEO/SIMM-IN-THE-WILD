@@ -32,7 +32,7 @@ const APART := 0.55                      # two of them keep this distance
 
 var c
 var yard
-var list := []                           # {n, at, hits, state: shape | walk | oh | mist, melt: 0..1, t, look, moving}
+var list := []                           # {n, at, hits, state: shape | walk | oh | back | mist | gone, melt: 0..1, t, look, moving}
 var safe := 0.0
 var came := -1                           # the day whose night has begun
 var _edge := []                          # places at the edge of the clearing
