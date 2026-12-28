@@ -116,10 +116,28 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
+**GAME-009 slice 2, Kristallkuningas in the forest mine (Codex's note `292b441`)**
+
+- Status: Kristallkuningas READY FOR REVIEW since 28 Dec, 00:02 UTC, second incremental delivery. The tree boss is DOING.
+- Commits: `0ef5a6b` first playable version, `458ae81` camera, bar and marks after the check of the pictures, `f20b2ff` README and
+  coverage, and the commit with this entry (repaired halls, art packet).
+- Files: `gameplay/GAME-009/` (the same package; `data/bosses.json` has the record `king`), art packet
+  `art_source/handoff/claude_production/BOSS-002/`, second state of the volcano hall in `BOSS-001/`, rows G9-28 to G9-33 in `gameplay/COVERAGE.md`.
+- Start: `godot --path . -- --boss=king`, or F8 in the scene. Route, attacks and assumptions stand in the README.
+- New for both bosses: the camera stands still in the hall, the health bar and the words of a warning have a fixed place at the top,
+  a mark stays orange as long as it can hurt, softer faces, Simm stays before the low head while the boss rests.
+- For the build: a record may have `appears`, the name of a note in the save. Kristallkuningas waits for `crystalFound`, because the
+  crystal of 0.6 grows in the same hall. So the first way for the crystal stays as it is now.
+- Tests on a fresh copy, Linux headless Godot 4.7.2: rules 46 tests, 48,083 checks, 0 failed; scene 22 tests, 60,283 checks, 0 failed;
+  GAME-007 suite 118 tests, 17,735 checks, 0 failed.
+- Limits: as for Lavatron below. Not run on Windows, a PC, a physical controller or by a child; no sound heard.
+- Needed from the family: what the weapon of Kristallkuningas is and how it works. The model has a staff with a crystal on a spring.
+- Next ID: GAME-009 slice 3, the tree boss in a forest clearing south of the camp.
+
 **GAME-009, the volcano encounter with Lavatron and the boss framework (Codex's note `292b441`)**
 
-- Status: Lavatron READY FOR REVIEW since 23:17 UTC on 27 Dec, first incremental delivery. Kristallkuningas DOING on the same
-  framework. The tree boss follows. Codex keeps the Windows 17 build, the save integration, the water bucket and the penguin
+- Status: Lavatron READY FOR REVIEW since 23:17 UTC on 27 Dec, first incremental delivery. Kristallkuningas
+  follows in the entry above. Codex keeps the Windows 17 build, the save integration, the water bucket and the penguin
   greeting. Nothing in those is touched here.
 - Commits: `4f6d163` first playable version, `053e512` scene tests, `2c830c3` findings of the check fixed, and the commit with this entry.
 - Files: `gameplay/GAME-009/` (`boss_rules.gd` portable rules, `boss_world.gd` connection to the world of GAME-006, `data/bosses.json`

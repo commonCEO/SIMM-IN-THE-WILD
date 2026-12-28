@@ -2,7 +2,7 @@ import hashlib, json, struct, sys, os
 # names, triangles, bounds and clips of the finished files; stops on missing or doubled parts
 R=sys.argv[1]; out={}
 WANT={'lavatron.glb':['lava_body','lava_head','lava_blades','eyes_open','eyes_closed','brows_grumpy','brows_soft','mouth_jagged','mouth_round','mouth_smile'],
- 'hall.glb':['floor_last','floor_start','floor_east','floor_far','walls_start','walls_west','walls_southwest','walls_south','walls_east','walls_last','walls_c_west','walls_c_down','walls_c_far','walls_c_south','walls_c_east','walls_c_last','gate_left','gate_right','wall_face','stones','lava','moss','crystals'],
+ 'hall.glb':['under','floor_last','floor_start','floor_east','floor_far','walls_start','walls_west','walls_southwest','walls_south','walls_east','walls_last','walls_c_west','walls_c_down','walls_c_far','walls_c_south','walls_c_east','walls_c_last','gate_left','gate_right','wall_face','stones','lava','moss','crystals'],
  'entrance.glb':['ground','slope','stones','moss','crystals']}
 for f,want in WANT.items():
     b=open(os.path.join(R,f),'rb').read(); n=struct.unpack('<I',b[12:16])[0]; g=json.loads(b[20:20+n])

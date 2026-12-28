@@ -1,6 +1,14 @@
 extends Node3D
 # Test scene. -- --jobs=last,east,start,entrance,plan --out=/dir [--mark=1] [--cool=0.5] [--size=8] [--at=x,z]
 const PLACES := {
+	# the still camera of the game in the last hall: middle of the hall (tile 56.5, 13.0), 0.45 m higher like in stage.gd, Simm at each edge
+	"still": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(43.6, 0, 12.2), "boss": Vector3(45.2, 0, 10.32)},
+	"still_n": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(44.0, 0, 6.75), "boss": Vector3(45.2, 0, 10.32)},
+	"still_s": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(46.6, 0, 14.05), "boss": Vector3(45.2, 0, 10.32)},
+	"still_w": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(39.55, 0, 10.8), "boss": Vector3(45.2, 0, 10.32)},
+	"still_e": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(50.85, 0, 10.8), "boss": Vector3(45.2, 0, 10.32)},
+	"still_sw": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(39.6, 0, 14.0), "boss": Vector3(45.2, 0, 10.32)},
+	"still_se": {"scene": "hall", "at": Vector3(45.2, 0.45, 10.4), "simm": Vector3(50.8, 0, 14.0), "boss": Vector3(45.2, 0, 10.32)},
 	"last": {"scene": "hall", "at": Vector3(45.2, 0, 10.6), "simm": Vector3(43.0, 0, 12.6), "boss": Vector3(45.2, 0, 10.32)},
 	"east": {"scene": "hall", "at": Vector3(45.6, 0, 22.4), "simm": Vector3(44.6, 0, 23.0)},
 	"start": {"scene": "hall", "at": Vector3(25.8, 0, 21.8), "simm": Vector3(25.6, 0, 23.2)},
@@ -123,7 +131,7 @@ func _next(src: String) -> void:
 	cam.near = 0.5
 	cam.far = 120.0
 	var at: Vector3 = c.at
-	if opt.has("at"): at = Vector3(float(String(opt.at).split(",")[0]), 0, float(String(opt.at).split(",")[1]))
+	if opt.has("at"): at = Vector3(float(String(opt.at).split(",")[0]), at.y, float(String(opt.at).split(",")[1]))
 	if jobs[j] == "plan":
 		cam.size = 46.0
 		cam.rotation_degrees = Vector3(-90, 0, 0)

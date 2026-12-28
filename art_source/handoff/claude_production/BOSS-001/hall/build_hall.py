@@ -22,6 +22,7 @@ OUT = os.path.join(HERE, 'work')
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(FINAL, exist_ok=True)
 FAST = '--fast' in sys.argv
+HOLD = '--hold' in sys.argv                        # keeps the result in work/ until it has been looked at
 T0 = time.time()
 
 
@@ -43,8 +44,26 @@ def compact(V, T):
 
 
 # ------------------------------------------------------------------ rock
-def lumps(P, size, seed, flat=1.0):
-    """0..1: plump round stones side by side, with soft creases between them."""
+def lumps(P, size, seed, flat=1.0, k=13):
+    """0..1: plump clay cushions side by side with soft creases. The weight of a cushion ends at 0 before it leaves the window, so there is no step anywhere."""
+    q = P / np.array([size, size * flat, size], F32)
+    b = np.floor(q - .5).astype(np.int64)
+    fr = (q - .5 - b).astype(F32)
+    acc = np.zeros(len(P), F32)
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                c = np.array([dx, dy, dz])
+                i = b + c
+                o = np.stack([clay._hash(i, seed), clay._hash(i, seed + 3), clay._hash(i, seed + 6)], 1) - .5
+                w = np.prod(1 - np.abs(fr - c) ** 3, axis=1)
+                acc = acc + w * np.exp(-k * np.linalg.norm(i + .5 + o * .62 - q, axis=1))
+    f1 = np.maximum(-np.log(np.maximum(acc, 1e-9)) / k, 0)
+    return 1 - np.minimum(f1 / .95, 1) ** 2
+
+
+def stones_in(P, size, seed, flat=1.0):
+    """0..1: plump round stones side by side, with soft creases between them (the slope at the entrance)."""
     q = P / np.array([size, size * flat, size], F32)
     b = np.floor(q - .5).astype(np.int64)
     acc = np.zeros(len(P), F32)
@@ -61,45 +80,87 @@ def lumps(P, size, seed, flat=1.0):
 
 HIGH = dict(start=1.95, west=1.9, southwest=1.75, south=1.8, east=2.05, last=2.95, c_west=1.6, c_down=1.6, c_far=1.6, c_south=1.6, c_east=1.65, c_last=1.75)
 HIGHS = np.array([HIGH[n] for n in NAMES], F32)
-LOW = .23
+LOW = .20
 FALLS = [(40.8, 6.30), (49.7, 6.05)]
 FACE = (45.2, .90, 6.14)               # the sleeping face in the back wall: middle of the round stone
 
 
-def shape(x, z):
-    """Height of the rock, how much it is a low south edge, its width and the distance to the floor, for places on the plan."""
-    d, nz = plan.rects(x, z)
+LEAN, FOOT = .30, .20
+GRID = (3.2, 2.0, .05, 1060, 896)      # x0, z0, step, how many
+UNDER = -.66                           # the dark sheet below the hall lies here
+DEEP = 1.1                             # so far below the floor the outer side of the rock runs down
+
+
+def blur(A, s):
+    """Soft average on the grid, s in metres."""
+    n = int(np.ceil(3 * s / GRID[2]))
+    w = np.exp(-.5 * (np.arange(-n, n + 1) * GRID[2] / s) ** 2)
+    w = (w / w.sum()).astype(F32)
+    for ax in (0, 1):
+        B = np.pad(A, [(n, n) if a == ax else (0, 0) for a in (0, 1)], mode='edge')
+        A = sum(w[i] * (B[i:i + A.shape[0]] if ax == 0 else B[:, i:i + A.shape[1]]) for i in range(2 * n + 1))
+    return A
+
+
+def make_grid():
+    """Everything about the walls that depends on the place in the plan only: height, how much it is a low south edge, width, distance to the floor,
+    the same with round corners, the outer shape of the top and how steep that is. A soft average keeps every change of height slow."""
+    x0, z0, h, nx, nz = GRID
+    X, Z = np.meshgrid(x0 + h * np.arange(nx), z0 + h * np.arange(nz), indexing='ij')
+    x, z = X.ravel(), Z.ravel()
+    d, nz_ = plan.rects(x, z)
     dm = d.min(1)
     w = np.exp(-(d - dm[:, None]) / .30)
     w /= w.sum(1, keepdims=True)
-    so = step(.12, .90, nz)
-    wob = .26 * noise(np.stack([x, 0 * x, z], 1), .55, 71)
+    so = step(.12, .90, nz_)
+    wob = .24 * noise(np.stack([x, 0 * x, z], 1), .55, 71)
     hi = HIGHS + wob[:, None]
     k = NAMES.index('c_last')                                       # the rock beside the gate stays low, so that the carved faces are seen
-    hi[:, k] = .22 + (hi[:, k] - .22) * step(17.2, 18.6, z)
-    Hh = (w * (hi * (1 - so) + LOW * so)).sum(1)
-    So = (w * so).sum(1)
-    gap = z[:, None] - RECT[:, 3] + np.maximum(np.maximum(RECT[:, 0] - x[:, None], x[:, None] - RECT[:, 2]) - .05, 0) * 3
-    gap = np.where(z[:, None] >= RECT[:, 3] - .2, np.maximum(gap, 0), 99).min(1)
-    H = -smax(-Hh, -(LOW + .62 * gap), .10)
-    last = np.exp(-np.maximum(d[:, NAMES.index('last')] - dm, 0) / .3) * step(8, 6.4, z)
-    W = 2.25 - 1.15 * So + .55 * last
-    return H, So, W, dm, -.17 * np.log(np.exp(-np.minimum(d, 9) / .17).sum(1))          # the last one rounds the corners where two rooms meet
+    hi[:, k] = .22 + (hi[:, k] - .22) * step(17.2, 18.9, z)
+    H = (w * (hi * (1 - so) + LOW * so)).sum(1).reshape(X.shape)
+    So = (w * so).sum(1).reshape(X.shape)
+    # the camera looks from the south: beside and behind a floor the rock rises slowly from its south edge, on every side
+    away = np.maximum(np.maximum(RECT[:, 0] - x[:, None], x[:, None] - RECT[:, 2]) - .05, 0)
+    lim = (LOW + .60 * np.maximum(z[:, None] - RECT[:, 3], 0) + 1.15 * away + 1.05 * np.maximum(RECT[:, 3] - z[:, None], 0)).min(1).reshape(X.shape)
+    H = blur(-smax(-blur(H, .22), -lim, .20), .16)
+    So = blur(So, .12)
+    dm = dm.reshape(X.shape)
+    last = np.exp(-np.maximum(d[:, NAMES.index('last')].reshape(X.shape) - dm, 0) / .3) * step(8, 6.4, Z)
+    W = blur(2.25 - 1.10 * So + .55 * last, .2)
+    # round the last hall, where the camera stands still, the rock goes on beyond the edge of the window instead of sinking into the dark
+    dl = d[:, NAMES.index('last')].reshape(X.shape)
+    W = blur(np.maximum(W, 5.0 * step(4.6, 3.2, dl)), .2)
+    soft = -.17 * np.log(np.exp(-np.minimum(d, 9) / .17).sum(1)).reshape(X.shape)          # rounds the corners where two rooms meet
+    top = blur(H - (H + DEEP) * step(.48 * W, W, dm), .10)
+    gx, gz = np.gradient(top, h)
+    slope = blur(np.sqrt(1 + gx ** 2 + gz ** 2), .08)
+    return np.stack([H, So, W, dm, soft, top, slope, dl], -1).astype(F32)
 
 
-LEAN, FOOT = .30, .20
+PLANE = None
+
+
+def shape(x, z):
+    """Height, south share, width, distance to the floor, the same with round corners, height of the top here, its steepness, distance to the last hall."""
+    global PLANE
+    if PLANE is None:
+        PLANE = make_grid()
+    x0, z0, h, nx, nz = GRID
+    a, b = np.clip((x - x0) / h, 0, nx - 1.001), np.clip((z - z0) / h, 0, nz - 1.001)
+    i, j = a.astype(int), b.astype(int)
+    a, b = (a - i)[:, None].astype(F32), (b - j)[:, None].astype(F32)
+    v = (PLANE[i, j] * (1 - a) + PLANE[i + 1, j] * a) * (1 - b) + (PLANE[i, j + 1] * (1 - a) + PLANE[i + 1, j + 1] * a) * b
+    return v.T
 
 
 def rock(P):
     """Distance to the walls: they stand round the plan, high in the north, west and east, a low sill in the south."""
     x, y, z = P.T
-    H, So, W, dm, soft = shape(x, z)
-    top = H - (H + .7) * step(.50 * W, W, dm)
-    a = (y - top) * .72
-    lean = LEAN * (1 - So) * np.clip(y, 0, 4)
-    b = (FOOT + lean - soft) * .95
-    f = smax(a, b, .16 + .30 * (1 - So))
-    f = f - (.32 - .14 * So) * lumps(P, 1.10, 5, .80) - .04 * lumps(P, .48, 9)
+    H, So, W, dm, soft, top, slope, _ = shape(x, z)
+    a = (y - top) / slope
+    b = (FOOT + LEAN * (1 - So) * np.clip(y, 0, 4) - soft) * .95
+    f = smax(a, b, .20 + .26 * (1 - So))
+    f = f - (.34 - .18 * So) * lumps(P, 1.15, 5, .80) - .035 * lumps(P, .55, 9)
     # last hall: a round nook with a bed, two channels for the falling lava
     m = (z < 7.2) & (x > 38) & (x < 53)
     if m.any():
@@ -150,6 +211,33 @@ def normal_of(f, V, e=.03):
     return clay.normals(clay.par(f, workers=2), V.astype(F32), e)
 
 
+def facing(V, T, N):
+    """How well each triangle agrees with the clay below it: 1 the same way, below 0 folded over."""
+    return (unit(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])) * unit(N[T].mean(1))).sum(1)
+
+
+def unfold(f, V, T):
+    """Thinning folds a few tiny triangles over. Their shortest edge is closed, until every triangle lies on the clay the right way round."""
+    first = None
+    for k in range(40):
+        N = normal_of(f, V)
+        bad = np.flatnonzero(facing(V, T, N) < .30)
+        first = len(bad) if first is None else first
+        if not len(bad):
+            break
+        T = T.copy()
+        for t in bad:
+            i = T[t]
+            e = [(np.linalg.norm(V[i[p]] - V[i[q]]), i[p], i[q]) for p, q in ((0, 1), (1, 2), (2, 0)) if i[p] != i[q]]
+            if e:
+                _, p, q = min(e)
+                T[T == p] = q
+        T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]
+        V, T = compact(V, T)
+    log('folded triangles: %d after thinning, %d now' % (first, len(bad)))
+    return V, T, normal_of(f, V)
+
+
 def corners(V, T, N, uv):
     """Triangle corners with their own texture place back to welded points."""
     src = T.reshape(-1)
@@ -160,10 +248,12 @@ def corners(V, T, N, uv):
 
 def wall_uv(V, T, N):
     """Faces take the wall part of the sheet by height, tops the part that sinks into the dark by the way outwards."""
-    H, So, W, dm, _ = shape(V[:, 0], V[:, 2])
+    H, So, W, dm, *_, dl = shape(V[:, 0], V[:, 2])
     rim = FOOT - .10 + LEAN * (1 - So) * H + .22
-    out = np.clip((dm - rim) / (W * .92 - rim), 0, 1)
+    out = np.clip((dm - rim) / np.maximum(W * .92 - rim, .2), 0, 1)
+    out = np.minimum(out, step(2.8, 4.6, dl))         # round the last hall it stays light as far as the window reaches
     t = 3.4 - np.clip(H - V[:, 1], 0, 3.35) * step(rim + .25, rim - .05, dm) + out * 2.55
+    t = t + (5.95 - t) * step(.02, -.42, V[:, 1]) * step(rim - .15, rim + .15, dm)              # the outer side is quite dark before it ends
     # places cut out of the back wall (nook and channels) count as face, not as top
     back = (V[:, 2] < 6.9) & (V[:, 2] > 4.6) & (V[:, 1] < 1.9) & (np.abs(V[:, 0] - 45.2) < 5.3) & (N[:, 2] > -.3)
     t = np.where(back, np.minimum(t, 3.4 - np.clip(H - V[:, 1], 0, 3.0)), t)
@@ -322,6 +412,10 @@ def seam_glow(c, h=.026, y=.007):
     x, z = X.ravel(), Z.ravel()
     g = paint.crack_width(x, z, c) - paint.slab_seam(x, z)[0]
     n = len(b)
+    # a crack ends where it gets thinner than a pixel, before it breaks into dots
+    k = np.pad(g.reshape(X.shape), 2, constant_values=-1)
+    k = np.max([k[2 + i:2 + i + X.shape[0], 2 + j:2 + j + X.shape[1]] for i in range(-2, 3) for j in range(-2, 3)], 0).ravel()
+    g = np.where(k > .010, g, np.minimum(g, -1e-4))
     i = (np.arange(len(a) - 1)[:, None] * n + np.arange(n - 1)[None]).ravel()
     tri = np.concatenate([np.stack([i, i + 1, i + n + 1], 1), np.stack([i, i + n + 1, i + n], 1)])
     tri = tri[(g[tri] > 0).any(1)]
@@ -539,19 +633,15 @@ def hall():
     m_moss = g.material('moss', tex=sheet, rough=.97)
 
     h = .15 if FAST else .105
-    lo, hi = np.array([4.0, -.20, 2.8]), np.array([55.2, 3.75, 46.0])
+    lo, hi = np.array([4.0, -.20 - 7 * h, 2.8]), np.array([55.2, 3.75, 46.0])
+    shape(np.zeros(1), np.zeros(1))
     V, T = mesh(rock, lo, hi, h)
     log('walls', len(T))
-    keep = (V[T][:, :, 1] > -.05).any(1)
-    d = plan.rects(V[:, 0], V[:, 2])[0].min(1)
-    keep &= (d[T] < 3.0).all(1)
-    V, T = compact(V, T[keep])
-    (V, T), = thin([(V, T, 60000 if FAST else 118000)])
-    N = normal_of(rock, V)
-    A = V[T]
-    fn = np.cross(A[:, 1] - A[:, 0], A[:, 2] - A[:, 0])
-    ok = (fn * N[T].mean(1)).sum(1) > 0
-    T = T[ok | (np.linalg.norm(fn, axis=1) > 1e-6)]
+    V, T = compact(V, T[(V[T][:, :, 1] > UNDER).any(1)])
+    (V, T), = thin([(V, T, 60000 if FAST else 126000)])
+    fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    T = T[np.linalg.norm(fn, axis=1) > 1e-7]
+    V, T, N = unfold(rock, V, T)
     uv = wall_uv(V, T, N)
     c = V[T].mean(1)
     dd = plan.rects(c[:, 0], c[:, 2])[0]
@@ -562,6 +652,10 @@ def hall():
             continue
         v, nn, u, t = corners(V, T[k], N, uv[T[k]].reshape(-1, 2))
         g.node('walls_' + n, root, mesh=g.mesh('walls_' + n, [g.prim(v, nn, t, m_rock, u)]))
+    # one dark sheet under everything: the rock ends below it, so the window never shows an edge of the rock or the empty background.
+    # Its normals look the same way as the dark fronts, so that both take the same light
+    v = np.array([[-30, UNDER, -30], [-30, UNDER, 80], [90, UNDER, 80], [90, UNDER, -30]], F32)
+    g.node('under', root, mesh=g.mesh('under', [g.prim(v, np.tile([0, .34, .94], (4, 1)).astype(F32), np.array([[0, 1, 2], [0, 2, 3]]), m_rock, np.tile([.5, 5.95 / 6 * .85], (4, 1)).astype(F32))]))
     count['walls'] = len(T)
     log('walls thinned', len(T))
 
@@ -633,10 +727,20 @@ def hall():
         one = Set()
         way = [(dx, dz) for dx, dz in ((0, -1), (-1, 0), (1, 0)) if plan.rects(np.array([at[0] + dx * .4]), np.array([at[2] + dz * .4]))[0].min() > 0][0]
         crystals(at, s, 400 + i, one, n, lean, way)
-        v, nn, u, t = one.get()
+        v = one.get()[0]
         far = -plan.rects(v[:, 0], v[:, 2])[0].min(1).min()
-        v = v + np.array([way[0], 0, way[1]], F32) * max(0, far - .28)              # crystals stand at the wall and never in the way
-        cry.add(v, nn, u, t)
+        go = np.array([way[0], 0, way[1]], F32) * max(0, far - .28)                 # crystals stand at the wall and never in the way
+        k = 0
+        for q, (v, nn, u, t) in enumerate(one.p):
+            v = v + go
+            free = (rock(v) > 0).mean()
+            if q == 0 or free > .55:                                    # a side crystal that is mostly inside the rock would only show a splinter
+                cry.add(v, nn, u, t - k)
+            else:
+                log('crystal %d.%d left out, %d%% free' % (i, q, free * 100))
+            k += len(v)
+            if q == 0 and free < .6:
+                log('crystal %d is only %d%% free' % (i, free * 100))
     for name, s, m in (('stones', rocks, m_rock), ('lava', lava, m_lava), ('moss', moss, m_moss), ('crystals', cry, m_cry)):
         v, nn, u, t = s.get()
         g.node(name, root, mesh=g.mesh(name, [g.prim(v, nn, t, m, u)]))
@@ -654,7 +758,7 @@ def slope(P):
     foot = -.42 - .16 * np.clip(np.abs(x) - 3.0, 0, 9) ** 1.15 * -.55 + .22 * noise(q, .45, 81)                      # the slope comes forward at both sides
     foot = np.where(np.abs(x) < 2, -.42 + (foot + .42) * step(1.0, 2.0, np.abs(x)), foot)
     b = (z - foot) + .42 * np.clip(y, -.5, 9)
-    f = b * .88 - .34 * lumps(P, 1.45, 85, .8) - .05 * lumps(P, .6, 86)
+    f = b * .88 - .34 * stones_in(P, 1.45, 85, .8) - .05 * stones_in(P, .6, 86)
     # a plump frame of stones round the mouth
     a = np.linspace(-8, 188, 12)
     for i, t in enumerate(np.radians(a)):
@@ -773,7 +877,7 @@ if __name__ == '__main__':
     a = json.load(open(old)) if os.path.exists(old) else {}
     a.update(c)
     json.dump(a, open(old, 'w'), indent=1)
-    if not FAST:
+    if not (FAST or HOLD):
         for f in sorted(os.listdir(OUT)):
             if f != 'counts.json':
                 open(os.path.join(FINAL, '.new'), 'wb').write(open(os.path.join(OUT, f), 'rb').read())
