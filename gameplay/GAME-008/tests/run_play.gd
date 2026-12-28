@@ -2,6 +2,7 @@ extends SceneTree
 ## GAME-008: the playable clearing, played without a picture by controller, keyboard and mouse events.
 ## From gameplay/GAME-008 run (after one --import):
 ##   godot --headless --path . --script res://tests/run_play.gd
+## Words after "--" run only the tests with one of them in the name: ... run_play.gd -- moss calm
 ## Exit code 0 when every check passes. A test that stops on a script error counts as failed.
 
 const Yard := preload("res://yard.gd")
@@ -32,6 +33,7 @@ const TESTS := [
 	"test_tapping_a_all_the_time", "test_windows_stop_the_clearing",
 	"test_cards_wait_for_their_turn",
 	"test_night",
+	"test_moss_touch", "test_moss_hits_and_tuft", "test_moss_and_light", "test_moss_no_hearts_left", "test_calm_night_switch",
 	"test_light_goes_on_while_building",
 	"test_grass_lies_low_in_a_ring",
 	"test_free_hands",
@@ -73,16 +75,19 @@ func _run() -> void:
 	m.manual = true
 	root.add_child(m)
 	await process_frame
-	for t in TESTS:
+	var only := OS.get_cmdline_user_args()      # words after "--": only the tests with one of them in the name
+	var list := TESTS.filter(func(q): return only.is_empty() or Array(only).any(func(w): return w in q))
+	for t in list:
 		_current = t
 		var before := _failures
 		var logged := _errors.errors
+		if t != TESTS[0] and not m.started: m._begin()
 		if m.started: fresh()
 		var finished = await call(t)
 		check(finished == true, "ran to the end without a script error")
 		check(_errors.errors == logged, "no error was logged (%d)" % (_errors.errors - logged))
 		print("%s %s" % ["ok  " if _failures == before else "FAIL", t])
-	print("GAME-008 play: %d tests, %d checks, %d failed" % [TESTS.size(), _checks, _failures])
+	print("GAME-008 play: %d tests, %d checks, %d failed" % [list.size(), _checks, _failures])
 	quit(1 if _failures else 0)
 
 
@@ -911,6 +916,117 @@ func test_night() -> bool:
 	beside("tent")
 	tap(JOY_BUTTON_A, 1.5)
 	same([m.c.s.day, m.win.ui.page], [3, "card"], "sleeping leads to the morning card")
+	return true
+
+
+func _nightfall(more := 6.0) -> void:
+	m.c.s.time = m.c.data.night_from + 10.0
+	run(more)
+
+
+func test_moss_touch() -> bool:
+	_nightfall()
+	same(m.world._moss.map(func(q): return q.visible), [true, true, true, true], "four creatures in the clearing")
+	check(range(4).all(func(i): return m.world._moss[i].at == m.night.list[i].at), "drawn where the rules have them")
+	var tops := {}
+	for q in m.world._moss: tops[q.head.name] = true
+	same(tops.size(), 4, "each has something else on its head")
+	var hearts: float = m.c.s.health
+	m.night.list[0].at = m.pos + Vector2(0.2, 0.1)
+	run(0.1)
+	same([m.c.s.health, m.hud.v.ouch > 0.5, m.world.people.simm.fright > 0.3], [hearts - 1.0, true, true], "a touch: one heart, and Simm jumps")
+	same(m.mode, "play", "the game goes on at once")
+	for e in m.night.list: e.at = m.pos + Vector2(0.1, 0.1) * (e.n + 1)
+	run(1.0)
+	same(m.c.s.health, hearts - 1.0, "for two seconds nobody can touch Simm again")
+	m.win.show_page("bag")
+	var at: Array = m.night.list.map(func(e): return [e.at, e.t])
+	run(5.0)
+	same(m.night.list.map(func(e): return [e.at, e.t]), at, "while a page is open nothing moves")
+	m.win.close()
+	return true
+
+
+func test_moss_hits_and_tuft() -> bool:
+	_nightfall()
+	var e: Dictionary = m.night.list[2]
+	m.night.list = [e]
+	var xp: int = m.c.s.xp
+	for i in 2:
+		e.at = m.world.yard.push(m.pos + Vector2(0.0, 0.85))
+		tap(JOY_BUTTON_X, 0.1)
+		same(m.busy.get("kind", ""), "swing", "X swings, whatever else is near")
+		same(e.hits, i, "nothing happens before the tool comes down")
+		run(0.3)
+		same(e.hits, i + 1, "then it is hit")
+		run(0.4)
+	same([m.c.s.tufts.size(), m.c.s.xp - xp], [1, 8], "a tuft of moss stays, and 8 points")
+	run(1.5)
+	same([m.night.list.size(), m.world._tufts[0].visible, m.world._moss[2].visible], [0, true, false], "the creature is gone for this night")
+	m.pos = m.c.s.tufts[0].at
+	run(0.1)
+	same([m.c.in_bag("cloth"), m.c.in_bag("bone"), m.c.s.tufts.size(), m.world._tufts[0].visible], [2, 1, 0, false], "Simm walks over it: all of it is in the bag")
+	same(m.c.s.health, 5.0, "nobody was hurt")
+	return true
+
+
+func test_moss_and_light() -> bool:
+	m.c.s.tools.append("torch")
+	for i in m.c.data.tools.size():
+		if m.c.data.tools[i].id == "torch": m.c.s.tool = i
+	run(0.1)
+	same(m._lamps().map(func(l): return l.r), [m.Night.TORCH], "the torch in the hand is a light that protects")
+	_nightfall(30.0)
+	same([m.c.s.health, m.night.list.all(func(e): return e.at.distance_to(m.pos) > m.Night.TORCH - 0.05)], [5.0, true], "with the torch nobody comes near")
+	m.c.s.tool = 0
+	m.c.s.placed.append({"id": "fire", "at": Vector2(-0.25, -0.75), "turn": 0, "day": 1, "paid": {}, "key": "built_77"})
+	m.world.add_piece("built_77", "fire", Vector2(-0.25, -0.75), 0)
+	run(0.1)
+	same(m._lamps(), [{"at": Vector2(-0.25, -0.75), "r": m.Night.FIRE}], "a fire protects where it stands")
+	run(40.0)
+	same(m.c.s.health, 5.0, "beside a fire nobody comes near")
+	return true
+
+
+func test_moss_no_hearts_left() -> bool:
+	m.c.add("wood", 7)
+	m.c.s.health = 1.0
+	m.c.s.food = 90.0
+	_nightfall()
+	m.night.list[0].at = m.pos + Vector2(0.2, 0.1)
+	run(0.1)
+	same([m.mode, m.c.s.health], ["sleep", 0.0], "without hearts the night is over")
+	run(2.0)
+	same([m.c.s.day, m.c.s.health, roundi(m.c.s.food), m.c.in_bag("wood")], [2, 5.0, 90, 7], "the next morning: healthy, and nothing is lost")
+	same([m.win.ui.page, m.win.ui.card.title, m.win.ui.card.sub], ["card", m.c.say("c_morning"), m.c.say("all_there")], "the card says so")
+	check(m.world.yard.gap("tent", m.pos) < 1.2 and m.world.yard.free_at(m.pos, 0.15), "Simm stands at the tent")
+	same([m.night.list.size(), m.world._moss.any(func(q): return q.visible)], [0, false], "the creatures are gone")
+	tap(JOY_BUTTON_A, 0.3)
+	same([m.win.is_open(), m.mode], [false, "play"], "and the day begins")
+	m._sleep()
+	run(2.0)
+	same(m.win.ui.card.sub, m.c.say("day", "3"), "an ordinary morning says which day it is")
+	return true
+
+
+func test_calm_night_switch() -> bool:
+	m.win.show_page("settings")
+	for i in 4: tap(JOY_BUTTON_DPAD_DOWN, 0.1)
+	check(m.win.ui.focus.begins_with("calm:"), "four steps down lead to the calm night: %s" % m.win.ui.focus)
+	tap(JOY_BUTTON_DPAD_LEFT, 0.1)
+	same(m.win.ui.focus, "calm:1", "left stays in this row")
+	tap(JOY_BUTTON_A, 0.1)
+	same([m.win.ui.focus, m.c.options.calm], ["calm:1", true], "and A switches it on")
+	m.win.close()
+	m.c.s.nups.come = true               # no falling star in between
+	m.banners.clear()
+	m.hud.v.banner = null
+	m.last_sky = "night"
+	_nightfall(0.5)
+	same([m.hud.v.banner.title, m.hud.v.banner.sub], [m.c.say("night"), m.c.say("calm")], "the sign says that the night is calm")
+	run(30.0)
+	same([m.night.list.size(), m.c.s.health], [0, 5.0], "nobody comes")
+	m.c.options.calm = false
 	return true
 
 

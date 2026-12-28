@@ -22,7 +22,7 @@ It was run here with Godot 4.7.2 on Linux only. Windows, the PC and a physical c
 |---|---|---|---|
 | Walk | Left stick, D-pad left, right and down | W A S D or arrows | Click or hold on the ground |
 | Do what the sign says | A | E or Enter | Click on the thing: Simm walks there and does it |
-| Swing the tool, or lift what was built | X or RT | Space | Right button |
+| Swing the tool, also at a creature of the night, or lift what was built | X or RT | Space | Right button |
 | Bag and making | View or D-pad up | I or Tab | Click on the bag |
 | Things for the camp | Y | B | |
 | Choose a tool | LB, RB | 1 to 6 | Wheel, or click on the tool |
@@ -30,7 +30,7 @@ It was run here with Godot 4.7.2 on Linux only. Windows, the PC and a physical c
 | Back | B | Esc or Backspace | Right button |
 | Pause | Menu | Esc | |
 
-Every sign on the screen shows the button of the device that was used last. The right tool comes into the hand by itself. This can be switched off in the settings, next to language, size of the signs (three steps) and sound.
+Every sign on the screen shows the button of the device that was used last. The right tool comes into the hand by itself. This can be switched off in the settings, next to language, size of the signs (three steps), sound and "Rahulik öö" (calm night: nobody comes at night).
 
 ## What a player can do
 
@@ -40,6 +40,7 @@ Every sign on the screen shows the button of the device that was used last. The 
 4. Build a fire, sleep in the tent, meet Nups, make a torch, build a raised bed, plant carrots, sleep, harvest, and bring three carrots to Leina.
 5. From then on each day has a friend's small wish as its goal. The flower on the friend's card grows with every visit and every wish.
 6. Build what the camp needs. There are 23 pieces: floors, walls, a door, a roof, furniture, a chest, a furnace, lamps and more. Everything can be lifted, turned, moved or taken apart, and all of its material comes back.
+7. At night four small creatures of moss and mist come out of the forest. The light of a fire, a torch or a lamp makes them sink into mist. A touch costs one heart. Two hits send one away for the night. Whoever has no heart left wakes up the next morning at the tent with everything still there. With "Rahulik öö" in the settings nobody comes.
 
 A scripted player with a controller needs 39 presses and 59 seconds from the title to Leina's carrots. It waits 0.9 to 1.6 seconds at every new page. A child will need longer.
 
@@ -48,6 +49,8 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 | Path | Role | For the PC? |
 |---|---|---|
 | `camp.gd` | Rules and state: bag, chest, making, goals, friends, days. No nodes, no input, no files written | Can be read as a specification. It overlaps with GAME-001 to GAME-006 |
+| `night.gd` | The creatures of the night: when they come, where they walk, light, touch, hits, calm night. No nodes, no input, no files | Yes, the rules, after a review. It asks `camp.gd` for the hour, the skills and the tool, and `yard.gd` for ways and free ground |
+| `moss.gdshader`, `demo/moss.gd` | How a creature looks, moves and melts. The model is `NIGHT-001/moss/moss_m001.glb` | Yes, as a proposal |
 | `yard.gd` | Where things stand, what Simm can walk past, which thing A works on, where a piece may be built | Idea and tests, not the code |
 | `data/game.json` | Costs, items, foods, people, skills and goals, exported from browser 0.6 by `fixtures/export_data.mjs` | No, the PC has its own |
 | `data/text.json` | The words of the interface, Estonian and English | Yes, as a proposal |
@@ -56,8 +59,8 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
 | `ui/pages.gd`, `ui/window.gd` | The pages (bag, goals, skills, map, chest, planting, cards, pause, settings, help) and how the focus moves | Yes, as a proposal |
 | `ui/hud.gd` | What stands on the screen while playing: level, hearts, goal, signs, speech, tools | Yes, as a proposal |
 | `demo/` | The playable scene, its sounds, Nups, a robot player and the tools that make pictures and films | No |
-| `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 18 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), the ground mask and the light of the earth by `KEYART-001/tools/layout.py --game`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 18 files need a packet first |
-| `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 185 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
+| `assets/`, `items/`, `icons/` | Copies of models and pictures from KEYART-001, NPC-001, NIGHT-001, ART-005, ENV-006, ENV-008, ENV-009 and ENV-010, and 18 files that were made for this prototype and are in no packet: 13 models by `KEYART-001/tools/build_crops.py` (`bed_empty`, `sprout`, `stump` and ten stages of the crops), the ground mask and the light of the earth by `KEYART-001/tools/layout.py --game`, and the faces of Simm, Leina and Bronkings by `KEYART-001/icons.gd` | Through their own packets. The 18 files need a packet first |
+| `fixtures/manifest.json`, `fixtures/build_manifest.py` | The sha256 and the origin of all 189 files in `assets/`, `items/` and `icons/`, and the script that writes this list again after a file was replaced | No |
 | `tests/run_tests.gd` | Rules, ground and pages without a scene | Yes, with what it tests |
 | `tests/run_play.gd` | The scene played by controller, keyboard and mouse events | No |
 | `fixtures/ux_route.cjs`, `.json` | The measured route through browser 0.6 that the review compares with | No |
@@ -84,7 +87,15 @@ A scripted player with a controller needs 39 presses and 59 seconds from the tit
   | `no_food`, `not_hungry` | `eat` | Nothing in the bag can be eaten, or the food bar and the hearts are full |
 
 - Time: `advance(seconds)` while playing, `rest()` for sleeping. `advance()` gives 20 XP at dawn and returns true when they fill a level. `rest()` returns what the morning card shows.
-- `options` switches two proposals off: `auto_tool` and `discover`.
+- `options` switches two proposals off: `auto_tool` and `discover`. `calm` switches the calm night on.
+- For the night: `hurt(n)` takes hearts and returns true when none is left. `s.tufts` holds what creatures left behind, `{at, items}`, and `pick_tuft(i)` puts all of it into the bag or answers `full`.
+
+## `night.gd`: inputs and outputs
+
+- `Night.new(camp, yard)`. Each step: `night.step(dt, simm, lights, waiting)`. `lights` is a list of `{at, r}`, with `r` from `light_of(id)`. `waiting` is true while Simm talks or builds. Do not call it while a page is open.
+- It returns what happened: `night` (with `calm`), `shape`, `oh` (the light has found one), `mist`, `touch` (one heart), `leave`. The caller takes the heart, shows the signs and plays the sounds.
+- `list` holds who is there: `at`, `look`, `melt` from 0 (whole) to 1 (mist), `state`. `near(simm)` names the one that a swing would reach, `hit(simm)` is the swing. It returns `{at, last}`, and with `last` the caller gives `XP` and puts down `LEFT`.
+- `clear()` for sleep and for a new adventure. The state is in memory only. A night that is loaded in the middle starts from the beginning, as in 0.6 (`game.js:125`).
 
 ## Rules: from browser 0.6, and changed
 
@@ -110,11 +121,19 @@ Changed. Each of these is a proposal for the user and Codex:
 | Dusk: from second 255 on the sun sinks, and the sign "Läheb pimedaks" comes once | Dark at once at second 300, no sign before it |
 | One goal at a time, with a picture for each thing that is still missing | Eight steps, each with a full sentence |
 | Holding A goes on with the work until the thing is taken | One press for each hit |
+| At night: creatures of moss and mist | Four figures with a human shape (`game.js:473`) |
+| In the light a creature sinks into mist, and ten seconds later it takes shape again somewhere in the dark | They run away from the light |
+| After a touch the creature is mist for ten seconds | It stays and takes a heart every two seconds |
+| Every lamp keeps the creatures away, as far as a torch | Fire and torch only |
+| They wait while Simm talks or builds, and nobody is there in the first two seconds of the night | They go on, and they are there at once |
+| What a creature had collected lies in a tuft of moss until Simm walks over it with room in the bag | It lies on the ground for 600 seconds and is picked up with A |
+| "Rahulik öö" in the settings: nobody comes at night | No such switch |
+| Without hearts: the morning card, with the food as after sleeping | An overlay, then the morning with full food and water |
 | With a full bag the thing stays where it is | The thing is taken, and what it gives lies on the ground for 600 seconds (`game.js:345`) |
 
 Friends' wishes follow the days of the game, never the real calendar, and nothing is lost by ignoring them. The reason is PEGI's change of 2026. It is explained in the UX review.
 
-Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire is the place to cook and gives light. It needs no fuel and keeps nothing away; in 0.6 a burning fire scares animals and monsters (`game.js:469`). Lamps only give light. Seven of the 13 skills can be learned but change nothing here, because their part of the game is left out: `quickdraw`, `smelter`, `angler`, `star`, `frost`, `leap` and `helper`.
+Left out to keep the test small: the animals, thirst, fuel for the fire and the furnace, the bow and the rod in use (both can be made), rooms, saving to disk. An empty food bar has no consequence. The camera stands still. The fire is the place to cook and gives light. It needs no fuel, so it always burns and always protects; in 0.6 it has to burn (`game.js:469`). Seven of the 13 skills can be learned but change nothing here, because their part of the game is left out: `quickdraw`, `smelter`, `angler`, `star`, `frost`, `leap` and `helper`.
 
 ## People, plants and light
 
@@ -129,7 +148,7 @@ Left out to keep the test small: monsters, damage, defeat, thirst, fuel for the 
 
 ## What was run
 
-On Linux, headless, Godot 4.7.2, last run on 27 December 2026 with the models named under Limits 5:
+On Linux, headless, Godot 4.7.2, last run on 28 December 2026, 06:35 UTC, with the models named under Limits 5:
 
 ```bash
 godot --headless --path . --import
@@ -143,9 +162,10 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/run_play.gd
 ```
 
-- `run_tests.gd`: 48 tests, 7649 checks, 0 failed. This run was made in a copy with the folders `gameplay/GAME-008/` and `src/` as in the repository. In a folder without `src/` the same tests make 7633 checks and print what was not compared.
-- `run_play.gd`: 40 tests, 904 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
+- `run_tests.gd`: 60 tests, 7942 checks, 0 failed. Without the folder `src/` beside `gameplay/` the comparison with the source is left out, and the test prints that.
+- `run_play.gd`: 45 tests, 947 checks, 0 failed. It sends controller, keyboard and mouse events to the running scene and steps it without drawing.
 - Both count a test that stops on a script error as failed.
+- Words after `--` run only the tests with one of them in the name, for example `-- moss calm`. In one other order (`-- test_keyboard holding_a flowers`) Godot's renderer without pictures logs `Parameter "material" is null`, and that test counts it as an error. The version before the creatures does the same in that order. The cause was not looked for.
 
 Measured by the tests, for every page in both languages, with three different bags, for controller and keyboard:
 

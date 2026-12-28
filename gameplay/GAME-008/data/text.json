@@ -666,5 +666,25 @@
 "use_chest": {
 "et": "Kott on t\u00e4is. Kasuta hoiukasti.",
 "en": "The bag is full. Use a chest."
+},
+"night": {
+"et": "\u00d6\u00f6 saabus",
+"en": "Night has come"
+},
+"night2": {
+"et": "L\u00f5ke ja t\u00f5rvik kaitsevad sind",
+"en": "Fire and torch keep you safe"
+},
+"calm": {
+"et": "Rahulik \u00f6\u00f6",
+"en": "Calm night"
+},
+"calm2": {
+"et": "\u00d6\u00f6sel ei tule keegi",
+"en": "Nobody comes at night"
+},
+"all_there": {
+"et": "K\u00f5ik asjad on alles",
+"en": "Everything is still there"
 }
 }

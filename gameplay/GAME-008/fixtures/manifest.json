@@ -1,7 +1,7 @@
 {
 "about": "Models and pictures of GAME-008. origin: the equal file in the repository at the commit named here at the top; an entry with its own commit: the original has changed since that one. made_by: made for this prototype, no packet holds it. Written by fixtures/build_manifest.py.",
-"commit": "5948de5",
-"count": {"copies": 170, "copies_of_an_earlier_version": 0, "made_for_this_prototype": 18},
+"commit": "e618ba9",
+"count": {"copies": 171, "copies_of_an_earlier_version": 0, "made_for_this_prototype": 18},
 "files": [
 {"file": "assets/bed_empty.glb", "sha256": "27e42bfa8f2818dba2e969a5efd8cda880ee3864eb93e98b3acedfa22c1dd111", "made_by": "art_source/handoff/claude_production/KEYART-001/tools/build_crops.py"},
 {"file": "assets/bench.glb", "sha256": "7f37a5ac378a0e7324a5bc91c866b7e5188dff481c934d3e050ba06b6cf161a8", "origin": "art_source/handoff/claude_production/KEYART-001/assets/bench.glb"},
@@ -49,6 +49,7 @@
 {"file": "assets/log_c_shade.png", "sha256": "bf115fd5eabeed4649dfda0790c77db5a524776668151353d5568e98fb7e4488", "origin": "art_source/handoff/claude_production/KEYART-001/assets/log_c_shade.png"},
 {"file": "assets/magicFlower_2.glb", "sha256": "eab18210abcbf76d0a362e41fdc24dcfb53587920a5e2b6ff7862babdfa2f01b", "made_by": "art_source/handoff/claude_production/KEYART-001/tools/build_crops.py"},
 {"file": "assets/magicFlower_3.glb", "sha256": "00542cf356195f0b4ea3be98d277316780b9425440357d34cc843f6db4763fd2", "made_by": "art_source/handoff/claude_production/KEYART-001/tools/build_crops.py"},
+{"file": "assets/moss.glb", "sha256": "1bd304703ab29c56dc2cca814d76282af850dd8bae945be4b2cc25f2ce1bcd5f", "origin": "art_source/handoff/claude_production/NIGHT-001/moss/moss_m001.glb"},
 {"file": "assets/mound_a.glb", "sha256": "d995b11151c4efb302177f1f3188b18de4ed34f7b054bea1a70c8da11f6940b0", "origin": "art_source/handoff/claude_production/KEYART-001/assets/mound_a.glb"},
 {"file": "assets/mound_b.glb", "sha256": "2f67860fb748ba933273ab2a208bbf3b3e1e5e525a69e57cf889583962e4b0c4", "origin": "art_source/handoff/claude_production/KEYART-001/assets/mound_b.glb"},
 {"file": "assets/mound_dark.glb", "sha256": "073886f7ed280202d7d84ffd8dd2928de7cfc8b061978b9002d343ef05e372e9", "origin": "art_source/handoff/claude_production/KEYART-001/assets/mound_dark.glb"},

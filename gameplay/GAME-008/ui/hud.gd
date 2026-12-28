@@ -5,7 +5,7 @@ extends Control
 const Kit := preload("res://ui/kit.gd")
 
 var v := {
-	"level": 2, "xp": 1.0, "points": 0, "hearts": 5.0, "max_hearts": 5, "food": 100.0, "food_show": 0.0,
+	"level": 2, "xp": 1.0, "points": 0, "hearts": 5.0, "max_hearts": 5, "ouch": 0.0, "food": 100.0, "food_show": 0.0,
 	"sky": "day", "sky_left": 1.0, "tools": [], "tool": 0, "tool_name": "", "tool_show": 0.0, "tool_bump": -1,
 	"bag": null, "goal": null, "prompt": null, "rows": [], "flying": [], "pad": false, "numbers": false, "frame": false, "bubble": null, "sparks": [],
 	"banner": null, "legend": [], "arrow": null, "fade": 0.0, "hide": false, "heads": {},
@@ -126,6 +126,7 @@ func _hearts(k: float) -> void:
 		if full < 1.0: Kit.draw_pic(self, "heart", c, 45 * k, Color(0.12, 0.17, 0.14, 0.95))
 		if full >= 1.0: Kit.draw_pic(self, "heart", c, 45 * k * beat, Color(1.0, 0.99, 0.98))
 		elif full > 0.0: _part("heart", c, 45 * k * beat, full)
+		if v.ouch > 0.0 and i == ceili(v.hearts): Kit.draw_pic(self, "heart", c - Vector2(0, 26 * k * (1.0 - v.ouch)), 45 * k * (1.7 - 0.7 * v.ouch), Color(1, 1, 1, v.ouch))      # the heart that was lost
 	if v.food_show > 0.01 and v.bubble == null:
 		# five drumsticks appear when food matters: under 70 percent, or right after eating
 		var a: float = v.food_show

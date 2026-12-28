@@ -4,6 +4,7 @@ extends Node
 # All logic runs in step(dt), so a test can play the game without drawing it.
 const Camp := preload("res://camp.gd")
 const Yard := preload("res://yard.gd")
+const Night := preload("res://night.gd")
 const World := preload("res://demo/world.gd")
 const Hud := preload("res://ui/hud.gd")
 const Pages := preload("res://ui/window.gd")
@@ -31,6 +32,7 @@ const DIR := {"up": Vector2.UP, "down": Vector2.DOWN, "left": Vector2.LEFT, "rig
 
 var c
 var world: World
+var night: Night
 var hud: Hud
 var win: Pages
 var sounds: Sounds
@@ -67,6 +69,7 @@ var last_day := 1
 var places := []
 var wanted := {}                         # keys of the things that the goal needs now
 var started := false
+var home := false                        # the night ended without hearts: Simm wakes up in the tent
 var _n := 0                              # number for the next built thing
 
 
@@ -74,6 +77,7 @@ func _ready() -> void:
 	c = Camp.new()
 	world = World.new()
 	add_child(world)
+	night = Night.new(c, world.yard)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	hud = Hud.new()
@@ -320,6 +324,7 @@ func step(dt: float) -> void:
 		_walk(dt)
 		_hands(dt)
 		_time(dt)
+		_night(dt)
 		_aim()
 		if mode == "build": _ghost()
 		elif keys.has("a") and busy.is_empty() and talk.is_empty() and clock - keys.a > 0.35 and world.yard.things.has(target) and world.yard.things[target].kind in LOOSE + WORK and _can(target): _use(target)
@@ -327,6 +332,7 @@ func step(dt: float) -> void:
 	_friends(dt)
 	_nups(dt)
 	world.hold_tool(_in_hand())
+	world.creatures(night.list, c.s.tufts)
 	world.step(dt)
 	_say(dt)
 
@@ -439,7 +445,7 @@ func _use(key: String) -> void:
 
 
 func _start(kind: String, key: String) -> void:
-	var g: Dictionary = {"pick": {"d": 0.46, "at": 0.22}, "work": {"d": 0.56, "at": 0.31}, "swing": {"d": 0.50, "at": 9.0}}[kind]
+	var g: Dictionary = {"pick": {"d": 0.46, "at": 0.22}, "work": {"d": 0.56, "at": 0.31}, "swing": {"d": 0.50, "at": 0.24}}[kind]
 	busy = {"kind": kind, "key": key, "t": 0.0, "d": g.d, "at": g.at, "hit": false}
 	route.clear()
 	if kind == "pick":
@@ -464,6 +470,7 @@ func _hands(dt: float) -> void:
 		busy.hit = true
 		if busy.kind == "pick": _take(busy.key)
 		elif busy.kind == "work": _hit(busy.key)
+		elif busy.kind == "swing": _shoo()
 	if busy.t >= busy.d:
 		busy = {}
 		rig.bend = []
@@ -571,6 +578,11 @@ func _no(why: String, pic := "") -> void:
 func _tool() -> void:
 	# X, the right trigger, the space bar: the tool in the hand, or lift what was built
 	if not talk.is_empty() or not busy.is_empty(): return
+	var e := night.near(pos)
+	if not e.is_empty():                 # as in 0.6 a creature comes before everything else, and any tool will do
+		world.people.simm.face(e.at - pos)
+		_start("swing", "")
+		return sounds.play("swing")
 	if target != "" and target != "nups":
 		if world.yard.things[target].get("built", false): return _lift(target)
 		if world.yard.things[target].kind in WORK: return _use(target)
@@ -680,6 +692,9 @@ func _begin() -> void:
 func _again() -> void:
 	# a new adventure: everything stands where the painting has it
 	c.fresh()
+	night.clear()
+	night.came = -1
+	home = false
 	for key in world.yard.things.keys():
 		if world.yard.things[key].get("built", false): world.remove_piece(key)
 		elif world.home.has(key): world.back(key)
@@ -855,6 +870,61 @@ func _grow_back() -> void:
 			world.back(key)
 
 
+func _lamps() -> Array:
+	# every light that keeps the creatures away: what burns in the clearing and the torch in the hand
+	var out := []
+	for l in world.lights: out.append({"at": Vector2(world.home[l[3]].origin.x, world.home[l[3]].origin.z), "r": Night.light_of(l[2])})
+	if _in_hand() == "torch": out.append({"at": pos, "r": Night.TORCH})
+	return out
+
+
+func _night(dt: float) -> void:
+	for e in night.step(dt, pos, _lamps(), not talk.is_empty() or mode == "build"):
+		match e.kind:
+			"night": _banner({"sign": "moon", "title": c.say("night"), "sub": c.say("calm" if e.calm else "night2")})
+			"oh": sounds.play("moss")
+			"mist": sounds.play("mist")
+			"touch":
+				sounds.play("ouch")
+				world.people.simm.fright = 1.0
+				hud.v.ouch = 1.0
+				if c.hurt(1): return _tired()
+	for i in range(c.s.tufts.size() - 1, -1, -1):
+		var f: Dictionary = c.s.tufts[i]
+		if pos.distance_to(f.at) > 0.55:
+			f.erase("told")
+			continue
+		var new: Array = f.items.keys().filter(func(id): return not c.s.seen.has(id))
+		var r: Dictionary = c.pick_tuft(i)
+		if r.ok:
+			for id in r.items: _loot({"id": id, "n": r.items[id]}, world.screen(Vector3(f.at.x, 0.2, f.at.y)), id in new)
+			sounds.play("leaf")
+		elif not f.has("told"):
+			f["told"] = true
+			_no(r.why)
+
+
+func _shoo() -> void:
+	# the swing comes down
+	var r: Dictionary = night.hit(pos)
+	if r.is_empty(): return
+	world.chips(Vector3(r.at.x, 0.3, r.at.y), Color("8aa83c"), 12, 1.5, 0.05)
+	sounds.play("leaf")
+	if not r.last: return
+	c.s.tufts.append({"at": r.at, "items": Night.LEFT.duplicate()})
+	if c.gain(Night.XP): _level_up()
+
+
+func _tired() -> void:
+	# No heart is left. updateDeath() in 0.6: the next morning at home, healthy, with everything still there
+	_close_talk()
+	if mode == "build": _leave_build()
+	busy = {}
+	route.clear()
+	home = true
+	_sleep()
+
+
 func _sleep() -> void:
 	mode = "sleep"
 	_free_keys()
@@ -876,10 +946,18 @@ func _morning() -> void:
 			"gift": tiles.append({"pic": n.pic, "n": n.n, "face": "face_leina" if n.who == "ranger" else "face_bronkings"})
 			"back": tiles.append({"pic": "leaf", "sign": "sprout"})
 	for id in r.made: tiles.append({"pic": c.output(id), "sign": "tick"})
-	_get_up(target)
+	night.clear()
+	var bed_ := target
+	if home:                             # where everybody gets up who slept in the tent
+		for key in world.yard.things:
+			if world.yard.things[key].kind == "tent": bed_ = key
+		pos = world.yard.stand(bed_, pos)
+	_get_up(bed_)
+	var sub: String = c.say("all_there") if home else c.say("day", str(c.s.day))
+	home = false
 	mode = "play"
 	world.set_hour(0.0, 0.0)
-	fade = {"p": 1.0, "to": 0.0, "then": func() -> void: _card({"sign": "sun", "title": c.say("c_morning"), "sub": c.say("day", str(c.s.day)), "tiles": tiles, "stop": true})}
+	fade = {"p": 1.0, "to": 0.0, "then": func() -> void: _card({"sign": "sun", "title": c.say("c_morning"), "sub": sub, "tiles": tiles, "stop": true})}
 
 
 func _get_up(bed: String) -> void:
@@ -1026,6 +1104,7 @@ func _say(dt: float) -> void:
 	if world.nups.visible: v.heads["nups"] = world.face_rect("nups")
 	v.points = s.points
 	v.hearts = s.health
+	v.ouch = maxf(0.0, v.ouch - dt / 0.6)
 	v.max_hearts = c.max_health()
 	v.food = s.food
 	food_show = maxf(0.0, food_show - dt)

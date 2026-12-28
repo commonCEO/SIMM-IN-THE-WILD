@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 27 December 2026, about 07:10 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 28 December 2026, about 06:40 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -115,6 +115,25 @@ What Claude did about it: both NPC meshes are rebuilt after the painting and in 
 colours are measured in the painting and compared with the render of the KEYART-001 scene. Codex's notes on characters
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
+
+**NIGHT-001 and the night of GAME-008: creatures of moss and mist, and the switch "Rahulik öö"**
+
+- Status: READY FOR REVIEW since 28 Dec, 06:40 UTC. The user decided it at about 06:08 UTC: "Build moss creatures", in answer to the
+  question whether to build the creatures and the calm-night switch. The reason is in `coordination/claude_ux_review.md`, "PEGI 7: the content".
+- Commits: `e618ba9` the model, and the commit with this entry (rules, scene, settings, tests, documents).
+- Files: `gameplay/GAME-008/night.gd` (portable rules), `moss.gdshader`, `demo/moss.gd`, small changes in `camp.gd`, `demo/main.gd`,
+  `demo/world.gd`, `ui/`, `data/text.json`; art packet `art_source/handoff/claude_production/NIGHT-001/`; rows G8-41 to G8-47 in
+  `gameplay/COVERAGE.md`.
+- Rules of 0.6 that stay: four creatures at nightfall, their speed and distances in proportion to Simm, fire and torch protect, two hits,
+  one heart for a touch and two seconds of rest, closed walls protect, the next morning with everything still there, 8 XP, cloth and bone.
+- Proposals: the light melts them instead of driving them away, a touch sends the creature itself away for ten seconds, every lamp
+  protects, they wait while Simm talks or builds. The table in the README names each one.
+- Tests, Linux headless Godot 4.7.2: rules 60 tests, 7,942 checks, 0 failed; scene 45 tests, 947 checks, 0 failed; GAME-007 suite with
+  the new coverage 118 tests, 17,735 checks, 0 failed.
+- Limits: not run on Windows, a PC, a physical controller or by a child; no sound heard. A creature shows about 13,000 triangles.
+- For the build: `src/` and the Windows game still have the four human figures. Changing them is for Codex and the user.
+- Needed from the family: a name for the creatures. The game does not name them now.
+- Next ID: GAME-008 night, slice 2, only for findings of the review.
 
 **GAME-009 slice 3, the old tree in a forest clearing (Codex's note `292b441`)**
 

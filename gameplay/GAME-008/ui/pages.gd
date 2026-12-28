@@ -486,23 +486,25 @@ func _new() -> void:
 
 
 func _settings() -> void:
-	var r := _panel(1300, 860, c.say("settings"))
+	var r := _panel(1300, 900, c.say("settings"))
 	var rows := [
 		["language", "speech", [["lang:et", "Eesti", c.lang == "et"], ["lang:en", "English", c.lang == "en"]]],
 		["size", "size", [["size:0", "A", c.options.size == 0], ["size:1", "A", c.options.size == 1], ["size:2", "A", c.options.size == 2]]],
 		["auto", "", [["auto:1", c.say("on"), c.options.auto_tool], ["auto:0", c.say("off"), not c.options.auto_tool]]],
 		["sound", "sound", [["sound:1", c.say("on"), c.options.sound], ["sound:0", c.say("off"), not c.options.sound]]],
+		["calm", "moon", [["calm:1", c.say("on"), c.options.calm], ["calm:0", c.say("off"), not c.options.calm]]],
 	]
 	for i in rows.size():
-		var y := r.position.y + 150 + i * 168
-		if rows[i][1] == "": pic("axe", Vector2(r.position.x + 110, y + 66), 96)
-		else: mark(rows[i][1], Vector2(r.position.x + 110, y + 66), 78)
-		lines(c.say(rows[i][0]), Vector2(r.position.x + 186, y + (66 if Kit.width(c.say(rows[i][0]), 42, 600) < 400 else 40)), 42, 400, Kit.TEXT, 0, 52)
+		var y := r.position.y + 130 + i * 142
+		if rows[i][1] == "": pic("axe", Vector2(r.position.x + 110, y + 60), 96)
+		else: mark(rows[i][1], Vector2(r.position.x + 110, y + 60), 78)
+		lines(c.say(rows[i][0]), Vector2(r.position.x + 186, y + (36 if rows[i][0] == "calm" or Kit.width(c.say(rows[i][0]), 42, 600) >= 400 else 60)), 42, 400, Kit.TEXT, 0, 50)
+		if rows[i][0] == "calm": text(c.say("calm2"), Vector2(r.position.x + 186, y + 84), SMALL, Kit.TEXT_DIM, 0, 410)
 		var n: int = rows[i][2].size()
 		var w: float = 620.0 / n - 16
 		for j in n:
 			var e: Array = rows[i][2][j]
-			var q := Rect2(r.position.x + 616 + j * (w + 16), y, w, 132)
+			var q := Rect2(r.position.x + 616 + j * (w + 16), y, w, 120)
 			var fill := Color("4c4826") if e[2] else Color("2b3f2f")
 			box(q, fill, Kit.CREAM if e[2] else Kit.LINE_DIM, 5 if e[2] else 2, 28)
 			text(e[1], q.get_center(), 42 if not e[0].begins_with("size") else 40.0 + j * 18, Kit.TEXT, 1, w - 20, 700, fill)

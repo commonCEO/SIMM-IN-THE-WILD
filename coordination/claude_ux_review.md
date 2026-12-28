@@ -209,8 +209,8 @@ With a second child, start with browser 0.6 and then the prototype, and with the
 
 For the user:
 
-1. **Who comes at night:** creatures of moss and mist (my recommendation), the same figures in round and simple shapes, or no change.
-2. **"Rahulik öö" as a switch:** I recommend yes.
+1. **Who comes at night:** creatures of moss and mist (my recommendation), the same figures in round and simple shapes, or no change. **Decided by the user on 28 December 2026: "Build moss creatures".** They are in GAME-008, the model is NIGHT-001.
+2. **"Rahulik öö" as a switch:** I recommend yes. It was part of the same question of 28 December and is in the settings of GAME-008, off at the start.
 
 I have chosen these myself for the prototype. Each can be changed back:
 

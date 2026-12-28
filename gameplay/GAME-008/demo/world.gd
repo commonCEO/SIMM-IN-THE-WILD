@@ -4,6 +4,7 @@ extends "res://clearing.gd"
 const Yard := preload("res://yard.gd")
 const Actor := preload("res://demo/actor.gd")
 const Nups := preload("res://demo/nups.gd")
+const Moss := preload("res://demo/moss.gd")
 
 const ASPECT := 2048.0 / 1270.0
 const GLOW := {"fire": [0.80, 3.4, "ffa552"], "torch": [0.0, 1.5, "ffb060"], "yardLamp": [0.98, 2.2, "ffd890"], "deskLamp": [0.3, 1.4, "ffd890"], "wallLamp": [0.4, 1.4, "ffd890"], "crystalLamp": [0.4, 1.8, "b9a0ff"], "frostLamp": [0.4, 1.8, "a0e0ff"], "goldLamp": [0.4, 2.0, "ffe08a"], "beacon": [1.2, 3.2, "ffe9a0"], "furnace": [0.3, 1.2, "ff9040"]}
@@ -20,6 +21,8 @@ var trunk_light: DirectionalLight3D      # from the left, only on the pale trunk
 var env: Environment
 var people := {}                         # simm, leina, bronkings
 var nups: Nups
+var _moss := []                          # the four creatures of the night
+var _tufts := []                         # what they left behind
 var nodes := {}                          # key of a thing -> its node
 var home := {}                           # key -> the transform it belongs to
 var other := {}                          # key -> what is seen when it was used: stump, picked bush, rubble
@@ -62,6 +65,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_frame)
 	_frame()
 	add_child(nups)
+	for i in 4:
+		_moss.append(Moss.new(i))
+		_moss[i].visible = false
+		add_child(_moss[i])
 	_torch = _light("torch", Vector3.ZERO)
 	_torch.visible = false
 	for i in 9: _rings.append(_ring())
@@ -486,6 +493,25 @@ func hold_tool(id: String) -> void:
 	a.hold("hand_r", _tool, Transform3D((Basis(Vector3.RIGHT, deg_to_rad(up)) * b).scaled(Vector3.ONE * 1.12), Vector3(0.244, 0.405, 0.062)))
 
 
+func creatures(list: Array, tufts: Array) -> void:
+	# The rules say who is there (night.gd). Here the models follow
+	for q in _moss: q.visible = false
+	for e in list:
+		var q: Node3D = _moss[e.n]
+		q.at = e.at
+		q.look(e.look)
+		q.moving = move_toward(q.moving, e.moving, 0.08)
+		q.melt = e.melt
+		q.oh = e.state == "oh" or e.hits > 0 and e.t < 0.8
+		q.visible = e.state != "mist"
+	for i in maxi(tufts.size(), _tufts.size()):
+		if i >= _tufts.size():
+			_tufts.append(Moss.new(i, true))
+			add_child(_tufts[i])
+		_tufts[i].visible = i < tufts.size()
+		if i < tufts.size(): _tufts[i].at = tufts[i].at
+
+
 func set_hour(dusk: float, dark: float) -> void:
 	# three lights in one: day as in the painting, a low orange sun, and a blue night in which everything can still be read
 	night = dark
@@ -512,6 +538,8 @@ func step(dt: float) -> void:
 	clock += dt
 	for a in people.values(): a.step(dt)
 	if nups.visible: nups.step(dt)
+	for q in _moss + _tufts:
+		if q.visible: q.step(dt, night)
 	_see(dt)
 	if finish: _faces([nups.head.global_position] if nups.visible else [])
 	# the soft foreground of the painting begins in front of Simm at every place

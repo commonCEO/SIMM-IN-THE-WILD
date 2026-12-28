@@ -19,7 +19,7 @@ var words: Dictionary
 var friends: Dictionary                # my own content for the friendship PROPOSAL, kept apart from the exported data
 var by_id := {}
 var lang := "et"
-var options := {"auto_tool": true, "discover": true, "sound": true, "size": 0}      # auto_tool and discover are PROPOSALS
+var options := {"auto_tool": true, "discover": true, "sound": true, "size": 0, "calm": false}      # auto_tool, discover and calm are PROPOSALS
 var s := {}
 
 
@@ -37,7 +37,7 @@ func fresh() -> void:
 		"bag": {}, "seen": {}, "tools": (b.tools as Array).duplicate(), "gear": {}, "slots": int(b.slots), "health": float(b.health), "food": float(b.hunger),
 		"level": int(b.level), "xp": int(b.xp), "points": int(b.points), "skills": {}, "day": int(b.day), "time": float(b.time),
 		"tool": 0, "new": {}, "made_today": [], "placed": [], "done": {}, "helped": {}, "food_shown": 0.0,
-		"age": 0.0, "friends": {}, "gone": {}, "carry": {}, "nups": {"come": false, "friend": false, "pets": 0, "day": 0},
+		"age": 0.0, "friends": {}, "gone": {}, "carry": {}, "tufts": [], "nups": {"come": false, "friend": false, "pets": 0, "day": 0},
 	}
 
 
@@ -501,6 +501,24 @@ func gain(n: int) -> bool:
 		s.points += 1
 		up = true
 	return up
+
+
+func hurt(n: int) -> bool:
+	# damagePlayer() in game.js. True when no heart is left
+	s.health = maxf(0.0, s.health - n)
+	return s.health <= 0.0
+
+
+func pick_tuft(i: int) -> Dictionary:
+	# What a moss creature had collected (zombie loot of 0.6: cloth 2, bone 1). All of it, or it stays there: nothing gets lost
+	var items: Dictionary = s.tufts[i].items
+	var old := _keep()
+	for id in items:
+		if not add(id, int(items[id])):
+			_undo(old)
+			return {"ok": false, "why": "full"}
+	s.tufts.remove_at(i)
+	return {"ok": true, "items": items}
 
 
 func food_in_bag() -> String:

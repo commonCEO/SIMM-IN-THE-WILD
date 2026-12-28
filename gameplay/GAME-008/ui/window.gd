@@ -114,6 +114,7 @@ func move(d: Vector2) -> bool:
 		var v: Vector2 = a.r.get_center() - from.get_center()
 		var along := v.dot(d)
 		if along < 4.0: continue
+		if ui.page == "settings" and d.x != 0 and absf(v.y) > 60.0: continue      # left and right choose in one row and never jump to another
 		# distance between the edges sideways: things in the same row or column win
 		var side := 0.0
 		if d.x != 0: side = maxf(0.0, maxf(a.r.position.y - from.end.y, from.position.y - a.r.end.y) + 8) + absf(v.y) * 0.25
@@ -234,6 +235,10 @@ func use(id: String) -> void:
 			c.options.sound = p[1] == "1"
 			rebuild()
 			did.emit("option", "sound")
+		"calm":
+			c.options.calm = p[1] == "1"
+			rebuild()
+			did.emit("option", "calm")
 		"back": back()
 		"crop":
 			close()

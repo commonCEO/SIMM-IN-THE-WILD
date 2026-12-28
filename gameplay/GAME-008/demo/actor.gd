@@ -25,6 +25,7 @@ var act := ""
 var speed := 1.0
 var shut := 0.0                          # 0 open, 1 closed; the blink adds to it
 var hop := 0.0
+var fright := 0.0                        # a jump because something touched Simm: 1 down to 0
 var speaks := false                      # this person takes part in the talk that is on the screen
 var lift := 0.0                          # 0..1, how far the head is lifted
 var shade: MeshInstance3D                # the soft dark spot on the ground below the feet
@@ -147,7 +148,8 @@ func step(dt: float) -> void:
 	rig.nod = [[bone("head"), Quaternion(Vector3.RIGHT, deg_to_rad(-LIFT.get(str(name), 0.0) * lift))]] if lift > 0.001 else []
 	if LOWER.has(str(name)): rig.low = {bone(LOWER[str(name)][0]): LOWER[str(name)][1] * lift}
 	hop = lerpf(hop, up, 1.0 - exp(-40.0 * dt))
-	model.position.y = hop
+	fright = maxf(0.0, fright - dt / 0.45)
+	model.position.y = hop + 0.17 * sin(fright * PI)
 	_blink -= dt
 	if _blink < -0.18: _blink = _rng.randf_range(1.8, 5.0)
 	var b := maxf(shut, clampf(1.0 - absf(_blink + 0.09) / 0.09, 0.0, 1.0))

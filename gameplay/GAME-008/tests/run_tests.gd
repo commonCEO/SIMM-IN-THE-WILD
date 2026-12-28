@@ -3,6 +3,7 @@ extends SceneTree
 ## From gameplay/GAME-008 run:
 ##   godot --headless --path . --import          (once, for the pictures and class names)
 ##   godot --headless --path . --script res://tests/run_tests.gd
+## Words after "--" run only the tests with one of them in the name: ... run_tests.gd -- test_night
 ## Exit code 0 when every check passes. A test that stops on a script error counts as failed.
 ## The playable scene has its own test: tests/run_play.gd.
 
@@ -12,6 +13,7 @@ const Pages := preload("res://ui/pages.gd")
 const Win := preload("res://ui/window.gd")
 const Hud := preload("res://ui/hud.gd")
 const Yard := preload("res://yard.gd")
+const Night := preload("res://night.gd")
 
 const TESTS := [
 	"test_data_comes_from_browser_0_6",
@@ -51,6 +53,18 @@ const TESTS := [
 	"test_nothing_is_lost_by_one_press",
 	"test_two_languages",
 	"test_hud_signs",
+	"test_night_numbers_stand_in_the_source",
+	"test_night_four_come_from_the_edge",
+	"test_night_light_melts_them",
+	"test_night_no_flicker_at_the_border",
+	"test_night_a_fire_is_a_safe_place",
+	"test_night_a_touch_costs_one_heart",
+	"test_night_two_hits",
+	"test_night_home_protects",
+	"test_night_they_wait",
+	"test_night_calm",
+	"test_night_ends",
+	"test_night_tuft_goes_into_the_bag",
 	"test_yard_walking_never_sticks",
 	"test_yard_everything_can_be_used",
 	"test_yard_choice_does_not_flicker",
@@ -83,7 +97,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for t in TESTS:
+	var only := OS.get_cmdline_user_args()      # words after "--": only the tests with one of them in the name
+	var list := TESTS.filter(func(q): return only.is_empty() or Array(only).any(func(w): return w in q))
+	for t in list:
 		_current = t
 		var before := _failures
 		var logged := _errors.errors
@@ -91,7 +107,7 @@ func _run() -> void:
 		check(finished == true, "ran to the end without a script error")
 		check(_errors.errors == logged, "no error was logged (%d)" % (_errors.errors - logged))
 		print("%s %s" % ["ok  " if _failures == before else "FAIL", t])
-	print("GAME-008: %d tests, %d checks, %d failed" % [TESTS.size(), _checks, _failures])
+	print("GAME-008: %d tests, %d checks, %d failed" % [list.size(), _checks, _failures])
 	quit(1 if _failures > 0 else 0)
 
 
@@ -1382,4 +1398,217 @@ func test_manifest_names_every_file() -> bool:
 		for f in DirAccess.get_files_at("res://" + dir):
 			if f.ends_with(".glb") or (dir == "icons" and f.ends_with(".png")): check(known.has(dir + "/" + f), "%s/%s is in the manifest" % [dir, f])
 	check(known.size() > 100, "files in the manifest (%d)" % known.size())
+	return true
+
+
+# ---------------------------------------------------------------- the creatures of the night
+func _dark(calm := false) -> Dictionary:
+	var c = Camp.new()
+	c.options.calm = calm
+	c.s.time = float(c.data.night_from) + 1.0
+	var y = _yard()
+	return {"c": c, "y": y, "n": Night.new(c, y), "simm": Vector2(-0.001, -0.032), "seen": []}
+
+
+func _let(d: Dictionary, seconds: float, lights := [], waiting := false) -> Array:
+	# the night goes on. Returns what happened
+	var out := []
+	for i in roundi(seconds * 30.0):
+		for e in d.n.step(1.0 / 30.0, d.simm, lights, waiting): out.append(e)
+	return out
+
+
+func _kinds(list: Array, kind: String) -> int:
+	return list.filter(func(e): return e.kind == kind).size()
+
+
+func test_night_numbers_stand_in_the_source() -> bool:
+	# Numbers of browser 0.6, src/game.js 385 to 477 and src/model.js 222: pixels there, metres here, one factor for all
+	var px := 1.9 / 105.0
+	for q in [[Night.START, 260.0], [Night.SPEED, 23.0], [Night.FLEE, 55.0], [Night.FIRE, 150.0], [Night.TORCH, 110.0], [Night.TOUCH, 25.0], [Night.REACH, 52.0]]: check(is_equal_approx(q[0], q[1] * px), "%s px" % q[1])
+	same([Night.MANY, Night.HITS, Night.SAFE, Night.XP, Night.LEFT], [4, 2, 2.0, 8, {"cloth": 2, "bone": 1}], "four, two hits, two seconds, eight points, cloth and bone")
+	check(Night.SPEED * 4.0 < 1.9, "Simm can always walk away")
+	return true
+
+
+func test_night_four_come_from_the_edge() -> bool:
+	var d := _dark()
+	d.c.s.time = float(d.c.data.night_from) - 2.0
+	same([_let(d, 1.0).size(), d.n.list.size()], [0, 0], "nobody by day or in the evening")
+	d.c.s.time = float(d.c.data.night_from)
+	var out := _let(d, 0.1)
+	same(out.map(func(e): return e.kind), ["night"], "the night is announced once")
+	out = _let(d, 6.0)
+	same([_kinds(out, "night"), _kinds(out, "shape"), d.n.list.size()], [0, 4, 4], "four take shape")
+	for e in out.filter(func(q): return q.kind == "shape"): check(e.at.distance_to(d.simm) >= Night.ROOM and d.y.inside(e.at), "at the edge, away from Simm: %s" % e.at)
+	var far: float = d.n.list.map(func(e): return e.at.distance_to(d.simm)).min()
+	for i in 40:
+		_let(d, 0.5)
+		for e in d.n.list: check(d.y.free_at(e.at, 0.17) or e.state == "mist", "nobody stands in a tree or outside the clearing: %s" % e.at)
+	check(d.n.list.any(func(e): return e.at.distance_to(d.simm) < far or e.state in ["mist", "oh"]), "and they come nearer")
+	return true
+
+
+func test_night_light_melts_them() -> bool:
+	var d := _dark()
+	_let(d, 6.0)
+	var e: Dictionary = d.n.list[0]
+	same(e.state, "walk", "one that walks")
+	var torch := [{"at": e.at + Vector2(0.5, 0), "r": Night.TORCH}]
+	var out := _let(d, 0.4, torch)
+	same([e.state, _kinds(out, "oh") >= 1, e.melt > 0.2 and e.melt < 0.7], ["oh", true, true], "it is surprised and starts to melt")
+	_let(d, 2.0)
+	same([e.state, e.melt], ["walk", 0.0], "without the light it is whole again")
+	torch[0].at = e.at
+	out = _let(d, 1.2, torch)
+	same([e.state, e.melt, _kinds(out, "mist") >= 1], ["mist", 1.0, true], "with it only mist is left")
+	same([d.c.s.xp, d.c.s.health, d.c.s.tufts], [int(d.c.data.start.xp), float(d.c.data.start.health), []], "no points, no hearts, nothing left behind: light is the peaceful way")
+	_let(d, Night.AGAIN - 1.0, [{"at": d.simm, "r": Night.TORCH}])
+	out = _let(d, 4.0, [{"at": d.simm, "r": Night.TORCH}])
+	check(_kinds(out, "shape") >= 1, "later it takes shape again")
+	return true
+
+
+func test_night_no_flicker_at_the_border() -> bool:
+	# Simm trembles with the torch, so the border of the light passes over one creature again and again: it steps back instead of melting and coming back all the time
+	var d := _dark()
+	_let(d, 6.0)
+	var e: Dictionary = d.n.list[0]
+	d.n.list = [e]
+	var way: Vector2 = (e.at - d.simm).normalized()
+	var out := []
+	var simm: Vector2 = d.simm
+	for i in 300:
+		d.simm = simm if i % 2 else simm + way * 0.03
+		if i == 0: e.at = d.simm + way * (Night.TORCH - 0.01)
+		out += _let(d, 1.0 / 30.0, [{"at": d.simm, "r": Night.TORCH}])
+	check(_kinds(out, "oh") <= 1 and _kinds(out, "mist") == 0, "surprised once at most: %d times" % _kinds(out, "oh"))
+	check(e.at.distance_to(simm) > Night.TORCH + 0.05, "and it stands in the dark: %.2f m" % e.at.distance_to(simm))
+	same([e.state, e.melt], ["walk", 0.0], "whole again")
+	return true
+
+
+func test_night_a_fire_is_a_safe_place() -> bool:
+	# Simm at a fire, or with the torch in the hand, for a whole night: no heart is lost
+	for q in [["fire", Vector2(0.25, -0.75)], ["torch", Vector2.ZERO], ["yardLamp", Vector2(0.6, 0.2)]]:
+		var d := _dark()
+		var at: Vector2 = d.simm if q[0] == "torch" else q[1]
+		var out := _let(d, 60.0, [{"at": at, "r": Night.light_of(q[0])}])
+		same([_kinds(out, "touch"), _kinds(out, "night")], [0, 1], "%s keeps everybody away" % q[0])
+		check(d.n.list.all(func(e): return e.at.distance_to(at) >= Night.light_of(q[0]) - 0.02), "they stay outside the light of %s" % q[0])
+	same([Night.light_of("fire"), Night.light_of("beacon"), Night.light_of("torch"), Night.light_of("furnace")], [Night.FIRE, Night.FIRE, Night.TORCH, Night.TORCH], "big and small lights")
+	return true
+
+
+func test_night_a_touch_costs_one_heart() -> bool:
+	var d := _dark()
+	var out := _let(d, 3.0)
+	var t := 3.0
+	while _kinds(out, "touch") == 0 and t < 60.0:
+		out += _let(d, 0.5)
+		t += 0.5
+	same(_kinds(out, "touch"), 1, "somebody who only stands there is touched after a while (%.1f s)" % t)
+	check(t > 8.0, "but not at once")
+	check(d.n.safe > 1.0, "then nobody can touch Simm for two seconds")
+	check(d.n.list.any(func(e): return e.state == "oh" and e.poof), "and the creature turns to mist itself")
+	for k in [[0, 2.0], [1, 3.0]]:
+		var q := _dark()
+		if k[0]: q.c.s.skills["guardian"] = 1
+		_let(q, 6.0)
+		for e in q.n.list: e.at = q.simm + Vector2(0.1 * e.n, 0.1)
+		out = _let(q, 0.1)
+		same([_kinds(out, "touch"), is_equal_approx(q.n.safe, k[1]) or q.n.safe > k[1] - 0.1], [1, true], "four at once still cost one heart; %s seconds of rest" % k[1])
+	same([d.c.hurt(1), d.c.s.health], [false, float(d.c.data.start.health) - 1.0], "one heart")
+	same([d.c.hurt(9), d.c.s.health], [true, 0.0], "never less than none")
+	return true
+
+
+func test_night_two_hits() -> bool:
+	var d := _dark()
+	_let(d, 6.0)
+	same(d.n.hit(d.simm), {}, "a swing into the air")
+	var e: Dictionary = d.n.list[1]
+	e.at = d.simm + Vector2(0.7, 0.0)
+	same(d.n.near(d.simm).n, 1, "this one is in reach")
+	var r: Dictionary = d.n.hit(d.simm)
+	same([r.last, e.hits, e.at.distance_to(d.simm) > 0.9], [false, 1, true], "the first hit makes it hop back")
+	e.at = d.simm + Vector2(0.7, 0.0)
+	r = d.n.hit(d.simm)
+	same([r.last, d.n.near(d.simm)], [true, {}], "with the second it falls apart")
+	_let(d, 3.0, [], true)
+	same(d.n.list.size(), 3, "and stays away for this night")
+	d.c.s.skills["combat"] = 1
+	d.n.list[0].at = d.simm + Vector2(0.5, 0.0)
+	same(d.n.hit(d.simm).last, true, "with the skill for fights one hit is enough, as in 0.6")
+	return true
+
+
+func test_night_home_protects() -> bool:
+	# a ring of walls round Simm: nobody finds a way in
+	var d := _dark()
+	var n := 0
+	for x in range(-2, 3):
+		for z in range(-2, 3):
+			if maxi(absi(x), absi(z)) != 2: continue
+			n += 1
+			d.y.add_piece("built_%d" % n, "wall", Vector2(0.25 + x * 0.5, -0.5 + z * 0.5), 0)
+	d.simm = Vector2(0.25, -0.5)
+	var out := _let(d, 60.0)
+	same(_kinds(out, "touch"), 0, "nobody comes through the walls")
+	check(d.n.list.filter(func(e): return e.state == "walk").size() >= 3, "they stand outside")
+	return true
+
+
+func test_night_they_wait() -> bool:
+	var d := _dark()
+	_let(d, 6.0)
+	var at: Array = d.n.list.map(func(e): return e.at)
+	var out := _let(d, 20.0, [], true)
+	same([d.n.list.map(func(e): return e.at), _kinds(out, "touch")], [at, 0], "while Simm talks or builds they stand still")
+	return true
+
+
+func test_night_calm() -> bool:
+	var d := _dark(true)
+	var out := _let(d, 60.0)
+	same([out, d.n.list.size()], [[{"kind": "night", "calm": true}], 0], "a calm night: nobody comes")
+	d = _dark()
+	_let(d, 6.0)
+	d.c.options.calm = true
+	out = _let(d, 1.5)
+	same([_kinds(out, "leave"), d.n.list.size(), _kinds(out, "touch")], [4, 0, 0], "switched on in the middle of a night they melt away")
+	d.c.options.calm = false
+	same([_let(d, 20.0).size(), d.n.list.size()], [0, 0], "switched off again they come with the next night, not at once")
+	d.c.s.day += 1
+	_let(d, 6.0)
+	same(d.n.list.size(), 4, "the next night")
+	same(Camp.new().options.calm, false, "the switch is off at the start, as 0.6 has these nights")
+	d.c.options.calm = true
+	d.c.fresh()
+	same(d.c.options.calm, true, "a new adventure keeps the switch")
+	return true
+
+
+func test_night_ends() -> bool:
+	var d := _dark()
+	_let(d, 6.0)
+	d.c.s.time = 1.0
+	d.c.s.day += 1
+	var out := _let(d, 1.5)
+	same([_kinds(out, "leave"), d.n.list.size()], [4, 0], "in the morning light they are gone")
+	d.c.s.time = float(d.c.data.night_from) + 1.0
+	same(_kinds(_let(d, 6.0), "shape"), 4, "and in the evening they are back")
+	d.n.clear()
+	same([d.n.list.size(), d.n.safe], [0, 0.0], "sleep: nobody is there")
+	return true
+
+
+func test_night_tuft_goes_into_the_bag() -> bool:
+	var c = Camp.new()
+	c.s.tufts.append({"at": Vector2.ZERO, "items": {"cloth": 2, "bone": 1}})
+	while c.stacks().size() < c.s.slots - 1: c.add("wood", 1)
+	var bag: Dictionary = c.s.bag.duplicate()
+	same([c.pick_tuft(0), c.s.bag, c.s.tufts.size()], [{"ok": false, "why": "full"}, bag, 1], "room for one of the two only: nothing is taken, it stays there")
+	c.s.bag.clear()
+	same([c.pick_tuft(0).ok, c.in_bag("cloth"), c.in_bag("bone"), c.s.tufts], [true, 2, 1, []], "with room everything goes into the bag")
 	return true

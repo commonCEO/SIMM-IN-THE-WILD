@@ -120,6 +120,27 @@ func views(id: String) -> void:
 			simm(Vector2(0.75, 0.1), Vector2(1.4, 0.8))
 			m.c.s.time = 322.0
 			m.last_sky = "night"
+		"moss", "moss_melt", "moss_hearts":
+			# the night as the rules make it, a few seconds after nightfall
+			later()
+			if id == "moss_melt": stand("fire", Vector2(0.25, -0.5))
+			simm(Vector2(0.1, -0.2), Vector2(0.4, 0.8))
+			m.c.s.time = 322.0
+			m.last_sky = "night"
+			m.night.clear()
+			m.night.came = m.c.s.day
+			for i in 4:
+				m.night.list.append({"n": i, "at": [Vector2(-0.95, 0.5), Vector2(-0.3, 0.75), Vector2(0.55, 0.5), Vector2(1.5, 0.35)][i], "hits": 0, "state": "walk", "melt": 0.0, "t": 0.0, "look": Vector2(0.1, 0.6), "moving": 0.0, "poof": false})
+				var q = m.world._moss[i]
+				q.want = [0.5, 0.2, -0.3, -0.7][i]
+				q.yaw = q.want
+			if id == "moss_melt":
+				for i in 4:
+					m.night.list[i].state = "oh"
+					m.night.list[i].melt = [-0.60, -0.36, -0.18, 0.02][i]      # the steps below add 0.67
+			if id == "moss_hearts":
+				m.night.list[2].at = Vector2(0.35, 0.15)
+				m.step(0.05)
 		"blocked":
 			m.c.add("wood", 5)
 			m.c.add("stone", 4)
