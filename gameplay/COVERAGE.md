@@ -1433,6 +1433,14 @@ Browser 0.6 has no boss, so there is nothing to compare the fight with. Every ro
 | G9-37 | On the way in from the side Simm stays in the window and no sign lies over Simm, in two window sizes | proposal | scene: `test_simm_is_in_the_window_on_the_way` | pass | unknown |
 | G9-38 | In the scene the bushes round the clearing hold: Simm slides along them and never stands in them | proposal; 0.6 lets Simm walk through trees, `src/game.js:457` `blocked` | scene: `test_the_bushes_hold` | pass | unknown |
 | G9-39 | A record whose present the bag does not know is left out and named, so nobody waits for a present that cannot be taken | `src/model.js:5` for the names; proposal | `test_mistakes_in_the_data_are_named` | pass | unknown |
+| G9-40 | When something is built on the tile of the door, Simm wakes up beside it after the last heart, free to walk, and never in the hall | building is free outside, `src/game.js:428`; proposal | `test_a_chest_in_the_door` | pass | unknown |
+| G9-41 | A boss that bends down to rest never pushes Simm into a chest, a table or a wall beside it | proposal | `test_a_chest_beside_the_resting_tree` | pass | unknown |
+| G9-42 | Arrows from outside the hall do nothing, for all three bosses | arrows of 0.6 fly past the edge of a hall; proposal | `test_no_arrows_from_outside` | pass | unknown |
+| G9-43 | Knocks count at most every 0.34 s, so tapping with the bow does not skip the fight (26 to 34 s with 7.5 taps a second) | swings of 0.6 every 0.35 s, no pause between arrows, `src/game.js:400` and 401; proposal | `test_fast_tapping_with_the_bow` | pass | unknown |
+| G9-44 | Simm stays before an own house in the clearing when stepping out; only a page load puts Simm at the door | proposal | `test_out_of_a_house_in_the_clearing` | pass | unknown |
+| G9-45 | A key that is held through the dark moment works on after it | proposal | `test_a_key_held_through_the_dark` | pass | unknown |
+| G9-46 | The D-pad walks in all four directions, in the pause sheet it moves the choice | proposal; in 0.6 the D-pad opens the bag and turns the view, `src/game.js:567` | scene: `test_the_d_pad_walks` | pass | unknown |
+| G9-47 | Every picture, model, shader and font that a script or a data file names is in the package | package rule | scene: `test_every_file_is_there` | pass | unknown |
 
 ### Player path: from the volcano entrance to Lavatron's present (GAME-009)
 

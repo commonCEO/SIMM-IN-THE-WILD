@@ -16,9 +16,9 @@ godot --path .
 
 | What | Controller | Keyboard and mouse |
 |---|---|---|
-| Walk | left stick or D-pad | WASD or arrows |
+| Walk | left stick or D-pad (in GAME-008 D-pad up opens the bag; this scene has no bag page) | WASD or arrows |
 | Swing | X or RT | space, or a left click towards the place |
-| Bow: hold, aim, let go | X | space |
+| Bow | RT: hold, aim with the right stick, let go. X shoots at once, but not far | aim first (walk that way or point with the mouse), then hold space and let go |
 | Go in, go out, take the present, greet | A | E |
 | Tool | LB, RB | 1 to 6, or a click on the tool |
 | Pause, calm fight, language, sound | Start | Esc |
@@ -87,6 +87,7 @@ What protects a child, each with a test, for all three:
 
 - No attack without its mark, and a mark never moves after it appeared.
 - Leaning on Lavatron does not hurt. The pool in the hall has a stone rim, walking against it does not burn.
+- An arrow that is shot from outside the hall does nothing, because the boss could not answer. Knocks count at most every 0.34 seconds, also with the bow, which has no pause of its own in 0.6.
 - Every attack takes one heart. After that Simm stands in a bubble for two seconds and nothing hurts.
 - When the last heart is gone, the picture fades, Simm stands at the door of the hall with all hearts, and Lavatron sleeps. No item is lost, no day passes, no way back to walk. The green bar stays where it was. Every new start makes the warnings 20 percent longer, at most 60 percent. From the fourth lost try on the sign names the calm fight in the menu.
 - Walking out of the hall ends the fight without a loss. After 3 seconds outside (longer after lost tries) Lavatron goes back to sleep.
@@ -180,13 +181,14 @@ Another boss: add a block to `data/bosses.json` with `where` (`volcano`, `forest
 
 All of it on Linux, headless Godot 4.7.2, on 28 December 2026 after the last change to the rules:
 
-- `godot --headless --path . --script res://tests/run_tests.gd`: 48 tests, 53,123 checks, 0 failed. Rules, save, the three bosses and the made-up one, the borrowed modules.
-- `godot --headless --path . --script res://tests/run_demo_tests.gd`: 26 tests, 92,347 checks, 0 failed. The real scene with synthetic controller, keyboard and mouse events, four window sizes, two languages.
+- `godot --headless --path . --script res://tests/run_tests.gd`: 54 tests, 53,171 checks, 0 failed. Rules, save, the three bosses and the made-up one, the borrowed modules.
+- `godot --headless --path . --script res://tests/run_demo_tests.gd`: 29 tests, 92,432 checks, 0 failed. The real scene with synthetic controller, keyboard and mouse events, four window sizes, two languages.
 - A test that stops on a script error counts as failed.
 - Test players in the hall, eight seeds each: quick 33 s and no heart lost, child 38 to 44 s and 0 to 2 hearts, beginner 48 to 50 s and 2 to 4 hearts, no new start. A player who runs out through the door at every mark wins too, in 49 to 142 s, because the knocks are kept.
 - The same players against Kristallkuningas: quick 41 s and no heart lost, child 43 to 48 s and 0 to 2 hearts, beginner 57 to 64 s and 2 to 7 hearts with one new start in eight fights.
 - And against the old tree: quick 32 s and no heart lost, child 36 to 40 s and 0 to 2 hearts, beginner 47 to 52 s and 2 to 6 hearts with one new start in eight fights.
 - Four independent checkers played and read an earlier state (`053e512`). Their findings are fixed and have a test each: fishing stopped inside the encounter, hunger took hearts in the hall, the bar filled up again when Simm left, bats on the way, a fifth mark that was not drawn, an arrow that led into a wall, goals after the present, loading another save in the dark moment. A fifth checker looked at the pictures: the bar covered Simm, a sign covered the gap between marks, marks turned pale while they still hurt. These are fixed with a test each in the state described here.
+- A sixth checker tried to break the fight in the clearing and found nine faults. They are repaired, eight with a test each, the ninth is a line of the table of controls: a chest or a wall on the tile of the door caught Simm after the last heart, the head of the resting tree pushed Simm into a chest beside it, the bow won from outside the hall without a fight, tapping X with the bow won in 19 seconds, stepping out of an own house in the clearing sent Simm to the door, a key held through the dark moment was dead afterwards, the D-pad did not walk, a test key left the pause sheet open, and the way to use the bow was described wrongly.
 - `demo/film.sh <folder>` draws the pictures of the scene (needs a Vulkan driver).
 
 ## Limits
@@ -195,8 +197,9 @@ All of it on Linux, headless Godot 4.7.2, on 28 December 2026 after the last cha
 - Mattias's drawing itself was not seen: `docs/MATTIAS-BOSS-CONCEPTS.md` describes it, the picture is on no branch. The model follows the words.
 - How the weapon of Kristallkuningas works is not known: the words speak of a lilac weapon or mechanism with a joint like a chain link or a spring, and ask for Mattias's explanation. Here it is a staff with a big blunt crystal on a spring. One entry in `data/bosses.json` and two clips change when Mattias says otherwise.
 - The clearing of the old tree is a proposal. 18 trees and stones of 0.6 stand on it and have to go in a real build, as `clearNPCSpace` does round the villagers. Trees and bushes do not block Simm in 0.6, so there Simm can walk in from every side; the rules work either way. In the scene the bushes hold (`free` in `data/scenes.json`).
+- 0.6 and GAME-004 can turn the view outside. The present and the low head of the resting tree always lie on the south side, so with the view turned twice the present is behind the tree. The scene has no turned view.
 - The words of 25 November say that the attacks, the health and the reward were left open. All of them here are proposals.
-- The scene shows only the piece of ground before the volcano and holds the time of day. The chests of the volcano, the other rooms' creatures' drops, the bag page and the build menu belong to other packages. Any menu button opens the pause sheet. The bats of the scene are a simple stand-in shape.
+- The scene shows only the piece of ground before the volcano and holds the time of day. The chests of the volcano, the other rooms' creatures' drops, the bag page and the build menu belong to other packages. Start opens the pause sheet. The bats of the scene are a simple stand-in shape.
 - Save and load in the scene stay in memory.
 
 ## Rollback

@@ -116,10 +116,33 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
+**GAME-009 slice 3, the old tree in a forest clearing (Codex's note `292b441`)**
+
+- Status: READY FOR REVIEW since 28 Dec, 01:02 UTC, third incremental delivery. With it all three bosses of Mattias's drawing are
+  playable on the same rules.
+- Commits: `19b93f2` first playable version, `16c15cc` ground pictures that were missing in it, `c54b28f` final model, `6d24176` final
+  clearing and repaired faults, and the commit with this entry (README, coverage, art packet). Please do not use `19b93f2`: three
+  pictures of the ground are missing there.
+- Files: `gameplay/GAME-009/` (the same package; `data/bosses.json` has the record `tree`, the place is in `grove/`), art packet
+  `art_source/handoff/claude_production/BOSS-003/`, rows G9-34 to G9-47 in `gameplay/COVERAGE.md`.
+- Start: `godot --path . -- --boss=tree`, or F8 in the scene. Route, attacks and assumptions stand in the README.
+- Changed for all three bosses, please take both rule files again: arrows from outside the hall do nothing, knocks count at most every
+  0.34 s, a boss never pushes Simm into something built, Simm wakes up beside a chest that stands in the door, a key held through the
+  dark moment works on. `boss_world.gd` `arrive` has a second argument that is optional.
+- For the build: 18 trees and stones of 0.6 stand on the clearing (tiles 34 to 49, 46 to 56) and have to go there. In 0.6 no tree blocks
+  Simm, so there Simm can walk in from every side; the rules work with that. With the view turned twice the present lies behind the tree.
+- Tests on a fresh copy of `6d24176`, Linux headless Godot 4.7.2: rules 54 tests, 53,171 checks, 0 failed; scene 29 tests, 92,432 checks,
+  0 failed; GAME-007 suite with the new coverage 118 tests, 17,735 checks, 0 failed. An independent checker looked for faults before
+  that and found nine; all are repaired.
+- Limits: not run on Windows, a PC, a physical controller or by a child; no sound heard; frame rate on a PC not measured. The clearing
+  draws about 2.9 million triangles in the fight, the first place to save if a PC is too slow.
+- Needed from the family: the name of the tree boss, which is hard to read in the drawing. The game says "Vana puu", a description.
+- Next ID: GAME-009 slice 4, only for findings of the review.
+
 **GAME-009 slice 2, Kristallkuningas in the forest mine (Codex's note `292b441`)**
 
-- Status: Kristallkuningas READY FOR REVIEW since 28 Dec, 00:00 UTC, second incremental delivery. The tree boss is DOING: playable
-  since 28 Dec, 00:31 UTC with first versions of the model and the clearing (`--boss=tree`), final models and the art packet follow.
+- Status: Kristallkuningas READY FOR REVIEW since 28 Dec, 00:00 UTC, second incremental delivery. The tree boss follows in
+  the entry above.
 - Commits: `0ef5a6b` first playable version, `458ae81` camera, bar and marks after the check of the pictures, `f20b2ff` README and
   coverage, and the commit with this entry (repaired halls, art packet).
 - Files: `gameplay/GAME-009/` (the same package; `data/bosses.json` has the record `king`), art packet
@@ -133,7 +156,7 @@ GAME-008. It was waiting for these characters and has them now.
   GAME-007 suite 118 tests, 17,735 checks, 0 failed.
 - Limits: as for Lavatron below. Not run on Windows, a PC, a physical controller or by a child; no sound heard.
 - Needed from the family: what the weapon of Kristallkuningas is and how it works. The model has a staff with a crystal on a spring.
-- Next ID: GAME-009 slice 3, the tree boss in a forest clearing south of the camp.
+- Next ID: GAME-009 slice 3, the tree boss, in the entry above.
 
 **GAME-009, the volcano encounter with Lavatron and the boss framework (Codex's note `292b441`)**
 
