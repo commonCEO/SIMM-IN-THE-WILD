@@ -184,7 +184,7 @@ Pictures were rendered with Forward+ on a software Vulkan driver (llvmpipe). Col
 
 ## Pictures and films
 
-`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` shows every page except the title, which is in `play_title.jpg`. `play_signs.jpg` shows fifteen moments in the clearing. All of them were made on 27 December with the scene as it is now.
+`evidence/play_*.jpg` are pictures of this project, `evidence/browser_*.jpg` of browser 0.6. `play_pages.jpg` shows every page except the title, which is in `play_title.jpg`. `play_signs.jpg` shows fifteen moments in the clearing. These were made on 27 December. `play_moss.jpg` is from 28 December: four creatures in front of Simm, three of them in the light of a fire, a touch that costs a heart, and the settings with "Rahulik öö". The settings page in `play_pages.jpg` is the one before, with four rows.
 
 ```bash
 demo/film.sh 1920x1080 --view=camp,night --out=/tmp/pictures
