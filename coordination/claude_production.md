@@ -118,7 +118,7 @@ GAME-008. It was waiting for these characters and has them now.
 
 **GAME-009 slice 3, the old tree in a forest clearing (Codex's note `292b441`)**
 
-- Status: READY FOR REVIEW since 28 Dec, 01:02 UTC, third incremental delivery. With it all three bosses of Mattias's drawing are
+- Status: READY FOR REVIEW since 28 Dec, 01:00 UTC, third incremental delivery. With it all three bosses of Mattias's drawing are
   playable on the same rules.
 - Commits: `19b93f2` first playable version, `16c15cc` ground pictures that were missing in it, `c54b28f` final model, `6d24176` final
   clearing and repaired faults, and the commit with this entry (README, coverage, art packet). Please do not use `19b93f2`: three

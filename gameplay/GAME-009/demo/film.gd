@@ -2,6 +2,7 @@ extends Node
 ## Takes the pictures of the README. Each one is set up from the rules, then the clock runs to the moment and stops.
 ##   demo/film.sh <folder> [names, comma separated] [width x height]
 ## With --play=<seconds> a test player walks and fights through the whole route, and every third step becomes a picture (20 a second).
+## --when=4-9,12-20 keeps only these seconds, --when=0-0 writes only what the boss does and when.
 const Main := preload("res://demo/main.tscn")
 const Players := preload("res://fixtures/players.gd")
 const JOBS := ["entrance", "way", "sleep", "slam", "spin", "line", "drops", "strike", "behind", "hurt", "tired", "half", "again", "won", "gift", "friend", "out", "start", "pause"]
@@ -10,12 +11,15 @@ var m
 var out := "user://"
 var names: Array = JOBS
 var play := 0.0
+var when: Array = []                    # with --when=4-9,12-20 only these seconds become pictures
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.trim_prefix("--out=")
 		if a.begins_with("--play="): play = float(a.trim_prefix("--play="))
+		if a.begins_with("--when="):
+			for x in a.trim_prefix("--when=").split(","): when.append(Array(x.split("-")).map(func(y): return float(y)))
 		if a.begins_with("--jobs="): names = Array(a.trim_prefix("--jobs=").split(","))
 	m = Main.instantiate()
 	add_child(m)
@@ -56,6 +60,7 @@ func _play() -> void:
 	var way: Array = m.stage.scene.way.map(func(t): return Vector2(t[0], t[1]) * 32.0) if m.stage.scene.has("way") else [m.Players.mouth(m.id) + Vector2(0, 40), null, Vector2(32, 28.4) * 32, Vector2(50.5, 28.4) * 32, Vector2(56.5, 26) * 32, Vector2(56.5, 19.4) * 32]
 	var n := 0
 	var still := 0.0
+	var was := ""
 	while h.step < play * 60.0:
 		if way.size():
 			if way[0] == null:
@@ -70,7 +75,10 @@ func _play() -> void:
 			else: h.frame([0] if int(still * 60.0) == 300 or int(still * 60.0) == 480 else [])
 			if still > 10.0: break
 		else: h._play()
-		if h.step % 3 == 0:
+		if m.w.boss.get("mode", "") + m.w.boss.get("attack", "") != was:
+			was = m.w.boss.get("mode", "") + m.w.boss.get("attack", "")
+			print("%6.2f s  %s" % [h.step / 60.0, was])
+		if h.step % 3 == 0 and (when.is_empty() or when.any(func(x): return h.step >= x[0] * 60.0 and h.step < x[1] * 60.0)):
 			await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg(out.path_join("f%05d.jpg" % n), 0.93)
