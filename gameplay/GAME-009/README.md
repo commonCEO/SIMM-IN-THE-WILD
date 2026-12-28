@@ -98,6 +98,7 @@ What protects a child, each with a test, for all three:
 - In the hall the camera stands still, so the whole floor, every mark and the boss are in the window. In a window narrower than 16 to 10 it follows a little. On the way into the clearing it follows Simm.
 - The green bar and the words of a warning have a fixed place at the top, as in Minecraft. They never lie over the floor of the hall, and they turn pale if the head of Simm comes under them.
 - A mark stays warm orange as long as it can hurt and turns pale after that.
+- A knock makes the boss a little lighter for 0.2 seconds, never white. With three knocks a second a white flash would flicker.
 - No boss dies. Lavatron cools down, Kristallkuningas gets light colours, the tree comes into blossom.
 
 ## Files

@@ -129,6 +129,7 @@ GAME-008. It was waiting for these characters and has them now.
 - Changed for all three bosses, please take both rule files again: arrows from outside the hall do nothing, knocks count at most every
   0.34 s, a boss never pushes Simm into something built, Simm wakes up beside a chest that stands in the door, a key held through the
   dark moment works on. `boss_world.gd` `arrive` has a second argument that is optional.
+  Since 01:08 UTC a knock no longer turns the boss white (`figure.gdshader`, one number).
 - For the build: 18 trees and stones of 0.6 stand on the clearing (tiles 34 to 49, 46 to 56) and have to go there. In 0.6 no tree blocks
   Simm, so there Simm can walk in from every side; the rules work with that. With the view turned twice the present lies behind the tree.
 - Tests on a fresh copy of `6d24176`, Linux headless Godot 4.7.2: rules 54 tests, 53,171 checks, 0 failed; scene 29 tests, 92,432 checks,
