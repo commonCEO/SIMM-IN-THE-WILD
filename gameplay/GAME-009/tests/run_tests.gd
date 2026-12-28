@@ -59,6 +59,12 @@ const TESTS := [
 	"test_a_thing_beside_the_friend",
 	"test_no_bats_on_the_way",
 	"test_same_seed_same_fight",
+	"test_a_chest_in_the_door",
+	"test_a_chest_beside_the_resting_tree",
+	"test_no_arrows_from_outside",
+	"test_fast_tapping_with_the_bow",
+	"test_out_of_a_house_in_the_clearing",
+	"test_a_key_held_through_the_dark",
 ]
 
 var failures: Array = []
@@ -137,6 +143,7 @@ func until(pl: P, type: String, seconds := 20.0) -> bool:
 
 func beaten(pl: P) -> void:
 	pl.w.boss.hp = 1.0
+	pl.w.boss.since = 9.0
 	Boss._answer(pl.w, pl.w.boss_id, pl.w.boss_defs[pl.w.boss_id], pl.w.boss, Rules.knock(pl.w.boss, pl.w.boss_defs[pl.w.boss_id], 1)[-1], [])
 
 
@@ -1322,4 +1329,157 @@ func test_same_seed_same_fight() -> bool:
 	a.fight(60.0)
 	b.fight(60.0)
 	check(str(a.events) == str(b.events) and a.events.size() > 20, "the same visit twice")
+	return true
+
+
+# ------------------------------------------------------------------------------------------------ what a second look found on 28 December
+
+const ALL_TOOLS := ["hand", "axe", "pickaxe", "bow", "torch"]
+
+
+## How far Simm comes in one second of walking, in the best of 16 directions.
+func can_walk(pl: P) -> float:
+	var a := pl.pos()
+	var far := 0.0
+	for i in 16:
+		pl.w.state.player.x = a.x
+		pl.w.state.player.y = a.y
+		for k in 60: pl.frame([], Vector2.from_angle(TAU * i / 16.0))
+		far = maxf(far, pl.pos().distance_to(a))
+	pl.w.state.player.x = a.x
+	pl.w.state.player.y = a.y
+	return far
+
+
+## Outside a child may build where the door of the hall is. Simm wakes up beside the thing then, not in it.
+func test_a_chest_in_the_door() -> bool:
+	var door := P.defs().tree.door as Array
+	for type in ["chest", "table", "bed", "wall"]:
+		for wide in [0, 1]:
+			var w := P.world(ALL_TOOLS, false, "tree")
+			for dy in range(-wide, wide + 1):
+				for dx in range(-wide, wide + 1):
+					w.state.buildings.append({"id": "b%d%d" % [dx, dy], "x": int(door[0]) + dx, "y": int(door[1]) + dy, "type": type, "paidWood": 2, "hp": 3})
+			Boss.enable(w, P.defs(), true)
+			var pl := P.new(w, "child", 1)
+			w.state.player.x = 38.0 * 32.0
+			w.state.player.y = 51.0 * 32.0
+			pl.frame()
+			w.state.health = 1
+			Boss._fall(w, "tree")
+			for i in 400: pl.frame()
+			var at := pl.pos()
+			check(w.boss_rest == null and not Combat.blocked(w, at.x, at.y), "%s, %d round it: Simm stands free" % [type, wide])
+			check(not Rules.in_hall(w.boss_defs.tree, at.x, at.y) and at.distance_to(Rules.place(door)) < 130.0, "%s, %d: near the door, outside the hall (%s)" % [type, wide, at / 32.0])
+			check(can_walk(pl) > 60.0, "%s, %d: Simm can walk away" % [type, wide])
+	return true
+
+
+func test_a_chest_beside_the_resting_tree() -> bool:
+	for type in ["chest", "table", "wall"]:
+		var w := P.at_door(ALL_TOOLS, false, "tree")
+		w.state.buildings.append({"id": "b2", "x": 41, "y": 52, "type": type, "hp": 3})
+		Boss.enable(w, P.defs(), true)
+		var pl := P.new(w, "child", 1)
+		w.state.player.x = w.boss.x
+		w.state.player.y = w.boss.y + 36.0
+		w.boss.mode = "tired"
+		w.boss.d = 4.8
+		w.boss.t = 0.0
+		check(not Combat.blocked(w, pl.pos().x, pl.pos().y), "Simm stands between the two")
+		for i in 240: pl.frame()
+		check(not Combat.blocked(w, pl.pos().x, pl.pos().y), "%s: the head that comes down does not push Simm into it" % type)
+		w.boss.mode = "won"
+		check(can_walk(pl) > 30.0, "%s: Simm can walk away" % type)
+	return true
+
+
+## A boss answers only in its hall. So an arrow that is shot from outside does nothing: no win without a fight.
+func test_no_arrows_from_outside() -> bool:
+	for id in ["tree", "king", "lavatron"]:
+		var w := P.at_door(ALL_TOOLS, true, id)
+		Combat.select_tool(w, 3)
+		var pl := P.new(w, "child", 1)
+		var health: float = w.boss.hp
+		for i in 60 * 40:
+			var d := (Vector2(w.boss.x, w.boss.y) - pl.pos()).normalized()
+			w.aim = {"x": d.x, "y": d.y}
+			pl.frame([7] if i % 78 < 72 else [])
+		check(w.boss.mode == "sleep" and w.boss.hp == health, "%s sleeps on" % id)
+	return true
+
+
+## 0.6 has no pause between two arrows. Here they count as often as swings, so the fight stays a fight.
+func test_fast_tapping_with_the_bow() -> bool:
+	for id in ["tree", "king", "lavatron"]:
+		var w := P.at_door(ALL_TOOLS, true, id)
+		Combat.select_tool(w, 3)
+		var pl := P.new(w, "child", 1)
+		var last := -1.0
+		var least := 9.0
+		var t := 0.0
+		var n := 0
+		while t < 200.0 and w.boss.mode != "won":
+			var b := Vector2(w.boss.x, w.boss.y)
+			var marks := Rules.marks(w.boss)
+			var way := Vector2.ZERO
+			if marks.shapes.size(): way = pl._out(marks.shapes, pl.pos())
+			elif pl.pos().distance_to(b) > 80.0: way = (b - pl.pos()).normalized()
+			var d := (b - pl.pos()).normalized()
+			if way == Vector2.ZERO: w.aim = {"x": d.x, "y": d.y}
+			pl.now += P.DT * 1000.0
+			n += 1
+			for e in Boss.frame(w, P.DT, {"buttons": [2] if n % 8 < 2 else [], "axes": [way.x, way.y, d.x, d.y]}, pl.now):
+				pl.events.append(e)
+				if e.type == "knock":
+					if last >= 0.0: least = minf(least, t - last)
+					last = t
+			t += P.DT
+		var seen := types(pl.events)
+		check(w.boss.mode == "won" and least >= 0.33, "%s: %.2f s between two knocks" % [id, least])
+		check(seen.count("warn") >= 4 and seen.has("tired"), "%s: %d warnings before the win" % [id, seen.count("warn")])
+		print("    %s, bow tapped 7.5 times a second: %.0f s, %d warnings" % [id, t, seen.count("warn")])
+	return true
+
+
+## The own house may stand in the clearing. Stepping out of it is not a page load: Simm stays before the house.
+func test_out_of_a_house_in_the_clearing() -> bool:
+	var w := P.world(ALL_TOOLS, true, "tree")
+	var pl := P.new(w, "child", 1)
+	pl.frame()
+	Combat.enter_house(w, "h", {"x": 36.5 * 32.0, "y": 55.0 * 32.0})
+	pl.frame()
+	check(w.boss_id == "", "no boss in the house")
+	Combat.leave_house(w)
+	var at := pl.pos()
+	pl.frame()
+	check(w.boss_id == "tree" and w.boss.mode == "sleep", "the tree sleeps")
+	check(pl.pos().distance_to(at) < 4.0, "Simm stands before the house")
+	Combat.save(w)
+	Region.reload_world(w)
+	w.started = true
+	Boss.enable(w, P.defs(), true)
+	check(not Rules.in_hall(w.boss_defs.tree, pl.pos().x, pl.pos().y), "a page load still starts at the door")
+	return true
+
+
+func test_a_key_held_through_the_dark() -> bool:
+	var pl := P.new(P.at_door(ALL_TOOLS, true, "tree"))
+	var w := pl.w
+	w.state.player.x = 38.0 * 32.0
+	pl.frame()
+	w.state.health = 1
+	Boss._fall(w, "tree")
+	Boss.key_down(w, "KeyA")
+	var t := 0.0
+	while w.boss_rest != null and t < 10.0:
+		Boss.frame(w, P.DT, null, 1000.0 + t * 1000.0)
+		t += P.DT
+	var at := pl.pos()
+	for i in 30: Boss.frame(w, P.DT, null, 20000.0 + i * 16.0)
+	check(pl.pos().x < at.x - 20.0, "Simm walks on while A is still held (%.0f)" % (at.x - pl.pos().x))
+	Region.key_up(w, "KeyA")
+	at = pl.pos()
+	for i in 30: Boss.frame(w, P.DT, null, 30000.0 + i * 16.0)
+	check(pl.pos().distance_to(at) < 1.0, "and stops when it is let go")
 	return true

@@ -11,8 +11,9 @@ const CELL := 4.0                   # the grass is cut into squares, so that onl
 ## Returns env (for the WorldEnvironment), bloom (the flowers of the friend, hidden), and grass (its materials: `lit_count` and `lit` press blades down in rings, as in GAME-008).
 static func build(parent: Node3D) -> Dictionary:
 	var g: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://grove/grove.json"))
-	var p := {"shadow_far": 34.0}
-	for l in [Air.sun(p), Air.tree_sun(p), Air.fill(p), Air.face(p), Air.trunk(p), Air.bounce(p)]: parent.add_child(l)
+	var p := {"shadow_far": 30.0}
+	var clear := {"shadow_far": 30.0, "shadow": 0.95, "blur": 1.3}      # stronger than in GAME-008: Simm and the tree must stand firmly in the pattern of the grass
+	for l in [Air.sun(clear), Air.tree_sun(p), Air.fill(p), Air.face(p), Air.trunk(p), Air.bounce(p)]: parent.add_child(l)
 	var turf := _ground(parent, g)
 	var meshes := {}
 	for it in g["items"]: _plant(parent, g, it, meshes)
@@ -177,6 +178,12 @@ static func _grass(parent: Node3D, g: Dictionary, turf: ShaderMaterial) -> Array
 			if not cells.has(c): cells[c] = [[], []]
 			cells[c][0].append(Transform3D(b, Vector3(x, 0, z)))
 			cells[c][1].append(Color(v if v < 1.0 else 1.0 + (v - 1.0) * 1.25, v, v if v < 1.0 else 1.0 + (v - 1.0) * 1.5))
+		if tall:                                             # short tufts between the slabs and along the hedge
+			for t in g["tufts"]:
+				var c := Vector2i(int(t[0] / CELL), int(t[1] / CELL))
+				if not cells.has(c): cells[c] = [[], []]
+				cells[c][0].append(Transform3D(Basis(Vector3.UP, deg_to_rad(t[2])).scaled(Vector3(t[3], t[3] * 0.85, t[3])), Vector3(t[0], 0, t[1])))
+				cells[c][1].append(Color(t[4] * 0.97, t[4], t[4] * 0.94))
 		for c in cells:
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D

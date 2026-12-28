@@ -16,6 +16,7 @@ extends RefCounted
 
 const TILE := 32.0
 const DONE := ["cool", "won"]
+const KNOCK_GAP := 0.34              # seconds; a swing of 0.6 comes every 0.35
 const DEAF := ["sleep", "wake", "turn", "cool", "won"]     # a knock does not count in these
 
 
@@ -102,7 +103,7 @@ static func open(def: Dictionary, rec: Dictionary, seed_ := 1) -> Dictionary:
 	var stage := clampi(int(rec.stage), 0, def.stages.size() - 1)
 	var home := place(def.home)
 	var f := {"mode": "sleep", "t": 0.0, "d": 0.0, "x": home.x, "y": home.y, "face": PI / 2, "stage": stage, "step": 0,
-		"hp": maxf(1.0, minf(_hp(def, stage), roundf(float(def.health) * rec.left))), "max": float(def.health), "attack": "", "shapes": [], "struck": false, "away": 0.0,
+		"hp": maxf(1.0, minf(_hp(def, stage), roundf(float(def.health) * rec.left))), "max": float(def.health), "attack": "", "shapes": [], "struck": false, "away": 0.0, "since": 9.0,
 		"tries": int(rec.tries), "seed": seed_ & 0x7fffffff}
 	if rec.won:
 		f.mode = "won"
@@ -144,6 +145,7 @@ static func tick(f: Dictionary, def: Dictionary, dt: float, simm: Dictionary) ->
 	if f.mode == "won":
 		return ev
 	f.t += dt
+	f.since += dt
 	var here := in_hall(def, simm.x, simm.y)
 	var way := Vector2(simm.x - f.x, simm.y - f.y)
 	if f.mode == "sleep":
@@ -206,8 +208,9 @@ static func knock(f: Dictionary, def: Dictionary, power: float) -> Array:
 	if f.mode == "sleep":
 		_go(f, "wake", def.wake)
 		return [{"type": "wake"}]
-	if f.mode in DEAF:
+	if f.mode in DEAF or f.since < KNOCK_GAP:                  # as often as a swing of 0.6; the bow of 0.6 has no pause of its own
 		return []
+	f.since = 0.0
 	var tired: bool = f.mode == "tired"
 	var n := float(clampi(int(power), 1, int(def.knock.most))) * float(def.knock.tired if tired else def.knock.awake)
 	f.hp = maxf(0.0, f.hp - n)

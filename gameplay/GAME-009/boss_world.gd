@@ -45,7 +45,7 @@ static func enable(w: Dictionary, defs: Dictionary, on := true, options := {}) -
 			push_warning("boss %s is left out: %s" % [id, ", ".join(bad)])
 	w.boss_options = options
 	if on:
-		arrive(w)
+		arrive(w, true)
 	else:
 		_leave(w)
 		w.erase("boss_rest")
@@ -114,9 +114,10 @@ static func _keep(w: Dictionary, id: String, rec: Dictionary) -> void:
 
 
 ## Builds the visit. A page that was loaded inside the hall puts Simm at its door, so that a fight never starts with a loading screen.
-static func arrive(w: Dictionary) -> void:
+static func arrive(w: Dictionary, fresh := false) -> void:
 	_leave(w)
 	w.boss_rest = null
+	fresh = fresh or not is_same(w.get("boss_simm", null), w.state.player)
 	w.boss_simm = w.state.player                            # a new one after every load
 	var id := here(w)
 	if id == "":
@@ -126,7 +127,7 @@ static func arrive(w: Dictionary) -> void:
 	w.boss = Rules.open(def, rec, 1742 + rec.tries * 977 + int(w.state.day) * 31)
 	w.boss_id = id
 	var p: Dictionary = w.state.player
-	if not rec.won and Rules.in_hall(def, p.x, p.y):
+	if fresh and not rec.won and Rules.in_hall(def, p.x, p.y):      # not when Simm steps out of a house that stands in the hall
 		_to_door(w, def)
 	for i in range(w.bats.size() - 1, -1, -1):               # the bats that live in this hall are somewhere else
 		var b: Dictionary = w.bats[i]
@@ -156,8 +157,22 @@ static func _quiet(def: Dictionary, x: float, y: float) -> bool:
 	return false
 
 
+## The door, or the nearest place beside it when somebody has built something there. Never inside the hall.
+static func _free_near(w: Dictionary, def: Dictionary, at: Vector2) -> Vector2:
+	for r in 40:
+		for i in (24 if r else 1):
+			var q := at + Vector2.from_angle(PI + TAU * i / 24.0) * r * 8.0
+			if Rules.in_hall(def, q.x, q.y) or Combat.blocked(w, q.x, q.y): continue
+			var ways := 0                                    # a gap between two chests is no place to stand
+			for k in 8:
+				var n := q + Vector2.from_angle(TAU * k / 8.0) * 12.0
+				if not Combat.blocked(w, n.x, n.y): ways += 1
+			if ways >= 5: return q
+	return at
+
+
 static func _to_door(w: Dictionary, def: Dictionary) -> void:
-	var at := Rules.place(def.door)
+	var at := _free_near(w, def, Rules.place(def.door))
 	w.state.player.x = at.x
 	w.state.player.y = at.y
 	w.state.player.walk = 0
@@ -178,7 +193,6 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float, world := Callabl
 	var ev := []
 	if w.boss_rest != null:                                  # a short dark moment, nothing can be pressed
 		w.boss_rest.t += dt
-		w.keys = {}
 		w.invulnerable = 3.0
 		Combat.read_pad(w, null, now_ms)
 		if w.boss_rest.t >= REST * 0.5 and not w.boss_rest.moved:
@@ -231,14 +245,15 @@ static func frame(w: Dictionary, dt: float, pad, now_ms: float, world := Callabl
 	if w.boss_body != null:
 		var n: float = STAND_IN - w.boss_body.hp
 		w.boss_body.hp = STAND_IN
-		if n > 0.0:
+		if n > 0.0 and Rules.in_hall(def, p.x, p.y):          # an arrow from outside the hall does nothing: the boss could not answer
 			ev.append_array(Rules.knock(f, def, n))
 	ev.append_array(Rules.tick(f, def, dt, p))
 	for r in def.get("rims", []):                            # a pool with a stone rim: Simm does not step in by accident
 		_off(p, Vector2(r[0], r[1]) * TILE, float(r[2]))
 	var out := Rules.push_out(f, def, p.x, p.y)
-	p.x = out.x
-	p.y = out.y
+	if not Combat.blocked(w, out.x, out.y) or Combat.blocked(w, p.x, p.y):      # never into a chest that stands beside the boss
+		p.x = out.x
+		p.y = out.y
 	_place_body(w, 0.0)                                      # keys strike between two frames
 	for e in ev.duplicate():
 		_answer(w, id, def, f, e, ev)

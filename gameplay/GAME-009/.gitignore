@@ -7,6 +7,8 @@ shots/
 items/*.png
 assets/*_*.png
 assets/*_*.jpg
+grove/stones_*.jpg
+grove/stones_*.png
 !assets/*_cool.png
 !assets/*_glow.png
 !assets/gs001_basecolor.png

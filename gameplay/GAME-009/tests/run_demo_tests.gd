@@ -13,6 +13,8 @@ const Players := preload("res://fixtures/players.gd")
 
 const TESTS := [
 	"test_every_file_is_there",
+	"test_the_d_pad_walks",
+	"test_a_new_start_closes_the_sheet",
 	"test_texts",
 	"test_route_by_pad",
 	"test_route_by_keyboard",
@@ -160,6 +162,57 @@ func test_every_file_is_there() -> bool:
 	for id in scenes:
 		for x in ["", "_cool", "_glow"]: check(ResourceLoader.exists("res://assets/%s%s" % [scenes[id].model, x + ".png" if x else ".glb"]), "%s%s" % [id, x])
 	check(n > 25, "%d names were read" % n)
+	return true
+
+
+func _pad(m, b: int, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = down
+	m.use(e)
+
+
+func test_the_d_pad_walks() -> bool:
+	var m = await scene(Vector2i(1600, 900), "tree")
+	m.new_start(true)
+	var ways := {JOY_BUTTON_DPAD_LEFT: Vector2.LEFT, JOY_BUTTON_DPAD_RIGHT: Vector2.RIGHT, JOY_BUTTON_DPAD_UP: Vector2.UP, JOY_BUTTON_DPAD_DOWN: Vector2.DOWN}
+	for b in ways:
+		m.w.state.player.x = 36.0 * 32.0
+		m.w.state.player.y = 51.0 * 32.0
+		_pad(m, b, true)
+		for i in 30: m.tick(1.0 / 60.0)
+		var moved := Vector2(m.w.state.player.x - 36.0 * 32.0, m.w.state.player.y - 51.0 * 32.0)
+		check(moved.dot(ways[b]) > 40.0 and absf(moved.dot(ways[b].orthogonal())) < 1.0, "D-pad %d: %s" % [b, moved])
+		check(not m.w.paused, "D-pad %d opens no sheet" % b)
+		_pad(m, b, false)
+		m.tick(1.0 / 60.0)
+	_pad(m, JOY_BUTTON_START, true)
+	m.tick(1.0 / 60.0)
+	_pad(m, JOY_BUTTON_START, false)
+	m.tick(1.0 / 60.0)
+	check(m.w.paused and m.pause.visible, "Start opens the sheet")
+	var at: float = m.w.state.player.y
+	_pad(m, JOY_BUTTON_DPAD_DOWN, true)
+	m.tick(1.0 / 60.0)
+	_pad(m, JOY_BUTTON_DPAD_DOWN, false)
+	m.tick(1.0 / 60.0)
+	check(m.pause.at == 1 and m.w.state.player.y == at, "there the D-pad moves the choice")
+	m.queue_free()
+	return true
+
+
+func test_a_new_start_closes_the_sheet() -> bool:
+	var m = await scene(Vector2i(1600, 900), "lavatron")
+	for key in [KEY_F5, KEY_F6, KEY_F8]:
+		_pad(m, JOY_BUTTON_START, true)
+		m.tick(1.0 / 60.0)
+		_pad(m, JOY_BUTTON_START, false)
+		m.tick(1.0 / 60.0)
+		check(m.pause.visible, "the sheet is open")
+		m._test_key(key)
+		m.tick(1.0 / 60.0)
+		check(not m.pause.visible and not m.w.paused, "key %d: the sheet is gone and the game runs" % key)
+	m.queue_free()
 	return true
 
 

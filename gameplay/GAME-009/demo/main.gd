@@ -20,6 +20,7 @@ const KEYS := {KEY_SPACE: "Space", KEY_ESCAPE: "Escape", KEY_1: "Digit1", KEY_2:
 	KEY_RIGHT: "ArrowRight", KEY_E: "KeyE"}
 const BUTTONS := {JOY_BUTTON_A: 0, JOY_BUTTON_B: 1, JOY_BUTTON_X: 2, JOY_BUTTON_LEFT_SHOULDER: 4, JOY_BUTTON_RIGHT_SHOULDER: 5, JOY_BUTTON_START: 9,
 	JOY_BUTTON_DPAD_UP: 12, JOY_BUTTON_DPAD_DOWN: 13, JOY_BUTTON_DPAD_LEFT: 14, JOY_BUTTON_DPAD_RIGHT: 15}
+const DPAD := {12: Vector2.UP, 13: Vector2.DOWN, 14: Vector2.LEFT, 15: Vector2.RIGHT}
 const TRIGGERS := {JOY_AXIS_TRIGGER_RIGHT: 7}
 const STICKS := {JOY_AXIS_LEFT_X: 0, JOY_AXIS_LEFT_Y: 1, JOY_AXIS_RIGHT_X: 2, JOY_AXIS_RIGHT_Y: 3}
 const TILE := 32.0
@@ -87,6 +88,7 @@ func say(what: String) -> String:
 
 func new_start(at_door: bool) -> void:
 	w = Players.at_door(["hand", "axe", "pickaxe", "bow", "torch"], false, id) if at_door else Players.world(["hand", "axe", "pickaxe", "bow", "torch"], false, id)
+	pause.visible = false
 	w.state.crystalFound = true                             # the crystal of 0.6 lies in the middle of both halls until it is taken once
 	stage.set_scene(id)
 	_far_to = Vector2i(-1, -1)
@@ -217,14 +219,21 @@ func _rows() -> void:
 func tick(dt: float) -> void:
 	_now += dt * 1000.0
 	var held := []
+	var go := Vector2.ZERO                                  # the D-pad walks like the left stick
 	for b in _buttons:
-		if _buttons[b]: held.append(b)
+		if not _buttons[b]: continue
+		if DPAD.has(b) and not w.paused: go += DPAD[b]
+		else: held.append(b)
+	var axes := _axes.duplicate()
+	if go != Vector2.ZERO:
+		axes[0] = go.normalized().x
+		axes[1] = go.normalized().y
 	var was_swing: float = w.state.player.get("swing", 0.0)
 	var was_door: bool = w.state.inCave
 	var had := float(w.state.health)
 	var was := Vector2(w.state.player.x, w.state.player.y)
 	var well: bool = w.death == null
-	events = Boss.frame(w, dt, {"buttons": held, "axes": _axes.duplicate()} if pad_on else null, _now)
+	events = Boss.frame(w, dt, {"buttons": held, "axes": axes} if pad_on else null, _now)
 	w.state.time = minf(w.state.time, 120.0)               # the demo stays in the day of the entrance, night belongs to other modules
 	if not w.state.inCave: _fence(was)
 	w.log.clear()
