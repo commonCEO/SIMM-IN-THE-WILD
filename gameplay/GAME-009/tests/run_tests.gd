@@ -1300,6 +1300,9 @@ func test_a_thing_beside_the_friend() -> bool:
 	pl.w.boss.x += 40.0
 	beaten(pl)
 	until(pl, "friend")
+	pl.walk_to(Vector2(pl.w.boss.x + 50.0, pl.w.boss.y - 20.0), 4.0)
+	check(pl.pos().distance_to(Rules.gift_at(lava(), pl.w.boss)) > Boss.GIFT_REACH and Boss.target(pl.w).is_empty() and types(pl.press(0)).is_empty(),
+		"no greeting before the present is taken")
 	pl.walk_to(Rules.gift_at(lava(), pl.w.boss), 20.0)
 	pl.press(0)
 	pl.walk_to(Vector2(pl.w.boss.x + 48.0, pl.w.boss.y), 4.0)

@@ -378,8 +378,8 @@ static func target(w: Dictionary) -> Dictionary:
 	var def: Dictionary = w.boss_defs[w.boss_id]
 	var p := Vector2(w.state.player.x, w.state.player.y)
 	var at := Rules.gift_at(def, w.boss)
-	if record(w, w.boss_id).gift == "waiting" and p.distance_to(at) < GIFT_REACH:
-		return {"kind": "gift", "x": at.x, "y": at.y}
+	if record(w, w.boss_id).gift == "waiting":               # no word with the friend before that: the sign would hide the present
+		return {"kind": "gift", "x": at.x, "y": at.y} if p.distance_to(at) < GIFT_REACH else {}
 	if p.distance_to(Vector2(w.boss.x, w.boss.y)) < FRIEND_REACH and Region.get_target(w).is_empty():
 		return {"kind": "friend", "x": w.boss.x, "y": w.boss.y}
 	return {}

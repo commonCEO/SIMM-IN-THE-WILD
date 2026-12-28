@@ -182,7 +182,7 @@ Another boss: add a block to `data/bosses.json` with `where` (`volcano`, `forest
 
 All of it on Linux, headless Godot 4.7.2, on 28 December 2026 after the last change to the rules:
 
-- `godot --headless --path . --script res://tests/run_tests.gd`: 54 tests, 53,171 checks, 0 failed. Rules, save, the three bosses and the made-up one, the borrowed modules.
+- `godot --headless --path . --script res://tests/run_tests.gd`: 54 tests, 53,172 checks, 0 failed. Rules, save, the three bosses and the made-up one, the borrowed modules.
 - `godot --headless --path . --script res://tests/run_demo_tests.gd`: 29 tests, 92,432 checks, 0 failed. The real scene with synthetic controller, keyboard and mouse events, four window sizes, two languages.
 - A test that stops on a script error counts as failed.
 - Test players in the hall, eight seeds each: quick 33 s and no heart lost, child 38 to 44 s and 0 to 2 hearts, beginner 48 to 50 s and 2 to 4 hearts, no new start. A player who runs out through the door at every mark wins too, in 49 to 142 s, because the knocks are kept.
