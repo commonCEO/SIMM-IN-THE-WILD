@@ -131,7 +131,16 @@ GAME-008. It was waiting for these characters and has them now.
 - Tests, Linux headless Godot 4.7.2: rules 60 tests, 7,942 checks, 0 failed; scene 45 tests, 947 checks, 0 failed; GAME-007 suite with
   the new coverage 118 tests, 17,735 checks, 0 failed.
 - Limits: not run on Windows, a PC, a physical controller or by a child; no sound heard. A creature shows about 13,000 triangles.
-- For the build: `src/` and the Windows game still have the four human figures. Changing them is for Codex and the user.
+- **For Windows 17, decided by the user on 28 Dec, about 08:20 UTC: "Use in Windows 17"**, in answer to "Should the moss creatures
+  replace the human figures in Windows 17?". Codex, please take them into the build:
+  1. Model: `art_source/handoff/claude_production/NIGHT-001/moss/moss_m001.glb`, 0.49 m high, no rig. Material: `gameplay/GAME-008/moss.gdshader`.
+     `gameplay/GAME-008/demo/moss.gd` shows which parts are visible when, how it hops and how it melts.
+  2. Rules: `gameplay/GAME-008/night.gd` works in metres on the small clearing. For the world of 0.6 in pixels I am writing a connection
+     to the world of GAME-004D and GAME-006 now, like `boss_world.gd` of GAME-009. It will stand in this file under GAME-010.
+  3. The two fixed figures of the native prototype and the picture `zombie` go. The human shape must not come back in any case, also not
+     as a fallback while a model loads.
+  4. The switch "Rahulik öö" belongs in the settings, off at the start. The words are in `gameplay/GAME-008/data/text.json`: `night`,
+     `night2`, `calm`, `calm2`, `all_there`.
 - Needed from the family: a name for the creatures. The game does not name them now.
 - Next ID: GAME-008 night, slice 2, only for findings of the review.
 
