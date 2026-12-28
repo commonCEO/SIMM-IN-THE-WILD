@@ -14,7 +14,7 @@ const COLUMNS := 6
 ## The coverage rows: {"rows": {id: [cells]}, "order": [ids], "duplicates": [ids],
 ## "bad_width": [ids]}. A row is a table line whose first cell is an ID like G4B-07.
 static func parse_coverage(text: String) -> Dictionary:
-	var id_re := RegEx.create_from_string("^G\\d[A-E]?-\\d+$")
+	var id_re := RegEx.create_from_string("^G\\d+[A-E]?-\\d+$")
 	var rows := {}
 	var order: Array = []
 	var duplicates: Array = []
@@ -94,7 +94,7 @@ static func expand(ref: String) -> Array:
 
 ## Every row ID written anywhere in the text, with "A to B" ranges expanded.
 static func mentioned_ids(text: String) -> Array:
-	var re := RegEx.create_from_string("\\b(G\\d[A-E]?)-(\\d+)(?: to (G\\d[A-E]?)-(\\d+))?\\b")
+	var re := RegEx.create_from_string("\\b(G\\d+[A-E]?)-(\\d+)(?: to (G\\d+[A-E]?)-(\\d+))?\\b")
 	var out: Array = []
 	for m in re.search_all(text):
 		if m.get_string(3) != "":

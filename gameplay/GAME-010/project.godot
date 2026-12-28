@@ -1,0 +1,8 @@
+; GAME-010 project: rules and tests only, no scene. The creatures can be seen and played in GAME-008.
+
+config_version=5
+
+[application]
+
+config/name="GAME-010 moss creatures in the big world"
+config/features=PackedStringArray("4.7")

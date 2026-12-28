@@ -1,0 +1,41 @@
+{
+ "note": "Files taken unchanged from other items of gameplay/: [origin, sha256].",
+ "files": {
+  "combat_rules.gd": [
+   "GAME-006/combat_rules.gd",
+   "e82d08f076c9e02ea3d85c864a705a45a0531bc65f1c9ad1b346e81566d689b8"
+  ],
+  "region_rules.gd": [
+   "GAME-006/region_rules.gd",
+   "5a0fe113c86c6820f0e586ae2a9c2eb1946453e39d856bebb6a70a6329844724"
+  ],
+  "step_policy.gd": [
+   "GAME-006/step_policy.gd",
+   "f8eda2c20d3fa8f651e574a0c3501903873ca4e2eea8c1216da5da91b4623968"
+  ],
+  "target_policy.gd": [
+   "GAME-006/target_policy.gd",
+   "648fa93b83ca960ad57e6ab355de11963d5d156c3a0315a30591baeaa522dfa8"
+  ],
+  "night.gd": [
+   "GAME-008/night.gd",
+   "0cbd7896ccfb8fef3a211d4504ac8fa0137e8379ab7f03c8e84766177a5c1a1d"
+  ],
+  "boss_rules.gd": [
+   "GAME-009/boss_rules.gd",
+   "6c29c1235df905d59fb03b0f4c366e6a4202e9e157b0a4c0be6ed9754405c251"
+  ],
+  "boss_world.gd": [
+   "GAME-009/boss_world.gd",
+   "5f7c15773d4efcf8664379061f54bce7dec87f7c3b82ce9e4c404cd9621cfeaf"
+  ],
+  "data/bosses.json": [
+   "GAME-009/data/bosses.json",
+   "fc15f8dbb7dc5e299941cb5d8e37f02ee22e32871356bef67e478e3ec05418df"
+  ],
+  "fixtures/real_terrain.gd": [
+   "GAME-009/fixtures/real_terrain.gd",
+   "4113744a66d949f26f1e55fbec51b293aeb87fd1513ce2957c43f6ffa8fd8137"
+  ]
+ }
+}

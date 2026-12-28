@@ -2654,6 +2654,7 @@ func test_gap_rules_made_up() -> bool:
 	same(odd.bad_width, ["G9-05"], "a row with five cells is found")
 	same(Gap.numbering_breaks(odd.order), ["G9-05", "G9-07"], "a repeated and a skipped number are found")
 	same(Gap.numbering_breaks(["G9-01", "G9-02", "G8-01", "G9-03"]), [], "numbering runs per package")
+	same(Gap.parse_coverage(text + "\n| G10-01 | a | b | c | pass | unknown |").order.back(), "G10-01", "an item with two digits is read too")
 	var notes := ["demo"]
 	same([Gap.status_class("pass", notes), Gap.status_class("pass (demo)", notes), Gap.status_class("proposal, not built", notes),
 		Gap.status_class("pass (one part left open)", notes), Gap.status_class("pass (demo) (and more)", notes), Gap.status_class("not tested", notes)],

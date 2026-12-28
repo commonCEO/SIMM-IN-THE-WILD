@@ -1456,3 +1456,21 @@ Browser 0.6 has no boss, so there is nothing to compare the fight with. Every ro
 - Time of the test player "child": 10 s of walking and 43 s of fight, 54 s in all.
 - Demo-only shortcuts: Simm starts with axe, pickaxe, bow and torch before the volcano. 0.6 needs the pickaxe and the torch to go in.
 - Gaps: a child has not played it; Windows, the PC, a physical controller, sound and frame rate were not tried.
+
+## GAME-010: the moss creatures in the big world, in the place of the four human figures (the user's decision for Windows 17, 28 December 2026)
+
+| ID | Rule | Source | Test | Status | PC |
+|---|---|---|---|---|---|
+| G10-01 | The nine borrowed files of GAME-006, GAME-008 and GAME-009 are byte-identical | sha256 in `fixtures/borrowed.json` | `test_borrowed_files_unchanged` | pass | unknown |
+| G10-02 | Switched off, the world runs as 0.6 does, compared once a second for 80 seconds | `gameplay/GAME-006` | `test_off_is_browser_0_6` | pass | unknown |
+| G10-03 | None of the human figures of 0.6 stays in the world: not at dusk, not after loading at night, not in any of five landscapes | decision of the user | `test_no_human_figure_ever`, `test_another_save` | pass | unknown |
+| G10-04 | Four creatures, one from each side, 260 px away, 23 px a second, slower beside Nups | `src/game.js` 473, 474, 475, 516 | `test_numbers_of_0_6`, `test_nups_slows_them` | pass | unknown |
+| G10-05 | A touch costs one heart on the same clock of safe seconds as every other wound, with `guardian` three seconds. The stand-in for the swings never hurts | `src/game.js` 470, 475 | `test_a_touch_costs_one_heart`, `test_hits_from_every_side` | pass | unknown |
+| G10-06 | The torch in the hand, a burning fire and a lamp protect. A fire without fuel does not | `src/game.js` 469. The lamps are a proposal | `test_the_torch`, `test_the_fire` | pass | unknown |
+| G10-07 | Closed walls protect. A page stops everything. Proposal: they also wait while Simm builds | `src/game.js` 456, 475 | `test_home_protects`, `test_pause_and_building` | pass | unknown |
+| G10-08 | Swings by controller and arrows hit them by the rules of 0.6. Two hits, one with `combat` or the better axe, the nearest one first, then two cloth, one bone and 8 XP | `src/game.js` 409 to 417, 477, `src/model.js` 222 | `test_two_hits_by_controller`, `test_stronger_and_wrong_hits`, `test_arrows` | pass | unknown |
+| G10-09 | Proposal: the calm night, from the start or switched on in the middle of a night | none in 0.6 | `test_calm` | pass | unknown |
+| G10-10 | Without hearts the next morning of 0.6 comes, with everything still there and nobody waiting | `src/game.js` 472 | `test_no_hearts_left` | pass | unknown |
+| G10-11 | Proposal: nobody follows into a cave or a house, and nobody waits at the door | none in 0.6, there they stand still | `test_cave_and_house` | pass | unknown |
+| G10-12 | Together with the bosses of GAME-009 the hall of the old tree stays free of them, and the boss keeps its own stand-in | `gameplay/GAME-009` | `test_together_with_the_bosses` | pass | unknown |
+| G10-13 | Five random walks through a night: at most four, none in the water, every knock counted, nothing kept between two frames | package rule | `test_long_walks` | pass | unknown |

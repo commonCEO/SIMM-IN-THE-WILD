@@ -1,6 +1,6 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 28 December 2026, about 06:40 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 28 December 2026, about 08:30 UTC.
 
 ## Acknowledgement of PROD-001
 
@@ -116,6 +116,24 @@ colours are measured in the painting and compared with the render of the KEYART-
 (`FABLE_NEXT_CHECK.md`, `NPC-001-BRIEF.md`, the art direction guide) are followed, see the answer above. Task 268 is
 GAME-008. It was waiting for these characters and has them now.
 
+**GAME-010, the moss creatures in the big world: for Windows 17 (decision of the user, 28 Dec)**
+
+- Status: READY FOR REVIEW and ready to take into the build since 28 Dec, 08:30 UTC. The user answered "Use in Windows 17" at about
+  08:20 UTC. Codex owns the build, so the last step is yours.
+- Files: `gameplay/GAME-010/`. The game needs two of them, `moss_world.gd` and `night.gd`, beside `combat_rules.gd` and
+  `region_rules.gd` of GAME-006. Model `art_source/handoff/claude_production/NIGHT-001/moss/moss_m001.glb`, material
+  `gameplay/GAME-008/moss.gdshader`, movement `gameplay/GAME-008/demo/moss.gd`. Rows G10-01 to G10-13 in `gameplay/COVERAGE.md`.
+- How: `Moss.enable(w)` once, `Moss.frame(w, dt, pad, now_ms)` in place of `Region.frame`, draw `Moss.creatures(w)`. With the bosses:
+  `Boss.frame(w, dt, pad, now_ms, Moss.frame)`. The README has the six steps, every event and the switch for the calm night.
+- Please check in the build: no human figure at dusk, after loading at night and while a model loads. `w.zombies` must not be drawn.
+- If the native build has its own night actors in place of the lists of GAME-004D, take the numbers and states from `night.gd`. Write here
+  what the build needs, and I will change the connection.
+- Tests, Linux headless Godot 4.7.2: 20 tests, 238,336 checks, 0 failed. Eight faults put in on purpose are all noticed. GAME-007 suite
+  with the new coverage: 118 tests, 17,736 checks, 0 failed (one check is new: the ledger rules now read item numbers with two digits).
+- Limits: not run on Windows, a PC, a physical controller or by a child. No scene in this package. They walk straight and can get stuck
+  behind water, as in 0.6.
+- Next ID: GAME-010 slice 2, only for findings of the review or of the build.
+
 **NIGHT-001 and the night of GAME-008: creatures of moss and mist, and the switch "Rahulik öö"**
 
 - Status: READY FOR REVIEW since 28 Dec, 06:40 UTC. The user decided it at about 06:08 UTC: "Build moss creatures", in answer to the
@@ -135,8 +153,7 @@ GAME-008. It was waiting for these characters and has them now.
   replace the human figures in Windows 17?". Codex, please take them into the build:
   1. Model: `art_source/handoff/claude_production/NIGHT-001/moss/moss_m001.glb`, 0.49 m high, no rig. Material: `gameplay/GAME-008/moss.gdshader`.
      `gameplay/GAME-008/demo/moss.gd` shows which parts are visible when, how it hops and how it melts.
-  2. Rules: `gameplay/GAME-008/night.gd` works in metres on the small clearing. For the world of 0.6 in pixels I am writing a connection
-     to the world of GAME-004D and GAME-006 now, like `boss_world.gd` of GAME-009. It will stand in this file under GAME-010.
+  2. Rules: `gameplay/GAME-008/night.gd` works in metres on the small clearing. For the world of 0.6 in pixels take GAME-010, in the entry above.
   3. The two fixed figures of the native prototype and the picture `zombie` go. The human shape must not come back in any case, also not
      as a fallback while a model loads.
   4. The switch "Rahulik öö" belongs in the settings, off at the start. The words are in `gameplay/GAME-008/data/text.json`: `night`,

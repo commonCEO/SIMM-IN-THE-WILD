@@ -843,7 +843,7 @@ The gap this slice closes: before it, COVERAGE.md had 525 rows. 290 said a plain
 - limit (22): a limit of the evidence that the row already names;
 - open (25): nothing covers it yet; the note says who or what could.
 
-With GAME-009 and the night of GAME-008 (28 December) COVERAGE.md has 663 rows: 411 say a plain pass, 110 a pass with a note on the method, 77 are proposals not built and 65 are qualified. The ledger lists 213 parts.
+With GAME-009, the night of GAME-008 and GAME-010 (28 December) COVERAGE.md has 676 rows: 424 say a plain pass, 110 a pass with a note on the method, 77 are proposals not built and 65 are qualified. The ledger lists 213 parts.
 
 The ledger is written by hand in `fixtures/gap_ledger_src.py` and built by `fixtures/build_gap_ledger.py`. The tests compare it with COVERAGE.md on every run, so a row added, changed or removed later fails the tests until the ledger is updated.
 

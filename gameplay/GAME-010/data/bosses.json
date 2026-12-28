@@ -1,0 +1,455 @@
+{
+ "version": 1,
+ "note": "GAME-009. Every number here is a proposal until Mattias or Marten confirms it. Lengths: tiles for places (hall, home, door, leash, quiet), pixels of browser 0.6 for distances (32 to a tile), seconds for times.",
+ "bosses": {
+  "lavatron": {
+   "name": {
+    "et": "Lavatron",
+    "en": "Lavatron"
+   },
+   "where": "volcano",
+   "hall": [
+    49,
+    8,
+    15,
+    10
+   ],
+   "home": [
+    56.5,
+    12.9
+   ],
+   "door": [
+    56.5,
+    19.4
+   ],
+   "leash": [
+    53.6,
+    12.3,
+    59.4,
+    13.5
+   ],
+   "quiet": [
+    [
+     49,
+     8,
+     15,
+     10
+    ],
+    [
+     55,
+     16,
+     3,
+     9
+    ],
+    [
+     27,
+     18,
+     11,
+     13
+    ],
+    [
+     36,
+     27,
+     15,
+     3
+    ],
+    [
+     49,
+     23,
+     16,
+     11
+    ]
+   ],
+   "rims": [
+    [
+     51,
+     9,
+     36
+    ]
+   ],
+   "health": 60,
+   "body": 34,
+   "speed": 24,
+   "keepOff": 84,
+   "wakeRange": 125,
+   "nearRange": 112,
+   "calmAfter": 3.0,
+   "drawnLarger": 8,
+   "lean": 16,
+   "wake": 2.0,
+   "pause": 0.8,
+   "tired": 4.5,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "slam": {
+     "shape": "ringSimm",
+     "r": 48,
+     "warn": 1.6,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "spin": {
+     "shape": "ringSelf",
+     "r": 80,
+     "warn": 1.8,
+     "strike": 0.35,
+     "hearts": 1
+    },
+    "line": {
+     "shape": "strip",
+     "w": 52,
+     "warn": 1.5,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "drops": {
+     "shape": "drops",
+     "n": 4,
+     "r": 38,
+     "near": 104,
+     "far": 160,
+     "gap": 26,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "slam",
+      {
+       "near": "spin",
+       "far": "slam"
+      }
+     ]
+    },
+    {
+     "from": 0.5,
+     "pattern": [
+      "line",
+      {
+       "near": "spin",
+       "far": "drops"
+      },
+      "slam"
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "star": 2,
+     "crystal": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
+  },
+  "king": {
+   "name": {
+    "et": "Kristallkuningas",
+    "en": "Kristallkuningas"
+   },
+   "where": "forest",
+   "appears": "crystalFound",
+   "hall": [
+    49,
+    8,
+    15,
+    10
+   ],
+   "home": [
+    56.5,
+    12.9
+   ],
+   "door": [
+    56.5,
+    19.4
+   ],
+   "leash": [
+    53.6,
+    12.3,
+    59.4,
+    13.5
+   ],
+   "quiet": [
+    [
+     49,
+     8,
+     15,
+     10
+    ],
+    [
+     55,
+     16,
+     3,
+     9
+    ],
+    [
+     27,
+     18,
+     11,
+     13
+    ],
+    [
+     36,
+     27,
+     15,
+     3
+    ],
+    [
+     49,
+     23,
+     16,
+     11
+    ]
+   ],
+   "rims": [
+    [
+     51,
+     9,
+     36
+    ]
+   ],
+   "health": 72,
+   "body": 34,
+   "speed": 20,
+   "keepOff": 84,
+   "wakeRange": 125,
+   "nearRange": 112,
+   "calmAfter": 3.0,
+   "drawnLarger": 8,
+   "lean": 16,
+   "wake": 2.0,
+   "pause": 0.8,
+   "tired": 4.5,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "spring": {
+     "shape": "strip",
+     "w": 46,
+     "warn": 1.6,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "stomp": {
+     "shape": "ringSelf",
+     "r": 84,
+     "warn": 1.8,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "fan": {
+     "shape": "fan",
+     "n": 3,
+     "spread": 40,
+     "w": 44,
+     "warn": 1.9,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "rain": {
+     "shape": "drops",
+     "n": 5,
+     "r": 34,
+     "near": 96,
+     "far": 170,
+     "gap": 26,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "spring",
+      {
+       "near": "stomp",
+       "far": "spring"
+      }
+     ]
+    },
+    {
+     "from": 0.67,
+     "pattern": [
+      "fan",
+      {
+       "near": "stomp",
+       "far": "spring"
+      }
+     ]
+    },
+    {
+     "from": 0.34,
+     "pattern": [
+      "rain",
+      {
+       "near": "stomp",
+       "far": "fan"
+      },
+      "spring"
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "crystal": 3,
+     "star": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
+  },
+  "tree": {
+   "name": {
+    "et": "Vana puu",
+    "en": "Old tree"
+   },
+   "where": "outside",
+   "hall": [
+    34,
+    46,
+    15,
+    10
+   ],
+   "home": [
+    41.5,
+    50.9
+   ],
+   "door": [
+    32.6,
+    50.5
+   ],
+   "leash": [
+    38.6,
+    50.3,
+    44.4,
+    51.5
+   ],
+   "quiet": [
+    [
+     30,
+     44,
+     21,
+     14
+    ]
+   ],
+   "rims": [],
+   "health": 60,
+   "body": 34,
+   "speed": 16,
+   "keepOff": 84,
+   "wakeRange": 105,
+   "nearRange": 112,
+   "calmAfter": 3.0,
+   "drawnLarger": 8,
+   "lean": 16,
+   "wake": 2.0,
+   "pause": 0.9,
+   "tired": 4.8,
+   "turn": 1.6,
+   "cool": 3.5,
+   "knock": {
+    "awake": 1,
+    "tired": 2,
+    "most": 3
+   },
+   "help": {
+    "step": 0.2,
+    "most": 0.6
+   },
+   "attacks": {
+    "roots": {
+     "shape": "row",
+     "n": 5,
+     "first": 66,
+     "r": 32,
+     "gap": 8,
+     "step": 0.09,
+     "warn": 1.7,
+     "strike": 0.25,
+     "hearts": 1
+    },
+    "sweep": {
+     "shape": "ringSelf",
+     "r": 84,
+     "warn": 1.9,
+     "strike": 0.35,
+     "hearts": 1
+    },
+    "vine": {
+     "shape": "strip",
+     "w": 44,
+     "warn": 1.7,
+     "strike": 0.3,
+     "hearts": 1
+    },
+    "acorns": {
+     "shape": "drops",
+     "n": 4,
+     "r": 36,
+     "near": 104,
+     "far": 165,
+     "gap": 28,
+     "warn": 2.0,
+     "strike": 0.25,
+     "hearts": 1
+    }
+   },
+   "stages": [
+    {
+     "from": 1.0,
+     "pattern": [
+      "roots",
+      {
+       "near": "sweep",
+       "far": "roots"
+      }
+     ]
+    },
+    {
+     "from": 0.5,
+     "pattern": [
+      "vine",
+      "acorns",
+      {
+       "near": "sweep",
+       "far": "roots"
+      }
+     ]
+    }
+   ],
+   "gift": {
+    "items": {
+     "magicFlower": 3,
+     "star": 1
+    },
+    "xp": 40,
+    "ahead": 52
+   }
+  }
+ }
+}
