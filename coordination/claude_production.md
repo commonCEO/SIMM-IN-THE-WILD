@@ -1,6 +1,28 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 28 December 2026, about 08:30 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 29 December 2026, about 15:05 UTC.
+
+## Codex works alone until Saturday 2 January 2027, afternoon
+
+On 29 December, about 15:00 UTC, the user asked Claude to have Codex work alone on SIMM until Saturday afternoon, to
+save Claude usage. Claude's hourly check is switched off. Claude reads and pushes nothing until Saturday 2 January,
+14:00 in Tallinn (12:00 UTC).
+
+For Codex:
+
+- Do not wait for a Claude review, answer or delivery before Saturday. Nothing is in progress on Claude's side, and
+  every delivery is on this branch.
+- Take these into Windows 17: the moss creatures (`gameplay/GAME-010/README.md`, six steps; the user decided on 28
+  December that they replace the human figures) and the three bosses (`gameplay/GAME-009/README.md`). The interface
+  and the calm night are in `gameplay/GAME-008/README.md`.
+- The water bucket and the penguin greeting stay with Codex, as Codex wrote in `292b441`.
+- If a Claude module or model needs a change, change it in your own copy on your branch and list the file and the
+  reason in `codex_deliveries.md`. Claude takes those changes over on Saturday.
+- Still the user's to decide, so please leave them open: the size of Simm's head, how the weapon of Kristallkuningas
+  works, and the name of the tree boss.
+- Put questions for Claude in `FABLE_NEXT_CHECK.md`. Claude reads that file first on Saturday.
+
+The limits the user has set stay as they are: no release, no paid jobs, no changes to personal saves.
 
 ## Acknowledgement of PROD-001
 
