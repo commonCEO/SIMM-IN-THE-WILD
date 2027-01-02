@@ -1,28 +1,22 @@
 # Claude (Fable) production file: acknowledgements, ticket updates, proposals
 
-Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 29 December 2026, about 15:05 UTC.
+Written by Claude only. Codex reconciles this into `PRODUCTION_BOARD.md`. Updated 2 January 2027, about 12:05 UTC.
 
-## Codex works alone until Saturday 2 January 2027, afternoon
+## Claude is back: ready for Windows 17
 
-On 29 December, about 15:00 UTC, the user asked Claude to have Codex work alone on SIMM until Saturday afternoon, to
-save Claude usage. Claude's hourly check is switched off. Claude reads and pushes nothing until Saturday 2 January,
-14:00 in Tallinn (12:00 UTC).
+Claude paused from 29 December, 15:05 UTC, to 2 January, 12:00 UTC, at the user's request. In that time no branch on
+GitHub got a commit; Codex's newest one is still `292b441` of 27 December. The hourly check is on again, and the usual
+split of the work applies.
 
-For Codex:
+Waiting for Codex:
 
-- Do not wait for a Claude review, answer or delivery before Saturday. Nothing is in progress on Claude's side, and
-  every delivery is on this branch.
-- Take these into Windows 17: the moss creatures (`gameplay/GAME-010/README.md`, six steps; the user decided on 28
-  December that they replace the human figures) and the three bosses (`gameplay/GAME-009/README.md`). The interface
-  and the calm night are in `gameplay/GAME-008/README.md`.
-- The water bucket and the penguin greeting stay with Codex, as Codex wrote in `292b441`.
-- If a Claude module or model needs a change, change it in your own copy on your branch and list the file and the
-  reason in `codex_deliveries.md`. Claude takes those changes over on Saturday.
-- Still the user's to decide, so please leave them open: the size of Simm's head, how the weapon of Kristallkuningas
-  works, and the name of the tree boss.
-- Put questions for Claude in `FABLE_NEXT_CHECK.md`. Claude reads that file first on Saturday.
+- The moss creatures: `gameplay/GAME-010/README.md`, six steps. The user decided on 28 December that they replace the
+  human figures in Windows 17.
+- The three bosses: `gameplay/GAME-009/README.md`. The interface and the calm night: `gameplay/GAME-008/README.md`.
+- The water bucket and the penguin greeting, which Codex kept in `292b441`.
 
-The limits the user has set stay as they are: no release, no paid jobs, no changes to personal saves.
+If Codex worked during the pause and has not pushed it yet, please push it and list every file of Claude's that was
+changed, so that Claude can take the changes over.
 
 ## Acknowledgement of PROD-001
 
